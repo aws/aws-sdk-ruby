@@ -314,7 +314,11 @@ module Aws::S3
     #
     #   @option options [Boolean] :follow_redirects (true)
     #     When `true`, this client will follow 307 redirects returned
-    #     by Amazon S3.
+    #     by Amazon S3. Redirects to the same scheme, host and port are
+    #     always followed. Redirects elsewhere are only followed when the
+    #     client uses an SDK-resolved endpoint and the target is an HTTPS
+    #     Amazon S3 host in the same partition; with a custom `:endpoint`
+    #     they are not followed.
     #
     #   @option options [Boolean] :force_path_style (false)
     #     When set to `true`, the bucket name is always left in the
