@@ -8,7 +8,7 @@ Unreleased Changes
 
 * Issue - Custom providers that delegate to `Aws::S3::ExpressCredentialsProvider` now create sessions with the requesting client.
 
-* Issue - Only follow 307 redirects to the same origin, or, for SDK-resolved endpoints, to HTTPS Amazon S3 hosts in the same partition.
+* Issue - Only follow 307 redirects to the same origin, or to HTTPS Amazon S3 hosts in the same partition when the endpoint is SDK-resolved or is itself an HTTPS Amazon S3 host.
 
 1.246.0 (2026-11-29)
 ------------------

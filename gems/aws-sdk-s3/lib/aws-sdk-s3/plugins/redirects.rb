@@ -11,14 +11,19 @@ module Aws
           docstring: <<-DOCS)
 When `true`, this client will follow 307 redirects returned
 by Amazon S3. Redirects to the same scheme, host and port are
-always followed. Redirects elsewhere are only followed when the
-client uses an SDK-resolved endpoint and the target is an HTTPS
-Amazon S3 host in the same partition; with a custom `:endpoint`
-they are not followed.
+always followed. Redirects elsewhere are only followed to an HTTPS
+Amazon S3 host in the same partition, and only when the client uses
+an SDK-resolved endpoint or a configured `:endpoint` that is itself
+an HTTPS Amazon S3 host.
           DOCS
 
         # @api private
         class Handler < Seahorse::Client::Handler
+
+          # The part of an S3 host before the partition DNS suffix, such as
+          # "bucket.s3.us-west-2" or "ap-123.s3-accesspoint.us-east-1". Other
+          # AWS hosts (API Gateway, ELB, EC2) can be customer-controlled.
+          S3_HOST_PREFIX = /(?:\A|\.)(?:s3|s3-[a-z0-9-]+|s3express-[a-z0-9-]+)(?:\.dualstack)?(?:\.[a-z0-9-]+)?\z/.freeze
 
           def call(context)
             response = @handler.call(context)
@@ -61,16 +66,20 @@ they are not followed.
             nil
           end
 
-          # Only a 307 from an SDK-resolved endpoint comes from Amazon S3, so
-          # only that may move the request to another origin. A custom
-          # endpoint could name any host it likes.
+          # Only a 307 from Amazon S3 may move the request to another origin:
+          # the endpoint is SDK-resolved, or it is itself an HTTPS S3 host.
+          # Any other endpoint could name any host it likes.
           def allowed?(config, current, target)
             return true if same_origin?(current, target)
-            return false unless config.regional_endpoint
+            return false unless config.regional_endpoint || s3_host?(config.region, current)
 
-            target.scheme == 'https' &&
-              target.port == target.default_port &&
-              partition_host?(config.region, target.host)
+            s3_host?(config.region, target)
+          end
+
+          def s3_host?(region, uri)
+            uri.scheme == 'https' &&
+              uri.port == uri.default_port &&
+              s3_hostname?(region, uri.host)
           end
 
           def same_origin?(uri, other)
@@ -79,13 +88,15 @@ they are not followed.
               uri.port == other.port
           end
 
-          def partition_host?(region, host)
+          def s3_hostname?(region, host)
             partition = Aws::Endpoints::Matchers.aws_partition(region)
             return false unless partition
 
             host = host.downcase
-            suffixes = partition.values_at('dnsSuffix', 'dualStackDnsSuffix').compact
-            suffixes.any? { |suffix| host == suffix || host.end_with?(".#{suffix}") }
+            partition.values_at('dnsSuffix', 'dualStackDnsSuffix').compact.any? do |suffix|
+              suffix = ".#{suffix}"
+              host.end_with?(suffix) && host.delete_suffix(suffix).match?(S3_HOST_PREFIX)
+            end
           end
 
         end
