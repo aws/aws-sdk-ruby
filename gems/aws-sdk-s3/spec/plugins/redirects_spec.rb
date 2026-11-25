@@ -57,7 +57,8 @@ module Aws
             'a non-S3 AWS host' => 'https://abc123.execute-api.us-west-2.amazonaws.com/key',
             'an HTTP downgrade' => 'http://bucket.s3.us-west-2.amazonaws.com/key',
             'a non-default port' => 'https://bucket.s3.us-west-2.amazonaws.com:8443/key',
-            'another partition' => 'https://bucket.s3.cn-north-1.amazonaws.com.cn/key'
+            'another partition' => 'https://bucket.s3.cn-north-1.amazonaws.com.cn/key',
+            'a GovCloud S3 host' => 'https://bucket.s3.us-gov-west-1.amazonaws.com/key'
           }.each do |description, target|
             it "does not follow a redirect to #{description}" do
               stub_redirect(original, target)
@@ -95,6 +96,33 @@ module Aws
             expect(resp.body.read).to eq('data')
             expect(a_request(:get, fips)).to have_been_made.twice
             expect(elsewhere).not_to have_been_requested
+          end
+        end
+
+        context 'with an SDK-resolved GovCloud endpoint' do
+          let(:original) { 'https://bucket.s3.us-gov-west-1.amazonaws.com/key' }
+
+          before { client_opts[:region] = 'us-gov-west-1' }
+
+          it 'follows a redirect to a GovCloud S3 host' do
+            target = 'https://bucket.s3.us-gov-east-1.amazonaws.com/key'
+            stub_redirect(original, target)
+            stub_ok(target)
+
+            resp = client.get_object(bucket: 'bucket', key: 'key')
+
+            expect(resp.body.read).to eq('data')
+          end
+
+          {
+            'a commercial regional S3 host' => 'https://bucket.s3.us-west-2.amazonaws.com/key',
+            'a commercial global S3 host' => 'https://bucket.s3.amazonaws.com/key'
+          }.each do |description, target|
+            it "does not follow a redirect to #{description}" do
+              stub_redirect(original, target)
+
+              expect_not_followed(stub_ok(target))
+            end
           end
         end
 

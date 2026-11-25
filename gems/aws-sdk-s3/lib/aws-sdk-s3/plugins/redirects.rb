@@ -23,7 +23,13 @@ an HTTPS Amazon S3 host.
           # The part of an S3 host before the partition DNS suffix, such as
           # "bucket.s3.us-west-2" or "ap-123.s3-accesspoint.us-east-1". Other
           # AWS hosts (API Gateway, ELB, EC2) can be customer-controlled.
-          S3_HOST_PREFIX = /(?:\A|\.)(?:s3|s3-[a-z0-9-]+|s3express-[a-z0-9-]+)(?:\.dualstack)?(?:\.[a-z0-9-]+)?\z/.freeze
+          S3_HOST_PREFIX = /
+            (?:\A|\.)
+            (?<service>s3|s3-[a-z0-9-]+|s3express-[a-z0-9-]+)
+            (?:\.dualstack)?
+            (?:\.(?<region>[a-z0-9-]+))?
+            \z
+          /x.freeze
 
           def call(context)
             response = @handler.call(context)
@@ -95,8 +101,33 @@ an HTTPS Amazon S3 host.
             host = host.downcase
             partition.values_at('dnsSuffix', 'dualStackDnsSuffix').compact.any? do |suffix|
               suffix = ".#{suffix}"
-              host.end_with?(suffix) && host.delete_suffix(suffix).match?(S3_HOST_PREFIX)
+              next false unless host.end_with?(suffix)
+
+              match = S3_HOST_PREFIX.match(host.delete_suffix(suffix))
+              # Partitions can share a DNS suffix (aws and aws-us-gov both use
+              # amazonaws.com), so also compare the partition of the host's region.
+              match && host_partition_name(match) == partition['name']
             end
+          end
+
+          # Hosts without a region, such as s3.amazonaws.com or s3-accelerate,
+          # are global endpoints of the aws partition.
+          def host_partition_name(match)
+            labels = [match[:region], match[:service].delete_prefix('s3-')]
+            labels.each do |label|
+              name = region_partition_name(label)
+              return name if name
+            end
+            'aws'
+          end
+
+          def region_partition_name(label)
+            return unless label
+
+            partitions = Aws::Partitions::Metadata.partitions
+            partition = partitions.find { |p| p['regions']&.key?(label) } ||
+                        partitions.find { |p| label.match?(p['regionRegex']) }
+            partition&.dig('outputs', 'name')
           end
 
         end
