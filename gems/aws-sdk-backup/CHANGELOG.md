@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.134.0 (2026-11-29)
+------------------
+
+* Feature - AWS Backup adds support for on-premises and self-managed workloads.
+
 1.133.0 (2026-11-20)
 ------------------
 

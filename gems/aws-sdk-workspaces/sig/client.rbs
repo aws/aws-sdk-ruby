@@ -91,6 +91,25 @@ module Aws
                                           ) -> _AcceptAccountLinkInvitationResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AcceptAccountLinkInvitationResponseSuccess
 
+      interface _AssociateAccountModelsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateAccountModelsResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#associate_account_models-instance_method
+      def associate_account_models: (
+                                      model_ids: Array[::String]
+                                    ) -> _AssociateAccountModelsResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateAccountModelsResponseSuccess
+
+      interface _AssociateAgentEnforcedPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateAgentEnforcedPolicyResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#associate_agent_enforced_policy-instance_method
+      def associate_agent_enforced_policy: (
+                                             workspace_id: ::String,
+                                             policy_id: ::String
+                                           ) -> _AssociateAgentEnforcedPolicyResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateAgentEnforcedPolicyResponseSuccess
+
       interface _AssociateConnectionAliasResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::AssociateConnectionAliasResult]
         def connection_identifier: () -> ::String
@@ -112,6 +131,26 @@ module Aws
                                ) -> _AssociateIpGroupsResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateIpGroupsResponseSuccess
 
+      interface _AssociateWorkspaceAgenticConnectorsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateWorkspaceAgenticConnectorsResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#associate_workspace_agentic_connectors-instance_method
+      def associate_workspace_agentic_connectors: (
+                                                    workspace_id: ::String,
+                                                    agentic_connector_ids: Array[::String]
+                                                  ) -> _AssociateWorkspaceAgenticConnectorsResponseSuccess
+                                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateWorkspaceAgenticConnectorsResponseSuccess
+
+      interface _AssociateWorkspaceAgenticContextsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateWorkspaceAgenticContextsResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#associate_workspace_agentic_contexts-instance_method
+      def associate_workspace_agentic_contexts: (
+                                                  workspace_id: ::String,
+                                                  agentic_context_ids: Array[::String]
+                                                ) -> _AssociateWorkspaceAgenticContextsResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateWorkspaceAgenticContextsResponseSuccess
+
       interface _AssociateWorkspaceApplicationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::AssociateWorkspaceApplicationResult]
         def association: () -> Types::WorkspaceResourceAssociation
@@ -122,6 +161,26 @@ module Aws
                                              application_id: ::String
                                            ) -> _AssociateWorkspaceApplicationResponseSuccess
                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateWorkspaceApplicationResponseSuccess
+
+      interface _AssociateWorkspaceEnforcedPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateWorkspaceEnforcedPolicyResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#associate_workspace_enforced_policy-instance_method
+      def associate_workspace_enforced_policy: (
+                                                 workspace_id: ::String,
+                                                 policy_id: ::String
+                                               ) -> _AssociateWorkspaceEnforcedPolicyResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateWorkspaceEnforcedPolicyResponseSuccess
+
+      interface _AssociateWorkspaceModelsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateWorkspaceModelsResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#associate_workspace_models-instance_method
+      def associate_workspace_models: (
+                                        workspace_id: ::String,
+                                        model_ids: Array[::String]
+                                      ) -> _AssociateWorkspaceModelsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateWorkspaceModelsResponseSuccess
 
       interface _AuthorizeIpRulesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::AuthorizeIpRulesResult]
@@ -137,6 +196,83 @@ module Aws
                                 ]
                               ) -> _AuthorizeIpRulesResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AuthorizeIpRulesResponseSuccess
+
+      interface _BatchGetAgentEnforcedPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetAgentEnforcedPolicyResult]
+        def policies: () -> ::Array[Types::AgentEnforcedPolicy]
+        def errors: () -> ::Array[Types::AgentEnforcedPolicyError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#batch_get_agent_enforced_policy-instance_method
+      def batch_get_agent_enforced_policy: (
+                                             policy_ids: Array[::String]
+                                           ) -> _BatchGetAgentEnforcedPolicyResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetAgentEnforcedPolicyResponseSuccess
+
+      interface _BatchGetAgentRuntimeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetAgentRuntimeResult]
+        def agent_runtimes: () -> ::Array[Types::AgentRuntime]
+        def errors: () -> ::Array[Types::AgentRuntimeError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#batch_get_agent_runtime-instance_method
+      def batch_get_agent_runtime: (
+                                     agent_runtime_ids: Array[::String]
+                                   ) -> _BatchGetAgentRuntimeResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetAgentRuntimeResponseSuccess
+
+      interface _BatchGetAgenticConnectorResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetAgenticConnectorResult]
+        def connectors: () -> ::Array[Types::AgenticConnector]
+        def errors: () -> ::Array[Types::AgenticConnectorError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#batch_get_agentic_connector-instance_method
+      def batch_get_agentic_connector: (
+                                         agentic_connector_ids: Array[::String]
+                                       ) -> _BatchGetAgenticConnectorResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetAgenticConnectorResponseSuccess
+
+      interface _BatchGetAgenticContextMetadataResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetAgenticContextMetadataResult]
+        def agentic_context_metadata: () -> ::Array[Types::AgenticContextMetadata]
+        def errors: () -> ::Array[Types::AgenticContextError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#batch_get_agentic_context_metadata-instance_method
+      def batch_get_agentic_context_metadata: (
+                                                agentic_context_ids: Array[::String]
+                                              ) -> _BatchGetAgenticContextMetadataResponseSuccess
+                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetAgenticContextMetadataResponseSuccess
+
+      interface _BatchGetAgenticPersonaConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetAgenticPersonaConfigurationResult]
+        def agentic_persona_configurations: () -> ::Array[Types::AgenticPersonaConfiguration]
+        def errors: () -> ::Array[Types::AgenticPersonaConfigurationError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#batch_get_agentic_persona_configuration-instance_method
+      def batch_get_agentic_persona_configuration: (
+                                                     agentic_persona_configuration_ids: Array[::String]
+                                                   ) -> _BatchGetAgenticPersonaConfigurationResponseSuccess
+                                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetAgenticPersonaConfigurationResponseSuccess
+
+      interface _BatchGetModelResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetModelResult]
+        def models: () -> ::Array[Types::Model]
+        def errors: () -> ::Array[Types::ModelError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#batch_get_model-instance_method
+      def batch_get_model: (
+                             model_ids: Array[::String]
+                           ) -> _BatchGetModelResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetModelResponseSuccess
+
+      interface _BatchGetWorkspaceEnforcedPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetWorkspaceEnforcedPolicyResult]
+        def policies: () -> ::Array[Types::WorkspaceEnforcedPolicy]
+        def errors: () -> ::Array[Types::WorkspaceEnforcedPolicyError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#batch_get_workspace_enforced_policy-instance_method
+      def batch_get_workspace_enforced_policy: (
+                                                 policy_ids: Array[::String]
+                                               ) -> _BatchGetWorkspaceEnforcedPolicyResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetWorkspaceEnforcedPolicyResponseSuccess
 
       interface _CopyWorkspaceImageResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CopyWorkspaceImageResult]
@@ -167,6 +303,68 @@ module Aws
                                             ?client_token: ::String
                                           ) -> _CreateAccountLinkInvitationResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAccountLinkInvitationResponseSuccess
+
+      interface _CreateAgentEnforcedPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAgentEnforcedPolicyResult]
+        def policy_summary: () -> Types::AgentEnforcedPolicySummary
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#create_agent_enforced_policy-instance_method
+      def create_agent_enforced_policy: (
+                                          ?client_token: ::String,
+                                          name: ::String,
+                                          policy_body: ::String,
+                                          ?tags: Array[
+                                            {
+                                              key: ::String,
+                                              value: ::String?
+                                            }
+                                          ]
+                                        ) -> _CreateAgentEnforcedPolicyResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAgentEnforcedPolicyResponseSuccess
+
+      interface _CreateAgenticContextResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAgenticContextResult]
+        def agentic_context_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#create_agentic_context-instance_method
+      def create_agentic_context: (
+                                    ?client_token: ::String,
+                                    name: ::String,
+                                    ?description: ::String,
+                                    context_type: ("STEERING" | "SKILL" | "WORKFLOW"),
+                                    target_file_path: ::String,
+                                    ?context_body: ::String,
+                                    ?tags: Array[
+                                      {
+                                        key: ::String,
+                                        value: ::String?
+                                      }
+                                    ]
+                                  ) -> _CreateAgenticContextResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAgenticContextResponseSuccess
+
+      interface _CreateAgenticPersonaConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAgenticPersonaConfigurationResult]
+        def agentic_persona_configuration_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#create_agentic_persona_configuration-instance_method
+      def create_agentic_persona_configuration: (
+                                                  ?client_token: ::String,
+                                                  name: ::String,
+                                                  ?description: ::String,
+                                                  model_ids: Array[::String],
+                                                  ?agentic_connector_ids: Array[::String],
+                                                  ?agentic_context_ids: Array[::String],
+                                                  ?workspace_enforced_policy_id: ::String,
+                                                  ?agent_enforced_policy_id: ::String,
+                                                  ?tags: Array[
+                                                    {
+                                                      key: ::String,
+                                                      value: ::String?
+                                                    }
+                                                  ]
+                                                ) -> _CreateAgenticPersonaConfigurationResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAgenticPersonaConfigurationResponseSuccess
 
       interface _CreateConnectClientAddInResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateConnectClientAddInResult]
@@ -304,6 +502,24 @@ module Aws
                                    ) -> _CreateWorkspaceBundleResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateWorkspaceBundleResponseSuccess
 
+      interface _CreateWorkspaceEnforcedPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateWorkspaceEnforcedPolicyResult]
+        def policy_summary: () -> Types::WorkspaceEnforcedPolicySummary
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#create_workspace_enforced_policy-instance_method
+      def create_workspace_enforced_policy: (
+                                              ?client_token: ::String,
+                                              name: ::String,
+                                              policy_body: ::String,
+                                              ?tags: Array[
+                                                {
+                                                  key: ::String,
+                                                  value: ::String?
+                                                }
+                                              ]
+                                            ) -> _CreateWorkspaceEnforcedPolicyResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateWorkspaceEnforcedPolicyResponseSuccess
+
       interface _CreateWorkspaceImageResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateWorkspaceImageResult]
         def image_id: () -> ::String
@@ -352,7 +568,8 @@ module Aws
                                      }
                                    ]?,
                                    workspace_name: ::String?,
-                                   ipv_6_address: ::String?
+                                   ipv_6_address: ::String?,
+                                   agentic_persona_configuration_id: ::String?
                                  }
                                ]
                              ) -> _CreateWorkspacesResponseSuccess
@@ -400,6 +617,33 @@ module Aws
                                             ?client_token: ::String
                                           ) -> _DeleteAccountLinkInvitationResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAccountLinkInvitationResponseSuccess
+
+      interface _DeleteAgentEnforcedPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAgentEnforcedPolicyResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#delete_agent_enforced_policy-instance_method
+      def delete_agent_enforced_policy: (
+                                          policy_id: ::String
+                                        ) -> _DeleteAgentEnforcedPolicyResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAgentEnforcedPolicyResponseSuccess
+
+      interface _DeleteAgenticContextResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAgenticContextResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#delete_agentic_context-instance_method
+      def delete_agentic_context: (
+                                    agentic_context_id: ::String
+                                  ) -> _DeleteAgenticContextResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAgenticContextResponseSuccess
+
+      interface _DeleteAgenticPersonaConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAgenticPersonaConfigurationResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#delete_agentic_persona_configuration-instance_method
+      def delete_agentic_persona_configuration: (
+                                                  agentic_persona_configuration_id: ::String
+                                                ) -> _DeleteAgenticPersonaConfigurationResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAgenticPersonaConfigurationResponseSuccess
 
       interface _DeleteClientBrandingResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteClientBrandingResult]
@@ -457,6 +701,15 @@ module Aws
                                      ?bundle_id: ::String
                                    ) -> _DeleteWorkspaceBundleResponseSuccess
                                  | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWorkspaceBundleResponseSuccess
+
+      interface _DeleteWorkspaceEnforcedPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteWorkspaceEnforcedPolicyResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#delete_workspace_enforced_policy-instance_method
+      def delete_workspace_enforced_policy: (
+                                              policy_id: ::String
+                                            ) -> _DeleteWorkspaceEnforcedPolicyResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWorkspaceEnforcedPolicyResponseSuccess
 
       interface _DeleteWorkspaceImageResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteWorkspaceImageResult]
@@ -817,6 +1070,15 @@ module Aws
                                      ) -> _DescribeWorkspacesPoolsResponseSuccess
                                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeWorkspacesPoolsResponseSuccess
 
+      interface _DisassociateAccountModelsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateAccountModelsResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#disassociate_account_models-instance_method
+      def disassociate_account_models: (
+                                         model_ids: Array[::String]
+                                       ) -> _DisassociateAccountModelsResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateAccountModelsResponseSuccess
+
       interface _DisassociateConnectionAliasResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateConnectionAliasResult]
       end
@@ -836,6 +1098,26 @@ module Aws
                                   ) -> _DisassociateIpGroupsResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateIpGroupsResponseSuccess
 
+      interface _DisassociateWorkspaceAgenticConnectorsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateWorkspaceAgenticConnectorsResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#disassociate_workspace_agentic_connectors-instance_method
+      def disassociate_workspace_agentic_connectors: (
+                                                       workspace_id: ::String,
+                                                       agentic_connector_ids: Array[::String]
+                                                     ) -> _DisassociateWorkspaceAgenticConnectorsResponseSuccess
+                                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateWorkspaceAgenticConnectorsResponseSuccess
+
+      interface _DisassociateWorkspaceAgenticContextsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateWorkspaceAgenticContextsResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#disassociate_workspace_agentic_contexts-instance_method
+      def disassociate_workspace_agentic_contexts: (
+                                                     workspace_id: ::String,
+                                                     agentic_context_ids: Array[::String]
+                                                   ) -> _DisassociateWorkspaceAgenticContextsResponseSuccess
+                                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateWorkspaceAgenticContextsResponseSuccess
+
       interface _DisassociateWorkspaceApplicationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateWorkspaceApplicationResult]
         def association: () -> Types::WorkspaceResourceAssociation
@@ -847,6 +1129,16 @@ module Aws
                                               ) -> _DisassociateWorkspaceApplicationResponseSuccess
                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateWorkspaceApplicationResponseSuccess
 
+      interface _DisassociateWorkspaceModelsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateWorkspaceModelsResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#disassociate_workspace_models-instance_method
+      def disassociate_workspace_models: (
+                                           workspace_id: ::String,
+                                           model_ids: Array[::String]
+                                         ) -> _DisassociateWorkspaceModelsResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateWorkspaceModelsResponseSuccess
+
       interface _GetAccountLinkResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetAccountLinkResult]
         def account_link: () -> Types::AccountLink
@@ -857,6 +1149,35 @@ module Aws
                               ?linked_account_id: ::String
                             ) -> _GetAccountLinkResponseSuccess
                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAccountLinkResponseSuccess
+
+      interface _GetAgenticAccountSetupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAgenticAccountSetupResult]
+        def agentic_account_setup: () -> Types::AgenticAccountSetup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#get_agentic_account_setup-instance_method
+      def get_agentic_account_setup: (
+                                     ) -> _GetAgenticAccountSetupResponseSuccess
+                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAgenticAccountSetupResponseSuccess
+
+      interface _GetAgenticContextResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAgenticContextResult]
+        def agentic_context: () -> Types::AgenticContext
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#get_agentic_context-instance_method
+      def get_agentic_context: (
+                                 agentic_context_id: ::String
+                               ) -> _GetAgenticContextResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAgenticContextResponseSuccess
+
+      interface _GetAgenticWorkspaceConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAgenticWorkspaceConfigurationResult]
+        def agentic_workspace_configuration: () -> Types::AgenticWorkspaceConfiguration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#get_agentic_workspace_configuration-instance_method
+      def get_agentic_workspace_configuration: (
+                                                 workspace_id: ::String
+                                               ) -> _GetAgenticWorkspaceConfigurationResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAgenticWorkspaceConfigurationResponseSuccess
 
       interface _ImportClientBrandingResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ImportClientBrandingResult]
@@ -979,6 +1300,69 @@ module Aws
                               ) -> _ListAccountLinksResponseSuccess
                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAccountLinksResponseSuccess
 
+      interface _ListAccountModelsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAccountModelsResult]
+        def models: () -> ::Array[Types::AccountModel]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#list_account_models-instance_method
+      def list_account_models: (
+                                 ?max_results: ::Integer,
+                                 ?next_token: ::String
+                               ) -> _ListAccountModelsResponseSuccess
+                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAccountModelsResponseSuccess
+
+      interface _ListAgentEnforcedPoliciesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAgentEnforcedPoliciesResult]
+        def policy_summaries: () -> ::Array[Types::AgentEnforcedPolicyListSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#list_agent_enforced_policies-instance_method
+      def list_agent_enforced_policies: (
+                                          ?owner: ("SELF" | "AMAZON"),
+                                          ?max_results: ::Integer,
+                                          ?next_token: ::String
+                                        ) -> _ListAgentEnforcedPoliciesResponseSuccess
+                                      | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAgentEnforcedPoliciesResponseSuccess
+
+      interface _ListAgenticConnectorsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAgenticConnectorsResult]
+        def agentic_connector_summaries: () -> ::Array[Types::AgenticConnectorSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#list_agentic_connectors-instance_method
+      def list_agentic_connectors: (
+                                     ?activation_status: ("ACTIVATED" | "DEACTIVATED" | "PENDING" | "PENDING_DELETE" | "ACTIVATION_ERROR" | "DEACTIVATION_ERROR"),
+                                     ?max_results: ::Integer,
+                                     ?next_token: ::String
+                                   ) -> _ListAgenticConnectorsResponseSuccess
+                                 | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAgenticConnectorsResponseSuccess
+
+      interface _ListAgenticContextsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAgenticContextsResult]
+        def agentic_context_summaries: () -> ::Array[Types::AgenticContextSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#list_agentic_contexts-instance_method
+      def list_agentic_contexts: (
+                                   ?context_type: ("STEERING" | "SKILL" | "WORKFLOW"),
+                                   ?max_results: ::Integer,
+                                   ?next_token: ::String
+                                 ) -> _ListAgenticContextsResponseSuccess
+                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAgenticContextsResponseSuccess
+
+      interface _ListAgenticPersonaConfigurationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAgenticPersonaConfigurationsResult]
+        def agentic_persona_configuration_summaries: () -> ::Array[Types::AgenticPersonaConfigurationSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#list_agentic_persona_configurations-instance_method
+      def list_agentic_persona_configurations: (
+                                                 ?max_results: ::Integer,
+                                                 ?next_token: ::String
+                                               ) -> _ListAgenticPersonaConfigurationsResponseSuccess
+                                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAgenticPersonaConfigurationsResponseSuccess
+
       interface _ListAvailableManagementCidrRangesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListAvailableManagementCidrRangesResult]
         def management_cidr_ranges: () -> ::Array[::String]
@@ -991,6 +1375,31 @@ module Aws
                                                    ?next_token: ::String
                                                  ) -> _ListAvailableManagementCidrRangesResponseSuccess
                                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAvailableManagementCidrRangesResponseSuccess
+
+      interface _ListSupportedModelsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListSupportedModelsResult]
+        def model_summaries: () -> ::Array[Types::ModelSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#list_supported_models-instance_method
+      def list_supported_models: (
+                                   ?max_results: ::Integer,
+                                   ?next_token: ::String
+                                 ) -> _ListSupportedModelsResponseSuccess
+                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSupportedModelsResponseSuccess
+
+      interface _ListWorkspaceEnforcedPoliciesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListWorkspaceEnforcedPoliciesResult]
+        def policy_summaries: () -> ::Array[Types::WorkspaceEnforcedPolicyListSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#list_workspace_enforced_policies-instance_method
+      def list_workspace_enforced_policies: (
+                                              ?owner: ("SELF" | "AMAZON"),
+                                              ?max_results: ::Integer,
+                                              ?next_token: ::String
+                                            ) -> _ListWorkspaceEnforcedPoliciesResponseSuccess
+                                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListWorkspaceEnforcedPoliciesResponseSuccess
 
       interface _MigrateWorkspaceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::MigrateWorkspaceResult]
@@ -1274,6 +1683,16 @@ module Aws
                            ) -> _RevokeIpRulesResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RevokeIpRulesResponseSuccess
 
+      interface _StartAgenticAccountSetupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartAgenticAccountSetupResult]
+        def agentic_account_setup: () -> Types::AgenticAccountSetup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#start_agentic_account_setup-instance_method
+      def start_agentic_account_setup: (
+                                         ?client_token: ::String
+                                       ) -> _StartAgenticAccountSetupResponseSuccess
+                                     | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartAgenticAccountSetupResponseSuccess
+
       interface _StartWorkspacesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::StartWorkspacesResult]
         def failed_requests: () -> ::Array[Types::FailedWorkspaceChangeRequest]
@@ -1351,6 +1770,17 @@ module Aws
                                                session_id: ::String
                                              ) -> _TerminateWorkspacesPoolSessionResponseSuccess
                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TerminateWorkspacesPoolSessionResponseSuccess
+
+      interface _UpdateAgenticConnectorActivationStatusResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAgenticConnectorActivationStatusResult]
+        def agentic_connector: () -> Types::AgenticConnector
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/WorkSpaces/Client.html#update_agentic_connector_activation_status-instance_method
+      def update_agentic_connector_activation_status: (
+                                                        agentic_connector_id: ::String,
+                                                        activation_status: ("ACTIVATED" | "DEACTIVATED")
+                                                      ) -> _UpdateAgenticConnectorActivationStatusResponseSuccess
+                                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAgenticConnectorActivationStatusResponseSuccess
 
       interface _UpdateConnectClientAddInResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateConnectClientAddInResult]

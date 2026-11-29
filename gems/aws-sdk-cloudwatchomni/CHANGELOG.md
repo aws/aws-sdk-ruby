@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.16.0 (2026-11-29)
+------------------
+
+* Feature - Amazon CloudWatch Omni adds SLOs, agent and application evaluation experiments, and lookup tables. It also introduces a preview of Observations for anomaly monitoring, in-service feedback, and an operation to create the IAM roles required before setting up a space in an organization member account.
+
 1.15.0 (2026-11-23)
 ------------------
 

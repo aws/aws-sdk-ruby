@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.49.0 (2026-11-29)
+------------------
+
+* Feature - Adds support for S3 Tables metrics in S3 Storage Lens and adds support for direct streaming ingestion with PutRows
+
 1.48.0 (2026-11-19)
 ------------------
 

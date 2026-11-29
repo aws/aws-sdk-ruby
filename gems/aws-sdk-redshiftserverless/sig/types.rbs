@@ -35,8 +35,8 @@ module Aws::RedshiftServerless
 
     class ConvertRecoveryPointToSnapshotRequest
       attr_accessor recovery_point_id: ::String
-      attr_accessor retention_period: ::Integer
       attr_accessor snapshot_name: ::String
+      attr_accessor retention_period: ::Integer
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: []
     end
@@ -47,26 +47,26 @@ module Aws::RedshiftServerless
     end
 
     class CreateCustomDomainAssociationRequest
-      attr_accessor custom_domain_certificate_arn: ::String
-      attr_accessor custom_domain_name: ::String
       attr_accessor workgroup_name: ::String
+      attr_accessor custom_domain_name: ::String
+      attr_accessor custom_domain_certificate_arn: ::String
       SENSITIVE: []
     end
 
     class CreateCustomDomainAssociationResponse
-      attr_accessor custom_domain_certificate_arn: ::String
-      attr_accessor custom_domain_certificate_expiry_time: ::Time
       attr_accessor custom_domain_name: ::String
       attr_accessor workgroup_name: ::String
+      attr_accessor custom_domain_certificate_arn: ::String
+      attr_accessor custom_domain_certificate_expiry_time: ::Time
       SENSITIVE: []
     end
 
     class CreateEndpointAccessRequest
       attr_accessor endpoint_name: ::String
-      attr_accessor owner_account: ::String
       attr_accessor subnet_ids: ::Array[::String]
-      attr_accessor vpc_security_group_ids: ::Array[::String]
       attr_accessor workgroup_name: ::String
+      attr_accessor vpc_security_group_ids: ::Array[::String]
+      attr_accessor owner_account: ::String
       SENSITIVE: []
     end
 
@@ -76,19 +76,20 @@ module Aws::RedshiftServerless
     end
 
     class CreateNamespaceRequest
-      attr_accessor admin_password_secret_kms_key_id: ::String
-      attr_accessor admin_user_password: ::String
+      attr_accessor namespace_name: ::String
       attr_accessor admin_username: ::String
+      attr_accessor admin_user_password: ::String
       attr_accessor db_name: ::String
+      attr_accessor kms_key_id: ::String
       attr_accessor default_iam_role_arn: ::String
       attr_accessor iam_roles: ::Array[::String]
-      attr_accessor kms_key_id: ::String
       attr_accessor log_exports: ::Array[("useractivitylog" | "userlog" | "connectionlog")]
-      attr_accessor manage_admin_password: bool
-      attr_accessor namespace_name: ::String
-      attr_accessor redshift_idc_application_arn: ::String
       attr_accessor tags: ::Array[Types::Tag]
-      SENSITIVE: [:admin_user_password, :admin_username]
+      attr_accessor manage_admin_password: bool
+      attr_accessor admin_password_secret_kms_key_id: ::String
+      attr_accessor redshift_idc_application_arn: ::String
+      attr_accessor identity_configuration: Types::IdentityConfiguration
+      SENSITIVE: [:admin_username, :admin_user_password]
     end
 
     class CreateNamespaceResponse
@@ -98,8 +99,8 @@ module Aws::RedshiftServerless
 
     class CreateReservationRequest
       attr_accessor capacity: ::Integer
-      attr_accessor client_token: ::String
       attr_accessor offering_id: ::String
+      attr_accessor client_token: ::String
       SENSITIVE: []
     end
 
@@ -109,15 +110,15 @@ module Aws::RedshiftServerless
     end
 
     class CreateScheduledActionRequest
-      attr_accessor enabled: bool
-      attr_accessor end_time: ::Time
-      attr_accessor namespace_name: ::String
-      attr_accessor role_arn: ::String
-      attr_accessor schedule: Types::Schedule
-      attr_accessor scheduled_action_description: ::String
       attr_accessor scheduled_action_name: ::String
-      attr_accessor start_time: ::Time
       attr_accessor target_action: Types::TargetAction
+      attr_accessor schedule: Types::Schedule
+      attr_accessor role_arn: ::String
+      attr_accessor namespace_name: ::String
+      attr_accessor enabled: bool
+      attr_accessor scheduled_action_description: ::String
+      attr_accessor start_time: ::Time
+      attr_accessor end_time: ::Time
       SENSITIVE: []
     end
 
@@ -127,10 +128,10 @@ module Aws::RedshiftServerless
     end
 
     class CreateSnapshotCopyConfigurationRequest
-      attr_accessor destination_kms_key_id: ::String
-      attr_accessor destination_region: ::String
       attr_accessor namespace_name: ::String
+      attr_accessor destination_region: ::String
       attr_accessor snapshot_retention_period: ::Integer
+      attr_accessor destination_kms_key_id: ::String
       SENSITIVE: []
     end
 
@@ -141,8 +142,8 @@ module Aws::RedshiftServerless
 
     class CreateSnapshotRequest
       attr_accessor namespace_name: ::String
-      attr_accessor retention_period: ::Integer
       attr_accessor snapshot_name: ::String
+      attr_accessor retention_period: ::Integer
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: []
     end
@@ -154,18 +155,18 @@ module Aws::RedshiftServerless
 
     class CreateSnapshotScheduleActionParameters
       attr_accessor namespace_name: ::String
-      attr_accessor retention_period: ::Integer
       attr_accessor snapshot_name_prefix: ::String
+      attr_accessor retention_period: ::Integer
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: []
     end
 
     class CreateUsageLimitRequest
-      attr_accessor amount: ::Integer
-      attr_accessor breach_action: ("log" | "emit-metric" | "deactivate")
-      attr_accessor period: ("daily" | "weekly" | "monthly")
       attr_accessor resource_arn: ::String
       attr_accessor usage_type: ("serverless-compute" | "cross-region-datasharing")
+      attr_accessor amount: ::Integer
+      attr_accessor period: ("daily" | "weekly" | "monthly")
+      attr_accessor breach_action: ("log" | "emit-metric" | "deactivate")
       SENSITIVE: []
     end
 
@@ -175,21 +176,21 @@ module Aws::RedshiftServerless
     end
 
     class CreateWorkgroupRequest
-      attr_accessor base_capacity: ::Integer
-      attr_accessor config_parameters: ::Array[Types::ConfigParameter]
-      attr_accessor enhanced_vpc_routing: bool
-      attr_accessor extra_compute_for_automatic_optimization: bool
-      attr_accessor ip_address_type: ::String
-      attr_accessor max_capacity: ::Integer
+      attr_accessor workgroup_name: ::String
       attr_accessor namespace_name: ::String
-      attr_accessor port: ::Integer
-      attr_accessor price_performance_target: Types::PerformanceTarget
-      attr_accessor publicly_accessible: bool
+      attr_accessor base_capacity: ::Integer
+      attr_accessor enhanced_vpc_routing: bool
+      attr_accessor config_parameters: ::Array[Types::ConfigParameter]
       attr_accessor security_group_ids: ::Array[::String]
       attr_accessor subnet_ids: ::Array[::String]
+      attr_accessor publicly_accessible: bool
       attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor port: ::Integer
+      attr_accessor max_capacity: ::Integer
+      attr_accessor price_performance_target: Types::PerformanceTarget
+      attr_accessor ip_address_type: ::String
       attr_accessor track_name: ::String
-      attr_accessor workgroup_name: ::String
+      attr_accessor extra_compute_for_automatic_optimization: bool
       SENSITIVE: []
     end
 
@@ -199,8 +200,8 @@ module Aws::RedshiftServerless
     end
 
     class DeleteCustomDomainAssociationRequest
-      attr_accessor custom_domain_name: ::String
       attr_accessor workgroup_name: ::String
+      attr_accessor custom_domain_name: ::String
       SENSITIVE: []
     end
 
@@ -218,9 +219,9 @@ module Aws::RedshiftServerless
     end
 
     class DeleteNamespaceRequest
+      attr_accessor namespace_name: ::String
       attr_accessor final_snapshot_name: ::String
       attr_accessor final_snapshot_retention_period: ::Integer
-      attr_accessor namespace_name: ::String
       SENSITIVE: []
     end
 
@@ -300,33 +301,33 @@ module Aws::RedshiftServerless
     end
 
     class EndpointAccess
-      attr_accessor address: ::String
-      attr_accessor endpoint_arn: ::String
-      attr_accessor endpoint_create_time: ::Time
       attr_accessor endpoint_name: ::String
       attr_accessor endpoint_status: ::String
-      attr_accessor port: ::Integer
-      attr_accessor subnet_ids: ::Array[::String]
-      attr_accessor vpc_endpoint: Types::VpcEndpoint
-      attr_accessor vpc_security_groups: ::Array[Types::VpcSecurityGroupMembership]
       attr_accessor workgroup_name: ::String
+      attr_accessor endpoint_create_time: ::Time
+      attr_accessor port: ::Integer
+      attr_accessor address: ::String
+      attr_accessor subnet_ids: ::Array[::String]
+      attr_accessor vpc_security_groups: ::Array[Types::VpcSecurityGroupMembership]
+      attr_accessor vpc_endpoint: Types::VpcEndpoint
+      attr_accessor endpoint_arn: ::String
       SENSITIVE: []
     end
 
     class GetCredentialsRequest
-      attr_accessor custom_domain_name: ::String
       attr_accessor db_name: ::String
       attr_accessor duration_seconds: ::Integer
       attr_accessor workgroup_name: ::String
+      attr_accessor custom_domain_name: ::String
       SENSITIVE: []
     end
 
     class GetCredentialsResponse
-      attr_accessor db_password: ::String
       attr_accessor db_user: ::String
+      attr_accessor db_password: ::String
       attr_accessor expiration: ::Time
       attr_accessor next_refresh_time: ::Time
-      SENSITIVE: [:db_password, :db_user]
+      SENSITIVE: [:db_user, :db_password]
     end
 
     class GetCustomDomainAssociationRequest
@@ -336,10 +337,10 @@ module Aws::RedshiftServerless
     end
 
     class GetCustomDomainAssociationResponse
-      attr_accessor custom_domain_certificate_arn: ::String
-      attr_accessor custom_domain_certificate_expiry_time: ::Time
       attr_accessor custom_domain_name: ::String
       attr_accessor workgroup_name: ::String
+      attr_accessor custom_domain_certificate_arn: ::String
+      attr_accessor custom_domain_certificate_expiry_time: ::Time
       SENSITIVE: []
     end
 
@@ -359,8 +360,8 @@ module Aws::RedshiftServerless
     end
 
     class GetIdentityCenterAuthTokenResponse
-      attr_accessor expiration_time: ::Time
       attr_accessor token: ::String
+      attr_accessor expiration_time: ::Time
       SENSITIVE: []
     end
 
@@ -425,9 +426,9 @@ module Aws::RedshiftServerless
     end
 
     class GetSnapshotRequest
+      attr_accessor snapshot_name: ::String
       attr_accessor owner_account: ::String
       attr_accessor snapshot_arn: ::String
-      attr_accessor snapshot_name: ::String
       SENSITIVE: []
     end
 
@@ -476,6 +477,18 @@ module Aws::RedshiftServerless
       SENSITIVE: []
     end
 
+    class IdentityConfiguration
+      attr_accessor identity_federation: Types::IdentityFederationSetting
+      attr_accessor system_roles_federation: Types::SystemRolesFederationSetting
+      SENSITIVE: []
+    end
+
+    class IdentityFederationSetting
+      attr_accessor mode: ("DEFAULT" | "FEDERATED" | "FEDERATED_WITH_GROUPS")
+      attr_accessor inherited: bool
+      SENSITIVE: []
+    end
+
     class InsufficientCapacityException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -497,103 +510,103 @@ module Aws::RedshiftServerless
     end
 
     class ListCustomDomainAssociationsRequest
-      attr_accessor custom_domain_certificate_arn: ::String
-      attr_accessor custom_domain_name: ::String
-      attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor custom_domain_name: ::String
+      attr_accessor custom_domain_certificate_arn: ::String
       SENSITIVE: []
     end
 
     class ListCustomDomainAssociationsResponse
-      attr_accessor associations: ::Array[Types::Association]
       attr_accessor next_token: ::String
+      attr_accessor associations: ::Array[Types::Association]
       SENSITIVE: []
     end
 
     class ListEndpointAccessRequest
-      attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
-      attr_accessor owner_account: ::String
-      attr_accessor vpc_id: ::String
+      attr_accessor max_results: ::Integer
       attr_accessor workgroup_name: ::String
+      attr_accessor vpc_id: ::String
+      attr_accessor owner_account: ::String
       SENSITIVE: []
     end
 
     class ListEndpointAccessResponse
-      attr_accessor endpoints: ::Array[Types::EndpointAccess]
       attr_accessor next_token: ::String
+      attr_accessor endpoints: ::Array[Types::EndpointAccess]
       SENSITIVE: []
     end
 
     class ListManagedWorkgroupsRequest
-      attr_accessor max_results: ::Integer
-      attr_accessor next_token: ::String
       attr_accessor source_arn: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
       SENSITIVE: []
     end
 
     class ListManagedWorkgroupsResponse
-      attr_accessor managed_workgroups: ::Array[Types::ManagedWorkgroupListItem]
       attr_accessor next_token: ::String
+      attr_accessor managed_workgroups: ::Array[Types::ManagedWorkgroupListItem]
       SENSITIVE: []
     end
 
     class ListNamespacesRequest
-      attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
       SENSITIVE: []
     end
 
     class ListNamespacesResponse
-      attr_accessor namespaces: ::Array[Types::Namespace]
       attr_accessor next_token: ::String
+      attr_accessor namespaces: ::Array[Types::Namespace]
       SENSITIVE: []
     end
 
     class ListRecoveryPointsRequest
-      attr_accessor end_time: ::Time
-      attr_accessor max_results: ::Integer
-      attr_accessor namespace_arn: ::String
-      attr_accessor namespace_name: ::String
       attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
       attr_accessor start_time: ::Time
+      attr_accessor end_time: ::Time
+      attr_accessor namespace_name: ::String
+      attr_accessor namespace_arn: ::String
       SENSITIVE: []
     end
 
     class ListRecoveryPointsResponse
-      attr_accessor next_token: ::String
       attr_accessor recovery_points: ::Array[Types::RecoveryPoint]
+      attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
     class ListReservationOfferingsRequest
-      attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
       SENSITIVE: []
     end
 
     class ListReservationOfferingsResponse
-      attr_accessor next_token: ::String
       attr_accessor reservation_offerings_list: ::Array[Types::ReservationOffering]
+      attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
     class ListReservationsRequest
-      attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
       SENSITIVE: []
     end
 
     class ListReservationsResponse
-      attr_accessor next_token: ::String
       attr_accessor reservations_list: ::Array[Types::Reservation]
+      attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
     class ListScheduledActionsRequest
+      attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
       attr_accessor namespace_name: ::String
-      attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
@@ -604,9 +617,9 @@ module Aws::RedshiftServerless
     end
 
     class ListSnapshotCopyConfigurationsRequest
-      attr_accessor max_results: ::Integer
       attr_accessor namespace_name: ::String
       attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
       SENSITIVE: []
     end
 
@@ -617,13 +630,13 @@ module Aws::RedshiftServerless
     end
 
     class ListSnapshotsRequest
-      attr_accessor end_time: ::Time
-      attr_accessor max_results: ::Integer
-      attr_accessor namespace_arn: ::String
-      attr_accessor namespace_name: ::String
       attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor namespace_name: ::String
+      attr_accessor namespace_arn: ::String
       attr_accessor owner_account: ::String
       attr_accessor start_time: ::Time
+      attr_accessor end_time: ::Time
       SENSITIVE: []
     end
 
@@ -634,9 +647,9 @@ module Aws::RedshiftServerless
     end
 
     class ListTableRestoreStatusRequest
+      attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
       attr_accessor namespace_name: ::String
-      attr_accessor next_token: ::String
       attr_accessor workgroup_name: ::String
       SENSITIVE: []
     end
@@ -658,34 +671,34 @@ module Aws::RedshiftServerless
     end
 
     class ListTracksRequest
-      attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
       SENSITIVE: []
     end
 
     class ListTracksResponse
-      attr_accessor next_token: ::String
       attr_accessor tracks: ::Array[Types::ServerlessTrack]
+      attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
     class ListUsageLimitsRequest
-      attr_accessor max_results: ::Integer
-      attr_accessor next_token: ::String
       attr_accessor resource_arn: ::String
       attr_accessor usage_type: ("serverless-compute" | "cross-region-datasharing")
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
       SENSITIVE: []
     end
 
     class ListUsageLimitsResponse
-      attr_accessor next_token: ::String
       attr_accessor usage_limits: ::Array[Types::UsageLimit]
+      attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
     class ListWorkgroupsRequest
-      attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
       attr_accessor owner_account: ::String
       SENSITIVE: []
     end
@@ -697,52 +710,53 @@ module Aws::RedshiftServerless
     end
 
     class ManagedWorkgroupListItem
-      attr_accessor creation_date: ::Time
-      attr_accessor managed_workgroup_id: ::String
       attr_accessor managed_workgroup_name: ::String
+      attr_accessor managed_workgroup_id: ::String
       attr_accessor source_arn: ::String
       attr_accessor status: ("CREATING" | "DELETING" | "MODIFYING" | "AVAILABLE" | "NOT_AVAILABLE")
+      attr_accessor creation_date: ::Time
       SENSITIVE: []
     end
 
     class Namespace
-      attr_accessor admin_password_secret_arn: ::String
-      attr_accessor admin_password_secret_kms_key_id: ::String
-      attr_accessor admin_username: ::String
-      attr_accessor catalog_arn: ::String
-      attr_accessor creation_date: ::Time
-      attr_accessor db_name: ::String
-      attr_accessor default_iam_role_arn: ::String
-      attr_accessor iam_roles: ::Array[::String]
-      attr_accessor kms_key_id: ::String
-      attr_accessor lakehouse_registration_status: ::String
-      attr_accessor log_exports: ::Array[("useractivitylog" | "userlog" | "connectionlog")]
       attr_accessor namespace_arn: ::String
       attr_accessor namespace_id: ::String
       attr_accessor namespace_name: ::String
-      attr_accessor s3_table_publish_status: Types::S3TablePublishStatus
+      attr_accessor admin_username: ::String
+      attr_accessor db_name: ::String
+      attr_accessor kms_key_id: ::String
+      attr_accessor default_iam_role_arn: ::String
+      attr_accessor iam_roles: ::Array[::String]
+      attr_accessor log_exports: ::Array[("useractivitylog" | "userlog" | "connectionlog")]
       attr_accessor status: ("AVAILABLE" | "MODIFYING" | "DELETING")
+      attr_accessor creation_date: ::Time
+      attr_accessor admin_password_secret_arn: ::String
+      attr_accessor admin_password_secret_kms_key_id: ::String
+      attr_accessor lakehouse_registration_status: ::String
+      attr_accessor catalog_arn: ::String
+      attr_accessor s3_table_publish_status: Types::S3TablePublishStatus
+      attr_accessor identity_configuration: Types::IdentityConfiguration
       SENSITIVE: [:admin_username]
     end
 
     class NetworkInterface
+      attr_accessor network_interface_id: ::String
+      attr_accessor subnet_id: ::String
+      attr_accessor private_ip_address: ::String
       attr_accessor availability_zone: ::String
       attr_accessor ipv6_address: ::String
-      attr_accessor network_interface_id: ::String
-      attr_accessor private_ip_address: ::String
-      attr_accessor subnet_id: ::String
       SENSITIVE: []
     end
 
     class PerformanceTarget
-      attr_accessor level: ::Integer
       attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor level: ::Integer
       SENSITIVE: []
     end
 
     class PutResourcePolicyRequest
-      attr_accessor policy: ::String
       attr_accessor resource_arn: ::String
+      attr_accessor policy: ::String
       SENSITIVE: []
     end
 
@@ -752,33 +766,33 @@ module Aws::RedshiftServerless
     end
 
     class RecoveryPoint
-      attr_accessor namespace_arn: ::String
-      attr_accessor namespace_name: ::String
-      attr_accessor recovery_point_create_time: ::Time
       attr_accessor recovery_point_id: ::String
+      attr_accessor recovery_point_create_time: ::Time
       attr_accessor total_size_in_mega_bytes: ::Float
+      attr_accessor namespace_name: ::String
       attr_accessor workgroup_name: ::String
+      attr_accessor namespace_arn: ::String
       SENSITIVE: []
     end
 
     class Reservation
-      attr_accessor capacity: ::Integer
-      attr_accessor end_date: ::Time
-      attr_accessor offering: Types::ReservationOffering
-      attr_accessor reservation_arn: ::String
       attr_accessor reservation_id: ::String
+      attr_accessor reservation_arn: ::String
       attr_accessor start_date: ::Time
+      attr_accessor end_date: ::Time
+      attr_accessor capacity: ::Integer
+      attr_accessor offering: Types::ReservationOffering
       attr_accessor status: ::String
       SENSITIVE: []
     end
 
     class ReservationOffering
-      attr_accessor currency_code: ::String
-      attr_accessor duration: ::Integer
-      attr_accessor hourly_charge: ::Float
       attr_accessor offering_id: ::String
-      attr_accessor offering_type: ("ALL_UPFRONT" | "NO_UPFRONT")
+      attr_accessor duration: ::Integer
       attr_accessor upfront_charge: ::Float
+      attr_accessor hourly_charge: ::Float
+      attr_accessor currency_code: ::String
+      attr_accessor offering_type: ("ALL_UPFRONT" | "NO_UPFRONT")
       SENSITIVE: []
     end
 
@@ -789,55 +803,55 @@ module Aws::RedshiftServerless
     end
 
     class ResourcePolicy
-      attr_accessor policy: ::String
       attr_accessor resource_arn: ::String
+      attr_accessor policy: ::String
       SENSITIVE: []
     end
 
     class RestoreFromRecoveryPointRequest
-      attr_accessor maintain_integration: bool
-      attr_accessor namespace_name: ::String
       attr_accessor recovery_point_id: ::String
+      attr_accessor namespace_name: ::String
       attr_accessor workgroup_name: ::String
+      attr_accessor maintain_integration: bool
       SENSITIVE: []
     end
 
     class RestoreFromRecoveryPointResponse
-      attr_accessor namespace: Types::Namespace
       attr_accessor recovery_point_id: ::String
+      attr_accessor namespace: Types::Namespace
       SENSITIVE: []
     end
 
     class RestoreFromSnapshotRequest
+      attr_accessor namespace_name: ::String
+      attr_accessor workgroup_name: ::String
+      attr_accessor snapshot_name: ::String
+      attr_accessor snapshot_arn: ::String
+      attr_accessor owner_account: ::String
+      attr_accessor manage_admin_password: bool
       attr_accessor admin_password_secret_kms_key_id: ::String
       attr_accessor maintain_integration: bool
-      attr_accessor manage_admin_password: bool
-      attr_accessor namespace_name: ::String
-      attr_accessor owner_account: ::String
-      attr_accessor snapshot_arn: ::String
-      attr_accessor snapshot_name: ::String
-      attr_accessor workgroup_name: ::String
       SENSITIVE: []
     end
 
     class RestoreFromSnapshotResponse
-      attr_accessor namespace: Types::Namespace
-      attr_accessor owner_account: ::String
       attr_accessor snapshot_name: ::String
+      attr_accessor owner_account: ::String
+      attr_accessor namespace: Types::Namespace
       SENSITIVE: []
     end
 
     class RestoreTableFromRecoveryPointRequest
-      attr_accessor activate_case_sensitive_identifier: bool
       attr_accessor namespace_name: ::String
-      attr_accessor new_table_name: ::String
+      attr_accessor workgroup_name: ::String
       attr_accessor recovery_point_id: ::String
       attr_accessor source_database_name: ::String
       attr_accessor source_schema_name: ::String
       attr_accessor source_table_name: ::String
       attr_accessor target_database_name: ::String
       attr_accessor target_schema_name: ::String
-      attr_accessor workgroup_name: ::String
+      attr_accessor new_table_name: ::String
+      attr_accessor activate_case_sensitive_identifier: bool
       SENSITIVE: []
     end
 
@@ -847,16 +861,16 @@ module Aws::RedshiftServerless
     end
 
     class RestoreTableFromSnapshotRequest
-      attr_accessor activate_case_sensitive_identifier: bool
       attr_accessor namespace_name: ::String
-      attr_accessor new_table_name: ::String
+      attr_accessor workgroup_name: ::String
       attr_accessor snapshot_name: ::String
       attr_accessor source_database_name: ::String
       attr_accessor source_schema_name: ::String
       attr_accessor source_table_name: ::String
       attr_accessor target_database_name: ::String
       attr_accessor target_schema_name: ::String
-      attr_accessor workgroup_name: ::String
+      attr_accessor new_table_name: ::String
+      attr_accessor activate_case_sensitive_identifier: bool
       SENSITIVE: []
     end
 
@@ -866,11 +880,11 @@ module Aws::RedshiftServerless
     end
 
     class S3TablePublishStatus
+      attr_accessor s3_tables: ::Array[::String]
+      attr_accessor s3_table_namespace: ::String
+      attr_accessor s3_table_granularity: ("namespace" | "account")
       attr_accessor enabled_all: bool
       attr_accessor last_ingestion_times: ::Hash[::String, ::String]
-      attr_accessor s3_table_granularity: ("namespace" | "account")
-      attr_accessor s3_table_namespace: ::String
-      attr_accessor s3_tables: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -895,24 +909,24 @@ module Aws::RedshiftServerless
     end
 
     class ScheduledActionResponse
-      attr_accessor end_time: ::Time
-      attr_accessor namespace_name: ::String
-      attr_accessor next_invocations: ::Array[::Time]
-      attr_accessor role_arn: ::String
+      attr_accessor scheduled_action_name: ::String
       attr_accessor schedule: Types::Schedule
       attr_accessor scheduled_action_description: ::String
-      attr_accessor scheduled_action_name: ::String
-      attr_accessor scheduled_action_uuid: ::String
-      attr_accessor start_time: ::Time
+      attr_accessor next_invocations: ::Array[::Time]
+      attr_accessor role_arn: ::String
       attr_accessor state: ("ACTIVE" | "DISABLED")
+      attr_accessor start_time: ::Time
+      attr_accessor end_time: ::Time
       attr_accessor target_action: Types::TargetAction
+      attr_accessor namespace_name: ::String
+      attr_accessor scheduled_action_uuid: ::String
       SENSITIVE: []
     end
 
     class ServerlessTrack
       attr_accessor track_name: ::String
-      attr_accessor update_targets: ::Array[Types::UpdateTarget]
       attr_accessor workgroup_version: ::String
+      attr_accessor update_targets: ::Array[Types::UpdateTarget]
       SENSITIVE: []
     end
 
@@ -922,58 +936,64 @@ module Aws::RedshiftServerless
     end
 
     class Snapshot
-      attr_accessor accounts_with_provisioned_restore_access: ::Array[::String]
-      attr_accessor accounts_with_restore_access: ::Array[::String]
-      attr_accessor actual_incremental_backup_size_in_mega_bytes: ::Float
-      attr_accessor admin_password_secret_arn: ::String
-      attr_accessor admin_password_secret_kms_key_id: ::String
+      attr_accessor namespace_name: ::String
+      attr_accessor namespace_arn: ::String
+      attr_accessor snapshot_name: ::String
+      attr_accessor snapshot_create_time: ::Time
       attr_accessor admin_username: ::String
+      attr_accessor status: ("AVAILABLE" | "CREATING" | "DELETED" | "CANCELLED" | "FAILED" | "COPYING")
+      attr_accessor kms_key_id: ::String
+      attr_accessor owner_account: ::String
+      attr_accessor total_backup_size_in_mega_bytes: ::Float
+      attr_accessor actual_incremental_backup_size_in_mega_bytes: ::Float
       attr_accessor backup_progress_in_mega_bytes: ::Float
       attr_accessor current_backup_rate_in_mega_bytes_per_second: ::Float
-      attr_accessor elapsed_time_in_seconds: ::Integer
       attr_accessor estimated_seconds_to_completion: ::Integer
-      attr_accessor kms_key_id: ::String
-      attr_accessor namespace_arn: ::String
-      attr_accessor namespace_name: ::String
-      attr_accessor owner_account: ::String
-      attr_accessor snapshot_arn: ::String
-      attr_accessor snapshot_create_time: ::Time
-      attr_accessor snapshot_name: ::String
-      attr_accessor snapshot_remaining_days: ::Integer
+      attr_accessor elapsed_time_in_seconds: ::Integer
       attr_accessor snapshot_retention_period: ::Integer
+      attr_accessor snapshot_remaining_days: ::Integer
       attr_accessor snapshot_retention_start_time: ::Time
-      attr_accessor status: ("AVAILABLE" | "CREATING" | "DELETED" | "CANCELLED" | "FAILED" | "COPYING")
-      attr_accessor total_backup_size_in_mega_bytes: ::Float
+      attr_accessor snapshot_arn: ::String
+      attr_accessor accounts_with_restore_access: ::Array[::String]
+      attr_accessor accounts_with_provisioned_restore_access: ::Array[::String]
+      attr_accessor admin_password_secret_arn: ::String
+      attr_accessor admin_password_secret_kms_key_id: ::String
       SENSITIVE: []
     end
 
     class SnapshotCopyConfiguration
-      attr_accessor destination_kms_key_id: ::String
-      attr_accessor destination_region: ::String
-      attr_accessor namespace_name: ::String
-      attr_accessor snapshot_copy_configuration_arn: ::String
       attr_accessor snapshot_copy_configuration_id: ::String
+      attr_accessor snapshot_copy_configuration_arn: ::String
+      attr_accessor namespace_name: ::String
+      attr_accessor destination_region: ::String
       attr_accessor snapshot_retention_period: ::Integer
+      attr_accessor destination_kms_key_id: ::String
+      SENSITIVE: []
+    end
+
+    class SystemRolesFederationSetting
+      attr_accessor roles: ::Array[::String]
+      attr_accessor inherited: bool
       SENSITIVE: []
     end
 
     class TableRestoreStatus
+      attr_accessor table_restore_request_id: ::String
+      attr_accessor status: ::String
       attr_accessor message: ::String
-      attr_accessor namespace_name: ::String
-      attr_accessor new_table_name: ::String
-      attr_accessor progress_in_mega_bytes: ::Integer
-      attr_accessor recovery_point_id: ::String
       attr_accessor request_time: ::Time
+      attr_accessor namespace_name: ::String
+      attr_accessor workgroup_name: ::String
       attr_accessor snapshot_name: ::String
+      attr_accessor progress_in_mega_bytes: ::Integer
+      attr_accessor total_data_in_mega_bytes: ::Integer
       attr_accessor source_database_name: ::String
       attr_accessor source_schema_name: ::String
       attr_accessor source_table_name: ::String
-      attr_accessor status: ::String
-      attr_accessor table_restore_request_id: ::String
       attr_accessor target_database_name: ::String
       attr_accessor target_schema_name: ::String
-      attr_accessor total_data_in_mega_bytes: ::Integer
-      attr_accessor workgroup_name: ::String
+      attr_accessor new_table_name: ::String
+      attr_accessor recovery_point_id: ::String
       SENSITIVE: []
     end
 
@@ -1025,17 +1045,17 @@ module Aws::RedshiftServerless
     end
 
     class UpdateCustomDomainAssociationRequest
-      attr_accessor custom_domain_certificate_arn: ::String
-      attr_accessor custom_domain_name: ::String
       attr_accessor workgroup_name: ::String
+      attr_accessor custom_domain_name: ::String
+      attr_accessor custom_domain_certificate_arn: ::String
       SENSITIVE: []
     end
 
     class UpdateCustomDomainAssociationResponse
-      attr_accessor custom_domain_certificate_arn: ::String
-      attr_accessor custom_domain_certificate_expiry_time: ::Time
       attr_accessor custom_domain_name: ::String
       attr_accessor workgroup_name: ::String
+      attr_accessor custom_domain_certificate_arn: ::String
+      attr_accessor custom_domain_certificate_expiry_time: ::Time
       SENSITIVE: []
     end
 
@@ -1051,38 +1071,39 @@ module Aws::RedshiftServerless
     end
 
     class UpdateLakehouseConfigurationRequest
-      attr_accessor catalog_name: ::String
-      attr_accessor dry_run: bool
-      attr_accessor lakehouse_idc_application_arn: ::String
-      attr_accessor lakehouse_idc_registration: ("Associate" | "Disassociate")
-      attr_accessor lakehouse_registration: ("Register" | "Deregister")
       attr_accessor namespace_name: ::String
+      attr_accessor lakehouse_registration: ("Register" | "Deregister")
+      attr_accessor catalog_name: ::String
+      attr_accessor lakehouse_idc_registration: ("Associate" | "Disassociate")
+      attr_accessor lakehouse_idc_application_arn: ::String
+      attr_accessor dry_run: bool
       SENSITIVE: []
     end
 
     class UpdateLakehouseConfigurationResponse
-      attr_accessor catalog_arn: ::String
+      attr_accessor namespace_name: ::String
       attr_accessor lakehouse_idc_application_arn: ::String
       attr_accessor lakehouse_registration_status: ::String
-      attr_accessor namespace_name: ::String
+      attr_accessor catalog_arn: ::String
       SENSITIVE: []
     end
 
     class UpdateNamespaceRequest
-      attr_accessor admin_password_secret_kms_key_id: ::String
+      attr_accessor namespace_name: ::String
       attr_accessor admin_user_password: ::String
       attr_accessor admin_username: ::String
+      attr_accessor kms_key_id: ::String
       attr_accessor default_iam_role_arn: ::String
       attr_accessor iam_roles: ::Array[::String]
-      attr_accessor kms_key_id: ::String
-      attr_accessor log_destination_type: ("s3table" | "cloudwatch")
       attr_accessor log_exports: ::Array[("useractivitylog" | "userlog" | "connectionlog")]
       attr_accessor manage_admin_password: bool
-      attr_accessor namespace_name: ::String
+      attr_accessor admin_password_secret_kms_key_id: ::String
+      attr_accessor log_destination_type: ("s3table" | "cloudwatch")
       attr_accessor s3_table_action: ("Enable" | "Disable")
-      attr_accessor s3_table_granularity: ("namespace" | "account")
-      attr_accessor s3_table_kms_key_id: ::String
       attr_accessor s3_table_names: ::Array[::String]
+      attr_accessor s3_table_kms_key_id: ::String
+      attr_accessor s3_table_granularity: ("namespace" | "account")
+      attr_accessor identity_configuration: Types::IdentityConfiguration
       SENSITIVE: [:admin_user_password, :admin_username]
     end
 
@@ -1092,14 +1113,14 @@ module Aws::RedshiftServerless
     end
 
     class UpdateScheduledActionRequest
-      attr_accessor enabled: bool
-      attr_accessor end_time: ::Time
-      attr_accessor role_arn: ::String
-      attr_accessor schedule: Types::Schedule
-      attr_accessor scheduled_action_description: ::String
       attr_accessor scheduled_action_name: ::String
-      attr_accessor start_time: ::Time
       attr_accessor target_action: Types::TargetAction
+      attr_accessor schedule: Types::Schedule
+      attr_accessor role_arn: ::String
+      attr_accessor enabled: bool
+      attr_accessor scheduled_action_description: ::String
+      attr_accessor start_time: ::Time
+      attr_accessor end_time: ::Time
       SENSITIVE: []
     end
 
@@ -1120,8 +1141,8 @@ module Aws::RedshiftServerless
     end
 
     class UpdateSnapshotRequest
-      attr_accessor retention_period: ::Integer
       attr_accessor snapshot_name: ::String
+      attr_accessor retention_period: ::Integer
       SENSITIVE: []
     end
 
@@ -1137,9 +1158,9 @@ module Aws::RedshiftServerless
     end
 
     class UpdateUsageLimitRequest
+      attr_accessor usage_limit_id: ::String
       attr_accessor amount: ::Integer
       attr_accessor breach_action: ("log" | "emit-metric" | "deactivate")
-      attr_accessor usage_limit_id: ::String
       SENSITIVE: []
     end
 
@@ -1149,19 +1170,19 @@ module Aws::RedshiftServerless
     end
 
     class UpdateWorkgroupRequest
-      attr_accessor base_capacity: ::Integer
-      attr_accessor config_parameters: ::Array[Types::ConfigParameter]
-      attr_accessor enhanced_vpc_routing: bool
-      attr_accessor extra_compute_for_automatic_optimization: bool
-      attr_accessor ip_address_type: ::String
-      attr_accessor max_capacity: ::Integer
-      attr_accessor port: ::Integer
-      attr_accessor price_performance_target: Types::PerformanceTarget
-      attr_accessor publicly_accessible: bool
-      attr_accessor security_group_ids: ::Array[::String]
-      attr_accessor subnet_ids: ::Array[::String]
-      attr_accessor track_name: ::String
       attr_accessor workgroup_name: ::String
+      attr_accessor base_capacity: ::Integer
+      attr_accessor enhanced_vpc_routing: bool
+      attr_accessor config_parameters: ::Array[Types::ConfigParameter]
+      attr_accessor publicly_accessible: bool
+      attr_accessor subnet_ids: ::Array[::String]
+      attr_accessor security_group_ids: ::Array[::String]
+      attr_accessor port: ::Integer
+      attr_accessor max_capacity: ::Integer
+      attr_accessor ip_address_type: ::String
+      attr_accessor price_performance_target: Types::PerformanceTarget
+      attr_accessor track_name: ::String
+      attr_accessor extra_compute_for_automatic_optimization: bool
       SENSITIVE: []
     end
 
@@ -1171,13 +1192,13 @@ module Aws::RedshiftServerless
     end
 
     class UsageLimit
-      attr_accessor amount: ::Integer
-      attr_accessor breach_action: ("log" | "emit-metric" | "deactivate")
-      attr_accessor period: ("daily" | "weekly" | "monthly")
-      attr_accessor resource_arn: ::String
-      attr_accessor usage_limit_arn: ::String
       attr_accessor usage_limit_id: ::String
+      attr_accessor usage_limit_arn: ::String
+      attr_accessor resource_arn: ::String
       attr_accessor usage_type: ("serverless-compute" | "cross-region-datasharing")
+      attr_accessor amount: ::Integer
+      attr_accessor period: ("daily" | "weekly" | "monthly")
+      attr_accessor breach_action: ("log" | "emit-metric" | "deactivate")
       SENSITIVE: []
     end
 
@@ -1187,45 +1208,45 @@ module Aws::RedshiftServerless
     end
 
     class VpcEndpoint
-      attr_accessor network_interfaces: ::Array[Types::NetworkInterface]
       attr_accessor vpc_endpoint_id: ::String
       attr_accessor vpc_id: ::String
+      attr_accessor network_interfaces: ::Array[Types::NetworkInterface]
       SENSITIVE: []
     end
 
     class VpcSecurityGroupMembership
-      attr_accessor status: ::String
       attr_accessor vpc_security_group_id: ::String
+      attr_accessor status: ::String
       SENSITIVE: []
     end
 
     class Workgroup
+      attr_accessor workgroup_id: ::String
+      attr_accessor workgroup_arn: ::String
+      attr_accessor workgroup_name: ::String
+      attr_accessor namespace_name: ::String
       attr_accessor base_capacity: ::Integer
+      attr_accessor enhanced_vpc_routing: bool
       attr_accessor config_parameters: ::Array[Types::ConfigParameter]
+      attr_accessor security_group_ids: ::Array[::String]
+      attr_accessor subnet_ids: ::Array[::String]
+      attr_accessor status: ("CREATING" | "AVAILABLE" | "MODIFYING" | "DELETING")
+      attr_accessor endpoint: Types::Endpoint
+      attr_accessor publicly_accessible: bool
       attr_accessor creation_date: ::Time
-      attr_accessor cross_account_vpcs: ::Array[::String]
+      attr_accessor port: ::Integer
+      attr_accessor custom_domain_name: ::String
       attr_accessor custom_domain_certificate_arn: ::String
       attr_accessor custom_domain_certificate_expiry_time: ::Time
-      attr_accessor custom_domain_name: ::String
-      attr_accessor endpoint: Types::Endpoint
-      attr_accessor enhanced_vpc_routing: bool
-      attr_accessor extra_compute_for_automatic_optimization: bool
-      attr_accessor ip_address_type: ::String
-      attr_accessor max_capacity: ::Integer
-      attr_accessor namespace_name: ::String
-      attr_accessor patch_version: ::String
-      attr_accessor pending_track_name: ::String
-      attr_accessor port: ::Integer
-      attr_accessor price_performance_target: Types::PerformanceTarget
-      attr_accessor publicly_accessible: bool
-      attr_accessor security_group_ids: ::Array[::String]
-      attr_accessor status: ("CREATING" | "AVAILABLE" | "MODIFYING" | "DELETING")
-      attr_accessor subnet_ids: ::Array[::String]
-      attr_accessor track_name: ::String
-      attr_accessor workgroup_arn: ::String
-      attr_accessor workgroup_id: ::String
-      attr_accessor workgroup_name: ::String
       attr_accessor workgroup_version: ::String
+      attr_accessor patch_version: ::String
+      attr_accessor max_capacity: ::Integer
+      attr_accessor cross_account_vpcs: ::Array[::String]
+      attr_accessor ip_address_type: ::String
+      attr_accessor price_performance_target: Types::PerformanceTarget
+      attr_accessor track_name: ::String
+      attr_accessor pending_track_name: ::String
+      attr_accessor extra_compute_for_automatic_optimization: bool
       SENSITIVE: []
     end
   end

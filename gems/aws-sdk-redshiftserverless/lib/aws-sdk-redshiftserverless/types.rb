@@ -61,17 +61,17 @@ module Aws::RedshiftServerless
     #
     # @!attribute [rw] parameter_key
     #   The key of the parameter. The options are `auto_mv`, `datestyle`,
-    #   `enable_case_sensitive_identifier`, `enable_user_activity_logging`,
-    #   `query_group`, `search_path`, `require_ssl`, `use_fips_ssl`, and
-    #   either `wlm_json_configuration` or query monitoring metrics that let
-    #   you define performance boundaries. You can either specify individual
-    #   query monitoring metrics (such as `max_scan_row_count`,
-    #   `max_query_execution_time`) or use `wlm_json_configuration` to
-    #   define query queues with rules, but not both. If you're using
-    #   `wlm_json_configuration`, the maximum size of `parameterValue` is
-    #   8000 characters. For more information about query monitoring rules
-    #   and available metrics, see [Query monitoring metrics for Amazon
-    #   Redshift Serverless][1].
+    #   `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`,
+    #   `enable_user_activity_logging`, `query_group`, `search_path`,
+    #   `require_ssl`, `use_fips_ssl`, and either `wlm_json_configuration`
+    #   or query monitoring metrics that let you define performance
+    #   boundaries. You can either specify individual query monitoring
+    #   metrics (such as `max_scan_row_count`, `max_query_execution_time`)
+    #   or use `wlm_json_configuration` to define query queues with rules,
+    #   but not both. If you're using `wlm_json_configuration`, the maximum
+    #   size of `parameterValue` is 8000 characters. For more information
+    #   about query monitoring rules and available metrics, see [Query
+    #   monitoring metrics for Amazon Redshift Serverless][1].
     #
     #
     #
@@ -108,13 +108,13 @@ module Aws::RedshiftServerless
     #   The unique identifier of the recovery point.
     #   @return [String]
     #
-    # @!attribute [rw] retention_period
-    #   How long to retain the snapshot.
-    #   @return [Integer]
-    #
     # @!attribute [rw] snapshot_name
     #   The name of the snapshot.
     #   @return [String]
+    #
+    # @!attribute [rw] retention_period
+    #   How long to retain the snapshot.
+    #   @return [Integer]
     #
     # @!attribute [rw] tags
     #   An array of [Tag objects][1] to associate with the created snapshot.
@@ -128,8 +128,8 @@ module Aws::RedshiftServerless
     #
     class ConvertRecoveryPointToSnapshotRequest < Struct.new(
       :recovery_point_id,
-      :retention_period,
       :snapshot_name,
+      :retention_period,
       :tags)
       SENSITIVE = []
       include Aws::Structure
@@ -147,10 +147,28 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] workgroup_name
+    #   The name of the workgroup associated with the database.
+    #   @return [String]
+    #
+    # @!attribute [rw] custom_domain_name
+    #   The custom domain name to associate with the workgroup.
+    #   @return [String]
+    #
     # @!attribute [rw] custom_domain_certificate_arn
     #   The custom domain name’s certificate Amazon resource name (ARN).
     #   @return [String]
     #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateCustomDomainAssociationRequest AWS API Documentation
+    #
+    class CreateCustomDomainAssociationRequest < Struct.new(
+      :workgroup_name,
+      :custom_domain_name,
+      :custom_domain_certificate_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] custom_domain_name
     #   The custom domain name to associate with the workgroup.
     #   @return [String]
@@ -159,16 +177,6 @@ module Aws::RedshiftServerless
     #   The name of the workgroup associated with the database.
     #   @return [String]
     #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateCustomDomainAssociationRequest AWS API Documentation
-    #
-    class CreateCustomDomainAssociationRequest < Struct.new(
-      :custom_domain_certificate_arn,
-      :custom_domain_name,
-      :workgroup_name)
-      SENSITIVE = []
-      include Aws::Structure
-    end
-
     # @!attribute [rw] custom_domain_certificate_arn
     #   The custom domain name’s certificate Amazon resource name (ARN).
     #   @return [String]
@@ -177,21 +185,13 @@ module Aws::RedshiftServerless
     #   The expiration time for the certificate.
     #   @return [Time]
     #
-    # @!attribute [rw] custom_domain_name
-    #   The custom domain name to associate with the workgroup.
-    #   @return [String]
-    #
-    # @!attribute [rw] workgroup_name
-    #   The name of the workgroup associated with the database.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateCustomDomainAssociationResponse AWS API Documentation
     #
     class CreateCustomDomainAssociationResponse < Struct.new(
-      :custom_domain_certificate_arn,
-      :custom_domain_certificate_expiry_time,
       :custom_domain_name,
-      :workgroup_name)
+      :workgroup_name,
+      :custom_domain_certificate_arn,
+      :custom_domain_certificate_expiry_time)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -203,15 +203,14 @@ module Aws::RedshiftServerless
     #   consecutive hyphens or end with a hyphen.
     #   @return [String]
     #
-    # @!attribute [rw] owner_account
-    #   The owner Amazon Web Services account for the Amazon Redshift
-    #   Serverless workgroup.
-    #   @return [String]
-    #
     # @!attribute [rw] subnet_ids
     #   The unique identifers of subnets from which Amazon Redshift
     #   Serverless chooses one to deploy a VPC endpoint.
     #   @return [Array<String>]
+    #
+    # @!attribute [rw] workgroup_name
+    #   The name of the workgroup to associate with the VPC endpoint.
+    #   @return [String]
     #
     # @!attribute [rw] vpc_security_group_ids
     #   The unique identifiers of the security group that defines the ports,
@@ -219,18 +218,19 @@ module Aws::RedshiftServerless
     #   into your endpoint.
     #   @return [Array<String>]
     #
-    # @!attribute [rw] workgroup_name
-    #   The name of the workgroup to associate with the VPC endpoint.
+    # @!attribute [rw] owner_account
+    #   The owner Amazon Web Services account for the Amazon Redshift
+    #   Serverless workgroup.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateEndpointAccessRequest AWS API Documentation
     #
     class CreateEndpointAccessRequest < Struct.new(
       :endpoint_name,
-      :owner_account,
       :subnet_ids,
+      :workgroup_name,
       :vpc_security_group_ids,
-      :workgroup_name)
+      :owner_account)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -247,10 +247,13 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] admin_password_secret_kms_key_id
-    #   The ID of the Key Management Service (KMS) key used to encrypt and
-    #   store the namespace's admin credentials secret. You can only use
-    #   this parameter if `manageAdminPassword` is true.
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace.
+    #   @return [String]
+    #
+    # @!attribute [rw] admin_username
+    #   The username of the administrator for the first database created in
+    #   the namespace.
     #   @return [String]
     #
     # @!attribute [rw] admin_user_password
@@ -260,13 +263,13 @@ module Aws::RedshiftServerless
     #   You can't use `adminUserPassword` if `manageAdminPassword` is true.
     #   @return [String]
     #
-    # @!attribute [rw] admin_username
-    #   The username of the administrator for the first database created in
-    #   the namespace.
-    #   @return [String]
-    #
     # @!attribute [rw] db_name
     #   The name of the first database created in the namespace.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The ID of the Amazon Web Services Key Management Service key used to
+    #   encrypt your data.
     #   @return [String]
     #
     # @!attribute [rw] default_iam_role_arn
@@ -278,15 +281,14 @@ module Aws::RedshiftServerless
     #   A list of IAM roles to associate with the namespace.
     #   @return [Array<String>]
     #
-    # @!attribute [rw] kms_key_id
-    #   The ID of the Amazon Web Services Key Management Service key used to
-    #   encrypt your data.
-    #   @return [String]
-    #
     # @!attribute [rw] log_exports
     #   The types of logs the namespace can export. Available export types
     #   are `userlog`, `connectionlog`, and `useractivitylog`.
     #   @return [Array<String>]
+    #
+    # @!attribute [rw] tags
+    #   A list of tag instances.
+    #   @return [Array<Types::Tag>]
     #
     # @!attribute [rw] manage_admin_password
     #   If `true`, Amazon Redshift uses Secrets Manager to manage the
@@ -296,8 +298,10 @@ module Aws::RedshiftServerless
     #   user account's password.
     #   @return [Boolean]
     #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace.
+    # @!attribute [rw] admin_password_secret_kms_key_id
+    #   The ID of the Key Management Service (KMS) key used to encrypt and
+    #   store the namespace's admin credentials secret. You can only use
+    #   this parameter if `manageAdminPassword` is true.
     #   @return [String]
     #
     # @!attribute [rw] redshift_idc_application_arn
@@ -305,26 +309,27 @@ module Aws::RedshiftServerless
     #   Identity Center.
     #   @return [String]
     #
-    # @!attribute [rw] tags
-    #   A list of tag instances.
-    #   @return [Array<Types::Tag>]
+    # @!attribute [rw] identity_configuration
+    #   The identity configuration for the namespace.
+    #   @return [Types::IdentityConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateNamespaceRequest AWS API Documentation
     #
     class CreateNamespaceRequest < Struct.new(
-      :admin_password_secret_kms_key_id,
-      :admin_user_password,
+      :namespace_name,
       :admin_username,
+      :admin_user_password,
       :db_name,
+      :kms_key_id,
       :default_iam_role_arn,
       :iam_roles,
-      :kms_key_id,
       :log_exports,
+      :tags,
       :manage_admin_password,
-      :namespace_name,
+      :admin_password_secret_kms_key_id,
       :redshift_idc_application_arn,
-      :tags)
-      SENSITIVE = [:admin_user_password, :admin_username]
+      :identity_configuration)
+      SENSITIVE = [:admin_username, :admin_user_password]
       include Aws::Structure
     end
 
@@ -344,6 +349,11 @@ module Aws::RedshiftServerless
     #   The number of Redshift Processing Units (RPUs) to reserve.
     #   @return [Integer]
     #
+    # @!attribute [rw] offering_id
+    #   The ID of the offering associated with the reservation. The offering
+    #   determines the payment schedule for the reservation.
+    #   @return [String]
+    #
     # @!attribute [rw] client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
     #   idempotency of the request. If not provided, the Amazon Web Services
@@ -359,17 +369,12 @@ module Aws::RedshiftServerless
     #   [1]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
     #   @return [String]
     #
-    # @!attribute [rw] offering_id
-    #   The ID of the offering associated with the reservation. The offering
-    #   determines the payment schedule for the reservation.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateReservationRequest AWS API Documentation
     #
     class CreateReservationRequest < Struct.new(
       :capacity,
-      :client_token,
-      :offering_id)
+      :offering_id,
+      :client_token)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -386,39 +391,19 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] enabled
-    #   Indicates whether the schedule is enabled. If false, the scheduled
-    #   action does not trigger. For more information about `state` of the
-    #   scheduled action, see [ScheduledAction][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] end_time
-    #   The end time in UTC when the schedule is no longer active. After
-    #   this time, the scheduled action does not trigger.
-    #   @return [Time]
-    #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace for which to create a scheduled action.
+    # @!attribute [rw] scheduled_action_name
+    #   The name of the scheduled action.
     #   @return [String]
     #
-    # @!attribute [rw] role_arn
-    #   The ARN of the IAM role to assume to run the scheduled action. This
-    #   IAM role must have permission to run the Amazon Redshift Serverless
-    #   API operation in the scheduled action. This IAM role must allow the
-    #   Amazon Redshift scheduler to schedule creating snapshots. (Principal
-    #   scheduler.redshift.amazonaws.com) to assume permissions on your
-    #   behalf. For more information about the IAM role to use with the
-    #   Amazon Redshift scheduler, see [Using Identity-Based Policies for
-    #   Amazon Redshift][1] in the Amazon Redshift Management Guide
+    # @!attribute [rw] target_action
+    #   A JSON format string of the Amazon Redshift Serverless API operation
+    #   with input parameters. The following is an example of a target
+    #   action.
     #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html
-    #   @return [String]
+    #   `"{"CreateSnapshot": {"NamespaceName":
+    #   "sampleNamespace","SnapshotName": "sampleSnapshot",
+    #   "retentionPeriod": "1"}}"`
+    #   @return [Types::TargetAction]
     #
     # @!attribute [rw] schedule
     #   The schedule for a one-time (at timestamp format) or recurring (cron
@@ -438,12 +423,37 @@ module Aws::RedshiftServerless
     #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions
     #   @return [Types::Schedule]
     #
-    # @!attribute [rw] scheduled_action_description
-    #   The description of the scheduled action.
+    # @!attribute [rw] role_arn
+    #   The ARN of the IAM role to assume to run the scheduled action. This
+    #   IAM role must have permission to run the Amazon Redshift Serverless
+    #   API operation in the scheduled action. This IAM role must allow the
+    #   Amazon Redshift scheduler to schedule creating snapshots. (Principal
+    #   scheduler.redshift.amazonaws.com) to assume permissions on your
+    #   behalf. For more information about the IAM role to use with the
+    #   Amazon Redshift scheduler, see [Using Identity-Based Policies for
+    #   Amazon Redshift][1] in the Amazon Redshift Management Guide
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html
     #   @return [String]
     #
-    # @!attribute [rw] scheduled_action_name
-    #   The name of the scheduled action.
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace for which to create a scheduled action.
+    #   @return [String]
+    #
+    # @!attribute [rw] enabled
+    #   Indicates whether the schedule is enabled. If false, the scheduled
+    #   action does not trigger. For more information about `state` of the
+    #   scheduled action, see [ScheduledAction][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] scheduled_action_description
+    #   The description of the scheduled action.
     #   @return [String]
     #
     # @!attribute [rw] start_time
@@ -451,28 +461,23 @@ module Aws::RedshiftServerless
     #   the scheduled action does not trigger.
     #   @return [Time]
     #
-    # @!attribute [rw] target_action
-    #   A JSON format string of the Amazon Redshift Serverless API operation
-    #   with input parameters. The following is an example of a target
-    #   action.
-    #
-    #   `"{"CreateSnapshot": {"NamespaceName":
-    #   "sampleNamespace","SnapshotName": "sampleSnapshot",
-    #   "retentionPeriod": "1"}}"`
-    #   @return [Types::TargetAction]
+    # @!attribute [rw] end_time
+    #   The end time in UTC when the schedule is no longer active. After
+    #   this time, the scheduled action does not trigger.
+    #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateScheduledActionRequest AWS API Documentation
     #
     class CreateScheduledActionRequest < Struct.new(
-      :enabled,
-      :end_time,
-      :namespace_name,
-      :role_arn,
-      :schedule,
-      :scheduled_action_description,
       :scheduled_action_name,
+      :target_action,
+      :schedule,
+      :role_arn,
+      :namespace_name,
+      :enabled,
+      :scheduled_action_description,
       :start_time,
-      :target_action)
+      :end_time)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -490,9 +495,8 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] destination_kms_key_id
-    #   The KMS key to use to encrypt your snapshots in the destination
-    #   Amazon Web Services Region.
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace to copy snapshots from.
     #   @return [String]
     #
     # @!attribute [rw] destination_region
@@ -500,22 +504,23 @@ module Aws::RedshiftServerless
     #   snapshots to.
     #   @return [String]
     #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace to copy snapshots from.
-    #   @return [String]
-    #
     # @!attribute [rw] snapshot_retention_period
     #   The retention period of the snapshots that you copy to the
     #   destination Amazon Web Services Region.
     #   @return [Integer]
     #
+    # @!attribute [rw] destination_kms_key_id
+    #   The KMS key to use to encrypt your snapshots in the destination
+    #   Amazon Web Services Region.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateSnapshotCopyConfigurationRequest AWS API Documentation
     #
     class CreateSnapshotCopyConfigurationRequest < Struct.new(
-      :destination_kms_key_id,
-      :destination_region,
       :namespace_name,
-      :snapshot_retention_period)
+      :destination_region,
+      :snapshot_retention_period,
+      :destination_kms_key_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -536,13 +541,13 @@ module Aws::RedshiftServerless
     #   The namespace to create a snapshot for.
     #   @return [String]
     #
-    # @!attribute [rw] retention_period
-    #   How long to retain the created snapshot.
-    #   @return [Integer]
-    #
     # @!attribute [rw] snapshot_name
     #   The name of the snapshot.
     #   @return [String]
+    #
+    # @!attribute [rw] retention_period
+    #   How long to retain the created snapshot.
+    #   @return [Integer]
     #
     # @!attribute [rw] tags
     #   An array of [Tag objects][1] to associate with the snapshot.
@@ -556,8 +561,8 @@ module Aws::RedshiftServerless
     #
     class CreateSnapshotRequest < Struct.new(
       :namespace_name,
-      :retention_period,
       :snapshot_name,
+      :retention_period,
       :tags)
       SENSITIVE = []
       include Aws::Structure
@@ -588,17 +593,17 @@ module Aws::RedshiftServerless
     #   scheduled action to create a snapshot.
     #   @return [String]
     #
-    # @!attribute [rw] retention_period
-    #   The retention period of the snapshot created by the scheduled
-    #   action.
-    #   @return [Integer]
-    #
     # @!attribute [rw] snapshot_name_prefix
     #   A string prefix that is attached to the name of the snapshot created
     #   by the scheduled action. The final name of the snapshot is the
     #   string prefix appended by the date and time of when the snapshot was
     #   created.
     #   @return [String]
+    #
+    # @!attribute [rw] retention_period
+    #   The retention period of the snapshot created by the scheduled
+    #   action.
+    #   @return [Integer]
     #
     # @!attribute [rw] tags
     #   An array of [Tag objects][1] to associate with the snapshot.
@@ -612,30 +617,13 @@ module Aws::RedshiftServerless
     #
     class CreateSnapshotScheduleActionParameters < Struct.new(
       :namespace_name,
-      :retention_period,
       :snapshot_name_prefix,
+      :retention_period,
       :tags)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] amount
-    #   The limit amount. If time-based, this amount is in Redshift
-    #   Processing Units (RPU) consumed per hour. If data-based, this amount
-    #   is in terabytes (TB) of data transferred between Regions in
-    #   cross-account sharing. The value must be a positive number.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] breach_action
-    #   The action that Amazon Redshift Serverless takes when the limit is
-    #   reached. The default is log.
-    #   @return [String]
-    #
-    # @!attribute [rw] period
-    #   The time period that the amount applies to. A weekly period begins
-    #   on Sunday. The default is monthly.
-    #   @return [String]
-    #
     # @!attribute [rw] resource_arn
     #   The Amazon Resource Name (ARN) of the Amazon Redshift Serverless
     #   resource to create the usage limit for.
@@ -646,14 +634,31 @@ module Aws::RedshiftServerless
     #   for.
     #   @return [String]
     #
+    # @!attribute [rw] amount
+    #   The limit amount. If time-based, this amount is in Redshift
+    #   Processing Units (RPU) consumed per hour. If data-based, this amount
+    #   is in terabytes (TB) of data transferred between Regions in
+    #   cross-account sharing. The value must be a positive number.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] period
+    #   The time period that the amount applies to. A weekly period begins
+    #   on Sunday. The default is monthly.
+    #   @return [String]
+    #
+    # @!attribute [rw] breach_action
+    #   The action that Amazon Redshift Serverless takes when the limit is
+    #   reached. The default is log.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateUsageLimitRequest AWS API Documentation
     #
     class CreateUsageLimitRequest < Struct.new(
-      :amount,
-      :breach_action,
-      :period,
       :resource_arn,
-      :usage_type)
+      :usage_type,
+      :amount,
+      :period,
+      :breach_action)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -670,30 +675,18 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] workgroup_name
+    #   The name of the created workgroup.
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace to associate with the workgroup.
+    #   @return [String]
+    #
     # @!attribute [rw] base_capacity
     #   The base data warehouse capacity of the workgroup in Redshift
     #   Processing Units (RPUs).
     #   @return [Integer]
-    #
-    # @!attribute [rw] config_parameters
-    #   An array of parameters to set for advanced control over a database.
-    #   The options are `auto_mv`, `datestyle`,
-    #   `enable_case_sensitive_identifier`, `enable_user_activity_logging`,
-    #   `query_group`, `search_path`, `require_ssl`, `use_fips_ssl`, and
-    #   either `wlm_json_configuration` or query monitoring metrics that let
-    #   you define performance boundaries. You can either specify individual
-    #   query monitoring metrics (such as `max_scan_row_count`,
-    #   `max_query_execution_time`) or use `wlm_json_configuration` to
-    #   define query queues with rules, but not both. If you're using
-    #   `wlm_json_configuration`, the maximum size of `parameterValue` is
-    #   8000 characters. For more information about query monitoring rules
-    #   and available metrics, see [ Query monitoring metrics for Amazon
-    #   Redshift Serverless][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
-    #   @return [Array<Types::ConfigParameter>]
     #
     # @!attribute [rw] enhanced_vpc_routing
     #   The value that specifies whether to turn on enhanced virtual private
@@ -701,41 +694,25 @@ module Aws::RedshiftServerless
     #   route traffic through your VPC instead of over the internet.
     #   @return [Boolean]
     #
-    # @!attribute [rw] extra_compute_for_automatic_optimization
-    #   If `true`, allocates additional compute resources for running
-    #   automatic optimization operations.
+    # @!attribute [rw] config_parameters
+    #   An array of parameters to set for advanced control over a database.
+    #   The options are `auto_mv`, `datestyle`,
+    #   `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`,
+    #   `enable_user_activity_logging`, `query_group`, `search_path`,
+    #   `require_ssl`, `use_fips_ssl`, and either `wlm_json_configuration`
+    #   or query monitoring metrics that let you define performance
+    #   boundaries. You can either specify individual query monitoring
+    #   metrics (such as `max_scan_row_count`, `max_query_execution_time`)
+    #   or use `wlm_json_configuration` to define query queues with rules,
+    #   but not both. If you're using `wlm_json_configuration`, the maximum
+    #   size of `parameterValue` is 8000 characters. For more information
+    #   about query monitoring rules and available metrics, see [ Query
+    #   monitoring metrics for Amazon Redshift Serverless][1].
     #
-    #   Default: false
-    #   @return [Boolean]
     #
-    # @!attribute [rw] ip_address_type
-    #   The IP address type that the workgroup supports. Possible values are
-    #   `ipv4` and `dualstack`.
-    #   @return [String]
     #
-    # @!attribute [rw] max_capacity
-    #   The maximum data-warehouse capacity Amazon Redshift Serverless uses
-    #   to serve queries. The max capacity is specified in RPUs.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace to associate with the workgroup.
-    #   @return [String]
-    #
-    # @!attribute [rw] port
-    #   The custom port to use when connecting to a workgroup. Valid port
-    #   ranges are 5431-5455 and 8191-8215. The default is 5439.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] price_performance_target
-    #   An object that represents the price performance target settings for
-    #   the workgroup.
-    #   @return [Types::PerformanceTarget]
-    #
-    # @!attribute [rw] publicly_accessible
-    #   A value that specifies whether the workgroup can be accessed from a
-    #   public network.
-    #   @return [Boolean]
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
+    #   @return [Array<Types::ConfigParameter>]
     #
     # @!attribute [rw] security_group_ids
     #   An array of security group IDs to associate with the workgroup.
@@ -745,9 +722,34 @@ module Aws::RedshiftServerless
     #   An array of VPC subnet IDs to associate with the workgroup.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] publicly_accessible
+    #   A value that specifies whether the workgroup can be accessed from a
+    #   public network.
+    #   @return [Boolean]
+    #
     # @!attribute [rw] tags
     #   A array of tag instances.
     #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] port
+    #   The custom port to use when connecting to a workgroup. Valid port
+    #   ranges are 5431-5455 and 8191-8215. The default is 5439.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] max_capacity
+    #   The maximum data-warehouse capacity Amazon Redshift Serverless uses
+    #   to serve queries. The max capacity is specified in RPUs.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] price_performance_target
+    #   An object that represents the price performance target settings for
+    #   the workgroup.
+    #   @return [Types::PerformanceTarget]
+    #
+    # @!attribute [rw] ip_address_type
+    #   The IP address type that the workgroup supports. Possible values are
+    #   `ipv4` and `dualstack`.
+    #   @return [String]
     #
     # @!attribute [rw] track_name
     #   An optional parameter for the name of the track for the workgroup.
@@ -755,28 +757,31 @@ module Aws::RedshiftServerless
     #   `current` track.
     #   @return [String]
     #
-    # @!attribute [rw] workgroup_name
-    #   The name of the created workgroup.
-    #   @return [String]
+    # @!attribute [rw] extra_compute_for_automatic_optimization
+    #   If `true`, allocates additional compute resources for running
+    #   automatic optimization operations.
+    #
+    #   Default: false
+    #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateWorkgroupRequest AWS API Documentation
     #
     class CreateWorkgroupRequest < Struct.new(
-      :base_capacity,
-      :config_parameters,
-      :enhanced_vpc_routing,
-      :extra_compute_for_automatic_optimization,
-      :ip_address_type,
-      :max_capacity,
+      :workgroup_name,
       :namespace_name,
-      :port,
-      :price_performance_target,
-      :publicly_accessible,
+      :base_capacity,
+      :enhanced_vpc_routing,
+      :config_parameters,
       :security_group_ids,
       :subnet_ids,
+      :publicly_accessible,
       :tags,
+      :port,
+      :max_capacity,
+      :price_performance_target,
+      :ip_address_type,
       :track_name,
-      :workgroup_name)
+      :extra_compute_for_automatic_optimization)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -793,19 +798,19 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] custom_domain_name
-    #   The custom domain name associated with the workgroup.
-    #   @return [String]
-    #
     # @!attribute [rw] workgroup_name
     #   The name of the workgroup associated with the database.
+    #   @return [String]
+    #
+    # @!attribute [rw] custom_domain_name
+    #   The custom domain name associated with the workgroup.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteCustomDomainAssociationRequest AWS API Documentation
     #
     class DeleteCustomDomainAssociationRequest < Struct.new(
-      :custom_domain_name,
-      :workgroup_name)
+      :workgroup_name,
+      :custom_domain_name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -838,6 +843,10 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace to delete.
+    #   @return [String]
+    #
     # @!attribute [rw] final_snapshot_name
     #   The name of the snapshot to be created before the namespace is
     #   deleted.
@@ -847,16 +856,12 @@ module Aws::RedshiftServerless
     #   How long to retain the final snapshot.
     #   @return [Integer]
     #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace to delete.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteNamespaceRequest AWS API Documentation
     #
     class DeleteNamespaceRequest < Struct.new(
+      :namespace_name,
       :final_snapshot_name,
-      :final_snapshot_retention_period,
-      :namespace_name)
+      :final_snapshot_retention_period)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1049,18 +1054,6 @@ module Aws::RedshiftServerless
 
     # Information about an Amazon Redshift Serverless VPC endpoint.
     #
-    # @!attribute [rw] address
-    #   The DNS address of the endpoint.
-    #   @return [String]
-    #
-    # @!attribute [rw] endpoint_arn
-    #   The Amazon Resource Name (ARN) of the VPC endpoint.
-    #   @return [String]
-    #
-    # @!attribute [rw] endpoint_create_time
-    #   The time that the endpoint was created.
-    #   @return [Time]
-    #
     # @!attribute [rw] endpoint_name
     #   The name of the VPC endpoint.
     #   @return [String]
@@ -1069,51 +1062,58 @@ module Aws::RedshiftServerless
     #   The status of the VPC endpoint.
     #   @return [String]
     #
+    # @!attribute [rw] workgroup_name
+    #   The name of the workgroup associated with the endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoint_create_time
+    #   The time that the endpoint was created.
+    #   @return [Time]
+    #
     # @!attribute [rw] port
     #   The port number on which Amazon Redshift Serverless accepts incoming
     #   connections.
     #   @return [Integer]
+    #
+    # @!attribute [rw] address
+    #   The DNS address of the endpoint.
+    #   @return [String]
     #
     # @!attribute [rw] subnet_ids
     #   The unique identifier of subnets where Amazon Redshift Serverless
     #   choose to deploy the VPC endpoint.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] vpc_security_groups
+    #   The security groups associated with the endpoint.
+    #   @return [Array<Types::VpcSecurityGroupMembership>]
+    #
     # @!attribute [rw] vpc_endpoint
     #   The connection endpoint for connecting to Amazon Redshift
     #   Serverless.
     #   @return [Types::VpcEndpoint]
     #
-    # @!attribute [rw] vpc_security_groups
-    #   The security groups associated with the endpoint.
-    #   @return [Array<Types::VpcSecurityGroupMembership>]
-    #
-    # @!attribute [rw] workgroup_name
-    #   The name of the workgroup associated with the endpoint.
+    # @!attribute [rw] endpoint_arn
+    #   The Amazon Resource Name (ARN) of the VPC endpoint.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/EndpointAccess AWS API Documentation
     #
     class EndpointAccess < Struct.new(
-      :address,
-      :endpoint_arn,
-      :endpoint_create_time,
       :endpoint_name,
       :endpoint_status,
+      :workgroup_name,
+      :endpoint_create_time,
       :port,
+      :address,
       :subnet_ids,
-      :vpc_endpoint,
       :vpc_security_groups,
-      :workgroup_name)
+      :vpc_endpoint,
+      :endpoint_arn)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] custom_domain_name
-    #   The custom domain name associated with the workgroup. The custom
-    #   domain name or the workgroup name must be included in the request.
-    #   @return [String]
-    #
     # @!attribute [rw] db_name
     #   The name of the database to get temporary authorization to log on
     #   to.
@@ -1147,28 +1147,33 @@ module Aws::RedshiftServerless
     #   The name of the workgroup associated with the database.
     #   @return [String]
     #
+    # @!attribute [rw] custom_domain_name
+    #   The custom domain name associated with the workgroup. The custom
+    #   domain name or the workgroup name must be included in the request.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetCredentialsRequest AWS API Documentation
     #
     class GetCredentialsRequest < Struct.new(
-      :custom_domain_name,
       :db_name,
       :duration_seconds,
-      :workgroup_name)
+      :workgroup_name,
+      :custom_domain_name)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] db_password
-    #   A temporary password that authorizes the user name returned by
-    #   `DbUser` to log on to the database `DbName`.
-    #   @return [String]
-    #
     # @!attribute [rw] db_user
     #   A database user name that is authorized to log on to the database
     #   `DbName` using the password `DbPassword`. If the specified `DbUser`
     #   exists in the database, the new user name has the same database
     #   privileges as the the user named in `DbUser`. By default, the user
     #   is added to PUBLIC.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_password
+    #   A temporary password that authorizes the user name returned by
+    #   `DbUser` to log on to the database `DbName`.
     #   @return [String]
     #
     # @!attribute [rw] expiration
@@ -1183,11 +1188,11 @@ module Aws::RedshiftServerless
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetCredentialsResponse AWS API Documentation
     #
     class GetCredentialsResponse < Struct.new(
-      :db_password,
       :db_user,
+      :db_password,
       :expiration,
       :next_refresh_time)
-      SENSITIVE = [:db_password, :db_user]
+      SENSITIVE = [:db_user, :db_password]
       include Aws::Structure
     end
 
@@ -1208,14 +1213,6 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] custom_domain_certificate_arn
-    #   The custom domain name’s certificate Amazon resource name (ARN).
-    #   @return [String]
-    #
-    # @!attribute [rw] custom_domain_certificate_expiry_time
-    #   The expiration time for the certificate.
-    #   @return [Time]
-    #
     # @!attribute [rw] custom_domain_name
     #   The custom domain name associated with the workgroup.
     #   @return [String]
@@ -1224,13 +1221,21 @@ module Aws::RedshiftServerless
     #   The name of the workgroup associated with the database.
     #   @return [String]
     #
+    # @!attribute [rw] custom_domain_certificate_arn
+    #   The custom domain name’s certificate Amazon resource name (ARN).
+    #   @return [String]
+    #
+    # @!attribute [rw] custom_domain_certificate_expiry_time
+    #   The expiration time for the certificate.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetCustomDomainAssociationResponse AWS API Documentation
     #
     class GetCustomDomainAssociationResponse < Struct.new(
-      :custom_domain_certificate_arn,
-      :custom_domain_certificate_expiry_time,
       :custom_domain_name,
-      :workgroup_name)
+      :workgroup_name,
+      :custom_domain_certificate_arn,
+      :custom_domain_certificate_expiry_time)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1282,13 +1287,6 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] expiration_time
-    #   The date and time when the Identity Center authentication token
-    #   expires.
-    #
-    #   After this time, a new token must be requested for continued access.
-    #   @return [Time]
-    #
     # @!attribute [rw] token
     #   The Identity Center authentication token that can be used to access
     #   data in the specified workgroups.
@@ -1297,11 +1295,18 @@ module Aws::RedshiftServerless
     #   encrypted for secure transmission.
     #   @return [String]
     #
+    # @!attribute [rw] expiration_time
+    #   The date and time when the Identity Center authentication token
+    #   expires.
+    #
+    #   After this time, a new token must be requested for continued access.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetIdentityCenterAuthTokenResponse AWS API Documentation
     #
     class GetIdentityCenterAuthTokenResponse < Struct.new(
-      :expiration_time,
-      :token)
+      :token,
+      :expiration_time)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1452,6 +1457,10 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] snapshot_name
+    #   The name of the snapshot to return.
+    #   @return [String]
+    #
     # @!attribute [rw] owner_account
     #   The owner Amazon Web Services account of a snapshot shared with
     #   another user.
@@ -1461,16 +1470,12 @@ module Aws::RedshiftServerless
     #   The Amazon Resource Name (ARN) of the snapshot to return.
     #   @return [String]
     #
-    # @!attribute [rw] snapshot_name
-    #   The name of the snapshot to return.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetSnapshotRequest AWS API Documentation
     #
     class GetSnapshotRequest < Struct.new(
+      :snapshot_name,
       :owner_account,
-      :snapshot_arn,
-      :snapshot_name)
+      :snapshot_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1585,6 +1590,74 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # The identity configuration of a namespace.
+    #
+    # @!attribute [rw] identity_federation
+    #   The identity federation setting for the namespace, which controls
+    #   how a TIP for IAM federated user's login is handled.
+    #   @return [Types::IdentityFederationSetting]
+    #
+    # @!attribute [rw] system_roles_federation
+    #   The system roles federation setting for the namespace, which
+    #   controls the Amazon Redshift system-defined roles that an identity
+    #   provider (IdP) group can grant.
+    #   @return [Types::SystemRolesFederationSetting]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/IdentityConfiguration AWS API Documentation
+    #
+    class IdentityConfiguration < Struct.new(
+      :identity_federation,
+      :system_roles_federation)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The identity federation setting for a namespace, which controls how a
+    # TIP for IAM federated user's login is handled, and whether it is
+    # inherited from the account.
+    #
+    # @!attribute [rw] mode
+    #   The identity federation mode for the namespace, which determines how
+    #   a TIP for IAM federated user's login is handled.
+    #
+    #   Valid values are:
+    #
+    #   * `DEFAULT` – Preserves existing IAM role-based access and records
+    #     the IAM federated user's subject in [STL\_CONNECTION\_LOG][1]. If
+    #     the IAM role has no database user, the federated user logs in as
+    #     the database user with the same name, which is created if it
+    #     doesn't exist. The login fails if that database user exists but
+    #     is not enabled for federation. Does not associate IdP groups with
+    #     database roles.
+    #
+    #   * `FEDERATED` – Logs the IAM federated user in as the database user
+    #     with the same name, or creates that user if none exists. Does not
+    #     associate IdP groups with database roles.
+    #
+    #   * `FEDERATED_WITH_GROUPS` – Everything in `FEDERATED`. In addition,
+    #     associates each IdP group with the existing database role with the
+    #     same name. Associates a group with a system-defined role only if
+    #     the system roles federation setting allows it.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html
+    #   @return [String]
+    #
+    # @!attribute [rw] inherited
+    #   Whether the identity federation mode is inherited from the account.
+    #   If `false`, the account-level mode is overridden for this namespace.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/IdentityFederationSetting AWS API Documentation
+    #
+    class IdentityFederationSetting < Struct.new(
+      :mode,
+      :inherited)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # There is an insufficient capacity to perform the action.
     #
     # @!attribute [rw] message
@@ -1640,42 +1713,38 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] custom_domain_certificate_arn
-    #   The custom domain name’s certificate Amazon resource name (ARN).
+    # @!attribute [rw] next_token
+    #   When `nextToken` is returned, there are more results available. The
+    #   value of `nextToken` is a unique pagination token for each page.
+    #   Make the call again using the returned token to retrieve the next
+    #   page.
     #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   An optional parameter that specifies the maximum number of results
+    #   to return. You can use `nextToken` to display the next page of
+    #   results.
+    #   @return [Integer]
     #
     # @!attribute [rw] custom_domain_name
     #   The custom domain name associated with the workgroup.
     #   @return [String]
     #
-    # @!attribute [rw] max_results
-    #   An optional parameter that specifies the maximum number of results
-    #   to return. You can use `nextToken` to display the next page of
-    #   results.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] next_token
-    #   When `nextToken` is returned, there are more results available. The
-    #   value of `nextToken` is a unique pagination token for each page.
-    #   Make the call again using the returned token to retrieve the next
-    #   page.
+    # @!attribute [rw] custom_domain_certificate_arn
+    #   The custom domain name’s certificate Amazon resource name (ARN).
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListCustomDomainAssociationsRequest AWS API Documentation
     #
     class ListCustomDomainAssociationsRequest < Struct.new(
-      :custom_domain_certificate_arn,
-      :custom_domain_name,
+      :next_token,
       :max_results,
-      :next_token)
+      :custom_domain_name,
+      :custom_domain_certificate_arn)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] associations
-    #   A list of Association objects.
-    #   @return [Array<Types::Association>]
-    #
     # @!attribute [rw] next_token
     #   When `nextToken` is returned, there are more results available. The
     #   value of `nextToken` is a unique pagination token for each page.
@@ -1683,21 +1752,19 @@ module Aws::RedshiftServerless
     #   page.
     #   @return [String]
     #
+    # @!attribute [rw] associations
+    #   A list of Association objects.
+    #   @return [Array<Types::Association>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListCustomDomainAssociationsResponse AWS API Documentation
     #
     class ListCustomDomainAssociationsResponse < Struct.new(
-      :associations,
-      :next_token)
+      :next_token,
+      :associations)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] max_results
-    #   An optional parameter that specifies the maximum number of results
-    #   to return. You can use `nextToken` to display the next page of
-    #   results.
-    #   @return [Integer]
-    #
     # @!attribute [rw] next_token
     #   If your initial `ListEndpointAccess` operation returns a
     #   `nextToken`, you can include the returned `nextToken` in following
@@ -1705,9 +1772,15 @@ module Aws::RedshiftServerless
     #   page.
     #   @return [String]
     #
-    # @!attribute [rw] owner_account
-    #   The owner Amazon Web Services account for the Amazon Redshift
-    #   Serverless workgroup.
+    # @!attribute [rw] max_results
+    #   An optional parameter that specifies the maximum number of results
+    #   to return. You can use `nextToken` to display the next page of
+    #   results.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] workgroup_name
+    #   The name of the workgroup associated with the VPC endpoint to
+    #   return.
     #   @return [String]
     #
     # @!attribute [rw] vpc_id
@@ -1715,27 +1788,23 @@ module Aws::RedshiftServerless
     #   Amazon Redshift Serverless.
     #   @return [String]
     #
-    # @!attribute [rw] workgroup_name
-    #   The name of the workgroup associated with the VPC endpoint to
-    #   return.
+    # @!attribute [rw] owner_account
+    #   The owner Amazon Web Services account for the Amazon Redshift
+    #   Serverless workgroup.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListEndpointAccessRequest AWS API Documentation
     #
     class ListEndpointAccessRequest < Struct.new(
-      :max_results,
       :next_token,
-      :owner_account,
+      :max_results,
+      :workgroup_name,
       :vpc_id,
-      :workgroup_name)
+      :owner_account)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] endpoints
-    #   The returned VPC endpoints.
-    #   @return [Array<Types::EndpointAccess>]
-    #
     # @!attribute [rw] next_token
     #   When `nextToken` is returned, there are more results available. The
     #   value of `nextToken` is a unique pagination token for each page.
@@ -1743,20 +1812,23 @@ module Aws::RedshiftServerless
     #   page.
     #   @return [String]
     #
+    # @!attribute [rw] endpoints
+    #   The returned VPC endpoints.
+    #   @return [Array<Types::EndpointAccess>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListEndpointAccessResponse AWS API Documentation
     #
     class ListEndpointAccessResponse < Struct.new(
-      :endpoints,
-      :next_token)
+      :next_token,
+      :endpoints)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] max_results
-    #   An optional parameter that specifies the maximum number of results
-    #   to return. You can use nextToken to display the next page of
-    #   results.
-    #   @return [Integer]
+    # @!attribute [rw] source_arn
+    #   The Amazon Resource Name (ARN) for the managed workgroup in the Glue
+    #   Data Catalog.
+    #   @return [String]
     #
     # @!attribute [rw] next_token
     #   If your initial ListManagedWorkgroups operation returns a nextToken,
@@ -1765,25 +1837,22 @@ module Aws::RedshiftServerless
     #   page.
     #   @return [String]
     #
-    # @!attribute [rw] source_arn
-    #   The Amazon Resource Name (ARN) for the managed workgroup in the Glue
-    #   Data Catalog.
-    #   @return [String]
+    # @!attribute [rw] max_results
+    #   An optional parameter that specifies the maximum number of results
+    #   to return. You can use nextToken to display the next page of
+    #   results.
+    #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListManagedWorkgroupsRequest AWS API Documentation
     #
     class ListManagedWorkgroupsRequest < Struct.new(
-      :max_results,
+      :source_arn,
       :next_token,
-      :source_arn)
+      :max_results)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] managed_workgroups
-    #   The returned array of managed workgroups.
-    #   @return [Array<Types::ManagedWorkgroupListItem>]
-    #
     # @!attribute [rw] next_token
     #   If nextToken is returned, there are more results available. The
     #   value of nextToken is a unique pagination token for each page. To
@@ -1791,40 +1860,40 @@ module Aws::RedshiftServerless
     #   token.
     #   @return [String]
     #
+    # @!attribute [rw] managed_workgroups
+    #   The returned array of managed workgroups.
+    #   @return [Array<Types::ManagedWorkgroupListItem>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListManagedWorkgroupsResponse AWS API Documentation
     #
     class ListManagedWorkgroupsResponse < Struct.new(
-      :managed_workgroups,
-      :next_token)
+      :next_token,
+      :managed_workgroups)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] max_results
-    #   An optional parameter that specifies the maximum number of results
-    #   to return. You can use `nextToken` to display the next page of
-    #   results.
-    #   @return [Integer]
-    #
     # @!attribute [rw] next_token
     #   If your initial `ListNamespaces` operation returns a `nextToken`,
     #   you can include the returned `nextToken` in following
     #   `ListNamespaces` operations, which returns results in the next page.
     #   @return [String]
     #
+    # @!attribute [rw] max_results
+    #   An optional parameter that specifies the maximum number of results
+    #   to return. You can use `nextToken` to display the next page of
+    #   results.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListNamespacesRequest AWS API Documentation
     #
     class ListNamespacesRequest < Struct.new(
-      :max_results,
-      :next_token)
+      :next_token,
+      :max_results)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] namespaces
-    #   The list of returned namespaces.
-    #   @return [Array<Types::Namespace>]
-    #
     # @!attribute [rw] next_token
     #   When `nextToken` is returned, there are more results available. The
     #   value of `nextToken` is a unique pagination token for each page.
@@ -1832,34 +1901,19 @@ module Aws::RedshiftServerless
     #   page.
     #   @return [String]
     #
+    # @!attribute [rw] namespaces
+    #   The list of returned namespaces.
+    #   @return [Array<Types::Namespace>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListNamespacesResponse AWS API Documentation
     #
     class ListNamespacesResponse < Struct.new(
-      :namespaces,
-      :next_token)
+      :next_token,
+      :namespaces)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] end_time
-    #   The time when creation of the recovery point finished.
-    #   @return [Time]
-    #
-    # @!attribute [rw] max_results
-    #   An optional parameter that specifies the maximum number of results
-    #   to return. You can use `nextToken` to display the next page of
-    #   results.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] namespace_arn
-    #   The Amazon Resource Name (ARN) of the namespace from which to list
-    #   recovery points.
-    #   @return [String]
-    #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace to list recovery points for.
-    #   @return [String]
-    #
     # @!attribute [rw] next_token
     #   If your initial `ListRecoveryPoints` operation returns a
     #   `nextToken`, you can include the returned `nextToken` in following
@@ -1867,19 +1921,132 @@ module Aws::RedshiftServerless
     #   page.
     #   @return [String]
     #
+    # @!attribute [rw] max_results
+    #   An optional parameter that specifies the maximum number of results
+    #   to return. You can use `nextToken` to display the next page of
+    #   results.
+    #   @return [Integer]
+    #
     # @!attribute [rw] start_time
     #   The time when the recovery point's creation was initiated.
     #   @return [Time]
     #
+    # @!attribute [rw] end_time
+    #   The time when creation of the recovery point finished.
+    #   @return [Time]
+    #
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace to list recovery points for.
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace_arn
+    #   The Amazon Resource Name (ARN) of the namespace from which to list
+    #   recovery points.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListRecoveryPointsRequest AWS API Documentation
     #
     class ListRecoveryPointsRequest < Struct.new(
-      :end_time,
-      :max_results,
-      :namespace_arn,
-      :namespace_name,
       :next_token,
-      :start_time)
+      :max_results,
+      :start_time,
+      :end_time,
+      :namespace_name,
+      :namespace_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] recovery_points
+    #   The returned recovery point objects.
+    #   @return [Array<Types::RecoveryPoint>]
+    #
+    # @!attribute [rw] next_token
+    #   If `nextToken` is returned, there are more results available. The
+    #   value of `nextToken` is a unique pagination token for each page.
+    #   Make the call again using the returned token to retrieve the next
+    #   page.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListRecoveryPointsResponse AWS API Documentation
+    #
+    class ListRecoveryPointsResponse < Struct.new(
+      :recovery_points,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] next_token
+    #   The token for the next set of items to return. (You received this
+    #   token from a previous call.)
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of items to return for this call. The call also
+    #   returns a token that you can specify in a subsequent call to get the
+    #   next set of results.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListReservationOfferingsRequest AWS API Documentation
+    #
+    class ListReservationOfferingsRequest < Struct.new(
+      :next_token,
+      :max_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] reservation_offerings_list
+    #   The returned list of reservation offerings.
+    #   @return [Array<Types::ReservationOffering>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use when requesting the next set of items.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListReservationOfferingsResponse AWS API Documentation
+    #
+    class ListReservationOfferingsResponse < Struct.new(
+      :reservation_offerings_list,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] next_token
+    #   The token for the next set of items to return. (You received this
+    #   token from a previous call.)
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of items to return for this call. The call also
+    #   returns a token that you can specify in a subsequent call to get the
+    #   next set of results.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListReservationsRequest AWS API Documentation
+    #
+    class ListReservationsRequest < Struct.new(
+      :next_token,
+      :max_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] reservations_list
+    #   The serverless reservations returned by the request.
+    #   @return [Array<Types::Reservation>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use when requesting the next set of items.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListReservationsResponse AWS API Documentation
+    #
+    class ListReservationsResponse < Struct.new(
+      :reservations_list,
+      :next_token)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1891,93 +2058,6 @@ module Aws::RedshiftServerless
     #   page.
     #   @return [String]
     #
-    # @!attribute [rw] recovery_points
-    #   The returned recovery point objects.
-    #   @return [Array<Types::RecoveryPoint>]
-    #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListRecoveryPointsResponse AWS API Documentation
-    #
-    class ListRecoveryPointsResponse < Struct.new(
-      :next_token,
-      :recovery_points)
-      SENSITIVE = []
-      include Aws::Structure
-    end
-
-    # @!attribute [rw] max_results
-    #   The maximum number of items to return for this call. The call also
-    #   returns a token that you can specify in a subsequent call to get the
-    #   next set of results.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] next_token
-    #   The token for the next set of items to return. (You received this
-    #   token from a previous call.)
-    #   @return [String]
-    #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListReservationOfferingsRequest AWS API Documentation
-    #
-    class ListReservationOfferingsRequest < Struct.new(
-      :max_results,
-      :next_token)
-      SENSITIVE = []
-      include Aws::Structure
-    end
-
-    # @!attribute [rw] next_token
-    #   The token to use when requesting the next set of items.
-    #   @return [String]
-    #
-    # @!attribute [rw] reservation_offerings_list
-    #   The returned list of reservation offerings.
-    #   @return [Array<Types::ReservationOffering>]
-    #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListReservationOfferingsResponse AWS API Documentation
-    #
-    class ListReservationOfferingsResponse < Struct.new(
-      :next_token,
-      :reservation_offerings_list)
-      SENSITIVE = []
-      include Aws::Structure
-    end
-
-    # @!attribute [rw] max_results
-    #   The maximum number of items to return for this call. The call also
-    #   returns a token that you can specify in a subsequent call to get the
-    #   next set of results.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] next_token
-    #   The token for the next set of items to return. (You received this
-    #   token from a previous call.)
-    #   @return [String]
-    #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListReservationsRequest AWS API Documentation
-    #
-    class ListReservationsRequest < Struct.new(
-      :max_results,
-      :next_token)
-      SENSITIVE = []
-      include Aws::Structure
-    end
-
-    # @!attribute [rw] next_token
-    #   The token to use when requesting the next set of items.
-    #   @return [String]
-    #
-    # @!attribute [rw] reservations_list
-    #   The serverless reservations returned by the request.
-    #   @return [Array<Types::Reservation>]
-    #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListReservationsResponse AWS API Documentation
-    #
-    class ListReservationsResponse < Struct.new(
-      :next_token,
-      :reservations_list)
-      SENSITIVE = []
-      include Aws::Structure
-    end
-
     # @!attribute [rw] max_results
     #   An optional parameter that specifies the maximum number of results
     #   to return. Use `nextToken` to display the next page of results.
@@ -1988,19 +2068,12 @@ module Aws::RedshiftServerless
     #   retrieve.
     #   @return [String]
     #
-    # @!attribute [rw] next_token
-    #   If `nextToken` is returned, there are more results available. The
-    #   value of `nextToken` is a unique pagination token for each page.
-    #   Make the call again using the returned token to retrieve the next
-    #   page.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListScheduledActionsRequest AWS API Documentation
     #
     class ListScheduledActionsRequest < Struct.new(
+      :next_token,
       :max_results,
-      :namespace_name,
-      :next_token)
+      :namespace_name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2024,12 +2097,6 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] max_results
-    #   An optional parameter that specifies the maximum number of results
-    #   to return. You can use `nextToken` to display the next page of
-    #   results.
-    #   @return [Integer]
-    #
     # @!attribute [rw] namespace_name
     #   The namespace from which to list all snapshot copy configurations.
     #   @return [String]
@@ -2041,12 +2108,18 @@ module Aws::RedshiftServerless
     #   page.
     #   @return [String]
     #
+    # @!attribute [rw] max_results
+    #   An optional parameter that specifies the maximum number of results
+    #   to return. You can use `nextToken` to display the next page of
+    #   results.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListSnapshotCopyConfigurationsRequest AWS API Documentation
     #
     class ListSnapshotCopyConfigurationsRequest < Struct.new(
-      :max_results,
       :namespace_name,
-      :next_token)
+      :next_token,
+      :max_results)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2071,9 +2144,12 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] end_time
-    #   The timestamp showing when the snapshot creation finished.
-    #   @return [Time]
+    # @!attribute [rw] next_token
+    #   If `nextToken` is returned, there are more results available. The
+    #   value of `nextToken` is a unique pagination token for each page.
+    #   Make the call again using the returned token to retrieve the next
+    #   page.
+    #   @return [String]
     #
     # @!attribute [rw] max_results
     #   An optional parameter that specifies the maximum number of results
@@ -2081,20 +2157,13 @@ module Aws::RedshiftServerless
     #   results.
     #   @return [Integer]
     #
-    # @!attribute [rw] namespace_arn
-    #   The Amazon Resource Name (ARN) of the namespace from which to list
-    #   all snapshots.
-    #   @return [String]
-    #
     # @!attribute [rw] namespace_name
     #   The namespace from which to list all snapshots.
     #   @return [String]
     #
-    # @!attribute [rw] next_token
-    #   If `nextToken` is returned, there are more results available. The
-    #   value of `nextToken` is a unique pagination token for each page.
-    #   Make the call again using the returned token to retrieve the next
-    #   page.
+    # @!attribute [rw] namespace_arn
+    #   The Amazon Resource Name (ARN) of the namespace from which to list
+    #   all snapshots.
     #   @return [String]
     #
     # @!attribute [rw] owner_account
@@ -2105,16 +2174,20 @@ module Aws::RedshiftServerless
     #   The time when the creation of the snapshot was initiated.
     #   @return [Time]
     #
+    # @!attribute [rw] end_time
+    #   The timestamp showing when the snapshot creation finished.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListSnapshotsRequest AWS API Documentation
     #
     class ListSnapshotsRequest < Struct.new(
-      :end_time,
-      :max_results,
-      :namespace_arn,
-      :namespace_name,
       :next_token,
+      :max_results,
+      :namespace_name,
+      :namespace_arn,
       :owner_account,
-      :start_time)
+      :start_time,
+      :end_time)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2139,6 +2212,13 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] next_token
+    #   If your initial `ListTableRestoreStatus` operation returns a
+    #   nextToken, you can include the returned `nextToken` in following
+    #   `ListTableRestoreStatus` operations. This will return results on the
+    #   next page.
+    #   @return [String]
+    #
     # @!attribute [rw] max_results
     #   An optional parameter that specifies the maximum number of results
     #   to return. You can use nextToken to display the next page of
@@ -2150,13 +2230,6 @@ module Aws::RedshiftServerless
     #   `RestoreTableFromSnapshot` operations .
     #   @return [String]
     #
-    # @!attribute [rw] next_token
-    #   If your initial `ListTableRestoreStatus` operation returns a
-    #   nextToken, you can include the returned `nextToken` in following
-    #   `ListTableRestoreStatus` operations. This will return results on the
-    #   next page.
-    #   @return [String]
-    #
     # @!attribute [rw] workgroup_name
     #   The workgroup from which to list all of the statuses of
     #   `RestoreTableFromSnapshot` operations.
@@ -2165,9 +2238,9 @@ module Aws::RedshiftServerless
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListTableRestoreStatusRequest AWS API Documentation
     #
     class ListTableRestoreStatusRequest < Struct.new(
+      :next_token,
       :max_results,
       :namespace_name,
-      :next_token,
       :workgroup_name)
       SENSITIVE = []
       include Aws::Structure
@@ -2217,6 +2290,13 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] next_token
+    #   If your initial `ListTracksRequest` operation returns a `nextToken`,
+    #   you can include the returned `nextToken` in following
+    #   `ListTracksRequest` operations, which returns results in the next
+    #   page.
+    #   @return [String]
+    #
     # @!attribute [rw] max_results
     #   The maximum number of response records to return in each call. If
     #   the number of remaining response records exceeds the specified
@@ -2225,22 +2305,19 @@ module Aws::RedshiftServerless
     #   command with the returned marker value.
     #   @return [Integer]
     #
-    # @!attribute [rw] next_token
-    #   If your initial `ListTracksRequest` operation returns a `nextToken`,
-    #   you can include the returned `nextToken` in following
-    #   `ListTracksRequest` operations, which returns results in the next
-    #   page.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListTracksRequest AWS API Documentation
     #
     class ListTracksRequest < Struct.new(
-      :max_results,
-      :next_token)
+      :next_token,
+      :max_results)
       SENSITIVE = []
       include Aws::Structure
     end
 
+    # @!attribute [rw] tracks
+    #   The returned tracks.
+    #   @return [Array<Types::ServerlessTrack>]
+    #
     # @!attribute [rw] next_token
     #   When `nextToken` is returned, there are more results available. The
     #   value of `nextToken` is a unique pagination token for each page.
@@ -2248,32 +2325,15 @@ module Aws::RedshiftServerless
     #   page.
     #   @return [String]
     #
-    # @!attribute [rw] tracks
-    #   The returned tracks.
-    #   @return [Array<Types::ServerlessTrack>]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListTracksResponse AWS API Documentation
     #
     class ListTracksResponse < Struct.new(
-      :next_token,
-      :tracks)
+      :tracks,
+      :next_token)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] max_results
-    #   An optional parameter that specifies the maximum number of results
-    #   to return. You can use `nextToken` to get the next page of results.
-    #   The default is 100.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] next_token
-    #   If your initial `ListUsageLimits` operation returns a `nextToken`,
-    #   you can include the returned `nextToken` in following
-    #   `ListUsageLimits` operations, which returns results in the next
-    #   page.
-    #   @return [String]
-    #
     # @!attribute [rw] resource_arn
     #   The Amazon Resource Name (ARN) associated with the resource whose
     #   usage limits you want to list.
@@ -2283,17 +2343,34 @@ module Aws::RedshiftServerless
     #   The Amazon Redshift Serverless feature whose limits you want to see.
     #   @return [String]
     #
+    # @!attribute [rw] next_token
+    #   If your initial `ListUsageLimits` operation returns a `nextToken`,
+    #   you can include the returned `nextToken` in following
+    #   `ListUsageLimits` operations, which returns results in the next
+    #   page.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   An optional parameter that specifies the maximum number of results
+    #   to return. You can use `nextToken` to get the next page of results.
+    #   The default is 100.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListUsageLimitsRequest AWS API Documentation
     #
     class ListUsageLimitsRequest < Struct.new(
-      :max_results,
-      :next_token,
       :resource_arn,
-      :usage_type)
+      :usage_type,
+      :next_token,
+      :max_results)
       SENSITIVE = []
       include Aws::Structure
     end
 
+    # @!attribute [rw] usage_limits
+    #   An array of returned usage limit objects.
+    #   @return [Array<Types::UsageLimit>]
+    #
     # @!attribute [rw] next_token
     #   When `nextToken` is returned, there are more results available. The
     #   value of `nextToken` is a unique pagination token for each page.
@@ -2301,30 +2378,26 @@ module Aws::RedshiftServerless
     #   page.
     #   @return [String]
     #
-    # @!attribute [rw] usage_limits
-    #   An array of returned usage limit objects.
-    #   @return [Array<Types::UsageLimit>]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListUsageLimitsResponse AWS API Documentation
     #
     class ListUsageLimitsResponse < Struct.new(
-      :next_token,
-      :usage_limits)
+      :usage_limits,
+      :next_token)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] max_results
-    #   An optional parameter that specifies the maximum number of results
-    #   to return. You can use `nextToken` to display the next page of
-    #   results.
-    #   @return [Integer]
-    #
     # @!attribute [rw] next_token
     #   If your initial ListWorkgroups operation returns a `nextToken`, you
     #   can include the returned `nextToken` in following ListNamespaces
     #   operations, which returns results in the next page.
     #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   An optional parameter that specifies the maximum number of results
+    #   to return. You can use `nextToken` to display the next page of
+    #   results.
+    #   @return [Integer]
     #
     # @!attribute [rw] owner_account
     #   The owner Amazon Web Services account for the Amazon Redshift
@@ -2334,8 +2407,8 @@ module Aws::RedshiftServerless
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListWorkgroupsRequest AWS API Documentation
     #
     class ListWorkgroupsRequest < Struct.new(
-      :max_results,
       :next_token,
+      :max_results,
       :owner_account)
       SENSITIVE = []
       include Aws::Structure
@@ -2363,16 +2436,12 @@ module Aws::RedshiftServerless
 
     # A collection of Amazon Redshift compute resources managed by Glue.
     #
-    # @!attribute [rw] creation_date
-    #   The creation date of the managed workgroup.
-    #   @return [Time]
+    # @!attribute [rw] managed_workgroup_name
+    #   The name of the managed workgroup.
+    #   @return [String]
     #
     # @!attribute [rw] managed_workgroup_id
     #   The unique identifier of the managed workgroup.
-    #   @return [String]
-    #
-    # @!attribute [rw] managed_workgroup_name
-    #   The name of the managed workgroup.
     #   @return [String]
     #
     # @!attribute [rw] source_arn
@@ -2384,73 +2453,23 @@ module Aws::RedshiftServerless
     #   The status of the managed workgroup.
     #   @return [String]
     #
+    # @!attribute [rw] creation_date
+    #   The creation date of the managed workgroup.
+    #   @return [Time]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ManagedWorkgroupListItem AWS API Documentation
     #
     class ManagedWorkgroupListItem < Struct.new(
-      :creation_date,
-      :managed_workgroup_id,
       :managed_workgroup_name,
+      :managed_workgroup_id,
       :source_arn,
-      :status)
+      :status,
+      :creation_date)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # A collection of database objects and users.
-    #
-    # @!attribute [rw] admin_password_secret_arn
-    #   The Amazon Resource Name (ARN) for the namespace's admin user
-    #   credentials secret.
-    #   @return [String]
-    #
-    # @!attribute [rw] admin_password_secret_kms_key_id
-    #   The ID of the Key Management Service (KMS) key used to encrypt and
-    #   store the namespace's admin credentials secret.
-    #   @return [String]
-    #
-    # @!attribute [rw] admin_username
-    #   The username of the administrator for the first database created in
-    #   the namespace.
-    #   @return [String]
-    #
-    # @!attribute [rw] catalog_arn
-    #   The Amazon Resource Name (ARN) of the Glue Data Catalog associated
-    #   with the namespace enabled with Amazon Redshift federated
-    #   permissions.
-    #   @return [String]
-    #
-    # @!attribute [rw] creation_date
-    #   The date of when the namespace was created.
-    #   @return [Time]
-    #
-    # @!attribute [rw] db_name
-    #   The name of the first database created in the namespace.
-    #   @return [String]
-    #
-    # @!attribute [rw] default_iam_role_arn
-    #   The Amazon Resource Name (ARN) of the IAM role to set as a default
-    #   in the namespace.
-    #   @return [String]
-    #
-    # @!attribute [rw] iam_roles
-    #   A list of IAM roles to associate with the namespace.
-    #   @return [Array<String>]
-    #
-    # @!attribute [rw] kms_key_id
-    #   The ID of the Amazon Web Services Key Management Service key used to
-    #   encrypt your data.
-    #   @return [String]
-    #
-    # @!attribute [rw] lakehouse_registration_status
-    #   The status of the lakehouse registration for the namespace.
-    #   Indicates whether the namespace is successfully registered with
-    #   Amazon Redshift federated permissions.
-    #   @return [String]
-    #
-    # @!attribute [rw] log_exports
-    #   The types of logs the namespace can export. Available export types
-    #   are User log, Connection log, and User activity log.
-    #   @return [Array<String>]
     #
     # @!attribute [rw] namespace_arn
     #   The Amazon Resource Name (ARN) associated with a namespace.
@@ -2471,41 +2490,112 @@ module Aws::RedshiftServerless
     #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html
     #   @return [String]
     #
+    # @!attribute [rw] admin_username
+    #   The username of the administrator for the first database created in
+    #   the namespace.
+    #   @return [String]
+    #
+    # @!attribute [rw] db_name
+    #   The name of the first database created in the namespace.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The ID of the Amazon Web Services Key Management Service key used to
+    #   encrypt your data.
+    #   @return [String]
+    #
+    # @!attribute [rw] default_iam_role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role to set as a default
+    #   in the namespace.
+    #   @return [String]
+    #
+    # @!attribute [rw] iam_roles
+    #   A list of IAM roles to associate with the namespace.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] log_exports
+    #   The types of logs the namespace can export. Available export types
+    #   are User log, Connection log, and User activity log.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] status
+    #   The status of the namespace.
+    #   @return [String]
+    #
+    # @!attribute [rw] creation_date
+    #   The date of when the namespace was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] admin_password_secret_arn
+    #   The Amazon Resource Name (ARN) for the namespace's admin user
+    #   credentials secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] admin_password_secret_kms_key_id
+    #   The ID of the Key Management Service (KMS) key used to encrypt and
+    #   store the namespace's admin credentials secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] lakehouse_registration_status
+    #   The status of the lakehouse registration for the namespace.
+    #   Indicates whether the namespace is successfully registered with
+    #   Amazon Redshift federated permissions.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog_arn
+    #   The Amazon Resource Name (ARN) of the Glue Data Catalog associated
+    #   with the namespace enabled with Amazon Redshift federated
+    #   permissions.
+    #   @return [String]
+    #
     # @!attribute [rw] s3_table_publish_status
     #   The current Amazon S3 Tables log-publishing status for the
     #   namespace. Not returned when S3 Tables publishing has never been
     #   configured for the namespace.
     #   @return [Types::S3TablePublishStatus]
     #
-    # @!attribute [rw] status
-    #   The status of the namespace.
-    #   @return [String]
+    # @!attribute [rw] identity_configuration
+    #   The identity configuration of the namespace.
+    #   @return [Types::IdentityConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/Namespace AWS API Documentation
     #
     class Namespace < Struct.new(
-      :admin_password_secret_arn,
-      :admin_password_secret_kms_key_id,
-      :admin_username,
-      :catalog_arn,
-      :creation_date,
-      :db_name,
-      :default_iam_role_arn,
-      :iam_roles,
-      :kms_key_id,
-      :lakehouse_registration_status,
-      :log_exports,
       :namespace_arn,
       :namespace_id,
       :namespace_name,
+      :admin_username,
+      :db_name,
+      :kms_key_id,
+      :default_iam_role_arn,
+      :iam_roles,
+      :log_exports,
+      :status,
+      :creation_date,
+      :admin_password_secret_arn,
+      :admin_password_secret_kms_key_id,
+      :lakehouse_registration_status,
+      :catalog_arn,
       :s3_table_publish_status,
-      :status)
+      :identity_configuration)
       SENSITIVE = [:admin_username]
       include Aws::Structure
     end
 
     # Contains information about a network interface in an Amazon Redshift
     # Serverless managed VPC endpoint.
+    #
+    # @!attribute [rw] network_interface_id
+    #   The unique identifier of the network interface.
+    #   @return [String]
+    #
+    # @!attribute [rw] subnet_id
+    #   The unique identifier of the subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] private_ip_address
+    #   The IPv4 address of the network interface within the subnet.
+    #   @return [String]
     #
     # @!attribute [rw] availability_zone
     #   The availability Zone.
@@ -2515,32 +2605,24 @@ module Aws::RedshiftServerless
     #   The IPv6 address of the network interface within the subnet.
     #   @return [String]
     #
-    # @!attribute [rw] network_interface_id
-    #   The unique identifier of the network interface.
-    #   @return [String]
-    #
-    # @!attribute [rw] private_ip_address
-    #   The IPv4 address of the network interface within the subnet.
-    #   @return [String]
-    #
-    # @!attribute [rw] subnet_id
-    #   The unique identifier of the subnet.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/NetworkInterface AWS API Documentation
     #
     class NetworkInterface < Struct.new(
-      :availability_zone,
-      :ipv6_address,
       :network_interface_id,
+      :subnet_id,
       :private_ip_address,
-      :subnet_id)
+      :availability_zone,
+      :ipv6_address)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # An object that represents the price performance target settings for
     # the workgroup.
+    #
+    # @!attribute [rw] status
+    #   Whether the price performance target is enabled for the workgroup.
+    #   @return [String]
     #
     # @!attribute [rw] level
     #   The target price performance level for the workgroup. Valid values
@@ -2549,19 +2631,20 @@ module Aws::RedshiftServerless
     #   HIGH\_PERFORMANCE.
     #   @return [Integer]
     #
-    # @!attribute [rw] status
-    #   Whether the price performance target is enabled for the workgroup.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/PerformanceTarget AWS API Documentation
     #
     class PerformanceTarget < Struct.new(
-      :level,
-      :status)
+      :status,
+      :level)
       SENSITIVE = []
       include Aws::Structure
     end
 
+    # @!attribute [rw] resource_arn
+    #   The Amazon Resource Name (ARN) of the account to create or update a
+    #   resource policy for.
+    #   @return [String]
+    #
     # @!attribute [rw] policy
     #   The policy to create or update. For example, the following policy
     #   grants a user authorization to restore a snapshot.
@@ -2573,16 +2656,11 @@ module Aws::RedshiftServerless
     #   "Allow" }]}"`
     #   @return [String]
     #
-    # @!attribute [rw] resource_arn
-    #   The Amazon Resource Name (ARN) of the account to create or update a
-    #   resource policy for.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/PutResourcePolicyRequest AWS API Documentation
     #
     class PutResourcePolicyRequest < Struct.new(
-      :policy,
-      :resource_arn)
+      :resource_arn,
+      :policy)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2602,40 +2680,40 @@ module Aws::RedshiftServerless
     # The automatically created recovery point of a namespace. Recovery
     # points are created every 30 minutes and kept for 24 hours.
     #
-    # @!attribute [rw] namespace_arn
-    #   The Amazon Resource Name (ARN) of the namespace the recovery point
-    #   is associated with.
-    #   @return [String]
-    #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace the recovery point is associated with.
+    # @!attribute [rw] recovery_point_id
+    #   The unique identifier of the recovery point.
     #   @return [String]
     #
     # @!attribute [rw] recovery_point_create_time
     #   The time the recovery point is created.
     #   @return [Time]
     #
-    # @!attribute [rw] recovery_point_id
-    #   The unique identifier of the recovery point.
-    #   @return [String]
-    #
     # @!attribute [rw] total_size_in_mega_bytes
     #   The total size of the data in the recovery point in megabytes.
     #   @return [Float]
+    #
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace the recovery point is associated with.
+    #   @return [String]
     #
     # @!attribute [rw] workgroup_name
     #   The name of the workgroup the recovery point is associated with.
     #   @return [String]
     #
+    # @!attribute [rw] namespace_arn
+    #   The Amazon Resource Name (ARN) of the namespace the recovery point
+    #   is associated with.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RecoveryPoint AWS API Documentation
     #
     class RecoveryPoint < Struct.new(
-      :namespace_arn,
-      :namespace_name,
-      :recovery_point_create_time,
       :recovery_point_id,
+      :recovery_point_create_time,
       :total_size_in_mega_bytes,
-      :workgroup_name)
+      :namespace_name,
+      :workgroup_name,
+      :namespace_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2645,33 +2723,33 @@ module Aws::RedshiftServerless
     # Units (RPUs) for a year at a discount from Serverless on-demand (OD)
     # rates.
     #
-    # @!attribute [rw] capacity
-    #   The number of Redshift Processing Units (RPUs) to reserve.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] end_date
-    #   The end date for the serverless reservation. This date is one year
-    #   after the start date that you specify.
-    #   @return [Time]
-    #
-    # @!attribute [rw] offering
-    #   The type of offering for the reservation. The offering class
-    #   determines the payment schedule for the reservation.
-    #   @return [Types::ReservationOffering]
+    # @!attribute [rw] reservation_id
+    #   The identifier that uniquely identifies the serverless reservation.
+    #   @return [String]
     #
     # @!attribute [rw] reservation_arn
     #   The Amazon Resource Name (ARN) that uniquely identifies the
     #   serverless reservation.
     #   @return [String]
     #
-    # @!attribute [rw] reservation_id
-    #   The identifier that uniquely identifies the serverless reservation.
-    #   @return [String]
-    #
     # @!attribute [rw] start_date
     #   The start date for the serverless reservation. This is the date you
     #   created the reservation.
     #   @return [Time]
+    #
+    # @!attribute [rw] end_date
+    #   The end date for the serverless reservation. This date is one year
+    #   after the start date that you specify.
+    #   @return [Time]
+    #
+    # @!attribute [rw] capacity
+    #   The number of Redshift Processing Units (RPUs) to reserve.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] offering
+    #   The type of offering for the reservation. The offering class
+    #   determines the payment schedule for the reservation.
+    #   @return [Types::ReservationOffering]
     #
     # @!attribute [rw] status
     #   The status of the reservation. Possible values include the
@@ -2689,12 +2767,12 @@ module Aws::RedshiftServerless
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/Reservation AWS API Documentation
     #
     class Reservation < Struct.new(
-      :capacity,
-      :end_date,
-      :offering,
-      :reservation_arn,
       :reservation_id,
+      :reservation_arn,
       :start_date,
+      :end_date,
+      :capacity,
+      :offering,
       :status)
       SENSITIVE = []
       include Aws::Structure
@@ -2703,8 +2781,8 @@ module Aws::RedshiftServerless
     # The class of offering for the reservation. The offering class
     # determines the payment schedule for the reservation.
     #
-    # @!attribute [rw] currency_code
-    #   The currency code for the offering.
+    # @!attribute [rw] offering_id
+    #   The offering identifier.
     #   @return [String]
     #
     # @!attribute [rw] duration
@@ -2712,31 +2790,31 @@ module Aws::RedshiftServerless
     #   RPUs.
     #   @return [Integer]
     #
+    # @!attribute [rw] upfront_charge
+    #   The up-front price you are charged for the reservation.
+    #   @return [Float]
+    #
     # @!attribute [rw] hourly_charge
     #   The rate you are charged for each hour the reservation is active.
     #   @return [Float]
     #
-    # @!attribute [rw] offering_id
-    #   The offering identifier.
+    # @!attribute [rw] currency_code
+    #   The currency code for the offering.
     #   @return [String]
     #
     # @!attribute [rw] offering_type
     #   Determines the payment schedule for the reservation.
     #   @return [String]
     #
-    # @!attribute [rw] upfront_charge
-    #   The up-front price you are charged for the reservation.
-    #   @return [Float]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ReservationOffering AWS API Documentation
     #
     class ReservationOffering < Struct.new(
-      :currency_code,
-      :duration,
-      :hourly_charge,
       :offering_id,
-      :offering_type,
-      :upfront_charge)
+      :duration,
+      :upfront_charge,
+      :hourly_charge,
+      :currency_code,
+      :offering_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2762,23 +2840,35 @@ module Aws::RedshiftServerless
     # The resource policy object. Currently, you can use policies to share
     # snapshots across Amazon Web Services accounts.
     #
-    # @!attribute [rw] policy
-    #   The resource policy.
-    #   @return [String]
-    #
     # @!attribute [rw] resource_arn
     #   The Amazon Resource Name (ARN) of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy
+    #   The resource policy.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ResourcePolicy AWS API Documentation
     #
     class ResourcePolicy < Struct.new(
-      :policy,
-      :resource_arn)
+      :resource_arn,
+      :policy)
       SENSITIVE = []
       include Aws::Structure
     end
 
+    # @!attribute [rw] recovery_point_id
+    #   The unique identifier of the recovery point to restore from.
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace to restore data into.
+    #   @return [String]
+    #
+    # @!attribute [rw] workgroup_name
+    #   The name of the workgroup used to restore data.
+    #   @return [String]
+    #
     # @!attribute [rw] maintain_integration
     #   If `true`, maintain existing data sharing, zero-ETL and S3 event
     #   integrations when restoring. Otherwise, integrations will not be
@@ -2788,46 +2878,68 @@ module Aws::RedshiftServerless
     #   Default: true
     #   @return [Boolean]
     #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace to restore data into.
-    #   @return [String]
-    #
-    # @!attribute [rw] recovery_point_id
-    #   The unique identifier of the recovery point to restore from.
-    #   @return [String]
-    #
-    # @!attribute [rw] workgroup_name
-    #   The name of the workgroup used to restore data.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RestoreFromRecoveryPointRequest AWS API Documentation
     #
     class RestoreFromRecoveryPointRequest < Struct.new(
-      :maintain_integration,
-      :namespace_name,
       :recovery_point_id,
-      :workgroup_name)
+      :namespace_name,
+      :workgroup_name,
+      :maintain_integration)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] namespace
-    #   The namespace that data was restored into.
-    #   @return [Types::Namespace]
-    #
     # @!attribute [rw] recovery_point_id
     #   The unique identifier of the recovery point used for the restore.
     #   @return [String]
     #
+    # @!attribute [rw] namespace
+    #   The namespace that data was restored into.
+    #   @return [Types::Namespace]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RestoreFromRecoveryPointResponse AWS API Documentation
     #
     class RestoreFromRecoveryPointResponse < Struct.new(
-      :namespace,
-      :recovery_point_id)
+      :recovery_point_id,
+      :namespace)
       SENSITIVE = []
       include Aws::Structure
     end
 
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace to restore the snapshot to.
+    #   @return [String]
+    #
+    # @!attribute [rw] workgroup_name
+    #   The name of the workgroup used to restore the snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] snapshot_name
+    #   The name of the snapshot to restore from. Must not be specified at
+    #   the same time as `snapshotArn`.
+    #   @return [String]
+    #
+    # @!attribute [rw] snapshot_arn
+    #   The Amazon Resource Name (ARN) of the snapshot to restore from.
+    #   Required if restoring from a provisioned cluster to Amazon Redshift
+    #   Serverless. Must not be specified at the same time as
+    #   `snapshotName`.
+    #
+    #   The format of the ARN is
+    #   arn:aws:redshift:&lt;region&gt;:&lt;account\_id&gt;:snapshot:&lt;cluster\_identifier&gt;/&lt;snapshot\_identifier&gt;.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_account
+    #   The Amazon Web Services account that owns the snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] manage_admin_password
+    #   If `true`, Amazon Redshift uses Secrets Manager to manage the
+    #   restored snapshot's admin credentials. If `MmanageAdminPassword` is
+    #   false or not set, Amazon Redshift uses the admin credentials that
+    #   the namespace or cluster had at the time the snapshot was taken.
+    #   @return [Boolean]
+    #
     # @!attribute [rw] admin_password_secret_kms_key_id
     #   The ID of the Key Management Service (KMS) key used to encrypt and
     #   store the namespace's admin credentials secret.
@@ -2842,90 +2954,50 @@ module Aws::RedshiftServerless
     #   Default: true
     #   @return [Boolean]
     #
-    # @!attribute [rw] manage_admin_password
-    #   If `true`, Amazon Redshift uses Secrets Manager to manage the
-    #   restored snapshot's admin credentials. If `MmanageAdminPassword` is
-    #   false or not set, Amazon Redshift uses the admin credentials that
-    #   the namespace or cluster had at the time the snapshot was taken.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace to restore the snapshot to.
-    #   @return [String]
-    #
-    # @!attribute [rw] owner_account
-    #   The Amazon Web Services account that owns the snapshot.
-    #   @return [String]
-    #
-    # @!attribute [rw] snapshot_arn
-    #   The Amazon Resource Name (ARN) of the snapshot to restore from.
-    #   Required if restoring from a provisioned cluster to Amazon Redshift
-    #   Serverless. Must not be specified at the same time as
-    #   `snapshotName`.
-    #
-    #   The format of the ARN is
-    #   arn:aws:redshift:&lt;region&gt;:&lt;account\_id&gt;:snapshot:&lt;cluster\_identifier&gt;/&lt;snapshot\_identifier&gt;.
-    #   @return [String]
-    #
-    # @!attribute [rw] snapshot_name
-    #   The name of the snapshot to restore from. Must not be specified at
-    #   the same time as `snapshotArn`.
-    #   @return [String]
-    #
-    # @!attribute [rw] workgroup_name
-    #   The name of the workgroup used to restore the snapshot.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RestoreFromSnapshotRequest AWS API Documentation
     #
     class RestoreFromSnapshotRequest < Struct.new(
-      :admin_password_secret_kms_key_id,
-      :maintain_integration,
-      :manage_admin_password,
       :namespace_name,
-      :owner_account,
-      :snapshot_arn,
+      :workgroup_name,
       :snapshot_name,
-      :workgroup_name)
+      :snapshot_arn,
+      :owner_account,
+      :manage_admin_password,
+      :admin_password_secret_kms_key_id,
+      :maintain_integration)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] namespace
-    #   A collection of database objects and users.
-    #   @return [Types::Namespace]
+    # @!attribute [rw] snapshot_name
+    #   The name of the snapshot used to restore the namespace.
+    #   @return [String]
     #
     # @!attribute [rw] owner_account
     #   The owner Amazon Web Services; account of the snapshot that was
     #   restored.
     #   @return [String]
     #
-    # @!attribute [rw] snapshot_name
-    #   The name of the snapshot used to restore the namespace.
-    #   @return [String]
+    # @!attribute [rw] namespace
+    #   A collection of database objects and users.
+    #   @return [Types::Namespace]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RestoreFromSnapshotResponse AWS API Documentation
     #
     class RestoreFromSnapshotResponse < Struct.new(
-      :namespace,
+      :snapshot_name,
       :owner_account,
-      :snapshot_name)
+      :namespace)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] activate_case_sensitive_identifier
-    #   Indicates whether name identifiers for database, schema, and table
-    #   are case sensitive. If true, the names are case sensitive. If false,
-    #   the names are not case sensitive. The default is false.
-    #   @return [Boolean]
-    #
     # @!attribute [rw] namespace_name
     #   Namespace of the recovery point to restore from.
     #   @return [String]
     #
-    # @!attribute [rw] new_table_name
-    #   The name of the table to create from the restore operation.
+    # @!attribute [rw] workgroup_name
+    #   The workgroup to restore the table to.
     #   @return [String]
     #
     # @!attribute [rw] recovery_point_id
@@ -2954,23 +3026,29 @@ module Aws::RedshiftServerless
     #   The name of the schema to restore the table to.
     #   @return [String]
     #
-    # @!attribute [rw] workgroup_name
-    #   The workgroup to restore the table to.
+    # @!attribute [rw] new_table_name
+    #   The name of the table to create from the restore operation.
     #   @return [String]
+    #
+    # @!attribute [rw] activate_case_sensitive_identifier
+    #   Indicates whether name identifiers for database, schema, and table
+    #   are case sensitive. If true, the names are case sensitive. If false,
+    #   the names are not case sensitive. The default is false.
+    #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RestoreTableFromRecoveryPointRequest AWS API Documentation
     #
     class RestoreTableFromRecoveryPointRequest < Struct.new(
-      :activate_case_sensitive_identifier,
       :namespace_name,
-      :new_table_name,
+      :workgroup_name,
       :recovery_point_id,
       :source_database_name,
       :source_schema_name,
       :source_table_name,
       :target_database_name,
       :target_schema_name,
-      :workgroup_name)
+      :new_table_name,
+      :activate_case_sensitive_identifier)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2987,18 +3065,12 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] activate_case_sensitive_identifier
-    #   Indicates whether name identifiers for database, schema, and table
-    #   are case sensitive. If true, the names are case sensitive. If false,
-    #   the names are not case sensitive. The default is false.
-    #   @return [Boolean]
-    #
     # @!attribute [rw] namespace_name
     #   The namespace of the snapshot to restore from.
     #   @return [String]
     #
-    # @!attribute [rw] new_table_name
-    #   The name of the table to create from the restore operation.
+    # @!attribute [rw] workgroup_name
+    #   The workgroup to restore the table to.
     #   @return [String]
     #
     # @!attribute [rw] snapshot_name
@@ -3027,23 +3099,29 @@ module Aws::RedshiftServerless
     #   The name of the schema to restore the table to.
     #   @return [String]
     #
-    # @!attribute [rw] workgroup_name
-    #   The workgroup to restore the table to.
+    # @!attribute [rw] new_table_name
+    #   The name of the table to create from the restore operation.
     #   @return [String]
+    #
+    # @!attribute [rw] activate_case_sensitive_identifier
+    #   Indicates whether name identifiers for database, schema, and table
+    #   are case sensitive. If true, the names are case sensitive. If false,
+    #   the names are not case sensitive. The default is false.
+    #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RestoreTableFromSnapshotRequest AWS API Documentation
     #
     class RestoreTableFromSnapshotRequest < Struct.new(
-      :activate_case_sensitive_identifier,
       :namespace_name,
-      :new_table_name,
+      :workgroup_name,
       :snapshot_name,
       :source_database_name,
       :source_schema_name,
       :source_table_name,
       :target_database_name,
       :target_schema_name,
-      :workgroup_name)
+      :new_table_name,
+      :activate_case_sensitive_identifier)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3064,6 +3142,19 @@ module Aws::RedshiftServerless
     # Describes the state of Amazon S3 Tables system-table log publishing
     # for a namespace.
     #
+    # @!attribute [rw] s3_tables
+    #   The system tables currently being published.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] s3_table_namespace
+    #   The identifier of the namespace in the S3 table bucket that holds
+    #   the published tables.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_table_granularity
+    #   The scope currently in effect. Values are `namespace` or `account`.
+    #   @return [String]
+    #
     # @!attribute [rw] enabled_all
     #   `true` when the namespace is enrolled in every current and future
     #   system table rather than an explicit list of tables.
@@ -3075,27 +3166,14 @@ module Aws::RedshiftServerless
     #   ingested is absent from the map. Use it to judge data freshness.
     #   @return [Hash<String,String>]
     #
-    # @!attribute [rw] s3_table_granularity
-    #   The scope currently in effect. Values are `namespace` or `account`.
-    #   @return [String]
-    #
-    # @!attribute [rw] s3_table_namespace
-    #   The identifier of the namespace in the S3 table bucket that holds
-    #   the published tables.
-    #   @return [String]
-    #
-    # @!attribute [rw] s3_tables
-    #   The system tables currently being published.
-    #   @return [Array<String>]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/S3TablePublishStatus AWS API Documentation
     #
     class S3TablePublishStatus < Struct.new(
-      :enabled_all,
-      :last_ingestion_times,
-      :s3_table_granularity,
+      :s3_tables,
       :s3_table_namespace,
-      :s3_tables)
+      :s3_table_granularity,
+      :enabled_all,
+      :last_ingestion_times)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3164,33 +3242,8 @@ module Aws::RedshiftServerless
 
     # The returned scheduled action object.
     #
-    # @!attribute [rw] end_time
-    #   The end time of
-    #   @return [Time]
-    #
-    # @!attribute [rw] namespace_name
-    #   The end time in UTC when the schedule is no longer active. After
-    #   this time, the scheduled action does not trigger.
-    #   @return [String]
-    #
-    # @!attribute [rw] next_invocations
-    #   An array of timestamps of when the next scheduled actions will
-    #   trigger.
-    #   @return [Array<Time>]
-    #
-    # @!attribute [rw] role_arn
-    #   The ARN of the IAM role to assume to run the scheduled action. This
-    #   IAM role must have permission to run the Amazon Redshift Serverless
-    #   API operation in the scheduled action. This IAM role must allow the
-    #   Amazon Redshift scheduler to schedule creating snapshots. (Principal
-    #   scheduler.redshift.amazonaws.com) to assume permissions on your
-    #   behalf. For more information about the IAM role to use with the
-    #   Amazon Redshift scheduler, see [Using Identity-Based Policies for
-    #   Amazon Redshift][1] in the Amazon Redshift Management Guide
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html
+    # @!attribute [rw] scheduled_action_name
+    #   The name of the scheduled action.
     #   @return [String]
     #
     # @!attribute [rw] schedule
@@ -3215,12 +3268,28 @@ module Aws::RedshiftServerless
     #   The description of the scheduled action.
     #   @return [String]
     #
-    # @!attribute [rw] scheduled_action_name
-    #   The name of the scheduled action.
+    # @!attribute [rw] next_invocations
+    #   An array of timestamps of when the next scheduled actions will
+    #   trigger.
+    #   @return [Array<Time>]
+    #
+    # @!attribute [rw] role_arn
+    #   The ARN of the IAM role to assume to run the scheduled action. This
+    #   IAM role must have permission to run the Amazon Redshift Serverless
+    #   API operation in the scheduled action. This IAM role must allow the
+    #   Amazon Redshift scheduler to schedule creating snapshots. (Principal
+    #   scheduler.redshift.amazonaws.com) to assume permissions on your
+    #   behalf. For more information about the IAM role to use with the
+    #   Amazon Redshift scheduler, see [Using Identity-Based Policies for
+    #   Amazon Redshift][1] in the Amazon Redshift Management Guide
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html
     #   @return [String]
     #
-    # @!attribute [rw] scheduled_action_uuid
-    #   The uuid of the scheduled action.
+    # @!attribute [rw] state
+    #   The state of the scheduled action.
     #   @return [String]
     #
     # @!attribute [rw] start_time
@@ -3228,9 +3297,9 @@ module Aws::RedshiftServerless
     #   the scheduled action does not trigger.
     #   @return [Time]
     #
-    # @!attribute [rw] state
-    #   The state of the scheduled action.
-    #   @return [String]
+    # @!attribute [rw] end_time
+    #   The end time of
+    #   @return [Time]
     #
     # @!attribute [rw] target_action
     #   A JSON format string of the Amazon Redshift Serverless API operation
@@ -3242,20 +3311,29 @@ module Aws::RedshiftServerless
     #   "retentionPeriod": "1"}}"`
     #   @return [Types::TargetAction]
     #
+    # @!attribute [rw] namespace_name
+    #   The end time in UTC when the schedule is no longer active. After
+    #   this time, the scheduled action does not trigger.
+    #   @return [String]
+    #
+    # @!attribute [rw] scheduled_action_uuid
+    #   The uuid of the scheduled action.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ScheduledActionResponse AWS API Documentation
     #
     class ScheduledActionResponse < Struct.new(
-      :end_time,
-      :namespace_name,
-      :next_invocations,
-      :role_arn,
+      :scheduled_action_name,
       :schedule,
       :scheduled_action_description,
-      :scheduled_action_name,
-      :scheduled_action_uuid,
-      :start_time,
+      :next_invocations,
+      :role_arn,
       :state,
-      :target_action)
+      :start_time,
+      :end_time,
+      :target_action,
+      :namespace_name,
+      :scheduled_action_uuid)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3270,20 +3348,20 @@ module Aws::RedshiftServerless
     #   The name of the track. Valid values are `current` and `trailing`.
     #   @return [String]
     #
-    # @!attribute [rw] update_targets
-    #   An array of `UpdateTarget` objects to update with the track.
-    #   @return [Array<Types::UpdateTarget>]
-    #
     # @!attribute [rw] workgroup_version
     #   The workgroup version number for the workgroup release.
     #   @return [String]
+    #
+    # @!attribute [rw] update_targets
+    #   An array of `UpdateTarget` objects to update with the track.
+    #   @return [Array<Types::UpdateTarget>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ServerlessTrack AWS API Documentation
     #
     class ServerlessTrack < Struct.new(
       :track_name,
-      :update_targets,
-      :workgroup_version)
+      :workgroup_version,
+      :update_targets)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3303,33 +3381,46 @@ module Aws::RedshiftServerless
 
     # A snapshot object that contains databases.
     #
-    # @!attribute [rw] accounts_with_provisioned_restore_access
-    #   All of the Amazon Web Services accounts that have access to restore
-    #   a snapshot to a provisioned cluster.
-    #   @return [Array<String>]
-    #
-    # @!attribute [rw] accounts_with_restore_access
-    #   All of the Amazon Web Services accounts that have access to restore
-    #   a snapshot to a namespace.
-    #   @return [Array<String>]
-    #
-    # @!attribute [rw] actual_incremental_backup_size_in_mega_bytes
-    #   The size of the incremental backup in megabytes.
-    #   @return [Float]
-    #
-    # @!attribute [rw] admin_password_secret_arn
-    #   The Amazon Resource Name (ARN) for the namespace's admin user
-    #   credentials secret.
+    # @!attribute [rw] namespace_name
+    #   The name of the namepsace.
     #   @return [String]
     #
-    # @!attribute [rw] admin_password_secret_kms_key_id
-    #   The ID of the Key Management Service (KMS) key used to encrypt and
-    #   store the namespace's admin credentials secret.
+    # @!attribute [rw] namespace_arn
+    #   The Amazon Resource Name (ARN) of the namespace the snapshot was
+    #   created from.
     #   @return [String]
+    #
+    # @!attribute [rw] snapshot_name
+    #   The name of the snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] snapshot_create_time
+    #   The timestamp of when the snapshot was created.
+    #   @return [Time]
     #
     # @!attribute [rw] admin_username
     #   The username of the database within a snapshot.
     #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The unique identifier of the KMS key used to encrypt the snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_account
+    #   The owner Amazon Web Services; account of the snapshot.
+    #   @return [String]
+    #
+    # @!attribute [rw] total_backup_size_in_mega_bytes
+    #   The total size, in megabytes, of how big the snapshot is.
+    #   @return [Float]
+    #
+    # @!attribute [rw] actual_incremental_backup_size_in_mega_bytes
+    #   The size of the incremental backup in megabytes.
+    #   @return [Float]
     #
     # @!attribute [rw] backup_progress_in_mega_bytes
     #   The size in megabytes of the data that has been backed up to a
@@ -3341,49 +3432,20 @@ module Aws::RedshiftServerless
     #   second.
     #   @return [Float]
     #
-    # @!attribute [rw] elapsed_time_in_seconds
-    #   The amount of time it took to back up data into a snapshot.
-    #   @return [Integer]
-    #
     # @!attribute [rw] estimated_seconds_to_completion
     #   The estimated amount of seconds until the snapshot completes backup.
     #   @return [Integer]
     #
-    # @!attribute [rw] kms_key_id
-    #   The unique identifier of the KMS key used to encrypt the snapshot.
-    #   @return [String]
-    #
-    # @!attribute [rw] namespace_arn
-    #   The Amazon Resource Name (ARN) of the namespace the snapshot was
-    #   created from.
-    #   @return [String]
-    #
-    # @!attribute [rw] namespace_name
-    #   The name of the namepsace.
-    #   @return [String]
-    #
-    # @!attribute [rw] owner_account
-    #   The owner Amazon Web Services; account of the snapshot.
-    #   @return [String]
-    #
-    # @!attribute [rw] snapshot_arn
-    #   The Amazon Resource Name (ARN) of the snapshot.
-    #   @return [String]
-    #
-    # @!attribute [rw] snapshot_create_time
-    #   The timestamp of when the snapshot was created.
-    #   @return [Time]
-    #
-    # @!attribute [rw] snapshot_name
-    #   The name of the snapshot.
-    #   @return [String]
-    #
-    # @!attribute [rw] snapshot_remaining_days
-    #   The amount of days until the snapshot is deleted.
+    # @!attribute [rw] elapsed_time_in_seconds
+    #   The amount of time it took to back up data into a snapshot.
     #   @return [Integer]
     #
     # @!attribute [rw] snapshot_retention_period
     #   The period of time, in days, of how long the snapshot is retained.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] snapshot_remaining_days
+    #   The amount of days until the snapshot is deleted.
     #   @return [Integer]
     #
     # @!attribute [rw] snapshot_retention_start_time
@@ -3391,39 +3453,55 @@ module Aws::RedshiftServerless
     #   retained.
     #   @return [Time]
     #
-    # @!attribute [rw] status
-    #   The status of the snapshot.
+    # @!attribute [rw] snapshot_arn
+    #   The Amazon Resource Name (ARN) of the snapshot.
     #   @return [String]
     #
-    # @!attribute [rw] total_backup_size_in_mega_bytes
-    #   The total size, in megabytes, of how big the snapshot is.
-    #   @return [Float]
+    # @!attribute [rw] accounts_with_restore_access
+    #   All of the Amazon Web Services accounts that have access to restore
+    #   a snapshot to a namespace.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] accounts_with_provisioned_restore_access
+    #   All of the Amazon Web Services accounts that have access to restore
+    #   a snapshot to a provisioned cluster.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] admin_password_secret_arn
+    #   The Amazon Resource Name (ARN) for the namespace's admin user
+    #   credentials secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] admin_password_secret_kms_key_id
+    #   The ID of the Key Management Service (KMS) key used to encrypt and
+    #   store the namespace's admin credentials secret.
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/Snapshot AWS API Documentation
     #
     class Snapshot < Struct.new(
-      :accounts_with_provisioned_restore_access,
-      :accounts_with_restore_access,
-      :actual_incremental_backup_size_in_mega_bytes,
-      :admin_password_secret_arn,
-      :admin_password_secret_kms_key_id,
+      :namespace_name,
+      :namespace_arn,
+      :snapshot_name,
+      :snapshot_create_time,
       :admin_username,
+      :status,
+      :kms_key_id,
+      :owner_account,
+      :total_backup_size_in_mega_bytes,
+      :actual_incremental_backup_size_in_mega_bytes,
       :backup_progress_in_mega_bytes,
       :current_backup_rate_in_mega_bytes_per_second,
-      :elapsed_time_in_seconds,
       :estimated_seconds_to_completion,
-      :kms_key_id,
-      :namespace_arn,
-      :namespace_name,
-      :owner_account,
-      :snapshot_arn,
-      :snapshot_create_time,
-      :snapshot_name,
-      :snapshot_remaining_days,
+      :elapsed_time_in_seconds,
       :snapshot_retention_period,
+      :snapshot_remaining_days,
       :snapshot_retention_start_time,
-      :status,
-      :total_backup_size_in_mega_bytes)
+      :snapshot_arn,
+      :accounts_with_restore_access,
+      :accounts_with_provisioned_restore_access,
+      :admin_password_secret_arn,
+      :admin_password_secret_kms_key_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3431,13 +3509,12 @@ module Aws::RedshiftServerless
     # The object that you configure to copy snapshots from one namespace to
     # a namespace in another Amazon Web Services Region.
     #
-    # @!attribute [rw] destination_kms_key_id
-    #   The ID of the KMS key to use to encrypt your snapshots in the
-    #   destination Amazon Web Services Region.
+    # @!attribute [rw] snapshot_copy_configuration_id
+    #   The ID of the snapshot copy configuration object.
     #   @return [String]
     #
-    # @!attribute [rw] destination_region
-    #   The destination Amazon Web Services Region to copy snapshots to.
+    # @!attribute [rw] snapshot_copy_configuration_arn
+    #   The ARN of the snapshot copy configuration object.
     #   @return [String]
     #
     # @!attribute [rw] namespace_name
@@ -3445,12 +3522,8 @@ module Aws::RedshiftServerless
     #   Amazon Web Services Region.
     #   @return [String]
     #
-    # @!attribute [rw] snapshot_copy_configuration_arn
-    #   The ARN of the snapshot copy configuration object.
-    #   @return [String]
-    #
-    # @!attribute [rw] snapshot_copy_configuration_id
-    #   The ID of the snapshot copy configuration object.
+    # @!attribute [rw] destination_region
+    #   The destination Amazon Web Services Region to copy snapshots to.
     #   @return [String]
     #
     # @!attribute [rw] snapshot_retention_period
@@ -3458,20 +3531,66 @@ module Aws::RedshiftServerless
     #   Amazon Web Services Region.
     #   @return [Integer]
     #
+    # @!attribute [rw] destination_kms_key_id
+    #   The ID of the KMS key to use to encrypt your snapshots in the
+    #   destination Amazon Web Services Region.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/SnapshotCopyConfiguration AWS API Documentation
     #
     class SnapshotCopyConfiguration < Struct.new(
-      :destination_kms_key_id,
-      :destination_region,
-      :namespace_name,
-      :snapshot_copy_configuration_arn,
       :snapshot_copy_configuration_id,
-      :snapshot_retention_period)
+      :snapshot_copy_configuration_arn,
+      :namespace_name,
+      :destination_region,
+      :snapshot_retention_period,
+      :destination_kms_key_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The system roles federation setting for a namespace, which controls
+    # the Amazon Redshift system-defined roles that an identity provider
+    # (IdP) group can grant to a TIP for IAM federated user with groups, and
+    # whether it is inherited from the account.
+    #
+    # @!attribute [rw] roles
+    #   The Amazon Redshift system-defined roles that an IdP group can grant
+    #   to a TIP for IAM federated user with groups. An empty list means no
+    #   system-defined roles. For the available roles, see [System-defined
+    #   roles][1] in the Amazon Redshift Database Developer Guide.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] inherited
+    #   Whether the system roles federation setting is inherited from the
+    #   account. If `false`, the account-level setting is overridden for
+    #   this namespace.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/SystemRolesFederationSetting AWS API Documentation
+    #
+    class SystemRolesFederationSetting < Struct.new(
+      :roles,
+      :inherited)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Contains information about a table restore request.
+    #
+    # @!attribute [rw] table_restore_request_id
+    #   The ID of the RestoreTableFromSnapshot request.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   A value that describes the current state of the table restore
+    #   request. Possible values are `SUCCEEDED`, `FAILED`, `CANCELED`,
+    #   `PENDING`, and `IN_PROGRESS`.
+    #   @return [String]
     #
     # @!attribute [rw] message
     #   A message that explains the returned status. For example, if the
@@ -3479,12 +3598,21 @@ module Aws::RedshiftServerless
     #   operation failed.
     #   @return [String]
     #
+    # @!attribute [rw] request_time
+    #   The time that the table restore request was made, in Universal
+    #   Coordinated Time (UTC).
+    #   @return [Time]
+    #
     # @!attribute [rw] namespace_name
     #   The namespace of the table being restored from.
     #   @return [String]
     #
-    # @!attribute [rw] new_table_name
-    #   The name of the table to create from the restore operation.
+    # @!attribute [rw] workgroup_name
+    #   The name of the workgroup being restored from.
+    #   @return [String]
+    #
+    # @!attribute [rw] snapshot_name
+    #   The name of the snapshot being restored from.
     #   @return [String]
     #
     # @!attribute [rw] progress_in_mega_bytes
@@ -3492,18 +3620,10 @@ module Aws::RedshiftServerless
     #   (MB).
     #   @return [Integer]
     #
-    # @!attribute [rw] recovery_point_id
-    #   The ID of the recovery point being restored from.
-    #   @return [String]
-    #
-    # @!attribute [rw] request_time
-    #   The time that the table restore request was made, in Universal
-    #   Coordinated Time (UTC).
-    #   @return [Time]
-    #
-    # @!attribute [rw] snapshot_name
-    #   The name of the snapshot being restored from.
-    #   @return [String]
+    # @!attribute [rw] total_data_in_mega_bytes
+    #   The total amount of data to restore to the new table, in megabytes
+    #   (MB).
+    #   @return [Integer]
     #
     # @!attribute [rw] source_database_name
     #   The name of the source database being restored from.
@@ -3517,16 +3637,6 @@ module Aws::RedshiftServerless
     #   The name of the source table being restored from.
     #   @return [String]
     #
-    # @!attribute [rw] status
-    #   A value that describes the current state of the table restore
-    #   request. Possible values are `SUCCEEDED`, `FAILED`, `CANCELED`,
-    #   `PENDING`, and `IN_PROGRESS`.
-    #   @return [String]
-    #
-    # @!attribute [rw] table_restore_request_id
-    #   The ID of the RestoreTableFromSnapshot request.
-    #   @return [String]
-    #
     # @!attribute [rw] target_database_name
     #   The name of the database to restore to.
     #   @return [String]
@@ -3535,34 +3645,33 @@ module Aws::RedshiftServerless
     #   The name of the schema to restore to.
     #   @return [String]
     #
-    # @!attribute [rw] total_data_in_mega_bytes
-    #   The total amount of data to restore to the new table, in megabytes
-    #   (MB).
-    #   @return [Integer]
+    # @!attribute [rw] new_table_name
+    #   The name of the table to create from the restore operation.
+    #   @return [String]
     #
-    # @!attribute [rw] workgroup_name
-    #   The name of the workgroup being restored from.
+    # @!attribute [rw] recovery_point_id
+    #   The ID of the recovery point being restored from.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/TableRestoreStatus AWS API Documentation
     #
     class TableRestoreStatus < Struct.new(
+      :table_restore_request_id,
+      :status,
       :message,
-      :namespace_name,
-      :new_table_name,
-      :progress_in_mega_bytes,
-      :recovery_point_id,
       :request_time,
+      :namespace_name,
+      :workgroup_name,
       :snapshot_name,
+      :progress_in_mega_bytes,
+      :total_data_in_mega_bytes,
       :source_database_name,
       :source_schema_name,
       :source_table_name,
-      :status,
-      :table_restore_request_id,
       :target_database_name,
       :target_schema_name,
-      :total_data_in_mega_bytes,
-      :workgroup_name)
+      :new_table_name,
+      :recovery_point_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3698,11 +3807,29 @@ module Aws::RedshiftServerless
     #
     class UntagResourceResponse < Aws::EmptyStructure; end
 
+    # @!attribute [rw] workgroup_name
+    #   The name of the workgroup associated with the database.
+    #   @return [String]
+    #
+    # @!attribute [rw] custom_domain_name
+    #   The custom domain name associated with the workgroup.
+    #   @return [String]
+    #
     # @!attribute [rw] custom_domain_certificate_arn
     #   The custom domain name’s certificate Amazon resource name (ARN).
     #   This is optional.
     #   @return [String]
     #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateCustomDomainAssociationRequest AWS API Documentation
+    #
+    class UpdateCustomDomainAssociationRequest < Struct.new(
+      :workgroup_name,
+      :custom_domain_name,
+      :custom_domain_certificate_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] custom_domain_name
     #   The custom domain name associated with the workgroup.
     #   @return [String]
@@ -3711,16 +3838,6 @@ module Aws::RedshiftServerless
     #   The name of the workgroup associated with the database.
     #   @return [String]
     #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateCustomDomainAssociationRequest AWS API Documentation
-    #
-    class UpdateCustomDomainAssociationRequest < Struct.new(
-      :custom_domain_certificate_arn,
-      :custom_domain_name,
-      :workgroup_name)
-      SENSITIVE = []
-      include Aws::Structure
-    end
-
     # @!attribute [rw] custom_domain_certificate_arn
     #   The custom domain name’s certificate Amazon resource name (ARN).
     #   @return [String]
@@ -3729,21 +3846,13 @@ module Aws::RedshiftServerless
     #   The expiration time for the certificate.
     #   @return [Time]
     #
-    # @!attribute [rw] custom_domain_name
-    #   The custom domain name associated with the workgroup.
-    #   @return [String]
-    #
-    # @!attribute [rw] workgroup_name
-    #   The name of the workgroup associated with the database.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateCustomDomainAssociationResponse AWS API Documentation
     #
     class UpdateCustomDomainAssociationResponse < Struct.new(
-      :custom_domain_certificate_arn,
-      :custom_domain_certificate_expiry_time,
       :custom_domain_name,
-      :workgroup_name)
+      :workgroup_name,
+      :custom_domain_certificate_arn,
+      :custom_domain_certificate_expiry_time)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3778,24 +3887,22 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace whose lakehouse configuration you want to
+    #   modify.
+    #   @return [String]
+    #
+    # @!attribute [rw] lakehouse_registration
+    #   Specifies whether to register or deregister the namespace with
+    #   Amazon Redshift federated permissions. Valid values are `Register`
+    #   or `Deregister`.
+    #   @return [String]
+    #
     # @!attribute [rw] catalog_name
     #   The name of the Glue Data Catalog that will be associated with the
     #   namespace enabled with Amazon Redshift federated permissions.
     #
     #   Pattern: `^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$`
-    #   @return [String]
-    #
-    # @!attribute [rw] dry_run
-    #   A boolean value that, if `true`, validates the request without
-    #   actually updating the lakehouse configuration. Use this to check for
-    #   errors before making changes.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] lakehouse_idc_application_arn
-    #   The Amazon Resource Name (ARN) of the IAM Identity Center
-    #   application used for enabling Amazon Web Services IAM Identity
-    #   Center trusted identity propagation on a namespace enabled with
-    #   Amazon Redshift federated permissions.
     #   @return [String]
     #
     # @!attribute [rw] lakehouse_idc_registration
@@ -3805,33 +3912,34 @@ module Aws::RedshiftServerless
     #   `Disassociate`.
     #   @return [String]
     #
-    # @!attribute [rw] lakehouse_registration
-    #   Specifies whether to register or deregister the namespace with
-    #   Amazon Redshift federated permissions. Valid values are `Register`
-    #   or `Deregister`.
+    # @!attribute [rw] lakehouse_idc_application_arn
+    #   The Amazon Resource Name (ARN) of the IAM Identity Center
+    #   application used for enabling Amazon Web Services IAM Identity
+    #   Center trusted identity propagation on a namespace enabled with
+    #   Amazon Redshift federated permissions.
     #   @return [String]
     #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace whose lakehouse configuration you want to
-    #   modify.
-    #   @return [String]
+    # @!attribute [rw] dry_run
+    #   A boolean value that, if `true`, validates the request without
+    #   actually updating the lakehouse configuration. Use this to check for
+    #   errors before making changes.
+    #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateLakehouseConfigurationRequest AWS API Documentation
     #
     class UpdateLakehouseConfigurationRequest < Struct.new(
-      :catalog_name,
-      :dry_run,
-      :lakehouse_idc_application_arn,
-      :lakehouse_idc_registration,
+      :namespace_name,
       :lakehouse_registration,
-      :namespace_name)
+      :catalog_name,
+      :lakehouse_idc_registration,
+      :lakehouse_idc_application_arn,
+      :dry_run)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] catalog_arn
-    #   The Amazon Resource Name (ARN) of the Glue Data Catalog associated
-    #   with the lakehouse configuration.
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace.
     #   @return [String]
     #
     # @!attribute [rw] lakehouse_idc_application_arn
@@ -3846,25 +3954,25 @@ module Aws::RedshiftServerless
     #   federated permissions.
     #   @return [String]
     #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace.
+    # @!attribute [rw] catalog_arn
+    #   The Amazon Resource Name (ARN) of the Glue Data Catalog associated
+    #   with the lakehouse configuration.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateLakehouseConfigurationResponse AWS API Documentation
     #
     class UpdateLakehouseConfigurationResponse < Struct.new(
-      :catalog_arn,
+      :namespace_name,
       :lakehouse_idc_application_arn,
       :lakehouse_registration_status,
-      :namespace_name)
+      :catalog_arn)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # @!attribute [rw] admin_password_secret_kms_key_id
-    #   The ID of the Key Management Service (KMS) key used to encrypt and
-    #   store the namespace's admin credentials secret. You can only use
-    #   this parameter if `manageAdminPassword` is true.
+    # @!attribute [rw] namespace_name
+    #   The name of the namespace to update. You can't update the name of a
+    #   namespace once it is created.
     #   @return [String]
     #
     # @!attribute [rw] admin_user_password
@@ -3886,6 +3994,11 @@ module Aws::RedshiftServerless
     #   `adminUserPassword`.
     #   @return [String]
     #
+    # @!attribute [rw] kms_key_id
+    #   The ID of the Amazon Web Services Key Management Service key used to
+    #   encrypt your data.
+    #   @return [String]
+    #
     # @!attribute [rw] default_iam_role_arn
     #   The Amazon Resource Name (ARN) of the IAM role to set as a default
     #   in the namespace. This parameter must be updated together with
@@ -3896,19 +4009,6 @@ module Aws::RedshiftServerless
     #   A list of IAM roles to associate with the namespace. This parameter
     #   must be updated together with `defaultIamRoleArn`.
     #   @return [Array<String>]
-    #
-    # @!attribute [rw] kms_key_id
-    #   The ID of the Amazon Web Services Key Management Service key used to
-    #   encrypt your data.
-    #   @return [String]
-    #
-    # @!attribute [rw] log_destination_type
-    #   The destination for the log data. Valid values are `s3table` and
-    #   `cloudwatch`.
-    #
-    #   Set this to `s3table` to manage Amazon S3 Tables system-table
-    #   publishing for the namespace.
-    #   @return [String]
     #
     # @!attribute [rw] log_exports
     #   The types of logs the namespace can export. The export types are
@@ -3923,9 +4023,18 @@ module Aws::RedshiftServerless
     #   user account's password.
     #   @return [Boolean]
     #
-    # @!attribute [rw] namespace_name
-    #   The name of the namespace to update. You can't update the name of a
-    #   namespace once it is created.
+    # @!attribute [rw] admin_password_secret_kms_key_id
+    #   The ID of the Key Management Service (KMS) key used to encrypt and
+    #   store the namespace's admin credentials secret. You can only use
+    #   this parameter if `manageAdminPassword` is true.
+    #   @return [String]
+    #
+    # @!attribute [rw] log_destination_type
+    #   The destination for the log data. Valid values are `s3table` and
+    #   `cloudwatch`.
+    #
+    #   Set this to `s3table` to manage Amazon S3 Tables system-table
+    #   publishing for the namespace.
     #   @return [String]
     #
     # @!attribute [rw] s3_table_action
@@ -3934,25 +4043,6 @@ module Aws::RedshiftServerless
     #
     #   When omitted, defaults to `Enable`. Valid only when
     #   `logDestinationType` is `s3table`.
-    #   @return [String]
-    #
-    # @!attribute [rw] s3_table_granularity
-    #   The scope of the Amazon S3 Tables destination. Valid values are
-    #   `namespace` and `account`, matched case-insensitively. `namespace`
-    #   scopes the published tables to this namespace; `account` scopes them
-    #   to the Amazon Web Services account.
-    #
-    #   Required when enabling. Omitting this parameter or passing a blank
-    #   value fails with `ValidationException`. Valid only when
-    #   `logDestinationType` is `s3table`.
-    #   @return [String]
-    #
-    # @!attribute [rw] s3_table_kms_key_id
-    #   The identifier of the Key Management Service key used to encrypt the
-    #   published Amazon S3 Tables data. When omitted, the data is encrypted
-    #   with SSE-S3 (Amazon S3 managed keys).
-    #
-    #   Valid only when `logDestinationType` is `s3table`.
     #   @return [String]
     #
     # @!attribute [rw] s3_table_names
@@ -3967,23 +4057,47 @@ module Aws::RedshiftServerless
     #   Valid only when `logDestinationType` is `s3table`.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] s3_table_kms_key_id
+    #   The identifier of the Key Management Service key used to encrypt the
+    #   published Amazon S3 Tables data. When omitted, the data is encrypted
+    #   with SSE-S3 (Amazon S3 managed keys).
+    #
+    #   Valid only when `logDestinationType` is `s3table`.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_table_granularity
+    #   The scope of the Amazon S3 Tables destination. Valid values are
+    #   `namespace` and `account`, matched case-insensitively. `namespace`
+    #   scopes the published tables to this namespace; `account` scopes them
+    #   to the Amazon Web Services account.
+    #
+    #   Required when enabling. Omitting this parameter or passing a blank
+    #   value fails with `ValidationException`. Valid only when
+    #   `logDestinationType` is `s3table`.
+    #   @return [String]
+    #
+    # @!attribute [rw] identity_configuration
+    #   The identity configuration for the namespace.
+    #   @return [Types::IdentityConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateNamespaceRequest AWS API Documentation
     #
     class UpdateNamespaceRequest < Struct.new(
-      :admin_password_secret_kms_key_id,
+      :namespace_name,
       :admin_user_password,
       :admin_username,
+      :kms_key_id,
       :default_iam_role_arn,
       :iam_roles,
-      :kms_key_id,
-      :log_destination_type,
       :log_exports,
       :manage_admin_password,
-      :namespace_name,
+      :admin_password_secret_kms_key_id,
+      :log_destination_type,
       :s3_table_action,
-      :s3_table_granularity,
+      :s3_table_names,
       :s3_table_kms_key_id,
-      :s3_table_names)
+      :s3_table_granularity,
+      :identity_configuration)
       SENSITIVE = [:admin_user_password, :admin_username]
       include Aws::Structure
     end
@@ -4000,28 +4114,19 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] enabled
-    #   Specifies whether to enable the scheduled action.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] end_time
-    #   The end time in UTC of the scheduled action to update.
-    #   @return [Time]
-    #
-    # @!attribute [rw] role_arn
-    #   The ARN of the IAM role to assume to run the scheduled action. This
-    #   IAM role must have permission to run the Amazon Redshift Serverless
-    #   API operation in the scheduled action. This IAM role must allow the
-    #   Amazon Redshift scheduler to schedule creating snapshots (Principal
-    #   scheduler.redshift.amazonaws.com) to assume permissions on your
-    #   behalf. For more information about the IAM role to use with the
-    #   Amazon Redshift scheduler, see [Using Identity-Based Policies for
-    #   Amazon Redshift][1] in the Amazon Redshift Management Guide
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html
+    # @!attribute [rw] scheduled_action_name
+    #   The name of the scheduled action to update to.
     #   @return [String]
+    #
+    # @!attribute [rw] target_action
+    #   A JSON format string of the Amazon Redshift Serverless API operation
+    #   with input parameters. The following is an example of a target
+    #   action.
+    #
+    #   `"{"CreateSnapshot": {"NamespaceName":
+    #   "sampleNamespace","SnapshotName": "sampleSnapshot",
+    #   "retentionPeriod": "1"}}"`
+    #   @return [Types::TargetAction]
     #
     # @!attribute [rw] schedule
     #   The schedule for a one-time (at timestamp format) or recurring (cron
@@ -4041,39 +4146,48 @@ module Aws::RedshiftServerless
     #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions
     #   @return [Types::Schedule]
     #
-    # @!attribute [rw] scheduled_action_description
-    #   The descripion of the scheduled action to update to.
+    # @!attribute [rw] role_arn
+    #   The ARN of the IAM role to assume to run the scheduled action. This
+    #   IAM role must have permission to run the Amazon Redshift Serverless
+    #   API operation in the scheduled action. This IAM role must allow the
+    #   Amazon Redshift scheduler to schedule creating snapshots (Principal
+    #   scheduler.redshift.amazonaws.com) to assume permissions on your
+    #   behalf. For more information about the IAM role to use with the
+    #   Amazon Redshift scheduler, see [Using Identity-Based Policies for
+    #   Amazon Redshift][1] in the Amazon Redshift Management Guide
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html
     #   @return [String]
     #
-    # @!attribute [rw] scheduled_action_name
-    #   The name of the scheduled action to update to.
+    # @!attribute [rw] enabled
+    #   Specifies whether to enable the scheduled action.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] scheduled_action_description
+    #   The descripion of the scheduled action to update to.
     #   @return [String]
     #
     # @!attribute [rw] start_time
     #   The start time in UTC of the scheduled action to update to.
     #   @return [Time]
     #
-    # @!attribute [rw] target_action
-    #   A JSON format string of the Amazon Redshift Serverless API operation
-    #   with input parameters. The following is an example of a target
-    #   action.
-    #
-    #   `"{"CreateSnapshot": {"NamespaceName":
-    #   "sampleNamespace","SnapshotName": "sampleSnapshot",
-    #   "retentionPeriod": "1"}}"`
-    #   @return [Types::TargetAction]
+    # @!attribute [rw] end_time
+    #   The end time in UTC of the scheduled action to update.
+    #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateScheduledActionRequest AWS API Documentation
     #
     class UpdateScheduledActionRequest < Struct.new(
-      :enabled,
-      :end_time,
-      :role_arn,
-      :schedule,
-      :scheduled_action_description,
       :scheduled_action_name,
+      :target_action,
+      :schedule,
+      :role_arn,
+      :enabled,
+      :scheduled_action_description,
       :start_time,
-      :target_action)
+      :end_time)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4120,19 +4234,19 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
-    # @!attribute [rw] retention_period
-    #   The new retention period of the snapshot.
-    #   @return [Integer]
-    #
     # @!attribute [rw] snapshot_name
     #   The name of the snapshot.
     #   @return [String]
     #
+    # @!attribute [rw] retention_period
+    #   The new retention period of the snapshot.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateSnapshotRequest AWS API Documentation
     #
     class UpdateSnapshotRequest < Struct.new(
-      :retention_period,
-      :snapshot_name)
+      :snapshot_name,
+      :retention_period)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4168,6 +4282,10 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] usage_limit_id
+    #   The identifier of the usage limit to update.
+    #   @return [String]
+    #
     # @!attribute [rw] amount
     #   The new limit amount. If time-based, this amount is in Redshift
     #   Processing Units (RPU) consumed per hour. If data-based, this amount
@@ -4180,16 +4298,12 @@ module Aws::RedshiftServerless
     #   is reached.
     #   @return [String]
     #
-    # @!attribute [rw] usage_limit_id
-    #   The identifier of the usage limit to update.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateUsageLimitRequest AWS API Documentation
     #
     class UpdateUsageLimitRequest < Struct.new(
+      :usage_limit_id,
       :amount,
-      :breach_action,
-      :usage_limit_id)
+      :breach_action)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4206,36 +4320,80 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] workgroup_name
+    #   The name of the workgroup to update. You can't update the name of a
+    #   workgroup once it is created.
+    #   @return [String]
+    #
     # @!attribute [rw] base_capacity
     #   The new base data warehouse capacity in Redshift Processing Units
     #   (RPUs).
     #   @return [Integer]
-    #
-    # @!attribute [rw] config_parameters
-    #   An array of parameters to set for advanced control over a database.
-    #   The options are `auto_mv`, `datestyle`,
-    #   `enable_case_sensitive_identifier`, `enable_user_activity_logging`,
-    #   `query_group`, `search_path`, `require_ssl`, `use_fips_ssl`, and
-    #   either `wlm_json_configuration` or query monitoring metrics that let
-    #   you define performance boundaries. You can either specify individual
-    #   query monitoring metrics (such as `max_scan_row_count`,
-    #   `max_query_execution_time`) or use `wlm_json_configuration` to
-    #   define query queues with rules, but not both. If you're using
-    #   `wlm_json_configuration`, the maximum size of `parameterValue` is
-    #   8000 characters. For more information about query monitoring rules
-    #   and available metrics, see [ Query monitoring metrics for Amazon
-    #   Redshift Serverless][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
-    #   @return [Array<Types::ConfigParameter>]
     #
     # @!attribute [rw] enhanced_vpc_routing
     #   The value that specifies whether to turn on enhanced virtual private
     #   cloud (VPC) routing, which forces Amazon Redshift Serverless to
     #   route traffic through your VPC.
     #   @return [Boolean]
+    #
+    # @!attribute [rw] config_parameters
+    #   An array of parameters to set for advanced control over a database.
+    #   The options are `auto_mv`, `datestyle`,
+    #   `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`,
+    #   `enable_user_activity_logging`, `query_group`, `search_path`,
+    #   `require_ssl`, `use_fips_ssl`, and either `wlm_json_configuration`
+    #   or query monitoring metrics that let you define performance
+    #   boundaries. You can either specify individual query monitoring
+    #   metrics (such as `max_scan_row_count`, `max_query_execution_time`)
+    #   or use `wlm_json_configuration` to define query queues with rules,
+    #   but not both. If you're using `wlm_json_configuration`, the maximum
+    #   size of `parameterValue` is 8000 characters. For more information
+    #   about query monitoring rules and available metrics, see [ Query
+    #   monitoring metrics for Amazon Redshift Serverless][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
+    #   @return [Array<Types::ConfigParameter>]
+    #
+    # @!attribute [rw] publicly_accessible
+    #   A value that specifies whether the workgroup can be accessible from
+    #   a public network.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] subnet_ids
+    #   An array of VPC subnet IDs to associate with the workgroup.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] security_group_ids
+    #   An array of security group IDs to associate with the workgroup.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] port
+    #   The custom port to use when connecting to a workgroup. Valid port
+    #   ranges are 5431-5455 and 8191-8215. The default is 5439.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] max_capacity
+    #   The maximum data-warehouse capacity Amazon Redshift Serverless uses
+    #   to serve queries. The max capacity is specified in RPUs.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] ip_address_type
+    #   The IP address type that the workgroup supports. Possible values are
+    #   `ipv4` and `dualstack`.
+    #   @return [String]
+    #
+    # @!attribute [rw] price_performance_target
+    #   An object that represents the price performance target settings for
+    #   the workgroup.
+    #   @return [Types::PerformanceTarget]
+    #
+    # @!attribute [rw] track_name
+    #   An optional parameter for the name of the track for the workgroup.
+    #   If you don't provide a track name, the workgroup is assigned to the
+    #   `current` track.
+    #   @return [String]
     #
     # @!attribute [rw] extra_compute_for_automatic_optimization
     #   If `true`, allocates additional compute resources for running
@@ -4244,66 +4402,22 @@ module Aws::RedshiftServerless
     #   Default: false
     #   @return [Boolean]
     #
-    # @!attribute [rw] ip_address_type
-    #   The IP address type that the workgroup supports. Possible values are
-    #   `ipv4` and `dualstack`.
-    #   @return [String]
-    #
-    # @!attribute [rw] max_capacity
-    #   The maximum data-warehouse capacity Amazon Redshift Serverless uses
-    #   to serve queries. The max capacity is specified in RPUs.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] port
-    #   The custom port to use when connecting to a workgroup. Valid port
-    #   ranges are 5431-5455 and 8191-8215. The default is 5439.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] price_performance_target
-    #   An object that represents the price performance target settings for
-    #   the workgroup.
-    #   @return [Types::PerformanceTarget]
-    #
-    # @!attribute [rw] publicly_accessible
-    #   A value that specifies whether the workgroup can be accessible from
-    #   a public network.
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] security_group_ids
-    #   An array of security group IDs to associate with the workgroup.
-    #   @return [Array<String>]
-    #
-    # @!attribute [rw] subnet_ids
-    #   An array of VPC subnet IDs to associate with the workgroup.
-    #   @return [Array<String>]
-    #
-    # @!attribute [rw] track_name
-    #   An optional parameter for the name of the track for the workgroup.
-    #   If you don't provide a track name, the workgroup is assigned to the
-    #   `current` track.
-    #   @return [String]
-    #
-    # @!attribute [rw] workgroup_name
-    #   The name of the workgroup to update. You can't update the name of a
-    #   workgroup once it is created.
-    #   @return [String]
-    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateWorkgroupRequest AWS API Documentation
     #
     class UpdateWorkgroupRequest < Struct.new(
+      :workgroup_name,
       :base_capacity,
-      :config_parameters,
       :enhanced_vpc_routing,
-      :extra_compute_for_automatic_optimization,
-      :ip_address_type,
-      :max_capacity,
-      :port,
-      :price_performance_target,
+      :config_parameters,
       :publicly_accessible,
-      :security_group_ids,
       :subnet_ids,
+      :security_group_ids,
+      :port,
+      :max_capacity,
+      :ip_address_type,
+      :price_performance_target,
       :track_name,
-      :workgroup_name)
+      :extra_compute_for_automatic_optimization)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4322,25 +4436,8 @@ module Aws::RedshiftServerless
 
     # The usage limit object.
     #
-    # @!attribute [rw] amount
-    #   The limit amount. If time-based, this amount is in RPUs consumed per
-    #   hour. If data-based, this amount is in terabytes (TB). The value
-    #   must be a positive number.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] breach_action
-    #   The action that Amazon Redshift Serverless takes when the limit is
-    #   reached.
-    #   @return [String]
-    #
-    # @!attribute [rw] period
-    #   The time period that the amount applies to. A weekly period begins
-    #   on Sunday. The default is monthly.
-    #   @return [String]
-    #
-    # @!attribute [rw] resource_arn
-    #   The Amazon Resource Name (ARN) that identifies the Amazon Redshift
-    #   Serverless resource.
+    # @!attribute [rw] usage_limit_id
+    #   The identifier of the usage limit.
     #   @return [String]
     #
     # @!attribute [rw] usage_limit_arn
@@ -4348,24 +4445,41 @@ module Aws::RedshiftServerless
     #   usage limit.
     #   @return [String]
     #
-    # @!attribute [rw] usage_limit_id
-    #   The identifier of the usage limit.
+    # @!attribute [rw] resource_arn
+    #   The Amazon Resource Name (ARN) that identifies the Amazon Redshift
+    #   Serverless resource.
     #   @return [String]
     #
     # @!attribute [rw] usage_type
     #   The Amazon Redshift Serverless feature to limit.
     #   @return [String]
     #
+    # @!attribute [rw] amount
+    #   The limit amount. If time-based, this amount is in RPUs consumed per
+    #   hour. If data-based, this amount is in terabytes (TB). The value
+    #   must be a positive number.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] period
+    #   The time period that the amount applies to. A weekly period begins
+    #   on Sunday. The default is monthly.
+    #   @return [String]
+    #
+    # @!attribute [rw] breach_action
+    #   The action that Amazon Redshift Serverless takes when the limit is
+    #   reached.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UsageLimit AWS API Documentation
     #
     class UsageLimit < Struct.new(
-      :amount,
-      :breach_action,
-      :period,
-      :resource_arn,
-      :usage_limit_arn,
       :usage_limit_id,
-      :usage_type)
+      :usage_limit_arn,
+      :resource_arn,
+      :usage_type,
+      :amount,
+      :period,
+      :breach_action)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4387,11 +4501,6 @@ module Aws::RedshiftServerless
     # The connection endpoint for connecting to Amazon Redshift Serverless
     # through the proxy.
     #
-    # @!attribute [rw] network_interfaces
-    #   One or more network interfaces of the endpoint. Also known as an
-    #   interface endpoint.
-    #   @return [Array<Types::NetworkInterface>]
-    #
     # @!attribute [rw] vpc_endpoint_id
     #   The connection endpoint ID for connecting to Amazon Redshift
     #   Serverless.
@@ -4401,31 +4510,36 @@ module Aws::RedshiftServerless
     #   The VPC identifier that the endpoint is associated with.
     #   @return [String]
     #
+    # @!attribute [rw] network_interfaces
+    #   One or more network interfaces of the endpoint. Also known as an
+    #   interface endpoint.
+    #   @return [Array<Types::NetworkInterface>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/VpcEndpoint AWS API Documentation
     #
     class VpcEndpoint < Struct.new(
-      :network_interfaces,
       :vpc_endpoint_id,
-      :vpc_id)
+      :vpc_id,
+      :network_interfaces)
       SENSITIVE = []
       include Aws::Structure
     end
 
     # Describes the members of a VPC security group.
     #
-    # @!attribute [rw] status
-    #   The status of the VPC security group.
-    #   @return [String]
-    #
     # @!attribute [rw] vpc_security_group_id
     #   The unique identifier of the VPC security group.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the VPC security group.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/VpcSecurityGroupMembership AWS API Documentation
     #
     class VpcSecurityGroupMembership < Struct.new(
-      :status,
-      :vpc_security_group_id)
+      :vpc_security_group_id,
+      :status)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4433,40 +4547,86 @@ module Aws::RedshiftServerless
     # The collection of computing resources from which an endpoint is
     # created.
     #
+    # @!attribute [rw] workgroup_id
+    #   The unique identifier of the workgroup.
+    #   @return [String]
+    #
+    # @!attribute [rw] workgroup_arn
+    #   The Amazon Resource Name (ARN) that links to the workgroup.
+    #   @return [String]
+    #
+    # @!attribute [rw] workgroup_name
+    #   The name of the workgroup.
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace_name
+    #   The namespace the workgroup is associated with.
+    #   @return [String]
+    #
     # @!attribute [rw] base_capacity
     #   The base data warehouse capacity of the workgroup in Redshift
     #   Processing Units (RPUs).
     #   @return [Integer]
     #
+    # @!attribute [rw] enhanced_vpc_routing
+    #   The value that specifies whether to enable enhanced virtual private
+    #   cloud (VPC) routing, which forces Amazon Redshift Serverless to
+    #   route traffic through your VPC.
+    #   @return [Boolean]
+    #
     # @!attribute [rw] config_parameters
     #   An array of parameters to set for advanced control over a database.
     #   The options are `auto_mv`, `datestyle`,
-    #   `enable_case_sensitive_identifier`, `enable_user_activity_logging`,
-    #   `query_group`, `search_path`, `require_ssl`, `use_fips_ssl`, and
-    #   either `wlm_json_configuration` or query monitoring metrics that let
-    #   you define performance boundaries. You can either specify individual
-    #   query monitoring metrics (such as `max_scan_row_count`,
-    #   `max_query_execution_time`) or use `wlm_json_configuration` to
-    #   define query queues with rules, but not both. If you're using
-    #   `wlm_json_configuration`, the maximum size of `parameterValue` is
-    #   8000 characters. For more information about query monitoring rules
-    #   and available metrics, see [ Query monitoring metrics for Amazon
-    #   Redshift Serverless][1].
+    #   `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`,
+    #   `enable_user_activity_logging`, `query_group`, `search_path`,
+    #   `require_ssl`, `use_fips_ssl`, and either `wlm_json_configuration`
+    #   or query monitoring metrics that let you define performance
+    #   boundaries. You can either specify individual query monitoring
+    #   metrics (such as `max_scan_row_count`, `max_query_execution_time`)
+    #   or use `wlm_json_configuration` to define query queues with rules,
+    #   but not both. If you're using `wlm_json_configuration`, the maximum
+    #   size of `parameterValue` is 8000 characters. For more information
+    #   about query monitoring rules and available metrics, see [ Query
+    #   monitoring metrics for Amazon Redshift Serverless][1].
     #
     #
     #
     #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
     #   @return [Array<Types::ConfigParameter>]
     #
+    # @!attribute [rw] security_group_ids
+    #   An array of security group IDs to associate with the workgroup.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] subnet_ids
+    #   An array of subnet IDs the workgroup is associated with.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] status
+    #   The status of the workgroup.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoint
+    #   The endpoint that is created from the workgroup.
+    #   @return [Types::Endpoint]
+    #
+    # @!attribute [rw] publicly_accessible
+    #   A value that specifies whether the workgroup can be accessible from
+    #   a public network.
+    #   @return [Boolean]
+    #
     # @!attribute [rw] creation_date
     #   The creation date of the workgroup.
     #   @return [Time]
     #
-    # @!attribute [rw] cross_account_vpcs
-    #   A list of VPCs. Each entry is the unique identifier of a virtual
-    #   private cloud with access to Amazon Redshift Serverless. If all of
-    #   the VPCs for the grantee are allowed, it shows an asterisk.
-    #   @return [Array<String>]
+    # @!attribute [rw] port
+    #   The custom port to use when connecting to a workgroup. Valid port
+    #   ranges are 5431-5455 and 8191-8215. The default is 5439.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] custom_domain_name
+    #   The custom domain name associated with the workgroup.
+    #   @return [String]
     #
     # @!attribute [rw] custom_domain_certificate_arn
     #   The custom domain name’s certificate Amazon resource name (ARN).
@@ -4476,40 +4636,14 @@ module Aws::RedshiftServerless
     #   The expiration time for the certificate.
     #   @return [Time]
     #
-    # @!attribute [rw] custom_domain_name
-    #   The custom domain name associated with the workgroup.
-    #   @return [String]
+    # @!attribute [rw] workgroup_version
+    #   The Amazon Redshift Serverless version of your workgroup. For more
+    #   information about Amazon Redshift Serverless versions, see[Cluster
+    #   versions for Amazon Redshift][1].
     #
-    # @!attribute [rw] endpoint
-    #   The endpoint that is created from the workgroup.
-    #   @return [Types::Endpoint]
     #
-    # @!attribute [rw] enhanced_vpc_routing
-    #   The value that specifies whether to enable enhanced virtual private
-    #   cloud (VPC) routing, which forces Amazon Redshift Serverless to
-    #   route traffic through your VPC.
-    #   @return [Boolean]
     #
-    # @!attribute [rw] extra_compute_for_automatic_optimization
-    #   A boolean value that, if `true`, indicates that the workgroup
-    #   allocates additional compute resources to run automatic optimization
-    #   operations.
-    #
-    #   Default: false
-    #   @return [Boolean]
-    #
-    # @!attribute [rw] ip_address_type
-    #   The IP address type that the workgroup supports. Possible values are
-    #   `ipv4` and `dualstack`.
-    #   @return [String]
-    #
-    # @!attribute [rw] max_capacity
-    #   The maximum data-warehouse capacity Amazon Redshift Serverless uses
-    #   to serve queries. The max capacity is specified in RPUs.
-    #   @return [Integer]
-    #
-    # @!attribute [rw] namespace_name
-    #   The namespace the workgroup is associated with.
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html
     #   @return [String]
     #
     # @!attribute [rw] patch_version
@@ -4522,6 +4656,31 @@ module Aws::RedshiftServerless
     #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html
     #   @return [String]
     #
+    # @!attribute [rw] max_capacity
+    #   The maximum data-warehouse capacity Amazon Redshift Serverless uses
+    #   to serve queries. The max capacity is specified in RPUs.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] cross_account_vpcs
+    #   A list of VPCs. Each entry is the unique identifier of a virtual
+    #   private cloud with access to Amazon Redshift Serverless. If all of
+    #   the VPCs for the grantee are allowed, it shows an asterisk.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] ip_address_type
+    #   The IP address type that the workgroup supports. Possible values are
+    #   `ipv4` and `dualstack`.
+    #   @return [String]
+    #
+    # @!attribute [rw] price_performance_target
+    #   An object that represents the price performance target settings for
+    #   the workgroup.
+    #   @return [Types::PerformanceTarget]
+    #
+    # @!attribute [rw] track_name
+    #   The name of the track for the workgroup.
+    #   @return [String]
+    #
     # @!attribute [rw] pending_track_name
     #   The name for the track that you want to assign to the workgroup.
     #   When the track changes, the workgroup is switched to the latest
@@ -4529,88 +4688,43 @@ module Aws::RedshiftServerless
     #   name is applied.
     #   @return [String]
     #
-    # @!attribute [rw] port
-    #   The custom port to use when connecting to a workgroup. Valid port
-    #   ranges are 5431-5455 and 8191-8215. The default is 5439.
-    #   @return [Integer]
+    # @!attribute [rw] extra_compute_for_automatic_optimization
+    #   A boolean value that, if `true`, indicates that the workgroup
+    #   allocates additional compute resources to run automatic optimization
+    #   operations.
     #
-    # @!attribute [rw] price_performance_target
-    #   An object that represents the price performance target settings for
-    #   the workgroup.
-    #   @return [Types::PerformanceTarget]
-    #
-    # @!attribute [rw] publicly_accessible
-    #   A value that specifies whether the workgroup can be accessible from
-    #   a public network.
+    #   Default: false
     #   @return [Boolean]
-    #
-    # @!attribute [rw] security_group_ids
-    #   An array of security group IDs to associate with the workgroup.
-    #   @return [Array<String>]
-    #
-    # @!attribute [rw] status
-    #   The status of the workgroup.
-    #   @return [String]
-    #
-    # @!attribute [rw] subnet_ids
-    #   An array of subnet IDs the workgroup is associated with.
-    #   @return [Array<String>]
-    #
-    # @!attribute [rw] track_name
-    #   The name of the track for the workgroup.
-    #   @return [String]
-    #
-    # @!attribute [rw] workgroup_arn
-    #   The Amazon Resource Name (ARN) that links to the workgroup.
-    #   @return [String]
-    #
-    # @!attribute [rw] workgroup_id
-    #   The unique identifier of the workgroup.
-    #   @return [String]
-    #
-    # @!attribute [rw] workgroup_name
-    #   The name of the workgroup.
-    #   @return [String]
-    #
-    # @!attribute [rw] workgroup_version
-    #   The Amazon Redshift Serverless version of your workgroup. For more
-    #   information about Amazon Redshift Serverless versions, see[Cluster
-    #   versions for Amazon Redshift][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html
-    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/Workgroup AWS API Documentation
     #
     class Workgroup < Struct.new(
+      :workgroup_id,
+      :workgroup_arn,
+      :workgroup_name,
+      :namespace_name,
       :base_capacity,
+      :enhanced_vpc_routing,
       :config_parameters,
+      :security_group_ids,
+      :subnet_ids,
+      :status,
+      :endpoint,
+      :publicly_accessible,
       :creation_date,
-      :cross_account_vpcs,
+      :port,
+      :custom_domain_name,
       :custom_domain_certificate_arn,
       :custom_domain_certificate_expiry_time,
-      :custom_domain_name,
-      :endpoint,
-      :enhanced_vpc_routing,
-      :extra_compute_for_automatic_optimization,
-      :ip_address_type,
-      :max_capacity,
-      :namespace_name,
+      :workgroup_version,
       :patch_version,
-      :pending_track_name,
-      :port,
+      :max_capacity,
+      :cross_account_vpcs,
+      :ip_address_type,
       :price_performance_target,
-      :publicly_accessible,
-      :security_group_ids,
-      :status,
-      :subnet_ids,
       :track_name,
-      :workgroup_arn,
-      :workgroup_id,
-      :workgroup_name,
-      :workgroup_version)
+      :pending_track_name,
+      :extra_compute_for_automatic_optimization)
       SENSITIVE = []
       include Aws::Structure
     end

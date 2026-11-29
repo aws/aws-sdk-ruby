@@ -39,6 +39,7 @@ module Aws::WorkSpaces
   # * {OperatingSystemNotCompatibleException}
   # * {OperationInProgressException}
   # * {OperationNotSupportedException}
+  # * {PolicyApplyFailedException}
   # * {ResourceAlreadyExistsException}
   # * {ResourceAssociatedException}
   # * {ResourceCreationFailedException}
@@ -46,6 +47,8 @@ module Aws::WorkSpaces
   # * {ResourceLimitExceededException}
   # * {ResourceNotFoundException}
   # * {ResourceUnavailableException}
+  # * {ServiceQuotaExceededException}
+  # * {ThrottlingException}
   # * {UnsupportedNetworkConfigurationException}
   # * {UnsupportedWorkspaceConfigurationException}
   # * {ValidationException}
@@ -104,6 +107,11 @@ module Aws::WorkSpaces
       # @return [String]
       def message
         @message || @data[:message]
+      end
+
+      # @return [String]
+      def resource_id
+        @data[:resource_id]
       end
     end
 
@@ -222,6 +230,21 @@ module Aws::WorkSpaces
       end
     end
 
+    class PolicyApplyFailedException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::WorkSpaces::Types::PolicyApplyFailedException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
     class ResourceAlreadyExistsException < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
@@ -320,6 +343,11 @@ module Aws::WorkSpaces
       def resource_id
         @data[:resource_id]
       end
+
+      # @return [String]
+      def resource_type
+        @data[:resource_type]
+      end
     end
 
     class ResourceUnavailableException < ServiceError
@@ -339,6 +367,56 @@ module Aws::WorkSpaces
       # @return [String]
       def resource_id
         @data[:resource_id]
+      end
+    end
+
+    class ServiceQuotaExceededException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::WorkSpaces::Types::ServiceQuotaExceededException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+
+      # @return [String]
+      def resource_id
+        @data[:resource_id]
+      end
+
+      # @return [String]
+      def resource_type
+        @data[:resource_type]
+      end
+
+      # @return [String]
+      def service_code
+        @data[:service_code]
+      end
+
+      # @return [String]
+      def quota_code
+        @data[:quota_code]
+      end
+    end
+
+    class ThrottlingException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::WorkSpaces::Types::ThrottlingException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
       end
     end
 

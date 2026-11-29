@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.181.0 (2026-11-29)
+------------------
+
+* Feature - Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+
 1.180.0 (2026-11-18)
 ------------------
 

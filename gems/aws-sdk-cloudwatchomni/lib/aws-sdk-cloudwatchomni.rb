@@ -23,7 +23,7 @@ Aws::Plugins::GlobalConfiguration.add_identifier(:cloudwatchomni)
 # structure.
 #
 #     cloud_watch_omni = Aws::CloudWatchOmni::Client.new
-#     resp = cloud_watch_omni.create_access_grant(params)
+#     resp = cloud_watch_omni.batch_get_omni_slo_report(params)
 #
 # See {Client} for more information.
 #
@@ -54,7 +54,7 @@ module Aws::CloudWatchOmni
   autoload :EndpointProvider, 'aws-sdk-cloudwatchomni/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-cloudwatchomni/endpoints'
 
-  GEM_VERSION = '1.15.0'
+  GEM_VERSION = '1.16.0'
 
 end
 

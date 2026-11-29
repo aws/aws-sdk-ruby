@@ -1,0 +1,938 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module AppMonetization
+    class Client < ::Seahorse::Client::Base
+      include ::Aws::ClientStubs
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#initialize-instance_method
+      def self.new: (
+                      ?credentials: untyped,
+                      ?region: String,
+                      ?access_key_id: String,
+                      ?account_id: String,
+                      ?active_endpoint_cache: bool,
+                      ?adaptive_retry_wait_to_fill: bool,
+                      ?auth_scheme_preference: Array[String],
+                      ?client_side_monitoring: bool,
+                      ?client_side_monitoring_client_id: String,
+                      ?client_side_monitoring_host: String,
+                      ?client_side_monitoring_port: Integer,
+                      ?client_side_monitoring_publisher: untyped,
+                      ?convert_params: bool,
+                      ?correct_clock_skew: bool,
+                      ?defaults_mode: String,
+                      ?disable_clock_skew_correction: bool,
+                      ?disable_host_prefix_injection: bool,
+                      ?disable_request_compression: bool,
+                      ?endpoint: String,
+                      ?endpoint_cache_max_entries: Integer,
+                      ?endpoint_cache_max_threads: Integer,
+                      ?endpoint_cache_poll_interval: Integer,
+                      ?endpoint_discovery: bool,
+                      ?ignore_configured_endpoint_urls: bool,
+                      ?log_formatter: untyped,
+                      ?log_level: Symbol,
+                      ?logger: untyped,
+                      ?max_attempts: Integer,
+                      ?profile: String,
+                      ?request_checksum_calculation: String,
+                      ?request_min_compression_size_bytes: Integer,
+                      ?response_checksum_validation: String,
+                      ?retry_backoff: Proc,
+                      ?retry_base_delay: Float,
+                      ?retry_jitter: (:none | :equal | :full | ^(Integer) -> Integer),
+                      ?retry_limit: Integer,
+                      ?retry_max_delay: Integer,
+                      ?retry_mode: ("legacy" | "standard" | "adaptive"),
+                      ?sdk_ua_app_id: String,
+                      ?secret_access_key: String,
+                      ?session_token: String,
+                      ?sigv4a_signing_region_set: Array[String],
+                      ?stub_responses: untyped,
+                      ?telemetry_provider: Aws::Telemetry::TelemetryProviderBase,
+                      ?token_provider: untyped,
+                      ?use_dualstack_endpoint: bool,
+                      ?use_fips_endpoint: bool,
+                      ?validate_params: bool,
+                      ?endpoint_provider: untyped,
+                      ?http_proxy: String,
+                      ?http_open_timeout: (Float | Integer),
+                      ?http_read_timeout: (Float | Integer),
+                      ?http_idle_timeout: (Float | Integer),
+                      ?http_continue_timeout: (Float | Integer),
+                      ?ssl_timeout: (Float | Integer | nil),
+                      ?http_wire_trace: bool,
+                      ?ssl_verify_peer: bool,
+                      ?ssl_ca_bundle: String,
+                      ?ssl_ca_directory: String,
+                      ?ssl_ca_store: String,
+                      ?on_chunk_received: Proc,
+                      ?on_chunk_sent: Proc,
+                      ?raise_response_errors: bool
+                    ) -> instance
+                  | (?Hash[Symbol, untyped]) -> instance
+
+
+      interface _ArchiveMetricResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ArchiveMetricResponse]
+        def app_id: () -> ::String
+        def metric_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#archive_metric-instance_method
+      def archive_metric: (
+                            app_id: ::String,
+                            metric_id: ::String
+                          ) -> _ArchiveMetricResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ArchiveMetricResponseSuccess
+
+      interface _ArchivePlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ArchivePlanResponse]
+        def app_id: () -> ::String
+        def plan_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#archive_plan-instance_method
+      def archive_plan: (
+                          app_id: ::String,
+                          plan_id: ::String
+                        ) -> _ArchivePlanResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ArchivePlanResponseSuccess
+
+      interface _CancelSubscriptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelSubscriptionResponse]
+        def subscription: () -> Types::Subscription
+        def cancellation_effective_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#cancel_subscription-instance_method
+      def cancel_subscription: (
+                                 app_id: ::String,
+                                 user_id: ::String,
+                                 effective_at: ::Time,
+                                 scope: ("sandbox" | "live")
+                               ) -> _CancelSubscriptionResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelSubscriptionResponseSuccess
+
+      interface _CreateAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAppResponse]
+        def app: () -> Types::App
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#create_app-instance_method
+      def create_app: (
+                        name: ::String,
+                        ?description: ::String,
+                        ?client_token: ::String,
+                        ?tags: Hash[::String, ::String],
+                        ?cost_tracking: {
+                          role_arn: ::String
+                        }
+                      ) -> _CreateAppResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAppResponseSuccess
+
+      interface _CreateAppPaymentRegistrationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateAppPaymentRegistrationResponse]
+        def registration_url: () -> ::String
+        def expires_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#create_app_payment_registration-instance_method
+      def create_app_payment_registration: (
+                                             app_id: ::String,
+                                             ?legal_name: ::String,
+                                             ?developer_address: Params::developer_address,
+                                             ?tax_registration_number: ::String,
+                                             ?business_type: ("INDIVIDUAL" | "REGISTERED_BUSINESS"),
+                                             ?email: ::String,
+                                             ?support_email: ::String,
+                                             ?display_name: ::String,
+                                             ?support_phone: ::String,
+                                             ?invoice_logo: ::String,
+                                             ?tax_registrations: Array[
+                                               Params::tax_registration
+                                             ],
+                                             return_url: ::String,
+                                             refresh_url: ::String,
+                                             ?client_token: ::String,
+                                             scope: ("sandbox" | "live")
+                                           ) -> _CreateAppPaymentRegistrationResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAppPaymentRegistrationResponseSuccess
+
+      interface _CreateBillingPortalSessionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateBillingPortalSessionResponse]
+        def billing_portal_url: () -> ::String
+        def session_token: () -> ::String
+        def expires_at: () -> ::Time
+        def manage_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#create_billing_portal_session-instance_method
+      def create_billing_portal_session: (
+                                           app_id: ::String,
+                                           user_id: ::String,
+                                           return_url: ::String,
+                                           refresh_url: ::String,
+                                           ?session_duration_seconds: ::Integer,
+                                           ?client_token: ::String,
+                                           scope: ("sandbox" | "live")
+                                         ) -> _CreateBillingPortalSessionResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateBillingPortalSessionResponseSuccess
+
+      interface _CreateMetricResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateMetricResponse]
+        def metric: () -> Types::Metric
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#create_metric-instance_method
+      def create_metric: (
+                           app_id: ::String,
+                           name: ::String,
+                           description: ::String,
+                           event_type: ::String,
+                           unit_name: ::String,
+                           definition: Params::metric_definition,
+                           ?client_token: ::String,
+                           ?tags: Hash[::String, ::String]
+                         ) -> _CreateMetricResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateMetricResponseSuccess
+
+      interface _CreateOneTimeCheckoutSessionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateOneTimeCheckoutSessionResponse]
+        def checkout_url: () -> ::String
+        def expires_at: () -> ::Time
+        def checkout_session_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#create_one_time_checkout_session-instance_method
+      def create_one_time_checkout_session: (
+                                              app_id: ::String,
+                                              user_id: ::String,
+                                              items: Array[
+                                                {
+                                                  one_time_price_id: ::String,
+                                                  quantity: ::Integer?
+                                                }
+                                              ],
+                                              return_url: ::String,
+                                              ?client_token: ::String,
+                                              scope: ("sandbox" | "live")
+                                            ) -> _CreateOneTimeCheckoutSessionResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateOneTimeCheckoutSessionResponseSuccess
+
+      interface _CreateOneTimePriceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateOneTimePriceResponse]
+        def one_time_price: () -> Types::OneTimePrice
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#create_one_time_price-instance_method
+      def create_one_time_price: (
+                                   app_id: ::String,
+                                   definition: Params::one_time_price_definition,
+                                   ?client_token: ::String,
+                                   ?tags: Hash[::String, ::String]
+                                 ) -> _CreateOneTimePriceResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateOneTimePriceResponseSuccess
+
+      interface _CreatePlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreatePlanResponse]
+        def plan: () -> Types::Plan
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#create_plan-instance_method
+      def create_plan: (
+                         app_id: ::String,
+                         definition: Params::plan_definition,
+                         ?client_token: ::String,
+                         ?tags: Hash[::String, ::String]
+                       ) -> _CreatePlanResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePlanResponseSuccess
+
+      interface _CreateSubscriptionCheckoutSessionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateSubscriptionCheckoutSessionResponse]
+        def outcome: () -> Types::CheckoutOutcome
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#create_subscription_checkout_session-instance_method
+      def create_subscription_checkout_session: (
+                                                  app_id: ::String,
+                                                  user_id: ::String,
+                                                  ?plan_id: ::String,
+                                                  return_url: ::String,
+                                                  refresh_url: ::String,
+                                                  ?session_duration_seconds: ::Integer,
+                                                  ?client_token: ::String,
+                                                  scope: ("sandbox" | "live")
+                                                ) -> _CreateSubscriptionCheckoutSessionResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSubscriptionCheckoutSessionResponseSuccess
+
+      interface _DeleteAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAppResponse]
+        def app_id: () -> ::String
+        def status: () -> ("ACTIVE" | "DELETED")
+        def arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#delete_app-instance_method
+      def delete_app: (
+                        app_id: ::String,
+                        ?identifier: ::String,
+                        ?scope: ("sandbox" | "live")
+                      ) -> _DeleteAppResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAppResponseSuccess
+
+      interface _DeleteOneTimePriceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteOneTimePriceResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#delete_one_time_price-instance_method
+      def delete_one_time_price: (
+                                   app_id: ::String,
+                                   one_time_price_id: ::String,
+                                   ?client_token: ::String
+                                 ) -> _DeleteOneTimePriceResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteOneTimePriceResponseSuccess
+
+      interface _DeleteThirdPartyCostResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteThirdPartyCostResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#delete_third_party_cost-instance_method
+      def delete_third_party_cost: (
+                                     app_id: ::String,
+                                     cost_id: ::String
+                                   ) -> _DeleteThirdPartyCostResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteThirdPartyCostResponseSuccess
+
+      interface _GetAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAppResponse]
+        def app: () -> Types::App
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_app-instance_method
+      def get_app: (
+                     app_id: ::String,
+                     ?identifier: ::String,
+                     ?scope: ("sandbox" | "live")
+                   ) -> _GetAppResponseSuccess
+                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAppResponseSuccess
+
+      interface _GetAppInfraCostSummaryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAppInfraCostSummaryResponse]
+        def app_id: () -> ::String
+        def cost_type: () -> ("ESTIMATE" | "ACTUAL")
+        def currency: () -> ("USD")
+        def group_by: () -> ("SERVICE" | "USER" | "TIME")
+        def total: () -> ::String
+        def groups: () -> ::Array[Types::CostGroup]
+        def started_at: () -> ::Time
+        def ended_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_app_infra_cost_summary-instance_method
+      def get_app_infra_cost_summary: (
+                                        app_id: ::String,
+                                        started_at: ::Time,
+                                        ended_at: ::Time,
+                                        cost_type: ("ESTIMATE" | "ACTUAL"),
+                                        ?group_by: ("SERVICE" | "USER" | "TIME"),
+                                        ?filter_by: Hash[("SERVICE" | "USER" | "TIME"), Array[::String]],
+                                        scope: ("sandbox" | "live")
+                                      ) -> _GetAppInfraCostSummaryResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAppInfraCostSummaryResponseSuccess
+
+      interface _GetAppPaymentRegistrationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAppPaymentRegistrationResponse]
+        def app_payment_registration: () -> Types::AppPaymentRegistration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_app_payment_registration-instance_method
+      def get_app_payment_registration: (
+                                          app_id: ::String,
+                                          scope: ("sandbox" | "live")
+                                        ) -> _GetAppPaymentRegistrationResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAppPaymentRegistrationResponseSuccess
+
+      interface _GetAppRevenueSummaryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAppRevenueSummaryResponse]
+        def app_id: () -> ::String
+        def period: () -> ::String
+        def currency: () -> ("USD")
+        def group_by: () -> ("PLAN")
+        def total_revenue: () -> ::String
+        def subscription_revenue: () -> ::String
+        def usage_revenue: () -> ::String
+        def groups: () -> ::Array[Types::RevenueGroup]
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_app_revenue_summary-instance_method
+      def get_app_revenue_summary: (
+                                     app_id: ::String,
+                                     ?period: ::String,
+                                     ?group_by: ("PLAN"),
+                                     ?filter_by: Hash[("PLAN"), Array[::String]],
+                                     scope: ("sandbox" | "live")
+                                   ) -> _GetAppRevenueSummaryResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAppRevenueSummaryResponseSuccess
+
+      interface _GetAppSubscriptionSummaryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAppSubscriptionSummaryResponse]
+        def app_id: () -> ::String
+        def group_by: () -> ("STATUS" | "PLAN")
+        def total_subscribers: () -> ::Integer
+        def groups: () -> ::Array[Types::SubscriptionGroup]
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_app_subscription_summary-instance_method
+      def get_app_subscription_summary: (
+                                          app_id: ::String,
+                                          ?group_by: ("STATUS" | "PLAN"),
+                                          ?filter_by: Hash[("STATUS" | "PLAN"), Array[::String]],
+                                          scope: ("sandbox" | "live")
+                                        ) -> _GetAppSubscriptionSummaryResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAppSubscriptionSummaryResponseSuccess
+
+      interface _GetAppUsageSummaryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAppUsageSummaryResponse]
+        def app_id: () -> ::String
+        def group_by: () -> ("METRIC" | "USER" | "TIME")
+        def total_events: () -> ::Integer
+        def groups: () -> ::Array[Types::UsageGroup]
+        def started_at: () -> ::Time
+        def ended_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_app_usage_summary-instance_method
+      def get_app_usage_summary: (
+                                   app_id: ::String,
+                                   started_at: ::Time,
+                                   ended_at: ::Time,
+                                   ?group_by: ("METRIC" | "USER" | "TIME"),
+                                   ?filter_by: Hash[("METRIC" | "USER" | "TIME"), Array[::String]],
+                                   scope: ("sandbox" | "live")
+                                 ) -> _GetAppUsageSummaryResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAppUsageSummaryResponseSuccess
+
+      interface _GetEntitlementDecisionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetEntitlementDecisionResponse]
+        def decision: () -> ("ALLOW" | "DENY")
+        def reason: () -> Types::EntitlementReason
+        def plan_id: () -> ::String
+        def metrics: () -> ::Array[Types::EntitlementMetricStatus]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_entitlement_decision-instance_method
+      def get_entitlement_decision: (
+                                      app_id: ::String,
+                                      user_id: ::String,
+                                      event_type: ::String,
+                                      scope: ("sandbox" | "live"),
+                                      quantity: ::String,
+                                      ?properties: Hash[::String, ::String]
+                                    ) -> _GetEntitlementDecisionResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetEntitlementDecisionResponseSuccess
+
+      interface _GetMetricResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetMetricResponse]
+        def metric: () -> Types::Metric
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_metric-instance_method
+      def get_metric: (
+                        app_id: ::String,
+                        metric_id: ::String,
+                        ?stage: ("DRAFT" | "PUBLISHED"),
+                        scope: ("sandbox" | "live")
+                      ) -> _GetMetricResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetMetricResponseSuccess
+
+      interface _GetMetricUsageResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetMetricUsageResponse]
+        def usage: () -> ::Array[Types::MetricUsage]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_metric_usage-instance_method
+      def get_metric_usage: (
+                              app_id: ::String,
+                              user_id: ::String,
+                              started_at: ::Time,
+                              ended_at: ::Time,
+                              scope: ("sandbox" | "live"),
+                              ?max_results: ::Integer,
+                              ?next_token: ::String
+                            ) -> _GetMetricUsageResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetMetricUsageResponseSuccess
+
+      interface _GetOneTimePriceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetOneTimePriceResponse]
+        def one_time_price: () -> Types::OneTimePrice
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_one_time_price-instance_method
+      def get_one_time_price: (
+                                app_id: ::String,
+                                one_time_price_id: ::String,
+                                scope: ("sandbox" | "live")
+                              ) -> _GetOneTimePriceResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetOneTimePriceResponseSuccess
+
+      interface _GetPlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPlanResponse]
+        def plan: () -> Types::Plan
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_plan-instance_method
+      def get_plan: (
+                      app_id: ::String,
+                      plan_id: ::String,
+                      ?stage: ("DRAFT" | "PUBLISHED"),
+                      scope: ("sandbox" | "live")
+                    ) -> _GetPlanResponseSuccess
+                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPlanResponseSuccess
+
+      interface _GetPlanRecommendationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPlanRecommendationResponse]
+        def pricing_model: () -> ("FLAT" | "TIERED" | "PER_USE" | "PER_USE_SPLIT")
+        def recommended_price: () -> Types::Price
+        def recommended_price_range: () -> Types::PriceRange
+        def unit_prices: () -> ::Array[Types::UnitPrice]
+        def plans: () -> ::Array[Types::RecommendedPlan]
+        def credit_packs: () -> ::Array[Types::RecommendedCreditPack]
+        def verdict: () -> ("HEALTHY" | "THIN_MARGIN" | "NOT_MONETIZABLE" | "COST_ONLY" | "COST_NOT_CHECKED")
+        def confidence: () -> ("HIGH" | "MEDIUM" | "LOW")
+        def confidence_reason: () -> ::String
+        def basis: () -> ::String
+        def costs: () -> Types::CostOutcome
+        def alternatives: () -> Types::AlternativesOutcome
+        def plan_options: () -> Types::PlanOptionsOutcome
+        def analysis: () -> Types::PricingAnalysis
+        def recommendation_version: () -> ::String
+        def summary: () -> ::String
+        def details: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_plan_recommendation-instance_method
+      def get_plan_recommendation: (
+                                     ?app_name: ::String,
+                                     segment: ("CONSUMER" | "PROSUMER" | "ENTERPRISE"),
+                                     app_type: ("INFRASTRUCTURE" | "DAILY_WORKFLOW" | "PERIODIC_WORKFLOW" | "POINT_UTILITY" | "CREATIVE" | "API_WRAPPER"),
+                                     ?value_kind: ("PRODUCTIVITY" | "EXPERIENTIAL"),
+                                     actions: Array[
+                                       {
+                                         name: ::String?,
+                                         unit: ::String?,
+                                         unit_cost: ::Float?,
+                                         typical_monthly_usage: ::Float,
+                                         minutes_saved: ::Float?,
+                                         money_saved: ::Float?,
+                                         value_per_use: ::Float?
+                                       }
+                                     ],
+                                     ?hourly_rate: ::Float,
+                                     ?value_share: ::Float,
+                                     ?features: {
+                                       app_scores: Hash[::String, ::Float],
+                                       weights: Hash[::String, ::Float]?
+                                     },
+                                     ?costs: {
+                                       source: ("ACTUALS" | "LIVE" | "ESTIMATE" | "NONE")?,
+                                       unknown: Array[::String]?,
+                                       fixed_monthly_cost: ::Float?,
+                                       margins: Array[::Float]?
+                                     },
+                                     ?alternatives: {
+                                       comparables_opt_in: ("OPTED_IN" | "OPTED_OUT")?,
+                                       comparables: Array[
+                                         {
+                                           name: ::String?,
+                                           url: ::String,
+                                           mechanism: ("PAID_SUB" | "PER_REQUEST" | "FREE_CAPPED" | "FREEMIUM" | "ONE_TIME"),
+                                           price: {
+                                             currency_code: ::String,
+                                             amount: ::String
+                                           },
+                                           cap: ::Float?,
+                                           included_units: ::Float?,
+                                           overage_rate: ::Float?,
+                                           quality: ::Float?,
+                                           features: Hash[::String, ::Float]?
+                                         }
+                                       ]?,
+                                       outside_options: Array[
+                                         {
+                                           name: ::String,
+                                           monthly_cost: ::Float,
+                                           quality: ::Float?,
+                                           features: Hash[::String, ::Float]?
+                                         }
+                                       ]?
+                                     },
+                                     ?market: {
+                                       expected_users: ::Integer?,
+                                       measured_conversion: {
+                                         paying_users: ::Integer,
+                                         users: ::Integer
+                                       }?,
+                                       customer_types: Array[
+                                         {
+                                           name: ::String,
+                                           share: ::Float,
+                                           usage_multiplier: ::Float,
+                                           value_per_use_multiplier: ::Float,
+                                           usage_spread: ("SIMILAR" | "NORMAL" | "VARIED" | "EXTREME")?,
+                                           feature_weights: Hash[::String, ::Float]?
+                                         }
+                                       ]?,
+                                       checkout_drop_off: {
+                                         free_plan: ::Float?,
+                                         flat: ::Float?,
+                                         per_use: ::Float?,
+                                         tiered: ::Float?
+                                       }?
+                                     },
+                                     ?plan_options: {
+                                       pricing_model_preference: ("FLAT" | "TIERED" | "PER_USE" | "PER_USE_SPLIT")?,
+                                       free_tier_inclusion: ("INCLUDE" | "EXCLUDE")?,
+                                       max_tier_inclusion: ("INCLUDE" | "EXCLUDE")?,
+                                       annual_plan_inclusion: ("INCLUDE" | "EXCLUDE")?,
+                                       credit_pack_inclusion: ("INCLUDE" | "EXCLUDE")?,
+                                       plan_prices: Array[
+                                         {
+                                           plan_code: ::String,
+                                           action_name: ::String?,
+                                           price: {
+                                             currency_code: ::String,
+                                             amount: ::String
+                                           }
+                                         }
+                                       ]?,
+                                       published_price: {
+                                         currency_code: ::String,
+                                         amount: ::String
+                                       }?
+                                     },
+                                     ?context: {
+                                       non_aws_costs_note: ::String?,
+                                       value_basis: ::String?,
+                                       expected_users_basis: ::String?,
+                                       usage_sources: Hash[::String, ("ESTIMATE" | "MEASURED")]?,
+                                       customer_type_descriptions: Hash[::String, ::String]?
+                                     }
+                                   ) -> _GetPlanRecommendationResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPlanRecommendationResponseSuccess
+
+      interface _GetSubscriptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSubscriptionResponse]
+        def subscription: () -> Types::Subscription
+        def pending_change: () -> Types::PendingChange
+        def current_period_ends_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_subscription-instance_method
+      def get_subscription: (
+                              app_id: ::String,
+                              user_id: ::String,
+                              scope: ("sandbox" | "live")
+                            ) -> _GetSubscriptionResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSubscriptionResponseSuccess
+
+      interface _GetSubscriptionHistoryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSubscriptionHistoryResponse]
+        def items: () -> ::Array[Types::Subscription]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_subscription_history-instance_method
+      def get_subscription_history: (
+                                      app_id: ::String,
+                                      user_id: ::String,
+                                      ?effective_after: ::Time,
+                                      ?effective_before: ::Time,
+                                      ?max_results: ::Integer,
+                                      ?next_token: ::String,
+                                      scope: ("sandbox" | "live")
+                                    ) -> _GetSubscriptionHistoryResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSubscriptionHistoryResponseSuccess
+
+      interface _GetThirdPartyCostResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetThirdPartyCostResponse]
+        def item: () -> Types::ThirdPartyCostItem
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#get_third_party_cost-instance_method
+      def get_third_party_cost: (
+                                  app_id: ::String,
+                                  cost_id: ::String
+                                ) -> _GetThirdPartyCostResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetThirdPartyCostResponseSuccess
+
+      interface _ListAppsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAppsResponse]
+        def apps: () -> ::Array[Types::App]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#list_apps-instance_method
+      def list_apps: (
+                       ?max_results: ::Integer,
+                       ?next_token: ::String
+                     ) -> _ListAppsResponseSuccess
+                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAppsResponseSuccess
+
+      interface _ListMetricsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListMetricsResponse]
+        def metrics: () -> ::Array[Types::Metric]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#list_metrics-instance_method
+      def list_metrics: (
+                          app_id: ::String,
+                          ?stage: ("DRAFT" | "PUBLISHED"),
+                          ?max_results: ::Integer,
+                          ?next_token: ::String,
+                          scope: ("sandbox" | "live")
+                        ) -> _ListMetricsResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListMetricsResponseSuccess
+
+      interface _ListOneTimePricesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListOneTimePricesResponse]
+        def one_time_prices: () -> ::Array[Types::OneTimePrice]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#list_one_time_prices-instance_method
+      def list_one_time_prices: (
+                                  app_id: ::String,
+                                  ?stage: ("DRAFT" | "PUBLISHED"),
+                                  ?max_results: ::Integer,
+                                  ?next_token: ::String,
+                                  scope: ("sandbox" | "live")
+                                ) -> _ListOneTimePricesResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListOneTimePricesResponseSuccess
+
+      interface _ListPlansResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPlansResponse]
+        def plans: () -> ::Array[Types::Plan]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#list_plans-instance_method
+      def list_plans: (
+                        app_id: ::String,
+                        ?stage: ("DRAFT" | "PUBLISHED"),
+                        ?max_results: ::Integer,
+                        ?next_token: ::String,
+                        scope: ("sandbox" | "live")
+                      ) -> _ListPlansResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPlansResponseSuccess
+
+      interface _ListSubscriptionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListSubscriptionsResponse]
+        def items: () -> ::Array[Types::SubscriptionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#list_subscriptions-instance_method
+      def list_subscriptions: (
+                                app_id: ::String,
+                                ?max_results: ::Integer,
+                                ?next_token: ::String,
+                                scope: ("sandbox" | "live")
+                              ) -> _ListSubscriptionsResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSubscriptionsResponseSuccess
+
+      interface _ListTagsForResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceResponse]
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#list_tags_for_resource-instance_method
+      def list_tags_for_resource: (
+                                    resource_arn: ::String
+                                  ) -> _ListTagsForResourceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _ListThirdPartyCostsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListThirdPartyCostsResponse]
+        def items: () -> ::Array[Types::ThirdPartyCostItem]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#list_third_party_costs-instance_method
+      def list_third_party_costs: (
+                                    app_id: ::String,
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListThirdPartyCostsResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListThirdPartyCostsResponseSuccess
+
+      interface _PublishDraftResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PublishDraftResponse]
+        def app: () -> Types::App
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#publish_draft-instance_method
+      def publish_draft: (
+                           app_id: ::String
+                         ) -> _PublishDraftResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PublishDraftResponseSuccess
+
+      interface _PutAwsServiceEventResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutAwsServiceEventResponse]
+        def event_id: () -> ::String
+        def status: () -> ("ACCEPTED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#put_aws_service_event-instance_method
+      def put_aws_service_event: (
+                                   app_id: ::String,
+                                   ?client_token: ::String,
+                                   user_id: ::String,
+                                   service: ::String,
+                                   operation: ::String,
+                                   ?quantity: ::String,
+                                   timestamp: ::Time,
+                                   ?aws_region: ::String,
+                                   ?properties: Hash[::String, ::String],
+                                   scope: ("sandbox" | "live")
+                                 ) -> _PutAwsServiceEventResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutAwsServiceEventResponseSuccess
+
+      interface _PutCustomChargesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutCustomChargesResponse]
+        def billing_period_start_at: () -> ::Time
+        def billing_period_end_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#put_custom_charges-instance_method
+      def put_custom_charges: (
+                                app_id: ::String,
+                                user_id: ::String,
+                                charges: Array[
+                                  {
+                                    charge_id: ::String,
+                                    description: ::String,
+                                    amount: ::String,
+                                    currency: ::String,
+                                    metric_id: ::String?,
+                                    tax_code: ::String?
+                                  }
+                                ],
+                                scope: ("sandbox" | "live")
+                              ) -> _PutCustomChargesResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutCustomChargesResponseSuccess
+
+      interface _PutEventResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutEventResponse]
+        def event_id: () -> ::String
+        def status: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#put_event-instance_method
+      def put_event: (
+                       app_id: ::String,
+                       ?client_token: ::String,
+                       user_id: ::String,
+                       event_type: ::String,
+                       quantity: ::String,
+                       timestamp: ::Time,
+                       ?properties: Hash[::String, ::String],
+                       scope: ("sandbox" | "live")
+                     ) -> _PutEventResponseSuccess
+                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutEventResponseSuccess
+
+      interface _PutThirdPartyCostResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutThirdPartyCostResponse]
+        def item: () -> Types::ThirdPartyCostItem
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#put_third_party_cost-instance_method
+      def put_third_party_cost: (
+                                  app_id: ::String,
+                                  ?cost_id: ::String,
+                                  label: ::String,
+                                  amount: ::String,
+                                  ?frequency: ("MONTHLY"),
+                                  ?currency: ("USD"),
+                                  ?description: ::String,
+                                  ?effective_from: ::String,
+                                  ?effective_to: ::String,
+                                  ?client_token: ::String
+                                ) -> _PutThirdPartyCostResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutThirdPartyCostResponseSuccess
+
+      interface _TagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          resource_arn: ::String,
+                          tags: Hash[::String, ::String]
+                        ) -> _TagResourceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _UntagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            resource_arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> _UntagResourceResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
+
+      interface _UpdateAppResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAppResponse]
+        def app: () -> Types::App
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#update_app-instance_method
+      def update_app: (
+                        app_id: ::String,
+                        ?name: ::String,
+                        ?description: ::String,
+                        ?identifier: ::String,
+                        ?scope: ("sandbox" | "live"),
+                        ?cost_tracking: {
+                          role_arn: ::String
+                        }
+                      ) -> _UpdateAppResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAppResponseSuccess
+
+      interface _UpdateAppPaymentRegistrationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAppPaymentRegistrationResponse]
+        def app_payment_registration: () -> Types::AppPaymentRegistration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#update_app_payment_registration-instance_method
+      def update_app_payment_registration: (
+                                             app_id: ::String,
+                                             ?payment_registration_id: ::String,
+                                             ?legal_name: ::String,
+                                             ?developer_address: Params::developer_address,
+                                             ?tax_registration_number: ::String,
+                                             ?email: ::String,
+                                             ?support_email: ::String,
+                                             ?display_name: ::String,
+                                             ?support_phone: ::String,
+                                             ?invoice_logo: ::String,
+                                             ?tax_registrations: Array[
+                                               Params::tax_registration
+                                             ],
+                                             scope: ("sandbox" | "live")
+                                           ) -> _UpdateAppPaymentRegistrationResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAppPaymentRegistrationResponseSuccess
+
+      interface _UpdateMetricResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateMetricResponse]
+        def metric: () -> Types::Metric
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#update_metric-instance_method
+      def update_metric: (
+                           app_id: ::String,
+                           metric_id: ::String,
+                           ?name: ::String,
+                           ?description: ::String,
+                           ?event_type: ::String,
+                           ?unit_name: ::String,
+                           ?definition: Params::metric_definition
+                         ) -> _UpdateMetricResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateMetricResponseSuccess
+
+      interface _UpdateOneTimePriceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateOneTimePriceResponse]
+        def one_time_price: () -> Types::OneTimePrice
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#update_one_time_price-instance_method
+      def update_one_time_price: (
+                                   app_id: ::String,
+                                   one_time_price_id: ::String,
+                                   definition: Params::one_time_price_definition,
+                                   ?client_token: ::String
+                                 ) -> _UpdateOneTimePriceResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateOneTimePriceResponseSuccess
+
+      interface _UpdatePlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdatePlanResponse]
+        def plan: () -> Types::Plan
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AppMonetization/Client.html#update_plan-instance_method
+      def update_plan: (
+                         app_id: ::String,
+                         plan_id: ::String,
+                         definition: Params::plan_definition
+                       ) -> _UpdatePlanResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePlanResponseSuccess
+    end
+  end
+end
+

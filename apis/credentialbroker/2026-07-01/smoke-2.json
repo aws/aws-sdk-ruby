@@ -1,0 +1,21 @@
+{
+  "version" : 2,
+  "testCases" : [ {
+    "id" : "GetOAuthTokenInvalidProviderArn",
+    "operationName" : "GetOAuthToken",
+    "input" : {
+      "credentialProviderArn" : "arn:aws:credentialbroker:ap-northeast-3:000000000000:credentialproviderpool/aaaaaaaaaaaaaaaa/credentialprovider/bbbbbbbbbbbbbbbb",
+      "grantType" : "CLIENT_CREDENTIALS",
+      "scopes" : [ "openid" ]
+    },
+    "expectation" : {
+      "failure" : { }
+    },
+    "config" : {
+      "region" : "ap-northeast-3",
+      "useFips" : false,
+      "useDualstack" : false,
+      "useAccountIdRouting" : true
+    }
+  } ]
+}

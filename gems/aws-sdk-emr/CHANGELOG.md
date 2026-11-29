@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.150.0 (2026-11-29)
+------------------
+
+* Feature - Added support for EMR system tables, which automatically capture your usage data in Amazon S3 Tables, making it available for observability, usage analysis, and audit use cases.
+
 1.149.0 (2026-11-18)
 ------------------
 

@@ -49,12 +49,13 @@ module Aws::RedshiftServerless
   end
   autoload :Client, 'aws-sdk-redshiftserverless/client'
   autoload :Errors, 'aws-sdk-redshiftserverless/errors'
+  autoload :Waiters, 'aws-sdk-redshiftserverless/waiters'
   autoload :Resource, 'aws-sdk-redshiftserverless/resource'
   autoload :EndpointParameters, 'aws-sdk-redshiftserverless/endpoint_parameters'
   autoload :EndpointProvider, 'aws-sdk-redshiftserverless/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-redshiftserverless/endpoints'
 
-  GEM_VERSION = '1.87.0'
+  GEM_VERSION = '1.88.0'
 
 end
 

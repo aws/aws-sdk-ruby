@@ -107,7 +107,7 @@ module Aws
                                    s3_sub_prefix: ::String?
                                  },
                                  grantee: {
-                                   grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM")?,
+                                   grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM" | "ATTRIBUTE")?,
                                    grantee_identifier: ::String?
                                  },
                                  permission: ("READ" | "WRITE" | "READWRITE"),
@@ -1026,7 +1026,7 @@ module Aws
                                 ?account_id: ::String,
                                 ?next_token: ::String,
                                 ?max_results: ::Integer,
-                                ?grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM"),
+                                ?grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM" | "ATTRIBUTE"),
                                 ?grantee_identifier: ::String,
                                 ?permission: ("READ" | "WRITE" | "READWRITE"),
                                 ?grant_scope: ::String,

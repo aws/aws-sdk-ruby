@@ -679,7 +679,7 @@ module Aws::Backup
     #             move_to_cold_storage_after_days: 1,
     #             delete_after_days: 1,
     #             opt_in_to_archive_for_supported_resources: false,
-    #             delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY
+    #             delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY, DELETE_AFTER_NEXT_BACKUP
     #           },
     #           recovery_point_tags: {
     #             "TagKey" => "TagValue",
@@ -690,7 +690,7 @@ module Aws::Backup
     #                 move_to_cold_storage_after_days: 1,
     #                 delete_after_days: 1,
     #                 opt_in_to_archive_for_supported_resources: false,
-    #                 delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY
+    #                 delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY, DELETE_AFTER_NEXT_BACKUP
     #               },
     #               destination_backup_vault_arn: "ARN", # required
     #             },
@@ -708,6 +708,11 @@ module Aws::Backup
     #               scan_mode: "FULL_SCAN", # accepts FULL_SCAN, INCREMENTAL_SCAN
     #             },
     #           ],
+    #           local_backup_configuration: {
+    #             backup_to_local_vault_only: false,
+    #             delete_after_days: 1, # required
+    #             delete_after_next_backup: false,
+    #           },
     #         },
     #       ],
     #       advanced_backup_settings: [
@@ -1069,6 +1074,95 @@ module Aws::Backup
     # @param [Hash] params ({})
     def create_legal_hold(params = {}, options = {})
       req = build_request(:create_legal_hold, params)
+      req.send_request(options)
+    end
+
+    # Creates a local backup vault for a backup appliance. A local backup
+    # vault represents, in the Amazon Web Services Cloud, the backup storage
+    # on a backup appliance that runs in your own environment. Recovery
+    # points in a local backup vault are stored on the appliance.
+    #
+    # Resources that you register with a backup appliance always back up to
+    # the appliance's local backup vault. To store those recovery points in
+    # the Amazon Web Services Cloud, copy them to a backup vault or a
+    # logically air-gapped backup vault.
+    #
+    # Each backup appliance can have one local backup vault. A local backup
+    # vault must be encrypted with a customer managed KMS key, and you
+    # can't change the key after you create the vault.
+    #
+    # <note markdown="1"> Do not include sensitive data, such as passport numbers, in the name
+    # of a backup vault.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :appliance_arn
+    #   The Amazon Resource Name (ARN) of the backup appliance to associate
+    #   with the local backup vault. The appliance must be activated and exist
+    #   in the same account and Region. You cannot create a local backup vault
+    #   for an appliance that is pending activation or being deleted.
+    #
+    # @option params [required, String] :backup_vault_name
+    #   The name of the local backup vault. The local backup vault represents,
+    #   in the Amazon Web Services Cloud, the backup storage on the backup
+    #   appliance. Recovery points in a local backup vault are stored on the
+    #   appliance, not in the Amazon Web Services Cloud. Backup vault names
+    #   are unique to the account used to create them and the Amazon Web
+    #   Services Region where they are created. They consist of letters,
+    #   numbers, and hyphens.
+    #
+    # @option params [Hash<String,String>] :backup_vault_tags
+    #   The tags to assign to the local backup vault.
+    #
+    # @option params [required, String] :encryption_key_arn
+    #   The ARN of the customer managed KMS key that is used to encrypt
+    #   backups in the local backup vault; for example,
+    #   `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
+    #
+    #   A local backup vault can't use an Amazon Web Services owned key. You
+    #   can't change the key after the vault is created.
+    #
+    # @option params [String] :creator_request_id
+    #   A unique string that identifies the request and allows failed requests
+    #   to be retried without the risk of running the operation twice. This
+    #   parameter is optional.
+    #
+    #   If used, this parameter must contain 1 to 50 alphanumeric or '-\_.'
+    #   characters.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateLocalBackupVaultOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateLocalBackupVaultOutput#backup_vault_name #backup_vault_name} => String
+    #   * {Types::CreateLocalBackupVaultOutput#backup_vault_arn #backup_vault_arn} => String
+    #   * {Types::CreateLocalBackupVaultOutput#creation_date #creation_date} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_local_backup_vault({
+    #     appliance_arn: "string", # required
+    #     backup_vault_name: "BackupVaultName", # required
+    #     backup_vault_tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #     encryption_key_arn: "ARN", # required
+    #     creator_request_id: "string",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.backup_vault_name #=> String
+    #   resp.backup_vault_arn #=> String
+    #   resp.creation_date #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/CreateLocalBackupVault AWS API Documentation
+    #
+    # @overload create_local_backup_vault(params = {})
+    # @param [Hash] params ({})
+    def create_local_backup_vault(params = {}, options = {})
+      req = build_request(:create_local_backup_vault, params)
       req.send_request(options)
     end
 
@@ -2009,6 +2103,7 @@ module Aws::Backup
     #   * {Types::DescribeBackupJobOutput#resource_name #resource_name} => String
     #   * {Types::DescribeBackupJobOutput#initiation_date #initiation_date} => Time
     #   * {Types::DescribeBackupJobOutput#message_category #message_category} => String
+    #   * {Types::DescribeBackupJobOutput#job_status_code #job_status_code} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -2024,7 +2119,7 @@ module Aws::Backup
     #   resp.recovery_point_lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.recovery_point_lifecycle.delete_after_days #=> Integer
     #   resp.recovery_point_lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.recovery_point_lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.recovery_point_lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.backup_vault_arn #=> String
     #   resp.vault_type #=> String
     #   resp.vault_lock_state #=> String
@@ -2062,6 +2157,7 @@ module Aws::Backup
     #   resp.resource_name #=> String
     #   resp.initiation_date #=> Time
     #   resp.message_category #=> String
+    #   resp.job_status_code #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/DescribeBackupJob AWS API Documentation
     #
@@ -2101,6 +2197,7 @@ module Aws::Backup
     #   * {Types::DescribeBackupVaultOutput#mpa_session_arn #mpa_session_arn} => String
     #   * {Types::DescribeBackupVaultOutput#latest_mpa_approval_team_update #latest_mpa_approval_team_update} => Types::LatestMpaApprovalTeamUpdate
     #   * {Types::DescribeBackupVaultOutput#encryption_key_type #encryption_key_type} => String
+    #   * {Types::DescribeBackupVaultOutput#appliance_arn #appliance_arn} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -2113,7 +2210,7 @@ module Aws::Backup
     #
     #   resp.backup_vault_name #=> String
     #   resp.backup_vault_arn #=> String
-    #   resp.vault_type #=> String, one of "BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT"
+    #   resp.vault_type #=> String, one of "BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT", "LOCAL_BACKUP_VAULT"
     #   resp.vault_state #=> String, one of "CREATING", "AVAILABLE", "FAILED"
     #   resp.encryption_key_arn #=> String
     #   resp.creation_date #=> Time
@@ -2132,6 +2229,7 @@ module Aws::Backup
     #   resp.latest_mpa_approval_team_update.initiation_date #=> Time
     #   resp.latest_mpa_approval_team_update.expiry_date #=> Time
     #   resp.encryption_key_type #=> String, one of "AWS_OWNED_KMS_KEY", "CUSTOMER_MANAGED_KMS_KEY"
+    #   resp.appliance_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/DescribeBackupVault AWS API Documentation
     #
@@ -2171,7 +2269,7 @@ module Aws::Backup
     #   resp.copy_job.destination_recovery_point_lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.copy_job.destination_recovery_point_lifecycle.delete_after_days #=> Integer
     #   resp.copy_job.destination_recovery_point_lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.copy_job.destination_recovery_point_lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.copy_job.destination_recovery_point_lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.copy_job.resource_arn #=> String
     #   resp.copy_job.creation_date #=> Time
     #   resp.copy_job.completion_date #=> Time
@@ -2416,7 +2514,7 @@ module Aws::Backup
     #   resp.lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.lifecycle.delete_after_days #=> Integer
     #   resp.lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.encryption_key_arn #=> String
     #   resp.is_encrypted #=> Boolean
     #   resp.storage_class #=> String, one of "WARM", "COLD", "DELETED"
@@ -2425,7 +2523,7 @@ module Aws::Backup
     #   resp.composite_member_identifier #=> String
     #   resp.is_parent #=> Boolean
     #   resp.resource_name #=> String
-    #   resp.vault_type #=> String, one of "BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT"
+    #   resp.vault_type #=> String, one of "BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT", "LOCAL_BACKUP_VAULT"
     #   resp.index_status #=> String, one of "PENDING", "ACTIVE", "FAILED", "DELETING"
     #   resp.index_status_message #=> String
     #   resp.encryption_key_type #=> String, one of "AWS_OWNED_KMS_KEY", "CUSTOMER_MANAGED_KMS_KEY"
@@ -2884,7 +2982,7 @@ module Aws::Backup
     #   resp.backup_plan.rules[0].lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.backup_plan.rules[0].lifecycle.delete_after_days #=> Integer
     #   resp.backup_plan.rules[0].lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.backup_plan.rules[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.backup_plan.rules[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.backup_plan.rules[0].recovery_point_tags #=> Hash
     #   resp.backup_plan.rules[0].recovery_point_tags["TagKey"] #=> String
     #   resp.backup_plan.rules[0].rule_id #=> String
@@ -2892,7 +2990,7 @@ module Aws::Backup
     #   resp.backup_plan.rules[0].copy_actions[0].lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.backup_plan.rules[0].copy_actions[0].lifecycle.delete_after_days #=> Integer
     #   resp.backup_plan.rules[0].copy_actions[0].lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.backup_plan.rules[0].copy_actions[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.backup_plan.rules[0].copy_actions[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.backup_plan.rules[0].copy_actions[0].destination_backup_vault_arn #=> String
     #   resp.backup_plan.rules[0].enable_continuous_backup #=> Boolean
     #   resp.backup_plan.rules[0].schedule_expression_timezone #=> String
@@ -2902,6 +3000,9 @@ module Aws::Backup
     #   resp.backup_plan.rules[0].scan_actions #=> Array
     #   resp.backup_plan.rules[0].scan_actions[0].malware_scanner #=> String, one of "GUARDDUTY"
     #   resp.backup_plan.rules[0].scan_actions[0].scan_mode #=> String, one of "FULL_SCAN", "INCREMENTAL_SCAN"
+    #   resp.backup_plan.rules[0].local_backup_configuration.backup_to_local_vault_only #=> Boolean
+    #   resp.backup_plan.rules[0].local_backup_configuration.delete_after_days #=> Integer
+    #   resp.backup_plan.rules[0].local_backup_configuration.delete_after_next_backup #=> Boolean
     #   resp.backup_plan.advanced_backup_settings #=> Array
     #   resp.backup_plan.advanced_backup_settings[0].resource_type #=> String
     #   resp.backup_plan.advanced_backup_settings[0].backup_options #=> Hash
@@ -2964,7 +3065,7 @@ module Aws::Backup
     #   resp.backup_plan.rules[0].lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.backup_plan.rules[0].lifecycle.delete_after_days #=> Integer
     #   resp.backup_plan.rules[0].lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.backup_plan.rules[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.backup_plan.rules[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.backup_plan.rules[0].recovery_point_tags #=> Hash
     #   resp.backup_plan.rules[0].recovery_point_tags["TagKey"] #=> String
     #   resp.backup_plan.rules[0].rule_id #=> String
@@ -2972,7 +3073,7 @@ module Aws::Backup
     #   resp.backup_plan.rules[0].copy_actions[0].lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.backup_plan.rules[0].copy_actions[0].lifecycle.delete_after_days #=> Integer
     #   resp.backup_plan.rules[0].copy_actions[0].lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.backup_plan.rules[0].copy_actions[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.backup_plan.rules[0].copy_actions[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.backup_plan.rules[0].copy_actions[0].destination_backup_vault_arn #=> String
     #   resp.backup_plan.rules[0].enable_continuous_backup #=> Boolean
     #   resp.backup_plan.rules[0].schedule_expression_timezone #=> String
@@ -2982,6 +3083,9 @@ module Aws::Backup
     #   resp.backup_plan.rules[0].scan_actions #=> Array
     #   resp.backup_plan.rules[0].scan_actions[0].malware_scanner #=> String, one of "GUARDDUTY"
     #   resp.backup_plan.rules[0].scan_actions[0].scan_mode #=> String, one of "FULL_SCAN", "INCREMENTAL_SCAN"
+    #   resp.backup_plan.rules[0].local_backup_configuration.backup_to_local_vault_only #=> Boolean
+    #   resp.backup_plan.rules[0].local_backup_configuration.delete_after_days #=> Integer
+    #   resp.backup_plan.rules[0].local_backup_configuration.delete_after_next_backup #=> Boolean
     #   resp.backup_plan.advanced_backup_settings #=> Array
     #   resp.backup_plan.advanced_backup_settings[0].resource_type #=> String
     #   resp.backup_plan.advanced_backup_settings[0].backup_options #=> Hash
@@ -3029,7 +3133,7 @@ module Aws::Backup
     #   resp.backup_plan_document.rules[0].lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.backup_plan_document.rules[0].lifecycle.delete_after_days #=> Integer
     #   resp.backup_plan_document.rules[0].lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.backup_plan_document.rules[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.backup_plan_document.rules[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.backup_plan_document.rules[0].recovery_point_tags #=> Hash
     #   resp.backup_plan_document.rules[0].recovery_point_tags["TagKey"] #=> String
     #   resp.backup_plan_document.rules[0].rule_id #=> String
@@ -3037,7 +3141,7 @@ module Aws::Backup
     #   resp.backup_plan_document.rules[0].copy_actions[0].lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.backup_plan_document.rules[0].copy_actions[0].lifecycle.delete_after_days #=> Integer
     #   resp.backup_plan_document.rules[0].copy_actions[0].lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.backup_plan_document.rules[0].copy_actions[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.backup_plan_document.rules[0].copy_actions[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.backup_plan_document.rules[0].copy_actions[0].destination_backup_vault_arn #=> String
     #   resp.backup_plan_document.rules[0].enable_continuous_backup #=> Boolean
     #   resp.backup_plan_document.rules[0].schedule_expression_timezone #=> String
@@ -3047,6 +3151,9 @@ module Aws::Backup
     #   resp.backup_plan_document.rules[0].scan_actions #=> Array
     #   resp.backup_plan_document.rules[0].scan_actions[0].malware_scanner #=> String, one of "GUARDDUTY"
     #   resp.backup_plan_document.rules[0].scan_actions[0].scan_mode #=> String, one of "FULL_SCAN", "INCREMENTAL_SCAN"
+    #   resp.backup_plan_document.rules[0].local_backup_configuration.backup_to_local_vault_only #=> Boolean
+    #   resp.backup_plan_document.rules[0].local_backup_configuration.delete_after_days #=> Integer
+    #   resp.backup_plan_document.rules[0].local_backup_configuration.delete_after_next_backup #=> Boolean
     #   resp.backup_plan_document.advanced_backup_settings #=> Array
     #   resp.backup_plan_document.advanced_backup_settings[0].resource_type #=> String
     #   resp.backup_plan_document.advanced_backup_settings[0].backup_options #=> Hash
@@ -3177,6 +3284,7 @@ module Aws::Backup
     #   * {Types::GetBackupVaultNotificationsOutput#backup_vault_arn #backup_vault_arn} => String
     #   * {Types::GetBackupVaultNotificationsOutput#sns_topic_arn #sns_topic_arn} => String
     #   * {Types::GetBackupVaultNotificationsOutput#backup_vault_events #backup_vault_events} => Array&lt;String&gt;
+    #   * {Types::GetBackupVaultNotificationsOutput#reports_in_s3 #reports_in_s3} => Types::ReportsInS3Configuration
     #
     # @example Request syntax with placeholder values
     #
@@ -3190,7 +3298,12 @@ module Aws::Backup
     #   resp.backup_vault_arn #=> String
     #   resp.sns_topic_arn #=> String
     #   resp.backup_vault_events #=> Array
-    #   resp.backup_vault_events[0] #=> String, one of "BACKUP_JOB_STARTED", "BACKUP_JOB_COMPLETED", "BACKUP_JOB_SUCCESSFUL", "BACKUP_JOB_FAILED", "BACKUP_JOB_EXPIRED", "RESTORE_JOB_STARTED", "RESTORE_JOB_COMPLETED", "RESTORE_JOB_SUCCESSFUL", "RESTORE_JOB_FAILED", "COPY_JOB_STARTED", "COPY_JOB_SUCCESSFUL", "COPY_JOB_FAILED", "RECOVERY_POINT_MODIFIED", "BACKUP_PLAN_CREATED", "BACKUP_PLAN_MODIFIED", "S3_BACKUP_OBJECT_FAILED", "S3_RESTORE_OBJECT_FAILED", "CONTINUOUS_BACKUP_INTERRUPTED", "RECOVERY_POINT_INDEX_COMPLETED", "RECOVERY_POINT_INDEX_DELETED", "RECOVERY_POINT_INDEXING_FAILED", "EKS_RESTORE_OBJECT_FAILED", "EKS_RESTORE_OBJECT_SKIPPED", "EKS_BACKUP_OBJECT_FAILED", "EKS_RESTORE_MODIFICATION_SUCCESS", "EKS_RESTORE_MODIFICATION_FAILED", "ACCESS_POINT_AVAILABLE", "ACCESS_POINT_CREATION_FAILED", "ACCESS_POINT_DELETED", "ACCESS_POINT_DELETION_FAILED", "ACCESS_POINT_EXPIRED", "ACCESS_POINT_DISASSOCIATED"
+    #   resp.backup_vault_events[0] #=> String, one of "BACKUP_JOB_STARTED", "BACKUP_JOB_COMPLETED", "BACKUP_JOB_SUCCESSFUL", "BACKUP_JOB_FAILED", "BACKUP_JOB_EXPIRED", "RESTORE_JOB_STARTED", "RESTORE_JOB_COMPLETED", "RESTORE_JOB_SUCCESSFUL", "RESTORE_JOB_FAILED", "COPY_JOB_STARTED", "COPY_JOB_SUCCESSFUL", "COPY_JOB_FAILED", "RECOVERY_POINT_MODIFIED", "BACKUP_PLAN_CREATED", "BACKUP_PLAN_MODIFIED", "S3_BACKUP_OBJECT_FAILED", "S3_RESTORE_OBJECT_FAILED", "CONTINUOUS_BACKUP_INTERRUPTED", "RECOVERY_POINT_INDEX_COMPLETED", "RECOVERY_POINT_INDEX_DELETED", "RECOVERY_POINT_INDEXING_FAILED", "EKS_RESTORE_OBJECT_FAILED", "EKS_RESTORE_OBJECT_SKIPPED", "EKS_BACKUP_OBJECT_FAILED", "EKS_RESTORE_MODIFICATION_SUCCESS", "EKS_RESTORE_MODIFICATION_FAILED", "LOG_BACKUP_PENDING", "LOG_BACKUP_CAPTURING", "LOG_BACKUP_NOT_CAPTURING", "LOG_BACKUP_UNKNOWN", "LOG_BACKUP_RANGE_BREAK", "ACCESS_POINT_AVAILABLE", "ACCESS_POINT_CREATION_FAILED", "ACCESS_POINT_DELETED", "ACCESS_POINT_DELETION_FAILED", "ACCESS_POINT_EXPIRED", "ACCESS_POINT_DISASSOCIATED"
+    #   resp.reports_in_s3.bucket_name #=> String
+    #   resp.reports_in_s3.key_prefix #=> String
+    #   resp.reports_in_s3.expected_bucket_owner #=> String
+    #   resp.reports_in_s3.resource_types #=> Array
+    #   resp.reports_in_s3.resource_types[0] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/GetBackupVaultNotifications AWS API Documentation
     #
@@ -4107,7 +4220,7 @@ module Aws::Backup
     #   resp.backup_jobs[0].recovery_point_lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.backup_jobs[0].recovery_point_lifecycle.delete_after_days #=> Integer
     #   resp.backup_jobs[0].recovery_point_lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.backup_jobs[0].recovery_point_lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.backup_jobs[0].recovery_point_lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.backup_jobs[0].encryption_key_arn #=> String
     #   resp.backup_jobs[0].is_encrypted #=> Boolean
     #   resp.backup_jobs[0].resource_arn #=> String
@@ -4381,7 +4494,7 @@ module Aws::Backup
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_backup_vaults({
-    #     by_vault_type: "BACKUP_VAULT", # accepts BACKUP_VAULT, LOGICALLY_AIR_GAPPED_BACKUP_VAULT, RESTORE_ACCESS_BACKUP_VAULT
+    #     by_vault_type: "BACKUP_VAULT", # accepts BACKUP_VAULT, LOGICALLY_AIR_GAPPED_BACKUP_VAULT, RESTORE_ACCESS_BACKUP_VAULT, LOCAL_BACKUP_VAULT
     #     by_shared: false,
     #     next_token: "string",
     #     max_results: 1,
@@ -4392,7 +4505,7 @@ module Aws::Backup
     #   resp.backup_vault_list #=> Array
     #   resp.backup_vault_list[0].backup_vault_name #=> String
     #   resp.backup_vault_list[0].backup_vault_arn #=> String
-    #   resp.backup_vault_list[0].vault_type #=> String, one of "BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT"
+    #   resp.backup_vault_list[0].vault_type #=> String, one of "BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT", "LOCAL_BACKUP_VAULT"
     #   resp.backup_vault_list[0].vault_state #=> String, one of "CREATING", "AVAILABLE", "FAILED"
     #   resp.backup_vault_list[0].creation_date #=> Time
     #   resp.backup_vault_list[0].encryption_key_arn #=> String
@@ -4403,6 +4516,7 @@ module Aws::Backup
     #   resp.backup_vault_list[0].max_retention_days #=> Integer
     #   resp.backup_vault_list[0].lock_date #=> Time
     #   resp.backup_vault_list[0].encryption_key_type #=> String, one of "AWS_OWNED_KMS_KEY", "CUSTOMER_MANAGED_KMS_KEY"
+    #   resp.backup_vault_list[0].appliance_arn #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/ListBackupVaults AWS API Documentation
@@ -4683,7 +4797,7 @@ module Aws::Backup
     #   resp.copy_jobs[0].destination_recovery_point_lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.copy_jobs[0].destination_recovery_point_lifecycle.delete_after_days #=> Integer
     #   resp.copy_jobs[0].destination_recovery_point_lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.copy_jobs[0].destination_recovery_point_lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.copy_jobs[0].destination_recovery_point_lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.copy_jobs[0].resource_arn #=> String
     #   resp.copy_jobs[0].creation_date #=> Time
     #   resp.copy_jobs[0].completion_date #=> Time
@@ -5144,7 +5258,7 @@ module Aws::Backup
     #   resp.recovery_points[0].lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.recovery_points[0].lifecycle.delete_after_days #=> Integer
     #   resp.recovery_points[0].lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.recovery_points[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.recovery_points[0].lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.recovery_points[0].encryption_key_arn #=> String
     #   resp.recovery_points[0].is_encrypted #=> Boolean
     #   resp.recovery_points[0].last_restore_time #=> Time
@@ -5152,7 +5266,7 @@ module Aws::Backup
     #   resp.recovery_points[0].composite_member_identifier #=> String
     #   resp.recovery_points[0].is_parent #=> Boolean
     #   resp.recovery_points[0].resource_name #=> String
-    #   resp.recovery_points[0].vault_type #=> String, one of "BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT"
+    #   resp.recovery_points[0].vault_type #=> String, one of "BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT", "LOCAL_BACKUP_VAULT"
     #   resp.recovery_points[0].index_status #=> String, one of "PENDING", "ACTIVE", "FAILED", "DELETING"
     #   resp.recovery_points[0].index_status_message #=> String
     #   resp.recovery_points[0].encryption_key_type #=> String, one of "AWS_OWNED_KMS_KEY", "CUSTOMER_MANAGED_KMS_KEY"
@@ -5285,7 +5399,7 @@ module Aws::Backup
     #   resp.recovery_points[0].is_parent #=> Boolean
     #   resp.recovery_points[0].parent_recovery_point_arn #=> String
     #   resp.recovery_points[0].resource_name #=> String
-    #   resp.recovery_points[0].vault_type #=> String, one of "BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT"
+    #   resp.recovery_points[0].vault_type #=> String, one of "BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT", "LOCAL_BACKUP_VAULT"
     #   resp.recovery_points[0].index_status #=> String, one of "PENDING", "ACTIVE", "FAILED", "DELETING"
     #   resp.recovery_points[0].index_status_message #=> String
     #   resp.recovery_points[0].encryption_key_type #=> String, one of "AWS_OWNED_KMS_KEY", "CUSTOMER_MANAGED_KMS_KEY"
@@ -6439,6 +6553,13 @@ module Aws::Backup
     #
     #   [1]: https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-notifications.html
     #
+    # @option params [Types::ReportsInS3Configuration] :reports_in_s3
+    #   The configuration for delivering file-level error reports to an Amazon
+    #   S3 bucket. A file-level error report lists the individual files that
+    #   Backup could not back up or restore during a job.
+    #
+    #   This parameter is supported only for local backup vaults.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -6446,7 +6567,13 @@ module Aws::Backup
     #   resp = client.put_backup_vault_notifications({
     #     backup_vault_name: "BackupVaultName", # required
     #     sns_topic_arn: "ARN", # required
-    #     backup_vault_events: ["BACKUP_JOB_STARTED"], # required, accepts BACKUP_JOB_STARTED, BACKUP_JOB_COMPLETED, BACKUP_JOB_SUCCESSFUL, BACKUP_JOB_FAILED, BACKUP_JOB_EXPIRED, RESTORE_JOB_STARTED, RESTORE_JOB_COMPLETED, RESTORE_JOB_SUCCESSFUL, RESTORE_JOB_FAILED, COPY_JOB_STARTED, COPY_JOB_SUCCESSFUL, COPY_JOB_FAILED, RECOVERY_POINT_MODIFIED, BACKUP_PLAN_CREATED, BACKUP_PLAN_MODIFIED, S3_BACKUP_OBJECT_FAILED, S3_RESTORE_OBJECT_FAILED, CONTINUOUS_BACKUP_INTERRUPTED, RECOVERY_POINT_INDEX_COMPLETED, RECOVERY_POINT_INDEX_DELETED, RECOVERY_POINT_INDEXING_FAILED, EKS_RESTORE_OBJECT_FAILED, EKS_RESTORE_OBJECT_SKIPPED, EKS_BACKUP_OBJECT_FAILED, EKS_RESTORE_MODIFICATION_SUCCESS, EKS_RESTORE_MODIFICATION_FAILED, ACCESS_POINT_AVAILABLE, ACCESS_POINT_CREATION_FAILED, ACCESS_POINT_DELETED, ACCESS_POINT_DELETION_FAILED, ACCESS_POINT_EXPIRED, ACCESS_POINT_DISASSOCIATED
+    #     backup_vault_events: ["BACKUP_JOB_STARTED"], # required, accepts BACKUP_JOB_STARTED, BACKUP_JOB_COMPLETED, BACKUP_JOB_SUCCESSFUL, BACKUP_JOB_FAILED, BACKUP_JOB_EXPIRED, RESTORE_JOB_STARTED, RESTORE_JOB_COMPLETED, RESTORE_JOB_SUCCESSFUL, RESTORE_JOB_FAILED, COPY_JOB_STARTED, COPY_JOB_SUCCESSFUL, COPY_JOB_FAILED, RECOVERY_POINT_MODIFIED, BACKUP_PLAN_CREATED, BACKUP_PLAN_MODIFIED, S3_BACKUP_OBJECT_FAILED, S3_RESTORE_OBJECT_FAILED, CONTINUOUS_BACKUP_INTERRUPTED, RECOVERY_POINT_INDEX_COMPLETED, RECOVERY_POINT_INDEX_DELETED, RECOVERY_POINT_INDEXING_FAILED, EKS_RESTORE_OBJECT_FAILED, EKS_RESTORE_OBJECT_SKIPPED, EKS_BACKUP_OBJECT_FAILED, EKS_RESTORE_MODIFICATION_SUCCESS, EKS_RESTORE_MODIFICATION_FAILED, LOG_BACKUP_PENDING, LOG_BACKUP_CAPTURING, LOG_BACKUP_NOT_CAPTURING, LOG_BACKUP_UNKNOWN, LOG_BACKUP_RANGE_BREAK, ACCESS_POINT_AVAILABLE, ACCESS_POINT_CREATION_FAILED, ACCESS_POINT_DELETED, ACCESS_POINT_DELETION_FAILED, ACCESS_POINT_EXPIRED, ACCESS_POINT_DISASSOCIATED
+    #     reports_in_s3: {
+    #       bucket_name: "S3BucketName", # required
+    #       key_prefix: "S3KeyPrefix",
+    #       expected_bucket_owner: "AccountId", # required
+    #       resource_types: ["ResourceType"], # required
+    #     },
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/PutBackupVaultNotifications AWS API Documentation
@@ -6655,7 +6782,7 @@ module Aws::Backup
     #       move_to_cold_storage_after_days: 1,
     #       delete_after_days: 1,
     #       opt_in_to_archive_for_supported_resources: false,
-    #       delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY
+    #       delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY, DELETE_AFTER_NEXT_BACKUP
     #     },
     #     recovery_point_tags: {
     #       "TagKey" => "TagValue",
@@ -6762,7 +6889,7 @@ module Aws::Backup
     #       move_to_cold_storage_after_days: 1,
     #       delete_after_days: 1,
     #       opt_in_to_archive_for_supported_resources: false,
-    #       delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY
+    #       delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY, DELETE_AFTER_NEXT_BACKUP
     #     },
     #   })
     #
@@ -7206,7 +7333,7 @@ module Aws::Backup
     #             move_to_cold_storage_after_days: 1,
     #             delete_after_days: 1,
     #             opt_in_to_archive_for_supported_resources: false,
-    #             delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY
+    #             delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY, DELETE_AFTER_NEXT_BACKUP
     #           },
     #           recovery_point_tags: {
     #             "TagKey" => "TagValue",
@@ -7217,7 +7344,7 @@ module Aws::Backup
     #                 move_to_cold_storage_after_days: 1,
     #                 delete_after_days: 1,
     #                 opt_in_to_archive_for_supported_resources: false,
-    #                 delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY
+    #                 delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY, DELETE_AFTER_NEXT_BACKUP
     #               },
     #               destination_backup_vault_arn: "ARN", # required
     #             },
@@ -7235,6 +7362,11 @@ module Aws::Backup
     #               scan_mode: "FULL_SCAN", # accepts FULL_SCAN, INCREMENTAL_SCAN
     #             },
     #           ],
+    #           local_backup_configuration: {
+    #             backup_to_local_vault_only: false,
+    #             delete_after_days: 1, # required
+    #             delete_after_next_backup: false,
+    #           },
     #         },
     #       ],
     #       advanced_backup_settings: [
@@ -7516,7 +7648,7 @@ module Aws::Backup
     #       move_to_cold_storage_after_days: 1,
     #       delete_after_days: 1,
     #       opt_in_to_archive_for_supported_resources: false,
-    #       delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY
+    #       delete_after_event: "DELETE_AFTER_COPY", # accepts DELETE_AFTER_COPY, DELETE_AFTER_NEXT_BACKUP
     #     },
     #   })
     #
@@ -7527,7 +7659,7 @@ module Aws::Backup
     #   resp.lifecycle.move_to_cold_storage_after_days #=> Integer
     #   resp.lifecycle.delete_after_days #=> Integer
     #   resp.lifecycle.opt_in_to_archive_for_supported_resources #=> Boolean
-    #   resp.lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY"
+    #   resp.lifecycle.delete_after_event #=> String, one of "DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"
     #   resp.calculated_lifecycle.move_to_cold_storage_at #=> Time
     #   resp.calculated_lifecycle.delete_at #=> Time
     #
@@ -7898,7 +8030,7 @@ module Aws::Backup
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-backup'
-      context[:gem_version] = '1.133.0'
+      context[:gem_version] = '1.134.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

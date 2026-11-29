@@ -639,6 +639,49 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class CreateSseConnectAttachmentRequest
+      attr_accessor core_network_id: ::String
+      attr_accessor sse_connect_arn: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectAttachmentResponse
+      attr_accessor sse_connect_attachment: Types::SseConnectAttachment
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectRequest
+      attr_accessor description: ::String
+      attr_accessor sse_regions: ::Array[::String]
+      attr_accessor sse_vendor: ::String
+      attr_accessor sse_license_model: ("BRING_YOUR_OWN_LICENSE" | "AWS_MARKETPLACE")
+      attr_accessor dry_run: bool
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectResponse
+      attr_accessor sse_connect: Types::SseConnect
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectTransitGatewayAttachmentRequest
+      attr_accessor sse_connect_id: ::String
+      attr_accessor transit_gateway_arn: ::String
+      attr_accessor dry_run: bool
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectTransitGatewayAttachmentResponse
+      attr_accessor sse_connect_transit_gateway_attachment: Types::SseConnectTransitGatewayAttachment
+      SENSITIVE: []
+    end
+
     class CreateTransitGatewayPeeringRequest
       attr_accessor core_network_id: ::String
       attr_accessor transit_gateway_arn: ::String
@@ -828,6 +871,28 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class DeleteSseConnectRequest
+      attr_accessor sse_connect_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class DeleteSseConnectResponse
+      attr_accessor sse_connect: Types::SseConnect
+      SENSITIVE: []
+    end
+
+    class DeleteSseConnectTransitGatewayAttachmentRequest
+      attr_accessor sse_connect_transit_gateway_attachment_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class DeleteSseConnectTransitGatewayAttachmentResponse
+      attr_accessor sse_connect_transit_gateway_attachment: Types::SseConnectTransitGatewayAttachment
+      SENSITIVE: []
+    end
+
     class DeregisterTransitGatewayRequest
       attr_accessor global_network_id: ::String
       attr_accessor transit_gateway_arn: ::String
@@ -929,6 +994,11 @@ module Aws::NetworkManager
 
     class DisassociateTransitGatewayConnectPeerResponse
       attr_accessor transit_gateway_connect_peer_association: Types::TransitGatewayConnectPeerAssociation
+      SENSITIVE: []
+    end
+
+    class DryRunOperation
+      attr_accessor message: ::String
       SENSITIVE: []
     end
 
@@ -1291,6 +1361,52 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class GetSseConnectAttachmentRequest
+      attr_accessor attachment_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetSseConnectAttachmentResponse
+      attr_accessor sse_connect_attachment: Types::SseConnectAttachment
+      SENSITIVE: []
+    end
+
+    class GetSseConnectRequest
+      attr_accessor sse_connect_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetSseConnectResponse
+      attr_accessor sse_connect: Types::SseConnect
+      SENSITIVE: []
+    end
+
+    class GetSseConnectRoutesRequest
+      attr_accessor sse_connect_id: ::String
+      attr_accessor region_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor destination_filters: ::Hash[::String, ::Array[::String]]
+      attr_accessor exact_cidr_matches: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class GetSseConnectRoutesResponse
+      attr_accessor routes: ::Array[Types::SseConnectRoute]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetSseConnectTransitGatewayAttachmentRequest
+      attr_accessor sse_connect_transit_gateway_attachment_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetSseConnectTransitGatewayAttachmentResponse
+      attr_accessor sse_connect_transit_gateway_attachment: Types::SseConnectTransitGatewayAttachment
+      SENSITIVE: []
+    end
+
     class GetTransitGatewayConnectPeerAssociationsRequest
       attr_accessor global_network_id: ::String
       attr_accessor transit_gateway_connect_peer_arns: ::Array[::String]
@@ -1590,6 +1706,44 @@ module Aws::NetworkManager
 
     class ListPeeringsResponse
       attr_accessor peerings: ::Array[Types::Peering]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSSERegionsRequest
+      attr_accessor sse_vendor: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSSERegionsResponse
+      attr_accessor regions: ::Array[::String]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSseConnectTransitGatewayAttachmentsRequest
+      attr_accessor sse_connect_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSseConnectTransitGatewayAttachmentsResponse
+      attr_accessor sse_connect_transit_gateway_attachments: ::Array[Types::SseConnectTransitGatewayAttachment]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSseConnectsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSseConnectsResponse
+      attr_accessor sse_connects: ::Array[Types::SseConnect]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -1968,6 +2122,90 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class SseConnect
+      attr_accessor sse_connect_id: ::String
+      attr_accessor sse_connect_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor sse_regions: ::Array[Types::SseConnectSseRegion]
+      attr_accessor attachment_regions: ::Array[Types::SseConnectAttachmentRegion]
+      attr_accessor sse_vendor: ::String
+      attr_accessor state: ("CREATING" | "AVAILABLE" | "UPDATING" | "FAILED" | "DELETING" | "DELETED")
+      attr_accessor partner_link_status: ("PENDING" | "LINKED" | "NOT_LINKED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class SseConnectAttachment
+      attr_accessor attachment: Types::Attachment
+      attr_accessor sse_connect_arn: ::String
+      SENSITIVE: []
+    end
+
+    class SseConnectAttachmentRegion
+      attr_accessor region_name: ::String
+      SENSITIVE: []
+    end
+
+    class SseConnectRoute
+      attr_accessor destination_cidr_block: ::String
+      attr_accessor destinations: ::Array[Types::SseConnectRouteDestination]
+      attr_accessor source: ("SSE" | "ATTACHED_NETWORK")
+      SENSITIVE: []
+    end
+
+    class SseConnectRouteDestination
+      attr_accessor sse_destination: Types::SseRouteSseDestination
+      attr_accessor transit_gateway_destination: Types::SseRouteTransitGatewayDestination
+      attr_accessor core_network_destination: Types::SseRouteCoreNetworkDestination
+      SENSITIVE: []
+    end
+
+    class SseConnectSseRegion
+      attr_accessor region_name: ::String
+      attr_accessor peer_health_status: ("HEALTHY" | "UNHEALTHY")
+      SENSITIVE: []
+    end
+
+    class SseConnectTransitGatewayAttachment
+      attr_accessor sse_connect_transit_gateway_attachment_id: ::String
+      attr_accessor sse_connect_transit_gateway_attachment_arn: ::String
+      attr_accessor sse_connect_id: ::String
+      attr_accessor owner_account_id: ::String
+      attr_accessor transit_gateway_arn: ::String
+      attr_accessor transit_gateway_attachment_id: ::String
+      attr_accessor state: ("CREATING" | "PENDING_ATTACHMENT_ACCEPTANCE" | "AVAILABLE" | "UPDATING" | "FAILED" | "REJECTED" | "DELETING" | "DELETED")
+      attr_accessor state_reason: Types::SseConnectTransitGatewayAttachmentStateReason
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class SseConnectTransitGatewayAttachmentStateReason
+      attr_accessor code: ("TRANSIT_GATEWAY_OWNER_REJECTED")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class SseRouteCoreNetworkDestination
+      attr_accessor sse_connect_core_network_attachment_id: ::String
+      SENSITIVE: []
+    end
+
+    class SseRouteSseDestination
+      attr_accessor sse_region: ::String
+      attr_accessor sse_vendor: ::String
+      attr_accessor sse_route_type: ("SNAT" | "DEFAULT")
+      SENSITIVE: []
+    end
+
+    class SseRouteTransitGatewayDestination
+      attr_accessor sse_connect_transit_gateway_attachment_id: ::String
+      SENSITIVE: []
+    end
+
     class StartOrganizationServiceAccessUpdateRequest
       attr_accessor action: ::String
       SENSITIVE: []
@@ -2190,6 +2428,19 @@ module Aws::NetworkManager
 
     class UpdateSiteResponse
       attr_accessor site: Types::Site
+      SENSITIVE: []
+    end
+
+    class UpdateSseConnectRequest
+      attr_accessor sse_connect_id: ::String
+      attr_accessor sse_regions: ::Array[::String]
+      attr_accessor description: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class UpdateSseConnectResponse
+      attr_accessor sse_connect: Types::SseConnect
       SENSITIVE: []
     end
 

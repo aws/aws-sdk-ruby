@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.675.0 (2026-11-29)
+------------------
+
+* Feature - This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration
+
 1.674.0 (2026-11-20)
 ------------------
 

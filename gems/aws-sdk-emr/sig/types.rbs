@@ -8,6 +8,11 @@
 module Aws::EMR
   module Types
 
+    class AccessDeniedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
     class AddInstanceFleetInput
       attr_accessor cluster_id: ::String
       attr_accessor instance_fleet: Types::InstanceFleetConfig
@@ -250,6 +255,11 @@ module Aws::EMR
       attr_accessor classification: ::String
       attr_accessor configurations: ::Array[Types::Configuration]
       attr_accessor properties: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
       SENSITIVE: []
     end
 
@@ -611,6 +621,16 @@ module Aws::EMR
 
     class GetStudioSessionMappingOutput
       attr_accessor session_mapping: Types::SessionMappingDetail
+      SENSITIVE: []
+    end
+
+    class GetSystemTablesConfigurationInput
+      attr_accessor platform: ("EMR_EC2" | "EMR_SERVERLESS" | "EMR_EKS")
+      SENSITIVE: []
+    end
+
+    class GetSystemTablesConfigurationOutput
+      attr_accessor configurations: ::Array[Types::SystemTablesConfigurationSummary]
       SENSITIVE: []
     end
 
@@ -1319,6 +1339,16 @@ module Aws::EMR
     class PutManagedScalingPolicyOutput < Aws::EmptyStructure
     end
 
+    class PutSystemTablesConfigurationInput
+      attr_accessor platforms: ::Array[Types::SystemTablesConfiguration]
+      SENSITIVE: []
+    end
+
+    class PutSystemTablesConfigurationOutput
+      attr_accessor configurations: ::Array[Types::SystemTablesConfigurationSummary]
+      SENSITIVE: []
+    end
+
     class ReleaseLabelFilter
       attr_accessor prefix: ::String
       attr_accessor application: ::String
@@ -1768,6 +1798,38 @@ module Aws::EMR
       SENSITIVE: []
     end
 
+    class SystemTable
+      attr_accessor table_type: ("JOB_RUNS" | "JOB_LIFECYCLE" | "SESSIONS" | "SESSION_LIFECYCLE")
+      attr_accessor status: ("DISABLED" | "PROVISIONING" | "ACTIVE" | "FAILED")
+      attr_accessor status_reason: ::String
+      SENSITIVE: []
+    end
+
+    class SystemTablesConfiguration
+      attr_accessor platform: ("EMR_EC2" | "EMR_SERVERLESS" | "EMR_EKS")
+      attr_accessor system_tables: Types::SystemTablesSelection
+      attr_accessor encryption_configuration: Types::SystemTablesEncryptionConfiguration
+      SENSITIVE: []
+    end
+
+    class SystemTablesConfigurationSummary
+      attr_accessor platform: ("EMR_EC2" | "EMR_SERVERLESS" | "EMR_EKS")
+      attr_accessor system_tables: Types::SystemTablesSelection
+      attr_accessor encryption_configuration: Types::SystemTablesEncryptionConfiguration
+      attr_accessor tables: ::Array[Types::SystemTable]
+      SENSITIVE: []
+    end
+
+    class SystemTablesEncryptionConfiguration
+      attr_accessor kms_key_arn: ::String
+      SENSITIVE: []
+    end
+
+    class SystemTablesSelection
+      attr_accessor mode: ("ALL" | "NONE")
+      SENSITIVE: []
+    end
+
     class Tag
       attr_accessor key: ::String
       attr_accessor value: ::String
@@ -1789,6 +1851,11 @@ module Aws::EMR
       attr_accessor cluster_id: ::String
       attr_accessor session_id: ::String
       attr_accessor state: ("SUBMITTED" | "STARTING" | "STARTED" | "IDLE" | "BUSY" | "TERMINATING" | "TERMINATED" | "FAILED")
+      SENSITIVE: []
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
       SENSITIVE: []
     end
 
@@ -1814,6 +1881,11 @@ module Aws::EMR
     class UsernamePassword
       attr_accessor username: ::String
       attr_accessor password: ::String
+      SENSITIVE: []
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
       SENSITIVE: []
     end
 

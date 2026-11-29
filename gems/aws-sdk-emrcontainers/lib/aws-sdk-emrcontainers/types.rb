@@ -2315,7 +2315,29 @@ module Aws::EMRContainers
     #   @return [String]
     #
     # @!attribute [rw] state
-    #   The state of the virtual cluster.
+    #   The state of the virtual cluster. Virtual clusters that are created
+    #   asynchronously start in `SUBMITTED` and move through `BOOTSTRAPPING`
+    #   to `RUNNING`. Valid values:
+    #
+    #   * `SUBMITTED` - The service accepted the request to create the
+    #     virtual cluster, and creation hasn't started yet.
+    #
+    #   * `BOOTSTRAPPING` - The service is provisioning the virtual cluster.
+    #
+    #   * `RUNNING` - The virtual cluster is ready.
+    #
+    #   * `TERMINATING` - The virtual cluster is being deleted, or is being
+    #     cleaned up after its creation failed.
+    #
+    #   * `TERMINATED` - The virtual cluster is deleted. This is a terminal
+    #     state.
+    #
+    #   * `TERMINATED_WITH_ERRORS` - The virtual cluster terminated with
+    #     errors. This is a terminal state. For the cause, see
+    #     `stateDetails` and `failureReason`.
+    #
+    #   * `ARRESTED` - The virtual cluster can't be used, and action is
+    #     required before it can return to service.
     #   @return [String]
     #
     # @!attribute [rw] container_provider
@@ -2349,6 +2371,14 @@ module Aws::EMRContainers
     #   cluster.
     #   @return [Types::SchedulerStatus]
     #
+    # @!attribute [rw] state_details
+    #   The details about the current state of the virtual cluster.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_reason
+    #   The reason for the virtual cluster to be in its current state.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/emr-containers-2020-10-01/VirtualCluster AWS API Documentation
     #
     class VirtualCluster < Struct.new(
@@ -2362,7 +2392,9 @@ module Aws::EMRContainers
       :security_configuration_id,
       :session_enabled,
       :scheduler_configuration,
-      :scheduler_status)
+      :scheduler_status,
+      :state_details,
+      :failure_reason)
       SENSITIVE = []
       include Aws::Structure
     end

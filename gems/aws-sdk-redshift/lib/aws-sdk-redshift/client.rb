@@ -1710,6 +1710,9 @@ module Aws::Redshift
     #
     #   Default: false
     #
+    # @option params [Types::IdentityConfiguration] :identity_configuration
+    #   The identity configuration for the cluster.
+    #
     # @return [Types::CreateClusterResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateClusterResult#cluster #cluster} => Types::Cluster
@@ -1763,11 +1766,26 @@ module Aws::Redshift
     #     redshift_idc_application_arn: "String",
     #     catalog_name: "CatalogNameString",
     #     extra_compute_for_automatic_optimization: false,
+    #     identity_configuration: {
+    #       identity_federation: {
+    #         mode: "DEFAULT", # accepts DEFAULT, FEDERATED, FEDERATED_WITH_GROUPS
+    #         inherited: false,
+    #       },
+    #       system_roles_federation: {
+    #         roles: ["SystemRoleName"],
+    #         inherited: false,
+    #       },
+    #     },
     #   })
     #
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -3521,6 +3539,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -4329,7 +4352,8 @@ module Aws::Redshift
       req.send_request(options)
     end
 
-    # Returns a list of attributes attached to an account
+    # Returns the attributes and account-level settings of your Amazon
+    # Redshift account, grouped by functional area.
     #
     # @option params [Array<String>] :attribute_names
     #   A list of attribute names.
@@ -4337,6 +4361,7 @@ module Aws::Redshift
     # @return [Types::AccountAttributeList] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::AccountAttributeList#account_attributes #account_attributes} => Array&lt;Types::AccountAttribute&gt;
+    #   * {Types::AccountAttributeList#identity_configuration #identity_configuration} => Types::AccountIdentityConfiguration
     #
     # @example Request syntax with placeholder values
     #
@@ -4350,6 +4375,9 @@ module Aws::Redshift
     #   resp.account_attributes[0].attribute_name #=> String
     #   resp.account_attributes[0].attribute_values #=> Array
     #   resp.account_attributes[0].attribute_values[0].attribute_value #=> String
+    #   resp.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.identity_configuration.system_roles_federation.roles[0] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/DescribeAccountAttributes AWS API Documentation
     #
@@ -5313,6 +5341,11 @@ module Aws::Redshift
     #   resp.marker #=> String
     #   resp.clusters #=> Array
     #   resp.clusters[0].cluster_identifier #=> String
+    #   resp.clusters[0].identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.clusters[0].identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.clusters[0].identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.clusters[0].identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.clusters[0].identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.clusters[0].node_type #=> String
     #   resp.clusters[0].cluster_status #=> String
     #   resp.clusters[0].cluster_availability_status #=> String
@@ -7971,6 +8004,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -8345,6 +8383,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -8515,6 +8558,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -9217,6 +9265,46 @@ module Aws::Redshift
       req.send_request(options)
     end
 
+    # Modifies the account-level settings for Amazon Redshift in the current
+    # Amazon Web Services Region. Account-level settings are the default for
+    # provisioned clusters and Redshift Serverless namespaces in the Region
+    # that don't override them.
+    #
+    # @option params [Types::AccountIdentityConfiguration] :identity_configuration
+    #   The identity configuration to apply to the account.
+    #
+    # @return [Types::ModifyAccountAttributesResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ModifyAccountAttributesResult#identity_configuration #identity_configuration} => Types::AccountIdentityConfiguration
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.modify_account_attributes({
+    #     identity_configuration: {
+    #       identity_federation: {
+    #         mode: "DEFAULT", # required, accepts DEFAULT, FEDERATED, FEDERATED_WITH_GROUPS
+    #       },
+    #       system_roles_federation: {
+    #         roles: ["SystemRoleName"],
+    #       },
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.identity_configuration.system_roles_federation.roles[0] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-2012-12-01/ModifyAccountAttributes AWS API Documentation
+    #
+    # @overload modify_account_attributes(params = {})
+    # @param [Hash] params ({})
+    def modify_account_attributes(params = {}, options = {})
+      req = build_request(:modify_account_attributes, params)
+      req.send_request(options)
+    end
+
     # This operation is retired. Calling this operation does not change AQUA
     # configuration. Amazon Redshift automatically determines whether to use
     # AQUA (Advanced Query Accelerator).
@@ -9403,6 +9491,10 @@ module Aws::Redshift
     #
     #   You can't use `MasterUserPassword` if `ManageMasterPassword` is
     #   `true`.
+    #
+    #   If your admin user account is locked, this operation also unlocks your
+    #   account and resets the failed-login counter. This option is available
+    #   only when account lockout security is enabled for the cluster.
     #
     #   <note markdown="1"> Operations never return the password, so this operation provides a way
     #   to regain access to the admin user account for a cluster if the
@@ -9632,6 +9724,9 @@ module Aws::Redshift
     #
     #   Default: false
     #
+    # @option params [Types::IdentityConfiguration] :identity_configuration
+    #   The identity configuration for the cluster.
+    #
     # @return [Types::ModifyClusterResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::ModifyClusterResult#cluster #cluster} => Types::Cluster
@@ -9669,11 +9764,26 @@ module Aws::Redshift
     #     ip_address_type: "String",
     #     multi_az: false,
     #     extra_compute_for_automatic_optimization: false,
+    #     identity_configuration: {
+    #       identity_federation: {
+    #         mode: "DEFAULT", # accepts DEFAULT, FEDERATED, FEDERATED_WITH_GROUPS
+    #         inherited: false,
+    #       },
+    #       system_roles_federation: {
+    #         roles: ["SystemRoleName"],
+    #         inherited: false,
+    #       },
+    #     },
     #   })
     #
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -9851,6 +9961,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -10044,6 +10159,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -10237,6 +10357,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -11297,6 +11422,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -11573,6 +11703,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -11846,6 +11981,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -12221,6 +12361,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -12708,6 +12853,9 @@ module Aws::Redshift
     #   identity propagation on a cluster enabled with Amazon Redshift
     #   federated permissions.
     #
+    # @option params [Types::IdentityConfiguration] :identity_configuration
+    #   The identity configuration for the restored cluster.
+    #
     # @return [Types::RestoreFromClusterSnapshotResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::RestoreFromClusterSnapshotResult#cluster #cluster} => Types::Cluster
@@ -12754,11 +12902,26 @@ module Aws::Redshift
     #     multi_az: false,
     #     catalog_name: "CatalogNameString",
     #     redshift_idc_application_arn: "String",
+    #     identity_configuration: {
+    #       identity_federation: {
+    #         mode: "DEFAULT", # accepts DEFAULT, FEDERATED, FEDERATED_WITH_GROUPS
+    #         inherited: false,
+    #       },
+    #       system_roles_federation: {
+    #         roles: ["SystemRoleName"],
+    #         inherited: false,
+    #       },
+    #     },
     #   })
     #
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -13027,6 +13190,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -13432,6 +13600,11 @@ module Aws::Redshift
     # @example Response structure
     #
     #   resp.cluster.cluster_identifier #=> String
+    #   resp.cluster.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.cluster.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.cluster.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.cluster.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.cluster.identity_configuration.system_roles_federation.inherited #=> Boolean
     #   resp.cluster.node_type #=> String
     #   resp.cluster.cluster_status #=> String
     #   resp.cluster.cluster_availability_status #=> String
@@ -13652,7 +13825,7 @@ module Aws::Redshift
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-redshift'
-      context[:gem_version] = '1.180.0'
+      context[:gem_version] = '1.181.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -134,6 +134,7 @@ module Aws::Backup
       attr_accessor schedule_expression_timezone: ::String
       attr_accessor index_actions: ::Array[Types::IndexAction]
       attr_accessor scan_actions: ::Array[Types::ScanAction]
+      attr_accessor local_backup_configuration: Types::LocalBackupConfiguration
       SENSITIVE: [:recovery_point_tags]
     end
 
@@ -151,6 +152,7 @@ module Aws::Backup
       attr_accessor schedule_expression_timezone: ::String
       attr_accessor index_actions: ::Array[Types::IndexAction]
       attr_accessor scan_actions: ::Array[Types::ScanAction]
+      attr_accessor local_backup_configuration: Types::LocalBackupConfiguration
       SENSITIVE: [:recovery_point_tags]
     end
 
@@ -177,7 +179,7 @@ module Aws::Backup
     class BackupVaultListMember
       attr_accessor backup_vault_name: ::String
       attr_accessor backup_vault_arn: ::String
-      attr_accessor vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT")
+      attr_accessor vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT" | "LOCAL_BACKUP_VAULT")
       attr_accessor vault_state: ("CREATING" | "AVAILABLE" | "FAILED")
       attr_accessor creation_date: ::Time
       attr_accessor encryption_key_arn: ::String
@@ -188,6 +190,7 @@ module Aws::Backup
       attr_accessor max_retention_days: ::Integer
       attr_accessor lock_date: ::Time
       attr_accessor encryption_key_type: ("AWS_OWNED_KMS_KEY" | "CUSTOMER_MANAGED_KMS_KEY")
+      attr_accessor appliance_arn: ::String
       SENSITIVE: []
     end
 
@@ -390,6 +393,22 @@ module Aws::Backup
       attr_accessor legal_hold_arn: ::String
       attr_accessor creation_date: ::Time
       attr_accessor recovery_point_selection: Types::RecoveryPointSelection
+      SENSITIVE: []
+    end
+
+    class CreateLocalBackupVaultInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor backup_vault_name: ::String
+      attr_accessor backup_vault_tags: ::Hash[::String, ::String]
+      attr_accessor encryption_key_arn: ::String
+      attr_accessor creator_request_id: ::String
+      SENSITIVE: [:backup_vault_tags]
+    end
+
+    class CreateLocalBackupVaultOutput
+      attr_accessor backup_vault_name: ::String
+      attr_accessor backup_vault_arn: ::String
+      attr_accessor creation_date: ::Time
       SENSITIVE: []
     end
 
@@ -639,6 +658,7 @@ module Aws::Backup
       attr_accessor resource_name: ::String
       attr_accessor initiation_date: ::Time
       attr_accessor message_category: ::String
+      attr_accessor job_status_code: ::String
       SENSITIVE: []
     end
 
@@ -651,7 +671,7 @@ module Aws::Backup
     class DescribeBackupVaultOutput
       attr_accessor backup_vault_name: ::String
       attr_accessor backup_vault_arn: ::String
-      attr_accessor vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT")
+      attr_accessor vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT" | "LOCAL_BACKUP_VAULT")
       attr_accessor vault_state: ("CREATING" | "AVAILABLE" | "FAILED")
       attr_accessor encryption_key_arn: ::String
       attr_accessor creation_date: ::Time
@@ -666,6 +686,7 @@ module Aws::Backup
       attr_accessor mpa_session_arn: ::String
       attr_accessor latest_mpa_approval_team_update: Types::LatestMpaApprovalTeamUpdate
       attr_accessor encryption_key_type: ("AWS_OWNED_KMS_KEY" | "CUSTOMER_MANAGED_KMS_KEY")
+      attr_accessor appliance_arn: ::String
       SENSITIVE: []
     end
 
@@ -755,7 +776,7 @@ module Aws::Backup
       attr_accessor composite_member_identifier: ::String
       attr_accessor is_parent: bool
       attr_accessor resource_name: ::String
-      attr_accessor vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT")
+      attr_accessor vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT" | "LOCAL_BACKUP_VAULT")
       attr_accessor index_status: ("PENDING" | "ACTIVE" | "FAILED" | "DELETING")
       attr_accessor index_status_message: ::String
       attr_accessor encryption_key_type: ("AWS_OWNED_KMS_KEY" | "CUSTOMER_MANAGED_KMS_KEY")
@@ -978,7 +999,8 @@ module Aws::Backup
       attr_accessor backup_vault_name: ::String
       attr_accessor backup_vault_arn: ::String
       attr_accessor sns_topic_arn: ::String
-      attr_accessor backup_vault_events: ::Array[("BACKUP_JOB_STARTED" | "BACKUP_JOB_COMPLETED" | "BACKUP_JOB_SUCCESSFUL" | "BACKUP_JOB_FAILED" | "BACKUP_JOB_EXPIRED" | "RESTORE_JOB_STARTED" | "RESTORE_JOB_COMPLETED" | "RESTORE_JOB_SUCCESSFUL" | "RESTORE_JOB_FAILED" | "COPY_JOB_STARTED" | "COPY_JOB_SUCCESSFUL" | "COPY_JOB_FAILED" | "RECOVERY_POINT_MODIFIED" | "BACKUP_PLAN_CREATED" | "BACKUP_PLAN_MODIFIED" | "S3_BACKUP_OBJECT_FAILED" | "S3_RESTORE_OBJECT_FAILED" | "CONTINUOUS_BACKUP_INTERRUPTED" | "RECOVERY_POINT_INDEX_COMPLETED" | "RECOVERY_POINT_INDEX_DELETED" | "RECOVERY_POINT_INDEXING_FAILED" | "EKS_RESTORE_OBJECT_FAILED" | "EKS_RESTORE_OBJECT_SKIPPED" | "EKS_BACKUP_OBJECT_FAILED" | "EKS_RESTORE_MODIFICATION_SUCCESS" | "EKS_RESTORE_MODIFICATION_FAILED" | "ACCESS_POINT_AVAILABLE" | "ACCESS_POINT_CREATION_FAILED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_DELETION_FAILED" | "ACCESS_POINT_EXPIRED" | "ACCESS_POINT_DISASSOCIATED")]
+      attr_accessor backup_vault_events: ::Array[("BACKUP_JOB_STARTED" | "BACKUP_JOB_COMPLETED" | "BACKUP_JOB_SUCCESSFUL" | "BACKUP_JOB_FAILED" | "BACKUP_JOB_EXPIRED" | "RESTORE_JOB_STARTED" | "RESTORE_JOB_COMPLETED" | "RESTORE_JOB_SUCCESSFUL" | "RESTORE_JOB_FAILED" | "COPY_JOB_STARTED" | "COPY_JOB_SUCCESSFUL" | "COPY_JOB_FAILED" | "RECOVERY_POINT_MODIFIED" | "BACKUP_PLAN_CREATED" | "BACKUP_PLAN_MODIFIED" | "S3_BACKUP_OBJECT_FAILED" | "S3_RESTORE_OBJECT_FAILED" | "CONTINUOUS_BACKUP_INTERRUPTED" | "RECOVERY_POINT_INDEX_COMPLETED" | "RECOVERY_POINT_INDEX_DELETED" | "RECOVERY_POINT_INDEXING_FAILED" | "EKS_RESTORE_OBJECT_FAILED" | "EKS_RESTORE_OBJECT_SKIPPED" | "EKS_BACKUP_OBJECT_FAILED" | "EKS_RESTORE_MODIFICATION_SUCCESS" | "EKS_RESTORE_MODIFICATION_FAILED" | "LOG_BACKUP_PENDING" | "LOG_BACKUP_CAPTURING" | "LOG_BACKUP_NOT_CAPTURING" | "LOG_BACKUP_UNKNOWN" | "LOG_BACKUP_RANGE_BREAK" | "ACCESS_POINT_AVAILABLE" | "ACCESS_POINT_CREATION_FAILED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_DELETION_FAILED" | "ACCESS_POINT_EXPIRED" | "ACCESS_POINT_DISASSOCIATED")]
+      attr_accessor reports_in_s3: Types::ReportsInS3Configuration
       SENSITIVE: []
     end
 
@@ -1192,7 +1214,7 @@ module Aws::Backup
       attr_accessor move_to_cold_storage_after_days: ::Integer
       attr_accessor delete_after_days: ::Integer
       attr_accessor opt_in_to_archive_for_supported_resources: bool
-      attr_accessor delete_after_event: ("DELETE_AFTER_COPY")
+      attr_accessor delete_after_event: ("DELETE_AFTER_COPY" | "DELETE_AFTER_NEXT_BACKUP")
       SENSITIVE: []
     end
 
@@ -1350,7 +1372,7 @@ module Aws::Backup
     end
 
     class ListBackupVaultsInput
-      attr_accessor by_vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT")
+      attr_accessor by_vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT" | "LOCAL_BACKUP_VAULT")
       attr_accessor by_shared: bool
       attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
@@ -1705,6 +1727,13 @@ module Aws::Backup
       SENSITIVE: []
     end
 
+    class LocalBackupConfiguration
+      attr_accessor backup_to_local_vault_only: bool
+      attr_accessor delete_after_days: ::Integer
+      attr_accessor delete_after_next_backup: bool
+      SENSITIVE: []
+    end
+
     class MissingParameterValueException
       attr_accessor code: ::String
       attr_accessor message: ::String
@@ -1746,7 +1775,8 @@ module Aws::Backup
     class PutBackupVaultNotificationsInput
       attr_accessor backup_vault_name: ::String
       attr_accessor sns_topic_arn: ::String
-      attr_accessor backup_vault_events: ::Array[("BACKUP_JOB_STARTED" | "BACKUP_JOB_COMPLETED" | "BACKUP_JOB_SUCCESSFUL" | "BACKUP_JOB_FAILED" | "BACKUP_JOB_EXPIRED" | "RESTORE_JOB_STARTED" | "RESTORE_JOB_COMPLETED" | "RESTORE_JOB_SUCCESSFUL" | "RESTORE_JOB_FAILED" | "COPY_JOB_STARTED" | "COPY_JOB_SUCCESSFUL" | "COPY_JOB_FAILED" | "RECOVERY_POINT_MODIFIED" | "BACKUP_PLAN_CREATED" | "BACKUP_PLAN_MODIFIED" | "S3_BACKUP_OBJECT_FAILED" | "S3_RESTORE_OBJECT_FAILED" | "CONTINUOUS_BACKUP_INTERRUPTED" | "RECOVERY_POINT_INDEX_COMPLETED" | "RECOVERY_POINT_INDEX_DELETED" | "RECOVERY_POINT_INDEXING_FAILED" | "EKS_RESTORE_OBJECT_FAILED" | "EKS_RESTORE_OBJECT_SKIPPED" | "EKS_BACKUP_OBJECT_FAILED" | "EKS_RESTORE_MODIFICATION_SUCCESS" | "EKS_RESTORE_MODIFICATION_FAILED" | "ACCESS_POINT_AVAILABLE" | "ACCESS_POINT_CREATION_FAILED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_DELETION_FAILED" | "ACCESS_POINT_EXPIRED" | "ACCESS_POINT_DISASSOCIATED")]
+      attr_accessor backup_vault_events: ::Array[("BACKUP_JOB_STARTED" | "BACKUP_JOB_COMPLETED" | "BACKUP_JOB_SUCCESSFUL" | "BACKUP_JOB_FAILED" | "BACKUP_JOB_EXPIRED" | "RESTORE_JOB_STARTED" | "RESTORE_JOB_COMPLETED" | "RESTORE_JOB_SUCCESSFUL" | "RESTORE_JOB_FAILED" | "COPY_JOB_STARTED" | "COPY_JOB_SUCCESSFUL" | "COPY_JOB_FAILED" | "RECOVERY_POINT_MODIFIED" | "BACKUP_PLAN_CREATED" | "BACKUP_PLAN_MODIFIED" | "S3_BACKUP_OBJECT_FAILED" | "S3_RESTORE_OBJECT_FAILED" | "CONTINUOUS_BACKUP_INTERRUPTED" | "RECOVERY_POINT_INDEX_COMPLETED" | "RECOVERY_POINT_INDEX_DELETED" | "RECOVERY_POINT_INDEXING_FAILED" | "EKS_RESTORE_OBJECT_FAILED" | "EKS_RESTORE_OBJECT_SKIPPED" | "EKS_BACKUP_OBJECT_FAILED" | "EKS_RESTORE_MODIFICATION_SUCCESS" | "EKS_RESTORE_MODIFICATION_FAILED" | "LOG_BACKUP_PENDING" | "LOG_BACKUP_CAPTURING" | "LOG_BACKUP_NOT_CAPTURING" | "LOG_BACKUP_UNKNOWN" | "LOG_BACKUP_RANGE_BREAK" | "ACCESS_POINT_AVAILABLE" | "ACCESS_POINT_CREATION_FAILED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_DELETION_FAILED" | "ACCESS_POINT_EXPIRED" | "ACCESS_POINT_DISASSOCIATED")]
+      attr_accessor reports_in_s3: Types::ReportsInS3Configuration
       SENSITIVE: []
     end
 
@@ -1781,7 +1811,7 @@ module Aws::Backup
       attr_accessor composite_member_identifier: ::String
       attr_accessor is_parent: bool
       attr_accessor resource_name: ::String
-      attr_accessor vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT")
+      attr_accessor vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT" | "LOCAL_BACKUP_VAULT")
       attr_accessor index_status: ("PENDING" | "ACTIVE" | "FAILED" | "DELETING")
       attr_accessor index_status_message: ::String
       attr_accessor encryption_key_type: ("AWS_OWNED_KMS_KEY" | "CUSTOMER_MANAGED_KMS_KEY")
@@ -1800,7 +1830,7 @@ module Aws::Backup
       attr_accessor is_parent: bool
       attr_accessor parent_recovery_point_arn: ::String
       attr_accessor resource_name: ::String
-      attr_accessor vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT")
+      attr_accessor vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT" | "LOCAL_BACKUP_VAULT")
       attr_accessor index_status: ("PENDING" | "ACTIVE" | "FAILED" | "DELETING")
       attr_accessor index_status_message: ::String
       attr_accessor encryption_key_type: ("AWS_OWNED_KMS_KEY" | "CUSTOMER_MANAGED_KMS_KEY")
@@ -1880,6 +1910,14 @@ module Aws::Backup
       attr_accessor accounts: ::Array[::String]
       attr_accessor organization_units: ::Array[::String]
       attr_accessor regions: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class ReportsInS3Configuration
+      attr_accessor bucket_name: ::String
+      attr_accessor key_prefix: ::String
+      attr_accessor expected_bucket_owner: ::String
+      attr_accessor resource_types: ::Array[::String]
       SENSITIVE: []
     end
 

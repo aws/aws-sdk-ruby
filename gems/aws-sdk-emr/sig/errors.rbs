@@ -11,6 +11,12 @@ module Aws
       class ServiceError < ::Aws::Errors::ServiceError
       end
 
+      class AccessDeniedException < ServiceError
+        def message: () -> ::String
+      end
+      class ConflictException < ServiceError
+        def message: () -> ::String
+      end
       class InternalServerError < ServiceError
       end
       class InternalServerException < ServiceError
@@ -18,6 +24,12 @@ module Aws
       end
       class InvalidRequestException < ServiceError
         def error_code: () -> ::String
+        def message: () -> ::String
+      end
+      class ThrottlingException < ServiceError
+        def message: () -> ::String
+      end
+      class ValidationException < ServiceError
         def message: () -> ::String
       end
     end

@@ -429,6 +429,64 @@ module Aws
                                               ) -> _CreateSiteToSiteVpnAttachmentResponseSuccess
                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSiteToSiteVpnAttachmentResponseSuccess
 
+      interface _CreateSseConnectResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateSseConnectResponse]
+        def sse_connect: () -> Types::SseConnect
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#create_sse_connect-instance_method
+      def create_sse_connect: (
+                                ?description: ::String,
+                                sse_regions: Array[::String],
+                                sse_vendor: ::String,
+                                ?sse_license_model: ("BRING_YOUR_OWN_LICENSE" | "AWS_MARKETPLACE"),
+                                ?dry_run: bool,
+                                ?tags: Array[
+                                  {
+                                    key: ::String?,
+                                    value: ::String?
+                                  }
+                                ],
+                                ?client_token: ::String
+                              ) -> _CreateSseConnectResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSseConnectResponseSuccess
+
+      interface _CreateSseConnectAttachmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateSseConnectAttachmentResponse]
+        def sse_connect_attachment: () -> Types::SseConnectAttachment
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#create_sse_connect_attachment-instance_method
+      def create_sse_connect_attachment: (
+                                           core_network_id: ::String,
+                                           sse_connect_arn: ::String,
+                                           ?tags: Array[
+                                             {
+                                               key: ::String?,
+                                               value: ::String?
+                                             }
+                                           ],
+                                           ?client_token: ::String
+                                         ) -> _CreateSseConnectAttachmentResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSseConnectAttachmentResponseSuccess
+
+      interface _CreateSseConnectTransitGatewayAttachmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateSseConnectTransitGatewayAttachmentResponse]
+        def sse_connect_transit_gateway_attachment: () -> Types::SseConnectTransitGatewayAttachment
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#create_sse_connect_transit_gateway_attachment-instance_method
+      def create_sse_connect_transit_gateway_attachment: (
+                                                           sse_connect_id: ::String,
+                                                           transit_gateway_arn: ::String,
+                                                           ?dry_run: bool,
+                                                           ?tags: Array[
+                                                             {
+                                                               key: ::String?,
+                                                               value: ::String?
+                                                             }
+                                                           ],
+                                                           ?client_token: ::String
+                                                         ) -> _CreateSseConnectTransitGatewayAttachmentResponseSuccess
+                                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSseConnectTransitGatewayAttachmentResponseSuccess
+
       interface _CreateTransitGatewayPeeringResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateTransitGatewayPeeringResponse]
         def transit_gateway_peering: () -> Types::TransitGatewayPeering
@@ -635,6 +693,28 @@ module Aws
                          site_id: ::String
                        ) -> _DeleteSiteResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteSiteResponseSuccess
+
+      interface _DeleteSseConnectResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteSseConnectResponse]
+        def sse_connect: () -> Types::SseConnect
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#delete_sse_connect-instance_method
+      def delete_sse_connect: (
+                                sse_connect_id: ::String,
+                                ?dry_run: bool
+                              ) -> _DeleteSseConnectResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteSseConnectResponseSuccess
+
+      interface _DeleteSseConnectTransitGatewayAttachmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteSseConnectTransitGatewayAttachmentResponse]
+        def sse_connect_transit_gateway_attachment: () -> Types::SseConnectTransitGatewayAttachment
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#delete_sse_connect_transit_gateway_attachment-instance_method
+      def delete_sse_connect_transit_gateway_attachment: (
+                                                           sse_connect_transit_gateway_attachment_id: ::String,
+                                                           ?dry_run: bool
+                                                         ) -> _DeleteSseConnectTransitGatewayAttachmentResponseSuccess
+                                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteSseConnectTransitGatewayAttachmentResponseSuccess
 
       interface _DeregisterTransitGatewayResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeregisterTransitGatewayResponse]
@@ -1082,6 +1162,52 @@ module Aws
                      ) -> _GetSitesResponseSuccess
                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSitesResponseSuccess
 
+      interface _GetSseConnectResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSseConnectResponse]
+        def sse_connect: () -> Types::SseConnect
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#get_sse_connect-instance_method
+      def get_sse_connect: (
+                             sse_connect_id: ::String
+                           ) -> _GetSseConnectResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSseConnectResponseSuccess
+
+      interface _GetSseConnectAttachmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSseConnectAttachmentResponse]
+        def sse_connect_attachment: () -> Types::SseConnectAttachment
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#get_sse_connect_attachment-instance_method
+      def get_sse_connect_attachment: (
+                                        attachment_id: ::String
+                                      ) -> _GetSseConnectAttachmentResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSseConnectAttachmentResponseSuccess
+
+      interface _GetSseConnectRoutesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSseConnectRoutesResponse]
+        def routes: () -> ::Array[Types::SseConnectRoute]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#get_sse_connect_routes-instance_method
+      def get_sse_connect_routes: (
+                                    sse_connect_id: ::String,
+                                    region_name: ::String,
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String,
+                                    ?destination_filters: Hash[::String, Array[::String]],
+                                    ?exact_cidr_matches: Array[::String]
+                                  ) -> _GetSseConnectRoutesResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSseConnectRoutesResponseSuccess
+
+      interface _GetSseConnectTransitGatewayAttachmentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSseConnectTransitGatewayAttachmentResponse]
+        def sse_connect_transit_gateway_attachment: () -> Types::SseConnectTransitGatewayAttachment
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#get_sse_connect_transit_gateway_attachment-instance_method
+      def get_sse_connect_transit_gateway_attachment: (
+                                                        sse_connect_transit_gateway_attachment_id: ::String
+                                                      ) -> _GetSseConnectTransitGatewayAttachmentResponseSuccess
+                                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSseConnectTransitGatewayAttachmentResponseSuccess
+
       interface _GetTransitGatewayConnectPeerAssociationsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetTransitGatewayConnectPeerAssociationsResponse]
         def transit_gateway_connect_peer_associations: () -> ::Array[Types::TransitGatewayConnectPeerAssociation]
@@ -1345,6 +1471,44 @@ module Aws
                            ?next_token: ::String
                          ) -> _ListPeeringsResponseSuccess
                        | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPeeringsResponseSuccess
+
+      interface _ListSSERegionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListSSERegionsResponse]
+        def regions: () -> ::Array[::String]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#list_sse_regions-instance_method
+      def list_sse_regions: (
+                              sse_vendor: ::String,
+                              ?max_results: ::Integer,
+                              ?next_token: ::String
+                            ) -> _ListSSERegionsResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSSERegionsResponseSuccess
+
+      interface _ListSseConnectTransitGatewayAttachmentsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListSseConnectTransitGatewayAttachmentsResponse]
+        def sse_connect_transit_gateway_attachments: () -> ::Array[Types::SseConnectTransitGatewayAttachment]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#list_sse_connect_transit_gateway_attachments-instance_method
+      def list_sse_connect_transit_gateway_attachments: (
+                                                          ?sse_connect_id: ::String,
+                                                          ?max_results: ::Integer,
+                                                          ?next_token: ::String
+                                                        ) -> _ListSseConnectTransitGatewayAttachmentsResponseSuccess
+                                                      | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSseConnectTransitGatewayAttachmentsResponseSuccess
+
+      interface _ListSseConnectsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListSseConnectsResponse]
+        def sse_connects: () -> ::Array[Types::SseConnect]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#list_sse_connects-instance_method
+      def list_sse_connects: (
+                               ?max_results: ::Integer,
+                               ?next_token: ::String
+                             ) -> _ListSseConnectsResponseSuccess
+                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSseConnectsResponseSuccess
 
       interface _ListTagsForResourceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceResponse]
@@ -1649,6 +1813,19 @@ module Aws
                          }
                        ) -> _UpdateSiteResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSiteResponseSuccess
+
+      interface _UpdateSseConnectResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSseConnectResponse]
+        def sse_connect: () -> Types::SseConnect
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#update_sse_connect-instance_method
+      def update_sse_connect: (
+                                sse_connect_id: ::String,
+                                ?sse_regions: Array[::String],
+                                ?description: ::String,
+                                ?dry_run: bool
+                              ) -> _UpdateSseConnectResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSseConnectResponseSuccess
 
       interface _UpdateVpcAttachmentResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateVpcAttachmentResponse]

@@ -1825,6 +1825,368 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends
+    # traffic from your Amazon Web Services Transit Gateway or Amazon Web
+    # Services Cloud WAN network through a third-party Security Service Edge
+    # (SSE) provider for inspection, policy enforcement, and internet
+    # egress.
+    #
+    # You can create one SSE connect for each SSE provider in your account.
+    # The SSE provider must be available in each Amazon Web Services Region
+    # that you specify. To find these Regions, use ListSSERegions.
+    #
+    # @option params [String] :description
+    #   A description of the SSE connect.
+    #
+    # @option params [required, Array<String>] :sse_regions
+    #   The Regions where the SSE connect peers with the SSE provider. You
+    #   must specify at least two Regions, and the SSE provider must be
+    #   available in each Region.
+    #
+    # @option params [required, String] :sse_vendor
+    #   The SSE provider to connect to. You can't change the SSE provider
+    #   after you create the SSE connect.
+    #
+    # @option params [String] :sse_license_model
+    #   How you subscribe to the SSE provider. Valid values:
+    #
+    #   * `BRING_YOUR_OWN_LICENSE` – You have an agreement directly with the
+    #     SSE provider. This is the default.
+    #
+    #   * `AWS_MARKETPLACE` – You subscribed to the SSE provider through
+    #     Amazon Web Services Marketplace.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to apply to the SSE connect.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, the operation returns the result of the
+    #   original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateSseConnectResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateSseConnectResponse#sse_connect #sse_connect} => Types::SseConnect
+    #
+    #
+    # @example Example: To create an SSE connect
+    #
+    #   # The following example creates an SSE connect to an SSE provider in aa-example-1 and aa-example-2.
+    #
+    #   resp = client.create_sse_connect({
+    #     description: "Branch internet egress", 
+    #     sse_license_model: "BRING_YOUR_OWN_LICENSE", 
+    #     sse_regions: [
+    #       "aa-example-1", 
+    #       "aa-example-2", 
+    #     ], 
+    #     sse_vendor: "PALO_ALTO", 
+    #     tags: [
+    #       {
+    #         key: "Name", 
+    #         value: "branch-egress", 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect: {
+    #       description: "Branch internet egress", 
+    #       partner_link_status: "PENDING", 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_regions: [
+    #         {
+    #           region_name: "aa-example-1", 
+    #         }, 
+    #         {
+    #           region_name: "aa-example-2", 
+    #         }, 
+    #       ], 
+    #       sse_vendor: "PALO_ALTO", 
+    #       state: "CREATING", 
+    #       tags: [
+    #         {
+    #           key: "Name", 
+    #           value: "branch-egress", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_sse_connect({
+    #     description: "ConstrainedString",
+    #     sse_regions: ["ExternalRegionCode"], # required
+    #     sse_vendor: "SseVendor", # required
+    #     sse_license_model: "BRING_YOUR_OWN_LICENSE", # accepts BRING_YOUR_OWN_LICENSE, AWS_MARKETPLACE
+    #     dry_run: false,
+    #     tags: [
+    #       {
+    #         key: "TagKey",
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect.sse_connect_id #=> String
+    #   resp.sse_connect.sse_connect_arn #=> String
+    #   resp.sse_connect.description #=> String
+    #   resp.sse_connect.sse_regions #=> Array
+    #   resp.sse_connect.sse_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_regions[0].peer_health_status #=> String, one of "HEALTHY", "UNHEALTHY"
+    #   resp.sse_connect.attachment_regions #=> Array
+    #   resp.sse_connect.attachment_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_vendor #=> String
+    #   resp.sse_connect.state #=> String, one of "CREATING", "AVAILABLE", "UPDATING", "FAILED", "DELETING", "DELETED"
+    #   resp.sse_connect.partner_link_status #=> String, one of "PENDING", "LINKED", "NOT_LINKED"
+    #   resp.sse_connect.created_at #=> Time
+    #   resp.sse_connect.updated_at #=> Time
+    #   resp.sse_connect.tags #=> Array
+    #   resp.sse_connect.tags[0].key #=> String
+    #   resp.sse_connect.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnect AWS API Documentation
+    #
+    # @overload create_sse_connect(params = {})
+    # @param [Hash] params ({})
+    def create_sse_connect(params = {}, options = {})
+      req = build_request(:create_sse_connect, params)
+      req.send_request(options)
+    end
+
+    # Creates an attachment between an SSE connect and a Cloud WAN core
+    # network. A core network uses a single attachment to an SSE connect for
+    # all Regions, so you don't specify an edge location. The SSE connect
+    # must be in the `AVAILABLE` state.
+    #
+    # The attachment propagates default routes (`0.0.0.0/0` and `::/0`)
+    # toward your core network. To send traffic to the SSE provider, place
+    # the attachment in a network function group and use a `send-to` segment
+    # action in your core network policy.
+    #
+    # @option params [required, String] :core_network_id
+    #   The ID of the core network to attach to the SSE connect.
+    #
+    # @option params [required, String] :sse_connect_arn
+    #   The ARN of the SSE connect.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to apply to the attachment.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, the operation returns the result of the
+    #   original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateSseConnectAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateSseConnectAttachmentResponse#sse_connect_attachment #sse_connect_attachment} => Types::SseConnectAttachment
+    #
+    #
+    # @example Example: To attach a core network to an SSE connect
+    #
+    #   # The following example creates an attachment between an SSE connect and a Cloud WAN core network.
+    #
+    #   resp = client.create_sse_connect_attachment({
+    #     core_network_id: "core-network-1234567890abcdef0", 
+    #     sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_attachment: {
+    #       attachment: {
+    #         attachment_id: "attachment-1234567890abcdef0", 
+    #         core_network_id: "core-network-1234567890abcdef0", 
+    #         owner_account_id: "111122223333", 
+    #         state: "CREATING", 
+    #       }, 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_sse_connect_attachment({
+    #     core_network_id: "CoreNetworkId", # required
+    #     sse_connect_arn: "SseConnectArn", # required
+    #     tags: [
+    #       {
+    #         key: "TagKey",
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_attachment.attachment.core_network_id #=> String
+    #   resp.sse_connect_attachment.attachment.core_network_arn #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_id #=> String
+    #   resp.sse_connect_attachment.attachment.owner_account_id #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_type #=> String, one of "CONNECT", "SITE_TO_SITE_VPN", "VPC", "DIRECT_CONNECT_GATEWAY", "TRANSIT_GATEWAY_ROUTE_TABLE"
+    #   resp.sse_connect_attachment.attachment.state #=> String, one of "REJECTED", "PENDING_ATTACHMENT_ACCEPTANCE", "CREATING", "FAILED", "AVAILABLE", "UPDATING", "PENDING_NETWORK_UPDATE", "PENDING_TAG_ACCEPTANCE", "DELETING"
+    #   resp.sse_connect_attachment.attachment.edge_location #=> String
+    #   resp.sse_connect_attachment.attachment.edge_locations #=> Array
+    #   resp.sse_connect_attachment.attachment.edge_locations[0] #=> String
+    #   resp.sse_connect_attachment.attachment.resource_arn #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.segment_name #=> String
+    #   resp.sse_connect_attachment.attachment.network_function_group_name #=> String
+    #   resp.sse_connect_attachment.attachment.nat_gateway_support #=> String, one of "ENABLED", "ENABLING", "DISABLED", "DISABLING", "PENDING_ATTACHMENT_ACCEPTANCE"
+    #   resp.sse_connect_attachment.attachment.nat_system_route_support #=> Boolean
+    #   resp.sse_connect_attachment.attachment.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.segment_name #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.network_function_group_name #=> String
+    #   resp.sse_connect_attachment.attachment.created_at #=> Time
+    #   resp.sse_connect_attachment.attachment.updated_at #=> Time
+    #   resp.sse_connect_attachment.attachment.last_modification_errors #=> Array
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].code #=> String, one of "VPC_NOT_FOUND", "SUBNET_NOT_FOUND", "SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE", "SUBNET_NO_FREE_ADDRESSES", "SUBNET_UNSUPPORTED_AVAILABILITY_ZONE", "SUBNET_NO_IPV6_CIDRS", "SECURITY_GROUP_REFERENCING_UNSUPPORTED_AVAILABILITY_ZONE", "VPN_CONNECTION_NOT_FOUND", "MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED", "DIRECT_CONNECT_GATEWAY_NOT_FOUND", "DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS", "DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF", "VPN_EXISTING_ASSOCIATIONS", "VPN_STATIC_ROUTES_NAT_UNSUPPORTED", "VPC_UNSUPPORTED_FEATURES", "DIRECT_CONNECT_GATEWAY_TOPOLOGY_RESTRICTIONS", "CREATION_FAILED", "UPDATE_FAILED", "DELETION_FAILED"
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].message #=> String
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].resource_arn #=> String
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].request_id #=> String
+    #   resp.sse_connect_attachment.sse_connect_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachment AWS API Documentation
+    #
+    # @overload create_sse_connect_attachment(params = {})
+    # @param [Hash] params ({})
+    def create_sse_connect_attachment(params = {}, options = {})
+      req = build_request(:create_sse_connect_attachment, params)
+      req.send_request(options)
+    end
+
+    # Creates an attachment between an SSE connect and a transit gateway.
+    # The attachment is in the Region of the transit gateway, which doesn't
+    # need to be one of the Regions of the SSE connect. The SSE connect must
+    # be in the `AVAILABLE` state.
+    #
+    # If another account owns the transit gateway, the attachment is in the
+    # `PENDING_ATTACHMENT_ACCEPTANCE` state until the transit gateway owner
+    # accepts it. You can't change the transit gateway of an attachment.
+    #
+    # @option params [required, String] :sse_connect_id
+    #   The ID of the SSE connect.
+    #
+    # @option params [required, String] :transit_gateway_arn
+    #   The ARN of the transit gateway to attach.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to apply to the attachment.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, the operation returns the result of the
+    #   original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateSseConnectTransitGatewayAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateSseConnectTransitGatewayAttachmentResponse#sse_connect_transit_gateway_attachment #sse_connect_transit_gateway_attachment} => Types::SseConnectTransitGatewayAttachment
+    #
+    #
+    # @example Example: To attach a transit gateway to an SSE connect
+    #
+    #   # The following example creates an attachment between an SSE connect and a transit gateway in aa-example-1.
+    #
+    #   resp = client.create_sse_connect_transit_gateway_attachment({
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #     transit_gateway_arn: "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_transit_gateway_attachment: {
+    #       owner_account_id: "111122223333", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_arn: "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #       state: "CREATING", 
+    #       transit_gateway_arn: "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_sse_connect_transit_gateway_attachment({
+    #     sse_connect_id: "SseConnectId", # required
+    #     transit_gateway_arn: "TransitGatewayArn", # required
+    #     dry_run: false,
+    #     tags: [
+    #       {
+    #         key: "TagKey",
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.owner_account_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.state #=> String, one of "CREATING", "PENDING_ATTACHMENT_ACCEPTANCE", "AVAILABLE", "UPDATING", "FAILED", "REJECTED", "DELETING", "DELETED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.code #=> String, one of "TRANSIT_GATEWAY_OWNER_REJECTED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.message #=> String
+    #   resp.sse_connect_transit_gateway_attachment.created_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.updated_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.tags #=> Array
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].key #=> String
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachment AWS API Documentation
+    #
+    # @overload create_sse_connect_transit_gateway_attachment(params = {})
+    # @param [Hash] params ({})
+    def create_sse_connect_transit_gateway_attachment(params = {}, options = {})
+      req = build_request(:create_sse_connect_transit_gateway_attachment, params)
+      req.send_request(options)
+    end
+
     # Creates a transit gateway peering connection.
     #
     # @option params [required, String] :core_network_id
@@ -2679,6 +3041,150 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def delete_site(params = {}, options = {})
       req = build_request(:delete_site, params)
+      req.send_request(options)
+    end
+
+    # Deletes an SSE connect. You must delete all attachments of the SSE
+    # connect before you delete it. Deleting an SSE connect doesn't cancel
+    # your subscription with the SSE provider.
+    #
+    # @option params [required, String] :sse_connect_id
+    #   The ID of the SSE connect to delete.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #
+    # @return [Types::DeleteSseConnectResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteSseConnectResponse#sse_connect #sse_connect} => Types::SseConnect
+    #
+    #
+    # @example Example: To delete an SSE connect
+    #
+    #   # The following example deletes an SSE connect that has no attachments.
+    #
+    #   resp = client.delete_sse_connect({
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect: {
+    #       partner_link_status: "LINKED", 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_vendor: "PALO_ALTO", 
+    #       state: "DELETING", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_sse_connect({
+    #     sse_connect_id: "SseConnectId", # required
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect.sse_connect_id #=> String
+    #   resp.sse_connect.sse_connect_arn #=> String
+    #   resp.sse_connect.description #=> String
+    #   resp.sse_connect.sse_regions #=> Array
+    #   resp.sse_connect.sse_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_regions[0].peer_health_status #=> String, one of "HEALTHY", "UNHEALTHY"
+    #   resp.sse_connect.attachment_regions #=> Array
+    #   resp.sse_connect.attachment_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_vendor #=> String
+    #   resp.sse_connect.state #=> String, one of "CREATING", "AVAILABLE", "UPDATING", "FAILED", "DELETING", "DELETED"
+    #   resp.sse_connect.partner_link_status #=> String, one of "PENDING", "LINKED", "NOT_LINKED"
+    #   resp.sse_connect.created_at #=> Time
+    #   resp.sse_connect.updated_at #=> Time
+    #   resp.sse_connect.tags #=> Array
+    #   resp.sse_connect.tags[0].key #=> String
+    #   resp.sse_connect.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnect AWS API Documentation
+    #
+    # @overload delete_sse_connect(params = {})
+    # @param [Hash] params ({})
+    def delete_sse_connect(params = {}, options = {})
+      req = build_request(:delete_sse_connect, params)
+      req.send_request(options)
+    end
+
+    # Deletes an SSE connect transit gateway attachment. Before you delete
+    # the attachment, update the transit gateway route tables that direct
+    # traffic to it.
+    #
+    # @option params [required, String] :sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment to delete.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #
+    # @return [Types::DeleteSseConnectTransitGatewayAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteSseConnectTransitGatewayAttachmentResponse#sse_connect_transit_gateway_attachment #sse_connect_transit_gateway_attachment} => Types::SseConnectTransitGatewayAttachment
+    #
+    #
+    # @example Example: To delete an SSE connect transit gateway attachment
+    #
+    #   # The following example deletes an SSE connect transit gateway attachment.
+    #
+    #   resp = client.delete_sse_connect_transit_gateway_attachment({
+    #     sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_transit_gateway_attachment: {
+    #       owner_account_id: "111122223333", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_arn: "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #       state: "DELETING", 
+    #       transit_gateway_arn: "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0", 
+    #       transit_gateway_attachment_id: "tgw-attach-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_sse_connect_transit_gateway_attachment({
+    #     sse_connect_transit_gateway_attachment_id: "SseConnectTransitGatewayAttachmentId", # required
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.owner_account_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.state #=> String, one of "CREATING", "PENDING_ATTACHMENT_ACCEPTANCE", "AVAILABLE", "UPDATING", "FAILED", "REJECTED", "DELETING", "DELETED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.code #=> String, one of "TRANSIT_GATEWAY_OWNER_REJECTED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.message #=> String
+    #   resp.sse_connect_transit_gateway_attachment.created_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.updated_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.tags #=> Array
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].key #=> String
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachment AWS API Documentation
+    #
+    # @overload delete_sse_connect_transit_gateway_attachment(params = {})
+    # @param [Hash] params ({})
+    def delete_sse_connect_transit_gateway_attachment(params = {}, options = {})
+      req = build_request(:delete_sse_connect_transit_gateway_attachment, params)
       req.send_request(options)
     end
 
@@ -4649,6 +5155,363 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Returns information about an SSE connect, including its state, link
+    # status, Regions, and peer health.
+    #
+    # @option params [required, String] :sse_connect_id
+    #   The ID of the SSE connect.
+    #
+    # @return [Types::GetSseConnectResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetSseConnectResponse#sse_connect #sse_connect} => Types::SseConnect
+    #
+    #
+    # @example Example: To get an SSE connect
+    #
+    #   # The following example returns an SSE connect that is linked to the SSE provider and has an attachment in aa-example-1.
+    #
+    #   resp = client.get_sse_connect({
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect: {
+    #       attachment_regions: [
+    #         {
+    #           region_name: "aa-example-1", 
+    #         }, 
+    #       ], 
+    #       description: "Branch internet egress", 
+    #       partner_link_status: "LINKED", 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_regions: [
+    #         {
+    #           peer_health_status: "HEALTHY", 
+    #           region_name: "aa-example-1", 
+    #         }, 
+    #         {
+    #           peer_health_status: "HEALTHY", 
+    #           region_name: "aa-example-2", 
+    #         }, 
+    #       ], 
+    #       sse_vendor: "PALO_ALTO", 
+    #       state: "AVAILABLE", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_sse_connect({
+    #     sse_connect_id: "SseConnectId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect.sse_connect_id #=> String
+    #   resp.sse_connect.sse_connect_arn #=> String
+    #   resp.sse_connect.description #=> String
+    #   resp.sse_connect.sse_regions #=> Array
+    #   resp.sse_connect.sse_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_regions[0].peer_health_status #=> String, one of "HEALTHY", "UNHEALTHY"
+    #   resp.sse_connect.attachment_regions #=> Array
+    #   resp.sse_connect.attachment_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_vendor #=> String
+    #   resp.sse_connect.state #=> String, one of "CREATING", "AVAILABLE", "UPDATING", "FAILED", "DELETING", "DELETED"
+    #   resp.sse_connect.partner_link_status #=> String, one of "PENDING", "LINKED", "NOT_LINKED"
+    #   resp.sse_connect.created_at #=> Time
+    #   resp.sse_connect.updated_at #=> Time
+    #   resp.sse_connect.tags #=> Array
+    #   resp.sse_connect.tags[0].key #=> String
+    #   resp.sse_connect.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnect AWS API Documentation
+    #
+    # @overload get_sse_connect(params = {})
+    # @param [Hash] params ({})
+    def get_sse_connect(params = {}, options = {})
+      req = build_request(:get_sse_connect, params)
+      req.send_request(options)
+    end
+
+    # Returns information about an attachment between an SSE connect and a
+    # Cloud WAN core network.
+    #
+    # @option params [required, String] :attachment_id
+    #   The ID of the attachment.
+    #
+    # @return [Types::GetSseConnectAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetSseConnectAttachmentResponse#sse_connect_attachment #sse_connect_attachment} => Types::SseConnectAttachment
+    #
+    #
+    # @example Example: To get an SSE connect core network attachment
+    #
+    #   # The following example returns an attachment between an SSE connect and a Cloud WAN core network.
+    #
+    #   resp = client.get_sse_connect_attachment({
+    #     attachment_id: "attachment-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_attachment: {
+    #       attachment: {
+    #         attachment_id: "attachment-1234567890abcdef0", 
+    #         core_network_id: "core-network-1234567890abcdef0", 
+    #         owner_account_id: "111122223333", 
+    #         state: "AVAILABLE", 
+    #       }, 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_sse_connect_attachment({
+    #     attachment_id: "AttachmentId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_attachment.attachment.core_network_id #=> String
+    #   resp.sse_connect_attachment.attachment.core_network_arn #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_id #=> String
+    #   resp.sse_connect_attachment.attachment.owner_account_id #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_type #=> String, one of "CONNECT", "SITE_TO_SITE_VPN", "VPC", "DIRECT_CONNECT_GATEWAY", "TRANSIT_GATEWAY_ROUTE_TABLE"
+    #   resp.sse_connect_attachment.attachment.state #=> String, one of "REJECTED", "PENDING_ATTACHMENT_ACCEPTANCE", "CREATING", "FAILED", "AVAILABLE", "UPDATING", "PENDING_NETWORK_UPDATE", "PENDING_TAG_ACCEPTANCE", "DELETING"
+    #   resp.sse_connect_attachment.attachment.edge_location #=> String
+    #   resp.sse_connect_attachment.attachment.edge_locations #=> Array
+    #   resp.sse_connect_attachment.attachment.edge_locations[0] #=> String
+    #   resp.sse_connect_attachment.attachment.resource_arn #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.segment_name #=> String
+    #   resp.sse_connect_attachment.attachment.network_function_group_name #=> String
+    #   resp.sse_connect_attachment.attachment.nat_gateway_support #=> String, one of "ENABLED", "ENABLING", "DISABLED", "DISABLING", "PENDING_ATTACHMENT_ACCEPTANCE"
+    #   resp.sse_connect_attachment.attachment.nat_system_route_support #=> Boolean
+    #   resp.sse_connect_attachment.attachment.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.segment_name #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.network_function_group_name #=> String
+    #   resp.sse_connect_attachment.attachment.created_at #=> Time
+    #   resp.sse_connect_attachment.attachment.updated_at #=> Time
+    #   resp.sse_connect_attachment.attachment.last_modification_errors #=> Array
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].code #=> String, one of "VPC_NOT_FOUND", "SUBNET_NOT_FOUND", "SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE", "SUBNET_NO_FREE_ADDRESSES", "SUBNET_UNSUPPORTED_AVAILABILITY_ZONE", "SUBNET_NO_IPV6_CIDRS", "SECURITY_GROUP_REFERENCING_UNSUPPORTED_AVAILABILITY_ZONE", "VPN_CONNECTION_NOT_FOUND", "MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED", "DIRECT_CONNECT_GATEWAY_NOT_FOUND", "DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS", "DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF", "VPN_EXISTING_ASSOCIATIONS", "VPN_STATIC_ROUTES_NAT_UNSUPPORTED", "VPC_UNSUPPORTED_FEATURES", "DIRECT_CONNECT_GATEWAY_TOPOLOGY_RESTRICTIONS", "CREATION_FAILED", "UPDATE_FAILED", "DELETION_FAILED"
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].message #=> String
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].resource_arn #=> String
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].request_id #=> String
+    #   resp.sse_connect_attachment.sse_connect_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachment AWS API Documentation
+    #
+    # @overload get_sse_connect_attachment(params = {})
+    # @param [Hash] params ({})
+    def get_sse_connect_attachment(params = {}, options = {})
+      req = build_request(:get_sse_connect_attachment, params)
+      req.send_request(options)
+    end
+
+    # Lists the routes of an SSE connect in a Region. You can filter the
+    # routes by destination CIDR block or by route destination. Results are
+    # paginated. Use the `NextToken` parameter to retrieve additional
+    # results.
+    #
+    # @option params [required, String] :sse_connect_id
+    #   The ID of the SSE connect.
+    #
+    # @option params [required, String] :region_name
+    #   The Region to return routes for. The Region must be one of the Regions
+    #   of the SSE connect or a Region where the SSE connect has an
+    #   attachment.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @option params [Hash<String,Array>] :destination_filters
+    #   Filters the routes by route destination. A route matches a filter if
+    #   any of its destinations has one of the filter values. If you specify
+    #   more than one filter, a route must match all of them. The following
+    #   filters are supported:
+    #
+    #   * `sse-connect-transit-gateway-attachment-id` – The ID of an SSE
+    #     connect transit gateway attachment.
+    #
+    #   * `sse-connect-core-network-attachment-id` – The ID of an SSE connect
+    #     core network attachment.
+    #
+    #   * `sse-region` – The Region of the SSE provider destination.
+    #
+    #   * `sse-vendor` – The SSE provider of the destination.
+    #
+    #   * `sse-route-type` – The type of SSE provider route, `DEFAULT` or
+    #     `SNAT`.
+    #
+    # @option params [Array<String>] :exact_cidr_matches
+    #   Returns only the routes whose destination CIDR block exactly matches
+    #   one of these CIDR blocks.
+    #
+    # @return [Types::GetSseConnectRoutesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetSseConnectRoutesResponse#routes #routes} => Array&lt;Types::SseConnectRoute&gt;
+    #   * {Types::GetSseConnectRoutesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To get the routes of an SSE connect
+    #
+    #   # The following example returns the routes of an SSE connect in aa-example-1. Traffic from the attached network uses the
+    #   # default route to reach the SSE provider. Traffic from the SSE provider uses the 10.0.0.0/16 route to reach the attached
+    #   # transit gateway.
+    #
+    #   resp = client.get_sse_connect_routes({
+    #     region_name: "aa-example-1", 
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     routes: [
+    #       {
+    #         destination_cidr_block: "0.0.0.0/0", 
+    #         destinations: [
+    #           {
+    #             sse_destination: {
+    #               sse_region: "aa-example-1", 
+    #               sse_route_type: "DEFAULT", 
+    #               sse_vendor: "PALO_ALTO", 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         source: "ATTACHED_NETWORK", 
+    #       }, 
+    #       {
+    #         destination_cidr_block: "10.0.0.0/16", 
+    #         destinations: [
+    #           {
+    #             transit_gateway_destination: {
+    #               sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         source: "SSE", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_sse_connect_routes({
+    #     sse_connect_id: "SseConnectId", # required
+    #     region_name: "ExternalRegionCode", # required
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #     destination_filters: {
+    #       "FilterName" => ["FilterValue"],
+    #     },
+    #     exact_cidr_matches: ["ConstrainedString"],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.routes #=> Array
+    #   resp.routes[0].destination_cidr_block #=> String
+    #   resp.routes[0].destinations #=> Array
+    #   resp.routes[0].destinations[0].sse_destination.sse_region #=> String
+    #   resp.routes[0].destinations[0].sse_destination.sse_vendor #=> String
+    #   resp.routes[0].destinations[0].sse_destination.sse_route_type #=> String, one of "SNAT", "DEFAULT"
+    #   resp.routes[0].destinations[0].transit_gateway_destination.sse_connect_transit_gateway_attachment_id #=> String
+    #   resp.routes[0].destinations[0].core_network_destination.sse_connect_core_network_attachment_id #=> String
+    #   resp.routes[0].source #=> String, one of "SSE", "ATTACHED_NETWORK"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutes AWS API Documentation
+    #
+    # @overload get_sse_connect_routes(params = {})
+    # @param [Hash] params ({})
+    def get_sse_connect_routes(params = {}, options = {})
+      req = build_request(:get_sse_connect_routes, params)
+      req.send_request(options)
+    end
+
+    # Returns information about an SSE connect transit gateway attachment,
+    # including the ID of the underlying transit gateway attachment.
+    #
+    # @option params [required, String] :sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment.
+    #
+    # @return [Types::GetSseConnectTransitGatewayAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetSseConnectTransitGatewayAttachmentResponse#sse_connect_transit_gateway_attachment #sse_connect_transit_gateway_attachment} => Types::SseConnectTransitGatewayAttachment
+    #
+    #
+    # @example Example: To get an SSE connect transit gateway attachment
+    #
+    #   # The following example returns an SSE connect transit gateway attachment that is waiting for the transit gateway owner to
+    #   # accept it.
+    #
+    #   resp = client.get_sse_connect_transit_gateway_attachment({
+    #     sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_transit_gateway_attachment: {
+    #       owner_account_id: "111122223333", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_arn: "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #       state: "PENDING_ATTACHMENT_ACCEPTANCE", 
+    #       transit_gateway_arn: "arn:aws:ec2:aa-example-1:444455556666:transit-gateway/tgw-1234567890abcdef0", 
+    #       transit_gateway_attachment_id: "tgw-attach-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_sse_connect_transit_gateway_attachment({
+    #     sse_connect_transit_gateway_attachment_id: "SseConnectTransitGatewayAttachmentId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.owner_account_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.state #=> String, one of "CREATING", "PENDING_ATTACHMENT_ACCEPTANCE", "AVAILABLE", "UPDATING", "FAILED", "REJECTED", "DELETING", "DELETED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.code #=> String, one of "TRANSIT_GATEWAY_OWNER_REJECTED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.message #=> String
+    #   resp.sse_connect_transit_gateway_attachment.created_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.updated_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.tags #=> Array
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].key #=> String
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachment AWS API Documentation
+    #
+    # @overload get_sse_connect_transit_gateway_attachment(params = {})
+    # @param [Hash] params ({})
+    def get_sse_connect_transit_gateway_attachment(params = {}, options = {})
+      req = build_request(:get_sse_connect_transit_gateway_attachment, params)
+      req.send_request(options)
+    end
+
     # Gets information about one or more of your transit gateway Connect
     # peer associations in a global network.
     #
@@ -5791,6 +6654,225 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def list_peerings(params = {}, options = {})
       req = build_request(:list_peerings, params)
+      req.send_request(options)
+    end
+
+    # Lists the Regions where an SSE provider is available. You can specify
+    # these Regions when you create or update an SSE connect. Results are
+    # paginated. Use the `NextToken` parameter to retrieve additional
+    # results.
+    #
+    # @option params [required, String] :sse_vendor
+    #   The SSE provider.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListSSERegionsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListSSERegionsResponse#regions #regions} => Array&lt;String&gt;
+    #   * {Types::ListSSERegionsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To list the Regions where an SSE provider is available
+    #
+    #   # The following example lists where an SSE provider is available.
+    #
+    #   resp = client.list_sse_regions({
+    #     sse_vendor: "PALO_ALTO", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     regions: [
+    #       "aa-example-3", 
+    #       "aa-example-1", 
+    #       "aa-example-2", 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_sse_regions({
+    #     sse_vendor: "SseVendor", # required
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.regions #=> Array
+    #   resp.regions[0] #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegions AWS API Documentation
+    #
+    # @overload list_sse_regions(params = {})
+    # @param [Hash] params ({})
+    def list_sse_regions(params = {}, options = {})
+      req = build_request(:list_sse_regions, params)
+      req.send_request(options)
+    end
+
+    # Lists the SSE connect transit gateway attachments in your account. You
+    # can return only the attachments of a specific SSE connect. Results are
+    # paginated. Use the `NextToken` parameter to retrieve additional
+    # results.
+    #
+    # @option params [String] :sse_connect_id
+    #   The ID of an SSE connect. If you specify this parameter, only the
+    #   attachments of this SSE connect are returned.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListSseConnectTransitGatewayAttachmentsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListSseConnectTransitGatewayAttachmentsResponse#sse_connect_transit_gateway_attachments #sse_connect_transit_gateway_attachments} => Array&lt;Types::SseConnectTransitGatewayAttachment&gt;
+    #   * {Types::ListSseConnectTransitGatewayAttachmentsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To list the transit gateway attachments of an SSE connect
+    #
+    #   # The following example lists the transit gateway attachments of an SSE connect.
+    #
+    #   resp = client.list_sse_connect_transit_gateway_attachments({
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_transit_gateway_attachments: [
+    #       {
+    #         owner_account_id: "111122223333", 
+    #         sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #         sse_connect_transit_gateway_attachment_arn: "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0", 
+    #         sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #         state: "AVAILABLE", 
+    #         transit_gateway_arn: "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0", 
+    #         transit_gateway_attachment_id: "tgw-attach-1234567890abcdef0", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_sse_connect_transit_gateway_attachments({
+    #     sse_connect_id: "SseConnectId",
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_transit_gateway_attachments #=> Array
+    #   resp.sse_connect_transit_gateway_attachments[0].sse_connect_transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].sse_connect_transit_gateway_attachment_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].sse_connect_id #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].owner_account_id #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].transit_gateway_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].state #=> String, one of "CREATING", "PENDING_ATTACHMENT_ACCEPTANCE", "AVAILABLE", "UPDATING", "FAILED", "REJECTED", "DELETING", "DELETED"
+    #   resp.sse_connect_transit_gateway_attachments[0].state_reason.code #=> String, one of "TRANSIT_GATEWAY_OWNER_REJECTED"
+    #   resp.sse_connect_transit_gateway_attachments[0].state_reason.message #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].created_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachments[0].updated_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachments[0].tags #=> Array
+    #   resp.sse_connect_transit_gateway_attachments[0].tags[0].key #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].tags[0].value #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachments AWS API Documentation
+    #
+    # @overload list_sse_connect_transit_gateway_attachments(params = {})
+    # @param [Hash] params ({})
+    def list_sse_connect_transit_gateway_attachments(params = {}, options = {})
+      req = build_request(:list_sse_connect_transit_gateway_attachments, params)
+      req.send_request(options)
+    end
+
+    # Lists the SSE connects in your account. Results are paginated. Use the
+    # `NextToken` parameter to retrieve additional results.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListSseConnectsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListSseConnectsResponse#sse_connects #sse_connects} => Array&lt;Types::SseConnect&gt;
+    #   * {Types::ListSseConnectsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To list SSE connects
+    #
+    #   # The following example lists the SSE connects in your account.
+    #
+    #   resp = client.list_sse_connects({
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connects: [
+    #       {
+    #         description: "Branch internet egress", 
+    #         partner_link_status: "LINKED", 
+    #         sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #         sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #         sse_vendor: "PALO_ALTO", 
+    #         state: "AVAILABLE", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_sse_connects({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connects #=> Array
+    #   resp.sse_connects[0].sse_connect_id #=> String
+    #   resp.sse_connects[0].sse_connect_arn #=> String
+    #   resp.sse_connects[0].description #=> String
+    #   resp.sse_connects[0].sse_regions #=> Array
+    #   resp.sse_connects[0].sse_regions[0].region_name #=> String
+    #   resp.sse_connects[0].sse_regions[0].peer_health_status #=> String, one of "HEALTHY", "UNHEALTHY"
+    #   resp.sse_connects[0].attachment_regions #=> Array
+    #   resp.sse_connects[0].attachment_regions[0].region_name #=> String
+    #   resp.sse_connects[0].sse_vendor #=> String
+    #   resp.sse_connects[0].state #=> String, one of "CREATING", "AVAILABLE", "UPDATING", "FAILED", "DELETING", "DELETED"
+    #   resp.sse_connects[0].partner_link_status #=> String, one of "PENDING", "LINKED", "NOT_LINKED"
+    #   resp.sse_connects[0].created_at #=> Time
+    #   resp.sse_connects[0].updated_at #=> Time
+    #   resp.sse_connects[0].tags #=> Array
+    #   resp.sse_connects[0].tags[0].key #=> String
+    #   resp.sse_connects[0].tags[0].value #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnects AWS API Documentation
+    #
+    # @overload list_sse_connects(params = {})
+    # @param [Hash] params ({})
+    def list_sse_connects(params = {}, options = {})
+      req = build_request(:list_sse_connects, params)
       req.send_request(options)
     end
 
@@ -6982,6 +8064,110 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Updates the description or the Regions of an SSE connect. Specify at
+    # least one of `Description` or `SseRegions`. You can't change the SSE
+    # provider. The SSE connect must be in the `AVAILABLE` state.
+    #
+    # You can't remove a Region while a core network is attached to the SSE
+    # connect in that Region. Update the core network attachment first.
+    #
+    # @option params [required, String] :sse_connect_id
+    #   The ID of the SSE connect to update.
+    #
+    # @option params [Array<String>] :sse_regions
+    #   The complete list of Regions where the SSE connect peers with the SSE
+    #   provider. This list replaces the current Regions. You must specify at
+    #   least two Regions, and the SSE provider must be available in each
+    #   Region. If you omit this parameter, the Regions are unchanged.
+    #
+    # @option params [String] :description
+    #   The new description of the SSE connect. If you omit this parameter,
+    #   the description is unchanged.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #
+    # @return [Types::UpdateSseConnectResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateSseConnectResponse#sse_connect #sse_connect} => Types::SseConnect
+    #
+    #
+    # @example Example: To update the Regions of an SSE connect
+    #
+    #   # The following example replaces the Regions of an SSE connect with aa-example-1, aa-example-2, and aa-example-3.
+    #
+    #   resp = client.update_sse_connect({
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #     sse_regions: [
+    #       "aa-example-1", 
+    #       "aa-example-2", 
+    #       "aa-example-3", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect: {
+    #       description: "Branch internet egress", 
+    #       partner_link_status: "LINKED", 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_regions: [
+    #         {
+    #           region_name: "aa-example-1", 
+    #         }, 
+    #         {
+    #           region_name: "aa-example-2", 
+    #         }, 
+    #         {
+    #           region_name: "aa-example-3", 
+    #         }, 
+    #       ], 
+    #       sse_vendor: "PALO_ALTO", 
+    #       state: "UPDATING", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_sse_connect({
+    #     sse_connect_id: "SseConnectId", # required
+    #     sse_regions: ["ExternalRegionCode"],
+    #     description: "ConstrainedString",
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect.sse_connect_id #=> String
+    #   resp.sse_connect.sse_connect_arn #=> String
+    #   resp.sse_connect.description #=> String
+    #   resp.sse_connect.sse_regions #=> Array
+    #   resp.sse_connect.sse_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_regions[0].peer_health_status #=> String, one of "HEALTHY", "UNHEALTHY"
+    #   resp.sse_connect.attachment_regions #=> Array
+    #   resp.sse_connect.attachment_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_vendor #=> String
+    #   resp.sse_connect.state #=> String, one of "CREATING", "AVAILABLE", "UPDATING", "FAILED", "DELETING", "DELETED"
+    #   resp.sse_connect.partner_link_status #=> String, one of "PENDING", "LINKED", "NOT_LINKED"
+    #   resp.sse_connect.created_at #=> Time
+    #   resp.sse_connect.updated_at #=> Time
+    #   resp.sse_connect.tags #=> Array
+    #   resp.sse_connect.tags[0].key #=> String
+    #   resp.sse_connect.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnect AWS API Documentation
+    #
+    # @overload update_sse_connect(params = {})
+    # @param [Hash] params ({})
+    def update_sse_connect(params = {}, options = {})
+      req = build_request(:update_sse_connect, params)
+      req.send_request(options)
+    end
+
     # Updates a VPC attachment.
     #
     # @option params [required, String] :attachment_id
@@ -7085,7 +8271,7 @@ module Aws::NetworkManager
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-networkmanager'
-      context[:gem_version] = '1.98.0'
+      context[:gem_version] = '1.99.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

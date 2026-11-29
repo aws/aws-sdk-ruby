@@ -689,6 +689,64 @@ module Aws::S3Files
       req.send_request(options)
     end
 
+    # Creates a mount session for an S3 File System and returns a set of
+    # endpoints that you can use to mount the file system. Each endpoint
+    # includes an IP address, a port, and a mount token that a client
+    # presents when it connects to the endpoint.
+    #
+    # @option params [required, String] :file_system_id
+    #   The ID of the S3 File System for which to create the mount session.
+    #
+    # @option params [String] :preferred_availability_zone_id
+    #   The ID of the Availability Zone (for example, `use1-az1`) in which you
+    #   prefer the returned endpoints to be located. The Availability Zone
+    #   must be in the same Amazon Web Services Region as the file system.
+    #   This preference is best effort: if an endpoint in the preferred
+    #   Availability Zone isn't available, endpoints in another Availability
+    #   Zone are returned instead of failing the request. If you don't
+    #   specify a value, endpoints are returned without an Availability Zone
+    #   preference.
+    #
+    # @option params [String] :network_origin
+    #   Indicates whether the client connects to the file system from within
+    #   the Amazon Web Services Cloud (`AWS_NETWORK`). External network
+    #   (`EXTERNAL_NETWORK`) connections are not supported.
+    #
+    # @return [Types::CreateMountSessionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateMountSessionResponse#file_system_id #file_system_id} => String
+    #   * {Types::CreateMountSessionResponse#preferred_availability_zone_id #preferred_availability_zone_id} => String
+    #   * {Types::CreateMountSessionResponse#endpoints #endpoints} => Array&lt;Types::MountSessionEndpoint&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_mount_session({
+    #     file_system_id: "FileSystemId", # required
+    #     preferred_availability_zone_id: "AvailabilityZoneId",
+    #     network_origin: "AWS_NETWORK", # accepts AWS_NETWORK, EXTERNAL_NETWORK
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.file_system_id #=> String
+    #   resp.preferred_availability_zone_id #=> String
+    #   resp.endpoints #=> Array
+    #   resp.endpoints[0].availability_zone_id #=> String
+    #   resp.endpoints[0].ipv4_address #=> String
+    #   resp.endpoints[0].ipv6_address #=> String
+    #   resp.endpoints[0].port #=> Integer
+    #   resp.endpoints[0].mount_token #=> String
+    #   resp.endpoints[0].issued_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3files-2025-05-05/CreateMountSession AWS API Documentation
+    #
+    # @overload create_mount_session(params = {})
+    # @param [Hash] params ({})
+    def create_mount_session(params = {}, options = {})
+      req = build_request(:create_mount_session, params)
+      req.send_request(options)
+    end
+
     # Creates a mount target resource as an endpoint for mounting the S3
     # File System from compute resources in a specific Availability Zone and
     # VPC. Mount targets provide network access to the file system.
@@ -1545,7 +1603,7 @@ module Aws::S3Files
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-s3files'
-      context[:gem_version] = '1.19.0'
+      context[:gem_version] = '1.20.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -495,11 +495,12 @@ module Aws::S3Control
     # @!group API Operations
 
     # Associate your S3 Access Grants instance with an Amazon Web Services
-    # IAM Identity Center instance. Use this action if you want to create
-    # access grants for users or groups from your corporate identity
-    # directory. First, you must add your corporate identity directory to
-    # Amazon Web Services IAM Identity Center. Then, you can associate this
-    # IAM Identity Center instance with your S3 Access Grants instance.
+    # IAM Identity Center instance. IAM Identity Center instances, including
+    # new ones, use the legacy experience until you turn on the [simplified
+    # experience for trusted identity propagation][1]. You need this
+    # association only if your instance uses the legacy experience. If your
+    # instance uses the simplified experience, or if your users sign in
+    # through IAM federation, you don't need an association.
     #
     # Permissions
     #
@@ -511,6 +512,10 @@ module Aws::S3Control
     # : You must also have the following permissions:
     #   `sso:CreateApplication`, `sso:PutApplicationGrant`, and
     #   `sso:PutApplicationAuthenticationMethod`.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html
     #
     # @option params [String] :account_id
     #   The Amazon Web Services account ID of the S3 Access Grants instance.
@@ -546,12 +551,13 @@ module Aws::S3Control
     end
 
     # Creates an access grant that gives a grantee access to your S3 data.
-    # The grantee can be an IAM user or role or a directory user, or group.
-    # Before you can create a grant, you must have an S3 Access Grants
-    # instance in the same Region as the S3 data. You can create an S3
-    # Access Grants instance using the [CreateAccessGrantsInstance][1]. You
-    # must also have registered at least one S3 data location in your S3
-    # Access Grants instance using [CreateAccessGrantsLocation][2].
+    # The grantee can be an IAM user or role, a directory user or group, or
+    # an attribute. Before you can create a grant, you must have an S3
+    # Access Grants instance in the same Region as the S3 data. You can
+    # create an S3 Access Grants instance using the
+    # [CreateAccessGrantsInstance][1]. You must also have registered at
+    # least one S3 data location in your S3 Access Grants instance using
+    # [CreateAccessGrantsLocation][2].
     #
     # Permissions
     #
@@ -560,12 +566,9 @@ module Aws::S3Control
     #
     # Additional Permissions
     #
-    # : For any directory identity - `sso:DescribeInstance` and
-    #   `sso:DescribeApplication`
-    #
-    #   For directory users - `identitystore:DescribeUser`
-    #
-    #   For directory groups - `identitystore:DescribeGroup`
+    # : To create a grant with an `ApplicationArn`, you must also have the
+    #   `sso:DescribeInstance` permission. Other grants don't require
+    #   additional permissions.
     #
     #
     #
@@ -592,11 +595,20 @@ module Aws::S3Control
     #   the subprefix to the location scope of the registered location.
     #
     # @option params [required, Types::Grantee] :grantee
-    #   The user, group, or role to which you are granting access. You can
-    #   grant access to an IAM user or role. If you have added your corporate
-    #   directory to Amazon Web Services IAM Identity Center and associated
-    #   your Identity Center instance with your S3 Access Grants instance, the
-    #   grantee can also be a corporate directory user or group.
+    #   The user, group, role, or attribute to which you are granting access.
+    #   The grantee can be an IAM user or role, a directory user or group, or
+    #   an attribute. A directory user or group comes from your corporate
+    #   directory. Your users can sign in through IAM Identity Center or
+    #   through [IAM federation with trusted identity propagation (TIP)][1].
+    #   IAM Identity Center instances use the legacy experience until you turn
+    #   on the [simplified experience for trusted identity propagation][2]. If
+    #   your instance uses the legacy experience, associate it with your S3
+    #   Access Grants instance.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html
+    #   [2]: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html
     #
     # @option params [required, String] :permission
     #   The type of access that you are granting to your S3 data, which can be
@@ -611,9 +623,13 @@ module Aws::S3Control
     # @option params [String] :application_arn
     #   The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity
     #   Center application associated with your Identity Center instance. If
-    #   an application ARN is included in the request to create an access
-    #   grant, the grantee can only access the S3 data through this
-    #   application.
+    #   you include an application ARN in the request, the grantee can access
+    #   the S3 data only through this application. This is an
+    #   application-scoped grant. You can create one only for a directory user
+    #   or group. Your S3 Access Grants instance must also be associated with
+    #   an IAM Identity Center instance that uses the legacy experience, not
+    #   the simplified experience for trusted identity propagation. Otherwise,
+    #   the request fails with an `InvalidRequest` error.
     #
     # @option params [String] :s3_prefix_type
     #   The type of `S3SubPrefix`. The only possible value is `Object`. Pass
@@ -647,7 +663,7 @@ module Aws::S3Control
     #       s3_sub_prefix: "S3Prefix",
     #     },
     #     grantee: { # required
-    #       grantee_type: "DIRECTORY_USER", # accepts DIRECTORY_USER, DIRECTORY_GROUP, IAM
+    #       grantee_type: "DIRECTORY_USER", # accepts DIRECTORY_USER, DIRECTORY_GROUP, IAM, ATTRIBUTE
     #       grantee_identifier: "GranteeIdentifier",
     #     },
     #     permission: "READ", # required, accepts READ, WRITE, READWRITE
@@ -666,7 +682,7 @@ module Aws::S3Control
     #   resp.created_at #=> Time
     #   resp.access_grant_id #=> String
     #   resp.access_grant_arn #=> String
-    #   resp.grantee.grantee_type #=> String, one of "DIRECTORY_USER", "DIRECTORY_GROUP", "IAM"
+    #   resp.grantee.grantee_type #=> String, one of "DIRECTORY_USER", "DIRECTORY_GROUP", "IAM", "ATTRIBUTE"
     #   resp.grantee.grantee_identifier #=> String
     #   resp.access_grants_location_id #=> String
     #   resp.access_grants_location_configuration.s3_sub_prefix #=> String
@@ -703,14 +719,17 @@ module Aws::S3Control
     #   The Amazon Web Services account ID of the S3 Access Grants instance.
     #
     # @option params [String] :identity_center_arn
-    #   If you would like to associate your S3 Access Grants instance with an
-    #   Amazon Web Services IAM Identity Center instance, use this field to
-    #   pass the Amazon Resource Name (ARN) of the Amazon Web Services IAM
-    #   Identity Center instance that you are associating with your S3 Access
-    #   Grants instance. An IAM Identity Center instance is your corporate
-    #   identity directory that you added to the IAM Identity Center. You can
-    #   use the [ListInstances][1] API operation to retrieve a list of your
-    #   Identity Center instances and their ARNs.
+    #   The Amazon Resource Name (ARN) of the Amazon Web Services IAM Identity
+    #   Center instance that you are associating with your S3 Access Grants
+    #   instance. Pass this field only if your IAM Identity Center instance
+    #   uses the legacy experience. IAM Identity Center instances, including
+    #   new ones, use the legacy experience until you turn on the simplified
+    #   experience for trusted identity propagation. Instances that use the
+    #   simplified experience don't need an association. Neither do users who
+    #   sign in through IAM federation. An IAM Identity Center instance is
+    #   your corporate identity directory that you added to the IAM Identity
+    #   Center. You can use the [ListInstances][1] API operation to retrieve a
+    #   list of your Identity Center instances and their ARNs.
     #
     #
     #
@@ -3190,6 +3209,13 @@ module Aws::S3Control
     # Dissociates the Amazon Web Services IAM Identity Center instance from
     # the S3 Access Grants instance.
     #
+    # If your IAM Identity Center instance uses the simplified experience
+    # for trusted identity propagation, you can dissociate it. Your grants
+    # that use IAM Identity Center user and group IDs keep working. Grants
+    # with an application ARN stop giving access. To keep access for those
+    # users, create grants without an application ARN. Before you
+    # dissociate, confirm that your users can still access their data.
+    #
     # Permissions
     #
     # : You must have the `s3:DissociateAccessGrantsIdentityCenter`
@@ -3259,7 +3285,7 @@ module Aws::S3Control
     #   resp.created_at #=> Time
     #   resp.access_grant_id #=> String
     #   resp.access_grant_arn #=> String
-    #   resp.grantee.grantee_type #=> String, one of "DIRECTORY_USER", "DIRECTORY_GROUP", "IAM"
+    #   resp.grantee.grantee_type #=> String, one of "DIRECTORY_USER", "DIRECTORY_GROUP", "IAM", "ATTRIBUTE"
     #   resp.grantee.grantee_identifier #=> String
     #   resp.permission #=> String, one of "READ", "WRITE", "READWRITE"
     #   resp.access_grants_location_id #=> String
@@ -4518,6 +4544,31 @@ module Aws::S3Control
     # Resource Access Manager (RAM), set the `InstanceScope` parameter to
     # `ALL`.
     #
+    # S3 Access Grants considers every identity in a request when it matches
+    # grants. It matches grants for the IAM role used for the session, the
+    # directory user, and the user's groups. For users who sign in through
+    # IAM federation, it also matches grants for the user's attributes. A
+    # user's grants can use the user's name or IAM Identity Center ID, and
+    # S3 Access Grants matches both. A group's grants can use the group's
+    # display name or ID, and S3 Access Grants matches both. Group grants
+    # and grants that use an IAM Identity Center ID match federated users
+    # only when your IAM identity provider is configured for [group-based
+    # access][2].
+    #
+    # If more than one grant matches, S3 Access Grants returns credentials
+    # for the grant whose location most closely matches the requested
+    # target. If two grants match the target equally closely, a user grant
+    # takes priority over a group grant. A group grant takes priority over
+    # an attribute grant, and an attribute grant over an IAM grant.
+    #
+    # In some cases, S3 Access Grants looks up the user in IAM Identity
+    # Center. This happens when your IAM identity provider is configured for
+    # group-based access, or when your IAM Identity Center instance uses the
+    # simplified experience. If S3 Access Grants can't find the user, it
+    # denies the request. No grant applies, including grants for the IAM
+    # role. Each user needs an IAM Identity Center username that matches
+    # their subject.
+    #
     # Permissions
     #
     # : You must have the `s3:GetDataAccess` permission to use this
@@ -4534,6 +4585,7 @@ module Aws::S3Control
     #
     #
     # [1]: https://docs.aws.amazon.com/STS/latest/APIReference/API_Credentials.html
+    # [2]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html
     #
     # @option params [String] :account_id
     #   The Amazon Web Services account ID of the S3 Access Grants instance.
@@ -4621,7 +4673,7 @@ module Aws::S3Control
     #   resp.credentials.session_token #=> String
     #   resp.credentials.expiration #=> Time
     #   resp.matched_grant_target #=> String
-    #   resp.grantee.grantee_type #=> String, one of "DIRECTORY_USER", "DIRECTORY_GROUP", "IAM"
+    #   resp.grantee.grantee_type #=> String, one of "DIRECTORY_USER", "DIRECTORY_GROUP", "IAM", "ATTRIBUTE"
     #   resp.grantee.grantee_identifier #=> String
     #   resp.matched_instance_arn #=> String
     #
@@ -5275,23 +5327,63 @@ module Aws::S3Control
     #
     #   * `IAM` - An IAM user or role.
     #
-    #   * `DIRECTORY_USER` - Your corporate directory user. You can use this
-    #     option if you have added your corporate identity directory to IAM
-    #     Identity Center and associated the IAM Identity Center instance with
-    #     your S3 Access Grants instance.
+    #   * `DIRECTORY_USER` - A user from your corporate directory. The user
+    #     can sign in through IAM Identity Center or through IAM federation
+    #     with your external identity provider.
     #
-    #   * `DIRECTORY_GROUP` - Your corporate directory group. You can use this
-    #     option if you have added your corporate identity directory to IAM
-    #     Identity Center and associated the IAM Identity Center instance with
-    #     your S3 Access Grants instance.
+    #   * `DIRECTORY_GROUP` - A group from your corporate directory. Group
+    #     grants match users who sign in through IAM Identity Center. They
+    #     also match users who sign in through IAM federation when the IAM
+    #     identity provider is configured for [group-based access][1].
+    #
+    #   * `ATTRIBUTE` - A runtime claim that you map on your IAM identity
+    #     provider, such as a department. The grant matches every user who
+    #     signs in through IAM federation with this runtime claim and value.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html
     #
     # @option params [String] :grantee_identifier
-    #   The unique identifer of the `Grantee`. If the grantee type is `IAM`,
-    #   the identifier is the IAM Amazon Resource Name (ARN) of the user or
-    #   role. If the grantee type is a directory user or group, the identifier
-    #   is 128-bit universally unique identifier (UUID) in the format
-    #   `a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`. You can obtain this UUID from
-    #   your Amazon Web Services IAM Identity Center instance.
+    #   The unique identifier of the `Grantee`. The format depends on the
+    #   grantee type:
+    #
+    #   * `IAM` - The IAM Amazon Resource Name (ARN) of the user or role.
+    #
+    #   * `DIRECTORY_USER` - The user's name, or the ID that IAM Identity
+    #     Center uses for the user, for example,
+    #     `a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`. For IAM federation, the name
+    #     is the subject that IAM sets from your identity provider token, for
+    #     example, the user ID `00u1a2b3c4EXAMPLE`. For IAM Identity Center,
+    #     the name is the user's username.
+    #
+    #   * `DIRECTORY_GROUP` - The group's display name in IAM Identity
+    #     Center, for example, `finance-analysts`, or the group's IAM
+    #     Identity Center ID.
+    #
+    #   * `ATTRIBUTE` - One runtime claim and its value, in the form
+    #     `aws:TransactionContext/IdentityProvider/key=value `, for example,
+    #     `aws:TransactionContext/IdentityProvider/department=Finance`. Each
+    #     attribute grant contains one key and one value.
+    #
+    #   S3 Access Grants stores the identifier exactly as you enter it. It
+    #   compares identifiers exactly, and the comparison is case sensitive. S3
+    #   Access Grants doesn't check that the user, group, or attribute exists
+    #   when you create the grant.
+    #
+    #   User names can be up to 128 characters long. They can contain letters,
+    #   numbers, spaces, and the characters `_ . : / = + - @`. Group names can
+    #   be up to 128 characters long. They can contain any character that IAM
+    #   Identity Center allows in a group display name, such as `R&D` or
+    #   `Finance (EU)`. Attribute keys and values can each be up to 128
+    #   characters long. Both can contain letters, numbers, and the characters
+    #   `_ . : / + - @`. Values can also contain spaces and `=`. As a best
+    #   practice, use an immutable user ID from your identity provider instead
+    #   of an email address.
+    #
+    #   The filter matches the identifier stored in the grant. A grant for a
+    #   user's name and a grant for the same user's IAM Identity Center user
+    #   ID are separate grants.
     #
     # @option params [String] :permission
     #   The type of permission granted to your S3 data, which can be set to
@@ -5313,6 +5405,10 @@ module Aws::S3Control
     #   the grant includes an application ARN, the grantee can only access the
     #   S3 data through this application.
     #
+    #   Grants with an application ARN match only users who sign in through an
+    #   IAM Identity Center instance that uses the legacy experience, not the
+    #   simplified experience for trusted identity propagation.
+    #
     # @return [Types::ListAccessGrantsResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::ListAccessGrantsResult#next_token #next_token} => String
@@ -5326,7 +5422,7 @@ module Aws::S3Control
     #     account_id: "AccountId",
     #     next_token: "ContinuationToken",
     #     max_results: 1,
-    #     grantee_type: "DIRECTORY_USER", # accepts DIRECTORY_USER, DIRECTORY_GROUP, IAM
+    #     grantee_type: "DIRECTORY_USER", # accepts DIRECTORY_USER, DIRECTORY_GROUP, IAM, ATTRIBUTE
     #     grantee_identifier: "GranteeIdentifier",
     #     permission: "READ", # accepts READ, WRITE, READWRITE
     #     grant_scope: "S3Prefix",
@@ -5340,7 +5436,7 @@ module Aws::S3Control
     #   resp.access_grants_list[0].created_at #=> Time
     #   resp.access_grants_list[0].access_grant_id #=> String
     #   resp.access_grants_list[0].access_grant_arn #=> String
-    #   resp.access_grants_list[0].grantee.grantee_type #=> String, one of "DIRECTORY_USER", "DIRECTORY_GROUP", "IAM"
+    #   resp.access_grants_list[0].grantee.grantee_type #=> String, one of "DIRECTORY_USER", "DIRECTORY_GROUP", "IAM", "ATTRIBUTE"
     #   resp.access_grants_list[0].grantee.grantee_identifier #=> String
     #   resp.access_grants_list[0].permission #=> String, one of "READ", "WRITE", "READWRITE"
     #   resp.access_grants_list[0].access_grants_location_id #=> String
@@ -5757,21 +5853,37 @@ module Aws::S3Control
 
     # Use this API to list the access grants that grant the caller access to
     # Amazon S3 data through S3 Access Grants. The caller (grantee) can be
-    # an Identity and Access Management (IAM) identity or Amazon Web
-    # Services Identity Center corporate directory identity. You must pass
-    # the Amazon Web Services account of the S3 data owner (grantor) in the
-    # request. By default, S3 Access Grants returns grants from the instance
-    # of the Amazon Web Services account ID in the request. To return grants
-    # from all instances shared with the caller's account through Amazon
-    # Web Services Resource Access Manager (RAM), set the `InstanceScope`
-    # parameter to `ALL`. You can, optionally, narrow the results by
-    # `GrantScope`, using a fragment of the data's S3 path, and S3 Access
-    # Grants will return only the grants with a path that contains the path
-    # fragment. You can also pass the `AllowedByApplication` filter in the
-    # request, which returns only the grants authorized for applications,
-    # whether the application is the caller's Identity Center application
-    # or any other application (`ALL`). For more information, see [List the
-    # caller's access grants][1] in the *Amazon S3 User Guide*.
+    # an Identity and Access Management (IAM) identity or a corporate
+    # directory identity from IAM Identity Center or IAM federation. You
+    # must pass the Amazon Web Services account of the S3 data owner
+    # (grantor) in the request. By default, S3 Access Grants returns grants
+    # from the instance of the Amazon Web Services account ID in the
+    # request. To return grants from all instances shared with the caller's
+    # account through Amazon Web Services Resource Access Manager (RAM), set
+    # the `InstanceScope` parameter to `ALL`. You can, optionally, narrow
+    # the results by `GrantScope`, using a fragment of the data's S3 path,
+    # and S3 Access Grants will return only the grants with a path that
+    # contains the path fragment. You can also pass the
+    # `AllowedByApplication` filter in the request, which returns only the
+    # grants authorized for applications, whether the application is the
+    # caller's Identity Center application or any other application
+    # (`ALL`). For more information, see [List the caller's access
+    # grants][1] in the *Amazon S3 User Guide*.
+    #
+    # For a corporate user, the results include grants for the IAM role, the
+    # user, and the user's groups. For users who sign in through IAM
+    # federation, they also include grants for the user's attributes. S3
+    # Access Grants denies the request if it can't find the user in IAM
+    # Identity Center. This applies when your IAM identity provider is
+    # configured for [group-based access][2], or when your IAM Identity
+    # Center instance uses the simplified experience.
+    #
+    # Some sessions come from IAM federation or from an IAM Identity Center
+    # instance that uses the simplified experience for trusted identity
+    # propagation. The results for these sessions don't include grants with
+    # an application ARN, because those grants don't match them. For these
+    # sessions, the `AllowedByApplication` filter doesn't change the
+    # results.
     #
     # Permissions
     #
@@ -5781,6 +5893,7 @@ module Aws::S3Control
     #
     #
     # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.html
+    # [2]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html
     #
     # @option params [String] :account_id
     #   The Amazon Web Services account ID of the S3 Access Grants instance.
@@ -5796,6 +5909,10 @@ module Aws::S3Control
     #   value into a subsequent `List Caller Access Grants` request in order
     #   to retrieve the next page of results.
     #
+    #   If the caller's identity changes between requests, the request fails
+    #   with an `InvalidNextToken` error. For example, this happens when the
+    #   user is renamed. Start a new request without `NextToken`.
+    #
     # @option params [Integer] :max_results
     #   The maximum number of access grants that you would like returned in
     #   the `List Caller Access Grants` response. If the results include the
@@ -5807,6 +5924,11 @@ module Aws::S3Control
     #   applied to the results. The results will include only the access
     #   grants for the caller's Identity Center application or for any other
     #   applications (`ALL`).
+    #
+    #   Some sessions come from IAM federation or from an IAM Identity Center
+    #   instance that uses the simplified experience for trusted identity
+    #   propagation. The results for these sessions never include grants with
+    #   an application ARN, so this filter doesn't change them.
     #
     # @option params [String] :instance_scope
     #   The scope of S3 Access Grants instances to list grants from.
@@ -8296,7 +8418,7 @@ module Aws::S3Control
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-s3control'
-      context[:gem_version] = '1.150.0'
+      context[:gem_version] = '1.151.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

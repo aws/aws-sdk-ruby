@@ -172,6 +172,12 @@ module Aws
                             ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/S3Tables/Client.html#delete_storage_lens_configuration-instance_method
+      def delete_storage_lens_configuration: (
+                                               storage_lens_id: ::String
+                                             ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/S3Tables/Client.html#delete_table-instance_method
       def delete_table: (
                           table_bucket_arn: ::String,
@@ -236,6 +242,20 @@ module Aws
                                           ) -> _DisassociateTableReplicationResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateTableReplicationResponseSuccess
 
+      interface _GetChannelResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetChannelResponse]
+        def state: () -> ("active" | "failing")
+        def approximate_number_of_buffered_rows: () -> ::Integer
+        def error_code: () -> ("kms_key_disabled" | "kms_access_denied" | "kms_key_not_found")
+        def error_message: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/S3Tables/Client.html#get_channel-instance_method
+      def get_channel: (
+                         table_arn: ::String,
+                         ?channel_id: ::String
+                       ) -> _GetChannelResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetChannelResponseSuccess
+
       interface _GetNamespaceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetNamespaceResponse]
         def namespace: () -> ::Array[::String]
@@ -251,6 +271,16 @@ module Aws
                            namespace: ::String
                          ) -> _GetNamespaceResponseSuccess
                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetNamespaceResponseSuccess
+
+      interface _GetStorageLensConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetStorageLensConfigurationResponse]
+        def storage_lens_configuration: () -> Types::StorageLensConfiguration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/S3Tables/Client.html#get_storage_lens_configuration-instance_method
+      def get_storage_lens_configuration: (
+                                            storage_lens_id: ::String
+                                          ) -> _GetStorageLensConfigurationResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetStorageLensConfigurationResponseSuccess
 
       interface _GetTableResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetTableResponse]
@@ -533,6 +563,17 @@ module Aws
                            ) -> _ListNamespacesResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListNamespacesResponseSuccess
 
+      interface _ListStorageLensConfigurationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListStorageLensConfigurationsResponse]
+        def next_token: () -> ::String
+        def storage_lens_configurations: () -> ::Array[Types::StorageLensConfigurationSummary]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/S3Tables/Client.html#list_storage_lens_configurations-instance_method
+      def list_storage_lens_configurations: (
+                                              ?next_token: ::String
+                                            ) -> _ListStorageLensConfigurationsResponseSuccess
+                                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListStorageLensConfigurationsResponseSuccess
+
       interface _ListTableBucketsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListTableBucketsResponse]
         def table_buckets: () -> ::Array[Types::TableBucketSummary]
@@ -589,6 +630,71 @@ module Aws
                                     resource_arn: ::String
                                   ) -> _ListTagsForResourceResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _PutRowsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutRowsResponse]
+        def accepted_rows: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/S3Tables/Client.html#put_rows-instance_method
+      def put_rows: (
+                      table_arn: ::String,
+                      ?channel_id: ::String,
+                      payload: ::String,
+                      payload_format: ("JSON" | "AVRO"),
+                      ?checksum_algorithm: ("CRC32" | "CRC32C" | "CRC64NVME" | "SHA1" | "SHA256")
+                    ) -> _PutRowsResponseSuccess
+                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutRowsResponseSuccess
+
+      interface _PutStorageLensConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutStorageLensConfigurationResponse]
+        def arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/S3Tables/Client.html#put_storage_lens_configuration-instance_method
+      def put_storage_lens_configuration: (
+                                            storage_lens_id: ::String,
+                                            storage_lens_configuration: {
+                                              id: ::String,
+                                              advanced_metrics_categories: Array[("ActivityMetrics" | "MaintenanceMetrics" | "StorageMetrics")],
+                                              include: {
+                                                table_buckets: Array[::String]?,
+                                                regions: Array[::String]?
+                                              }?,
+                                              exclude: {
+                                                table_buckets: Array[::String]?,
+                                                regions: Array[::String]?
+                                              }?,
+                                              data_export: {
+                                                cloud_watch_metrics: {
+                                                  is_enabled: bool
+                                                }?,
+                                                s3_bucket_destination: {
+                                                  format: ("CSV" | "Parquet"),
+                                                  output_schema_version: ("V_1"),
+                                                  account_id: ::String,
+                                                  arn: ::String,
+                                                  prefix: ::String?,
+                                                  encryption: {
+                                                    sse_algorithm: ("AES256" | "aws:kms"),
+                                                    kms_key_arn: ::String?
+                                                  }?
+                                                }?,
+                                                storage_lens_table_destination: {
+                                                  is_enabled: bool,
+                                                  encryption: {
+                                                    sse_algorithm: ("AES256" | "aws:kms"),
+                                                    kms_key_arn: ::String?
+                                                  }?
+                                                }?
+                                              }?,
+                                              is_enabled: bool,
+                                              aws_org: {
+                                                arn: ::String?
+                                              }?,
+                                              storage_lens_arn: ::String?
+                                            },
+                                            ?tags: Hash[::String, ::String]
+                                          ) -> _PutStorageLensConfigurationResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutStorageLensConfigurationResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/S3Tables/Client.html#put_table_bucket_encryption-instance_method
       def put_table_bucket_encryption: (

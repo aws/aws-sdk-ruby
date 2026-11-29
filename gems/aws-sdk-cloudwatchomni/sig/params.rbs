@@ -30,8 +30,35 @@ module Aws
       }?
     }
 
+      type slo_alert_condition = {
+      burn_rate: {
+        window_minutes: ::Integer,
+        short_window_minutes: ::Integer?,
+        warning_threshold: ::Float?,
+        critical_threshold: ::Float?
+      }?,
+      error_budget: {
+        warning_threshold: ::Float?,
+        critical_threshold: ::Float?
+      }?
+    }
+
+      type slo_rule = {
+      slo_id: ::String?,
+      condition: Params::slo_alert_condition?,
+      evaluation: {
+        interval_seconds: ::Integer,
+        pending_duration_seconds: ::Integer?,
+        recovery_duration_seconds: ::Integer?
+      }?,
+      no_data: {
+        treat_as: ("OK" | "WARNING" | "CRITICAL" | "NODATA")
+      }?
+    }
+
       type rule = {
-      telemetry_rule: Params::telemetry_rule?
+      telemetry_rule: Params::telemetry_rule?,
+      slo_rule: Params::slo_rule?
     }
 
       type notification_rule = {
@@ -39,10 +66,28 @@ module Aws
         state_values: Array[("OK" | "WARNING" | "CRITICAL" | "NODATA")]?
       },
       target: {
-        type: ("sns" | "slack" | "pagerduty"),
+        type: ("sns" | "slack" | "pagerduty" | "investigation"),
         arn: ::String,
         metadata: Hash[::String, ::String]?
       }
+    }
+
+      type identity_provider_configuration = {
+      identity_center_configuration: {
+        identity_center_instance_arn: ::String?,
+        cross_region_configuration: {
+          enabled: bool
+        }?
+      }?
+    }
+
+      type experiment_config = {
+      dataset: {
+        execution_role_arn: ::String,
+        results_log_group: ::String,
+        trace_log_groups: Array[::String]?,
+        collect_trace_stats: bool?
+      }?
     }
 
       type integration_credential = {
@@ -57,6 +102,158 @@ module Aws
       api_key_credential: {
         api_key_value: ::String
       }?
+    }
+
+      type slo_service_attributes = {
+      service_name: ::String,
+      service_namespace: ::String?,
+      cloud_provider: ::String?,
+      cloud_account_id: ::String?,
+      cloud_region: ::String?,
+      deployment_environment_name: ::String?
+    }
+
+      type sli_events = {
+      bad: {
+        language: ("SQL" | "PROMQL"),
+        expression: ::String
+      }?,
+      good: {
+        language: ("SQL" | "PROMQL"),
+        expression: ::String
+      }?,
+      total: {
+        language: ("SQL" | "PROMQL"),
+        expression: ::String
+      }
+    }
+
+      type sli_periods = {
+      period_minutes: ::Integer?,
+      query: {
+        language: ("SQL" | "PROMQL"),
+        expression: ::String
+      },
+      good: {
+        comparator: ("GT" | "LT" | "GTE" | "LTE"),
+        threshold: ::Float
+      }?,
+      bad: {
+        comparator: ("GT" | "LT" | "GTE" | "LTE"),
+        threshold: ::Float
+      }?
+    }
+
+      type sli = {
+      events: Params::sli_events?,
+      periods: Params::sli_periods?
+    }
+
+      type slo_time_window = {
+      rolling: {
+        days: ::Integer
+      }?,
+      calendar: {
+        unit: ("WEEK" | "MONTH"),
+        week_start_day: ("MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATURDAY" | "SUNDAY")?,
+        time_zone: ::String?
+      }?
+    }
+
+      type slo_objective = {
+      target: ::Float,
+      warning_budget_consumed_ratio: ::Float?,
+      time_window: Params::slo_time_window
+    }
+
+      type experiment_rule = {
+      source: ("FILE" | "INLINE"),
+      name: ::String?,
+      case_criteria: Array[
+        Params::case_criterion
+      ]?,
+      gates: Array[
+        Params::run_gate
+      ],
+      content_hash: ::String?
+    }
+
+      type evaluator_criterion = {
+      evaluator_id: ::String,
+      threshold: {
+        min_score: ::Float?,
+        max_score: ::Float?,
+        pass_labels: Array[::String]?
+      }
+    }
+
+      type case_criterion = {
+      evaluator: Params::evaluator_criterion?
+    }
+
+      type run_metric = {
+      pass_rate: {
+      }?,
+      not_scored_rate: {
+      }?,
+      evaluator_average: {
+        evaluator_id: ::String
+      }?,
+      regressed_cases: {
+      }?,
+      fixed_cases: {
+      }?,
+      regressed_scores: {
+      }?,
+      unpaired_case_rate: {
+      }?
+    }
+
+      type gate_bound = {
+      min: ::Float?,
+      max: ::Float?,
+      vs_control: {
+        min_delta: ::Float,
+        mode: ("ABSOLUTE" | "RATIO")
+      }?
+    }
+
+      type run_gate = {
+      metric: Params::run_metric,
+      bound: Params::gate_bound?
+    }
+
+      type target_config = {
+      agent_core_runtime: {
+        endpoint_arn: ::String,
+        request_template: ::String?,
+        version: ::String?
+      }?,
+      https_endpoint: {
+        url: ::String?,
+        version: ::String?
+      }?,
+      custom: {
+        version: ::String?,
+        endpoint: ::String?
+      }?
+    }
+
+      type control_source = {
+      target: Params::target_config?,
+      run_id: ::String?,
+      latest_passed: {
+        endpoint_arn: ::String?
+      }?
+    }
+
+      type experiment_run_dataset = {
+      source: ("AGENTCORE" | "FILE" | "OTHER"),
+      id: ::String?,
+      name: ::String?,
+      version: ::String?,
+      case_count: ::Integer?,
+      content_hash: ::String?
     }
 
     end

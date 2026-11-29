@@ -500,11 +500,11 @@ module Aws::RedshiftServerless
     # @option params [required, String] :recovery_point_id
     #   The unique identifier of the recovery point.
     #
-    # @option params [Integer] :retention_period
-    #   How long to retain the snapshot.
-    #
     # @option params [required, String] :snapshot_name
     #   The name of the snapshot.
+    #
+    # @option params [Integer] :retention_period
+    #   How long to retain the snapshot.
     #
     # @option params [Array<Types::Tag>] :tags
     #   An array of [Tag objects][1] to associate with the created snapshot.
@@ -521,8 +521,8 @@ module Aws::RedshiftServerless
     #
     #   resp = client.convert_recovery_point_to_snapshot({
     #     recovery_point_id: "String", # required
-    #     retention_period: 1,
     #     snapshot_name: "String", # required
+    #     retention_period: 1,
     #     tags: [
     #       {
     #         key: "TagKey", # required
@@ -533,30 +533,30 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.snapshot.accounts_with_provisioned_restore_access #=> Array
-    #   resp.snapshot.accounts_with_provisioned_restore_access[0] #=> String
-    #   resp.snapshot.accounts_with_restore_access #=> Array
-    #   resp.snapshot.accounts_with_restore_access[0] #=> String
-    #   resp.snapshot.actual_incremental_backup_size_in_mega_bytes #=> Float
-    #   resp.snapshot.admin_password_secret_arn #=> String
-    #   resp.snapshot.admin_password_secret_kms_key_id #=> String
+    #   resp.snapshot.namespace_name #=> String
+    #   resp.snapshot.namespace_arn #=> String
+    #   resp.snapshot.snapshot_name #=> String
+    #   resp.snapshot.snapshot_create_time #=> Time
     #   resp.snapshot.admin_username #=> String
+    #   resp.snapshot.status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
+    #   resp.snapshot.kms_key_id #=> String
+    #   resp.snapshot.owner_account #=> String
+    #   resp.snapshot.total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshot.actual_incremental_backup_size_in_mega_bytes #=> Float
     #   resp.snapshot.backup_progress_in_mega_bytes #=> Float
     #   resp.snapshot.current_backup_rate_in_mega_bytes_per_second #=> Float
-    #   resp.snapshot.elapsed_time_in_seconds #=> Integer
     #   resp.snapshot.estimated_seconds_to_completion #=> Integer
-    #   resp.snapshot.kms_key_id #=> String
-    #   resp.snapshot.namespace_arn #=> String
-    #   resp.snapshot.namespace_name #=> String
-    #   resp.snapshot.owner_account #=> String
-    #   resp.snapshot.snapshot_arn #=> String
-    #   resp.snapshot.snapshot_create_time #=> Time
-    #   resp.snapshot.snapshot_name #=> String
-    #   resp.snapshot.snapshot_remaining_days #=> Integer
+    #   resp.snapshot.elapsed_time_in_seconds #=> Integer
     #   resp.snapshot.snapshot_retention_period #=> Integer
+    #   resp.snapshot.snapshot_remaining_days #=> Integer
     #   resp.snapshot.snapshot_retention_start_time #=> Time
-    #   resp.snapshot.status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
-    #   resp.snapshot.total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshot.snapshot_arn #=> String
+    #   resp.snapshot.accounts_with_restore_access #=> Array
+    #   resp.snapshot.accounts_with_restore_access[0] #=> String
+    #   resp.snapshot.accounts_with_provisioned_restore_access #=> Array
+    #   resp.snapshot.accounts_with_provisioned_restore_access[0] #=> String
+    #   resp.snapshot.admin_password_secret_arn #=> String
+    #   resp.snapshot.admin_password_secret_kms_key_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ConvertRecoveryPointToSnapshot AWS API Documentation
     #
@@ -569,36 +569,36 @@ module Aws::RedshiftServerless
 
     # Creates a custom domain association for Amazon Redshift Serverless.
     #
-    # @option params [required, String] :custom_domain_certificate_arn
-    #   The custom domain name’s certificate Amazon resource name (ARN).
+    # @option params [required, String] :workgroup_name
+    #   The name of the workgroup associated with the database.
     #
     # @option params [required, String] :custom_domain_name
     #   The custom domain name to associate with the workgroup.
     #
-    # @option params [required, String] :workgroup_name
-    #   The name of the workgroup associated with the database.
+    # @option params [required, String] :custom_domain_certificate_arn
+    #   The custom domain name’s certificate Amazon resource name (ARN).
     #
     # @return [Types::CreateCustomDomainAssociationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::CreateCustomDomainAssociationResponse#custom_domain_certificate_arn #custom_domain_certificate_arn} => String
-    #   * {Types::CreateCustomDomainAssociationResponse#custom_domain_certificate_expiry_time #custom_domain_certificate_expiry_time} => Time
     #   * {Types::CreateCustomDomainAssociationResponse#custom_domain_name #custom_domain_name} => String
     #   * {Types::CreateCustomDomainAssociationResponse#workgroup_name #workgroup_name} => String
+    #   * {Types::CreateCustomDomainAssociationResponse#custom_domain_certificate_arn #custom_domain_certificate_arn} => String
+    #   * {Types::CreateCustomDomainAssociationResponse#custom_domain_certificate_expiry_time #custom_domain_certificate_expiry_time} => Time
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_custom_domain_association({
-    #     custom_domain_certificate_arn: "CustomDomainCertificateArnString", # required
-    #     custom_domain_name: "CustomDomainName", # required
     #     workgroup_name: "WorkgroupName", # required
+    #     custom_domain_name: "CustomDomainName", # required
+    #     custom_domain_certificate_arn: "CustomDomainCertificateArnString", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.custom_domain_certificate_arn #=> String
-    #   resp.custom_domain_certificate_expiry_time #=> Time
     #   resp.custom_domain_name #=> String
     #   resp.workgroup_name #=> String
+    #   resp.custom_domain_certificate_arn #=> String
+    #   resp.custom_domain_certificate_expiry_time #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateCustomDomainAssociation AWS API Documentation
     #
@@ -617,21 +617,21 @@ module Aws::RedshiftServerless
     #   first character must be a letter. The name can't contain two
     #   consecutive hyphens or end with a hyphen.
     #
-    # @option params [String] :owner_account
-    #   The owner Amazon Web Services account for the Amazon Redshift
-    #   Serverless workgroup.
-    #
     # @option params [required, Array<String>] :subnet_ids
     #   The unique identifers of subnets from which Amazon Redshift Serverless
     #   chooses one to deploy a VPC endpoint.
+    #
+    # @option params [required, String] :workgroup_name
+    #   The name of the workgroup to associate with the VPC endpoint.
     #
     # @option params [Array<String>] :vpc_security_group_ids
     #   The unique identifiers of the security group that defines the ports,
     #   protocols, and sources for inbound traffic that you are authorizing
     #   into your endpoint.
     #
-    # @option params [required, String] :workgroup_name
-    #   The name of the workgroup to associate with the VPC endpoint.
+    # @option params [String] :owner_account
+    #   The owner Amazon Web Services account for the Amazon Redshift
+    #   Serverless workgroup.
     #
     # @return [Types::CreateEndpointAccessResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -641,34 +641,34 @@ module Aws::RedshiftServerless
     #
     #   resp = client.create_endpoint_access({
     #     endpoint_name: "String", # required
-    #     owner_account: "OwnerAccount",
     #     subnet_ids: ["SubnetId"], # required
-    #     vpc_security_group_ids: ["VpcSecurityGroupId"],
     #     workgroup_name: "String", # required
+    #     vpc_security_group_ids: ["VpcSecurityGroupId"],
+    #     owner_account: "OwnerAccount",
     #   })
     #
     # @example Response structure
     #
-    #   resp.endpoint.address #=> String
-    #   resp.endpoint.endpoint_arn #=> String
-    #   resp.endpoint.endpoint_create_time #=> Time
     #   resp.endpoint.endpoint_name #=> String
     #   resp.endpoint.endpoint_status #=> String
+    #   resp.endpoint.workgroup_name #=> String
+    #   resp.endpoint.endpoint_create_time #=> Time
     #   resp.endpoint.port #=> Integer
+    #   resp.endpoint.address #=> String
     #   resp.endpoint.subnet_ids #=> Array
     #   resp.endpoint.subnet_ids[0] #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces #=> Array
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].availability_zone #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].ipv6_address #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].network_interface_id #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].private_ip_address #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].subnet_id #=> String
+    #   resp.endpoint.vpc_security_groups #=> Array
+    #   resp.endpoint.vpc_security_groups[0].vpc_security_group_id #=> String
+    #   resp.endpoint.vpc_security_groups[0].status #=> String
     #   resp.endpoint.vpc_endpoint.vpc_endpoint_id #=> String
     #   resp.endpoint.vpc_endpoint.vpc_id #=> String
-    #   resp.endpoint.vpc_security_groups #=> Array
-    #   resp.endpoint.vpc_security_groups[0].status #=> String
-    #   resp.endpoint.vpc_security_groups[0].vpc_security_group_id #=> String
-    #   resp.endpoint.workgroup_name #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces #=> Array
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].network_interface_id #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].subnet_id #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].private_ip_address #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].availability_zone #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].ipv6_address #=> String
+    #   resp.endpoint.endpoint_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateEndpointAccess AWS API Documentation
     #
@@ -681,10 +681,12 @@ module Aws::RedshiftServerless
 
     # Creates a namespace in Amazon Redshift Serverless.
     #
-    # @option params [String] :admin_password_secret_kms_key_id
-    #   The ID of the Key Management Service (KMS) key used to encrypt and
-    #   store the namespace's admin credentials secret. You can only use this
-    #   parameter if `manageAdminPassword` is true.
+    # @option params [required, String] :namespace_name
+    #   The name of the namespace.
+    #
+    # @option params [String] :admin_username
+    #   The username of the administrator for the first database created in
+    #   the namespace.
     #
     # @option params [String] :admin_user_password
     #   The password of the administrator for the first database created in
@@ -692,12 +694,12 @@ module Aws::RedshiftServerless
     #
     #   You can't use `adminUserPassword` if `manageAdminPassword` is true.
     #
-    # @option params [String] :admin_username
-    #   The username of the administrator for the first database created in
-    #   the namespace.
-    #
     # @option params [String] :db_name
     #   The name of the first database created in the namespace.
+    #
+    # @option params [String] :kms_key_id
+    #   The ID of the Amazon Web Services Key Management Service key used to
+    #   encrypt your data.
     #
     # @option params [String] :default_iam_role_arn
     #   The Amazon Resource Name (ARN) of the IAM role to set as a default in
@@ -706,13 +708,12 @@ module Aws::RedshiftServerless
     # @option params [Array<String>] :iam_roles
     #   A list of IAM roles to associate with the namespace.
     #
-    # @option params [String] :kms_key_id
-    #   The ID of the Amazon Web Services Key Management Service key used to
-    #   encrypt your data.
-    #
     # @option params [Array<String>] :log_exports
     #   The types of logs the namespace can export. Available export types are
     #   `userlog`, `connectionlog`, and `useractivitylog`.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   A list of tag instances.
     #
     # @option params [Boolean] :manage_admin_password
     #   If `true`, Amazon Redshift uses Secrets Manager to manage the
@@ -721,15 +722,17 @@ module Aws::RedshiftServerless
     #   not set, Amazon Redshift uses `adminUserPassword` for the admin user
     #   account's password.
     #
-    # @option params [required, String] :namespace_name
-    #   The name of the namespace.
+    # @option params [String] :admin_password_secret_kms_key_id
+    #   The ID of the Key Management Service (KMS) key used to encrypt and
+    #   store the namespace's admin credentials secret. You can only use this
+    #   parameter if `manageAdminPassword` is true.
     #
     # @option params [String] :redshift_idc_application_arn
     #   The ARN for the Redshift application that integrates with IAM Identity
     #   Center.
     #
-    # @option params [Array<Types::Tag>] :tags
-    #   A list of tag instances.
+    # @option params [Types::IdentityConfiguration] :identity_configuration
+    #   The identity configuration for the namespace.
     #
     # @return [Types::CreateNamespaceResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -738,51 +741,66 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_namespace({
-    #     admin_password_secret_kms_key_id: "KmsKeyId",
-    #     admin_user_password: "DbPassword",
+    #     namespace_name: "NamespaceName", # required
     #     admin_username: "DbUser",
+    #     admin_user_password: "DbPassword",
     #     db_name: "String",
+    #     kms_key_id: "String",
     #     default_iam_role_arn: "String",
     #     iam_roles: ["IamRoleArn"],
-    #     kms_key_id: "String",
     #     log_exports: ["useractivitylog"], # accepts useractivitylog, userlog, connectionlog
-    #     manage_admin_password: false,
-    #     namespace_name: "NamespaceName", # required
-    #     redshift_idc_application_arn: "RedshiftIdcApplicationArn",
     #     tags: [
     #       {
     #         key: "TagKey", # required
     #         value: "TagValue", # required
     #       },
     #     ],
+    #     manage_admin_password: false,
+    #     admin_password_secret_kms_key_id: "KmsKeyId",
+    #     redshift_idc_application_arn: "RedshiftIdcApplicationArn",
+    #     identity_configuration: {
+    #       identity_federation: {
+    #         mode: "DEFAULT", # accepts DEFAULT, FEDERATED, FEDERATED_WITH_GROUPS
+    #         inherited: false,
+    #       },
+    #       system_roles_federation: {
+    #         roles: ["SystemRoleName"],
+    #         inherited: false,
+    #       },
+    #     },
     #   })
     #
     # @example Response structure
     #
-    #   resp.namespace.admin_password_secret_arn #=> String
-    #   resp.namespace.admin_password_secret_kms_key_id #=> String
-    #   resp.namespace.admin_username #=> String
-    #   resp.namespace.catalog_arn #=> String
-    #   resp.namespace.creation_date #=> Time
-    #   resp.namespace.db_name #=> String
-    #   resp.namespace.default_iam_role_arn #=> String
-    #   resp.namespace.iam_roles #=> Array
-    #   resp.namespace.iam_roles[0] #=> String
-    #   resp.namespace.kms_key_id #=> String
-    #   resp.namespace.lakehouse_registration_status #=> String
-    #   resp.namespace.log_exports #=> Array
-    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
     #   resp.namespace.namespace_arn #=> String
     #   resp.namespace.namespace_id #=> String
     #   resp.namespace.namespace_name #=> String
+    #   resp.namespace.admin_username #=> String
+    #   resp.namespace.db_name #=> String
+    #   resp.namespace.kms_key_id #=> String
+    #   resp.namespace.default_iam_role_arn #=> String
+    #   resp.namespace.iam_roles #=> Array
+    #   resp.namespace.iam_roles[0] #=> String
+    #   resp.namespace.log_exports #=> Array
+    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespace.creation_date #=> Time
+    #   resp.namespace.admin_password_secret_arn #=> String
+    #   resp.namespace.admin_password_secret_kms_key_id #=> String
+    #   resp.namespace.lakehouse_registration_status #=> String
+    #   resp.namespace.catalog_arn #=> String
+    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
+    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
     #   resp.namespace.s3_table_publish_status.enabled_all #=> Boolean
     #   resp.namespace.s3_table_publish_status.last_ingestion_times #=> Hash
     #   resp.namespace.s3_table_publish_status.last_ingestion_times["String"] #=> String
-    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
-    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
-    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
-    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
-    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespace.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.namespace.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.namespace.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.namespace.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.namespace.identity_configuration.system_roles_federation.inherited #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateNamespace AWS API Documentation
     #
@@ -800,6 +818,10 @@ module Aws::RedshiftServerless
     # @option params [required, Integer] :capacity
     #   The number of Redshift Processing Units (RPUs) to reserve.
     #
+    # @option params [required, String] :offering_id
+    #   The ID of the offering associated with the reservation. The offering
+    #   determines the payment schedule for the reservation.
+    #
     # @option params [String] :client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
     #   idempotency of the request. If not provided, the Amazon Web Services
@@ -814,10 +836,6 @@ module Aws::RedshiftServerless
     #
     #   [1]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
     #
-    # @option params [required, String] :offering_id
-    #   The ID of the offering associated with the reservation. The offering
-    #   determines the payment schedule for the reservation.
-    #
     # @return [Types::CreateReservationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateReservationResponse#reservation #reservation} => Types::Reservation
@@ -826,23 +844,23 @@ module Aws::RedshiftServerless
     #
     #   resp = client.create_reservation({
     #     capacity: 1, # required
-    #     client_token: "String",
     #     offering_id: "CreateReservationRequestOfferingIdString", # required
+    #     client_token: "String",
     #   })
     #
     # @example Response structure
     #
-    #   resp.reservation.capacity #=> Integer
-    #   resp.reservation.end_date #=> Time
-    #   resp.reservation.offering.currency_code #=> String
-    #   resp.reservation.offering.duration #=> Integer
-    #   resp.reservation.offering.hourly_charge #=> Float
-    #   resp.reservation.offering.offering_id #=> String
-    #   resp.reservation.offering.offering_type #=> String, one of "ALL_UPFRONT", "NO_UPFRONT"
-    #   resp.reservation.offering.upfront_charge #=> Float
-    #   resp.reservation.reservation_arn #=> String
     #   resp.reservation.reservation_id #=> String
+    #   resp.reservation.reservation_arn #=> String
     #   resp.reservation.start_date #=> Time
+    #   resp.reservation.end_date #=> Time
+    #   resp.reservation.capacity #=> Integer
+    #   resp.reservation.offering.offering_id #=> String
+    #   resp.reservation.offering.duration #=> Integer
+    #   resp.reservation.offering.upfront_charge #=> Float
+    #   resp.reservation.offering.hourly_charge #=> Float
+    #   resp.reservation.offering.currency_code #=> String
+    #   resp.reservation.offering.offering_type #=> String, one of "ALL_UPFRONT", "NO_UPFRONT"
     #   resp.reservation.status #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateReservation AWS API Documentation
@@ -858,35 +876,16 @@ module Aws::RedshiftServerless
     # an Amazon Redshift API action. For example, you can create a schedule
     # of when to run the `CreateSnapshot` API operation.
     #
-    # @option params [Boolean] :enabled
-    #   Indicates whether the schedule is enabled. If false, the scheduled
-    #   action does not trigger. For more information about `state` of the
-    #   scheduled action, see [ScheduledAction][1].
+    # @option params [required, String] :scheduled_action_name
+    #   The name of the scheduled action.
     #
+    # @option params [required, Types::TargetAction] :target_action
+    #   A JSON format string of the Amazon Redshift Serverless API operation
+    #   with input parameters. The following is an example of a target action.
     #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html
-    #
-    # @option params [Time,DateTime,Date,Integer,String] :end_time
-    #   The end time in UTC when the schedule is no longer active. After this
-    #   time, the scheduled action does not trigger.
-    #
-    # @option params [required, String] :namespace_name
-    #   The name of the namespace for which to create a scheduled action.
-    #
-    # @option params [required, String] :role_arn
-    #   The ARN of the IAM role to assume to run the scheduled action. This
-    #   IAM role must have permission to run the Amazon Redshift Serverless
-    #   API operation in the scheduled action. This IAM role must allow the
-    #   Amazon Redshift scheduler to schedule creating snapshots. (Principal
-    #   scheduler.redshift.amazonaws.com) to assume permissions on your
-    #   behalf. For more information about the IAM role to use with the Amazon
-    #   Redshift scheduler, see [Using Identity-Based Policies for Amazon
-    #   Redshift][1] in the Amazon Redshift Management Guide
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html
+    #   `"{"CreateSnapshot": {"NamespaceName":
+    #   "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod":
+    #   "1"}}"`
     #
     # @option params [required, Types::Schedule] :schedule
     #   The schedule for a one-time (at timestamp format) or recurring (cron
@@ -905,23 +904,42 @@ module Aws::RedshiftServerless
     #
     #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions
     #
+    # @option params [required, String] :role_arn
+    #   The ARN of the IAM role to assume to run the scheduled action. This
+    #   IAM role must have permission to run the Amazon Redshift Serverless
+    #   API operation in the scheduled action. This IAM role must allow the
+    #   Amazon Redshift scheduler to schedule creating snapshots. (Principal
+    #   scheduler.redshift.amazonaws.com) to assume permissions on your
+    #   behalf. For more information about the IAM role to use with the Amazon
+    #   Redshift scheduler, see [Using Identity-Based Policies for Amazon
+    #   Redshift][1] in the Amazon Redshift Management Guide
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html
+    #
+    # @option params [required, String] :namespace_name
+    #   The name of the namespace for which to create a scheduled action.
+    #
+    # @option params [Boolean] :enabled
+    #   Indicates whether the schedule is enabled. If false, the scheduled
+    #   action does not trigger. For more information about `state` of the
+    #   scheduled action, see [ScheduledAction][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html
+    #
     # @option params [String] :scheduled_action_description
     #   The description of the scheduled action.
-    #
-    # @option params [required, String] :scheduled_action_name
-    #   The name of the scheduled action.
     #
     # @option params [Time,DateTime,Date,Integer,String] :start_time
     #   The start time in UTC when the schedule is active. Before this time,
     #   the scheduled action does not trigger.
     #
-    # @option params [required, Types::TargetAction] :target_action
-    #   A JSON format string of the Amazon Redshift Serverless API operation
-    #   with input parameters. The following is an example of a target action.
-    #
-    #   `"{"CreateSnapshot": {"NamespaceName":
-    #   "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod":
-    #   "1"}}"`
+    # @option params [Time,DateTime,Date,Integer,String] :end_time
+    #   The end time in UTC when the schedule is no longer active. After this
+    #   time, the scheduled action does not trigger.
     #
     # @return [Types::CreateScheduledActionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -930,22 +948,12 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_scheduled_action({
-    #     enabled: false,
-    #     end_time: Time.now,
-    #     namespace_name: "NamespaceName", # required
-    #     role_arn: "IamRoleArn", # required
-    #     schedule: { # required
-    #       at: Time.now,
-    #       cron: "String",
-    #     },
-    #     scheduled_action_description: "String",
     #     scheduled_action_name: "ScheduledActionName", # required
-    #     start_time: Time.now,
     #     target_action: { # required
     #       create_snapshot: {
     #         namespace_name: "NamespaceName", # required
-    #         retention_period: 1,
     #         snapshot_name_prefix: "SnapshotNamePrefix", # required
+    #         retention_period: 1,
     #         tags: [
     #           {
     #             key: "TagKey", # required
@@ -954,28 +962,38 @@ module Aws::RedshiftServerless
     #         ],
     #       },
     #     },
+    #     schedule: { # required
+    #       at: Time.now,
+    #       cron: "String",
+    #     },
+    #     role_arn: "IamRoleArn", # required
+    #     namespace_name: "NamespaceName", # required
+    #     enabled: false,
+    #     scheduled_action_description: "String",
+    #     start_time: Time.now,
+    #     end_time: Time.now,
     #   })
     #
     # @example Response structure
     #
-    #   resp.scheduled_action.end_time #=> Time
-    #   resp.scheduled_action.namespace_name #=> String
-    #   resp.scheduled_action.next_invocations #=> Array
-    #   resp.scheduled_action.next_invocations[0] #=> Time
-    #   resp.scheduled_action.role_arn #=> String
+    #   resp.scheduled_action.scheduled_action_name #=> String
     #   resp.scheduled_action.schedule.at #=> Time
     #   resp.scheduled_action.schedule.cron #=> String
     #   resp.scheduled_action.scheduled_action_description #=> String
-    #   resp.scheduled_action.scheduled_action_name #=> String
-    #   resp.scheduled_action.scheduled_action_uuid #=> String
-    #   resp.scheduled_action.start_time #=> Time
+    #   resp.scheduled_action.next_invocations #=> Array
+    #   resp.scheduled_action.next_invocations[0] #=> Time
+    #   resp.scheduled_action.role_arn #=> String
     #   resp.scheduled_action.state #=> String, one of "ACTIVE", "DISABLED"
+    #   resp.scheduled_action.start_time #=> Time
+    #   resp.scheduled_action.end_time #=> Time
     #   resp.scheduled_action.target_action.create_snapshot.namespace_name #=> String
-    #   resp.scheduled_action.target_action.create_snapshot.retention_period #=> Integer
     #   resp.scheduled_action.target_action.create_snapshot.snapshot_name_prefix #=> String
+    #   resp.scheduled_action.target_action.create_snapshot.retention_period #=> Integer
     #   resp.scheduled_action.target_action.create_snapshot.tags #=> Array
     #   resp.scheduled_action.target_action.create_snapshot.tags[0].key #=> String
     #   resp.scheduled_action.target_action.create_snapshot.tags[0].value #=> String
+    #   resp.scheduled_action.namespace_name #=> String
+    #   resp.scheduled_action.scheduled_action_uuid #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateScheduledAction AWS API Documentation
     #
@@ -997,11 +1015,11 @@ module Aws::RedshiftServerless
     # @option params [required, String] :namespace_name
     #   The namespace to create a snapshot for.
     #
-    # @option params [Integer] :retention_period
-    #   How long to retain the created snapshot.
-    #
     # @option params [required, String] :snapshot_name
     #   The name of the snapshot.
+    #
+    # @option params [Integer] :retention_period
+    #   How long to retain the created snapshot.
     #
     # @option params [Array<Types::Tag>] :tags
     #   An array of [Tag objects][1] to associate with the snapshot.
@@ -1018,8 +1036,8 @@ module Aws::RedshiftServerless
     #
     #   resp = client.create_snapshot({
     #     namespace_name: "String", # required
-    #     retention_period: 1,
     #     snapshot_name: "String", # required
+    #     retention_period: 1,
     #     tags: [
     #       {
     #         key: "TagKey", # required
@@ -1030,30 +1048,30 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.snapshot.accounts_with_provisioned_restore_access #=> Array
-    #   resp.snapshot.accounts_with_provisioned_restore_access[0] #=> String
-    #   resp.snapshot.accounts_with_restore_access #=> Array
-    #   resp.snapshot.accounts_with_restore_access[0] #=> String
-    #   resp.snapshot.actual_incremental_backup_size_in_mega_bytes #=> Float
-    #   resp.snapshot.admin_password_secret_arn #=> String
-    #   resp.snapshot.admin_password_secret_kms_key_id #=> String
+    #   resp.snapshot.namespace_name #=> String
+    #   resp.snapshot.namespace_arn #=> String
+    #   resp.snapshot.snapshot_name #=> String
+    #   resp.snapshot.snapshot_create_time #=> Time
     #   resp.snapshot.admin_username #=> String
+    #   resp.snapshot.status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
+    #   resp.snapshot.kms_key_id #=> String
+    #   resp.snapshot.owner_account #=> String
+    #   resp.snapshot.total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshot.actual_incremental_backup_size_in_mega_bytes #=> Float
     #   resp.snapshot.backup_progress_in_mega_bytes #=> Float
     #   resp.snapshot.current_backup_rate_in_mega_bytes_per_second #=> Float
-    #   resp.snapshot.elapsed_time_in_seconds #=> Integer
     #   resp.snapshot.estimated_seconds_to_completion #=> Integer
-    #   resp.snapshot.kms_key_id #=> String
-    #   resp.snapshot.namespace_arn #=> String
-    #   resp.snapshot.namespace_name #=> String
-    #   resp.snapshot.owner_account #=> String
-    #   resp.snapshot.snapshot_arn #=> String
-    #   resp.snapshot.snapshot_create_time #=> Time
-    #   resp.snapshot.snapshot_name #=> String
-    #   resp.snapshot.snapshot_remaining_days #=> Integer
+    #   resp.snapshot.elapsed_time_in_seconds #=> Integer
     #   resp.snapshot.snapshot_retention_period #=> Integer
+    #   resp.snapshot.snapshot_remaining_days #=> Integer
     #   resp.snapshot.snapshot_retention_start_time #=> Time
-    #   resp.snapshot.status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
-    #   resp.snapshot.total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshot.snapshot_arn #=> String
+    #   resp.snapshot.accounts_with_restore_access #=> Array
+    #   resp.snapshot.accounts_with_restore_access[0] #=> String
+    #   resp.snapshot.accounts_with_provisioned_restore_access #=> Array
+    #   resp.snapshot.accounts_with_provisioned_restore_access[0] #=> String
+    #   resp.snapshot.admin_password_secret_arn #=> String
+    #   resp.snapshot.admin_password_secret_kms_key_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateSnapshot AWS API Documentation
     #
@@ -1067,20 +1085,20 @@ module Aws::RedshiftServerless
     # Creates a snapshot copy configuration that lets you copy snapshots to
     # another Amazon Web Services Region.
     #
-    # @option params [String] :destination_kms_key_id
-    #   The KMS key to use to encrypt your snapshots in the destination Amazon
-    #   Web Services Region.
+    # @option params [required, String] :namespace_name
+    #   The name of the namespace to copy snapshots from.
     #
     # @option params [required, String] :destination_region
     #   The destination Amazon Web Services Region that you want to copy
     #   snapshots to.
     #
-    # @option params [required, String] :namespace_name
-    #   The name of the namespace to copy snapshots from.
-    #
     # @option params [Integer] :snapshot_retention_period
     #   The retention period of the snapshots that you copy to the destination
     #   Amazon Web Services Region.
+    #
+    # @option params [String] :destination_kms_key_id
+    #   The KMS key to use to encrypt your snapshots in the destination Amazon
+    #   Web Services Region.
     #
     # @return [Types::CreateSnapshotCopyConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1089,20 +1107,20 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_snapshot_copy_configuration({
-    #     destination_kms_key_id: "KmsKeyId",
-    #     destination_region: "String", # required
     #     namespace_name: "NamespaceName", # required
+    #     destination_region: "String", # required
     #     snapshot_retention_period: 1,
+    #     destination_kms_key_id: "KmsKeyId",
     #   })
     #
     # @example Response structure
     #
-    #   resp.snapshot_copy_configuration.destination_kms_key_id #=> String
-    #   resp.snapshot_copy_configuration.destination_region #=> String
-    #   resp.snapshot_copy_configuration.namespace_name #=> String
-    #   resp.snapshot_copy_configuration.snapshot_copy_configuration_arn #=> String
     #   resp.snapshot_copy_configuration.snapshot_copy_configuration_id #=> String
+    #   resp.snapshot_copy_configuration.snapshot_copy_configuration_arn #=> String
+    #   resp.snapshot_copy_configuration.namespace_name #=> String
+    #   resp.snapshot_copy_configuration.destination_region #=> String
     #   resp.snapshot_copy_configuration.snapshot_retention_period #=> Integer
+    #   resp.snapshot_copy_configuration.destination_kms_key_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateSnapshotCopyConfiguration AWS API Documentation
     #
@@ -1117,20 +1135,6 @@ module Aws::RedshiftServerless
     # type. The usage limit is identified by the returned usage limit
     # identifier.
     #
-    # @option params [required, Integer] :amount
-    #   The limit amount. If time-based, this amount is in Redshift Processing
-    #   Units (RPU) consumed per hour. If data-based, this amount is in
-    #   terabytes (TB) of data transferred between Regions in cross-account
-    #   sharing. The value must be a positive number.
-    #
-    # @option params [String] :breach_action
-    #   The action that Amazon Redshift Serverless takes when the limit is
-    #   reached. The default is log.
-    #
-    # @option params [String] :period
-    #   The time period that the amount applies to. A weekly period begins on
-    #   Sunday. The default is monthly.
-    #
     # @option params [required, String] :resource_arn
     #   The Amazon Resource Name (ARN) of the Amazon Redshift Serverless
     #   resource to create the usage limit for.
@@ -1139,6 +1143,20 @@ module Aws::RedshiftServerless
     #   The type of Amazon Redshift Serverless usage to create a usage limit
     #   for.
     #
+    # @option params [required, Integer] :amount
+    #   The limit amount. If time-based, this amount is in Redshift Processing
+    #   Units (RPU) consumed per hour. If data-based, this amount is in
+    #   terabytes (TB) of data transferred between Regions in cross-account
+    #   sharing. The value must be a positive number.
+    #
+    # @option params [String] :period
+    #   The time period that the amount applies to. A weekly period begins on
+    #   Sunday. The default is monthly.
+    #
+    # @option params [String] :breach_action
+    #   The action that Amazon Redshift Serverless takes when the limit is
+    #   reached. The default is log.
+    #
     # @return [Types::CreateUsageLimitResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateUsageLimitResponse#usage_limit #usage_limit} => Types::UsageLimit
@@ -1146,22 +1164,22 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_usage_limit({
-    #     amount: 1, # required
-    #     breach_action: "log", # accepts log, emit-metric, deactivate
-    #     period: "daily", # accepts daily, weekly, monthly
     #     resource_arn: "String", # required
     #     usage_type: "serverless-compute", # required, accepts serverless-compute, cross-region-datasharing
+    #     amount: 1, # required
+    #     period: "daily", # accepts daily, weekly, monthly
+    #     breach_action: "log", # accepts log, emit-metric, deactivate
     #   })
     #
     # @example Response structure
     #
-    #   resp.usage_limit.amount #=> Integer
-    #   resp.usage_limit.breach_action #=> String, one of "log", "emit-metric", "deactivate"
-    #   resp.usage_limit.period #=> String, one of "daily", "weekly", "monthly"
-    #   resp.usage_limit.resource_arn #=> String
-    #   resp.usage_limit.usage_limit_arn #=> String
     #   resp.usage_limit.usage_limit_id #=> String
+    #   resp.usage_limit.usage_limit_arn #=> String
+    #   resp.usage_limit.resource_arn #=> String
     #   resp.usage_limit.usage_type #=> String, one of "serverless-compute", "cross-region-datasharing"
+    #   resp.usage_limit.amount #=> Integer
+    #   resp.usage_limit.period #=> String, one of "daily", "weekly", "monthly"
+    #   resp.usage_limit.breach_action #=> String, one of "log", "emit-metric", "deactivate"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateUsageLimit AWS API Documentation
     #
@@ -1194,62 +1212,39 @@ module Aws::RedshiftServerless
     #
     # [1]: https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html
     #
+    # @option params [required, String] :workgroup_name
+    #   The name of the created workgroup.
+    #
+    # @option params [required, String] :namespace_name
+    #   The name of the namespace to associate with the workgroup.
+    #
     # @option params [Integer] :base_capacity
     #   The base data warehouse capacity of the workgroup in Redshift
     #   Processing Units (RPUs).
-    #
-    # @option params [Array<Types::ConfigParameter>] :config_parameters
-    #   An array of parameters to set for advanced control over a database.
-    #   The options are `auto_mv`, `datestyle`,
-    #   `enable_case_sensitive_identifier`, `enable_user_activity_logging`,
-    #   `query_group`, `search_path`, `require_ssl`, `use_fips_ssl`, and
-    #   either `wlm_json_configuration` or query monitoring metrics that let
-    #   you define performance boundaries. You can either specify individual
-    #   query monitoring metrics (such as `max_scan_row_count`,
-    #   `max_query_execution_time`) or use `wlm_json_configuration` to define
-    #   query queues with rules, but not both. If you're using
-    #   `wlm_json_configuration`, the maximum size of `parameterValue` is 8000
-    #   characters. For more information about query monitoring rules and
-    #   available metrics, see [ Query monitoring metrics for Amazon Redshift
-    #   Serverless][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
     #
     # @option params [Boolean] :enhanced_vpc_routing
     #   The value that specifies whether to turn on enhanced virtual private
     #   cloud (VPC) routing, which forces Amazon Redshift Serverless to route
     #   traffic through your VPC instead of over the internet.
     #
-    # @option params [Boolean] :extra_compute_for_automatic_optimization
-    #   If `true`, allocates additional compute resources for running
-    #   automatic optimization operations.
+    # @option params [Array<Types::ConfigParameter>] :config_parameters
+    #   An array of parameters to set for advanced control over a database.
+    #   The options are `auto_mv`, `datestyle`,
+    #   `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`,
+    #   `enable_user_activity_logging`, `query_group`, `search_path`,
+    #   `require_ssl`, `use_fips_ssl`, and either `wlm_json_configuration` or
+    #   query monitoring metrics that let you define performance boundaries.
+    #   You can either specify individual query monitoring metrics (such as
+    #   `max_scan_row_count`, `max_query_execution_time`) or use
+    #   `wlm_json_configuration` to define query queues with rules, but not
+    #   both. If you're using `wlm_json_configuration`, the maximum size of
+    #   `parameterValue` is 8000 characters. For more information about query
+    #   monitoring rules and available metrics, see [ Query monitoring metrics
+    #   for Amazon Redshift Serverless][1].
     #
-    #   Default: false
     #
-    # @option params [String] :ip_address_type
-    #   The IP address type that the workgroup supports. Possible values are
-    #   `ipv4` and `dualstack`.
     #
-    # @option params [Integer] :max_capacity
-    #   The maximum data-warehouse capacity Amazon Redshift Serverless uses to
-    #   serve queries. The max capacity is specified in RPUs.
-    #
-    # @option params [required, String] :namespace_name
-    #   The name of the namespace to associate with the workgroup.
-    #
-    # @option params [Integer] :port
-    #   The custom port to use when connecting to a workgroup. Valid port
-    #   ranges are 5431-5455 and 8191-8215. The default is 5439.
-    #
-    # @option params [Types::PerformanceTarget] :price_performance_target
-    #   An object that represents the price performance target settings for
-    #   the workgroup.
-    #
-    # @option params [Boolean] :publicly_accessible
-    #   A value that specifies whether the workgroup can be accessed from a
-    #   public network.
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
     #
     # @option params [Array<String>] :security_group_ids
     #   An array of security group IDs to associate with the workgroup.
@@ -1257,16 +1252,39 @@ module Aws::RedshiftServerless
     # @option params [Array<String>] :subnet_ids
     #   An array of VPC subnet IDs to associate with the workgroup.
     #
+    # @option params [Boolean] :publicly_accessible
+    #   A value that specifies whether the workgroup can be accessed from a
+    #   public network.
+    #
     # @option params [Array<Types::Tag>] :tags
     #   A array of tag instances.
+    #
+    # @option params [Integer] :port
+    #   The custom port to use when connecting to a workgroup. Valid port
+    #   ranges are 5431-5455 and 8191-8215. The default is 5439.
+    #
+    # @option params [Integer] :max_capacity
+    #   The maximum data-warehouse capacity Amazon Redshift Serverless uses to
+    #   serve queries. The max capacity is specified in RPUs.
+    #
+    # @option params [Types::PerformanceTarget] :price_performance_target
+    #   An object that represents the price performance target settings for
+    #   the workgroup.
+    #
+    # @option params [String] :ip_address_type
+    #   The IP address type that the workgroup supports. Possible values are
+    #   `ipv4` and `dualstack`.
     #
     # @option params [String] :track_name
     #   An optional parameter for the name of the track for the workgroup. If
     #   you don't provide a track name, the workgroup is assigned to the
     #   `current` track.
     #
-    # @option params [required, String] :workgroup_name
-    #   The name of the created workgroup.
+    # @option params [Boolean] :extra_compute_for_automatic_optimization
+    #   If `true`, allocates additional compute resources for running
+    #   automatic optimization operations.
+    #
+    #   Default: false
     #
     # @return [Types::CreateWorkgroupResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1275,80 +1293,80 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_workgroup({
+    #     workgroup_name: "WorkgroupName", # required
+    #     namespace_name: "NamespaceName", # required
     #     base_capacity: 1,
+    #     enhanced_vpc_routing: false,
     #     config_parameters: [
     #       {
     #         parameter_key: "ParameterKey",
     #         parameter_value: "ParameterValue",
     #       },
     #     ],
-    #     enhanced_vpc_routing: false,
-    #     extra_compute_for_automatic_optimization: false,
-    #     ip_address_type: "IpAddressType",
-    #     max_capacity: 1,
-    #     namespace_name: "NamespaceName", # required
-    #     port: 1,
-    #     price_performance_target: {
-    #       level: 1,
-    #       status: "ENABLED", # accepts ENABLED, DISABLED
-    #     },
-    #     publicly_accessible: false,
     #     security_group_ids: ["SecurityGroupId"],
     #     subnet_ids: ["SubnetId"],
+    #     publicly_accessible: false,
     #     tags: [
     #       {
     #         key: "TagKey", # required
     #         value: "TagValue", # required
     #       },
     #     ],
+    #     port: 1,
+    #     max_capacity: 1,
+    #     price_performance_target: {
+    #       status: "ENABLED", # accepts ENABLED, DISABLED
+    #       level: 1,
+    #     },
+    #     ip_address_type: "IpAddressType",
     #     track_name: "TrackName",
-    #     workgroup_name: "WorkgroupName", # required
+    #     extra_compute_for_automatic_optimization: false,
     #   })
     #
     # @example Response structure
     #
+    #   resp.workgroup.workgroup_id #=> String
+    #   resp.workgroup.workgroup_arn #=> String
+    #   resp.workgroup.workgroup_name #=> String
+    #   resp.workgroup.namespace_name #=> String
     #   resp.workgroup.base_capacity #=> Integer
+    #   resp.workgroup.enhanced_vpc_routing #=> Boolean
     #   resp.workgroup.config_parameters #=> Array
     #   resp.workgroup.config_parameters[0].parameter_key #=> String
     #   resp.workgroup.config_parameters[0].parameter_value #=> String
-    #   resp.workgroup.creation_date #=> Time
-    #   resp.workgroup.cross_account_vpcs #=> Array
-    #   resp.workgroup.cross_account_vpcs[0] #=> String
-    #   resp.workgroup.custom_domain_certificate_arn #=> String
-    #   resp.workgroup.custom_domain_certificate_expiry_time #=> Time
-    #   resp.workgroup.custom_domain_name #=> String
+    #   resp.workgroup.security_group_ids #=> Array
+    #   resp.workgroup.security_group_ids[0] #=> String
+    #   resp.workgroup.subnet_ids #=> Array
+    #   resp.workgroup.subnet_ids[0] #=> String
+    #   resp.workgroup.status #=> String, one of "CREATING", "AVAILABLE", "MODIFYING", "DELETING"
     #   resp.workgroup.endpoint.address #=> String
     #   resp.workgroup.endpoint.port #=> Integer
     #   resp.workgroup.endpoint.vpc_endpoints #=> Array
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces #=> Array
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
     #   resp.workgroup.endpoint.vpc_endpoints[0].vpc_endpoint_id #=> String
     #   resp.workgroup.endpoint.vpc_endpoints[0].vpc_id #=> String
-    #   resp.workgroup.enhanced_vpc_routing #=> Boolean
-    #   resp.workgroup.extra_compute_for_automatic_optimization #=> Boolean
-    #   resp.workgroup.ip_address_type #=> String
-    #   resp.workgroup.max_capacity #=> Integer
-    #   resp.workgroup.namespace_name #=> String
-    #   resp.workgroup.patch_version #=> String
-    #   resp.workgroup.pending_track_name #=> String
-    #   resp.workgroup.port #=> Integer
-    #   resp.workgroup.price_performance_target.level #=> Integer
-    #   resp.workgroup.price_performance_target.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces #=> Array
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
     #   resp.workgroup.publicly_accessible #=> Boolean
-    #   resp.workgroup.security_group_ids #=> Array
-    #   resp.workgroup.security_group_ids[0] #=> String
-    #   resp.workgroup.status #=> String, one of "CREATING", "AVAILABLE", "MODIFYING", "DELETING"
-    #   resp.workgroup.subnet_ids #=> Array
-    #   resp.workgroup.subnet_ids[0] #=> String
-    #   resp.workgroup.track_name #=> String
-    #   resp.workgroup.workgroup_arn #=> String
-    #   resp.workgroup.workgroup_id #=> String
-    #   resp.workgroup.workgroup_name #=> String
+    #   resp.workgroup.creation_date #=> Time
+    #   resp.workgroup.port #=> Integer
+    #   resp.workgroup.custom_domain_name #=> String
+    #   resp.workgroup.custom_domain_certificate_arn #=> String
+    #   resp.workgroup.custom_domain_certificate_expiry_time #=> Time
     #   resp.workgroup.workgroup_version #=> String
+    #   resp.workgroup.patch_version #=> String
+    #   resp.workgroup.max_capacity #=> Integer
+    #   resp.workgroup.cross_account_vpcs #=> Array
+    #   resp.workgroup.cross_account_vpcs[0] #=> String
+    #   resp.workgroup.ip_address_type #=> String
+    #   resp.workgroup.price_performance_target.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.workgroup.price_performance_target.level #=> Integer
+    #   resp.workgroup.track_name #=> String
+    #   resp.workgroup.pending_track_name #=> String
+    #   resp.workgroup.extra_compute_for_automatic_optimization #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateWorkgroup AWS API Documentation
     #
@@ -1361,19 +1379,19 @@ module Aws::RedshiftServerless
 
     # Deletes a custom domain association for Amazon Redshift Serverless.
     #
-    # @option params [required, String] :custom_domain_name
-    #   The custom domain name associated with the workgroup.
-    #
     # @option params [required, String] :workgroup_name
     #   The name of the workgroup associated with the database.
+    #
+    # @option params [required, String] :custom_domain_name
+    #   The custom domain name associated with the workgroup.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.delete_custom_domain_association({
-    #     custom_domain_name: "CustomDomainName", # required
     #     workgroup_name: "WorkgroupName", # required
+    #     custom_domain_name: "CustomDomainName", # required
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteCustomDomainAssociation AWS API Documentation
@@ -1402,26 +1420,26 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.endpoint.address #=> String
-    #   resp.endpoint.endpoint_arn #=> String
-    #   resp.endpoint.endpoint_create_time #=> Time
     #   resp.endpoint.endpoint_name #=> String
     #   resp.endpoint.endpoint_status #=> String
+    #   resp.endpoint.workgroup_name #=> String
+    #   resp.endpoint.endpoint_create_time #=> Time
     #   resp.endpoint.port #=> Integer
+    #   resp.endpoint.address #=> String
     #   resp.endpoint.subnet_ids #=> Array
     #   resp.endpoint.subnet_ids[0] #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces #=> Array
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].availability_zone #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].ipv6_address #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].network_interface_id #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].private_ip_address #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].subnet_id #=> String
+    #   resp.endpoint.vpc_security_groups #=> Array
+    #   resp.endpoint.vpc_security_groups[0].vpc_security_group_id #=> String
+    #   resp.endpoint.vpc_security_groups[0].status #=> String
     #   resp.endpoint.vpc_endpoint.vpc_endpoint_id #=> String
     #   resp.endpoint.vpc_endpoint.vpc_id #=> String
-    #   resp.endpoint.vpc_security_groups #=> Array
-    #   resp.endpoint.vpc_security_groups[0].status #=> String
-    #   resp.endpoint.vpc_security_groups[0].vpc_security_group_id #=> String
-    #   resp.endpoint.workgroup_name #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces #=> Array
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].network_interface_id #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].subnet_id #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].private_ip_address #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].availability_zone #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].ipv6_address #=> String
+    #   resp.endpoint.endpoint_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteEndpointAccess AWS API Documentation
     #
@@ -1436,15 +1454,15 @@ module Aws::RedshiftServerless
     # the namespace, you can create a final snapshot that has all of the
     # data within the namespace.
     #
+    # @option params [required, String] :namespace_name
+    #   The name of the namespace to delete.
+    #
     # @option params [String] :final_snapshot_name
     #   The name of the snapshot to be created before the namespace is
     #   deleted.
     #
     # @option params [Integer] :final_snapshot_retention_period
     #   How long to retain the final snapshot.
-    #
-    # @option params [required, String] :namespace_name
-    #   The name of the namespace to delete.
     #
     # @return [Types::DeleteNamespaceResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1453,37 +1471,42 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.delete_namespace({
+    #     namespace_name: "NamespaceName", # required
     #     final_snapshot_name: "String",
     #     final_snapshot_retention_period: 1,
-    #     namespace_name: "NamespaceName", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.namespace.admin_password_secret_arn #=> String
-    #   resp.namespace.admin_password_secret_kms_key_id #=> String
-    #   resp.namespace.admin_username #=> String
-    #   resp.namespace.catalog_arn #=> String
-    #   resp.namespace.creation_date #=> Time
-    #   resp.namespace.db_name #=> String
-    #   resp.namespace.default_iam_role_arn #=> String
-    #   resp.namespace.iam_roles #=> Array
-    #   resp.namespace.iam_roles[0] #=> String
-    #   resp.namespace.kms_key_id #=> String
-    #   resp.namespace.lakehouse_registration_status #=> String
-    #   resp.namespace.log_exports #=> Array
-    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
     #   resp.namespace.namespace_arn #=> String
     #   resp.namespace.namespace_id #=> String
     #   resp.namespace.namespace_name #=> String
+    #   resp.namespace.admin_username #=> String
+    #   resp.namespace.db_name #=> String
+    #   resp.namespace.kms_key_id #=> String
+    #   resp.namespace.default_iam_role_arn #=> String
+    #   resp.namespace.iam_roles #=> Array
+    #   resp.namespace.iam_roles[0] #=> String
+    #   resp.namespace.log_exports #=> Array
+    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespace.creation_date #=> Time
+    #   resp.namespace.admin_password_secret_arn #=> String
+    #   resp.namespace.admin_password_secret_kms_key_id #=> String
+    #   resp.namespace.lakehouse_registration_status #=> String
+    #   resp.namespace.catalog_arn #=> String
+    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
+    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
     #   resp.namespace.s3_table_publish_status.enabled_all #=> Boolean
     #   resp.namespace.s3_table_publish_status.last_ingestion_times #=> Hash
     #   resp.namespace.s3_table_publish_status.last_ingestion_times["String"] #=> String
-    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
-    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
-    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
-    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
-    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespace.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.namespace.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.namespace.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.namespace.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.namespace.identity_configuration.system_roles_federation.inherited #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteNamespace AWS API Documentation
     #
@@ -1533,24 +1556,24 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.scheduled_action.end_time #=> Time
-    #   resp.scheduled_action.namespace_name #=> String
-    #   resp.scheduled_action.next_invocations #=> Array
-    #   resp.scheduled_action.next_invocations[0] #=> Time
-    #   resp.scheduled_action.role_arn #=> String
+    #   resp.scheduled_action.scheduled_action_name #=> String
     #   resp.scheduled_action.schedule.at #=> Time
     #   resp.scheduled_action.schedule.cron #=> String
     #   resp.scheduled_action.scheduled_action_description #=> String
-    #   resp.scheduled_action.scheduled_action_name #=> String
-    #   resp.scheduled_action.scheduled_action_uuid #=> String
-    #   resp.scheduled_action.start_time #=> Time
+    #   resp.scheduled_action.next_invocations #=> Array
+    #   resp.scheduled_action.next_invocations[0] #=> Time
+    #   resp.scheduled_action.role_arn #=> String
     #   resp.scheduled_action.state #=> String, one of "ACTIVE", "DISABLED"
+    #   resp.scheduled_action.start_time #=> Time
+    #   resp.scheduled_action.end_time #=> Time
     #   resp.scheduled_action.target_action.create_snapshot.namespace_name #=> String
-    #   resp.scheduled_action.target_action.create_snapshot.retention_period #=> Integer
     #   resp.scheduled_action.target_action.create_snapshot.snapshot_name_prefix #=> String
+    #   resp.scheduled_action.target_action.create_snapshot.retention_period #=> Integer
     #   resp.scheduled_action.target_action.create_snapshot.tags #=> Array
     #   resp.scheduled_action.target_action.create_snapshot.tags[0].key #=> String
     #   resp.scheduled_action.target_action.create_snapshot.tags[0].value #=> String
+    #   resp.scheduled_action.namespace_name #=> String
+    #   resp.scheduled_action.scheduled_action_uuid #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteScheduledAction AWS API Documentation
     #
@@ -1578,30 +1601,30 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.snapshot.accounts_with_provisioned_restore_access #=> Array
-    #   resp.snapshot.accounts_with_provisioned_restore_access[0] #=> String
-    #   resp.snapshot.accounts_with_restore_access #=> Array
-    #   resp.snapshot.accounts_with_restore_access[0] #=> String
-    #   resp.snapshot.actual_incremental_backup_size_in_mega_bytes #=> Float
-    #   resp.snapshot.admin_password_secret_arn #=> String
-    #   resp.snapshot.admin_password_secret_kms_key_id #=> String
+    #   resp.snapshot.namespace_name #=> String
+    #   resp.snapshot.namespace_arn #=> String
+    #   resp.snapshot.snapshot_name #=> String
+    #   resp.snapshot.snapshot_create_time #=> Time
     #   resp.snapshot.admin_username #=> String
+    #   resp.snapshot.status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
+    #   resp.snapshot.kms_key_id #=> String
+    #   resp.snapshot.owner_account #=> String
+    #   resp.snapshot.total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshot.actual_incremental_backup_size_in_mega_bytes #=> Float
     #   resp.snapshot.backup_progress_in_mega_bytes #=> Float
     #   resp.snapshot.current_backup_rate_in_mega_bytes_per_second #=> Float
-    #   resp.snapshot.elapsed_time_in_seconds #=> Integer
     #   resp.snapshot.estimated_seconds_to_completion #=> Integer
-    #   resp.snapshot.kms_key_id #=> String
-    #   resp.snapshot.namespace_arn #=> String
-    #   resp.snapshot.namespace_name #=> String
-    #   resp.snapshot.owner_account #=> String
-    #   resp.snapshot.snapshot_arn #=> String
-    #   resp.snapshot.snapshot_create_time #=> Time
-    #   resp.snapshot.snapshot_name #=> String
-    #   resp.snapshot.snapshot_remaining_days #=> Integer
+    #   resp.snapshot.elapsed_time_in_seconds #=> Integer
     #   resp.snapshot.snapshot_retention_period #=> Integer
+    #   resp.snapshot.snapshot_remaining_days #=> Integer
     #   resp.snapshot.snapshot_retention_start_time #=> Time
-    #   resp.snapshot.status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
-    #   resp.snapshot.total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshot.snapshot_arn #=> String
+    #   resp.snapshot.accounts_with_restore_access #=> Array
+    #   resp.snapshot.accounts_with_restore_access[0] #=> String
+    #   resp.snapshot.accounts_with_provisioned_restore_access #=> Array
+    #   resp.snapshot.accounts_with_provisioned_restore_access[0] #=> String
+    #   resp.snapshot.admin_password_secret_arn #=> String
+    #   resp.snapshot.admin_password_secret_kms_key_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteSnapshot AWS API Documentation
     #
@@ -1629,12 +1652,12 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.snapshot_copy_configuration.destination_kms_key_id #=> String
-    #   resp.snapshot_copy_configuration.destination_region #=> String
-    #   resp.snapshot_copy_configuration.namespace_name #=> String
-    #   resp.snapshot_copy_configuration.snapshot_copy_configuration_arn #=> String
     #   resp.snapshot_copy_configuration.snapshot_copy_configuration_id #=> String
+    #   resp.snapshot_copy_configuration.snapshot_copy_configuration_arn #=> String
+    #   resp.snapshot_copy_configuration.namespace_name #=> String
+    #   resp.snapshot_copy_configuration.destination_region #=> String
     #   resp.snapshot_copy_configuration.snapshot_retention_period #=> Integer
+    #   resp.snapshot_copy_configuration.destination_kms_key_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteSnapshotCopyConfiguration AWS API Documentation
     #
@@ -1662,13 +1685,13 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.usage_limit.amount #=> Integer
-    #   resp.usage_limit.breach_action #=> String, one of "log", "emit-metric", "deactivate"
-    #   resp.usage_limit.period #=> String, one of "daily", "weekly", "monthly"
-    #   resp.usage_limit.resource_arn #=> String
-    #   resp.usage_limit.usage_limit_arn #=> String
     #   resp.usage_limit.usage_limit_id #=> String
+    #   resp.usage_limit.usage_limit_arn #=> String
+    #   resp.usage_limit.resource_arn #=> String
     #   resp.usage_limit.usage_type #=> String, one of "serverless-compute", "cross-region-datasharing"
+    #   resp.usage_limit.amount #=> Integer
+    #   resp.usage_limit.period #=> String, one of "daily", "weekly", "monthly"
+    #   resp.usage_limit.breach_action #=> String, one of "log", "emit-metric", "deactivate"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteUsageLimit AWS API Documentation
     #
@@ -1696,48 +1719,48 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
+    #   resp.workgroup.workgroup_id #=> String
+    #   resp.workgroup.workgroup_arn #=> String
+    #   resp.workgroup.workgroup_name #=> String
+    #   resp.workgroup.namespace_name #=> String
     #   resp.workgroup.base_capacity #=> Integer
+    #   resp.workgroup.enhanced_vpc_routing #=> Boolean
     #   resp.workgroup.config_parameters #=> Array
     #   resp.workgroup.config_parameters[0].parameter_key #=> String
     #   resp.workgroup.config_parameters[0].parameter_value #=> String
-    #   resp.workgroup.creation_date #=> Time
-    #   resp.workgroup.cross_account_vpcs #=> Array
-    #   resp.workgroup.cross_account_vpcs[0] #=> String
-    #   resp.workgroup.custom_domain_certificate_arn #=> String
-    #   resp.workgroup.custom_domain_certificate_expiry_time #=> Time
-    #   resp.workgroup.custom_domain_name #=> String
+    #   resp.workgroup.security_group_ids #=> Array
+    #   resp.workgroup.security_group_ids[0] #=> String
+    #   resp.workgroup.subnet_ids #=> Array
+    #   resp.workgroup.subnet_ids[0] #=> String
+    #   resp.workgroup.status #=> String, one of "CREATING", "AVAILABLE", "MODIFYING", "DELETING"
     #   resp.workgroup.endpoint.address #=> String
     #   resp.workgroup.endpoint.port #=> Integer
     #   resp.workgroup.endpoint.vpc_endpoints #=> Array
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces #=> Array
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
     #   resp.workgroup.endpoint.vpc_endpoints[0].vpc_endpoint_id #=> String
     #   resp.workgroup.endpoint.vpc_endpoints[0].vpc_id #=> String
-    #   resp.workgroup.enhanced_vpc_routing #=> Boolean
-    #   resp.workgroup.extra_compute_for_automatic_optimization #=> Boolean
-    #   resp.workgroup.ip_address_type #=> String
-    #   resp.workgroup.max_capacity #=> Integer
-    #   resp.workgroup.namespace_name #=> String
-    #   resp.workgroup.patch_version #=> String
-    #   resp.workgroup.pending_track_name #=> String
-    #   resp.workgroup.port #=> Integer
-    #   resp.workgroup.price_performance_target.level #=> Integer
-    #   resp.workgroup.price_performance_target.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces #=> Array
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
     #   resp.workgroup.publicly_accessible #=> Boolean
-    #   resp.workgroup.security_group_ids #=> Array
-    #   resp.workgroup.security_group_ids[0] #=> String
-    #   resp.workgroup.status #=> String, one of "CREATING", "AVAILABLE", "MODIFYING", "DELETING"
-    #   resp.workgroup.subnet_ids #=> Array
-    #   resp.workgroup.subnet_ids[0] #=> String
-    #   resp.workgroup.track_name #=> String
-    #   resp.workgroup.workgroup_arn #=> String
-    #   resp.workgroup.workgroup_id #=> String
-    #   resp.workgroup.workgroup_name #=> String
+    #   resp.workgroup.creation_date #=> Time
+    #   resp.workgroup.port #=> Integer
+    #   resp.workgroup.custom_domain_name #=> String
+    #   resp.workgroup.custom_domain_certificate_arn #=> String
+    #   resp.workgroup.custom_domain_certificate_expiry_time #=> Time
     #   resp.workgroup.workgroup_version #=> String
+    #   resp.workgroup.patch_version #=> String
+    #   resp.workgroup.max_capacity #=> Integer
+    #   resp.workgroup.cross_account_vpcs #=> Array
+    #   resp.workgroup.cross_account_vpcs[0] #=> String
+    #   resp.workgroup.ip_address_type #=> String
+    #   resp.workgroup.price_performance_target.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.workgroup.price_performance_target.level #=> Integer
+    #   resp.workgroup.track_name #=> String
+    #   resp.workgroup.pending_track_name #=> String
+    #   resp.workgroup.extra_compute_for_automatic_optimization #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteWorkgroup AWS API Documentation
     #
@@ -1761,10 +1784,6 @@ module Aws::RedshiftServerless
     #
     # If the `DbName` parameter is specified, the IAM policy must allow
     # access to the resource dbname for the specified database name.
-    #
-    # @option params [String] :custom_domain_name
-    #   The custom domain name associated with the workgroup. The custom
-    #   domain name or the workgroup name must be included in the request.
     #
     # @option params [String] :db_name
     #   The name of the database to get temporary authorization to log on to.
@@ -1794,26 +1813,30 @@ module Aws::RedshiftServerless
     # @option params [String] :workgroup_name
     #   The name of the workgroup associated with the database.
     #
+    # @option params [String] :custom_domain_name
+    #   The custom domain name associated with the workgroup. The custom
+    #   domain name or the workgroup name must be included in the request.
+    #
     # @return [Types::GetCredentialsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::GetCredentialsResponse#db_password #db_password} => String
     #   * {Types::GetCredentialsResponse#db_user #db_user} => String
+    #   * {Types::GetCredentialsResponse#db_password #db_password} => String
     #   * {Types::GetCredentialsResponse#expiration #expiration} => Time
     #   * {Types::GetCredentialsResponse#next_refresh_time #next_refresh_time} => Time
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.get_credentials({
-    #     custom_domain_name: "CustomDomainName",
     #     db_name: "DbName",
     #     duration_seconds: 1,
     #     workgroup_name: "WorkgroupName",
+    #     custom_domain_name: "CustomDomainName",
     #   })
     #
     # @example Response structure
     #
-    #   resp.db_password #=> String
     #   resp.db_user #=> String
+    #   resp.db_password #=> String
     #   resp.expiration #=> Time
     #   resp.next_refresh_time #=> Time
     #
@@ -1836,10 +1859,10 @@ module Aws::RedshiftServerless
     #
     # @return [Types::GetCustomDomainAssociationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::GetCustomDomainAssociationResponse#custom_domain_certificate_arn #custom_domain_certificate_arn} => String
-    #   * {Types::GetCustomDomainAssociationResponse#custom_domain_certificate_expiry_time #custom_domain_certificate_expiry_time} => Time
     #   * {Types::GetCustomDomainAssociationResponse#custom_domain_name #custom_domain_name} => String
     #   * {Types::GetCustomDomainAssociationResponse#workgroup_name #workgroup_name} => String
+    #   * {Types::GetCustomDomainAssociationResponse#custom_domain_certificate_arn #custom_domain_certificate_arn} => String
+    #   * {Types::GetCustomDomainAssociationResponse#custom_domain_certificate_expiry_time #custom_domain_certificate_expiry_time} => Time
     #
     # @example Request syntax with placeholder values
     #
@@ -1850,10 +1873,10 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.custom_domain_certificate_arn #=> String
-    #   resp.custom_domain_certificate_expiry_time #=> Time
     #   resp.custom_domain_name #=> String
     #   resp.workgroup_name #=> String
+    #   resp.custom_domain_certificate_arn #=> String
+    #   resp.custom_domain_certificate_expiry_time #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetCustomDomainAssociation AWS API Documentation
     #
@@ -1881,26 +1904,26 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.endpoint.address #=> String
-    #   resp.endpoint.endpoint_arn #=> String
-    #   resp.endpoint.endpoint_create_time #=> Time
     #   resp.endpoint.endpoint_name #=> String
     #   resp.endpoint.endpoint_status #=> String
+    #   resp.endpoint.workgroup_name #=> String
+    #   resp.endpoint.endpoint_create_time #=> Time
     #   resp.endpoint.port #=> Integer
+    #   resp.endpoint.address #=> String
     #   resp.endpoint.subnet_ids #=> Array
     #   resp.endpoint.subnet_ids[0] #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces #=> Array
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].availability_zone #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].ipv6_address #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].network_interface_id #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].private_ip_address #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].subnet_id #=> String
+    #   resp.endpoint.vpc_security_groups #=> Array
+    #   resp.endpoint.vpc_security_groups[0].vpc_security_group_id #=> String
+    #   resp.endpoint.vpc_security_groups[0].status #=> String
     #   resp.endpoint.vpc_endpoint.vpc_endpoint_id #=> String
     #   resp.endpoint.vpc_endpoint.vpc_id #=> String
-    #   resp.endpoint.vpc_security_groups #=> Array
-    #   resp.endpoint.vpc_security_groups[0].status #=> String
-    #   resp.endpoint.vpc_security_groups[0].vpc_security_group_id #=> String
-    #   resp.endpoint.workgroup_name #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces #=> Array
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].network_interface_id #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].subnet_id #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].private_ip_address #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].availability_zone #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].ipv6_address #=> String
+    #   resp.endpoint.endpoint_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetEndpointAccess AWS API Documentation
     #
@@ -1940,8 +1963,8 @@ module Aws::RedshiftServerless
     #
     # @return [Types::GetIdentityCenterAuthTokenResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::GetIdentityCenterAuthTokenResponse#expiration_time #expiration_time} => Time
     #   * {Types::GetIdentityCenterAuthTokenResponse#token #token} => String
+    #   * {Types::GetIdentityCenterAuthTokenResponse#expiration_time #expiration_time} => Time
     #
     # @example Request syntax with placeholder values
     #
@@ -1951,8 +1974,8 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.expiration_time #=> Time
     #   resp.token #=> String
+    #   resp.expiration_time #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetIdentityCenterAuthToken AWS API Documentation
     #
@@ -1980,30 +2003,35 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.namespace.admin_password_secret_arn #=> String
-    #   resp.namespace.admin_password_secret_kms_key_id #=> String
-    #   resp.namespace.admin_username #=> String
-    #   resp.namespace.catalog_arn #=> String
-    #   resp.namespace.creation_date #=> Time
-    #   resp.namespace.db_name #=> String
-    #   resp.namespace.default_iam_role_arn #=> String
-    #   resp.namespace.iam_roles #=> Array
-    #   resp.namespace.iam_roles[0] #=> String
-    #   resp.namespace.kms_key_id #=> String
-    #   resp.namespace.lakehouse_registration_status #=> String
-    #   resp.namespace.log_exports #=> Array
-    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
     #   resp.namespace.namespace_arn #=> String
     #   resp.namespace.namespace_id #=> String
     #   resp.namespace.namespace_name #=> String
+    #   resp.namespace.admin_username #=> String
+    #   resp.namespace.db_name #=> String
+    #   resp.namespace.kms_key_id #=> String
+    #   resp.namespace.default_iam_role_arn #=> String
+    #   resp.namespace.iam_roles #=> Array
+    #   resp.namespace.iam_roles[0] #=> String
+    #   resp.namespace.log_exports #=> Array
+    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespace.creation_date #=> Time
+    #   resp.namespace.admin_password_secret_arn #=> String
+    #   resp.namespace.admin_password_secret_kms_key_id #=> String
+    #   resp.namespace.lakehouse_registration_status #=> String
+    #   resp.namespace.catalog_arn #=> String
+    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
+    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
     #   resp.namespace.s3_table_publish_status.enabled_all #=> Boolean
     #   resp.namespace.s3_table_publish_status.last_ingestion_times #=> Hash
     #   resp.namespace.s3_table_publish_status.last_ingestion_times["String"] #=> String
-    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
-    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
-    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
-    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
-    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespace.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.namespace.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.namespace.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.namespace.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.namespace.identity_configuration.system_roles_federation.inherited #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetNamespace AWS API Documentation
     #
@@ -2031,12 +2059,12 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.recovery_point.namespace_arn #=> String
-    #   resp.recovery_point.namespace_name #=> String
-    #   resp.recovery_point.recovery_point_create_time #=> Time
     #   resp.recovery_point.recovery_point_id #=> String
+    #   resp.recovery_point.recovery_point_create_time #=> Time
     #   resp.recovery_point.total_size_in_mega_bytes #=> Float
+    #   resp.recovery_point.namespace_name #=> String
     #   resp.recovery_point.workgroup_name #=> String
+    #   resp.recovery_point.namespace_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetRecoveryPoint AWS API Documentation
     #
@@ -2067,17 +2095,17 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.reservation.capacity #=> Integer
-    #   resp.reservation.end_date #=> Time
-    #   resp.reservation.offering.currency_code #=> String
-    #   resp.reservation.offering.duration #=> Integer
-    #   resp.reservation.offering.hourly_charge #=> Float
-    #   resp.reservation.offering.offering_id #=> String
-    #   resp.reservation.offering.offering_type #=> String, one of "ALL_UPFRONT", "NO_UPFRONT"
-    #   resp.reservation.offering.upfront_charge #=> Float
-    #   resp.reservation.reservation_arn #=> String
     #   resp.reservation.reservation_id #=> String
+    #   resp.reservation.reservation_arn #=> String
     #   resp.reservation.start_date #=> Time
+    #   resp.reservation.end_date #=> Time
+    #   resp.reservation.capacity #=> Integer
+    #   resp.reservation.offering.offering_id #=> String
+    #   resp.reservation.offering.duration #=> Integer
+    #   resp.reservation.offering.upfront_charge #=> Float
+    #   resp.reservation.offering.hourly_charge #=> Float
+    #   resp.reservation.offering.currency_code #=> String
+    #   resp.reservation.offering.offering_type #=> String, one of "ALL_UPFRONT", "NO_UPFRONT"
     #   resp.reservation.status #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetReservation AWS API Documentation
@@ -2107,12 +2135,12 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.reservation_offering.currency_code #=> String
-    #   resp.reservation_offering.duration #=> Integer
-    #   resp.reservation_offering.hourly_charge #=> Float
     #   resp.reservation_offering.offering_id #=> String
-    #   resp.reservation_offering.offering_type #=> String, one of "ALL_UPFRONT", "NO_UPFRONT"
+    #   resp.reservation_offering.duration #=> Integer
     #   resp.reservation_offering.upfront_charge #=> Float
+    #   resp.reservation_offering.hourly_charge #=> Float
+    #   resp.reservation_offering.currency_code #=> String
+    #   resp.reservation_offering.offering_type #=> String, one of "ALL_UPFRONT", "NO_UPFRONT"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetReservationOffering AWS API Documentation
     #
@@ -2140,8 +2168,8 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.resource_policy.policy #=> String
     #   resp.resource_policy.resource_arn #=> String
+    #   resp.resource_policy.policy #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetResourcePolicy AWS API Documentation
     #
@@ -2169,24 +2197,24 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.scheduled_action.end_time #=> Time
-    #   resp.scheduled_action.namespace_name #=> String
-    #   resp.scheduled_action.next_invocations #=> Array
-    #   resp.scheduled_action.next_invocations[0] #=> Time
-    #   resp.scheduled_action.role_arn #=> String
+    #   resp.scheduled_action.scheduled_action_name #=> String
     #   resp.scheduled_action.schedule.at #=> Time
     #   resp.scheduled_action.schedule.cron #=> String
     #   resp.scheduled_action.scheduled_action_description #=> String
-    #   resp.scheduled_action.scheduled_action_name #=> String
-    #   resp.scheduled_action.scheduled_action_uuid #=> String
-    #   resp.scheduled_action.start_time #=> Time
+    #   resp.scheduled_action.next_invocations #=> Array
+    #   resp.scheduled_action.next_invocations[0] #=> Time
+    #   resp.scheduled_action.role_arn #=> String
     #   resp.scheduled_action.state #=> String, one of "ACTIVE", "DISABLED"
+    #   resp.scheduled_action.start_time #=> Time
+    #   resp.scheduled_action.end_time #=> Time
     #   resp.scheduled_action.target_action.create_snapshot.namespace_name #=> String
-    #   resp.scheduled_action.target_action.create_snapshot.retention_period #=> Integer
     #   resp.scheduled_action.target_action.create_snapshot.snapshot_name_prefix #=> String
+    #   resp.scheduled_action.target_action.create_snapshot.retention_period #=> Integer
     #   resp.scheduled_action.target_action.create_snapshot.tags #=> Array
     #   resp.scheduled_action.target_action.create_snapshot.tags[0].key #=> String
     #   resp.scheduled_action.target_action.create_snapshot.tags[0].value #=> String
+    #   resp.scheduled_action.namespace_name #=> String
+    #   resp.scheduled_action.scheduled_action_uuid #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetScheduledAction AWS API Documentation
     #
@@ -2199,15 +2227,15 @@ module Aws::RedshiftServerless
 
     # Returns information about a specific snapshot.
     #
+    # @option params [String] :snapshot_name
+    #   The name of the snapshot to return.
+    #
     # @option params [String] :owner_account
     #   The owner Amazon Web Services account of a snapshot shared with
     #   another user.
     #
     # @option params [String] :snapshot_arn
     #   The Amazon Resource Name (ARN) of the snapshot to return.
-    #
-    # @option params [String] :snapshot_name
-    #   The name of the snapshot to return.
     #
     # @return [Types::GetSnapshotResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2216,37 +2244,37 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.get_snapshot({
+    #     snapshot_name: "String",
     #     owner_account: "String",
     #     snapshot_arn: "String",
-    #     snapshot_name: "String",
     #   })
     #
     # @example Response structure
     #
-    #   resp.snapshot.accounts_with_provisioned_restore_access #=> Array
-    #   resp.snapshot.accounts_with_provisioned_restore_access[0] #=> String
-    #   resp.snapshot.accounts_with_restore_access #=> Array
-    #   resp.snapshot.accounts_with_restore_access[0] #=> String
-    #   resp.snapshot.actual_incremental_backup_size_in_mega_bytes #=> Float
-    #   resp.snapshot.admin_password_secret_arn #=> String
-    #   resp.snapshot.admin_password_secret_kms_key_id #=> String
+    #   resp.snapshot.namespace_name #=> String
+    #   resp.snapshot.namespace_arn #=> String
+    #   resp.snapshot.snapshot_name #=> String
+    #   resp.snapshot.snapshot_create_time #=> Time
     #   resp.snapshot.admin_username #=> String
+    #   resp.snapshot.status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
+    #   resp.snapshot.kms_key_id #=> String
+    #   resp.snapshot.owner_account #=> String
+    #   resp.snapshot.total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshot.actual_incremental_backup_size_in_mega_bytes #=> Float
     #   resp.snapshot.backup_progress_in_mega_bytes #=> Float
     #   resp.snapshot.current_backup_rate_in_mega_bytes_per_second #=> Float
-    #   resp.snapshot.elapsed_time_in_seconds #=> Integer
     #   resp.snapshot.estimated_seconds_to_completion #=> Integer
-    #   resp.snapshot.kms_key_id #=> String
-    #   resp.snapshot.namespace_arn #=> String
-    #   resp.snapshot.namespace_name #=> String
-    #   resp.snapshot.owner_account #=> String
-    #   resp.snapshot.snapshot_arn #=> String
-    #   resp.snapshot.snapshot_create_time #=> Time
-    #   resp.snapshot.snapshot_name #=> String
-    #   resp.snapshot.snapshot_remaining_days #=> Integer
+    #   resp.snapshot.elapsed_time_in_seconds #=> Integer
     #   resp.snapshot.snapshot_retention_period #=> Integer
+    #   resp.snapshot.snapshot_remaining_days #=> Integer
     #   resp.snapshot.snapshot_retention_start_time #=> Time
-    #   resp.snapshot.status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
-    #   resp.snapshot.total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshot.snapshot_arn #=> String
+    #   resp.snapshot.accounts_with_restore_access #=> Array
+    #   resp.snapshot.accounts_with_restore_access[0] #=> String
+    #   resp.snapshot.accounts_with_provisioned_restore_access #=> Array
+    #   resp.snapshot.accounts_with_provisioned_restore_access[0] #=> String
+    #   resp.snapshot.admin_password_secret_arn #=> String
+    #   resp.snapshot.admin_password_secret_kms_key_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetSnapshot AWS API Documentation
     #
@@ -2274,22 +2302,22 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
+    #   resp.table_restore_status.table_restore_request_id #=> String
+    #   resp.table_restore_status.status #=> String
     #   resp.table_restore_status.message #=> String
-    #   resp.table_restore_status.namespace_name #=> String
-    #   resp.table_restore_status.new_table_name #=> String
-    #   resp.table_restore_status.progress_in_mega_bytes #=> Integer
-    #   resp.table_restore_status.recovery_point_id #=> String
     #   resp.table_restore_status.request_time #=> Time
+    #   resp.table_restore_status.namespace_name #=> String
+    #   resp.table_restore_status.workgroup_name #=> String
     #   resp.table_restore_status.snapshot_name #=> String
+    #   resp.table_restore_status.progress_in_mega_bytes #=> Integer
+    #   resp.table_restore_status.total_data_in_mega_bytes #=> Integer
     #   resp.table_restore_status.source_database_name #=> String
     #   resp.table_restore_status.source_schema_name #=> String
     #   resp.table_restore_status.source_table_name #=> String
-    #   resp.table_restore_status.status #=> String
-    #   resp.table_restore_status.table_restore_request_id #=> String
     #   resp.table_restore_status.target_database_name #=> String
     #   resp.table_restore_status.target_schema_name #=> String
-    #   resp.table_restore_status.total_data_in_mega_bytes #=> Integer
-    #   resp.table_restore_status.workgroup_name #=> String
+    #   resp.table_restore_status.new_table_name #=> String
+    #   resp.table_restore_status.recovery_point_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetTableRestoreStatus AWS API Documentation
     #
@@ -2318,10 +2346,10 @@ module Aws::RedshiftServerless
     # @example Response structure
     #
     #   resp.track.track_name #=> String
+    #   resp.track.workgroup_version #=> String
     #   resp.track.update_targets #=> Array
     #   resp.track.update_targets[0].track_name #=> String
     #   resp.track.update_targets[0].workgroup_version #=> String
-    #   resp.track.workgroup_version #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetTrack AWS API Documentation
     #
@@ -2349,13 +2377,13 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.usage_limit.amount #=> Integer
-    #   resp.usage_limit.breach_action #=> String, one of "log", "emit-metric", "deactivate"
-    #   resp.usage_limit.period #=> String, one of "daily", "weekly", "monthly"
-    #   resp.usage_limit.resource_arn #=> String
-    #   resp.usage_limit.usage_limit_arn #=> String
     #   resp.usage_limit.usage_limit_id #=> String
+    #   resp.usage_limit.usage_limit_arn #=> String
+    #   resp.usage_limit.resource_arn #=> String
     #   resp.usage_limit.usage_type #=> String, one of "serverless-compute", "cross-region-datasharing"
+    #   resp.usage_limit.amount #=> Integer
+    #   resp.usage_limit.period #=> String, one of "daily", "weekly", "monthly"
+    #   resp.usage_limit.breach_action #=> String, one of "log", "emit-metric", "deactivate"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetUsageLimit AWS API Documentation
     #
@@ -2383,48 +2411,48 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
+    #   resp.workgroup.workgroup_id #=> String
+    #   resp.workgroup.workgroup_arn #=> String
+    #   resp.workgroup.workgroup_name #=> String
+    #   resp.workgroup.namespace_name #=> String
     #   resp.workgroup.base_capacity #=> Integer
+    #   resp.workgroup.enhanced_vpc_routing #=> Boolean
     #   resp.workgroup.config_parameters #=> Array
     #   resp.workgroup.config_parameters[0].parameter_key #=> String
     #   resp.workgroup.config_parameters[0].parameter_value #=> String
-    #   resp.workgroup.creation_date #=> Time
-    #   resp.workgroup.cross_account_vpcs #=> Array
-    #   resp.workgroup.cross_account_vpcs[0] #=> String
-    #   resp.workgroup.custom_domain_certificate_arn #=> String
-    #   resp.workgroup.custom_domain_certificate_expiry_time #=> Time
-    #   resp.workgroup.custom_domain_name #=> String
+    #   resp.workgroup.security_group_ids #=> Array
+    #   resp.workgroup.security_group_ids[0] #=> String
+    #   resp.workgroup.subnet_ids #=> Array
+    #   resp.workgroup.subnet_ids[0] #=> String
+    #   resp.workgroup.status #=> String, one of "CREATING", "AVAILABLE", "MODIFYING", "DELETING"
     #   resp.workgroup.endpoint.address #=> String
     #   resp.workgroup.endpoint.port #=> Integer
     #   resp.workgroup.endpoint.vpc_endpoints #=> Array
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces #=> Array
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
     #   resp.workgroup.endpoint.vpc_endpoints[0].vpc_endpoint_id #=> String
     #   resp.workgroup.endpoint.vpc_endpoints[0].vpc_id #=> String
-    #   resp.workgroup.enhanced_vpc_routing #=> Boolean
-    #   resp.workgroup.extra_compute_for_automatic_optimization #=> Boolean
-    #   resp.workgroup.ip_address_type #=> String
-    #   resp.workgroup.max_capacity #=> Integer
-    #   resp.workgroup.namespace_name #=> String
-    #   resp.workgroup.patch_version #=> String
-    #   resp.workgroup.pending_track_name #=> String
-    #   resp.workgroup.port #=> Integer
-    #   resp.workgroup.price_performance_target.level #=> Integer
-    #   resp.workgroup.price_performance_target.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces #=> Array
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
     #   resp.workgroup.publicly_accessible #=> Boolean
-    #   resp.workgroup.security_group_ids #=> Array
-    #   resp.workgroup.security_group_ids[0] #=> String
-    #   resp.workgroup.status #=> String, one of "CREATING", "AVAILABLE", "MODIFYING", "DELETING"
-    #   resp.workgroup.subnet_ids #=> Array
-    #   resp.workgroup.subnet_ids[0] #=> String
-    #   resp.workgroup.track_name #=> String
-    #   resp.workgroup.workgroup_arn #=> String
-    #   resp.workgroup.workgroup_id #=> String
-    #   resp.workgroup.workgroup_name #=> String
+    #   resp.workgroup.creation_date #=> Time
+    #   resp.workgroup.port #=> Integer
+    #   resp.workgroup.custom_domain_name #=> String
+    #   resp.workgroup.custom_domain_certificate_arn #=> String
+    #   resp.workgroup.custom_domain_certificate_expiry_time #=> Time
     #   resp.workgroup.workgroup_version #=> String
+    #   resp.workgroup.patch_version #=> String
+    #   resp.workgroup.max_capacity #=> Integer
+    #   resp.workgroup.cross_account_vpcs #=> Array
+    #   resp.workgroup.cross_account_vpcs[0] #=> String
+    #   resp.workgroup.ip_address_type #=> String
+    #   resp.workgroup.price_performance_target.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.workgroup.price_performance_target.level #=> Integer
+    #   resp.workgroup.track_name #=> String
+    #   resp.workgroup.pending_track_name #=> String
+    #   resp.workgroup.extra_compute_for_automatic_optimization #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetWorkgroup AWS API Documentation
     #
@@ -2437,45 +2465,45 @@ module Aws::RedshiftServerless
 
     # Lists custom domain associations for Amazon Redshift Serverless.
     #
-    # @option params [String] :custom_domain_certificate_arn
-    #   The custom domain name’s certificate Amazon resource name (ARN).
-    #
-    # @option params [String] :custom_domain_name
-    #   The custom domain name associated with the workgroup.
-    #
-    # @option params [Integer] :max_results
-    #   An optional parameter that specifies the maximum number of results to
-    #   return. You can use `nextToken` to display the next page of results.
-    #
     # @option params [String] :next_token
     #   When `nextToken` is returned, there are more results available. The
     #   value of `nextToken` is a unique pagination token for each page. Make
     #   the call again using the returned token to retrieve the next page.
     #
+    # @option params [Integer] :max_results
+    #   An optional parameter that specifies the maximum number of results to
+    #   return. You can use `nextToken` to display the next page of results.
+    #
+    # @option params [String] :custom_domain_name
+    #   The custom domain name associated with the workgroup.
+    #
+    # @option params [String] :custom_domain_certificate_arn
+    #   The custom domain name’s certificate Amazon resource name (ARN).
+    #
     # @return [Types::ListCustomDomainAssociationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListCustomDomainAssociationsResponse#associations #associations} => Array&lt;Types::Association&gt;
     #   * {Types::ListCustomDomainAssociationsResponse#next_token #next_token} => String
+    #   * {Types::ListCustomDomainAssociationsResponse#associations #associations} => Array&lt;Types::Association&gt;
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_custom_domain_associations({
-    #     custom_domain_certificate_arn: "CustomDomainCertificateArnString",
-    #     custom_domain_name: "CustomDomainName",
-    #     max_results: 1,
     #     next_token: "PaginationToken",
+    #     max_results: 1,
+    #     custom_domain_name: "CustomDomainName",
+    #     custom_domain_certificate_arn: "CustomDomainCertificateArnString",
     #   })
     #
     # @example Response structure
     #
+    #   resp.next_token #=> String
     #   resp.associations #=> Array
     #   resp.associations[0].custom_domain_certificate_arn #=> String
     #   resp.associations[0].custom_domain_certificate_expiry_time #=> Time
     #   resp.associations[0].custom_domain_name #=> String
     #   resp.associations[0].workgroup_name #=> String
-    #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListCustomDomainAssociations AWS API Documentation
     #
@@ -2488,68 +2516,68 @@ module Aws::RedshiftServerless
 
     # Returns an array of `EndpointAccess` objects and relevant information.
     #
-    # @option params [Integer] :max_results
-    #   An optional parameter that specifies the maximum number of results to
-    #   return. You can use `nextToken` to display the next page of results.
-    #
     # @option params [String] :next_token
     #   If your initial `ListEndpointAccess` operation returns a `nextToken`,
     #   you can include the returned `nextToken` in following
     #   `ListEndpointAccess` operations, which returns results in the next
     #   page.
     #
-    # @option params [String] :owner_account
-    #   The owner Amazon Web Services account for the Amazon Redshift
-    #   Serverless workgroup.
+    # @option params [Integer] :max_results
+    #   An optional parameter that specifies the maximum number of results to
+    #   return. You can use `nextToken` to display the next page of results.
+    #
+    # @option params [String] :workgroup_name
+    #   The name of the workgroup associated with the VPC endpoint to return.
     #
     # @option params [String] :vpc_id
     #   The unique identifier of the virtual private cloud with access to
     #   Amazon Redshift Serverless.
     #
-    # @option params [String] :workgroup_name
-    #   The name of the workgroup associated with the VPC endpoint to return.
+    # @option params [String] :owner_account
+    #   The owner Amazon Web Services account for the Amazon Redshift
+    #   Serverless workgroup.
     #
     # @return [Types::ListEndpointAccessResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListEndpointAccessResponse#endpoints #endpoints} => Array&lt;Types::EndpointAccess&gt;
     #   * {Types::ListEndpointAccessResponse#next_token #next_token} => String
+    #   * {Types::ListEndpointAccessResponse#endpoints #endpoints} => Array&lt;Types::EndpointAccess&gt;
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_endpoint_access({
-    #     max_results: 1,
     #     next_token: "String",
-    #     owner_account: "OwnerAccount",
-    #     vpc_id: "String",
+    #     max_results: 1,
     #     workgroup_name: "String",
+    #     vpc_id: "String",
+    #     owner_account: "OwnerAccount",
     #   })
     #
     # @example Response structure
     #
+    #   resp.next_token #=> String
     #   resp.endpoints #=> Array
-    #   resp.endpoints[0].address #=> String
-    #   resp.endpoints[0].endpoint_arn #=> String
-    #   resp.endpoints[0].endpoint_create_time #=> Time
     #   resp.endpoints[0].endpoint_name #=> String
     #   resp.endpoints[0].endpoint_status #=> String
+    #   resp.endpoints[0].workgroup_name #=> String
+    #   resp.endpoints[0].endpoint_create_time #=> Time
     #   resp.endpoints[0].port #=> Integer
+    #   resp.endpoints[0].address #=> String
     #   resp.endpoints[0].subnet_ids #=> Array
     #   resp.endpoints[0].subnet_ids[0] #=> String
-    #   resp.endpoints[0].vpc_endpoint.network_interfaces #=> Array
-    #   resp.endpoints[0].vpc_endpoint.network_interfaces[0].availability_zone #=> String
-    #   resp.endpoints[0].vpc_endpoint.network_interfaces[0].ipv6_address #=> String
-    #   resp.endpoints[0].vpc_endpoint.network_interfaces[0].network_interface_id #=> String
-    #   resp.endpoints[0].vpc_endpoint.network_interfaces[0].private_ip_address #=> String
-    #   resp.endpoints[0].vpc_endpoint.network_interfaces[0].subnet_id #=> String
+    #   resp.endpoints[0].vpc_security_groups #=> Array
+    #   resp.endpoints[0].vpc_security_groups[0].vpc_security_group_id #=> String
+    #   resp.endpoints[0].vpc_security_groups[0].status #=> String
     #   resp.endpoints[0].vpc_endpoint.vpc_endpoint_id #=> String
     #   resp.endpoints[0].vpc_endpoint.vpc_id #=> String
-    #   resp.endpoints[0].vpc_security_groups #=> Array
-    #   resp.endpoints[0].vpc_security_groups[0].status #=> String
-    #   resp.endpoints[0].vpc_security_groups[0].vpc_security_group_id #=> String
-    #   resp.endpoints[0].workgroup_name #=> String
-    #   resp.next_token #=> String
+    #   resp.endpoints[0].vpc_endpoint.network_interfaces #=> Array
+    #   resp.endpoints[0].vpc_endpoint.network_interfaces[0].network_interface_id #=> String
+    #   resp.endpoints[0].vpc_endpoint.network_interfaces[0].subnet_id #=> String
+    #   resp.endpoints[0].vpc_endpoint.network_interfaces[0].private_ip_address #=> String
+    #   resp.endpoints[0].vpc_endpoint.network_interfaces[0].availability_zone #=> String
+    #   resp.endpoints[0].vpc_endpoint.network_interfaces[0].ipv6_address #=> String
+    #   resp.endpoints[0].endpoint_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListEndpointAccess AWS API Documentation
     #
@@ -2563,9 +2591,9 @@ module Aws::RedshiftServerless
     # Returns information about a list of specified managed workgroups in
     # your account.
     #
-    # @option params [Integer] :max_results
-    #   An optional parameter that specifies the maximum number of results to
-    #   return. You can use nextToken to display the next page of results.
+    # @option params [String] :source_arn
+    #   The Amazon Resource Name (ARN) for the managed workgroup in the Glue
+    #   Data Catalog.
     #
     # @option params [String] :next_token
     #   If your initial ListManagedWorkgroups operation returns a nextToken,
@@ -2573,34 +2601,34 @@ module Aws::RedshiftServerless
     #   ListManagedWorkgroups operations, which returns results in the next
     #   page.
     #
-    # @option params [String] :source_arn
-    #   The Amazon Resource Name (ARN) for the managed workgroup in the Glue
-    #   Data Catalog.
+    # @option params [Integer] :max_results
+    #   An optional parameter that specifies the maximum number of results to
+    #   return. You can use nextToken to display the next page of results.
     #
     # @return [Types::ListManagedWorkgroupsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListManagedWorkgroupsResponse#managed_workgroups #managed_workgroups} => Array&lt;Types::ManagedWorkgroupListItem&gt;
     #   * {Types::ListManagedWorkgroupsResponse#next_token #next_token} => String
+    #   * {Types::ListManagedWorkgroupsResponse#managed_workgroups #managed_workgroups} => Array&lt;Types::ManagedWorkgroupListItem&gt;
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_managed_workgroups({
-    #     max_results: 1,
-    #     next_token: "PaginationToken",
     #     source_arn: "SourceArn",
+    #     next_token: "PaginationToken",
+    #     max_results: 1,
     #   })
     #
     # @example Response structure
     #
+    #   resp.next_token #=> String
     #   resp.managed_workgroups #=> Array
-    #   resp.managed_workgroups[0].creation_date #=> Time
-    #   resp.managed_workgroups[0].managed_workgroup_id #=> String
     #   resp.managed_workgroups[0].managed_workgroup_name #=> String
+    #   resp.managed_workgroups[0].managed_workgroup_id #=> String
     #   resp.managed_workgroups[0].source_arn #=> String
     #   resp.managed_workgroups[0].status #=> String, one of "CREATING", "DELETING", "MODIFYING", "AVAILABLE", "NOT_AVAILABLE"
-    #   resp.next_token #=> String
+    #   resp.managed_workgroups[0].creation_date #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListManagedWorkgroups AWS API Documentation
     #
@@ -2613,57 +2641,62 @@ module Aws::RedshiftServerless
 
     # Returns information about a list of specified namespaces.
     #
-    # @option params [Integer] :max_results
-    #   An optional parameter that specifies the maximum number of results to
-    #   return. You can use `nextToken` to display the next page of results.
-    #
     # @option params [String] :next_token
     #   If your initial `ListNamespaces` operation returns a `nextToken`, you
     #   can include the returned `nextToken` in following `ListNamespaces`
     #   operations, which returns results in the next page.
     #
+    # @option params [Integer] :max_results
+    #   An optional parameter that specifies the maximum number of results to
+    #   return. You can use `nextToken` to display the next page of results.
+    #
     # @return [Types::ListNamespacesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListNamespacesResponse#namespaces #namespaces} => Array&lt;Types::Namespace&gt;
     #   * {Types::ListNamespacesResponse#next_token #next_token} => String
+    #   * {Types::ListNamespacesResponse#namespaces #namespaces} => Array&lt;Types::Namespace&gt;
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_namespaces({
-    #     max_results: 1,
     #     next_token: "String",
+    #     max_results: 1,
     #   })
     #
     # @example Response structure
     #
+    #   resp.next_token #=> String
     #   resp.namespaces #=> Array
-    #   resp.namespaces[0].admin_password_secret_arn #=> String
-    #   resp.namespaces[0].admin_password_secret_kms_key_id #=> String
-    #   resp.namespaces[0].admin_username #=> String
-    #   resp.namespaces[0].catalog_arn #=> String
-    #   resp.namespaces[0].creation_date #=> Time
-    #   resp.namespaces[0].db_name #=> String
-    #   resp.namespaces[0].default_iam_role_arn #=> String
-    #   resp.namespaces[0].iam_roles #=> Array
-    #   resp.namespaces[0].iam_roles[0] #=> String
-    #   resp.namespaces[0].kms_key_id #=> String
-    #   resp.namespaces[0].lakehouse_registration_status #=> String
-    #   resp.namespaces[0].log_exports #=> Array
-    #   resp.namespaces[0].log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
     #   resp.namespaces[0].namespace_arn #=> String
     #   resp.namespaces[0].namespace_id #=> String
     #   resp.namespaces[0].namespace_name #=> String
+    #   resp.namespaces[0].admin_username #=> String
+    #   resp.namespaces[0].db_name #=> String
+    #   resp.namespaces[0].kms_key_id #=> String
+    #   resp.namespaces[0].default_iam_role_arn #=> String
+    #   resp.namespaces[0].iam_roles #=> Array
+    #   resp.namespaces[0].iam_roles[0] #=> String
+    #   resp.namespaces[0].log_exports #=> Array
+    #   resp.namespaces[0].log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.namespaces[0].status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespaces[0].creation_date #=> Time
+    #   resp.namespaces[0].admin_password_secret_arn #=> String
+    #   resp.namespaces[0].admin_password_secret_kms_key_id #=> String
+    #   resp.namespaces[0].lakehouse_registration_status #=> String
+    #   resp.namespaces[0].catalog_arn #=> String
+    #   resp.namespaces[0].s3_table_publish_status.s3_tables #=> Array
+    #   resp.namespaces[0].s3_table_publish_status.s3_tables[0] #=> String
+    #   resp.namespaces[0].s3_table_publish_status.s3_table_namespace #=> String
+    #   resp.namespaces[0].s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
     #   resp.namespaces[0].s3_table_publish_status.enabled_all #=> Boolean
     #   resp.namespaces[0].s3_table_publish_status.last_ingestion_times #=> Hash
     #   resp.namespaces[0].s3_table_publish_status.last_ingestion_times["String"] #=> String
-    #   resp.namespaces[0].s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
-    #   resp.namespaces[0].s3_table_publish_status.s3_table_namespace #=> String
-    #   resp.namespaces[0].s3_table_publish_status.s3_tables #=> Array
-    #   resp.namespaces[0].s3_table_publish_status.s3_tables[0] #=> String
-    #   resp.namespaces[0].status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
-    #   resp.next_token #=> String
+    #   resp.namespaces[0].identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.namespaces[0].identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.namespaces[0].identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.namespaces[0].identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.namespaces[0].identity_configuration.system_roles_federation.inherited #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListNamespaces AWS API Documentation
     #
@@ -2676,57 +2709,57 @@ module Aws::RedshiftServerless
 
     # Returns an array of recovery points.
     #
-    # @option params [Time,DateTime,Date,Integer,String] :end_time
-    #   The time when creation of the recovery point finished.
-    #
-    # @option params [Integer] :max_results
-    #   An optional parameter that specifies the maximum number of results to
-    #   return. You can use `nextToken` to display the next page of results.
-    #
-    # @option params [String] :namespace_arn
-    #   The Amazon Resource Name (ARN) of the namespace from which to list
-    #   recovery points.
-    #
-    # @option params [String] :namespace_name
-    #   The name of the namespace to list recovery points for.
-    #
     # @option params [String] :next_token
     #   If your initial `ListRecoveryPoints` operation returns a `nextToken`,
     #   you can include the returned `nextToken` in following
     #   `ListRecoveryPoints` operations, which returns results in the next
     #   page.
     #
+    # @option params [Integer] :max_results
+    #   An optional parameter that specifies the maximum number of results to
+    #   return. You can use `nextToken` to display the next page of results.
+    #
     # @option params [Time,DateTime,Date,Integer,String] :start_time
     #   The time when the recovery point's creation was initiated.
     #
+    # @option params [Time,DateTime,Date,Integer,String] :end_time
+    #   The time when creation of the recovery point finished.
+    #
+    # @option params [String] :namespace_name
+    #   The name of the namespace to list recovery points for.
+    #
+    # @option params [String] :namespace_arn
+    #   The Amazon Resource Name (ARN) of the namespace from which to list
+    #   recovery points.
+    #
     # @return [Types::ListRecoveryPointsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListRecoveryPointsResponse#next_token #next_token} => String
     #   * {Types::ListRecoveryPointsResponse#recovery_points #recovery_points} => Array&lt;Types::RecoveryPoint&gt;
+    #   * {Types::ListRecoveryPointsResponse#next_token #next_token} => String
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_recovery_points({
-    #     end_time: Time.now,
-    #     max_results: 1,
-    #     namespace_arn: "String",
-    #     namespace_name: "NamespaceName",
     #     next_token: "String",
+    #     max_results: 1,
     #     start_time: Time.now,
+    #     end_time: Time.now,
+    #     namespace_name: "NamespaceName",
+    #     namespace_arn: "String",
     #   })
     #
     # @example Response structure
     #
-    #   resp.next_token #=> String
     #   resp.recovery_points #=> Array
-    #   resp.recovery_points[0].namespace_arn #=> String
-    #   resp.recovery_points[0].namespace_name #=> String
-    #   resp.recovery_points[0].recovery_point_create_time #=> Time
     #   resp.recovery_points[0].recovery_point_id #=> String
+    #   resp.recovery_points[0].recovery_point_create_time #=> Time
     #   resp.recovery_points[0].total_size_in_mega_bytes #=> Float
+    #   resp.recovery_points[0].namespace_name #=> String
     #   resp.recovery_points[0].workgroup_name #=> String
+    #   resp.recovery_points[0].namespace_arn #=> String
+    #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListRecoveryPoints AWS API Documentation
     #
@@ -2739,39 +2772,39 @@ module Aws::RedshiftServerless
 
     # Returns the current reservation offerings in your account.
     #
+    # @option params [String] :next_token
+    #   The token for the next set of items to return. (You received this
+    #   token from a previous call.)
+    #
     # @option params [Integer] :max_results
     #   The maximum number of items to return for this call. The call also
     #   returns a token that you can specify in a subsequent call to get the
     #   next set of results.
     #
-    # @option params [String] :next_token
-    #   The token for the next set of items to return. (You received this
-    #   token from a previous call.)
-    #
     # @return [Types::ListReservationOfferingsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListReservationOfferingsResponse#next_token #next_token} => String
     #   * {Types::ListReservationOfferingsResponse#reservation_offerings_list #reservation_offerings_list} => Array&lt;Types::ReservationOffering&gt;
+    #   * {Types::ListReservationOfferingsResponse#next_token #next_token} => String
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_reservation_offerings({
-    #     max_results: 1,
     #     next_token: "PaginationToken",
+    #     max_results: 1,
     #   })
     #
     # @example Response structure
     #
-    #   resp.next_token #=> String
     #   resp.reservation_offerings_list #=> Array
-    #   resp.reservation_offerings_list[0].currency_code #=> String
-    #   resp.reservation_offerings_list[0].duration #=> Integer
-    #   resp.reservation_offerings_list[0].hourly_charge #=> Float
     #   resp.reservation_offerings_list[0].offering_id #=> String
-    #   resp.reservation_offerings_list[0].offering_type #=> String, one of "ALL_UPFRONT", "NO_UPFRONT"
+    #   resp.reservation_offerings_list[0].duration #=> Integer
     #   resp.reservation_offerings_list[0].upfront_charge #=> Float
+    #   resp.reservation_offerings_list[0].hourly_charge #=> Float
+    #   resp.reservation_offerings_list[0].currency_code #=> String
+    #   resp.reservation_offerings_list[0].offering_type #=> String, one of "ALL_UPFRONT", "NO_UPFRONT"
+    #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListReservationOfferings AWS API Documentation
     #
@@ -2784,45 +2817,45 @@ module Aws::RedshiftServerless
 
     # Returns a list of Reservation objects.
     #
+    # @option params [String] :next_token
+    #   The token for the next set of items to return. (You received this
+    #   token from a previous call.)
+    #
     # @option params [Integer] :max_results
     #   The maximum number of items to return for this call. The call also
     #   returns a token that you can specify in a subsequent call to get the
     #   next set of results.
     #
-    # @option params [String] :next_token
-    #   The token for the next set of items to return. (You received this
-    #   token from a previous call.)
-    #
     # @return [Types::ListReservationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListReservationsResponse#next_token #next_token} => String
     #   * {Types::ListReservationsResponse#reservations_list #reservations_list} => Array&lt;Types::Reservation&gt;
+    #   * {Types::ListReservationsResponse#next_token #next_token} => String
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_reservations({
-    #     max_results: 1,
     #     next_token: "PaginationToken",
+    #     max_results: 1,
     #   })
     #
     # @example Response structure
     #
-    #   resp.next_token #=> String
     #   resp.reservations_list #=> Array
-    #   resp.reservations_list[0].capacity #=> Integer
-    #   resp.reservations_list[0].end_date #=> Time
-    #   resp.reservations_list[0].offering.currency_code #=> String
-    #   resp.reservations_list[0].offering.duration #=> Integer
-    #   resp.reservations_list[0].offering.hourly_charge #=> Float
-    #   resp.reservations_list[0].offering.offering_id #=> String
-    #   resp.reservations_list[0].offering.offering_type #=> String, one of "ALL_UPFRONT", "NO_UPFRONT"
-    #   resp.reservations_list[0].offering.upfront_charge #=> Float
-    #   resp.reservations_list[0].reservation_arn #=> String
     #   resp.reservations_list[0].reservation_id #=> String
+    #   resp.reservations_list[0].reservation_arn #=> String
     #   resp.reservations_list[0].start_date #=> Time
+    #   resp.reservations_list[0].end_date #=> Time
+    #   resp.reservations_list[0].capacity #=> Integer
+    #   resp.reservations_list[0].offering.offering_id #=> String
+    #   resp.reservations_list[0].offering.duration #=> Integer
+    #   resp.reservations_list[0].offering.upfront_charge #=> Float
+    #   resp.reservations_list[0].offering.hourly_charge #=> Float
+    #   resp.reservations_list[0].offering.currency_code #=> String
+    #   resp.reservations_list[0].offering.offering_type #=> String, one of "ALL_UPFRONT", "NO_UPFRONT"
     #   resp.reservations_list[0].status #=> String
+    #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListReservations AWS API Documentation
     #
@@ -2836,6 +2869,11 @@ module Aws::RedshiftServerless
     # Returns a list of scheduled actions. You can use the flags to filter
     # the list of returned scheduled actions.
     #
+    # @option params [String] :next_token
+    #   If `nextToken` is returned, there are more results available. The
+    #   value of `nextToken` is a unique pagination token for each page. Make
+    #   the call again using the returned token to retrieve the next page.
+    #
     # @option params [Integer] :max_results
     #   An optional parameter that specifies the maximum number of results to
     #   return. Use `nextToken` to display the next page of results.
@@ -2843,11 +2881,6 @@ module Aws::RedshiftServerless
     # @option params [String] :namespace_name
     #   The name of namespace associated with the scheduled action to
     #   retrieve.
-    #
-    # @option params [String] :next_token
-    #   If `nextToken` is returned, there are more results available. The
-    #   value of `nextToken` is a unique pagination token for each page. Make
-    #   the call again using the returned token to retrieve the next page.
     #
     # @return [Types::ListScheduledActionsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2859,9 +2892,9 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_scheduled_actions({
+    #     next_token: "PaginationToken",
     #     max_results: 1,
     #     namespace_name: "NamespaceName",
-    #     next_token: "PaginationToken",
     #   })
     #
     # @example Response structure
@@ -2882,10 +2915,6 @@ module Aws::RedshiftServerless
 
     # Returns a list of snapshot copy configurations.
     #
-    # @option params [Integer] :max_results
-    #   An optional parameter that specifies the maximum number of results to
-    #   return. You can use `nextToken` to display the next page of results.
-    #
     # @option params [String] :namespace_name
     #   The namespace from which to list all snapshot copy configurations.
     #
@@ -2893,6 +2922,10 @@ module Aws::RedshiftServerless
     #   If `nextToken` is returned, there are more results available. The
     #   value of `nextToken` is a unique pagination token for each page. Make
     #   the call again using the returned token to retrieve the next page.
+    #
+    # @option params [Integer] :max_results
+    #   An optional parameter that specifies the maximum number of results to
+    #   return. You can use `nextToken` to display the next page of results.
     #
     # @return [Types::ListSnapshotCopyConfigurationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2904,21 +2937,21 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_snapshot_copy_configurations({
-    #     max_results: 1,
     #     namespace_name: "NamespaceName",
     #     next_token: "PaginationToken",
+    #     max_results: 1,
     #   })
     #
     # @example Response structure
     #
     #   resp.next_token #=> String
     #   resp.snapshot_copy_configurations #=> Array
-    #   resp.snapshot_copy_configurations[0].destination_kms_key_id #=> String
-    #   resp.snapshot_copy_configurations[0].destination_region #=> String
-    #   resp.snapshot_copy_configurations[0].namespace_name #=> String
-    #   resp.snapshot_copy_configurations[0].snapshot_copy_configuration_arn #=> String
     #   resp.snapshot_copy_configurations[0].snapshot_copy_configuration_id #=> String
+    #   resp.snapshot_copy_configurations[0].snapshot_copy_configuration_arn #=> String
+    #   resp.snapshot_copy_configurations[0].namespace_name #=> String
+    #   resp.snapshot_copy_configurations[0].destination_region #=> String
     #   resp.snapshot_copy_configurations[0].snapshot_retention_period #=> Integer
+    #   resp.snapshot_copy_configurations[0].destination_kms_key_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListSnapshotCopyConfigurations AWS API Documentation
     #
@@ -2931,30 +2964,30 @@ module Aws::RedshiftServerless
 
     # Returns a list of snapshots.
     #
-    # @option params [Time,DateTime,Date,Integer,String] :end_time
-    #   The timestamp showing when the snapshot creation finished.
+    # @option params [String] :next_token
+    #   If `nextToken` is returned, there are more results available. The
+    #   value of `nextToken` is a unique pagination token for each page. Make
+    #   the call again using the returned token to retrieve the next page.
     #
     # @option params [Integer] :max_results
     #   An optional parameter that specifies the maximum number of results to
     #   return. You can use `nextToken` to display the next page of results.
     #
-    # @option params [String] :namespace_arn
-    #   The Amazon Resource Name (ARN) of the namespace from which to list all
-    #   snapshots.
-    #
     # @option params [String] :namespace_name
     #   The namespace from which to list all snapshots.
     #
-    # @option params [String] :next_token
-    #   If `nextToken` is returned, there are more results available. The
-    #   value of `nextToken` is a unique pagination token for each page. Make
-    #   the call again using the returned token to retrieve the next page.
+    # @option params [String] :namespace_arn
+    #   The Amazon Resource Name (ARN) of the namespace from which to list all
+    #   snapshots.
     #
     # @option params [String] :owner_account
     #   The owner Amazon Web Services account of the snapshot.
     #
     # @option params [Time,DateTime,Date,Integer,String] :start_time
     #   The time when the creation of the snapshot was initiated.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :end_time
+    #   The timestamp showing when the snapshot creation finished.
     #
     # @return [Types::ListSnapshotsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2966,43 +2999,43 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_snapshots({
-    #     end_time: Time.now,
-    #     max_results: 1,
-    #     namespace_arn: "String",
-    #     namespace_name: "String",
     #     next_token: "String",
+    #     max_results: 1,
+    #     namespace_name: "String",
+    #     namespace_arn: "String",
     #     owner_account: "String",
     #     start_time: Time.now,
+    #     end_time: Time.now,
     #   })
     #
     # @example Response structure
     #
     #   resp.next_token #=> String
     #   resp.snapshots #=> Array
-    #   resp.snapshots[0].accounts_with_provisioned_restore_access #=> Array
-    #   resp.snapshots[0].accounts_with_provisioned_restore_access[0] #=> String
-    #   resp.snapshots[0].accounts_with_restore_access #=> Array
-    #   resp.snapshots[0].accounts_with_restore_access[0] #=> String
-    #   resp.snapshots[0].actual_incremental_backup_size_in_mega_bytes #=> Float
-    #   resp.snapshots[0].admin_password_secret_arn #=> String
-    #   resp.snapshots[0].admin_password_secret_kms_key_id #=> String
+    #   resp.snapshots[0].namespace_name #=> String
+    #   resp.snapshots[0].namespace_arn #=> String
+    #   resp.snapshots[0].snapshot_name #=> String
+    #   resp.snapshots[0].snapshot_create_time #=> Time
     #   resp.snapshots[0].admin_username #=> String
+    #   resp.snapshots[0].status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
+    #   resp.snapshots[0].kms_key_id #=> String
+    #   resp.snapshots[0].owner_account #=> String
+    #   resp.snapshots[0].total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshots[0].actual_incremental_backup_size_in_mega_bytes #=> Float
     #   resp.snapshots[0].backup_progress_in_mega_bytes #=> Float
     #   resp.snapshots[0].current_backup_rate_in_mega_bytes_per_second #=> Float
-    #   resp.snapshots[0].elapsed_time_in_seconds #=> Integer
     #   resp.snapshots[0].estimated_seconds_to_completion #=> Integer
-    #   resp.snapshots[0].kms_key_id #=> String
-    #   resp.snapshots[0].namespace_arn #=> String
-    #   resp.snapshots[0].namespace_name #=> String
-    #   resp.snapshots[0].owner_account #=> String
-    #   resp.snapshots[0].snapshot_arn #=> String
-    #   resp.snapshots[0].snapshot_create_time #=> Time
-    #   resp.snapshots[0].snapshot_name #=> String
-    #   resp.snapshots[0].snapshot_remaining_days #=> Integer
+    #   resp.snapshots[0].elapsed_time_in_seconds #=> Integer
     #   resp.snapshots[0].snapshot_retention_period #=> Integer
+    #   resp.snapshots[0].snapshot_remaining_days #=> Integer
     #   resp.snapshots[0].snapshot_retention_start_time #=> Time
-    #   resp.snapshots[0].status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
-    #   resp.snapshots[0].total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshots[0].snapshot_arn #=> String
+    #   resp.snapshots[0].accounts_with_restore_access #=> Array
+    #   resp.snapshots[0].accounts_with_restore_access[0] #=> String
+    #   resp.snapshots[0].accounts_with_provisioned_restore_access #=> Array
+    #   resp.snapshots[0].accounts_with_provisioned_restore_access[0] #=> String
+    #   resp.snapshots[0].admin_password_secret_arn #=> String
+    #   resp.snapshots[0].admin_password_secret_kms_key_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListSnapshots AWS API Documentation
     #
@@ -3015,6 +3048,12 @@ module Aws::RedshiftServerless
 
     # Returns information about an array of `TableRestoreStatus` objects.
     #
+    # @option params [String] :next_token
+    #   If your initial `ListTableRestoreStatus` operation returns a
+    #   nextToken, you can include the returned `nextToken` in following
+    #   `ListTableRestoreStatus` operations. This will return results on the
+    #   next page.
+    #
     # @option params [Integer] :max_results
     #   An optional parameter that specifies the maximum number of results to
     #   return. You can use nextToken to display the next page of results.
@@ -3022,12 +3061,6 @@ module Aws::RedshiftServerless
     # @option params [String] :namespace_name
     #   The namespace from which to list all of the statuses of
     #   `RestoreTableFromSnapshot` operations .
-    #
-    # @option params [String] :next_token
-    #   If your initial `ListTableRestoreStatus` operation returns a
-    #   nextToken, you can include the returned `nextToken` in following
-    #   `ListTableRestoreStatus` operations. This will return results on the
-    #   next page.
     #
     # @option params [String] :workgroup_name
     #   The workgroup from which to list all of the statuses of
@@ -3043,9 +3076,9 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_table_restore_status({
+    #     next_token: "PaginationToken",
     #     max_results: 1,
     #     namespace_name: "String",
-    #     next_token: "PaginationToken",
     #     workgroup_name: "String",
     #   })
     #
@@ -3053,22 +3086,22 @@ module Aws::RedshiftServerless
     #
     #   resp.next_token #=> String
     #   resp.table_restore_statuses #=> Array
+    #   resp.table_restore_statuses[0].table_restore_request_id #=> String
+    #   resp.table_restore_statuses[0].status #=> String
     #   resp.table_restore_statuses[0].message #=> String
-    #   resp.table_restore_statuses[0].namespace_name #=> String
-    #   resp.table_restore_statuses[0].new_table_name #=> String
-    #   resp.table_restore_statuses[0].progress_in_mega_bytes #=> Integer
-    #   resp.table_restore_statuses[0].recovery_point_id #=> String
     #   resp.table_restore_statuses[0].request_time #=> Time
+    #   resp.table_restore_statuses[0].namespace_name #=> String
+    #   resp.table_restore_statuses[0].workgroup_name #=> String
     #   resp.table_restore_statuses[0].snapshot_name #=> String
+    #   resp.table_restore_statuses[0].progress_in_mega_bytes #=> Integer
+    #   resp.table_restore_statuses[0].total_data_in_mega_bytes #=> Integer
     #   resp.table_restore_statuses[0].source_database_name #=> String
     #   resp.table_restore_statuses[0].source_schema_name #=> String
     #   resp.table_restore_statuses[0].source_table_name #=> String
-    #   resp.table_restore_statuses[0].status #=> String
-    #   resp.table_restore_statuses[0].table_restore_request_id #=> String
     #   resp.table_restore_statuses[0].target_database_name #=> String
     #   resp.table_restore_statuses[0].target_schema_name #=> String
-    #   resp.table_restore_statuses[0].total_data_in_mega_bytes #=> Integer
-    #   resp.table_restore_statuses[0].workgroup_name #=> String
+    #   resp.table_restore_statuses[0].new_table_name #=> String
+    #   resp.table_restore_statuses[0].recovery_point_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListTableRestoreStatus AWS API Documentation
     #
@@ -3111,6 +3144,12 @@ module Aws::RedshiftServerless
 
     # List the Amazon Redshift Serverless versions.
     #
+    # @option params [String] :next_token
+    #   If your initial `ListTracksRequest` operation returns a `nextToken`,
+    #   you can include the returned `nextToken` in following
+    #   `ListTracksRequest` operations, which returns results in the next
+    #   page.
+    #
     # @option params [Integer] :max_results
     #   The maximum number of response records to return in each call. If the
     #   number of remaining response records exceeds the specified MaxRecords
@@ -3118,35 +3157,29 @@ module Aws::RedshiftServerless
     #   retrieve the next set of records by retrying the command with the
     #   returned marker value.
     #
-    # @option params [String] :next_token
-    #   If your initial `ListTracksRequest` operation returns a `nextToken`,
-    #   you can include the returned `nextToken` in following
-    #   `ListTracksRequest` operations, which returns results in the next
-    #   page.
-    #
     # @return [Types::ListTracksResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListTracksResponse#next_token #next_token} => String
     #   * {Types::ListTracksResponse#tracks #tracks} => Array&lt;Types::ServerlessTrack&gt;
+    #   * {Types::ListTracksResponse#next_token #next_token} => String
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_tracks({
-    #     max_results: 1,
     #     next_token: "PaginationToken",
+    #     max_results: 1,
     #   })
     #
     # @example Response structure
     #
-    #   resp.next_token #=> String
     #   resp.tracks #=> Array
     #   resp.tracks[0].track_name #=> String
+    #   resp.tracks[0].workgroup_version #=> String
     #   resp.tracks[0].update_targets #=> Array
     #   resp.tracks[0].update_targets[0].track_name #=> String
     #   resp.tracks[0].update_targets[0].workgroup_version #=> String
-    #   resp.tracks[0].workgroup_version #=> String
+    #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListTracks AWS API Documentation
     #
@@ -3159,16 +3192,6 @@ module Aws::RedshiftServerless
 
     # Lists all usage limits within Amazon Redshift Serverless.
     #
-    # @option params [Integer] :max_results
-    #   An optional parameter that specifies the maximum number of results to
-    #   return. You can use `nextToken` to get the next page of results. The
-    #   default is 100.
-    #
-    # @option params [String] :next_token
-    #   If your initial `ListUsageLimits` operation returns a `nextToken`, you
-    #   can include the returned `nextToken` in following `ListUsageLimits`
-    #   operations, which returns results in the next page.
-    #
     # @option params [String] :resource_arn
     #   The Amazon Resource Name (ARN) associated with the resource whose
     #   usage limits you want to list.
@@ -3176,33 +3199,43 @@ module Aws::RedshiftServerless
     # @option params [String] :usage_type
     #   The Amazon Redshift Serverless feature whose limits you want to see.
     #
+    # @option params [String] :next_token
+    #   If your initial `ListUsageLimits` operation returns a `nextToken`, you
+    #   can include the returned `nextToken` in following `ListUsageLimits`
+    #   operations, which returns results in the next page.
+    #
+    # @option params [Integer] :max_results
+    #   An optional parameter that specifies the maximum number of results to
+    #   return. You can use `nextToken` to get the next page of results. The
+    #   default is 100.
+    #
     # @return [Types::ListUsageLimitsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListUsageLimitsResponse#next_token #next_token} => String
     #   * {Types::ListUsageLimitsResponse#usage_limits #usage_limits} => Array&lt;Types::UsageLimit&gt;
+    #   * {Types::ListUsageLimitsResponse#next_token #next_token} => String
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_usage_limits({
-    #     max_results: 1,
-    #     next_token: "PaginationToken",
     #     resource_arn: "String",
     #     usage_type: "serverless-compute", # accepts serverless-compute, cross-region-datasharing
+    #     next_token: "PaginationToken",
+    #     max_results: 1,
     #   })
     #
     # @example Response structure
     #
-    #   resp.next_token #=> String
     #   resp.usage_limits #=> Array
-    #   resp.usage_limits[0].amount #=> Integer
-    #   resp.usage_limits[0].breach_action #=> String, one of "log", "emit-metric", "deactivate"
-    #   resp.usage_limits[0].period #=> String, one of "daily", "weekly", "monthly"
-    #   resp.usage_limits[0].resource_arn #=> String
-    #   resp.usage_limits[0].usage_limit_arn #=> String
     #   resp.usage_limits[0].usage_limit_id #=> String
+    #   resp.usage_limits[0].usage_limit_arn #=> String
+    #   resp.usage_limits[0].resource_arn #=> String
     #   resp.usage_limits[0].usage_type #=> String, one of "serverless-compute", "cross-region-datasharing"
+    #   resp.usage_limits[0].amount #=> Integer
+    #   resp.usage_limits[0].period #=> String, one of "daily", "weekly", "monthly"
+    #   resp.usage_limits[0].breach_action #=> String, one of "log", "emit-metric", "deactivate"
+    #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListUsageLimits AWS API Documentation
     #
@@ -3215,14 +3248,14 @@ module Aws::RedshiftServerless
 
     # Returns information about a list of specified workgroups.
     #
-    # @option params [Integer] :max_results
-    #   An optional parameter that specifies the maximum number of results to
-    #   return. You can use `nextToken` to display the next page of results.
-    #
     # @option params [String] :next_token
     #   If your initial ListWorkgroups operation returns a `nextToken`, you
     #   can include the returned `nextToken` in following ListNamespaces
     #   operations, which returns results in the next page.
+    #
+    # @option params [Integer] :max_results
+    #   An optional parameter that specifies the maximum number of results to
+    #   return. You can use `nextToken` to display the next page of results.
     #
     # @option params [String] :owner_account
     #   The owner Amazon Web Services account for the Amazon Redshift
@@ -3238,8 +3271,8 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_workgroups({
-    #     max_results: 1,
     #     next_token: "String",
+    #     max_results: 1,
     #     owner_account: "OwnerAccount",
     #   })
     #
@@ -3247,48 +3280,48 @@ module Aws::RedshiftServerless
     #
     #   resp.next_token #=> String
     #   resp.workgroups #=> Array
+    #   resp.workgroups[0].workgroup_id #=> String
+    #   resp.workgroups[0].workgroup_arn #=> String
+    #   resp.workgroups[0].workgroup_name #=> String
+    #   resp.workgroups[0].namespace_name #=> String
     #   resp.workgroups[0].base_capacity #=> Integer
+    #   resp.workgroups[0].enhanced_vpc_routing #=> Boolean
     #   resp.workgroups[0].config_parameters #=> Array
     #   resp.workgroups[0].config_parameters[0].parameter_key #=> String
     #   resp.workgroups[0].config_parameters[0].parameter_value #=> String
-    #   resp.workgroups[0].creation_date #=> Time
-    #   resp.workgroups[0].cross_account_vpcs #=> Array
-    #   resp.workgroups[0].cross_account_vpcs[0] #=> String
-    #   resp.workgroups[0].custom_domain_certificate_arn #=> String
-    #   resp.workgroups[0].custom_domain_certificate_expiry_time #=> Time
-    #   resp.workgroups[0].custom_domain_name #=> String
+    #   resp.workgroups[0].security_group_ids #=> Array
+    #   resp.workgroups[0].security_group_ids[0] #=> String
+    #   resp.workgroups[0].subnet_ids #=> Array
+    #   resp.workgroups[0].subnet_ids[0] #=> String
+    #   resp.workgroups[0].status #=> String, one of "CREATING", "AVAILABLE", "MODIFYING", "DELETING"
     #   resp.workgroups[0].endpoint.address #=> String
     #   resp.workgroups[0].endpoint.port #=> Integer
     #   resp.workgroups[0].endpoint.vpc_endpoints #=> Array
-    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces #=> Array
-    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
-    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
-    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
-    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
-    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
     #   resp.workgroups[0].endpoint.vpc_endpoints[0].vpc_endpoint_id #=> String
     #   resp.workgroups[0].endpoint.vpc_endpoints[0].vpc_id #=> String
-    #   resp.workgroups[0].enhanced_vpc_routing #=> Boolean
-    #   resp.workgroups[0].extra_compute_for_automatic_optimization #=> Boolean
-    #   resp.workgroups[0].ip_address_type #=> String
-    #   resp.workgroups[0].max_capacity #=> Integer
-    #   resp.workgroups[0].namespace_name #=> String
-    #   resp.workgroups[0].patch_version #=> String
-    #   resp.workgroups[0].pending_track_name #=> String
-    #   resp.workgroups[0].port #=> Integer
-    #   resp.workgroups[0].price_performance_target.level #=> Integer
-    #   resp.workgroups[0].price_performance_target.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces #=> Array
+    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
+    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
+    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
+    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
+    #   resp.workgroups[0].endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
     #   resp.workgroups[0].publicly_accessible #=> Boolean
-    #   resp.workgroups[0].security_group_ids #=> Array
-    #   resp.workgroups[0].security_group_ids[0] #=> String
-    #   resp.workgroups[0].status #=> String, one of "CREATING", "AVAILABLE", "MODIFYING", "DELETING"
-    #   resp.workgroups[0].subnet_ids #=> Array
-    #   resp.workgroups[0].subnet_ids[0] #=> String
-    #   resp.workgroups[0].track_name #=> String
-    #   resp.workgroups[0].workgroup_arn #=> String
-    #   resp.workgroups[0].workgroup_id #=> String
-    #   resp.workgroups[0].workgroup_name #=> String
+    #   resp.workgroups[0].creation_date #=> Time
+    #   resp.workgroups[0].port #=> Integer
+    #   resp.workgroups[0].custom_domain_name #=> String
+    #   resp.workgroups[0].custom_domain_certificate_arn #=> String
+    #   resp.workgroups[0].custom_domain_certificate_expiry_time #=> Time
     #   resp.workgroups[0].workgroup_version #=> String
+    #   resp.workgroups[0].patch_version #=> String
+    #   resp.workgroups[0].max_capacity #=> Integer
+    #   resp.workgroups[0].cross_account_vpcs #=> Array
+    #   resp.workgroups[0].cross_account_vpcs[0] #=> String
+    #   resp.workgroups[0].ip_address_type #=> String
+    #   resp.workgroups[0].price_performance_target.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.workgroups[0].price_performance_target.level #=> Integer
+    #   resp.workgroups[0].track_name #=> String
+    #   resp.workgroups[0].pending_track_name #=> String
+    #   resp.workgroups[0].extra_compute_for_automatic_optimization #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListWorkgroups AWS API Documentation
     #
@@ -3302,6 +3335,10 @@ module Aws::RedshiftServerless
     # Creates or updates a resource policy. Currently, you can use policies
     # to share snapshots across Amazon Web Services accounts.
     #
+    # @option params [required, String] :resource_arn
+    #   The Amazon Resource Name (ARN) of the account to create or update a
+    #   resource policy for.
+    #
     # @option params [required, String] :policy
     #   The policy to create or update. For example, the following policy
     #   grants a user authorization to restore a snapshot.
@@ -3312,10 +3349,6 @@ module Aws::RedshiftServerless
     #   ["redshift-serverless:RestoreFromSnapshot"] , "Effect": "Allow"
     #   }]}"`
     #
-    # @option params [required, String] :resource_arn
-    #   The Amazon Resource Name (ARN) of the account to create or update a
-    #   resource policy for.
-    #
     # @return [Types::PutResourcePolicyResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::PutResourcePolicyResponse#resource_policy #resource_policy} => Types::ResourcePolicy
@@ -3323,14 +3356,14 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.put_resource_policy({
-    #     policy: "String", # required
     #     resource_arn: "String", # required
+    #     policy: "String", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.resource_policy.policy #=> String
     #   resp.resource_policy.resource_arn #=> String
+    #   resp.resource_policy.policy #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/PutResourcePolicy AWS API Documentation
     #
@@ -3343,6 +3376,15 @@ module Aws::RedshiftServerless
 
     # Restore the data from a recovery point.
     #
+    # @option params [required, String] :recovery_point_id
+    #   The unique identifier of the recovery point to restore from.
+    #
+    # @option params [required, String] :namespace_name
+    #   The name of the namespace to restore data into.
+    #
+    # @option params [required, String] :workgroup_name
+    #   The name of the workgroup used to restore data.
+    #
     # @option params [Boolean] :maintain_integration
     #   If `true`, maintain existing data sharing, zero-ETL and S3 event
     #   integrations when restoring. Otherwise, integrations will not be
@@ -3351,56 +3393,52 @@ module Aws::RedshiftServerless
     #
     #   Default: true
     #
-    # @option params [required, String] :namespace_name
-    #   The name of the namespace to restore data into.
-    #
-    # @option params [required, String] :recovery_point_id
-    #   The unique identifier of the recovery point to restore from.
-    #
-    # @option params [required, String] :workgroup_name
-    #   The name of the workgroup used to restore data.
-    #
     # @return [Types::RestoreFromRecoveryPointResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::RestoreFromRecoveryPointResponse#namespace #namespace} => Types::Namespace
     #   * {Types::RestoreFromRecoveryPointResponse#recovery_point_id #recovery_point_id} => String
+    #   * {Types::RestoreFromRecoveryPointResponse#namespace #namespace} => Types::Namespace
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.restore_from_recovery_point({
-    #     maintain_integration: false,
-    #     namespace_name: "NamespaceName", # required
     #     recovery_point_id: "String", # required
+    #     namespace_name: "NamespaceName", # required
     #     workgroup_name: "WorkgroupName", # required
+    #     maintain_integration: false,
     #   })
     #
     # @example Response structure
     #
-    #   resp.namespace.admin_password_secret_arn #=> String
-    #   resp.namespace.admin_password_secret_kms_key_id #=> String
-    #   resp.namespace.admin_username #=> String
-    #   resp.namespace.catalog_arn #=> String
-    #   resp.namespace.creation_date #=> Time
-    #   resp.namespace.db_name #=> String
-    #   resp.namespace.default_iam_role_arn #=> String
-    #   resp.namespace.iam_roles #=> Array
-    #   resp.namespace.iam_roles[0] #=> String
-    #   resp.namespace.kms_key_id #=> String
-    #   resp.namespace.lakehouse_registration_status #=> String
-    #   resp.namespace.log_exports #=> Array
-    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.recovery_point_id #=> String
     #   resp.namespace.namespace_arn #=> String
     #   resp.namespace.namespace_id #=> String
     #   resp.namespace.namespace_name #=> String
+    #   resp.namespace.admin_username #=> String
+    #   resp.namespace.db_name #=> String
+    #   resp.namespace.kms_key_id #=> String
+    #   resp.namespace.default_iam_role_arn #=> String
+    #   resp.namespace.iam_roles #=> Array
+    #   resp.namespace.iam_roles[0] #=> String
+    #   resp.namespace.log_exports #=> Array
+    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespace.creation_date #=> Time
+    #   resp.namespace.admin_password_secret_arn #=> String
+    #   resp.namespace.admin_password_secret_kms_key_id #=> String
+    #   resp.namespace.lakehouse_registration_status #=> String
+    #   resp.namespace.catalog_arn #=> String
+    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
+    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
     #   resp.namespace.s3_table_publish_status.enabled_all #=> Boolean
     #   resp.namespace.s3_table_publish_status.last_ingestion_times #=> Hash
     #   resp.namespace.s3_table_publish_status.last_ingestion_times["String"] #=> String
-    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
-    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
-    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
-    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
-    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
-    #   resp.recovery_point_id #=> String
+    #   resp.namespace.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.namespace.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.namespace.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.namespace.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.namespace.identity_configuration.system_roles_federation.inherited #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RestoreFromRecoveryPoint AWS API Documentation
     #
@@ -3412,6 +3450,33 @@ module Aws::RedshiftServerless
     end
 
     # Restores a namespace from a snapshot.
+    #
+    # @option params [required, String] :namespace_name
+    #   The name of the namespace to restore the snapshot to.
+    #
+    # @option params [required, String] :workgroup_name
+    #   The name of the workgroup used to restore the snapshot.
+    #
+    # @option params [String] :snapshot_name
+    #   The name of the snapshot to restore from. Must not be specified at the
+    #   same time as `snapshotArn`.
+    #
+    # @option params [String] :snapshot_arn
+    #   The Amazon Resource Name (ARN) of the snapshot to restore from.
+    #   Required if restoring from a provisioned cluster to Amazon Redshift
+    #   Serverless. Must not be specified at the same time as `snapshotName`.
+    #
+    #   The format of the ARN is
+    #   arn:aws:redshift:&lt;region&gt;:&lt;account\_id&gt;:snapshot:&lt;cluster\_identifier&gt;/&lt;snapshot\_identifier&gt;.
+    #
+    # @option params [String] :owner_account
+    #   The Amazon Web Services account that owns the snapshot.
+    #
+    # @option params [Boolean] :manage_admin_password
+    #   If `true`, Amazon Redshift uses Secrets Manager to manage the restored
+    #   snapshot's admin credentials. If `MmanageAdminPassword` is false or
+    #   not set, Amazon Redshift uses the admin credentials that the namespace
+    #   or cluster had at the time the snapshot was taken.
     #
     # @option params [String] :admin_password_secret_kms_key_id
     #   The ID of the Key Management Service (KMS) key used to encrypt and
@@ -3425,80 +3490,58 @@ module Aws::RedshiftServerless
     #
     #   Default: true
     #
-    # @option params [Boolean] :manage_admin_password
-    #   If `true`, Amazon Redshift uses Secrets Manager to manage the restored
-    #   snapshot's admin credentials. If `MmanageAdminPassword` is false or
-    #   not set, Amazon Redshift uses the admin credentials that the namespace
-    #   or cluster had at the time the snapshot was taken.
-    #
-    # @option params [required, String] :namespace_name
-    #   The name of the namespace to restore the snapshot to.
-    #
-    # @option params [String] :owner_account
-    #   The Amazon Web Services account that owns the snapshot.
-    #
-    # @option params [String] :snapshot_arn
-    #   The Amazon Resource Name (ARN) of the snapshot to restore from.
-    #   Required if restoring from a provisioned cluster to Amazon Redshift
-    #   Serverless. Must not be specified at the same time as `snapshotName`.
-    #
-    #   The format of the ARN is
-    #   arn:aws:redshift:&lt;region&gt;:&lt;account\_id&gt;:snapshot:&lt;cluster\_identifier&gt;/&lt;snapshot\_identifier&gt;.
-    #
-    # @option params [String] :snapshot_name
-    #   The name of the snapshot to restore from. Must not be specified at the
-    #   same time as `snapshotArn`.
-    #
-    # @option params [required, String] :workgroup_name
-    #   The name of the workgroup used to restore the snapshot.
-    #
     # @return [Types::RestoreFromSnapshotResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::RestoreFromSnapshotResponse#namespace #namespace} => Types::Namespace
-    #   * {Types::RestoreFromSnapshotResponse#owner_account #owner_account} => String
     #   * {Types::RestoreFromSnapshotResponse#snapshot_name #snapshot_name} => String
+    #   * {Types::RestoreFromSnapshotResponse#owner_account #owner_account} => String
+    #   * {Types::RestoreFromSnapshotResponse#namespace #namespace} => Types::Namespace
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.restore_from_snapshot({
+    #     namespace_name: "NamespaceName", # required
+    #     workgroup_name: "WorkgroupName", # required
+    #     snapshot_name: "String",
+    #     snapshot_arn: "String",
+    #     owner_account: "String",
+    #     manage_admin_password: false,
     #     admin_password_secret_kms_key_id: "KmsKeyId",
     #     maintain_integration: false,
-    #     manage_admin_password: false,
-    #     namespace_name: "NamespaceName", # required
-    #     owner_account: "String",
-    #     snapshot_arn: "String",
-    #     snapshot_name: "String",
-    #     workgroup_name: "WorkgroupName", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.namespace.admin_password_secret_arn #=> String
-    #   resp.namespace.admin_password_secret_kms_key_id #=> String
-    #   resp.namespace.admin_username #=> String
-    #   resp.namespace.catalog_arn #=> String
-    #   resp.namespace.creation_date #=> Time
-    #   resp.namespace.db_name #=> String
-    #   resp.namespace.default_iam_role_arn #=> String
-    #   resp.namespace.iam_roles #=> Array
-    #   resp.namespace.iam_roles[0] #=> String
-    #   resp.namespace.kms_key_id #=> String
-    #   resp.namespace.lakehouse_registration_status #=> String
-    #   resp.namespace.log_exports #=> Array
-    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.snapshot_name #=> String
+    #   resp.owner_account #=> String
     #   resp.namespace.namespace_arn #=> String
     #   resp.namespace.namespace_id #=> String
     #   resp.namespace.namespace_name #=> String
+    #   resp.namespace.admin_username #=> String
+    #   resp.namespace.db_name #=> String
+    #   resp.namespace.kms_key_id #=> String
+    #   resp.namespace.default_iam_role_arn #=> String
+    #   resp.namespace.iam_roles #=> Array
+    #   resp.namespace.iam_roles[0] #=> String
+    #   resp.namespace.log_exports #=> Array
+    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespace.creation_date #=> Time
+    #   resp.namespace.admin_password_secret_arn #=> String
+    #   resp.namespace.admin_password_secret_kms_key_id #=> String
+    #   resp.namespace.lakehouse_registration_status #=> String
+    #   resp.namespace.catalog_arn #=> String
+    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
+    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
     #   resp.namespace.s3_table_publish_status.enabled_all #=> Boolean
     #   resp.namespace.s3_table_publish_status.last_ingestion_times #=> Hash
     #   resp.namespace.s3_table_publish_status.last_ingestion_times["String"] #=> String
-    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
-    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
-    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
-    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
-    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
-    #   resp.owner_account #=> String
-    #   resp.snapshot_name #=> String
+    #   resp.namespace.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.namespace.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.namespace.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.namespace.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.namespace.identity_configuration.system_roles_federation.inherited #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RestoreFromSnapshot AWS API Documentation
     #
@@ -3513,16 +3556,11 @@ module Aws::RedshiftServerless
     # Serverless instance. You can't use this operation to restore tables
     # with interleaved sort keys.
     #
-    # @option params [Boolean] :activate_case_sensitive_identifier
-    #   Indicates whether name identifiers for database, schema, and table are
-    #   case sensitive. If true, the names are case sensitive. If false, the
-    #   names are not case sensitive. The default is false.
-    #
     # @option params [required, String] :namespace_name
     #   Namespace of the recovery point to restore from.
     #
-    # @option params [required, String] :new_table_name
-    #   The name of the table to create from the restore operation.
+    # @option params [required, String] :workgroup_name
+    #   The workgroup to restore the table to.
     #
     # @option params [required, String] :recovery_point_id
     #   The ID of the recovery point to restore the table from.
@@ -3543,8 +3581,13 @@ module Aws::RedshiftServerless
     # @option params [String] :target_schema_name
     #   The name of the schema to restore the table to.
     #
-    # @option params [required, String] :workgroup_name
-    #   The workgroup to restore the table to.
+    # @option params [required, String] :new_table_name
+    #   The name of the table to create from the restore operation.
+    #
+    # @option params [Boolean] :activate_case_sensitive_identifier
+    #   Indicates whether name identifiers for database, schema, and table are
+    #   case sensitive. If true, the names are case sensitive. If false, the
+    #   names are not case sensitive. The default is false.
     #
     # @return [Types::RestoreTableFromRecoveryPointResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -3553,36 +3596,36 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.restore_table_from_recovery_point({
-    #     activate_case_sensitive_identifier: false,
     #     namespace_name: "String", # required
-    #     new_table_name: "String", # required
+    #     workgroup_name: "String", # required
     #     recovery_point_id: "String", # required
     #     source_database_name: "String", # required
     #     source_schema_name: "String",
     #     source_table_name: "String", # required
     #     target_database_name: "String",
     #     target_schema_name: "String",
-    #     workgroup_name: "String", # required
+    #     new_table_name: "String", # required
+    #     activate_case_sensitive_identifier: false,
     #   })
     #
     # @example Response structure
     #
+    #   resp.table_restore_status.table_restore_request_id #=> String
+    #   resp.table_restore_status.status #=> String
     #   resp.table_restore_status.message #=> String
-    #   resp.table_restore_status.namespace_name #=> String
-    #   resp.table_restore_status.new_table_name #=> String
-    #   resp.table_restore_status.progress_in_mega_bytes #=> Integer
-    #   resp.table_restore_status.recovery_point_id #=> String
     #   resp.table_restore_status.request_time #=> Time
+    #   resp.table_restore_status.namespace_name #=> String
+    #   resp.table_restore_status.workgroup_name #=> String
     #   resp.table_restore_status.snapshot_name #=> String
+    #   resp.table_restore_status.progress_in_mega_bytes #=> Integer
+    #   resp.table_restore_status.total_data_in_mega_bytes #=> Integer
     #   resp.table_restore_status.source_database_name #=> String
     #   resp.table_restore_status.source_schema_name #=> String
     #   resp.table_restore_status.source_table_name #=> String
-    #   resp.table_restore_status.status #=> String
-    #   resp.table_restore_status.table_restore_request_id #=> String
     #   resp.table_restore_status.target_database_name #=> String
     #   resp.table_restore_status.target_schema_name #=> String
-    #   resp.table_restore_status.total_data_in_mega_bytes #=> Integer
-    #   resp.table_restore_status.workgroup_name #=> String
+    #   resp.table_restore_status.new_table_name #=> String
+    #   resp.table_restore_status.recovery_point_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RestoreTableFromRecoveryPoint AWS API Documentation
     #
@@ -3601,16 +3644,11 @@ module Aws::RedshiftServerless
     #
     # [1]: https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html#t_Sorting_data-interleaved
     #
-    # @option params [Boolean] :activate_case_sensitive_identifier
-    #   Indicates whether name identifiers for database, schema, and table are
-    #   case sensitive. If true, the names are case sensitive. If false, the
-    #   names are not case sensitive. The default is false.
-    #
     # @option params [required, String] :namespace_name
     #   The namespace of the snapshot to restore from.
     #
-    # @option params [required, String] :new_table_name
-    #   The name of the table to create from the restore operation.
+    # @option params [required, String] :workgroup_name
+    #   The workgroup to restore the table to.
     #
     # @option params [required, String] :snapshot_name
     #   The name of the snapshot to restore the table from.
@@ -3631,8 +3669,13 @@ module Aws::RedshiftServerless
     # @option params [String] :target_schema_name
     #   The name of the schema to restore the table to.
     #
-    # @option params [required, String] :workgroup_name
-    #   The workgroup to restore the table to.
+    # @option params [required, String] :new_table_name
+    #   The name of the table to create from the restore operation.
+    #
+    # @option params [Boolean] :activate_case_sensitive_identifier
+    #   Indicates whether name identifiers for database, schema, and table are
+    #   case sensitive. If true, the names are case sensitive. If false, the
+    #   names are not case sensitive. The default is false.
     #
     # @return [Types::RestoreTableFromSnapshotResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -3641,36 +3684,36 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.restore_table_from_snapshot({
-    #     activate_case_sensitive_identifier: false,
     #     namespace_name: "String", # required
-    #     new_table_name: "String", # required
+    #     workgroup_name: "String", # required
     #     snapshot_name: "String", # required
     #     source_database_name: "String", # required
     #     source_schema_name: "String",
     #     source_table_name: "String", # required
     #     target_database_name: "String",
     #     target_schema_name: "String",
-    #     workgroup_name: "String", # required
+    #     new_table_name: "String", # required
+    #     activate_case_sensitive_identifier: false,
     #   })
     #
     # @example Response structure
     #
+    #   resp.table_restore_status.table_restore_request_id #=> String
+    #   resp.table_restore_status.status #=> String
     #   resp.table_restore_status.message #=> String
-    #   resp.table_restore_status.namespace_name #=> String
-    #   resp.table_restore_status.new_table_name #=> String
-    #   resp.table_restore_status.progress_in_mega_bytes #=> Integer
-    #   resp.table_restore_status.recovery_point_id #=> String
     #   resp.table_restore_status.request_time #=> Time
+    #   resp.table_restore_status.namespace_name #=> String
+    #   resp.table_restore_status.workgroup_name #=> String
     #   resp.table_restore_status.snapshot_name #=> String
+    #   resp.table_restore_status.progress_in_mega_bytes #=> Integer
+    #   resp.table_restore_status.total_data_in_mega_bytes #=> Integer
     #   resp.table_restore_status.source_database_name #=> String
     #   resp.table_restore_status.source_schema_name #=> String
     #   resp.table_restore_status.source_table_name #=> String
-    #   resp.table_restore_status.status #=> String
-    #   resp.table_restore_status.table_restore_request_id #=> String
     #   resp.table_restore_status.target_database_name #=> String
     #   resp.table_restore_status.target_schema_name #=> String
-    #   resp.table_restore_status.total_data_in_mega_bytes #=> Integer
-    #   resp.table_restore_status.workgroup_name #=> String
+    #   resp.table_restore_status.new_table_name #=> String
+    #   resp.table_restore_status.recovery_point_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RestoreTableFromSnapshot AWS API Documentation
     #
@@ -3741,37 +3784,37 @@ module Aws::RedshiftServerless
     # Updates an Amazon Redshift Serverless certificate associated with a
     # custom domain.
     #
-    # @option params [required, String] :custom_domain_certificate_arn
-    #   The custom domain name’s certificate Amazon resource name (ARN). This
-    #   is optional.
+    # @option params [required, String] :workgroup_name
+    #   The name of the workgroup associated with the database.
     #
     # @option params [required, String] :custom_domain_name
     #   The custom domain name associated with the workgroup.
     #
-    # @option params [required, String] :workgroup_name
-    #   The name of the workgroup associated with the database.
+    # @option params [required, String] :custom_domain_certificate_arn
+    #   The custom domain name’s certificate Amazon resource name (ARN). This
+    #   is optional.
     #
     # @return [Types::UpdateCustomDomainAssociationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::UpdateCustomDomainAssociationResponse#custom_domain_certificate_arn #custom_domain_certificate_arn} => String
-    #   * {Types::UpdateCustomDomainAssociationResponse#custom_domain_certificate_expiry_time #custom_domain_certificate_expiry_time} => Time
     #   * {Types::UpdateCustomDomainAssociationResponse#custom_domain_name #custom_domain_name} => String
     #   * {Types::UpdateCustomDomainAssociationResponse#workgroup_name #workgroup_name} => String
+    #   * {Types::UpdateCustomDomainAssociationResponse#custom_domain_certificate_arn #custom_domain_certificate_arn} => String
+    #   * {Types::UpdateCustomDomainAssociationResponse#custom_domain_certificate_expiry_time #custom_domain_certificate_expiry_time} => Time
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.update_custom_domain_association({
-    #     custom_domain_certificate_arn: "CustomDomainCertificateArnString", # required
-    #     custom_domain_name: "CustomDomainName", # required
     #     workgroup_name: "WorkgroupName", # required
+    #     custom_domain_name: "CustomDomainName", # required
+    #     custom_domain_certificate_arn: "CustomDomainCertificateArnString", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.custom_domain_certificate_arn #=> String
-    #   resp.custom_domain_certificate_expiry_time #=> Time
     #   resp.custom_domain_name #=> String
     #   resp.workgroup_name #=> String
+    #   resp.custom_domain_certificate_arn #=> String
+    #   resp.custom_domain_certificate_expiry_time #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateCustomDomainAssociation AWS API Documentation
     #
@@ -3804,26 +3847,26 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.endpoint.address #=> String
-    #   resp.endpoint.endpoint_arn #=> String
-    #   resp.endpoint.endpoint_create_time #=> Time
     #   resp.endpoint.endpoint_name #=> String
     #   resp.endpoint.endpoint_status #=> String
+    #   resp.endpoint.workgroup_name #=> String
+    #   resp.endpoint.endpoint_create_time #=> Time
     #   resp.endpoint.port #=> Integer
+    #   resp.endpoint.address #=> String
     #   resp.endpoint.subnet_ids #=> Array
     #   resp.endpoint.subnet_ids[0] #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces #=> Array
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].availability_zone #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].ipv6_address #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].network_interface_id #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].private_ip_address #=> String
-    #   resp.endpoint.vpc_endpoint.network_interfaces[0].subnet_id #=> String
+    #   resp.endpoint.vpc_security_groups #=> Array
+    #   resp.endpoint.vpc_security_groups[0].vpc_security_group_id #=> String
+    #   resp.endpoint.vpc_security_groups[0].status #=> String
     #   resp.endpoint.vpc_endpoint.vpc_endpoint_id #=> String
     #   resp.endpoint.vpc_endpoint.vpc_id #=> String
-    #   resp.endpoint.vpc_security_groups #=> Array
-    #   resp.endpoint.vpc_security_groups[0].status #=> String
-    #   resp.endpoint.vpc_security_groups[0].vpc_security_group_id #=> String
-    #   resp.endpoint.workgroup_name #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces #=> Array
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].network_interface_id #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].subnet_id #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].private_ip_address #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].availability_zone #=> String
+    #   resp.endpoint.vpc_endpoint.network_interfaces[0].ipv6_address #=> String
+    #   resp.endpoint.endpoint_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateEndpointAccess AWS API Documentation
     #
@@ -3838,16 +3881,25 @@ module Aws::RedshiftServerless
     # allows you to manage Amazon Redshift federated permissions and Amazon
     # Web Services IAM Identity Center trusted identity propagation.
     #
+    # @option params [required, String] :namespace_name
+    #   The name of the namespace whose lakehouse configuration you want to
+    #   modify.
+    #
+    # @option params [String] :lakehouse_registration
+    #   Specifies whether to register or deregister the namespace with Amazon
+    #   Redshift federated permissions. Valid values are `Register` or
+    #   `Deregister`.
+    #
     # @option params [String] :catalog_name
     #   The name of the Glue Data Catalog that will be associated with the
     #   namespace enabled with Amazon Redshift federated permissions.
     #
     #   Pattern: `^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$`
     #
-    # @option params [Boolean] :dry_run
-    #   A boolean value that, if `true`, validates the request without
-    #   actually updating the lakehouse configuration. Use this to check for
-    #   errors before making changes.
+    # @option params [String] :lakehouse_idc_registration
+    #   Modifies the Amazon Web Services IAM Identity Center trusted identity
+    #   propagation on a namespace enabled with Amazon Redshift federated
+    #   permissions. Valid values are `Associate` or `Disassociate`.
     #
     # @option params [String] :lakehouse_idc_application_arn
     #   The Amazon Resource Name (ARN) of the IAM Identity Center application
@@ -3855,44 +3907,35 @@ module Aws::RedshiftServerless
     #   identity propagation on a namespace enabled with Amazon Redshift
     #   federated permissions.
     #
-    # @option params [String] :lakehouse_idc_registration
-    #   Modifies the Amazon Web Services IAM Identity Center trusted identity
-    #   propagation on a namespace enabled with Amazon Redshift federated
-    #   permissions. Valid values are `Associate` or `Disassociate`.
-    #
-    # @option params [String] :lakehouse_registration
-    #   Specifies whether to register or deregister the namespace with Amazon
-    #   Redshift federated permissions. Valid values are `Register` or
-    #   `Deregister`.
-    #
-    # @option params [required, String] :namespace_name
-    #   The name of the namespace whose lakehouse configuration you want to
-    #   modify.
+    # @option params [Boolean] :dry_run
+    #   A boolean value that, if `true`, validates the request without
+    #   actually updating the lakehouse configuration. Use this to check for
+    #   errors before making changes.
     #
     # @return [Types::UpdateLakehouseConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::UpdateLakehouseConfigurationResponse#catalog_arn #catalog_arn} => String
+    #   * {Types::UpdateLakehouseConfigurationResponse#namespace_name #namespace_name} => String
     #   * {Types::UpdateLakehouseConfigurationResponse#lakehouse_idc_application_arn #lakehouse_idc_application_arn} => String
     #   * {Types::UpdateLakehouseConfigurationResponse#lakehouse_registration_status #lakehouse_registration_status} => String
-    #   * {Types::UpdateLakehouseConfigurationResponse#namespace_name #namespace_name} => String
+    #   * {Types::UpdateLakehouseConfigurationResponse#catalog_arn #catalog_arn} => String
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.update_lakehouse_configuration({
-    #     catalog_name: "CatalogNameString",
-    #     dry_run: false,
-    #     lakehouse_idc_application_arn: "String",
-    #     lakehouse_idc_registration: "Associate", # accepts Associate, Disassociate
-    #     lakehouse_registration: "Register", # accepts Register, Deregister
     #     namespace_name: "NamespaceName", # required
+    #     lakehouse_registration: "Register", # accepts Register, Deregister
+    #     catalog_name: "CatalogNameString",
+    #     lakehouse_idc_registration: "Associate", # accepts Associate, Disassociate
+    #     lakehouse_idc_application_arn: "String",
+    #     dry_run: false,
     #   })
     #
     # @example Response structure
     #
-    #   resp.catalog_arn #=> String
+    #   resp.namespace_name #=> String
     #   resp.lakehouse_idc_application_arn #=> String
     #   resp.lakehouse_registration_status #=> String
-    #   resp.namespace_name #=> String
+    #   resp.catalog_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateLakehouseConfiguration AWS API Documentation
     #
@@ -3914,10 +3957,9 @@ module Aws::RedshiftServerless
     # namespace configuration change and must be submitted as its own
     # request.
     #
-    # @option params [String] :admin_password_secret_kms_key_id
-    #   The ID of the Key Management Service (KMS) key used to encrypt and
-    #   store the namespace's admin credentials secret. You can only use this
-    #   parameter if `manageAdminPassword` is true.
+    # @option params [required, String] :namespace_name
+    #   The name of the namespace to update. You can't update the name of a
+    #   namespace once it is created.
     #
     # @option params [String] :admin_user_password
     #   The password of the administrator for the first database created in
@@ -3935,6 +3977,10 @@ module Aws::RedshiftServerless
     #   the namespace. This parameter must be updated together with
     #   `adminUserPassword`.
     #
+    # @option params [String] :kms_key_id
+    #   The ID of the Amazon Web Services Key Management Service key used to
+    #   encrypt your data.
+    #
     # @option params [String] :default_iam_role_arn
     #   The Amazon Resource Name (ARN) of the IAM role to set as a default in
     #   the namespace. This parameter must be updated together with
@@ -3943,17 +3989,6 @@ module Aws::RedshiftServerless
     # @option params [Array<String>] :iam_roles
     #   A list of IAM roles to associate with the namespace. This parameter
     #   must be updated together with `defaultIamRoleArn`.
-    #
-    # @option params [String] :kms_key_id
-    #   The ID of the Amazon Web Services Key Management Service key used to
-    #   encrypt your data.
-    #
-    # @option params [String] :log_destination_type
-    #   The destination for the log data. Valid values are `s3table` and
-    #   `cloudwatch`.
-    #
-    #   Set this to `s3table` to manage Amazon S3 Tables system-table
-    #   publishing for the namespace.
     #
     # @option params [Array<String>] :log_exports
     #   The types of logs the namespace can export. The export types are
@@ -3966,9 +4001,17 @@ module Aws::RedshiftServerless
     #   not set, Amazon Redshift uses `adminUserPassword` for the admin user
     #   account's password.
     #
-    # @option params [required, String] :namespace_name
-    #   The name of the namespace to update. You can't update the name of a
-    #   namespace once it is created.
+    # @option params [String] :admin_password_secret_kms_key_id
+    #   The ID of the Key Management Service (KMS) key used to encrypt and
+    #   store the namespace's admin credentials secret. You can only use this
+    #   parameter if `manageAdminPassword` is true.
+    #
+    # @option params [String] :log_destination_type
+    #   The destination for the log data. Valid values are `s3table` and
+    #   `cloudwatch`.
+    #
+    #   Set this to `s3table` to manage Amazon S3 Tables system-table
+    #   publishing for the namespace.
     #
     # @option params [String] :s3_table_action
     #   Whether to enable or disable Amazon S3 Tables publishing. Valid values
@@ -3976,23 +4019,6 @@ module Aws::RedshiftServerless
     #
     #   When omitted, defaults to `Enable`. Valid only when
     #   `logDestinationType` is `s3table`.
-    #
-    # @option params [String] :s3_table_granularity
-    #   The scope of the Amazon S3 Tables destination. Valid values are
-    #   `namespace` and `account`, matched case-insensitively. `namespace`
-    #   scopes the published tables to this namespace; `account` scopes them
-    #   to the Amazon Web Services account.
-    #
-    #   Required when enabling. Omitting this parameter or passing a blank
-    #   value fails with `ValidationException`. Valid only when
-    #   `logDestinationType` is `s3table`.
-    #
-    # @option params [String] :s3_table_kms_key_id
-    #   The identifier of the Key Management Service key used to encrypt the
-    #   published Amazon S3 Tables data. When omitted, the data is encrypted
-    #   with SSE-S3 (Amazon S3 managed keys).
-    #
-    #   Valid only when `logDestinationType` is `s3table`.
     #
     # @option params [Array<String>] :s3_table_names
     #   The system tables to publish (on enable) or to stop publishing (on
@@ -4005,6 +4031,26 @@ module Aws::RedshiftServerless
     #
     #   Valid only when `logDestinationType` is `s3table`.
     #
+    # @option params [String] :s3_table_kms_key_id
+    #   The identifier of the Key Management Service key used to encrypt the
+    #   published Amazon S3 Tables data. When omitted, the data is encrypted
+    #   with SSE-S3 (Amazon S3 managed keys).
+    #
+    #   Valid only when `logDestinationType` is `s3table`.
+    #
+    # @option params [String] :s3_table_granularity
+    #   The scope of the Amazon S3 Tables destination. Valid values are
+    #   `namespace` and `account`, matched case-insensitively. `namespace`
+    #   scopes the published tables to this namespace; `account` scopes them
+    #   to the Amazon Web Services account.
+    #
+    #   Required when enabling. Omitting this parameter or passing a blank
+    #   value fails with `ValidationException`. Valid only when
+    #   `logDestinationType` is `s3table`.
+    #
+    # @option params [Types::IdentityConfiguration] :identity_configuration
+    #   The identity configuration for the namespace.
+    #
     # @return [Types::UpdateNamespaceResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateNamespaceResponse#namespace #namespace} => Types::Namespace
@@ -4012,48 +4058,63 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.update_namespace({
-    #     admin_password_secret_kms_key_id: "KmsKeyId",
+    #     namespace_name: "NamespaceName", # required
     #     admin_user_password: "DbPassword",
     #     admin_username: "DbUser",
+    #     kms_key_id: "String",
     #     default_iam_role_arn: "String",
     #     iam_roles: ["IamRoleArn"],
-    #     kms_key_id: "String",
-    #     log_destination_type: "s3table", # accepts s3table, cloudwatch
     #     log_exports: ["useractivitylog"], # accepts useractivitylog, userlog, connectionlog
     #     manage_admin_password: false,
-    #     namespace_name: "NamespaceName", # required
+    #     admin_password_secret_kms_key_id: "KmsKeyId",
+    #     log_destination_type: "s3table", # accepts s3table, cloudwatch
     #     s3_table_action: "Enable", # accepts Enable, Disable
-    #     s3_table_granularity: "namespace", # accepts namespace, account
-    #     s3_table_kms_key_id: "KmsKeyId",
     #     s3_table_names: ["S3TableName"],
+    #     s3_table_kms_key_id: "KmsKeyId",
+    #     s3_table_granularity: "namespace", # accepts namespace, account
+    #     identity_configuration: {
+    #       identity_federation: {
+    #         mode: "DEFAULT", # accepts DEFAULT, FEDERATED, FEDERATED_WITH_GROUPS
+    #         inherited: false,
+    #       },
+    #       system_roles_federation: {
+    #         roles: ["SystemRoleName"],
+    #         inherited: false,
+    #       },
+    #     },
     #   })
     #
     # @example Response structure
     #
-    #   resp.namespace.admin_password_secret_arn #=> String
-    #   resp.namespace.admin_password_secret_kms_key_id #=> String
-    #   resp.namespace.admin_username #=> String
-    #   resp.namespace.catalog_arn #=> String
-    #   resp.namespace.creation_date #=> Time
-    #   resp.namespace.db_name #=> String
-    #   resp.namespace.default_iam_role_arn #=> String
-    #   resp.namespace.iam_roles #=> Array
-    #   resp.namespace.iam_roles[0] #=> String
-    #   resp.namespace.kms_key_id #=> String
-    #   resp.namespace.lakehouse_registration_status #=> String
-    #   resp.namespace.log_exports #=> Array
-    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
     #   resp.namespace.namespace_arn #=> String
     #   resp.namespace.namespace_id #=> String
     #   resp.namespace.namespace_name #=> String
+    #   resp.namespace.admin_username #=> String
+    #   resp.namespace.db_name #=> String
+    #   resp.namespace.kms_key_id #=> String
+    #   resp.namespace.default_iam_role_arn #=> String
+    #   resp.namespace.iam_roles #=> Array
+    #   resp.namespace.iam_roles[0] #=> String
+    #   resp.namespace.log_exports #=> Array
+    #   resp.namespace.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespace.creation_date #=> Time
+    #   resp.namespace.admin_password_secret_arn #=> String
+    #   resp.namespace.admin_password_secret_kms_key_id #=> String
+    #   resp.namespace.lakehouse_registration_status #=> String
+    #   resp.namespace.catalog_arn #=> String
+    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
+    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
+    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
     #   resp.namespace.s3_table_publish_status.enabled_all #=> Boolean
     #   resp.namespace.s3_table_publish_status.last_ingestion_times #=> Hash
     #   resp.namespace.s3_table_publish_status.last_ingestion_times["String"] #=> String
-    #   resp.namespace.s3_table_publish_status.s3_table_granularity #=> String, one of "namespace", "account"
-    #   resp.namespace.s3_table_publish_status.s3_table_namespace #=> String
-    #   resp.namespace.s3_table_publish_status.s3_tables #=> Array
-    #   resp.namespace.s3_table_publish_status.s3_tables[0] #=> String
-    #   resp.namespace.status #=> String, one of "AVAILABLE", "MODIFYING", "DELETING"
+    #   resp.namespace.identity_configuration.identity_federation.mode #=> String, one of "DEFAULT", "FEDERATED", "FEDERATED_WITH_GROUPS"
+    #   resp.namespace.identity_configuration.identity_federation.inherited #=> Boolean
+    #   resp.namespace.identity_configuration.system_roles_federation.roles #=> Array
+    #   resp.namespace.identity_configuration.system_roles_federation.roles[0] #=> String
+    #   resp.namespace.identity_configuration.system_roles_federation.inherited #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateNamespace AWS API Documentation
     #
@@ -4066,25 +4127,16 @@ module Aws::RedshiftServerless
 
     # Updates a scheduled action.
     #
-    # @option params [Boolean] :enabled
-    #   Specifies whether to enable the scheduled action.
+    # @option params [required, String] :scheduled_action_name
+    #   The name of the scheduled action to update to.
     #
-    # @option params [Time,DateTime,Date,Integer,String] :end_time
-    #   The end time in UTC of the scheduled action to update.
+    # @option params [Types::TargetAction] :target_action
+    #   A JSON format string of the Amazon Redshift Serverless API operation
+    #   with input parameters. The following is an example of a target action.
     #
-    # @option params [String] :role_arn
-    #   The ARN of the IAM role to assume to run the scheduled action. This
-    #   IAM role must have permission to run the Amazon Redshift Serverless
-    #   API operation in the scheduled action. This IAM role must allow the
-    #   Amazon Redshift scheduler to schedule creating snapshots (Principal
-    #   scheduler.redshift.amazonaws.com) to assume permissions on your
-    #   behalf. For more information about the IAM role to use with the Amazon
-    #   Redshift scheduler, see [Using Identity-Based Policies for Amazon
-    #   Redshift][1] in the Amazon Redshift Management Guide
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html
+    #   `"{"CreateSnapshot": {"NamespaceName":
+    #   "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod":
+    #   "1"}}"`
     #
     # @option params [Types::Schedule] :schedule
     #   The schedule for a one-time (at timestamp format) or recurring (cron
@@ -4103,22 +4155,31 @@ module Aws::RedshiftServerless
     #
     #   [1]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions
     #
+    # @option params [String] :role_arn
+    #   The ARN of the IAM role to assume to run the scheduled action. This
+    #   IAM role must have permission to run the Amazon Redshift Serverless
+    #   API operation in the scheduled action. This IAM role must allow the
+    #   Amazon Redshift scheduler to schedule creating snapshots (Principal
+    #   scheduler.redshift.amazonaws.com) to assume permissions on your
+    #   behalf. For more information about the IAM role to use with the Amazon
+    #   Redshift scheduler, see [Using Identity-Based Policies for Amazon
+    #   Redshift][1] in the Amazon Redshift Management Guide
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html
+    #
+    # @option params [Boolean] :enabled
+    #   Specifies whether to enable the scheduled action.
+    #
     # @option params [String] :scheduled_action_description
     #   The descripion of the scheduled action to update to.
-    #
-    # @option params [required, String] :scheduled_action_name
-    #   The name of the scheduled action to update to.
     #
     # @option params [Time,DateTime,Date,Integer,String] :start_time
     #   The start time in UTC of the scheduled action to update to.
     #
-    # @option params [Types::TargetAction] :target_action
-    #   A JSON format string of the Amazon Redshift Serverless API operation
-    #   with input parameters. The following is an example of a target action.
-    #
-    #   `"{"CreateSnapshot": {"NamespaceName":
-    #   "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod":
-    #   "1"}}"`
+    # @option params [Time,DateTime,Date,Integer,String] :end_time
+    #   The end time in UTC of the scheduled action to update.
     #
     # @return [Types::UpdateScheduledActionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -4127,21 +4188,12 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.update_scheduled_action({
-    #     enabled: false,
-    #     end_time: Time.now,
-    #     role_arn: "IamRoleArn",
-    #     schedule: {
-    #       at: Time.now,
-    #       cron: "String",
-    #     },
-    #     scheduled_action_description: "String",
     #     scheduled_action_name: "ScheduledActionName", # required
-    #     start_time: Time.now,
     #     target_action: {
     #       create_snapshot: {
     #         namespace_name: "NamespaceName", # required
-    #         retention_period: 1,
     #         snapshot_name_prefix: "SnapshotNamePrefix", # required
+    #         retention_period: 1,
     #         tags: [
     #           {
     #             key: "TagKey", # required
@@ -4150,28 +4202,37 @@ module Aws::RedshiftServerless
     #         ],
     #       },
     #     },
+    #     schedule: {
+    #       at: Time.now,
+    #       cron: "String",
+    #     },
+    #     role_arn: "IamRoleArn",
+    #     enabled: false,
+    #     scheduled_action_description: "String",
+    #     start_time: Time.now,
+    #     end_time: Time.now,
     #   })
     #
     # @example Response structure
     #
-    #   resp.scheduled_action.end_time #=> Time
-    #   resp.scheduled_action.namespace_name #=> String
-    #   resp.scheduled_action.next_invocations #=> Array
-    #   resp.scheduled_action.next_invocations[0] #=> Time
-    #   resp.scheduled_action.role_arn #=> String
+    #   resp.scheduled_action.scheduled_action_name #=> String
     #   resp.scheduled_action.schedule.at #=> Time
     #   resp.scheduled_action.schedule.cron #=> String
     #   resp.scheduled_action.scheduled_action_description #=> String
-    #   resp.scheduled_action.scheduled_action_name #=> String
-    #   resp.scheduled_action.scheduled_action_uuid #=> String
-    #   resp.scheduled_action.start_time #=> Time
+    #   resp.scheduled_action.next_invocations #=> Array
+    #   resp.scheduled_action.next_invocations[0] #=> Time
+    #   resp.scheduled_action.role_arn #=> String
     #   resp.scheduled_action.state #=> String, one of "ACTIVE", "DISABLED"
+    #   resp.scheduled_action.start_time #=> Time
+    #   resp.scheduled_action.end_time #=> Time
     #   resp.scheduled_action.target_action.create_snapshot.namespace_name #=> String
-    #   resp.scheduled_action.target_action.create_snapshot.retention_period #=> Integer
     #   resp.scheduled_action.target_action.create_snapshot.snapshot_name_prefix #=> String
+    #   resp.scheduled_action.target_action.create_snapshot.retention_period #=> Integer
     #   resp.scheduled_action.target_action.create_snapshot.tags #=> Array
     #   resp.scheduled_action.target_action.create_snapshot.tags[0].key #=> String
     #   resp.scheduled_action.target_action.create_snapshot.tags[0].value #=> String
+    #   resp.scheduled_action.namespace_name #=> String
+    #   resp.scheduled_action.scheduled_action_uuid #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateScheduledAction AWS API Documentation
     #
@@ -4184,11 +4245,11 @@ module Aws::RedshiftServerless
 
     # Updates a snapshot.
     #
-    # @option params [Integer] :retention_period
-    #   The new retention period of the snapshot.
-    #
     # @option params [required, String] :snapshot_name
     #   The name of the snapshot.
+    #
+    # @option params [Integer] :retention_period
+    #   The new retention period of the snapshot.
     #
     # @return [Types::UpdateSnapshotResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -4197,36 +4258,36 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.update_snapshot({
-    #     retention_period: 1,
     #     snapshot_name: "String", # required
+    #     retention_period: 1,
     #   })
     #
     # @example Response structure
     #
-    #   resp.snapshot.accounts_with_provisioned_restore_access #=> Array
-    #   resp.snapshot.accounts_with_provisioned_restore_access[0] #=> String
-    #   resp.snapshot.accounts_with_restore_access #=> Array
-    #   resp.snapshot.accounts_with_restore_access[0] #=> String
-    #   resp.snapshot.actual_incremental_backup_size_in_mega_bytes #=> Float
-    #   resp.snapshot.admin_password_secret_arn #=> String
-    #   resp.snapshot.admin_password_secret_kms_key_id #=> String
+    #   resp.snapshot.namespace_name #=> String
+    #   resp.snapshot.namespace_arn #=> String
+    #   resp.snapshot.snapshot_name #=> String
+    #   resp.snapshot.snapshot_create_time #=> Time
     #   resp.snapshot.admin_username #=> String
+    #   resp.snapshot.status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
+    #   resp.snapshot.kms_key_id #=> String
+    #   resp.snapshot.owner_account #=> String
+    #   resp.snapshot.total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshot.actual_incremental_backup_size_in_mega_bytes #=> Float
     #   resp.snapshot.backup_progress_in_mega_bytes #=> Float
     #   resp.snapshot.current_backup_rate_in_mega_bytes_per_second #=> Float
-    #   resp.snapshot.elapsed_time_in_seconds #=> Integer
     #   resp.snapshot.estimated_seconds_to_completion #=> Integer
-    #   resp.snapshot.kms_key_id #=> String
-    #   resp.snapshot.namespace_arn #=> String
-    #   resp.snapshot.namespace_name #=> String
-    #   resp.snapshot.owner_account #=> String
-    #   resp.snapshot.snapshot_arn #=> String
-    #   resp.snapshot.snapshot_create_time #=> Time
-    #   resp.snapshot.snapshot_name #=> String
-    #   resp.snapshot.snapshot_remaining_days #=> Integer
+    #   resp.snapshot.elapsed_time_in_seconds #=> Integer
     #   resp.snapshot.snapshot_retention_period #=> Integer
+    #   resp.snapshot.snapshot_remaining_days #=> Integer
     #   resp.snapshot.snapshot_retention_start_time #=> Time
-    #   resp.snapshot.status #=> String, one of "AVAILABLE", "CREATING", "DELETED", "CANCELLED", "FAILED", "COPYING"
-    #   resp.snapshot.total_backup_size_in_mega_bytes #=> Float
+    #   resp.snapshot.snapshot_arn #=> String
+    #   resp.snapshot.accounts_with_restore_access #=> Array
+    #   resp.snapshot.accounts_with_restore_access[0] #=> String
+    #   resp.snapshot.accounts_with_provisioned_restore_access #=> Array
+    #   resp.snapshot.accounts_with_provisioned_restore_access[0] #=> String
+    #   resp.snapshot.admin_password_secret_arn #=> String
+    #   resp.snapshot.admin_password_secret_kms_key_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateSnapshot AWS API Documentation
     #
@@ -4259,12 +4320,12 @@ module Aws::RedshiftServerless
     #
     # @example Response structure
     #
-    #   resp.snapshot_copy_configuration.destination_kms_key_id #=> String
-    #   resp.snapshot_copy_configuration.destination_region #=> String
-    #   resp.snapshot_copy_configuration.namespace_name #=> String
-    #   resp.snapshot_copy_configuration.snapshot_copy_configuration_arn #=> String
     #   resp.snapshot_copy_configuration.snapshot_copy_configuration_id #=> String
+    #   resp.snapshot_copy_configuration.snapshot_copy_configuration_arn #=> String
+    #   resp.snapshot_copy_configuration.namespace_name #=> String
+    #   resp.snapshot_copy_configuration.destination_region #=> String
     #   resp.snapshot_copy_configuration.snapshot_retention_period #=> Integer
+    #   resp.snapshot_copy_configuration.destination_kms_key_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateSnapshotCopyConfiguration AWS API Documentation
     #
@@ -4278,6 +4339,9 @@ module Aws::RedshiftServerless
     # Update a usage limit in Amazon Redshift Serverless. You can't update
     # the usage type or period of a usage limit.
     #
+    # @option params [required, String] :usage_limit_id
+    #   The identifier of the usage limit to update.
+    #
     # @option params [Integer] :amount
     #   The new limit amount. If time-based, this amount is in Redshift
     #   Processing Units (RPU) consumed per hour. If data-based, this amount
@@ -4288,9 +4352,6 @@ module Aws::RedshiftServerless
     #   The new action that Amazon Redshift Serverless takes when the limit is
     #   reached.
     #
-    # @option params [required, String] :usage_limit_id
-    #   The identifier of the usage limit to update.
-    #
     # @return [Types::UpdateUsageLimitResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateUsageLimitResponse#usage_limit #usage_limit} => Types::UsageLimit
@@ -4298,20 +4359,20 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.update_usage_limit({
+    #     usage_limit_id: "String", # required
     #     amount: 1,
     #     breach_action: "log", # accepts log, emit-metric, deactivate
-    #     usage_limit_id: "String", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.usage_limit.amount #=> Integer
-    #   resp.usage_limit.breach_action #=> String, one of "log", "emit-metric", "deactivate"
-    #   resp.usage_limit.period #=> String, one of "daily", "weekly", "monthly"
-    #   resp.usage_limit.resource_arn #=> String
-    #   resp.usage_limit.usage_limit_arn #=> String
     #   resp.usage_limit.usage_limit_id #=> String
+    #   resp.usage_limit.usage_limit_arn #=> String
+    #   resp.usage_limit.resource_arn #=> String
     #   resp.usage_limit.usage_type #=> String, one of "serverless-compute", "cross-region-datasharing"
+    #   resp.usage_limit.amount #=> Integer
+    #   resp.usage_limit.period #=> String, one of "daily", "weekly", "monthly"
+    #   resp.usage_limit.breach_action #=> String, one of "log", "emit-metric", "deactivate"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateUsageLimit AWS API Documentation
     #
@@ -4347,74 +4408,74 @@ module Aws::RedshiftServerless
     #
     # [1]: https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html
     #
+    # @option params [required, String] :workgroup_name
+    #   The name of the workgroup to update. You can't update the name of a
+    #   workgroup once it is created.
+    #
     # @option params [Integer] :base_capacity
     #   The new base data warehouse capacity in Redshift Processing Units
     #   (RPUs).
-    #
-    # @option params [Array<Types::ConfigParameter>] :config_parameters
-    #   An array of parameters to set for advanced control over a database.
-    #   The options are `auto_mv`, `datestyle`,
-    #   `enable_case_sensitive_identifier`, `enable_user_activity_logging`,
-    #   `query_group`, `search_path`, `require_ssl`, `use_fips_ssl`, and
-    #   either `wlm_json_configuration` or query monitoring metrics that let
-    #   you define performance boundaries. You can either specify individual
-    #   query monitoring metrics (such as `max_scan_row_count`,
-    #   `max_query_execution_time`) or use `wlm_json_configuration` to define
-    #   query queues with rules, but not both. If you're using
-    #   `wlm_json_configuration`, the maximum size of `parameterValue` is 8000
-    #   characters. For more information about query monitoring rules and
-    #   available metrics, see [ Query monitoring metrics for Amazon Redshift
-    #   Serverless][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
     #
     # @option params [Boolean] :enhanced_vpc_routing
     #   The value that specifies whether to turn on enhanced virtual private
     #   cloud (VPC) routing, which forces Amazon Redshift Serverless to route
     #   traffic through your VPC.
     #
-    # @option params [Boolean] :extra_compute_for_automatic_optimization
-    #   If `true`, allocates additional compute resources for running
-    #   automatic optimization operations.
+    # @option params [Array<Types::ConfigParameter>] :config_parameters
+    #   An array of parameters to set for advanced control over a database.
+    #   The options are `auto_mv`, `datestyle`,
+    #   `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`,
+    #   `enable_user_activity_logging`, `query_group`, `search_path`,
+    #   `require_ssl`, `use_fips_ssl`, and either `wlm_json_configuration` or
+    #   query monitoring metrics that let you define performance boundaries.
+    #   You can either specify individual query monitoring metrics (such as
+    #   `max_scan_row_count`, `max_query_execution_time`) or use
+    #   `wlm_json_configuration` to define query queues with rules, but not
+    #   both. If you're using `wlm_json_configuration`, the maximum size of
+    #   `parameterValue` is 8000 characters. For more information about query
+    #   monitoring rules and available metrics, see [ Query monitoring metrics
+    #   for Amazon Redshift Serverless][1].
     #
-    #   Default: false
     #
-    # @option params [String] :ip_address_type
-    #   The IP address type that the workgroup supports. Possible values are
-    #   `ipv4` and `dualstack`.
     #
-    # @option params [Integer] :max_capacity
-    #   The maximum data-warehouse capacity Amazon Redshift Serverless uses to
-    #   serve queries. The max capacity is specified in RPUs.
-    #
-    # @option params [Integer] :port
-    #   The custom port to use when connecting to a workgroup. Valid port
-    #   ranges are 5431-5455 and 8191-8215. The default is 5439.
-    #
-    # @option params [Types::PerformanceTarget] :price_performance_target
-    #   An object that represents the price performance target settings for
-    #   the workgroup.
+    #   [1]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
     #
     # @option params [Boolean] :publicly_accessible
     #   A value that specifies whether the workgroup can be accessible from a
     #   public network.
     #
+    # @option params [Array<String>] :subnet_ids
+    #   An array of VPC subnet IDs to associate with the workgroup.
+    #
     # @option params [Array<String>] :security_group_ids
     #   An array of security group IDs to associate with the workgroup.
     #
-    # @option params [Array<String>] :subnet_ids
-    #   An array of VPC subnet IDs to associate with the workgroup.
+    # @option params [Integer] :port
+    #   The custom port to use when connecting to a workgroup. Valid port
+    #   ranges are 5431-5455 and 8191-8215. The default is 5439.
+    #
+    # @option params [Integer] :max_capacity
+    #   The maximum data-warehouse capacity Amazon Redshift Serverless uses to
+    #   serve queries. The max capacity is specified in RPUs.
+    #
+    # @option params [String] :ip_address_type
+    #   The IP address type that the workgroup supports. Possible values are
+    #   `ipv4` and `dualstack`.
+    #
+    # @option params [Types::PerformanceTarget] :price_performance_target
+    #   An object that represents the price performance target settings for
+    #   the workgroup.
     #
     # @option params [String] :track_name
     #   An optional parameter for the name of the track for the workgroup. If
     #   you don't provide a track name, the workgroup is assigned to the
     #   `current` track.
     #
-    # @option params [required, String] :workgroup_name
-    #   The name of the workgroup to update. You can't update the name of a
-    #   workgroup once it is created.
+    # @option params [Boolean] :extra_compute_for_automatic_optimization
+    #   If `true`, allocates additional compute resources for running
+    #   automatic optimization operations.
+    #
+    #   Default: false
     #
     # @return [Types::UpdateWorkgroupResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -4423,73 +4484,73 @@ module Aws::RedshiftServerless
     # @example Request syntax with placeholder values
     #
     #   resp = client.update_workgroup({
+    #     workgroup_name: "WorkgroupName", # required
     #     base_capacity: 1,
+    #     enhanced_vpc_routing: false,
     #     config_parameters: [
     #       {
     #         parameter_key: "ParameterKey",
     #         parameter_value: "ParameterValue",
     #       },
     #     ],
-    #     enhanced_vpc_routing: false,
-    #     extra_compute_for_automatic_optimization: false,
-    #     ip_address_type: "IpAddressType",
-    #     max_capacity: 1,
-    #     port: 1,
-    #     price_performance_target: {
-    #       level: 1,
-    #       status: "ENABLED", # accepts ENABLED, DISABLED
-    #     },
     #     publicly_accessible: false,
-    #     security_group_ids: ["SecurityGroupId"],
     #     subnet_ids: ["SubnetId"],
+    #     security_group_ids: ["SecurityGroupId"],
+    #     port: 1,
+    #     max_capacity: 1,
+    #     ip_address_type: "IpAddressType",
+    #     price_performance_target: {
+    #       status: "ENABLED", # accepts ENABLED, DISABLED
+    #       level: 1,
+    #     },
     #     track_name: "TrackName",
-    #     workgroup_name: "WorkgroupName", # required
+    #     extra_compute_for_automatic_optimization: false,
     #   })
     #
     # @example Response structure
     #
+    #   resp.workgroup.workgroup_id #=> String
+    #   resp.workgroup.workgroup_arn #=> String
+    #   resp.workgroup.workgroup_name #=> String
+    #   resp.workgroup.namespace_name #=> String
     #   resp.workgroup.base_capacity #=> Integer
+    #   resp.workgroup.enhanced_vpc_routing #=> Boolean
     #   resp.workgroup.config_parameters #=> Array
     #   resp.workgroup.config_parameters[0].parameter_key #=> String
     #   resp.workgroup.config_parameters[0].parameter_value #=> String
-    #   resp.workgroup.creation_date #=> Time
-    #   resp.workgroup.cross_account_vpcs #=> Array
-    #   resp.workgroup.cross_account_vpcs[0] #=> String
-    #   resp.workgroup.custom_domain_certificate_arn #=> String
-    #   resp.workgroup.custom_domain_certificate_expiry_time #=> Time
-    #   resp.workgroup.custom_domain_name #=> String
+    #   resp.workgroup.security_group_ids #=> Array
+    #   resp.workgroup.security_group_ids[0] #=> String
+    #   resp.workgroup.subnet_ids #=> Array
+    #   resp.workgroup.subnet_ids[0] #=> String
+    #   resp.workgroup.status #=> String, one of "CREATING", "AVAILABLE", "MODIFYING", "DELETING"
     #   resp.workgroup.endpoint.address #=> String
     #   resp.workgroup.endpoint.port #=> Integer
     #   resp.workgroup.endpoint.vpc_endpoints #=> Array
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces #=> Array
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
-    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
     #   resp.workgroup.endpoint.vpc_endpoints[0].vpc_endpoint_id #=> String
     #   resp.workgroup.endpoint.vpc_endpoints[0].vpc_id #=> String
-    #   resp.workgroup.enhanced_vpc_routing #=> Boolean
-    #   resp.workgroup.extra_compute_for_automatic_optimization #=> Boolean
-    #   resp.workgroup.ip_address_type #=> String
-    #   resp.workgroup.max_capacity #=> Integer
-    #   resp.workgroup.namespace_name #=> String
-    #   resp.workgroup.patch_version #=> String
-    #   resp.workgroup.pending_track_name #=> String
-    #   resp.workgroup.port #=> Integer
-    #   resp.workgroup.price_performance_target.level #=> Integer
-    #   resp.workgroup.price_performance_target.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces #=> Array
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
+    #   resp.workgroup.endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
     #   resp.workgroup.publicly_accessible #=> Boolean
-    #   resp.workgroup.security_group_ids #=> Array
-    #   resp.workgroup.security_group_ids[0] #=> String
-    #   resp.workgroup.status #=> String, one of "CREATING", "AVAILABLE", "MODIFYING", "DELETING"
-    #   resp.workgroup.subnet_ids #=> Array
-    #   resp.workgroup.subnet_ids[0] #=> String
-    #   resp.workgroup.track_name #=> String
-    #   resp.workgroup.workgroup_arn #=> String
-    #   resp.workgroup.workgroup_id #=> String
-    #   resp.workgroup.workgroup_name #=> String
+    #   resp.workgroup.creation_date #=> Time
+    #   resp.workgroup.port #=> Integer
+    #   resp.workgroup.custom_domain_name #=> String
+    #   resp.workgroup.custom_domain_certificate_arn #=> String
+    #   resp.workgroup.custom_domain_certificate_expiry_time #=> Time
     #   resp.workgroup.workgroup_version #=> String
+    #   resp.workgroup.patch_version #=> String
+    #   resp.workgroup.max_capacity #=> Integer
+    #   resp.workgroup.cross_account_vpcs #=> Array
+    #   resp.workgroup.cross_account_vpcs[0] #=> String
+    #   resp.workgroup.ip_address_type #=> String
+    #   resp.workgroup.price_performance_target.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.workgroup.price_performance_target.level #=> Integer
+    #   resp.workgroup.track_name #=> String
+    #   resp.workgroup.pending_track_name #=> String
+    #   resp.workgroup.extra_compute_for_automatic_optimization #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateWorkgroup AWS API Documentation
     #
@@ -4518,7 +4579,7 @@ module Aws::RedshiftServerless
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-redshiftserverless'
-      context[:gem_version] = '1.87.0'
+      context[:gem_version] = '1.88.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

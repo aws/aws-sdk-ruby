@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.92.0 (2026-11-29)
+------------------
+
+* Feature - This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors
+
 1.91.0 (2026-11-18)
 ------------------
 

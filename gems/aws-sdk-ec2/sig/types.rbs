@@ -102,6 +102,17 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class AcceptTransitGatewaySseConnectAttachmentRequest
+      attr_accessor transit_gateway_attachment_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class AcceptTransitGatewaySseConnectAttachmentResult
+      attr_accessor transit_gateway_attachment: Types::TransitGatewayAttachment
+      SENSITIVE: []
+    end
+
     class AcceptTransitGatewayVpcAttachmentRequest
       attr_accessor transit_gateway_attachment_id: ::String
       attr_accessor dry_run: bool
@@ -2851,7 +2862,7 @@ module Aws::EC2
       attr_accessor allocation_resource_tags: ::Array[Types::RequestIpamResourceTag]
       attr_accessor tag_specifications: ::Array[Types::TagSpecification]
       attr_accessor client_token: ::String
-      attr_accessor aws_service: ("ec2" | "global-services")
+      attr_accessor aws_service: ("ec2" | "global-services" | "virtual-edge-network")
       attr_accessor public_ip_source: ("amazon" | "byoip")
       attr_accessor source_resource: Types::IpamPoolSourceResourceRequest
       SENSITIVE: []
@@ -3449,12 +3460,58 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class CreateSecondaryNetworkAclAssociationRequest
+      attr_accessor client_token: ::String
+      attr_accessor dry_run: bool
+      attr_accessor secondary_network_acl_id: ::String
+      attr_accessor secondary_subnet_id: ::String
+      attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      SENSITIVE: []
+    end
+
+    class CreateSecondaryNetworkAclAssociationResult
+      attr_accessor secondary_network_acl_association: Types::SecondaryNetworkAclAssociation
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateSecondaryNetworkAclEntriesRequest
+      attr_accessor dry_run: bool
+      attr_accessor entries: ::Array[Types::SecondaryNetworkAclEntryRequest]
+      attr_accessor secondary_network_acl_id: ::String
+      SENSITIVE: []
+    end
+
+    class CreateSecondaryNetworkAclEntriesResult
+      attr_accessor secondary_network_acl_entries: ::Array[Types::SecondaryNetworkAclEntry]
+      SENSITIVE: []
+    end
+
+    class CreateSecondaryNetworkAclRequest
+      attr_accessor address_type: ("ipv4" | "ipv6")
+      attr_accessor client_token: ::String
+      attr_accessor dry_run: bool
+      attr_accessor secondary_network_id: ::String
+      attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      SENSITIVE: []
+    end
+
+    class CreateSecondaryNetworkAclResult
+      attr_accessor secondary_network_acl: Types::SecondaryNetworkAcl
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
     class CreateSecondaryNetworkRequest
       attr_accessor client_token: ::String
       attr_accessor dry_run: bool
       attr_accessor ipv_4_cidr_block: ::String
-      attr_accessor network_type: ("rdma")
+      attr_accessor network_type: ("rdma" | "virtual-edge")
+      attr_accessor vlan_mode: ("access")
       attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
+      attr_accessor default_native_vlan: ::Integer
       SENSITIVE: []
     end
 
@@ -3472,6 +3529,7 @@ module Aws::EC2
       attr_accessor ipv_4_cidr_block: ::String
       attr_accessor secondary_network_id: ::String
       attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      attr_accessor ipv_6_cidr_block: ::String
       SENSITIVE: []
     end
 
@@ -3704,11 +3762,11 @@ module Aws::EC2
       attr_accessor transit_gateway_metering_policy_id: ::String
       attr_accessor policy_rule_number: ::Integer
       attr_accessor source_transit_gateway_attachment_id: ::String
-      attr_accessor source_transit_gateway_attachment_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor source_transit_gateway_attachment_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor source_cidr_block: ::String
       attr_accessor source_port_range: ::String
       attr_accessor destination_transit_gateway_attachment_id: ::String
-      attr_accessor destination_transit_gateway_attachment_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor destination_transit_gateway_attachment_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor destination_cidr_block: ::String
       attr_accessor destination_port_range: ::String
       attr_accessor protocol: ::String
@@ -4054,6 +4112,99 @@ module Aws::EC2
 
     class CreateVerifiedAccessTrustProviderResult
       attr_accessor verified_access_trust_provider: Types::VerifiedAccessTrustProvider
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest
+      attr_accessor virtual_edge_network_gateway_id: ::String
+      attr_accessor dry_run: bool
+      attr_accessor ipam_pool_id: ::String
+      attr_accessor ipv_4_cidr_block: ::String
+      attr_accessor ipv_4_netmask_length: ::Integer
+      attr_accessor ipv_6_cidr_block: ::String
+      attr_accessor ipv_6_netmask_length: ::Integer
+      attr_accessor types: ::Array[("internet" | "aws-global-network")]
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult
+      attr_accessor virtual_edge_network_gateway_allowed_advertisement: Types::VirtualEdgeNetworkGatewayAllowedAdvertisement
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkGatewayRequest
+      attr_accessor client_token: ::String
+      attr_accessor dry_run: bool
+      attr_accessor secondary_network_id: ::String
+      attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkGatewayResult
+      attr_accessor virtual_edge_network_gateway: Types::VirtualEdgeNetworkGateway
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest
+      attr_accessor bgp_options: Types::VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest
+      attr_accessor client_token: ::String
+      attr_accessor virtual_edge_network_gateway_route_table_id: ::String
+      attr_accessor dry_run: bool
+      attr_accessor secondary_subnet_id: ::String
+      attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult
+      attr_accessor virtual_edge_network_gateway_route_table_association: Types::VirtualEdgeNetworkGatewayRouteTableAssociation
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkGatewayRouteTableRequest
+      attr_accessor client_token: ::String
+      attr_accessor virtual_edge_network_gateway_id: ::String
+      attr_accessor address_type: ("ipv4" | "ipv6")
+      attr_accessor dry_run: bool
+      attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkGatewayRouteTableResult
+      attr_accessor virtual_edge_network_gateway_route_table: Types::VirtualEdgeNetworkGatewayRouteTable
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkGatewayRoutesRequest
+      attr_accessor virtual_edge_network_gateway_route_table_id: ::String
+      attr_accessor dry_run: bool
+      attr_accessor routes: ::Array[Types::VirtualEdgeNetworkGatewayRouteRequest]
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkGatewayRoutesResult
+      attr_accessor virtual_edge_network_gateway_routes: ::Array[Types::VirtualEdgeNetworkGatewayRoute]
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkRouteServerPeerRequest
+      attr_accessor client_token: ::String
+      attr_accessor amazon_side_asn: ::Integer
+      attr_accessor bgp_options: Types::VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest
+      attr_accessor dry_run: bool
+      attr_accessor ipv_4_peer_address_range: ::String
+      attr_accessor ipv_6_peer_address_range: ::String
+      attr_accessor secondary_subnet_id: ::String
+      attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      attr_accessor route_server_endpoint: ("endpoint-1" | "endpoint-2")
+      SENSITIVE: []
+    end
+
+    class CreateVirtualEdgeNetworkRouteServerPeerResult
+      attr_accessor virtual_edge_network_route_server_peer: Types::VirtualEdgeNetworkRouteServerPeer
+      attr_accessor client_token: ::String
       SENSITIVE: []
     end
 
@@ -5002,6 +5153,44 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class DeleteSecondaryNetworkAclAssociationRequest
+      attr_accessor client_token: ::String
+      attr_accessor dry_run: bool
+      attr_accessor secondary_network_acl_association_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteSecondaryNetworkAclAssociationResult
+      attr_accessor secondary_network_acl_association: Types::SecondaryNetworkAclAssociation
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteSecondaryNetworkAclEntriesRequest
+      attr_accessor dry_run: bool
+      attr_accessor entries: ::Array[Types::SecondaryNetworkAclEntryKeyRequest]
+      attr_accessor secondary_network_acl_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteSecondaryNetworkAclEntriesResult
+      attr_accessor secondary_network_acl_entries: ::Array[Types::SecondaryNetworkAclEntry]
+      SENSITIVE: []
+    end
+
+    class DeleteSecondaryNetworkAclRequest
+      attr_accessor client_token: ::String
+      attr_accessor dry_run: bool
+      attr_accessor secondary_network_acl_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteSecondaryNetworkAclResult
+      attr_accessor secondary_network_acl: Types::SecondaryNetworkAcl
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
     class DeleteSecondaryNetworkRequest
       attr_accessor client_token: ::String
       attr_accessor dry_run: bool
@@ -5351,6 +5540,84 @@ module Aws::EC2
 
     class DeleteVerifiedAccessTrustProviderResult
       attr_accessor verified_access_trust_provider: Types::VerifiedAccessTrustProvider
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest
+      attr_accessor virtual_edge_network_gateway_id: ::String
+      attr_accessor dry_run: bool
+      attr_accessor ipv_4_cidr_block: ::String
+      attr_accessor ipv_6_cidr_block: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult
+      attr_accessor virtual_edge_network_gateway_allowed_advertisement: Types::VirtualEdgeNetworkGatewayAllowedAdvertisement
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkGatewayRequest
+      attr_accessor client_token: ::String
+      attr_accessor virtual_edge_network_gateway_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkGatewayResult
+      attr_accessor virtual_edge_network_gateway: Types::VirtualEdgeNetworkGateway
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest
+      attr_accessor client_token: ::String
+      attr_accessor virtual_edge_network_gateway_route_table_association_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult
+      attr_accessor virtual_edge_network_gateway_route_table_association: Types::VirtualEdgeNetworkGatewayRouteTableAssociation
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkGatewayRouteTableRequest
+      attr_accessor client_token: ::String
+      attr_accessor virtual_edge_network_gateway_route_table_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkGatewayRouteTableResult
+      attr_accessor virtual_edge_network_gateway_route_table: Types::VirtualEdgeNetworkGatewayRouteTable
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkGatewayRoutesRequest
+      attr_accessor virtual_edge_network_gateway_route_table_id: ::String
+      attr_accessor dry_run: bool
+      attr_accessor ipv_4_destination_cidr_blocks: ::Array[::String]
+      attr_accessor ipv_6_destination_cidr_blocks: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkGatewayRoutesResult
+      attr_accessor virtual_edge_network_gateway_routes: ::Array[Types::VirtualEdgeNetworkGatewayRoute]
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkRouteServerPeerRequest
+      attr_accessor client_token: ::String
+      attr_accessor virtual_edge_network_route_server_peer_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class DeleteVirtualEdgeNetworkRouteServerPeerResult
+      attr_accessor virtual_edge_network_route_server_peer: Types::VirtualEdgeNetworkRouteServerPeer
+      attr_accessor client_token: ::String
       SENSITIVE: []
     end
 
@@ -7593,6 +7860,50 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class DescribeSecondaryNetworkAclAssociationsRequest
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor secondary_network_acl_association_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class DescribeSecondaryNetworkAclAssociationsResult
+      attr_accessor secondary_network_acl_associations: ::Array[Types::SecondaryNetworkAclAssociation]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeSecondaryNetworkAclEntriesRequest
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeSecondaryNetworkAclEntriesResult
+      attr_accessor secondary_network_acl_entries: ::Array[Types::SecondaryNetworkAclEntry]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeSecondaryNetworkAclsRequest
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor secondary_network_acl_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class DescribeSecondaryNetworkAclsResult
+      attr_accessor secondary_network_acls: ::Array[Types::SecondaryNetworkAcl]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class DescribeSecondaryNetworksRequest
       attr_accessor dry_run: bool
       attr_accessor filters: ::Array[Types::Filter]
@@ -8220,6 +8531,124 @@ module Aws::EC2
 
     class DescribeVerifiedAccessTrustProvidersResult
       attr_accessor verified_access_trust_providers: ::Array[Types::VerifiedAccessTrustProvider]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult
+      attr_accessor virtual_edge_network_gateway_allowed_advertisements: ::Array[Types::VirtualEdgeNetworkGatewayAllowedAdvertisement]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest
+      attr_accessor virtual_edge_network_gateway_route_table_association_ids: ::Array[::String]
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult
+      attr_accessor virtual_edge_network_gateway_route_table_associations: ::Array[Types::VirtualEdgeNetworkGatewayRouteTableAssociation]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest
+      attr_accessor virtual_edge_network_gateway_route_table_id: ::String
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayRouteTableFibResult
+      attr_accessor virtual_edge_network_gateway_routes: ::Array[Types::VirtualEdgeNetworkGatewayRouteFibEntry]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest
+      attr_accessor virtual_edge_network_gateway_route_table_id: ::String
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayRouteTableRibResult
+      attr_accessor virtual_edge_network_gateway_routes: ::Array[Types::VirtualEdgeNetworkGatewayRouteRibEntry]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayRouteTablesRequest
+      attr_accessor virtual_edge_network_gateway_route_table_ids: ::Array[::String]
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayRouteTablesResult
+      attr_accessor virtual_edge_network_gateway_route_tables: ::Array[Types::VirtualEdgeNetworkGatewayRouteTable]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayRoutesRequest
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewayRoutesResult
+      attr_accessor virtual_edge_network_gateway_routes: ::Array[Types::VirtualEdgeNetworkGatewayRoute]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewaysRequest
+      attr_accessor virtual_edge_network_gateway_ids: ::Array[::String]
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkGatewaysResult
+      attr_accessor virtual_edge_network_gateways: ::Array[Types::VirtualEdgeNetworkGateway]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkRouteServerPeersRequest
+      attr_accessor virtual_edge_network_route_server_peer_ids: ::Array[::String]
+      attr_accessor dry_run: bool
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeVirtualEdgeNetworkRouteServerPeersResult
+      attr_accessor virtual_edge_network_route_server_peers: ::Array[Types::VirtualEdgeNetworkRouteServerPeer]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -12753,6 +13182,8 @@ module Aws::EC2
       attr_accessor secondary_subnet_id: ::String
       attr_accessor secondary_network_id: ::String
       attr_accessor interface_type: ("secondary")
+      attr_accessor ipv_6_addresses: ::Array[Types::InstanceSecondaryInterfaceIpv6Address]
+      attr_accessor vlan_mode: ("access")
       SENSITIVE: []
     end
 
@@ -12763,6 +13194,17 @@ module Aws::EC2
       attr_accessor device_index: ::Integer
       attr_accessor status: ("attaching" | "attached" | "detaching" | "detached")
       attr_accessor network_card_index: ::Integer
+      attr_accessor ena_queue_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class InstanceSecondaryInterfaceIpv6Address
+      attr_accessor ipv_6_address: ::String
+      SENSITIVE: []
+    end
+
+    class InstanceSecondaryInterfaceIpv6AddressRequest
+      attr_accessor ipv_6_address: ::String
       SENSITIVE: []
     end
 
@@ -12781,9 +13223,13 @@ module Aws::EC2
       attr_accessor device_index: ::Integer
       attr_accessor private_ip_addresses: ::Array[Types::InstanceSecondaryInterfacePrivateIpAddressRequest]
       attr_accessor private_ip_address_count: ::Integer
+      attr_accessor ipv_6_addresses: ::Array[Types::InstanceSecondaryInterfaceIpv6AddressRequest]
+      attr_accessor ipv_6_address_count: ::Integer
       attr_accessor secondary_subnet_id: ::String
       attr_accessor interface_type: ("secondary")
       attr_accessor network_card_index: ::Integer
+      attr_accessor ena_queue_count: ::Integer
+      attr_accessor vlan_mode: ("access")
       SENSITIVE: []
     end
 
@@ -13219,7 +13665,7 @@ module Aws::EC2
       attr_accessor allocation_default_netmask_length: ::Integer
       attr_accessor allocation_resource_tags: ::Array[Types::IpamResourceTag]
       attr_accessor tags: ::Array[Types::Tag]
-      attr_accessor aws_service: ("ec2" | "global-services")
+      attr_accessor aws_service: ("ec2" | "global-services" | "virtual-edge-network")
       attr_accessor public_ip_source: ("amazon" | "byoip")
       attr_accessor source_resource: Types::IpamPoolSourceResource
       SENSITIVE: []
@@ -13230,7 +13676,7 @@ module Aws::EC2
       attr_accessor ipam_pool_allocation_id: ::String
       attr_accessor description: ::String
       attr_accessor resource_id: ::String
-      attr_accessor resource_type: ("ipam-pool" | "vpc" | "ec2-public-ipv4-pool" | "custom" | "subnet" | "eip" | "anycast-ip-list")
+      attr_accessor resource_type: ("ipam-pool" | "vpc" | "ec2-public-ipv4-pool" | "custom" | "subnet" | "eip" | "anycast-ip-list" | "virtual-edge-network-gateway-allowed-advertisement")
       attr_accessor resource_region: ::String
       attr_accessor resource_owner: ::String
       attr_accessor tags: ::Array[Types::Tag]
@@ -13872,6 +14318,10 @@ module Aws::EC2
       attr_accessor secondary_subnet_id: ::String
       attr_accessor interface_type: ("secondary")
       attr_accessor network_card_index: ::Integer
+      attr_accessor ipv_6_addresses: ::Array[Types::LaunchTemplateSecondaryInterfaceIpv6Address]
+      attr_accessor ipv_6_address_count: ::Integer
+      attr_accessor ena_queue_count: ::Integer
+      attr_accessor vlan_mode: ("access")
       SENSITIVE: []
     end
 
@@ -13883,6 +14333,10 @@ module Aws::EC2
       attr_accessor secondary_subnet_id: ::String
       attr_accessor interface_type: ("secondary")
       attr_accessor network_card_index: ::Integer
+      attr_accessor ipv_6_addresses: ::Array[Types::LaunchTemplateSecondaryInterfaceIpv6AddressRequest]
+      attr_accessor ipv_6_address_count: ::Integer
+      attr_accessor ena_queue_count: ::Integer
+      attr_accessor vlan_mode: ("access")
       SENSITIVE: []
     end
 
@@ -13960,6 +14414,16 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class LaunchTemplateSecondaryInterfaceIpv6Address
+      attr_accessor ipv_6_address: ::String
+      SENSITIVE: []
+    end
+
+    class LaunchTemplateSecondaryInterfaceIpv6AddressRequest
+      attr_accessor ipv_6_address: ::String
+      SENSITIVE: []
+    end
+
     class LaunchTemplateSpecification
       attr_accessor launch_template_id: ::String
       attr_accessor launch_template_name: ::String
@@ -13986,13 +14450,13 @@ module Aws::EC2
     end
 
     class LaunchTemplateTagSpecification
-      attr_accessor resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "metric-category")
+      attr_accessor resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "secondary-network-acl" | "secondary-network-acl-association" | "metric-category" | "virtual-edge-network-gateway" | "virtual-edge-network-gateway-route-table" | "virtual-edge-network-gateway-route-table-association" | "virtual-edge-network-route-server-peer")
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: []
     end
 
     class LaunchTemplateTagSpecificationRequest
-      attr_accessor resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "metric-category")
+      attr_accessor resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "secondary-network-acl" | "secondary-network-acl-association" | "metric-category" | "virtual-edge-network-gateway" | "virtual-edge-network-gateway-route-table" | "virtual-edge-network-gateway-route-table-association" | "virtual-edge-network-route-server-peer")
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: []
     end
@@ -17070,6 +17534,17 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class RejectTransitGatewaySseConnectAttachmentRequest
+      attr_accessor transit_gateway_attachment_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class RejectTransitGatewaySseConnectAttachmentResult
+      attr_accessor transit_gateway_attachment: Types::TransitGatewayAttachment
+      SENSITIVE: []
+    end
+
     class RejectTransitGatewayVpcAttachmentRequest
       attr_accessor transit_gateway_attachment_id: ::String
       attr_accessor dry_run: bool
@@ -18317,10 +18792,12 @@ module Aws::EC2
       attr_accessor secondary_interface_type: ("secondary")
       attr_accessor secondary_subnet_id: ::String
       attr_accessor secondary_network_id: ::String
-      attr_accessor secondary_network_type: ("rdma")
+      attr_accessor secondary_network_type: ("rdma" | "virtual-edge")
       attr_accessor source_dest_check: bool
       attr_accessor status: ("available" | "in-use")
       attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor ipv_6_addresses: ::Array[Types::SecondaryInterfaceIpv6Address]
+      attr_accessor vlan_mode: ("access")
       SENSITIVE: []
     end
 
@@ -18329,6 +18806,7 @@ module Aws::EC2
       attr_accessor attach_time: ::Time
       attr_accessor delete_on_termination: bool
       attr_accessor device_index: ::Integer
+      attr_accessor ena_queue_count: ::Integer
       attr_accessor instance_id: ::String
       attr_accessor instance_owner_id: ::String
       attr_accessor network_card_index: ::Integer
@@ -18338,6 +18816,11 @@ module Aws::EC2
 
     class SecondaryInterfaceIpv4Address
       attr_accessor private_ip_address: ::String
+      SENSITIVE: []
+    end
+
+    class SecondaryInterfaceIpv6Address
+      attr_accessor ipv_6_address: ::String
       SENSITIVE: []
     end
 
@@ -18355,11 +18838,99 @@ module Aws::EC2
       attr_accessor secondary_network_id: ::String
       attr_accessor secondary_network_arn: ::String
       attr_accessor owner_id: ::String
-      attr_accessor type: ("rdma")
+      attr_accessor type: ("rdma" | "virtual-edge")
+      attr_accessor vlan_mode: ("access")
       attr_accessor state: ("create-in-progress" | "create-complete" | "create-failed" | "delete-in-progress" | "delete-complete" | "delete-failed")
       attr_accessor state_reason: ::String
       attr_accessor ipv_4_cidr_block_associations: ::Array[Types::SecondaryNetworkIpv4CidrBlockAssociation]
       attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
+      attr_accessor default_native_vlan: ::Integer
+      SENSITIVE: []
+    end
+
+    class SecondaryNetworkAcl
+      attr_accessor secondary_network_acl_id: ::String
+      attr_accessor secondary_network_acl_arn: ::String
+      attr_accessor secondary_network_id: ::String
+      attr_accessor owner_id: ::String
+      attr_accessor availability_zone_id: ::String
+      attr_accessor availability_zone: ::String
+      attr_accessor address_type: ("ipv4" | "ipv6")
+      attr_accessor state: ("create-in-progress" | "create-complete" | "create-failed" | "update-in-progress" | "update-complete" | "update-failed" | "delete-in-progress" | "delete-complete" | "delete-failed")
+      attr_accessor state_reason: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class SecondaryNetworkAclAssociation
+      attr_accessor secondary_network_acl_association_id: ::String
+      attr_accessor secondary_network_acl_association_arn: ::String
+      attr_accessor secondary_network_acl_id: ::String
+      attr_accessor secondary_subnet_id: ::String
+      attr_accessor owner_id: ::String
+      attr_accessor availability_zone_id: ::String
+      attr_accessor availability_zone: ::String
+      attr_accessor state: ("create-in-progress" | "create-complete" | "create-failed" | "update-in-progress" | "update-complete" | "update-failed" | "delete-in-progress" | "delete-complete" | "delete-failed")
+      attr_accessor state_reason: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class SecondaryNetworkAclEntry
+      attr_accessor secondary_network_acl_id: ::String
+      attr_accessor rule_number: ::Integer
+      attr_accessor protocol: ::Integer
+      attr_accessor port_range: Types::SecondaryNetworkAclEntryPortRange
+      attr_accessor icmp_type_code: Types::SecondaryNetworkAclEntryIcmpTypeCode
+      attr_accessor ipv_4_cidr_block: ::String
+      attr_accessor ipv_6_cidr_block: ::String
+      attr_accessor direction: ("ingress" | "egress")
+      attr_accessor action: ("allow" | "deny")
+      attr_accessor owner_id: ::String
+      SENSITIVE: []
+    end
+
+    class SecondaryNetworkAclEntryIcmpTypeCode
+      attr_accessor code: ::Integer
+      attr_accessor type: ::Integer
+      SENSITIVE: []
+    end
+
+    class SecondaryNetworkAclEntryIcmpTypeCodeRequest
+      attr_accessor code: ::Integer
+      attr_accessor type: ::Integer
+      SENSITIVE: []
+    end
+
+    class SecondaryNetworkAclEntryKeyRequest
+      attr_accessor direction: ("ingress" | "egress")
+      attr_accessor rule_number: ::Integer
+      SENSITIVE: []
+    end
+
+    class SecondaryNetworkAclEntryPortRange
+      attr_accessor from: ::Integer
+      attr_accessor to: ::Integer
+      SENSITIVE: []
+    end
+
+    class SecondaryNetworkAclEntryPortRangeRequest
+      attr_accessor from: ::Integer
+      attr_accessor to: ::Integer
+      SENSITIVE: []
+    end
+
+    class SecondaryNetworkAclEntryRequest
+      attr_accessor action: ("allow" | "deny")
+      attr_accessor direction: ("ingress" | "egress")
+      attr_accessor icmp_type_code: Types::SecondaryNetworkAclEntryIcmpTypeCodeRequest
+      attr_accessor ipv_4_cidr_block: ::String
+      attr_accessor ipv_6_cidr_block: ::String
+      attr_accessor port_range: Types::SecondaryNetworkAclEntryPortRangeRequest
+      attr_accessor protocol: ::Integer
+      attr_accessor rule_number: ::Integer
       SENSITIVE: []
     end
 
@@ -18375,7 +18946,7 @@ module Aws::EC2
       attr_accessor secondary_subnet_id: ::String
       attr_accessor secondary_subnet_arn: ::String
       attr_accessor secondary_network_id: ::String
-      attr_accessor secondary_network_type: ("rdma")
+      attr_accessor secondary_network_type: ("rdma" | "virtual-edge")
       attr_accessor owner_id: ::String
       attr_accessor availability_zone_id: ::String
       attr_accessor availability_zone: ::String
@@ -18383,12 +18954,21 @@ module Aws::EC2
       attr_accessor state: ("create-in-progress" | "create-complete" | "create-failed" | "delete-in-progress" | "delete-complete" | "delete-failed")
       attr_accessor state_reason: ::String
       attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor ipv_6_cidr_block_associations: ::Array[Types::SecondarySubnetIpv6CidrBlockAssociation]
       SENSITIVE: []
     end
 
     class SecondarySubnetIpv4CidrBlockAssociation
       attr_accessor association_id: ::String
       attr_accessor cidr_block: ::String
+      attr_accessor state: ("associating" | "associated" | "association-failed" | "disassociating" | "disassociated" | "disassociation-failed")
+      attr_accessor state_reason: ::String
+      SENSITIVE: []
+    end
+
+    class SecondarySubnetIpv6CidrBlockAssociation
+      attr_accessor association_id: ::String
+      attr_accessor ipv_6_cidr_block: ::String
       attr_accessor state: ("associating" | "associated" | "association-failed" | "disassociating" | "disassociated" | "disassociation-failed")
       attr_accessor state_reason: ::String
       SENSITIVE: []
@@ -18761,7 +19341,7 @@ module Aws::EC2
     end
 
     class SpotFleetTagSpecification
-      attr_accessor resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "metric-category")
+      attr_accessor resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "secondary-network-acl" | "secondary-network-acl-association" | "metric-category" | "virtual-edge-network-gateway" | "virtual-edge-network-gateway-route-table" | "virtual-edge-network-gateway-route-table-association" | "virtual-edge-network-route-server-peer")
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: []
     end
@@ -19115,7 +19695,7 @@ module Aws::EC2
     class TagDescription
       attr_accessor key: ::String
       attr_accessor resource_id: ::String
-      attr_accessor resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "metric-category")
+      attr_accessor resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "secondary-network-acl" | "secondary-network-acl-association" | "metric-category" | "virtual-edge-network-gateway" | "virtual-edge-network-gateway-route-table" | "virtual-edge-network-gateway-route-table-association" | "virtual-edge-network-route-server-peer")
       attr_accessor value: ::String
       SENSITIVE: []
     end
@@ -19133,7 +19713,7 @@ module Aws::EC2
     end
 
     class TagSpecification
-      attr_accessor resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "metric-category")
+      attr_accessor resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "secondary-network-acl" | "secondary-network-acl-association" | "metric-category" | "virtual-edge-network-gateway" | "virtual-edge-network-gateway-route-table" | "virtual-edge-network-gateway-route-table-association" | "virtual-edge-network-route-server-peer")
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: []
     end
@@ -19333,7 +19913,7 @@ module Aws::EC2
       attr_accessor transit_gateway_route_table_id: ::String
       attr_accessor transit_gateway_attachment_id: ::String
       attr_accessor resource_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor state: ("associating" | "associated" | "disassociating" | "disassociated")
       SENSITIVE: []
     end
@@ -19343,7 +19923,7 @@ module Aws::EC2
       attr_accessor transit_gateway_id: ::String
       attr_accessor transit_gateway_owner_id: ::String
       attr_accessor resource_owner_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor resource_id: ::String
       attr_accessor state: ("initiating" | "initiatingRequest" | "pendingAcceptance" | "rollingBack" | "pending" | "available" | "modifying" | "deleting" | "deleted" | "failed" | "rejected" | "rejecting" | "failing")
       attr_accessor association: Types::TransitGatewayAttachmentAssociation
@@ -19462,11 +20042,11 @@ module Aws::EC2
 
     class TransitGatewayMeteringPolicyRule
       attr_accessor source_transit_gateway_attachment_id: ::String
-      attr_accessor source_transit_gateway_attachment_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor source_transit_gateway_attachment_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor source_cidr_block: ::String
       attr_accessor source_port_range: ::String
       attr_accessor destination_transit_gateway_attachment_id: ::String
-      attr_accessor destination_transit_gateway_attachment_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor destination_transit_gateway_attachment_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor destination_cidr_block: ::String
       attr_accessor destination_port_range: ::String
       attr_accessor protocol: ::String
@@ -19502,7 +20082,7 @@ module Aws::EC2
     class TransitGatewayMulticastDomainAssociation
       attr_accessor transit_gateway_attachment_id: ::String
       attr_accessor resource_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor resource_owner_id: ::String
       attr_accessor subnet: Types::SubnetAssociation
       SENSITIVE: []
@@ -19512,7 +20092,7 @@ module Aws::EC2
       attr_accessor transit_gateway_multicast_domain_id: ::String
       attr_accessor transit_gateway_attachment_id: ::String
       attr_accessor resource_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor resource_owner_id: ::String
       attr_accessor subnets: ::Array[Types::SubnetAssociation]
       SENSITIVE: []
@@ -19530,7 +20110,7 @@ module Aws::EC2
       attr_accessor transit_gateway_attachment_id: ::String
       attr_accessor subnet_id: ::String
       attr_accessor resource_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor resource_owner_id: ::String
       attr_accessor network_interface_id: ::String
       attr_accessor group_member: bool
@@ -19651,7 +20231,7 @@ module Aws::EC2
       attr_accessor transit_gateway_policy_table_id: ::String
       attr_accessor transit_gateway_attachment_id: ::String
       attr_accessor resource_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor state: ("associating" | "associated" | "disassociating" | "disassociated")
       SENSITIVE: []
     end
@@ -19666,7 +20246,7 @@ module Aws::EC2
 
     class TransitGatewayPrefixListAttachment
       attr_accessor transit_gateway_attachment_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor resource_id: ::String
       SENSITIVE: []
     end
@@ -19684,7 +20264,7 @@ module Aws::EC2
     class TransitGatewayPropagation
       attr_accessor transit_gateway_attachment_id: ::String
       attr_accessor resource_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor transit_gateway_route_table_id: ::String
       attr_accessor state: ("enabling" | "enabled" | "disabling" | "disabled")
       attr_accessor transit_gateway_route_table_announcement_id: ::String
@@ -19733,7 +20313,7 @@ module Aws::EC2
     class TransitGatewayRouteAttachment
       attr_accessor resource_id: ::String
       attr_accessor transit_gateway_attachment_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       SENSITIVE: []
     end
 
@@ -19766,7 +20346,7 @@ module Aws::EC2
     class TransitGatewayRouteTableAssociation
       attr_accessor transit_gateway_attachment_id: ::String
       attr_accessor resource_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor state: ("associating" | "associated" | "disassociating" | "disassociated")
       SENSITIVE: []
     end
@@ -19774,7 +20354,7 @@ module Aws::EC2
     class TransitGatewayRouteTablePropagation
       attr_accessor transit_gateway_attachment_id: ::String
       attr_accessor resource_id: ::String
-      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn")
+      attr_accessor resource_type: ("vpc" | "vpn" | "vpn-concentrator" | "direct-connect-gateway" | "connect" | "peering" | "tgw-peering" | "network-function" | "client-vpn" | "sse-connect")
       attr_accessor state: ("enabling" | "enabled" | "disabling" | "disabled")
       attr_accessor transit_gateway_route_table_announcement_id: ::String
       SENSITIVE: []
@@ -20346,6 +20926,197 @@ module Aws::EC2
       attr_accessor status: ("UP" | "DOWN")
       attr_accessor status_message: ::String
       attr_accessor certificate_arn: ::String
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGateway
+      attr_accessor virtual_edge_network_gateway_id: ::String
+      attr_accessor virtual_edge_network_gateway_arn: ::String
+      attr_accessor owner_id: ::String
+      attr_accessor secondary_network_id: ::String
+      attr_accessor availability_zone_id: ::String
+      attr_accessor availability_zone: ::String
+      attr_accessor state: ("create-in-progress" | "create-complete" | "create-failed" | "update-in-progress" | "update-complete" | "update-failed" | "delete-in-progress" | "delete-complete" | "delete-failed")
+      attr_accessor state_reason: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayAllowedAdvertisement
+      attr_accessor virtual_edge_network_gateway_id: ::String
+      attr_accessor ipam_pool_id: ::String
+      attr_accessor ipv_4_cidr_block: ::String
+      attr_accessor ipv_6_cidr_block: ::String
+      attr_accessor owner_id: ::String
+      attr_accessor state: ("create-in-progress" | "create-complete" | "create-failed" | "delete-in-progress" | "delete-complete" | "delete-failed")
+      attr_accessor state_reason: ::String
+      attr_accessor types: ::Array[("internet" | "aws-global-network")]
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRoute
+      attr_accessor virtual_edge_network_gateway_route_table_id: ::String
+      attr_accessor ipv_4_destination_cidr_block: ::String
+      attr_accessor ipv_6_destination_cidr_block: ::String
+      attr_accessor target_type: ("blackhole" | "internet" | "subnet")
+      attr_accessor targets: ::Array[Types::VirtualEdgeNetworkGatewayRouteTarget]
+      attr_accessor reachability_scopes: ::Array[("internet" | "aws-global-network")]
+      attr_accessor route_preference: ::Integer
+      attr_accessor mtu: ::Integer
+      attr_accessor owner_id: ::String
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteFibEntry
+      attr_accessor ipv_4_destination_cidr_block: ::String
+      attr_accessor ipv_6_destination_cidr_block: ::String
+      attr_accessor target_type: ("blackhole" | "internet" | "subnet")
+      attr_accessor targets: ::Array[Types::VirtualEdgeNetworkGatewayRouteTarget]
+      attr_accessor mtu: ::Integer
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteRequest
+      attr_accessor ipv_4_destination_cidr_block: ::String
+      attr_accessor ipv_6_destination_cidr_block: ::String
+      attr_accessor target_type: ("blackhole" | "internet" | "subnet")
+      attr_accessor targets: ::Array[Types::VirtualEdgeNetworkGatewayRouteTargetRequest]
+      attr_accessor reachability_scopes: ::Array[("internet" | "aws-global-network")]
+      attr_accessor route_preference: ::Integer
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteRibEntry
+      attr_accessor ipv_4_destination_cidr_block: ::String
+      attr_accessor ipv_6_destination_cidr_block: ::String
+      attr_accessor target_type: ("blackhole" | "internet" | "subnet")
+      attr_accessor targets: ::Array[Types::VirtualEdgeNetworkGatewayRouteTarget]
+      attr_accessor announcement_target: ("local" | "aws-global-network" | "internet")
+      attr_accessor border_scope: ("region" | "continental" | "global")
+      attr_accessor internet_scope: ("city")
+      attr_accessor prepend_count: ::Integer
+      attr_accessor route_preference: ::Integer
+      attr_accessor origin: ("create-virtual-edge-network-gateway-route" | "route-server-peer-endpoint-1" | "route-server-peer-endpoint-2")
+      attr_accessor status: ("active" | "mismatch")
+      attr_accessor as_path_length: ::Integer
+      attr_accessor med: ::Integer
+      attr_accessor local_pref: ::Integer
+      attr_accessor mtu: ::Integer
+      attr_accessor filtered: bool
+      attr_accessor filtered_reason: ("route-propagation-disabled" | "prefix-not-allowed" | "bogon-or-martian" | "prefix-length-exceeded" | "prefix-limit-exceeded" | "transit-violation" | "dampened" | "another-route-preferred" | "private-prefix-requires-community" | "invalid-prepend-value" | "invalid-scope-community-value" | "internal-error")
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteTable
+      attr_accessor virtual_edge_network_gateway_route_table_id: ::String
+      attr_accessor virtual_edge_network_gateway_route_table_arn: ::String
+      attr_accessor virtual_edge_network_gateway_id: ::String
+      attr_accessor owner_id: ::String
+      attr_accessor address_type: ("ipv4" | "ipv6")
+      attr_accessor availability_zone_id: ::String
+      attr_accessor availability_zone: ::String
+      attr_accessor state: ("create-in-progress" | "create-complete" | "create-failed" | "update-in-progress" | "update-complete" | "update-failed" | "delete-in-progress" | "delete-complete" | "delete-failed")
+      attr_accessor state_reason: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteTableAssociation
+      attr_accessor virtual_edge_network_gateway_route_table_association_id: ::String
+      attr_accessor virtual_edge_network_gateway_route_table_association_arn: ::String
+      attr_accessor virtual_edge_network_gateway_route_table_id: ::String
+      attr_accessor secondary_subnet_id: ::String
+      attr_accessor owner_id: ::String
+      attr_accessor availability_zone_id: ::String
+      attr_accessor availability_zone: ::String
+      attr_accessor bgp_options: Types::VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions
+      attr_accessor state: ("create-in-progress" | "create-complete" | "create-failed" | "update-in-progress" | "update-complete" | "update-failed" | "delete-in-progress" | "delete-complete" | "delete-failed")
+      attr_accessor state_reason: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions
+      attr_accessor route_propagation_enabled: bool
+      attr_accessor route_filter: Types::VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest
+      attr_accessor route_propagation_enabled: bool
+      attr_accessor route_filter: Types::VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter
+      attr_accessor max_prefix_length: ::Integer
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest
+      attr_accessor max_prefix_length: ::Integer
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteTarget
+      attr_accessor secondary_subnet_id: ::String
+      attr_accessor secondary_interface_id: ::String
+      attr_accessor ipv_4_address: ::String
+      attr_accessor ipv_6_address: ::String
+      attr_accessor weight: ::Integer
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkGatewayRouteTargetRequest
+      attr_accessor secondary_subnet_id: ::String
+      attr_accessor secondary_interface_id: ::String
+      attr_accessor ipv_4_address: ::String
+      attr_accessor ipv_6_address: ::String
+      attr_accessor weight: ::Integer
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkRouteServerPeer
+      attr_accessor virtual_edge_network_route_server_peer_id: ::String
+      attr_accessor virtual_edge_network_route_server_peer_arn: ::String
+      attr_accessor secondary_subnet_id: ::String
+      attr_accessor owner_id: ::String
+      attr_accessor availability_zone_id: ::String
+      attr_accessor availability_zone: ::String
+      attr_accessor amazon_side_asn: ::Integer
+      attr_accessor ipv_4_peer_address_range: ::String
+      attr_accessor ipv_6_peer_address_range: ::String
+      attr_accessor bgp_options: Types::VirtualEdgeNetworkRouteServerPeerBgpOptions
+      attr_accessor state: ("create-in-progress" | "create-complete" | "create-failed" | "delete-in-progress" | "delete-complete" | "delete-failed")
+      attr_accessor state_reason: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor route_server_endpoint: ("endpoint-1" | "endpoint-2")
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkRouteServerPeerBfdConfiguration
+      attr_accessor duration: ::Integer
+      attr_accessor multiplier: ::Integer
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest
+      attr_accessor duration: ::Integer
+      attr_accessor multiplier: ::Integer
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkRouteServerPeerBgpOptions
+      attr_accessor peer_asn: ::Integer
+      attr_accessor peer_liveness_detection: ("bgp-keepalive" | "bfd")
+      attr_accessor bfd_configuration: Types::VirtualEdgeNetworkRouteServerPeerBfdConfiguration
+      SENSITIVE: []
+    end
+
+    class VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest
+      attr_accessor peer_asn: ::Integer
+      attr_accessor peer_liveness_detection: ("bgp-keepalive" | "bfd")
+      attr_accessor bfd_configuration: Types::VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest
       SENSITIVE: []
     end
 

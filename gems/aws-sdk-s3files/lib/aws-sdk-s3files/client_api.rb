@@ -28,6 +28,8 @@ module Aws::S3Files
     CreateFileSystemRequest = Shapes::StructureShape.new(name: 'CreateFileSystemRequest')
     CreateFileSystemRequestPrefixString = Shapes::StringShape.new(name: 'CreateFileSystemRequestPrefixString')
     CreateFileSystemResponse = Shapes::StructureShape.new(name: 'CreateFileSystemResponse')
+    CreateMountSessionRequest = Shapes::StructureShape.new(name: 'CreateMountSessionRequest')
+    CreateMountSessionResponse = Shapes::StructureShape.new(name: 'CreateMountSessionResponse')
     CreateMountTargetRequest = Shapes::StructureShape.new(name: 'CreateMountTargetRequest')
     CreateMountTargetResponse = Shapes::StructureShape.new(name: 'CreateMountTargetResponse')
     CreationPermissions = Shapes::StructureShape.new(name: 'CreationPermissions')
@@ -81,9 +83,13 @@ module Aws::S3Files
     ListTagsForResourceRequest = Shapes::StructureShape.new(name: 'ListTagsForResourceRequest')
     ListTagsForResourceRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListTagsForResourceRequestMaxResultsInteger')
     ListTagsForResourceResponse = Shapes::StructureShape.new(name: 'ListTagsForResourceResponse')
+    MountSessionEndpoint = Shapes::StructureShape.new(name: 'MountSessionEndpoint')
+    MountSessionEndpoints = Shapes::ListShape.new(name: 'MountSessionEndpoints')
     MountTargetId = Shapes::StringShape.new(name: 'MountTargetId')
     MountTargets = Shapes::ListShape.new(name: 'MountTargets')
+    MountToken = Shapes::StringShape.new(name: 'MountToken')
     NetworkInterfaceId = Shapes::StringShape.new(name: 'NetworkInterfaceId')
+    NetworkOrigin = Shapes::StringShape.new(name: 'NetworkOrigin')
     OwnerGid = Shapes::IntegerShape.new(name: 'OwnerGid')
     OwnerUid = Shapes::IntegerShape.new(name: 'OwnerUid')
     Path = Shapes::StringShape.new(name: 'Path')
@@ -171,6 +177,16 @@ module Aws::S3Files
     CreateFileSystemResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tags"))
     CreateFileSystemResponse.add_member(:name, Shapes::ShapeRef.new(shape: TagValue, location_name: "name"))
     CreateFileSystemResponse.struct_class = Types::CreateFileSystemResponse
+
+    CreateMountSessionRequest.add_member(:file_system_id, Shapes::ShapeRef.new(shape: FileSystemId, required: true, location: "uri", location_name: "fileSystemId"))
+    CreateMountSessionRequest.add_member(:preferred_availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "preferredAvailabilityZoneId"))
+    CreateMountSessionRequest.add_member(:network_origin, Shapes::ShapeRef.new(shape: NetworkOrigin, location_name: "networkOrigin"))
+    CreateMountSessionRequest.struct_class = Types::CreateMountSessionRequest
+
+    CreateMountSessionResponse.add_member(:file_system_id, Shapes::ShapeRef.new(shape: FileSystemId, location_name: "fileSystemId"))
+    CreateMountSessionResponse.add_member(:preferred_availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "preferredAvailabilityZoneId"))
+    CreateMountSessionResponse.add_member(:endpoints, Shapes::ShapeRef.new(shape: MountSessionEndpoints, location_name: "endpoints"))
+    CreateMountSessionResponse.struct_class = Types::CreateMountSessionResponse
 
     CreateMountTargetRequest.add_member(:file_system_id, Shapes::ShapeRef.new(shape: FileSystemId, required: true, location_name: "fileSystemId"))
     CreateMountTargetRequest.add_member(:subnet_id, Shapes::ShapeRef.new(shape: SubnetId, required: true, location_name: "subnetId"))
@@ -366,6 +382,16 @@ module Aws::S3Files
     ListTagsForResourceResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
     ListTagsForResourceResponse.struct_class = Types::ListTagsForResourceResponse
 
+    MountSessionEndpoint.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "availabilityZoneId"))
+    MountSessionEndpoint.add_member(:ipv4_address, Shapes::ShapeRef.new(shape: Ipv4Address, location_name: "ipv4Address"))
+    MountSessionEndpoint.add_member(:ipv6_address, Shapes::ShapeRef.new(shape: Ipv6Address, location_name: "ipv6Address"))
+    MountSessionEndpoint.add_member(:port, Shapes::ShapeRef.new(shape: Integer, location_name: "port"))
+    MountSessionEndpoint.add_member(:mount_token, Shapes::ShapeRef.new(shape: MountToken, location_name: "mountToken"))
+    MountSessionEndpoint.add_member(:issued_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "issuedAt"))
+    MountSessionEndpoint.struct_class = Types::MountSessionEndpoint
+
+    MountSessionEndpoints.member = Shapes::ShapeRef.new(shape: MountSessionEndpoint)
+
     MountTargets.member = Shapes::ShapeRef.new(shape: ListMountTargetsDescription)
 
     PosixUser.add_member(:uid, Shapes::ShapeRef.new(shape: Uid, required: true, location_name: "uid"))
@@ -492,6 +518,19 @@ module Aws::S3Files
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+      end)
+
+      api.add_operation(:create_mount_session, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateMountSession"
+        o.http_method = "POST"
+        o.http_request_uri = "/file-systems/{fileSystemId}/mount-sessions"
+        o.input = Shapes::ShapeRef.new(shape: CreateMountSessionRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateMountSessionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)

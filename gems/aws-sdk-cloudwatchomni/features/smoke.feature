@@ -8,16 +8,16 @@
 Feature: Smoke tests for CloudWatchOmni
 
   @cloudwatchomni @smoke
-  Scenario: ListSpacesSuccess
+  Scenario: GetSpaceNotFound
     Given I create a 'Aws::CloudWatchOmni' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'list_spaces' with params:
+    When I call the operation 'get_space' with params:
       """
-{}
+{"space_id":"00000000-0000-4000-8000-000000000000"}
       """
-    Then I expect an error was not raised
+    Then I expect an error was raised
 
   @cloudwatchomni @smoke
   Scenario: ListDomainsSuccess
@@ -32,13 +32,13 @@ Feature: Smoke tests for CloudWatchOmni
     Then I expect an error was not raised
 
   @cloudwatchomni @smoke
-  Scenario: GetSpaceNotFound
+  Scenario: ListSpacesSuccess
     Given I create a 'Aws::CloudWatchOmni' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'get_space' with params:
+    When I call the operation 'list_spaces' with params:
       """
-{"space_id":"00000000-0000-4000-8000-000000000000"}
+{}
       """
-    Then I expect an error was raised
+    Then I expect an error was not raised

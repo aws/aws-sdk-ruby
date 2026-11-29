@@ -1,0 +1,583 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module BackupExternal
+    class Client < ::Seahorse::Client::Base
+      include ::Aws::ClientStubs
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#initialize-instance_method
+      def self.new: (
+                      ?credentials: untyped,
+                      ?region: String,
+                      ?access_key_id: String,
+                      ?account_id: String,
+                      ?active_endpoint_cache: bool,
+                      ?adaptive_retry_wait_to_fill: bool,
+                      ?auth_scheme_preference: Array[String],
+                      ?client_side_monitoring: bool,
+                      ?client_side_monitoring_client_id: String,
+                      ?client_side_monitoring_host: String,
+                      ?client_side_monitoring_port: Integer,
+                      ?client_side_monitoring_publisher: untyped,
+                      ?convert_params: bool,
+                      ?correct_clock_skew: bool,
+                      ?defaults_mode: String,
+                      ?disable_clock_skew_correction: bool,
+                      ?disable_host_prefix_injection: bool,
+                      ?disable_request_compression: bool,
+                      ?endpoint: String,
+                      ?endpoint_cache_max_entries: Integer,
+                      ?endpoint_cache_max_threads: Integer,
+                      ?endpoint_cache_poll_interval: Integer,
+                      ?endpoint_discovery: bool,
+                      ?ignore_configured_endpoint_urls: bool,
+                      ?log_formatter: untyped,
+                      ?log_level: Symbol,
+                      ?logger: untyped,
+                      ?max_attempts: Integer,
+                      ?profile: String,
+                      ?request_checksum_calculation: String,
+                      ?request_min_compression_size_bytes: Integer,
+                      ?response_checksum_validation: String,
+                      ?retry_backoff: Proc,
+                      ?retry_base_delay: Float,
+                      ?retry_jitter: (:none | :equal | :full | ^(Integer) -> Integer),
+                      ?retry_limit: Integer,
+                      ?retry_max_delay: Integer,
+                      ?retry_mode: ("legacy" | "standard" | "adaptive"),
+                      ?sdk_ua_app_id: String,
+                      ?secret_access_key: String,
+                      ?session_token: String,
+                      ?sigv4a_signing_region_set: Array[String],
+                      ?stub_responses: untyped,
+                      ?telemetry_provider: Aws::Telemetry::TelemetryProviderBase,
+                      ?token_provider: untyped,
+                      ?use_dualstack_endpoint: bool,
+                      ?use_fips_endpoint: bool,
+                      ?validate_params: bool,
+                      ?endpoint_provider: untyped,
+                      ?http_proxy: String,
+                      ?http_open_timeout: (Float | Integer),
+                      ?http_read_timeout: (Float | Integer),
+                      ?http_idle_timeout: (Float | Integer),
+                      ?http_continue_timeout: (Float | Integer),
+                      ?ssl_timeout: (Float | Integer | nil),
+                      ?http_wire_trace: bool,
+                      ?ssl_verify_peer: bool,
+                      ?ssl_ca_bundle: String,
+                      ?ssl_ca_directory: String,
+                      ?ssl_ca_store: String,
+                      ?on_chunk_received: Proc,
+                      ?on_chunk_sent: Proc,
+                      ?raise_response_errors: bool
+                    ) -> instance
+                  | (?Hash[Symbol, untyped]) -> instance
+
+
+      interface _AssociateDiskResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateDiskOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#associate_disk-instance_method
+      def associate_disk: (
+                            appliance_arn: ::String,
+                            node_arn: ::String,
+                            disk_identifier: ::String,
+                            disk_type: ("DATA" | "METADATA")
+                          ) -> _AssociateDiskResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateDiskResponseSuccess
+
+      interface _CreateApplianceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateApplianceOutput]
+        def appliance_arn: () -> ::String
+        def created_at: () -> ::Time
+        def image: () -> ::String
+        def aws_ova_image_root_certificate_download_url: () -> ::String
+        def activation_token: () -> ::String
+        def activation_token_expires_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#create_appliance-instance_method
+      def create_appliance: (
+                              appliance_name: ::String,
+                              environment_type: ("EC2" | "VMWARE"),
+                              appliance_iam_role_arn: ::String,
+                              node_fault_tolerance: ::Integer,
+                              network_configuration: {
+                                subnet_gateway: ::String,
+                                subnet_mask: ::String,
+                                dns_servers: Array[::String],
+                                ntp_servers: Array[::String],
+                                domain_name: ::String?,
+                                search_domains: Array[::String]?
+                              },
+                              ?client_token: ::String,
+                              ?tags: Hash[::String, ::String]
+                            ) -> _CreateApplianceResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateApplianceResponseSuccess
+
+      interface _CreateResourceProviderResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateResourceProviderOutput]
+        def arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#create_resource_provider-instance_method
+      def create_resource_provider: (
+                                      appliance_arn: ::String,
+                                      ?client_token: ::String,
+                                      ?name: ::String,
+                                      provider_configuration: Params::resource_provider_configuration,
+                                      provider_type: ("MSSQL_SERVER" | "NAS_SHARE" | "ORACLEDB_SERVER" | "ORACLEDB_CLUSTER" | "SERVER_HOST" | "VMWARE_ESXI" | "VMWARE_VCENTER"),
+                                      ?secret_configuration_arn: ::String,
+                                      ?tags: Hash[::String, ::String],
+                                      target_configuration: Params::resource_target_configurations,
+                                      ?target_tags_on_create: Hash[::String, ::String],
+                                      ?target_tag_keys_to_sync: Array[::String],
+                                      ?auto_delete_not_found_targets_after_days: ::Integer
+                                    ) -> _CreateResourceProviderResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateResourceProviderResponseSuccess
+
+      interface _DeleteApplianceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteApplianceOutput]
+        def appliance_arn: () -> ::String
+        def appliance_management_status: () -> ("PENDING" | "AVAILABLE" | "DELETING" | "DELETED" | "UPDATING" | "DELETE_FAILED" | "DISCONNECTED" | "SUSPENDED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#delete_appliance-instance_method
+      def delete_appliance: (
+                              appliance_arn: ::String,
+                              ?force: bool
+                            ) -> _DeleteApplianceResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteApplianceResponseSuccess
+
+      interface _DeleteNodeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteNodeOutput]
+        def appliance_arn: () -> ::String
+        def node_arn: () -> ::String
+        def node_management_status: () -> ("PENDING_VERIFICATION" | "PENDING_NODE_ADDITION" | "AVAILABLE" | "FAILED" | "UPDATING" | "DELETING" | "DELETED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#delete_node-instance_method
+      def delete_node: (
+                         appliance_arn: ::String,
+                         node_arn: ::String
+                       ) -> _DeleteNodeResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteNodeResponseSuccess
+
+      interface _DeleteResourceProviderResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteResourceProviderOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#delete_resource_provider-instance_method
+      def delete_resource_provider: (
+                                      arn: ::String
+                                    ) -> _DeleteResourceProviderResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteResourceProviderResponseSuccess
+
+      interface _DeleteResourceTargetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteResourceTargetOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#delete_resource_target-instance_method
+      def delete_resource_target: (
+                                    arn: ::String
+                                  ) -> _DeleteResourceTargetResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteResourceTargetResponseSuccess
+
+      interface _GetActivationCredentialsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetActivationCredentialsOutput]
+        def image: () -> ::String
+        def aws_ova_image_root_certificate_download_url: () -> ::String
+        def activation_token_expires_at: () -> ::Time
+        def activation_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#get_activation_credentials-instance_method
+      def get_activation_credentials: (
+                                        appliance_arn: ::String
+                                      ) -> _GetActivationCredentialsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetActivationCredentialsResponseSuccess
+
+      interface _GetAgentDownloadResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAgentDownloadOutput]
+        def agent_download_url: () -> ::String
+        def agent_version: () -> ::String
+        def signing_certificate_download_url: () -> ::String
+        def agent_certificate_bundle_download_url: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#get_agent_download-instance_method
+      def get_agent_download: (
+                                appliance_arn: ::String,
+                                platform: ("WINDOWS" | "LINUX_RPM" | "LINUX_SUSE_RPM" | "LINUX_DEB" | "LINUX_SCRIPT")
+                              ) -> _GetAgentDownloadResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAgentDownloadResponseSuccess
+
+      interface _GetAgentUpgradeSettingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAgentUpgradeSettingsOutput]
+        def enable_auto_upgrade: () -> bool
+        def start_hour_utc: () -> ::Integer
+        def end_hour_utc: () -> ::Integer
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#get_agent_upgrade_settings-instance_method
+      def get_agent_upgrade_settings: (
+                                        appliance_arn: ::String
+                                      ) -> _GetAgentUpgradeSettingsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAgentUpgradeSettingsResponseSuccess
+
+      interface _GetApplianceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetApplianceOutput]
+        def appliance_arn: () -> ::String
+        def appliance_name: () -> ::String
+        def environment_type: () -> ("EC2" | "VMWARE")
+        def appliance_iam_role_arn: () -> ::String
+        def node_fault_tolerance: () -> ::Integer
+        def network_configuration: () -> Types::ApplianceNetworkConfigurationForGetAppliance
+        def appliance_management_status: () -> ("PENDING" | "AVAILABLE" | "DELETING" | "DELETED" | "UPDATING" | "DELETE_FAILED" | "DISCONNECTED" | "SUSPENDED")
+        def appliance_operation_mode: () -> ("PENDING" | "RUNNING" | "PAUSED")
+        def health_status: () -> ("UNKNOWN" | "HEALTHY" | "WARNING" | "CRITICAL")
+        def notifications: () -> ::Array[Types::Notification]
+        def created_at: () -> ::Time
+        def deleted_at: () -> ::Time
+        def patched_at: () -> ::Time
+        def software_version: () -> ::String
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#get_appliance-instance_method
+      def get_appliance: (
+                           appliance_arn: ::String
+                         ) -> _GetApplianceResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetApplianceResponseSuccess
+
+      interface _GetApplianceSizingRecommendationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetApplianceSizingRecommendationOutput]
+        def projections: () -> ::Array[Types::SizingProjection]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#get_appliance_sizing_recommendation-instance_method
+      def get_appliance_sizing_recommendation: (
+                                                 workloads: Array[
+                                                   {
+                                                     initial_size_ti_b: ::Float,
+                                                     change_rate_percent: ::Float,
+                                                     annual_growth_rate_percent: ::Float,
+                                                     completion_window_minutes: ::Integer?,
+                                                     enable_copy_to_cloud: bool?,
+                                                     backup_configuration: {
+                                                       vmware_vm: Params::sizing_standard_backup_configuration?,
+                                                       mssql_database: Params::sizing_database_backup_configuration?,
+                                                       oracle_database: Params::sizing_database_backup_configuration?,
+                                                       nas: {
+                                                         data_profile: ("STANDARD" | "STRUCTURED" | "NON_DEDUPABLE"),
+                                                         initial_file_count_in_millions: ::Float,
+                                                         backup_rules: Array[
+                                                           {
+                                                             frequency: ::Integer?,
+                                                             frequency_unit: ("HOURS" | "DAYS" | "WEEKS" | "MONTHS" | "YEARS")?,
+                                                             delete_after_days: ::Integer?,
+                                                             enable_continuous_backup: bool?,
+                                                             log_backup_frequency_in_minutes: ::Integer?
+                                                           }
+                                                         ]
+                                                       }?,
+                                                       physical_server: Params::sizing_standard_backup_configuration?
+                                                     }
+                                                   }
+                                                 ],
+                                                 projection_years: ::Integer,
+                                                 ?node_fault_tolerance: ::Integer,
+                                                 node_type: ("EC2" | "VMWARE")
+                                               ) -> _GetApplianceSizingRecommendationResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetApplianceSizingRecommendationResponseSuccess
+
+      interface _GetNodeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetNodeOutput]
+        def appliance_arn: () -> ::String
+        def node_arn: () -> ::String
+        def ip_address: () -> ::String
+        def environment_type: () -> ("EC2" | "VMWARE")
+        def node_management_status: () -> ("PENDING_VERIFICATION" | "PENDING_NODE_ADDITION" | "AVAILABLE" | "FAILED" | "UPDATING" | "DELETING" | "DELETED")
+        def health_status: () -> ("UNKNOWN" | "HEALTHY" | "WARNING" | "CRITICAL")
+        def notifications: () -> ::Array[Types::Notification]
+        def created_at: () -> ::Time
+        def deleted_at: () -> ::Time
+        def software_version: () -> ::String
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#get_node-instance_method
+      def get_node: (
+                      appliance_arn: ::String,
+                      node_arn: ::String
+                    ) -> _GetNodeResponseSuccess
+                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetNodeResponseSuccess
+
+      interface _GetResourceProviderResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetResourceProviderOutput]
+        def agent_compliance_status: () -> ("NON_COMPLIANT" | "UP_TO_DATE" | "UPGRADE_AVAILABLE")
+        def agent_upgrade_status: () -> ("PENDING" | "RUNNING" | "COMPLETED" | "FAILED")
+        def agent_upgrade_status_message: () -> ::String
+        def agent_version_current: () -> ::String
+        def agent_version_latest: () -> ::String
+        def appliance_arn: () -> ::String
+        def arn: () -> ::String
+        def created_at: () -> ::Time
+        def last_sync_started_at: () -> ::Time
+        def last_sync_completed_at: () -> ::Time
+        def name: () -> ::String
+        def provider_configuration: () -> Types::ResourceProviderConfiguration
+        def provider_metadata: () -> Types::ResourceProviderMetadata
+        def provider_type: () -> ("MSSQL_SERVER" | "NAS_SHARE" | "ORACLEDB_SERVER" | "ORACLEDB_CLUSTER" | "SERVER_HOST" | "VMWARE_ESXI" | "VMWARE_VCENTER")
+        def secret_configuration_arn: () -> ::String
+        def status: () -> ("DELETING" | "DELETION_FAILED" | "MIGRATING" | "MIGRATION_FAILED" | "SYNCING" | "SYNC_COMPLETED" | "SYNC_FAILED")
+        def status_message: () -> ::String
+        def target_configuration: () -> Types::ResourceTargetConfigurations
+        def target_tags_on_create: () -> ::Hash[::String, ::String]
+        def target_tag_keys_to_sync: () -> ::Array[::String]
+        def auto_delete_not_found_targets_after_days: () -> ::Integer
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#get_resource_provider-instance_method
+      def get_resource_provider: (
+                                   arn: ::String
+                                 ) -> _GetResourceProviderResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetResourceProviderResponseSuccess
+
+      interface _GetResourceTargetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetResourceTargetOutput]
+        def arn: () -> ::String
+        def created_at: () -> ::Time
+        def external_identifier: () -> ::String
+        def external_name: () -> ::String
+        def last_synced_at: () -> ::Time
+        def name: () -> ::String
+        def provider_arn: () -> ::String
+        def provider_type: () -> ("MSSQL_SERVER" | "NAS_SHARE" | "ORACLEDB_SERVER" | "ORACLEDB_CLUSTER" | "SERVER_HOST" | "VMWARE_ESXI" | "VMWARE_VCENTER")
+        def status: () -> ("AVAILABLE" | "UNAVAILABLE" | "NOT_FOUND" | "DELETING" | "MIGRATING")
+        def status_message: () -> ::String
+        def target_configuration: () -> Types::ResourceTargetConfiguration
+        def target_configuration_source: () -> ("PROVIDER" | "TARGET")
+        def target_metadata: () -> Types::ResourceTargetMetadata
+        def target_type: () -> ("MSSQL_DATABASE" | "NAS_FILESYSTEM" | "ORACLEDB_DATABASE" | "SERVER_FILESYSTEM" | "VMWARE_VM")
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#get_resource_target-instance_method
+      def get_resource_target: (
+                                 arn: ::String
+                               ) -> _GetResourceTargetResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetResourceTargetResponseSuccess
+
+      interface _ListAppliancesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAppliancesOutput]
+        def appliances: () -> ::Array[Types::ApplianceListMember]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#list_appliances-instance_method
+      def list_appliances: (
+                             ?max_results: ::Integer,
+                             ?next_token: ::String
+                           ) -> _ListAppliancesResponseSuccess
+                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAppliancesResponseSuccess
+
+      interface _ListDisksResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDisksOutput]
+        def disks: () -> ::Array[Types::ListDisksDiskSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#list_disks-instance_method
+      def list_disks: (
+                        appliance_arn: ::String,
+                        node_arn: ::String,
+                        ?max_results: ::Integer,
+                        ?next_token: ::String
+                      ) -> _ListDisksResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDisksResponseSuccess
+
+      interface _ListNodesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListNodesOutput]
+        def nodes: () -> ::Array[Types::ApplianceNodeListMember]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#list_nodes-instance_method
+      def list_nodes: (
+                        appliance_arn: ::String,
+                        ?max_results: ::Integer,
+                        ?next_token: ::String
+                      ) -> _ListNodesResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListNodesResponseSuccess
+
+      interface _ListResourceProvidersResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListResourceProvidersOutput]
+        def next_token: () -> ::String
+        def items: () -> ::Array[Types::ResourceProviderListItem]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#list_resource_providers-instance_method
+      def list_resource_providers: (
+                                     ?appliance_arn: ::String,
+                                     ?max_results: ::Integer,
+                                     ?next_token: ::String,
+                                     ?resource_provider_type: ("MSSQL_SERVER" | "NAS_SHARE" | "ORACLEDB_SERVER" | "ORACLEDB_CLUSTER" | "SERVER_HOST" | "VMWARE_ESXI" | "VMWARE_VCENTER")
+                                   ) -> _ListResourceProvidersResponseSuccess
+                                 | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListResourceProvidersResponseSuccess
+
+      interface _ListResourceTargetsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListResourceTargetsOutput]
+        def items: () -> ::Array[Types::ResourceTargetListItem]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#list_resource_targets-instance_method
+      def list_resource_targets: (
+                                   ?max_results: ::Integer,
+                                   ?next_token: ::String,
+                                   ?resource_provider_arn: ::String,
+                                   ?resource_target_type: ("MSSQL_DATABASE" | "NAS_FILESYSTEM" | "ORACLEDB_DATABASE" | "SERVER_FILESYSTEM" | "VMWARE_VM")
+                                 ) -> _ListResourceTargetsResponseSuccess
+                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListResourceTargetsResponseSuccess
+
+      interface _ListTagsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsOutput]
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#list_tags-instance_method
+      def list_tags: (
+                       resource_arn: ::String
+                     ) -> _ListTagsResponseSuccess
+                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsResponseSuccess
+
+      interface _PutAgentUpgradeSettingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutAgentUpgradeSettingsOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#put_agent_upgrade_settings-instance_method
+      def put_agent_upgrade_settings: (
+                                        appliance_arn: ::String,
+                                        enable_auto_upgrade: bool,
+                                        ?start_hour_utc: ::Integer,
+                                        ?end_hour_utc: ::Integer
+                                      ) -> _PutAgentUpgradeSettingsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutAgentUpgradeSettingsResponseSuccess
+
+      interface _StartResourceProviderAgentUpgradeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartResourceProviderAgentUpgradeOutput]
+        def upgrade_started_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#start_resource_provider_agent_upgrade-instance_method
+      def start_resource_provider_agent_upgrade: (
+                                                   arn: ::String
+                                                 ) -> _StartResourceProviderAgentUpgradeResponseSuccess
+                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartResourceProviderAgentUpgradeResponseSuccess
+
+      interface _StartResourceProviderMigrationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartResourceProviderMigrationOutput]
+        def migration_started_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#start_resource_provider_migration-instance_method
+      def start_resource_provider_migration: (
+                                               arn: ::String,
+                                               destination_appliance_arn: ::String
+                                             ) -> _StartResourceProviderMigrationResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartResourceProviderMigrationResponseSuccess
+
+      interface _StartResourceProviderSyncResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartResourceProviderSyncOutput]
+        def sync_started_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#start_resource_provider_sync-instance_method
+      def start_resource_provider_sync: (
+                                          arn: ::String
+                                        ) -> _StartResourceProviderSyncResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartResourceProviderSyncResponseSuccess
+
+      interface _TagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          resource_arn: ::String,
+                          tags: Hash[::String, ::String]
+                        ) -> _TagResourceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _UntagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            resource_arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> _UntagResourceResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
+
+      interface _UpdateApplianceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateApplianceOutput]
+        def appliance_arn: () -> ::String
+        def appliance_name: () -> ::String
+        def appliance_operation_mode: () -> ("PENDING" | "RUNNING" | "PAUSED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#update_appliance-instance_method
+      def update_appliance: (
+                              appliance_arn: ::String,
+                              ?appliance_name: ::String,
+                              ?appliance_iam_role_arn: ::String,
+                              ?node_fault_tolerance: ::Integer,
+                              ?network_configuration: {
+                                domain_name: ::String?,
+                                search_domains: Array[::String]?,
+                                dns_servers: Array[::String]?,
+                                ntp_servers: Array[::String]?
+                              },
+                              ?appliance_operation_mode: ("RUNNING" | "PAUSED")
+                            ) -> _UpdateApplianceResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateApplianceResponseSuccess
+
+      interface _UpdateResourceProviderResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateResourceProviderOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#update_resource_provider-instance_method
+      def update_resource_provider: (
+                                      arn: ::String,
+                                      ?name: ::String,
+                                      ?provider_configuration: Params::resource_provider_configuration,
+                                      ?secret_configuration_arn: ::String,
+                                      ?target_configuration: Params::resource_target_configurations,
+                                      ?target_tags_on_create: Hash[::String, ::String],
+                                      ?target_tag_keys_to_sync: Array[::String],
+                                      ?auto_delete_not_found_targets_after_days: ::Integer
+                                    ) -> _UpdateResourceProviderResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateResourceProviderResponseSuccess
+
+      interface _UpdateResourceTargetResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateResourceTargetOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#update_resource_target-instance_method
+      def update_resource_target: (
+                                    arn: ::String,
+                                    ?name: ::String,
+                                    ?target_configuration: {
+                                      mssql_database: {
+                                        full_backup_after_days: ::Integer,
+                                        full_backup_after_schedule_expression: ::String?,
+                                        backup_stream_count: ::Integer?,
+                                        is_copy_only_full: bool,
+                                        log_backup_frequency_in_minutes: ::Integer?
+                                      }?,
+                                      nas_filesystem: {
+                                        allow_unencrypted_data_transfer: bool
+                                      }?,
+                                      oracledb_database: Params::resource_target_configuration_for_oracledb_database?,
+                                      server_filesystem: Params::resource_target_configuration_for_server_filesystem?,
+                                      vmware_vm: {
+                                        backup_consistency: ("APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT" | "APP_CONSISTENT" | "CRASH_CONSISTENT")?
+                                      }?
+                                    },
+                                    ?target_configuration_source: ("PROVIDER" | "TARGET")
+                                  ) -> _UpdateResourceTargetResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateResourceTargetResponseSuccess
+
+      interface _VerifyNodesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::VerifyNodesOutput]
+        def verified_nodes: () -> ::Array[Types::VerifiedApplianceNodeListMember]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BackupExternal/Client.html#verify_nodes-instance_method
+      def verify_nodes: (
+                          appliance_arn: ::String,
+                          node_arns: Array[::String]
+                        ) -> _VerifyNodesResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _VerifyNodesResponseSuccess
+    end
+  end
+end
+

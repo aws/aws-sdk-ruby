@@ -66,6 +66,7 @@ module Aws::Glue
     AssetTypeName = Shapes::StringShape.new(name: 'AssetTypeName')
     AssetsExport = Shapes::StructureShape.new(name: 'AssetsExport')
     AssetsExportResult = Shapes::StructureShape.new(name: 'AssetsExportResult')
+    AssetsSyncConfiguration = Shapes::StructureShape.new(name: 'AssetsSyncConfiguration')
     AssociateGlossaryTermsRequest = Shapes::StructureShape.new(name: 'AssociateGlossaryTermsRequest')
     AssociateGlossaryTermsResponse = Shapes::StructureShape.new(name: 'AssociateGlossaryTermsResponse')
     AthenaConnectorSource = Shapes::StructureShape.new(name: 'AthenaConnectorSource')
@@ -194,6 +195,11 @@ module Aws::Glue
     Capabilities = Shapes::StructureShape.new(name: 'Capabilities')
     Catalog = Shapes::StructureShape.new(name: 'Catalog')
     CatalogDeltaSource = Shapes::StructureShape.new(name: 'CatalogDeltaSource')
+    CatalogDiscoveryError = Shapes::StructureShape.new(name: 'CatalogDiscoveryError')
+    CatalogDiscoveryErrorCode = Shapes::StringShape.new(name: 'CatalogDiscoveryErrorCode')
+    CatalogDiscoveryErrorMessage = Shapes::StringShape.new(name: 'CatalogDiscoveryErrorMessage')
+    CatalogDiscoveryErrors = Shapes::ListShape.new(name: 'CatalogDiscoveryErrors')
+    CatalogDiscoveryMode = Shapes::StringShape.new(name: 'CatalogDiscoveryMode')
     CatalogEncryptionMode = Shapes::StringShape.new(name: 'CatalogEncryptionMode')
     CatalogEntries = Shapes::ListShape.new(name: 'CatalogEntries')
     CatalogEntry = Shapes::StructureShape.new(name: 'CatalogEntry')
@@ -287,9 +293,11 @@ module Aws::Glue
     ConditionExpressionList = Shapes::ListShape.new(name: 'ConditionExpressionList')
     ConditionList = Shapes::ListShape.new(name: 'ConditionList')
     ConfigValueString = Shapes::StringShape.new(name: 'ConfigValueString')
+    ConfigurationKey = Shapes::StringShape.new(name: 'ConfigurationKey')
     ConfigurationMap = Shapes::MapShape.new(name: 'ConfigurationMap')
     ConfigurationObject = Shapes::StructureShape.new(name: 'ConfigurationObject')
     ConfigurationSource = Shapes::StringShape.new(name: 'ConfigurationSource')
+    ConfigurationValue = Shapes::StringShape.new(name: 'ConfigurationValue')
     ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     ConfusionMatrix = Shapes::StructureShape.new(name: 'ConfusionMatrix')
     Connection = Shapes::StructureShape.new(name: 'Connection')
@@ -337,6 +345,7 @@ module Aws::Glue
     CrawlerHistory = Shapes::StructureShape.new(name: 'CrawlerHistory')
     CrawlerHistoryList = Shapes::ListShape.new(name: 'CrawlerHistoryList')
     CrawlerHistoryState = Shapes::StringShape.new(name: 'CrawlerHistoryState')
+    CrawlerHistorySummary = Shapes::StringShape.new(name: 'CrawlerHistorySummary')
     CrawlerLineageSettings = Shapes::StringShape.new(name: 'CrawlerLineageSettings')
     CrawlerList = Shapes::ListShape.new(name: 'CrawlerList')
     CrawlerMetrics = Shapes::StructureShape.new(name: 'CrawlerMetrics')
@@ -344,6 +353,7 @@ module Aws::Glue
     CrawlerNameList = Shapes::ListShape.new(name: 'CrawlerNameList')
     CrawlerNodeDetails = Shapes::StructureShape.new(name: 'CrawlerNodeDetails')
     CrawlerNotRunningException = Shapes::StructureShape.new(name: 'CrawlerNotRunningException')
+    CrawlerProvisioningStatus = Shapes::StringShape.new(name: 'CrawlerProvisioningStatus')
     CrawlerRunningException = Shapes::StructureShape.new(name: 'CrawlerRunningException')
     CrawlerSecurityConfiguration = Shapes::StringShape.new(name: 'CrawlerSecurityConfiguration')
     CrawlerState = Shapes::StringShape.new(name: 'CrawlerState')
@@ -422,8 +432,10 @@ module Aws::Glue
     CreateXMLClassifierRequest = Shapes::StructureShape.new(name: 'CreateXMLClassifierRequest')
     CreatedAt = Shapes::TimestampShape.new(name: 'CreatedAt')
     CreatedTimestamp = Shapes::StringShape.new(name: 'CreatedTimestamp')
+    CredentialBrokerProperties = Shapes::StructureShape.new(name: 'CredentialBrokerProperties')
     CredentialKey = Shapes::StringShape.new(name: 'CredentialKey')
     CredentialMap = Shapes::MapShape.new(name: 'CredentialMap')
+    CredentialProviderArn = Shapes::StringShape.new(name: 'CredentialProviderArn')
     CredentialValue = Shapes::StringShape.new(name: 'CredentialValue')
     CronExpression = Shapes::StringShape.new(name: 'CronExpression')
     CsvClassifier = Shapes::StructureShape.new(name: 'CsvClassifier')
@@ -483,6 +495,8 @@ module Aws::Glue
     DataQualityEvaluationConfigTriggers = Shapes::ListShape.new(name: 'DataQualityEvaluationConfigTriggers')
     DataQualityEvaluationRunAdditionalRunOptions = Shapes::StructureShape.new(name: 'DataQualityEvaluationRunAdditionalRunOptions')
     DataQualityEvaluationRunMode = Shapes::StringShape.new(name: 'DataQualityEvaluationRunMode')
+    DataQualityExport = Shapes::StructureShape.new(name: 'DataQualityExport')
+    DataQualityExportResult = Shapes::StructureShape.new(name: 'DataQualityExportResult')
     DataQualityFlagsEnabled = Shapes::MapShape.new(name: 'DataQualityFlagsEnabled')
     DataQualityGlueTable = Shapes::StructureShape.new(name: 'DataQualityGlueTable')
     DataQualityMetricValues = Shapes::StructureShape.new(name: 'DataQualityMetricValues')
@@ -750,6 +764,8 @@ module Aws::Glue
     FindMatchesParameters = Shapes::StructureShape.new(name: 'FindMatchesParameters')
     FindMatchesTaskRunProperties = Shapes::StructureShape.new(name: 'FindMatchesTaskRunProperties')
     FormContent = Shapes::StringShape.new(name: 'FormContent')
+    FormOutputContent = Shapes::StringShape.new(name: 'FormOutputContent')
+    FormOutputTypeName = Shapes::StringShape.new(name: 'FormOutputTypeName')
     FormTypeId = Shapes::StringShape.new(name: 'FormTypeId')
     FormTypeItem = Shapes::StructureShape.new(name: 'FormTypeItem')
     FormTypeItemList = Shapes::ListShape.new(name: 'FormTypeItemList')
@@ -773,6 +789,8 @@ module Aws::Glue
     GetBlueprintRunResponse = Shapes::StructureShape.new(name: 'GetBlueprintRunResponse')
     GetBlueprintRunsRequest = Shapes::StructureShape.new(name: 'GetBlueprintRunsRequest')
     GetBlueprintRunsResponse = Shapes::StructureShape.new(name: 'GetBlueprintRunsResponse')
+    GetCatalogDiscoveryInput = Shapes::StructureShape.new(name: 'GetCatalogDiscoveryInput')
+    GetCatalogDiscoveryOutput = Shapes::StructureShape.new(name: 'GetCatalogDiscoveryOutput')
     GetCatalogImportStatusRequest = Shapes::StructureShape.new(name: 'GetCatalogImportStatusRequest')
     GetCatalogImportStatusResponse = Shapes::StructureShape.new(name: 'GetCatalogImportStatusResponse')
     GetCatalogRequest = Shapes::StructureShape.new(name: 'GetCatalogRequest')
@@ -865,6 +883,8 @@ module Aws::Glue
     GetJobUpgradeAnalysisResponse = Shapes::StructureShape.new(name: 'GetJobUpgradeAnalysisResponse')
     GetJobsRequest = Shapes::StructureShape.new(name: 'GetJobsRequest')
     GetJobsResponse = Shapes::StructureShape.new(name: 'GetJobsResponse')
+    GetLineageNodeRequest = Shapes::StructureShape.new(name: 'GetLineageNodeRequest')
+    GetLineageNodeResponse = Shapes::StructureShape.new(name: 'GetLineageNodeResponse')
     GetMLTaskRunRequest = Shapes::StructureShape.new(name: 'GetMLTaskRunRequest')
     GetMLTaskRunResponse = Shapes::StructureShape.new(name: 'GetMLTaskRunResponse')
     GetMLTaskRunsRequest = Shapes::StructureShape.new(name: 'GetMLTaskRunsRequest')
@@ -914,6 +934,8 @@ module Aws::Glue
     GetSystemLogsForJobRunResponse = Shapes::StructureShape.new(name: 'GetSystemLogsForJobRunResponse')
     GetSystemLogsForSessionRequest = Shapes::StructureShape.new(name: 'GetSystemLogsForSessionRequest')
     GetSystemLogsForSessionResponse = Shapes::StructureShape.new(name: 'GetSystemLogsForSessionResponse')
+    GetSystemTableRequest = Shapes::StructureShape.new(name: 'GetSystemTableRequest')
+    GetSystemTableResponse = Shapes::StructureShape.new(name: 'GetSystemTableResponse')
     GetTableOptimizerRequest = Shapes::StructureShape.new(name: 'GetTableOptimizerRequest')
     GetTableOptimizerResponse = Shapes::StructureShape.new(name: 'GetTableOptimizerResponse')
     GetTableRequest = Shapes::StructureShape.new(name: 'GetTableRequest')
@@ -1164,6 +1186,22 @@ module Aws::Glue
     LimitedPathList = Shapes::ListShape.new(name: 'LimitedPathList')
     LimitedStringList = Shapes::ListShape.new(name: 'LimitedStringList')
     LineageConfiguration = Shapes::StructureShape.new(name: 'LineageConfiguration')
+    LineageEvent = Shapes::StringShape.new(name: 'LineageEvent')
+    LineageEventTimestamp = Shapes::TimestampShape.new(name: 'LineageEventTimestamp')
+    LineageExport = Shapes::StructureShape.new(name: 'LineageExport')
+    LineageExportResult = Shapes::StructureShape.new(name: 'LineageExportResult')
+    LineageForm = Shapes::StructureShape.new(name: 'LineageForm')
+    LineageFormList = Shapes::ListShape.new(name: 'LineageFormList')
+    LineageNodeId = Shapes::StringShape.new(name: 'LineageNodeId')
+    LineageNodeIdentifier = Shapes::StringShape.new(name: 'LineageNodeIdentifier')
+    LineageNodeName = Shapes::StringShape.new(name: 'LineageNodeName')
+    LineageNodeReference = Shapes::StructureShape.new(name: 'LineageNodeReference')
+    LineageNodeReferenceList = Shapes::ListShape.new(name: 'LineageNodeReferenceList')
+    LineageNodeSourceIdentifier = Shapes::StringShape.new(name: 'LineageNodeSourceIdentifier')
+    LineageNodeTypeName = Shapes::StringShape.new(name: 'LineageNodeTypeName')
+    LineageSyncConfiguration = Shapes::StructureShape.new(name: 'LineageSyncConfiguration')
+    LineageTarget = Shapes::StructureShape.new(name: 'LineageTarget')
+    LineageTargetList = Shapes::ListShape.new(name: 'LineageTargetList')
     ListAssetTypesRequest = Shapes::StructureShape.new(name: 'ListAssetTypesRequest')
     ListAssetTypesResponse = Shapes::StructureShape.new(name: 'ListAssetTypesResponse')
     ListBlueprintsRequest = Shapes::StructureShape.new(name: 'ListBlueprintsRequest')
@@ -1253,6 +1291,7 @@ module Aws::Glue
     MLUserDataEncryption = Shapes::StructureShape.new(name: 'MLUserDataEncryption')
     MLUserDataEncryptionModeString = Shapes::StringShape.new(name: 'MLUserDataEncryptionModeString')
     MaintenanceWindow = Shapes::StringShape.new(name: 'MaintenanceWindow')
+    ManagedCrawlerDetails = Shapes::StructureShape.new(name: 'ManagedCrawlerDetails')
     ManyInputs = Shapes::ListShape.new(name: 'ManyInputs')
     MapValue = Shapes::MapShape.new(name: 'MapValue')
     Mapping = Shapes::StructureShape.new(name: 'Mapping')
@@ -1399,6 +1438,8 @@ module Aws::Glue
     PollingTime = Shapes::IntegerShape.new(name: 'PollingTime')
     PositiveInteger = Shapes::IntegerShape.new(name: 'PositiveInteger')
     PositiveLong = Shapes::IntegerShape.new(name: 'PositiveLong')
+    PostLineageEventRequest = Shapes::StructureShape.new(name: 'PostLineageEventRequest')
+    PostLineageEventResponse = Shapes::StructureShape.new(name: 'PostLineageEventResponse')
     PostgreSQLCatalogSource = Shapes::StructureShape.new(name: 'PostgreSQLCatalogSource')
     PostgreSQLCatalogTarget = Shapes::StructureShape.new(name: 'PostgreSQLCatalogTarget')
     PreProcessingQueryString = Shapes::StringShape.new(name: 'PreProcessingQueryString')
@@ -1435,6 +1476,8 @@ module Aws::Glue
     PutAssetResponse = Shapes::StructureShape.new(name: 'PutAssetResponse')
     PutAttachmentRequest = Shapes::StructureShape.new(name: 'PutAttachmentRequest')
     PutAttachmentResponse = Shapes::StructureShape.new(name: 'PutAttachmentResponse')
+    PutCatalogDiscoveryInput = Shapes::StructureShape.new(name: 'PutCatalogDiscoveryInput')
+    PutCatalogDiscoveryOutput = Shapes::StructureShape.new(name: 'PutCatalogDiscoveryOutput')
     PutDataCatalogEncryptionSettingsRequest = Shapes::StructureShape.new(name: 'PutDataCatalogEncryptionSettingsRequest')
     PutDataCatalogEncryptionSettingsResponse = Shapes::StructureShape.new(name: 'PutDataCatalogEncryptionSettingsResponse')
     PutDataCatalogExportConfigurationInput = Shapes::StructureShape.new(name: 'PutDataCatalogExportConfigurationInput')
@@ -1583,6 +1626,8 @@ module Aws::Glue
     SchemaVersionListItem = Shapes::StructureShape.new(name: 'SchemaVersionListItem')
     SchemaVersionNumber = Shapes::StructureShape.new(name: 'SchemaVersionNumber')
     SchemaVersionStatus = Shapes::StringShape.new(name: 'SchemaVersionStatus')
+    ScopeValue = Shapes::StringShape.new(name: 'ScopeValue')
+    Scopes = Shapes::ListShape.new(name: 'Scopes')
     ScriptLocationString = Shapes::StringShape.new(name: 'ScriptLocationString')
     SearchAssetsInput = Shapes::StructureShape.new(name: 'SearchAssetsInput')
     SearchAssetsOutput = Shapes::StructureShape.new(name: 'SearchAssetsOutput')
@@ -1737,7 +1782,14 @@ module Aws::Glue
     SubObjectStatistics = Shapes::StructureShape.new(name: 'SubObjectStatistics')
     SubObjectsStatisticsList = Shapes::ListShape.new(name: 'SubObjectsStatisticsList')
     SupportedDialect = Shapes::StructureShape.new(name: 'SupportedDialect')
+    SyncConfiguration = Shapes::StructureShape.new(name: 'SyncConfiguration')
+    SyncRefreshIntervalMinutes = Shapes::IntegerShape.new(name: 'SyncRefreshIntervalMinutes')
+    SyncStatus = Shapes::StringShape.new(name: 'SyncStatus')
+    SystemTableEncryptionConfiguration = Shapes::StructureShape.new(name: 'SystemTableEncryptionConfiguration')
+    SystemTableType = Shapes::StringShape.new(name: 'SystemTableType')
+    SystemTablesConfigurationMap = Shapes::MapShape.new(name: 'SystemTablesConfigurationMap')
     Table = Shapes::StructureShape.new(name: 'Table')
+    TableAction = Shapes::StringShape.new(name: 'TableAction')
     TableAttributes = Shapes::StringShape.new(name: 'TableAttributes')
     TableAttributesList = Shapes::ListShape.new(name: 'TableAttributesList')
     TableError = Shapes::StructureShape.new(name: 'TableError')
@@ -1896,6 +1948,8 @@ module Aws::Glue
     UpdateSchemaResponse = Shapes::StructureShape.new(name: 'UpdateSchemaResponse')
     UpdateSourceControlFromJobRequest = Shapes::StructureShape.new(name: 'UpdateSourceControlFromJobRequest')
     UpdateSourceControlFromJobResponse = Shapes::StructureShape.new(name: 'UpdateSourceControlFromJobResponse')
+    UpdateSystemTableRequest = Shapes::StructureShape.new(name: 'UpdateSystemTableRequest')
+    UpdateSystemTableResponse = Shapes::StructureShape.new(name: 'UpdateSystemTableResponse')
     UpdateTableOptimizerRequest = Shapes::StructureShape.new(name: 'UpdateTableOptimizerRequest')
     UpdateTableOptimizerResponse = Shapes::StructureShape.new(name: 'UpdateTableOptimizerResponse')
     UpdateTableRequest = Shapes::StructureShape.new(name: 'UpdateTableRequest')
@@ -2103,6 +2157,11 @@ module Aws::Glue
     AssetsExportResult.add_member(:s3_tables_export_state, Shapes::ShapeRef.new(shape: S3TablesExportState, location_name: "S3TablesExportState"))
     AssetsExportResult.struct_class = Types::AssetsExportResult
 
+    AssetsSyncConfiguration.add_member(:status, Shapes::ShapeRef.new(shape: SyncStatus, required: true, location_name: "Status"))
+    AssetsSyncConfiguration.add_member(:refresh_interval_minutes, Shapes::ShapeRef.new(shape: SyncRefreshIntervalMinutes, location_name: "RefreshIntervalMinutes"))
+    AssetsSyncConfiguration.add_member(:managed_crawler_details, Shapes::ShapeRef.new(shape: ManagedCrawlerDetails, location_name: "ManagedCrawlerDetails"))
+    AssetsSyncConfiguration.struct_class = Types::AssetsSyncConfiguration
+
     AssociateGlossaryTermsRequest.add_member(:asset_identifier, Shapes::ShapeRef.new(shape: AssetId, required: true, location_name: "AssetIdentifier"))
     AssociateGlossaryTermsRequest.add_member(:iterable_form_name, Shapes::ShapeRef.new(shape: IterableFormName, location_name: "IterableFormName"))
     AssociateGlossaryTermsRequest.add_member(:item_identifier, Shapes::ShapeRef.new(shape: ItemIdentifier, location_name: "ItemIdentifier"))
@@ -2142,6 +2201,7 @@ module Aws::Glue
     AuthenticationConfiguration.add_member(:authentication_type, Shapes::ShapeRef.new(shape: AuthenticationType, location_name: "AuthenticationType"))
     AuthenticationConfiguration.add_member(:secret_arn, Shapes::ShapeRef.new(shape: SecretArn, location_name: "SecretArn"))
     AuthenticationConfiguration.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "KmsKeyArn"))
+    AuthenticationConfiguration.add_member(:credential_broker_properties, Shapes::ShapeRef.new(shape: CredentialBrokerProperties, location_name: "CredentialBrokerProperties"))
     AuthenticationConfiguration.add_member(:o_auth_2_properties, Shapes::ShapeRef.new(shape: OAuth2Properties, location_name: "OAuth2Properties"))
     AuthenticationConfiguration.struct_class = Types::AuthenticationConfiguration
 
@@ -2149,6 +2209,7 @@ module Aws::Glue
     AuthenticationConfigurationInput.add_member(:o_auth_2_properties, Shapes::ShapeRef.new(shape: OAuth2PropertiesInput, location_name: "OAuth2Properties"))
     AuthenticationConfigurationInput.add_member(:secret_arn, Shapes::ShapeRef.new(shape: SecretArn, location_name: "SecretArn"))
     AuthenticationConfigurationInput.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "KmsKeyArn"))
+    AuthenticationConfigurationInput.add_member(:credential_broker_properties, Shapes::ShapeRef.new(shape: CredentialBrokerProperties, location_name: "CredentialBrokerProperties"))
     AuthenticationConfigurationInput.add_member(:basic_authentication_credentials, Shapes::ShapeRef.new(shape: BasicAuthenticationCredentials, location_name: "BasicAuthenticationCredentials"))
     AuthenticationConfigurationInput.add_member(:custom_authentication_credentials, Shapes::ShapeRef.new(shape: CredentialMap, location_name: "CustomAuthenticationCredentials"))
     AuthenticationConfigurationInput.struct_class = Types::AuthenticationConfigurationInput
@@ -2528,6 +2589,12 @@ module Aws::Glue
     CatalogDeltaSource.add_member(:additional_delta_options, Shapes::ShapeRef.new(shape: AdditionalOptions, location_name: "AdditionalDeltaOptions"))
     CatalogDeltaSource.add_member(:output_schemas, Shapes::ShapeRef.new(shape: GlueSchemas, location_name: "OutputSchemas"))
     CatalogDeltaSource.struct_class = Types::CatalogDeltaSource
+
+    CatalogDiscoveryError.add_member(:error_code, Shapes::ShapeRef.new(shape: CatalogDiscoveryErrorCode, location_name: "ErrorCode"))
+    CatalogDiscoveryError.add_member(:error_message, Shapes::ShapeRef.new(shape: CatalogDiscoveryErrorMessage, location_name: "ErrorMessage"))
+    CatalogDiscoveryError.struct_class = Types::CatalogDiscoveryError
+
+    CatalogDiscoveryErrors.member = Shapes::ShapeRef.new(shape: CatalogDiscoveryError)
 
     CatalogEntries.member = Shapes::ShapeRef.new(shape: CatalogEntry)
 
@@ -3095,7 +3162,7 @@ module Aws::Glue
     CrawlerHistory.add_member(:state, Shapes::ShapeRef.new(shape: CrawlerHistoryState, location_name: "State"))
     CrawlerHistory.add_member(:start_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartTime"))
     CrawlerHistory.add_member(:end_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "EndTime"))
-    CrawlerHistory.add_member(:summary, Shapes::ShapeRef.new(shape: NameString, location_name: "Summary"))
+    CrawlerHistory.add_member(:summary, Shapes::ShapeRef.new(shape: CrawlerHistorySummary, location_name: "Summary"))
     CrawlerHistory.add_member(:error_message, Shapes::ShapeRef.new(shape: DescriptionString, location_name: "ErrorMessage"))
     CrawlerHistory.add_member(:log_group, Shapes::ShapeRef.new(shape: LogGroup, location_name: "LogGroup"))
     CrawlerHistory.add_member(:log_stream, Shapes::ShapeRef.new(shape: LogStream, location_name: "LogStream"))
@@ -3115,6 +3182,9 @@ module Aws::Glue
     CrawlerMetrics.add_member(:tables_created, Shapes::ShapeRef.new(shape: NonNegativeInteger, location_name: "TablesCreated"))
     CrawlerMetrics.add_member(:tables_updated, Shapes::ShapeRef.new(shape: NonNegativeInteger, location_name: "TablesUpdated"))
     CrawlerMetrics.add_member(:tables_deleted, Shapes::ShapeRef.new(shape: NonNegativeInteger, location_name: "TablesDeleted"))
+    CrawlerMetrics.add_member(:assets_created, Shapes::ShapeRef.new(shape: NonNegativeInteger, location_name: "AssetsCreated"))
+    CrawlerMetrics.add_member(:assets_updated, Shapes::ShapeRef.new(shape: NonNegativeInteger, location_name: "AssetsUpdated"))
+    CrawlerMetrics.add_member(:assets_deleted, Shapes::ShapeRef.new(shape: NonNegativeInteger, location_name: "AssetsDeleted"))
     CrawlerMetrics.struct_class = Types::CrawlerMetrics
 
     CrawlerMetricsList.member = Shapes::ShapeRef.new(shape: CrawlerMetrics)
@@ -3141,6 +3211,7 @@ module Aws::Glue
     CrawlerTargets.add_member(:delta_targets, Shapes::ShapeRef.new(shape: DeltaTargetList, location_name: "DeltaTargets"))
     CrawlerTargets.add_member(:iceberg_targets, Shapes::ShapeRef.new(shape: IcebergTargetList, location_name: "IcebergTargets"))
     CrawlerTargets.add_member(:hudi_targets, Shapes::ShapeRef.new(shape: HudiTargetList, location_name: "HudiTargets"))
+    CrawlerTargets.add_member(:lineage_targets, Shapes::ShapeRef.new(shape: LineageTargetList, location_name: "LineageTargets"))
     CrawlerTargets.struct_class = Types::CrawlerTargets
 
     CrawlsFilter.add_member(:field_name, Shapes::ShapeRef.new(shape: FieldName, location_name: "FieldName"))
@@ -3614,6 +3685,11 @@ module Aws::Glue
     CreateXMLClassifierRequest.add_member(:row_tag, Shapes::ShapeRef.new(shape: RowTag, location_name: "RowTag"))
     CreateXMLClassifierRequest.struct_class = Types::CreateXMLClassifierRequest
 
+    CredentialBrokerProperties.add_member(:credential_provider_arn, Shapes::ShapeRef.new(shape: CredentialProviderArn, location_name: "CredentialProviderArn"))
+    CredentialBrokerProperties.add_member(:o_auth_2_grant_type, Shapes::ShapeRef.new(shape: OAuth2GrantType, location_name: "OAuth2GrantType"))
+    CredentialBrokerProperties.add_member(:scopes, Shapes::ShapeRef.new(shape: Scopes, location_name: "Scopes"))
+    CredentialBrokerProperties.struct_class = Types::CredentialBrokerProperties
+
     CredentialMap.key = Shapes::ShapeRef.new(shape: CredentialKey)
     CredentialMap.value = Shapes::ShapeRef.new(shape: CredentialValue)
 
@@ -3801,6 +3877,13 @@ module Aws::Glue
     DataQualityEvaluationRunAdditionalRunOptions.add_member(:data_quality_rule_results, Shapes::ShapeRef.new(shape: DataQualityRuleResultsOptions, location_name: "DataQualityRuleResults"))
     DataQualityEvaluationRunAdditionalRunOptions.add_member(:observation_results, Shapes::ShapeRef.new(shape: ObservationResultsOptions, location_name: "ObservationResults"))
     DataQualityEvaluationRunAdditionalRunOptions.struct_class = Types::DataQualityEvaluationRunAdditionalRunOptions
+
+    DataQualityExport.add_member(:s3_tables_export, Shapes::ShapeRef.new(shape: ExportSetting, location_name: "S3TablesExport"))
+    DataQualityExport.struct_class = Types::DataQualityExport
+
+    DataQualityExportResult.add_member(:s3_tables_export, Shapes::ShapeRef.new(shape: ExportSetting, location_name: "S3TablesExport"))
+    DataQualityExportResult.add_member(:s3_tables_export_state, Shapes::ShapeRef.new(shape: S3TablesExportState, location_name: "S3TablesExportState"))
+    DataQualityExportResult.struct_class = Types::DataQualityExportResult
 
     DataQualityFlagsEnabled.key = Shapes::ShapeRef.new(shape: NameString)
     DataQualityFlagsEnabled.value = Shapes::ShapeRef.new(shape: NameString)
@@ -4091,6 +4174,7 @@ module Aws::Glue
     DeleteAttachmentResponse.add_member(:asset_id, Shapes::ShapeRef.new(shape: AssetId, location_name: "AssetId"))
     DeleteAttachmentResponse.add_member(:iterable_form_name, Shapes::ShapeRef.new(shape: IterableFormName, location_name: "IterableFormName"))
     DeleteAttachmentResponse.add_member(:item_id, Shapes::ShapeRef.new(shape: ItemId, location_name: "ItemId"))
+    DeleteAttachmentResponse.add_member(:attachment_name, Shapes::ShapeRef.new(shape: AttachmentName, location_name: "AttachmentName"))
     DeleteAttachmentResponse.struct_class = Types::DeleteAttachmentResponse
 
     DeleteBlueprintRequest.add_member(:name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "Name"))
@@ -4648,6 +4732,7 @@ module Aws::Glue
     FederatedCatalog.add_member(:identifier, Shapes::ShapeRef.new(shape: FederationIdentifier, location_name: "Identifier"))
     FederatedCatalog.add_member(:connection_name, Shapes::ShapeRef.new(shape: NameString, location_name: "ConnectionName"))
     FederatedCatalog.add_member(:connection_type, Shapes::ShapeRef.new(shape: NameString, location_name: "ConnectionType"))
+    FederatedCatalog.add_member(:sync_configuration, Shapes::ShapeRef.new(shape: SyncConfiguration, location_name: "SyncConfiguration"))
     FederatedCatalog.struct_class = Types::FederatedCatalog
 
     FederatedDatabase.add_member(:identifier, Shapes::ShapeRef.new(shape: FederationIdentifier, location_name: "Identifier"))
@@ -4774,6 +4859,7 @@ module Aws::Glue
 
     FormTypeItem.add_member(:id, Shapes::ShapeRef.new(shape: FormTypeId, location_name: "Id"))
     FormTypeItem.add_member(:name, Shapes::ShapeRef.new(shape: FormTypeName, location_name: "Name"))
+    FormTypeItem.add_member(:updated_at, Shapes::ShapeRef.new(shape: UpdatedAt, location_name: "UpdatedAt"))
     FormTypeItem.struct_class = Types::FormTypeItem
 
     FormTypeItemList.member = Shapes::ShapeRef.new(shape: FormTypeItem)
@@ -4827,6 +4913,12 @@ module Aws::Glue
     GetBlueprintRunsResponse.add_member(:blueprint_runs, Shapes::ShapeRef.new(shape: BlueprintRuns, location_name: "BlueprintRuns"))
     GetBlueprintRunsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: GenericString, location_name: "NextToken"))
     GetBlueprintRunsResponse.struct_class = Types::GetBlueprintRunsResponse
+
+    GetCatalogDiscoveryInput.struct_class = Types::GetCatalogDiscoveryInput
+
+    GetCatalogDiscoveryOutput.add_member(:mode, Shapes::ShapeRef.new(shape: CatalogDiscoveryMode, location_name: "Mode"))
+    GetCatalogDiscoveryOutput.add_member(:errors, Shapes::ShapeRef.new(shape: CatalogDiscoveryErrors, location_name: "Errors"))
+    GetCatalogDiscoveryOutput.struct_class = Types::GetCatalogDiscoveryOutput
 
     GetCatalogImportStatusRequest.add_member(:catalog_id, Shapes::ShapeRef.new(shape: CatalogIdString, location_name: "CatalogId"))
     GetCatalogImportStatusRequest.struct_class = Types::GetCatalogImportStatusRequest
@@ -4990,6 +5082,8 @@ module Aws::Glue
     GetDataCatalogExportConfigurationOutput.add_member(:updated_at, Shapes::ShapeRef.new(shape: UpdatedAt, location_name: "UpdatedAt"))
     GetDataCatalogExportConfigurationOutput.add_member(:s3_tables_configuration, Shapes::ShapeRef.new(shape: S3TablesConfigurationResult, location_name: "S3TablesConfiguration"))
     GetDataCatalogExportConfigurationOutput.add_member(:assets, Shapes::ShapeRef.new(shape: AssetsExportResult, location_name: "Assets"))
+    GetDataCatalogExportConfigurationOutput.add_member(:lineage, Shapes::ShapeRef.new(shape: LineageExportResult, location_name: "Lineage"))
+    GetDataCatalogExportConfigurationOutput.add_member(:data_quality, Shapes::ShapeRef.new(shape: DataQualityExportResult, location_name: "DataQuality"))
     GetDataCatalogExportConfigurationOutput.struct_class = Types::GetDataCatalogExportConfigurationOutput
 
     GetDataQualityEvaluationConfigRequest.add_member(:name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "Name"))
@@ -5193,6 +5287,7 @@ module Aws::Glue
     GetFormTypeResponse.add_member(:id, Shapes::ShapeRef.new(shape: FormTypeId, location_name: "Id"))
     GetFormTypeResponse.add_member(:name, Shapes::ShapeRef.new(shape: FormTypeName, location_name: "Name"))
     GetFormTypeResponse.add_member(:schema, Shapes::ShapeRef.new(shape: FormTypeSchema, location_name: "Schema"))
+    GetFormTypeResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: UpdatedAt, location_name: "UpdatedAt"))
     GetFormTypeResponse.struct_class = Types::GetFormTypeResponse
 
     GetGlossaryRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: GlossaryId, required: true, location_name: "Identifier"))
@@ -5201,6 +5296,8 @@ module Aws::Glue
     GetGlossaryResponse.add_member(:id, Shapes::ShapeRef.new(shape: GlossaryId, location_name: "Id"))
     GetGlossaryResponse.add_member(:name, Shapes::ShapeRef.new(shape: GlossaryName, location_name: "Name"))
     GetGlossaryResponse.add_member(:description, Shapes::ShapeRef.new(shape: MetadataDescription, location_name: "Description"))
+    GetGlossaryResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: CreatedAt, location_name: "CreatedAt"))
+    GetGlossaryResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: UpdatedAt, location_name: "UpdatedAt"))
     GetGlossaryResponse.struct_class = Types::GetGlossaryResponse
 
     GetGlossaryTermRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: GlossaryTermId, required: true, location_name: "Identifier"))
@@ -5211,6 +5308,8 @@ module Aws::Glue
     GetGlossaryTermResponse.add_member(:name, Shapes::ShapeRef.new(shape: GlossaryTermName, location_name: "Name"))
     GetGlossaryTermResponse.add_member(:short_description, Shapes::ShapeRef.new(shape: GlossaryTermShortDescription, location_name: "ShortDescription"))
     GetGlossaryTermResponse.add_member(:long_description, Shapes::ShapeRef.new(shape: GlossaryTermLongDescription, location_name: "LongDescription"))
+    GetGlossaryTermResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: CreatedAt, location_name: "CreatedAt"))
+    GetGlossaryTermResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: UpdatedAt, location_name: "UpdatedAt"))
     GetGlossaryTermResponse.struct_class = Types::GetGlossaryTermResponse
 
     GetGlueIdentityCenterConfigurationRequest.struct_class = Types::GetGlueIdentityCenterConfigurationRequest
@@ -5292,6 +5391,20 @@ module Aws::Glue
     GetJobsResponse.add_member(:jobs, Shapes::ShapeRef.new(shape: JobList, location_name: "Jobs"))
     GetJobsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: GenericString, location_name: "NextToken"))
     GetJobsResponse.struct_class = Types::GetJobsResponse
+
+    GetLineageNodeRequest.add_member(:identifier, Shapes::ShapeRef.new(shape: LineageNodeIdentifier, required: true, location_name: "Identifier"))
+    GetLineageNodeRequest.struct_class = Types::GetLineageNodeRequest
+
+    GetLineageNodeResponse.add_member(:id, Shapes::ShapeRef.new(shape: LineageNodeId, required: true, location_name: "Id"))
+    GetLineageNodeResponse.add_member(:type_name, Shapes::ShapeRef.new(shape: LineageNodeTypeName, required: true, location_name: "TypeName"))
+    GetLineageNodeResponse.add_member(:source_identifier, Shapes::ShapeRef.new(shape: LineageNodeSourceIdentifier, location_name: "SourceIdentifier"))
+    GetLineageNodeResponse.add_member(:event_timestamp, Shapes::ShapeRef.new(shape: LineageEventTimestamp, location_name: "EventTimestamp"))
+    GetLineageNodeResponse.add_member(:name, Shapes::ShapeRef.new(shape: LineageNodeName, location_name: "Name"))
+    GetLineageNodeResponse.add_member(:description, Shapes::ShapeRef.new(shape: MetadataDescription, location_name: "Description"))
+    GetLineageNodeResponse.add_member(:upstream_nodes, Shapes::ShapeRef.new(shape: LineageNodeReferenceList, location_name: "UpstreamNodes"))
+    GetLineageNodeResponse.add_member(:downstream_nodes, Shapes::ShapeRef.new(shape: LineageNodeReferenceList, location_name: "DownstreamNodes"))
+    GetLineageNodeResponse.add_member(:forms_output, Shapes::ShapeRef.new(shape: LineageFormList, location_name: "FormsOutput"))
+    GetLineageNodeResponse.struct_class = Types::GetLineageNodeResponse
 
     GetMLTaskRunRequest.add_member(:transform_id, Shapes::ShapeRef.new(shape: HashString, required: true, location_name: "TransformId"))
     GetMLTaskRunRequest.add_member(:task_run_id, Shapes::ShapeRef.new(shape: HashString, required: true, location_name: "TaskRunId"))
@@ -5548,6 +5661,17 @@ module Aws::Glue
     GetSystemLogsForSessionResponse.add_member(:system_logs_url, Shapes::ShapeRef.new(shape: Url, location_name: "SystemLogsUrl"))
     GetSystemLogsForSessionResponse.struct_class = Types::GetSystemLogsForSessionResponse
 
+    GetSystemTableRequest.add_member(:system_table_type, Shapes::ShapeRef.new(shape: SystemTableType, required: true, location_name: "SystemTableType"))
+    GetSystemTableRequest.struct_class = Types::GetSystemTableRequest
+
+    GetSystemTableResponse.add_member(:system_table_type, Shapes::ShapeRef.new(shape: SystemTableType, location_name: "SystemTableType"))
+    GetSystemTableResponse.add_member(:status, Shapes::ShapeRef.new(shape: GenericString, location_name: "Status"))
+    GetSystemTableResponse.add_member(:table_arn, Shapes::ShapeRef.new(shape: ArnString, location_name: "TableArn"))
+    GetSystemTableResponse.add_member(:status_details, Shapes::ShapeRef.new(shape: GenericString, location_name: "StatusDetails"))
+    GetSystemTableResponse.add_member(:encryption_configuration, Shapes::ShapeRef.new(shape: SystemTableEncryptionConfiguration, location_name: "EncryptionConfiguration"))
+    GetSystemTableResponse.add_member(:additional_configuration, Shapes::ShapeRef.new(shape: SystemTablesConfigurationMap, location_name: "AdditionalConfiguration"))
+    GetSystemTableResponse.struct_class = Types::GetSystemTableResponse
+
     GetTableOptimizerRequest.add_member(:catalog_id, Shapes::ShapeRef.new(shape: CatalogIdString, required: true, location_name: "CatalogId"))
     GetTableOptimizerRequest.add_member(:database_name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "DatabaseName"))
     GetTableOptimizerRequest.add_member(:table_name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "TableName"))
@@ -5758,6 +5882,8 @@ module Aws::Glue
     GlossaryItem.add_member(:id, Shapes::ShapeRef.new(shape: GlossaryId, location_name: "Id"))
     GlossaryItem.add_member(:name, Shapes::ShapeRef.new(shape: GlossaryName, location_name: "Name"))
     GlossaryItem.add_member(:description, Shapes::ShapeRef.new(shape: MetadataDescription, location_name: "Description"))
+    GlossaryItem.add_member(:created_at, Shapes::ShapeRef.new(shape: CreatedAt, location_name: "CreatedAt"))
+    GlossaryItem.add_member(:updated_at, Shapes::ShapeRef.new(shape: UpdatedAt, location_name: "UpdatedAt"))
     GlossaryItem.struct_class = Types::GlossaryItem
 
     GlossaryItemList.member = Shapes::ShapeRef.new(shape: GlossaryItem)
@@ -5769,6 +5895,8 @@ module Aws::Glue
     GlossaryTermItem.add_member(:id, Shapes::ShapeRef.new(shape: GlossaryTermId, location_name: "Id"))
     GlossaryTermItem.add_member(:name, Shapes::ShapeRef.new(shape: GlossaryTermName, location_name: "Name"))
     GlossaryTermItem.add_member(:short_description, Shapes::ShapeRef.new(shape: GlossaryTermShortDescription, location_name: "ShortDescription"))
+    GlossaryTermItem.add_member(:created_at, Shapes::ShapeRef.new(shape: CreatedAt, location_name: "CreatedAt"))
+    GlossaryTermItem.add_member(:updated_at, Shapes::ShapeRef.new(shape: UpdatedAt, location_name: "UpdatedAt"))
     GlossaryTermItem.struct_class = Types::GlossaryTermItem
 
     GlossaryTermItemList.member = Shapes::ShapeRef.new(shape: GlossaryTermItem)
@@ -6438,6 +6566,34 @@ module Aws::Glue
     LineageConfiguration.add_member(:crawler_lineage_settings, Shapes::ShapeRef.new(shape: CrawlerLineageSettings, location_name: "CrawlerLineageSettings"))
     LineageConfiguration.struct_class = Types::LineageConfiguration
 
+    LineageExport.add_member(:s3_tables_export, Shapes::ShapeRef.new(shape: ExportSetting, location_name: "S3TablesExport"))
+    LineageExport.struct_class = Types::LineageExport
+
+    LineageExportResult.add_member(:s3_tables_export, Shapes::ShapeRef.new(shape: ExportSetting, location_name: "S3TablesExport"))
+    LineageExportResult.add_member(:s3_tables_export_state, Shapes::ShapeRef.new(shape: S3TablesExportState, location_name: "S3TablesExportState"))
+    LineageExportResult.struct_class = Types::LineageExportResult
+
+    LineageForm.add_member(:type_name, Shapes::ShapeRef.new(shape: FormOutputTypeName, location_name: "TypeName"))
+    LineageForm.add_member(:content, Shapes::ShapeRef.new(shape: FormOutputContent, location_name: "Content"))
+    LineageForm.struct_class = Types::LineageForm
+
+    LineageFormList.member = Shapes::ShapeRef.new(shape: LineageForm)
+
+    LineageNodeReference.add_member(:id, Shapes::ShapeRef.new(shape: LineageNodeId, location_name: "Id"))
+    LineageNodeReference.struct_class = Types::LineageNodeReference
+
+    LineageNodeReferenceList.member = Shapes::ShapeRef.new(shape: LineageNodeReference)
+
+    LineageSyncConfiguration.add_member(:status, Shapes::ShapeRef.new(shape: SyncStatus, required: true, location_name: "Status"))
+    LineageSyncConfiguration.add_member(:refresh_interval_minutes, Shapes::ShapeRef.new(shape: SyncRefreshIntervalMinutes, location_name: "RefreshIntervalMinutes"))
+    LineageSyncConfiguration.add_member(:managed_crawler_details, Shapes::ShapeRef.new(shape: ManagedCrawlerDetails, location_name: "ManagedCrawlerDetails"))
+    LineageSyncConfiguration.struct_class = Types::LineageSyncConfiguration
+
+    LineageTarget.add_member(:connection_name, Shapes::ShapeRef.new(shape: ConnectionName, required: true, location_name: "ConnectionName"))
+    LineageTarget.struct_class = Types::LineageTarget
+
+    LineageTargetList.member = Shapes::ShapeRef.new(shape: LineageTarget)
+
     ListAssetTypesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: AssetTypeMaxResults, location_name: "MaxResults"))
     ListAssetTypesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListAssetTypesRequest.struct_class = Types::ListAssetTypesRequest
@@ -6814,6 +6970,11 @@ module Aws::Glue
     MLUserDataEncryption.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: NameString, location_name: "KmsKeyId"))
     MLUserDataEncryption.struct_class = Types::MLUserDataEncryption
 
+    ManagedCrawlerDetails.add_member(:crawler_arn, Shapes::ShapeRef.new(shape: ResourceArnString, location_name: "CrawlerArn"))
+    ManagedCrawlerDetails.add_member(:status, Shapes::ShapeRef.new(shape: CrawlerProvisioningStatus, required: true, location_name: "Status"))
+    ManagedCrawlerDetails.add_member(:error, Shapes::ShapeRef.new(shape: ErrorDetail, location_name: "Error"))
+    ManagedCrawlerDetails.struct_class = Types::ManagedCrawlerDetails
+
     ManyInputs.member = Shapes::ShapeRef.new(shape: NodeId)
 
     MapValue.key = Shapes::ShapeRef.new(shape: GenericString)
@@ -7149,6 +7310,11 @@ module Aws::Glue
     PhysicalConnectionRequirements.add_member(:availability_zone, Shapes::ShapeRef.new(shape: NameString, location_name: "AvailabilityZone"))
     PhysicalConnectionRequirements.struct_class = Types::PhysicalConnectionRequirements
 
+    PostLineageEventRequest.add_member(:event, Shapes::ShapeRef.new(shape: LineageEvent, required: true, location_name: "Event"))
+    PostLineageEventRequest.struct_class = Types::PostLineageEventRequest
+
+    PostLineageEventResponse.struct_class = Types::PostLineageEventResponse
+
     PostgreSQLCatalogSource.add_member(:name, Shapes::ShapeRef.new(shape: NodeName, required: true, location_name: "Name"))
     PostgreSQLCatalogSource.add_member(:database, Shapes::ShapeRef.new(shape: EnclosedInStringProperty, required: true, location_name: "Database"))
     PostgreSQLCatalogSource.add_member(:table, Shapes::ShapeRef.new(shape: EnclosedInStringProperty, required: true, location_name: "Table"))
@@ -7276,8 +7442,16 @@ module Aws::Glue
     PutAttachmentResponse.add_member(:iterable_form_name, Shapes::ShapeRef.new(shape: IterableFormName, location_name: "IterableFormName"))
     PutAttachmentResponse.add_member(:item_id, Shapes::ShapeRef.new(shape: ItemId, location_name: "ItemId"))
     PutAttachmentResponse.add_member(:attachment_name, Shapes::ShapeRef.new(shape: AttachmentName, location_name: "AttachmentName"))
+    PutAttachmentResponse.add_member(:content, Shapes::ShapeRef.new(shape: FormContent, location_name: "Content"))
     PutAttachmentResponse.add_member(:form_type_id, Shapes::ShapeRef.new(shape: FormTypeId, location_name: "FormTypeId"))
     PutAttachmentResponse.struct_class = Types::PutAttachmentResponse
+
+    PutCatalogDiscoveryInput.add_member(:mode, Shapes::ShapeRef.new(shape: CatalogDiscoveryMode, location_name: "Mode"))
+    PutCatalogDiscoveryInput.struct_class = Types::PutCatalogDiscoveryInput
+
+    PutCatalogDiscoveryOutput.add_member(:mode, Shapes::ShapeRef.new(shape: CatalogDiscoveryMode, location_name: "Mode"))
+    PutCatalogDiscoveryOutput.add_member(:errors, Shapes::ShapeRef.new(shape: CatalogDiscoveryErrors, location_name: "Errors"))
+    PutCatalogDiscoveryOutput.struct_class = Types::PutCatalogDiscoveryOutput
 
     PutDataCatalogEncryptionSettingsRequest.add_member(:catalog_id, Shapes::ShapeRef.new(shape: CatalogIdString, location_name: "CatalogId"))
     PutDataCatalogEncryptionSettingsRequest.add_member(:data_catalog_encryption_settings, Shapes::ShapeRef.new(shape: DataCatalogEncryptionSettings, required: true, location_name: "DataCatalogEncryptionSettings"))
@@ -7288,10 +7462,14 @@ module Aws::Glue
     PutDataCatalogExportConfigurationInput.add_member(:client_token, Shapes::ShapeRef.new(shape: HashString, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     PutDataCatalogExportConfigurationInput.add_member(:s3_tables_configuration, Shapes::ShapeRef.new(shape: S3TablesConfiguration, location_name: "S3TablesConfiguration"))
     PutDataCatalogExportConfigurationInput.add_member(:assets, Shapes::ShapeRef.new(shape: AssetsExport, location_name: "Assets"))
+    PutDataCatalogExportConfigurationInput.add_member(:lineage, Shapes::ShapeRef.new(shape: LineageExport, location_name: "Lineage"))
+    PutDataCatalogExportConfigurationInput.add_member(:data_quality, Shapes::ShapeRef.new(shape: DataQualityExport, location_name: "DataQuality"))
     PutDataCatalogExportConfigurationInput.struct_class = Types::PutDataCatalogExportConfigurationInput
 
     PutDataCatalogExportConfigurationOutput.add_member(:s3_tables_configuration, Shapes::ShapeRef.new(shape: S3TablesConfiguration, location_name: "S3TablesConfiguration"))
     PutDataCatalogExportConfigurationOutput.add_member(:assets, Shapes::ShapeRef.new(shape: AssetsExport, location_name: "Assets"))
+    PutDataCatalogExportConfigurationOutput.add_member(:lineage, Shapes::ShapeRef.new(shape: LineageExport, location_name: "Lineage"))
+    PutDataCatalogExportConfigurationOutput.add_member(:data_quality, Shapes::ShapeRef.new(shape: DataQualityExport, location_name: "DataQuality"))
     PutDataCatalogExportConfigurationOutput.struct_class = Types::PutDataCatalogExportConfigurationOutput
 
     PutDataQualityProfileAnnotationRequest.add_member(:profile_id, Shapes::ShapeRef.new(shape: HashString, required: true, location_name: "ProfileId"))
@@ -7869,6 +8047,8 @@ module Aws::Glue
     SchemaVersionNumber.add_member(:version_number, Shapes::ShapeRef.new(shape: VersionLongNumber, location_name: "VersionNumber"))
     SchemaVersionNumber.struct_class = Types::SchemaVersionNumber
 
+    Scopes.member = Shapes::ShapeRef.new(shape: ScopeValue)
+
     SearchAssetsInput.add_member(:search_text, Shapes::ShapeRef.new(shape: SearchText, location_name: "SearchText"))
     SearchAssetsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: SearchMaxResults, location_name: "MaxResults"))
     SearchAssetsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: SearchNextToken, location_name: "NextToken"))
@@ -8440,6 +8620,18 @@ module Aws::Glue
     SupportedDialect.add_member(:dialect, Shapes::ShapeRef.new(shape: ViewDialect, location_name: "Dialect"))
     SupportedDialect.add_member(:dialect_version, Shapes::ShapeRef.new(shape: ViewDialectVersionString, location_name: "DialectVersion"))
     SupportedDialect.struct_class = Types::SupportedDialect
+
+    SyncConfiguration.add_member(:role_arn, Shapes::ShapeRef.new(shape: IAMRoleArn, required: true, location_name: "RoleArn"))
+    SyncConfiguration.add_member(:assets_sync_configuration, Shapes::ShapeRef.new(shape: AssetsSyncConfiguration, location_name: "AssetsSyncConfiguration"))
+    SyncConfiguration.add_member(:lineage_sync_configuration, Shapes::ShapeRef.new(shape: LineageSyncConfiguration, location_name: "LineageSyncConfiguration"))
+    SyncConfiguration.struct_class = Types::SyncConfiguration
+
+    SystemTableEncryptionConfiguration.add_member(:encryption_type, Shapes::ShapeRef.new(shape: GenericString, required: true, location_name: "EncryptionType"))
+    SystemTableEncryptionConfiguration.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: ArnString, location_name: "KmsKeyArn"))
+    SystemTableEncryptionConfiguration.struct_class = Types::SystemTableEncryptionConfiguration
+
+    SystemTablesConfigurationMap.key = Shapes::ShapeRef.new(shape: ConfigurationKey)
+    SystemTablesConfigurationMap.value = Shapes::ShapeRef.new(shape: ConfigurationValue)
 
     Table.add_member(:name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "Name"))
     Table.add_member(:database_name, Shapes::ShapeRef.new(shape: NameString, location_name: "DatabaseName"))
@@ -9057,6 +9249,14 @@ module Aws::Glue
 
     UpdateSourceControlFromJobResponse.add_member(:job_name, Shapes::ShapeRef.new(shape: NameString, location_name: "JobName"))
     UpdateSourceControlFromJobResponse.struct_class = Types::UpdateSourceControlFromJobResponse
+
+    UpdateSystemTableRequest.add_member(:system_table_type, Shapes::ShapeRef.new(shape: SystemTableType, required: true, location_name: "SystemTableType"))
+    UpdateSystemTableRequest.add_member(:action, Shapes::ShapeRef.new(shape: TableAction, required: true, location_name: "Action"))
+    UpdateSystemTableRequest.add_member(:encryption_configuration, Shapes::ShapeRef.new(shape: SystemTableEncryptionConfiguration, location_name: "EncryptionConfiguration"))
+    UpdateSystemTableRequest.add_member(:additional_configuration, Shapes::ShapeRef.new(shape: SystemTablesConfigurationMap, location_name: "AdditionalConfiguration"))
+    UpdateSystemTableRequest.struct_class = Types::UpdateSystemTableRequest
+
+    UpdateSystemTableResponse.struct_class = Types::UpdateSystemTableResponse
 
     UpdateTableOptimizerRequest.add_member(:catalog_id, Shapes::ShapeRef.new(shape: CatalogIdString, required: true, location_name: "CatalogId"))
     UpdateTableOptimizerRequest.add_member(:database_name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "DatabaseName"))
@@ -10347,6 +10547,7 @@ module Aws::Glue
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
@@ -10787,6 +10988,17 @@ module Aws::Glue
         o.errors << Shapes::ShapeRef.new(shape: EntityNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: FederationSourceException)
         o.errors << Shapes::ShapeRef.new(shape: FederationSourceRetryableException)
+      end)
+
+      api.add_operation(:get_catalog_discovery, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetCatalogDiscovery"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetCatalogDiscoveryInput)
+        o.output = Shapes::ShapeRef.new(shape: GetCatalogDiscoveryOutput)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:get_catalog_import_status, Seahorse::Model::Operation.new.tap do |o|
@@ -11381,6 +11593,19 @@ module Aws::Glue
         )
       end)
 
+      api.add_operation(:get_lineage_node, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetLineageNode"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetLineageNodeRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetLineageNodeResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: EntityNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+      end)
+
       api.add_operation(:get_ml_task_run, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetMLTaskRun"
         o.http_method = "POST"
@@ -11717,6 +11942,19 @@ module Aws::Glue
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
         o.errors << Shapes::ShapeRef.new(shape: EntityNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+      end)
+
+      api.add_operation(:get_system_table, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSystemTable"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetSystemTableRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSystemTableResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotSupportedException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationTimeoutException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
       end)
 
       api.add_operation(:get_table, Seahorse::Model::Operation.new.tap do |o|
@@ -12611,6 +12849,20 @@ module Aws::Glue
         o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
       end)
 
+      api.add_operation(:post_lineage_event, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PostLineageEvent"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: PostLineageEventRequest)
+        o.output = Shapes::ShapeRef.new(shape: PostLineageEventResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNumberLimitExceededException)
+      end)
+
       api.add_operation(:publish_data_quality_result_v2, Seahorse::Model::Operation.new.tap do |o|
         o.name = "PublishDataQualityResultV2"
         o.http_method = "POST"
@@ -12649,6 +12901,19 @@ module Aws::Glue
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:put_catalog_discovery, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutCatalogDiscovery"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: PutCatalogDiscoveryInput)
+        o.output = Shapes::ShapeRef.new(shape: PutCatalogDiscoveryOutput)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
@@ -13597,6 +13862,22 @@ module Aws::Glue
         o.errors << Shapes::ShapeRef.new(shape: EntityNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
         o.errors << Shapes::ShapeRef.new(shape: OperationTimeoutException)
+      end)
+
+      api.add_operation(:update_system_table, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateSystemTable"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UpdateSystemTableRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateSystemTableResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNumberLimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationNotSupportedException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationTimeoutException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
       end)
 
       api.add_operation(:update_table, Seahorse::Model::Operation.new.tap do |o|

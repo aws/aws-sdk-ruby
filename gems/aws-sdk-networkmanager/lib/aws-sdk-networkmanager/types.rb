@@ -2425,6 +2425,176 @@ module Aws::NetworkManager
     end
 
     # @!attribute [rw] core_network_id
+    #   The ID of the core network to attach to the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_connect_arn
+    #   The ARN of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to apply to the attachment.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same client token, the operation returns the result
+    #   of the original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachmentRequest AWS API Documentation
+    #
+    class CreateSseConnectAttachmentRequest < Struct.new(
+      :core_network_id,
+      :sse_connect_arn,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_attachment
+    #   Information about the SSE connect core network attachment.
+    #   @return [Types::SseConnectAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachmentResponse AWS API Documentation
+    #
+    class CreateSseConnectAttachmentResponse < Struct.new(
+      :sse_connect_attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] description
+    #   A description of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_regions
+    #   The Regions where the SSE connect peers with the SSE provider. You
+    #   must specify at least two Regions, and the SSE provider must be
+    #   available in each Region.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] sse_vendor
+    #   The SSE provider to connect to. You can't change the SSE provider
+    #   after you create the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_license_model
+    #   How you subscribe to the SSE provider. Valid values:
+    #
+    #   * `BRING_YOUR_OWN_LICENSE` – You have an agreement directly with the
+    #     SSE provider. This is the default.
+    #
+    #   * `AWS_MARKETPLACE` – You subscribed to the SSE provider through
+    #     Amazon Web Services Marketplace.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] tags
+    #   The tags to apply to the SSE connect.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same client token, the operation returns the result
+    #   of the original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectRequest AWS API Documentation
+    #
+    class CreateSseConnectRequest < Struct.new(
+      :description,
+      :sse_regions,
+      :sse_vendor,
+      :sse_license_model,
+      :dry_run,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect
+    #   Information about the SSE connect.
+    #   @return [Types::SseConnect]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectResponse AWS API Documentation
+    #
+    class CreateSseConnectResponse < Struct.new(
+      :sse_connect)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] transit_gateway_arn
+    #   The ARN of the transit gateway to attach.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] tags
+    #   The tags to apply to the attachment.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same client token, the operation returns the result
+    #   of the original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachmentRequest AWS API Documentation
+    #
+    class CreateSseConnectTransitGatewayAttachmentRequest < Struct.new(
+      :sse_connect_id,
+      :transit_gateway_arn,
+      :dry_run,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachment
+    #   Information about the SSE connect transit gateway attachment.
+    #   @return [Types::SseConnectTransitGatewayAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachmentResponse AWS API Documentation
+    #
+    class CreateSseConnectTransitGatewayAttachmentResponse < Struct.new(
+      :sse_connect_transit_gateway_attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] core_network_id
     #   The ID of a core network.
     #   @return [String]
     #
@@ -2967,6 +3137,70 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect to delete.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectRequest AWS API Documentation
+    #
+    class DeleteSseConnectRequest < Struct.new(
+      :sse_connect_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect
+    #   Information about the SSE connect.
+    #   @return [Types::SseConnect]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectResponse AWS API Documentation
+    #
+    class DeleteSseConnectResponse < Struct.new(
+      :sse_connect)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment to delete.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachmentRequest AWS API Documentation
+    #
+    class DeleteSseConnectTransitGatewayAttachmentRequest < Struct.new(
+      :sse_connect_transit_gateway_attachment_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachment
+    #   Information about the SSE connect transit gateway attachment.
+    #   @return [Types::SseConnectTransitGatewayAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachmentResponse AWS API Documentation
+    #
+    class DeleteSseConnectTransitGatewayAttachmentResponse < Struct.new(
+      :sse_connect_transit_gateway_attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] global_network_id
     #   The ID of the global network.
     #   @return [String]
@@ -3280,6 +3514,20 @@ module Aws::NetworkManager
     #
     class DisassociateTransitGatewayConnectPeerResponse < Struct.new(
       :transit_gateway_connect_peer_association)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # You have the required permissions. You specified the `DryRun`
+    # parameter, so the request didn't run.
+    #
+    # @!attribute [rw] message
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DryRunOperation AWS API Documentation
+    #
+    class DryRunOperation < Struct.new(
+      :message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4527,6 +4775,151 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] attachment_id
+    #   The ID of the attachment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachmentRequest AWS API Documentation
+    #
+    class GetSseConnectAttachmentRequest < Struct.new(
+      :attachment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_attachment
+    #   Information about the SSE connect core network attachment.
+    #   @return [Types::SseConnectAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachmentResponse AWS API Documentation
+    #
+    class GetSseConnectAttachmentResponse < Struct.new(
+      :sse_connect_attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRequest AWS API Documentation
+    #
+    class GetSseConnectRequest < Struct.new(
+      :sse_connect_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect
+    #   Information about the SSE connect.
+    #   @return [Types::SseConnect]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectResponse AWS API Documentation
+    #
+    class GetSseConnectResponse < Struct.new(
+      :sse_connect)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] region_name
+    #   The Region to return routes for. The Region must be one of the
+    #   Regions of the SSE connect or a Region where the SSE connect has an
+    #   attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @!attribute [rw] destination_filters
+    #   Filters the routes by route destination. A route matches a filter if
+    #   any of its destinations has one of the filter values. If you specify
+    #   more than one filter, a route must match all of them. The following
+    #   filters are supported:
+    #
+    #   * `sse-connect-transit-gateway-attachment-id` – The ID of an SSE
+    #     connect transit gateway attachment.
+    #
+    #   * `sse-connect-core-network-attachment-id` – The ID of an SSE
+    #     connect core network attachment.
+    #
+    #   * `sse-region` – The Region of the SSE provider destination.
+    #
+    #   * `sse-vendor` – The SSE provider of the destination.
+    #
+    #   * `sse-route-type` – The type of SSE provider route, `DEFAULT` or
+    #     `SNAT`.
+    #   @return [Hash<String,Array<String>>]
+    #
+    # @!attribute [rw] exact_cidr_matches
+    #   Returns only the routes whose destination CIDR block exactly matches
+    #   one of these CIDR blocks.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutesRequest AWS API Documentation
+    #
+    class GetSseConnectRoutesRequest < Struct.new(
+      :sse_connect_id,
+      :region_name,
+      :max_results,
+      :next_token,
+      :destination_filters,
+      :exact_cidr_matches)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] routes
+    #   The routes.
+    #   @return [Array<Types::SseConnectRoute>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutesResponse AWS API Documentation
+    #
+    class GetSseConnectRoutesResponse < Struct.new(
+      :routes,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachmentRequest AWS API Documentation
+    #
+    class GetSseConnectTransitGatewayAttachmentRequest < Struct.new(
+      :sse_connect_transit_gateway_attachment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachment
+    #   Information about the SSE connect transit gateway attachment.
+    #   @return [Types::SseConnectTransitGatewayAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachmentResponse AWS API Documentation
+    #
+    class GetSseConnectTransitGatewayAttachmentResponse < Struct.new(
+      :sse_connect_transit_gateway_attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] global_network_id
     #   The ID of the global network.
     #   @return [String]
@@ -5570,6 +5963,119 @@ module Aws::NetworkManager
     #
     class ListPeeringsResponse < Struct.new(
       :peerings,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_vendor
+    #   The SSE provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegionsRequest AWS API Documentation
+    #
+    class ListSSERegionsRequest < Struct.new(
+      :sse_vendor,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] regions
+    #   The Regions where the SSE provider is available.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegionsResponse AWS API Documentation
+    #
+    class ListSSERegionsResponse < Struct.new(
+      :regions,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of an SSE connect. If you specify this parameter, only the
+    #   attachments of this SSE connect are returned.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachmentsRequest AWS API Documentation
+    #
+    class ListSseConnectTransitGatewayAttachmentsRequest < Struct.new(
+      :sse_connect_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachments
+    #   The SSE connect transit gateway attachments.
+    #   @return [Array<Types::SseConnectTransitGatewayAttachment>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachmentsResponse AWS API Documentation
+    #
+    class ListSseConnectTransitGatewayAttachmentsResponse < Struct.new(
+      :sse_connect_transit_gateway_attachments,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectsRequest AWS API Documentation
+    #
+    class ListSseConnectsRequest < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connects
+    #   The SSE connects.
+    #   @return [Array<Types::SseConnect>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectsResponse AWS API Documentation
+    #
+    class ListSseConnectsResponse < Struct.new(
+      :sse_connects,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
@@ -7012,6 +7518,367 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # Describes an SSE connect, which connects your transit gateways or core
+    # network to an SSE provider.
+    #
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_connect_arn
+    #   The ARN of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_regions
+    #   The Regions where the SSE connect peers with the SSE provider, and
+    #   the peer health in each Region.
+    #   @return [Array<Types::SseConnectSseRegion>]
+    #
+    # @!attribute [rw] attachment_regions
+    #   The Regions where the SSE connect has attachments.
+    #   @return [Array<Types::SseConnectAttachmentRegion>]
+    #
+    # @!attribute [rw] sse_vendor
+    #   The SSE provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the SSE connect. Valid values:
+    #
+    #   * `CREATING` – The SSE connect is being created.
+    #
+    #   * `AVAILABLE` – The SSE connect is available for use.
+    #
+    #   * `UPDATING` – An update is in progress.
+    #
+    #   * `FAILED` – The operation didn't complete.
+    #
+    #   * `DELETING` – The SSE connect is being deleted.
+    #
+    #   * `DELETED` – The SSE connect was deleted.
+    #   @return [String]
+    #
+    # @!attribute [rw] partner_link_status
+    #   The status of the link between the SSE connect and your account with
+    #   the SSE provider. The link status is separate from the state of the
+    #   SSE connect. Link the SSE connect before you add attachments.
+    #
+    #   * `PENDING` – Account linking is in progress.
+    #
+    #   * `LINKED` – Account linking is complete.
+    #
+    #   * `NOT_LINKED` – The SSE connect isn't linked to an account with
+    #     the SSE provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The timestamp when the SSE connect was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp when the SSE connect was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags associated with the SSE connect.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnect AWS API Documentation
+    #
+    class SseConnect < Struct.new(
+      :sse_connect_id,
+      :sse_connect_arn,
+      :description,
+      :sse_regions,
+      :attachment_regions,
+      :sse_vendor,
+      :state,
+      :partner_link_status,
+      :created_at,
+      :updated_at,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an attachment between an SSE connect and a Cloud WAN core
+    # network.
+    #
+    # @!attribute [rw] attachment
+    #   The attachment details.
+    #   @return [Types::Attachment]
+    #
+    # @!attribute [rw] sse_connect_arn
+    #   The ARN of the SSE connect.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectAttachment AWS API Documentation
+    #
+    class SseConnectAttachment < Struct.new(
+      :attachment,
+      :sse_connect_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a Region where an SSE connect has attachments.
+    #
+    # @!attribute [rw] region_name
+    #   The name of the Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectAttachmentRegion AWS API Documentation
+    #
+    class SseConnectAttachmentRegion < Struct.new(
+      :region_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a route of an SSE connect.
+    #
+    # @!attribute [rw] destination_cidr_block
+    #   The destination CIDR block of the route.
+    #   @return [String]
+    #
+    # @!attribute [rw] destinations
+    #   The destinations of the route.
+    #   @return [Array<Types::SseConnectRouteDestination>]
+    #
+    # @!attribute [rw] source
+    #   The source of the traffic that this route applies to. Valid values:
+    #
+    #   * `SSE` – Traffic that the SSE connect receives from the SSE
+    #     provider.
+    #
+    #   * `ATTACHED_NETWORK` – Traffic that the SSE connect receives from an
+    #     attached transit gateway or core network.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectRoute AWS API Documentation
+    #
+    class SseConnectRoute < Struct.new(
+      :destination_cidr_block,
+      :destinations,
+      :source)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a destination of an SSE connect route. Exactly one of the
+    # members is set.
+    #
+    # @!attribute [rw] sse_destination
+    #   The SSE provider destination, if the route points to the SSE
+    #   provider.
+    #   @return [Types::SseRouteSseDestination]
+    #
+    # @!attribute [rw] transit_gateway_destination
+    #   The transit gateway destination, if the route points to an SSE
+    #   connect transit gateway attachment.
+    #   @return [Types::SseRouteTransitGatewayDestination]
+    #
+    # @!attribute [rw] core_network_destination
+    #   The core network destination, if the route points to an SSE connect
+    #   core network attachment.
+    #   @return [Types::SseRouteCoreNetworkDestination]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectRouteDestination AWS API Documentation
+    #
+    class SseConnectRouteDestination < Struct.new(
+      :sse_destination,
+      :transit_gateway_destination,
+      :core_network_destination)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a Region where an SSE connect peers with the SSE provider.
+    #
+    # @!attribute [rw] region_name
+    #   The name of the Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] peer_health_status
+    #   The health of the connection between the SSE connect and the SSE
+    #   provider in the Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectSseRegion AWS API Documentation
+    #
+    class SseConnectSseRegion < Struct.new(
+      :region_name,
+      :peer_health_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an attachment between an SSE connect and a transit gateway.
+    #
+    # @!attribute [rw] sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_connect_transit_gateway_attachment_arn
+    #   The ARN of the SSE connect transit gateway attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_account_id
+    #   The ID of the account that owns the attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] transit_gateway_arn
+    #   The ARN of the transit gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] transit_gateway_attachment_id
+    #   The ID of the underlying transit gateway attachment. Use this ID to
+    #   accept or reject the attachment and to configure transit gateway
+    #   route table association and propagation.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the attachment. Valid values:
+    #
+    #   * `CREATING` – The attachment is being created.
+    #
+    #   * `PENDING_ATTACHMENT_ACCEPTANCE` – The transit gateway owner must
+    #     accept the attachment.
+    #
+    #   * `AVAILABLE` – The attachment is available for routing.
+    #
+    #   * `UPDATING` – An update is in progress.
+    #
+    #   * `FAILED` – The attachment couldn't be created or updated.
+    #
+    #   * `REJECTED` – The transit gateway owner rejected the attachment.
+    #
+    #   * `DELETING` – The attachment is being deleted.
+    #
+    #   * `DELETED` – The attachment was deleted.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the attachment, if available.
+    #   @return [Types::SseConnectTransitGatewayAttachmentStateReason]
+    #
+    # @!attribute [rw] created_at
+    #   The timestamp when the attachment was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp when the attachment was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags associated with the attachment.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectTransitGatewayAttachment AWS API Documentation
+    #
+    class SseConnectTransitGatewayAttachment < Struct.new(
+      :sse_connect_transit_gateway_attachment_id,
+      :sse_connect_transit_gateway_attachment_arn,
+      :sse_connect_id,
+      :owner_account_id,
+      :transit_gateway_arn,
+      :transit_gateway_attachment_id,
+      :state,
+      :state_reason,
+      :created_at,
+      :updated_at,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the reason for the state of an SSE connect transit gateway
+    # attachment.
+    #
+    # @!attribute [rw] code
+    #   The reason code. `TRANSIT_GATEWAY_OWNER_REJECTED` means that the
+    #   transit gateway owner rejected the attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A message that describes the reason for the state.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectTransitGatewayAttachmentStateReason AWS API Documentation
+    #
+    class SseConnectTransitGatewayAttachmentStateReason < Struct.new(
+      :code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a core network route destination.
+    #
+    # @!attribute [rw] sse_connect_core_network_attachment_id
+    #   The ID of the SSE connect core network attachment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseRouteCoreNetworkDestination AWS API Documentation
+    #
+    class SseRouteCoreNetworkDestination < Struct.new(
+      :sse_connect_core_network_attachment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an SSE provider route destination.
+    #
+    # @!attribute [rw] sse_region
+    #   The Region of the SSE provider destination.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_vendor
+    #   The SSE provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_route_type
+    #   The type of SSE provider route. Valid values:
+    #
+    #   * `DEFAULT` – A default route that sends traffic from your network
+    #     to the SSE provider.
+    #
+    #   * `SNAT` – A route for the source NAT (SNAT) prefixes that the SSE
+    #     provider assigned to your account.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseRouteSseDestination AWS API Documentation
+    #
+    class SseRouteSseDestination < Struct.new(
+      :sse_region,
+      :sse_vendor,
+      :sse_route_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a transit gateway route destination.
+    #
+    # @!attribute [rw] sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseRouteTransitGatewayDestination AWS API Documentation
+    #
+    class SseRouteTransitGatewayDestination < Struct.new(
+      :sse_connect_transit_gateway_attachment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] action
     #   The action to take for the update request. This can be either
     #   `ENABLE` or `DISABLE`.
@@ -7765,6 +8632,53 @@ module Aws::NetworkManager
     #
     class UpdateSiteResponse < Struct.new(
       :site)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_regions
+    #   The complete list of Regions where the SSE connect peers with the
+    #   SSE provider. This list replaces the current Regions. You must
+    #   specify at least two Regions, and the SSE provider must be available
+    #   in each Region. If you omit this parameter, the Regions are
+    #   unchanged.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] description
+    #   The new description of the SSE connect. If you omit this parameter,
+    #   the description is unchanged.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnectRequest AWS API Documentation
+    #
+    class UpdateSseConnectRequest < Struct.new(
+      :sse_connect_id,
+      :sse_regions,
+      :description,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect
+    #   Information about the SSE connect.
+    #   @return [Types::SseConnect]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnectResponse AWS API Documentation
+    #
+    class UpdateSseConnectResponse < Struct.new(
+      :sse_connect)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -79,6 +79,32 @@ module Aws
                   | (?Hash[Symbol, untyped]) -> instance
 
 
+      interface _BatchGetOmniSloReportResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetOmniSloReportOutput]
+        def reports: () -> ::Array[Types::SloReport]
+        def errors: () -> ::Array[Types::SloReportError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#batch_get_omni_slo_report-instance_method
+      def batch_get_omni_slo_report: (
+                                       space_id: ::String,
+                                       slo_ids: Array[::String],
+                                       ?burn_rate: {
+                                         window_minutes: ::Integer?
+                                       }
+                                     ) -> _BatchGetOmniSloReportResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetOmniSloReportResponseSuccess
+
+      interface _CompleteExperimentRunResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CompleteExperimentRunOutput]
+        def run: () -> Types::ExperimentRunDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#complete_experiment_run-instance_method
+      def complete_experiment_run: (
+                                     experiment_id: ::String,
+                                     run_id: ::String
+                                   ) -> _CompleteExperimentRunResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CompleteExperimentRunResponseSuccess
+
       interface _CreateAccessGrantResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateAccessGrantOutput]
         def access_grant: () -> Types::AccessGrant
@@ -89,7 +115,7 @@ module Aws
                                  space_id: ::String,
                                  name: ::String,
                                  principal: {
-                                   principal_type: ("IDC_USER" | "IDC_GROUP" | "IAM_USER" | "IAM_ROLE" | "IAM_ROOT" | "ACCESS_PROFILE" | "ALERT" | "AGENT"),
+                                   principal_type: ("IDC_USER" | "IDC_GROUP" | "IAM_USER" | "IAM_ROLE" | "IAM_ROOT" | "ACCESS_PROFILE" | "ALERT" | "AGENT" | "SLO"),
                                    principal_id: ::String?,
                                    principal_attributes: Array[
                                      {
@@ -170,11 +196,7 @@ module Aws
       def create_domain: (
                            name: ::String,
                            identity_providers: Array[("IAM" | "IDC")],
-                           ?identity_provider_configuration: {
-                             identity_center_configuration: {
-                               identity_center_instance_arn: ::String?
-                             }?
-                           },
+                           ?identity_provider_configuration: Params::identity_provider_configuration,
                            ?tags: Hash[::String, ::String],
                            ?client_token: ::String
                          ) -> _CreateDomainResponseSuccess
@@ -212,16 +234,42 @@ module Aws
       def create_domain_for_organization: (
                                             name: ::String,
                                             identity_providers: Array[("IAM" | "IDC")],
-                                            ?identity_provider_configuration: {
-                                              identity_center_configuration: {
-                                                identity_center_instance_arn: ::String?
-                                              }?
-                                            },
+                                            ?identity_provider_configuration: Params::identity_provider_configuration,
                                             domain_access_role_arn: ::String,
                                             ?tags: Hash[::String, ::String],
                                             ?client_token: ::String
                                           ) -> _CreateDomainForOrganizationResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDomainForOrganizationResponseSuccess
+
+      interface _CreateExperimentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateExperimentOutput]
+        def experiment: () -> Types::ExperimentDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#create_experiment-instance_method
+      def create_experiment: (
+                               ?client_token: ::String,
+                               ?name: ::String,
+                               ?description: ::String,
+                               target: {
+                                 name: ::String?,
+                                 service_name: ::String,
+                                 environment: ::String,
+                                 definition: {
+                                   agent_core_runtime: {
+                                     runtime_arn: ::String
+                                   }?,
+                                   https_endpoint: {
+                                     base_url: ::String
+                                   }?,
+                                   custom: {
+                                   }?
+                                 }
+                               },
+                               experiment_type: ("DATASET"),
+                               experiment_config: Params::experiment_config,
+                               ?tags: Hash[::String, ::String]
+                             ) -> _CreateExperimentResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateExperimentResponseSuccess
 
       interface _CreateIntegrationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateIntegrationOutput]
@@ -229,7 +277,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#create_integration-instance_method
       def create_integration: (
-                                integration_type: ("AWS_CONFIG_SLREC" | "AWS_CONFIG_AZURE_SLREC" | "SLACK" | "EXTERNAL_AGENT" | "AWS_INTEGRATION"),
+                                integration_type: ("AWS_CONFIG_SLREC" | "AWS_CONFIG_AZURE_SLREC" | "GITHUB" | "SLACK" | "EXTERNAL_AGENT" | "AWS_INTEGRATION" | "PAGERDUTY" | "GITHUB_ENTERPRISE"),
                                 name: ::String,
                                 ?credential: Params::integration_credential,
                                 ?integration_attributes: Hash[::String, ::String],
@@ -238,6 +286,23 @@ module Aws
                                 ?client_token: ::String
                               ) -> _CreateIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateIntegrationResponseSuccess
+
+      interface _CreateLookupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateLookupResponse]
+        def arn: () -> ::String
+        def created_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#create_lookup-instance_method
+      def create_lookup: (
+                           name: ::String,
+                           ?description: ::String,
+                           ?body: ::String,
+                           ?query_id: ::String,
+                           ?kms_key_arn: ::String,
+                           ?tags: Hash[::String, ::String],
+                           ?client_token: ::String
+                         ) -> _CreateLookupResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateLookupResponseSuccess
 
       interface _CreateOmniDashboardResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateOmniDashboardOutput]
@@ -254,6 +319,23 @@ module Aws
                                  ) -> _CreateOmniDashboardResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateOmniDashboardResponseSuccess
 
+      interface _CreateOmniSloResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateOmniSloOutput]
+        def slo: () -> Types::OmniSlo
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#create_omni_slo-instance_method
+      def create_omni_slo: (
+                             space_id: ::String,
+                             name: ::String,
+                             ?description: ::String,
+                             service_attributes: Params::slo_service_attributes,
+                             sli: Params::sli,
+                             objective: Params::slo_objective,
+                             ?tags: Hash[::String, ::String],
+                             ?client_token: ::String
+                           ) -> _CreateOmniSloResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateOmniSloResponseSuccess
+
       interface _CreateOneTimeDeepLinkCodeResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateOneTimeDeepLinkCodeOutput]
         def code: () -> ::String
@@ -268,6 +350,26 @@ module Aws
                                           ) -> _CreateOneTimeDeepLinkCodeResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateOneTimeDeepLinkCodeResponseSuccess
 
+      interface _CreateProvisioningRolesForOrganizationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateProvisioningRolesForOrganizationOutput]
+        def provisioning_role: () -> Types::ProvisioningRole
+        def space_data_access_role: () -> Types::SpaceDataAccessRole
+        def dataset_integration_role: () -> Types::DatasetIntegrationRole
+        def agent_core_evaluation_role: () -> Types::AgentCoreEvaluationRole
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#create_provisioning_roles_for_organization-instance_method
+      def create_provisioning_roles_for_organization: (
+                                                        domain_id: ::String,
+                                                        target_account_id: ::String,
+                                                        ?space_data_access_role_configuration: {
+                                                          include_policies: Array[("MODEL_INFERENCE" | "DEVOPS_AGENT" | "AWS_INTEGRATION")]?
+                                                        },
+                                                        ?agent_core_evaluation_role_configuration: {
+                                                        },
+                                                        ?client_token: ::String
+                                                      ) -> _CreateProvisioningRolesForOrganizationResponseSuccess
+                                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateProvisioningRolesForOrganizationResponseSuccess
+
       interface _CreateSpaceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateSpaceOutput]
         def space: () -> Types::Space
@@ -276,6 +378,9 @@ module Aws
       def create_space: (
                           name: ::String,
                           domain_id: ::String,
+                          ?identity_center_configuration: {
+                            region: ::String
+                          },
                           data_access_role_arn: ::String,
                           ?agent_core_evaluation_role_arn: ::String,
                           ?encryption_configuration: {
@@ -363,6 +468,25 @@ module Aws
                                           ) -> _DeleteDomainForOrganizationResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteDomainForOrganizationResponseSuccess
 
+      interface _DeleteExperimentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteExperimentOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#delete_experiment-instance_method
+      def delete_experiment: (
+                               experiment_id: ::String
+                             ) -> _DeleteExperimentResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteExperimentResponseSuccess
+
+      interface _DeleteExperimentRunResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteExperimentRunOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#delete_experiment_run-instance_method
+      def delete_experiment_run: (
+                                   experiment_id: ::String,
+                                   run_id: ::String
+                                 ) -> _DeleteExperimentRunResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteExperimentRunResponseSuccess
+
       interface _DeleteIntegrationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteIntegrationOutput]
       end
@@ -376,6 +500,15 @@ module Aws
                               ) -> _DeleteIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteIntegrationResponseSuccess
 
+      interface _DeleteLookupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteLookupResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#delete_lookup-instance_method
+      def delete_lookup: (
+                           identifier: ::String
+                         ) -> _DeleteLookupResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteLookupResponseSuccess
+
       interface _DeleteOmniDashboardResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteOmniDashboardOutput]
       end
@@ -385,6 +518,17 @@ module Aws
                                    dashboard_id: ::String
                                  ) -> _DeleteOmniDashboardResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteOmniDashboardResponseSuccess
+
+      interface _DeleteOmniSloResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteOmniSloOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#delete_omni_slo-instance_method
+      def delete_omni_slo: (
+                             space_id: ::String,
+                             slo_id: ::String,
+                             ?force: bool
+                           ) -> _DeleteOmniSloResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteOmniSloResponseSuccess
 
       interface _DeleteSpaceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteSpaceOutput]
@@ -521,6 +665,27 @@ module Aws
                                        ) -> _GetDomainForOrganizationResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDomainForOrganizationResponseSuccess
 
+      interface _GetExperimentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetExperimentOutput]
+        def experiment: () -> Types::ExperimentDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#get_experiment-instance_method
+      def get_experiment: (
+                            experiment_id: ::String
+                          ) -> _GetExperimentResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetExperimentResponseSuccess
+
+      interface _GetExperimentRunResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetExperimentRunOutput]
+        def run: () -> Types::ExperimentRunDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#get_experiment_run-instance_method
+      def get_experiment_run: (
+                                experiment_id: ::String,
+                                run_id: ::String
+                              ) -> _GetExperimentRunResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetExperimentRunResponseSuccess
+
       interface _GetIntegrationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetIntegrationOutput]
         def integration: () -> Types::Integration
@@ -538,14 +703,45 @@ module Aws
       interface _GetIntelligenceConfigurationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetIntelligenceConfigurationOutput]
         def account_id: () -> ::String
+        def intelligence_enabled: () -> bool
         def kms_key_arn: () -> ::String
         def updated_at: () -> ::Time
         def created_at: () -> ::Time
+        def notification_targets: () -> ::Array[Types::IntelligenceNotificationTargetEntry]
+        def auto_investigations: () -> ::Array[Types::AutoInvestigationEntry]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#get_intelligence_configuration-instance_method
       def get_intelligence_configuration: (
                                           ) -> _GetIntelligenceConfigurationResponseSuccess
                                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIntelligenceConfigurationResponseSuccess
+
+      interface _GetLookupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetLookupResponse]
+        def name: () -> ::String
+        def arn: () -> ::String
+        def description: () -> ::String
+        def columns: () -> ::Array[::String]
+        def row_count: () -> ::Integer
+        def size_bytes: () -> ::Integer
+        def kms_key_arn: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#get_lookup-instance_method
+      def get_lookup: (
+                        identifier: ::String
+                      ) -> _GetLookupResponseSuccess
+                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetLookupResponseSuccess
+
+      interface _GetLookupDataResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetLookupDataResponse]
+        def rows: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#get_lookup_data-instance_method
+      def get_lookup_data: (
+                             identifier: ::String
+                           ) -> _GetLookupDataResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetLookupDataResponseSuccess
 
       interface _GetOmniDashboardResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetOmniDashboardOutput]
@@ -557,6 +753,17 @@ module Aws
                                 dashboard_id: ::String
                               ) -> _GetOmniDashboardResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetOmniDashboardResponseSuccess
+
+      interface _GetOmniSloResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetOmniSloOutput]
+        def slo: () -> Types::OmniSlo
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#get_omni_slo-instance_method
+      def get_omni_slo: (
+                          space_id: ::String,
+                          slo_id: ::String
+                        ) -> _GetOmniSloResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetOmniSloResponseSuccess
 
       interface _GetSpaceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetSpaceOutput]
@@ -579,7 +786,7 @@ module Aws
                                                       domain_id: ::String?,
                                                       target_account_id: ::String?
                                                     },
-                                                    credential_type: ("SPACE_OPERATION")
+                                                    credential_type: ("SPACE_OPERATION" | "PROVISIONING")
                                                   ) -> _GetSpaceCredentialsForOrganizationResponseSuccess
                                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSpaceCredentialsForOrganizationResponseSuccess
 
@@ -641,7 +848,7 @@ module Aws
                                 ?domain_id: ::String,
                                 ?space_id: ::String,
                                 ?principal_id: ::String,
-                                ?principal_type: ("IDC_USER" | "IDC_GROUP" | "IAM_USER" | "IAM_ROLE" | "IAM_ROOT" | "ACCESS_PROFILE" | "ALERT" | "AGENT"),
+                                ?principal_type: ("IDC_USER" | "IDC_GROUP" | "IAM_USER" | "IAM_ROLE" | "IAM_ROOT" | "ACCESS_PROFILE" | "ALERT" | "AGENT" | "SLO"),
                                 ?permission: ("SPACE_ADMIN" | "READ" | "READ_WRITE_DELETE" | "CUSTOM"),
                                 ?next_token: ::String,
                                 ?max_results: ::Integer
@@ -674,7 +881,8 @@ module Aws
                            name_prefix: ::String?,
                            ids: Array[::String]?,
                            state_value: Array[("OK" | "WARNING" | "CRITICAL" | "NODATA")]?,
-                           notifications_enabled: bool?
+                           notifications_enabled: bool?,
+                           slo_ids: Array[::String]?
                          },
                          ?sort_by: ("NAME" | "STATE"),
                          ?sort_order: ("ASC" | "DESC"),
@@ -682,6 +890,27 @@ module Aws
                          ?max_results: ::Integer
                        ) -> _ListAlertsResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAlertsResponseSuccess
+
+      interface _ListAnomaliesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAnomaliesOutput]
+        def items: () -> ::Array[Types::Anomaly]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#list_anomalies-instance_method
+      def list_anomalies: (
+                            ?time_range: {
+                              start: ::Time?,
+                              end: ::Time?
+                            },
+                            ?services: Array[::String],
+                            ?signal_types: Array[("logs" | "metrics" | "traces")],
+                            ?max_results: ::Integer,
+                            ?next_token: ::String,
+                            ?severity: ("info" | "low" | "medium" | "high" | "critical"),
+                            ?source_account_id: Array[::String],
+                            ?anomaly_ids: Array[::String]
+                          ) -> _ListAnomaliesResponseSuccess
+                        | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAnomaliesResponseSuccess
 
       interface _ListDomainAccessGrantsForOrganizationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListDomainAccessGrantsForOrganizationOutput]
@@ -711,6 +940,35 @@ module Aws
                         ) -> _ListDomainsResponseSuccess
                       | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDomainsResponseSuccess
 
+      interface _ListExperimentRunsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListExperimentRunsOutput]
+        def items: () -> ::Array[Types::ExperimentRunSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#list_experiment_runs-instance_method
+      def list_experiment_runs: (
+                                  experiment_id: ::String,
+                                  ?max_results: ::Integer,
+                                  ?next_token: ::String
+                                ) -> _ListExperimentRunsResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListExperimentRunsResponseSuccess
+
+      interface _ListExperimentsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListExperimentsOutput]
+        def items: () -> ::Array[Types::ExperimentSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#list_experiments-instance_method
+      def list_experiments: (
+                              ?max_results: ::Integer,
+                              ?next_token: ::String,
+                              ?experiment_type: ("DATASET"),
+                              ?target_service_name: ::String,
+                              ?created_after: ::Time,
+                              ?created_before: ::Time
+                            ) -> _ListExperimentsResponseSuccess
+                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListExperimentsResponseSuccess
+
       interface _ListIntegrationsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListIntegrationsOutput]
         def items: () -> ::Array[Types::Integration]
@@ -718,13 +976,47 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#list_integrations-instance_method
       def list_integrations: (
-                               ?integration_type: ("AWS_CONFIG_SLREC" | "AWS_CONFIG_AZURE_SLREC" | "SLACK" | "EXTERNAL_AGENT" | "AWS_INTEGRATION"),
+                               ?integration_type: ("AWS_CONFIG_SLREC" | "AWS_CONFIG_AZURE_SLREC" | "GITHUB" | "SLACK" | "EXTERNAL_AGENT" | "AWS_INTEGRATION" | "PAGERDUTY" | "GITHUB_ENTERPRISE"),
                                ?status: ("ACTIVE" | "DELETED" | "PENDING" | "PENDING_OAUTH" | "ERROR" | "FAILED"),
                                ?name: ::String,
                                ?next_token: ::String,
                                ?max_results: ::Integer
                              ) -> _ListIntegrationsResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIntegrationsResponseSuccess
+
+      interface _ListLookupsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListLookupsResponse]
+        def items: () -> ::Array[Types::LookupSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#list_lookups-instance_method
+      def list_lookups: (
+                          ?max_results: ::Integer,
+                          ?next_token: ::String
+                        ) -> _ListLookupsResponseSuccess
+                      | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListLookupsResponseSuccess
+
+      interface _ListObservationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListObservationsOutput]
+        def items: () -> ::Array[Types::Observation]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#list_observations-instance_method
+      def list_observations: (
+                               ?filters: {
+                                 status: Array[("ACTIVE" | "INACTIVE")]?,
+                                 severity: Array[("LOW" | "MEDIUM" | "HIGH")]?,
+                                 services: Array[::String]?,
+                                 time_range: {
+                                   start: ::Time?,
+                                   end: ::Time?
+                                 }?
+                               },
+                               ?max_results: ::Integer,
+                               ?next_token: ::String,
+                               ?observation_ids: Array[::String]
+                             ) -> _ListObservationsResponseSuccess
+                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListObservationsResponseSuccess
 
       interface _ListOmniDashboardsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListOmniDashboardsOutput]
@@ -739,6 +1031,27 @@ module Aws
                                   ?max_results: ::Integer
                                 ) -> _ListOmniDashboardsResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListOmniDashboardsResponseSuccess
+
+      interface _ListOmniSlosResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListOmniSlosOutput]
+        def items: () -> ::Array[Types::OmniSloSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#list_omni_slos-instance_method
+      def list_omni_slos: (
+                            space_id: ::String,
+                            ?filter_criteria: {
+                              name_prefix: ::String?,
+                              names: Array[::String]?,
+                              ids: Array[::String]?,
+                              state_value: Array[("OK" | "WARNING" | "CRITICAL" | "NODATA")]?
+                            },
+                            ?sort_by: ("NAME" | "STATE"),
+                            ?sort_order: ("ASC" | "DESC"),
+                            ?next_token: ::String,
+                            ?max_results: ::Integer
+                          ) -> _ListOmniSlosResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListOmniSlosResponseSuccess
 
       interface _ListSpacesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListSpacesOutput]
@@ -805,18 +1118,107 @@ module Aws
                       ) -> _ListViewsResponseSuccess
                     | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListViewsResponseSuccess
 
+      interface _PutExperimentRunResultsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutExperimentRunResultsOutput]
+        def experiment_id: () -> ::String
+        def run_id: () -> ::String
+        def case_writes: () -> ::Array[Types::CaseWriteResult]
+        def run_created: () -> bool
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#put_experiment_run_results-instance_method
+      def put_experiment_run_results: (
+                                        experiment_id: ::String,
+                                        run_id: ::String,
+                                        ?client_token: ::String,
+                                        ?run: {
+                                          producer: {
+                                            kind: ("SDK" | "CUSTOM"),
+                                            name: ::String,
+                                            version: ::String?,
+                                            external_id: ::String?
+                                          },
+                                          rule: Params::experiment_rule?,
+                                          control: Params::control_source?,
+                                          evaluators: Array[
+                                            {
+                                              evaluator_id: ::String,
+                                              rating_scale: ("NUMERIC" | "CATEGORICAL")?,
+                                              score_direction: ("HIGHER_IS_BETTER" | "LOWER_IS_BETTER")?
+                                            }
+                                          ]?,
+                                          target: Params::target_config?,
+                                          dataset: Params::experiment_run_dataset,
+                                          metadata: Hash[::String, ::String]?,
+                                          description: ::String?,
+                                          started_at: ::Time?
+                                        },
+                                        results: Array[
+                                          {
+                                            case_id: ::String,
+                                            session_id: ::String?,
+                                            execution_status: ("COMPLETED" | "TARGET_ERROR" | "TIMED_OUT" | "NOT_RUN"),
+                                            status_reason: ("TARGET_INVOKE_ERROR" | "TARGET_RESPONSE_INVALID" | "TURN_TIME_LIMIT" | "RUN_STOPPED" | "SCORING_THROTTLED" | "SCORING_ERROR" | "EVALUATOR_ERROR" | "SPANS_MISSING")?,
+                                            turns: Array[
+                                              {
+                                                trace_id: ::String?,
+                                                input: ::String?,
+                                                output: ::String?,
+                                                truncated: Array[("input" | "output")]?
+                                              }
+                                            ]?,
+                                            evaluators: Array[
+                                              {
+                                                evaluator_id: ::String,
+                                                score: ::Float?,
+                                                label: ::String?,
+                                                explanation: ::String?,
+                                                explanation_truncated: bool?,
+                                                error: {
+                                                  code: ("SCORING_THROTTLED" | "SCORING_ERROR" | "EVALUATOR_ERROR" | "SPANS_MISSING")
+                                                }?
+                                              }
+                                            ]?
+                                          }
+                                        ]
+                                      ) -> _PutExperimentRunResultsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutExperimentRunResultsResponseSuccess
+
       interface _PutIntelligenceConfigurationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutIntelligenceConfigurationOutput]
         def account_id: () -> ::String
+        def intelligence_enabled: () -> bool
         def kms_key_arn: () -> ::String
         def updated_at: () -> ::Time
         def created_at: () -> ::Time
+        def notification_targets: () -> ::Array[Types::IntelligenceNotificationTargetEntry]
+        def auto_investigations: () -> ::Array[Types::AutoInvestigationEntry]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#put_intelligence_configuration-instance_method
       def put_intelligence_configuration: (
+                                            ?intelligence_enabled: bool,
                                             ?kms_key_arn: ::String,
                                             ?remove_kms_key: bool,
-                                            ?client_token: ::String
+                                            ?client_token: ::String,
+                                            ?notification_targets: Array[
+                                              {
+                                                target_id: ::String?,
+                                                target: {
+                                                  type: ("sns" | "slack" | "pagerduty"),
+                                                  arn: ::String,
+                                                  metadata: Hash[::String, ::String]?
+                                                },
+                                                filter: {
+                                                  services: Array[::String]?,
+                                                  minimum_severity: ("LOW" | "MEDIUM" | "HIGH")?
+                                                }?
+                                              }
+                                            ],
+                                            ?auto_investigations: Array[
+                                              {
+                                                integration_arn: ::String,
+                                                minimum_severity: ("LOW" | "MEDIUM" | "HIGH")?
+                                              }
+                                            ]
                                           ) -> _PutIntelligenceConfigurationResponseSuccess
                                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutIntelligenceConfigurationResponseSuccess
 
@@ -833,6 +1235,30 @@ module Aws
                                ?next_token: ::String
                              ) -> _SearchPrincipalsResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchPrincipalsResponseSuccess
+
+      interface _StartExperimentRunResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartExperimentRunOutput]
+        def run: () -> Types::ExperimentRunDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#start_experiment_run-instance_method
+      def start_experiment_run: (
+                                  experiment_id: ::String,
+                                  ?client_token: ::String,
+                                  ?rule: Params::experiment_rule,
+                                  evaluators: Array[
+                                    {
+                                      evaluator_id: ::String,
+                                      rating_scale: ("NUMERIC" | "CATEGORICAL")?,
+                                      score_direction: ("HIGHER_IS_BETTER" | "LOWER_IS_BETTER")?
+                                    }
+                                  ],
+                                  target: Params::target_config,
+                                  dataset: Params::experiment_run_dataset,
+                                  ?control: Params::control_source,
+                                  ?metadata: Hash[::String, ::String],
+                                  ?description: ::String
+                                ) -> _StartExperimentRunResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartExperimentRunResponseSuccess
 
       interface _StartTelemetryQueryResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::StartTelemetryQueryResponse]
@@ -856,6 +1282,18 @@ module Aws
                                          ) -> _StartTelemetryQuerySessionResponseSuccess
                                        | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartTelemetryQuerySessionResponseSuccess
 
+      interface _StopExperimentRunResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StopExperimentRunOutput]
+        def run: () -> Types::ExperimentRunDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#stop_experiment_run-instance_method
+      def stop_experiment_run: (
+                                 experiment_id: ::String,
+                                 run_id: ::String,
+                                 ?detail: ::String
+                               ) -> _StopExperimentRunResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StopExperimentRunResponseSuccess
+
       interface _StopTelemetryQueryResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::StopTelemetryQueryResponse]
       end
@@ -873,6 +1311,15 @@ module Aws
                                           session_id: ::String
                                         ) -> _StopTelemetryQuerySessionResponseSuccess
                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StopTelemetryQuerySessionResponseSuccess
+
+      interface _SubmitFeedbackResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::SubmitFeedbackOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#submit_feedback-instance_method
+      def submit_feedback: (
+                             text: ::String
+                           ) -> _SubmitFeedbackResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SubmitFeedbackResponseSuccess
 
       interface _UpdateAccessProfileResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAccessProfileOutput]
@@ -914,11 +1361,7 @@ module Aws
                            domain_id: ::String,
                            ?name: ::String,
                            ?identity_providers: Array[("IAM" | "IDC")],
-                           ?identity_provider_configuration: {
-                             identity_center_configuration: {
-                               identity_center_instance_arn: ::String?
-                             }?
-                           }
+                           ?identity_provider_configuration: Params::identity_provider_configuration
                          ) -> _UpdateDomainResponseSuccess
                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateDomainResponseSuccess
 
@@ -931,13 +1374,23 @@ module Aws
                                             domain_id: ::String,
                                             ?name: ::String,
                                             ?identity_providers: Array[("IAM" | "IDC")],
-                                            ?identity_provider_configuration: {
-                                              identity_center_configuration: {
-                                                identity_center_instance_arn: ::String?
-                                              }?
-                                            }
+                                            ?identity_provider_configuration: Params::identity_provider_configuration
                                           ) -> _UpdateDomainForOrganizationResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateDomainForOrganizationResponseSuccess
+
+      interface _UpdateExperimentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateExperimentOutput]
+        def experiment: () -> Types::ExperimentDetails
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#update_experiment-instance_method
+      def update_experiment: (
+                               experiment_id: ::String,
+                               ?name: ::String,
+                               ?description: ::String,
+                               ?experiment_config: Params::experiment_config,
+                               ?baseline_run_id: ::String
+                             ) -> _UpdateExperimentResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateExperimentResponseSuccess
 
       interface _UpdateIntegrationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateIntegrationOutput]
@@ -956,6 +1409,21 @@ module Aws
                               ) -> _UpdateIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateIntegrationResponseSuccess
 
+      interface _UpdateLookupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateLookupResponse]
+        def arn: () -> ::String
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#update_lookup-instance_method
+      def update_lookup: (
+                           identifier: ::String,
+                           ?description: ::String,
+                           ?body: ::String,
+                           ?query_id: ::String,
+                           ?kms_key_arn: ::String
+                         ) -> _UpdateLookupResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateLookupResponseSuccess
+
       interface _UpdateOmniDashboardResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateOmniDashboardOutput]
         def omni_dashboard: () -> Types::OmniDashboard
@@ -970,6 +1438,21 @@ module Aws
                                  ) -> _UpdateOmniDashboardResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateOmniDashboardResponseSuccess
 
+      interface _UpdateOmniSloResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateOmniSloOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#update_omni_slo-instance_method
+      def update_omni_slo: (
+                             space_id: ::String,
+                             slo_id: ::String,
+                             ?name: ::String,
+                             ?description: ::String,
+                             ?service_attributes: Params::slo_service_attributes,
+                             ?sli: Params::sli,
+                             ?objective: Params::slo_objective
+                           ) -> _UpdateOmniSloResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateOmniSloResponseSuccess
+
       interface _UpdateSpaceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSpaceOutput]
         def space: () -> Types::Space
@@ -977,6 +1460,9 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudWatchOmni/Client.html#update_space-instance_method
       def update_space: (
                           space_id: ::String,
+                          ?identity_center_configuration: {
+                            region: ::String
+                          },
                           ?name: ::String,
                           ?agent_core_evaluation_role_arn: ::String,
                           ?encryption_configuration: {

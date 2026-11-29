@@ -87,8 +87,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#convert_recovery_point_to_snapshot-instance_method
       def convert_recovery_point_to_snapshot: (
                                                 recovery_point_id: ::String,
-                                                ?retention_period: ::Integer,
                                                 snapshot_name: ::String,
+                                                ?retention_period: ::Integer,
                                                 ?tags: Array[
                                                   {
                                                     key: ::String,
@@ -100,16 +100,16 @@ module Aws
 
       interface _CreateCustomDomainAssociationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateCustomDomainAssociationResponse]
-        def custom_domain_certificate_arn: () -> ::String
-        def custom_domain_certificate_expiry_time: () -> ::Time
         def custom_domain_name: () -> ::String
         def workgroup_name: () -> ::String
+        def custom_domain_certificate_arn: () -> ::String
+        def custom_domain_certificate_expiry_time: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#create_custom_domain_association-instance_method
       def create_custom_domain_association: (
-                                              custom_domain_certificate_arn: ::String,
+                                              workgroup_name: ::String,
                                               custom_domain_name: ::String,
-                                              workgroup_name: ::String
+                                              custom_domain_certificate_arn: ::String
                                             ) -> _CreateCustomDomainAssociationResponseSuccess
                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCustomDomainAssociationResponseSuccess
 
@@ -120,10 +120,10 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#create_endpoint_access-instance_method
       def create_endpoint_access: (
                                     endpoint_name: ::String,
-                                    ?owner_account: ::String,
                                     subnet_ids: Array[::String],
+                                    workgroup_name: ::String,
                                     ?vpc_security_group_ids: Array[::String],
-                                    workgroup_name: ::String
+                                    ?owner_account: ::String
                                   ) -> _CreateEndpointAccessResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateEndpointAccessResponseSuccess
 
@@ -133,23 +133,24 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#create_namespace-instance_method
       def create_namespace: (
-                              ?admin_password_secret_kms_key_id: ::String,
-                              ?admin_user_password: ::String,
+                              namespace_name: ::String,
                               ?admin_username: ::String,
+                              ?admin_user_password: ::String,
                               ?db_name: ::String,
+                              ?kms_key_id: ::String,
                               ?default_iam_role_arn: ::String,
                               ?iam_roles: Array[::String],
-                              ?kms_key_id: ::String,
                               ?log_exports: Array[("useractivitylog" | "userlog" | "connectionlog")],
-                              ?manage_admin_password: bool,
-                              namespace_name: ::String,
-                              ?redshift_idc_application_arn: ::String,
                               ?tags: Array[
                                 {
                                   key: ::String,
                                   value: ::String
                                 }
-                              ]
+                              ],
+                              ?manage_admin_password: bool,
+                              ?admin_password_secret_kms_key_id: ::String,
+                              ?redshift_idc_application_arn: ::String,
+                              ?identity_configuration: Params::identity_configuration
                             ) -> _CreateNamespaceResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateNamespaceResponseSuccess
 
@@ -160,8 +161,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#create_reservation-instance_method
       def create_reservation: (
                                 capacity: ::Integer,
-                                ?client_token: ::String,
-                                offering_id: ::String
+                                offering_id: ::String,
+                                ?client_token: ::String
                               ) -> _CreateReservationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateReservationResponseSuccess
 
@@ -171,18 +172,18 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#create_scheduled_action-instance_method
       def create_scheduled_action: (
-                                     ?enabled: bool,
-                                     ?end_time: ::Time,
-                                     namespace_name: ::String,
-                                     role_arn: ::String,
+                                     scheduled_action_name: ::String,
+                                     target_action: Params::target_action,
                                      schedule: {
                                        at: ::Time?,
                                        cron: ::String?
                                      },
+                                     role_arn: ::String,
+                                     namespace_name: ::String,
+                                     ?enabled: bool,
                                      ?scheduled_action_description: ::String,
-                                     scheduled_action_name: ::String,
                                      ?start_time: ::Time,
-                                     target_action: Params::target_action
+                                     ?end_time: ::Time
                                    ) -> _CreateScheduledActionResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateScheduledActionResponseSuccess
 
@@ -193,8 +194,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#create_snapshot-instance_method
       def create_snapshot: (
                              namespace_name: ::String,
-                             ?retention_period: ::Integer,
                              snapshot_name: ::String,
+                             ?retention_period: ::Integer,
                              ?tags: Array[
                                {
                                  key: ::String,
@@ -210,10 +211,10 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#create_snapshot_copy_configuration-instance_method
       def create_snapshot_copy_configuration: (
-                                                ?destination_kms_key_id: ::String,
-                                                destination_region: ::String,
                                                 namespace_name: ::String,
-                                                ?snapshot_retention_period: ::Integer
+                                                destination_region: ::String,
+                                                ?snapshot_retention_period: ::Integer,
+                                                ?destination_kms_key_id: ::String
                                               ) -> _CreateSnapshotCopyConfigurationResponseSuccess
                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSnapshotCopyConfigurationResponseSuccess
 
@@ -223,11 +224,11 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#create_usage_limit-instance_method
       def create_usage_limit: (
-                                amount: ::Integer,
-                                ?breach_action: ("log" | "emit-metric" | "deactivate"),
-                                ?period: ("daily" | "weekly" | "monthly"),
                                 resource_arn: ::String,
-                                usage_type: ("serverless-compute" | "cross-region-datasharing")
+                                usage_type: ("serverless-compute" | "cross-region-datasharing"),
+                                amount: ::Integer,
+                                ?period: ("daily" | "weekly" | "monthly"),
+                                ?breach_action: ("log" | "emit-metric" | "deactivate")
                               ) -> _CreateUsageLimitResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateUsageLimitResponseSuccess
 
@@ -237,34 +238,34 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#create_workgroup-instance_method
       def create_workgroup: (
+                              workgroup_name: ::String,
+                              namespace_name: ::String,
                               ?base_capacity: ::Integer,
+                              ?enhanced_vpc_routing: bool,
                               ?config_parameters: Array[
                                 {
                                   parameter_key: ::String?,
                                   parameter_value: ::String?
                                 }
                               ],
-                              ?enhanced_vpc_routing: bool,
-                              ?extra_compute_for_automatic_optimization: bool,
-                              ?ip_address_type: ::String,
-                              ?max_capacity: ::Integer,
-                              namespace_name: ::String,
-                              ?port: ::Integer,
-                              ?price_performance_target: {
-                                level: ::Integer?,
-                                status: ("ENABLED" | "DISABLED")?
-                              },
-                              ?publicly_accessible: bool,
                               ?security_group_ids: Array[::String],
                               ?subnet_ids: Array[::String],
+                              ?publicly_accessible: bool,
                               ?tags: Array[
                                 {
                                   key: ::String,
                                   value: ::String
                                 }
                               ],
+                              ?port: ::Integer,
+                              ?max_capacity: ::Integer,
+                              ?price_performance_target: {
+                                status: ("ENABLED" | "DISABLED")?,
+                                level: ::Integer?
+                              },
+                              ?ip_address_type: ::String,
                               ?track_name: ::String,
-                              workgroup_name: ::String
+                              ?extra_compute_for_automatic_optimization: bool
                             ) -> _CreateWorkgroupResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateWorkgroupResponseSuccess
 
@@ -273,8 +274,8 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#delete_custom_domain_association-instance_method
       def delete_custom_domain_association: (
-                                              custom_domain_name: ::String,
-                                              workgroup_name: ::String
+                                              workgroup_name: ::String,
+                                              custom_domain_name: ::String
                                             ) -> _DeleteCustomDomainAssociationResponseSuccess
                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteCustomDomainAssociationResponseSuccess
 
@@ -294,9 +295,9 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#delete_namespace-instance_method
       def delete_namespace: (
+                              namespace_name: ::String,
                               ?final_snapshot_name: ::String,
-                              ?final_snapshot_retention_period: ::Integer,
-                              namespace_name: ::String
+                              ?final_snapshot_retention_period: ::Integer
                             ) -> _DeleteNamespaceResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteNamespaceResponseSuccess
 
@@ -361,26 +362,26 @@ module Aws
 
       interface _GetCredentialsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetCredentialsResponse]
-        def db_password: () -> ::String
         def db_user: () -> ::String
+        def db_password: () -> ::String
         def expiration: () -> ::Time
         def next_refresh_time: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#get_credentials-instance_method
       def get_credentials: (
-                             ?custom_domain_name: ::String,
                              ?db_name: ::String,
                              ?duration_seconds: ::Integer,
-                             ?workgroup_name: ::String
+                             ?workgroup_name: ::String,
+                             ?custom_domain_name: ::String
                            ) -> _GetCredentialsResponseSuccess
                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCredentialsResponseSuccess
 
       interface _GetCustomDomainAssociationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetCustomDomainAssociationResponse]
-        def custom_domain_certificate_arn: () -> ::String
-        def custom_domain_certificate_expiry_time: () -> ::Time
         def custom_domain_name: () -> ::String
         def workgroup_name: () -> ::String
+        def custom_domain_certificate_arn: () -> ::String
+        def custom_domain_certificate_expiry_time: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#get_custom_domain_association-instance_method
       def get_custom_domain_association: (
@@ -401,8 +402,8 @@ module Aws
 
       interface _GetIdentityCenterAuthTokenResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetIdentityCenterAuthTokenResponse]
-        def expiration_time: () -> ::Time
         def token: () -> ::String
+        def expiration_time: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#get_identity_center_auth_token-instance_method
       def get_identity_center_auth_token: (
@@ -476,9 +477,9 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#get_snapshot-instance_method
       def get_snapshot: (
+                          ?snapshot_name: ::String,
                           ?owner_account: ::String,
-                          ?snapshot_arn: ::String,
-                          ?snapshot_name: ::String
+                          ?snapshot_arn: ::String
                         ) -> _GetSnapshotResponseSuccess
                       | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSnapshotResponseSuccess
 
@@ -524,95 +525,95 @@ module Aws
 
       interface _ListCustomDomainAssociationsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListCustomDomainAssociationsResponse]
-        def associations: () -> ::Array[Types::Association]
         def next_token: () -> ::String
+        def associations: () -> ::Array[Types::Association]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_custom_domain_associations-instance_method
       def list_custom_domain_associations: (
-                                             ?custom_domain_certificate_arn: ::String,
-                                             ?custom_domain_name: ::String,
+                                             ?next_token: ::String,
                                              ?max_results: ::Integer,
-                                             ?next_token: ::String
+                                             ?custom_domain_name: ::String,
+                                             ?custom_domain_certificate_arn: ::String
                                            ) -> _ListCustomDomainAssociationsResponseSuccess
                                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCustomDomainAssociationsResponseSuccess
 
       interface _ListEndpointAccessResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListEndpointAccessResponse]
-        def endpoints: () -> ::Array[Types::EndpointAccess]
         def next_token: () -> ::String
+        def endpoints: () -> ::Array[Types::EndpointAccess]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_endpoint_access-instance_method
       def list_endpoint_access: (
-                                  ?max_results: ::Integer,
                                   ?next_token: ::String,
-                                  ?owner_account: ::String,
+                                  ?max_results: ::Integer,
+                                  ?workgroup_name: ::String,
                                   ?vpc_id: ::String,
-                                  ?workgroup_name: ::String
+                                  ?owner_account: ::String
                                 ) -> _ListEndpointAccessResponseSuccess
                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListEndpointAccessResponseSuccess
 
       interface _ListManagedWorkgroupsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListManagedWorkgroupsResponse]
-        def managed_workgroups: () -> ::Array[Types::ManagedWorkgroupListItem]
         def next_token: () -> ::String
+        def managed_workgroups: () -> ::Array[Types::ManagedWorkgroupListItem]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_managed_workgroups-instance_method
       def list_managed_workgroups: (
-                                     ?max_results: ::Integer,
+                                     ?source_arn: ::String,
                                      ?next_token: ::String,
-                                     ?source_arn: ::String
+                                     ?max_results: ::Integer
                                    ) -> _ListManagedWorkgroupsResponseSuccess
                                  | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListManagedWorkgroupsResponseSuccess
 
       interface _ListNamespacesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListNamespacesResponse]
-        def namespaces: () -> ::Array[Types::Namespace]
         def next_token: () -> ::String
+        def namespaces: () -> ::Array[Types::Namespace]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_namespaces-instance_method
       def list_namespaces: (
-                             ?max_results: ::Integer,
-                             ?next_token: ::String
+                             ?next_token: ::String,
+                             ?max_results: ::Integer
                            ) -> _ListNamespacesResponseSuccess
                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListNamespacesResponseSuccess
 
       interface _ListRecoveryPointsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListRecoveryPointsResponse]
-        def next_token: () -> ::String
         def recovery_points: () -> ::Array[Types::RecoveryPoint]
+        def next_token: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_recovery_points-instance_method
       def list_recovery_points: (
-                                  ?end_time: ::Time,
-                                  ?max_results: ::Integer,
-                                  ?namespace_arn: ::String,
-                                  ?namespace_name: ::String,
                                   ?next_token: ::String,
-                                  ?start_time: ::Time
+                                  ?max_results: ::Integer,
+                                  ?start_time: ::Time,
+                                  ?end_time: ::Time,
+                                  ?namespace_name: ::String,
+                                  ?namespace_arn: ::String
                                 ) -> _ListRecoveryPointsResponseSuccess
                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListRecoveryPointsResponseSuccess
 
       interface _ListReservationOfferingsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListReservationOfferingsResponse]
-        def next_token: () -> ::String
         def reservation_offerings_list: () -> ::Array[Types::ReservationOffering]
+        def next_token: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_reservation_offerings-instance_method
       def list_reservation_offerings: (
-                                        ?max_results: ::Integer,
-                                        ?next_token: ::String
+                                        ?next_token: ::String,
+                                        ?max_results: ::Integer
                                       ) -> _ListReservationOfferingsResponseSuccess
                                     | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListReservationOfferingsResponseSuccess
 
       interface _ListReservationsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListReservationsResponse]
-        def next_token: () -> ::String
         def reservations_list: () -> ::Array[Types::Reservation]
+        def next_token: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_reservations-instance_method
       def list_reservations: (
-                               ?max_results: ::Integer,
-                               ?next_token: ::String
+                               ?next_token: ::String,
+                               ?max_results: ::Integer
                              ) -> _ListReservationsResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListReservationsResponseSuccess
 
@@ -623,9 +624,9 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_scheduled_actions-instance_method
       def list_scheduled_actions: (
+                                    ?next_token: ::String,
                                     ?max_results: ::Integer,
-                                    ?namespace_name: ::String,
-                                    ?next_token: ::String
+                                    ?namespace_name: ::String
                                   ) -> _ListScheduledActionsResponseSuccess
                                 | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListScheduledActionsResponseSuccess
 
@@ -636,9 +637,9 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_snapshot_copy_configurations-instance_method
       def list_snapshot_copy_configurations: (
-                                               ?max_results: ::Integer,
                                                ?namespace_name: ::String,
-                                               ?next_token: ::String
+                                               ?next_token: ::String,
+                                               ?max_results: ::Integer
                                              ) -> _ListSnapshotCopyConfigurationsResponseSuccess
                                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSnapshotCopyConfigurationsResponseSuccess
 
@@ -649,13 +650,13 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_snapshots-instance_method
       def list_snapshots: (
-                            ?end_time: ::Time,
-                            ?max_results: ::Integer,
-                            ?namespace_arn: ::String,
-                            ?namespace_name: ::String,
                             ?next_token: ::String,
+                            ?max_results: ::Integer,
+                            ?namespace_name: ::String,
+                            ?namespace_arn: ::String,
                             ?owner_account: ::String,
-                            ?start_time: ::Time
+                            ?start_time: ::Time,
+                            ?end_time: ::Time
                           ) -> _ListSnapshotsResponseSuccess
                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSnapshotsResponseSuccess
 
@@ -666,9 +667,9 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_table_restore_status-instance_method
       def list_table_restore_status: (
+                                       ?next_token: ::String,
                                        ?max_results: ::Integer,
                                        ?namespace_name: ::String,
-                                       ?next_token: ::String,
                                        ?workgroup_name: ::String
                                      ) -> _ListTableRestoreStatusResponseSuccess
                                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTableRestoreStatusResponseSuccess
@@ -685,27 +686,27 @@ module Aws
 
       interface _ListTracksResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListTracksResponse]
-        def next_token: () -> ::String
         def tracks: () -> ::Array[Types::ServerlessTrack]
+        def next_token: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_tracks-instance_method
       def list_tracks: (
-                         ?max_results: ::Integer,
-                         ?next_token: ::String
+                         ?next_token: ::String,
+                         ?max_results: ::Integer
                        ) -> _ListTracksResponseSuccess
                      | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTracksResponseSuccess
 
       interface _ListUsageLimitsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListUsageLimitsResponse]
-        def next_token: () -> ::String
         def usage_limits: () -> ::Array[Types::UsageLimit]
+        def next_token: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_usage_limits-instance_method
       def list_usage_limits: (
-                               ?max_results: ::Integer,
-                               ?next_token: ::String,
                                ?resource_arn: ::String,
-                               ?usage_type: ("serverless-compute" | "cross-region-datasharing")
+                               ?usage_type: ("serverless-compute" | "cross-region-datasharing"),
+                               ?next_token: ::String,
+                               ?max_results: ::Integer
                              ) -> _ListUsageLimitsResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListUsageLimitsResponseSuccess
 
@@ -716,8 +717,8 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_workgroups-instance_method
       def list_workgroups: (
-                             ?max_results: ::Integer,
                              ?next_token: ::String,
+                             ?max_results: ::Integer,
                              ?owner_account: ::String
                            ) -> _ListWorkgroupsResponseSuccess
                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListWorkgroupsResponseSuccess
@@ -728,41 +729,41 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#put_resource_policy-instance_method
       def put_resource_policy: (
-                                 policy: ::String,
-                                 resource_arn: ::String
+                                 resource_arn: ::String,
+                                 policy: ::String
                                ) -> _PutResourcePolicyResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutResourcePolicyResponseSuccess
 
       interface _RestoreFromRecoveryPointResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::RestoreFromRecoveryPointResponse]
-        def namespace: () -> Types::Namespace
         def recovery_point_id: () -> ::String
+        def namespace: () -> Types::Namespace
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#restore_from_recovery_point-instance_method
       def restore_from_recovery_point: (
-                                         ?maintain_integration: bool,
-                                         namespace_name: ::String,
                                          recovery_point_id: ::String,
-                                         workgroup_name: ::String
+                                         namespace_name: ::String,
+                                         workgroup_name: ::String,
+                                         ?maintain_integration: bool
                                        ) -> _RestoreFromRecoveryPointResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreFromRecoveryPointResponseSuccess
 
       interface _RestoreFromSnapshotResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::RestoreFromSnapshotResponse]
-        def namespace: () -> Types::Namespace
-        def owner_account: () -> ::String
         def snapshot_name: () -> ::String
+        def owner_account: () -> ::String
+        def namespace: () -> Types::Namespace
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#restore_from_snapshot-instance_method
       def restore_from_snapshot: (
-                                   ?admin_password_secret_kms_key_id: ::String,
-                                   ?maintain_integration: bool,
-                                   ?manage_admin_password: bool,
                                    namespace_name: ::String,
-                                   ?owner_account: ::String,
-                                   ?snapshot_arn: ::String,
+                                   workgroup_name: ::String,
                                    ?snapshot_name: ::String,
-                                   workgroup_name: ::String
+                                   ?snapshot_arn: ::String,
+                                   ?owner_account: ::String,
+                                   ?manage_admin_password: bool,
+                                   ?admin_password_secret_kms_key_id: ::String,
+                                   ?maintain_integration: bool
                                  ) -> _RestoreFromSnapshotResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreFromSnapshotResponseSuccess
 
@@ -772,16 +773,16 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#restore_table_from_recovery_point-instance_method
       def restore_table_from_recovery_point: (
-                                               ?activate_case_sensitive_identifier: bool,
                                                namespace_name: ::String,
-                                               new_table_name: ::String,
+                                               workgroup_name: ::String,
                                                recovery_point_id: ::String,
                                                source_database_name: ::String,
                                                ?source_schema_name: ::String,
                                                source_table_name: ::String,
                                                ?target_database_name: ::String,
                                                ?target_schema_name: ::String,
-                                               workgroup_name: ::String
+                                               new_table_name: ::String,
+                                               ?activate_case_sensitive_identifier: bool
                                              ) -> _RestoreTableFromRecoveryPointResponseSuccess
                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreTableFromRecoveryPointResponseSuccess
 
@@ -791,16 +792,16 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#restore_table_from_snapshot-instance_method
       def restore_table_from_snapshot: (
-                                         ?activate_case_sensitive_identifier: bool,
                                          namespace_name: ::String,
-                                         new_table_name: ::String,
+                                         workgroup_name: ::String,
                                          snapshot_name: ::String,
                                          source_database_name: ::String,
                                          ?source_schema_name: ::String,
                                          source_table_name: ::String,
                                          ?target_database_name: ::String,
                                          ?target_schema_name: ::String,
-                                         workgroup_name: ::String
+                                         new_table_name: ::String,
+                                         ?activate_case_sensitive_identifier: bool
                                        ) -> _RestoreTableFromSnapshotResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreTableFromSnapshotResponseSuccess
 
@@ -831,16 +832,16 @@ module Aws
 
       interface _UpdateCustomDomainAssociationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateCustomDomainAssociationResponse]
-        def custom_domain_certificate_arn: () -> ::String
-        def custom_domain_certificate_expiry_time: () -> ::Time
         def custom_domain_name: () -> ::String
         def workgroup_name: () -> ::String
+        def custom_domain_certificate_arn: () -> ::String
+        def custom_domain_certificate_expiry_time: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#update_custom_domain_association-instance_method
       def update_custom_domain_association: (
-                                              custom_domain_certificate_arn: ::String,
+                                              workgroup_name: ::String,
                                               custom_domain_name: ::String,
-                                              workgroup_name: ::String
+                                              custom_domain_certificate_arn: ::String
                                             ) -> _UpdateCustomDomainAssociationResponseSuccess
                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateCustomDomainAssociationResponseSuccess
 
@@ -857,19 +858,19 @@ module Aws
 
       interface _UpdateLakehouseConfigurationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateLakehouseConfigurationResponse]
-        def catalog_arn: () -> ::String
+        def namespace_name: () -> ::String
         def lakehouse_idc_application_arn: () -> ::String
         def lakehouse_registration_status: () -> ::String
-        def namespace_name: () -> ::String
+        def catalog_arn: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#update_lakehouse_configuration-instance_method
       def update_lakehouse_configuration: (
-                                            ?catalog_name: ::String,
-                                            ?dry_run: bool,
-                                            ?lakehouse_idc_application_arn: ::String,
-                                            ?lakehouse_idc_registration: ("Associate" | "Disassociate"),
+                                            namespace_name: ::String,
                                             ?lakehouse_registration: ("Register" | "Deregister"),
-                                            namespace_name: ::String
+                                            ?catalog_name: ::String,
+                                            ?lakehouse_idc_registration: ("Associate" | "Disassociate"),
+                                            ?lakehouse_idc_application_arn: ::String,
+                                            ?dry_run: bool
                                           ) -> _UpdateLakehouseConfigurationResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateLakehouseConfigurationResponseSuccess
 
@@ -879,20 +880,21 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#update_namespace-instance_method
       def update_namespace: (
-                              ?admin_password_secret_kms_key_id: ::String,
+                              namespace_name: ::String,
                               ?admin_user_password: ::String,
                               ?admin_username: ::String,
+                              ?kms_key_id: ::String,
                               ?default_iam_role_arn: ::String,
                               ?iam_roles: Array[::String],
-                              ?kms_key_id: ::String,
-                              ?log_destination_type: ("s3table" | "cloudwatch"),
                               ?log_exports: Array[("useractivitylog" | "userlog" | "connectionlog")],
                               ?manage_admin_password: bool,
-                              namespace_name: ::String,
+                              ?admin_password_secret_kms_key_id: ::String,
+                              ?log_destination_type: ("s3table" | "cloudwatch"),
                               ?s3_table_action: ("Enable" | "Disable"),
-                              ?s3_table_granularity: ("namespace" | "account"),
+                              ?s3_table_names: Array[::String],
                               ?s3_table_kms_key_id: ::String,
-                              ?s3_table_names: Array[::String]
+                              ?s3_table_granularity: ("namespace" | "account"),
+                              ?identity_configuration: Params::identity_configuration
                             ) -> _UpdateNamespaceResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateNamespaceResponseSuccess
 
@@ -902,17 +904,17 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#update_scheduled_action-instance_method
       def update_scheduled_action: (
-                                     ?enabled: bool,
-                                     ?end_time: ::Time,
-                                     ?role_arn: ::String,
+                                     scheduled_action_name: ::String,
+                                     ?target_action: Params::target_action,
                                      ?schedule: {
                                        at: ::Time?,
                                        cron: ::String?
                                      },
+                                     ?role_arn: ::String,
+                                     ?enabled: bool,
                                      ?scheduled_action_description: ::String,
-                                     scheduled_action_name: ::String,
                                      ?start_time: ::Time,
-                                     ?target_action: Params::target_action
+                                     ?end_time: ::Time
                                    ) -> _UpdateScheduledActionResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateScheduledActionResponseSuccess
 
@@ -922,8 +924,8 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#update_snapshot-instance_method
       def update_snapshot: (
-                             ?retention_period: ::Integer,
-                             snapshot_name: ::String
+                             snapshot_name: ::String,
+                             ?retention_period: ::Integer
                            ) -> _UpdateSnapshotResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSnapshotResponseSuccess
 
@@ -944,9 +946,9 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#update_usage_limit-instance_method
       def update_usage_limit: (
+                                usage_limit_id: ::String,
                                 ?amount: ::Integer,
-                                ?breach_action: ("log" | "emit-metric" | "deactivate"),
-                                usage_limit_id: ::String
+                                ?breach_action: ("log" | "emit-metric" | "deactivate")
                               ) -> _UpdateUsageLimitResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateUsageLimitResponseSuccess
 
@@ -956,27 +958,27 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#update_workgroup-instance_method
       def update_workgroup: (
+                              workgroup_name: ::String,
                               ?base_capacity: ::Integer,
+                              ?enhanced_vpc_routing: bool,
                               ?config_parameters: Array[
                                 {
                                   parameter_key: ::String?,
                                   parameter_value: ::String?
                                 }
                               ],
-                              ?enhanced_vpc_routing: bool,
-                              ?extra_compute_for_automatic_optimization: bool,
-                              ?ip_address_type: ::String,
-                              ?max_capacity: ::Integer,
-                              ?port: ::Integer,
-                              ?price_performance_target: {
-                                level: ::Integer?,
-                                status: ("ENABLED" | "DISABLED")?
-                              },
                               ?publicly_accessible: bool,
-                              ?security_group_ids: Array[::String],
                               ?subnet_ids: Array[::String],
+                              ?security_group_ids: Array[::String],
+                              ?port: ::Integer,
+                              ?max_capacity: ::Integer,
+                              ?ip_address_type: ::String,
+                              ?price_performance_target: {
+                                status: ("ENABLED" | "DISABLED")?,
+                                level: ::Integer?
+                              },
                               ?track_name: ::String,
-                              workgroup_name: ::String
+                              ?extra_compute_for_automatic_optimization: bool
                             ) -> _UpdateWorkgroupResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateWorkgroupResponseSuccess
     end

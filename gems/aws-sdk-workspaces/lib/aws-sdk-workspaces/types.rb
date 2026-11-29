@@ -121,6 +121,31 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # Describes a model on your account's model list.
+    #
+    # @!attribute [rw] model_id
+    #   The identifier of the model.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the model. This field is absent when the model is no
+    #   longer in the supported model catalog.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the model on your account's model list.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AccountModel AWS API Documentation
+    #
+    class AccountModel < Struct.new(
+      :model_id,
+      :name,
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes a modification to the configuration of Bring Your Own
     # License (BYOL) for the specified account.
     #
@@ -180,6 +205,860 @@ module Aws::WorkSpaces
     class ActiveDirectoryConfig < Struct.new(
       :domain_name,
       :service_account_secret_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agent-enforced policy.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the agent-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the agent-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_body
+    #   Specifies the policy document, in JSON format, that defines the
+    #   enforced policy. It can be up to 65,536 characters long.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time when the agent-enforced policy was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] owner
+    #   The owner of the agent-enforced policy:
+    #
+    #   * `SELF` – Your account owns the policy.
+    #
+    #   * `AMAZON` – Amazon owns the policy. You can use it, but you can't
+    #     change or delete it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgentEnforcedPolicy AWS API Documentation
+    #
+    class AgentEnforcedPolicy < Struct.new(
+      :id,
+      :name,
+      :policy_body,
+      :created_at,
+      :owner)
+      SENSITIVE = [:policy_body]
+      include Aws::Structure
+    end
+
+    # Describes the agent-enforced policy associated with a WorkSpace, and
+    # whether the agent has applied it.
+    #
+    # @!attribute [rw] policy_id
+    #   The identifier of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] sync_status
+    #   Whether the policy is applied:
+    #
+    #   * `PENDING_UPDATE` – The WorkSpace hasn't confirmed the policy yet.
+    #
+    #   * `IN_SYNC` – The policy is applied.
+    #
+    #   * `FAILED` – The policy isn't applied.
+    #
+    #   This field isn't returned if the service can't determine the
+    #   status. Don't treat a missing value as `IN_SYNC`.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The reason that the policy wasn't applied. This field is returned
+    #   only when `SyncStatus` is `FAILED` because of this policy. If
+    #   `SyncStatus` is `FAILED` and this field isn't returned, the failure
+    #   has another cause.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_message
+    #   A description of why the policy wasn't applied to the agent. This
+    #   field is usually returned when `ErrorCode` is returned.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgentEnforcedPolicyAssociation AWS API Documentation
+    #
+    class AgentEnforcedPolicyAssociation < Struct.new(
+      :policy_id,
+      :sync_status,
+      :error_code,
+      :error_message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agent-enforced policy that the service couldn't return.
+    #
+    # @!attribute [rw] policy_id
+    #   The identifier of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The reason that the service couldn't return the item. `NOT_FOUND`
+    #   indicates that the item doesn't exist or isn't available to your
+    #   account.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A description of the error.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgentEnforcedPolicyError AWS API Documentation
+    #
+    class AgentEnforcedPolicyError < Struct.new(
+      :policy_id,
+      :error_code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about an agent-enforced policy in a list.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the agent-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the agent-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   The owner of the agent-enforced policy:
+    #
+    #   * `SELF` – Your account owns the policy.
+    #
+    #   * `AMAZON` – Amazon owns the policy. You can use it, but you can't
+    #     change or delete it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgentEnforcedPolicyListSummary AWS API Documentation
+    #
+    class AgentEnforcedPolicyListSummary < Struct.new(
+      :id,
+      :name,
+      :owner)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about an agent-enforced policy.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the agent-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the agent-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time when the agent-enforced policy was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] owner
+    #   The owner of the agent-enforced policy:
+    #
+    #   * `SELF` – Your account owns the policy.
+    #
+    #   * `AMAZON` – Amazon owns the policy. You can use it, but you can't
+    #     change or delete it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgentEnforcedPolicySummary AWS API Documentation
+    #
+    class AgentEnforcedPolicySummary < Struct.new(
+      :id,
+      :name,
+      :created_at,
+      :owner)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agent runtime.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the agent runtime.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the agent runtime.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgentRuntime AWS API Documentation
+    #
+    class AgentRuntime < Struct.new(
+      :id,
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agent runtime that the service couldn't return.
+    #
+    # @!attribute [rw] agent_runtime_id
+    #   The identifier of the agent runtime.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The reason that the service couldn't return the item. `NOT_FOUND`
+    #   indicates that the item doesn't exist or isn't available to your
+    #   account.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A description of the error.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgentRuntimeError AWS API Documentation
+    #
+    class AgentRuntimeError < Struct.new(
+      :agent_runtime_id,
+      :error_code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the agentic setup of your account in a Region.
+    #
+    # @!attribute [rw] status
+    #   The status of the account setup. The service doesn't currently
+    #   return `FAILED`, `UPDATING`, or `UPDATE_FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The reason that the setup failed. This field is returned only when
+    #   the status is `SETUP_FAILED`. The service can add values, so make
+    #   sure that your code handles values that aren't in the list of valid
+    #   values.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_message
+    #   A description of why the setup failed. This field is returned
+    #   whenever `ErrorCode` is returned.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticAccountSetup AWS API Documentation
+    #
+    class AgenticAccountSetup < Struct.new(
+      :status,
+      :error_code,
+      :error_message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agentic connector: a Model Context Protocol (MCP) server
+    # whose tools the agent on a WorkSpace can use.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the connector.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the connector.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the connector.
+    #   @return [String]
+    #
+    # @!attribute [rw] server_type
+    #   Where the connector's server runs:
+    #
+    #   * `HOSTED` – The server is accessed through a URL.
+    #
+    #   * `LOCAL` – The server runs on the WorkSpace.
+    #   @return [String]
+    #
+    # @!attribute [rw] url
+    #   The URL of a hosted connector's server.
+    #   @return [String]
+    #
+    # @!attribute [rw] command
+    #   The command that starts a local connector's server.
+    #   @return [String]
+    #
+    # @!attribute [rw] args
+    #   The arguments passed to a local connector's command.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] auth_type
+    #   How the connector authenticates:
+    #
+    #   * `OAUTH` – The connector uses OAuth.
+    #
+    #   * `API_KEY` – The connector uses an API key.
+    #
+    #   * `NONE` – The connector doesn't require authentication.
+    #   @return [String]
+    #
+    # @!attribute [rw] o_auth_config
+    #   The OAuth settings, when `AuthType` is `OAUTH`.
+    #   @return [Types::AgenticConnectorOAuthConfig]
+    #
+    # @!attribute [rw] api_key_secret_arn
+    #   The Amazon Resource Name (ARN) of the Amazon Web Services Secrets
+    #   Manager secret that holds the API key, when `AuthType` is `API_KEY`.
+    #   This field is absent when `AuthType` isn't `API_KEY`.
+    #   @return [String]
+    #
+    # @!attribute [rw] allowed_tools
+    #   The connector tools the agent can use. If absent, all tools not in
+    #   `BlockedTools` are allowed.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] blocked_tools
+    #   The connector tools the agent can't use.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] created_at
+    #   The creation time of the connector. You might not see this field for
+    #   every connector.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time when the connector's activation status last changed for
+    #   your account. Your account doesn't see this field for a connector
+    #   it has never activated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] activation_status
+    #   The activation status of the connector for your account:
+    #
+    #   * `ACTIVATED` – You activated the connector.
+    #
+    #   * `DEACTIVATED` – You deactivated the connector.
+    #
+    #   * `PENDING` – The service is activating the connector.
+    #
+    #   * `PENDING_DELETE` – The service is deactivating the connector.
+    #
+    #   * `ACTIVATION_ERROR` – The service couldn't activate the connector.
+    #
+    #   * `DEACTIVATION_ERROR` – The service couldn't deactivate the
+    #     connector.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticConnector AWS API Documentation
+    #
+    class AgenticConnector < Struct.new(
+      :id,
+      :name,
+      :description,
+      :server_type,
+      :url,
+      :command,
+      :args,
+      :auth_type,
+      :o_auth_config,
+      :api_key_secret_arn,
+      :allowed_tools,
+      :blocked_tools,
+      :created_at,
+      :updated_at,
+      :activation_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agentic connector that the service couldn't return.
+    #
+    # @!attribute [rw] agentic_connector_id
+    #   The identifier of the connector.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The reason that the service couldn't return the item. `NOT_FOUND`
+    #   indicates that the item doesn't exist or isn't available to your
+    #   account.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A description of the error.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticConnectorError AWS API Documentation
+    #
+    class AgenticConnectorError < Struct.new(
+      :agentic_connector_id,
+      :error_code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the OAuth settings of an agentic connector.
+    #
+    # @!attribute [rw] client_id
+    #   The OAuth client ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret_arn
+    #   The Amazon Resource Name (ARN) of the Amazon Web Services Secrets
+    #   Manager secret that holds the OAuth client secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] scopes
+    #   The OAuth scopes to request.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] authorization_url
+    #   The OAuth authorization URL.
+    #   @return [String]
+    #
+    # @!attribute [rw] token_url
+    #   The OAuth token URL.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticConnectorOAuthConfig AWS API Documentation
+    #
+    class AgenticConnectorOAuthConfig < Struct.new(
+      :client_id,
+      :client_secret_arn,
+      :scopes,
+      :authorization_url,
+      :token_url)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about an agentic connector.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the connector.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the connector.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the connector.
+    #   @return [String]
+    #
+    # @!attribute [rw] server_type
+    #   Where the connector's server runs:
+    #
+    #   * `HOSTED` – The server is accessed through a URL.
+    #
+    #   * `LOCAL` – The server runs on the WorkSpace.
+    #   @return [String]
+    #
+    # @!attribute [rw] auth_type
+    #   How the connector authenticates:
+    #
+    #   * `OAUTH` – The connector uses OAuth.
+    #
+    #   * `API_KEY` – The connector uses an API key.
+    #
+    #   * `NONE` – The connector doesn't require authentication.
+    #   @return [String]
+    #
+    # @!attribute [rw] activation_status
+    #   The activation status of the connector for your account:
+    #
+    #   * `ACTIVATED` – You activated the connector.
+    #
+    #   * `DEACTIVATED` – You deactivated the connector.
+    #
+    #   * `PENDING` – The service is activating the connector.
+    #
+    #   * `PENDING_DELETE` – The service is deactivating the connector.
+    #
+    #   * `ACTIVATION_ERROR` – The service couldn't activate the connector.
+    #
+    #   * `DEACTIVATION_ERROR` – The service couldn't deactivate the
+    #     connector.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticConnectorSummary AWS API Documentation
+    #
+    class AgenticConnectorSummary < Struct.new(
+      :id,
+      :name,
+      :description,
+      :server_type,
+      :auth_type,
+      :activation_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agentic context, including its body.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_type
+    #   The type of the context. Valid values:
+    #
+    #   * `STEERING` – Guidance that shapes how the agent behaves.
+    #
+    #   * `SKILL` – A reusable capability that the agent can use.
+    #
+    #   * `WORKFLOW` – A multi-step procedure that the agent follows.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_file_path
+    #   The name of the Markdown file that the context is written to on the
+    #   WorkSpace, for example `code-review.md`.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_body
+    #   The Markdown content of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_body_size_bytes
+    #   The size of the context body, in UTF-8 bytes.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] created_at
+    #   The time when the context was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time when the context was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticContext AWS API Documentation
+    #
+    class AgenticContext < Struct.new(
+      :id,
+      :name,
+      :description,
+      :context_type,
+      :target_file_path,
+      :context_body,
+      :context_body_size_bytes,
+      :created_at,
+      :updated_at)
+      SENSITIVE = [:context_body]
+      include Aws::Structure
+    end
+
+    # Describes an agentic context that the service couldn't return.
+    #
+    # @!attribute [rw] agentic_context_id
+    #   The identifier of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The reason that the service couldn't return the item. `NOT_FOUND`
+    #   indicates that the item doesn't exist or isn't available to your
+    #   account.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A description of the error.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticContextError AWS API Documentation
+    #
+    class AgenticContextError < Struct.new(
+      :agentic_context_id,
+      :error_code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agentic context, without its body.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_type
+    #   The type of the context. Valid values:
+    #
+    #   * `STEERING` – Guidance that shapes how the agent behaves.
+    #
+    #   * `SKILL` – A reusable capability that the agent can use.
+    #
+    #   * `WORKFLOW` – A multi-step procedure that the agent follows.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_file_path
+    #   The name of the Markdown file that the context is written to on the
+    #   WorkSpace, for example `code-review.md`.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_body_size_bytes
+    #   The size of the context body, in UTF-8 bytes.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] created_at
+    #   The time when the context was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time when the context was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticContextMetadata AWS API Documentation
+    #
+    class AgenticContextMetadata < Struct.new(
+      :id,
+      :name,
+      :description,
+      :context_type,
+      :target_file_path,
+      :context_body_size_bytes,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about an agentic context.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_type
+    #   The type of the context. Valid values:
+    #
+    #   * `STEERING` – Guidance that shapes how the agent behaves.
+    #
+    #   * `SKILL` – A reusable capability that the agent can use.
+    #
+    #   * `WORKFLOW` – A multi-step procedure that the agent follows.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticContextSummary AWS API Documentation
+    #
+    class AgenticContextSummary < Struct.new(
+      :id,
+      :name,
+      :description,
+      :context_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agentic persona configuration, which is a template of
+    # models, connectors, contexts, and enforced policies. When you create a
+    # WorkSpace with a persona configuration, the WorkSpace receives a copy
+    # of its settings.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the persona configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the persona configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the persona configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] agent_runtime_id
+    #   The identifier of the agent runtime.
+    #   @return [String]
+    #
+    # @!attribute [rw] model_ids
+    #   The identifiers of the models.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] agentic_connector_ids
+    #   The identifiers of the connectors.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] agentic_context_ids
+    #   The identifiers of the contexts.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] created_at
+    #   The time when the persona configuration was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] workspace_enforced_policy_id
+    #   The identifier of the WorkSpace-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] agent_enforced_policy_id
+    #   The identifier of the agent-enforced policy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticPersonaConfiguration AWS API Documentation
+    #
+    class AgenticPersonaConfiguration < Struct.new(
+      :id,
+      :name,
+      :description,
+      :agent_runtime_id,
+      :model_ids,
+      :agentic_connector_ids,
+      :agentic_context_ids,
+      :created_at,
+      :workspace_enforced_policy_id,
+      :agent_enforced_policy_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agentic persona configuration that the service couldn't
+    # return.
+    #
+    # @!attribute [rw] agentic_persona_configuration_id
+    #   The identifier of the persona configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The reason that the service couldn't return the item. `NOT_FOUND`
+    #   indicates that the item doesn't exist or isn't available to your
+    #   account.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A description of the error.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticPersonaConfigurationError AWS API Documentation
+    #
+    class AgenticPersonaConfigurationError < Struct.new(
+      :agentic_persona_configuration_id,
+      :error_code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about an agentic persona configuration.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the persona configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the persona configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the persona configuration.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticPersonaConfigurationSummary AWS API Documentation
+    #
+    class AgenticPersonaConfigurationSummary < Struct.new(
+      :id,
+      :name,
+      :description)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the current health of the agent on a WorkSpace, as the agent
+    # reports it.
+    #
+    # @!attribute [rw] status
+    #   The health of the agent. `UNKNOWN` indicates that the service
+    #   couldn't determine the agent's health, for example, because the
+    #   WorkSpace isn't running.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The check or operation that set the agent's health status. This
+    #   field isn't returned when the health status is `AVAILABLE`, and
+    #   might not be returned for other statuses. The service can add
+    #   values, so make sure that your code handles values that aren't in
+    #   the list of valid values.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_message
+    #   A description of the agent's health status. This field isn't
+    #   returned when the health status is `AVAILABLE`. It's returned for
+    #   every other status, even when `ErrorCode` isn't returned.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticRuntimeState AWS API Documentation
+    #
+    class AgenticRuntimeState < Struct.new(
+      :status,
+      :error_code,
+      :error_message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the agentic configuration of a WorkSpace.
+    #
+    # @!attribute [rw] models
+    #   The models associated with the WorkSpace.
+    #   @return [Array<Types::WorkspaceModel>]
+    #
+    # @!attribute [rw] agent_runtime
+    #   The agent runtime of the WorkSpace.
+    #   @return [Types::WorkspaceAgentRuntime]
+    #
+    # @!attribute [rw] connectors
+    #   The connectors associated with the WorkSpace.
+    #   @return [Array<Types::WorkspaceAgenticConnector>]
+    #
+    # @!attribute [rw] contexts
+    #   The contexts associated with the WorkSpace.
+    #   @return [Array<Types::WorkspaceAgenticContext>]
+    #
+    # @!attribute [rw] workspace_enforced_policy
+    #   The WorkSpace-enforced policy associated with the WorkSpace. This
+    #   field is absent if none is associated.
+    #   @return [Types::WorkspaceEnforcedPolicyAssociation]
+    #
+    # @!attribute [rw] agent_enforced_policy
+    #   The agent-enforced policy associated with the WorkSpace. This field
+    #   is absent if none is associated.
+    #   @return [Types::AgentEnforcedPolicyAssociation]
+    #
+    # @!attribute [rw] agentic_runtime_state
+    #   The health of the agent on the WorkSpace. This field isn't returned
+    #   if the service can't get the agent's health.
+    #   @return [Types::AgenticRuntimeState]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticWorkspaceConfiguration AWS API Documentation
+    #
+    class AgenticWorkspaceConfiguration < Struct.new(
+      :models,
+      :agent_runtime,
+      :connectors,
+      :contexts,
+      :workspace_enforced_policy,
+      :agent_enforced_policy,
+      :agentic_runtime_state)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -289,6 +1168,43 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # @!attribute [rw] model_ids
+    #   The identifiers of the models to add to your account's model list.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAccountModelsRequest AWS API Documentation
+    #
+    class AssociateAccountModelsRequest < Struct.new(
+      :model_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAccountModelsResult AWS API Documentation
+    #
+    class AssociateAccountModelsResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] workspace_id
+    #   The identifier of the WorkSpace.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_id
+    #   The identifier of the policy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAgentEnforcedPolicyRequest AWS API Documentation
+    #
+    class AssociateAgentEnforcedPolicyRequest < Struct.new(
+      :workspace_id,
+      :policy_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAgentEnforcedPolicyResult AWS API Documentation
+    #
+    class AssociateAgentEnforcedPolicyResult < Aws::EmptyStructure; end
+
     # @!attribute [rw] alias_id
     #   The identifier of the connection alias.
     #   @return [String]
@@ -346,6 +1262,48 @@ module Aws::WorkSpaces
     #   The identifier of the WorkSpace.
     #   @return [String]
     #
+    # @!attribute [rw] agentic_connector_ids
+    #   The identifiers of the connectors to associate.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticConnectorsRequest AWS API Documentation
+    #
+    class AssociateWorkspaceAgenticConnectorsRequest < Struct.new(
+      :workspace_id,
+      :agentic_connector_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticConnectorsResult AWS API Documentation
+    #
+    class AssociateWorkspaceAgenticConnectorsResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] workspace_id
+    #   The identifier of the WorkSpace.
+    #   @return [String]
+    #
+    # @!attribute [rw] agentic_context_ids
+    #   The identifiers of the contexts to associate.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticContextsRequest AWS API Documentation
+    #
+    class AssociateWorkspaceAgenticContextsRequest < Struct.new(
+      :workspace_id,
+      :agentic_context_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticContextsResult AWS API Documentation
+    #
+    class AssociateWorkspaceAgenticContextsResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] workspace_id
+    #   The identifier of the WorkSpace.
+    #   @return [String]
+    #
     # @!attribute [rw] application_id
     #   The identifier of the application.
     #   @return [String]
@@ -371,6 +1329,48 @@ module Aws::WorkSpaces
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # @!attribute [rw] workspace_id
+    #   The identifier of the WorkSpace.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_id
+    #   The identifier of the policy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceEnforcedPolicyRequest AWS API Documentation
+    #
+    class AssociateWorkspaceEnforcedPolicyRequest < Struct.new(
+      :workspace_id,
+      :policy_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceEnforcedPolicyResult AWS API Documentation
+    #
+    class AssociateWorkspaceEnforcedPolicyResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] workspace_id
+    #   The identifier of the WorkSpace.
+    #   @return [String]
+    #
+    # @!attribute [rw] model_ids
+    #   The identifiers of the models to associate.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceModelsRequest AWS API Documentation
+    #
+    class AssociateWorkspaceModelsRequest < Struct.new(
+      :workspace_id,
+      :model_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceModelsResult AWS API Documentation
+    #
+    class AssociateWorkspaceModelsResult < Aws::EmptyStructure; end
 
     # Indicates the reason that the association deployment failed, including
     # the error code and error message.
@@ -412,6 +1412,224 @@ module Aws::WorkSpaces
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AuthorizeIpRulesResult AWS API Documentation
     #
     class AuthorizeIpRulesResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] policy_ids
+    #   The identifiers of the policies to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentEnforcedPolicyRequest AWS API Documentation
+    #
+    class BatchGetAgentEnforcedPolicyRequest < Struct.new(
+      :policy_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] policies
+    #   The policies.
+    #   @return [Array<Types::AgentEnforcedPolicy>]
+    #
+    # @!attribute [rw] errors
+    #   The identifiers that the service couldn't return, with the reason
+    #   for each.
+    #   @return [Array<Types::AgentEnforcedPolicyError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentEnforcedPolicyResult AWS API Documentation
+    #
+    class BatchGetAgentEnforcedPolicyResult < Struct.new(
+      :policies,
+      :errors)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agent_runtime_ids
+    #   The identifiers of the agent runtimes to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentRuntimeRequest AWS API Documentation
+    #
+    class BatchGetAgentRuntimeRequest < Struct.new(
+      :agent_runtime_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agent_runtimes
+    #   The agent runtimes.
+    #   @return [Array<Types::AgentRuntime>]
+    #
+    # @!attribute [rw] errors
+    #   The identifiers that the service couldn't return, with the reason
+    #   for each.
+    #   @return [Array<Types::AgentRuntimeError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentRuntimeResult AWS API Documentation
+    #
+    class BatchGetAgentRuntimeResult < Struct.new(
+      :agent_runtimes,
+      :errors)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_connector_ids
+    #   The identifiers of the connectors to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticConnectorRequest AWS API Documentation
+    #
+    class BatchGetAgenticConnectorRequest < Struct.new(
+      :agentic_connector_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] connectors
+    #   The connectors.
+    #   @return [Array<Types::AgenticConnector>]
+    #
+    # @!attribute [rw] errors
+    #   The identifiers that the service couldn't return, with the reason
+    #   for each.
+    #   @return [Array<Types::AgenticConnectorError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticConnectorResult AWS API Documentation
+    #
+    class BatchGetAgenticConnectorResult < Struct.new(
+      :connectors,
+      :errors)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_context_ids
+    #   The identifiers of the contexts to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticContextMetadataRequest AWS API Documentation
+    #
+    class BatchGetAgenticContextMetadataRequest < Struct.new(
+      :agentic_context_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_context_metadata
+    #   The agentic context metadata.
+    #   @return [Array<Types::AgenticContextMetadata>]
+    #
+    # @!attribute [rw] errors
+    #   The identifiers that the service couldn't return, with the reason
+    #   for each.
+    #   @return [Array<Types::AgenticContextError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticContextMetadataResult AWS API Documentation
+    #
+    class BatchGetAgenticContextMetadataResult < Struct.new(
+      :agentic_context_metadata,
+      :errors)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_persona_configuration_ids
+    #   The identifiers of the persona configurations to describe. If you
+    #   specify an identifier more than once, the response includes it only
+    #   once.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticPersonaConfigurationRequest AWS API Documentation
+    #
+    class BatchGetAgenticPersonaConfigurationRequest < Struct.new(
+      :agentic_persona_configuration_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_persona_configurations
+    #   The agentic persona configurations.
+    #   @return [Array<Types::AgenticPersonaConfiguration>]
+    #
+    # @!attribute [rw] errors
+    #   The identifiers that the service couldn't return, with the reason
+    #   for each.
+    #   @return [Array<Types::AgenticPersonaConfigurationError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticPersonaConfigurationResult AWS API Documentation
+    #
+    class BatchGetAgenticPersonaConfigurationResult < Struct.new(
+      :agentic_persona_configurations,
+      :errors)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_ids
+    #   The identifiers of the models to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetModelRequest AWS API Documentation
+    #
+    class BatchGetModelRequest < Struct.new(
+      :model_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] models
+    #   The models.
+    #   @return [Array<Types::Model>]
+    #
+    # @!attribute [rw] errors
+    #   The identifiers that the service couldn't return, with the reason
+    #   for each.
+    #   @return [Array<Types::ModelError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetModelResult AWS API Documentation
+    #
+    class BatchGetModelResult < Struct.new(
+      :models,
+      :errors)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] policy_ids
+    #   The identifiers of the policies to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetWorkspaceEnforcedPolicyRequest AWS API Documentation
+    #
+    class BatchGetWorkspaceEnforcedPolicyRequest < Struct.new(
+      :policy_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] policies
+    #   The policies.
+    #   @return [Array<Types::WorkspaceEnforcedPolicy>]
+    #
+    # @!attribute [rw] errors
+    #   The identifiers that the service couldn't return, with the reason
+    #   for each.
+    #   @return [Array<Types::WorkspaceEnforcedPolicyError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetWorkspaceEnforcedPolicyResult AWS API Documentation
+    #
+    class BatchGetWorkspaceEnforcedPolicyResult < Struct.new(
+      :policies,
+      :errors)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # Describes the association between an application and a bundle
     # resource.
@@ -603,15 +1821,23 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
-    # The `TargetAccountId` is already linked or invited.
+    # The request conflicts with the current state of a resource, for
+    # example because a name is already in use or the resource is still in
+    # use. Resolve the conflict, and then retry your request.
     #
     # @!attribute [rw] message
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_id
+    #   The identifier of the existing resource that the request conflicts
+    #   with. This field is present only when known.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ConflictException AWS API Documentation
     #
     class ConflictException < Struct.new(
-      :message)
+      :message,
+      :resource_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -827,6 +2053,219 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches
+    #   a previous request with the same parameters, the service returns the
+    #   result of that request and doesn't create another agent-enforced
+    #   policy.
+    #
+    #   If you reuse the token with different parameters, the operation
+    #   returns `ValidationException`. If you deleted the policy created
+    #   with this token, the operation returns `ConflictException`.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the agent-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_body
+    #   Specifies the policy document, in JSON format, that defines the
+    #   enforced policy. It can be up to 65,536 characters long and can't
+    #   contain control characters other than tab, line feed, and carriage
+    #   return.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add to the agent-enforced policy. Each tag key can
+    #   appear only once.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgentEnforcedPolicyRequest AWS API Documentation
+    #
+    class CreateAgentEnforcedPolicyRequest < Struct.new(
+      :client_token,
+      :name,
+      :policy_body,
+      :tags)
+      SENSITIVE = [:policy_body]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] policy_summary
+    #   Summary information about the new policy. The response doesn't
+    #   include the policy document.
+    #   @return [Types::AgentEnforcedPolicySummary]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgentEnforcedPolicyResult AWS API Documentation
+    #
+    class CreateAgentEnforcedPolicyResult < Struct.new(
+      :policy_summary)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches
+    #   a previous request with the same parameters, the service returns the
+    #   result of that request and doesn't create another context.
+    #
+    #   If you reuse the token with different parameters, the operation
+    #   returns `ValidationException`. If you deleted the context created
+    #   with this token, the operation returns `ResourceNotFoundException`.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_type
+    #   The type of the context. Valid values:
+    #
+    #   * `STEERING` – Guidance that shapes how the agent behaves.
+    #
+    #   * `SKILL` – A reusable capability that the agent can use.
+    #
+    #   * `WORKFLOW` – A multi-step procedure that the agent follows.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_file_path
+    #   The name of the Markdown file that the context is written to on the
+    #   WorkSpace, for example `code-review.md`. This is a file name, not a
+    #   path. It can contain letters, digits, periods (.), underscores (\_),
+    #   and hyphens (-), can be 1–255 characters long, and can't be `.` or
+    #   `..`.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_body
+    #   The Markdown content of the context, up to 1 MiB of UTF-8 text.
+    #   Currently, you must specify this field.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add to the context. Each tag key can appear only once.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticContextRequest AWS API Documentation
+    #
+    class CreateAgenticContextRequest < Struct.new(
+      :client_token,
+      :name,
+      :description,
+      :context_type,
+      :target_file_path,
+      :context_body,
+      :tags)
+      SENSITIVE = [:context_body]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_context_id
+    #   The identifier of the context.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticContextResult AWS API Documentation
+    #
+    class CreateAgenticContextResult < Struct.new(
+      :agentic_context_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches
+    #   a previous request with the same parameters, the service returns the
+    #   result of that request and doesn't create another persona
+    #   configuration.
+    #
+    #   If you reuse the token with different parameters, the operation
+    #   returns `ValidationException`. If you deleted the persona
+    #   configuration created with this token, the operation returns
+    #   `ResourceNotFoundException`.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the persona configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the persona configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] model_ids
+    #   The identifiers of the models that WorkSpaces created with this
+    #   configuration can use. Specify 1–25 models. The models must be on
+    #   your account's model list.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] agentic_connector_ids
+    #   The identifiers of the connectors to add to WorkSpaces created with
+    #   this configuration. The connectors must be activated for your
+    #   account.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] agentic_context_ids
+    #   The identifiers of the contexts to add to WorkSpaces created with
+    #   this configuration.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] workspace_enforced_policy_id
+    #   The identifier of the WorkSpace-enforced policy to apply to
+    #   WorkSpaces created with this configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] agent_enforced_policy_id
+    #   The identifier of the agent-enforced policy to apply to WorkSpaces
+    #   created with this configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add to the persona configuration.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticPersonaConfigurationRequest AWS API Documentation
+    #
+    class CreateAgenticPersonaConfigurationRequest < Struct.new(
+      :client_token,
+      :name,
+      :description,
+      :model_ids,
+      :agentic_connector_ids,
+      :agentic_context_ids,
+      :workspace_enforced_policy_id,
+      :agent_enforced_policy_id,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_persona_configuration_id
+    #   The identifier of the persona configuration.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticPersonaConfigurationResult AWS API Documentation
+    #
+    class CreateAgenticPersonaConfigurationResult < Struct.new(
+      :agentic_persona_configuration_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] resource_id
     #   The directory identifier for which to configure the client add-in.
     #   @return [String]
@@ -973,7 +2412,9 @@ module Aws::WorkSpaces
     # @!attribute [rw] resource_id
     #   The identifier of the WorkSpaces resource. The supported resource
     #   types are WorkSpaces, registered directories, images, custom
-    #   bundles, IP access control groups, and connection aliases.
+    #   bundles, IP access control groups, connection aliases, agentic
+    #   persona configurations, agentic contexts (Markdown content files for
+    #   agents), WorkSpace-enforced policies, and agent-enforced policies.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -1095,6 +2536,61 @@ module Aws::WorkSpaces
     #
     class CreateWorkspaceBundleResult < Struct.new(
       :workspace_bundle)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches
+    #   a previous request with the same parameters, the service returns the
+    #   result of that request and doesn't create another
+    #   WorkSpace-enforced policy.
+    #
+    #   If you reuse the token with different parameters, the operation
+    #   returns `ValidationException`. If you deleted the policy created
+    #   with this token, the operation returns `ConflictException`.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the WorkSpace-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_body
+    #   Specifies the policy document, in JSON format, that defines the
+    #   enforced policy. It can be up to 65,536 characters long and can't
+    #   contain control characters other than tab, line feed, and carriage
+    #   return.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add to the WorkSpace-enforced policy. Each tag key can
+    #   appear only once.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateWorkspaceEnforcedPolicyRequest AWS API Documentation
+    #
+    class CreateWorkspaceEnforcedPolicyRequest < Struct.new(
+      :client_token,
+      :name,
+      :policy_body,
+      :tags)
+      SENSITIVE = [:policy_body]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] policy_summary
+    #   Summary information about the new policy. The response doesn't
+    #   include the policy document.
+    #   @return [Types::WorkspaceEnforcedPolicySummary]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateWorkspaceEnforcedPolicyResult AWS API Documentation
+    #
+    class CreateWorkspaceEnforcedPolicyResult < Struct.new(
+      :policy_summary)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1548,6 +3044,54 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # @!attribute [rw] policy_id
+    #   The identifier of the policy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgentEnforcedPolicyRequest AWS API Documentation
+    #
+    class DeleteAgentEnforcedPolicyRequest < Struct.new(
+      :policy_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgentEnforcedPolicyResult AWS API Documentation
+    #
+    class DeleteAgentEnforcedPolicyResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] agentic_context_id
+    #   The identifier of the context.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticContextRequest AWS API Documentation
+    #
+    class DeleteAgenticContextRequest < Struct.new(
+      :agentic_context_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticContextResult AWS API Documentation
+    #
+    class DeleteAgenticContextResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] agentic_persona_configuration_id
+    #   The identifier of the persona configuration.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticPersonaConfigurationRequest AWS API Documentation
+    #
+    class DeleteAgenticPersonaConfigurationRequest < Struct.new(
+      :agentic_persona_configuration_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticPersonaConfigurationResult AWS API Documentation
+    #
+    class DeleteAgenticPersonaConfigurationResult < Aws::EmptyStructure; end
+
     # @!attribute [rw] resource_id
     #   The directory identifier of the WorkSpace for which you want to
     #   delete client branding.
@@ -1626,7 +3170,9 @@ module Aws::WorkSpaces
     # @!attribute [rw] resource_id
     #   The identifier of the WorkSpaces resource. The supported resource
     #   types are WorkSpaces, registered directories, images, custom
-    #   bundles, IP access control groups, and connection aliases.
+    #   bundles, IP access control groups, connection aliases, agentic
+    #   persona configurations, agentic contexts (Markdown content files for
+    #   agents), WorkSpace-enforced policies, and agent-enforced policies.
     #   @return [String]
     #
     # @!attribute [rw] tag_keys
@@ -1661,6 +3207,22 @@ module Aws::WorkSpaces
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteWorkspaceBundleResult AWS API Documentation
     #
     class DeleteWorkspaceBundleResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] policy_id
+    #   The identifier of the policy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteWorkspaceEnforcedPolicyRequest AWS API Documentation
+    #
+    class DeleteWorkspaceEnforcedPolicyRequest < Struct.new(
+      :policy_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteWorkspaceEnforcedPolicyResult AWS API Documentation
+    #
+    class DeleteWorkspaceEnforcedPolicyResult < Aws::EmptyStructure; end
 
     # @!attribute [rw] image_id
     #   The identifier of the image.
@@ -2287,7 +3849,9 @@ module Aws::WorkSpaces
     # @!attribute [rw] resource_id
     #   The identifier of the WorkSpaces resource. The supported resource
     #   types are WorkSpaces, registered directories, images, custom
-    #   bundles, IP access control groups, and connection aliases.
+    #   bundles, IP access control groups, connection aliases, agentic
+    #   persona configurations, agentic contexts (Markdown content files for
+    #   agents), WorkSpace-enforced policies, and agent-enforced policies.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DescribeTagsRequest AWS API Documentation
@@ -2812,6 +4376,23 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # @!attribute [rw] model_ids
+    #   The identifiers of the models to remove from your account's model
+    #   list.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateAccountModelsRequest AWS API Documentation
+    #
+    class DisassociateAccountModelsRequest < Struct.new(
+      :model_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateAccountModelsResult AWS API Documentation
+    #
+    class DisassociateAccountModelsResult < Aws::EmptyStructure; end
+
     # @!attribute [rw] alias_id
     #   The identifier of the connection alias to disassociate.
     #   @return [String]
@@ -2853,6 +4434,48 @@ module Aws::WorkSpaces
     #   The identifier of the WorkSpace.
     #   @return [String]
     #
+    # @!attribute [rw] agentic_connector_ids
+    #   The identifiers of the connectors to disassociate.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticConnectorsRequest AWS API Documentation
+    #
+    class DisassociateWorkspaceAgenticConnectorsRequest < Struct.new(
+      :workspace_id,
+      :agentic_connector_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticConnectorsResult AWS API Documentation
+    #
+    class DisassociateWorkspaceAgenticConnectorsResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] workspace_id
+    #   The identifier of the WorkSpace.
+    #   @return [String]
+    #
+    # @!attribute [rw] agentic_context_ids
+    #   The identifiers of the contexts to disassociate.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticContextsRequest AWS API Documentation
+    #
+    class DisassociateWorkspaceAgenticContextsRequest < Struct.new(
+      :workspace_id,
+      :agentic_context_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticContextsResult AWS API Documentation
+    #
+    class DisassociateWorkspaceAgenticContextsResult < Aws::EmptyStructure; end
+
+    # @!attribute [rw] workspace_id
+    #   The identifier of the WorkSpace.
+    #   @return [String]
+    #
     # @!attribute [rw] application_id
     #   The identifier of the application.
     #   @return [String]
@@ -2877,6 +4500,27 @@ module Aws::WorkSpaces
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # @!attribute [rw] workspace_id
+    #   The identifier of the WorkSpace.
+    #   @return [String]
+    #
+    # @!attribute [rw] model_ids
+    #   The identifiers of the models to disassociate.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceModelsRequest AWS API Documentation
+    #
+    class DisassociateWorkspaceModelsRequest < Struct.new(
+      :workspace_id,
+      :model_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceModelsResult AWS API Documentation
+    #
+    class DisassociateWorkspaceModelsResult < Aws::EmptyStructure; end
 
     # Describes in-depth details about the error. These details include the
     # possible causes of the error and troubleshooting information.
@@ -3002,6 +4646,72 @@ module Aws::WorkSpaces
     #
     class GetAccountLinkResult < Struct.new(
       :account_link)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticAccountSetupRequest AWS API Documentation
+    #
+    class GetAgenticAccountSetupRequest < Aws::EmptyStructure; end
+
+    # @!attribute [rw] agentic_account_setup
+    #   The agentic account setup.
+    #   @return [Types::AgenticAccountSetup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticAccountSetupResult AWS API Documentation
+    #
+    class GetAgenticAccountSetupResult < Struct.new(
+      :agentic_account_setup)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_context_id
+    #   The identifier of the context.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticContextRequest AWS API Documentation
+    #
+    class GetAgenticContextRequest < Struct.new(
+      :agentic_context_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_context
+    #   The agentic context.
+    #   @return [Types::AgenticContext]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticContextResult AWS API Documentation
+    #
+    class GetAgenticContextResult < Struct.new(
+      :agentic_context)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workspace_id
+    #   The identifier of the WorkSpace.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticWorkspaceConfigurationRequest AWS API Documentation
+    #
+    class GetAgenticWorkspaceConfigurationRequest < Struct.new(
+      :workspace_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_workspace_configuration
+    #   The agentic configuration of the WorkSpace.
+    #   @return [Types::AgenticWorkspaceConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticWorkspaceConfigurationResult AWS API Documentation
+    #
+    class GetAgenticWorkspaceConfigurationResult < Struct.new(
+      :agentic_workspace_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3416,7 +5126,7 @@ module Aws::WorkSpaces
     #
     class IncompatibleApplicationsException < Aws::EmptyStructure; end
 
-    # Unexpected server error occured.
+    # An unexpected server error occurred. Retry your request.
     #
     # @!attribute [rw] message
     #   @return [String]
@@ -3726,6 +5436,209 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # @!attribute [rw] max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If you received a `NextToken` from a previous call that was
+    #   paginated, provide this token to receive the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAccountModelsRequest AWS API Documentation
+    #
+    class ListAccountModelsRequest < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] models
+    #   The models.
+    #   @return [Array<Types::AccountModel>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results, or null if
+    #   there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAccountModelsResult AWS API Documentation
+    #
+    class ListAccountModelsResult < Struct.new(
+      :models,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] owner
+    #   If you specify this field, the operation returns only policies with
+    #   this owner: `SELF` or `AMAZON`. Omit it to return both.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If you received a `NextToken` from a previous call that was
+    #   paginated, provide this token to receive the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgentEnforcedPoliciesRequest AWS API Documentation
+    #
+    class ListAgentEnforcedPoliciesRequest < Struct.new(
+      :owner,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] policy_summaries
+    #   The policy summaries.
+    #   @return [Array<Types::AgentEnforcedPolicyListSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results, or null if
+    #   there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgentEnforcedPoliciesResult AWS API Documentation
+    #
+    class ListAgentEnforcedPoliciesResult < Struct.new(
+      :policy_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] activation_status
+    #   If you specify this field, the operation returns only connectors
+    #   with this activation status. Omit it to return connectors in every
+    #   status.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of items to return. Valid range: 1–25. The
+    #   default is 25.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If you received a `NextToken` from a previous call that was
+    #   paginated, provide this token to receive the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticConnectorsRequest AWS API Documentation
+    #
+    class ListAgenticConnectorsRequest < Struct.new(
+      :activation_status,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_connector_summaries
+    #   The agentic connector summaries.
+    #   @return [Array<Types::AgenticConnectorSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results, or null if
+    #   there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticConnectorsResult AWS API Documentation
+    #
+    class ListAgenticConnectorsResult < Struct.new(
+      :agentic_connector_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_type
+    #   If you specify this field, the operation returns only contexts of
+    #   this type. Omit it to return contexts of every type. When you filter
+    #   by type, a page can contain fewer than `MaxResults` items, or none,
+    #   even when more results are available. Continue to call the operation
+    #   until the response doesn't include a `NextToken`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If you received a `NextToken` from a previous call that was
+    #   paginated, provide this token to receive the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticContextsRequest AWS API Documentation
+    #
+    class ListAgenticContextsRequest < Struct.new(
+      :context_type,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_context_summaries
+    #   The agentic context summaries.
+    #   @return [Array<Types::AgenticContextSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results, or null if
+    #   there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticContextsResult AWS API Documentation
+    #
+    class ListAgenticContextsResult < Struct.new(
+      :agentic_context_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If you received a `NextToken` from a previous call that was
+    #   paginated, provide this token to receive the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticPersonaConfigurationsRequest AWS API Documentation
+    #
+    class ListAgenticPersonaConfigurationsRequest < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_persona_configuration_summaries
+    #   The agentic persona configuration summaries.
+    #   @return [Array<Types::AgenticPersonaConfigurationSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results, or null if
+    #   there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticPersonaConfigurationsResult AWS API Documentation
+    #
+    class ListAgenticPersonaConfigurationsResult < Struct.new(
+      :agentic_persona_configuration_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] management_cidr_range_constraint
     #   The IP address range to search. Specify an IP address range that is
     #   compatible with your network and in CIDR notation (that is, specify
@@ -3765,6 +5678,84 @@ module Aws::WorkSpaces
     #
     class ListAvailableManagementCidrRangesResult < Struct.new(
       :management_cidr_ranges,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If you received a `NextToken` from a previous call that was
+    #   paginated, provide this token to receive the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListSupportedModelsRequest AWS API Documentation
+    #
+    class ListSupportedModelsRequest < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_summaries
+    #   The model summaries.
+    #   @return [Array<Types::ModelSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results, or null if
+    #   there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListSupportedModelsResult AWS API Documentation
+    #
+    class ListSupportedModelsResult < Struct.new(
+      :model_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] owner
+    #   If you specify this field, the operation returns only policies with
+    #   this owner: `SELF` or `AMAZON`. Omit it to return both.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If you received a `NextToken` from a previous call that was
+    #   paginated, provide this token to receive the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListWorkspaceEnforcedPoliciesRequest AWS API Documentation
+    #
+    class ListWorkspaceEnforcedPoliciesRequest < Struct.new(
+      :owner,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] policy_summaries
+    #   The policy summaries.
+    #   @return [Array<Types::WorkspaceEnforcedPolicyListSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results, or null if
+    #   there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListWorkspaceEnforcedPoliciesResult AWS API Documentation
+    #
+    class ListWorkspaceEnforcedPoliciesResult < Struct.new(
+      :policy_summaries,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
@@ -3822,6 +5813,70 @@ module Aws::WorkSpaces
     class MigrateWorkspaceResult < Struct.new(
       :source_workspace_id,
       :target_workspace_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a model from the supported model catalog.
+    #
+    # @!attribute [rw] model_id
+    #   The identifier of the model.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the model.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/Model AWS API Documentation
+    #
+    class Model < Struct.new(
+      :model_id,
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a model that the service couldn't return.
+    #
+    # @!attribute [rw] model_id
+    #   The identifier of the model.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The reason that the service couldn't return the item. `NOT_FOUND`
+    #   indicates that the item doesn't exist or isn't available to your
+    #   account.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A description of the error.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ModelError AWS API Documentation
+    #
+    class ModelError < Struct.new(
+      :model_id,
+      :error_code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about a model in the supported model catalog.
+    #
+    # @!attribute [rw] model_id
+    #   The identifier of the model.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the model.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ModelSummary AWS API Documentation
+    #
+    class ModelSummary < Struct.new(
+      :model_id,
+      :name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4229,6 +6284,24 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # The service associated the enforced policy, but it couldn't apply it:
+    # the WorkSpace or its agent rejected it, or the service couldn't
+    # deliver it to the WorkSpace. Don't retry. Fix the policy and
+    # associate it again. To see why, call
+    # `GetAgenticWorkspaceConfiguration`.
+    #
+    # @!attribute [rw] message
+    #   The exception error message.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/PolicyApplyFailedException AWS API Documentation
+    #
+    class PolicyApplyFailedException < Struct.new(
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes the information used to reboot a WorkSpace.
     #
     # @!attribute [rw] workspace_id
@@ -4559,11 +6632,17 @@ module Aws::WorkSpaces
     #   The ID of the resource that could not be found.
     #   @return [String]
     #
+    # @!attribute [rw] resource_type
+    #   The type of the resource that wasn't found. This field is present
+    #   only when known.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ResourceNotFoundException AWS API Documentation
     #
     class ResourceNotFoundException < Struct.new(
       :message,
-      :resource_id)
+      :resource_id,
+      :resource_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4755,6 +6834,45 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # The request would exceed a service quota. Request a quota increase or
+    # reduce the number of resources in your request.
+    #
+    # @!attribute [rw] message
+    #   The exception error message.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_id
+    #   The identifier of the resource whose quota would be exceeded. This
+    #   field is present only when known.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_type
+    #   The type of the resource whose quota would be exceeded. This field
+    #   is present only when known.
+    #   @return [String]
+    #
+    # @!attribute [rw] service_code
+    #   The code of the service that owns the quota. This field is present
+    #   only when known.
+    #   @return [String]
+    #
+    # @!attribute [rw] quota_code
+    #   The code of the quota that would be exceeded. This field is present
+    #   only when known.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ServiceQuotaExceededException AWS API Documentation
+    #
+    class ServiceQuotaExceededException < Struct.new(
+      :message,
+      :resource_id,
+      :resource_type,
+      :service_code,
+      :quota_code)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes a snapshot.
     #
     # @!attribute [rw] snapshot_time
@@ -4826,6 +6944,36 @@ module Aws::WorkSpaces
       :standby_workspace_id,
       :data_replication,
       :recovery_snapshot_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to make the
+    #   request idempotent. A new token starts setup only when the status is
+    #   `NOT_SET_UP` or `SETUP_FAILED`; otherwise the current setup is
+    #   returned.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/StartAgenticAccountSetupRequest AWS API Documentation
+    #
+    class StartAgenticAccountSetupRequest < Struct.new(
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_account_setup
+    #   The agentic account setup.
+    #   @return [Types::AgenticAccountSetup]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/StartAgenticAccountSetupResult AWS API Documentation
+    #
+    class StartAgenticAccountSetupResult < Struct.new(
+      :agentic_account_setup)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5076,6 +7224,20 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # The request was throttled. Retry the request with exponential backoff.
+    #
+    # @!attribute [rw] message
+    #   The exception error message.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ThrottlingException AWS API Documentation
+    #
+    class ThrottlingException < Struct.new(
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes the timeout settings for a pool of WorkSpaces.
     #
     # @!attribute [rw] disconnect_timeout_in_seconds
@@ -5146,6 +7308,39 @@ module Aws::WorkSpaces
     #
     class UnsupportedWorkspaceConfigurationException < Struct.new(
       :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_connector_id
+    #   The identifier of the connector.
+    #   @return [String]
+    #
+    # @!attribute [rw] activation_status
+    #   The activation status to set:
+    #
+    #   * `ACTIVATED` – You activated the connector.
+    #
+    #   * `DEACTIVATED` – You deactivated the connector.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/UpdateAgenticConnectorActivationStatusRequest AWS API Documentation
+    #
+    class UpdateAgenticConnectorActivationStatusRequest < Struct.new(
+      :agentic_connector_id,
+      :activation_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agentic_connector
+    #   The agentic connector.
+    #   @return [Types::AgenticConnector]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/UpdateAgenticConnectorActivationStatusResult AWS API Documentation
+    #
+    class UpdateAgenticConnectorActivationStatusResult < Struct.new(
+      :agentic_connector)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5403,8 +7598,8 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
-    # You either haven't provided a `TargetAccountId` or are using the same
-    # value for `TargetAccountId` and `SourceAccountId`.
+    # Your request failed validation. Check the error message for the
+    # parameter that isn't valid.
     #
     # @!attribute [rw] message
     #   @return [String]
@@ -5630,6 +7825,10 @@ module Aws::WorkSpaces
     #   The properties of the standby WorkSpace
     #   @return [Array<Types::StandbyWorkspacesProperties>]
     #
+    # @!attribute [rw] workspace_category
+    #   The category of the WorkSpace: `PERSONAL` or `AGENTIC`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/Workspace AWS API Documentation
     #
     class Workspace < Struct.new(
@@ -5652,7 +7851,8 @@ module Aws::WorkSpaces
       :modification_states,
       :related_workspaces,
       :data_replication_settings,
-      :standby_workspaces_properties)
+      :standby_workspaces_properties,
+      :workspace_category)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5727,6 +7927,80 @@ module Aws::WorkSpaces
       :device_type_linux,
       :device_type_work_spaces_thin_client,
       :access_endpoint_config)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the agent runtime of a WorkSpace.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the agent runtime.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the agent runtime.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceAgentRuntime AWS API Documentation
+    #
+    class WorkspaceAgentRuntime < Struct.new(
+      :id,
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agentic connector associated with a WorkSpace.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the connector.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the connector.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceAgenticConnector AWS API Documentation
+    #
+    class WorkspaceAgenticConnector < Struct.new(
+      :id,
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an agentic context associated with a WorkSpace.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the context.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_type
+    #   The type of the context. Valid values:
+    #
+    #   * `STEERING` – Guidance that shapes how the agent behaves.
+    #
+    #   * `SKILL` – A reusable capability that the agent can use.
+    #
+    #   * `WORKFLOW` – A multi-step procedure that the agent follows.
+    #   @return [String]
+    #
+    # @!attribute [rw] file_name
+    #   The name of the Markdown file that the context is written to on the
+    #   WorkSpace.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceAgenticContext AWS API Documentation
+    #
+    class WorkspaceAgenticContext < Struct.new(
+      :id,
+      :name,
+      :context_type,
+      :file_name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6092,6 +8366,179 @@ module Aws::WorkSpaces
       include Aws::Structure
     end
 
+    # Describes a WorkSpace-enforced policy.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the WorkSpace-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the WorkSpace-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_body
+    #   Specifies the policy document, in JSON format, that defines the
+    #   enforced policy. It can be up to 65,536 characters long.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time when the WorkSpace-enforced policy was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] owner
+    #   The owner of the WorkSpace-enforced policy:
+    #
+    #   * `SELF` – Your account owns the policy.
+    #
+    #   * `AMAZON` – Amazon owns the policy. You can use it, but you can't
+    #     change or delete it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceEnforcedPolicy AWS API Documentation
+    #
+    class WorkspaceEnforcedPolicy < Struct.new(
+      :id,
+      :name,
+      :policy_body,
+      :created_at,
+      :owner)
+      SENSITIVE = [:policy_body]
+      include Aws::Structure
+    end
+
+    # Describes the WorkSpace-enforced policy associated with a WorkSpace,
+    # and whether the WorkSpace has applied it.
+    #
+    # @!attribute [rw] policy_id
+    #   The identifier of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] sync_status
+    #   Whether the policy is applied:
+    #
+    #   * `PENDING_UPDATE` – The WorkSpace hasn't confirmed the policy yet.
+    #
+    #   * `IN_SYNC` – The policy is applied.
+    #
+    #   * `FAILED` – The policy isn't applied.
+    #
+    #   This field isn't returned if the service can't determine the
+    #   status. Don't treat a missing value as `IN_SYNC`.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The reason that the policy wasn't applied. This field is returned
+    #   only when `SyncStatus` is `FAILED` because of this policy. If
+    #   `SyncStatus` is `FAILED` and this field isn't returned, the failure
+    #   has another cause.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_message
+    #   A description of why the policy wasn't applied to the WorkSpace.
+    #   This field is usually returned when `ErrorCode` is returned.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceEnforcedPolicyAssociation AWS API Documentation
+    #
+    class WorkspaceEnforcedPolicyAssociation < Struct.new(
+      :policy_id,
+      :sync_status,
+      :error_code,
+      :error_message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a WorkSpace-enforced policy that the service couldn't
+    # return.
+    #
+    # @!attribute [rw] policy_id
+    #   The identifier of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_code
+    #   The reason that the service couldn't return the item. `NOT_FOUND`
+    #   indicates that the item doesn't exist or isn't available to your
+    #   account.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A description of the error.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceEnforcedPolicyError AWS API Documentation
+    #
+    class WorkspaceEnforcedPolicyError < Struct.new(
+      :policy_id,
+      :error_code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about a WorkSpace-enforced policy in a list.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the WorkSpace-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the WorkSpace-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   The owner of the WorkSpace-enforced policy:
+    #
+    #   * `SELF` – Your account owns the policy.
+    #
+    #   * `AMAZON` – Amazon owns the policy. You can use it, but you can't
+    #     change or delete it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceEnforcedPolicyListSummary AWS API Documentation
+    #
+    class WorkspaceEnforcedPolicyListSummary < Struct.new(
+      :id,
+      :name,
+      :owner)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about a WorkSpace-enforced policy.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the WorkSpace-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the WorkSpace-enforced policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time when the WorkSpace-enforced policy was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] owner
+    #   The owner of the WorkSpace-enforced policy:
+    #
+    #   * `SELF` – Your account owns the policy.
+    #
+    #   * `AMAZON` – Amazon owns the policy. You can use it, but you can't
+    #     change or delete it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceEnforcedPolicySummary AWS API Documentation
+    #
+    class WorkspaceEnforcedPolicySummary < Struct.new(
+      :id,
+      :name,
+      :created_at,
+      :owner)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes a WorkSpace image.
     #
     # @!attribute [rw] image_id
@@ -6168,6 +8615,25 @@ module Aws::WorkSpaces
       :owner_account_id,
       :updates,
       :error_details)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a model associated with a WorkSpace.
+    #
+    # @!attribute [rw] id
+    #   The identifier of the model.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the model.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceModel AWS API Documentation
+    #
+    class WorkspaceModel < Struct.new(
+      :id,
+      :name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6345,6 +8811,39 @@ module Aws::WorkSpaces
     #   The IPv6 address for the WorkSpace.
     #   @return [String]
     #
+    # @!attribute [rw] agentic_persona_configuration_id
+    #   The identifier of the agentic persona configuration to apply when
+    #   you create the WorkSpace. If you omit this field, the service
+    #   creates the WorkSpace without a persona configuration.
+    #
+    #   The persona configuration must be in your account, and your account
+    #   must have its agentic models set up. The models in the persona
+    #   configuration must be allowed for your account, and its connectors
+    #   must be activated.
+    #
+    #   The bundle must meet all of these requirements:
+    #
+    #   * It runs Windows Server 2025.
+    #
+    #   * It uses the DCV (formerly WSP) protocol.
+    #
+    #   * It isn't a Bring Your Own License or Bring Your Own Protocol
+    #     bundle.
+    #
+    #   * It doesn't use the Value, Standard, or Performance compute type.
+    #
+    #   If the persona configuration isn't found or your account can't use
+    #   it, the request is listed in `FailedRequests` with the error code
+    #   `AgenticWorkspaceInvalidPersona`, and the WorkSpace isn't created.
+    #   An unsupported bundle is also listed in `FailedRequests`, and the
+    #   WorkSpace isn't created.
+    #
+    #   A WorkSpace that you create with a persona configuration has the
+    #   `AGENTIC` category. If you delete the persona configuration before
+    #   the WorkSpace is provisioned, the WorkSpace goes to the `ERROR`
+    #   state with the error code `AgenticConfiguration.PersonaNotFound`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/WorkspaceRequest AWS API Documentation
     #
     class WorkspaceRequest < Struct.new(
@@ -6357,7 +8856,8 @@ module Aws::WorkSpaces
       :workspace_properties,
       :tags,
       :workspace_name,
-      :ipv_6_address)
+      :ipv_6_address,
+      :agentic_persona_configuration_id)
       SENSITIVE = []
       include Aws::Structure
     end

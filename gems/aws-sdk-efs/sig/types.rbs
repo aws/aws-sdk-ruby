@@ -91,6 +91,20 @@ module Aws::EFS
       SENSITIVE: []
     end
 
+    class CreateMountSessionRequest
+      attr_accessor file_system_id: ::String
+      attr_accessor preferred_availability_zone_id: ::String
+      attr_accessor network_origin: ("AWS_NETWORK" | "EXTERNAL_NETWORK")
+      SENSITIVE: []
+    end
+
+    class CreateMountSessionResponse
+      attr_accessor file_system_id: ::String
+      attr_accessor preferred_availability_zone_id: ::String
+      attr_accessor endpoints: ::Array[Types::MountSessionEndpoint]
+      SENSITIVE: []
+    end
+
     class CreateMountTargetRequest
       attr_accessor file_system_id: ::String
       attr_accessor subnet_id: ::String
@@ -421,6 +435,16 @@ module Aws::EFS
       SENSITIVE: []
     end
 
+    class MountSessionEndpoint
+      attr_accessor availability_zone_id: ::String
+      attr_accessor ipv_4_address: ::String
+      attr_accessor ipv_6_address: ::String
+      attr_accessor port: ::Integer
+      attr_accessor mount_token: ::String
+      attr_accessor issued_at: ::Time
+      SENSITIVE: [:mount_token]
+    end
+
     class MountTargetConflict
       attr_accessor error_code: ::String
       attr_accessor message: ::String
@@ -439,6 +463,7 @@ module Aws::EFS
       attr_accessor availability_zone_id: ::String
       attr_accessor availability_zone_name: ::String
       attr_accessor vpc_id: ::String
+      attr_accessor status_message: ::String
       SENSITIVE: []
     end
 

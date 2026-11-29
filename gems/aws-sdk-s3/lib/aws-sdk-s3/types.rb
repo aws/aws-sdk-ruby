@@ -2664,11 +2664,16 @@ module Aws::S3
     #   @return [String]
     #
     # @!attribute [rw] storage_class
-    #   If the `x-amz-storage-class` header is not used, the copied object
-    #   will be stored in the `STANDARD` Storage Class by default. The
-    #   `STANDARD` storage class provides high durability and high
-    #   availability. Depending on performance needs, you can specify a
-    #   different Storage Class.
+    #   If you don't specify a storage class, the copied object is stored
+    #   in the destination bucket's default storage class, which is
+    #   `STANDARD` unless you set a different default. The copy uses the
+    #   destination bucket's default storage class and does not inherit the
+    #   storage class of the source object. For more information, see
+    #   [Setting the default storage class for a bucket][1] in the *Amazon
+    #   S3 User Guide*. A storage class that you specify on the request
+    #   takes precedence over the bucket default. The `STANDARD` storage
+    #   class provides high durability and high availability. Depending on
+    #   performance needs, you can specify a different Storage Class.
     #
     #   <note markdown="1"> * <b>Directory buckets </b> - Directory buckets only support
     #     `EXPRESS_ONEZONE` (the S3 Express One Zone storage class) in
@@ -2685,7 +2690,7 @@ module Aws::S3
     #   You can use the `CopyObject` action to change the storage class of
     #   an object that is already stored in Amazon S3 by using the
     #   `x-amz-storage-class` header. For more information, see [Storage
-    #   Classes][1] in the *Amazon S3 User Guide*.
+    #   Classes][2] in the *Amazon S3 User Guide*.
     #
     #   Before using an object as a source object for the copy operation,
     #   you must restore a copy of it if it meets any of the following
@@ -2695,18 +2700,19 @@ module Aws::S3
     #     `DEEP_ARCHIVE`.
     #
     #   * The storage class of the source object is `INTELLIGENT_TIERING`
-    #     and it's [S3 Intelligent-Tiering access tier][2] is `Archive
+    #     and it's [S3 Intelligent-Tiering access tier][3] is `Archive
     #     Access` or `Deep Archive Access`.
     #
-    #   For more information, see [RestoreObject][3] and [Copying
-    #   Objects][4] in the *Amazon S3 User Guide*.
+    #   For more information, see [RestoreObject][4] and [Copying
+    #   Objects][5] in the *Amazon S3 User Guide*.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
-    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition
-    #   [3]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html
-    #   [4]: https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+    #   [3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition
+    #   [4]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html
+    #   [5]: https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html
     #   @return [String]
     #
     # @!attribute [rw] website_redirect_location
@@ -4328,11 +4334,15 @@ module Aws::S3
     #   @return [String]
     #
     # @!attribute [rw] storage_class
-    #   By default, Amazon S3 uses the STANDARD Storage Class to store newly
-    #   created objects. The STANDARD storage class provides high durability
-    #   and high availability. Depending on performance needs, you can
-    #   specify a different Storage Class. For more information, see
-    #   [Storage Classes][1] in the *Amazon S3 User Guide*.
+    #   If you don't specify a storage class, Amazon S3 uses the bucket's
+    #   default storage class, which is `STANDARD` unless you set a
+    #   different default. For more information, see [Setting the default
+    #   storage class for a bucket][1] in the *Amazon S3 User Guide*. A
+    #   storage class that you specify on the request takes precedence over
+    #   the bucket default. The STANDARD storage class provides high
+    #   durability and high availability. Depending on performance needs,
+    #   you can specify a different Storage Class. For more information, see
+    #   [Storage Classes][2] in the *Amazon S3 User Guide*.
     #
     #   <note markdown="1"> * Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express
     #     One Zone storage class) in Availability Zones and `ONEZONE_IA`
@@ -4345,7 +4355,8 @@ module Aws::S3
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
     #   @return [String]
     #
     # @!attribute [rw] website_redirect_location
@@ -4823,6 +4834,30 @@ module Aws::S3
       :days,
       :years,
       :default_event_hold)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration that specifies the default storage class of the
+    # general purpose bucket. Amazon S3 applies the default storage class to
+    # new objects that you write to the bucket without the
+    # `x-amz-storage-class` request header. For more information, see
+    # [Setting the default storage class for a bucket][1] in the *Amazon S3
+    # User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    #
+    # @!attribute [rw] default_storage_class
+    #   The default storage class of the general purpose bucket. Valid
+    #   values are `STANDARD` and `INTELLIGENT_TIERING`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/DefaultStorageClassConfiguration AWS API Documentation
+    #
+    class DefaultStorageClassConfiguration < Struct.new(
+      :default_storage_class)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7370,6 +7405,37 @@ module Aws::S3
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetBucketCorsRequest AWS API Documentation
     #
     class GetBucketCorsRequest < Struct.new(
+      :bucket,
+      :expected_bucket_owner)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] default_storage_class_configuration
+    #   The configuration that specifies the default storage class of the
+    #   general purpose bucket.
+    #   @return [Types::DefaultStorageClassConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetBucketDefaultStorageClassOutput AWS API Documentation
+    #
+    class GetBucketDefaultStorageClassOutput < Struct.new(
+      :default_storage_class_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] bucket
+    #   The name of the general purpose bucket.
+    #   @return [String]
+    #
+    # @!attribute [rw] expected_bucket_owner
+    #   The Amazon Web Services account ID of the general purpose bucket's
+    #   owner.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetBucketDefaultStorageClassRequest AWS API Documentation
+    #
+    class GetBucketDefaultStorageClassRequest < Struct.new(
       :bucket,
       :expected_bucket_owner)
       SENSITIVE = []
@@ -10048,6 +10114,294 @@ module Aws::S3
       include Aws::Structure
     end
 
+    # @!attribute [rw] body
+    #   Part data.
+    #   @return [IO]
+    #
+    # @!attribute [rw] accept_ranges
+    #   Indicates that a range of bytes was specified in the request.
+    #   @return [String]
+    #
+    # @!attribute [rw] content_length
+    #   The size of the retrieved part in bytes.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] etag
+    #   The entity tag of the part.
+    #   @return [String]
+    #
+    # @!attribute [rw] multipart_upload_status
+    #   The status of the multipart upload. Possible values are:
+    #
+    #   * `IN_PROGRESS` - `CompleteMultipartUpload` has not been called. The
+    #     part data exists, and can be overwritten by a subsequent
+    #     `UploadPart` call with the same part number.
+    #
+    #   * `COMPLETED` - `CompleteMultipartUpload` has been called. The part
+    #     data is immutable, and the full object exists.
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_crc32
+    #   The Base64 encoded, 32-bit `CRC32` checksum of the part. This
+    #   checksum is only present if the checksum was uploaded with the
+    #   object. For more information, see [Checking object integrity][1] in
+    #   the *Amazon S3 User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_crc32c
+    #   The Base64 encoded, 32-bit `CRC32C` checksum of the part. This
+    #   checksum is only present if the checksum was uploaded with the
+    #   object. For more information, see [Checking object integrity][1] in
+    #   the *Amazon S3 User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_crc64nvme
+    #   The Base64 encoded, 64-bit `CRC64NVME` checksum of the part. For
+    #   more information, see [Checking object integrity in the Amazon S3
+    #   User Guide][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_sha1
+    #   The Base64 encoded, 160-bit `SHA1` digest of the part. This checksum
+    #   is only present if the checksum was uploaded with the object. For
+    #   more information, see [Checking object integrity][1] in the *Amazon
+    #   S3 User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_sha256
+    #   The Base64 encoded, 256-bit `SHA256` digest of the part. This
+    #   checksum is only present if the checksum was uploaded with the
+    #   object. For more information, see [Checking object integrity][1] in
+    #   the *Amazon S3 User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_sha512
+    #   The Base64 encoded, 512-bit `SHA512` digest of the part. For more
+    #   information, see [Checking object integrity in the Amazon S3 User
+    #   Guide][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_md5
+    #   The Base64 encoded, 128-bit `MD5` digest of the part. For more
+    #   information, see [Checking object integrity in the Amazon S3 User
+    #   Guide][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_xxhash64
+    #   The Base64 encoded, 64-bit `XXHASH64` checksum of the part. For more
+    #   information, see [Checking object integrity in the Amazon S3 User
+    #   Guide][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_xxhash3
+    #   The Base64 encoded, 64-bit `XXHASH3` checksum of the part. For more
+    #   information, see [Checking object integrity in the Amazon S3 User
+    #   Guide][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_xxhash128
+    #   The Base64 encoded, 128-bit `XXHASH128` checksum of the part. For
+    #   more information, see [Checking object integrity in the Amazon S3
+    #   User Guide][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] version_id
+    #   Version ID of the object.
+    #   @return [String]
+    #
+    # @!attribute [rw] content_range
+    #   The portion of the part that was returned in the response.
+    #   @return [String]
+    #
+    # @!attribute [rw] server_side_encryption
+    #   The server-side encryption algorithm used when storing this
+    #   multipart upload in Amazon S3.
+    #   @return [String]
+    #
+    # @!attribute [rw] ssekms_key_id
+    #   If present, indicates the ID of the KMS key that was used for object
+    #   encryption.
+    #   @return [String]
+    #
+    # @!attribute [rw] bucket_key_enabled
+    #   Indicates whether the multipart upload uses an S3 Bucket Key for
+    #   server-side encryption with Key Management Service (KMS) keys
+    #   (SSE-KMS).
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] storage_class
+    #   Provides storage class information about where this part is stored.
+    #
+    #   For in-progress multipart uploads, this header can return any of the
+    #   valid values listed for this header.
+    #
+    #   <note markdown="1"> For completed multipart uploads, `GetPart` doesn't support the
+    #   `GLACIER`, `DEEP_ARCHIVE`, or `INTELLIGENT_TIERING` storage classes.
+    #
+    #    </note>
+    #   @return [String]
+    #
+    # @!attribute [rw] request_charged
+    #   If present, indicates that the requester was successfully charged
+    #   for the request. For more information, see [Using Requester Pays
+    #   buckets for storage transfers and usage][1] in the *Amazon Simple
+    #   Storage Service user guide*.
+    #
+    #   <note markdown="1"> This functionality is not supported for directory buckets.
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetPartOutput AWS API Documentation
+    #
+    class GetPartOutput < Struct.new(
+      :body,
+      :accept_ranges,
+      :content_length,
+      :etag,
+      :multipart_upload_status,
+      :checksum_crc32,
+      :checksum_crc32c,
+      :checksum_crc64nvme,
+      :checksum_sha1,
+      :checksum_sha256,
+      :checksum_sha512,
+      :checksum_md5,
+      :checksum_xxhash64,
+      :checksum_xxhash3,
+      :checksum_xxhash128,
+      :version_id,
+      :content_range,
+      :server_side_encryption,
+      :ssekms_key_id,
+      :bucket_key_enabled,
+      :storage_class,
+      :request_charged)
+      SENSITIVE = [:ssekms_key_id]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] bucket
+    #   The name of the bucket containing the part to retrieve.
+    #   @return [String]
+    #
+    # @!attribute [rw] key
+    #   Object key for which the multipart upload was initiated.
+    #   @return [String]
+    #
+    # @!attribute [rw] range
+    #   Downloads the specified byte range of a part. For more information
+    #   about the HTTP Range header, see
+    #   [https://www.rfc-editor.org/rfc/rfc9110.html#name-range][1].
+    #
+    #   <note markdown="1"> Amazon S3 doesn't support retrieving multiple ranges of data per
+    #   `GetPart` request.
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://www.rfc-editor.org/rfc/rfc9110.html#name-range
+    #   @return [String]
+    #
+    # @!attribute [rw] request_payer
+    #   Confirms that the requester knows that they will be charged for the
+    #   request. Bucket owners need not specify this parameter in their
+    #   requests. If either the source or destination S3 bucket has
+    #   Requester Pays enabled, the requester will pay for the corresponding
+    #   charges. For information about downloading objects from Requester
+    #   Pays buckets, see [Downloading Objects in Requester Pays Buckets][1]
+    #   in the *Amazon S3 User Guide*.
+    #
+    #   <note markdown="1"> This functionality is not supported for directory buckets.
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html
+    #   @return [String]
+    #
+    # @!attribute [rw] upload_id
+    #   Upload ID identifying the multipart upload to retrieve the specified
+    #   part from.
+    #   @return [String]
+    #
+    # @!attribute [rw] part_number
+    #   Part number of the part to retrieve. This is a positive integer
+    #   between 1 and 10,000.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] expected_bucket_owner
+    #   The account ID of the expected bucket owner. If the account ID that
+    #   you provide does not match the actual owner of the bucket, the
+    #   request fails with the HTTP status code `403 Forbidden` (access
+    #   denied).
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_mode
+    #   To retrieve the checksum, this mode must be enabled.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetPartRequest AWS API Documentation
+    #
+    class GetPartRequest < Struct.new(
+      :bucket,
+      :key,
+      :range,
+      :request_payer,
+      :upload_id,
+      :part_number,
+      :expected_bucket_owner,
+      :checksum_mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] public_access_block_configuration
     #   The `PublicAccessBlock` configuration currently in effect for this
     #   Amazon S3 bucket.
@@ -11327,7 +11681,8 @@ module Aws::S3
     #
     class InvalidAnnotationName < Aws::EmptyStructure; end
 
-    # Object is archived and inaccessible until restored.
+    # Object is archived and inaccessible until restored. Use `GetObject` to
+    # retrieve once restored.
     #
     # If the object you are retrieving is stored in the S3 Glacier Flexible
     # Retrieval storage class, the S3 Glacier Deep Archive storage class,
@@ -14612,7 +14967,16 @@ module Aws::S3
     #
     class NoSuchKey < Aws::EmptyStructure; end
 
-    # The specified multipart upload does not exist.
+    # The specified multipart upload part does not exist. Either the part
+    # has not been uploaded, or the part number exceeds the number of parts
+    # in the completed object.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/NoSuchPart AWS API Documentation
+    #
+    class NoSuchPart < Aws::EmptyStructure; end
+
+    # The specified multipart upload does not exist. The upload ID might be
+    # invalid, or the multipart upload might have been aborted or completed.
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/NoSuchUpload AWS API Documentation
     #
@@ -16040,6 +16404,50 @@ module Aws::S3
       :content_md5,
       :checksum_algorithm,
       :expected_bucket_owner)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] bucket
+    #   The name of the general purpose bucket.
+    #   @return [String]
+    #
+    # @!attribute [rw] content_md5
+    #   The MD5 hash of the `PutBucketDefaultStorageClass` request body.
+    #
+    #   For requests made using the Amazon Web Services Command Line
+    #   Interface (CLI) or Amazon Web Services SDKs, this field is
+    #   calculated automatically.
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_algorithm
+    #   Indicates the algorithm that you want Amazon S3 to use to create the
+    #   checksum. For more information, see [ Checking object integrity][1]
+    #   in the *Amazon S3 User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #   @return [String]
+    #
+    # @!attribute [rw] expected_bucket_owner
+    #   The Amazon Web Services account ID of the general purpose bucket's
+    #   owner.
+    #   @return [String]
+    #
+    # @!attribute [rw] default_storage_class_configuration
+    #   The configuration that specifies the default storage class of the
+    #   general purpose bucket.
+    #   @return [Types::DefaultStorageClassConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/PutBucketDefaultStorageClassRequest AWS API Documentation
+    #
+    class PutBucketDefaultStorageClassRequest < Struct.new(
+      :bucket,
+      :content_md5,
+      :checksum_algorithm,
+      :expected_bucket_owner,
+      :default_storage_class_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -18545,11 +18953,15 @@ module Aws::S3
     #   @return [String]
     #
     # @!attribute [rw] storage_class
-    #   By default, Amazon S3 uses the STANDARD Storage Class to store newly
-    #   created objects. The STANDARD storage class provides high durability
-    #   and high availability. Depending on performance needs, you can
-    #   specify a different Storage Class. For more information, see
-    #   [Storage Classes][1] in the *Amazon S3 User Guide*.
+    #   If you don't specify a storage class, Amazon S3 uses the bucket's
+    #   default storage class, which is `STANDARD` unless you set a
+    #   different default. For more information, see [Setting the default
+    #   storage class for a bucket][1] in the *Amazon S3 User Guide*. A
+    #   storage class that you specify on the request takes precedence over
+    #   the bucket default. The STANDARD storage class provides high
+    #   durability and high availability. Depending on performance needs,
+    #   you can specify a different Storage Class. For more information, see
+    #   [Storage Classes][2] in the *Amazon S3 User Guide*.
     #
     #   <note markdown="1"> * Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express
     #     One Zone storage class) in Availability Zones and `ONEZONE_IA`
@@ -18562,7 +18974,8 @@ module Aws::S3
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
     #   @return [String]
     #
     # @!attribute [rw] website_redirect_location

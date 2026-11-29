@@ -871,6 +871,44 @@ module Aws::S3Tables
       req.send_request(options)
     end
 
+    # Deletes an Amazon S3 Storage Lens for Tables configuration. Send the
+    # request to the configuration's home Region. For more information, see
+    # [Gaining visibility into your S3 Tables storage activity and usage
+    # with Amazon S3 Storage Lens for Tables][1] in the *Amazon Simple
+    # Storage Service User Guide*.
+    #
+    # Permissions
+    #
+    # : You must have the `s3tables:DeleteStorageLensConfiguration`
+    #   permission to use this operation. For more information, see [Setting
+    #   Amazon S3 Storage Lens for Tables permissions][2] in the *Amazon
+    #   Simple Storage Service User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html
+    # [2]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html
+    #
+    # @option params [required, String] :storage_lens_id
+    #   The ID of the S3 Storage Lens configuration.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_storage_lens_configuration({
+    #     storage_lens_id: "StorageLensConfigurationId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/DeleteStorageLensConfiguration AWS API Documentation
+    #
+    # @overload delete_storage_lens_configuration(params = {})
+    # @param [Hash] params ({})
+    def delete_storage_lens_configuration(params = {}, options = {})
+      req = build_request(:delete_storage_lens_configuration, params)
+      req.send_request(options)
+    end
+
     # Deletes a table. For more information, see [Deleting an Amazon S3
     # table][1] in the *Amazon Simple Storage Service User Guide*.
     #
@@ -1195,6 +1233,66 @@ module Aws::S3Tables
       req.send_request(options)
     end
 
+    # Gets the current state of a table's channel in Amazon S3 Tables.
+    #
+    # The operation returns the following information about the channel:
+    #
+    # * The state of the channel
+    #
+    # * The approximate number of rows that the channel has buffered and not
+    #   yet committed to the table
+    #
+    # * An error code and a message that describe the error, if an error
+    #   blocks commits
+    #
+    # The default channel is created the first time that `PutRows` writes to
+    # the table. Until then, `GetChannel` fails with a `NotFoundException`
+    # error.
+    #
+    # Permissions
+    #
+    # : To use this operation, you must have the `s3tables:GetChannel`
+    #   permission on the table.
+    #
+    # @option params [required, String] :table_arn
+    #   The Amazon Resource Name (ARN) of the table that the channel belongs
+    #   to.
+    #
+    # @option params [String] :channel_id
+    #   The identifier of the channel whose state you want to get. If you
+    #   don't specify a channel, the operation uses `default`. Only `default`
+    #   is supported.
+    #
+    # @return [Types::GetChannelResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetChannelResponse#state #state} => String
+    #   * {Types::GetChannelResponse#approximate_number_of_buffered_rows #approximate_number_of_buffered_rows} => Integer
+    #   * {Types::GetChannelResponse#error_code #error_code} => String
+    #   * {Types::GetChannelResponse#error_message #error_message} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_channel({
+    #     table_arn: "TableARN", # required
+    #     channel_id: "ChannelId",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.state #=> String, one of "active", "failing"
+    #   resp.approximate_number_of_buffered_rows #=> Integer
+    #   resp.error_code #=> String, one of "kms_key_disabled", "kms_access_denied", "kms_key_not_found"
+    #   resp.error_message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetChannel AWS API Documentation
+    #
+    # @overload get_channel(params = {})
+    # @param [Hash] params ({})
+    def get_channel(params = {}, options = {})
+      req = build_request(:get_channel, params)
+      req.send_request(options)
+    end
+
     # Gets details about a namespace. For more information, see [Table
     # namespaces][1] in the *Amazon Simple Storage Service User Guide*.
     #
@@ -1245,6 +1343,77 @@ module Aws::S3Tables
     # @param [Hash] params ({})
     def get_namespace(params = {}, options = {})
       req = build_request(:get_namespace, params)
+      req.send_request(options)
+    end
+
+    # Gets an Amazon S3 Storage Lens for Tables configuration. Send the
+    # request to the configuration's home Region. For more information, see
+    # [Gaining visibility into your S3 Tables storage activity and usage
+    # with Amazon S3 Storage Lens for Tables][1] in the *Amazon Simple
+    # Storage Service User Guide*. For a complete list of S3 Storage Lens
+    # for Tables metrics, see [Amazon S3 Storage Lens for Tables metrics
+    # glossary][2] in the *Amazon Simple Storage Service User Guide*.
+    #
+    # Permissions
+    #
+    # : You must have the `s3tables:GetStorageLensConfiguration` permission
+    #   to use this operation. For more information, see [Setting Amazon S3
+    #   Storage Lens for Tables permissions][3] in the *Amazon Simple
+    #   Storage Service User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html
+    # [2]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html
+    # [3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html
+    #
+    # @option params [required, String] :storage_lens_id
+    #   The ID of the S3 Storage Lens configuration.
+    #
+    # @return [Types::GetStorageLensConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetStorageLensConfigurationResponse#storage_lens_configuration #storage_lens_configuration} => Types::StorageLensConfiguration
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_storage_lens_configuration({
+    #     storage_lens_id: "StorageLensConfigurationId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.storage_lens_configuration.id #=> String
+    #   resp.storage_lens_configuration.advanced_metrics_categories #=> Array
+    #   resp.storage_lens_configuration.advanced_metrics_categories[0] #=> String, one of "ActivityMetrics", "MaintenanceMetrics", "StorageMetrics"
+    #   resp.storage_lens_configuration.include.table_buckets #=> Array
+    #   resp.storage_lens_configuration.include.table_buckets[0] #=> String
+    #   resp.storage_lens_configuration.include.regions #=> Array
+    #   resp.storage_lens_configuration.include.regions[0] #=> String
+    #   resp.storage_lens_configuration.exclude.table_buckets #=> Array
+    #   resp.storage_lens_configuration.exclude.table_buckets[0] #=> String
+    #   resp.storage_lens_configuration.exclude.regions #=> Array
+    #   resp.storage_lens_configuration.exclude.regions[0] #=> String
+    #   resp.storage_lens_configuration.data_export.cloud_watch_metrics.is_enabled #=> Boolean
+    #   resp.storage_lens_configuration.data_export.s3_bucket_destination.format #=> String, one of "CSV", "Parquet"
+    #   resp.storage_lens_configuration.data_export.s3_bucket_destination.output_schema_version #=> String, one of "V_1"
+    #   resp.storage_lens_configuration.data_export.s3_bucket_destination.account_id #=> String
+    #   resp.storage_lens_configuration.data_export.s3_bucket_destination.arn #=> String
+    #   resp.storage_lens_configuration.data_export.s3_bucket_destination.prefix #=> String
+    #   resp.storage_lens_configuration.data_export.s3_bucket_destination.encryption.sse_algorithm #=> String, one of "AES256", "aws:kms"
+    #   resp.storage_lens_configuration.data_export.s3_bucket_destination.encryption.kms_key_arn #=> String
+    #   resp.storage_lens_configuration.data_export.storage_lens_table_destination.is_enabled #=> Boolean
+    #   resp.storage_lens_configuration.data_export.storage_lens_table_destination.encryption.sse_algorithm #=> String, one of "AES256", "aws:kms"
+    #   resp.storage_lens_configuration.data_export.storage_lens_table_destination.encryption.kms_key_arn #=> String
+    #   resp.storage_lens_configuration.is_enabled #=> Boolean
+    #   resp.storage_lens_configuration.aws_org.arn #=> String
+    #   resp.storage_lens_configuration.storage_lens_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetStorageLensConfiguration AWS API Documentation
+    #
+    # @overload get_storage_lens_configuration(params = {})
+    # @param [Hash] params ({})
+    def get_storage_lens_configuration(params = {}, options = {})
+      req = build_request(:get_storage_lens_configuration, params)
       req.send_request(options)
     end
 
@@ -2313,6 +2482,63 @@ module Aws::S3Tables
       req.send_request(options)
     end
 
+    # Lists the Amazon S3 Storage Lens for Tables configurations in your
+    # account whose home Region is the Region that you send the request to.
+    # For more information, see [Gaining visibility into your S3 Tables
+    # storage activity and usage with Amazon S3 Storage Lens for Tables][1]
+    # in the *Amazon Simple Storage Service User Guide*.
+    #
+    # Results are paginated. To get the next page of results, pass the
+    # `nextToken` from a response in your next request. Continue until a
+    # response has no `nextToken`.
+    #
+    # Permissions
+    #
+    # : You must have the `s3tables:ListStorageLensConfigurations`
+    #   permission to use this operation. For more information, see [Setting
+    #   Amazon S3 Storage Lens for Tables permissions][2] in the *Amazon
+    #   Simple Storage Service User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html
+    # [2]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html
+    #
+    # @option params [String] :next_token
+    #   The `nextToken` from a previous response, to get the next page of
+    #   results.
+    #
+    # @return [Types::ListStorageLensConfigurationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListStorageLensConfigurationsResponse#next_token #next_token} => String
+    #   * {Types::ListStorageLensConfigurationsResponse#storage_lens_configurations #storage_lens_configurations} => Array&lt;Types::StorageLensConfigurationSummary&gt;
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_storage_lens_configurations({
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.next_token #=> String
+    #   resp.storage_lens_configurations #=> Array
+    #   resp.storage_lens_configurations[0].home_region #=> String
+    #   resp.storage_lens_configurations[0].id #=> String
+    #   resp.storage_lens_configurations[0].storage_lens_arn #=> String
+    #   resp.storage_lens_configurations[0].is_enabled #=> Boolean
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ListStorageLensConfigurations AWS API Documentation
+    #
+    # @overload list_storage_lens_configurations(params = {})
+    # @param [Hash] params ({})
+    def list_storage_lens_configurations(params = {}, options = {})
+      req = build_request(:list_storage_lens_configurations, params)
+      req.send_request(options)
+    end
+
     # Lists table buckets for your account. For more information, see [S3
     # Table buckets][1] in the *Amazon Simple Storage Service User Guide*.
     #
@@ -2417,8 +2643,9 @@ module Aws::S3Tables
     #   member of `GetTableMigration`.
     #
     # @option params [Boolean] :has_valid_plan
-    #   The `hasValidPlan` value to filter the list by. Migrations that are
-    #   still planning aren't listed, whichever value you specify.
+    #   The `hasValidPlan` value to filter the list by. Whichever value you
+    #   specify, `ListTableMigrations` lists a migration only after planning
+    #   records a result.
     #
     # @option params [Integer] :max_results
     #   The maximum number of migrations to return, from 1 to 1,000. If you
@@ -2555,8 +2782,9 @@ module Aws::S3Tables
     #
     # Permissions
     #
-    # : For tables and table buckets, you must have the
-    #   `s3tables:ListTagsForResource` permission to use this operation.
+    # : For tables, table buckets, and S3 Storage Lens for Tables
+    #   configurations, you must have the `s3tables:ListTagsForResource`
+    #   permission to use this operation.
     #
     #
     #
@@ -2564,9 +2792,10 @@ module Aws::S3Tables
     #
     # @option params [required, String] :resource_arn
     #   The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that
-    #   you want to list tags for. The tagged resource can be a table bucket
-    #   or a table. For a list of all S3 resources that support tagging, see
-    #   [Managing tags for Amazon S3 resources][1].
+    #   you want to list tags for. The tagged resource can be a table bucket,
+    #   a table, or an S3 Storage Lens for Tables configuration. For a list of
+    #   all S3 resources that support tagging, see [Managing tags for Amazon
+    #   S3 resources][1].
     #
     #
     #
@@ -2593,6 +2822,251 @@ module Aws::S3Tables
     # @param [Hash] params ({})
     def list_tags_for_resource(params = {}, options = {})
       req = build_request(:list_tags_for_resource, params)
+      req.send_request(options)
+    end
+
+    # The `PutRows` operation writes rows to a channel of a table in Amazon
+    # S3 Tables, so that you can stream data into the table.
+    #
+    # The following limits apply to each request:
+    #
+    # * The maximum payload size is 50 MiB (52,428,800 bytes). If the
+    #   payload is larger, the request fails with a `BadRequestException`
+    #   error.
+    #
+    # * The maximum number of rows in a payload is 500,000. If the payload
+    #   contains more rows, the request fails with a `BadRequestException`
+    #   error.
+    #
+    # * Only the `default` channel is supported. If you specify any other
+    #   `channelId`, the request fails with a `BadRequestException` error.
+    #
+    # You can gzip-compress the request body and set `Content-Encoding:
+    # gzip`. The 50 MiB limit applies to the request body and, if the body
+    # is compressed, also to the decompressed body. The data decoded from
+    # the payload is also limited to 50 MiB.
+    #
+    # To send Avro, set `payloadFormat` to `AVRO`. The payload of each
+    # request must be a single Apache Avro Object Container File (OCF) with
+    # at least one row. To write more files, send a separate request for
+    # each one. Each field of the writer schema must match a column of the
+    # table. The row limit counts the rows in the file.
+    #
+    # Permissions
+    #
+    # : To use this operation, you must have all of the following
+    #   permissions on the table. Amazon S3 Tables doesn't have a separate
+    #   `s3tables:PutRows` permission.
+    #
+    #   * `s3tables:GetTableData`
+    #
+    #   * `s3tables:PutTableData`
+    #
+    #   * `s3tables:GetTableMetadataLocation`
+    #
+    #   * `s3tables:UpdateTableMetadataLocation`
+    #
+    # @option params [required, String] :table_arn
+    #   The Amazon Resource Name (ARN) of the table to write rows to.
+    #
+    # @option params [String] :channel_id
+    #   The identifier of the channel to write rows to. If you don't specify
+    #   a channel, the operation uses `default`. Only `default` is supported.
+    #
+    # @option params [required, String, StringIO, File] :payload
+    #   The rows to write, encoded in the format that you specify in
+    #   `payloadFormat`. The maximum payload size is 50 MiB (52,428,800
+    #   bytes), and the maximum number of rows is 500,000.
+    #
+    # @option params [required, String] :payload_format
+    #   Specifies the format of the rows in `payload`. The following values
+    #   are valid:
+    #
+    #   * `JSON` – Newline-delimited JSON: each row is one JSON object on its
+    #     own line.
+    #
+    #   * `AVRO` – Apache Avro data in the Object Container File (OCF) format.
+    #     Other Avro encodings, such as single-object encoding or Avro data
+    #     without the container, aren't accepted. Each field of the writer
+    #     schema must match a column of the table.
+    #
+    # @option params [String] :checksum_algorithm
+    #   (Optional) The algorithm to use to calculate the checksum of the
+    #   payload. Each `PutRows` request must include a payload checksum. If
+    #   you use an AWS SDK, the SDK calculates the checksum for you. If the
+    #   checksum doesn't match the payload, the request fails with a
+    #   `BadRequestException` error.
+    #
+    # @return [Types::PutRowsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutRowsResponse#accepted_rows #accepted_rows} => Integer
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_rows({
+    #     table_arn: "TableARN", # required
+    #     channel_id: "ChannelId",
+    #     payload: "data", # required
+    #     payload_format: "JSON", # required, accepts JSON, AVRO
+    #     checksum_algorithm: "CRC32", # accepts CRC32, CRC32C, CRC64NVME, SHA1, SHA256
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.accepted_rows #=> Integer
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutRows AWS API Documentation
+    #
+    # @overload put_rows(params = {})
+    # @param [Hash] params ({})
+    def put_rows(params = {}, options = {})
+      req = build_request(:put_rows, params)
+      req.send_request(options)
+    end
+
+    # Creates a new Amazon S3 Storage Lens for Tables configuration, or
+    # replaces an existing configuration that has the same ID. A
+    # configuration reports daily metrics about how the data in your table
+    # buckets is stored, accessed, and maintained. For more information, see
+    # [Gaining visibility into your S3 Tables storage activity and usage
+    # with Amazon S3 Storage Lens for Tables][1] in the *Amazon Simple
+    # Storage Service User Guide*. For a complete list of S3 Storage Lens
+    # for Tables metrics, see [Amazon S3 Storage Lens for Tables metrics
+    # glossary][2] in the *Amazon Simple Storage Service User Guide*.
+    #
+    # The Amazon Web Services Region that you send the request to becomes
+    # the configuration's home Region, and you can't change it later. You
+    # can create a configuration only in a supported home Region.
+    #
+    # Permissions
+    #
+    # : To use this operation, you must have the following permissions:
+    #
+    #   * `s3tables:PutStorageLensConfiguration`
+    #
+    #   * `s3tables:TagResource` – Required if you specify `tags`.
+    #
+    #   * `s3tables:UntagResource` – Required if the request removes tags
+    #     from an existing configuration.
+    #
+    #   * `s3tables:CreateTableBucket` and `s3tables:PutTableBucketPolicy` –
+    #     Required if you enable `storageLensTableDestination`. S3 Storage
+    #     Lens uses them to create the Amazon Web Services managed table
+    #     bucket `aws-s3` in your account.
+    #
+    #   * `organizations:DescribeOrganization` and
+    #     `organizations:ListAWSServiceAccessForOrganization` – Required if
+    #     you specify `awsOrg`.
+    #
+    #   * `organizations:ListDelegatedAdministrators` – Required if you
+    #     specify `awsOrg` in a delegated administrator account.
+    #
+    #   * `iam:CreateServiceLinkedRole` – Required if you specify `awsOrg`
+    #     and the service-linked role `AWSServiceRoleForS3StorageLens`
+    #     doesn't exist in your account.
+    #
+    #   For more information, see [Setting Amazon S3 Storage Lens for Tables
+    #   permissions][3] in the *Amazon Simple Storage Service User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html
+    # [2]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html
+    # [3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html
+    #
+    # @option params [required, String] :storage_lens_id
+    #   The ID of the S3 Storage Lens configuration. It must match the `id` in
+    #   `storageLensConfiguration`.
+    #
+    # @option params [required, Types::StorageLensConfiguration] :storage_lens_configuration
+    #   The S3 Storage Lens configuration.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   A map of user-defined tags that you would like to apply to the S3
+    #   Storage Lens configuration. A tag is a key-value pair that you apply
+    #   to your resources. Tags can help you organize, track costs for, and
+    #   control access to resources. For more information, see [Tagging for
+    #   cost allocation or attribute-based access control (ABAC)][1].
+    #
+    #   If you specify `tags` for an existing configuration, they replace all
+    #   of its tags. To remove all of its tags, specify an empty map. If you
+    #   don't specify `tags`, the existing tags don't change. A
+    #   configuration can have up to 50 tags.
+    #
+    #   <note markdown="1"> You must have the `s3tables:TagResource` permission in addition to the
+    #   `s3tables:PutStorageLensConfiguration` permission to apply tags. To
+    #   remove tags from an existing configuration, you must also have the
+    #   `s3tables:UntagResource` permission.
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html
+    #
+    # @return [Types::PutStorageLensConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutStorageLensConfigurationResponse#arn #arn} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_storage_lens_configuration({
+    #     storage_lens_id: "StorageLensConfigurationId", # required
+    #     storage_lens_configuration: { # required
+    #       id: "StorageLensConfigurationId", # required
+    #       advanced_metrics_categories: ["ActivityMetrics"], # required, accepts ActivityMetrics, MaintenanceMetrics, StorageMetrics
+    #       include: {
+    #         table_buckets: ["TableBucketARN"],
+    #         regions: ["Region"],
+    #       },
+    #       exclude: {
+    #         table_buckets: ["TableBucketARN"],
+    #         regions: ["Region"],
+    #       },
+    #       data_export: {
+    #         cloud_watch_metrics: {
+    #           is_enabled: false, # required
+    #         },
+    #         s3_bucket_destination: {
+    #           format: "CSV", # required, accepts CSV, Parquet
+    #           output_schema_version: "V_1", # required, accepts V_1
+    #           account_id: "AccountId", # required
+    #           arn: "S3BucketARN", # required
+    #           prefix: "S3BucketDestinationPrefixString",
+    #           encryption: {
+    #             sse_algorithm: "AES256", # required, accepts AES256, aws:kms
+    #             kms_key_arn: "EncryptionConfigurationKmsKeyArnString",
+    #           },
+    #         },
+    #         storage_lens_table_destination: {
+    #           is_enabled: false, # required
+    #           encryption: {
+    #             sse_algorithm: "AES256", # required, accepts AES256, aws:kms
+    #             kms_key_arn: "EncryptionConfigurationKmsKeyArnString",
+    #           },
+    #         },
+    #       },
+    #       is_enabled: false, # required
+    #       aws_org: {
+    #         arn: "AwsOrgARN",
+    #       },
+    #       storage_lens_arn: "StorageLensARN",
+    #     },
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutStorageLensConfiguration AWS API Documentation
+    #
+    # @overload put_storage_lens_configuration(params = {})
+    # @param [Hash] params ({})
+    def put_storage_lens_configuration(params = {}, options = {})
+      req = build_request(:put_storage_lens_configuration, params)
       req.send_request(options)
     end
 
@@ -3242,12 +3716,16 @@ module Aws::S3Tables
     # operation returns the migration ID and its initial state, and you
     # track progress with `GetTableMigration`.
     #
-    # The namespace must already exist, and a table with the specified name
-    # must not. The migration creates the table during planning and commits
-    # data to it as it runs. Until you call `CompleteTableMigration`, you
-    # can read the table but you can't write to it. If the migration fails
-    # or is cancelled, the table and the data already committed to it
-    # remain.
+    # The namespace must already exist. If a table with the specified name
+    # already exists, the request fails with a `ConflictException`. The
+    # request has no client token. If a request times out, call
+    # `ListTableMigrations` to check whether the migration started before
+    # you retry.
+    #
+    # The migration creates the table during planning and commits data to it
+    # as it runs. Until you call `CompleteTableMigration`, you can read the
+    # table, but you can't write to it. If the migration fails or is
+    # cancelled, the table and the data already committed to it remain.
     #
     # The migration first checks the source and the destination, and writes
     # the table compatibility and object compatibility reports to the bucket
@@ -3255,11 +3733,10 @@ module Aws::S3Tables
     # `reviewMigrationPlan` to `true`, the migration waits in the
     # `pendingReview` state so that you can review the reports, and
     # continues only when you call `UpdateTableMigration` with
-    # `requestedState` set to `queued`. If you don't continue or cancel the
-    # migration within 30 days, the migration fails. Otherwise it continues
-    # to migrate the data, and writes the object migration report when the
-    # migration ends. If planning fails, the migration writes no object
-    # migration report.
+    # `requestedState` set to `queued`. Otherwise, it continues to migrate
+    # the data, and writes the object migration report when the migration
+    # ends. If planning fails, the migration writes no object migration
+    # report.
     #
     # Permissions
     # : * You must have the `s3tables:StartTableMigration` permission to use
@@ -3267,8 +3744,8 @@ module Aws::S3Tables
     #
     #   * You must have the `iam:PassRole` permission on the role that you
     #     specify in `roleARN`, with a condition that allows passing it to
-    #     `migration.s3tables.amazonaws.com`. The associated resource is the
-    #     table bucket.
+    #     `migration.s3tables.amazonaws.com`. Set the
+    #     `iam:AssociatedResourceArn` condition key to the table bucket ARN.
     #
     #   * If `destinationTable` specifies SSE-KMS encryption, you must have
     #     the `kms:DescribeKey` and `kms:GenerateDataKey` permissions on the
@@ -3305,10 +3782,15 @@ module Aws::S3Tables
     # @option params [Boolean] :review_migration_plan
     #   Specifies whether the migration waits in the `pendingReview` state, so
     #   that you can review the compatibility reports before it migrates any
-    #   data. If `true`, the migration continues when you call
-    #   `UpdateTableMigration` with `requestedState` set to `queued`. If you
-    #   don't continue or cancel the migration within 30 days, the migration
-    #   fails. The default is `false`.
+    #   data. Valid values:
+    #
+    #   * `true` - The migration waits in `pendingReview` until you call
+    #     `UpdateTableMigration` with `requestedState` set to `queued`. If you
+    #     don't continue or cancel the migration within 30 days, the
+    #     migration fails with `internalError`.
+    #
+    #   * `false` - The migration continues without waiting for review. This
+    #     is the default.
     #
     # @option params [required, Types::MigrationOutputConfiguration] :migration_output
     #   The bucket and prefixes that the migration writes its reports to. The
@@ -3428,15 +3910,18 @@ module Aws::S3Tables
     # migration ID of the sync and its initial state, and you track progress
     # with `GetTableMigration`.
     #
-    # A sync uses the source, destination and data migration settings of the
-    # table's migration, and plans the work and writes its reports in the
-    # same way as `StartTableMigration`. You can sync after a start or sync
-    # that succeeded, failed or was cancelled, if an earlier start or sync
-    # of the table has a valid plan (`hasValidPlan`). You can't sync a
+    # A sync uses the source, destination, and data migration settings of
+    # the table's migration, and plans the work and writes its reports in
+    # the same way as `StartTableMigration`. You can sync after a start or
+    # sync that succeeded, failed, or was cancelled, if an earlier start or
+    # sync of the table has a valid plan (`hasValidPlan`). You can't sync a
     # table while a start or sync is in progress for it, and you can sync a
-    # table until you call `CompleteTableMigration` for it. If a source
-    # object that an earlier migration migrated has since been overwritten,
-    # the sync fails.
+    # table until you call `CompleteTableMigration` for it.
+    #
+    # If you overwrite a source object after an earlier migration migrated
+    # it, the sync fails. If no earlier start or sync of the table has a
+    # valid plan, you can't sync the table. To migrate it again, delete the
+    # destination table and start a new migration.
     #
     # Permissions
     # : * You must have the `s3tables:SyncTableMigration` permission to use
@@ -3444,8 +3929,8 @@ module Aws::S3Tables
     #
     #   * You must have the `iam:PassRole` permission on the role that you
     #     specify in `roleARN`, with a condition that allows passing it to
-    #     `migration.s3tables.amazonaws.com`. The associated resource is the
-    #     table.
+    #     `migration.s3tables.amazonaws.com`. Set the
+    #     `iam:AssociatedResourceArn` condition key to the table ARN.
     #
     # @option params [required, String] :role_arn
     #   The Amazon Resource Name (ARN) of the IAM role that the sync uses to
@@ -3463,10 +3948,15 @@ module Aws::S3Tables
     # @option params [Boolean] :review_migration_plan
     #   Specifies whether the sync waits in the `pendingReview` state, so that
     #   you can review the compatibility reports before it migrates any data.
-    #   If `true`, the migration continues when you call
-    #   `UpdateTableMigration` with `requestedState` set to `queued`. If you
-    #   don't continue or cancel the migration within 30 days, the migration
-    #   fails. The default is `false`.
+    #   Valid values:
+    #
+    #   * `true` - The sync waits in `pendingReview` until you call
+    #     `UpdateTableMigration` with `requestedState` set to `queued`. If you
+    #     don't continue or cancel the sync within 30 days, the sync fails
+    #     with `internalError`.
+    #
+    #   * `false` - The sync continues without waiting for review. This is the
+    #     default.
     #
     # @option params [required, Types::MigrationOutputConfiguration] :migration_output
     #   The bucket and prefixes that the sync writes its reports to. The
@@ -3523,8 +4013,9 @@ module Aws::S3Tables
     #
     # Permissions
     #
-    # : For tables and table buckets, you must have the
-    #   `s3tables:TagResource` permission to use this operation.
+    # : For tables, table buckets, and S3 Storage Lens for Tables
+    #   configurations, you must have the `s3tables:TagResource` permission
+    #   to use this operation.
     #
     #
     #
@@ -3532,9 +4023,10 @@ module Aws::S3Tables
     #
     # @option params [required, String] :resource_arn
     #   The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that
-    #   you're applying tags to. The tagged resource can be a table bucket or
-    #   a table. For a list of all S3 resources that support tagging, see
-    #   [Managing tags for Amazon S3 resources][1].
+    #   you're applying tags to. The tagged resource can be a table bucket, a
+    #   table, or an S3 Storage Lens for Tables configuration. For a list of
+    #   all S3 resources that support tagging, see [Managing tags for Amazon
+    #   S3 resources][1].
     #
     #
     #
@@ -3579,8 +4071,9 @@ module Aws::S3Tables
     #
     # Permissions
     #
-    # : For tables and table buckets, you must have the
-    #   `s3tables:UntagResource` permission to use this operation.
+    # : For tables, table buckets, and S3 Storage Lens for Tables
+    #   configurations, you must have the `s3tables:UntagResource`
+    #   permission to use this operation.
     #
     #
     #
@@ -3588,9 +4081,10 @@ module Aws::S3Tables
     #
     # @option params [required, String] :resource_arn
     #   The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that
-    #   you're removing tags from. The tagged resource can be a table bucket
-    #   or a table. For a list of all S3 resources that support tagging, see
-    #   [Managing tags for Amazon S3 resources][1].
+    #   you're removing tags from. The tagged resource can be a table bucket,
+    #   a table, or an S3 Storage Lens for Tables configuration. For a list of
+    #   all S3 resources that support tagging, see [Managing tags for Amazon
+    #   S3 resources][1].
     #
     #
     #
@@ -3689,13 +4183,19 @@ module Aws::S3Tables
     # `migrationId` or by the `tableARN` of its destination table.
     #
     # Set `requestedState` to `queued` to continue a migration in the
-    # `pendingReview` state; the migration moves to `queued` or `migrating`.
-    # Set it to `cancelled` to cancel a migration in the `new`, `planning`,
-    # `pendingReview`, `queued` or `migrating` state; the migration moves to
-    # `cancelling`, finishes the work in progress, and then ends in the
-    # `cancelled` state, or in the `failed` state if any objects failed to
-    # migrate. Data that the migration already committed stays in the
-    # destination table.
+    # `pendingReview` state. The migration then moves to `queued` or
+    # `migrating`. Set it to `cancelled` to cancel a migration that's
+    # `new`, `planning`, `pendingReview`, `queued`, or `migrating`. A
+    # migration in the `new` state moves directly to `cancelled`. From the
+    # other states, the migration moves to `cancelling` and finishes the
+    # work in progress. It then ends in the `cancelled` state, or in the
+    # `failed` state if any objects failed to migrate. Data that the
+    # migration already committed stays in the destination table.
+    #
+    # If you request `queued` for a migration that's already `queued` or
+    # `migrating`, the request fails with a `ConflictException`. From any
+    # other state except `pendingReview`, it fails with a
+    # `BadRequestException`.
     #
     # Permissions
     # : * You must have the `s3tables:UpdateTableMigration` permission to
@@ -3716,7 +4216,8 @@ module Aws::S3Tables
     # @option params [required, String] :requested_state
     #   The state to move the migration to: `queued` to continue a migration
     #   in the `pendingReview` state, or `cancelled` to cancel a migration in
-    #   the `new`, `planning`, `pendingReview`, `queued` or `migrating` state.
+    #   the `new`, `planning`, `pendingReview`, `queued`, or `migrating`
+    #   state.
     #
     # @option params [String] :update_description
     #   A description of the update, up to 1,024 characters, with no control
@@ -3770,7 +4271,7 @@ module Aws::S3Tables
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-s3tables'
-      context[:gem_version] = '1.48.0'
+      context[:gem_version] = '1.49.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

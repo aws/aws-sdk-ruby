@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.128.0 (2026-11-29)
+------------------
+
+* Feature - Amazon EFS file systems supports mounting from outside your virtual private cloud (VPC).
+
 1.127.0 (2026-11-18)
 ------------------
 

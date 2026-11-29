@@ -1,6 +1,21 @@
 Unreleased Changes
 ------------------
 
+1.1313.0 (2026-11-29)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::CredentialBrokerControl`.
+
+* Feature - Added support for enumerating regions for `Aws::CredentialBroker`.
+
+* Feature - Added support for enumerating regions for `Aws::CloudExtensions`.
+
+* Feature - Added support for enumerating regions for `Aws::BackupExternal`.
+
+* Feature - Added support for enumerating regions for `Aws::AppMonetization`.
+
+* Feature - Added support for enumerating regions for `Aws::AppConfigCloudExtension`.
+
 1.1312.0 (2026-11-25)
 ------------------
 

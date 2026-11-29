@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.20.0 (2026-11-29)
+------------------
+
+* Feature - Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC).
+
 1.19.0 (2026-11-18)
 ------------------
 

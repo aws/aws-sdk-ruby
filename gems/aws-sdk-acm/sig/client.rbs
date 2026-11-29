@@ -187,6 +187,25 @@ module Aws
                               ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      interface _DeleteMemberCertificateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteMemberCertificateOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#delete_member_certificate-instance_method
+      def delete_member_certificate: (
+                                       certificate_arn: ::String
+                                     ) -> _DeleteMemberCertificateResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteMemberCertificateResponseSuccess
+
+      interface _DeleteMemberCertificateAuthorityResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteMemberCertificateAuthorityOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#delete_member_certificate_authority-instance_method
+      def delete_member_certificate_authority: (
+                                                 certificate_authority_arn: ::String,
+                                                 ?permanent_deletion_time_in_days: ::Integer
+                                               ) -> _DeleteMemberCertificateAuthorityResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteMemberCertificateAuthorityResponseSuccess
+
       interface _DescribeAcmeAccountResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeAcmeAccountResponse]
         def acme_account: () -> Types::AcmeAccount
@@ -280,6 +299,43 @@ module Aws
                              certificate_arn: ::String
                            ) -> _GetCertificateResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCertificateResponseSuccess
+
+      interface _GetInventoryConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetInventoryConfigurationOutput]
+        def configuration: () -> Types::InventoryConfiguration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#get_inventory_configuration-instance_method
+      def get_inventory_configuration: (
+                                       ) -> _GetInventoryConfigurationResponseSuccess
+                                     | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetInventoryConfigurationResponseSuccess
+
+      interface _GetInventoryInsightsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetInventoryInsightsOutput]
+        def certificate_count: () -> ::Integer
+        def updated_at: () -> ::Time
+        def aggregates: () -> ::Array[Types::InventoryAggregateResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#get_inventory_insights-instance_method
+      def get_inventory_insights: (
+                                    requested_aggregates: Array[
+                                      {
+                                        expiry_window: {
+                                        }?,
+                                        issuance_type: {
+                                        }?,
+                                        region: {
+                                        }?,
+                                        in_use: {
+                                        }?,
+                                        key_algorithm: {
+                                        }?,
+                                        highest_finding_severity: {
+                                          group_by: ("CERTIFICATE_TYPE")?
+                                        }?
+                                      }
+                                    ]
+                                  ) -> _GetInventoryInsightsResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetInventoryInsightsResponseSuccess
 
       interface _ImportCertificateResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ImportCertificateResponse]
@@ -388,6 +444,53 @@ module Aws
                              ) -> _ListCertificatesResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCertificatesResponseSuccess
 
+      interface _ListInventoryFindingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListInventoryFindingsOutput]
+        def findings: () -> ::Array[Types::InventoryFinding]
+        def highest_finding_severity: () -> ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL" | "HEALTHY" | "NOT_APPLICABLE" | "NOT_EVALUATED")
+        def next_token: () -> ::String
+        def total_count: () -> ::Integer
+        def total_count_relation: () -> ("EXACT" | "AT_LEAST")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#list_inventory_findings-instance_method
+      def list_inventory_findings: (
+                                     certificate_identifier: ::String,
+                                     ?severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFORMATIONAL"),
+                                     ?max_results: ::Integer,
+                                     ?next_token: ::String
+                                   ) -> _ListInventoryFindingsResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListInventoryFindingsResponseSuccess
+
+      interface _ListInventoryRelatedResourcesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListInventoryRelatedResourcesOutput]
+        def related_resources: () -> ::Array[Types::InventoryRelatedResource]
+        def next_token: () -> ::String
+        def total_count: () -> ::Integer
+        def total_count_relation: () -> ("EXACT" | "AT_LEAST")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#list_inventory_related_resources-instance_method
+      def list_inventory_related_resources: (
+                                              certificate_identifier: ::String,
+                                              ?max_results: ::Integer,
+                                              ?next_token: ::String
+                                            ) -> _ListInventoryRelatedResourcesResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListInventoryRelatedResourcesResponseSuccess
+
+      interface _ListInventoryUsagesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListInventoryUsagesOutput]
+        def usages: () -> ::Array[Types::InventoryUsage]
+        def next_token: () -> ::String
+        def total_count: () -> ::Integer
+        def total_count_relation: () -> ("EXACT" | "AT_LEAST")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#list_inventory_usages-instance_method
+      def list_inventory_usages: (
+                                   certificate_identifier: ::String,
+                                   ?max_results: ::Integer,
+                                   ?next_token: ::String
+                                 ) -> _ListInventoryUsagesResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListInventoryUsagesResponseSuccess
+
       interface _ListTagsForCertificateResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForCertificateResponse]
         def tags: () -> ::Array[Types::Tag]
@@ -417,6 +520,37 @@ module Aws
                                      ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      interface _PutInventoryConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutInventoryConfigurationOutput]
+        def configuration: () -> Types::InventoryConfiguration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#put_inventory_configuration-instance_method
+      def put_inventory_configuration: (
+                                         regional_scope: {
+                                           mode: ("ALL_REGIONS" | "INCLUDE" | "EXCLUDE"),
+                                           regions: Array[::String]?
+                                         },
+                                         account_scope: {
+                                           mode: ("ALL_ACCOUNTS" | "INCLUDE" | "EXCLUDE"),
+                                           organizational_unit_ids: Array[::String]?,
+                                           account_ids: Array[::String]?
+                                         },
+                                         ?data_retention_days: ::Integer,
+                                         status: ("ENABLED" | "DISABLED"),
+                                         ?lifecycle_management: {
+                                           status: ("ENABLED" | "DISABLED")
+                                         },
+                                         ?expiry_notification: {
+                                           enabled: bool?,
+                                           channel: ("SNS")?,
+                                           topic_arn: ::String?,
+                                           lead_time_days: ::Integer?,
+                                           frequency: ("ONCE" | "DAILY" | "WEEKLY")?
+                                         },
+                                         ?inventory_tier: ("ESSENTIALS" | "PRO")
+                                       ) -> _PutInventoryConfigurationResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutInventoryConfigurationResponseSuccess
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#remove_tags_from_certificate-instance_method
       def remove_tags_from_certificate: (
                                           certificate_arn: ::String,
@@ -434,6 +568,15 @@ module Aws
                                certificate_arn: ::String
                              ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _RenewMemberCertificateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RenewMemberCertificateOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#renew_member_certificate-instance_method
+      def renew_member_certificate: (
+                                      certificate_arn: ::String
+                                    ) -> _RenewMemberCertificateResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RenewMemberCertificateResponseSuccess
 
       interface _RequestCertificateResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::RequestCertificateResponse]
@@ -478,6 +621,15 @@ module Aws
                                    ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      interface _RestoreMemberCertificateAuthorityResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RestoreMemberCertificateAuthorityOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#restore_member_certificate_authority-instance_method
+      def restore_member_certificate_authority: (
+                                                  certificate_authority_arn: ::String
+                                                ) -> _RestoreMemberCertificateAuthorityResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreMemberCertificateAuthorityResponseSuccess
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#revoke_acme_account-instance_method
       def revoke_acme_account: (
                                  acme_endpoint_arn: ::String,
@@ -502,6 +654,28 @@ module Aws
                               ) -> _RevokeCertificateResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RevokeCertificateResponseSuccess
 
+      interface _RevokeMemberCertificateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RevokeMemberCertificateOutput]
+        def certificate_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#revoke_member_certificate-instance_method
+      def revoke_member_certificate: (
+                                       certificate_arn: ::String,
+                                       revocation_reason: ("UNSPECIFIED" | "KEY_COMPROMISE" | "CA_COMPROMISE" | "AFFILIATION_CHANGED" | "SUPERCEDED" | "SUPERSEDED" | "CESSATION_OF_OPERATION" | "CERTIFICATE_HOLD" | "REMOVE_FROM_CRL" | "PRIVILEGE_WITHDRAWN" | "A_A_COMPROMISE")
+                                     ) -> _RevokeMemberCertificateResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RevokeMemberCertificateResponseSuccess
+
+      interface _RevokeMemberIssuedCertificateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RevokeMemberIssuedCertificateOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#revoke_member_issued_certificate-instance_method
+      def revoke_member_issued_certificate: (
+                                              certificate_authority_arn: ::String,
+                                              certificate_serial: ::String,
+                                              revocation_reason: ("UNSPECIFIED" | "KEY_COMPROMISE" | "CERTIFICATE_AUTHORITY_COMPROMISE" | "AFFILIATION_CHANGED" | "SUPERSEDED" | "CESSATION_OF_OPERATION" | "PRIVILEGE_WITHDRAWN" | "A_A_COMPROMISE")
+                                            ) -> _RevokeMemberIssuedCertificateResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RevokeMemberIssuedCertificateResponseSuccess
+
       interface _SearchCertificatesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::SearchCertificatesResponse]
         def results: () -> ::Array[Types::CertificateSearchResult]
@@ -516,6 +690,23 @@ module Aws
                                  ?sort_order: ("ASCENDING" | "DESCENDING")
                                ) -> _SearchCertificatesResponseSuccess
                              | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchCertificatesResponseSuccess
+
+      interface _SearchInventoryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::SearchInventoryOutput]
+        def certificates: () -> ::Array[Types::InventoryCertificate]
+        def next_token: () -> ::String
+        def total_count: () -> ::Integer
+        def total_count_relation: () -> ("EXACT" | "AT_LEAST")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#search_inventory-instance_method
+      def search_inventory: (
+                              ?filter: Params::inventory_filter_statement,
+                              ?sort_by: ("NOT_AFTER" | "NOT_BEFORE" | "USAGE_COUNT" | "SUBJECT" | "HIGHEST_FINDING_SEVERITY"),
+                              ?sort_order: ("ASCENDING" | "DESCENDING"),
+                              ?max_results: ::Integer,
+                              ?next_token: ::String
+                            ) -> _SearchInventoryResponseSuccess
+                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SearchInventoryResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#tag_resource-instance_method
       def tag_resource: (
@@ -566,6 +757,46 @@ module Aws
                                         }
                                       ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _UpdateMemberCertificateAuthorityResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateMemberCertificateAuthorityOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#update_member_certificate_authority-instance_method
+      def update_member_certificate_authority: (
+                                                 certificate_authority_arn: ::String,
+                                                 ?status: ("CREATING" | "PENDING_CERTIFICATE" | "ACTIVE" | "DELETED" | "DISABLED" | "EXPIRED" | "FAILED"),
+                                                 ?revocation_configuration: {
+                                                   crl_configuration: {
+                                                     enabled: bool,
+                                                     expiration_in_days: ::Integer?,
+                                                     custom_cname: ::String?,
+                                                     s3_object_acl: ("PUBLIC_READ" | "BUCKET_OWNER_FULL_CONTROL")?,
+                                                     crl_distribution_point_extension_configuration: {
+                                                       omit_extension: bool
+                                                     }?,
+                                                     crl_type: ("COMPLETE" | "PARTITIONED")?,
+                                                     custom_path: ::String?
+                                                   }?,
+                                                   ocsp_configuration: {
+                                                     enabled: bool,
+                                                     ocsp_custom_cname: ::String?
+                                                   }?
+                                                 }
+                                               ) -> _UpdateMemberCertificateAuthorityResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateMemberCertificateAuthorityResponseSuccess
+
+      interface _UpdateMemberCertificateOptionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateMemberCertificateOptionsOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#update_member_certificate_options-instance_method
+      def update_member_certificate_options: (
+                                               certificate_arn: ::String,
+                                               options: {
+                                                 export: ("ENABLED" | "DISABLED")?,
+                                                 validation_method: ("EMAIL" | "DNS" | "HTTP")?
+                                               }
+                                             ) -> _UpdateMemberCertificateOptionsResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateMemberCertificateOptionsResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ACM/Client.html#wait_until-instance_method
       def wait_until: (:acme_domain_validation_deleted waiter_name, 

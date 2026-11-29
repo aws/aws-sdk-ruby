@@ -44,6 +44,13 @@ module Aws::WorkSpaces
       SENSITIVE: []
     end
 
+    class AccountModel
+      attr_accessor model_id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("ASSOCIATED")
+      SENSITIVE: []
+    end
+
     class AccountModification
       attr_accessor modification_state: ("PENDING" | "COMPLETED" | "FAILED")
       attr_accessor dedicated_tenancy_support: ("ENABLED" | "DISABLED")
@@ -57,6 +64,196 @@ module Aws::WorkSpaces
     class ActiveDirectoryConfig
       attr_accessor domain_name: ::String
       attr_accessor service_account_secret_arn: ::String
+      SENSITIVE: []
+    end
+
+    class AgentEnforcedPolicy
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor policy_body: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor owner: ("SELF" | "AMAZON")
+      SENSITIVE: [:policy_body]
+    end
+
+    class AgentEnforcedPolicyAssociation
+      attr_accessor policy_id: ::String
+      attr_accessor sync_status: ("PENDING_UPDATE" | "IN_SYNC" | "FAILED")
+      attr_accessor error_code: ("POLICY_APPLY_FAILED")
+      attr_accessor error_message: ::String
+      SENSITIVE: []
+    end
+
+    class AgentEnforcedPolicyError
+      attr_accessor policy_id: ::String
+      attr_accessor error_code: ("NOT_FOUND")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AgentEnforcedPolicyListSummary
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor owner: ("SELF" | "AMAZON")
+      SENSITIVE: []
+    end
+
+    class AgentEnforcedPolicySummary
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor owner: ("SELF" | "AMAZON")
+      SENSITIVE: []
+    end
+
+    class AgentRuntime
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class AgentRuntimeError
+      attr_accessor agent_runtime_id: ::String
+      attr_accessor error_code: ("NOT_FOUND")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticAccountSetup
+      attr_accessor status: ("NOT_SET_UP" | "SETTING_UP" | "READY" | "SETUP_FAILED" | "FAILED" | "UPDATING" | "UPDATE_FAILED")
+      attr_accessor error_code: ("INFERENCE_PROVIDER_ACCESS_DENIED" | "GATEWAY_FAILED" | "ROLE_NOT_ASSUMABLE" | "INSUFFICIENT_CAPACITY" | "UNKNOWN" | "INTERNAL_ERROR")
+      attr_accessor error_message: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticConnector
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor server_type: ("HOSTED" | "LOCAL")
+      attr_accessor url: ::String
+      attr_accessor command: ::String
+      attr_accessor args: ::Array[::String]
+      attr_accessor auth_type: ("OAUTH" | "API_KEY" | "NONE")
+      attr_accessor o_auth_config: Types::AgenticConnectorOAuthConfig
+      attr_accessor api_key_secret_arn: ::String
+      attr_accessor allowed_tools: ::Array[::String]
+      attr_accessor blocked_tools: ::Array[::String]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor activation_status: ("ACTIVATED" | "DEACTIVATED" | "PENDING" | "PENDING_DELETE" | "ACTIVATION_ERROR" | "DEACTIVATION_ERROR")
+      SENSITIVE: []
+    end
+
+    class AgenticConnectorError
+      attr_accessor agentic_connector_id: ::String
+      attr_accessor error_code: ("NOT_FOUND")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticConnectorOAuthConfig
+      attr_accessor client_id: ::String
+      attr_accessor client_secret_arn: ::String
+      attr_accessor scopes: ::Array[::String]
+      attr_accessor authorization_url: ::String
+      attr_accessor token_url: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticConnectorSummary
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor server_type: ("HOSTED" | "LOCAL")
+      attr_accessor auth_type: ("OAUTH" | "API_KEY" | "NONE")
+      attr_accessor activation_status: ("ACTIVATED" | "DEACTIVATED" | "PENDING" | "PENDING_DELETE" | "ACTIVATION_ERROR" | "DEACTIVATION_ERROR")
+      SENSITIVE: []
+    end
+
+    class AgenticContext
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor context_type: ("STEERING" | "SKILL" | "WORKFLOW")
+      attr_accessor target_file_path: ::String
+      attr_accessor context_body: ::String
+      attr_accessor context_body_size_bytes: ::Integer
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:context_body]
+    end
+
+    class AgenticContextError
+      attr_accessor agentic_context_id: ::String
+      attr_accessor error_code: ("NOT_FOUND")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticContextMetadata
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor context_type: ("STEERING" | "SKILL" | "WORKFLOW")
+      attr_accessor target_file_path: ::String
+      attr_accessor context_body_size_bytes: ::Integer
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class AgenticContextSummary
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor context_type: ("STEERING" | "SKILL" | "WORKFLOW")
+      SENSITIVE: []
+    end
+
+    class AgenticPersonaConfiguration
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor agent_runtime_id: ::String
+      attr_accessor model_ids: ::Array[::String]
+      attr_accessor agentic_connector_ids: ::Array[::String]
+      attr_accessor agentic_context_ids: ::Array[::String]
+      attr_accessor created_at: ::Time
+      attr_accessor workspace_enforced_policy_id: ::String
+      attr_accessor agent_enforced_policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticPersonaConfigurationError
+      attr_accessor agentic_persona_configuration_id: ::String
+      attr_accessor error_code: ("NOT_FOUND")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticPersonaConfigurationSummary
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticRuntimeState
+      attr_accessor status: ("AVAILABLE" | "PENDING" | "IMPAIRED" | "ERROR" | "UNKNOWN")
+      attr_accessor error_code: ("BOOT" | "INSTALL" | "RECONCILE" | "SELF_UPDATE" | "ROLLBACK" | "AGENT_UPDATE_REQUIRED" | "CREDENTIAL_REFRESH_FAILING" | "PERMISSION_DENIED" | "SESSION_CAPACITY_EXHAUSTED" | "BOOT_TIMED_OUT" | "RECONCILE_TIMED_OUT" | "CODING_AGENT_BINARY_MISSING" | "CODING_AGENT_BINARY_CORRUPT" | "CREDENTIALS_EXPIRED" | "CONFIG_APPLY_FAILED" | "DCV_CHANNEL_UNAVAILABLE" | "WORKSPACE_NOT_RUNNING" | "AGENT_UNREACHABLE")
+      attr_accessor error_message: ::String
+      SENSITIVE: []
+    end
+
+    class AgenticWorkspaceConfiguration
+      attr_accessor models: ::Array[Types::WorkspaceModel]
+      attr_accessor agent_runtime: Types::WorkspaceAgentRuntime
+      attr_accessor connectors: ::Array[Types::WorkspaceAgenticConnector]
+      attr_accessor contexts: ::Array[Types::WorkspaceAgenticContext]
+      attr_accessor workspace_enforced_policy: Types::WorkspaceEnforcedPolicyAssociation
+      attr_accessor agent_enforced_policy: Types::AgentEnforcedPolicyAssociation
+      attr_accessor agentic_runtime_state: Types::AgenticRuntimeState
       SENSITIVE: []
     end
 
@@ -87,6 +284,23 @@ module Aws::WorkSpaces
       SENSITIVE: []
     end
 
+    class AssociateAccountModelsRequest
+      attr_accessor model_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class AssociateAccountModelsResult < Aws::EmptyStructure
+    end
+
+    class AssociateAgentEnforcedPolicyRequest
+      attr_accessor workspace_id: ::String
+      attr_accessor policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class AssociateAgentEnforcedPolicyResult < Aws::EmptyStructure
+    end
+
     class AssociateConnectionAliasRequest
       attr_accessor alias_id: ::String
       attr_accessor resource_id: ::String
@@ -107,6 +321,24 @@ module Aws::WorkSpaces
     class AssociateIpGroupsResult < Aws::EmptyStructure
     end
 
+    class AssociateWorkspaceAgenticConnectorsRequest
+      attr_accessor workspace_id: ::String
+      attr_accessor agentic_connector_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class AssociateWorkspaceAgenticConnectorsResult < Aws::EmptyStructure
+    end
+
+    class AssociateWorkspaceAgenticContextsRequest
+      attr_accessor workspace_id: ::String
+      attr_accessor agentic_context_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class AssociateWorkspaceAgenticContextsResult < Aws::EmptyStructure
+    end
+
     class AssociateWorkspaceApplicationRequest
       attr_accessor workspace_id: ::String
       attr_accessor application_id: ::String
@@ -116,6 +348,24 @@ module Aws::WorkSpaces
     class AssociateWorkspaceApplicationResult
       attr_accessor association: Types::WorkspaceResourceAssociation
       SENSITIVE: []
+    end
+
+    class AssociateWorkspaceEnforcedPolicyRequest
+      attr_accessor workspace_id: ::String
+      attr_accessor policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class AssociateWorkspaceEnforcedPolicyResult < Aws::EmptyStructure
+    end
+
+    class AssociateWorkspaceModelsRequest
+      attr_accessor workspace_id: ::String
+      attr_accessor model_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class AssociateWorkspaceModelsResult < Aws::EmptyStructure
     end
 
     class AssociationStateReason
@@ -131,6 +381,83 @@ module Aws::WorkSpaces
     end
 
     class AuthorizeIpRulesResult < Aws::EmptyStructure
+    end
+
+    class BatchGetAgentEnforcedPolicyRequest
+      attr_accessor policy_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetAgentEnforcedPolicyResult
+      attr_accessor policies: ::Array[Types::AgentEnforcedPolicy]
+      attr_accessor errors: ::Array[Types::AgentEnforcedPolicyError]
+      SENSITIVE: []
+    end
+
+    class BatchGetAgentRuntimeRequest
+      attr_accessor agent_runtime_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetAgentRuntimeResult
+      attr_accessor agent_runtimes: ::Array[Types::AgentRuntime]
+      attr_accessor errors: ::Array[Types::AgentRuntimeError]
+      SENSITIVE: []
+    end
+
+    class BatchGetAgenticConnectorRequest
+      attr_accessor agentic_connector_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetAgenticConnectorResult
+      attr_accessor connectors: ::Array[Types::AgenticConnector]
+      attr_accessor errors: ::Array[Types::AgenticConnectorError]
+      SENSITIVE: []
+    end
+
+    class BatchGetAgenticContextMetadataRequest
+      attr_accessor agentic_context_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetAgenticContextMetadataResult
+      attr_accessor agentic_context_metadata: ::Array[Types::AgenticContextMetadata]
+      attr_accessor errors: ::Array[Types::AgenticContextError]
+      SENSITIVE: []
+    end
+
+    class BatchGetAgenticPersonaConfigurationRequest
+      attr_accessor agentic_persona_configuration_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetAgenticPersonaConfigurationResult
+      attr_accessor agentic_persona_configurations: ::Array[Types::AgenticPersonaConfiguration]
+      attr_accessor errors: ::Array[Types::AgenticPersonaConfigurationError]
+      SENSITIVE: []
+    end
+
+    class BatchGetModelRequest
+      attr_accessor model_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetModelResult
+      attr_accessor models: ::Array[Types::Model]
+      attr_accessor errors: ::Array[Types::ModelError]
+      SENSITIVE: []
+    end
+
+    class BatchGetWorkspaceEnforcedPolicyRequest
+      attr_accessor policy_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetWorkspaceEnforcedPolicyResult
+      attr_accessor policies: ::Array[Types::WorkspaceEnforcedPolicy]
+      attr_accessor errors: ::Array[Types::WorkspaceEnforcedPolicyError]
+      SENSITIVE: []
     end
 
     class BundleResourceAssociation
@@ -186,6 +513,7 @@ module Aws::WorkSpaces
 
     class ConflictException
       attr_accessor message: ::String
+      attr_accessor resource_id: ::String
       SENSITIVE: []
     end
 
@@ -242,6 +570,53 @@ module Aws::WorkSpaces
 
     class CreateAccountLinkInvitationResult
       attr_accessor account_link: Types::AccountLink
+      SENSITIVE: []
+    end
+
+    class CreateAgentEnforcedPolicyRequest
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor policy_body: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: [:policy_body]
+    end
+
+    class CreateAgentEnforcedPolicyResult
+      attr_accessor policy_summary: Types::AgentEnforcedPolicySummary
+      SENSITIVE: []
+    end
+
+    class CreateAgenticContextRequest
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor context_type: ("STEERING" | "SKILL" | "WORKFLOW")
+      attr_accessor target_file_path: ::String
+      attr_accessor context_body: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: [:context_body]
+    end
+
+    class CreateAgenticContextResult
+      attr_accessor agentic_context_id: ::String
+      SENSITIVE: []
+    end
+
+    class CreateAgenticPersonaConfigurationRequest
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor model_ids: ::Array[::String]
+      attr_accessor agentic_connector_ids: ::Array[::String]
+      attr_accessor agentic_context_ids: ::Array[::String]
+      attr_accessor workspace_enforced_policy_id: ::String
+      attr_accessor agent_enforced_policy_id: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateAgenticPersonaConfigurationResult
+      attr_accessor agentic_persona_configuration_id: ::String
       SENSITIVE: []
     end
 
@@ -328,6 +703,19 @@ module Aws::WorkSpaces
 
     class CreateWorkspaceBundleResult
       attr_accessor workspace_bundle: Types::WorkspaceBundle
+      SENSITIVE: []
+    end
+
+    class CreateWorkspaceEnforcedPolicyRequest
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor policy_body: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: [:policy_body]
+    end
+
+    class CreateWorkspaceEnforcedPolicyResult
+      attr_accessor policy_summary: Types::WorkspaceEnforcedPolicySummary
       SENSITIVE: []
     end
 
@@ -431,6 +819,30 @@ module Aws::WorkSpaces
       SENSITIVE: []
     end
 
+    class DeleteAgentEnforcedPolicyRequest
+      attr_accessor policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteAgentEnforcedPolicyResult < Aws::EmptyStructure
+    end
+
+    class DeleteAgenticContextRequest
+      attr_accessor agentic_context_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteAgenticContextResult < Aws::EmptyStructure
+    end
+
+    class DeleteAgenticPersonaConfigurationRequest
+      attr_accessor agentic_persona_configuration_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteAgenticPersonaConfigurationResult < Aws::EmptyStructure
+    end
+
     class DeleteClientBrandingRequest
       attr_accessor resource_id: ::String
       attr_accessor platforms: ::Array[("DeviceTypeWindows" | "DeviceTypeOsx" | "DeviceTypeAndroid" | "DeviceTypeIos" | "DeviceTypeLinux" | "DeviceTypeWeb")]
@@ -480,6 +892,14 @@ module Aws::WorkSpaces
     end
 
     class DeleteWorkspaceBundleResult < Aws::EmptyStructure
+    end
+
+    class DeleteWorkspaceEnforcedPolicyRequest
+      attr_accessor policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteWorkspaceEnforcedPolicyResult < Aws::EmptyStructure
     end
 
     class DeleteWorkspaceImageRequest
@@ -840,6 +1260,14 @@ module Aws::WorkSpaces
       SENSITIVE: []
     end
 
+    class DisassociateAccountModelsRequest
+      attr_accessor model_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class DisassociateAccountModelsResult < Aws::EmptyStructure
+    end
+
     class DisassociateConnectionAliasRequest
       attr_accessor alias_id: ::String
       SENSITIVE: []
@@ -857,6 +1285,24 @@ module Aws::WorkSpaces
     class DisassociateIpGroupsResult < Aws::EmptyStructure
     end
 
+    class DisassociateWorkspaceAgenticConnectorsRequest
+      attr_accessor workspace_id: ::String
+      attr_accessor agentic_connector_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class DisassociateWorkspaceAgenticConnectorsResult < Aws::EmptyStructure
+    end
+
+    class DisassociateWorkspaceAgenticContextsRequest
+      attr_accessor workspace_id: ::String
+      attr_accessor agentic_context_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class DisassociateWorkspaceAgenticContextsResult < Aws::EmptyStructure
+    end
+
     class DisassociateWorkspaceApplicationRequest
       attr_accessor workspace_id: ::String
       attr_accessor application_id: ::String
@@ -866,6 +1312,15 @@ module Aws::WorkSpaces
     class DisassociateWorkspaceApplicationResult
       attr_accessor association: Types::WorkspaceResourceAssociation
       SENSITIVE: []
+    end
+
+    class DisassociateWorkspaceModelsRequest
+      attr_accessor workspace_id: ::String
+      attr_accessor model_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class DisassociateWorkspaceModelsResult < Aws::EmptyStructure
     end
 
     class ErrorDetails
@@ -903,6 +1358,34 @@ module Aws::WorkSpaces
 
     class GetAccountLinkResult
       attr_accessor account_link: Types::AccountLink
+      SENSITIVE: []
+    end
+
+    class GetAgenticAccountSetupRequest < Aws::EmptyStructure
+    end
+
+    class GetAgenticAccountSetupResult
+      attr_accessor agentic_account_setup: Types::AgenticAccountSetup
+      SENSITIVE: []
+    end
+
+    class GetAgenticContextRequest
+      attr_accessor agentic_context_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetAgenticContextResult
+      attr_accessor agentic_context: Types::AgenticContext
+      SENSITIVE: []
+    end
+
+    class GetAgenticWorkspaceConfigurationRequest
+      attr_accessor workspace_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetAgenticWorkspaceConfigurationResult
+      attr_accessor agentic_workspace_configuration: Types::AgenticWorkspaceConfiguration
       SENSITIVE: []
     end
 
@@ -1077,6 +1560,69 @@ module Aws::WorkSpaces
       SENSITIVE: []
     end
 
+    class ListAccountModelsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAccountModelsResult
+      attr_accessor models: ::Array[Types::AccountModel]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAgentEnforcedPoliciesRequest
+      attr_accessor owner: ("SELF" | "AMAZON")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAgentEnforcedPoliciesResult
+      attr_accessor policy_summaries: ::Array[Types::AgentEnforcedPolicyListSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAgenticConnectorsRequest
+      attr_accessor activation_status: ("ACTIVATED" | "DEACTIVATED" | "PENDING" | "PENDING_DELETE" | "ACTIVATION_ERROR" | "DEACTIVATION_ERROR")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAgenticConnectorsResult
+      attr_accessor agentic_connector_summaries: ::Array[Types::AgenticConnectorSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAgenticContextsRequest
+      attr_accessor context_type: ("STEERING" | "SKILL" | "WORKFLOW")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAgenticContextsResult
+      attr_accessor agentic_context_summaries: ::Array[Types::AgenticContextSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAgenticPersonaConfigurationsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAgenticPersonaConfigurationsResult
+      attr_accessor agentic_persona_configuration_summaries: ::Array[Types::AgenticPersonaConfigurationSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListAvailableManagementCidrRangesRequest
       attr_accessor management_cidr_range_constraint: ::String
       attr_accessor max_results: ::Integer
@@ -1086,6 +1632,31 @@ module Aws::WorkSpaces
 
     class ListAvailableManagementCidrRangesResult
       attr_accessor management_cidr_ranges: ::Array[::String]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSupportedModelsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSupportedModelsResult
+      attr_accessor model_summaries: ::Array[Types::ModelSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListWorkspaceEnforcedPoliciesRequest
+      attr_accessor owner: ("SELF" | "AMAZON")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListWorkspaceEnforcedPoliciesResult
+      attr_accessor policy_summaries: ::Array[Types::WorkspaceEnforcedPolicyListSummary]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -1105,6 +1676,25 @@ module Aws::WorkSpaces
     class MigrateWorkspaceResult
       attr_accessor source_workspace_id: ::String
       attr_accessor target_workspace_id: ::String
+      SENSITIVE: []
+    end
+
+    class Model
+      attr_accessor model_id: ::String
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class ModelError
+      attr_accessor model_id: ::String
+      attr_accessor error_code: ("NOT_FOUND")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ModelSummary
+      attr_accessor model_id: ::String
+      attr_accessor name: ::String
       SENSITIVE: []
     end
 
@@ -1251,6 +1841,11 @@ module Aws::WorkSpaces
       SENSITIVE: []
     end
 
+    class PolicyApplyFailedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
     class RebootRequest
       attr_accessor workspace_id: ::String
       SENSITIVE: []
@@ -1352,6 +1947,7 @@ module Aws::WorkSpaces
     class ResourceNotFoundException
       attr_accessor message: ::String
       attr_accessor resource_id: ::String
+      attr_accessor resource_type: ::String
       SENSITIVE: []
     end
 
@@ -1401,6 +1997,15 @@ module Aws::WorkSpaces
       SENSITIVE: []
     end
 
+    class ServiceQuotaExceededException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ::String
+      attr_accessor service_code: ::String
+      attr_accessor quota_code: ::String
+      SENSITIVE: []
+    end
+
     class Snapshot
       attr_accessor snapshot_time: ::Time
       SENSITIVE: []
@@ -1419,6 +2024,16 @@ module Aws::WorkSpaces
       attr_accessor standby_workspace_id: ::String
       attr_accessor data_replication: ("NO_REPLICATION" | "PRIMARY_AS_SOURCE")
       attr_accessor recovery_snapshot_time: ::Time
+      SENSITIVE: []
+    end
+
+    class StartAgenticAccountSetupRequest
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class StartAgenticAccountSetupResult
+      attr_accessor agentic_account_setup: Types::AgenticAccountSetup
       SENSITIVE: []
     end
 
@@ -1519,6 +2134,11 @@ module Aws::WorkSpaces
       SENSITIVE: []
     end
 
+    class ThrottlingException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
     class TimeoutSettings
       attr_accessor disconnect_timeout_in_seconds: ::Integer
       attr_accessor idle_disconnect_timeout_in_seconds: ::Integer
@@ -1533,6 +2153,17 @@ module Aws::WorkSpaces
 
     class UnsupportedWorkspaceConfigurationException
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateAgenticConnectorActivationStatusRequest
+      attr_accessor agentic_connector_id: ::String
+      attr_accessor activation_status: ("ACTIVATED" | "DEACTIVATED")
+      SENSITIVE: []
+    end
+
+    class UpdateAgenticConnectorActivationStatusResult
+      attr_accessor agentic_connector: Types::AgenticConnector
       SENSITIVE: []
     end
 
@@ -1663,6 +2294,7 @@ module Aws::WorkSpaces
       attr_accessor related_workspaces: ::Array[Types::RelatedWorkspaceProperties]
       attr_accessor data_replication_settings: Types::DataReplicationSettings
       attr_accessor standby_workspaces_properties: ::Array[Types::StandbyWorkspacesProperties]
+      attr_accessor workspace_category: ("PERSONAL" | "AGENTIC")
       SENSITIVE: []
     end
 
@@ -1677,6 +2309,26 @@ module Aws::WorkSpaces
       attr_accessor device_type_linux: ("ALLOW" | "DENY")
       attr_accessor device_type_work_spaces_thin_client: ("ALLOW" | "DENY")
       attr_accessor access_endpoint_config: Types::AccessEndpointConfig
+      SENSITIVE: []
+    end
+
+    class WorkspaceAgentRuntime
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class WorkspaceAgenticConnector
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class WorkspaceAgenticContext
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor context_type: ("STEERING" | "SKILL" | "WORKFLOW")
+      attr_accessor file_name: ::String
       SENSITIVE: []
     end
 
@@ -1748,6 +2400,45 @@ module Aws::WorkSpaces
       SENSITIVE: []
     end
 
+    class WorkspaceEnforcedPolicy
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor policy_body: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor owner: ("SELF" | "AMAZON")
+      SENSITIVE: [:policy_body]
+    end
+
+    class WorkspaceEnforcedPolicyAssociation
+      attr_accessor policy_id: ::String
+      attr_accessor sync_status: ("PENDING_UPDATE" | "IN_SYNC" | "FAILED")
+      attr_accessor error_code: ("POLICY_APPLY_FAILED")
+      attr_accessor error_message: ::String
+      SENSITIVE: []
+    end
+
+    class WorkspaceEnforcedPolicyError
+      attr_accessor policy_id: ::String
+      attr_accessor error_code: ("NOT_FOUND")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class WorkspaceEnforcedPolicyListSummary
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor owner: ("SELF" | "AMAZON")
+      SENSITIVE: []
+    end
+
+    class WorkspaceEnforcedPolicySummary
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor owner: ("SELF" | "AMAZON")
+      SENSITIVE: []
+    end
+
     class WorkspaceImage
       attr_accessor image_id: ::String
       attr_accessor name: ::String
@@ -1761,6 +2452,12 @@ module Aws::WorkSpaces
       attr_accessor owner_account_id: ::String
       attr_accessor updates: Types::UpdateResult
       attr_accessor error_details: ::Array[Types::ErrorDetails]
+      SENSITIVE: []
+    end
+
+    class WorkspaceModel
+      attr_accessor id: ::String
+      attr_accessor name: ::String
       SENSITIVE: []
     end
 
@@ -1788,6 +2485,7 @@ module Aws::WorkSpaces
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor workspace_name: ::String
       attr_accessor ipv_6_address: ::String
+      attr_accessor agentic_persona_configuration_id: ::String
       SENSITIVE: []
     end
 

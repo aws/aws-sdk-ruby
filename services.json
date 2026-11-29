@@ -65,6 +65,9 @@
   "AppConfig": {
     "models": "appconfig/2019-10-09"
   },
+  "AppConfigCloudExtension": {
+    "models": "appconfigcloudextension/2024-10-09"
+  },
   "AppConfigData": {
     "models": "appconfigdata/2021-11-11"
   },
@@ -76,6 +79,9 @@
   },
   "AppMesh": {
     "models": "appmesh/2019-01-25"
+  },
+  "AppMonetization": {
+    "models": "appmonetization/2022-07-26"
   },
   "AppRegistry": {
     "models": "servicecatalog-appregistry/2020-06-24"
@@ -143,6 +149,9 @@
   },
   "Backup": {
     "models": "backup/2018-11-15"
+  },
+  "BackupExternal": {
+    "models": "backup-external/2026-01-01"
   },
   "BackupGateway": {
     "models": "backup-gateway/2021-01-01"
@@ -230,6 +239,9 @@
   },
   "CloudDirectory": {
     "models": "clouddirectory/2017-01-11"
+  },
+  "CloudExtensions": {
+    "models": "cloudextensions/2026-11-29"
   },
   "CloudFormation": {
     "models": "cloudformation/2010-05-15"
@@ -388,6 +400,12 @@
   },
   "CostandUsageReportService": {
     "models": "cur/2017-01-06"
+  },
+  "CredentialBroker": {
+    "models": "credentialbroker/2026-07-01"
+  },
+  "CredentialBrokerControl": {
+    "models": "credentialbroker-control/2026-09-30"
   },
   "CustomerProfiles": {
     "models": "customer-profiles/2020-08-15"

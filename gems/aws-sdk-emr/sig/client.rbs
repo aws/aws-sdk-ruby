@@ -451,6 +451,16 @@ module Aws
                                       ) -> _GetStudioSessionMappingResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetStudioSessionMappingResponseSuccess
 
+      interface _GetSystemTablesConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSystemTablesConfigurationOutput]
+        def configurations: () -> ::Array[Types::SystemTablesConfigurationSummary]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EMR/Client.html#get_system_tables_configuration-instance_method
+      def get_system_tables_configuration: (
+                                             ?platform: ("EMR_EC2" | "EMR_SERVERLESS" | "EMR_EKS")
+                                           ) -> _GetSystemTablesConfigurationResponseSuccess
+                                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSystemTablesConfigurationResponseSuccess
+
       interface _ListBootstrapActionsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListBootstrapActionsOutput]
         def bootstrap_actions: () -> ::Array[Types::Command]
@@ -736,6 +746,26 @@ module Aws
                                         managed_scaling_policy: Params::managed_scaling_policy
                                       ) -> _PutManagedScalingPolicyResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutManagedScalingPolicyResponseSuccess
+
+      interface _PutSystemTablesConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutSystemTablesConfigurationOutput]
+        def configurations: () -> ::Array[Types::SystemTablesConfigurationSummary]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EMR/Client.html#put_system_tables_configuration-instance_method
+      def put_system_tables_configuration: (
+                                             platforms: Array[
+                                               {
+                                                 platform: ("EMR_EC2" | "EMR_SERVERLESS" | "EMR_EKS"),
+                                                 system_tables: {
+                                                   mode: ("ALL" | "NONE")
+                                                 },
+                                                 encryption_configuration: {
+                                                   kms_key_arn: ::String?
+                                                 }?
+                                               }
+                                             ]
+                                           ) -> _PutSystemTablesConfigurationResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutSystemTablesConfigurationResponseSuccess
 
       interface _RemoveAutoScalingPolicyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::RemoveAutoScalingPolicyOutput]

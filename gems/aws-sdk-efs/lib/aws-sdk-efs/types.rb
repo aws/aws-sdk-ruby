@@ -170,14 +170,13 @@ module Aws::EFS
       include Aws::Structure
     end
 
-    # Returned if the Availability Zone that was specified for a mount
-    # target is different from the Availability Zone that was specified for
-    # One Zone storage. For more information, see [Regional and One Zone
-    # storage redundancy][1].
+    # Returned if the Availability Zone that was specified for the mount
+    # target is different from the file system's Availability Zone. For
+    # more information, see [Regional and One Zone storage redundancy][1].
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html
+    # [1]: https://docs.aws.amazon.com/efs/latest/ug/accessing-fs
     #
     # @!attribute [rw] error_code
     #   The error code is a string that uniquely identifies an error
@@ -388,12 +387,12 @@ module Aws::EFS
     #   @return [String]
     #
     # @!attribute [rw] encrypted
-    #   A Boolean value that, if true, creates an encrypted file system.
-    #   When creating an encrypted file system, you have the option of
-    #   specifying an existing Key Management Service key (KMS key). If you
-    #   don't specify a KMS key, then the default KMS key for Amazon EFS,
-    #   `/aws/elasticfilesystem`, is used to protect the encrypted file
-    #   system.
+    #   Specifies whether the file system is encrypted. As of September 4,
+    #   2026, Amazon EFS encrypts all new file systems. The file system is
+    #   encrypted even if you set this value to `false`. When creating a
+    #   file system, you can specify an existing Key Management Service key
+    #   (KMS key). If you don't specify a KMS key, then the default KMS key
+    #   for Amazon EFS, `/aws/elasticfilesystem`, protects the file system.
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key_id
@@ -414,9 +413,6 @@ module Aws::EFS
     #
     #   * Key alias ARN - An ARN for a key alias, for example
     #     `arn:aws:kms:us-west-2:444455556666:alias/projectKey1`.
-    #
-    #   If you use `KmsKeyId`, you must set the
-    #   CreateFileSystemRequest$Encrypted parameter to true.
     #
     #   EFS accepts only symmetric KMS keys. You cannot use asymmetric KMS
     #   keys with Amazon EFS file systems.
@@ -519,6 +515,68 @@ module Aws::EFS
       include Aws::Structure
     end
 
+    # The parameters for creating a mount session for an Amazon EFS file
+    # system.
+    #
+    # @!attribute [rw] file_system_id
+    #   The ID of the file system for which to create the mount session.
+    #   @return [String]
+    #
+    # @!attribute [rw] preferred_availability_zone_id
+    #   The ID of the Availability Zone (for example, `use1-az1`) in which
+    #   you prefer the returned endpoints to be located. The Availability
+    #   Zone must be in the same Amazon Web Services Region as the file
+    #   system. This preference is best effort: if Amazon EFS can't provide
+    #   an endpoint in the preferred Availability Zone, it returns endpoints
+    #   in another Availability Zone instead of failing the request. If you
+    #   don't specify a value, Amazon EFS returns endpoints without an
+    #   Availability Zone preference.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_origin
+    #   Indicates whether the client connects to the file system from within
+    #   the Amazon Web Services Cloud (`AWS_NETWORK`). External network
+    #   (`EXTERNAL_NETWORK`) connections are not supported.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/CreateMountSessionRequest AWS API Documentation
+    #
+    class CreateMountSessionRequest < Struct.new(
+      :file_system_id,
+      :preferred_availability_zone_id,
+      :network_origin)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The endpoints that you can use to mount the file system, and the file
+    # system and Availability Zone that they apply to.
+    #
+    # @!attribute [rw] file_system_id
+    #   The ID of the file system that the mount session applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] preferred_availability_zone_id
+    #   The ID of the preferred Availability Zone that was specified in the
+    #   request, if any. The Availability Zone of an individual endpoint can
+    #   differ from this value.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoints
+    #   The endpoints that you can use to mount the file system. Each
+    #   endpoint includes an IP address, a port, and a mount token.
+    #   @return [Array<Types::MountSessionEndpoint>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/CreateMountSessionResponse AWS API Documentation
+    #
+    class CreateMountSessionResponse < Struct.new(
+      :file_system_id,
+      :preferred_availability_zone_id,
+      :endpoints)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] file_system_id
     #   The ID of the file system for which to create the mount target.
     #   @return [String]
@@ -526,35 +584,44 @@ module Aws::EFS
     # @!attribute [rw] subnet_id
     #   The ID of the subnet to add the mount target in. For One Zone file
     #   systems, use the subnet that is associated with the file system's
-    #   Availability Zone.
+    #   Availability Zone. The subnet type must be the same type as the
+    #   `IpAddressType`.
     #   @return [String]
     #
     # @!attribute [rw] ip_address
-    #   If the IP address type for the mount target is IPv4, then specify
-    #   the IPv4 address within the address range of the specified subnet.
+    #   If the `IpAddressType` for the mount target is IPv4 ( `IPV4_ONLY` or
+    #   `DUAL_STACK`), then specify the IPv4 address to use. If you do not
+    #   specify an `IpAddress`, then Amazon EFS selects an unused IP address
+    #   from the subnet specified for `SubnetId`.
     #   @return [String]
     #
     # @!attribute [rw] ipv_6_address
-    #   If the IP address type for the mount target is IPv6, then specify
-    #   the IPv6 address within the address range of the specified subnet.
+    #   If the `IPAddressType` for the mount target is IPv6 (`IPV6_ONLY` or
+    #   `DUAL_STACK`), then specify the IPv6 address to use. If you do not
+    #   specify an `Ipv6Address`, then Amazon EFS selects an unused IP
+    #   address from the subnet specified for `SubnetId`.
     #   @return [String]
     #
     # @!attribute [rw] ip_address_type
-    #   Specify the type of IP address of the mount target you are creating.
-    #   Options are IPv4, dual stack, or IPv6. If you don’t specify an
-    #   IpAddressType, then IPv4 is used.
+    #   The IP address type for the mount target. The possible values are
+    #   `IPV4_ONLY` (only IPv4 addresses), `IPV6_ONLY` (only IPv6
+    #   addresses), and `DUAL_STACK` (dual-stack, both IPv4 and IPv6
+    #   addresses). If you don’t specify an `IpAddressType`, then
+    #   `IPV4_ONLY` is used.
     #
-    #   * IPV4\_ONLY – Create mount target with IPv4 only subnet or
-    #     dual-stack subnet.
-    #
-    #   * DUAL\_STACK – Create mount target with dual-stack subnet.
-    #
-    #   * IPV6\_ONLY – Create mount target with IPv6 only subnet.
-    #
-    #   <note markdown="1"> Creating IPv6 mount target only ENI in dual-stack subnet is not
-    #   supported.
+    #   <note markdown="1"> The `IPAddressType` must match the IP type of the subnet.
+    #   Additionally, the `IPAddressType` parameter overrides the value set
+    #   as the default IP address for the subnet in the VPC. For example, if
+    #   the `IPAddressType` is `IPV4_ONLY` and `AssignIpv6AddressOnCreation`
+    #   is `true`, then IPv4 is used for the mount target. For more
+    #   information, see [Modify the IP addressing attributes of your
+    #   subnet][1].
     #
     #    </note>
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-public-ip.html
     #   @return [String]
     #
     # @!attribute [rw] security_groups
@@ -562,7 +629,8 @@ module Aws::EFS
     #   the same VPC as the subnet specified. The maximum number of security
     #   groups depends on account quota. For more information, see [Amazon
     #   VPC Quotas][1] in the *Amazon VPC User Guide* (see the **Security
-    #   Groups** table).
+    #   Groups** table). If you don't specify a security group, then Amazon
+    #   EFS uses the default security group for the subnet's VPC.
     #
     #
     #
@@ -1459,8 +1527,8 @@ module Aws::EFS
     #   @return [String]
     #
     # @!attribute [rw] encrypted
-    #   A Boolean value that, if true, indicates that the file system is
-    #   encrypted.
+    #   Specifies whether the file system is encrypted. As of September 4,
+    #   2026, Amazon EFS encrypts all new file systems.
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key_id
@@ -1859,8 +1927,8 @@ module Aws::EFS
       include Aws::Structure
     end
 
-    # Returned if the request specified an `IpAddress` that is already in
-    # use in the subnet.
+    # Returned if the request specified an IP address (`IpAddress` or
+    # `Ipv6Address`) that is already in use in the subnet.
     #
     # @!attribute [rw] error_code
     #   The error code is a string that uniquely identifies an error
@@ -2012,6 +2080,49 @@ module Aws::EFS
       include Aws::Structure
     end
 
+    # Describes a single endpoint that a client can use to mount an Amazon
+    # EFS file system. An endpoint includes the network address, port, and
+    # mount token for the connection.
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone in which the endpoint is located.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_4_address
+    #   The IPv4 address to connect to for this endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_address
+    #   The IPv6 address to connect to for this endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] port
+    #   The port to connect to for this endpoint.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] mount_token
+    #   An opaque token that the client presents when it connects to this
+    #   endpoint to mount the file system. Treat the mount token as a
+    #   credential and keep it secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] issued_at
+    #   The time at which this endpoint was issued.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/MountSessionEndpoint AWS API Documentation
+    #
+    class MountSessionEndpoint < Struct.new(
+      :availability_zone_id,
+      :ipv_4_address,
+      :ipv_6_address,
+      :port,
+      :mount_token,
+      :issued_at)
+      SENSITIVE = [:mount_token]
+      include Aws::Structure
+    end
+
     # Returned if the mount target would violate one of the specified
     # restrictions based on the file system's existing mount targets.
     #
@@ -2063,8 +2174,7 @@ module Aws::EFS
     #   @return [String]
     #
     # @!attribute [rw] ip_address
-    #   Address at which the file system can be mounted by using the mount
-    #   target.
+    #   The IPv4 address for the mount target.
     #   @return [String]
     #
     # @!attribute [rw] ipv_6_address
@@ -2097,6 +2207,13 @@ module Aws::EFS
     #   configured in.
     #   @return [String]
     #
+    # @!attribute [rw] status_message
+    #   Message that provides details about the current lifecycle state of
+    #   the mount target, such as the reason a mount target is in the
+    #   `error` state. This field is returned only when a message is
+    #   available.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticfilesystem-2015-02-01/MountTargetDescription AWS API Documentation
     #
     class MountTargetDescription < Struct.new(
@@ -2110,7 +2227,8 @@ module Aws::EFS
       :network_interface_id,
       :availability_zone_id,
       :availability_zone_name,
-      :vpc_id)
+      :vpc_id,
+      :status_message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2179,8 +2297,8 @@ module Aws::EFS
       include Aws::Structure
     end
 
-    # Returned if `IpAddress` was not specified in the request and there are
-    # no free IP addresses in the subnet.
+    # Returned no `IpAddress` or `Ipv6Address` was provided in the request
+    # and there are no free IP addresses in the specified subnet.
     #
     # @!attribute [rw] error_code
     #   The error code is a string that uniquely identifies an error
@@ -2207,7 +2325,10 @@ module Aws::EFS
       include Aws::Structure
     end
 
-    # Returned if `no backup` is specified for a One Zone EFS file system.
+    # Returned if the specified IAM policy or resource policy cannot be
+    # located or accessed. Depending on the action being performed, the
+    # error may also be returned if the default file system policy is in
+    # effect for the EFS file system or if no backup policy is specified.
     #
     # @!attribute [rw] error_code
     #   The error code is a string that uniquely identifies an error

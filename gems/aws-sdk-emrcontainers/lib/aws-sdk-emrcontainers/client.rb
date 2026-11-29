@@ -1318,7 +1318,7 @@ module Aws::EMRContainers
     #   resp.virtual_cluster.id #=> String
     #   resp.virtual_cluster.name #=> String
     #   resp.virtual_cluster.arn #=> String
-    #   resp.virtual_cluster.state #=> String, one of "RUNNING", "TERMINATING", "TERMINATED", "ARRESTED"
+    #   resp.virtual_cluster.state #=> String, one of "RUNNING", "TERMINATING", "TERMINATED", "ARRESTED", "SUBMITTED", "BOOTSTRAPPING", "TERMINATED_WITH_ERRORS"
     #   resp.virtual_cluster.container_provider.type #=> String, one of "EKS"
     #   resp.virtual_cluster.container_provider.id #=> String
     #   resp.virtual_cluster.container_provider.info.eks_info.namespace #=> String
@@ -1332,6 +1332,8 @@ module Aws::EMRContainers
     #   resp.virtual_cluster.scheduler_configuration.max_concurrent_job_runs #=> Integer
     #   resp.virtual_cluster.scheduler_status.current_in_queue_job_runs #=> Integer
     #   resp.virtual_cluster.scheduler_status.current_concurrent_job_runs #=> Integer
+    #   resp.virtual_cluster.state_details #=> String
+    #   resp.virtual_cluster.failure_reason #=> String, one of "INTERNAL_ERROR", "USER_ERROR", "VALIDATION_ERROR", "CLUSTER_UNAVAILABLE"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/emr-containers-2020-10-01/DescribeVirtualCluster AWS API Documentation
     #
@@ -1821,7 +1823,7 @@ module Aws::EMRContainers
     #     container_provider_type: "EKS", # accepts EKS
     #     created_after: Time.now,
     #     created_before: Time.now,
-    #     states: ["RUNNING"], # accepts RUNNING, TERMINATING, TERMINATED, ARRESTED
+    #     states: ["RUNNING"], # accepts RUNNING, TERMINATING, TERMINATED, ARRESTED, SUBMITTED, BOOTSTRAPPING, TERMINATED_WITH_ERRORS
     #     max_results: 1,
     #     next_token: "NextToken",
     #     eks_access_entry_integrated: false,
@@ -1833,7 +1835,7 @@ module Aws::EMRContainers
     #   resp.virtual_clusters[0].id #=> String
     #   resp.virtual_clusters[0].name #=> String
     #   resp.virtual_clusters[0].arn #=> String
-    #   resp.virtual_clusters[0].state #=> String, one of "RUNNING", "TERMINATING", "TERMINATED", "ARRESTED"
+    #   resp.virtual_clusters[0].state #=> String, one of "RUNNING", "TERMINATING", "TERMINATED", "ARRESTED", "SUBMITTED", "BOOTSTRAPPING", "TERMINATED_WITH_ERRORS"
     #   resp.virtual_clusters[0].container_provider.type #=> String, one of "EKS"
     #   resp.virtual_clusters[0].container_provider.id #=> String
     #   resp.virtual_clusters[0].container_provider.info.eks_info.namespace #=> String
@@ -1847,6 +1849,8 @@ module Aws::EMRContainers
     #   resp.virtual_clusters[0].scheduler_configuration.max_concurrent_job_runs #=> Integer
     #   resp.virtual_clusters[0].scheduler_status.current_in_queue_job_runs #=> Integer
     #   resp.virtual_clusters[0].scheduler_status.current_concurrent_job_runs #=> Integer
+    #   resp.virtual_clusters[0].state_details #=> String
+    #   resp.virtual_clusters[0].failure_reason #=> String, one of "INTERNAL_ERROR", "USER_ERROR", "VALIDATION_ERROR", "CLUSTER_UNAVAILABLE"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/emr-containers-2020-10-01/ListVirtualClusters AWS API Documentation
@@ -2094,7 +2098,7 @@ module Aws::EMRContainers
     #   resp.virtual_cluster.id #=> String
     #   resp.virtual_cluster.name #=> String
     #   resp.virtual_cluster.arn #=> String
-    #   resp.virtual_cluster.state #=> String, one of "RUNNING", "TERMINATING", "TERMINATED", "ARRESTED"
+    #   resp.virtual_cluster.state #=> String, one of "RUNNING", "TERMINATING", "TERMINATED", "ARRESTED", "SUBMITTED", "BOOTSTRAPPING", "TERMINATED_WITH_ERRORS"
     #   resp.virtual_cluster.container_provider.type #=> String, one of "EKS"
     #   resp.virtual_cluster.container_provider.id #=> String
     #   resp.virtual_cluster.container_provider.info.eks_info.namespace #=> String
@@ -2108,6 +2112,8 @@ module Aws::EMRContainers
     #   resp.virtual_cluster.scheduler_configuration.max_concurrent_job_runs #=> Integer
     #   resp.virtual_cluster.scheduler_status.current_in_queue_job_runs #=> Integer
     #   resp.virtual_cluster.scheduler_status.current_concurrent_job_runs #=> Integer
+    #   resp.virtual_cluster.state_details #=> String
+    #   resp.virtual_cluster.failure_reason #=> String, one of "INTERNAL_ERROR", "USER_ERROR", "VALIDATION_ERROR", "CLUSTER_UNAVAILABLE"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/emr-containers-2020-10-01/UpdateVirtualCluster AWS API Documentation
     #
@@ -2136,7 +2142,7 @@ module Aws::EMRContainers
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-emrcontainers'
-      context[:gem_version] = '1.91.0'
+      context[:gem_version] = '1.92.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

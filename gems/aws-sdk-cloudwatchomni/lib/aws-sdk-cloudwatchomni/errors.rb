@@ -55,6 +55,11 @@ module Aws::CloudWatchOmni
       def message
         @message || @data[:message]
       end
+
+      # @return [String]
+      def error_code
+        @data[:error_code]
+      end
     end
 
     class ConflictException < ServiceError

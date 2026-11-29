@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.26.0 (2026-11-29)
+------------------
+
+* Feature - Add support of Onbehalf of scheduling
+
 1.25.0 (2026-11-18)
 ------------------
 

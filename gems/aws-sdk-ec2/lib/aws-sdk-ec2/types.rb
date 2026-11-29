@@ -323,6 +323,38 @@ module Aws::EC2
     end
 
     # @!attribute [rw] transit_gateway_attachment_id
+    #   The ID of the SSE Connect attachment to accept.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/AcceptTransitGatewaySseConnectAttachmentRequest AWS API Documentation
+    #
+    class AcceptTransitGatewaySseConnectAttachmentRequest < Struct.new(
+      :transit_gateway_attachment_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] transit_gateway_attachment
+    #   The SSE Connect attachment that you accepted, including its state.
+    #   @return [Types::TransitGatewayAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/AcceptTransitGatewaySseConnectAttachmentResult AWS API Documentation
+    #
+    class AcceptTransitGatewaySseConnectAttachmentResult < Struct.new(
+      :transit_gateway_attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] transit_gateway_attachment_id
     #   The ID of the attachment.
     #   @return [String]
     #
@@ -16179,18 +16211,213 @@ module Aws::EC2
     #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     #   @return [Boolean]
     #
+    # @!attribute [rw] secondary_network_acl_id
+    #   The ID of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_subnet_id
+    #   The ID of the secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_specifications
+    #   The tags to assign to the secondary network ACL association.
+    #   @return [Array<Types::TagSpecification>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclAssociationRequest AWS API Documentation
+    #
+    class CreateSecondaryNetworkAclAssociationRequest < Struct.new(
+      :client_token,
+      :dry_run,
+      :secondary_network_acl_id,
+      :secondary_subnet_id,
+      :tag_specifications)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] secondary_network_acl_association
+    #   Information about the secondary network ACL association.
+    #   @return [Types::SecondaryNetworkAclAssociation]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclAssociationResult AWS API Documentation
+    #
+    class CreateSecondaryNetworkAclAssociationResult < Struct.new(
+      :secondary_network_acl_association,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] entries
+    #   The entries to create.
+    #   @return [Array<Types::SecondaryNetworkAclEntryRequest>]
+    #
+    # @!attribute [rw] secondary_network_acl_id
+    #   The ID of the secondary network ACL.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclEntriesRequest AWS API Documentation
+    #
+    class CreateSecondaryNetworkAclEntriesRequest < Struct.new(
+      :dry_run,
+      :entries,
+      :secondary_network_acl_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] secondary_network_acl_entries
+    #   Information about the entries that were created.
+    #   @return [Array<Types::SecondaryNetworkAclEntry>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclEntriesResult AWS API Documentation
+    #
+    class CreateSecondaryNetworkAclEntriesResult < Struct.new(
+      :secondary_network_acl_entries)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] address_type
+    #   The address family of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] secondary_network_id
+    #   The ID of the secondary network in which to create the secondary
+    #   network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_specifications
+    #   The tags to assign to the secondary network ACL.
+    #   @return [Array<Types::TagSpecification>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclRequest AWS API Documentation
+    #
+    class CreateSecondaryNetworkAclRequest < Struct.new(
+      :address_type,
+      :client_token,
+      :dry_run,
+      :secondary_network_id,
+      :tag_specifications)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] secondary_network_acl
+    #   Information about the secondary network ACL.
+    #   @return [Types::SecondaryNetworkAcl]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkAclResult AWS API Documentation
+    #
+    class CreateSecondaryNetworkAclResult < Struct.new(
+      :secondary_network_acl,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
     # @!attribute [rw] ipv_4_cidr_block
-    #   The IPv4 CIDR block for the secondary network. The CIDR block size
-    #   must be between /12 and /28.
+    #   The IPv4 CIDR block for the secondary network. The allowed size for
+    #   the CIDR block is between /28 netmask (16 IP addresses) and /12
+    #   netmask (1,048,576 IP addresses). Required for `rdma` secondary
+    #   networks, and not supported for `virtual-edge` secondary networks.
     #   @return [String]
     #
     # @!attribute [rw] network_type
-    #   The type of secondary network.
+    #   The type of secondary network. To create a virtual edge network,
+    #   specify `virtual-edge`.
+    #   @return [String]
+    #
+    # @!attribute [rw] vlan_mode
+    #   The VLAN mode of the secondary network. Required for `virtual-edge`
+    #   secondary networks, and not supported for `rdma` secondary networks.
     #   @return [String]
     #
     # @!attribute [rw] tag_specifications
     #   The tags to assign to the secondary network.
     #   @return [Array<Types::TagSpecification>]
+    #
+    # @!attribute [rw] availability_zone
+    #   The Availability Zone or Local Zone where you run the secondary
+    #   network. You must specify either `AvailabilityZone` or
+    #   `AvailabilityZoneId`, but not both. Supported only for
+    #   `virtual-edge` secondary networks.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone or Local Zone where you run the
+    #   secondary network. You must specify either `AvailabilityZone` or
+    #   `AvailabilityZoneId`, but not both. This option is preferred over
+    #   `AvailabilityZone` because it provides a consistent identifier
+    #   across Amazon Web Services accounts. Supported only for
+    #   `virtual-edge` secondary networks.
+    #   @return [String]
+    #
+    # @!attribute [rw] default_native_vlan
+    #   The default native VLAN ID for the secondary network. Secondary
+    #   subnets that you create in the secondary network use this VLAN.
+    #   Valid values are from 1 to 4094. The default is 1. Supported only
+    #   for `virtual-edge` secondary networks.
+    #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondaryNetworkRequest AWS API Documentation
     #
@@ -16199,7 +16426,11 @@ module Aws::EC2
       :dry_run,
       :ipv_4_cidr_block,
       :network_type,
-      :tag_specifications)
+      :vlan_mode,
+      :tag_specifications,
+      :availability_zone,
+      :availability_zone_id,
+      :default_native_vlan)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -16237,17 +16468,21 @@ module Aws::EC2
     #   @return [String]
     #
     # @!attribute [rw] availability_zone
-    #   The Availability Zone for the secondary subnet. You cannot specify
-    #   both `AvailabilityZone` and `AvailabilityZoneId` in the same
-    #   request.
+    #   The Availability Zone for the secondary subnet. You must specify
+    #   either `AvailabilityZone` or `AvailabilityZoneId`, but not both. For
+    #   a secondary subnet in a `virtual-edge` secondary network, specify
+    #   the Availability Zone that you specified when you created the
+    #   secondary network.
     #   @return [String]
     #
     # @!attribute [rw] availability_zone_id
-    #   The ID of the Availability Zone for the secondary subnet. This
-    #   option is preferred over `AvailabilityZone` as it provides a
-    #   consistent identifier across Amazon Web Services accounts. You
-    #   cannot specify both `AvailabilityZone` and `AvailabilityZoneId` in
-    #   the same request.
+    #   The ID of the Availability Zone for the secondary subnet. You must
+    #   specify either `AvailabilityZone` or `AvailabilityZoneId`, but not
+    #   both. For a secondary subnet in a `virtual-edge` secondary network,
+    #   specify the Availability Zone that you specified when you created
+    #   the secondary network. This option is preferred over
+    #   `AvailabilityZone` because it provides a consistent identifier
+    #   across Amazon Web Services accounts.
     #   @return [String]
     #
     # @!attribute [rw] dry_run
@@ -16258,8 +16493,8 @@ module Aws::EC2
     #   @return [Boolean]
     #
     # @!attribute [rw] ipv_4_cidr_block
-    #   The IPv4 CIDR block for the secondary subnet. The CIDR block size
-    #   must be between /12 and /28.
+    #   The IPv4 CIDR block for the secondary subnet. The allowed size for
+    #   the CIDR block is between /28 netmask and /12 netmask.
     #   @return [String]
     #
     # @!attribute [rw] secondary_network_id
@@ -16271,6 +16506,12 @@ module Aws::EC2
     #   The tags to assign to the secondary subnet.
     #   @return [Array<Types::TagSpecification>]
     #
+    # @!attribute [rw] ipv_6_cidr_block
+    #   The IPv6 CIDR block for the secondary subnet. The CIDR block size
+    #   must be between /44 and /64. Supported only for `virtual-edge`
+    #   secondary networks.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateSecondarySubnetRequest AWS API Documentation
     #
     class CreateSecondarySubnetRequest < Struct.new(
@@ -16280,7 +16521,8 @@ module Aws::EC2
       :dry_run,
       :ipv_4_cidr_block,
       :secondary_network_id,
-      :tag_specifications)
+      :tag_specifications,
+      :ipv_6_cidr_block)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -18714,6 +18956,434 @@ module Aws::EC2
     #
     class CreateVerifiedAccessTrustProviderResult < Struct.new(
       :verified_access_trust_provider)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_id
+    #   The ID of the virtual edge network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] ipam_pool_id
+    #   The ID of the IPAM pool that manages the CIDR block to advertise. If
+    #   you specify `IpamPoolId`, you must also specify `Ipv4CidrBlock` or
+    #   `Ipv6CidrBlock`.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_4_cidr_block
+    #   The IPv4 CIDR block that the virtual edge network gateway is allowed
+    #   to advertise. The CIDR block must be within a CIDR provisioned to
+    #   the IPAM pool that you specify in `IpamPoolId`, and its prefix
+    #   length must be /24 or shorter. The CIDR block must not overlap with
+    #   an existing allowed advertisement from the same IPAM pool in the
+    #   same Availability Zone.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_4_netmask_length
+    #   The netmask length of the IPv4 CIDR block for Amazon to allocate.
+    #   Valid values are from 28 to 30. You can't specify
+    #   `Ipv4NetmaskLength` with `IpamPoolId` or a CIDR block. When you
+    #   specify a netmask length, the only supported type is `internet`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] ipv_6_cidr_block
+    #   The IPv6 CIDR block that the virtual edge network gateway is allowed
+    #   to advertise. The CIDR block must be within a CIDR provisioned to
+    #   the IPAM pool that you specify in `IpamPoolId`, and its prefix
+    #   length must be /48 or shorter. The CIDR block must not overlap with
+    #   an existing allowed advertisement from the same IPAM pool in the
+    #   same Availability Zone.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_netmask_length
+    #   The netmask length of the IPv6 CIDR block for Amazon to allocate.
+    #   Valid values are from 52 to 64. You can't specify
+    #   `Ipv6NetmaskLength` with `IpamPoolId` or a CIDR block. When you
+    #   specify a netmask length, the only supported type is `internet`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] types
+    #   The locations where the CIDR block can be advertised. `internet`
+    #   also includes `aws-global-network`, so you can't specify both.
+    #
+    #   If you specify a netmask length instead of an IPAM pool and CIDR
+    #   block, the only supported type is `internet`. The type defaults to
+    #   `internet` if you omit this parameter. Otherwise, you must specify
+    #   at least one type.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest < Struct.new(
+      :virtual_edge_network_gateway_id,
+      :dry_run,
+      :ipam_pool_id,
+      :ipv_4_cidr_block,
+      :ipv_4_netmask_length,
+      :ipv_6_cidr_block,
+      :ipv_6_netmask_length,
+      :types)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_allowed_advertisement
+    #   Information about the allowed advertisement.
+    #   @return [Types::VirtualEdgeNetworkGatewayAllowedAdvertisement]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult < Struct.new(
+      :virtual_edge_network_gateway_allowed_advertisement)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] secondary_network_id
+    #   The ID of the secondary network in which to create the virtual edge
+    #   network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_specifications
+    #   The tags to assign to the virtual edge network gateway.
+    #   @return [Array<Types::TagSpecification>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRequest AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkGatewayRequest < Struct.new(
+      :client_token,
+      :dry_run,
+      :secondary_network_id,
+      :tag_specifications)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway
+    #   Information about the virtual edge network gateway.
+    #   @return [Types::VirtualEdgeNetworkGateway]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayResult AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkGatewayResult < Struct.new(
+      :virtual_edge_network_gateway,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] bgp_options
+    #   The BGP options for routes advertised by route server peers in the
+    #   secondary subnet.
+    #   @return [Types::VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_id
+    #   The ID of the virtual edge network gateway route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] secondary_subnet_id
+    #   The ID of the secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_specifications
+    #   The tags to assign to the virtual edge network gateway route table
+    #   association.
+    #   @return [Array<Types::TagSpecification>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest < Struct.new(
+      :bgp_options,
+      :client_token,
+      :virtual_edge_network_gateway_route_table_id,
+      :dry_run,
+      :secondary_subnet_id,
+      :tag_specifications)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_association
+    #   Information about the virtual edge network gateway route table
+    #   association.
+    #   @return [Types::VirtualEdgeNetworkGatewayRouteTableAssociation]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult < Struct.new(
+      :virtual_edge_network_gateway_route_table_association,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_id
+    #   The ID of the virtual edge network gateway in which to create the
+    #   route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] address_type
+    #   The address family of the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] tag_specifications
+    #   The tags to assign to the virtual edge network gateway route table.
+    #   @return [Array<Types::TagSpecification>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTableRequest AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkGatewayRouteTableRequest < Struct.new(
+      :client_token,
+      :virtual_edge_network_gateway_id,
+      :address_type,
+      :dry_run,
+      :tag_specifications)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table
+    #   Information about the virtual edge network gateway route table.
+    #   @return [Types::VirtualEdgeNetworkGatewayRouteTable]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRouteTableResult AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkGatewayRouteTableResult < Struct.new(
+      :virtual_edge_network_gateway_route_table,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_id
+    #   The ID of the virtual edge network gateway route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] routes
+    #   The routes to create.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRouteRequest>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRoutesRequest AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkGatewayRoutesRequest < Struct.new(
+      :virtual_edge_network_gateway_route_table_id,
+      :dry_run,
+      :routes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_routes
+    #   Information about the routes that were created.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRoute>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkGatewayRoutesResult AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkGatewayRoutesResult < Struct.new(
+      :virtual_edge_network_gateway_routes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] amazon_side_asn
+    #   The autonomous system number (ASN) for the Amazon side of the BGP
+    #   session. The ASN must be a private ASN in the range 64512-65534 or
+    #   4200000000-4294967294.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] bgp_options
+    #   The BGP options for the route server peer.
+    #   @return [Types::VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] ipv_4_peer_address_range
+    #   The IPv4 CIDR block of the instance IP addresses that are authorized
+    #   to establish BGP sessions with the route server endpoint. Specify
+    #   `Ipv4PeerAddressRange` for an IPv4 secondary subnet or
+    #   `Ipv6PeerAddressRange` for an IPv6 secondary subnet, but not both.
+    #   The range must be within the CIDR block of the secondary subnet and
+    #   must not include the subnet's reserved IP addresses. It must not
+    #   overlap the peer address range of another route server peer on the
+    #   same route server endpoint. Route server peers on different
+    #   endpoints can use the same range, which is the expected
+    #   configuration for a redundant pair.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_peer_address_range
+    #   The IPv6 CIDR block of the instance IP addresses that are authorized
+    #   to establish BGP sessions with the route server endpoint. Specify
+    #   `Ipv4PeerAddressRange` for an IPv4 secondary subnet or
+    #   `Ipv6PeerAddressRange` for an IPv6 secondary subnet, but not both.
+    #   The range must be within the CIDR block of the secondary subnet and
+    #   must not include the subnet's reserved IP addresses. It must not
+    #   overlap the peer address range of another route server peer on the
+    #   same route server endpoint. Route server peers on different
+    #   endpoints can use the same range, which is the expected
+    #   configuration for a redundant pair.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_subnet_id
+    #   The ID of the secondary subnet in which to create the route server
+    #   peer.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_specifications
+    #   The tags to assign to the route server peer.
+    #   @return [Array<Types::TagSpecification>]
+    #
+    # @!attribute [rw] route_server_endpoint
+    #   The route server endpoint in the secondary subnet to peer with. Each
+    #   route server peer connects to one endpoint, and each endpoint is an
+    #   independent BGP speaker.
+    #
+    #   For redundancy, create a route server peer for each endpoint, with
+    #   the same peer address range, ASNs, and BGP options. If you create a
+    #   peer for only one endpoint, BGP sessions to the other endpoint
+    #   don't come up and you have no route server redundancy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkRouteServerPeerRequest AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkRouteServerPeerRequest < Struct.new(
+      :client_token,
+      :amazon_side_asn,
+      :bgp_options,
+      :dry_run,
+      :ipv_4_peer_address_range,
+      :ipv_6_peer_address_range,
+      :secondary_subnet_id,
+      :tag_specifications,
+      :route_server_endpoint)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_route_server_peer
+    #   Information about the route server peer.
+    #   @return [Types::VirtualEdgeNetworkRouteServerPeer]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/CreateVirtualEdgeNetworkRouteServerPeerResult AWS API Documentation
+    #
+    class CreateVirtualEdgeNetworkRouteServerPeerResult < Struct.new(
+      :virtual_edge_network_route_server_peer,
+      :client_token)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -22327,6 +22997,150 @@ module Aws::EC2
     #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
     #   @return [Boolean]
     #
+    # @!attribute [rw] secondary_network_acl_association_id
+    #   The ID of the secondary network ACL association.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclAssociationRequest AWS API Documentation
+    #
+    class DeleteSecondaryNetworkAclAssociationRequest < Struct.new(
+      :client_token,
+      :dry_run,
+      :secondary_network_acl_association_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] secondary_network_acl_association
+    #   Information about the secondary network ACL association.
+    #   @return [Types::SecondaryNetworkAclAssociation]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclAssociationResult AWS API Documentation
+    #
+    class DeleteSecondaryNetworkAclAssociationResult < Struct.new(
+      :secondary_network_acl_association,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] entries
+    #   The entries to delete. Each entry must exist in the secondary
+    #   network ACL.
+    #   @return [Array<Types::SecondaryNetworkAclEntryKeyRequest>]
+    #
+    # @!attribute [rw] secondary_network_acl_id
+    #   The ID of the secondary network ACL.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclEntriesRequest AWS API Documentation
+    #
+    class DeleteSecondaryNetworkAclEntriesRequest < Struct.new(
+      :dry_run,
+      :entries,
+      :secondary_network_acl_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] secondary_network_acl_entries
+    #   Information about the entries that were deleted.
+    #   @return [Array<Types::SecondaryNetworkAclEntry>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclEntriesResult AWS API Documentation
+    #
+    class DeleteSecondaryNetworkAclEntriesResult < Struct.new(
+      :secondary_network_acl_entries)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] secondary_network_acl_id
+    #   The ID of the secondary network ACL.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclRequest AWS API Documentation
+    #
+    class DeleteSecondaryNetworkAclRequest < Struct.new(
+      :client_token,
+      :dry_run,
+      :secondary_network_acl_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] secondary_network_acl
+    #   Information about the secondary network ACL.
+    #   @return [Types::SecondaryNetworkAcl]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteSecondaryNetworkAclResult AWS API Documentation
+    #
+    class DeleteSecondaryNetworkAclResult < Struct.new(
+      :secondary_network_acl,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
     # @!attribute [rw] secondary_network_id
     #   The ID of the secondary network.
     #   @return [String]
@@ -23470,6 +24284,309 @@ module Aws::EC2
     #
     class DeleteVerifiedAccessTrustProviderResult < Struct.new(
       :verified_access_trust_provider)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_id
+    #   The ID of the virtual edge network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] ipv_4_cidr_block
+    #   The IPv4 CIDR block of the allowed advertisement. You must specify
+    #   either `Ipv4CidrBlock` or `Ipv6CidrBlock`, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_cidr_block
+    #   The IPv6 CIDR block of the allowed advertisement. You must specify
+    #   either `Ipv4CidrBlock` or `Ipv6CidrBlock`, but not both.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest < Struct.new(
+      :virtual_edge_network_gateway_id,
+      :dry_run,
+      :ipv_4_cidr_block,
+      :ipv_6_cidr_block)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_allowed_advertisement
+    #   Information about the allowed advertisement.
+    #   @return [Types::VirtualEdgeNetworkGatewayAllowedAdvertisement]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult < Struct.new(
+      :virtual_edge_network_gateway_allowed_advertisement)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_id
+    #   The ID of the virtual edge network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRequest AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkGatewayRequest < Struct.new(
+      :client_token,
+      :virtual_edge_network_gateway_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway
+    #   Information about the virtual edge network gateway.
+    #   @return [Types::VirtualEdgeNetworkGateway]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayResult AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkGatewayResult < Struct.new(
+      :virtual_edge_network_gateway,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_association_id
+    #   The ID of the virtual edge network gateway route table association.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest < Struct.new(
+      :client_token,
+      :virtual_edge_network_gateway_route_table_association_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_association
+    #   Information about the virtual edge network gateway route table
+    #   association.
+    #   @return [Types::VirtualEdgeNetworkGatewayRouteTableAssociation]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult < Struct.new(
+      :virtual_edge_network_gateway_route_table_association,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_id
+    #   The ID of the virtual edge network gateway route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTableRequest AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkGatewayRouteTableRequest < Struct.new(
+      :client_token,
+      :virtual_edge_network_gateway_route_table_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table
+    #   Information about the virtual edge network gateway route table.
+    #   @return [Types::VirtualEdgeNetworkGatewayRouteTable]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRouteTableResult AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkGatewayRouteTableResult < Struct.new(
+      :virtual_edge_network_gateway_route_table,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_id
+    #   The ID of the virtual edge network gateway route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] ipv_4_destination_cidr_blocks
+    #   The IPv4 destination CIDR blocks of the routes to delete. You must
+    #   specify either `Ipv4DestinationCidrBlocks` or
+    #   `Ipv6DestinationCidrBlocks`, but not both.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] ipv_6_destination_cidr_blocks
+    #   The IPv6 destination CIDR blocks of the routes to delete. You must
+    #   specify either `Ipv4DestinationCidrBlocks` or
+    #   `Ipv6DestinationCidrBlocks`, but not both.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRoutesRequest AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkGatewayRoutesRequest < Struct.new(
+      :virtual_edge_network_gateway_route_table_id,
+      :dry_run,
+      :ipv_4_destination_cidr_blocks,
+      :ipv_6_destination_cidr_blocks)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_routes
+    #   Information about the routes that were deleted.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRoute>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkGatewayRoutesResult AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkGatewayRoutesResult < Struct.new(
+      :virtual_edge_network_gateway_routes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. For more information, see [Ensure
+    #   Idempotency][1].
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_route_server_peer_id
+    #   The ID of the route server peer.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkRouteServerPeerRequest AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkRouteServerPeerRequest < Struct.new(
+      :client_token,
+      :virtual_edge_network_route_server_peer_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_route_server_peer
+    #   Information about the route server peer.
+    #   @return [Types::VirtualEdgeNetworkRouteServerPeer]
+    #
+    # @!attribute [rw] client_token
+    #   Unique, case-sensitive identifier to ensure the idempotency of the
+    #   request. Only returned if a client token was provided in the
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DeleteVirtualEdgeNetworkRouteServerPeerResult AWS API Documentation
+    #
+    class DeleteVirtualEdgeNetworkRouteServerPeerResult < Struct.new(
+      :virtual_edge_network_route_server_peer,
+      :client_token)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -34718,42 +35835,48 @@ module Aws::EC2
     #   @return [Boolean]
     #
     # @!attribute [rw] filters
-    #   The filters.
+    #   The filters. The following are the possible values:
     #
-    #   * `attachment.attachment-id` - The ID of the secondary interface
+    #   * `attachment.attachment-id` – The ID of the secondary interface
     #     attachment.
     #
-    #   * `attachment.instance-id` - The ID of the instance to which the
+    #   * `attachment.ena-queue-count` – The number of ENA queues for the
+    #     secondary interface.
+    #
+    #   * `attachment.instance-id` – The ID of the instance to which the
     #     secondary interface is attached.
     #
-    #   * `attachment.instance-owner-id` - The ID of the Amazon Web Services
+    #   * `attachment.instance-owner-id` – The ID of the Amazon Web Services
     #     account that owns the instance to which the secondary interface is
     #     attached.
     #
-    #   * `attachment.status` - The attachment status (`attaching` \|
+    #   * `attachment.status` – The attachment status (`attaching` \|
     #     `attached` \| `detaching` \| `detached`).
     #
-    #   * `private-ipv4-addresses.private-ip-address` - The private IPv4
-    #     address associated with the secondary interface.
-    #
-    #   * `owner-id` - The ID of the Amazon Web Services account that owns
+    #   * `ipv6-addresses.ipv6-address` – An IPv6 address associated with
     #     the secondary interface.
     #
-    #   * `secondary-interface-arn` - The ARN of the secondary interface.
+    #   * `private-ipv4-addresses.private-ip-address` – The private IPv4
+    #     address associated with the secondary interface.
     #
-    #   * `secondary-interface-id` - The ID of the secondary interface.
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
+    #     the secondary interface.
     #
-    #   * `secondary-interface-type` - The type of secondary interface
+    #   * `secondary-interface-arn` – The ARN of the secondary interface.
+    #
+    #   * `secondary-interface-id` – The ID of the secondary interface.
+    #
+    #   * `secondary-interface-type` – The type of secondary interface
     #     (`secondary`).
     #
-    #   * `secondary-network-id` - The ID of the secondary network.
+    #   * `secondary-network-id` – The ID of the secondary network.
     #
-    #   * `secondary-network-type` - The type of the secondary network
-    #     (`rdma`).
+    #   * `secondary-network-type` – The type of the secondary network
+    #     (`rdma` \| `virtual-edge`).
     #
-    #   * `secondary-subnet-id` - The ID of the secondary subnet.
+    #   * `secondary-subnet-id` – The ID of the secondary subnet.
     #
-    #   * `status` - The status of the secondary interface (`available` \|
+    #   * `status` – The status of the secondary interface (`available` \|
     #     `in-use`).
     #
     #   * `tag`:&lt;key&gt; - The key/value combination of a tag assigned to
@@ -34762,9 +35885,11 @@ module Aws::EC2
     #     a tag with the key `Owner` and the value `TeamA`, specify
     #     `tag:Owner` for the filter name and `TeamA` for the filter value.
     #
-    #   * `tag-key` - The key of a tag assigned to the resource. Use this
+    #   * `tag-key` – The key of a tag assigned to the resource. Use this
     #     filter to find all resources assigned a tag with a specific key,
     #     regardless of the tag value.
+    #
+    #   * `vlan-mode` – The VLAN mode of the secondary interface (`access`).
     #   @return [Array<Types::Filter>]
     #
     # @!attribute [rw] max_results
@@ -34821,23 +35946,270 @@ module Aws::EC2
     # @!attribute [rw] filters
     #   The filters. The following are the possible values:
     #
-    #   * `ipv4-cidr-block-association.association-id` - The association ID
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
+    #     the association.
+    #
+    #   * `secondary-network-acl-association-arn` – The ARN of the
+    #     association.
+    #
+    #   * `secondary-network-acl-association-id` – The ID of the
+    #     association.
+    #
+    #   * `secondary-network-acl-id` – The ID of the secondary network ACL.
+    #
+    #   * `secondary-subnet-id` – The ID of the secondary subnet.
+    #
+    #   * `state` – The state of the association (`create-in-progress` \|
+    #     `create-complete` \| `create-failed` \| `update-in-progress` \|
+    #     `update-complete` \| `update-failed` \| `delete-in-progress` \|
+    #     `delete-complete` \| `delete-failed`).
+    #
+    #   * `tag`:&lt;key&gt; - The key/value combination of a tag assigned to
+    #     the resource. Use the tag key in the filter name and the tag value
+    #     as the filter value. For example, to find all resources that have
+    #     a tag with the key `Owner` and the value `TeamA`, specify
+    #     `tag:Owner` for the filter name and `TeamA` for the filter value.
+    #
+    #   * `tag-key` – The key of a tag assigned to the resource. Use this
+    #     filter to find all resources assigned a tag with a specific key,
+    #     regardless of the tag value.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_network_acl_association_ids
+    #   The IDs of the secondary network ACL associations.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclAssociationsRequest AWS API Documentation
+    #
+    class DescribeSecondaryNetworkAclAssociationsRequest < Struct.new(
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token,
+      :secondary_network_acl_association_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] secondary_network_acl_associations
+    #   Information about the secondary network ACL associations.
+    #   @return [Array<Types::SecondaryNetworkAclAssociation>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclAssociationsResult AWS API Documentation
+    #
+    class DescribeSecondaryNetworkAclAssociationsResult < Struct.new(
+      :secondary_network_acl_associations,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `action` – The action for the entry (`allow` \| `deny`).
+    #
+    #   * `direction` – The direction of traffic for the entry (`ingress` \|
+    #     `egress`).
+    #
+    #   * `ipv4-cidr-block` – The IPv4 CIDR block of the entry.
+    #
+    #   * `ipv6-cidr-block` – The IPv6 CIDR block of the entry.
+    #
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
+    #     the secondary network ACL.
+    #
+    #   * `port-range.from` – The first port in the port range of the entry.
+    #
+    #   * `port-range.to` – The last port in the port range of the entry.
+    #
+    #   * `protocol` – The protocol number of the entry.
+    #
+    #   * `rule-number` – The rule number of the entry.
+    #
+    #   * `secondary-network-acl-id` – The ID of the secondary network ACL.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclEntriesRequest AWS API Documentation
+    #
+    class DescribeSecondaryNetworkAclEntriesRequest < Struct.new(
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] secondary_network_acl_entries
+    #   Information about the secondary network ACL entries.
+    #   @return [Array<Types::SecondaryNetworkAclEntry>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclEntriesResult AWS API Documentation
+    #
+    class DescribeSecondaryNetworkAclEntriesResult < Struct.new(
+      :secondary_network_acl_entries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `address-type` – The address family of the secondary network ACL
+    #     (`ipv4` \| `ipv6`).
+    #
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
+    #     the secondary network ACL.
+    #
+    #   * `secondary-network-acl-arn` – The ARN of the secondary network
+    #     ACL.
+    #
+    #   * `secondary-network-acl-id` – The ID of the secondary network ACL.
+    #
+    #   * `secondary-network-id` – The ID of the secondary network.
+    #
+    #   * `state` – The state of the secondary network ACL
+    #     (`create-in-progress` \| `create-complete` \| `create-failed` \|
+    #     `update-in-progress` \| `update-complete` \| `update-failed` \|
+    #     `delete-in-progress` \| `delete-complete` \| `delete-failed`).
+    #
+    #   * `tag`:&lt;key&gt; - The key/value combination of a tag assigned to
+    #     the resource. Use the tag key in the filter name and the tag value
+    #     as the filter value. For example, to find all resources that have
+    #     a tag with the key `Owner` and the value `TeamA`, specify
+    #     `tag:Owner` for the filter name and `TeamA` for the filter value.
+    #
+    #   * `tag-key` – The key of a tag assigned to the resource. Use this
+    #     filter to find all resources assigned a tag with a specific key,
+    #     regardless of the tag value.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_network_acl_ids
+    #   The IDs of the secondary network ACLs.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclsRequest AWS API Documentation
+    #
+    class DescribeSecondaryNetworkAclsRequest < Struct.new(
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token,
+      :secondary_network_acl_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] secondary_network_acls
+    #   Information about the secondary network ACLs.
+    #   @return [Array<Types::SecondaryNetworkAcl>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeSecondaryNetworkAclsResult AWS API Documentation
+    #
+    class DescribeSecondaryNetworkAclsResult < Struct.new(
+      :secondary_network_acls,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `availability-zone` – The Availability Zone of the secondary
+    #     network.
+    #
+    #   * `availability-zone-id` – The ID of the Availability Zone of the
+    #     secondary network.
+    #
+    #   * `default-native-vlan` – The default native VLAN ID of the
+    #     secondary network.
+    #
+    #   * `ipv4-cidr-block-association.association-id` – The association ID
     #     for an IPv4 CIDR block associated with the secondary network.
     #
-    #   * `ipv4-cidr-block-association.cidr-block` - An IPv4 CIDR block
+    #   * `ipv4-cidr-block-association.cidr-block` – An IPv4 CIDR block
     #     associated with the secondary network.
     #
-    #   * `ipv4-cidr-block-association.state` - The state of an IPv4 CIDR
+    #   * `ipv4-cidr-block-association.state` – The state of an IPv4 CIDR
     #     block associated with the secondary network.
     #
-    #   * `owner-id` - The ID of the Amazon Web Services account that owns
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
     #     the secondary network.
     #
-    #   * `secondary-network-id` - The ID of the secondary network.
+    #   * `secondary-network-id` – The ID of the secondary network.
     #
-    #   * `secondary-network-arn` - The ARN of the secondary network.
+    #   * `secondary-network-arn` – The ARN of the secondary network.
     #
-    #   * `state` - The state of the secondary network (`create-in-progress`
+    #   * `state` – The state of the secondary network (`create-in-progress`
     #     \| `create-complete` \| `create-failed` \| `delete-in-progress` \|
     #     `delete-complete` \| `delete-failed`).
     #
@@ -34847,11 +36219,14 @@ module Aws::EC2
     #     a tag with the key `Owner` and the value `TeamA`, specify
     #     `tag:Owner` for the filter name and `TeamA` for the filter value.
     #
-    #   * `tag-key` - The key of a tag assigned to the resource. Use this
+    #   * `tag-key` – The key of a tag assigned to the resource. Use this
     #     filter to find all resources assigned a tag with a specific key,
     #     regardless of the tag value.
     #
-    #   * `type` - The type of the secondary network (`rdma`).
+    #   * `type` – The type of the secondary network (`rdma` \|
+    #     `virtual-edge`).
+    #
+    #   * `vlan-mode` – The VLAN mode of the secondary network (`access`).
     #   @return [Array<Types::Filter>]
     #
     # @!attribute [rw] max_results
@@ -34906,30 +36281,39 @@ module Aws::EC2
     #   @return [Boolean]
     #
     # @!attribute [rw] filters
-    #   The filters.
+    #   The filters. The following are the possible values:
     #
-    #   * `ipv4-cidr-block-association.association-id` - The association ID
+    #   * `ipv4-cidr-block-association.association-id` – The association ID
     #     for an IPv4 CIDR block associated with the secondary subnet.
     #
-    #   * `ipv4-cidr-block-association.cidr-block` - An IPv4 CIDR block
+    #   * `ipv4-cidr-block-association.cidr-block` – An IPv4 CIDR block
     #     associated with the secondary subnet.
     #
-    #   * `ipv4-cidr-block-association.state` - The state of an IPv4 CIDR
+    #   * `ipv4-cidr-block-association.state` – The state of an IPv4 CIDR
     #     block associated with the secondary subnet.
     #
-    #   * `owner-id` - The ID of the Amazon Web Services account that owns
+    #   * `ipv6-cidr-block-association.association-id` – The association ID
+    #     for an IPv6 CIDR block associated with the secondary subnet.
+    #
+    #   * `ipv6-cidr-block-association.ipv6-cidr-block` – An IPv6 CIDR block
+    #     associated with the secondary subnet.
+    #
+    #   * `ipv6-cidr-block-association.state` – The state of an IPv6 CIDR
+    #     block associated with the secondary subnet.
+    #
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
     #     the secondary subnet.
     #
-    #   * `secondary-network-id` - The ID of the secondary network.
+    #   * `secondary-network-id` – The ID of the secondary network.
     #
-    #   * `secondary-network-type` - The type of the secondary network
-    #     (`rdma`).
+    #   * `secondary-network-type` – The type of the secondary network
+    #     (`rdma` \| `virtual-edge`).
     #
-    #   * `secondary-subnet-id` - The ID of the secondary subnet.
+    #   * `secondary-subnet-id` – The ID of the secondary subnet.
     #
-    #   * `secondary-subnet-arn` - The ARN of the secondary subnet.
+    #   * `secondary-subnet-arn` – The ARN of the secondary subnet.
     #
-    #   * `state` - The state of the secondary subnet (`create-in-progress`
+    #   * `state` – The state of the secondary subnet (`create-in-progress`
     #     \| `create-complete` \| `create-failed` \| `delete-in-progress` \|
     #     `delete-complete` \| `delete-failed`).
     #
@@ -34939,7 +36323,7 @@ module Aws::EC2
     #     a tag with the key `Owner` and the value `TeamA`, specify
     #     `tag:Owner` for the filter name and `TeamA` for the filter value.
     #
-    #   * `tag-key` - The key of a tag assigned to the resource. Use this
+    #   * `tag-key` – The key of a tag assigned to the resource. Use this
     #     filter to find all resources assigned a tag with a specific key,
     #     regardless of the tag value.
     #   @return [Array<Types::Filter>]
@@ -37997,6 +39381,693 @@ module Aws::EC2
     #
     class DescribeVerifiedAccessTrustProvidersResult < Struct.new(
       :verified_access_trust_providers,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `ipam-pool-id` – The ID of the IPAM pool.
+    #
+    #   * `ipv4-cidr-block` – The IPv4 CIDR block of the allowed
+    #     advertisement.
+    #
+    #   * `ipv6-cidr-block` – The IPv6 CIDR block of the allowed
+    #     advertisement.
+    #
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
+    #     the allowed advertisement.
+    #
+    #   * `state` – The state of the allowed advertisement
+    #     (`create-in-progress` \| `create-complete` \| `create-failed` \|
+    #     `delete-in-progress` \| `delete-complete` \| `delete-failed`).
+    #
+    #   * `types` – A location where the CIDR block can be advertised
+    #     (`internet` \| `aws-global-network`).
+    #
+    #   * `virtual-edge-network-gateway-id` – The ID of the virtual edge
+    #     network gateway.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest < Struct.new(
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_allowed_advertisements
+    #   Information about the allowed advertisements.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayAllowedAdvertisement>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult < Struct.new(
+      :virtual_edge_network_gateway_allowed_advertisements,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_association_ids
+    #   The IDs of the virtual edge network gateway route table
+    #   associations.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `bgp-options.route-filter.max-prefix-length` – The maximum prefix
+    #     length in the route filter of the association.
+    #
+    #   * `bgp-options.route-propagation-enabled` – Indicates whether route
+    #     propagation is enabled for the association (`true` \| `false`).
+    #
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
+    #     the association.
+    #
+    #   * `secondary-subnet-id` – The ID of the secondary subnet.
+    #
+    #   * `state` – The state of the association (`create-in-progress` \|
+    #     `create-complete` \| `create-failed` \| `update-in-progress` \|
+    #     `update-complete` \| `update-failed` \| `delete-in-progress` \|
+    #     `delete-complete` \| `delete-failed`).
+    #
+    #   * `tag`:&lt;key&gt; - The key/value combination of a tag assigned to
+    #     the resource. Use the tag key in the filter name and the tag value
+    #     as the filter value. For example, to find all resources that have
+    #     a tag with the key `Owner` and the value `TeamA`, specify
+    #     `tag:Owner` for the filter name and `TeamA` for the filter value.
+    #
+    #   * `tag-key` – The key of a tag assigned to the resource. Use this
+    #     filter to find all resources assigned a tag with a specific key,
+    #     regardless of the tag value.
+    #
+    #   * `virtual-edge-network-gateway-route-table-association-arn` – The
+    #     ARN of the association.
+    #
+    #   * `virtual-edge-network-gateway-route-table-association-id` – The ID
+    #     of the association.
+    #
+    #   * `virtual-edge-network-gateway-route-table-id` – The ID of the
+    #     virtual edge network gateway route table.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest < Struct.new(
+      :virtual_edge_network_gateway_route_table_association_ids,
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_associations
+    #   Information about the virtual edge network gateway route table
+    #   associations.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRouteTableAssociation>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult < Struct.new(
+      :virtual_edge_network_gateway_route_table_associations,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_id
+    #   The ID of the virtual edge network gateway route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `ipv4-destination-cidr-block` – The IPv4 destination CIDR block of
+    #     the route.
+    #
+    #   * `ipv6-destination-cidr-block` – The IPv6 destination CIDR block of
+    #     the route.
+    #
+    #   * `mtu` – The maximum transmission unit (MTU) of the route.
+    #
+    #   * `target-type` – The target type of the route (`blackhole` \|
+    #     `internet` \| `subnet`).
+    #
+    #   * `target.ipv4-address` – The IPv4 address of a route target.
+    #
+    #   * `target.ipv6-address` – The IPv6 address of a route target.
+    #
+    #   * `target.secondary-interface-id` – The ID of the secondary
+    #     interface of a route target.
+    #
+    #   * `target.secondary-subnet-id` – The ID of the secondary subnet of a
+    #     route target.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest < Struct.new(
+      :virtual_edge_network_gateway_route_table_id,
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_routes
+    #   Information about the routes in the FIB.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRouteFibEntry>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableFibResult AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayRouteTableFibResult < Struct.new(
+      :virtual_edge_network_gateway_routes,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_id
+    #   The ID of the virtual edge network gateway route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `announcement-target` – The highest target to which the route is
+    #     announced (`local` \| `aws-global-network` \| `internet`).
+    #
+    #   * `border-scope` – The border scope of the route (`region` \|
+    #     `continental` \| `global`).
+    #
+    #   * `filtered` – Indicates whether the route is filtered out of the
+    #     FIB (`true` \| `false`).
+    #
+    #   * `filtered-reason` – The reason that the route is filtered out of
+    #     the FIB (`another-route-preferred` \| `bogon-or-martian` \|
+    #     `dampened` \| `internal-error` \| `invalid-prepend-value` \|
+    #     `invalid-scope-community-value` \| `prefix-length-exceeded` \|
+    #     `prefix-limit-exceeded` \| `prefix-not-allowed` \|
+    #     `private-prefix-requires-community` \|
+    #     `route-propagation-disabled` \| `transit-violation`).
+    #
+    #   * `internet-scope` – The internet scope of the route (`city`).
+    #
+    #   * `ipv4-destination-cidr-block` – The IPv4 destination CIDR block of
+    #     the route.
+    #
+    #   * `ipv6-destination-cidr-block` – The IPv6 destination CIDR block of
+    #     the route.
+    #
+    #   * `mtu` – The maximum transmission unit (MTU) of the route.
+    #
+    #   * `origin` – The origin of the route
+    #     (`create-virtual-edge-network-gateway-route` \|
+    #     `route-server-peer-endpoint-1` \| `route-server-peer-endpoint-2`).
+    #
+    #   * `prepend-count` – The number of AS path prepends for the route.
+    #
+    #   * `route-preference` – The preference used to choose between routes
+    #     to the same destination, where a lower value wins.
+    #
+    #   * `status` – The status of the route (`active` \| `mismatch`).
+    #
+    #   * `target-type` – The target type of the route (`blackhole` \|
+    #     `internet` \| `subnet`).
+    #
+    #   * `target.ipv4-address` – The IPv4 address of a route target.
+    #
+    #   * `target.ipv6-address` – The IPv6 address of a route target.
+    #
+    #   * `target.secondary-interface-id` – The ID of the secondary
+    #     interface of a route target.
+    #
+    #   * `target.secondary-subnet-id` – The ID of the secondary subnet of a
+    #     route target.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest < Struct.new(
+      :virtual_edge_network_gateway_route_table_id,
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_routes
+    #   Information about the routes in the RIB.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRouteRibEntry>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTableRibResult AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayRouteTableRibResult < Struct.new(
+      :virtual_edge_network_gateway_routes,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_ids
+    #   The IDs of the virtual edge network gateway route tables.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
+    #     the route table.
+    #
+    #   * `state` – The state of the route table (`create-in-progress` \|
+    #     `create-complete` \| `create-failed` \| `update-in-progress` \|
+    #     `update-complete` \| `update-failed` \| `delete-in-progress` \|
+    #     `delete-complete` \| `delete-failed`).
+    #
+    #   * `tag`:&lt;key&gt; - The key/value combination of a tag assigned to
+    #     the resource. Use the tag key in the filter name and the tag value
+    #     as the filter value. For example, to find all resources that have
+    #     a tag with the key `Owner` and the value `TeamA`, specify
+    #     `tag:Owner` for the filter name and `TeamA` for the filter value.
+    #
+    #   * `tag-key` – The key of a tag assigned to the resource. Use this
+    #     filter to find all resources assigned a tag with a specific key,
+    #     regardless of the tag value.
+    #
+    #   * `virtual-edge-network-gateway-id` – The ID of the virtual edge
+    #     network gateway.
+    #
+    #   * `virtual-edge-network-gateway-route-table-arn` – The ARN of the
+    #     route table.
+    #
+    #   * `virtual-edge-network-gateway-route-table-id` – The ID of the
+    #     route table.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTablesRequest AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayRouteTablesRequest < Struct.new(
+      :virtual_edge_network_gateway_route_table_ids,
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_route_tables
+    #   Information about the virtual edge network gateway route tables.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRouteTable>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRouteTablesResult AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayRouteTablesResult < Struct.new(
+      :virtual_edge_network_gateway_route_tables,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `ipv4-destination-cidr-block` – The IPv4 destination CIDR block of
+    #     the route.
+    #
+    #   * `ipv6-destination-cidr-block` – The IPv6 destination CIDR block of
+    #     the route.
+    #
+    #   * `mtu` – The maximum transmission unit (MTU) of the route (`1500`
+    #     \| `8500`).
+    #
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
+    #     the route.
+    #
+    #   * `reachability-scope` – A reachability scope of the route
+    #     (`internet` \| `aws-global-network`).
+    #
+    #   * `route-preference` – The preference used to choose between routes
+    #     to the same destination, where a lower value wins.
+    #
+    #   * `target-type` – The target type of the route (`blackhole` \|
+    #     `internet` \| `subnet`).
+    #
+    #   * `target.ipv4-address` – The IPv4 address of a route target.
+    #
+    #   * `target.ipv6-address` – The IPv6 address of a route target.
+    #
+    #   * `target.secondary-interface-id` – The ID of the secondary
+    #     interface of a route target.
+    #
+    #   * `target.secondary-subnet-id` – The ID of the secondary subnet of a
+    #     route target.
+    #
+    #   * `target.weight` – The weight of a route target.
+    #
+    #   * `virtual-edge-network-gateway-route-table-id` – The ID of the
+    #     virtual edge network gateway route table.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRoutesRequest AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayRoutesRequest < Struct.new(
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_routes
+    #   Information about the routes.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRoute>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewayRoutesResult AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewayRoutesResult < Struct.new(
+      :virtual_edge_network_gateway_routes,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateway_ids
+    #   The IDs of the virtual edge network gateways.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
+    #     the virtual edge network gateway.
+    #
+    #   * `secondary-network-id` – The ID of the secondary network.
+    #
+    #   * `state` – The state of the virtual edge network gateway
+    #     (`create-in-progress` \| `create-complete` \| `create-failed` \|
+    #     `update-in-progress` \| `update-complete` \| `update-failed` \|
+    #     `delete-in-progress` \| `delete-complete` \| `delete-failed`).
+    #
+    #   * `tag`:&lt;key&gt; - The key/value combination of a tag assigned to
+    #     the resource. Use the tag key in the filter name and the tag value
+    #     as the filter value. For example, to find all resources that have
+    #     a tag with the key `Owner` and the value `TeamA`, specify
+    #     `tag:Owner` for the filter name and `TeamA` for the filter value.
+    #
+    #   * `tag-key` – The key of a tag assigned to the resource. Use this
+    #     filter to find all resources assigned a tag with a specific key,
+    #     regardless of the tag value.
+    #
+    #   * `virtual-edge-network-gateway-arn` – The ARN of the virtual edge
+    #     network gateway.
+    #
+    #   * `virtual-edge-network-gateway-id` – The ID of the virtual edge
+    #     network gateway.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewaysRequest AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewaysRequest < Struct.new(
+      :virtual_edge_network_gateway_ids,
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_gateways
+    #   Information about the virtual edge network gateways.
+    #   @return [Array<Types::VirtualEdgeNetworkGateway>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkGatewaysResult AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkGatewaysResult < Struct.new(
+      :virtual_edge_network_gateways,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_route_server_peer_ids
+    #   The IDs of the route server peers.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filters
+    #   The filters. The following are the possible values:
+    #
+    #   * `amazon-side-asn` – The ASN for the Amazon side of the BGP
+    #     session.
+    #
+    #   * `bgp-options.bfd-configuration.duration` – The BFD duration, in
+    #     milliseconds.
+    #
+    #   * `bgp-options.bfd-configuration.multiplier` – The BFD multiplier.
+    #
+    #   * `bgp-options.peer-asn` – The ASN of the peer.
+    #
+    #   * `bgp-options.peer-liveness-detection` – The liveness detection
+    #     method for the peer (`bgp-keepalive` \| `bfd`).
+    #
+    #   * `owner-id` – The ID of the Amazon Web Services account that owns
+    #     the route server peer.
+    #
+    #   * `secondary-subnet-id` – The ID of the secondary subnet.
+    #
+    #   * `state` – The state of the route server peer (`create-in-progress`
+    #     \| `create-complete` \| `create-failed` \| `delete-in-progress` \|
+    #     `delete-complete` \| `delete-failed`).
+    #
+    #   * `tag`:&lt;key&gt; - The key/value combination of a tag assigned to
+    #     the resource. Use the tag key in the filter name and the tag value
+    #     as the filter value. For example, to find all resources that have
+    #     a tag with the key `Owner` and the value `TeamA`, specify
+    #     `tag:Owner` for the filter name and `TeamA` for the filter value.
+    #
+    #   * `tag-key` – The key of a tag assigned to the resource. Use this
+    #     filter to find all resources assigned a tag with a specific key,
+    #     regardless of the tag value.
+    #
+    #   * `virtual-edge-network-route-server-peer-arn` – The ARN of the
+    #     route server peer.
+    #
+    #   * `virtual-edge-network-route-server-peer-id` – The ID of the route
+    #     server peer.
+    #   @return [Array<Types::Filter>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return with a single call. To
+    #   retrieve the remaining results, make another call with the returned
+    #   `nextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkRouteServerPeersRequest AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkRouteServerPeersRequest < Struct.new(
+      :virtual_edge_network_route_server_peer_ids,
+      :dry_run,
+      :filters,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] virtual_edge_network_route_server_peers
+    #   Information about the route server peers.
+    #   @return [Array<Types::VirtualEdgeNetworkRouteServerPeer>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to use to retrieve the next page of results. This value is
+    #   `null` when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVirtualEdgeNetworkRouteServerPeersResult AWS API Documentation
+    #
+    class DescribeVirtualEdgeNetworkRouteServerPeersResult < Struct.new(
+      :virtual_edge_network_route_server_peers,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
@@ -58830,6 +60901,18 @@ module Aws::EC2
     #   The type of secondary interface.
     #   @return [String]
     #
+    # @!attribute [rw] ipv_6_addresses
+    #   The IPv6 addresses associated with the secondary interface. This
+    #   value is returned only for secondary interfaces in `virtual-edge`
+    #   secondary networks. A secondary interface in an IPv6 secondary
+    #   subnet has only IPv6 addresses.
+    #   @return [Array<Types::InstanceSecondaryInterfaceIpv6Address>]
+    #
+    # @!attribute [rw] vlan_mode
+    #   The VLAN mode of the secondary interface. This value is returned
+    #   only for secondary interfaces in `virtual-edge` secondary networks.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/InstanceSecondaryInterface AWS API Documentation
     #
     class InstanceSecondaryInterface < Struct.new(
@@ -58842,7 +60925,9 @@ module Aws::EC2
       :status,
       :secondary_subnet_id,
       :secondary_network_id,
-      :interface_type)
+      :interface_type,
+      :ipv_6_addresses,
+      :vlan_mode)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -58876,6 +60961,12 @@ module Aws::EC2
     #   The index of the network card.
     #   @return [Integer]
     #
+    # @!attribute [rw] ena_queue_count
+    #   The number of ENA queues for the secondary interface. This value is
+    #   returned only for secondary interfaces in `virtual-edge` secondary
+    #   networks.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/InstanceSecondaryInterfaceAttachment AWS API Documentation
     #
     class InstanceSecondaryInterfaceAttachment < Struct.new(
@@ -58884,7 +60975,36 @@ module Aws::EC2
       :delete_on_termination,
       :device_index,
       :status,
-      :network_card_index)
+      :network_card_index,
+      :ena_queue_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an IPv6 address assigned to a secondary interface.
+    #
+    # @!attribute [rw] ipv_6_address
+    #   The IPv6 address.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/InstanceSecondaryInterfaceIpv6Address AWS API Documentation
+    #
+    class InstanceSecondaryInterfaceIpv6Address < Struct.new(
+      :ipv_6_address)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an IPv6 address to assign to a secondary interface.
+    #
+    # @!attribute [rw] ipv_6_address
+    #   The IPv6 address.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/InstanceSecondaryInterfaceIpv6AddressRequest AWS API Documentation
+    #
+    class InstanceSecondaryInterfaceIpv6AddressRequest < Struct.new(
+      :ipv_6_address)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -58940,6 +61060,22 @@ module Aws::EC2
     #   interface.
     #   @return [Integer]
     #
+    # @!attribute [rw] ipv_6_addresses
+    #   The IPv6 addresses to assign to the secondary interface. You can
+    #   specify this parameter only for a secondary interface in an IPv6
+    #   secondary subnet. You can't specify both `Ipv6Addresses` and
+    #   `Ipv6AddressCount`. Supported only for `virtual-edge` secondary
+    #   networks.
+    #   @return [Array<Types::InstanceSecondaryInterfaceIpv6AddressRequest>]
+    #
+    # @!attribute [rw] ipv_6_address_count
+    #   The number of IPv6 addresses to assign to the secondary interface.
+    #   The value must be greater than 0. You can specify this parameter
+    #   only for a secondary interface in an IPv6 secondary subnet. You
+    #   can't specify both `Ipv6Addresses` and `Ipv6AddressCount`.
+    #   Supported only for `virtual-edge` secondary networks.
+    #   @return [Integer]
+    #
     # @!attribute [rw] secondary_subnet_id
     #   The ID of the secondary subnet.
     #   @return [String]
@@ -58953,6 +61089,21 @@ module Aws::EC2
     #   secondary interfaces.
     #   @return [Integer]
     #
+    # @!attribute [rw] ena_queue_count
+    #   The number of ENA queues to create for the secondary interface. The
+    #   value must be a power of 2 and can't exceed the maximum for each
+    #   interface. The total for the interfaces on a network card can't
+    #   exceed the network card's maximum. If you don't specify a value,
+    #   Amazon EC2 uses the network card's default. Supported only for
+    #   `virtual-edge` secondary networks.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] vlan_mode
+    #   The VLAN mode of the secondary interface. Required for secondary
+    #   interfaces in `virtual-edge` secondary networks, and not supported
+    #   for secondary interfaces in `rdma` secondary networks.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/InstanceSecondaryInterfaceSpecificationRequest AWS API Documentation
     #
     class InstanceSecondaryInterfaceSpecificationRequest < Struct.new(
@@ -58960,9 +61111,13 @@ module Aws::EC2
       :device_index,
       :private_ip_addresses,
       :private_ip_address_count,
+      :ipv_6_addresses,
+      :ipv_6_address_count,
       :secondary_subnet_id,
       :interface_type,
-      :network_card_index)
+      :network_card_index,
+      :ena_queue_count,
+      :vlan_mode)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -64629,6 +66784,29 @@ module Aws::EC2
     #   The index of the network card.
     #   @return [Integer]
     #
+    # @!attribute [rw] ipv_6_addresses
+    #   The IPv6 addresses to assign to the secondary interface. This value
+    #   is returned only for secondary interfaces in `virtual-edge`
+    #   secondary networks.
+    #   @return [Array<Types::LaunchTemplateSecondaryInterfaceIpv6Address>]
+    #
+    # @!attribute [rw] ipv_6_address_count
+    #   The number of IPv6 addresses to assign to the secondary interface.
+    #   This value is returned only for secondary interfaces in
+    #   `virtual-edge` secondary networks.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] ena_queue_count
+    #   The number of ENA queues to create for the secondary interface. This
+    #   value is returned only for secondary interfaces in `virtual-edge`
+    #   secondary networks.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] vlan_mode
+    #   The VLAN mode of the secondary interface. This value is returned
+    #   only for secondary interfaces in `virtual-edge` secondary networks.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/LaunchTemplateInstanceSecondaryInterfaceSpecification AWS API Documentation
     #
     class LaunchTemplateInstanceSecondaryInterfaceSpecification < Struct.new(
@@ -64638,7 +66816,11 @@ module Aws::EC2
       :private_ip_address_count,
       :secondary_subnet_id,
       :interface_type,
-      :network_card_index)
+      :network_card_index,
+      :ipv_6_addresses,
+      :ipv_6_address_count,
+      :ena_queue_count,
+      :vlan_mode)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -64678,6 +66860,33 @@ module Aws::EC2
     #   The index of the network card.
     #   @return [Integer]
     #
+    # @!attribute [rw] ipv_6_addresses
+    #   The IPv6 addresses to assign to the secondary interface. When you
+    #   launch an instance from the launch template, the same rules apply as
+    #   for `Ipv6Addresses` in
+    #   InstanceSecondaryInterfaceSpecificationRequest.
+    #   @return [Array<Types::LaunchTemplateSecondaryInterfaceIpv6AddressRequest>]
+    #
+    # @!attribute [rw] ipv_6_address_count
+    #   The number of IPv6 addresses to assign to the secondary interface.
+    #   When you launch an instance from the launch template, the same rules
+    #   apply as for `Ipv6AddressCount` in
+    #   InstanceSecondaryInterfaceSpecificationRequest.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] ena_queue_count
+    #   The number of ENA queues to create for the secondary interface. When
+    #   you launch an instance from the launch template, the same rules
+    #   apply as for `EnaQueueCount` in
+    #   InstanceSecondaryInterfaceSpecificationRequest.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] vlan_mode
+    #   The VLAN mode of the secondary interface. When you launch an
+    #   instance from the launch template, the same rules apply as for
+    #   `VlanMode` in InstanceSecondaryInterfaceSpecificationRequest.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest AWS API Documentation
     #
     class LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest < Struct.new(
@@ -64687,7 +66896,11 @@ module Aws::EC2
       :private_ip_address_count,
       :secondary_subnet_id,
       :interface_type,
-      :network_card_index)
+      :network_card_index,
+      :ipv_6_addresses,
+      :ipv_6_address_count,
+      :ena_queue_count,
+      :vlan_mode)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -65061,6 +67274,36 @@ module Aws::EC2
       :hostname_type,
       :enable_resource_name_dns_a_record,
       :enable_resource_name_dns_aaaa_record)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an IPv6 address assigned to a secondary interface in a
+    # launch template.
+    #
+    # @!attribute [rw] ipv_6_address
+    #   The IPv6 address.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/LaunchTemplateSecondaryInterfaceIpv6Address AWS API Documentation
+    #
+    class LaunchTemplateSecondaryInterfaceIpv6Address < Struct.new(
+      :ipv_6_address)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an IPv6 address to assign to a secondary interface in a
+    # launch template.
+    #
+    # @!attribute [rw] ipv_6_address
+    #   The IPv6 address.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/LaunchTemplateSecondaryInterfaceIpv6AddressRequest AWS API Documentation
+    #
+    class LaunchTemplateSecondaryInterfaceIpv6AddressRequest < Struct.new(
+      :ipv_6_address)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -74481,10 +76724,11 @@ module Aws::EC2
     #
     #   * `active`: The firewall inspects traffic for the VPC.
     #
-    #   * `disabling`: AWS is removing the firewall from the VPC.
+    #   * `disabling`: Amazon Web Services is removing the firewall from the
+    #     VPC.
     #
-    #   * `pending`: AWS is setting up the firewall for the VPC. The
-    #     firewall might not inspect traffic yet.
+    #   * `pending`: Amazon Web Services is setting up the firewall for the
+    #     VPC. The firewall might not inspect traffic yet.
     #   @return [String]
     #
     # @!attribute [rw] firewall_mode
@@ -78925,6 +81169,38 @@ module Aws::EC2
     #
     class RejectTransitGatewayPeeringAttachmentResult < Struct.new(
       :transit_gateway_peering_attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] transit_gateway_attachment_id
+    #   The ID of the SSE Connect attachment to reject.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/RejectTransitGatewaySseConnectAttachmentRequest AWS API Documentation
+    #
+    class RejectTransitGatewaySseConnectAttachmentRequest < Struct.new(
+      :transit_gateway_attachment_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] transit_gateway_attachment
+    #   The SSE Connect attachment that you rejected, including its state.
+    #   @return [Types::TransitGatewayAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/RejectTransitGatewaySseConnectAttachmentResult AWS API Documentation
+    #
+    class RejectTransitGatewaySseConnectAttachmentResult < Struct.new(
+      :transit_gateway_attachment)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -85216,6 +87492,18 @@ module Aws::EC2
     #   The tags assigned to the secondary interface.
     #   @return [Array<Types::Tag>]
     #
+    # @!attribute [rw] ipv_6_addresses
+    #   The IPv6 addresses associated with the secondary interface. This
+    #   value is returned only for secondary interfaces in `virtual-edge`
+    #   secondary networks. A secondary interface in an IPv6 secondary
+    #   subnet has only IPv6 addresses.
+    #   @return [Array<Types::SecondaryInterfaceIpv6Address>]
+    #
+    # @!attribute [rw] vlan_mode
+    #   The VLAN mode of the secondary interface. This value is returned
+    #   only for secondary interfaces in `virtual-edge` secondary networks.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryInterface AWS API Documentation
     #
     class SecondaryInterface < Struct.new(
@@ -85233,7 +87521,9 @@ module Aws::EC2
       :secondary_network_type,
       :source_dest_check,
       :status,
-      :tags)
+      :tags,
+      :ipv_6_addresses,
+      :vlan_mode)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -85259,6 +87549,12 @@ module Aws::EC2
     #   The device index of the secondary interface.
     #   @return [Integer]
     #
+    # @!attribute [rw] ena_queue_count
+    #   The number of ENA queues for the secondary interface. This value is
+    #   returned only for secondary interfaces in `virtual-edge` secondary
+    #   networks.
+    #   @return [Integer]
+    #
     # @!attribute [rw] instance_id
     #   The ID of the instance to which the secondary interface is attached.
     #   @return [String]
@@ -85282,6 +87578,7 @@ module Aws::EC2
       :attach_time,
       :delete_on_termination,
       :device_index,
+      :ena_queue_count,
       :instance_id,
       :instance_owner_id,
       :network_card_index,
@@ -85300,6 +87597,20 @@ module Aws::EC2
     #
     class SecondaryInterfaceIpv4Address < Struct.new(
       :private_ip_address)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an IPv6 address assigned to a secondary interface.
+    #
+    # @!attribute [rw] ipv_6_address
+    #   The IPv6 address.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryInterfaceIpv6Address AWS API Documentation
+    #
+    class SecondaryInterfaceIpv6Address < Struct.new(
+      :ipv_6_address)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -85353,6 +87664,11 @@ module Aws::EC2
     #   The type of the secondary network.
     #   @return [String]
     #
+    # @!attribute [rw] vlan_mode
+    #   The VLAN mode of the secondary network. This value is returned only
+    #   for `virtual-edge` secondary networks.
+    #   @return [String]
+    #
     # @!attribute [rw] state
     #   The state of the secondary network.
     #   @return [String]
@@ -85363,12 +87679,27 @@ module Aws::EC2
     #
     # @!attribute [rw] ipv_4_cidr_block_associations
     #   Information about the IPv4 CIDR blocks associated with the secondary
-    #   network.
+    #   network. This value is returned only for `rdma` secondary networks.
     #   @return [Array<Types::SecondaryNetworkIpv4CidrBlockAssociation>]
     #
     # @!attribute [rw] tags
     #   The tags assigned to the secondary network.
     #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] availability_zone
+    #   The Availability Zone of the secondary network. This value is
+    #   returned only for `virtual-edge` secondary networks.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone of the secondary network. This value
+    #   is returned only for `virtual-edge` secondary networks.
+    #   @return [String]
+    #
+    # @!attribute [rw] default_native_vlan
+    #   The default native VLAN ID for the secondary network. This value is
+    #   returned only for `virtual-edge` secondary networks.
+    #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryNetwork AWS API Documentation
     #
@@ -85377,10 +87708,367 @@ module Aws::EC2
       :secondary_network_arn,
       :owner_id,
       :type,
+      :vlan_mode,
       :state,
       :state_reason,
       :ipv_4_cidr_block_associations,
+      :tags,
+      :availability_zone,
+      :availability_zone_id,
+      :default_native_vlan)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a secondary network ACL.
+    #
+    # @!attribute [rw] secondary_network_acl_id
+    #   The ID of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_network_acl_arn
+    #   The Amazon Resource Name (ARN) of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_network_id
+    #   The ID of the secondary network that contains the secondary network
+    #   ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The ID of the Amazon Web Services account that owns the secondary
+    #   network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone
+    #   The Availability Zone of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] address_type
+    #   The address family of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags assigned to the secondary network ACL.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryNetworkAcl AWS API Documentation
+    #
+    class SecondaryNetworkAcl < Struct.new(
+      :secondary_network_acl_id,
+      :secondary_network_acl_arn,
+      :secondary_network_id,
+      :owner_id,
+      :availability_zone_id,
+      :availability_zone,
+      :address_type,
+      :state,
+      :state_reason,
       :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an association between a secondary network ACL and a
+    # secondary subnet.
+    #
+    # @!attribute [rw] secondary_network_acl_association_id
+    #   The ID of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_network_acl_association_arn
+    #   The Amazon Resource Name (ARN) of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_network_acl_id
+    #   The ID of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_subnet_id
+    #   The ID of the secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The ID of the Amazon Web Services account that owns the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone
+    #   The Availability Zone of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags assigned to the association.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryNetworkAclAssociation AWS API Documentation
+    #
+    class SecondaryNetworkAclAssociation < Struct.new(
+      :secondary_network_acl_association_id,
+      :secondary_network_acl_association_arn,
+      :secondary_network_acl_id,
+      :secondary_subnet_id,
+      :owner_id,
+      :availability_zone_id,
+      :availability_zone,
+      :state,
+      :state_reason,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an entry in a secondary network ACL.
+    #
+    # @!attribute [rw] secondary_network_acl_id
+    #   The ID of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] rule_number
+    #   The rule number of the entry. Entries are evaluated in order,
+    #   starting with the lowest rule number.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] protocol
+    #   The protocol number that the entry applies to.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] port_range
+    #   The range of ports that the entry applies to. For a protocol other
+    #   than TCP (protocol 6) or UDP (protocol 17), `from` and `to` are both
+    #   `-1`.
+    #   @return [Types::SecondaryNetworkAclEntryPortRange]
+    #
+    # @!attribute [rw] icmp_type_code
+    #   The ICMP type and code that the entry applies to. Returned only for
+    #   entries that specify the ICMP (protocol 1) or ICMPv6 (protocol 58)
+    #   protocol.
+    #   @return [Types::SecondaryNetworkAclEntryIcmpTypeCode]
+    #
+    # @!attribute [rw] ipv_4_cidr_block
+    #   The IPv4 CIDR block that the entry matches.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_cidr_block
+    #   The IPv6 CIDR block that the entry matches.
+    #   @return [String]
+    #
+    # @!attribute [rw] direction
+    #   The direction of traffic that the entry applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] action
+    #   The action to take on traffic that matches the entry.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The ID of the Amazon Web Services account that owns the secondary
+    #   network ACL.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryNetworkAclEntry AWS API Documentation
+    #
+    class SecondaryNetworkAclEntry < Struct.new(
+      :secondary_network_acl_id,
+      :rule_number,
+      :protocol,
+      :port_range,
+      :icmp_type_code,
+      :ipv_4_cidr_block,
+      :ipv_6_cidr_block,
+      :direction,
+      :action,
+      :owner_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the ICMP type and code that a secondary network ACL entry
+    # applies to.
+    #
+    # @!attribute [rw] code
+    #   The ICMP code. `-1` indicates all codes for the ICMP type.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] type
+    #   The ICMP type. `-1` indicates all types.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryNetworkAclEntryIcmpTypeCode AWS API Documentation
+    #
+    class SecondaryNetworkAclEntryIcmpTypeCode < Struct.new(
+      :code,
+      :type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the ICMP type and code that a secondary network ACL entry
+    # applies to.
+    #
+    # @!attribute [rw] code
+    #   The ICMP code. Specify `-1` for all codes for the ICMP type, or a
+    #   code from 0 to 255. `Code` is required when you specify
+    #   `IcmpTypeCode`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] type
+    #   The ICMP type. Specify `-1` for all types, or a type from 0 to 255.
+    #   `Type` is required when you specify `IcmpTypeCode`.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryNetworkAclEntryIcmpTypeCodeRequest AWS API Documentation
+    #
+    class SecondaryNetworkAclEntryIcmpTypeCodeRequest < Struct.new(
+      :code,
+      :type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the direction and rule number that identify an entry in a
+    # secondary network ACL.
+    #
+    # @!attribute [rw] direction
+    #   The direction of traffic that the entry applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] rule_number
+    #   The rule number of the entry.
+    #
+    #   Constraints: Positive integer from 1 to 32766.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryNetworkAclEntryKeyRequest AWS API Documentation
+    #
+    class SecondaryNetworkAclEntryKeyRequest < Struct.new(
+      :direction,
+      :rule_number)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a range of ports for a secondary network ACL entry.
+    #
+    # @!attribute [rw] from
+    #   The first port in the range, or `-1` (all ports) for a protocol
+    #   other than TCP (protocol 6) or UDP (protocol 17).
+    #   @return [Integer]
+    #
+    # @!attribute [rw] to
+    #   The last port in the range, or `-1` (all ports) for a protocol other
+    #   than TCP (protocol 6) or UDP (protocol 17).
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryNetworkAclEntryPortRange AWS API Documentation
+    #
+    class SecondaryNetworkAclEntryPortRange < Struct.new(
+      :from,
+      :to)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a range of ports for a secondary network ACL entry.
+    #
+    # @!attribute [rw] from
+    #   The first port in the range. Valid values are from 0 to 65535. The
+    #   value must be less than or equal to `To`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] to
+    #   The last port in the range. Valid values are from 0 to 65535.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryNetworkAclEntryPortRangeRequest AWS API Documentation
+    #
+    class SecondaryNetworkAclEntryPortRangeRequest < Struct.new(
+      :from,
+      :to)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an entry to add to a secondary network ACL.
+    #
+    # @!attribute [rw] action
+    #   The action to take on traffic that matches the entry.
+    #   @return [String]
+    #
+    # @!attribute [rw] direction
+    #   The direction of traffic that the entry applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] icmp_type_code
+    #   The ICMP type and code that the entry applies to. An ICMP type and
+    #   code is required for ICMP (protocol 1) and ICMPv6 (protocol 58), and
+    #   isn't accepted for any other protocol.
+    #   @return [Types::SecondaryNetworkAclEntryIcmpTypeCodeRequest]
+    #
+    # @!attribute [rw] ipv_4_cidr_block
+    #   The IPv4 CIDR block that the entry matches. You must specify either
+    #   `Ipv4CidrBlock` or `Ipv6CidrBlock`, but not both, and it must match
+    #   the address family of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_cidr_block
+    #   The IPv6 CIDR block that the entry matches. You must specify either
+    #   `Ipv4CidrBlock` or `Ipv6CidrBlock`, but not both, and it must match
+    #   the address family of the secondary network ACL.
+    #   @return [String]
+    #
+    # @!attribute [rw] port_range
+    #   The range of ports that the entry applies to. A port range is
+    #   required for TCP (protocol 6) and UDP (protocol 17), and isn't
+    #   accepted for any other protocol.
+    #   @return [Types::SecondaryNetworkAclEntryPortRangeRequest]
+    #
+    # @!attribute [rw] protocol
+    #   The protocol number that the entry applies to. Specify `-1` for all
+    #   protocols, or a protocol number from 0 to 255.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] rule_number
+    #   The rule number of the entry. Entries are evaluated in order,
+    #   starting with the lowest rule number.
+    #
+    #   Constraints: Positive integer from 1 to 32766.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondaryNetworkAclEntryRequest AWS API Documentation
+    #
+    class SecondaryNetworkAclEntryRequest < Struct.new(
+      :action,
+      :direction,
+      :icmp_type_code,
+      :ipv_4_cidr_block,
+      :ipv_6_cidr_block,
+      :port_range,
+      :protocol,
+      :rule_number)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -85462,6 +88150,12 @@ module Aws::EC2
     #   The tags assigned to the secondary subnet.
     #   @return [Array<Types::Tag>]
     #
+    # @!attribute [rw] ipv_6_cidr_block_associations
+    #   Information about the IPv6 CIDR blocks associated with the secondary
+    #   subnet. This value is returned only for secondary subnets in
+    #   `virtual-edge` secondary networks.
+    #   @return [Array<Types::SecondarySubnetIpv6CidrBlockAssociation>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondarySubnet AWS API Documentation
     #
     class SecondarySubnet < Struct.new(
@@ -85475,7 +88169,8 @@ module Aws::EC2
       :ipv_4_cidr_block_associations,
       :state,
       :state_reason,
-      :tags)
+      :tags,
+      :ipv_6_cidr_block_associations)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -85503,6 +88198,35 @@ module Aws::EC2
     class SecondarySubnetIpv4CidrBlockAssociation < Struct.new(
       :association_id,
       :cidr_block,
+      :state,
+      :state_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an IPv6 CIDR block associated with a secondary subnet.
+    #
+    # @!attribute [rw] association_id
+    #   The association ID for the IPv6 CIDR block.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_cidr_block
+    #   The IPv6 CIDR block.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the CIDR block association.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the CIDR block association.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/SecondarySubnetIpv6CidrBlockAssociation AWS API Documentation
+    #
+    class SecondarySubnetIpv6CidrBlockAssociation < Struct.new(
+      :association_id,
+      :ipv_6_cidr_block,
       :state,
       :state_reason)
       SENSITIVE = []
@@ -94337,6 +97061,955 @@ module Aws::EC2
       :status,
       :status_message,
       :certificate_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a virtual edge network gateway.
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_id
+    #   The ID of the virtual edge network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_arn
+    #   The Amazon Resource Name (ARN) of the virtual edge network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The ID of the Amazon Web Services account that owns the virtual edge
+    #   network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_network_id
+    #   The ID of the secondary network that contains the virtual edge
+    #   network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone of the virtual edge network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone
+    #   The Availability Zone of the virtual edge network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the virtual edge network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the virtual edge network
+    #   gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags assigned to the virtual edge network gateway.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGateway AWS API Documentation
+    #
+    class VirtualEdgeNetworkGateway < Struct.new(
+      :virtual_edge_network_gateway_id,
+      :virtual_edge_network_gateway_arn,
+      :owner_id,
+      :secondary_network_id,
+      :availability_zone_id,
+      :availability_zone,
+      :state,
+      :state_reason,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an allowed advertisement for a virtual edge network gateway.
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_id
+    #   The ID of the virtual edge network gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipam_pool_id
+    #   The ID of the IPAM pool that manages the CIDR block.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_4_cidr_block
+    #   The IPv4 CIDR block that the virtual edge network gateway is allowed
+    #   to advertise.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_cidr_block
+    #   The IPv6 CIDR block that the virtual edge network gateway is allowed
+    #   to advertise.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The ID of the Amazon Web Services account that owns the allowed
+    #   advertisement.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the allowed advertisement.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the allowed advertisement.
+    #   @return [String]
+    #
+    # @!attribute [rw] types
+    #   The locations where the CIDR block can be advertised.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayAllowedAdvertisement AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayAllowedAdvertisement < Struct.new(
+      :virtual_edge_network_gateway_id,
+      :ipam_pool_id,
+      :ipv_4_cidr_block,
+      :ipv_6_cidr_block,
+      :owner_id,
+      :state,
+      :state_reason,
+      :types)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a static route in a virtual edge network gateway route
+    # table.
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_id
+    #   The ID of the virtual edge network gateway route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_4_destination_cidr_block
+    #   The IPv4 CIDR block used for the destination match.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_destination_cidr_block
+    #   The IPv6 CIDR block used for the destination match.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_type
+    #   The type of target for the route, which determines where the gateway
+    #   forwards matching traffic. Valid values:
+    #
+    #   * `blackhole` – Drops matching traffic.
+    #
+    #   * `internet` – Forwards matching traffic to the internet.
+    #
+    #   * `subnet` – Forwards matching traffic to a secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] targets
+    #   The targets that the route forwards traffic to. A target is one of
+    #   the following:
+    #
+    #   * A blackhole, which drops the traffic.
+    #
+    #   * An IP address.
+    #
+    #   * A secondary subnet.
+    #
+    #   * The internet.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRouteTarget>]
+    #
+    # @!attribute [rw] reachability_scopes
+    #   The reachability scopes of the route, which determine where the
+    #   route is advertised.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] route_preference
+    #   The route preference. The gateway uses the most specific route that
+    #   matches a destination. When routes for the same destination
+    #   conflict, the route with the lowest route preference takes
+    #   precedence. The default is 1 for static routes and 100 for routes
+    #   learned from route server peers.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] mtu
+    #   The maximum transmission unit (MTU), in bytes, for the route. The
+    #   MTU is 1500 for routes with the target type `internet`, and 8500 for
+    #   other routes.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] owner_id
+    #   The ID of the Amazon Web Services account that owns the route.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRoute AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRoute < Struct.new(
+      :virtual_edge_network_gateway_route_table_id,
+      :ipv_4_destination_cidr_block,
+      :ipv_6_destination_cidr_block,
+      :target_type,
+      :targets,
+      :reachability_scopes,
+      :route_preference,
+      :mtu,
+      :owner_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a route in the forwarding information base (FIB) of a
+    # virtual edge network gateway route table.
+    #
+    # @!attribute [rw] ipv_4_destination_cidr_block
+    #   The IPv4 CIDR block used for the destination match.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_destination_cidr_block
+    #   The IPv6 CIDR block used for the destination match.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_type
+    #   The type of target for the route, which determines where the gateway
+    #   forwards matching traffic. Valid values:
+    #
+    #   * `blackhole` – Drops matching traffic.
+    #
+    #   * `internet` – Forwards matching traffic to the internet.
+    #
+    #   * `subnet` – Forwards matching traffic to a secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] targets
+    #   The targets that the route forwards traffic to. A target is one of
+    #   the following:
+    #
+    #   * A blackhole, which drops the traffic.
+    #
+    #   * An IP address.
+    #
+    #   * A secondary subnet.
+    #
+    #   * The internet.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRouteTarget>]
+    #
+    # @!attribute [rw] mtu
+    #   The maximum transmission unit (MTU), in bytes, for the route.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteFibEntry AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteFibEntry < Struct.new(
+      :ipv_4_destination_cidr_block,
+      :ipv_6_destination_cidr_block,
+      :target_type,
+      :targets,
+      :mtu)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a static route to create in a virtual edge network gateway
+    # route table.
+    #
+    # @!attribute [rw] ipv_4_destination_cidr_block
+    #   The IPv4 CIDR block used for the destination match. You must specify
+    #   either `Ipv4DestinationCidrBlock` or `Ipv6DestinationCidrBlock`, but
+    #   not both, and it must match the address family of the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_destination_cidr_block
+    #   The IPv6 CIDR block used for the destination match. You must specify
+    #   either `Ipv4DestinationCidrBlock` or `Ipv6DestinationCidrBlock`, but
+    #   not both, and it must match the address family of the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_type
+    #   The type of target for the route, which determines where the gateway
+    #   forwards matching traffic. Valid values:
+    #
+    #   * `blackhole` – Drops matching traffic.
+    #
+    #   * `internet` – Forwards matching traffic to the internet.
+    #
+    #   * `subnet` – Forwards matching traffic to a secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] targets
+    #   The targets of the route. For the target type `subnet`, you must
+    #   specify at least one target. For the target types `blackhole` and
+    #   `internet`, you can't specify targets.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRouteTargetRequest>]
+    #
+    # @!attribute [rw] reachability_scopes
+    #   The reachability scopes of the route, which determine where the
+    #   route is advertised. You can specify reachability scopes only for
+    #   routes with the target type `subnet`. If you don't specify a
+    #   reachability scope, the route isn't advertised.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] route_preference
+    #   The route preference. The gateway uses the most specific route that
+    #   matches a destination. When routes for the same destination
+    #   conflict, the route with the lowest route preference takes
+    #   precedence. Valid values are from 0 to 255. The default is 1.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteRequest AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteRequest < Struct.new(
+      :ipv_4_destination_cidr_block,
+      :ipv_6_destination_cidr_block,
+      :target_type,
+      :targets,
+      :reachability_scopes,
+      :route_preference)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a route in the routing information base (RIB) of a virtual
+    # edge network gateway route table.
+    #
+    # @!attribute [rw] ipv_4_destination_cidr_block
+    #   The IPv4 CIDR block used for the destination match.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_destination_cidr_block
+    #   The IPv6 CIDR block used for the destination match.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_type
+    #   The type of target for the route, which determines where the gateway
+    #   forwards matching traffic. Valid values:
+    #
+    #   * `blackhole` – Drops matching traffic.
+    #
+    #   * `internet` – Forwards matching traffic to the internet.
+    #
+    #   * `subnet` – Forwards matching traffic to a secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] targets
+    #   The targets that the route forwards traffic to. A target is one of
+    #   the following:
+    #
+    #   * A blackhole, which drops the traffic.
+    #
+    #   * An IP address.
+    #
+    #   * A secondary subnet.
+    #
+    #   * The internet.
+    #   @return [Array<Types::VirtualEdgeNetworkGatewayRouteTarget>]
+    #
+    # @!attribute [rw] announcement_target
+    #   The highest target to which the route is announced. `local`
+    #   announces the route within the virtual edge network only.
+    #   `aws-global-network` also announces it to the Amazon Web Services
+    #   global network. `internet` also announces it to the internet.
+    #   @return [String]
+    #
+    # @!attribute [rw] border_scope
+    #   The scope of the route announcement on the Amazon Web Services
+    #   network. `region` announces it within the edge location's Amazon
+    #   Web Services Region. `continental` announces it within the edge
+    #   location's continent. `global` announces it worldwide.
+    #   @return [String]
+    #
+    # @!attribute [rw] internet_scope
+    #   The scope of the route announcement on the internet. `city`
+    #   announces it to the internet from the edge location's metro only.
+    #   @return [String]
+    #
+    # @!attribute [rw] prepend_count
+    #   The number of times the AS path is prepended for the route, from 1
+    #   to 3. The value is 0 for blackhole routes.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] route_preference
+    #   The route preference of the route.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] origin
+    #   The origin of the route. Valid values:
+    #
+    #   * `create-virtual-edge-network-gateway-route` – A static route.
+    #
+    #   * `route-server-peer-endpoint-1` – A route learned from a route
+    #     server peer on route server endpoint 1.
+    #
+    #   * `route-server-peer-endpoint-2` – A route learned from a route
+    #     server peer on route server endpoint 2.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of a route learned from a route server peer. Valid
+    #   values:
+    #
+    #   * `active` – Both route server endpoints report the same route.
+    #
+    #   * `mismatch` – Only one route server endpoint reports the route, or
+    #     the endpoints report different versions of it.
+    #
+    #   Static routes don't have a status.
+    #   @return [String]
+    #
+    # @!attribute [rw] as_path_length
+    #   The length of the BGP AS path of the route.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] med
+    #   The BGP multi-exit discriminator (MED) of the route.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] local_pref
+    #   The BGP local preference of the route.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] mtu
+    #   The maximum transmission unit (MTU), in bytes, for the route.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] filtered
+    #   Indicates whether the route is filtered out of the forwarding
+    #   information base (FIB).
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] filtered_reason
+    #   The reason that the route is filtered out of the FIB.
+    #
+    #   * `another-route-preferred` – BGP best-path selection prefers
+    #     another route for the same prefix (higher local preference,
+    #     shorter AS path, or lower MED).
+    #
+    #   * `bogon-or-martian` – The route is for a bogon or martian prefix
+    #     (an address range that shouldn't appear on the public internet)
+    #     and is announced beyond the virtual edge network. Bogon prefixes
+    #     include 0.0.0.0/0, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8,
+    #     169.254.0.0/16, 172.16.0.0/12, 192.0.2.0/24, 192.168.0.0/16,
+    #     198.51.100.0/24, 203.0.113.0/24, 240.0.0.0/4, ::/0, 2001:db8::/32,
+    #     and fc00::/7.
+    #
+    #   * `dampened` – The route is suppressed because it was repeatedly
+    #     announced and withdrawn.
+    #
+    #   * `internal-error` – The route is filtered because of an internal
+    #     error.
+    #
+    #   * `invalid-prepend-value` – The AS path prepend value is invalid.
+    #     The prepend value must be between 1 and 3.
+    #
+    #   * `invalid-scope-community-value` – The route carries a community
+    #     with ASN 16509 and an unsupported function or value, or a public
+    #     prefix doesn't carry an announcement community. The supported
+    #     announcement communities are `16509:1:1000000`, `16509:1:2100000`,
+    #     `16509:1:2200000`, `16509:1:2300000`, `16509:1:3110000`,
+    #     `16509:1:3210000`, and `16509:1:3310000`.
+    #
+    #   * `prefix-length-exceeded` – The route is more specific than the
+    #     maximum prefix length of the route filter or the maximum prefix
+    #     length for its announcement target. The maximum prefix length for
+    #     IPv4 is /32 for `local`, /28 for `aws-global-network`, and /24 for
+    #     `internet`. For IPv6, the maximum prefix length is /128 for
+    #     `local`, /64 for `aws-global-network`, and /48 for `internet`.
+    #
+    #   * `prefix-limit-exceeded` – The secondary network has reached the
+    #     maximum number of routes learned from route server peers for the
+    #     announcement target.
+    #
+    #   * `prefix-not-allowed` – The route is for a public prefix that
+    #     isn't covered by an allowed advertisement of the virtual edge
+    #     network gateway.
+    #
+    #   * `private-prefix-requires-community` – The route is for a private
+    #     prefix and isn't limited to the virtual edge network. Private
+    #     prefixes are 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, and
+    #     100.64.0.0/10 for IPv4, and unique local address prefixes in
+    #     fd00::/8 outside fd00::/16 for IPv6. A private prefix must carry
+    #     the `NO_EXPORT` community, the blackhole community `65535:666`, or
+    #     the community `16509:1:1000000`.
+    #
+    #   * `route-propagation-disabled` – Route propagation is disabled for
+    #     the route table association.
+    #
+    #   * `transit-violation` – A prefix learned from Direct Connect is
+    #     re-advertised beyond the virtual edge network.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteRibEntry AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteRibEntry < Struct.new(
+      :ipv_4_destination_cidr_block,
+      :ipv_6_destination_cidr_block,
+      :target_type,
+      :targets,
+      :announcement_target,
+      :border_scope,
+      :internet_scope,
+      :prepend_count,
+      :route_preference,
+      :origin,
+      :status,
+      :as_path_length,
+      :med,
+      :local_pref,
+      :mtu,
+      :filtered,
+      :filtered_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a virtual edge network gateway route table.
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_id
+    #   The ID of the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_arn
+    #   The Amazon Resource Name (ARN) of the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_id
+    #   The ID of the virtual edge network gateway that contains the route
+    #   table.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The ID of the Amazon Web Services account that owns the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] address_type
+    #   The address family of the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone of the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone
+    #   The Availability Zone of the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags assigned to the route table.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteTable AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteTable < Struct.new(
+      :virtual_edge_network_gateway_route_table_id,
+      :virtual_edge_network_gateway_route_table_arn,
+      :virtual_edge_network_gateway_id,
+      :owner_id,
+      :address_type,
+      :availability_zone_id,
+      :availability_zone,
+      :state,
+      :state_reason,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an association between a virtual edge network gateway route
+    # table and a secondary subnet.
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_association_id
+    #   The ID of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_association_arn
+    #   The Amazon Resource Name (ARN) of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_gateway_route_table_id
+    #   The ID of the virtual edge network gateway route table.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_subnet_id
+    #   The ID of the secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The ID of the Amazon Web Services account that owns the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone
+    #   The Availability Zone of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] bgp_options
+    #   The BGP options for routes advertised by route server peers in the
+    #   secondary subnet.
+    #   @return [Types::VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions]
+    #
+    # @!attribute [rw] state
+    #   The state of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags assigned to the association.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteTableAssociation AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteTableAssociation < Struct.new(
+      :virtual_edge_network_gateway_route_table_association_id,
+      :virtual_edge_network_gateway_route_table_association_arn,
+      :virtual_edge_network_gateway_route_table_id,
+      :secondary_subnet_id,
+      :owner_id,
+      :availability_zone_id,
+      :availability_zone,
+      :bgp_options,
+      :state,
+      :state_reason,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the BGP options for routes advertised by route server peers
+    # in the associated secondary subnet.
+    #
+    # @!attribute [rw] route_propagation_enabled
+    #   Indicates whether routes that route server peers advertise are
+    #   propagated to the forwarding information base (FIB).
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] route_filter
+    #   The route filter for routes that route server peers advertise.
+    #   @return [Types::VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions < Struct.new(
+      :route_propagation_enabled,
+      :route_filter)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the BGP options for routes advertised by route server peers
+    # in the associated secondary subnet.
+    #
+    # @!attribute [rw] route_propagation_enabled
+    #   Indicates whether to propagate routes that route server peers
+    #   advertise to the forwarding information base (FIB). If `false`,
+    #   route server peers can establish BGP sessions and their routes are
+    #   added to the routing information base (RIB), but the routes are
+    #   filtered out of the FIB. The default is `true`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] route_filter
+    #   The route filter for routes that route server peers advertise.
+    #   @return [Types::VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest < Struct.new(
+      :route_propagation_enabled,
+      :route_filter)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a route filter for a virtual edge network gateway route
+    # table association.
+    #
+    # @!attribute [rw] max_prefix_length
+    #   The maximum prefix length of routes that route server peers can
+    #   advertise. Routes that are more specific are filtered out of the
+    #   forwarding information base (FIB).
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter < Struct.new(
+      :max_prefix_length)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a route filter for a virtual edge network gateway route
+    # table association.
+    #
+    # @!attribute [rw] max_prefix_length
+    #   The maximum prefix length of routes that route server peers can
+    #   advertise. Routes that are more specific are filtered out of the
+    #   forwarding information base (FIB). For IPv4 route tables, the value
+    #   must be between 12 and 28. For IPv6 route tables, the value must be
+    #   between 44 and 64. If you don't specify a value, no maximum prefix
+    #   length applies.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest < Struct.new(
+      :max_prefix_length)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a target of a virtual edge network gateway route.
+    #
+    # @!attribute [rw] secondary_subnet_id
+    #   The ID of the secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_interface_id
+    #   The ID of the secondary interface.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_4_address
+    #   The IPv4 address of the target.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_address
+    #   The IPv6 address of the target.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the target.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteTarget AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteTarget < Struct.new(
+      :secondary_subnet_id,
+      :secondary_interface_id,
+      :ipv_4_address,
+      :ipv_6_address,
+      :weight)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a target of a virtual edge network gateway route.
+    #
+    # @!attribute [rw] secondary_subnet_id
+    #   The ID of the secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_interface_id
+    #   The ID of the secondary interface.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_4_address
+    #   The IPv4 address of the target.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_address
+    #   The IPv6 address of the target.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the target. A weight of 1 sends traffic to the target.
+    #   A weight of 0 stops sending traffic to the target. The default is 1.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkGatewayRouteTargetRequest AWS API Documentation
+    #
+    class VirtualEdgeNetworkGatewayRouteTargetRequest < Struct.new(
+      :secondary_subnet_id,
+      :secondary_interface_id,
+      :ipv_4_address,
+      :ipv_6_address,
+      :weight)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a virtual edge network route server peer. Routes that your
+    # instances advertise over its BGP sessions are added to the routing
+    # information base (RIB) of the associated gateway route table.
+    #
+    # @!attribute [rw] virtual_edge_network_route_server_peer_id
+    #   The ID of the route server peer.
+    #   @return [String]
+    #
+    # @!attribute [rw] virtual_edge_network_route_server_peer_arn
+    #   The Amazon Resource Name (ARN) of the route server peer.
+    #   @return [String]
+    #
+    # @!attribute [rw] secondary_subnet_id
+    #   The ID of the secondary subnet.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_id
+    #   The ID of the Amazon Web Services account that owns the route server
+    #   peer.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone of the route server peer.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone
+    #   The Availability Zone of the route server peer.
+    #   @return [String]
+    #
+    # @!attribute [rw] amazon_side_asn
+    #   The autonomous system number (ASN) for the Amazon side of the BGP
+    #   session.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] ipv_4_peer_address_range
+    #   The IPv4 CIDR block of the instance IP addresses that are authorized
+    #   to establish BGP sessions with the route server endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] ipv_6_peer_address_range
+    #   The IPv6 CIDR block of the instance IP addresses that are authorized
+    #   to establish BGP sessions with the route server endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] bgp_options
+    #   The BGP options for the route server peer.
+    #   @return [Types::VirtualEdgeNetworkRouteServerPeerBgpOptions]
+    #
+    # @!attribute [rw] state
+    #   The state of the route server peer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the route server peer.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags assigned to the route server peer.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] route_server_endpoint
+    #   The route server endpoint that the route server peer connects to.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkRouteServerPeer AWS API Documentation
+    #
+    class VirtualEdgeNetworkRouteServerPeer < Struct.new(
+      :virtual_edge_network_route_server_peer_id,
+      :virtual_edge_network_route_server_peer_arn,
+      :secondary_subnet_id,
+      :owner_id,
+      :availability_zone_id,
+      :availability_zone,
+      :amazon_side_asn,
+      :ipv_4_peer_address_range,
+      :ipv_6_peer_address_range,
+      :bgp_options,
+      :state,
+      :state_reason,
+      :tags,
+      :route_server_endpoint)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the Bidirectional Forwarding Detection (BFD) configuration
+    # for a virtual edge network route server peer.
+    #
+    # @!attribute [rw] duration
+    #   The minimum interval, in milliseconds, between BFD control packets.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] multiplier
+    #   The number of consecutive BFD control packets that can be missed
+    #   before the peer is considered unavailable.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkRouteServerPeerBfdConfiguration AWS API Documentation
+    #
+    class VirtualEdgeNetworkRouteServerPeerBfdConfiguration < Struct.new(
+      :duration,
+      :multiplier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the Bidirectional Forwarding Detection (BFD) configuration
+    # for a virtual edge network route server peer.
+    #
+    # @!attribute [rw] duration
+    #   The minimum interval, in milliseconds, between BFD control packets.
+    #   Valid values are from 100 to 30000. The default is 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] multiplier
+    #   The number of consecutive BFD control packets that can be missed
+    #   before the peer is considered unavailable. Valid values are from 3
+    #   to 10. The default is 3.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest AWS API Documentation
+    #
+    class VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest < Struct.new(
+      :duration,
+      :multiplier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the BGP options for a virtual edge network route server
+    # peer.
+    #
+    # @!attribute [rw] peer_asn
+    #   The autonomous system number (ASN) of the peer.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] peer_liveness_detection
+    #   The method used to detect whether the peer is available.
+    #   @return [String]
+    #
+    # @!attribute [rw] bfd_configuration
+    #   The BFD configuration for the peer.
+    #   @return [Types::VirtualEdgeNetworkRouteServerPeerBfdConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkRouteServerPeerBgpOptions AWS API Documentation
+    #
+    class VirtualEdgeNetworkRouteServerPeerBgpOptions < Struct.new(
+      :peer_asn,
+      :peer_liveness_detection,
+      :bfd_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the BGP options for a virtual edge network route server
+    # peer.
+    #
+    # @!attribute [rw] peer_asn
+    #   The autonomous system number (ASN) of the peer. The ASN must be a
+    #   private ASN in the range 64512-65534 or 4200000000-4294967294.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] peer_liveness_detection
+    #   The method used to detect whether the peer is available. The default
+    #   is `bgp-keepalive`.
+    #   @return [String]
+    #
+    # @!attribute [rw] bfd_configuration
+    #   The BFD configuration for the peer. You can specify this only when
+    #   `PeerLivenessDetection` is `bfd`.
+    #   @return [Types::VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest AWS API Documentation
+    #
+    class VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest < Struct.new(
+      :peer_asn,
+      :peer_liveness_detection,
+      :bfd_configuration)
       SENSITIVE = []
       include Aws::Structure
     end

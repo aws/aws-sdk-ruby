@@ -1,6 +1,21 @@
 Unreleased Changes
 ------------------
 
+3.285.0 (2026-11-29)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-credentialbrokercontrol` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-credentialbroker` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-cloudextensions` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-backupexternal` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-appmonetization` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-appconfigcloudextension` gem.
+
 3.284.0 (2026-11-25)
 ------------------
 

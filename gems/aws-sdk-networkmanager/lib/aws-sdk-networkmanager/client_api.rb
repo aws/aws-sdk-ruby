@@ -150,6 +150,12 @@ module Aws::NetworkManager
     CreateSiteResponse = Shapes::StructureShape.new(name: 'CreateSiteResponse')
     CreateSiteToSiteVpnAttachmentRequest = Shapes::StructureShape.new(name: 'CreateSiteToSiteVpnAttachmentRequest')
     CreateSiteToSiteVpnAttachmentResponse = Shapes::StructureShape.new(name: 'CreateSiteToSiteVpnAttachmentResponse')
+    CreateSseConnectAttachmentRequest = Shapes::StructureShape.new(name: 'CreateSseConnectAttachmentRequest')
+    CreateSseConnectAttachmentResponse = Shapes::StructureShape.new(name: 'CreateSseConnectAttachmentResponse')
+    CreateSseConnectRequest = Shapes::StructureShape.new(name: 'CreateSseConnectRequest')
+    CreateSseConnectResponse = Shapes::StructureShape.new(name: 'CreateSseConnectResponse')
+    CreateSseConnectTransitGatewayAttachmentRequest = Shapes::StructureShape.new(name: 'CreateSseConnectTransitGatewayAttachmentRequest')
+    CreateSseConnectTransitGatewayAttachmentResponse = Shapes::StructureShape.new(name: 'CreateSseConnectTransitGatewayAttachmentResponse')
     CreateTransitGatewayPeeringRequest = Shapes::StructureShape.new(name: 'CreateTransitGatewayPeeringRequest')
     CreateTransitGatewayPeeringResponse = Shapes::StructureShape.new(name: 'CreateTransitGatewayPeeringResponse')
     CreateTransitGatewayRouteTableAttachmentRequest = Shapes::StructureShape.new(name: 'CreateTransitGatewayRouteTableAttachmentRequest')
@@ -188,6 +194,10 @@ module Aws::NetworkManager
     DeleteResourcePolicyResponse = Shapes::StructureShape.new(name: 'DeleteResourcePolicyResponse')
     DeleteSiteRequest = Shapes::StructureShape.new(name: 'DeleteSiteRequest')
     DeleteSiteResponse = Shapes::StructureShape.new(name: 'DeleteSiteResponse')
+    DeleteSseConnectRequest = Shapes::StructureShape.new(name: 'DeleteSseConnectRequest')
+    DeleteSseConnectResponse = Shapes::StructureShape.new(name: 'DeleteSseConnectResponse')
+    DeleteSseConnectTransitGatewayAttachmentRequest = Shapes::StructureShape.new(name: 'DeleteSseConnectTransitGatewayAttachmentRequest')
+    DeleteSseConnectTransitGatewayAttachmentResponse = Shapes::StructureShape.new(name: 'DeleteSseConnectTransitGatewayAttachmentResponse')
     DeregisterTransitGatewayRequest = Shapes::StructureShape.new(name: 'DeregisterTransitGatewayRequest')
     DeregisterTransitGatewayResponse = Shapes::StructureShape.new(name: 'DeregisterTransitGatewayResponse')
     DescribeGlobalNetworksRequest = Shapes::StructureShape.new(name: 'DescribeGlobalNetworksRequest')
@@ -210,6 +220,7 @@ module Aws::NetworkManager
     DisassociateLinkResponse = Shapes::StructureShape.new(name: 'DisassociateLinkResponse')
     DisassociateTransitGatewayConnectPeerRequest = Shapes::StructureShape.new(name: 'DisassociateTransitGatewayConnectPeerRequest')
     DisassociateTransitGatewayConnectPeerResponse = Shapes::StructureShape.new(name: 'DisassociateTransitGatewayConnectPeerResponse')
+    DryRunOperation = Shapes::StructureShape.new(name: 'DryRunOperation')
     EdgeOverride = Shapes::StructureShape.new(name: 'EdgeOverride')
     EdgeSet = Shapes::ListShape.new(name: 'EdgeSet')
     EdgeSetList = Shapes::ListShape.new(name: 'EdgeSetList')
@@ -274,6 +285,14 @@ module Aws::NetworkManager
     GetSiteToSiteVpnAttachmentResponse = Shapes::StructureShape.new(name: 'GetSiteToSiteVpnAttachmentResponse')
     GetSitesRequest = Shapes::StructureShape.new(name: 'GetSitesRequest')
     GetSitesResponse = Shapes::StructureShape.new(name: 'GetSitesResponse')
+    GetSseConnectAttachmentRequest = Shapes::StructureShape.new(name: 'GetSseConnectAttachmentRequest')
+    GetSseConnectAttachmentResponse = Shapes::StructureShape.new(name: 'GetSseConnectAttachmentResponse')
+    GetSseConnectRequest = Shapes::StructureShape.new(name: 'GetSseConnectRequest')
+    GetSseConnectResponse = Shapes::StructureShape.new(name: 'GetSseConnectResponse')
+    GetSseConnectRoutesRequest = Shapes::StructureShape.new(name: 'GetSseConnectRoutesRequest')
+    GetSseConnectRoutesResponse = Shapes::StructureShape.new(name: 'GetSseConnectRoutesResponse')
+    GetSseConnectTransitGatewayAttachmentRequest = Shapes::StructureShape.new(name: 'GetSseConnectTransitGatewayAttachmentRequest')
+    GetSseConnectTransitGatewayAttachmentResponse = Shapes::StructureShape.new(name: 'GetSseConnectTransitGatewayAttachmentResponse')
     GetTransitGatewayConnectPeerAssociationsRequest = Shapes::StructureShape.new(name: 'GetTransitGatewayConnectPeerAssociationsRequest')
     GetTransitGatewayConnectPeerAssociationsResponse = Shapes::StructureShape.new(name: 'GetTransitGatewayConnectPeerAssociationsResponse')
     GetTransitGatewayPeeringRequest = Shapes::StructureShape.new(name: 'GetTransitGatewayPeeringRequest')
@@ -330,6 +349,12 @@ module Aws::NetworkManager
     ListOrganizationServiceAccessStatusResponse = Shapes::StructureShape.new(name: 'ListOrganizationServiceAccessStatusResponse')
     ListPeeringsRequest = Shapes::StructureShape.new(name: 'ListPeeringsRequest')
     ListPeeringsResponse = Shapes::StructureShape.new(name: 'ListPeeringsResponse')
+    ListSSERegionsRequest = Shapes::StructureShape.new(name: 'ListSSERegionsRequest')
+    ListSSERegionsResponse = Shapes::StructureShape.new(name: 'ListSSERegionsResponse')
+    ListSseConnectTransitGatewayAttachmentsRequest = Shapes::StructureShape.new(name: 'ListSseConnectTransitGatewayAttachmentsRequest')
+    ListSseConnectTransitGatewayAttachmentsResponse = Shapes::StructureShape.new(name: 'ListSseConnectTransitGatewayAttachmentsResponse')
+    ListSseConnectsRequest = Shapes::StructureShape.new(name: 'ListSseConnectsRequest')
+    ListSseConnectsResponse = Shapes::StructureShape.new(name: 'ListSseConnectsResponse')
     ListTagsForResourceRequest = Shapes::StructureShape.new(name: 'ListTagsForResourceRequest')
     ListTagsForResourceResponse = Shapes::StructureShape.new(name: 'ListTagsForResourceResponse')
     Location = Shapes::StructureShape.new(name: 'Location')
@@ -436,6 +461,40 @@ module Aws::NetworkManager
     SiteList = Shapes::ListShape.new(name: 'SiteList')
     SiteState = Shapes::StringShape.new(name: 'SiteState')
     SiteToSiteVpnAttachment = Shapes::StructureShape.new(name: 'SiteToSiteVpnAttachment')
+    SseConnect = Shapes::StructureShape.new(name: 'SseConnect')
+    SseConnectArn = Shapes::StringShape.new(name: 'SseConnectArn')
+    SseConnectAttachment = Shapes::StructureShape.new(name: 'SseConnectAttachment')
+    SseConnectAttachmentRegion = Shapes::StructureShape.new(name: 'SseConnectAttachmentRegion')
+    SseConnectAttachmentRegionList = Shapes::ListShape.new(name: 'SseConnectAttachmentRegionList')
+    SseConnectId = Shapes::StringShape.new(name: 'SseConnectId')
+    SseConnectList = Shapes::ListShape.new(name: 'SseConnectList')
+    SseConnectPartnerLinkStatus = Shapes::StringShape.new(name: 'SseConnectPartnerLinkStatus')
+    SseConnectPeerHealthStatus = Shapes::StringShape.new(name: 'SseConnectPeerHealthStatus')
+    SseConnectRoute = Shapes::StructureShape.new(name: 'SseConnectRoute')
+    SseConnectRouteCidrMatchList = Shapes::ListShape.new(name: 'SseConnectRouteCidrMatchList')
+    SseConnectRouteDestination = Shapes::StructureShape.new(name: 'SseConnectRouteDestination')
+    SseConnectRouteDestinationFilterMap = Shapes::MapShape.new(name: 'SseConnectRouteDestinationFilterMap')
+    SseConnectRouteDestinationList = Shapes::ListShape.new(name: 'SseConnectRouteDestinationList')
+    SseConnectRouteFilterValues = Shapes::ListShape.new(name: 'SseConnectRouteFilterValues')
+    SseConnectRouteList = Shapes::ListShape.new(name: 'SseConnectRouteList')
+    SseConnectRouteSource = Shapes::StringShape.new(name: 'SseConnectRouteSource')
+    SseConnectSseRegion = Shapes::StructureShape.new(name: 'SseConnectSseRegion')
+    SseConnectState = Shapes::StringShape.new(name: 'SseConnectState')
+    SseConnectTransitGatewayAttachment = Shapes::StructureShape.new(name: 'SseConnectTransitGatewayAttachment')
+    SseConnectTransitGatewayAttachmentArn = Shapes::StringShape.new(name: 'SseConnectTransitGatewayAttachmentArn')
+    SseConnectTransitGatewayAttachmentId = Shapes::StringShape.new(name: 'SseConnectTransitGatewayAttachmentId')
+    SseConnectTransitGatewayAttachmentList = Shapes::ListShape.new(name: 'SseConnectTransitGatewayAttachmentList')
+    SseConnectTransitGatewayAttachmentState = Shapes::StringShape.new(name: 'SseConnectTransitGatewayAttachmentState')
+    SseConnectTransitGatewayAttachmentStateReason = Shapes::StructureShape.new(name: 'SseConnectTransitGatewayAttachmentStateReason')
+    SseConnectTransitGatewayAttachmentStateReasonCode = Shapes::StringShape.new(name: 'SseConnectTransitGatewayAttachmentStateReasonCode')
+    SseLicenseModel = Shapes::StringShape.new(name: 'SseLicenseModel')
+    SseRegionList = Shapes::ListShape.new(name: 'SseRegionList')
+    SseRegionNameList = Shapes::ListShape.new(name: 'SseRegionNameList')
+    SseRouteCoreNetworkDestination = Shapes::StructureShape.new(name: 'SseRouteCoreNetworkDestination')
+    SseRouteSseDestination = Shapes::StructureShape.new(name: 'SseRouteSseDestination')
+    SseRouteTransitGatewayDestination = Shapes::StructureShape.new(name: 'SseRouteTransitGatewayDestination')
+    SseRouteType = Shapes::StringShape.new(name: 'SseRouteType')
+    SseVendor = Shapes::StringShape.new(name: 'SseVendor')
     StartOrganizationServiceAccessUpdateRequest = Shapes::StructureShape.new(name: 'StartOrganizationServiceAccessUpdateRequest')
     StartOrganizationServiceAccessUpdateResponse = Shapes::StructureShape.new(name: 'StartOrganizationServiceAccessUpdateResponse')
     StartRouteAnalysisRequest = Shapes::StructureShape.new(name: 'StartRouteAnalysisRequest')
@@ -490,6 +549,8 @@ module Aws::NetworkManager
     UpdateNetworkResourceMetadataResponse = Shapes::StructureShape.new(name: 'UpdateNetworkResourceMetadataResponse')
     UpdateSiteRequest = Shapes::StructureShape.new(name: 'UpdateSiteRequest')
     UpdateSiteResponse = Shapes::StructureShape.new(name: 'UpdateSiteResponse')
+    UpdateSseConnectRequest = Shapes::StructureShape.new(name: 'UpdateSseConnectRequest')
+    UpdateSseConnectResponse = Shapes::StructureShape.new(name: 'UpdateSseConnectResponse')
     UpdateVpcAttachmentRequest = Shapes::StructureShape.new(name: 'UpdateVpcAttachmentRequest')
     UpdateVpcAttachmentResponse = Shapes::StructureShape.new(name: 'UpdateVpcAttachmentResponse')
     ValidationException = Shapes::StructureShape.new(name: 'ValidationException')
@@ -1036,6 +1097,37 @@ module Aws::NetworkManager
     CreateSiteToSiteVpnAttachmentResponse.add_member(:site_to_site_vpn_attachment, Shapes::ShapeRef.new(shape: SiteToSiteVpnAttachment, location_name: "SiteToSiteVpnAttachment"))
     CreateSiteToSiteVpnAttachmentResponse.struct_class = Types::CreateSiteToSiteVpnAttachmentResponse
 
+    CreateSseConnectAttachmentRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location_name: "CoreNetworkId"))
+    CreateSseConnectAttachmentRequest.add_member(:sse_connect_arn, Shapes::ShapeRef.new(shape: SseConnectArn, required: true, location_name: "SseConnectArn"))
+    CreateSseConnectAttachmentRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateSseConnectAttachmentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateSseConnectAttachmentRequest.struct_class = Types::CreateSseConnectAttachmentRequest
+
+    CreateSseConnectAttachmentResponse.add_member(:sse_connect_attachment, Shapes::ShapeRef.new(shape: SseConnectAttachment, location_name: "SseConnectAttachment"))
+    CreateSseConnectAttachmentResponse.struct_class = Types::CreateSseConnectAttachmentResponse
+
+    CreateSseConnectRequest.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
+    CreateSseConnectRequest.add_member(:sse_regions, Shapes::ShapeRef.new(shape: SseRegionNameList, required: true, location_name: "SseRegions"))
+    CreateSseConnectRequest.add_member(:sse_vendor, Shapes::ShapeRef.new(shape: SseVendor, required: true, location_name: "SseVendor"))
+    CreateSseConnectRequest.add_member(:sse_license_model, Shapes::ShapeRef.new(shape: SseLicenseModel, location_name: "SseLicenseModel"))
+    CreateSseConnectRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun", metadata: {"box" => true}))
+    CreateSseConnectRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateSseConnectRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateSseConnectRequest.struct_class = Types::CreateSseConnectRequest
+
+    CreateSseConnectResponse.add_member(:sse_connect, Shapes::ShapeRef.new(shape: SseConnect, location_name: "SseConnect"))
+    CreateSseConnectResponse.struct_class = Types::CreateSseConnectResponse
+
+    CreateSseConnectTransitGatewayAttachmentRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, required: true, location_name: "SseConnectId"))
+    CreateSseConnectTransitGatewayAttachmentRequest.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, required: true, location_name: "TransitGatewayArn"))
+    CreateSseConnectTransitGatewayAttachmentRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun", metadata: {"box" => true}))
+    CreateSseConnectTransitGatewayAttachmentRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateSseConnectTransitGatewayAttachmentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateSseConnectTransitGatewayAttachmentRequest.struct_class = Types::CreateSseConnectTransitGatewayAttachmentRequest
+
+    CreateSseConnectTransitGatewayAttachmentResponse.add_member(:sse_connect_transit_gateway_attachment, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachment, location_name: "SseConnectTransitGatewayAttachment"))
+    CreateSseConnectTransitGatewayAttachmentResponse.struct_class = Types::CreateSseConnectTransitGatewayAttachmentResponse
+
     CreateTransitGatewayPeeringRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location_name: "CoreNetworkId"))
     CreateTransitGatewayPeeringRequest.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, required: true, location_name: "TransitGatewayArn"))
     CreateTransitGatewayPeeringRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
@@ -1164,6 +1256,20 @@ module Aws::NetworkManager
     DeleteSiteResponse.add_member(:site, Shapes::ShapeRef.new(shape: Site, location_name: "Site"))
     DeleteSiteResponse.struct_class = Types::DeleteSiteResponse
 
+    DeleteSseConnectRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, required: true, location: "uri", location_name: "SseConnectId"))
+    DeleteSseConnectRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location: "querystring", location_name: "dryRun", metadata: {"box" => true}))
+    DeleteSseConnectRequest.struct_class = Types::DeleteSseConnectRequest
+
+    DeleteSseConnectResponse.add_member(:sse_connect, Shapes::ShapeRef.new(shape: SseConnect, location_name: "SseConnect"))
+    DeleteSseConnectResponse.struct_class = Types::DeleteSseConnectResponse
+
+    DeleteSseConnectTransitGatewayAttachmentRequest.add_member(:sse_connect_transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentId, required: true, location: "uri", location_name: "SseConnectTransitGatewayAttachmentId"))
+    DeleteSseConnectTransitGatewayAttachmentRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location: "querystring", location_name: "dryRun", metadata: {"box" => true}))
+    DeleteSseConnectTransitGatewayAttachmentRequest.struct_class = Types::DeleteSseConnectTransitGatewayAttachmentRequest
+
+    DeleteSseConnectTransitGatewayAttachmentResponse.add_member(:sse_connect_transit_gateway_attachment, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachment, location_name: "SseConnectTransitGatewayAttachment"))
+    DeleteSseConnectTransitGatewayAttachmentResponse.struct_class = Types::DeleteSseConnectTransitGatewayAttachmentResponse
+
     DeregisterTransitGatewayRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     DeregisterTransitGatewayRequest.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, required: true, location: "uri", location_name: "transitGatewayArn"))
     DeregisterTransitGatewayRequest.struct_class = Types::DeregisterTransitGatewayRequest
@@ -1239,6 +1345,9 @@ module Aws::NetworkManager
 
     DisassociateTransitGatewayConnectPeerResponse.add_member(:transit_gateway_connect_peer_association, Shapes::ShapeRef.new(shape: TransitGatewayConnectPeerAssociation, location_name: "TransitGatewayConnectPeerAssociation"))
     DisassociateTransitGatewayConnectPeerResponse.struct_class = Types::DisassociateTransitGatewayConnectPeerResponse
+
+    DryRunOperation.add_member(:message, Shapes::ShapeRef.new(shape: ServerSideString, required: true, location_name: "Message"))
+    DryRunOperation.struct_class = Types::DryRunOperation
 
     EdgeOverride.add_member(:edge_sets, Shapes::ShapeRef.new(shape: EdgeSetList, location_name: "EdgeSets"))
     EdgeOverride.add_member(:use_edge, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "UseEdge"))
@@ -1508,6 +1617,36 @@ module Aws::NetworkManager
     GetSitesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     GetSitesResponse.struct_class = Types::GetSitesResponse
 
+    GetSseConnectAttachmentRequest.add_member(:attachment_id, Shapes::ShapeRef.new(shape: AttachmentId, required: true, location: "uri", location_name: "attachmentId"))
+    GetSseConnectAttachmentRequest.struct_class = Types::GetSseConnectAttachmentRequest
+
+    GetSseConnectAttachmentResponse.add_member(:sse_connect_attachment, Shapes::ShapeRef.new(shape: SseConnectAttachment, location_name: "SseConnectAttachment"))
+    GetSseConnectAttachmentResponse.struct_class = Types::GetSseConnectAttachmentResponse
+
+    GetSseConnectRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, required: true, location: "uri", location_name: "SseConnectId"))
+    GetSseConnectRequest.struct_class = Types::GetSseConnectRequest
+
+    GetSseConnectResponse.add_member(:sse_connect, Shapes::ShapeRef.new(shape: SseConnect, location_name: "SseConnect"))
+    GetSseConnectResponse.struct_class = Types::GetSseConnectResponse
+
+    GetSseConnectRoutesRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, required: true, location: "uri", location_name: "SseConnectId"))
+    GetSseConnectRoutesRequest.add_member(:region_name, Shapes::ShapeRef.new(shape: ExternalRegionCode, required: true, location_name: "RegionName"))
+    GetSseConnectRoutesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    GetSseConnectRoutesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    GetSseConnectRoutesRequest.add_member(:destination_filters, Shapes::ShapeRef.new(shape: SseConnectRouteDestinationFilterMap, location_name: "DestinationFilters"))
+    GetSseConnectRoutesRequest.add_member(:exact_cidr_matches, Shapes::ShapeRef.new(shape: SseConnectRouteCidrMatchList, location_name: "ExactCidrMatches"))
+    GetSseConnectRoutesRequest.struct_class = Types::GetSseConnectRoutesRequest
+
+    GetSseConnectRoutesResponse.add_member(:routes, Shapes::ShapeRef.new(shape: SseConnectRouteList, required: true, location_name: "Routes"))
+    GetSseConnectRoutesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    GetSseConnectRoutesResponse.struct_class = Types::GetSseConnectRoutesResponse
+
+    GetSseConnectTransitGatewayAttachmentRequest.add_member(:sse_connect_transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentId, required: true, location: "uri", location_name: "SseConnectTransitGatewayAttachmentId"))
+    GetSseConnectTransitGatewayAttachmentRequest.struct_class = Types::GetSseConnectTransitGatewayAttachmentRequest
+
+    GetSseConnectTransitGatewayAttachmentResponse.add_member(:sse_connect_transit_gateway_attachment, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachment, location_name: "SseConnectTransitGatewayAttachment"))
+    GetSseConnectTransitGatewayAttachmentResponse.struct_class = Types::GetSseConnectTransitGatewayAttachmentResponse
+
     GetTransitGatewayConnectPeerAssociationsRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     GetTransitGatewayConnectPeerAssociationsRequest.add_member(:transit_gateway_connect_peer_arns, Shapes::ShapeRef.new(shape: TransitGatewayConnectPeerArnList, location: "querystring", location_name: "transitGatewayConnectPeerArns"))
     GetTransitGatewayConnectPeerAssociationsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
@@ -1736,6 +1875,32 @@ module Aws::NetworkManager
     ListPeeringsResponse.add_member(:peerings, Shapes::ShapeRef.new(shape: PeeringList, location_name: "Peerings"))
     ListPeeringsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListPeeringsResponse.struct_class = Types::ListPeeringsResponse
+
+    ListSSERegionsRequest.add_member(:sse_vendor, Shapes::ShapeRef.new(shape: SseVendor, required: true, location: "querystring", location_name: "sseVendor"))
+    ListSSERegionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListSSERegionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListSSERegionsRequest.struct_class = Types::ListSSERegionsRequest
+
+    ListSSERegionsResponse.add_member(:regions, Shapes::ShapeRef.new(shape: ExternalRegionCodeList, required: true, location_name: "Regions"))
+    ListSSERegionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListSSERegionsResponse.struct_class = Types::ListSSERegionsResponse
+
+    ListSseConnectTransitGatewayAttachmentsRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, location: "querystring", location_name: "sseConnectId"))
+    ListSseConnectTransitGatewayAttachmentsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListSseConnectTransitGatewayAttachmentsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListSseConnectTransitGatewayAttachmentsRequest.struct_class = Types::ListSseConnectTransitGatewayAttachmentsRequest
+
+    ListSseConnectTransitGatewayAttachmentsResponse.add_member(:sse_connect_transit_gateway_attachments, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentList, required: true, location_name: "SseConnectTransitGatewayAttachments"))
+    ListSseConnectTransitGatewayAttachmentsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListSseConnectTransitGatewayAttachmentsResponse.struct_class = Types::ListSseConnectTransitGatewayAttachmentsResponse
+
+    ListSseConnectsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListSseConnectsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListSseConnectsRequest.struct_class = Types::ListSseConnectsRequest
+
+    ListSseConnectsResponse.add_member(:sse_connects, Shapes::ShapeRef.new(shape: SseConnectList, required: true, location_name: "SseConnects"))
+    ListSseConnectsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListSseConnectsResponse.struct_class = Types::ListSseConnectsResponse
 
     ListTagsForResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: ResourceArn, required: true, location: "uri", location_name: "resourceArn"))
     ListTagsForResourceRequest.struct_class = Types::ListTagsForResourceRequest
@@ -2056,6 +2221,89 @@ module Aws::NetworkManager
     SiteToSiteVpnAttachment.add_member(:vpn_connection_arn, Shapes::ShapeRef.new(shape: VpnConnectionArn, location_name: "VpnConnectionArn"))
     SiteToSiteVpnAttachment.struct_class = Types::SiteToSiteVpnAttachment
 
+    SseConnect.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, location_name: "SseConnectId"))
+    SseConnect.add_member(:sse_connect_arn, Shapes::ShapeRef.new(shape: SseConnectArn, location_name: "SseConnectArn"))
+    SseConnect.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
+    SseConnect.add_member(:sse_regions, Shapes::ShapeRef.new(shape: SseRegionList, location_name: "SseRegions"))
+    SseConnect.add_member(:attachment_regions, Shapes::ShapeRef.new(shape: SseConnectAttachmentRegionList, location_name: "AttachmentRegions"))
+    SseConnect.add_member(:sse_vendor, Shapes::ShapeRef.new(shape: SseVendor, location_name: "SseVendor"))
+    SseConnect.add_member(:state, Shapes::ShapeRef.new(shape: SseConnectState, location_name: "State"))
+    SseConnect.add_member(:partner_link_status, Shapes::ShapeRef.new(shape: SseConnectPartnerLinkStatus, location_name: "PartnerLinkStatus"))
+    SseConnect.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "CreatedAt"))
+    SseConnect.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "UpdatedAt"))
+    SseConnect.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    SseConnect.struct_class = Types::SseConnect
+
+    SseConnectAttachment.add_member(:attachment, Shapes::ShapeRef.new(shape: Attachment, location_name: "Attachment"))
+    SseConnectAttachment.add_member(:sse_connect_arn, Shapes::ShapeRef.new(shape: SseConnectArn, location_name: "SseConnectArn"))
+    SseConnectAttachment.struct_class = Types::SseConnectAttachment
+
+    SseConnectAttachmentRegion.add_member(:region_name, Shapes::ShapeRef.new(shape: ExternalRegionCode, location_name: "RegionName"))
+    SseConnectAttachmentRegion.struct_class = Types::SseConnectAttachmentRegion
+
+    SseConnectAttachmentRegionList.member = Shapes::ShapeRef.new(shape: SseConnectAttachmentRegion)
+
+    SseConnectList.member = Shapes::ShapeRef.new(shape: SseConnect)
+
+    SseConnectRoute.add_member(:destination_cidr_block, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "DestinationCidrBlock"))
+    SseConnectRoute.add_member(:destinations, Shapes::ShapeRef.new(shape: SseConnectRouteDestinationList, location_name: "Destinations"))
+    SseConnectRoute.add_member(:source, Shapes::ShapeRef.new(shape: SseConnectRouteSource, location_name: "Source"))
+    SseConnectRoute.struct_class = Types::SseConnectRoute
+
+    SseConnectRouteCidrMatchList.member = Shapes::ShapeRef.new(shape: ConstrainedString)
+
+    SseConnectRouteDestination.add_member(:sse_destination, Shapes::ShapeRef.new(shape: SseRouteSseDestination, location_name: "SseDestination"))
+    SseConnectRouteDestination.add_member(:transit_gateway_destination, Shapes::ShapeRef.new(shape: SseRouteTransitGatewayDestination, location_name: "TransitGatewayDestination"))
+    SseConnectRouteDestination.add_member(:core_network_destination, Shapes::ShapeRef.new(shape: SseRouteCoreNetworkDestination, location_name: "CoreNetworkDestination"))
+    SseConnectRouteDestination.struct_class = Types::SseConnectRouteDestination
+
+    SseConnectRouteDestinationFilterMap.key = Shapes::ShapeRef.new(shape: FilterName)
+    SseConnectRouteDestinationFilterMap.value = Shapes::ShapeRef.new(shape: SseConnectRouteFilterValues)
+
+    SseConnectRouteDestinationList.member = Shapes::ShapeRef.new(shape: SseConnectRouteDestination)
+
+    SseConnectRouteFilterValues.member = Shapes::ShapeRef.new(shape: FilterValue)
+
+    SseConnectRouteList.member = Shapes::ShapeRef.new(shape: SseConnectRoute)
+
+    SseConnectSseRegion.add_member(:region_name, Shapes::ShapeRef.new(shape: ExternalRegionCode, location_name: "RegionName"))
+    SseConnectSseRegion.add_member(:peer_health_status, Shapes::ShapeRef.new(shape: SseConnectPeerHealthStatus, location_name: "PeerHealthStatus"))
+    SseConnectSseRegion.struct_class = Types::SseConnectSseRegion
+
+    SseConnectTransitGatewayAttachment.add_member(:sse_connect_transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentId, location_name: "SseConnectTransitGatewayAttachmentId"))
+    SseConnectTransitGatewayAttachment.add_member(:sse_connect_transit_gateway_attachment_arn, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentArn, location_name: "SseConnectTransitGatewayAttachmentArn"))
+    SseConnectTransitGatewayAttachment.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, location_name: "SseConnectId"))
+    SseConnectTransitGatewayAttachment.add_member(:owner_account_id, Shapes::ShapeRef.new(shape: AWSAccountId, location_name: "OwnerAccountId"))
+    SseConnectTransitGatewayAttachment.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, location_name: "TransitGatewayArn"))
+    SseConnectTransitGatewayAttachment.add_member(:transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: TransitGatewayAttachmentId, location_name: "TransitGatewayAttachmentId"))
+    SseConnectTransitGatewayAttachment.add_member(:state, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentState, location_name: "State"))
+    SseConnectTransitGatewayAttachment.add_member(:state_reason, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentStateReason, location_name: "StateReason"))
+    SseConnectTransitGatewayAttachment.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "CreatedAt"))
+    SseConnectTransitGatewayAttachment.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "UpdatedAt"))
+    SseConnectTransitGatewayAttachment.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    SseConnectTransitGatewayAttachment.struct_class = Types::SseConnectTransitGatewayAttachment
+
+    SseConnectTransitGatewayAttachmentList.member = Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachment)
+
+    SseConnectTransitGatewayAttachmentStateReason.add_member(:code, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentStateReasonCode, location_name: "Code"))
+    SseConnectTransitGatewayAttachmentStateReason.add_member(:message, Shapes::ShapeRef.new(shape: ServerSideString, location_name: "Message"))
+    SseConnectTransitGatewayAttachmentStateReason.struct_class = Types::SseConnectTransitGatewayAttachmentStateReason
+
+    SseRegionList.member = Shapes::ShapeRef.new(shape: SseConnectSseRegion)
+
+    SseRegionNameList.member = Shapes::ShapeRef.new(shape: ExternalRegionCode)
+
+    SseRouteCoreNetworkDestination.add_member(:sse_connect_core_network_attachment_id, Shapes::ShapeRef.new(shape: AttachmentId, location_name: "SseConnectCoreNetworkAttachmentId"))
+    SseRouteCoreNetworkDestination.struct_class = Types::SseRouteCoreNetworkDestination
+
+    SseRouteSseDestination.add_member(:sse_region, Shapes::ShapeRef.new(shape: ExternalRegionCode, location_name: "SseRegion"))
+    SseRouteSseDestination.add_member(:sse_vendor, Shapes::ShapeRef.new(shape: SseVendor, location_name: "SseVendor"))
+    SseRouteSseDestination.add_member(:sse_route_type, Shapes::ShapeRef.new(shape: SseRouteType, location_name: "SseRouteType"))
+    SseRouteSseDestination.struct_class = Types::SseRouteSseDestination
+
+    SseRouteTransitGatewayDestination.add_member(:sse_connect_transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentId, location_name: "SseConnectTransitGatewayAttachmentId"))
+    SseRouteTransitGatewayDestination.struct_class = Types::SseRouteTransitGatewayDestination
+
     StartOrganizationServiceAccessUpdateRequest.add_member(:action, Shapes::ShapeRef.new(shape: Action, required: true, location_name: "Action"))
     StartOrganizationServiceAccessUpdateRequest.struct_class = Types::StartOrganizationServiceAccessUpdateRequest
 
@@ -2226,6 +2474,15 @@ module Aws::NetworkManager
 
     UpdateSiteResponse.add_member(:site, Shapes::ShapeRef.new(shape: Site, location_name: "Site"))
     UpdateSiteResponse.struct_class = Types::UpdateSiteResponse
+
+    UpdateSseConnectRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, required: true, location: "uri", location_name: "SseConnectId"))
+    UpdateSseConnectRequest.add_member(:sse_regions, Shapes::ShapeRef.new(shape: SseRegionNameList, location_name: "SseRegions"))
+    UpdateSseConnectRequest.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
+    UpdateSseConnectRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun", metadata: {"box" => true}))
+    UpdateSseConnectRequest.struct_class = Types::UpdateSseConnectRequest
+
+    UpdateSseConnectResponse.add_member(:sse_connect, Shapes::ShapeRef.new(shape: SseConnect, location_name: "SseConnect"))
+    UpdateSseConnectResponse.struct_class = Types::UpdateSseConnectResponse
 
     UpdateVpcAttachmentRequest.add_member(:attachment_id, Shapes::ShapeRef.new(shape: AttachmentId, required: true, location: "uri", location_name: "attachmentId"))
     UpdateVpcAttachmentRequest.add_member(:add_subnet_arns, Shapes::ShapeRef.new(shape: SubnetArnList, location_name: "AddSubnetArns"))
@@ -2552,6 +2809,51 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:create_sse_connect, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSseConnect"
+        o.http_method = "POST"
+        o.http_request_uri = "/sse-connects"
+        o.input = Shapes::ShapeRef.new(shape: CreateSseConnectRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSseConnectResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: DryRunOperation)
+      end)
+
+      api.add_operation(:create_sse_connect_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSseConnectAttachment"
+        o.http_method = "POST"
+        o.http_request_uri = "/sse-connect-attachments"
+        o.input = Shapes::ShapeRef.new(shape: CreateSseConnectAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSseConnectAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:create_sse_connect_transit_gateway_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSseConnectTransitGatewayAttachment"
+        o.http_method = "POST"
+        o.http_request_uri = "/sse-connect-tgw-attachments"
+        o.input = Shapes::ShapeRef.new(shape: CreateSseConnectTransitGatewayAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSseConnectTransitGatewayAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: DryRunOperation)
+      end)
+
       api.add_operation(:create_transit_gateway_peering, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateTransitGatewayPeering"
         o.http_method = "POST"
@@ -2774,6 +3076,36 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:delete_sse_connect, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteSseConnect"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/sse-connects/{SseConnectId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteSseConnectRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteSseConnectResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: DryRunOperation)
+      end)
+
+      api.add_operation(:delete_sse_connect_transit_gateway_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteSseConnectTransitGatewayAttachment"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteSseConnectTransitGatewayAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteSseConnectTransitGatewayAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: DryRunOperation)
       end)
 
       api.add_operation(:deregister_transit_gateway, Seahorse::Model::Operation.new.tap do |o|
@@ -3302,6 +3634,64 @@ module Aws::NetworkManager
         )
       end)
 
+      api.add_operation(:get_sse_connect, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSseConnect"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-connects/{SseConnectId}"
+        o.input = Shapes::ShapeRef.new(shape: GetSseConnectRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSseConnectResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_sse_connect_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSseConnectAttachment"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-connect-attachments/{attachmentId}"
+        o.input = Shapes::ShapeRef.new(shape: GetSseConnectAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSseConnectAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_sse_connect_routes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSseConnectRoutes"
+        o.http_method = "POST"
+        o.http_request_uri = "/sse-connects/{SseConnectId}/routes"
+        o.input = Shapes::ShapeRef.new(shape: GetSseConnectRoutesRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSseConnectRoutesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:get_sse_connect_transit_gateway_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSseConnectTransitGatewayAttachment"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}"
+        o.input = Shapes::ShapeRef.new(shape: GetSseConnectTransitGatewayAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSseConnectTransitGatewayAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:get_transit_gateway_connect_peer_associations, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetTransitGatewayConnectPeerAssociations"
         o.http_method = "GET"
@@ -3631,6 +4021,61 @@ module Aws::NetworkManager
         )
       end)
 
+      api.add_operation(:list_sse_regions, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListSSERegions"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-regions"
+        o.input = Shapes::ShapeRef.new(shape: ListSSERegionsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListSSERegionsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_sse_connect_transit_gateway_attachments, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListSseConnectTransitGatewayAttachments"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-connect-tgw-attachments"
+        o.input = Shapes::ShapeRef.new(shape: ListSseConnectTransitGatewayAttachmentsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListSseConnectTransitGatewayAttachmentsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_sse_connects, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListSseConnects"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-connects"
+        o.input = Shapes::ShapeRef.new(shape: ListSseConnectsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListSseConnectsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_tags_for_resource, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListTagsForResource"
         o.http_method = "GET"
@@ -3942,6 +4387,21 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:update_sse_connect, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateSseConnect"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/sse-connects/{SseConnectId}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateSseConnectRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateSseConnectResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: DryRunOperation)
       end)
 
       api.add_operation(:update_vpc_attachment, Seahorse::Model::Operation.new.tap do |o|

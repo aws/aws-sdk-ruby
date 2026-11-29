@@ -50,8 +50,10 @@ module Aws::S3Tables
       include Aws::Structure
     end
 
-    # The request failed because there is a conflict with a previous write.
-    # You can retry the request.
+    # The request conflicts with the resource's current state, such as a
+    # previous write, an existing table, or a migration that's in progress
+    # or already in the requested state. If the conflict is with a
+    # concurrent write, you can retry the request.
     #
     # @!attribute [rw] message
     #   @return [String]
@@ -257,14 +259,9 @@ module Aws::S3Tables
     # table.
     #
     # @!attribute [rw] maintenance_settings
-    #   The maintenance settings for the destination table. The migration
-    #   applies them when it creates the table: snapshot management starts
-    #   then, and compaction starts after you complete the migration. If you
-    #   don't specify a setting, the migration uses its default: a target
-    #   file size of 512 MB, the binpack compaction strategy, at least 3
-    #   snapshots, and a maximum snapshot age of 120 hours. Unreferenced
-    #   file removal follows the table bucket's configuration after you
-    #   complete the migration.
+    #   The maintenance settings for the destination table. For when these
+    #   settings take effect and their default values, see
+    #   `MaintenanceSettings`.
     #   @return [Types::MaintenanceSettings]
     #
     # @!attribute [rw] migration_policies
@@ -285,14 +282,9 @@ module Aws::S3Tables
     # table.
     #
     # @!attribute [rw] maintenance_settings
-    #   The maintenance settings for the destination table. The migration
-    #   applies them when it creates the table: snapshot management starts
-    #   then, and compaction starts after you complete the migration. If you
-    #   don't specify a setting, the migration uses its default: a target
-    #   file size of 512 MB, the binpack compaction strategy, at least 3
-    #   snapshots, and a maximum snapshot age of 120 hours. Unreferenced
-    #   file removal follows the table bucket's configuration after you
-    #   complete the migration.
+    #   The maintenance settings for the destination table. For when these
+    #   settings take effect and their default values, see
+    #   `MaintenanceSettings`.
     #   @return [Types::MaintenanceSettings]
     #
     # @!attribute [rw] migration_policies
@@ -323,6 +315,18 @@ module Aws::S3Tables
     class DeleteNamespaceRequest < Struct.new(
       :table_bucket_arn,
       :namespace)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] storage_lens_id
+    #   The ID of the S3 Storage Lens configuration.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/DeleteStorageLensConfigurationRequest AWS API Documentation
+    #
+    class DeleteStorageLensConfigurationRequest < Struct.new(
+      :storage_lens_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -620,6 +624,65 @@ module Aws::S3Tables
       include Aws::Structure
     end
 
+    # @!attribute [rw] table_arn
+    #   The Amazon Resource Name (ARN) of the table that the channel belongs
+    #   to.
+    #   @return [String]
+    #
+    # @!attribute [rw] channel_id
+    #   The identifier of the channel whose state you want to get. If you
+    #   don't specify a channel, the operation uses `default`. Only
+    #   `default` is supported.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetChannelRequest AWS API Documentation
+    #
+    class GetChannelRequest < Struct.new(
+      :table_arn,
+      :channel_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] state
+    #   The current state of the channel. The state is one of the following
+    #   values:
+    #
+    #   * `active` – The channel is operating normally.
+    #
+    #   * `failing` – The channel can't commit rows to the table because of
+    #     an error that requires your action. For details, see `errorCode`
+    #     and `errorMessage`.
+    #   @return [String]
+    #
+    # @!attribute [rw] approximate_number_of_buffered_rows
+    #   The approximate number of rows that the channel has buffered and not
+    #   yet committed to the table.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] error_code
+    #   The code of the error that's blocking the channel from committing
+    #   buffered rows to the table. For how to fix each error, see
+    #   `ChannelErrorCode`. `GetChannel` returns this value only when
+    #   `state` is `failing`.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_message
+    #   A message that describes the error in `errorCode`. `GetChannel`
+    #   returns this value only together with `errorCode`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetChannelResponse AWS API Documentation
+    #
+    class GetChannelResponse < Struct.new(
+      :state,
+      :approximate_number_of_buffered_rows,
+      :error_code,
+      :error_message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] table_bucket_arn
     #   The Amazon Resource Name (ARN) of the table bucket.
     #   @return [String]
@@ -670,6 +733,30 @@ module Aws::S3Tables
       :owner_account_id,
       :namespace_id,
       :table_bucket_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] storage_lens_id
+    #   The ID of the S3 Storage Lens configuration.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetStorageLensConfigurationRequest AWS API Documentation
+    #
+    class GetStorageLensConfigurationRequest < Struct.new(
+      :storage_lens_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] storage_lens_configuration
+    #   The S3 Storage Lens configuration.
+    #   @return [Types::StorageLensConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetStorageLensConfigurationResponse AWS API Documentation
+    #
+    class GetStorageLensConfigurationResponse < Struct.new(
+      :storage_lens_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1623,11 +1710,10 @@ module Aws::S3Tables
     #   @return [Types::IcebergSchema]
     #
     # @!attribute [rw] schema_v2
-    #   The schema for an Iceberg table using the V2 format. Use this
-    #   property to define table schemas that include nested or complex data
-    #   types such as `struct`, `list`, or `map`, in addition to primitive
-    #   types. For schemas with only primitive types, you can use either
-    #   `schema` or `schemaV2`.
+    #   The schema for an Iceberg table. Use this property to define table
+    #   schemas that include nested or complex data types such as `struct`,
+    #   `list`, or `map`, in addition to primitive types. For schemas with
+    #   only primitive types, you can use either `schema` or `schemaV2`.
     #   @return [Types::IcebergSchemaV2]
     #
     # @!attribute [rw] partition_spec
@@ -1739,9 +1825,9 @@ module Aws::S3Tables
       include Aws::Structure
     end
 
-    # Contains details about the schema for an Iceberg table using the V2
-    # format. This schema format supports nested and complex data types such
-    # as `struct`, `list`, and `map`, in addition to primitive types.
+    # Contains details about the schema for an Iceberg table. This schema
+    # format supports nested and complex data types such as `struct`,
+    # `list`, and `map`, in addition to primitive types.
     #
     # @!attribute [rw] type
     #   The type of the top-level schema, which is always a `struct` type as
@@ -1759,13 +1845,12 @@ module Aws::S3Tables
     #   @return [Array<Types::SchemaV2Field>]
     #
     # @!attribute [rw] schema_id
-    #   An optional unique identifier for the schema. Schema IDs are used by
-    #   Apache Iceberg to track schema evolution.
+    #   An optional ID for the schema. Apache Iceberg uses schema IDs to
+    #   track schema evolution.
     #   @return [Integer]
     #
     # @!attribute [rw] identifier_field_ids
-    #   A list of field IDs that are used as the identifier fields for the
-    #   table. Identifier fields uniquely identify a row in the table.
+    #   The IDs of the fields that uniquely identify each row in the table.
     #   @return [Array<Integer>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/IcebergSchemaV2 AWS API Documentation
@@ -1842,15 +1927,14 @@ module Aws::S3Tables
     # skipping.
     #
     # @!attribute [rw] order_id
-    #   The unique identifier for this sort order. If not specified,
-    #   defaults to `1`. The order ID is used by Apache Iceberg to track
-    #   sort order evolution.
+    #   The ID of the sort order. Use `1` for a new sort order. Apache
+    #   Iceberg uses the ID to track changes to a table's sort order.
     #   @return [Integer]
     #
     # @!attribute [rw] fields
-    #   The list of sort fields that define how data is sorted within files.
-    #   Each field specifies a source field, sort direction, and null
-    #   ordering. This field is required if `writeOrder` is provided.
+    #   The sort fields that define how data is sorted within files. Each
+    #   field specifies a source field, sort direction, and null ordering. A
+    #   sort order for a migration can have at most five fields.
     #   @return [Array<Types::IcebergSortField>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/IcebergSortOrder AWS API Documentation
@@ -1964,6 +2048,37 @@ module Aws::S3Tables
       include Aws::Structure
     end
 
+    # @!attribute [rw] next_token
+    #   The `nextToken` from a previous response, to get the next page of
+    #   results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ListStorageLensConfigurationsRequest AWS API Documentation
+    #
+    class ListStorageLensConfigurationsRequest < Struct.new(
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] next_token
+    #   A token to pass as `nextToken` to get the next page of results. If
+    #   there are no more results, this value isn't returned.
+    #   @return [String]
+    #
+    # @!attribute [rw] storage_lens_configurations
+    #   The S3 Storage Lens configurations.
+    #   @return [Array<Types::StorageLensConfigurationSummary>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ListStorageLensConfigurationsResponse AWS API Documentation
+    #
+    class ListStorageLensConfigurationsResponse < Struct.new(
+      :next_token,
+      :storage_lens_configurations)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] prefix
     #   The prefix of the table buckets.
     #   @return [String]
@@ -2040,8 +2155,9 @@ module Aws::S3Tables
     #   @return [String]
     #
     # @!attribute [rw] has_valid_plan
-    #   The `hasValidPlan` value to filter the list by. Migrations that are
-    #   still planning aren't listed, whichever value you specify.
+    #   The `hasValidPlan` value to filter the list by. Whichever value you
+    #   specify, `ListTableMigrations` lists a migration only after planning
+    #   records a result.
     #   @return [Boolean]
     #
     # @!attribute [rw] max_results
@@ -2142,9 +2258,10 @@ module Aws::S3Tables
 
     # @!attribute [rw] resource_arn
     #   The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that
-    #   you want to list tags for. The tagged resource can be a table bucket
-    #   or a table. For a list of all S3 resources that support tagging, see
-    #   [Managing tags for Amazon S3 resources][1].
+    #   you want to list tags for. The tagged resource can be a table
+    #   bucket, a table, or an S3 Storage Lens for Tables configuration. For
+    #   a list of all S3 resources that support tagging, see [Managing tags
+    #   for Amazon S3 resources][1].
     #
     #
     #
@@ -2279,7 +2396,8 @@ module Aws::S3Tables
     #
     # @!attribute [rw] strategy
     #   The compaction strategy. The only valid value is `binpack`, which is
-    #   the default.
+    #   the default. The request fails if you specify `auto`, `sort`, or
+    #   `z-order`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/MigrationCompactionSettings AWS API Documentation
@@ -2308,11 +2426,12 @@ module Aws::S3Tables
     #     table (`database.table`) or the source bucket.
     #
     #   * `destinationPermissions` - The migration role couldn't write to
-    #     the table bucket or the report bucket. `detail` names the bucket.
+    #     the table bucket, the destination table or the report bucket.
+    #     `detail` names the destination table or the bucket.
     #
     #   * `resourceNotFound` - A resource that you specified doesn't exist,
-    #     such as the Amazon Web Services Glue table or the source bucket.
-    #     `detail` names it.
+    #     such as the Amazon Web Services Glue table, the source bucket, or
+    #     the report bucket. `detail` names it.
     #
     #   * `sourceNotSupported` - The source table can't be migrated, for
     #     example because it is empty, has too many objects, or has columns
@@ -2320,10 +2439,10 @@ module Aws::S3Tables
     #     report lists the findings.
     #
     #   * `tableCompatibilityReport` - The migration couldn't create the
-    #     destination table, for example because a table with that name
-    #     already exists or the KMS key can't be used. For a sync, the
-    #     destination table changed after the previous migration. The table
-    #     compatibility report lists the finding.
+    #     destination table, for example because a table with that name was
+    #     created while the migration ran, or the KMS key can't be used.
+    #     For a sync, the destination table changed after the previous
+    #     migration. The table compatibility report lists the finding.
     #
     #   * `objectCompatibilityReport` - Some source objects can't be
     #     migrated, for example because they are archived, or because they
@@ -2339,7 +2458,8 @@ module Aws::S3Tables
     #
     #   * `internalError` - S3 Tables encountered an internal error. Retry
     #     the migration, and contact Amazon Web Services Support if the
-    #     error persists.
+    #     error persists. A migration that waits in the `pendingReview`
+    #     state for more than 30 days also fails with this code.
     #   @return [String]
     #
     # @!attribute [rw] detail
@@ -2363,8 +2483,10 @@ module Aws::S3Tables
     # report goes to one bucket, each under its own prefix.
     #
     # @!attribute [rw] bucket
-    #   The general purpose bucket that the migration writes every report
-    #   to.
+    #   The Amazon Resource Name (ARN) of the general purpose bucket that
+    #   the migration writes every report to, for example
+    #   `arn:aws:s3:::amzn-s3-demo-bucket`. Specify the ARN, not the bucket
+    #   name.
     #   @return [String]
     #
     # @!attribute [rw] prefixes
@@ -2384,8 +2506,8 @@ module Aws::S3Tables
     # once it is written.
     #
     # @!attribute [rw] bucket
-    #   The general purpose bucket that the migration writes every report
-    #   to.
+    #   The Amazon Resource Name (ARN) of the general purpose bucket that
+    #   the migration writes every report to.
     #   @return [String]
     #
     # @!attribute [rw] table_compatibility_report
@@ -2430,7 +2552,10 @@ module Aws::S3Tables
     #   The migration policy for a source field that has no matching column
     #   in the destination schema. Valid values:
     #
-    #   * `fail` - Fails the migration. This is the default.
+    #   * `fail` - Fails the migration. Source objects under the table
+    #     location that no Amazon Web Services Glue partition references,
+    #     including objects in a subdirectory of an unpartitioned table,
+    #     also fail the migration. This is the default.
     #
     #   * `drop` - Leaves source columns that the destination schema
     #     doesn't have out of the destination table, and doesn't migrate
@@ -2448,12 +2573,13 @@ module Aws::S3Tables
     #   * `fail` - Fails the migration. This is the default.
     #
     #   * `setNull` - Writes null for a value that the destination column's
-    #     type can't hold. If a column's type in a source object is
-    #     incompatible with the destination column's type, the column is
-    #     null for that whole object.
+    #     type can't hold. If a column's or nested field's type in a
+    #     source object is incompatible with the destination type, that
+    #     column or field is null for that whole object.
     #
-    #   A required column, or a type that migration doesn't support, fails
-    #   the migration under either value.
+    #   A value that would be written as null in a required column, or a
+    #   type that migration doesn't support, fails the migration under
+    #   either value.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/MigrationPolicies AWS API Documentation
@@ -2518,9 +2644,9 @@ module Aws::S3Tables
     end
 
     # The number of source objects that migrated, failed or are pending. For
-    # a sync, the counts cover every object of the table after the sync,
-    # including objects that earlier migrations migrated. The counts are set
-    # when planning finishes and updated when the migration ends.
+    # a sync, the counts can include objects that earlier migrations
+    # migrated. The counts are set when planning finishes and updated when
+    # the migration ends.
     #
     # @!attribute [rw] objects_migrated
     #   The number of source objects whose data the migration wrote to the
@@ -2762,10 +2888,11 @@ module Aws::S3Tables
     #
     # @!attribute [rw] objects_planned
     #   The number of source objects in the migration. For a start, these
-    #   are the data files in the Amazon Web Services Glue table's
+    #   are the source objects in the Amazon Web Services Glue table's
     #   partitions, or under the table's location if the table isn't
-    #   partitioned. For a sync, these are all the data files of the table
-    #   after the sync, including files that earlier migrations migrated.
+    #   partitioned. For a sync, these are all the source objects of the
+    #   table after the sync, including objects that earlier migrations
+    #   migrated.
     #   @return [Integer]
     #
     # @!attribute [rw] partition_count
@@ -2780,6 +2907,122 @@ module Aws::S3Tables
       :objects_scanned,
       :objects_planned,
       :partition_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] table_arn
+    #   The Amazon Resource Name (ARN) of the table to write rows to.
+    #   @return [String]
+    #
+    # @!attribute [rw] channel_id
+    #   The identifier of the channel to write rows to. If you don't
+    #   specify a channel, the operation uses `default`. Only `default` is
+    #   supported.
+    #   @return [String]
+    #
+    # @!attribute [rw] payload
+    #   The rows to write, encoded in the format that you specify in
+    #   `payloadFormat`. The maximum payload size is 50 MiB (52,428,800
+    #   bytes), and the maximum number of rows is 500,000.
+    #   @return [String]
+    #
+    # @!attribute [rw] payload_format
+    #   Specifies the format of the rows in `payload`. The following values
+    #   are valid:
+    #
+    #   * `JSON` – Newline-delimited JSON: each row is one JSON object on
+    #     its own line.
+    #
+    #   * `AVRO` – Apache Avro data in the Object Container File (OCF)
+    #     format. Other Avro encodings, such as single-object encoding or
+    #     Avro data without the container, aren't accepted. Each field of
+    #     the writer schema must match a column of the table.
+    #   @return [String]
+    #
+    # @!attribute [rw] checksum_algorithm
+    #   (Optional) The algorithm to use to calculate the checksum of the
+    #   payload. Each `PutRows` request must include a payload checksum. If
+    #   you use an AWS SDK, the SDK calculates the checksum for you. If the
+    #   checksum doesn't match the payload, the request fails with a
+    #   `BadRequestException` error.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutRowsRequest AWS API Documentation
+    #
+    class PutRowsRequest < Struct.new(
+      :table_arn,
+      :channel_id,
+      :payload,
+      :payload_format,
+      :checksum_algorithm)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] accepted_rows
+    #   The number of rows that the channel accepted.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutRowsResponse AWS API Documentation
+    #
+    class PutRowsResponse < Struct.new(
+      :accepted_rows)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] storage_lens_id
+    #   The ID of the S3 Storage Lens configuration. It must match the `id`
+    #   in `storageLensConfiguration`.
+    #   @return [String]
+    #
+    # @!attribute [rw] storage_lens_configuration
+    #   The S3 Storage Lens configuration.
+    #   @return [Types::StorageLensConfiguration]
+    #
+    # @!attribute [rw] tags
+    #   A map of user-defined tags that you would like to apply to the S3
+    #   Storage Lens configuration. A tag is a key-value pair that you apply
+    #   to your resources. Tags can help you organize, track costs for, and
+    #   control access to resources. For more information, see [Tagging for
+    #   cost allocation or attribute-based access control (ABAC)][1].
+    #
+    #   If you specify `tags` for an existing configuration, they replace
+    #   all of its tags. To remove all of its tags, specify an empty map. If
+    #   you don't specify `tags`, the existing tags don't change. A
+    #   configuration can have up to 50 tags.
+    #
+    #   <note markdown="1"> You must have the `s3tables:TagResource` permission in addition to
+    #   the `s3tables:PutStorageLensConfiguration` permission to apply tags.
+    #   To remove tags from an existing configuration, you must also have
+    #   the `s3tables:UntagResource` permission.
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutStorageLensConfigurationRequest AWS API Documentation
+    #
+    class PutStorageLensConfigurationRequest < Struct.new(
+      :storage_lens_id,
+      :storage_lens_configuration,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the S3 Storage Lens configuration.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/PutStorageLensConfigurationResponse AWS API Documentation
+    #
+    class PutStorageLensConfigurationResponse < Struct.new(
+      :arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3204,6 +3447,51 @@ module Aws::S3Tables
       include Aws::Structure
     end
 
+    # A general purpose bucket that S3 Storage Lens exports daily metrics
+    # files to. The bucket policy must allow S3 Storage Lens for Tables to
+    # write the export files to the bucket.
+    #
+    # @!attribute [rw] format
+    #   The format of the export files.
+    #   @return [String]
+    #
+    # @!attribute [rw] output_schema_version
+    #   The schema version of the export files.
+    #   @return [String]
+    #
+    # @!attribute [rw] account_id
+    #   The ID of the account that owns the bucket.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the bucket, such as
+    #   `arn:aws:s3:::amzn-s3-demo-bucket`.
+    #   @return [String]
+    #
+    # @!attribute [rw] prefix
+    #   The prefix in the bucket where S3 Storage Lens delivers the export
+    #   files.
+    #   @return [String]
+    #
+    # @!attribute [rw] encryption
+    #   The server-side encryption for the export files. To use SSE-KMS, set
+    #   `sseAlgorithm` to `aws:kms` and specify `kmsKeyArn`. The KMS key
+    #   must be in the same Region as the configuration.
+    #   @return [Types::EncryptionConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/S3BucketDestination AWS API Documentation
+    #
+    class S3BucketDestination < Struct.new(
+      :format,
+      :output_schema_version,
+      :account_id,
+      :arn,
+      :prefix,
+      :encryption)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains details about a schema field.
     #
     # @!attribute [rw] id
@@ -3245,9 +3533,9 @@ module Aws::S3Tables
       include Aws::Structure
     end
 
-    # Contains details about a schema field in the V2 format. This field
-    # format supports nested and complex data types such as `struct`,
-    # `list`, and `map`, in addition to primitive types.
+    # Contains details about a schema field. This field format supports
+    # nested and complex data types such as `struct`, `list`, and `map`, in
+    # addition to primitive types.
     #
     # @!attribute [rw] id
     #   The unique identifier for the schema field. Field IDs are used by
@@ -3290,6 +3578,20 @@ module Aws::S3Tables
       :type,
       :required,
       :doc)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The request failed because the service is temporarily unavailable.
+    # Retry your request.
+    #
+    # @!attribute [rw] message
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ServiceUnavailableException AWS API Documentation
+    #
+    class ServiceUnavailableException < Struct.new(
+      :message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3356,10 +3658,15 @@ module Aws::S3Tables
     # @!attribute [rw] review_migration_plan
     #   Specifies whether the migration waits in the `pendingReview` state,
     #   so that you can review the compatibility reports before it migrates
-    #   any data. If `true`, the migration continues when you call
-    #   `UpdateTableMigration` with `requestedState` set to `queued`. If you
-    #   don't continue or cancel the migration within 30 days, the
-    #   migration fails. The default is `false`.
+    #   any data. Valid values:
+    #
+    #   * `true` - The migration waits in `pendingReview` until you call
+    #     `UpdateTableMigration` with `requestedState` set to `queued`. If
+    #     you don't continue or cancel the migration within 30 days, the
+    #     migration fails with `internalError`.
+    #
+    #   * `false` - The migration continues without waiting for review. This
+    #     is the default.
     #   @return [Boolean]
     #
     # @!attribute [rw] migration_output
@@ -3421,6 +3728,233 @@ module Aws::S3Tables
       include Aws::Structure
     end
 
+    # The Amazon Web Services organization for an organization-level S3
+    # Storage Lens configuration.
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the Amazon Web Services
+    #   organization that your account belongs to, such as
+    #   `arn:aws:organizations::111122223333:organization/o-exampleorgid`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/StorageLensAwsOrg AWS API Documentation
+    #
+    class StorageLensAwsOrg < Struct.new(
+      :arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An Amazon S3 Storage Lens for Tables configuration.
+    #
+    # @!attribute [rw] id
+    #   The ID of the S3 Storage Lens configuration. In a
+    #   `PutStorageLensConfiguration` request, it must match
+    #   `storageLensId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] advanced_metrics_categories
+    #   The metrics categories that S3 Storage Lens collects advanced
+    #   metrics for. Every configuration includes the basic storage metrics.
+    #   Advanced metrics are optional and incur charges. To collect only the
+    #   basic storage metrics, specify an empty list. Each category can
+    #   appear in the list only once. Valid values:
+    #
+    #   * `StorageMetrics` - How much data your tables store, such as
+    #     meterable bytes and file counts by Apache Iceberg file type (data
+    #     files, delete files, metadata files, and manifest files), and each
+    #     table's maintenance settings. Specify this category to collect
+    #     the advanced storage metrics in addition to the basic storage
+    #     metrics.
+    #
+    #   * `ActivityMetrics` - How your tables are accessed, such as request
+    #     counts by request type, bytes uploaded and downloaded, error
+    #     counts by status code, and request latency.
+    #
+    #   * `MaintenanceMetrics` - What managed table maintenance did, such as
+    #     the outcomes of compaction, unreferenced file removal, and
+    #     snapshot expiration, including the files that each operation
+    #     removed and any errors that occurred.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] include
+    #   The table buckets and Regions to include in the configuration. You
+    #   can specify `include` or `exclude`, but not both. If you specify
+    #   `include`, it must contain at least one table bucket or Region.
+    #   @return [Types::StorageLensScope]
+    #
+    # @!attribute [rw] exclude
+    #   The table buckets and Regions to exclude from the configuration. You
+    #   can specify `include` or `exclude`, but not both. If you specify
+    #   `exclude`, it must contain at least one table bucket or Region.
+    #   @return [Types::StorageLensScope]
+    #
+    # @!attribute [rw] data_export
+    #   The properties of your S3 Storage Lens metrics export, including the
+    #   destinations, schema, and format. If you specify `dataExport`, you
+    #   must specify at least one destination.
+    #   @return [Types::StorageLensDataExport]
+    #
+    # @!attribute [rw] is_enabled
+    #   Specifies whether the S3 Storage Lens configuration is enabled.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] aws_org
+    #   The Amazon Web Services organization for an organization-level
+    #   configuration. To create an organization-level configuration, you
+    #   must send the request from the organization's management account or
+    #   from a delegated administrator account for S3 Storage Lens, and
+    #   trusted access for S3 Storage Lens must be enabled in Amazon Web
+    #   Services Organizations. An organization-level configuration can't
+    #   include or exclude specific table buckets.
+    #   @return [Types::StorageLensAwsOrg]
+    #
+    # @!attribute [rw] storage_lens_arn
+    #   The Amazon Resource Name (ARN) of the S3 Storage Lens configuration,
+    #   such as
+    #   `arn:aws:s3tables:us-east-1:111122223333:storage-lens/example-configuration`.
+    #   This property is read-only. S3 Storage Lens ignores it in a
+    #   `PutStorageLensConfiguration` request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/StorageLensConfiguration AWS API Documentation
+    #
+    class StorageLensConfiguration < Struct.new(
+      :id,
+      :advanced_metrics_categories,
+      :include,
+      :exclude,
+      :data_export,
+      :is_enabled,
+      :aws_org,
+      :storage_lens_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies whether an S3 Storage Lens feature, such as publishing
+    # metrics to Amazon CloudWatch, is enabled.
+    #
+    # @!attribute [rw] is_enabled
+    #   Specifies whether the feature is enabled.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/StorageLensConfigurationItem AWS API Documentation
+    #
+    class StorageLensConfigurationItem < Struct.new(
+      :is_enabled)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains details about an S3 Storage Lens configuration.
+    #
+    # @!attribute [rw] home_region
+    #   The home Region of the S3 Storage Lens configuration. S3 Storage
+    #   Lens stores the configuration's metrics in this Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The ID of the S3 Storage Lens configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] storage_lens_arn
+    #   The Amazon Resource Name (ARN) of the S3 Storage Lens configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] is_enabled
+    #   Specifies whether the S3 Storage Lens configuration is enabled.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/StorageLensConfigurationSummary AWS API Documentation
+    #
+    class StorageLensConfigurationSummary < Struct.new(
+      :home_region,
+      :id,
+      :storage_lens_arn,
+      :is_enabled)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The properties of your S3 Storage Lens metrics export, including the
+    # destinations, schema, and format. You must specify at least one
+    # destination.
+    #
+    # @!attribute [rw] cloud_watch_metrics
+    #   Specifies whether S3 Storage Lens publishes metrics to Amazon
+    #   CloudWatch.
+    #   @return [Types::StorageLensConfigurationItem]
+    #
+    # @!attribute [rw] s3_bucket_destination
+    #   The general purpose bucket that S3 Storage Lens exports metrics
+    #   files to.
+    #   @return [Types::S3BucketDestination]
+    #
+    # @!attribute [rw] storage_lens_table_destination
+    #   Specifies whether S3 Storage Lens exports metrics to read-only
+    #   tables in the Amazon Web Services managed table bucket `aws-s3`.
+    #   @return [Types::StorageLensTableDestination]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/StorageLensDataExport AWS API Documentation
+    #
+    class StorageLensDataExport < Struct.new(
+      :cloud_watch_metrics,
+      :s3_bucket_destination,
+      :storage_lens_table_destination)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The table buckets and Regions that an S3 Storage Lens configuration
+    # includes or excludes.
+    #
+    # @!attribute [rw] table_buckets
+    #   The Amazon Resource Names (ARNs) of the table buckets, up to 50.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] regions
+    #   The Regions, such as `us-east-1`, up to 50. A configuration can
+    #   report on table buckets in Regions other than its home Region.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/StorageLensScope AWS API Documentation
+    #
+    class StorageLensScope < Struct.new(
+      :table_buckets,
+      :regions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Configures S3 Storage Lens to export metrics to read-only Apache
+    # Iceberg tables in the Amazon Web Services managed table bucket
+    # `aws-s3` in your account. This stores your metrics in a structured,
+    # queryable table format.
+    #
+    # @!attribute [rw] is_enabled
+    #   Specifies whether the export to tables is enabled. When set to
+    #   `true`, S3 Storage Lens exports metrics to tables in addition to any
+    #   other destinations that you configure.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] encryption
+    #   The server-side encryption for the tables that S3 Storage Lens
+    #   exports metrics to. To use SSE-KMS, set `sseAlgorithm` to `aws:kms`
+    #   and specify `kmsKeyArn`. The KMS key must be in the same Region as
+    #   the configuration. After S3 Storage Lens creates the tables, you
+    #   can't change their encryption.
+    #   @return [Types::EncryptionConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/StorageLensTableDestination AWS API Documentation
+    #
+    class StorageLensTableDestination < Struct.new(
+      :is_enabled,
+      :encryption)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] role_arn
     #   The Amazon Resource Name (ARN) of the IAM role that the sync uses to
     #   read the source table and its data and to write the destination
@@ -3439,10 +3973,15 @@ module Aws::S3Tables
     # @!attribute [rw] review_migration_plan
     #   Specifies whether the sync waits in the `pendingReview` state, so
     #   that you can review the compatibility reports before it migrates any
-    #   data. If `true`, the migration continues when you call
-    #   `UpdateTableMigration` with `requestedState` set to `queued`. If you
-    #   don't continue or cancel the migration within 30 days, the
-    #   migration fails. The default is `false`.
+    #   data. Valid values:
+    #
+    #   * `true` - The sync waits in `pendingReview` until you call
+    #     `UpdateTableMigration` with `requestedState` set to `queued`. If
+    #     you don't continue or cancel the sync within 30 days, the sync
+    #     fails with `internalError`.
+    #
+    #   * `false` - The sync continues without waiting for review. This is
+    #     the default.
     #   @return [Boolean]
     #
     # @!attribute [rw] migration_output
@@ -3880,9 +4419,10 @@ module Aws::S3Tables
 
     # @!attribute [rw] resource_arn
     #   The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that
-    #   you're applying tags to. The tagged resource can be a table bucket
-    #   or a table. For a list of all S3 resources that support tagging, see
-    #   [Managing tags for Amazon S3 resources][1].
+    #   you're applying tags to. The tagged resource can be a table bucket,
+    #   a table, or an S3 Storage Lens for Tables configuration. For a list
+    #   of all S3 resources that support tagging, see [Managing tags for
+    #   Amazon S3 resources][1].
     #
     #
     #
@@ -3943,8 +4483,9 @@ module Aws::S3Tables
     # @!attribute [rw] resource_arn
     #   The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that
     #   you're removing tags from. The tagged resource can be a table
-    #   bucket or a table. For a list of all S3 resources that support
-    #   tagging, see [Managing tags for Amazon S3 resources][1].
+    #   bucket, a table, or an S3 Storage Lens for Tables configuration. For
+    #   a list of all S3 resources that support tagging, see [Managing tags
+    #   for Amazon S3 resources][1].
     #
     #
     #
@@ -4053,7 +4594,7 @@ module Aws::S3Tables
     # @!attribute [rw] requested_state
     #   The state to move the migration to: `queued` to continue a migration
     #   in the `pendingReview` state, or `cancelled` to cancel a migration
-    #   in the `new`, `planning`, `pendingReview`, `queued` or `migrating`
+    #   in the `new`, `planning`, `pendingReview`, `queued`, or `migrating`
     #   state.
     #   @return [String]
     #
