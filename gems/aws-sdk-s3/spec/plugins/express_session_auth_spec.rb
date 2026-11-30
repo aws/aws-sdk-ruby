@@ -303,6 +303,18 @@ module Aws
           expect([thread_a.value, token_b]).to eq(%w[s3-session-akid-a s3-session-akid-b])
         end
 
+        it 'uses the requesting client for interleaved requests in fibers' do
+          provider = Aws::S3::ExpressCredentialsProvider.new
+          a, b = %w[akid-a akid-b].map { |k| express_client(k, express_credentials_provider: provider) }
+          allow(provider).to receive(:express_credentials_for).and_wrap_original do |m, *args|
+            Fiber.yield
+            m.call(*args)
+          end
+          fibers = [a, b].map { |c| Fiber.new { session_token(c) } }
+          fibers.each(&:resume) # both requests pause while resolving credentials
+          expect(fibers.map(&:resume)).to eq(%w[s3-session-akid-a s3-session-akid-b])
+        end
+
         it 'uses the requesting client for providers that delegate to the default provider' do
           inner = Aws::S3::ExpressCredentialsProvider.new(client: express_client('akid-a'))
           provider = Class.new do
