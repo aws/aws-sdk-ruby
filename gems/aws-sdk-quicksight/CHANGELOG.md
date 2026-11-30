@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.216.0 (2026-11-30)
+------------------
+
+* Feature - This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center
+
 1.215.0 (2026-11-21)
 ------------------
 

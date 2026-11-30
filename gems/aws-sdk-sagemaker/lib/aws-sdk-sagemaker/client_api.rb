@@ -99,6 +99,8 @@ module Aws::SageMaker
     AcceleratorsAmount = Shapes::IntegerShape.new(name: 'AcceleratorsAmount')
     Accept = Shapes::StringShape.new(name: 'Accept')
     AcceptEula = Shapes::BooleanShape.new(name: 'AcceptEula')
+    AccessControlConfiguration = Shapes::StructureShape.new(name: 'AccessControlConfiguration')
+    AccessControlStatus = Shapes::StringShape.new(name: 'AccessControlStatus')
     AccountDefaultStatus = Shapes::StringShape.new(name: 'AccountDefaultStatus')
     AccountId = Shapes::StringShape.new(name: 'AccountId')
     ActionArn = Shapes::StringShape.new(name: 'ActionArn')
@@ -112,6 +114,8 @@ module Aws::SageMaker
     ActiveOperations = Shapes::MapShape.new(name: 'ActiveOperations')
     AddAssociationRequest = Shapes::StructureShape.new(name: 'AddAssociationRequest')
     AddAssociationResponse = Shapes::StructureShape.new(name: 'AddAssociationResponse')
+    AddCandidateRequest = Shapes::StructureShape.new(name: 'AddCandidateRequest')
+    AddCandidateResponse = Shapes::StructureShape.new(name: 'AddCandidateResponse')
     AddClusterNodeSpecification = Shapes::StructureShape.new(name: 'AddClusterNodeSpecification')
     AddClusterNodeSpecificationIncrementTargetCountByInteger = Shapes::IntegerShape.new(name: 'AddClusterNodeSpecificationIncrementTargetCountByInteger')
     AddClusterNodeSpecificationList = Shapes::ListShape.new(name: 'AddClusterNodeSpecificationList')
@@ -334,7 +338,12 @@ module Aws::SageMaker
     BedrockCustomModelDeploymentMetadata = Shapes::StructureShape.new(name: 'BedrockCustomModelDeploymentMetadata')
     BedrockCustomModelMetadata = Shapes::StructureShape.new(name: 'BedrockCustomModelMetadata')
     BedrockModelImportMetadata = Shapes::StructureShape.new(name: 'BedrockModelImportMetadata')
+    BedrockModelSource = Shapes::StructureShape.new(name: 'BedrockModelSource')
+    BedrockModelSourceModelIdString = Shapes::StringShape.new(name: 'BedrockModelSourceModelIdString')
     BedrockProvisionedModelThroughputMetadata = Shapes::StructureShape.new(name: 'BedrockProvisionedModelThroughputMetadata')
+    BedrockRequestMetadata = Shapes::MapShape.new(name: 'BedrockRequestMetadata')
+    BedrockRequestMetadataKey = Shapes::StringShape.new(name: 'BedrockRequestMetadataKey')
+    BedrockRequestMetadataValue = Shapes::StringShape.new(name: 'BedrockRequestMetadataValue')
     BestObjectiveNotImproving = Shapes::StructureShape.new(name: 'BestObjectiveNotImproving')
     Bias = Shapes::StructureShape.new(name: 'Bias')
     BillableTimeInSeconds = Shapes::IntegerShape.new(name: 'BillableTimeInSeconds')
@@ -601,6 +610,8 @@ module Aws::SageMaker
     ClusterSummary = Shapes::StructureShape.new(name: 'ClusterSummary')
     ClusterThreadsPerCore = Shapes::IntegerShape.new(name: 'ClusterThreadsPerCore')
     ClusterTieredStorageConfig = Shapes::StructureShape.new(name: 'ClusterTieredStorageConfig')
+    CodeCommitConfig = Shapes::StructureShape.new(name: 'CodeCommitConfig')
+    CodeCommitRepositoryName = Shapes::StringShape.new(name: 'CodeCommitRepositoryName')
     CodeEditorAppImageConfig = Shapes::StructureShape.new(name: 'CodeEditorAppImageConfig')
     CodeEditorAppSettings = Shapes::StructureShape.new(name: 'CodeEditorAppSettings')
     CodeRepositories = Shapes::ListShape.new(name: 'CodeRepositories')
@@ -756,6 +767,8 @@ module Aws::SageMaker
     CreateJobResponse = Shapes::StructureShape.new(name: 'CreateJobResponse')
     CreateLabelingJobRequest = Shapes::StructureShape.new(name: 'CreateLabelingJobRequest')
     CreateLabelingJobResponse = Shapes::StructureShape.new(name: 'CreateLabelingJobResponse')
+    CreateLeaderboardRequest = Shapes::StructureShape.new(name: 'CreateLeaderboardRequest')
+    CreateLeaderboardResponse = Shapes::StructureShape.new(name: 'CreateLeaderboardResponse')
     CreateMlflowAppRequest = Shapes::StructureShape.new(name: 'CreateMlflowAppRequest')
     CreateMlflowAppResponse = Shapes::StructureShape.new(name: 'CreateMlflowAppResponse')
     CreateMlflowTrackingServerRequest = Shapes::StructureShape.new(name: 'CreateMlflowTrackingServerRequest')
@@ -769,6 +782,8 @@ module Aws::SageMaker
     CreateModelExplainabilityJobDefinitionRequest = Shapes::StructureShape.new(name: 'CreateModelExplainabilityJobDefinitionRequest')
     CreateModelExplainabilityJobDefinitionResponse = Shapes::StructureShape.new(name: 'CreateModelExplainabilityJobDefinitionResponse')
     CreateModelInput = Shapes::StructureShape.new(name: 'CreateModelInput')
+    CreateModelMonitorConfigRequest = Shapes::StructureShape.new(name: 'CreateModelMonitorConfigRequest')
+    CreateModelMonitorConfigResponse = Shapes::StructureShape.new(name: 'CreateModelMonitorConfigResponse')
     CreateModelOutput = Shapes::StructureShape.new(name: 'CreateModelOutput')
     CreateModelPackageGroupInput = Shapes::StructureShape.new(name: 'CreateModelPackageGroupInput')
     CreateModelPackageGroupOutput = Shapes::StructureShape.new(name: 'CreateModelPackageGroupOutput')
@@ -898,6 +913,8 @@ module Aws::SageMaker
     DeleteArtifactResponse = Shapes::StructureShape.new(name: 'DeleteArtifactResponse')
     DeleteAssociationRequest = Shapes::StructureShape.new(name: 'DeleteAssociationRequest')
     DeleteAssociationResponse = Shapes::StructureShape.new(name: 'DeleteAssociationResponse')
+    DeleteCandidateRequest = Shapes::StructureShape.new(name: 'DeleteCandidateRequest')
+    DeleteCandidateResponse = Shapes::StructureShape.new(name: 'DeleteCandidateResponse')
     DeleteClusterExtensionRequest = Shapes::StructureShape.new(name: 'DeleteClusterExtensionRequest')
     DeleteClusterExtensionResponse = Shapes::StructureShape.new(name: 'DeleteClusterExtensionResponse')
     DeleteClusterRequest = Shapes::StructureShape.new(name: 'DeleteClusterRequest')
@@ -940,6 +957,8 @@ module Aws::SageMaker
     DeleteInferenceRouterInput = Shapes::StructureShape.new(name: 'DeleteInferenceRouterInput')
     DeleteJobRequest = Shapes::StructureShape.new(name: 'DeleteJobRequest')
     DeleteJobResponse = Shapes::StructureShape.new(name: 'DeleteJobResponse')
+    DeleteLeaderboardRequest = Shapes::StructureShape.new(name: 'DeleteLeaderboardRequest')
+    DeleteLeaderboardResponse = Shapes::StructureShape.new(name: 'DeleteLeaderboardResponse')
     DeleteMlflowAppRequest = Shapes::StructureShape.new(name: 'DeleteMlflowAppRequest')
     DeleteMlflowAppResponse = Shapes::StructureShape.new(name: 'DeleteMlflowAppResponse')
     DeleteMlflowTrackingServerRequest = Shapes::StructureShape.new(name: 'DeleteMlflowTrackingServerRequest')
@@ -948,6 +967,8 @@ module Aws::SageMaker
     DeleteModelCardRequest = Shapes::StructureShape.new(name: 'DeleteModelCardRequest')
     DeleteModelExplainabilityJobDefinitionRequest = Shapes::StructureShape.new(name: 'DeleteModelExplainabilityJobDefinitionRequest')
     DeleteModelInput = Shapes::StructureShape.new(name: 'DeleteModelInput')
+    DeleteModelMonitorConfigRequest = Shapes::StructureShape.new(name: 'DeleteModelMonitorConfigRequest')
+    DeleteModelMonitorConfigResponse = Shapes::StructureShape.new(name: 'DeleteModelMonitorConfigResponse')
     DeleteModelPackageGroupInput = Shapes::StructureShape.new(name: 'DeleteModelPackageGroupInput')
     DeleteModelPackageGroupPolicyInput = Shapes::StructureShape.new(name: 'DeleteModelPackageGroupPolicyInput')
     DeleteModelPackageInput = Shapes::StructureShape.new(name: 'DeleteModelPackageInput')
@@ -1274,6 +1295,7 @@ module Aws::SageMaker
     EnableSagemakerServicecatalogPortfolioInput = Shapes::StructureShape.new(name: 'EnableSagemakerServicecatalogPortfolioInput')
     EnableSagemakerServicecatalogPortfolioOutput = Shapes::StructureShape.new(name: 'EnableSagemakerServicecatalogPortfolioOutput')
     EnableSessionTagChaining = Shapes::BooleanShape.new(name: 'EnableSessionTagChaining')
+    EnableTracing = Shapes::BooleanShape.new(name: 'EnableTracing')
     EnabledOrDisabled = Shapes::StringShape.new(name: 'EnabledOrDisabled')
     Endpoint = Shapes::StructureShape.new(name: 'Endpoint')
     EndpointArn = Shapes::StringShape.new(name: 'EndpointArn')
@@ -1312,6 +1334,11 @@ module Aws::SageMaker
     EnvironmentParameters = Shapes::ListShape.new(name: 'EnvironmentParameters')
     EnvironmentValue = Shapes::StringShape.new(name: 'EnvironmentValue')
     ErrorInfo = Shapes::StructureShape.new(name: 'ErrorInfo')
+    EvalCriteriaConfig = Shapes::StructureShape.new(name: 'EvalCriteriaConfig')
+    EvalCriteriaConfigEvalCriteriaArnString = Shapes::StringShape.new(name: 'EvalCriteriaConfigEvalCriteriaArnString')
+    EvalCriteriaConfigEvalCriteriaVersionString = Shapes::StringShape.new(name: 'EvalCriteriaConfigEvalCriteriaVersionString')
+    EvalCriteriaConfigList = Shapes::ListShape.new(name: 'EvalCriteriaConfigList')
+    EvaluationConfig = Shapes::UnionShape.new(name: 'EvaluationConfig')
     EvaluationType = Shapes::StringShape.new(name: 'EvaluationType')
     EvaluatorArn = Shapes::StringShape.new(name: 'EvaluatorArn')
     EventDetails = Shapes::StructureShape.new(name: 'EventDetails')
@@ -1436,14 +1463,22 @@ module Aws::SageMaker
     FrameworkVersion = Shapes::StringShape.new(name: 'FrameworkVersion')
     GenerateCandidateDefinitionsOnly = Shapes::BooleanShape.new(name: 'GenerateCandidateDefinitionsOnly')
     GenerativeAiSettings = Shapes::StructureShape.new(name: 'GenerativeAiSettings')
+    GetCandidateRequest = Shapes::StructureShape.new(name: 'GetCandidateRequest')
+    GetCandidateResponse = Shapes::StructureShape.new(name: 'GetCandidateResponse')
     GetCapacityReservationUsageRequest = Shapes::StructureShape.new(name: 'GetCapacityReservationUsageRequest')
     GetCapacityReservationUsageResponse = Shapes::StructureShape.new(name: 'GetCapacityReservationUsageResponse')
     GetDeviceFleetReportRequest = Shapes::StructureShape.new(name: 'GetDeviceFleetReportRequest')
     GetDeviceFleetReportResponse = Shapes::StructureShape.new(name: 'GetDeviceFleetReportResponse')
     GetEndpointPolicyRequest = Shapes::StructureShape.new(name: 'GetEndpointPolicyRequest')
     GetEndpointPolicyResponse = Shapes::StructureShape.new(name: 'GetEndpointPolicyResponse')
+    GetLeaderboardRequest = Shapes::StructureShape.new(name: 'GetLeaderboardRequest')
+    GetLeaderboardResponse = Shapes::StructureShape.new(name: 'GetLeaderboardResponse')
     GetLineageGroupPolicyRequest = Shapes::StructureShape.new(name: 'GetLineageGroupPolicyRequest')
     GetLineageGroupPolicyResponse = Shapes::StructureShape.new(name: 'GetLineageGroupPolicyResponse')
+    GetModelMonitorConfigRequest = Shapes::StructureShape.new(name: 'GetModelMonitorConfigRequest')
+    GetModelMonitorConfigResponse = Shapes::StructureShape.new(name: 'GetModelMonitorConfigResponse')
+    GetModelMonitorExecutionRequest = Shapes::StructureShape.new(name: 'GetModelMonitorExecutionRequest')
+    GetModelMonitorExecutionResponse = Shapes::StructureShape.new(name: 'GetModelMonitorExecutionResponse')
     GetModelPackageGroupPolicyInput = Shapes::StructureShape.new(name: 'GetModelPackageGroupPolicyInput')
     GetModelPackageGroupPolicyOutput = Shapes::StructureShape.new(name: 'GetModelPackageGroupPolicyOutput')
     GetSagemakerServicecatalogPortfolioStatusInput = Shapes::StructureShape.new(name: 'GetSagemakerServicecatalogPortfolioStatusInput')
@@ -1812,6 +1847,52 @@ module Aws::SageMaker
     LastModifiedTime = Shapes::TimestampShape.new(name: 'LastModifiedTime')
     LastUpdateStatus = Shapes::StructureShape.new(name: 'LastUpdateStatus')
     LastUpdateStatusValue = Shapes::StringShape.new(name: 'LastUpdateStatusValue')
+    LeaderboardArn = Shapes::StringShape.new(name: 'LeaderboardArn')
+    LeaderboardCandidateConfig = Shapes::StructureShape.new(name: 'LeaderboardCandidateConfig')
+    LeaderboardCandidateDimension = Shapes::StructureShape.new(name: 'LeaderboardCandidateDimension')
+    LeaderboardCandidateDimensionKey = Shapes::StringShape.new(name: 'LeaderboardCandidateDimensionKey')
+    LeaderboardCandidateDimensionList = Shapes::ListShape.new(name: 'LeaderboardCandidateDimensionList')
+    LeaderboardCandidateDimensionValue = Shapes::StringShape.new(name: 'LeaderboardCandidateDimensionValue')
+    LeaderboardCandidateDisplayName = Shapes::StringShape.new(name: 'LeaderboardCandidateDisplayName')
+    LeaderboardCandidateEvaluationResult = Shapes::StructureShape.new(name: 'LeaderboardCandidateEvaluationResult')
+    LeaderboardCandidateEvaluationResultList = Shapes::ListShape.new(name: 'LeaderboardCandidateEvaluationResultList')
+    LeaderboardCandidateFilters = Shapes::StructureShape.new(name: 'LeaderboardCandidateFilters')
+    LeaderboardCandidateId = Shapes::StringShape.new(name: 'LeaderboardCandidateId')
+    LeaderboardCandidateProducer = Shapes::StringShape.new(name: 'LeaderboardCandidateProducer')
+    LeaderboardCandidateSummary = Shapes::StructureShape.new(name: 'LeaderboardCandidateSummary')
+    LeaderboardCandidateSummaryList = Shapes::ListShape.new(name: 'LeaderboardCandidateSummaryList')
+    LeaderboardClientToken = Shapes::StringShape.new(name: 'LeaderboardClientToken')
+    LeaderboardCriterionName = Shapes::StringShape.new(name: 'LeaderboardCriterionName')
+    LeaderboardCustomerModelConfig = Shapes::StructureShape.new(name: 'LeaderboardCustomerModelConfig')
+    LeaderboardDatasetArn = Shapes::StringShape.new(name: 'LeaderboardDatasetArn')
+    LeaderboardDescription = Shapes::StringShape.new(name: 'LeaderboardDescription')
+    LeaderboardEvalCriteriaArn = Shapes::StringShape.new(name: 'LeaderboardEvalCriteriaArn')
+    LeaderboardEvaluationResult = Shapes::StructureShape.new(name: 'LeaderboardEvaluationResult')
+    LeaderboardEvaluationResultList = Shapes::ListShape.new(name: 'LeaderboardEvaluationResultList')
+    LeaderboardLabelKey = Shapes::StringShape.new(name: 'LeaderboardLabelKey')
+    LeaderboardLabelMap = Shapes::MapShape.new(name: 'LeaderboardLabelMap')
+    LeaderboardLabelValue = Shapes::StringShape.new(name: 'LeaderboardLabelValue')
+    LeaderboardMaxResults = Shapes::IntegerShape.new(name: 'LeaderboardMaxResults')
+    LeaderboardMetricMap = Shapes::MapShape.new(name: 'LeaderboardMetricMap')
+    LeaderboardMetricName = Shapes::StringShape.new(name: 'LeaderboardMetricName')
+    LeaderboardMetricNameList = Shapes::ListShape.new(name: 'LeaderboardMetricNameList')
+    LeaderboardMetricValue = Shapes::FloatShape.new(name: 'LeaderboardMetricValue')
+    LeaderboardModelRef = Shapes::StringShape.new(name: 'LeaderboardModelRef')
+    LeaderboardName = Shapes::StringShape.new(name: 'LeaderboardName')
+    LeaderboardPromptTemplateArn = Shapes::StringShape.new(name: 'LeaderboardPromptTemplateArn')
+    LeaderboardReferenceKey = Shapes::StringShape.new(name: 'LeaderboardReferenceKey')
+    LeaderboardReferenceMap = Shapes::MapShape.new(name: 'LeaderboardReferenceMap')
+    LeaderboardReferenceValue = Shapes::StringShape.new(name: 'LeaderboardReferenceValue')
+    LeaderboardRequiredMetric = Shapes::StructureShape.new(name: 'LeaderboardRequiredMetric')
+    LeaderboardRequiredMetricList = Shapes::ListShape.new(name: 'LeaderboardRequiredMetricList')
+    LeaderboardSortBy = Shapes::StringShape.new(name: 'LeaderboardSortBy')
+    LeaderboardSortMetric = Shapes::StructureShape.new(name: 'LeaderboardSortMetric')
+    LeaderboardSortOrder = Shapes::StringShape.new(name: 'LeaderboardSortOrder')
+    LeaderboardSourceId = Shapes::StringShape.new(name: 'LeaderboardSourceId')
+    LeaderboardSourceUrl = Shapes::StringShape.new(name: 'LeaderboardSourceUrl')
+    LeaderboardSummary = Shapes::StructureShape.new(name: 'LeaderboardSummary')
+    LeaderboardSummaryList = Shapes::ListShape.new(name: 'LeaderboardSummaryList')
+    LeaderboardType = Shapes::StringShape.new(name: 'LeaderboardType')
     LifecycleConfigArns = Shapes::ListShape.new(name: 'LifecycleConfigArns')
     LifecycleManagement = Shapes::StringShape.new(name: 'LifecycleManagement')
     LineageEntityParameters = Shapes::MapShape.new(name: 'LineageEntityParameters')
@@ -1848,6 +1929,8 @@ module Aws::SageMaker
     ListAutoMLJobsResponse = Shapes::StructureShape.new(name: 'ListAutoMLJobsResponse')
     ListCandidatesForAutoMLJobRequest = Shapes::StructureShape.new(name: 'ListCandidatesForAutoMLJobRequest')
     ListCandidatesForAutoMLJobResponse = Shapes::StructureShape.new(name: 'ListCandidatesForAutoMLJobResponse')
+    ListCandidatesRequest = Shapes::StructureShape.new(name: 'ListCandidatesRequest')
+    ListCandidatesResponse = Shapes::StructureShape.new(name: 'ListCandidatesResponse')
     ListCapacityReservationsRequest = Shapes::StructureShape.new(name: 'ListCapacityReservationsRequest')
     ListCapacityReservationsResponse = Shapes::StructureShape.new(name: 'ListCapacityReservationsResponse')
     ListClusterEventsRequest = Shapes::StructureShape.new(name: 'ListClusterEventsRequest')
@@ -1936,6 +2019,8 @@ module Aws::SageMaker
     ListLabelingJobsForWorkteamSortByOptions = Shapes::StringShape.new(name: 'ListLabelingJobsForWorkteamSortByOptions')
     ListLabelingJobsRequest = Shapes::StructureShape.new(name: 'ListLabelingJobsRequest')
     ListLabelingJobsResponse = Shapes::StructureShape.new(name: 'ListLabelingJobsResponse')
+    ListLeaderboardsRequest = Shapes::StructureShape.new(name: 'ListLeaderboardsRequest')
+    ListLeaderboardsResponse = Shapes::StructureShape.new(name: 'ListLeaderboardsResponse')
     ListLineageEntityParameterKey = Shapes::ListShape.new(name: 'ListLineageEntityParameterKey')
     ListLineageGroupsRequest = Shapes::StructureShape.new(name: 'ListLineageGroupsRequest')
     ListLineageGroupsResponse = Shapes::StructureShape.new(name: 'ListLineageGroupsResponse')
@@ -1956,6 +2041,10 @@ module Aws::SageMaker
     ListModelExplainabilityJobDefinitionsResponse = Shapes::StructureShape.new(name: 'ListModelExplainabilityJobDefinitionsResponse')
     ListModelMetadataRequest = Shapes::StructureShape.new(name: 'ListModelMetadataRequest')
     ListModelMetadataResponse = Shapes::StructureShape.new(name: 'ListModelMetadataResponse')
+    ListModelMonitorConfigsRequest = Shapes::StructureShape.new(name: 'ListModelMonitorConfigsRequest')
+    ListModelMonitorConfigsResponse = Shapes::StructureShape.new(name: 'ListModelMonitorConfigsResponse')
+    ListModelMonitorExecutionsRequest = Shapes::StructureShape.new(name: 'ListModelMonitorExecutionsRequest')
+    ListModelMonitorExecutionsResponse = Shapes::StructureShape.new(name: 'ListModelMonitorExecutionsResponse')
     ListModelPackageGroupsInput = Shapes::StructureShape.new(name: 'ListModelPackageGroupsInput')
     ListModelPackageGroupsOutput = Shapes::StructureShape.new(name: 'ListModelPackageGroupsOutput')
     ListModelPackagesInput = Shapes::StructureShape.new(name: 'ListModelPackagesInput')
@@ -2179,6 +2268,34 @@ module Aws::SageMaker
     ModelMetadataSummaries = Shapes::ListShape.new(name: 'ModelMetadataSummaries')
     ModelMetadataSummary = Shapes::StructureShape.new(name: 'ModelMetadataSummary')
     ModelMetrics = Shapes::StructureShape.new(name: 'ModelMetrics')
+    ModelMonitorClientToken = Shapes::StringShape.new(name: 'ModelMonitorClientToken')
+    ModelMonitorConfigArn = Shapes::StringShape.new(name: 'ModelMonitorConfigArn')
+    ModelMonitorConfigName = Shapes::StringShape.new(name: 'ModelMonitorConfigName')
+    ModelMonitorConfigNameOrArn = Shapes::StringShape.new(name: 'ModelMonitorConfigNameOrArn')
+    ModelMonitorConfigStatus = Shapes::StringShape.new(name: 'ModelMonitorConfigStatus')
+    ModelMonitorConfigStatusReason = Shapes::StringShape.new(name: 'ModelMonitorConfigStatusReason')
+    ModelMonitorConfigSummary = Shapes::StructureShape.new(name: 'ModelMonitorConfigSummary')
+    ModelMonitorConfigSummaryList = Shapes::ListShape.new(name: 'ModelMonitorConfigSummaryList')
+    ModelMonitorConfigVersion = Shapes::IntegerShape.new(name: 'ModelMonitorConfigVersion')
+    ModelMonitorCriteriaVersion = Shapes::StringShape.new(name: 'ModelMonitorCriteriaVersion')
+    ModelMonitorEvaluatorArn = Shapes::StringShape.new(name: 'ModelMonitorEvaluatorArn')
+    ModelMonitorExecutionCount = Shapes::IntegerShape.new(name: 'ModelMonitorExecutionCount')
+    ModelMonitorExecutionFailureReason = Shapes::StringShape.new(name: 'ModelMonitorExecutionFailureReason')
+    ModelMonitorExecutionReasonCode = Shapes::StringShape.new(name: 'ModelMonitorExecutionReasonCode')
+    ModelMonitorExecutionStatus = Shapes::StringShape.new(name: 'ModelMonitorExecutionStatus')
+    ModelMonitorExecutionSummary = Shapes::StructureShape.new(name: 'ModelMonitorExecutionSummary')
+    ModelMonitorExecutionSummaryList = Shapes::ListShape.new(name: 'ModelMonitorExecutionSummaryList')
+    ModelMonitorSampling = Shapes::StructureShape.new(name: 'ModelMonitorSampling')
+    ModelMonitorSamplingMaxRecords = Shapes::IntegerShape.new(name: 'ModelMonitorSamplingMaxRecords')
+    ModelMonitorSamplingPercentage = Shapes::FloatShape.new(name: 'ModelMonitorSamplingPercentage')
+    ModelMonitorScheduleConfig = Shapes::StructureShape.new(name: 'ModelMonitorScheduleConfig')
+    ModelMonitorScheduleConfigScheduleExpressionString = Shapes::StringShape.new(name: 'ModelMonitorScheduleConfigScheduleExpressionString')
+    ModelMonitorScorerCount = Shapes::IntegerShape.new(name: 'ModelMonitorScorerCount')
+    ModelMonitorScorerStat = Shapes::StructureShape.new(name: 'ModelMonitorScorerStat')
+    ModelMonitorScorerStatList = Shapes::ListShape.new(name: 'ModelMonitorScorerStatList')
+    ModelMonitorTarget = Shapes::StructureShape.new(name: 'ModelMonitorTarget')
+    ModelMonitorTargetName = Shapes::StringShape.new(name: 'ModelMonitorTargetName')
+    ModelMonitorTargetType = Shapes::StringShape.new(name: 'ModelMonitorTargetType')
     ModelName = Shapes::StringShape.new(name: 'ModelName')
     ModelNameContains = Shapes::StringShape.new(name: 'ModelNameContains')
     ModelPackage = Shapes::StructureShape.new(name: 'ModelPackage')
@@ -2285,6 +2402,7 @@ module Aws::SageMaker
     MonitoringScheduleSortKey = Shapes::StringShape.new(name: 'MonitoringScheduleSortKey')
     MonitoringScheduleSummary = Shapes::StructureShape.new(name: 'MonitoringScheduleSummary')
     MonitoringScheduleSummaryList = Shapes::ListShape.new(name: 'MonitoringScheduleSummaryList')
+    MonitoringSource = Shapes::UnionShape.new(name: 'MonitoringSource')
     MonitoringStatisticsResource = Shapes::StructureShape.new(name: 'MonitoringStatisticsResource')
     MonitoringStoppingCondition = Shapes::StructureShape.new(name: 'MonitoringStoppingCondition')
     MonitoringTimeOffsetString = Shapes::StringShape.new(name: 'MonitoringTimeOffsetString')
@@ -2552,13 +2670,18 @@ module Aws::SageMaker
     ProgrammingLang = Shapes::StringShape.new(name: 'ProgrammingLang')
     Project = Shapes::StructureShape.new(name: 'Project')
     ProjectArn = Shapes::StringShape.new(name: 'ProjectArn')
+    ProjectConfig = Shapes::StructureShape.new(name: 'ProjectConfig')
+    ProjectConfigDetails = Shapes::StructureShape.new(name: 'ProjectConfigDetails')
     ProjectEntityName = Shapes::StringShape.new(name: 'ProjectEntityName')
     ProjectId = Shapes::StringShape.new(name: 'ProjectId')
+    ProjectRepositoryUrl = Shapes::StringShape.new(name: 'ProjectRepositoryUrl')
     ProjectSortBy = Shapes::StringShape.new(name: 'ProjectSortBy')
     ProjectSortOrder = Shapes::StringShape.new(name: 'ProjectSortOrder')
     ProjectStatus = Shapes::StringShape.new(name: 'ProjectStatus')
+    ProjectStatusMessage = Shapes::StringShape.new(name: 'ProjectStatusMessage')
     ProjectSummary = Shapes::StructureShape.new(name: 'ProjectSummary')
     ProjectSummaryList = Shapes::ListShape.new(name: 'ProjectSummaryList')
+    ProjectType = Shapes::StringShape.new(name: 'ProjectType')
     PropertyNameHint = Shapes::StringShape.new(name: 'PropertyNameHint')
     PropertyNameQuery = Shapes::StructureShape.new(name: 'PropertyNameQuery')
     PropertyNameSuggestion = Shapes::StructureShape.new(name: 'PropertyNameSuggestion')
@@ -2654,6 +2777,7 @@ module Aws::SageMaker
     RenderingErrorList = Shapes::ListShape.new(name: 'RenderingErrorList')
     RepositoryAccessMode = Shapes::StringShape.new(name: 'RepositoryAccessMode')
     RepositoryAuthConfig = Shapes::StructureShape.new(name: 'RepositoryAuthConfig')
+    RepositoryConfig = Shapes::StructureShape.new(name: 'RepositoryConfig')
     RepositoryCredentialsProviderArn = Shapes::StringShape.new(name: 'RepositoryCredentialsProviderArn')
     RepositoryUrl = Shapes::StringShape.new(name: 'RepositoryUrl')
     ReservedCapacityArn = Shapes::StringShape.new(name: 'ReservedCapacityArn')
@@ -2731,6 +2855,9 @@ module Aws::SageMaker
     S3StorageConfig = Shapes::StructureShape.new(name: 'S3StorageConfig')
     S3Uri = Shapes::StringShape.new(name: 'S3Uri')
     SageMakerCapacityReservationId = Shapes::StringShape.new(name: 'SageMakerCapacityReservationId')
+    SageMakerEndpointSource = Shapes::StructureShape.new(name: 'SageMakerEndpointSource')
+    SageMakerEndpointSourceEndpointNameString = Shapes::StringShape.new(name: 'SageMakerEndpointSourceEndpointNameString')
+    SageMakerEndpointSourceVariantNameString = Shapes::StringShape.new(name: 'SageMakerEndpointSourceVariantNameString')
     SageMakerImageName = Shapes::StringShape.new(name: 'SageMakerImageName')
     SageMakerImageVersionAlias = Shapes::StringShape.new(name: 'SageMakerImageVersionAlias')
     SageMakerImageVersionAliases = Shapes::ListShape.new(name: 'SageMakerImageVersionAliases')
@@ -2987,6 +3114,7 @@ module Aws::SageMaker
     TotalHits = Shapes::StructureShape.new(name: 'TotalHits')
     TotalInstanceCount = Shapes::IntegerShape.new(name: 'TotalInstanceCount')
     TotalStepCountPerEpoch = Shapes::IntegerShape.new(name: 'TotalStepCountPerEpoch')
+    TracingConfig = Shapes::StructureShape.new(name: 'TracingConfig')
     TrackingServerArn = Shapes::StringShape.new(name: 'TrackingServerArn')
     TrackingServerMaintenanceStatus = Shapes::StringShape.new(name: 'TrackingServerMaintenanceStatus')
     TrackingServerName = Shapes::StringShape.new(name: 'TrackingServerName')
@@ -3203,6 +3331,8 @@ module Aws::SageMaker
     UpdateMlflowTrackingServerResponse = Shapes::StructureShape.new(name: 'UpdateMlflowTrackingServerResponse')
     UpdateModelCardRequest = Shapes::StructureShape.new(name: 'UpdateModelCardRequest')
     UpdateModelCardResponse = Shapes::StructureShape.new(name: 'UpdateModelCardResponse')
+    UpdateModelMonitorConfigRequest = Shapes::StructureShape.new(name: 'UpdateModelMonitorConfigRequest')
+    UpdateModelMonitorConfigResponse = Shapes::StructureShape.new(name: 'UpdateModelMonitorConfigResponse')
     UpdateModelPackageInput = Shapes::StructureShape.new(name: 'UpdateModelPackageInput')
     UpdateModelPackageOutput = Shapes::StructureShape.new(name: 'UpdateModelPackageOutput')
     UpdateMonitoringAlertRequest = Shapes::StructureShape.new(name: 'UpdateMonitoringAlertRequest')
@@ -3267,6 +3397,7 @@ module Aws::SageMaker
     VersionId = Shapes::StringShape.new(name: 'VersionId')
     VersionedArnOrName = Shapes::StringShape.new(name: 'VersionedArnOrName')
     Vertex = Shapes::StructureShape.new(name: 'Vertex')
+    VertexSource = Shapes::StructureShape.new(name: 'VertexSource')
     Vertices = Shapes::ListShape.new(name: 'Vertices')
     VisibilityConditions = Shapes::StructureShape.new(name: 'VisibilityConditions')
     VisibilityConditionsKey = Shapes::StringShape.new(name: 'VisibilityConditionsKey')
@@ -3527,6 +3658,10 @@ module Aws::SageMaker
 
     AcceleratorPartitionTypeList.member = Shapes::ShapeRef.new(shape: AcceleratorPartitionType)
 
+    AccessControlConfiguration.add_member(:status, Shapes::ShapeRef.new(shape: AccessControlStatus, location_name: "Status"))
+    AccessControlConfiguration.add_member(:admin_principal_arn, Shapes::ShapeRef.new(shape: RoleArn, location_name: "AdminPrincipalArn"))
+    AccessControlConfiguration.struct_class = Types::AccessControlConfiguration
+
     ActionSource.add_member(:source_uri, Shapes::ShapeRef.new(shape: SourceUri, required: true, location_name: "SourceUri"))
     ActionSource.add_member(:source_type, Shapes::ShapeRef.new(shape: String256, location_name: "SourceType"))
     ActionSource.add_member(:source_id, Shapes::ShapeRef.new(shape: String256, location_name: "SourceId"))
@@ -3554,6 +3689,17 @@ module Aws::SageMaker
     AddAssociationResponse.add_member(:source_arn, Shapes::ShapeRef.new(shape: AssociationEntityArn, location_name: "SourceArn"))
     AddAssociationResponse.add_member(:destination_arn, Shapes::ShapeRef.new(shape: AssociationEntityArn, location_name: "DestinationArn"))
     AddAssociationResponse.struct_class = Types::AddAssociationResponse
+
+    AddCandidateRequest.add_member(:leaderboard_arn, Shapes::ShapeRef.new(shape: LeaderboardArn, required: true, location_name: "LeaderboardArn"))
+    AddCandidateRequest.add_member(:display_name, Shapes::ShapeRef.new(shape: LeaderboardCandidateDisplayName, location_name: "DisplayName"))
+    AddCandidateRequest.add_member(:labels, Shapes::ShapeRef.new(shape: LeaderboardLabelMap, location_name: "Labels"))
+    AddCandidateRequest.add_member(:candidate_config, Shapes::ShapeRef.new(shape: LeaderboardCandidateConfig, required: true, location_name: "CandidateConfig"))
+    AddCandidateRequest.add_member(:evaluation_results, Shapes::ShapeRef.new(shape: LeaderboardEvaluationResultList, required: true, location_name: "EvaluationResults"))
+    AddCandidateRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: LeaderboardClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    AddCandidateRequest.struct_class = Types::AddCandidateRequest
+
+    AddCandidateResponse.add_member(:candidate_id, Shapes::ShapeRef.new(shape: LeaderboardCandidateId, location_name: "CandidateId"))
+    AddCandidateResponse.struct_class = Types::AddCandidateResponse
 
     AddClusterNodeSpecification.add_member(:instance_group_name, Shapes::ShapeRef.new(shape: ClusterInstanceGroupName, required: true, location_name: "InstanceGroupName"))
     AddClusterNodeSpecification.add_member(:increment_target_count_by, Shapes::ShapeRef.new(shape: AddClusterNodeSpecificationIncrementTargetCountByInteger, required: true, location_name: "IncrementTargetCountBy"))
@@ -4161,8 +4307,15 @@ module Aws::SageMaker
     BedrockModelImportMetadata.add_member(:arn, Shapes::ShapeRef.new(shape: String1024, location_name: "Arn"))
     BedrockModelImportMetadata.struct_class = Types::BedrockModelImportMetadata
 
+    BedrockModelSource.add_member(:model_id, Shapes::ShapeRef.new(shape: BedrockModelSourceModelIdString, required: true, location_name: "ModelId"))
+    BedrockModelSource.add_member(:request_metadata, Shapes::ShapeRef.new(shape: BedrockRequestMetadata, location_name: "RequestMetadata"))
+    BedrockModelSource.struct_class = Types::BedrockModelSource
+
     BedrockProvisionedModelThroughputMetadata.add_member(:arn, Shapes::ShapeRef.new(shape: String1024, location_name: "Arn"))
     BedrockProvisionedModelThroughputMetadata.struct_class = Types::BedrockProvisionedModelThroughputMetadata
+
+    BedrockRequestMetadata.key = Shapes::ShapeRef.new(shape: BedrockRequestMetadataKey)
+    BedrockRequestMetadata.value = Shapes::ShapeRef.new(shape: BedrockRequestMetadataValue)
 
     BestObjectiveNotImproving.add_member(:max_number_of_training_jobs_not_improving, Shapes::ShapeRef.new(shape: MaxNumberOfTrainingJobsNotImproving, location_name: "MaxNumberOfTrainingJobsNotImproving"))
     BestObjectiveNotImproving.struct_class = Types::BestObjectiveNotImproving
@@ -4849,6 +5002,9 @@ module Aws::SageMaker
     ClusterTieredStorageConfig.add_member(:instance_memory_allocation_percentage, Shapes::ShapeRef.new(shape: ClusterInstanceMemoryAllocationPercentage, location_name: "InstanceMemoryAllocationPercentage"))
     ClusterTieredStorageConfig.struct_class = Types::ClusterTieredStorageConfig
 
+    CodeCommitConfig.add_member(:repository_name, Shapes::ShapeRef.new(shape: CodeCommitRepositoryName, required: true, location_name: "RepositoryName"))
+    CodeCommitConfig.struct_class = Types::CodeCommitConfig
+
     CodeEditorAppImageConfig.add_member(:file_system_config, Shapes::ShapeRef.new(shape: FileSystemConfig, location_name: "FileSystemConfig"))
     CodeEditorAppImageConfig.add_member(:container_config, Shapes::ShapeRef.new(shape: ContainerConfig, location_name: "ContainerConfig"))
     CodeEditorAppImageConfig.struct_class = Types::CodeEditorAppImageConfig
@@ -5308,6 +5464,7 @@ module Aws::SageMaker
     CreateEndpointConfigInput.add_member(:vpc_config, Shapes::ShapeRef.new(shape: VpcConfig, location_name: "VpcConfig"))
     CreateEndpointConfigInput.add_member(:enable_network_isolation, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableNetworkIsolation", metadata: {"box" => true}))
     CreateEndpointConfigInput.add_member(:metrics_config, Shapes::ShapeRef.new(shape: MetricsConfig, location_name: "MetricsConfig"))
+    CreateEndpointConfigInput.add_member(:tracing_config, Shapes::ShapeRef.new(shape: TracingConfig, location_name: "TracingConfig"))
     CreateEndpointConfigInput.add_member(:cross_region_traffic_config, Shapes::ShapeRef.new(shape: CrossRegionTrafficConfig, location_name: "CrossRegionTrafficConfig"))
     CreateEndpointConfigInput.struct_class = Types::CreateEndpointConfigInput
 
@@ -5533,10 +5690,22 @@ module Aws::SageMaker
     CreateLabelingJobResponse.add_member(:labeling_job_arn, Shapes::ShapeRef.new(shape: LabelingJobArn, required: true, location_name: "LabelingJobArn"))
     CreateLabelingJobResponse.struct_class = Types::CreateLabelingJobResponse
 
+    CreateLeaderboardRequest.add_member(:name, Shapes::ShapeRef.new(shape: LeaderboardName, required: true, location_name: "Name"))
+    CreateLeaderboardRequest.add_member(:type, Shapes::ShapeRef.new(shape: LeaderboardType, required: true, location_name: "Type"))
+    CreateLeaderboardRequest.add_member(:description, Shapes::ShapeRef.new(shape: LeaderboardDescription, location_name: "Description"))
+    CreateLeaderboardRequest.add_member(:required_metrics, Shapes::ShapeRef.new(shape: LeaderboardRequiredMetricList, location_name: "RequiredMetrics"))
+    CreateLeaderboardRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: LeaderboardClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateLeaderboardRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateLeaderboardRequest.struct_class = Types::CreateLeaderboardRequest
+
+    CreateLeaderboardResponse.add_member(:arn, Shapes::ShapeRef.new(shape: LeaderboardArn, location_name: "Arn"))
+    CreateLeaderboardResponse.struct_class = Types::CreateLeaderboardResponse
+
     CreateMlflowAppRequest.add_member(:name, Shapes::ShapeRef.new(shape: MlflowAppName, required: true, location_name: "Name"))
     CreateMlflowAppRequest.add_member(:artifact_store_uri, Shapes::ShapeRef.new(shape: S3Uri, required: true, location_name: "ArtifactStoreUri"))
     CreateMlflowAppRequest.add_member(:role_arn, Shapes::ShapeRef.new(shape: RoleArn, required: true, location_name: "RoleArn"))
     CreateMlflowAppRequest.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, location_name: "KmsKeyId"))
+    CreateMlflowAppRequest.add_member(:access_control_configuration, Shapes::ShapeRef.new(shape: AccessControlConfiguration, location_name: "AccessControlConfiguration"))
     CreateMlflowAppRequest.add_member(:model_registration_mode, Shapes::ShapeRef.new(shape: ModelRegistrationMode, location_name: "ModelRegistrationMode"))
     CreateMlflowAppRequest.add_member(:weekly_maintenance_window_start, Shapes::ShapeRef.new(shape: WeeklyMaintenanceWindowStart, location_name: "WeeklyMaintenanceWindowStart"))
     CreateMlflowAppRequest.add_member(:account_default_status, Shapes::ShapeRef.new(shape: AccountDefaultStatus, location_name: "AccountDefaultStatus"))
@@ -5620,6 +5789,18 @@ module Aws::SageMaker
     CreateModelInput.add_member(:vpc_config, Shapes::ShapeRef.new(shape: VpcConfig, location_name: "VpcConfig"))
     CreateModelInput.add_member(:enable_network_isolation, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableNetworkIsolation", metadata: {"box" => true}))
     CreateModelInput.struct_class = Types::CreateModelInput
+
+    CreateModelMonitorConfigRequest.add_member(:model_monitor_config_name, Shapes::ShapeRef.new(shape: ModelMonitorConfigName, required: true, location_name: "ModelMonitorConfigName"))
+    CreateModelMonitorConfigRequest.add_member(:monitoring_source, Shapes::ShapeRef.new(shape: MonitoringSource, required: true, location_name: "MonitoringSource"))
+    CreateModelMonitorConfigRequest.add_member(:evaluation_config, Shapes::ShapeRef.new(shape: EvaluationConfig, location_name: "EvaluationConfig"))
+    CreateModelMonitorConfigRequest.add_member(:schedule_config, Shapes::ShapeRef.new(shape: ModelMonitorScheduleConfig, required: true, location_name: "ScheduleConfig"))
+    CreateModelMonitorConfigRequest.add_member(:role_arn, Shapes::ShapeRef.new(shape: RoleArn, required: true, location_name: "RoleArn"))
+    CreateModelMonitorConfigRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateModelMonitorConfigRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ModelMonitorClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateModelMonitorConfigRequest.struct_class = Types::CreateModelMonitorConfigRequest
+
+    CreateModelMonitorConfigResponse.add_member(:model_monitor_config_arn, Shapes::ShapeRef.new(shape: ModelMonitorConfigArn, required: true, location_name: "ModelMonitorConfigArn"))
+    CreateModelMonitorConfigResponse.struct_class = Types::CreateModelMonitorConfigResponse
 
     CreateModelOutput.add_member(:model_arn, Shapes::ShapeRef.new(shape: ModelArn, required: true, location_name: "ModelArn"))
     CreateModelOutput.struct_class = Types::CreateModelOutput
@@ -5830,6 +6011,7 @@ module Aws::SageMaker
     CreateProjectInput.add_member(:service_catalog_provisioning_details, Shapes::ShapeRef.new(shape: ServiceCatalogProvisioningDetails, location_name: "ServiceCatalogProvisioningDetails"))
     CreateProjectInput.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
     CreateProjectInput.add_member(:template_providers, Shapes::ShapeRef.new(shape: CreateTemplateProviderList, location_name: "TemplateProviders"))
+    CreateProjectInput.add_member(:project_config, Shapes::ShapeRef.new(shape: ProjectConfig, location_name: "ProjectConfig"))
     CreateProjectInput.struct_class = Types::CreateProjectInput
 
     CreateProjectOutput.add_member(:project_arn, Shapes::ShapeRef.new(shape: ProjectArn, required: true, location_name: "ProjectArn"))
@@ -6217,6 +6399,12 @@ module Aws::SageMaker
     DeleteAssociationResponse.add_member(:destination_arn, Shapes::ShapeRef.new(shape: AssociationEntityArn, location_name: "DestinationArn"))
     DeleteAssociationResponse.struct_class = Types::DeleteAssociationResponse
 
+    DeleteCandidateRequest.add_member(:leaderboard_arn, Shapes::ShapeRef.new(shape: LeaderboardArn, required: true, location_name: "LeaderboardArn"))
+    DeleteCandidateRequest.add_member(:candidate_id, Shapes::ShapeRef.new(shape: LeaderboardCandidateId, required: true, location_name: "CandidateId"))
+    DeleteCandidateRequest.struct_class = Types::DeleteCandidateRequest
+
+    DeleteCandidateResponse.struct_class = Types::DeleteCandidateResponse
+
     DeleteClusterExtensionRequest.add_member(:cluster_arn, Shapes::ShapeRef.new(shape: ClusterArn, required: true, location_name: "ClusterArn"))
     DeleteClusterExtensionRequest.add_member(:extension_arn, Shapes::ShapeRef.new(shape: ExtensionArn, required: true, location_name: "ExtensionArn"))
     DeleteClusterExtensionRequest.struct_class = Types::DeleteClusterExtensionRequest
@@ -6350,6 +6538,11 @@ module Aws::SageMaker
 
     DeleteJobResponse.struct_class = Types::DeleteJobResponse
 
+    DeleteLeaderboardRequest.add_member(:arn, Shapes::ShapeRef.new(shape: LeaderboardArn, required: true, location_name: "Arn"))
+    DeleteLeaderboardRequest.struct_class = Types::DeleteLeaderboardRequest
+
+    DeleteLeaderboardResponse.struct_class = Types::DeleteLeaderboardResponse
+
     DeleteMlflowAppRequest.add_member(:arn, Shapes::ShapeRef.new(shape: MlflowAppArn, required: true, location_name: "Arn"))
     DeleteMlflowAppRequest.struct_class = Types::DeleteMlflowAppRequest
 
@@ -6373,6 +6566,11 @@ module Aws::SageMaker
 
     DeleteModelInput.add_member(:model_name, Shapes::ShapeRef.new(shape: ModelName, required: true, location_name: "ModelName"))
     DeleteModelInput.struct_class = Types::DeleteModelInput
+
+    DeleteModelMonitorConfigRequest.add_member(:model_monitor_config_name_or_arn, Shapes::ShapeRef.new(shape: ModelMonitorConfigNameOrArn, required: true, location_name: "ModelMonitorConfigNameOrArn"))
+    DeleteModelMonitorConfigRequest.struct_class = Types::DeleteModelMonitorConfigRequest
+
+    DeleteModelMonitorConfigResponse.struct_class = Types::DeleteModelMonitorConfigResponse
 
     DeleteModelPackageGroupInput.add_member(:model_package_group_name, Shapes::ShapeRef.new(shape: ArnOrName, required: true, location_name: "ModelPackageGroupName"))
     DeleteModelPackageGroupInput.struct_class = Types::DeleteModelPackageGroupInput
@@ -6984,6 +7182,7 @@ module Aws::SageMaker
     DescribeEndpointConfigOutput.add_member(:vpc_config, Shapes::ShapeRef.new(shape: VpcConfig, location_name: "VpcConfig"))
     DescribeEndpointConfigOutput.add_member(:enable_network_isolation, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableNetworkIsolation", metadata: {"box" => true}))
     DescribeEndpointConfigOutput.add_member(:metrics_config, Shapes::ShapeRef.new(shape: MetricsConfig, location_name: "MetricsConfig"))
+    DescribeEndpointConfigOutput.add_member(:tracing_config, Shapes::ShapeRef.new(shape: TracingConfig, location_name: "TracingConfig"))
     DescribeEndpointConfigOutput.add_member(:cross_region_traffic_config, Shapes::ShapeRef.new(shape: CrossRegionTrafficConfig, location_name: "CrossRegionTrafficConfig"))
     DescribeEndpointConfigOutput.struct_class = Types::DescribeEndpointConfigOutput
 
@@ -7005,6 +7204,7 @@ module Aws::SageMaker
     DescribeEndpointOutput.add_member(:explainer_config, Shapes::ShapeRef.new(shape: ExplainerConfig, location_name: "ExplainerConfig"))
     DescribeEndpointOutput.add_member(:shadow_production_variants, Shapes::ShapeRef.new(shape: ProductionVariantSummaryList, location_name: "ShadowProductionVariants"))
     DescribeEndpointOutput.add_member(:metrics_config, Shapes::ShapeRef.new(shape: MetricsConfig, location_name: "MetricsConfig"))
+    DescribeEndpointOutput.add_member(:tracing_config, Shapes::ShapeRef.new(shape: TracingConfig, location_name: "TracingConfig"))
     DescribeEndpointOutput.add_member(:cross_region_traffic_config, Shapes::ShapeRef.new(shape: CrossRegionTrafficConfig, location_name: "CrossRegionTrafficConfig"))
     DescribeEndpointOutput.struct_class = Types::DescribeEndpointOutput
 
@@ -7351,6 +7551,7 @@ module Aws::SageMaker
     DescribeMlflowAppResponse.add_member(:mlflow_version, Shapes::ShapeRef.new(shape: MlflowVersion, location_name: "MlflowVersion"))
     DescribeMlflowAppResponse.add_member(:role_arn, Shapes::ShapeRef.new(shape: RoleArn, location_name: "RoleArn"))
     DescribeMlflowAppResponse.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, location_name: "KmsKeyId"))
+    DescribeMlflowAppResponse.add_member(:access_control_configuration, Shapes::ShapeRef.new(shape: AccessControlConfiguration, location_name: "AccessControlConfiguration"))
     DescribeMlflowAppResponse.add_member(:status, Shapes::ShapeRef.new(shape: MlflowAppStatus, location_name: "Status"))
     DescribeMlflowAppResponse.add_member(:model_registration_mode, Shapes::ShapeRef.new(shape: ModelRegistrationMode, location_name: "ModelRegistrationMode"))
     DescribeMlflowAppResponse.add_member(:account_default_status, Shapes::ShapeRef.new(shape: AccountDefaultStatus, location_name: "AccountDefaultStatus"))
@@ -7729,6 +7930,8 @@ module Aws::SageMaker
     DescribeProjectOutput.add_member(:creation_time, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreationTime"))
     DescribeProjectOutput.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedTime"))
     DescribeProjectOutput.add_member(:last_modified_by, Shapes::ShapeRef.new(shape: UserContext, location_name: "LastModifiedBy"))
+    DescribeProjectOutput.add_member(:project_type, Shapes::ShapeRef.new(shape: ProjectType, location_name: "ProjectType"))
+    DescribeProjectOutput.add_member(:project_config_details, Shapes::ShapeRef.new(shape: ProjectConfigDetails, location_name: "ProjectConfigDetails"))
     DescribeProjectOutput.struct_class = Types::DescribeProjectOutput
 
     DescribeReservedCapacityRequest.add_member(:reserved_capacity_arn, Shapes::ShapeRef.new(shape: ReservedCapacityArn, required: true, location_name: "ReservedCapacityArn"))
@@ -8385,6 +8588,21 @@ module Aws::SageMaker
     ErrorInfo.add_member(:reason, Shapes::ShapeRef.new(shape: NonEmptyString256, location_name: "Reason"))
     ErrorInfo.struct_class = Types::ErrorInfo
 
+    EvalCriteriaConfig.add_member(:eval_criteria_arn, Shapes::ShapeRef.new(shape: EvalCriteriaConfigEvalCriteriaArnString, required: true, location_name: "EvalCriteriaArn"))
+    EvalCriteriaConfig.add_member(:eval_criteria_version, Shapes::ShapeRef.new(shape: EvalCriteriaConfigEvalCriteriaVersionString, location_name: "EvalCriteriaVersion"))
+    EvalCriteriaConfig.add_member(:sampling, Shapes::ShapeRef.new(shape: ModelMonitorSampling, required: true, location_name: "Sampling"))
+    EvalCriteriaConfig.struct_class = Types::EvalCriteriaConfig
+
+    EvalCriteriaConfigList.member = Shapes::ShapeRef.new(shape: EvalCriteriaConfig)
+
+    EvaluationConfig.add_member(:eval_criteria, Shapes::ShapeRef.new(shape: EvalCriteriaConfig, location_name: "EvalCriteria"))
+    EvaluationConfig.add_member(:eval_criteria_list, Shapes::ShapeRef.new(shape: EvalCriteriaConfigList, location_name: "EvalCriteriaList"))
+    EvaluationConfig.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    EvaluationConfig.add_member_subclass(:eval_criteria, Types::EvaluationConfig::EvalCriteria)
+    EvaluationConfig.add_member_subclass(:eval_criteria_list, Types::EvaluationConfig::EvalCriteriaList)
+    EvaluationConfig.add_member_subclass(:unknown, Types::EvaluationConfig::Unknown)
+    EvaluationConfig.struct_class = Types::EvaluationConfig
+
     EventDetails.add_member(:event_metadata, Shapes::ShapeRef.new(shape: EventMetadata, location_name: "EventMetadata"))
     EventDetails.struct_class = Types::EventDetails
 
@@ -8636,6 +8854,20 @@ module Aws::SageMaker
     GenerativeAiSettings.add_member(:amazon_bedrock_role_arn, Shapes::ShapeRef.new(shape: RoleArn, location_name: "AmazonBedrockRoleArn"))
     GenerativeAiSettings.struct_class = Types::GenerativeAiSettings
 
+    GetCandidateRequest.add_member(:leaderboard_arn, Shapes::ShapeRef.new(shape: LeaderboardArn, required: true, location_name: "LeaderboardArn"))
+    GetCandidateRequest.add_member(:candidate_id, Shapes::ShapeRef.new(shape: LeaderboardCandidateId, required: true, location_name: "CandidateId"))
+    GetCandidateRequest.struct_class = Types::GetCandidateRequest
+
+    GetCandidateResponse.add_member(:candidate_id, Shapes::ShapeRef.new(shape: LeaderboardCandidateId, location_name: "CandidateId"))
+    GetCandidateResponse.add_member(:leaderboard_arn, Shapes::ShapeRef.new(shape: LeaderboardArn, location_name: "LeaderboardArn"))
+    GetCandidateResponse.add_member(:display_name, Shapes::ShapeRef.new(shape: LeaderboardCandidateDisplayName, location_name: "DisplayName"))
+    GetCandidateResponse.add_member(:labels, Shapes::ShapeRef.new(shape: LeaderboardLabelMap, location_name: "Labels"))
+    GetCandidateResponse.add_member(:candidate_config, Shapes::ShapeRef.new(shape: LeaderboardCandidateConfig, location_name: "CandidateConfig"))
+    GetCandidateResponse.add_member(:evaluation_results, Shapes::ShapeRef.new(shape: LeaderboardEvaluationResultList, location_name: "EvaluationResults"))
+    GetCandidateResponse.add_member(:creation_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreationTime"))
+    GetCandidateResponse.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedTime"))
+    GetCandidateResponse.struct_class = Types::GetCandidateResponse
+
     GetCapacityReservationUsageRequest.add_member(:sm_capacity_reservation_arn, Shapes::ShapeRef.new(shape: CapacityReservationArn, required: true, location_name: "SMCapacityReservationArn"))
     GetCapacityReservationUsageRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
     GetCapacityReservationUsageRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
@@ -8670,12 +8902,63 @@ module Aws::SageMaker
     GetEndpointPolicyResponse.add_member(:resource_policy, Shapes::ShapeRef.new(shape: EndpointPolicyDocument, location_name: "ResourcePolicy"))
     GetEndpointPolicyResponse.struct_class = Types::GetEndpointPolicyResponse
 
+    GetLeaderboardRequest.add_member(:arn, Shapes::ShapeRef.new(shape: LeaderboardArn, required: true, location_name: "Arn"))
+    GetLeaderboardRequest.struct_class = Types::GetLeaderboardRequest
+
+    GetLeaderboardResponse.add_member(:arn, Shapes::ShapeRef.new(shape: LeaderboardArn, location_name: "Arn"))
+    GetLeaderboardResponse.add_member(:name, Shapes::ShapeRef.new(shape: LeaderboardName, location_name: "Name"))
+    GetLeaderboardResponse.add_member(:type, Shapes::ShapeRef.new(shape: LeaderboardType, location_name: "Type"))
+    GetLeaderboardResponse.add_member(:description, Shapes::ShapeRef.new(shape: LeaderboardDescription, location_name: "Description"))
+    GetLeaderboardResponse.add_member(:required_metrics, Shapes::ShapeRef.new(shape: LeaderboardRequiredMetricList, location_name: "RequiredMetrics"))
+    GetLeaderboardResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    GetLeaderboardResponse.add_member(:creation_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreationTime"))
+    GetLeaderboardResponse.struct_class = Types::GetLeaderboardResponse
+
     GetLineageGroupPolicyRequest.add_member(:lineage_group_name, Shapes::ShapeRef.new(shape: LineageGroupNameOrArn, required: true, location_name: "LineageGroupName"))
     GetLineageGroupPolicyRequest.struct_class = Types::GetLineageGroupPolicyRequest
 
     GetLineageGroupPolicyResponse.add_member(:lineage_group_arn, Shapes::ShapeRef.new(shape: LineageGroupArn, location_name: "LineageGroupArn"))
     GetLineageGroupPolicyResponse.add_member(:resource_policy, Shapes::ShapeRef.new(shape: ResourcePolicyString, location_name: "ResourcePolicy"))
     GetLineageGroupPolicyResponse.struct_class = Types::GetLineageGroupPolicyResponse
+
+    GetModelMonitorConfigRequest.add_member(:model_monitor_config_name_or_arn, Shapes::ShapeRef.new(shape: ModelMonitorConfigNameOrArn, required: true, location_name: "ModelMonitorConfigNameOrArn"))
+    GetModelMonitorConfigRequest.struct_class = Types::GetModelMonitorConfigRequest
+
+    GetModelMonitorConfigResponse.add_member(:model_monitor_config_arn, Shapes::ShapeRef.new(shape: ModelMonitorConfigArn, required: true, location_name: "ModelMonitorConfigArn"))
+    GetModelMonitorConfigResponse.add_member(:model_monitor_config_name, Shapes::ShapeRef.new(shape: ModelMonitorConfigName, required: true, location_name: "ModelMonitorConfigName"))
+    GetModelMonitorConfigResponse.add_member(:monitoring_source, Shapes::ShapeRef.new(shape: MonitoringSource, required: true, location_name: "MonitoringSource"))
+    GetModelMonitorConfigResponse.add_member(:evaluation_config, Shapes::ShapeRef.new(shape: EvaluationConfig, location_name: "EvaluationConfig"))
+    GetModelMonitorConfigResponse.add_member(:schedule_config, Shapes::ShapeRef.new(shape: ModelMonitorScheduleConfig, required: true, location_name: "ScheduleConfig"))
+    GetModelMonitorConfigResponse.add_member(:status, Shapes::ShapeRef.new(shape: ModelMonitorConfigStatus, required: true, location_name: "Status"))
+    GetModelMonitorConfigResponse.add_member(:status_reason, Shapes::ShapeRef.new(shape: ModelMonitorConfigStatusReason, location_name: "StatusReason"))
+    GetModelMonitorConfigResponse.add_member(:version, Shapes::ShapeRef.new(shape: ModelMonitorConfigVersion, location_name: "Version"))
+    GetModelMonitorConfigResponse.add_member(:role_arn, Shapes::ShapeRef.new(shape: RoleArn, required: true, location_name: "RoleArn"))
+    GetModelMonitorConfigResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    GetModelMonitorConfigResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    GetModelMonitorConfigResponse.struct_class = Types::GetModelMonitorConfigResponse
+
+    GetModelMonitorExecutionRequest.add_member(:model_monitor_config_name_or_arn, Shapes::ShapeRef.new(shape: ModelMonitorConfigNameOrArn, required: true, location_name: "ModelMonitorConfigNameOrArn"))
+    GetModelMonitorExecutionRequest.add_member(:scheduled_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ScheduledAt"))
+    GetModelMonitorExecutionRequest.struct_class = Types::GetModelMonitorExecutionRequest
+
+    GetModelMonitorExecutionResponse.add_member(:model_monitor_config_arn, Shapes::ShapeRef.new(shape: ModelMonitorConfigArn, required: true, location_name: "ModelMonitorConfigArn"))
+    GetModelMonitorExecutionResponse.add_member(:model_monitor_config_name, Shapes::ShapeRef.new(shape: ModelMonitorConfigName, required: true, location_name: "ModelMonitorConfigName"))
+    GetModelMonitorExecutionResponse.add_member(:config_version, Shapes::ShapeRef.new(shape: ModelMonitorConfigVersion, location_name: "ConfigVersion"))
+    GetModelMonitorExecutionResponse.add_member(:scheduled_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ScheduledAt"))
+    GetModelMonitorExecutionResponse.add_member(:started_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartedAt"))
+    GetModelMonitorExecutionResponse.add_member(:ended_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "EndedAt"))
+    GetModelMonitorExecutionResponse.add_member(:status, Shapes::ShapeRef.new(shape: ModelMonitorExecutionStatus, required: true, location_name: "Status"))
+    GetModelMonitorExecutionResponse.add_member(:failure_reason, Shapes::ShapeRef.new(shape: ModelMonitorExecutionFailureReason, location_name: "FailureReason"))
+    GetModelMonitorExecutionResponse.add_member(:reason_code, Shapes::ShapeRef.new(shape: ModelMonitorExecutionReasonCode, location_name: "ReasonCode"))
+    GetModelMonitorExecutionResponse.add_member(:traces_read, Shapes::ShapeRef.new(shape: ModelMonitorExecutionCount, location_name: "TracesRead"))
+    GetModelMonitorExecutionResponse.add_member(:traces_sampled, Shapes::ShapeRef.new(shape: ModelMonitorExecutionCount, location_name: "TracesSampled"))
+    GetModelMonitorExecutionResponse.add_member(:scorer_count, Shapes::ShapeRef.new(shape: ModelMonitorScorerCount, location_name: "ScorerCount"))
+    GetModelMonitorExecutionResponse.add_member(:scorer_invocations_run, Shapes::ShapeRef.new(shape: ModelMonitorExecutionCount, location_name: "ScorerInvocationsRun"))
+    GetModelMonitorExecutionResponse.add_member(:scorer_invocations_succeeded, Shapes::ShapeRef.new(shape: ModelMonitorExecutionCount, location_name: "ScorerInvocationsSucceeded"))
+    GetModelMonitorExecutionResponse.add_member(:scorer_invocations_failed, Shapes::ShapeRef.new(shape: ModelMonitorExecutionCount, location_name: "ScorerInvocationsFailed"))
+    GetModelMonitorExecutionResponse.add_member(:per_scorer, Shapes::ShapeRef.new(shape: ModelMonitorScorerStatList, location_name: "PerScorer"))
+    GetModelMonitorExecutionResponse.add_member(:eval_criteria_version, Shapes::ShapeRef.new(shape: ModelMonitorCriteriaVersion, location_name: "EvalCriteriaVersion"))
+    GetModelMonitorExecutionResponse.struct_class = Types::GetModelMonitorExecutionResponse
 
     GetModelPackageGroupPolicyInput.add_member(:model_package_group_name, Shapes::ShapeRef.new(shape: EntityName, required: true, location_name: "ModelPackageGroupName"))
     GetModelPackageGroupPolicyInput.struct_class = Types::GetModelPackageGroupPolicyInput
@@ -9585,6 +9868,84 @@ module Aws::SageMaker
     LastUpdateStatus.add_member(:failure_reason, Shapes::ShapeRef.new(shape: FailureReason, location_name: "FailureReason"))
     LastUpdateStatus.struct_class = Types::LastUpdateStatus
 
+    LeaderboardCandidateConfig.add_member(:customer_model_config, Shapes::ShapeRef.new(shape: LeaderboardCustomerModelConfig, location_name: "CustomerModelConfig"))
+    LeaderboardCandidateConfig.struct_class = Types::LeaderboardCandidateConfig
+
+    LeaderboardCandidateDimension.add_member(:key, Shapes::ShapeRef.new(shape: LeaderboardCandidateDimensionKey, required: true, location_name: "Key"))
+    LeaderboardCandidateDimension.add_member(:value, Shapes::ShapeRef.new(shape: LeaderboardCandidateDimensionValue, required: true, location_name: "Value"))
+    LeaderboardCandidateDimension.struct_class = Types::LeaderboardCandidateDimension
+
+    LeaderboardCandidateDimensionList.member = Shapes::ShapeRef.new(shape: LeaderboardCandidateDimension)
+
+    LeaderboardCandidateEvaluationResult.add_member(:criterion_name, Shapes::ShapeRef.new(shape: LeaderboardCriterionName, location_name: "CriterionName"))
+    LeaderboardCandidateEvaluationResult.add_member(:metrics, Shapes::ShapeRef.new(shape: LeaderboardMetricMap, location_name: "Metrics"))
+    LeaderboardCandidateEvaluationResult.add_member(:source_id, Shapes::ShapeRef.new(shape: LeaderboardSourceId, location_name: "SourceId"))
+    LeaderboardCandidateEvaluationResult.add_member(:recorded_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "RecordedAt"))
+    LeaderboardCandidateEvaluationResult.struct_class = Types::LeaderboardCandidateEvaluationResult
+
+    LeaderboardCandidateEvaluationResultList.member = Shapes::ShapeRef.new(shape: LeaderboardCandidateEvaluationResult)
+
+    LeaderboardCandidateFilters.add_member(:dataset_arn, Shapes::ShapeRef.new(shape: LeaderboardDatasetArn, location_name: "DatasetArn"))
+    LeaderboardCandidateFilters.add_member(:eval_criteria_arn, Shapes::ShapeRef.new(shape: LeaderboardEvalCriteriaArn, location_name: "EvalCriteriaArn"))
+    LeaderboardCandidateFilters.struct_class = Types::LeaderboardCandidateFilters
+
+    LeaderboardCandidateSummary.add_member(:candidate_id, Shapes::ShapeRef.new(shape: LeaderboardCandidateId, location_name: "CandidateId"))
+    LeaderboardCandidateSummary.add_member(:display_name, Shapes::ShapeRef.new(shape: LeaderboardCandidateDisplayName, location_name: "DisplayName"))
+    LeaderboardCandidateSummary.add_member(:labels, Shapes::ShapeRef.new(shape: LeaderboardLabelMap, location_name: "Labels"))
+    LeaderboardCandidateSummary.add_member(:candidate_config, Shapes::ShapeRef.new(shape: LeaderboardCandidateConfig, location_name: "CandidateConfig"))
+    LeaderboardCandidateSummary.add_member(:evaluation_results, Shapes::ShapeRef.new(shape: LeaderboardCandidateEvaluationResultList, location_name: "EvaluationResults"))
+    LeaderboardCandidateSummary.struct_class = Types::LeaderboardCandidateSummary
+
+    LeaderboardCandidateSummaryList.member = Shapes::ShapeRef.new(shape: LeaderboardCandidateSummary)
+
+    LeaderboardCustomerModelConfig.add_member(:model_ref, Shapes::ShapeRef.new(shape: LeaderboardModelRef, required: true, location_name: "ModelRef"))
+    LeaderboardCustomerModelConfig.add_member(:dataset_arn, Shapes::ShapeRef.new(shape: LeaderboardDatasetArn, location_name: "DatasetArn"))
+    LeaderboardCustomerModelConfig.add_member(:eval_criteria_arn, Shapes::ShapeRef.new(shape: LeaderboardEvalCriteriaArn, required: true, location_name: "EvalCriteriaArn"))
+    LeaderboardCustomerModelConfig.add_member(:prompt_template_arn, Shapes::ShapeRef.new(shape: LeaderboardPromptTemplateArn, location_name: "PromptTemplateArn"))
+    LeaderboardCustomerModelConfig.add_member(:dimensions, Shapes::ShapeRef.new(shape: LeaderboardCandidateDimensionList, location_name: "Dimensions"))
+    LeaderboardCustomerModelConfig.struct_class = Types::LeaderboardCustomerModelConfig
+
+    LeaderboardEvaluationResult.add_member(:criterion_name, Shapes::ShapeRef.new(shape: LeaderboardCriterionName, required: true, location_name: "CriterionName"))
+    LeaderboardEvaluationResult.add_member(:metrics, Shapes::ShapeRef.new(shape: LeaderboardMetricMap, required: true, location_name: "Metrics"))
+    LeaderboardEvaluationResult.add_member(:producer, Shapes::ShapeRef.new(shape: LeaderboardCandidateProducer, location_name: "Producer"))
+    LeaderboardEvaluationResult.add_member(:source_id, Shapes::ShapeRef.new(shape: LeaderboardSourceId, location_name: "SourceId"))
+    LeaderboardEvaluationResult.add_member(:source_url, Shapes::ShapeRef.new(shape: LeaderboardSourceUrl, location_name: "SourceUrl"))
+    LeaderboardEvaluationResult.add_member(:references, Shapes::ShapeRef.new(shape: LeaderboardReferenceMap, location_name: "References"))
+    LeaderboardEvaluationResult.add_member(:recorded_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "RecordedAt"))
+    LeaderboardEvaluationResult.add_member(:ingested_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "IngestedAt"))
+    LeaderboardEvaluationResult.struct_class = Types::LeaderboardEvaluationResult
+
+    LeaderboardEvaluationResultList.member = Shapes::ShapeRef.new(shape: LeaderboardEvaluationResult)
+
+    LeaderboardLabelMap.key = Shapes::ShapeRef.new(shape: LeaderboardLabelKey)
+    LeaderboardLabelMap.value = Shapes::ShapeRef.new(shape: LeaderboardLabelValue)
+
+    LeaderboardMetricMap.key = Shapes::ShapeRef.new(shape: LeaderboardMetricName)
+    LeaderboardMetricMap.value = Shapes::ShapeRef.new(shape: LeaderboardMetricValue)
+
+    LeaderboardMetricNameList.member = Shapes::ShapeRef.new(shape: LeaderboardMetricName)
+
+    LeaderboardReferenceMap.key = Shapes::ShapeRef.new(shape: LeaderboardReferenceKey)
+    LeaderboardReferenceMap.value = Shapes::ShapeRef.new(shape: LeaderboardReferenceValue)
+
+    LeaderboardRequiredMetric.add_member(:criterion_name, Shapes::ShapeRef.new(shape: LeaderboardCriterionName, required: true, location_name: "CriterionName"))
+    LeaderboardRequiredMetric.add_member(:metric_names, Shapes::ShapeRef.new(shape: LeaderboardMetricNameList, required: true, location_name: "MetricNames"))
+    LeaderboardRequiredMetric.struct_class = Types::LeaderboardRequiredMetric
+
+    LeaderboardRequiredMetricList.member = Shapes::ShapeRef.new(shape: LeaderboardRequiredMetric)
+
+    LeaderboardSortMetric.add_member(:criterion_name, Shapes::ShapeRef.new(shape: LeaderboardCriterionName, required: true, location_name: "CriterionName"))
+    LeaderboardSortMetric.add_member(:metric_name, Shapes::ShapeRef.new(shape: LeaderboardMetricName, required: true, location_name: "MetricName"))
+    LeaderboardSortMetric.struct_class = Types::LeaderboardSortMetric
+
+    LeaderboardSummary.add_member(:arn, Shapes::ShapeRef.new(shape: LeaderboardArn, location_name: "Arn"))
+    LeaderboardSummary.add_member(:name, Shapes::ShapeRef.new(shape: LeaderboardName, location_name: "Name"))
+    LeaderboardSummary.add_member(:creation_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreationTime"))
+    LeaderboardSummary.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedTime"))
+    LeaderboardSummary.struct_class = Types::LeaderboardSummary
+
+    LeaderboardSummaryList.member = Shapes::ShapeRef.new(shape: LeaderboardSummary)
+
     LifecycleConfigArns.member = Shapes::ShapeRef.new(shape: StudioLifecycleConfigArn)
 
     LineageEntityParameters.key = Shapes::ShapeRef.new(shape: StringParameterValue)
@@ -9771,6 +10132,19 @@ module Aws::SageMaker
     ListCandidatesForAutoMLJobResponse.add_member(:candidates, Shapes::ShapeRef.new(shape: AutoMLCandidates, required: true, location_name: "Candidates"))
     ListCandidatesForAutoMLJobResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListCandidatesForAutoMLJobResponse.struct_class = Types::ListCandidatesForAutoMLJobResponse
+
+    ListCandidatesRequest.add_member(:leaderboard_arn, Shapes::ShapeRef.new(shape: LeaderboardArn, required: true, location_name: "LeaderboardArn"))
+    ListCandidatesRequest.add_member(:filters, Shapes::ShapeRef.new(shape: LeaderboardCandidateFilters, location_name: "Filters"))
+    ListCandidatesRequest.add_member(:sort_by, Shapes::ShapeRef.new(shape: LeaderboardSortBy, location_name: "SortBy"))
+    ListCandidatesRequest.add_member(:sort_metric, Shapes::ShapeRef.new(shape: LeaderboardSortMetric, location_name: "SortMetric"))
+    ListCandidatesRequest.add_member(:sort_order, Shapes::ShapeRef.new(shape: LeaderboardSortOrder, location_name: "SortOrder"))
+    ListCandidatesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: LeaderboardMaxResults, location_name: "MaxResults"))
+    ListCandidatesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListCandidatesRequest.struct_class = Types::ListCandidatesRequest
+
+    ListCandidatesResponse.add_member(:items, Shapes::ShapeRef.new(shape: LeaderboardCandidateSummaryList, location_name: "Items"))
+    ListCandidatesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListCandidatesResponse.struct_class = Types::ListCandidatesResponse
 
     ListCapacityReservationsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
     ListCapacityReservationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
@@ -10337,6 +10711,14 @@ module Aws::SageMaker
     ListLabelingJobsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListLabelingJobsResponse.struct_class = Types::ListLabelingJobsResponse
 
+    ListLeaderboardsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: LeaderboardMaxResults, location_name: "MaxResults"))
+    ListLeaderboardsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListLeaderboardsRequest.struct_class = Types::ListLeaderboardsRequest
+
+    ListLeaderboardsResponse.add_member(:items, Shapes::ShapeRef.new(shape: LeaderboardSummaryList, location_name: "Items"))
+    ListLeaderboardsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListLeaderboardsResponse.struct_class = Types::ListLeaderboardsResponse
+
     ListLineageEntityParameterKey.member = Shapes::ShapeRef.new(shape: StringParameterValue)
 
     ListLineageGroupsRequest.add_member(:created_after, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAfter"))
@@ -10461,6 +10843,28 @@ module Aws::SageMaker
     ListModelMetadataResponse.add_member(:model_metadata_summaries, Shapes::ShapeRef.new(shape: ModelMetadataSummaries, required: true, location_name: "ModelMetadataSummaries"))
     ListModelMetadataResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListModelMetadataResponse.struct_class = Types::ListModelMetadataResponse
+
+    ListModelMonitorConfigsRequest.add_member(:target_type, Shapes::ShapeRef.new(shape: ModelMonitorTargetType, required: true, location_name: "TargetType"))
+    ListModelMonitorConfigsRequest.add_member(:target_name, Shapes::ShapeRef.new(shape: ModelMonitorTargetName, required: true, location_name: "TargetName"))
+    ListModelMonitorConfigsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListModelMonitorConfigsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    ListModelMonitorConfigsRequest.struct_class = Types::ListModelMonitorConfigsRequest
+
+    ListModelMonitorConfigsResponse.add_member(:model_monitor_config_summaries, Shapes::ShapeRef.new(shape: ModelMonitorConfigSummaryList, required: true, location_name: "ModelMonitorConfigSummaries"))
+    ListModelMonitorConfigsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListModelMonitorConfigsResponse.struct_class = Types::ListModelMonitorConfigsResponse
+
+    ListModelMonitorExecutionsRequest.add_member(:model_monitor_config_name_or_arn, Shapes::ShapeRef.new(shape: ModelMonitorConfigNameOrArn, required: true, location_name: "ModelMonitorConfigNameOrArn"))
+    ListModelMonitorExecutionsRequest.add_member(:status_equals, Shapes::ShapeRef.new(shape: ModelMonitorExecutionStatus, location_name: "StatusEquals"))
+    ListModelMonitorExecutionsRequest.add_member(:scheduled_after, Shapes::ShapeRef.new(shape: Timestamp, location_name: "ScheduledAfter"))
+    ListModelMonitorExecutionsRequest.add_member(:scheduled_before, Shapes::ShapeRef.new(shape: Timestamp, location_name: "ScheduledBefore"))
+    ListModelMonitorExecutionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListModelMonitorExecutionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    ListModelMonitorExecutionsRequest.struct_class = Types::ListModelMonitorExecutionsRequest
+
+    ListModelMonitorExecutionsResponse.add_member(:model_monitor_execution_summaries, Shapes::ShapeRef.new(shape: ModelMonitorExecutionSummaryList, required: true, location_name: "ModelMonitorExecutionSummaries"))
+    ListModelMonitorExecutionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListModelMonitorExecutionsResponse.struct_class = Types::ListModelMonitorExecutionsResponse
 
     ListModelPackageGroupsInput.add_member(:creation_time_after, Shapes::ShapeRef.new(shape: CreationTime, location_name: "CreationTimeAfter"))
     ListModelPackageGroupsInput.add_member(:creation_time_before, Shapes::ShapeRef.new(shape: CreationTime, location_name: "CreationTimeBefore"))
@@ -10724,6 +11128,7 @@ module Aws::SageMaker
     ListProjectsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListProjectsInput.add_member(:sort_by, Shapes::ShapeRef.new(shape: ProjectSortBy, location_name: "SortBy"))
     ListProjectsInput.add_member(:sort_order, Shapes::ShapeRef.new(shape: ProjectSortOrder, location_name: "SortOrder"))
+    ListProjectsInput.add_member(:project_type, Shapes::ShapeRef.new(shape: ProjectType, location_name: "ProjectType"))
     ListProjectsInput.struct_class = Types::ListProjectsInput
 
     ListProjectsOutput.add_member(:project_summary_list, Shapes::ShapeRef.new(shape: ProjectSummaryList, required: true, location_name: "ProjectSummaryList"))
@@ -11255,6 +11660,45 @@ module Aws::SageMaker
     ModelMetrics.add_member(:explainability, Shapes::ShapeRef.new(shape: Explainability, location_name: "Explainability"))
     ModelMetrics.struct_class = Types::ModelMetrics
 
+    ModelMonitorConfigSummary.add_member(:model_monitor_config_arn, Shapes::ShapeRef.new(shape: ModelMonitorConfigArn, required: true, location_name: "ModelMonitorConfigArn"))
+    ModelMonitorConfigSummary.add_member(:model_monitor_config_name, Shapes::ShapeRef.new(shape: ModelMonitorConfigName, required: true, location_name: "ModelMonitorConfigName"))
+    ModelMonitorConfigSummary.add_member(:status, Shapes::ShapeRef.new(shape: ModelMonitorConfigStatus, required: true, location_name: "Status"))
+    ModelMonitorConfigSummary.add_member(:target, Shapes::ShapeRef.new(shape: ModelMonitorTarget, required: true, location_name: "Target"))
+    ModelMonitorConfigSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    ModelMonitorConfigSummary.struct_class = Types::ModelMonitorConfigSummary
+
+    ModelMonitorConfigSummaryList.member = Shapes::ShapeRef.new(shape: ModelMonitorConfigSummary)
+
+    ModelMonitorExecutionSummary.add_member(:scheduled_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "ScheduledAt"))
+    ModelMonitorExecutionSummary.add_member(:status, Shapes::ShapeRef.new(shape: ModelMonitorExecutionStatus, required: true, location_name: "Status"))
+    ModelMonitorExecutionSummary.add_member(:started_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartedAt"))
+    ModelMonitorExecutionSummary.add_member(:ended_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "EndedAt"))
+    ModelMonitorExecutionSummary.add_member(:traces_sampled, Shapes::ShapeRef.new(shape: ModelMonitorExecutionCount, location_name: "TracesSampled"))
+    ModelMonitorExecutionSummary.add_member(:reason_code, Shapes::ShapeRef.new(shape: ModelMonitorExecutionReasonCode, location_name: "ReasonCode"))
+    ModelMonitorExecutionSummary.struct_class = Types::ModelMonitorExecutionSummary
+
+    ModelMonitorExecutionSummaryList.member = Shapes::ShapeRef.new(shape: ModelMonitorExecutionSummary)
+
+    ModelMonitorSampling.add_member(:sampling_percentage, Shapes::ShapeRef.new(shape: ModelMonitorSamplingPercentage, required: true, location_name: "SamplingPercentage"))
+    ModelMonitorSampling.add_member(:max_records, Shapes::ShapeRef.new(shape: ModelMonitorSamplingMaxRecords, location_name: "MaxRecords"))
+    ModelMonitorSampling.struct_class = Types::ModelMonitorSampling
+
+    ModelMonitorScheduleConfig.add_member(:schedule_expression, Shapes::ShapeRef.new(shape: ModelMonitorScheduleConfigScheduleExpressionString, required: true, location_name: "ScheduleExpression"))
+    ModelMonitorScheduleConfig.struct_class = Types::ModelMonitorScheduleConfig
+
+    ModelMonitorScorerStat.add_member(:evaluator_arn, Shapes::ShapeRef.new(shape: ModelMonitorEvaluatorArn, location_name: "EvaluatorArn"))
+    ModelMonitorScorerStat.add_member(:scorer_invocations_run, Shapes::ShapeRef.new(shape: ModelMonitorExecutionCount, location_name: "ScorerInvocationsRun"))
+    ModelMonitorScorerStat.add_member(:scorer_invocations_succeeded, Shapes::ShapeRef.new(shape: ModelMonitorExecutionCount, location_name: "ScorerInvocationsSucceeded"))
+    ModelMonitorScorerStat.add_member(:scorer_invocations_failed, Shapes::ShapeRef.new(shape: ModelMonitorExecutionCount, location_name: "ScorerInvocationsFailed"))
+    ModelMonitorScorerStat.add_member(:failure_kind, Shapes::ShapeRef.new(shape: String, location_name: "FailureKind"))
+    ModelMonitorScorerStat.struct_class = Types::ModelMonitorScorerStat
+
+    ModelMonitorScorerStatList.member = Shapes::ShapeRef.new(shape: ModelMonitorScorerStat)
+
+    ModelMonitorTarget.add_member(:target_type, Shapes::ShapeRef.new(shape: ModelMonitorTargetType, required: true, location_name: "TargetType"))
+    ModelMonitorTarget.add_member(:target_name, Shapes::ShapeRef.new(shape: ModelMonitorTargetName, required: true, location_name: "TargetName"))
+    ModelMonitorTarget.struct_class = Types::ModelMonitorTarget
+
     ModelPackage.add_member(:model_package_name, Shapes::ShapeRef.new(shape: EntityName, location_name: "ModelPackageName"))
     ModelPackage.add_member(:model_package_group_name, Shapes::ShapeRef.new(shape: EntityName, location_name: "ModelPackageGroupName"))
     ModelPackage.add_member(:model_package_version, Shapes::ShapeRef.new(shape: ModelPackageVersion, location_name: "ModelPackageVersion"))
@@ -11606,6 +12050,14 @@ module Aws::SageMaker
     MonitoringScheduleSummary.struct_class = Types::MonitoringScheduleSummary
 
     MonitoringScheduleSummaryList.member = Shapes::ShapeRef.new(shape: MonitoringScheduleSummary)
+
+    MonitoringSource.add_member(:sage_maker_endpoint, Shapes::ShapeRef.new(shape: SageMakerEndpointSource, location_name: "SageMakerEndpoint"))
+    MonitoringSource.add_member(:bedrock_model, Shapes::ShapeRef.new(shape: BedrockModelSource, location_name: "BedrockModel"))
+    MonitoringSource.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    MonitoringSource.add_member_subclass(:sage_maker_endpoint, Types::MonitoringSource::SageMakerEndpoint)
+    MonitoringSource.add_member_subclass(:bedrock_model, Types::MonitoringSource::BedrockModel)
+    MonitoringSource.add_member_subclass(:unknown, Types::MonitoringSource::Unknown)
+    MonitoringSource.struct_class = Types::MonitoringSource
 
     MonitoringStatisticsResource.add_member(:s3_uri, Shapes::ShapeRef.new(shape: S3Uri, location_name: "S3Uri"))
     MonitoringStatisticsResource.struct_class = Types::MonitoringStatisticsResource
@@ -12343,7 +12795,19 @@ module Aws::SageMaker
     Project.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
     Project.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedTime"))
     Project.add_member(:last_modified_by, Shapes::ShapeRef.new(shape: UserContext, location_name: "LastModifiedBy"))
+    Project.add_member(:project_type, Shapes::ShapeRef.new(shape: ProjectType, location_name: "ProjectType"))
+    Project.add_member(:project_config_details, Shapes::ShapeRef.new(shape: ProjectConfigDetails, location_name: "ProjectConfigDetails"))
     Project.struct_class = Types::Project
+
+    ProjectConfig.add_member(:repository_config, Shapes::ShapeRef.new(shape: RepositoryConfig, location_name: "RepositoryConfig"))
+    ProjectConfig.add_member(:leaderboard_arn, Shapes::ShapeRef.new(shape: LeaderboardArn, location_name: "LeaderboardArn"))
+    ProjectConfig.struct_class = Types::ProjectConfig
+
+    ProjectConfigDetails.add_member(:repository_config, Shapes::ShapeRef.new(shape: RepositoryConfig, location_name: "RepositoryConfig"))
+    ProjectConfigDetails.add_member(:repository_url, Shapes::ShapeRef.new(shape: ProjectRepositoryUrl, location_name: "RepositoryUrl"))
+    ProjectConfigDetails.add_member(:leaderboard_arn, Shapes::ShapeRef.new(shape: LeaderboardArn, location_name: "LeaderboardArn"))
+    ProjectConfigDetails.add_member(:status_message, Shapes::ShapeRef.new(shape: ProjectStatusMessage, location_name: "StatusMessage"))
+    ProjectConfigDetails.struct_class = Types::ProjectConfigDetails
 
     ProjectSummary.add_member(:project_name, Shapes::ShapeRef.new(shape: ProjectEntityName, required: true, location_name: "ProjectName"))
     ProjectSummary.add_member(:project_description, Shapes::ShapeRef.new(shape: EntityDescription, location_name: "ProjectDescription"))
@@ -12351,6 +12815,7 @@ module Aws::SageMaker
     ProjectSummary.add_member(:project_id, Shapes::ShapeRef.new(shape: ProjectId, required: true, location_name: "ProjectId"))
     ProjectSummary.add_member(:creation_time, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreationTime"))
     ProjectSummary.add_member(:project_status, Shapes::ShapeRef.new(shape: ProjectStatus, required: true, location_name: "ProjectStatus"))
+    ProjectSummary.add_member(:project_type, Shapes::ShapeRef.new(shape: ProjectType, location_name: "ProjectType"))
     ProjectSummary.struct_class = Types::ProjectSummary
 
     ProjectSummaryList.member = Shapes::ShapeRef.new(shape: ProjectSummary)
@@ -12410,6 +12875,7 @@ module Aws::SageMaker
     QueryLineageRequest.add_member(:start_arns, Shapes::ShapeRef.new(shape: QueryLineageStartArns, location_name: "StartArns"))
     QueryLineageRequest.add_member(:direction, Shapes::ShapeRef.new(shape: Direction, location_name: "Direction"))
     QueryLineageRequest.add_member(:include_edges, Shapes::ShapeRef.new(shape: Boolean, location_name: "IncludeEdges", metadata: {"box" => true}))
+    QueryLineageRequest.add_member(:include_source, Shapes::ShapeRef.new(shape: Boolean, location_name: "IncludeSource", metadata: {"box" => true}))
     QueryLineageRequest.add_member(:filters, Shapes::ShapeRef.new(shape: QueryFilters, location_name: "Filters"))
     QueryLineageRequest.add_member(:max_depth, Shapes::ShapeRef.new(shape: QueryLineageMaxDepth, location_name: "MaxDepth"))
     QueryLineageRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: QueryLineageMaxResults, location_name: "MaxResults"))
@@ -12601,6 +13067,9 @@ module Aws::SageMaker
     RepositoryAuthConfig.add_member(:repository_credentials_provider_arn, Shapes::ShapeRef.new(shape: RepositoryCredentialsProviderArn, required: true, location_name: "RepositoryCredentialsProviderArn"))
     RepositoryAuthConfig.struct_class = Types::RepositoryAuthConfig
 
+    RepositoryConfig.add_member(:code_commit_config, Shapes::ShapeRef.new(shape: CodeCommitConfig, location_name: "CodeCommitConfig"))
+    RepositoryConfig.struct_class = Types::RepositoryConfig
+
     ReservedCapacityOffering.add_member(:reserved_capacity_type, Shapes::ShapeRef.new(shape: ReservedCapacityType, location_name: "ReservedCapacityType"))
     ReservedCapacityOffering.add_member(:ultra_server_type, Shapes::ShapeRef.new(shape: UltraServerType, location_name: "UltraServerType"))
     ReservedCapacityOffering.add_member(:ultra_server_count, Shapes::ShapeRef.new(shape: UltraServerCount, location_name: "UltraServerCount"))
@@ -12786,6 +13255,10 @@ module Aws::SageMaker
     S3StorageConfig.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, location_name: "KmsKeyId"))
     S3StorageConfig.add_member(:resolved_output_s3_uri, Shapes::ShapeRef.new(shape: S3Uri, location_name: "ResolvedOutputS3Uri"))
     S3StorageConfig.struct_class = Types::S3StorageConfig
+
+    SageMakerEndpointSource.add_member(:endpoint_name, Shapes::ShapeRef.new(shape: SageMakerEndpointSourceEndpointNameString, required: true, location_name: "EndpointName"))
+    SageMakerEndpointSource.add_member(:variant_name, Shapes::ShapeRef.new(shape: SageMakerEndpointSourceVariantNameString, location_name: "VariantName"))
+    SageMakerEndpointSource.struct_class = Types::SageMakerEndpointSource
 
     SageMakerImageVersionAliases.member = Shapes::ShapeRef.new(shape: SageMakerImageVersionAlias)
 
@@ -13322,6 +13795,12 @@ module Aws::SageMaker
     TotalHits.add_member(:value, Shapes::ShapeRef.new(shape: Long, location_name: "Value", metadata: {"box" => true}))
     TotalHits.add_member(:relation, Shapes::ShapeRef.new(shape: Relation, location_name: "Relation"))
     TotalHits.struct_class = Types::TotalHits
+
+    TracingConfig.add_member(:enable_tracing, Shapes::ShapeRef.new(shape: EnableTracing, required: true, location_name: "EnableTracing"))
+    TracingConfig.add_member(:initial_sampling_percentage, Shapes::ShapeRef.new(shape: SamplingPercentage, required: true, location_name: "InitialSamplingPercentage"))
+    TracingConfig.add_member(:large_payload_delivery_s3_uri, Shapes::ShapeRef.new(shape: DestinationS3Uri, location_name: "LargePayloadDeliveryS3Uri"))
+    TracingConfig.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, location_name: "KmsKeyId"))
+    TracingConfig.struct_class = Types::TracingConfig
 
     TrackingServerSummary.add_member(:tracking_server_arn, Shapes::ShapeRef.new(shape: TrackingServerArn, location_name: "TrackingServerArn"))
     TrackingServerSummary.add_member(:tracking_server_name, Shapes::ShapeRef.new(shape: TrackingServerName, location_name: "TrackingServerName"))
@@ -14109,6 +14588,7 @@ module Aws::SageMaker
     UpdateMlflowAppRequest.add_member(:weekly_maintenance_window_start, Shapes::ShapeRef.new(shape: WeeklyMaintenanceWindowStart, location_name: "WeeklyMaintenanceWindowStart"))
     UpdateMlflowAppRequest.add_member(:default_domain_id_list, Shapes::ShapeRef.new(shape: DefaultDomainIdList, location_name: "DefaultDomainIdList"))
     UpdateMlflowAppRequest.add_member(:account_default_status, Shapes::ShapeRef.new(shape: AccountDefaultStatus, location_name: "AccountDefaultStatus"))
+    UpdateMlflowAppRequest.add_member(:access_control_configuration, Shapes::ShapeRef.new(shape: AccessControlConfiguration, location_name: "AccessControlConfiguration"))
     UpdateMlflowAppRequest.struct_class = Types::UpdateMlflowAppRequest
 
     UpdateMlflowAppResponse.add_member(:arn, Shapes::ShapeRef.new(shape: MlflowAppArn, location_name: "Arn"))
@@ -14133,6 +14613,19 @@ module Aws::SageMaker
 
     UpdateModelCardResponse.add_member(:model_card_arn, Shapes::ShapeRef.new(shape: ModelCardArn, required: true, location_name: "ModelCardArn"))
     UpdateModelCardResponse.struct_class = Types::UpdateModelCardResponse
+
+    UpdateModelMonitorConfigRequest.add_member(:model_monitor_config_name_or_arn, Shapes::ShapeRef.new(shape: ModelMonitorConfigNameOrArn, required: true, location_name: "ModelMonitorConfigNameOrArn"))
+    UpdateModelMonitorConfigRequest.add_member(:evaluation_config, Shapes::ShapeRef.new(shape: EvaluationConfig, location_name: "EvaluationConfig"))
+    UpdateModelMonitorConfigRequest.add_member(:schedule_config, Shapes::ShapeRef.new(shape: ModelMonitorScheduleConfig, location_name: "ScheduleConfig"))
+    UpdateModelMonitorConfigRequest.add_member(:role_arn, Shapes::ShapeRef.new(shape: RoleArn, location_name: "RoleArn"))
+    UpdateModelMonitorConfigRequest.add_member(:enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "Enabled", metadata: {"box" => true}))
+    UpdateModelMonitorConfigRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ModelMonitorClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    UpdateModelMonitorConfigRequest.struct_class = Types::UpdateModelMonitorConfigRequest
+
+    UpdateModelMonitorConfigResponse.add_member(:model_monitor_config_arn, Shapes::ShapeRef.new(shape: ModelMonitorConfigArn, required: true, location_name: "ModelMonitorConfigArn"))
+    UpdateModelMonitorConfigResponse.add_member(:version, Shapes::ShapeRef.new(shape: ModelMonitorConfigVersion, location_name: "Version"))
+    UpdateModelMonitorConfigResponse.add_member(:status, Shapes::ShapeRef.new(shape: ModelMonitorConfigStatus, location_name: "Status"))
+    UpdateModelMonitorConfigResponse.struct_class = Types::UpdateModelMonitorConfigResponse
 
     UpdateModelPackageInput.add_member(:model_package_arn, Shapes::ShapeRef.new(shape: ModelPackageArn, required: true, location_name: "ModelPackageArn"))
     UpdateModelPackageInput.add_member(:model_approval_status, Shapes::ShapeRef.new(shape: ModelApprovalStatus, location_name: "ModelApprovalStatus"))
@@ -14378,7 +14871,11 @@ module Aws::SageMaker
     Vertex.add_member(:arn, Shapes::ShapeRef.new(shape: AssociationEntityArn, location_name: "Arn"))
     Vertex.add_member(:type, Shapes::ShapeRef.new(shape: String40, location_name: "Type"))
     Vertex.add_member(:lineage_type, Shapes::ShapeRef.new(shape: LineageType, location_name: "LineageType"))
+    Vertex.add_member(:source, Shapes::ShapeRef.new(shape: VertexSource, location_name: "Source"))
     Vertex.struct_class = Types::Vertex
+
+    VertexSource.add_member(:source_uri, Shapes::ShapeRef.new(shape: String2048, location_name: "SourceUri"))
+    VertexSource.struct_class = Types::VertexSource
 
     Vertices.member = Shapes::ShapeRef.new(shape: Vertex)
 
@@ -14488,6 +14985,17 @@ module Aws::SageMaker
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: AddAssociationRequest)
         o.output = Shapes::ShapeRef.new(shape: AddAssociationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceLimitExceeded)
+      end)
+
+      api.add_operation(:add_candidate, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AddCandidate"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AddCandidateRequest)
+        o.output = Shapes::ShapeRef.new(shape: AddCandidateResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
         o.errors << Shapes::ShapeRef.new(shape: ResourceLimitExceeded)
       end)
@@ -15002,6 +15510,17 @@ module Aws::SageMaker
         o.errors << Shapes::ShapeRef.new(shape: ResourceLimitExceeded)
       end)
 
+      api.add_operation(:create_leaderboard, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateLeaderboard"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateLeaderboardRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateLeaderboardResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceAlreadyExists)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceLimitExceeded)
+      end)
+
       api.add_operation(:create_mlflow_app, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateMlflowApp"
         o.http_method = "POST"
@@ -15066,6 +15585,18 @@ module Aws::SageMaker
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: CreateModelExplainabilityJobDefinitionRequest)
         o.output = Shapes::ShapeRef.new(shape: CreateModelExplainabilityJobDefinitionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceInUse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceLimitExceeded)
+      end)
+
+      api.add_operation(:create_model_monitor_config, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateModelMonitorConfig"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateModelMonitorConfigRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateModelMonitorConfigResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
         o.errors << Shapes::ShapeRef.new(shape: ResourceInUse)
         o.errors << Shapes::ShapeRef.new(shape: ResourceLimitExceeded)
       end)
@@ -15415,6 +15946,15 @@ module Aws::SageMaker
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
       end)
 
+      api.add_operation(:delete_candidate, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteCandidate"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteCandidateRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteCandidateResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
+      end)
+
       api.add_operation(:delete_cluster, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteCluster"
         o.http_method = "POST"
@@ -15692,6 +16232,16 @@ module Aws::SageMaker
         o.errors << Shapes::ShapeRef.new(shape: ResourceInUse)
       end)
 
+      api.add_operation(:delete_leaderboard, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteLeaderboard"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteLeaderboardRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteLeaderboardResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
+      end)
+
       api.add_operation(:delete_mlflow_app, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteMlflowApp"
         o.http_method = "POST"
@@ -15743,6 +16293,16 @@ module Aws::SageMaker
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: DeleteModelExplainabilityJobDefinitionRequest)
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
+      end)
+
+      api.add_operation(:delete_model_monitor_config, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteModelMonitorConfig"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteModelMonitorConfigRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteModelMonitorConfigResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
       end)
 
@@ -16743,6 +17303,15 @@ module Aws::SageMaker
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
       end)
 
+      api.add_operation(:get_candidate, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetCandidate"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetCandidateRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetCandidateResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
+      end)
+
       api.add_operation(:get_capacity_reservation_usage, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetCapacityReservationUsage"
         o.http_method = "POST"
@@ -16775,12 +17344,39 @@ module Aws::SageMaker
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
       end)
 
+      api.add_operation(:get_leaderboard, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetLeaderboard"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetLeaderboardRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetLeaderboardResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
+      end)
+
       api.add_operation(:get_lineage_group_policy, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetLineageGroupPolicy"
         o.http_method = "POST"
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: GetLineageGroupPolicyRequest)
         o.output = Shapes::ShapeRef.new(shape: GetLineageGroupPolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
+      end)
+
+      api.add_operation(:get_model_monitor_config, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetModelMonitorConfig"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetModelMonitorConfigRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetModelMonitorConfigResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
+      end)
+
+      api.add_operation(:get_model_monitor_execution, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetModelMonitorExecution"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetModelMonitorExecutionRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetModelMonitorExecutionResponse)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
       end)
 
@@ -16978,6 +17574,21 @@ module Aws::SageMaker
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: ListAutoMLJobsRequest)
         o.output = Shapes::ShapeRef.new(shape: ListAutoMLJobsResponse)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_candidates, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListCandidates"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListCandidatesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListCandidatesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {
@@ -17569,6 +18180,20 @@ module Aws::SageMaker
         )
       end)
 
+      api.add_operation(:list_leaderboards, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListLeaderboards"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListLeaderboardsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListLeaderboardsResponse)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_lineage_groups, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListLineageGroups"
         o.http_method = "POST"
@@ -17688,6 +18313,34 @@ module Aws::SageMaker
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: ListModelMetadataRequest)
         o.output = Shapes::ShapeRef.new(shape: ListModelMetadataResponse)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_model_monitor_configs, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListModelMonitorConfigs"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListModelMonitorConfigsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListModelMonitorConfigsResponse)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_model_monitor_executions, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListModelMonitorExecutions"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListModelMonitorExecutionsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListModelMonitorExecutionsResponse)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {
@@ -18897,6 +19550,16 @@ module Aws::SageMaker
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
         o.errors << Shapes::ShapeRef.new(shape: ResourceLimitExceeded)
+      end)
+
+      api.add_operation(:update_model_monitor_config, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateModelMonitorConfig"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UpdateModelMonitorConfigRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateModelMonitorConfigResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
       end)
 
       api.add_operation(:update_model_package, Seahorse::Model::Operation.new.tap do |o|

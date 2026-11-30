@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.304.0 (2026-11-30)
+------------------
+
+* Feature - This is the combined reInvent release for Amazon Connect.
+
 1.303.0 (2026-11-19)
 ------------------
 

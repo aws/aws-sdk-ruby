@@ -173,10 +173,11 @@ module Aws::BedrockAgentCoreControl
     #   @return [String]
     #
     # @!attribute [rw] kms_key_arn
-    #   Specifies the Amazon Resource Name (ARN) of the customer managed AWS
-    #   KMS key that you use to encrypt new Agent Insights. This field is
-    #   required when `mode` is `CUSTOMER_MANAGED_KMS` and cannot be
-    #   specified when `mode` is `AWS_OWNED_KMS_KEY`.
+    #   Specifies the Amazon Resource Name (ARN) of the customer managed
+    #   Amazon Web Services KMS key that you use to encrypt new Agent
+    #   Insights. This field is required when `mode` is
+    #   `CUSTOMER_MANAGED_KMS` and cannot be specified when `mode` is
+    #   `AWS_OWNED_KMS_KEY`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AgentInsightStoreEncryptionConfiguration AWS API Documentation
@@ -490,6 +491,114 @@ module Aws::BedrockAgentCoreControl
     class AllowedWorkloadConfiguration < Struct.new(
       :hosting_environments,
       :workload_identities)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Amazon Pay configuration - AgentCore is a hosted Solution Provider
+    # (SP). The merchant grants SP access in Seller Central out of band,
+    # then shares merchantId, storeId, and authorizationToken: either the
+    # MWSAuthToken (amzn.mws.) from the grant, or the delegated token from
+    # the V2 authorization-token exchange. The vend exchanges an
+    # MWSAuthToken with the AgentCore Payments live SP key, signs each call
+    # (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend
+    # request, and sends the delegated token in the X-Amz-Pay-AuthToken
+    # header.
+    # https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+    #
+    # @!attribute [rw] merchant_id
+    #   Amazon Pay merchant ID (Seller ID) of the merchant account.
+    #   @return [String]
+    #
+    # @!attribute [rw] store_id
+    #   Amazon Pay client store ID of the merchant's store.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_token
+    #   Inline MWSAuthToken or delegated authorization token (MANAGED).
+    #   Mutually exclusive with authorizationTokenConfig. AgentCore stores
+    #   it as given and exchanges an MWSAuthToken at vend.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_token_source
+    #   Where the authorization token is stored: MANAGED by AgentCore or
+    #   EXTERNAL in your Secrets Manager secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_token_config
+    #   Reference to your Secrets Manager secret that holds the
+    #   authorization token (EXTERNAL). Mutually exclusive with
+    #   authorizationToken.
+    #   @return [Types::SecretReference]
+    #
+    # @!attribute [rw] environment
+    #   Amazon Pay environment: LIVE or SANDBOX.
+    #   @return [String]
+    #
+    # @!attribute [rw] amazon_pay_region
+    #   The Amazon Pay region the merchant's authorization token belongs to
+    #   (NA or EU). AgentCore uses it to pick the Amazon Pay API host and
+    #   the x-amz-pay-region value.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AmazonPayConfigurationInput AWS API Documentation
+    #
+    class AmazonPayConfigurationInput < Struct.new(
+      :merchant_id,
+      :store_id,
+      :authorization_token,
+      :authorization_token_source,
+      :authorization_token_config,
+      :environment,
+      :amazon_pay_region)
+      SENSITIVE = [:authorization_token]
+      include Aws::Structure
+    end
+
+    # Amazon Pay configuration output with secret ARNs. No SP key pair
+    # (service-owned) and no raw token value.
+    #
+    # @!attribute [rw] merchant_id
+    #   Amazon Pay merchant ID (Seller ID) of the merchant account.
+    #   @return [String]
+    #
+    # @!attribute [rw] store_id
+    #   Amazon Pay client store ID of the merchant's store.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_token_arn
+    #   ARN of the secret that holds the authorization token.
+    #   @return [Types::Secret]
+    #
+    # @!attribute [rw] authorization_token_json_key
+    #   JSON key of the authorization token inside the secret value, for an
+    #   EXTERNAL secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] authorization_token_source
+    #   Where the authorization token is stored: MANAGED by AgentCore or
+    #   EXTERNAL in your Secrets Manager secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment
+    #   Amazon Pay environment: LIVE or SANDBOX.
+    #   @return [String]
+    #
+    # @!attribute [rw] amazon_pay_region
+    #   The Amazon Pay region the merchant's authorization token belongs to
+    #   (NA or EU).
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AmazonPayConfigurationOutput AWS API Documentation
+    #
+    class AmazonPayConfigurationOutput < Struct.new(
+      :merchant_id,
+      :store_id,
+      :authorization_token_arn,
+      :authorization_token_json_key,
+      :authorization_token_source,
+      :environment,
+      :amazon_pay_region)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -838,15 +947,16 @@ module Aws::BedrockAgentCoreControl
       include Aws::Structure
     end
 
-    # The configuration for an AWS Billing payment connector. Payments made
-    # through an AWS Billing payment connector are charged to the AWS
-    # account that owns the payment manager, and appear on that account's
-    # AWS bill as AWS Marketplace charges.
+    # The configuration for an Amazon Web Services Billing payment
+    # connector. Payments made through an Amazon Web Services Billing
+    # payment connector are charged to the Amazon Web Services account that
+    # owns the payment manager, and appear on that account's Amazon Web
+    # Services bill as Amazon Web Services Marketplace charges.
     #
     # @!attribute [rw] iam_role_arn
-    #   The Amazon Resource Name (ARN) of the AWS Marketplace service-linked
-    #   role in the account that owns the payment manager. The service sets
-    #   this value when it creates the connector.
+    #   The Amazon Resource Name (ARN) of the Amazon Web Services
+    #   Marketplace service-linked role in the account that owns the payment
+    #   manager. The service sets this value when it creates the connector.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/AwsBillingConnectorConfiguration AWS API Documentation
@@ -2354,6 +2464,20 @@ module Aws::BedrockAgentCoreControl
       include Aws::Structure
     end
 
+    # The CPU configuration for an AgentCore Runtime.
+    #
+    # @!attribute [rw] architecture
+    #   The CPU architecture for the AgentCore Runtime.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CpuConfiguration AWS API Documentation
+    #
+    class CpuConfiguration < Struct.new(
+      :architecture)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The CPU configuration for capacity provider instances, including
     # nested virtualization.
     #
@@ -2534,6 +2658,13 @@ module Aws::BedrockAgentCoreControl
     #   in your account.
     #   @return [Types::CapacityProviderConfiguration]
     #
+    # @!attribute [rw] cpu_configurations
+    #   The CPU configurations for the AgentCore Runtime. Defaults to a
+    #   single ARM64 configuration when omitted. At most one entry is
+    #   permitted. Immutable after creation. Supported only with Runtime
+    #   platform version V2.
+    #   @return [Array<Types::CpuConfiguration>]
+    #
     # @!attribute [rw] tags
     #   A map of tag keys and values to assign to the agent runtime. Tags
     #   enable you to categorize your resources in different ways, for
@@ -2576,6 +2707,7 @@ module Aws::BedrockAgentCoreControl
       :environment_variables,
       :filesystem_configurations,
       :capacity_provider_configuration,
+      :cpu_configurations,
       :tags,
       :platform_version,
       :allowed_ports,
@@ -4676,10 +4808,10 @@ module Aws::BedrockAgentCoreControl
     #   the payment provider.
     #
     #   For an `AwsBilling` payment connector, omit this parameter or
-    #   specify an empty list. The service uses the AWS Marketplace
-    #   service-linked role in your account, which must exist before you
-    #   create the connector, and you must have permission to call
-    #   `iam:GetRole` on it.
+    #   specify an empty list. The service uses the Amazon Web Services
+    #   Marketplace service-linked role in your account, which must exist
+    #   before you create the connector, and you must have permission to
+    #   call `iam:GetRole` on it.
     #   @return [Array<Types::CredentialsProviderConfiguration>]
     #
     # @!attribute [rw] provision_mode
@@ -5549,7 +5681,8 @@ module Aws::BedrockAgentCoreControl
 
     # The configuration for a payment connector. Specifies the payment
     # provider type and either its associated credential provider or, for an
-    # AWS Billing payment connector, its billing configuration.
+    # Amazon Web Services Billing payment connector, its billing
+    # configuration.
     #
     # @note CredentialsProviderConfiguration is a union - when making an API calls you must set exactly one of the members.
     #
@@ -5565,11 +5698,26 @@ module Aws::BedrockAgentCoreControl
     #   connector.
     #   @return [Types::PaymentCredentialProviderConfiguration]
     #
+    # @!attribute [rw] stripe
+    #   Configuration for a payment credential provider that stores
+    #   authentication credentials for a payment provider.
+    #   @return [Types::PaymentCredentialProviderConfiguration]
+    #
+    # @!attribute [rw] pay_pal
+    #   Configuration for a payment credential provider that stores
+    #   authentication credentials for a payment provider.
+    #   @return [Types::PaymentCredentialProviderConfiguration]
+    #
+    # @!attribute [rw] amazon_pay
+    #   Configuration for a payment credential provider that stores
+    #   authentication credentials for a payment provider.
+    #   @return [Types::PaymentCredentialProviderConfiguration]
+    #
     # @!attribute [rw] aws_billing
-    #   The configuration for an AWS Billing payment connector. The service
-    #   sets this configuration when it creates the connector and returns it
-    #   in responses. Don't specify it when you create an AWS Billing
-    #   payment connector.
+    #   The configuration for an Amazon Web Services Billing payment
+    #   connector. The service sets this configuration when it creates the
+    #   connector and returns it in responses. Don't specify it when you
+    #   create an Amazon Web Services Billing payment connector.
     #   @return [Types::AwsBillingConnectorConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CredentialsProviderConfiguration AWS API Documentation
@@ -5577,6 +5725,9 @@ module Aws::BedrockAgentCoreControl
     class CredentialsProviderConfiguration < Struct.new(
       :coinbase_cdp,
       :stripe_privy,
+      :stripe,
+      :pay_pal,
+      :amazon_pay,
       :aws_billing,
       :unknown)
       SENSITIVE = []
@@ -5585,6 +5736,9 @@ module Aws::BedrockAgentCoreControl
 
       class CoinbaseCdp < CredentialsProviderConfiguration; end
       class StripePrivy < CredentialsProviderConfiguration; end
+      class Stripe < CredentialsProviderConfiguration; end
+      class PayPal < CredentialsProviderConfiguration; end
+      class AmazonPay < CredentialsProviderConfiguration; end
       class AwsBilling < CredentialsProviderConfiguration; end
       class Unknown < CredentialsProviderConfiguration; end
     end
@@ -9519,6 +9673,10 @@ module Aws::BedrockAgentCoreControl
     #   The resource configurations for the AgentCore Runtime.
     #   @return [Array<Types::ResourceConfiguration>]
     #
+    # @!attribute [rw] cpu_configurations
+    #   The CPU configurations for the AgentCore Runtime.
+    #   @return [Array<Types::CpuConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetAgentRuntimeResponse AWS API Documentation
     #
     class GetAgentRuntimeResponse < Struct.new(
@@ -9546,7 +9704,8 @@ module Aws::BedrockAgentCoreControl
       :capacity_provider_configuration,
       :platform_version,
       :allowed_ports,
-      :resource_configurations)
+      :resource_configurations,
+      :cpu_configurations)
       SENSITIVE = [:description, :environment_variables]
       include Aws::Structure
     end
@@ -18435,6 +18594,85 @@ module Aws::BedrockAgentCoreControl
       include Aws::Structure
     end
 
+    # PayPal configuration - the merchant's own PayPal REST app
+    # (clientId/clientSecret created in the PayPal Developer Dashboard).
+    # AgentCore mints a short-lived OAuth2 access token from these
+    # credentials when you request a token.
+    # https://developer.paypal.com/api/rest/
+    #
+    # @!attribute [rw] client_id
+    #   PayPal REST app client ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret
+    #   Inline client secret. AgentCore stores it for you
+    #   (clientSecretSource MANAGED). Mutually exclusive with
+    #   clientSecretConfig.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret_source
+    #   Where the client secret is stored: MANAGED (inline) or EXTERNAL
+    #   (Secrets Manager reference).
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret_config
+    #   Reference to your Secrets Manager secret that holds the client
+    #   secret (EXTERNAL). Mutually exclusive with clientSecret.
+    #   @return [Types::SecretReference]
+    #
+    # @!attribute [rw] environment
+    #   PayPal environment: LIVE or SANDBOX.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PayPalConfigurationInput AWS API Documentation
+    #
+    class PayPalConfigurationInput < Struct.new(
+      :client_id,
+      :client_secret,
+      :client_secret_source,
+      :client_secret_config,
+      :environment)
+      SENSITIVE = [:client_secret]
+      include Aws::Structure
+    end
+
+    # PayPal configuration output with secret ARNs
+    #
+    # @!attribute [rw] client_id
+    #   PayPal REST app client ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret_arn
+    #   ARN of the secret that holds the client secret.
+    #   @return [Types::Secret]
+    #
+    # @!attribute [rw] client_secret_json_key
+    #   The key within the Secrets Manager secret's JSON payload that holds
+    #   the client secret. Present only when the secret stores the value
+    #   under a named key rather than as the whole payload.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_secret_source
+    #   Where the client secret is stored: MANAGED (inline) or EXTERNAL
+    #   (Secrets Manager reference).
+    #   @return [String]
+    #
+    # @!attribute [rw] environment
+    #   PayPal environment: LIVE or SANDBOX.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PayPalConfigurationOutput AWS API Documentation
+    #
+    class PayPalConfigurationOutput < Struct.new(
+      :client_id,
+      :client_secret_arn,
+      :client_secret_json_key,
+      :client_secret_source,
+      :environment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains summary information about a payment connector.
     #
     # @!attribute [rw] payment_connector_id
@@ -18617,11 +18855,26 @@ module Aws::BedrockAgentCoreControl
     #   The Stripe Privy configuration.
     #   @return [Types::StripePrivyConfigurationInput]
     #
+    # @!attribute [rw] stripe_configuration
+    #   Configuration for a Stripe payment credential provider.
+    #   @return [Types::StripeConfigurationInput]
+    #
+    # @!attribute [rw] pay_pal_configuration
+    #   Configuration for a PayPal payment credential provider.
+    #   @return [Types::PayPalConfigurationInput]
+    #
+    # @!attribute [rw] amazon_pay_configuration
+    #   Configuration for an Amazon Pay payment credential provider.
+    #   @return [Types::AmazonPayConfigurationInput]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PaymentProviderConfigurationInput AWS API Documentation
     #
     class PaymentProviderConfigurationInput < Struct.new(
       :coinbase_cdp_configuration,
       :stripe_privy_configuration,
+      :stripe_configuration,
+      :pay_pal_configuration,
+      :amazon_pay_configuration,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -18629,6 +18882,9 @@ module Aws::BedrockAgentCoreControl
 
       class CoinbaseCdpConfiguration < PaymentProviderConfigurationInput; end
       class StripePrivyConfiguration < PaymentProviderConfigurationInput; end
+      class StripeConfiguration < PaymentProviderConfigurationInput; end
+      class PayPalConfiguration < PaymentProviderConfigurationInput; end
+      class AmazonPayConfiguration < PaymentProviderConfigurationInput; end
       class Unknown < PaymentProviderConfigurationInput; end
     end
 
@@ -18645,11 +18901,26 @@ module Aws::BedrockAgentCoreControl
     #   The Stripe Privy configuration.
     #   @return [Types::StripePrivyConfigurationOutput]
     #
+    # @!attribute [rw] stripe_configuration
+    #   Configuration of a Stripe payment credential provider.
+    #   @return [Types::StripeConfigurationOutput]
+    #
+    # @!attribute [rw] pay_pal_configuration
+    #   Configuration of a PayPal payment credential provider.
+    #   @return [Types::PayPalConfigurationOutput]
+    #
+    # @!attribute [rw] amazon_pay_configuration
+    #   Configuration of an Amazon Pay payment credential provider.
+    #   @return [Types::AmazonPayConfigurationOutput]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/PaymentProviderConfigurationOutput AWS API Documentation
     #
     class PaymentProviderConfigurationOutput < Struct.new(
       :coinbase_cdp_configuration,
       :stripe_privy_configuration,
+      :stripe_configuration,
+      :pay_pal_configuration,
+      :amazon_pay_configuration,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -18657,6 +18928,9 @@ module Aws::BedrockAgentCoreControl
 
       class CoinbaseCdpConfiguration < PaymentProviderConfigurationOutput; end
       class StripePrivyConfiguration < PaymentProviderConfigurationOutput; end
+      class StripeConfiguration < PaymentProviderConfigurationOutput; end
+      class PayPalConfiguration < PaymentProviderConfigurationOutput; end
+      class AmazonPayConfiguration < PaymentProviderConfigurationOutput; end
       class Unknown < PaymentProviderConfigurationOutput; end
     end
 
@@ -20321,13 +20595,14 @@ module Aws::BedrockAgentCoreControl
     #   @return [String]
     #
     # @!attribute [rw] s3_bucket_owner
-    #   The AWS account ID that must own the bucket. If you omit it, the
-    #   bucket must be owned by the account that owns the AgentCore Runtime.
+    #   The Amazon Web Services account ID that must own the bucket. If you
+    #   omit it, the bucket must be owned by the account that owns the
+    #   AgentCore Runtime.
     #   @return [String]
     #
     # @!attribute [rw] s3_bucket_region
-    #   The AWS Region of the S3 bucket. If you omit it, the bucket must be
-    #   in the same Region as the AgentCore Runtime.
+    #   The Amazon Web Services Region of the S3 bucket. If you omit it, the
+    #   bucket must be in the same Region as the AgentCore Runtime.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/S3BucketMountConfiguration AWS API Documentation
@@ -21407,6 +21682,109 @@ module Aws::BedrockAgentCoreControl
     #
     class StringValidation < Struct.new(
       :allowed_values)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Stripe configuration - a restricted key the merchant creates in the
+    # Stripe Dashboard. Stripe documents these as restricted API keys:
+    # https://docs.stripe.com/keys/restricted-api-keys
+    #
+    # The key is supplied only as a Secrets Manager reference. AgentCore
+    # accepts a restricted key (`rk_live_*` or `rk_test_*`) and rejects a
+    # secret key (`sk_*`) or a publishable key (`pk_*`). Rotate by pointing
+    # restrictedKeyConfig at a new secret version.
+    #
+    # @!attribute [rw] restricted_key
+    #   The restricted key value, supplied inline. Use this when AgentCore
+    #   should own the secret (MANAGED): the service stores the value in a
+    #   service-linked Secrets Manager secret. Mutually exclusive with
+    #   restrictedKeyConfig.
+    #   @return [String]
+    #
+    # @!attribute [rw] restricted_key_source
+    #   Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL
+    #   for the merchant. Optional — supply restrictedKey inline and MANAGED
+    #   is implied, matching CoinbaseCDP and StripePrivy.
+    #   @return [String]
+    #
+    # @!attribute [rw] restricted_key_config
+    #   Secrets Manager reference to a restricted key the merchant owns
+    #   (EXTERNAL). Preferred over restrictedKey: the value never travels
+    #   through this API, so it stays out of the CloudTrail request body and
+    #   out of shell history. Mutually exclusive with restrictedKey.
+    #   @return [Types::SecretReference]
+    #
+    # @!attribute [rw] publishable_key
+    #   Stripe publishable key (pk\_live\_* or pk\_test\_*). Optional.
+    #   Public by Stripe's design, so it is stored as a plain attribute on
+    #   the provider record, never in Secrets Manager. Its mode must match
+    #   the restricted key's (pk\_test\_ with rk\_test\_, pk\_live\_ with
+    #   rk\_live\_).
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/StripeConfigurationInput AWS API Documentation
+    #
+    class StripeConfigurationInput < Struct.new(
+      :restricted_key,
+      :restricted_key_source,
+      :restricted_key_config,
+      :publishable_key)
+      SENSITIVE = [:restricted_key]
+      include Aws::Structure
+    end
+
+    # Stripe configuration output with secret ARNs Stripe configuration
+    # output for a MANUAL provider.
+    #
+    # Scoped to MANUAL on purpose. A QUICK\_CREATE provider holds an OAuth
+    # access and refresh token and no restricted key, so it needs its own
+    # output shape rather than reusing this one — sharing it would leave a
+    # caller unable to tell which credential members to expect, since
+    # neither shape carries a mode discriminator.
+    #
+    # @!attribute [rw] restricted_key_arn
+    #   Secrets Manager ARN of the restricted key. Always present: a MANUAL
+    #   provider either points at the merchant's own secret (EXTERNAL) or
+    #   at the service-linked secret AgentCore wrote (MANAGED).
+    #   @return [Types::Secret]
+    #
+    # @!attribute [rw] restricted_key_json_key
+    #   The key within the Secrets Manager secret's JSON payload that holds
+    #   the restricted key. Present only when the secret stores the value
+    #   under a named key rather than as the whole payload.
+    #   @return [String]
+    #
+    # @!attribute [rw] restricted_key_source
+    #   Where the restricted key is stored: MANAGED (inline) or EXTERNAL
+    #   (Secrets Manager reference).
+    #   @return [String]
+    #
+    # @!attribute [rw] connected_account_id
+    #   The Stripe account the restricted key belongs to.
+    #
+    #   Reserved, and not populated yet: resolving it needs a Stripe GET
+    #   /v1/account call the service does not make. Treat it as
+    #   server-written and immutable — no request member sets it, and an
+    #   update carries the stored value forward untouched. The check that a
+    #   rotated key still belongs to the same Stripe account is NOT
+    #   implemented, so do not rely on this field as a control.
+    #   @return [String]
+    #
+    # @!attribute [rw] publishable_key
+    #   Stripe publishable key stored on the provider record. Present only
+    #   when the merchant supplied one at create/update. Public by design,
+    #   so it is echoed in plaintext, not as a secret ARN.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/StripeConfigurationOutput AWS API Documentation
+    #
+    class StripeConfigurationOutput < Struct.new(
+      :restricted_key_arn,
+      :restricted_key_json_key,
+      :restricted_key_source,
+      :connected_account_id,
+      :publishable_key)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -22584,6 +22962,11 @@ module Aws::BedrockAgentCoreControl
     #   not need to pass this option.
     #   @return [String]
     #
+    # @!attribute [rw] cpu_configurations
+    #   The CPU configurations for the AgentCore Runtime. Immutable after
+    #   creation. Supported only with Runtime platform version V2.
+    #   @return [Array<Types::CpuConfiguration>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateAgentRuntimeRequest AWS API Documentation
     #
     class UpdateAgentRuntimeRequest < Struct.new(
@@ -22604,7 +22987,8 @@ module Aws::BedrockAgentCoreControl
       :platform_version,
       :allowed_ports,
       :resource_configurations,
-      :client_token)
+      :client_token,
+      :cpu_configurations)
       SENSITIVE = [:description, :environment_variables]
       include Aws::Structure
     end

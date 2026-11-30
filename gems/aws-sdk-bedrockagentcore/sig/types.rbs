@@ -155,6 +155,22 @@ module Aws::BedrockAgentCore
       SENSITIVE: []
     end
 
+    class AuthorizePaymentIntentRequest
+      attr_accessor user_id: ::String
+      attr_accessor agent_name: ::String
+      attr_accessor payment_manager_arn: ::String
+      attr_accessor payment_intent_id: ::String
+      attr_accessor partner_callback_result: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: [:partner_callback_result]
+    end
+
+    class AuthorizePaymentIntentResponse
+      attr_accessor payment_intent: Types::PaymentIntent
+      attr_accessor capture: Types::Capture
+      SENSITIVE: []
+    end
+
     class AutomationStream
       attr_accessor stream_endpoint: ::String
       attr_accessor stream_status: ("ENABLED" | "DISABLED")
@@ -365,6 +381,46 @@ module Aws::BedrockAgentCore
       attr_accessor status: ("READY" | "TERMINATED")
       attr_accessor created_at: ::Time
       attr_accessor last_updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CancelPaymentIntentRequest
+      attr_accessor user_id: ::String
+      attr_accessor agent_name: ::String
+      attr_accessor payment_manager_arn: ::String
+      attr_accessor payment_intent_id: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CancelPaymentIntentResponse
+      attr_accessor payment_intent: Types::PaymentIntent
+      SENSITIVE: []
+    end
+
+    class Capture
+      attr_accessor capture_id: ::String
+      attr_accessor capture_amount: Types::PaymentIntentAmount
+      attr_accessor status: ("CAPTURE_PENDING" | "CAPTURED" | "FAILED")
+      attr_accessor partner_capture_reference: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CapturePaymentIntentRequest
+      attr_accessor user_id: ::String
+      attr_accessor agent_name: ::String
+      attr_accessor payment_manager_arn: ::String
+      attr_accessor payment_intent_id: ::String
+      attr_accessor capture_amount: Types::PaymentIntentAmount
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CapturePaymentIntentResponse
+      attr_accessor payment_intent: Types::PaymentIntent
+      attr_accessor capture: Types::Capture
       SENSITIVE: []
     end
 
@@ -601,6 +657,24 @@ module Aws::BedrockAgentCore
       SENSITIVE: []
     end
 
+    class CreateBuyerApprovalUrlRequest
+      attr_accessor user_id: ::String
+      attr_accessor agent_name: ::String
+      attr_accessor payment_manager_arn: ::String
+      attr_accessor payment_intent_id: ::String
+      attr_accessor parent_origin: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateBuyerApprovalUrlResponse
+      attr_accessor payment_intent_id: ::String
+      attr_accessor payment_intent_version: ::Integer
+      attr_accessor buyer_approval_url: ::String
+      attr_accessor expires_at: ::Time
+      SENSITIVE: [:buyer_approval_url]
+    end
+
     class CreateEventInput
       attr_accessor memory_id: ::String
       attr_accessor actor_id: ::String
@@ -633,6 +707,22 @@ module Aws::BedrockAgentCore
 
     class CreatePaymentInstrumentResponse
       attr_accessor payment_instrument: Types::PaymentInstrument
+      SENSITIVE: []
+    end
+
+    class CreatePaymentIntentRequest
+      attr_accessor user_id: ::String
+      attr_accessor agent_name: ::String
+      attr_accessor payment_manager_arn: ::String
+      attr_accessor payment_connector_id: ::String
+      attr_accessor checkout_details: Types::PaymentIntentCheckoutDetails
+      attr_accessor capture_strategy: ("INSTANT" | "FUTURE" | "SETUP")
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreatePaymentIntentResponse
+      attr_accessor payment_intent: Types::PaymentIntent
       SENSITIVE: []
     end
 
@@ -1493,6 +1583,19 @@ module Aws::BedrockAgentCore
       SENSITIVE: []
     end
 
+    class GetPaymentIntentRequest
+      attr_accessor user_id: ::String
+      attr_accessor agent_name: ::String
+      attr_accessor payment_manager_arn: ::String
+      attr_accessor payment_intent_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetPaymentIntentResponse
+      attr_accessor payment_intent: Types::PaymentIntent
+      SENSITIVE: []
+    end
+
     class GetPaymentSessionRequest
       attr_accessor user_id: ::String
       attr_accessor agent_name: ::String
@@ -2113,6 +2216,24 @@ module Aws::BedrockAgentCore
       end
       class Unknown < IngestPayloadType
       end
+    end
+
+    class InitiatePaymentIntentRequest
+      attr_accessor user_id: ::String
+      attr_accessor agent_name: ::String
+      attr_accessor payment_manager_arn: ::String
+      attr_accessor payment_intent_id: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class InitiatePaymentIntentResponse
+      attr_accessor payment_manager_arn: ::String
+      attr_accessor payment_connector_id: ::String
+      attr_accessor payment_intent_id: ::String
+      attr_accessor partner_intent_reference: ::String
+      attr_accessor partner_intent_data: untyped
+      SENSITIVE: [:partner_intent_data]
     end
 
     class InlineGroundTruth
@@ -2755,6 +2876,12 @@ module Aws::BedrockAgentCore
       SENSITIVE: []
     end
 
+    class Merchant
+      attr_accessor name: ::String
+      attr_accessor website: ::String
+      SENSITIVE: []
+    end
+
     class MessageMetadata
       attr_accessor event_id: ::String
       attr_accessor message_index: ::Integer
@@ -2889,6 +3016,17 @@ module Aws::BedrockAgentCore
       end
     end
 
+    class PayPalTokenRequestInput < Aws::EmptyStructure
+    end
+
+    class PayPalTokenResponseOutput
+      attr_accessor bearer_token: ::String
+      attr_accessor token_expiry: ::Integer
+      attr_accessor scope: ::String
+      attr_accessor environment: ("LIVE" | "SANDBOX")
+      SENSITIVE: [:bearer_token]
+    end
+
     class PayloadType
       attr_accessor conversational: Types::Conversational
       attr_accessor blob: untyped
@@ -2959,6 +3097,56 @@ module Aws::BedrockAgentCore
       SENSITIVE: []
     end
 
+    class PaymentIntent
+      attr_accessor payment_intent_id: ::String
+      attr_accessor payment_manager_arn: ::String
+      attr_accessor version: ::Integer
+      attr_accessor buyer_approval_status: ("BUYER_APPROVAL_REQUIRED" | "BUYER_APPROVAL_IN_PROGRESS" | "BUYER_APPROVAL_CONFIRMED" | "BUYER_APPROVAL_REJECTED" | "BUYER_APPROVAL_EXPIRED")
+      attr_accessor payment_connector_id: ::String
+      attr_accessor checkout_details: Types::PaymentIntentCheckoutDetails
+      attr_accessor status: ("CREATED" | "INITIATED" | "AUTHORIZED" | "PARTIALLY_CAPTURED" | "CAPTURED" | "FAILED" | "CANCELLED" | "SAVE_PENDING" | "SAVED" | "SAVE_FAILED" | "REAUTH_REQUIRED" | "PAYMENT_DECLINED")
+      attr_accessor capture_strategy: ("INSTANT" | "FUTURE" | "SETUP")
+      attr_accessor authorized_amount: Types::PaymentIntentAmount
+      attr_accessor captured_amount: Types::PaymentIntentAmount
+      attr_accessor partner_intent_reference: ::String
+      attr_accessor partner_authorization_reference: ::String
+      attr_accessor captures: ::Array[Types::Capture]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class PaymentIntentAmount
+      attr_accessor value: ::String
+      attr_accessor currency: ("USD" | "EUR")
+      SENSITIVE: []
+    end
+
+    class PaymentIntentAmountBreakdown
+      attr_accessor shipping: Types::PaymentIntentAmount
+      attr_accessor tax: Types::PaymentIntentAmount
+      attr_accessor discount: Types::PaymentIntentAmount
+      SENSITIVE: []
+    end
+
+    class PaymentIntentCheckoutDetails
+      attr_accessor line_items: ::Array[Types::PaymentLineItem]
+      attr_accessor total_amount: Types::PaymentIntentAmount
+      attr_accessor amount_breakdown: Types::PaymentIntentAmountBreakdown
+      attr_accessor amount_mode: ("EXACT" | "UPTO")
+      attr_accessor return_url: ::String
+      attr_accessor reference_id: ::String
+      attr_accessor merchant: Types::Merchant
+      SENSITIVE: []
+    end
+
+    class PaymentLineItem
+      attr_accessor sku: ::String
+      attr_accessor quantity: ::Integer
+      attr_accessor amount: Types::PaymentIntentAmount
+      SENSITIVE: []
+    end
+
     class PaymentOutput
       attr_accessor crypto_x402: Types::CryptoX402PaymentOutput
       attr_accessor mpp: Types::MppPaymentOutput
@@ -3001,12 +3189,18 @@ module Aws::BedrockAgentCore
     class PaymentTokenRequestInput
       attr_accessor coinbase_cdp_token_request: Types::CoinbaseCdpTokenRequestInput
       attr_accessor stripe_privy_token_request: Types::StripePrivyTokenRequestInput
+      attr_accessor stripe_token_request: Types::StripeTokenRequestInput
+      attr_accessor pay_pal_token_request: Types::PayPalTokenRequestInput
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class CoinbaseCdpTokenRequest < PaymentTokenRequestInput
       end
       class StripePrivyTokenRequest < PaymentTokenRequestInput
+      end
+      class StripeTokenRequest < PaymentTokenRequestInput
+      end
+      class PayPalTokenRequest < PaymentTokenRequestInput
       end
       class Unknown < PaymentTokenRequestInput
       end
@@ -3015,12 +3209,18 @@ module Aws::BedrockAgentCore
     class PaymentTokenResponseOutput
       attr_accessor coinbase_cdp_token_response: Types::CoinbaseCdpTokenResponseOutput
       attr_accessor stripe_privy_token_response: Types::StripePrivyTokenResponseOutput
+      attr_accessor stripe_token_response: Types::StripeTokenResponseOutput
+      attr_accessor pay_pal_token_response: Types::PayPalTokenResponseOutput
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class CoinbaseCdpTokenResponse < PaymentTokenResponseOutput
       end
       class StripePrivyTokenResponse < PaymentTokenResponseOutput
+      end
+      class StripeTokenResponse < PaymentTokenResponseOutput
+      end
+      class PayPalTokenResponse < PaymentTokenResponseOutput
       end
       class Unknown < PaymentTokenResponseOutput
       end
@@ -3652,6 +3852,15 @@ module Aws::BedrockAgentCore
       attr_accessor app_id: ::String
       attr_accessor basic_auth_token: ::String
       SENSITIVE: [:authorization_signature, :basic_auth_token]
+    end
+
+    class StripeTokenRequestInput < Aws::EmptyStructure
+    end
+
+    class StripeTokenResponseOutput
+      attr_accessor bearer_token: ::String
+      attr_accessor publishable_key: ::String
+      SENSITIVE: [:bearer_token]
     end
 
     class SubscriptionRequiredException

@@ -1161,16 +1161,16 @@ module Aws::CloudFormation
     #   [ExecuteChangeSet][1] API operation must not be specified. This must
     #   be one of these values:
     #
-    #   * `DELETE` - Deletes the change set if the stack creation fails. This
-    #     is only valid when the `ChangeSetType` parameter is set to `CREATE`.
-    #     If the deletion of the stack fails, the status of the stack is
+    #   * `DELETE` – Deletes the stack if the stack creation fails. This is
+    #     only valid when the `ChangeSetType` parameter is set to `CREATE`. If
+    #     the deletion of the stack fails, the status of the stack is
     #     `DELETE_FAILED`.
     #
-    #   * `DO_NOTHING` - if the stack creation fails, do nothing. This is
+    #   * `DO_NOTHING` – If the stack creation fails, do nothing. This is
     #     equivalent to specifying `true` for the `DisableRollback` parameter
     #     to the [ExecuteChangeSet][1] API operation.
     #
-    #   * `ROLLBACK` - if the stack creation fails, roll back the stack. This
+    #   * `ROLLBACK` – If the stack creation fails, roll back the stack. This
     #     is equivalent to specifying `false` for the `DisableRollback`
     #     parameter to the [ExecuteChangeSet][1] API operation.
     #
@@ -5623,6 +5623,14 @@ module Aws::CloudFormation
     # * `TargetId` and `TargetType`: Returns summaries for a specific Hook
     #   invocation target.
     #
+    # * `HookCategory` only: Returns summaries for the specified category.
+    #
+    # * `HookCategory`, `TargetId`, and `TargetType` set to `CHANGE_SET`:
+    #   Returns summaries for the specified category and change set.
+    #
+    # A response can contain no results and a `NextToken`. Continue calling
+    # with `NextToken` until no token is returned.
+    #
     #
     #
     # [1]: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.html
@@ -5668,6 +5676,20 @@ module Aws::CloudFormation
     #   The token for the next set of items to return. (You received this
     #   token from a previous call.)
     #
+    # @option params [String] :hook_category
+    #   Filters results by Hook category. Can be used alone or with a
+    #   `CHANGE_SET` target. Can't be used with `TypeArn` or `Status`. Valid
+    #   values are:
+    #
+    #   MANAGED
+    #
+    #   : Results from Hooks managed by Amazon Web Services.
+    #
+    #   CUSTOM
+    #
+    #   : Results from all other Hooks, including Amazon Web Services
+    #     published Hooks that you activate.
+    #
     # @return [Types::ListHookResultsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::ListHookResultsOutput#target_type #target_type} => String
@@ -5683,6 +5705,7 @@ module Aws::CloudFormation
     #     type_arn: "HookTypeArn",
     #     status: "HOOK_IN_PROGRESS", # accepts HOOK_IN_PROGRESS, HOOK_COMPLETE_SUCCEEDED, HOOK_COMPLETE_FAILED, HOOK_FAILED
     #     next_token: "NextToken",
+    #     hook_category: "MANAGED", # accepts MANAGED, CUSTOM
     #   })
     #
     # @example Response structure
@@ -5703,6 +5726,7 @@ module Aws::CloudFormation
     #   resp.hook_results[0].target_id #=> String
     #   resp.hook_results[0].type_arn #=> String
     #   resp.hook_results[0].hook_execution_target #=> String
+    #   resp.hook_results[0].hook_category #=> String, one of "MANAGED", "CUSTOM"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/ListHookResults AWS API Documentation
@@ -7159,7 +7183,7 @@ module Aws::CloudFormation
     #     deprecated_status: "LIVE", # accepts LIVE, DEPRECATED
     #     type: "RESOURCE", # accepts RESOURCE, MODULE, HOOK
     #     filters: {
-    #       category: "REGISTERED", # accepts REGISTERED, ACTIVATED, THIRD_PARTY, AWS_TYPES
+    #       category: "REGISTERED", # accepts REGISTERED, ACTIVATED, THIRD_PARTY, AWS_TYPES, AWS_MANAGED
     #       publisher_id: "PublisherId",
     #       type_name_prefix: "TypeNamePrefix",
     #     },
@@ -9464,7 +9488,7 @@ module Aws::CloudFormation
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-cloudformation'
-      context[:gem_version] = '1.174.0'
+      context[:gem_version] = '1.175.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

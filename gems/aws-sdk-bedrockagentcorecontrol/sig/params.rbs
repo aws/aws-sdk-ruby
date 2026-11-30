@@ -1281,6 +1281,15 @@ module Aws
       stripe_privy: {
         credential_provider_arn: ::String
       }?,
+      stripe: {
+        credential_provider_arn: ::String
+      }?,
+      pay_pal: {
+        credential_provider_arn: ::String
+      }?,
+      amazon_pay: {
+        credential_provider_arn: ::String
+      }?,
       aws_billing: {
         iam_role_arn: ::String
       }?
@@ -1319,9 +1328,46 @@ module Aws
       authorization_id: ::String
     }
 
+      type stripe_configuration_input = {
+      restricted_key: ::String?,
+      restricted_key_source: ("MANAGED" | "EXTERNAL")?,
+      restricted_key_config: {
+        secret_id: ::String,
+        json_key: ::String
+      }?,
+      publishable_key: ::String?
+    }
+
+      type pay_pal_configuration_input = {
+      client_id: ::String,
+      client_secret: ::String?,
+      client_secret_source: ("MANAGED" | "EXTERNAL")?,
+      client_secret_config: {
+        secret_id: ::String,
+        json_key: ::String
+      }?,
+      environment: ("LIVE" | "SANDBOX")
+    }
+
+      type amazon_pay_configuration_input = {
+      merchant_id: ::String,
+      store_id: ::String,
+      authorization_token: ::String?,
+      authorization_token_source: ("MANAGED" | "EXTERNAL")?,
+      authorization_token_config: {
+        secret_id: ::String,
+        json_key: ::String
+      }?,
+      environment: ("LIVE" | "SANDBOX"),
+      amazon_pay_region: ("NA" | "EU")
+    }
+
       type payment_provider_configuration_input = {
       coinbase_cdp_configuration: Params::coinbase_cdp_configuration_input?,
-      stripe_privy_configuration: Params::stripe_privy_configuration_input?
+      stripe_privy_configuration: Params::stripe_privy_configuration_input?,
+      stripe_configuration: Params::stripe_configuration_input?,
+      pay_pal_configuration: Params::pay_pal_configuration_input?,
+      amazon_pay_configuration: Params::amazon_pay_configuration_input?
     }
 
       type policy_definition = {

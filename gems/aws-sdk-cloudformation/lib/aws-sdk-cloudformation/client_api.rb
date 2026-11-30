@@ -227,6 +227,7 @@ module Aws::CloudFormation
     GetTemplateSummaryInput = Shapes::StructureShape.new(name: 'GetTemplateSummaryInput')
     GetTemplateSummaryOutput = Shapes::StructureShape.new(name: 'GetTemplateSummaryOutput')
     HandlerErrorCode = Shapes::StringShape.new(name: 'HandlerErrorCode')
+    HookCategory = Shapes::StringShape.new(name: 'HookCategory')
     HookFailureMode = Shapes::StringShape.new(name: 'HookFailureMode')
     HookInvocationCount = Shapes::IntegerShape.new(name: 'HookInvocationCount')
     HookInvocationId = Shapes::StringShape.new(name: 'HookInvocationId')
@@ -1394,6 +1395,7 @@ module Aws::CloudFormation
     HookResultSummary.add_member(:target_id, Shapes::ShapeRef.new(shape: HookResultId, location_name: "TargetId"))
     HookResultSummary.add_member(:type_arn, Shapes::ShapeRef.new(shape: HookTypeArn, location_name: "TypeArn"))
     HookResultSummary.add_member(:hook_execution_target, Shapes::ShapeRef.new(shape: HookResultId, location_name: "HookExecutionTarget"))
+    HookResultSummary.add_member(:hook_category, Shapes::ShapeRef.new(shape: HookCategory, location_name: "HookCategory"))
     HookResultSummary.struct_class = Types::HookResultSummary
 
     HookTarget.add_member(:target_type, Shapes::ShapeRef.new(shape: HookTargetType, required: true, location_name: "TargetType"))
@@ -1461,6 +1463,7 @@ module Aws::CloudFormation
     ListHookResultsInput.add_member(:type_arn, Shapes::ShapeRef.new(shape: HookTypeArn, location_name: "TypeArn"))
     ListHookResultsInput.add_member(:status, Shapes::ShapeRef.new(shape: HookStatus, location_name: "Status"))
     ListHookResultsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListHookResultsInput.add_member(:hook_category, Shapes::ShapeRef.new(shape: HookCategory, location_name: "HookCategory"))
     ListHookResultsInput.struct_class = Types::ListHookResultsInput
 
     ListHookResultsOutput.add_member(:target_type, Shapes::ShapeRef.new(shape: ListHookResultsTargetType, location_name: "TargetType"))

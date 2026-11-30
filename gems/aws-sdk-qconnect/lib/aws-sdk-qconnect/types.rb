@@ -2326,6 +2326,86 @@ module Aws::QConnect
       include Aws::Structure
     end
 
+    # Agent-level context configuration: the set of context sources plus
+    # list-level settings such as the merged context size cap.
+    #
+    # @!attribute [rw] entries
+    #   The context sources for the AI Agent. You can configure between 1
+    #   and 20 context sources.
+    #   @return [Array<Types::ContextConfigurationEntry>]
+    #
+    # @!attribute [rw] max_merged_context_characters
+    #   Maximum size in characters of the merged context. Absent means the
+    #   service merged-context default of 150000 characters applies
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/qconnect-2020-10-19/ContextConfiguration AWS API Documentation
+    #
+    class ContextConfiguration < Struct.new(
+      :entries,
+      :max_merged_context_characters)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A single self-contained context source: its destination, fulfillment
+    # timing, and fulfillment.
+    #
+    # @!attribute [rw] destination_configuration
+    #   The destination that this hydrated context is written to.
+    #   @return [Types::DestinationConfiguration]
+    #
+    # @!attribute [rw] data_configuration
+    #   The timing and the fulfillment method for this context source.
+    #   @return [Types::DataConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/qconnect-2020-10-19/ContextConfigurationEntry AWS API Documentation
+    #
+    class ContextConfigurationEntry < Struct.new(
+      :destination_configuration,
+      :data_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The destination configuration for context that is written to session
+    # data.
+    #
+    # @!attribute [rw] key
+    #   The SessionData system-variable name this context is written under.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/qconnect-2020-10-19/ContextDataDestinationConfiguration AWS API Documentation
+    #
+    class ContextDataDestinationConfiguration < Struct.new(
+      :key)
+      SENSITIVE = [:key]
+      include Aws::Structure
+    end
+
+    # How the context is fetched.
+    #
+    # @note ContextFulfillmentConfiguration is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note ContextFulfillmentConfiguration is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ContextFulfillmentConfiguration corresponding to the set member.
+    #
+    # @!attribute [rw] data_request_fulfillment_configuration
+    #   1P fulfillment via the system-provided context-fetch API.
+    #   @return [Types::DataRequestFulfillmentConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/qconnect-2020-10-19/ContextFulfillmentConfiguration AWS API Documentation
+    #
+    class ContextFulfillmentConfiguration < Struct.new(
+      :data_request_fulfillment_configuration,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class DataRequestFulfillmentConfiguration < ContextFulfillmentConfiguration; end
+      class Unknown < ContextFulfillmentConfiguration; end
+    end
+
     # The conversation context to include in SendMessage.
     #
     # @!attribute [rw] self_service_conversation_history
@@ -3882,6 +3962,26 @@ module Aws::QConnect
       include Aws::Structure
     end
 
+    # The timing and the fulfillment method for a context source.
+    #
+    # @!attribute [rw] context_fulfillment_timing
+    #   When the context is hydrated. Context can be hydrated once when the
+    #   session is initialized, or before each turn.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_fulfillment_configuration
+    #   How the context is fetched.
+    #   @return [Types::ContextFulfillmentConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/qconnect-2020-10-19/DataConfiguration AWS API Documentation
+    #
+    class DataConfiguration < Struct.new(
+      :context_fulfillment_timing,
+      :context_fulfillment_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Details about the data.
     #
     # @note DataDetails is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of DataDetails corresponding to the set member.
@@ -4010,6 +4110,28 @@ module Aws::QConnect
       class GenerativeReference < DataReference; end
       class SuggestedMessageReference < DataReference; end
       class Unknown < DataReference; end
+    end
+
+    # The fulfillment configuration for context that is fetched by the
+    # system-provided context fetch API.
+    #
+    # @!attribute [rw] data_request_type
+    #   The data source that the context is fetched from.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_single_context_characters
+    #   Maximum size in characters of this context when it is referenced
+    #   individually in the prompt. Absent means the service per-context
+    #   default of 100000 characters applies
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/qconnect-2020-10-19/DataRequestFulfillmentConfiguration AWS API Documentation
+    #
+    class DataRequestFulfillmentConfiguration < Struct.new(
+      :data_request_type,
+      :max_single_context_characters)
+      SENSITIVE = []
+      include Aws::Structure
     end
 
     # Summary of the data.
@@ -4462,6 +4584,49 @@ module Aws::QConnect
       :message)
       SENSITIVE = []
       include Aws::Structure
+    end
+
+    # Where hydrated context is written.
+    #
+    # @!attribute [rw] destination_type
+    #   The type of destination that the hydrated context is written to.
+    #   @return [String]
+    #
+    # @!attribute [rw] destination
+    #   The destination that the hydrated context is written to.
+    #   @return [Types::DestinationTypeConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/qconnect-2020-10-19/DestinationConfiguration AWS API Documentation
+    #
+    class DestinationConfiguration < Struct.new(
+      :destination_type,
+      :destination)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A union that specifies where hydrated context is written. Specify
+    # exactly one member.
+    #
+    # @note DestinationTypeConfiguration is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note DestinationTypeConfiguration is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of DestinationTypeConfiguration corresponding to the set member.
+    #
+    # @!attribute [rw] context_data
+    #   The configuration for context that is written to session data.
+    #   @return [Types::ContextDataDestinationConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/qconnect-2020-10-19/DestinationTypeConfiguration AWS API Documentation
+    #
+    class DestinationTypeConfiguration < Struct.new(
+      :context_data,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class ContextData < DestinationTypeConfiguration; end
+      class Unknown < DestinationTypeConfiguration; end
     end
 
     # The document.
@@ -8660,6 +8825,11 @@ module Aws::QConnect
     #   The tool configurations used by the Orchestration AI Agent.
     #   @return [Array<Types::ToolConfiguration>]
     #
+    # @!attribute [rw] context_configuration
+    #   The context sources that are hydrated before the reasoning loop
+    #   runs.
+    #   @return [Types::ContextConfiguration]
+    #
     # @!attribute [rw] multi_agent_configurations
     #   The collaborator agents that the Orchestration AI Agent can work
     #   with. Each entry defines another agent that the orchestrator either
@@ -8694,6 +8864,7 @@ module Aws::QConnect
       :orchestration_ai_prompt_id,
       :orchestration_ai_guardrail_id,
       :tool_configurations,
+      :context_configuration,
       :multi_agent_configurations,
       :connect_instance_arn,
       :locale,

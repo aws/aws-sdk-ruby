@@ -50,11 +50,15 @@ module Aws::BedrockAgentCore
     AgentSkillsDescriptor = Shapes::StructureShape.new(name: 'AgentSkillsDescriptor')
     AgentTracesConfig = Shapes::UnionShape.new(name: 'AgentTracesConfig')
     Amount = Shapes::StructureShape.new(name: 'Amount')
+    AmountMode = Shapes::StringShape.new(name: 'AmountMode')
+    AmountValue = Shapes::StringShape.new(name: 'AmountValue')
     ApiKeyArn = Shapes::StringShape.new(name: 'ApiKeyArn')
     ApiKeyType = Shapes::StringShape.new(name: 'ApiKeyType')
     AudienceType = Shapes::StringShape.new(name: 'AudienceType')
     AudiencesListType = Shapes::ListShape.new(name: 'AudiencesListType')
     AuthorizationUrlType = Shapes::StringShape.new(name: 'AuthorizationUrlType')
+    AuthorizePaymentIntentRequest = Shapes::StructureShape.new(name: 'AuthorizePaymentIntentRequest')
+    AuthorizePaymentIntentResponse = Shapes::StructureShape.new(name: 'AuthorizePaymentIntentResponse')
     AutomationStream = Shapes::StructureShape.new(name: 'AutomationStream')
     AutomationStreamStatus = Shapes::StringShape.new(name: 'AutomationStreamStatus')
     AutomationStreamUpdate = Shapes::StructureShape.new(name: 'AutomationStreamUpdate')
@@ -103,9 +107,21 @@ module Aws::BedrockAgentCore
     BrowserSessionSummary = Shapes::StructureShape.new(name: 'BrowserSessionSummary')
     BrowserSessionTimeout = Shapes::IntegerShape.new(name: 'BrowserSessionTimeout')
     BrowserStreamEndpoint = Shapes::StringShape.new(name: 'BrowserStreamEndpoint')
+    BuyerApprovalParentOrigin = Shapes::StringShape.new(name: 'BuyerApprovalParentOrigin')
+    BuyerApprovalStatus = Shapes::StringShape.new(name: 'BuyerApprovalStatus')
+    BuyerApprovalUrl = Shapes::StringShape.new(name: 'BuyerApprovalUrl')
+    CancelPaymentIntentRequest = Shapes::StructureShape.new(name: 'CancelPaymentIntentRequest')
+    CancelPaymentIntentResponse = Shapes::StructureShape.new(name: 'CancelPaymentIntentResponse')
     CapacityProviderArn = Shapes::StringShape.new(name: 'CapacityProviderArn')
     CapacityProviderId = Shapes::StringShape.new(name: 'CapacityProviderId')
     CapacityProviderSessionStatus = Shapes::StringShape.new(name: 'CapacityProviderSessionStatus')
+    Capture = Shapes::StructureShape.new(name: 'Capture')
+    CaptureId = Shapes::StringShape.new(name: 'CaptureId')
+    CaptureList = Shapes::ListShape.new(name: 'CaptureList')
+    CapturePaymentIntentRequest = Shapes::StructureShape.new(name: 'CapturePaymentIntentRequest')
+    CapturePaymentIntentResponse = Shapes::StructureShape.new(name: 'CapturePaymentIntentResponse')
+    CaptureStatus = Shapes::StringShape.new(name: 'CaptureStatus')
+    CaptureStrategy = Shapes::StringShape.new(name: 'CaptureStrategy')
     Certificate = Shapes::StructureShape.new(name: 'Certificate')
     CertificateLocation = Shapes::UnionShape.new(name: 'CertificateLocation')
     Certificates = Shapes::ListShape.new(name: 'Certificates')
@@ -163,10 +179,14 @@ module Aws::BedrockAgentCore
     Conversational = Shapes::StructureShape.new(name: 'Conversational')
     CreateABTestRequest = Shapes::StructureShape.new(name: 'CreateABTestRequest')
     CreateABTestResponse = Shapes::StructureShape.new(name: 'CreateABTestResponse')
+    CreateBuyerApprovalUrlRequest = Shapes::StructureShape.new(name: 'CreateBuyerApprovalUrlRequest')
+    CreateBuyerApprovalUrlResponse = Shapes::StructureShape.new(name: 'CreateBuyerApprovalUrlResponse')
     CreateEventInput = Shapes::StructureShape.new(name: 'CreateEventInput')
     CreateEventOutput = Shapes::StructureShape.new(name: 'CreateEventOutput')
     CreatePaymentInstrumentRequest = Shapes::StructureShape.new(name: 'CreatePaymentInstrumentRequest')
     CreatePaymentInstrumentResponse = Shapes::StructureShape.new(name: 'CreatePaymentInstrumentResponse')
+    CreatePaymentIntentRequest = Shapes::StructureShape.new(name: 'CreatePaymentIntentRequest')
+    CreatePaymentIntentResponse = Shapes::StructureShape.new(name: 'CreatePaymentIntentResponse')
     CreatePaymentSessionRequest = Shapes::StructureShape.new(name: 'CreatePaymentSessionRequest')
     CreatePaymentSessionRequestExpiryTimeInMinutesInteger = Shapes::IntegerShape.new(name: 'CreatePaymentSessionRequestExpiryTimeInMinutesInteger')
     CreatePaymentSessionResponse = Shapes::StructureShape.new(name: 'CreatePaymentSessionResponse')
@@ -353,6 +373,8 @@ module Aws::BedrockAgentCore
     GetPaymentInstrumentBalanceResponse = Shapes::StructureShape.new(name: 'GetPaymentInstrumentBalanceResponse')
     GetPaymentInstrumentRequest = Shapes::StructureShape.new(name: 'GetPaymentInstrumentRequest')
     GetPaymentInstrumentResponse = Shapes::StructureShape.new(name: 'GetPaymentInstrumentResponse')
+    GetPaymentIntentRequest = Shapes::StructureShape.new(name: 'GetPaymentIntentRequest')
+    GetPaymentIntentResponse = Shapes::StructureShape.new(name: 'GetPaymentIntentResponse')
     GetPaymentSessionRequest = Shapes::StructureShape.new(name: 'GetPaymentSessionRequest')
     GetPaymentSessionResponse = Shapes::StructureShape.new(name: 'GetPaymentSessionResponse')
     GetRecommendationRequest = Shapes::StructureShape.new(name: 'GetRecommendationRequest')
@@ -475,6 +497,8 @@ module Aws::BedrockAgentCore
     IngestDataOutput = Shapes::StructureShape.new(name: 'IngestDataOutput')
     IngestPayloadList = Shapes::ListShape.new(name: 'IngestPayloadList')
     IngestPayloadType = Shapes::UnionShape.new(name: 'IngestPayloadType')
+    InitiatePaymentIntentRequest = Shapes::StructureShape.new(name: 'InitiatePaymentIntentRequest')
+    InitiatePaymentIntentResponse = Shapes::StructureShape.new(name: 'InitiatePaymentIntentResponse')
     InlineContent = Shapes::StringShape.new(name: 'InlineContent')
     InlineGroundTruth = Shapes::StructureShape.new(name: 'InlineGroundTruth')
     InlineGroundTruthTurnsList = Shapes::ListShape.new(name: 'InlineGroundTruthTurnsList')
@@ -627,6 +651,9 @@ module Aws::BedrockAgentCore
     MemoryRecordsOutputList = Shapes::ListShape.new(name: 'MemoryRecordsOutputList')
     MemoryRecordsUpdateInputList = Shapes::ListShape.new(name: 'MemoryRecordsUpdateInputList')
     MemoryStrategyId = Shapes::StringShape.new(name: 'MemoryStrategyId')
+    Merchant = Shapes::StructureShape.new(name: 'Merchant')
+    MerchantName = Shapes::StringShape.new(name: 'MerchantName')
+    MerchantWebsite = Shapes::StringShape.new(name: 'MerchantWebsite')
     MessageMetadata = Shapes::StructureShape.new(name: 'MessageMetadata')
     MessagesList = Shapes::ListShape.new(name: 'MessagesList')
     MetadataFilterExpression = Shapes::DocumentShape.new(name: 'MetadataFilterExpression', document: true)
@@ -684,7 +711,17 @@ module Aws::BedrockAgentCore
     OptionalLogGroupName = Shapes::StringShape.new(name: 'OptionalLogGroupName')
     OutputConfig = Shapes::UnionShape.new(name: 'OutputConfig')
     PaginationToken = Shapes::StringShape.new(name: 'PaginationToken')
+    PartnerAuthorizationReference = Shapes::StringShape.new(name: 'PartnerAuthorizationReference')
+    PartnerCallbackResult = Shapes::StringShape.new(name: 'PartnerCallbackResult')
+    PartnerCaptureReference = Shapes::StringShape.new(name: 'PartnerCaptureReference')
+    PartnerIntentData = Shapes::DocumentShape.new(name: 'PartnerIntentData', document: true)
+    PartnerIntentReference = Shapes::StringShape.new(name: 'PartnerIntentReference')
     PathPattern = Shapes::StringShape.new(name: 'PathPattern')
+    PayPalBearerTokenType = Shapes::StringShape.new(name: 'PayPalBearerTokenType')
+    PayPalEnvironmentType = Shapes::StringShape.new(name: 'PayPalEnvironmentType')
+    PayPalScopeType = Shapes::StringShape.new(name: 'PayPalScopeType')
+    PayPalTokenRequestInput = Shapes::StructureShape.new(name: 'PayPalTokenRequestInput')
+    PayPalTokenResponseOutput = Shapes::StructureShape.new(name: 'PayPalTokenResponseOutput')
     PayloadType = Shapes::UnionShape.new(name: 'PayloadType')
     PayloadTypeList = Shapes::ListShape.new(name: 'PayloadTypeList')
     PaymentAgentName = Shapes::StringShape.new(name: 'PaymentAgentName')
@@ -699,6 +736,17 @@ module Aws::BedrockAgentCore
     PaymentInstrumentSummary = Shapes::StructureShape.new(name: 'PaymentInstrumentSummary')
     PaymentInstrumentSummaryList = Shapes::ListShape.new(name: 'PaymentInstrumentSummaryList')
     PaymentInstrumentType = Shapes::StringShape.new(name: 'PaymentInstrumentType')
+    PaymentIntent = Shapes::StructureShape.new(name: 'PaymentIntent')
+    PaymentIntentAmount = Shapes::StructureShape.new(name: 'PaymentIntentAmount')
+    PaymentIntentAmountBreakdown = Shapes::StructureShape.new(name: 'PaymentIntentAmountBreakdown')
+    PaymentIntentCheckoutDetails = Shapes::StructureShape.new(name: 'PaymentIntentCheckoutDetails')
+    PaymentIntentCurrency = Shapes::StringShape.new(name: 'PaymentIntentCurrency')
+    PaymentIntentId = Shapes::StringShape.new(name: 'PaymentIntentId')
+    PaymentIntentStatus = Shapes::StringShape.new(name: 'PaymentIntentStatus')
+    PaymentIntentVersion = Shapes::IntegerShape.new(name: 'PaymentIntentVersion')
+    PaymentLineItem = Shapes::StructureShape.new(name: 'PaymentLineItem')
+    PaymentLineItemQuantityInteger = Shapes::IntegerShape.new(name: 'PaymentLineItemQuantityInteger')
+    PaymentLineItems = Shapes::ListShape.new(name: 'PaymentLineItems')
     PaymentManagerArn = Shapes::StringShape.new(name: 'PaymentManagerArn')
     PaymentOutput = Shapes::UnionShape.new(name: 'PaymentOutput')
     PaymentRequestHostType = Shapes::StringShape.new(name: 'PaymentRequestHostType')
@@ -752,6 +800,7 @@ module Aws::BedrockAgentCore
     RedactionIdentifier = Shapes::StringShape.new(name: 'RedactionIdentifier')
     RedactionIdentifierList = Shapes::ListShape.new(name: 'RedactionIdentifierList')
     RedactionSummary = Shapes::StructureShape.new(name: 'RedactionSummary')
+    ReferenceId = Shapes::StringShape.new(name: 'ReferenceId')
     RegistryArn = Shapes::StringShape.new(name: 'RegistryArn')
     RegistryIdentifier = Shapes::StringShape.new(name: 'RegistryIdentifier')
     RegistryRecordArn = Shapes::StringShape.new(name: 'RegistryRecordArn')
@@ -778,6 +827,7 @@ module Aws::BedrockAgentCore
     RetrieveMemoryRecordsInput = Shapes::StructureShape.new(name: 'RetrieveMemoryRecordsInput')
     RetrieveMemoryRecordsOutput = Shapes::StructureShape.new(name: 'RetrieveMemoryRecordsOutput')
     RetryableConflictException = Shapes::StructureShape.new(name: 'RetryableConflictException')
+    ReturnUrl = Shapes::StringShape.new(name: 'ReturnUrl')
     RightExpression = Shapes::UnionShape.new(name: 'RightExpression')
     Role = Shapes::StringShape.new(name: 'Role')
     RoleArn = Shapes::StringShape.new(name: 'RoleArn')
@@ -841,6 +891,7 @@ module Aws::BedrockAgentCore
     SessionType = Shapes::StringShape.new(name: 'SessionType')
     SkillDefinition = Shapes::StructureShape.new(name: 'SkillDefinition')
     SkillMdDefinition = Shapes::StructureShape.new(name: 'SkillMdDefinition')
+    Sku = Shapes::StringShape.new(name: 'Sku')
     Span = Shapes::DocumentShape.new(name: 'Span', document: true)
     SpanContext = Shapes::StructureShape.new(name: 'SpanContext')
     SpanId = Shapes::StringShape.new(name: 'SpanId')
@@ -885,6 +936,7 @@ module Aws::BedrockAgentCore
     StringType = Shapes::StringShape.new(name: 'StringType')
     StringValue = Shapes::StringShape.new(name: 'StringValue')
     StringValueList = Shapes::ListShape.new(name: 'StringValueList')
+    StripeBearerTokenType = Shapes::StringShape.new(name: 'StripeBearerTokenType')
     StripePrivyAppIdType = Shapes::StringShape.new(name: 'StripePrivyAppIdType')
     StripePrivyAuthorizationSignatureType = Shapes::StringShape.new(name: 'StripePrivyAuthorizationSignatureType')
     StripePrivyBasicAuthTokenType = Shapes::StringShape.new(name: 'StripePrivyBasicAuthTokenType')
@@ -893,6 +945,9 @@ module Aws::BedrockAgentCore
     StripePrivyRequestPathType = Shapes::StringShape.new(name: 'StripePrivyRequestPathType')
     StripePrivyTokenRequestInput = Shapes::StructureShape.new(name: 'StripePrivyTokenRequestInput')
     StripePrivyTokenResponseOutput = Shapes::StructureShape.new(name: 'StripePrivyTokenResponseOutput')
+    StripePublishableKeyType = Shapes::StringShape.new(name: 'StripePublishableKeyType')
+    StripeTokenRequestInput = Shapes::StructureShape.new(name: 'StripeTokenRequestInput')
+    StripeTokenResponseOutput = Shapes::StructureShape.new(name: 'StripeTokenResponseOutput')
     SubscriptionRequiredException = Shapes::StructureShape.new(name: 'SubscriptionRequiredException')
     SubscriptionRequiredExceptionProductNameString = Shapes::StringShape.new(name: 'SubscriptionRequiredExceptionProductNameString')
     SubscriptionRequiredExceptionSubscriptionUrlString = Shapes::StringShape.new(name: 'SubscriptionRequiredExceptionSubscriptionUrlString')
@@ -1090,11 +1145,23 @@ module Aws::BedrockAgentCore
     AgentTracesConfig.add_member_subclass(:unknown, Types::AgentTracesConfig::Unknown)
     AgentTracesConfig.struct_class = Types::AgentTracesConfig
 
-    Amount.add_member(:value, Shapes::ShapeRef.new(shape: String, required: true, location_name: "value"))
+    Amount.add_member(:value, Shapes::ShapeRef.new(shape: AmountValue, required: true, location_name: "value"))
     Amount.add_member(:currency, Shapes::ShapeRef.new(shape: Currency, required: true, location_name: "currency"))
     Amount.struct_class = Types::Amount
 
     AudiencesListType.member = Shapes::ShapeRef.new(shape: AudienceType)
+
+    AuthorizePaymentIntentRequest.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"))
+    AuthorizePaymentIntentRequest.add_member(:agent_name, Shapes::ShapeRef.new(shape: PaymentAgentName, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"))
+    AuthorizePaymentIntentRequest.add_member(:payment_manager_arn, Shapes::ShapeRef.new(shape: PaymentManagerArn, required: true, location_name: "paymentManagerArn"))
+    AuthorizePaymentIntentRequest.add_member(:payment_intent_id, Shapes::ShapeRef.new(shape: PaymentIntentId, required: true, location_name: "paymentIntentId"))
+    AuthorizePaymentIntentRequest.add_member(:partner_callback_result, Shapes::ShapeRef.new(shape: PartnerCallbackResult, location_name: "partnerCallbackResult"))
+    AuthorizePaymentIntentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    AuthorizePaymentIntentRequest.struct_class = Types::AuthorizePaymentIntentRequest
+
+    AuthorizePaymentIntentResponse.add_member(:payment_intent, Shapes::ShapeRef.new(shape: PaymentIntent, required: true, location_name: "paymentIntent"))
+    AuthorizePaymentIntentResponse.add_member(:capture, Shapes::ShapeRef.new(shape: Capture, location_name: "capture"))
+    AuthorizePaymentIntentResponse.struct_class = Types::AuthorizePaymentIntentResponse
 
     AutomationStream.add_member(:stream_endpoint, Shapes::ShapeRef.new(shape: BrowserStreamEndpoint, required: true, location_name: "streamEndpoint"))
     AutomationStream.add_member(:stream_status, Shapes::ShapeRef.new(shape: AutomationStreamStatus, required: true, location_name: "streamStatus"))
@@ -1246,6 +1313,38 @@ module Aws::BedrockAgentCore
     BrowserSessionSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "createdAt"))
     BrowserSessionSummary.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: DateTimestamp, location_name: "lastUpdatedAt"))
     BrowserSessionSummary.struct_class = Types::BrowserSessionSummary
+
+    CancelPaymentIntentRequest.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"))
+    CancelPaymentIntentRequest.add_member(:agent_name, Shapes::ShapeRef.new(shape: PaymentAgentName, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"))
+    CancelPaymentIntentRequest.add_member(:payment_manager_arn, Shapes::ShapeRef.new(shape: PaymentManagerArn, required: true, location_name: "paymentManagerArn"))
+    CancelPaymentIntentRequest.add_member(:payment_intent_id, Shapes::ShapeRef.new(shape: PaymentIntentId, required: true, location_name: "paymentIntentId"))
+    CancelPaymentIntentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    CancelPaymentIntentRequest.struct_class = Types::CancelPaymentIntentRequest
+
+    CancelPaymentIntentResponse.add_member(:payment_intent, Shapes::ShapeRef.new(shape: PaymentIntent, required: true, location_name: "paymentIntent"))
+    CancelPaymentIntentResponse.struct_class = Types::CancelPaymentIntentResponse
+
+    Capture.add_member(:capture_id, Shapes::ShapeRef.new(shape: CaptureId, required: true, location_name: "captureId"))
+    Capture.add_member(:capture_amount, Shapes::ShapeRef.new(shape: PaymentIntentAmount, required: true, location_name: "captureAmount"))
+    Capture.add_member(:status, Shapes::ShapeRef.new(shape: CaptureStatus, required: true, location_name: "status"))
+    Capture.add_member(:partner_capture_reference, Shapes::ShapeRef.new(shape: PartnerCaptureReference, location_name: "partnerCaptureReference"))
+    Capture.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "createdAt"))
+    Capture.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "updatedAt"))
+    Capture.struct_class = Types::Capture
+
+    CaptureList.member = Shapes::ShapeRef.new(shape: Capture)
+
+    CapturePaymentIntentRequest.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"))
+    CapturePaymentIntentRequest.add_member(:agent_name, Shapes::ShapeRef.new(shape: PaymentAgentName, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"))
+    CapturePaymentIntentRequest.add_member(:payment_manager_arn, Shapes::ShapeRef.new(shape: PaymentManagerArn, required: true, location_name: "paymentManagerArn"))
+    CapturePaymentIntentRequest.add_member(:payment_intent_id, Shapes::ShapeRef.new(shape: PaymentIntentId, required: true, location_name: "paymentIntentId"))
+    CapturePaymentIntentRequest.add_member(:capture_amount, Shapes::ShapeRef.new(shape: PaymentIntentAmount, location_name: "captureAmount"))
+    CapturePaymentIntentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    CapturePaymentIntentRequest.struct_class = Types::CapturePaymentIntentRequest
+
+    CapturePaymentIntentResponse.add_member(:payment_intent, Shapes::ShapeRef.new(shape: PaymentIntent, required: true, location_name: "paymentIntent"))
+    CapturePaymentIntentResponse.add_member(:capture, Shapes::ShapeRef.new(shape: Capture, required: true, location_name: "capture"))
+    CapturePaymentIntentResponse.struct_class = Types::CapturePaymentIntentResponse
 
     Certificate.add_member(:location, Shapes::ShapeRef.new(shape: CertificateLocation, required: true, location_name: "location"))
     Certificate.struct_class = Types::Certificate
@@ -1442,6 +1541,20 @@ module Aws::BedrockAgentCore
     CreateABTestResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "createdAt"))
     CreateABTestResponse.struct_class = Types::CreateABTestResponse
 
+    CreateBuyerApprovalUrlRequest.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"))
+    CreateBuyerApprovalUrlRequest.add_member(:agent_name, Shapes::ShapeRef.new(shape: PaymentAgentName, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"))
+    CreateBuyerApprovalUrlRequest.add_member(:payment_manager_arn, Shapes::ShapeRef.new(shape: PaymentManagerArn, required: true, location_name: "paymentManagerArn"))
+    CreateBuyerApprovalUrlRequest.add_member(:payment_intent_id, Shapes::ShapeRef.new(shape: PaymentIntentId, required: true, location_name: "paymentIntentId"))
+    CreateBuyerApprovalUrlRequest.add_member(:parent_origin, Shapes::ShapeRef.new(shape: BuyerApprovalParentOrigin, required: true, location_name: "parentOrigin"))
+    CreateBuyerApprovalUrlRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    CreateBuyerApprovalUrlRequest.struct_class = Types::CreateBuyerApprovalUrlRequest
+
+    CreateBuyerApprovalUrlResponse.add_member(:payment_intent_id, Shapes::ShapeRef.new(shape: PaymentIntentId, required: true, location_name: "paymentIntentId"))
+    CreateBuyerApprovalUrlResponse.add_member(:payment_intent_version, Shapes::ShapeRef.new(shape: PaymentIntentVersion, required: true, location_name: "paymentIntentVersion"))
+    CreateBuyerApprovalUrlResponse.add_member(:buyer_approval_url, Shapes::ShapeRef.new(shape: BuyerApprovalUrl, required: true, location_name: "buyerApprovalUrl"))
+    CreateBuyerApprovalUrlResponse.add_member(:expires_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "expiresAt"))
+    CreateBuyerApprovalUrlResponse.struct_class = Types::CreateBuyerApprovalUrlResponse
+
     CreateEventInput.add_member(:memory_id, Shapes::ShapeRef.new(shape: MemoryId, required: true, location: "uri", location_name: "memoryId"))
     CreateEventInput.add_member(:actor_id, Shapes::ShapeRef.new(shape: ActorId, required: true, location_name: "actorId"))
     CreateEventInput.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, location_name: "sessionId"))
@@ -1468,6 +1581,18 @@ module Aws::BedrockAgentCore
 
     CreatePaymentInstrumentResponse.add_member(:payment_instrument, Shapes::ShapeRef.new(shape: PaymentInstrument, required: true, location_name: "paymentInstrument"))
     CreatePaymentInstrumentResponse.struct_class = Types::CreatePaymentInstrumentResponse
+
+    CreatePaymentIntentRequest.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"))
+    CreatePaymentIntentRequest.add_member(:agent_name, Shapes::ShapeRef.new(shape: PaymentAgentName, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"))
+    CreatePaymentIntentRequest.add_member(:payment_manager_arn, Shapes::ShapeRef.new(shape: PaymentManagerArn, required: true, location_name: "paymentManagerArn"))
+    CreatePaymentIntentRequest.add_member(:payment_connector_id, Shapes::ShapeRef.new(shape: PaymentConnectorId, required: true, location_name: "paymentConnectorId"))
+    CreatePaymentIntentRequest.add_member(:checkout_details, Shapes::ShapeRef.new(shape: PaymentIntentCheckoutDetails, required: true, location_name: "checkoutDetails"))
+    CreatePaymentIntentRequest.add_member(:capture_strategy, Shapes::ShapeRef.new(shape: CaptureStrategy, required: true, location_name: "captureStrategy"))
+    CreatePaymentIntentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    CreatePaymentIntentRequest.struct_class = Types::CreatePaymentIntentRequest
+
+    CreatePaymentIntentResponse.add_member(:payment_intent, Shapes::ShapeRef.new(shape: PaymentIntent, required: true, location_name: "paymentIntent"))
+    CreatePaymentIntentResponse.struct_class = Types::CreatePaymentIntentResponse
 
     CreatePaymentSessionRequest.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"))
     CreatePaymentSessionRequest.add_member(:agent_name, Shapes::ShapeRef.new(shape: PaymentAgentName, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"))
@@ -2134,6 +2259,15 @@ module Aws::BedrockAgentCore
     GetPaymentInstrumentResponse.add_member(:payment_instrument, Shapes::ShapeRef.new(shape: PaymentInstrument, required: true, location_name: "paymentInstrument"))
     GetPaymentInstrumentResponse.struct_class = Types::GetPaymentInstrumentResponse
 
+    GetPaymentIntentRequest.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"))
+    GetPaymentIntentRequest.add_member(:agent_name, Shapes::ShapeRef.new(shape: PaymentAgentName, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"))
+    GetPaymentIntentRequest.add_member(:payment_manager_arn, Shapes::ShapeRef.new(shape: PaymentManagerArn, required: true, location_name: "paymentManagerArn"))
+    GetPaymentIntentRequest.add_member(:payment_intent_id, Shapes::ShapeRef.new(shape: PaymentIntentId, required: true, location_name: "paymentIntentId"))
+    GetPaymentIntentRequest.struct_class = Types::GetPaymentIntentRequest
+
+    GetPaymentIntentResponse.add_member(:payment_intent, Shapes::ShapeRef.new(shape: PaymentIntent, required: true, location_name: "paymentIntent"))
+    GetPaymentIntentResponse.struct_class = Types::GetPaymentIntentResponse
+
     GetPaymentSessionRequest.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"))
     GetPaymentSessionRequest.add_member(:agent_name, Shapes::ShapeRef.new(shape: PaymentAgentName, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"))
     GetPaymentSessionRequest.add_member(:payment_manager_arn, Shapes::ShapeRef.new(shape: PaymentManagerArn, required: true, location_name: "paymentManagerArn"))
@@ -2564,6 +2698,20 @@ module Aws::BedrockAgentCore
     IngestPayloadType.add_member_subclass(:json, Types::IngestPayloadType::Json)
     IngestPayloadType.add_member_subclass(:unknown, Types::IngestPayloadType::Unknown)
     IngestPayloadType.struct_class = Types::IngestPayloadType
+
+    InitiatePaymentIntentRequest.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"))
+    InitiatePaymentIntentRequest.add_member(:agent_name, Shapes::ShapeRef.new(shape: PaymentAgentName, location: "header", location_name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"))
+    InitiatePaymentIntentRequest.add_member(:payment_manager_arn, Shapes::ShapeRef.new(shape: PaymentManagerArn, required: true, location_name: "paymentManagerArn"))
+    InitiatePaymentIntentRequest.add_member(:payment_intent_id, Shapes::ShapeRef.new(shape: PaymentIntentId, required: true, location_name: "paymentIntentId"))
+    InitiatePaymentIntentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    InitiatePaymentIntentRequest.struct_class = Types::InitiatePaymentIntentRequest
+
+    InitiatePaymentIntentResponse.add_member(:payment_manager_arn, Shapes::ShapeRef.new(shape: PaymentManagerArn, required: true, location_name: "paymentManagerArn"))
+    InitiatePaymentIntentResponse.add_member(:payment_connector_id, Shapes::ShapeRef.new(shape: PaymentConnectorId, required: true, location_name: "paymentConnectorId"))
+    InitiatePaymentIntentResponse.add_member(:payment_intent_id, Shapes::ShapeRef.new(shape: PaymentIntentId, required: true, location_name: "paymentIntentId"))
+    InitiatePaymentIntentResponse.add_member(:partner_intent_reference, Shapes::ShapeRef.new(shape: PartnerIntentReference, required: true, location_name: "partnerIntentReference"))
+    InitiatePaymentIntentResponse.add_member(:partner_intent_data, Shapes::ShapeRef.new(shape: PartnerIntentData, required: true, location_name: "partnerIntentData"))
+    InitiatePaymentIntentResponse.struct_class = Types::InitiatePaymentIntentResponse
 
     InlineGroundTruth.add_member(:assertions, Shapes::ShapeRef.new(shape: EvaluationContentList, location_name: "assertions"))
     InlineGroundTruth.add_member(:expected_trajectory, Shapes::ShapeRef.new(shape: EvaluationExpectedTrajectory, location_name: "expectedTrajectory"))
@@ -3088,6 +3236,10 @@ module Aws::BedrockAgentCore
 
     MemoryRecordsUpdateInputList.member = Shapes::ShapeRef.new(shape: MemoryRecordUpdateInput)
 
+    Merchant.add_member(:name, Shapes::ShapeRef.new(shape: MerchantName, required: true, location_name: "name"))
+    Merchant.add_member(:website, Shapes::ShapeRef.new(shape: MerchantWebsite, location_name: "website"))
+    Merchant.struct_class = Types::Merchant
+
     MessageMetadata.add_member(:event_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "eventId"))
     MessageMetadata.add_member(:message_index, Shapes::ShapeRef.new(shape: Integer, required: true, location_name: "messageIndex"))
     MessageMetadata.struct_class = Types::MessageMetadata
@@ -3195,6 +3347,14 @@ module Aws::BedrockAgentCore
     OutputConfig.add_member_subclass(:unknown, Types::OutputConfig::Unknown)
     OutputConfig.struct_class = Types::OutputConfig
 
+    PayPalTokenRequestInput.struct_class = Types::PayPalTokenRequestInput
+
+    PayPalTokenResponseOutput.add_member(:bearer_token, Shapes::ShapeRef.new(shape: PayPalBearerTokenType, required: true, location_name: "bearerToken"))
+    PayPalTokenResponseOutput.add_member(:token_expiry, Shapes::ShapeRef.new(shape: Long, location_name: "tokenExpiry"))
+    PayPalTokenResponseOutput.add_member(:scope, Shapes::ShapeRef.new(shape: PayPalScopeType, location_name: "scope"))
+    PayPalTokenResponseOutput.add_member(:environment, Shapes::ShapeRef.new(shape: PayPalEnvironmentType, location_name: "environment"))
+    PayPalTokenResponseOutput.struct_class = Types::PayPalTokenResponseOutput
+
     PayloadType.add_member(:conversational, Shapes::ShapeRef.new(shape: Conversational, location_name: "conversational"))
     PayloadType.add_member(:blob, Shapes::ShapeRef.new(shape: MemoryDocument, location_name: "blob"))
     PayloadType.add_member(:json, Shapes::ShapeRef.new(shape: MemoryJsonData, location_name: "json"))
@@ -3246,6 +3406,48 @@ module Aws::BedrockAgentCore
 
     PaymentInstrumentSummaryList.member = Shapes::ShapeRef.new(shape: PaymentInstrumentSummary)
 
+    PaymentIntent.add_member(:payment_intent_id, Shapes::ShapeRef.new(shape: PaymentIntentId, required: true, location_name: "paymentIntentId"))
+    PaymentIntent.add_member(:payment_manager_arn, Shapes::ShapeRef.new(shape: PaymentManagerArn, required: true, location_name: "paymentManagerArn"))
+    PaymentIntent.add_member(:version, Shapes::ShapeRef.new(shape: PaymentIntentVersion, required: true, location_name: "version"))
+    PaymentIntent.add_member(:buyer_approval_status, Shapes::ShapeRef.new(shape: BuyerApprovalStatus, required: true, location_name: "buyerApprovalStatus"))
+    PaymentIntent.add_member(:payment_connector_id, Shapes::ShapeRef.new(shape: PaymentConnectorId, required: true, location_name: "paymentConnectorId"))
+    PaymentIntent.add_member(:checkout_details, Shapes::ShapeRef.new(shape: PaymentIntentCheckoutDetails, required: true, location_name: "checkoutDetails"))
+    PaymentIntent.add_member(:status, Shapes::ShapeRef.new(shape: PaymentIntentStatus, required: true, location_name: "status"))
+    PaymentIntent.add_member(:capture_strategy, Shapes::ShapeRef.new(shape: CaptureStrategy, location_name: "captureStrategy"))
+    PaymentIntent.add_member(:authorized_amount, Shapes::ShapeRef.new(shape: PaymentIntentAmount, location_name: "authorizedAmount"))
+    PaymentIntent.add_member(:captured_amount, Shapes::ShapeRef.new(shape: PaymentIntentAmount, location_name: "capturedAmount"))
+    PaymentIntent.add_member(:partner_intent_reference, Shapes::ShapeRef.new(shape: PartnerIntentReference, location_name: "partnerIntentReference"))
+    PaymentIntent.add_member(:partner_authorization_reference, Shapes::ShapeRef.new(shape: PartnerAuthorizationReference, location_name: "partnerAuthorizationReference"))
+    PaymentIntent.add_member(:captures, Shapes::ShapeRef.new(shape: CaptureList, location_name: "captures"))
+    PaymentIntent.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "createdAt"))
+    PaymentIntent.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "updatedAt"))
+    PaymentIntent.struct_class = Types::PaymentIntent
+
+    PaymentIntentAmount.add_member(:value, Shapes::ShapeRef.new(shape: AmountValue, required: true, location_name: "value"))
+    PaymentIntentAmount.add_member(:currency, Shapes::ShapeRef.new(shape: PaymentIntentCurrency, required: true, location_name: "currency"))
+    PaymentIntentAmount.struct_class = Types::PaymentIntentAmount
+
+    PaymentIntentAmountBreakdown.add_member(:shipping, Shapes::ShapeRef.new(shape: PaymentIntentAmount, location_name: "shipping"))
+    PaymentIntentAmountBreakdown.add_member(:tax, Shapes::ShapeRef.new(shape: PaymentIntentAmount, location_name: "tax"))
+    PaymentIntentAmountBreakdown.add_member(:discount, Shapes::ShapeRef.new(shape: PaymentIntentAmount, location_name: "discount"))
+    PaymentIntentAmountBreakdown.struct_class = Types::PaymentIntentAmountBreakdown
+
+    PaymentIntentCheckoutDetails.add_member(:line_items, Shapes::ShapeRef.new(shape: PaymentLineItems, location_name: "lineItems"))
+    PaymentIntentCheckoutDetails.add_member(:total_amount, Shapes::ShapeRef.new(shape: PaymentIntentAmount, required: true, location_name: "totalAmount"))
+    PaymentIntentCheckoutDetails.add_member(:amount_breakdown, Shapes::ShapeRef.new(shape: PaymentIntentAmountBreakdown, location_name: "amountBreakdown"))
+    PaymentIntentCheckoutDetails.add_member(:amount_mode, Shapes::ShapeRef.new(shape: AmountMode, location_name: "amountMode"))
+    PaymentIntentCheckoutDetails.add_member(:return_url, Shapes::ShapeRef.new(shape: ReturnUrl, location_name: "returnUrl"))
+    PaymentIntentCheckoutDetails.add_member(:reference_id, Shapes::ShapeRef.new(shape: ReferenceId, location_name: "referenceId"))
+    PaymentIntentCheckoutDetails.add_member(:merchant, Shapes::ShapeRef.new(shape: Merchant, required: true, location_name: "merchant"))
+    PaymentIntentCheckoutDetails.struct_class = Types::PaymentIntentCheckoutDetails
+
+    PaymentLineItem.add_member(:sku, Shapes::ShapeRef.new(shape: Sku, required: true, location_name: "sku"))
+    PaymentLineItem.add_member(:quantity, Shapes::ShapeRef.new(shape: PaymentLineItemQuantityInteger, required: true, location_name: "quantity"))
+    PaymentLineItem.add_member(:amount, Shapes::ShapeRef.new(shape: PaymentIntentAmount, required: true, location_name: "amount"))
+    PaymentLineItem.struct_class = Types::PaymentLineItem
+
+    PaymentLineItems.member = Shapes::ShapeRef.new(shape: PaymentLineItem)
+
     PaymentOutput.add_member(:crypto_x402, Shapes::ShapeRef.new(shape: CryptoX402PaymentOutput, location_name: "cryptoX402"))
     PaymentOutput.add_member(:mpp, Shapes::ShapeRef.new(shape: MppPaymentOutput, location_name: "mpp"))
     PaymentOutput.add_member(:aws_billing_x402, Shapes::ShapeRef.new(shape: AwsBillingX402PaymentOutput, location_name: "awsBillingX402"))
@@ -3278,17 +3480,25 @@ module Aws::BedrockAgentCore
 
     PaymentTokenRequestInput.add_member(:coinbase_cdp_token_request, Shapes::ShapeRef.new(shape: CoinbaseCdpTokenRequestInput, location_name: "coinbaseCdpTokenRequest"))
     PaymentTokenRequestInput.add_member(:stripe_privy_token_request, Shapes::ShapeRef.new(shape: StripePrivyTokenRequestInput, location_name: "stripePrivyTokenRequest"))
+    PaymentTokenRequestInput.add_member(:stripe_token_request, Shapes::ShapeRef.new(shape: StripeTokenRequestInput, location_name: "stripeTokenRequest"))
+    PaymentTokenRequestInput.add_member(:pay_pal_token_request, Shapes::ShapeRef.new(shape: PayPalTokenRequestInput, location_name: "payPalTokenRequest"))
     PaymentTokenRequestInput.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     PaymentTokenRequestInput.add_member_subclass(:coinbase_cdp_token_request, Types::PaymentTokenRequestInput::CoinbaseCdpTokenRequest)
     PaymentTokenRequestInput.add_member_subclass(:stripe_privy_token_request, Types::PaymentTokenRequestInput::StripePrivyTokenRequest)
+    PaymentTokenRequestInput.add_member_subclass(:stripe_token_request, Types::PaymentTokenRequestInput::StripeTokenRequest)
+    PaymentTokenRequestInput.add_member_subclass(:pay_pal_token_request, Types::PaymentTokenRequestInput::PayPalTokenRequest)
     PaymentTokenRequestInput.add_member_subclass(:unknown, Types::PaymentTokenRequestInput::Unknown)
     PaymentTokenRequestInput.struct_class = Types::PaymentTokenRequestInput
 
     PaymentTokenResponseOutput.add_member(:coinbase_cdp_token_response, Shapes::ShapeRef.new(shape: CoinbaseCdpTokenResponseOutput, location_name: "coinbaseCdpTokenResponse"))
     PaymentTokenResponseOutput.add_member(:stripe_privy_token_response, Shapes::ShapeRef.new(shape: StripePrivyTokenResponseOutput, location_name: "stripePrivyTokenResponse"))
+    PaymentTokenResponseOutput.add_member(:stripe_token_response, Shapes::ShapeRef.new(shape: StripeTokenResponseOutput, location_name: "stripeTokenResponse"))
+    PaymentTokenResponseOutput.add_member(:pay_pal_token_response, Shapes::ShapeRef.new(shape: PayPalTokenResponseOutput, location_name: "payPalTokenResponse"))
     PaymentTokenResponseOutput.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     PaymentTokenResponseOutput.add_member_subclass(:coinbase_cdp_token_response, Types::PaymentTokenResponseOutput::CoinbaseCdpTokenResponse)
     PaymentTokenResponseOutput.add_member_subclass(:stripe_privy_token_response, Types::PaymentTokenResponseOutput::StripePrivyTokenResponse)
+    PaymentTokenResponseOutput.add_member_subclass(:stripe_token_response, Types::PaymentTokenResponseOutput::StripeTokenResponse)
+    PaymentTokenResponseOutput.add_member_subclass(:pay_pal_token_response, Types::PaymentTokenResponseOutput::PayPalTokenResponse)
     PaymentTokenResponseOutput.add_member_subclass(:unknown, Types::PaymentTokenResponseOutput::Unknown)
     PaymentTokenResponseOutput.struct_class = Types::PaymentTokenResponseOutput
 
@@ -3784,6 +3994,12 @@ module Aws::BedrockAgentCore
     StripePrivyTokenResponseOutput.add_member(:basic_auth_token, Shapes::ShapeRef.new(shape: StripePrivyBasicAuthTokenType, required: true, location_name: "basicAuthToken"))
     StripePrivyTokenResponseOutput.struct_class = Types::StripePrivyTokenResponseOutput
 
+    StripeTokenRequestInput.struct_class = Types::StripeTokenRequestInput
+
+    StripeTokenResponseOutput.add_member(:bearer_token, Shapes::ShapeRef.new(shape: StripeBearerTokenType, required: true, location_name: "bearerToken"))
+    StripeTokenResponseOutput.add_member(:publishable_key, Shapes::ShapeRef.new(shape: StripePublishableKeyType, location_name: "publishableKey"))
+    StripeTokenResponseOutput.struct_class = Types::StripeTokenResponseOutput
+
     SubscriptionRequiredException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     SubscriptionRequiredException.add_member(:subscription_url, Shapes::ShapeRef.new(shape: SubscriptionRequiredExceptionSubscriptionUrlString, location_name: "subscriptionUrl"))
     SubscriptionRequiredException.add_member(:product_name, Shapes::ShapeRef.new(shape: SubscriptionRequiredExceptionProductNameString, location_name: "productName"))
@@ -4098,6 +4314,20 @@ module Aws::BedrockAgentCore
         "uid" => "bedrock-agentcore-2024-02-28",
       }
 
+      api.add_operation(:authorize_payment_intent, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AuthorizePaymentIntent"
+        o.http_method = "POST"
+        o.http_request_uri = "/payments/authorizePaymentIntent"
+        o.input = Shapes::ShapeRef.new(shape: AuthorizePaymentIntentRequest)
+        o.output = Shapes::ShapeRef.new(shape: AuthorizePaymentIntentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:batch_create_memory_records, Seahorse::Model::Operation.new.tap do |o|
         o.name = "BatchCreateMemoryRecords"
         o.http_method = "POST"
@@ -4140,6 +4370,34 @@ module Aws::BedrockAgentCore
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
       end)
 
+      api.add_operation(:cancel_payment_intent, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CancelPaymentIntent"
+        o.http_method = "POST"
+        o.http_request_uri = "/payments/cancelPaymentIntent"
+        o.input = Shapes::ShapeRef.new(shape: CancelPaymentIntentRequest)
+        o.output = Shapes::ShapeRef.new(shape: CancelPaymentIntentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:capture_payment_intent, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CapturePaymentIntent"
+        o.http_method = "POST"
+        o.http_request_uri = "/payments/capturePaymentIntent"
+        o.input = Shapes::ShapeRef.new(shape: CapturePaymentIntentRequest)
+        o.output = Shapes::ShapeRef.new(shape: CapturePaymentIntentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:complete_resource_token_auth, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CompleteResourceTokenAuth"
         o.http_method = "POST"
@@ -4165,6 +4423,20 @@ module Aws::BedrockAgentCore
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:create_buyer_approval_url, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateBuyerApprovalUrl"
+        o.http_method = "POST"
+        o.http_request_uri = "/payments/createBuyerApprovalUrl"
+        o.input = Shapes::ShapeRef.new(shape: CreateBuyerApprovalUrlRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateBuyerApprovalUrlResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
@@ -4199,6 +4471,21 @@ module Aws::BedrockAgentCore
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: SubscriptionRequiredException)
+      end)
+
+      api.add_operation(:create_payment_intent, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreatePaymentIntent"
+        o.http_method = "POST"
+        o.http_request_uri = "/payments/createPaymentIntent"
+        o.input = Shapes::ShapeRef.new(shape: CreatePaymentIntentRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreatePaymentIntentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
       api.add_operation(:create_payment_session, Seahorse::Model::Operation.new.tap do |o|
@@ -4514,6 +4801,19 @@ module Aws::BedrockAgentCore
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:get_payment_intent, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetPaymentIntent"
+        o.http_method = "POST"
+        o.http_request_uri = "/payments/getPaymentIntent"
+        o.input = Shapes::ShapeRef.new(shape: GetPaymentIntentRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetPaymentIntentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:get_payment_session, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetPaymentSession"
         o.http_method = "POST"
@@ -4636,6 +4936,20 @@ module Aws::BedrockAgentCore
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+      end)
+
+      api.add_operation(:initiate_payment_intent, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "InitiatePaymentIntent"
+        o.http_method = "POST"
+        o.http_request_uri = "/payments/initiatePaymentIntent"
+        o.input = Shapes::ShapeRef.new(shape: InitiatePaymentIntentRequest)
+        o.output = Shapes::ShapeRef.new(shape: InitiatePaymentIntentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
       api.add_operation(:invoke_agent_runtime, Seahorse::Model::Operation.new.tap do |o|

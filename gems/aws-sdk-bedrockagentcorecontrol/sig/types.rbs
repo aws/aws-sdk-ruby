@@ -144,6 +144,28 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: []
     end
 
+    class AmazonPayConfigurationInput
+      attr_accessor merchant_id: ::String
+      attr_accessor store_id: ::String
+      attr_accessor authorization_token: ::String
+      attr_accessor authorization_token_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor authorization_token_config: Types::SecretReference
+      attr_accessor environment: ("LIVE" | "SANDBOX")
+      attr_accessor amazon_pay_region: ("NA" | "EU")
+      SENSITIVE: [:authorization_token]
+    end
+
+    class AmazonPayConfigurationOutput
+      attr_accessor merchant_id: ::String
+      attr_accessor store_id: ::String
+      attr_accessor authorization_token_arn: Types::Secret
+      attr_accessor authorization_token_json_key: ::String
+      attr_accessor authorization_token_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor environment: ("LIVE" | "SANDBOX")
+      attr_accessor amazon_pay_region: ("NA" | "EU")
+      SENSITIVE: []
+    end
+
     class ApiGatewayTargetConfiguration
       attr_accessor rest_api_id: ::String
       attr_accessor stage: ::String
@@ -685,6 +707,11 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: []
     end
 
+    class CpuConfiguration
+      attr_accessor architecture: ("ARM64" | "X86_64")
+      SENSITIVE: []
+    end
+
     class CpuOptions
       attr_accessor nested_virtualization: ("ENABLED" | "DISABLED")
       SENSITIVE: []
@@ -726,6 +753,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor environment_variables: ::Hash[::String, ::String]
       attr_accessor filesystem_configurations: ::Array[Types::FilesystemConfiguration]
       attr_accessor capacity_provider_configuration: Types::CapacityProviderConfiguration
+      attr_accessor cpu_configurations: ::Array[Types::CpuConfiguration]
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor platform_version: ::String
       attr_accessor allowed_ports: ::Array[Types::AllowedPort]
@@ -1176,7 +1204,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor payment_manager_id: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "AwsBilling")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor credential_provider_configurations: ::Array[Types::CredentialsProviderConfiguration]
       attr_accessor provision_mode: ("MANUAL" | "QUICK_CREATE")
       attr_accessor client_token: ::String
@@ -1187,7 +1215,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor payment_connector_id: ::String
       attr_accessor payment_manager_id: ::String
       attr_accessor name: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "AwsBilling")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor credential_provider_configurations: ::Array[Types::CredentialsProviderConfiguration]
       attr_accessor created_at: ::Time
       attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED" | "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED" | "PENDING_AUTHENTICATION" | "PROVISIONING" | "AUTHENTICATION_EXPIRED" | "AUTHENTICATION_FAILED")
@@ -1197,7 +1225,7 @@ module Aws::BedrockAgentCoreControl
 
     class CreatePaymentCredentialProviderRequest
       attr_accessor name: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor provider_configuration_input: Types::PaymentProviderConfigurationInput
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
@@ -1205,7 +1233,7 @@ module Aws::BedrockAgentCoreControl
 
     class CreatePaymentCredentialProviderResponse
       attr_accessor name: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor credential_provider_arn: ::String
       attr_accessor provider_configuration_output: Types::PaymentProviderConfigurationOutput
       SENSITIVE: []
@@ -1371,6 +1399,9 @@ module Aws::BedrockAgentCoreControl
     class CredentialsProviderConfiguration
       attr_accessor coinbase_cdp: Types::PaymentCredentialProviderConfiguration
       attr_accessor stripe_privy: Types::PaymentCredentialProviderConfiguration
+      attr_accessor stripe: Types::PaymentCredentialProviderConfiguration
+      attr_accessor pay_pal: Types::PaymentCredentialProviderConfiguration
+      attr_accessor amazon_pay: Types::PaymentCredentialProviderConfiguration
       attr_accessor aws_billing: Types::AwsBillingConnectorConfiguration
       attr_accessor unknown: untyped
       SENSITIVE: []
@@ -1378,6 +1409,12 @@ module Aws::BedrockAgentCoreControl
       class CoinbaseCdp < CredentialsProviderConfiguration
       end
       class StripePrivy < CredentialsProviderConfiguration
+      end
+      class Stripe < CredentialsProviderConfiguration
+      end
+      class PayPal < CredentialsProviderConfiguration
+      end
+      class AmazonPay < CredentialsProviderConfiguration
       end
       class AwsBilling < CredentialsProviderConfiguration
       end
@@ -2505,6 +2542,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor platform_version: ::String
       attr_accessor allowed_ports: ::Array[Types::AllowedPort]
       attr_accessor resource_configurations: ::Array[Types::ResourceConfiguration]
+      attr_accessor cpu_configurations: ::Array[Types::CpuConfiguration]
       SENSITIVE: [:description, :environment_variables]
     end
 
@@ -2905,7 +2943,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor payment_connector_id: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "AwsBilling")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor provision_mode: ("MANUAL" | "QUICK_CREATE")
       attr_accessor credential_provider_configurations: ::Array[Types::CredentialsProviderConfiguration]
       attr_accessor created_at: ::Time
@@ -2924,7 +2962,7 @@ module Aws::BedrockAgentCoreControl
     class GetPaymentCredentialProviderResponse
       attr_accessor name: ::String
       attr_accessor credential_provider_arn: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor provider_configuration_output: Types::PaymentProviderConfigurationOutput
       attr_accessor created_time: ::Time
       attr_accessor last_updated_time: ::Time
@@ -5044,10 +5082,28 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: [:static_query_parameters]
     end
 
+    class PayPalConfigurationInput
+      attr_accessor client_id: ::String
+      attr_accessor client_secret: ::String
+      attr_accessor client_secret_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor client_secret_config: Types::SecretReference
+      attr_accessor environment: ("LIVE" | "SANDBOX")
+      SENSITIVE: [:client_secret]
+    end
+
+    class PayPalConfigurationOutput
+      attr_accessor client_id: ::String
+      attr_accessor client_secret_arn: Types::Secret
+      attr_accessor client_secret_json_key: ::String
+      attr_accessor client_secret_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor environment: ("LIVE" | "SANDBOX")
+      SENSITIVE: []
+    end
+
     class PaymentConnectorSummary
       attr_accessor payment_connector_id: ::String
       attr_accessor name: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "AwsBilling")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor provision_mode: ("MANUAL" | "QUICK_CREATE")
       attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED" | "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED" | "PENDING_AUTHENTICATION" | "PROVISIONING" | "AUTHENTICATION_EXPIRED" | "AUTHENTICATION_FAILED")
       attr_accessor last_updated_at: ::Time
@@ -5061,7 +5117,7 @@ module Aws::BedrockAgentCoreControl
 
     class PaymentCredentialProviderItem
       attr_accessor name: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor credential_provider_arn: ::String
       attr_accessor created_time: ::Time
       attr_accessor last_updated_time: ::Time
@@ -5085,12 +5141,21 @@ module Aws::BedrockAgentCoreControl
     class PaymentProviderConfigurationInput
       attr_accessor coinbase_cdp_configuration: Types::CoinbaseCdpConfigurationInput
       attr_accessor stripe_privy_configuration: Types::StripePrivyConfigurationInput
+      attr_accessor stripe_configuration: Types::StripeConfigurationInput
+      attr_accessor pay_pal_configuration: Types::PayPalConfigurationInput
+      attr_accessor amazon_pay_configuration: Types::AmazonPayConfigurationInput
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class CoinbaseCdpConfiguration < PaymentProviderConfigurationInput
       end
       class StripePrivyConfiguration < PaymentProviderConfigurationInput
+      end
+      class StripeConfiguration < PaymentProviderConfigurationInput
+      end
+      class PayPalConfiguration < PaymentProviderConfigurationInput
+      end
+      class AmazonPayConfiguration < PaymentProviderConfigurationInput
       end
       class Unknown < PaymentProviderConfigurationInput
       end
@@ -5099,12 +5164,21 @@ module Aws::BedrockAgentCoreControl
     class PaymentProviderConfigurationOutput
       attr_accessor coinbase_cdp_configuration: Types::CoinbaseCdpConfigurationOutput
       attr_accessor stripe_privy_configuration: Types::StripePrivyConfigurationOutput
+      attr_accessor stripe_configuration: Types::StripeConfigurationOutput
+      attr_accessor pay_pal_configuration: Types::PayPalConfigurationOutput
+      attr_accessor amazon_pay_configuration: Types::AmazonPayConfigurationOutput
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class CoinbaseCdpConfiguration < PaymentProviderConfigurationOutput
       end
       class StripePrivyConfiguration < PaymentProviderConfigurationOutput
+      end
+      class StripeConfiguration < PaymentProviderConfigurationOutput
+      end
+      class PayPalConfiguration < PaymentProviderConfigurationOutput
+      end
+      class AmazonPayConfiguration < PaymentProviderConfigurationOutput
       end
       class Unknown < PaymentProviderConfigurationOutput
       end
@@ -5869,6 +5943,23 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: []
     end
 
+    class StripeConfigurationInput
+      attr_accessor restricted_key: ::String
+      attr_accessor restricted_key_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor restricted_key_config: Types::SecretReference
+      attr_accessor publishable_key: ::String
+      SENSITIVE: [:restricted_key]
+    end
+
+    class StripeConfigurationOutput
+      attr_accessor restricted_key_arn: Types::Secret
+      attr_accessor restricted_key_json_key: ::String
+      attr_accessor restricted_key_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor connected_account_id: ::String
+      attr_accessor publishable_key: ::String
+      SENSITIVE: []
+    end
+
     class StripePrivyConfigurationInput
       attr_accessor app_id: ::String
       attr_accessor app_secret: ::String
@@ -6210,6 +6301,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor allowed_ports: ::Array[Types::AllowedPort]
       attr_accessor resource_configurations: ::Array[Types::ResourceConfiguration]
       attr_accessor client_token: ::String
+      attr_accessor cpu_configurations: ::Array[Types::CpuConfiguration]
       SENSITIVE: [:description, :environment_variables]
     end
 
@@ -6588,7 +6680,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor payment_manager_id: ::String
       attr_accessor payment_connector_id: ::String
       attr_accessor description: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "AwsBilling")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor credential_provider_configurations: ::Array[Types::CredentialsProviderConfiguration]
       attr_accessor client_token: ::String
       SENSITIVE: []
@@ -6598,7 +6690,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor payment_connector_id: ::String
       attr_accessor payment_manager_id: ::String
       attr_accessor name: ::String
-      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "AwsBilling")
+      attr_accessor type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
       attr_accessor credential_provider_configurations: ::Array[Types::CredentialsProviderConfiguration]
       attr_accessor last_updated_at: ::Time
       attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED" | "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED" | "PENDING_AUTHENTICATION" | "PROVISIONING" | "AUTHENTICATION_EXPIRED" | "AUTHENTICATION_FAILED")
@@ -6608,14 +6700,14 @@ module Aws::BedrockAgentCoreControl
 
     class UpdatePaymentCredentialProviderRequest
       attr_accessor name: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor provider_configuration_input: Types::PaymentProviderConfigurationInput
       SENSITIVE: []
     end
 
     class UpdatePaymentCredentialProviderResponse
       attr_accessor name: ::String
-      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy")
+      attr_accessor credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
       attr_accessor credential_provider_arn: ::String
       attr_accessor provider_configuration_output: Types::PaymentProviderConfigurationOutput
       attr_accessor created_time: ::Time

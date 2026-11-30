@@ -153,6 +153,11 @@ module Aws
                                     Params::filesystem_configuration
                                   ],
                                   ?capacity_provider_configuration: Params::capacity_provider_configuration,
+                                  ?cpu_configurations: Array[
+                                    {
+                                      architecture: ("ARM64" | "X86_64")
+                                    }
+                                  ],
                                   ?tags: Hash[::String, ::String],
                                   ?platform_version: ::String,
                                   ?allowed_ports: Array[
@@ -851,7 +856,7 @@ module Aws
         def payment_connector_id: () -> ::String
         def payment_manager_id: () -> ::String
         def name: () -> ::String
-        def type: () -> ("CoinbaseCDP" | "StripePrivy" | "AwsBilling")
+        def type: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
         def credential_provider_configurations: () -> ::Array[Types::CredentialsProviderConfiguration]
         def created_at: () -> ::Time
         def status: () -> ("CREATING" | "UPDATING" | "DELETING" | "READY" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED" | "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED" | "PENDING_AUTHENTICATION" | "PROVISIONING" | "AUTHENTICATION_EXPIRED" | "AUTHENTICATION_FAILED")
@@ -862,7 +867,7 @@ module Aws
                                       payment_manager_id: ::String,
                                       name: ::String,
                                       ?description: ::String,
-                                      type: ("CoinbaseCDP" | "StripePrivy" | "AwsBilling"),
+                                      type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling"),
                                       ?credential_provider_configurations: Array[
                                         Params::credentials_provider_configuration
                                       ],
@@ -874,14 +879,14 @@ module Aws
       interface _CreatePaymentCredentialProviderResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreatePaymentCredentialProviderResponse]
         def name: () -> ::String
-        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy")
+        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
         def credential_provider_arn: () -> ::String
         def provider_configuration_output: () -> Types::PaymentProviderConfigurationOutput
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#create_payment_credential_provider-instance_method
       def create_payment_credential_provider: (
                                                 name: ::String,
-                                                credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy"),
+                                                credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay"),
                                                 provider_configuration_input: Params::payment_provider_configuration_input,
                                                 ?tags: Hash[::String, ::String]
                                               ) -> _CreatePaymentCredentialProviderResponseSuccess
@@ -1457,6 +1462,7 @@ module Aws
         def platform_version: () -> ::String
         def allowed_ports: () -> ::Array[Types::AllowedPort]
         def resource_configurations: () -> ::Array[Types::ResourceConfiguration]
+        def cpu_configurations: () -> ::Array[Types::CpuConfiguration]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#get_agent_runtime-instance_method
       def get_agent_runtime: (
@@ -1878,7 +1884,7 @@ module Aws
         def payment_connector_id: () -> ::String
         def name: () -> ::String
         def description: () -> ::String
-        def type: () -> ("CoinbaseCDP" | "StripePrivy" | "AwsBilling")
+        def type: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
         def provision_mode: () -> ("MANUAL" | "QUICK_CREATE")
         def credential_provider_configurations: () -> ::Array[Types::CredentialsProviderConfiguration]
         def created_at: () -> ::Time
@@ -1898,7 +1904,7 @@ module Aws
         include ::Seahorse::Client::_ResponseSuccess[Types::GetPaymentCredentialProviderResponse]
         def name: () -> ::String
         def credential_provider_arn: () -> ::String
-        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy")
+        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
         def provider_configuration_output: () -> Types::PaymentProviderConfigurationOutput
         def created_time: () -> ::Time
         def last_updated_time: () -> ::Time
@@ -2885,7 +2891,12 @@ module Aws
                                       minimum_memory_in_mi_b: ::Integer
                                     }
                                   ],
-                                  ?client_token: ::String
+                                  ?client_token: ::String,
+                                  ?cpu_configurations: Array[
+                                    {
+                                      architecture: ("ARM64" | "X86_64")
+                                    }
+                                  ]
                                 ) -> _UpdateAgentRuntimeResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAgentRuntimeResponseSuccess
 
@@ -3449,7 +3460,7 @@ module Aws
         def payment_connector_id: () -> ::String
         def payment_manager_id: () -> ::String
         def name: () -> ::String
-        def type: () -> ("CoinbaseCDP" | "StripePrivy" | "AwsBilling")
+        def type: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
         def credential_provider_configurations: () -> ::Array[Types::CredentialsProviderConfiguration]
         def last_updated_at: () -> ::Time
         def status: () -> ("CREATING" | "UPDATING" | "DELETING" | "READY" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED" | "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED" | "PENDING_AUTHENTICATION" | "PROVISIONING" | "AUTHENTICATION_EXPIRED" | "AUTHENTICATION_FAILED")
@@ -3460,7 +3471,7 @@ module Aws
                                       payment_manager_id: ::String,
                                       payment_connector_id: ::String,
                                       ?description: ::String,
-                                      ?type: ("CoinbaseCDP" | "StripePrivy" | "AwsBilling"),
+                                      ?type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling"),
                                       ?credential_provider_configurations: Array[
                                         Params::credentials_provider_configuration
                                       ],
@@ -3471,7 +3482,7 @@ module Aws
       interface _UpdatePaymentCredentialProviderResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdatePaymentCredentialProviderResponse]
         def name: () -> ::String
-        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy")
+        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
         def credential_provider_arn: () -> ::String
         def provider_configuration_output: () -> Types::PaymentProviderConfigurationOutput
         def created_time: () -> ::Time
@@ -3480,7 +3491,7 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#update_payment_credential_provider-instance_method
       def update_payment_credential_provider: (
                                                 name: ::String,
-                                                credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy"),
+                                                credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay"),
                                                 provider_configuration_input: Params::payment_provider_configuration_input
                                               ) -> _UpdatePaymentCredentialProviderResponseSuccess
                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePaymentCredentialProviderResponseSuccess

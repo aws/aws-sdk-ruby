@@ -845,6 +845,30 @@ module Aws::QConnect
     #             },
     #           },
     #         ],
+    #         context_configuration: {
+    #           entries: [ # required
+    #             {
+    #               destination_configuration: { # required
+    #                 destination_type: "CONTEXT_DATA", # required, accepts CONTEXT_DATA
+    #                 destination: { # required
+    #                   context_data: {
+    #                     key: "ContextDataDestinationKey", # required
+    #                   },
+    #                 },
+    #               },
+    #               data_configuration: { # required
+    #                 context_fulfillment_timing: "SESSION_INITIALIZATION", # required, accepts SESSION_INITIALIZATION, BEFORE_EACH_TURN
+    #                 context_fulfillment_configuration: { # required
+    #                   data_request_fulfillment_configuration: {
+    #                     data_request_type: "CUSTOMER_PROFILE", # required, accepts CUSTOMER_PROFILE, CASES, EMAIL, TASK
+    #                     max_single_context_characters: 1,
+    #                   },
+    #                 },
+    #               },
+    #             },
+    #           ],
+    #           max_merged_context_characters: 1,
+    #         },
     #         multi_agent_configurations: [
     #           {
     #             delegate_agent_configuration: {
@@ -1031,6 +1055,13 @@ module Aws::QConnect
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.title #=> String
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.destructive_hint #=> Boolean
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].user_interaction_configuration.is_user_confirmation_required #=> Boolean
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries #=> Array
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination_type #=> String, one of "CONTEXT_DATA"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination.context_data.key #=> String
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_timing #=> String, one of "SESSION_INITIALIZATION", "BEFORE_EACH_TURN"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.data_request_type #=> String, one of "CUSTOMER_PROFILE", "CASES", "EMAIL", "TASK"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.max_single_context_characters #=> Integer
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.max_merged_context_characters #=> Integer
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations #=> Array
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.ai_agent_id #=> String
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.application_id #=> String
@@ -1248,6 +1279,13 @@ module Aws::QConnect
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.title #=> String
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.destructive_hint #=> Boolean
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].user_interaction_configuration.is_user_confirmation_required #=> Boolean
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries #=> Array
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination_type #=> String, one of "CONTEXT_DATA"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination.context_data.key #=> String
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_timing #=> String, one of "SESSION_INITIALIZATION", "BEFORE_EACH_TURN"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.data_request_type #=> String, one of "CUSTOMER_PROFILE", "CASES", "EMAIL", "TASK"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.max_single_context_characters #=> Integer
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.max_merged_context_characters #=> Integer
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations #=> Array
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.ai_agent_id #=> String
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.application_id #=> String
@@ -4037,6 +4075,13 @@ module Aws::QConnect
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.title #=> String
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.destructive_hint #=> Boolean
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].user_interaction_configuration.is_user_confirmation_required #=> Boolean
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries #=> Array
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination_type #=> String, one of "CONTEXT_DATA"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination.context_data.key #=> String
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_timing #=> String, one of "SESSION_INITIALIZATION", "BEFORE_EACH_TURN"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.data_request_type #=> String, one of "CUSTOMER_PROFILE", "CASES", "EMAIL", "TASK"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.max_single_context_characters #=> Integer
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.max_merged_context_characters #=> Integer
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations #=> Array
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.ai_agent_id #=> String
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.application_id #=> String
@@ -5298,6 +5343,13 @@ module Aws::QConnect
     #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.title #=> String
     #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.destructive_hint #=> Boolean
     #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.tool_configurations[0].user_interaction_configuration.is_user_confirmation_required #=> Boolean
+    #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.context_configuration.entries #=> Array
+    #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination_type #=> String, one of "CONTEXT_DATA"
+    #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination.context_data.key #=> String
+    #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_timing #=> String, one of "SESSION_INITIALIZATION", "BEFORE_EACH_TURN"
+    #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.data_request_type #=> String, one of "CUSTOMER_PROFILE", "CASES", "EMAIL", "TASK"
+    #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.max_single_context_characters #=> Integer
+    #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.context_configuration.max_merged_context_characters #=> Integer
     #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.multi_agent_configurations #=> Array
     #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.ai_agent_id #=> String
     #   resp.ai_agent_version_summaries[0].ai_agent_summary.configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.application_id #=> String
@@ -5509,6 +5561,13 @@ module Aws::QConnect
     #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.title #=> String
     #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.destructive_hint #=> Boolean
     #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.tool_configurations[0].user_interaction_configuration.is_user_confirmation_required #=> Boolean
+    #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.context_configuration.entries #=> Array
+    #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination_type #=> String, one of "CONTEXT_DATA"
+    #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination.context_data.key #=> String
+    #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_timing #=> String, one of "SESSION_INITIALIZATION", "BEFORE_EACH_TURN"
+    #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.data_request_type #=> String, one of "CUSTOMER_PROFILE", "CASES", "EMAIL", "TASK"
+    #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.max_single_context_characters #=> Integer
+    #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.context_configuration.max_merged_context_characters #=> Integer
     #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.multi_agent_configurations #=> Array
     #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.ai_agent_id #=> String
     #   resp.ai_agent_summaries[0].configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.application_id #=> String
@@ -8494,6 +8553,30 @@ module Aws::QConnect
     #             },
     #           },
     #         ],
+    #         context_configuration: {
+    #           entries: [ # required
+    #             {
+    #               destination_configuration: { # required
+    #                 destination_type: "CONTEXT_DATA", # required, accepts CONTEXT_DATA
+    #                 destination: { # required
+    #                   context_data: {
+    #                     key: "ContextDataDestinationKey", # required
+    #                   },
+    #                 },
+    #               },
+    #               data_configuration: { # required
+    #                 context_fulfillment_timing: "SESSION_INITIALIZATION", # required, accepts SESSION_INITIALIZATION, BEFORE_EACH_TURN
+    #                 context_fulfillment_configuration: { # required
+    #                   data_request_fulfillment_configuration: {
+    #                     data_request_type: "CUSTOMER_PROFILE", # required, accepts CUSTOMER_PROFILE, CASES, EMAIL, TASK
+    #                     max_single_context_characters: 1,
+    #                   },
+    #                 },
+    #               },
+    #             },
+    #           ],
+    #           max_merged_context_characters: 1,
+    #         },
     #         multi_agent_configurations: [
     #           {
     #             delegate_agent_configuration: {
@@ -8676,6 +8759,13 @@ module Aws::QConnect
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.title #=> String
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].annotations.destructive_hint #=> Boolean
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.tool_configurations[0].user_interaction_configuration.is_user_confirmation_required #=> Boolean
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries #=> Array
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination_type #=> String, one of "CONTEXT_DATA"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].destination_configuration.destination.context_data.key #=> String
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_timing #=> String, one of "SESSION_INITIALIZATION", "BEFORE_EACH_TURN"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.data_request_type #=> String, one of "CUSTOMER_PROFILE", "CASES", "EMAIL", "TASK"
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.entries[0].data_configuration.context_fulfillment_configuration.data_request_fulfillment_configuration.max_single_context_characters #=> Integer
+    #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.context_configuration.max_merged_context_characters #=> Integer
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations #=> Array
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.ai_agent_id #=> String
     #   resp.ai_agent.configuration.orchestration_ai_agent_configuration.multi_agent_configurations[0].delegate_agent_configuration.agent_target.application_id #=> String
@@ -10181,7 +10271,7 @@ module Aws::QConnect
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-qconnect'
-      context[:gem_version] = '1.77.0'
+      context[:gem_version] = '1.78.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

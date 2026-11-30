@@ -51,6 +51,9 @@ module Aws::CustomerProfiles
     BatchGetCalculatedAttributeForProfileIdList = Shapes::ListShape.new(name: 'BatchGetCalculatedAttributeForProfileIdList')
     BatchGetCalculatedAttributeForProfileRequest = Shapes::StructureShape.new(name: 'BatchGetCalculatedAttributeForProfileRequest')
     BatchGetCalculatedAttributeForProfileResponse = Shapes::StructureShape.new(name: 'BatchGetCalculatedAttributeForProfileResponse')
+    BatchGetIntentForProfileRequest = Shapes::StructureShape.new(name: 'BatchGetIntentForProfileRequest')
+    BatchGetIntentForProfileRequestKeyNameString = Shapes::StringShape.new(name: 'BatchGetIntentForProfileRequestKeyNameString')
+    BatchGetIntentForProfileResponse = Shapes::StructureShape.new(name: 'BatchGetIntentForProfileResponse')
     BatchGetProfileError = Shapes::StructureShape.new(name: 'BatchGetProfileError')
     BatchGetProfileErrorList = Shapes::ListShape.new(name: 'BatchGetProfileErrorList')
     BatchGetProfileIdList = Shapes::ListShape.new(name: 'BatchGetProfileIdList')
@@ -140,6 +143,8 @@ module Aws::CustomerProfiles
     DeleteEventTriggerResponse = Shapes::StructureShape.new(name: 'DeleteEventTriggerResponse')
     DeleteIntegrationRequest = Shapes::StructureShape.new(name: 'DeleteIntegrationRequest')
     DeleteIntegrationResponse = Shapes::StructureShape.new(name: 'DeleteIntegrationResponse')
+    DeleteIntentDefinitionRequest = Shapes::StructureShape.new(name: 'DeleteIntentDefinitionRequest')
+    DeleteIntentDefinitionResponse = Shapes::StructureShape.new(name: 'DeleteIntentDefinitionResponse')
     DeleteProfileKeyRequest = Shapes::StructureShape.new(name: 'DeleteProfileKeyRequest')
     DeleteProfileKeyResponse = Shapes::StructureShape.new(name: 'DeleteProfileKeyResponse')
     DeleteProfileObjectRequest = Shapes::StructureShape.new(name: 'DeleteProfileObjectRequest')
@@ -257,6 +262,8 @@ module Aws::CustomerProfiles
     GetIdentityResolutionJobResponse = Shapes::StructureShape.new(name: 'GetIdentityResolutionJobResponse')
     GetIntegrationRequest = Shapes::StructureShape.new(name: 'GetIntegrationRequest')
     GetIntegrationResponse = Shapes::StructureShape.new(name: 'GetIntegrationResponse')
+    GetIntentDefinitionRequest = Shapes::StructureShape.new(name: 'GetIntentDefinitionRequest')
+    GetIntentDefinitionResponse = Shapes::StructureShape.new(name: 'GetIntentDefinitionResponse')
     GetMatchesRequest = Shapes::StructureShape.new(name: 'GetMatchesRequest')
     GetMatchesResponse = Shapes::StructureShape.new(name: 'GetMatchesResponse')
     GetObjectTypeAttributeStatisticsPercentiles = Shapes::StructureShape.new(name: 'GetObjectTypeAttributeStatisticsPercentiles')
@@ -315,6 +322,29 @@ module Aws::CustomerProfiles
     InferenceConfigMinProvisionedTPSInteger = Shapes::IntegerShape.new(name: 'InferenceConfigMinProvisionedTPSInteger')
     IntegrationConfig = Shapes::StructureShape.new(name: 'IntegrationConfig')
     IntegrationList = Shapes::ListShape.new(name: 'IntegrationList')
+    Intent = Shapes::StructureShape.new(name: 'Intent')
+    IntentConfig = Shapes::UnionShape.new(name: 'IntentConfig')
+    IntentConfigList = Shapes::ListShape.new(name: 'IntentConfigList')
+    IntentDomain = Shapes::StringShape.new(name: 'IntentDomain')
+    IntentError = Shapes::StructureShape.new(name: 'IntentError')
+    IntentErrorCode = Shapes::StringShape.new(name: 'IntentErrorCode')
+    IntentErrorList = Shapes::ListShape.new(name: 'IntentErrorList')
+    IntentErrorMessageString = Shapes::StringShape.new(name: 'IntentErrorMessageString')
+    IntentFilterComparisonOperator = Shapes::StringShape.new(name: 'IntentFilterComparisonOperator')
+    IntentFilterCondition = Shapes::StructureShape.new(name: 'IntentFilterCondition')
+    IntentFilterConditions = Shapes::ListShape.new(name: 'IntentFilterConditions')
+    IntentFilterDefinition = Shapes::StructureShape.new(name: 'IntentFilterDefinition')
+    IntentFilterGroup = Shapes::StructureShape.new(name: 'IntentFilterGroup')
+    IntentFilterGroups = Shapes::ListShape.new(name: 'IntentFilterGroups')
+    IntentFilterValues = Shapes::ListShape.new(name: 'IntentFilterValues')
+    IntentResult = Shapes::StructureShape.new(name: 'IntentResult')
+    IntentResultList = Shapes::ListShape.new(name: 'IntentResultList')
+    IntentType = Shapes::StringShape.new(name: 'IntentType')
+    IntentTypeGroup = Shapes::StructureShape.new(name: 'IntentTypeGroup')
+    IntentTypeGroupList = Shapes::ListShape.new(name: 'IntentTypeGroupList')
+    IntentTypeInfo = Shapes::StructureShape.new(name: 'IntentTypeInfo')
+    IntentTypeInfoList = Shapes::ListShape.new(name: 'IntentTypeInfoList')
+    IntentTypeList = Shapes::ListShape.new(name: 'IntentTypeList')
     InternalServerException = Shapes::StructureShape.new(name: 'InternalServerException')
     IntervalValue = Shapes::IntegerShape.new(name: 'IntervalValue')
     JobSchedule = Shapes::StructureShape.new(name: 'JobSchedule')
@@ -322,8 +352,11 @@ module Aws::CustomerProfiles
     JobScheduleTime = Shapes::StringShape.new(name: 'JobScheduleTime')
     JobStats = Shapes::StructureShape.new(name: 'JobStats')
     KeyMap = Shapes::MapShape.new(name: 'KeyMap')
+    KeyValueMember = Shapes::StringShape.new(name: 'KeyValueMember')
+    KeyValues = Shapes::ListShape.new(name: 'KeyValues')
     KeyValuesList = Shapes::ListShape.new(name: 'KeyValuesList')
     KmsArn = Shapes::StringShape.new(name: 'KmsArn')
+    LastSearchIntentConfig = Shapes::StructureShape.new(name: 'LastSearchIntentConfig')
     LayoutItem = Shapes::StructureShape.new(name: 'LayoutItem')
     LayoutList = Shapes::ListShape.new(name: 'LayoutList')
     LayoutType = Shapes::StringShape.new(name: 'LayoutType')
@@ -351,6 +384,9 @@ module Aws::CustomerProfiles
     ListIntegrationItem = Shapes::StructureShape.new(name: 'ListIntegrationItem')
     ListIntegrationsRequest = Shapes::StructureShape.new(name: 'ListIntegrationsRequest')
     ListIntegrationsResponse = Shapes::StructureShape.new(name: 'ListIntegrationsResponse')
+    ListIntentTypesRequest = Shapes::StructureShape.new(name: 'ListIntentTypesRequest')
+    ListIntentTypesRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListIntentTypesRequestMaxResultsInteger')
+    ListIntentTypesResponse = Shapes::StructureShape.new(name: 'ListIntentTypesResponse')
     ListObjectTypeAttributeItem = Shapes::StructureShape.new(name: 'ListObjectTypeAttributeItem')
     ListObjectTypeAttributeValuesItem = Shapes::StructureShape.new(name: 'ListObjectTypeAttributeValuesItem')
     ListObjectTypeAttributeValuesList = Shapes::ListShape.new(name: 'ListObjectTypeAttributeValuesList')
@@ -434,6 +470,7 @@ module Aws::CustomerProfiles
     Periods = Shapes::ListShape.new(name: 'Periods')
     PhoneNumberList = Shapes::ListShape.new(name: 'PhoneNumberList')
     PhonePreferenceList = Shapes::ListShape.new(name: 'PhonePreferenceList')
+    PriceSensitivityConfig = Shapes::StructureShape.new(name: 'PriceSensitivityConfig')
     Profile = Shapes::StructureShape.new(name: 'Profile')
     ProfileAttributeValuesRequest = Shapes::StructureShape.new(name: 'ProfileAttributeValuesRequest')
     ProfileAttributeValuesResponse = Shapes::StructureShape.new(name: 'ProfileAttributeValuesResponse')
@@ -461,6 +498,8 @@ module Aws::CustomerProfiles
     PutDomainObjectTypeResponse = Shapes::StructureShape.new(name: 'PutDomainObjectTypeResponse')
     PutIntegrationRequest = Shapes::StructureShape.new(name: 'PutIntegrationRequest')
     PutIntegrationResponse = Shapes::StructureShape.new(name: 'PutIntegrationResponse')
+    PutIntentDefinitionRequest = Shapes::StructureShape.new(name: 'PutIntentDefinitionRequest')
+    PutIntentDefinitionResponse = Shapes::StructureShape.new(name: 'PutIntentDefinitionResponse')
     PutProfileObjectRequest = Shapes::StructureShape.new(name: 'PutProfileObjectRequest')
     PutProfileObjectResponse = Shapes::StructureShape.new(name: 'PutProfileObjectResponse')
     PutProfileObjectTypeRequest = Shapes::StructureShape.new(name: 'PutProfileObjectTypeRequest')
@@ -613,6 +652,7 @@ module Aws::CustomerProfiles
     UpdateProfileResponse = Shapes::StructureShape.new(name: 'UpdateProfileResponse')
     UpdateRecommenderRequest = Shapes::StructureShape.new(name: 'UpdateRecommenderRequest')
     UpdateRecommenderResponse = Shapes::StructureShape.new(name: 'UpdateRecommenderResponse')
+    UpgradeUpsellPropensityConfig = Shapes::StructureShape.new(name: 'UpgradeUpsellPropensityConfig')
     UploadJobItem = Shapes::StructureShape.new(name: 'UploadJobItem')
     UploadJobStatus = Shapes::StringShape.new(name: 'UploadJobStatus')
     UploadJobsList = Shapes::ListShape.new(name: 'UploadJobsList')
@@ -622,6 +662,7 @@ module Aws::CustomerProfiles
     ValueRangeEnd = Shapes::IntegerShape.new(name: 'ValueRangeEnd')
     ValueRangeStart = Shapes::IntegerShape.new(name: 'ValueRangeStart')
     Values = Shapes::ListShape.new(name: 'Values')
+    WebSessionSummaryConfig = Shapes::StructureShape.new(name: 'WebSessionSummaryConfig')
     WorkflowAttributes = Shapes::StructureShape.new(name: 'WorkflowAttributes')
     WorkflowList = Shapes::ListShape.new(name: 'WorkflowList')
     WorkflowMetrics = Shapes::StructureShape.new(name: 'WorkflowMetrics')
@@ -820,6 +861,17 @@ module Aws::CustomerProfiles
     BatchGetCalculatedAttributeForProfileResponse.add_member(:calculated_attribute_values, Shapes::ShapeRef.new(shape: CalculatedAttributeValueList, location_name: "CalculatedAttributeValues"))
     BatchGetCalculatedAttributeForProfileResponse.add_member(:condition_overrides, Shapes::ShapeRef.new(shape: ConditionOverrides, location_name: "ConditionOverrides"))
     BatchGetCalculatedAttributeForProfileResponse.struct_class = Types::BatchGetCalculatedAttributeForProfileResponse
+
+    BatchGetIntentForProfileRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
+    BatchGetIntentForProfileRequest.add_member(:intent_domain, Shapes::ShapeRef.new(shape: IntentDomain, required: true, location: "uri", location_name: "IntentDomain"))
+    BatchGetIntentForProfileRequest.add_member(:intents, Shapes::ShapeRef.new(shape: IntentTypeList, required: true, location_name: "Intents"))
+    BatchGetIntentForProfileRequest.add_member(:key_name, Shapes::ShapeRef.new(shape: BatchGetIntentForProfileRequestKeyNameString, required: true, location_name: "KeyName"))
+    BatchGetIntentForProfileRequest.add_member(:key_values, Shapes::ShapeRef.new(shape: KeyValues, required: true, location_name: "KeyValues"))
+    BatchGetIntentForProfileRequest.struct_class = Types::BatchGetIntentForProfileRequest
+
+    BatchGetIntentForProfileResponse.add_member(:intents, Shapes::ShapeRef.new(shape: IntentResultList, required: true, location_name: "Intents"))
+    BatchGetIntentForProfileResponse.add_member(:errors, Shapes::ShapeRef.new(shape: IntentErrorList, required: true, location_name: "Errors"))
+    BatchGetIntentForProfileResponse.struct_class = Types::BatchGetIntentForProfileResponse
 
     BatchGetProfileError.add_member(:code, Shapes::ShapeRef.new(shape: string1To255, required: true, location_name: "Code"))
     BatchGetProfileError.add_member(:message, Shapes::ShapeRef.new(shape: string1To1000, required: true, location_name: "Message"))
@@ -1024,6 +1076,7 @@ module Aws::CustomerProfiles
     CreateEventTriggerRequest.add_member(:description, Shapes::ShapeRef.new(shape: sensitiveText, location_name: "Description"))
     CreateEventTriggerRequest.add_member(:event_trigger_conditions, Shapes::ShapeRef.new(shape: EventTriggerConditions, required: true, location_name: "EventTriggerConditions"))
     CreateEventTriggerRequest.add_member(:segment_filter, Shapes::ShapeRef.new(shape: name, location_name: "SegmentFilter"))
+    CreateEventTriggerRequest.add_member(:intent_filter_definition, Shapes::ShapeRef.new(shape: IntentFilterDefinition, location_name: "IntentFilterDefinition"))
     CreateEventTriggerRequest.add_member(:event_trigger_limits, Shapes::ShapeRef.new(shape: EventTriggerLimits, location_name: "EventTriggerLimits"))
     CreateEventTriggerRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     CreateEventTriggerRequest.struct_class = Types::CreateEventTriggerRequest
@@ -1033,6 +1086,7 @@ module Aws::CustomerProfiles
     CreateEventTriggerResponse.add_member(:description, Shapes::ShapeRef.new(shape: sensitiveText, location_name: "Description"))
     CreateEventTriggerResponse.add_member(:event_trigger_conditions, Shapes::ShapeRef.new(shape: EventTriggerConditions, location_name: "EventTriggerConditions"))
     CreateEventTriggerResponse.add_member(:segment_filter, Shapes::ShapeRef.new(shape: name, location_name: "SegmentFilter"))
+    CreateEventTriggerResponse.add_member(:intent_filter_definition, Shapes::ShapeRef.new(shape: IntentFilterDefinition, location_name: "IntentFilterDefinition"))
     CreateEventTriggerResponse.add_member(:event_trigger_limits, Shapes::ShapeRef.new(shape: EventTriggerLimits, location_name: "EventTriggerLimits"))
     CreateEventTriggerResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: timestamp, location_name: "CreatedAt"))
     CreateEventTriggerResponse.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: timestamp, location_name: "LastUpdatedAt"))
@@ -1230,6 +1284,12 @@ module Aws::CustomerProfiles
 
     DeleteIntegrationResponse.add_member(:message, Shapes::ShapeRef.new(shape: message, required: true, location_name: "Message"))
     DeleteIntegrationResponse.struct_class = Types::DeleteIntegrationResponse
+
+    DeleteIntentDefinitionRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
+    DeleteIntentDefinitionRequest.add_member(:intent_domain, Shapes::ShapeRef.new(shape: IntentDomain, required: true, location: "uri", location_name: "IntentDomain"))
+    DeleteIntentDefinitionRequest.struct_class = Types::DeleteIntentDefinitionRequest
+
+    DeleteIntentDefinitionResponse.struct_class = Types::DeleteIntentDefinitionResponse
 
     DeleteProfileKeyRequest.add_member(:profile_id, Shapes::ShapeRef.new(shape: uuid, required: true, location_name: "ProfileId"))
     DeleteProfileKeyRequest.add_member(:key_name, Shapes::ShapeRef.new(shape: name, required: true, location_name: "KeyName"))
@@ -1623,6 +1683,7 @@ module Aws::CustomerProfiles
     GetEventTriggerResponse.add_member(:description, Shapes::ShapeRef.new(shape: sensitiveText, location_name: "Description"))
     GetEventTriggerResponse.add_member(:event_trigger_conditions, Shapes::ShapeRef.new(shape: EventTriggerConditions, location_name: "EventTriggerConditions"))
     GetEventTriggerResponse.add_member(:segment_filter, Shapes::ShapeRef.new(shape: name, location_name: "SegmentFilter"))
+    GetEventTriggerResponse.add_member(:intent_filter_definition, Shapes::ShapeRef.new(shape: IntentFilterDefinition, location_name: "IntentFilterDefinition"))
     GetEventTriggerResponse.add_member(:event_trigger_limits, Shapes::ShapeRef.new(shape: EventTriggerLimits, location_name: "EventTriggerLimits"))
     GetEventTriggerResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: timestamp, location_name: "CreatedAt"))
     GetEventTriggerResponse.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: timestamp, location_name: "LastUpdatedAt"))
@@ -1663,6 +1724,17 @@ module Aws::CustomerProfiles
     GetIntegrationResponse.add_member(:event_trigger_names, Shapes::ShapeRef.new(shape: EventTriggerNames, location_name: "EventTriggerNames"))
     GetIntegrationResponse.add_member(:scope, Shapes::ShapeRef.new(shape: Scope, location_name: "Scope"))
     GetIntegrationResponse.struct_class = Types::GetIntegrationResponse
+
+    GetIntentDefinitionRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
+    GetIntentDefinitionRequest.add_member(:intent_domain, Shapes::ShapeRef.new(shape: IntentDomain, required: true, location: "uri", location_name: "IntentDomain"))
+    GetIntentDefinitionRequest.struct_class = Types::GetIntentDefinitionRequest
+
+    GetIntentDefinitionResponse.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location_name: "DomainName"))
+    GetIntentDefinitionResponse.add_member(:intent_domain, Shapes::ShapeRef.new(shape: IntentDomain, required: true, location_name: "IntentDomain"))
+    GetIntentDefinitionResponse.add_member(:intents, Shapes::ShapeRef.new(shape: IntentConfigList, required: true, location_name: "Intents"))
+    GetIntentDefinitionResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: timestamp, required: true, location_name: "CreatedAt"))
+    GetIntentDefinitionResponse.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: timestamp, required: true, location_name: "LastUpdatedAt"))
+    GetIntentDefinitionResponse.struct_class = Types::GetIntentDefinitionResponse
 
     GetMatchesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: token, location: "querystring", location_name: "next-token"))
     GetMatchesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: maxSize100, location: "querystring", location_name: "max-results"))
@@ -1987,6 +2059,71 @@ module Aws::CustomerProfiles
 
     IntegrationList.member = Shapes::ShapeRef.new(shape: ListIntegrationItem)
 
+    Intent.add_member(:intent_domain, Shapes::ShapeRef.new(shape: IntentDomain, required: true, location_name: "IntentDomain"))
+    Intent.add_member(:type, Shapes::ShapeRef.new(shape: IntentType, required: true, location_name: "Type"))
+    Intent.struct_class = Types::Intent
+
+    IntentConfig.add_member(:price_sensitivity_config, Shapes::ShapeRef.new(shape: PriceSensitivityConfig, location_name: "PriceSensitivityConfig"))
+    IntentConfig.add_member(:web_session_summary_config, Shapes::ShapeRef.new(shape: WebSessionSummaryConfig, location_name: "WebSessionSummaryConfig"))
+    IntentConfig.add_member(:upgrade_upsell_propensity_config, Shapes::ShapeRef.new(shape: UpgradeUpsellPropensityConfig, location_name: "UpgradeUpsellPropensityConfig"))
+    IntentConfig.add_member(:last_search_intent_config, Shapes::ShapeRef.new(shape: LastSearchIntentConfig, location_name: "LastSearchIntentConfig"))
+    IntentConfig.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    IntentConfig.add_member_subclass(:price_sensitivity_config, Types::IntentConfig::PriceSensitivityConfig)
+    IntentConfig.add_member_subclass(:web_session_summary_config, Types::IntentConfig::WebSessionSummaryConfig)
+    IntentConfig.add_member_subclass(:upgrade_upsell_propensity_config, Types::IntentConfig::UpgradeUpsellPropensityConfig)
+    IntentConfig.add_member_subclass(:last_search_intent_config, Types::IntentConfig::LastSearchIntentConfig)
+    IntentConfig.add_member_subclass(:unknown, Types::IntentConfig::Unknown)
+    IntentConfig.struct_class = Types::IntentConfig
+
+    IntentConfigList.member = Shapes::ShapeRef.new(shape: IntentConfig)
+
+    IntentError.add_member(:intent_type, Shapes::ShapeRef.new(shape: IntentType, required: true, location_name: "IntentType"))
+    IntentError.add_member(:code, Shapes::ShapeRef.new(shape: IntentErrorCode, required: true, location_name: "Code"))
+    IntentError.add_member(:message, Shapes::ShapeRef.new(shape: IntentErrorMessageString, location_name: "Message"))
+    IntentError.struct_class = Types::IntentError
+
+    IntentErrorList.member = Shapes::ShapeRef.new(shape: IntentError)
+
+    IntentFilterCondition.add_member(:intent, Shapes::ShapeRef.new(shape: Intent, required: true, location_name: "Intent"))
+    IntentFilterCondition.add_member(:comparison_operator, Shapes::ShapeRef.new(shape: IntentFilterComparisonOperator, required: true, location_name: "ComparisonOperator"))
+    IntentFilterCondition.add_member(:values, Shapes::ShapeRef.new(shape: IntentFilterValues, required: true, location_name: "Values"))
+    IntentFilterCondition.struct_class = Types::IntentFilterCondition
+
+    IntentFilterConditions.member = Shapes::ShapeRef.new(shape: IntentFilterCondition)
+
+    IntentFilterDefinition.add_member(:groups, Shapes::ShapeRef.new(shape: IntentFilterGroups, required: true, location_name: "Groups"))
+    IntentFilterDefinition.add_member(:logical_operator, Shapes::ShapeRef.new(shape: EventTriggerLogicalOperator, required: true, location_name: "LogicalOperator"))
+    IntentFilterDefinition.struct_class = Types::IntentFilterDefinition
+
+    IntentFilterGroup.add_member(:conditions, Shapes::ShapeRef.new(shape: IntentFilterConditions, required: true, location_name: "Conditions"))
+    IntentFilterGroup.add_member(:logical_operator, Shapes::ShapeRef.new(shape: EventTriggerLogicalOperator, required: true, location_name: "LogicalOperator"))
+    IntentFilterGroup.struct_class = Types::IntentFilterGroup
+
+    IntentFilterGroups.member = Shapes::ShapeRef.new(shape: IntentFilterGroup)
+
+    IntentFilterValues.member = Shapes::ShapeRef.new(shape: string1To255)
+
+    IntentResult.add_member(:intent_type, Shapes::ShapeRef.new(shape: IntentType, required: true, location_name: "IntentType"))
+    IntentResult.add_member(:summary, Shapes::ShapeRef.new(shape: sensitiveString1To4000, location_name: "Summary"))
+    IntentResult.add_member(:value, Shapes::ShapeRef.new(shape: sensitiveString1To255, location_name: "Value"))
+    IntentResult.struct_class = Types::IntentResult
+
+    IntentResultList.member = Shapes::ShapeRef.new(shape: IntentResult)
+
+    IntentTypeGroup.add_member(:intent_domain, Shapes::ShapeRef.new(shape: IntentDomain, required: true, location_name: "IntentDomain"))
+    IntentTypeGroup.add_member(:types, Shapes::ShapeRef.new(shape: IntentTypeInfoList, required: true, location_name: "Types"))
+    IntentTypeGroup.struct_class = Types::IntentTypeGroup
+
+    IntentTypeGroupList.member = Shapes::ShapeRef.new(shape: IntentTypeGroup)
+
+    IntentTypeInfo.add_member(:intent_type, Shapes::ShapeRef.new(shape: IntentType, required: true, location_name: "IntentType"))
+    IntentTypeInfo.add_member(:description, Shapes::ShapeRef.new(shape: text, required: true, location_name: "Description"))
+    IntentTypeInfo.struct_class = Types::IntentTypeInfo
+
+    IntentTypeInfoList.member = Shapes::ShapeRef.new(shape: IntentTypeInfo)
+
+    IntentTypeList.member = Shapes::ShapeRef.new(shape: IntentType)
+
     InternalServerException.add_member(:message, Shapes::ShapeRef.new(shape: message, location_name: "Message"))
     InternalServerException.struct_class = Types::InternalServerException
 
@@ -2002,7 +2139,12 @@ module Aws::CustomerProfiles
     KeyMap.key = Shapes::ShapeRef.new(shape: name)
     KeyMap.value = Shapes::ShapeRef.new(shape: ObjectTypeKeyList)
 
+    KeyValues.member = Shapes::ShapeRef.new(shape: KeyValueMember)
+
     KeyValuesList.member = Shapes::ShapeRef.new(shape: string1To255)
+
+    LastSearchIntentConfig.add_member(:enabled, Shapes::ShapeRef.new(shape: optionalBoolean, required: true, location_name: "Enabled"))
+    LastSearchIntentConfig.struct_class = Types::LastSearchIntentConfig
 
     LayoutItem.add_member(:layout_definition_name, Shapes::ShapeRef.new(shape: name, required: true, location_name: "LayoutDefinitionName"))
     LayoutItem.add_member(:description, Shapes::ShapeRef.new(shape: sensitiveText, required: true, location_name: "Description"))
@@ -2144,6 +2286,15 @@ module Aws::CustomerProfiles
     ListIntegrationsResponse.add_member(:items, Shapes::ShapeRef.new(shape: IntegrationList, location_name: "Items"))
     ListIntegrationsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: token, location_name: "NextToken"))
     ListIntegrationsResponse.struct_class = Types::ListIntegrationsResponse
+
+    ListIntentTypesRequest.add_member(:intent_domain, Shapes::ShapeRef.new(shape: IntentDomain, location: "querystring", location_name: "intent-domain"))
+    ListIntentTypesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ListIntentTypesRequestMaxResultsInteger, location: "querystring", location_name: "max-results"))
+    ListIntentTypesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: token, location: "querystring", location_name: "next-token"))
+    ListIntentTypesRequest.struct_class = Types::ListIntentTypesRequest
+
+    ListIntentTypesResponse.add_member(:items, Shapes::ShapeRef.new(shape: IntentTypeGroupList, required: true, location_name: "Items"))
+    ListIntentTypesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: token, location_name: "NextToken"))
+    ListIntentTypesResponse.struct_class = Types::ListIntentTypesResponse
 
     ListObjectTypeAttributeItem.add_member(:attribute_name, Shapes::ShapeRef.new(shape: name, required: true, location_name: "AttributeName"))
     ListObjectTypeAttributeItem.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: timestamp, required: true, location_name: "LastUpdatedAt"))
@@ -2431,6 +2582,9 @@ module Aws::CustomerProfiles
 
     PhonePreferenceList.member = Shapes::ShapeRef.new(shape: ContactPreference)
 
+    PriceSensitivityConfig.add_member(:enabled, Shapes::ShapeRef.new(shape: optionalBoolean, required: true, location_name: "Enabled"))
+    PriceSensitivityConfig.struct_class = Types::PriceSensitivityConfig
+
     Profile.add_member(:profile_id, Shapes::ShapeRef.new(shape: uuid, location_name: "ProfileId"))
     Profile.add_member(:account_number, Shapes::ShapeRef.new(shape: sensitiveString1To255, location_name: "AccountNumber"))
     Profile.add_member(:additional_information, Shapes::ShapeRef.new(shape: sensitiveString1To1000, location_name: "AdditionalInformation"))
@@ -2582,6 +2736,21 @@ module Aws::CustomerProfiles
     PutIntegrationResponse.add_member(:event_trigger_names, Shapes::ShapeRef.new(shape: EventTriggerNames, location_name: "EventTriggerNames"))
     PutIntegrationResponse.add_member(:scope, Shapes::ShapeRef.new(shape: Scope, location_name: "Scope"))
     PutIntegrationResponse.struct_class = Types::PutIntegrationResponse
+
+    PutIntentDefinitionRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
+    PutIntentDefinitionRequest.add_member(:intent_domain, Shapes::ShapeRef.new(shape: IntentDomain, required: true, location: "uri", location_name: "IntentDomain"))
+    PutIntentDefinitionRequest.add_member(:intents, Shapes::ShapeRef.new(shape: IntentConfigList, required: true, location_name: "Intents"))
+    PutIntentDefinitionRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    PutIntentDefinitionRequest.struct_class = Types::PutIntentDefinitionRequest
+
+    PutIntentDefinitionResponse.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location_name: "DomainName"))
+    PutIntentDefinitionResponse.add_member(:intent_domain, Shapes::ShapeRef.new(shape: IntentDomain, required: true, location_name: "IntentDomain"))
+    PutIntentDefinitionResponse.add_member(:intent_definition_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "IntentDefinitionArn"))
+    PutIntentDefinitionResponse.add_member(:intents, Shapes::ShapeRef.new(shape: IntentConfigList, required: true, location_name: "Intents"))
+    PutIntentDefinitionResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: timestamp, required: true, location_name: "CreatedAt"))
+    PutIntentDefinitionResponse.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: timestamp, required: true, location_name: "LastUpdatedAt"))
+    PutIntentDefinitionResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    PutIntentDefinitionResponse.struct_class = Types::PutIntentDefinitionResponse
 
     PutProfileObjectRequest.add_member(:object_type_name, Shapes::ShapeRef.new(shape: typeName, required: true, location_name: "ObjectTypeName"))
     PutProfileObjectRequest.add_member(:object, Shapes::ShapeRef.new(shape: stringifiedJson, required: true, location_name: "Object"))
@@ -3067,6 +3236,7 @@ module Aws::CustomerProfiles
     UpdateEventTriggerRequest.add_member(:description, Shapes::ShapeRef.new(shape: sensitiveText, location_name: "Description"))
     UpdateEventTriggerRequest.add_member(:event_trigger_conditions, Shapes::ShapeRef.new(shape: EventTriggerConditions, location_name: "EventTriggerConditions"))
     UpdateEventTriggerRequest.add_member(:segment_filter, Shapes::ShapeRef.new(shape: name, location_name: "SegmentFilter"))
+    UpdateEventTriggerRequest.add_member(:intent_filter_definition, Shapes::ShapeRef.new(shape: IntentFilterDefinition, location_name: "IntentFilterDefinition"))
     UpdateEventTriggerRequest.add_member(:event_trigger_limits, Shapes::ShapeRef.new(shape: EventTriggerLimits, location_name: "EventTriggerLimits"))
     UpdateEventTriggerRequest.struct_class = Types::UpdateEventTriggerRequest
 
@@ -3075,6 +3245,7 @@ module Aws::CustomerProfiles
     UpdateEventTriggerResponse.add_member(:description, Shapes::ShapeRef.new(shape: sensitiveText, location_name: "Description"))
     UpdateEventTriggerResponse.add_member(:event_trigger_conditions, Shapes::ShapeRef.new(shape: EventTriggerConditions, location_name: "EventTriggerConditions"))
     UpdateEventTriggerResponse.add_member(:segment_filter, Shapes::ShapeRef.new(shape: name, location_name: "SegmentFilter"))
+    UpdateEventTriggerResponse.add_member(:intent_filter_definition, Shapes::ShapeRef.new(shape: IntentFilterDefinition, location_name: "IntentFilterDefinition"))
     UpdateEventTriggerResponse.add_member(:event_trigger_limits, Shapes::ShapeRef.new(shape: EventTriggerLimits, location_name: "EventTriggerLimits"))
     UpdateEventTriggerResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: timestamp, location_name: "CreatedAt"))
     UpdateEventTriggerResponse.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: timestamp, location_name: "LastUpdatedAt"))
@@ -3123,6 +3294,9 @@ module Aws::CustomerProfiles
     UpdateRecommenderResponse.add_member(:recommender_name, Shapes::ShapeRef.new(shape: name, required: true, location_name: "RecommenderName"))
     UpdateRecommenderResponse.struct_class = Types::UpdateRecommenderResponse
 
+    UpgradeUpsellPropensityConfig.add_member(:enabled, Shapes::ShapeRef.new(shape: optionalBoolean, required: true, location_name: "Enabled"))
+    UpgradeUpsellPropensityConfig.struct_class = Types::UpgradeUpsellPropensityConfig
+
     UploadJobItem.add_member(:job_id, Shapes::ShapeRef.new(shape: uuid, location_name: "JobId"))
     UploadJobItem.add_member(:display_name, Shapes::ShapeRef.new(shape: string1To255, location_name: "DisplayName"))
     UploadJobItem.add_member(:status, Shapes::ShapeRef.new(shape: UploadJobStatus, location_name: "Status"))
@@ -3141,6 +3315,9 @@ module Aws::CustomerProfiles
     ValueRange.struct_class = Types::ValueRange
 
     Values.member = Shapes::ShapeRef.new(shape: string1To255)
+
+    WebSessionSummaryConfig.add_member(:enabled, Shapes::ShapeRef.new(shape: optionalBoolean, required: true, location_name: "Enabled"))
+    WebSessionSummaryConfig.struct_class = Types::WebSessionSummaryConfig
 
     WorkflowAttributes.add_member(:appflow_integration, Shapes::ShapeRef.new(shape: AppflowIntegrationWorkflowAttributes, location_name: "AppflowIntegration"))
     WorkflowAttributes.struct_class = Types::WorkflowAttributes
@@ -3222,6 +3399,19 @@ module Aws::CustomerProfiles
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:batch_get_intent_for_profile, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "BatchGetIntentForProfile"
+        o.http_method = "POST"
+        o.http_request_uri = "/domains/{DomainName}/intents/{IntentDomain}/batch-get-for-profile"
+        o.input = Shapes::ShapeRef.new(shape: BatchGetIntentForProfileRequest)
+        o.output = Shapes::ShapeRef.new(shape: BatchGetIntentForProfileResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
       api.add_operation(:batch_get_profile, Seahorse::Model::Operation.new.tap do |o|
@@ -3523,6 +3713,19 @@ module Aws::CustomerProfiles
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:delete_intent_definition, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteIntentDefinition"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/domains/{DomainName}/intents/{IntentDomain}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteIntentDefinitionRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteIntentDefinitionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
       api.add_operation(:delete_profile, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteProfile"
         o.http_method = "POST"
@@ -3807,6 +4010,19 @@ module Aws::CustomerProfiles
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_intent_definition, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetIntentDefinition"
+        o.http_method = "GET"
+        o.http_request_uri = "/domains/{DomainName}/intents/{IntentDomain}"
+        o.input = Shapes::ShapeRef.new(shape: GetIntentDefinitionRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetIntentDefinitionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
       api.add_operation(:get_matches, Seahorse::Model::Operation.new.tap do |o|
@@ -4229,6 +4445,24 @@ module Aws::CustomerProfiles
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:list_intent_types, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListIntentTypes"
+        o.http_method = "GET"
+        o.http_request_uri = "/intent-types"
+        o.input = Shapes::ShapeRef.new(shape: ListIntentTypesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListIntentTypesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_object_type_attribute_values, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListObjectTypeAttributeValues"
         o.http_method = "GET"
@@ -4537,6 +4771,19 @@ module Aws::CustomerProfiles
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:put_intent_definition, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutIntentDefinition"
+        o.http_method = "PUT"
+        o.http_request_uri = "/domains/{DomainName}/intents/{IntentDomain}"
+        o.input = Shapes::ShapeRef.new(shape: PutIntentDefinitionRequest)
+        o.output = Shapes::ShapeRef.new(shape: PutIntentDefinitionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
       api.add_operation(:put_profile_object, Seahorse::Model::Operation.new.tap do |o|

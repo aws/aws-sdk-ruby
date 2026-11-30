@@ -23,7 +23,7 @@ Aws::Plugins::GlobalConfiguration.add_identifier(:ecrpublic)
 # structure.
 #
 #     ecr_public = Aws::ECRPublic::Client.new
-#     resp = ecr_public.batch_check_layer_availability(params)
+#     resp = ecr_public.associate_repositories(params)
 #
 # See {Client} for more information.
 #
@@ -49,12 +49,13 @@ module Aws::ECRPublic
   end
   autoload :Client, 'aws-sdk-ecrpublic/client'
   autoload :Errors, 'aws-sdk-ecrpublic/errors'
+  autoload :Waiters, 'aws-sdk-ecrpublic/waiters'
   autoload :Resource, 'aws-sdk-ecrpublic/resource'
   autoload :EndpointParameters, 'aws-sdk-ecrpublic/endpoint_parameters'
   autoload :EndpointProvider, 'aws-sdk-ecrpublic/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-ecrpublic/endpoints'
 
-  GEM_VERSION = '1.82.0'
+  GEM_VERSION = '1.83.0'
 
 end
 

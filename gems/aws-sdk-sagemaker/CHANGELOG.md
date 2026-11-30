@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.420.0 (2026-11-30)
+------------------
+
+* Feature - Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform
+
 1.419.0 (2026-11-21)
 ------------------
 

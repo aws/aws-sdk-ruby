@@ -177,6 +177,21 @@ module Aws::CustomerProfiles
       SENSITIVE: [:condition_overrides]
     end
 
+    class BatchGetIntentForProfileRequest
+      attr_accessor domain_name: ::String
+      attr_accessor intent_domain: ("DEFAULT")
+      attr_accessor intents: ::Array[("PRICE_SENSITIVITY" | "WEB_SESSION_SUMMARY" | "UPGRADE_UPSELL_PROPENSITY" | "LAST_SEARCH_INTENT")]
+      attr_accessor key_name: ::String
+      attr_accessor key_values: ::Array[::String]
+      SENSITIVE: [:key_values]
+    end
+
+    class BatchGetIntentForProfileResponse
+      attr_accessor intents: ::Array[Types::IntentResult]
+      attr_accessor errors: ::Array[Types::IntentError]
+      SENSITIVE: []
+    end
+
     class BatchGetProfileError
       attr_accessor code: ::String
       attr_accessor message: ::String
@@ -406,6 +421,7 @@ module Aws::CustomerProfiles
       attr_accessor description: ::String
       attr_accessor event_trigger_conditions: ::Array[Types::EventTriggerCondition]
       attr_accessor segment_filter: ::String
+      attr_accessor intent_filter_definition: Types::IntentFilterDefinition
       attr_accessor event_trigger_limits: Types::EventTriggerLimits
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: [:description, :event_trigger_conditions]
@@ -417,6 +433,7 @@ module Aws::CustomerProfiles
       attr_accessor description: ::String
       attr_accessor event_trigger_conditions: ::Array[Types::EventTriggerCondition]
       attr_accessor segment_filter: ::String
+      attr_accessor intent_filter_definition: Types::IntentFilterDefinition
       attr_accessor event_trigger_limits: Types::EventTriggerLimits
       attr_accessor created_at: ::Time
       attr_accessor last_updated_at: ::Time
@@ -676,6 +693,15 @@ module Aws::CustomerProfiles
     class DeleteIntegrationResponse
       attr_accessor message: ::String
       SENSITIVE: []
+    end
+
+    class DeleteIntentDefinitionRequest
+      attr_accessor domain_name: ::String
+      attr_accessor intent_domain: ("DEFAULT")
+      SENSITIVE: []
+    end
+
+    class DeleteIntentDefinitionResponse < Aws::EmptyStructure
     end
 
     class DeleteProfileKeyRequest
@@ -1159,6 +1185,7 @@ module Aws::CustomerProfiles
       attr_accessor description: ::String
       attr_accessor event_trigger_conditions: ::Array[Types::EventTriggerCondition]
       attr_accessor segment_filter: ::String
+      attr_accessor intent_filter_definition: Types::IntentFilterDefinition
       attr_accessor event_trigger_limits: Types::EventTriggerLimits
       attr_accessor created_at: ::Time
       attr_accessor last_updated_at: ::Time
@@ -1206,6 +1233,21 @@ module Aws::CustomerProfiles
       attr_accessor role_arn: ::String
       attr_accessor event_trigger_names: ::Array[::String]
       attr_accessor scope: ("PROFILE" | "DOMAIN")
+      SENSITIVE: []
+    end
+
+    class GetIntentDefinitionRequest
+      attr_accessor domain_name: ::String
+      attr_accessor intent_domain: ("DEFAULT")
+      SENSITIVE: []
+    end
+
+    class GetIntentDefinitionResponse
+      attr_accessor domain_name: ::String
+      attr_accessor intent_domain: ("DEFAULT")
+      attr_accessor intents: ::Array[Types::IntentConfig]
+      attr_accessor created_at: ::Time
+      attr_accessor last_updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -1617,6 +1659,77 @@ module Aws::CustomerProfiles
       SENSITIVE: []
     end
 
+    class Intent
+      attr_accessor intent_domain: ("DEFAULT")
+      attr_accessor type: ("PRICE_SENSITIVITY" | "WEB_SESSION_SUMMARY" | "UPGRADE_UPSELL_PROPENSITY" | "LAST_SEARCH_INTENT")
+      SENSITIVE: []
+    end
+
+    class IntentConfig
+      attr_accessor price_sensitivity_config: Types::PriceSensitivityConfig
+      attr_accessor web_session_summary_config: Types::WebSessionSummaryConfig
+      attr_accessor upgrade_upsell_propensity_config: Types::UpgradeUpsellPropensityConfig
+      attr_accessor last_search_intent_config: Types::LastSearchIntentConfig
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class PriceSensitivityConfig < IntentConfig
+      end
+      class WebSessionSummaryConfig < IntentConfig
+      end
+      class UpgradeUpsellPropensityConfig < IntentConfig
+      end
+      class LastSearchIntentConfig < IntentConfig
+      end
+      class Unknown < IntentConfig
+      end
+    end
+
+    class IntentError
+      attr_accessor intent_type: ("PRICE_SENSITIVITY" | "WEB_SESSION_SUMMARY" | "UPGRADE_UPSELL_PROPENSITY" | "LAST_SEARCH_INTENT")
+      attr_accessor code: ("INSUFFICIENT_DATA" | "INTENT_NOT_ENABLED" | "INTERNAL_SERVER_ERROR")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class IntentFilterCondition
+      attr_accessor intent: Types::Intent
+      attr_accessor comparison_operator: ("INCLUSIVE" | "EXCLUSIVE" | "CONTAINS" | "GREATER_THAN" | "LESS_THAN" | "GREATER_THAN_OR_EQUAL" | "LESS_THAN_OR_EQUAL" | "EQUAL")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class IntentFilterDefinition
+      attr_accessor groups: ::Array[Types::IntentFilterGroup]
+      attr_accessor logical_operator: ("ANY" | "ALL" | "NONE")
+      SENSITIVE: []
+    end
+
+    class IntentFilterGroup
+      attr_accessor conditions: ::Array[Types::IntentFilterCondition]
+      attr_accessor logical_operator: ("ANY" | "ALL" | "NONE")
+      SENSITIVE: []
+    end
+
+    class IntentResult
+      attr_accessor intent_type: ("PRICE_SENSITIVITY" | "WEB_SESSION_SUMMARY" | "UPGRADE_UPSELL_PROPENSITY" | "LAST_SEARCH_INTENT")
+      attr_accessor summary: ::String
+      attr_accessor value: ::String
+      SENSITIVE: [:summary, :value]
+    end
+
+    class IntentTypeGroup
+      attr_accessor intent_domain: ("DEFAULT")
+      attr_accessor types: ::Array[Types::IntentTypeInfo]
+      SENSITIVE: []
+    end
+
+    class IntentTypeInfo
+      attr_accessor intent_type: ("PRICE_SENSITIVITY" | "WEB_SESSION_SUMMARY" | "UPGRADE_UPSELL_PROPENSITY" | "LAST_SEARCH_INTENT")
+      attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
     class InternalServerException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -1632,6 +1745,11 @@ module Aws::CustomerProfiles
       attr_accessor number_of_profiles_reviewed: ::Integer
       attr_accessor number_of_matches_found: ::Integer
       attr_accessor number_of_merges_done: ::Integer
+      SENSITIVE: []
+    end
+
+    class LastSearchIntentConfig
+      attr_accessor enabled: bool
       SENSITIVE: []
     end
 
@@ -1820,6 +1938,19 @@ module Aws::CustomerProfiles
 
     class ListIntegrationsResponse
       attr_accessor items: ::Array[Types::ListIntegrationItem]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIntentTypesRequest
+      attr_accessor intent_domain: ("DEFAULT")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIntentTypesResponse
+      attr_accessor items: ::Array[Types::IntentTypeGroup]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -2176,6 +2307,11 @@ module Aws::CustomerProfiles
       SENSITIVE: []
     end
 
+    class PriceSensitivityConfig
+      attr_accessor enabled: bool
+      SENSITIVE: []
+    end
+
     class Profile
       attr_accessor profile_id: ::String
       attr_accessor account_number: ::String
@@ -2331,6 +2467,25 @@ module Aws::CustomerProfiles
       attr_accessor role_arn: ::String
       attr_accessor event_trigger_names: ::Array[::String]
       attr_accessor scope: ("PROFILE" | "DOMAIN")
+      SENSITIVE: []
+    end
+
+    class PutIntentDefinitionRequest
+      attr_accessor domain_name: ::String
+      attr_accessor intent_domain: ("DEFAULT")
+      attr_accessor intents: ::Array[Types::IntentConfig]
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class PutIntentDefinitionResponse
+      attr_accessor domain_name: ::String
+      attr_accessor intent_domain: ("DEFAULT")
+      attr_accessor intent_definition_arn: ::String
+      attr_accessor intents: ::Array[Types::IntentConfig]
+      attr_accessor created_at: ::Time
+      attr_accessor last_updated_at: ::Time
+      attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
 
@@ -2903,6 +3058,7 @@ module Aws::CustomerProfiles
       attr_accessor description: ::String
       attr_accessor event_trigger_conditions: ::Array[Types::EventTriggerCondition]
       attr_accessor segment_filter: ::String
+      attr_accessor intent_filter_definition: Types::IntentFilterDefinition
       attr_accessor event_trigger_limits: Types::EventTriggerLimits
       SENSITIVE: [:description, :event_trigger_conditions]
     end
@@ -2913,6 +3069,7 @@ module Aws::CustomerProfiles
       attr_accessor description: ::String
       attr_accessor event_trigger_conditions: ::Array[Types::EventTriggerCondition]
       attr_accessor segment_filter: ::String
+      attr_accessor intent_filter_definition: Types::IntentFilterDefinition
       attr_accessor event_trigger_limits: Types::EventTriggerLimits
       attr_accessor created_at: ::Time
       attr_accessor last_updated_at: ::Time
@@ -2970,6 +3127,11 @@ module Aws::CustomerProfiles
       SENSITIVE: []
     end
 
+    class UpgradeUpsellPropensityConfig
+      attr_accessor enabled: bool
+      SENSITIVE: []
+    end
+
     class UploadJobItem
       attr_accessor job_id: ::String
       attr_accessor display_name: ::String
@@ -2984,6 +3146,11 @@ module Aws::CustomerProfiles
     class ValueRange
       attr_accessor start: ::Integer
       attr_accessor end: ::Integer
+      SENSITIVE: []
+    end
+
+    class WebSessionSummaryConfig
+      attr_accessor enabled: bool
       SENSITIVE: []
     end
 

@@ -601,6 +601,13 @@ module Aws::Connect
       SENSITIVE: []
     end
 
+    class AutoEvaluationParticipantSelection
+      attr_accessor participant_type: ("AI_AGENT" | "LEX_BOT")
+      attr_accessor selection_mode: ("ALL" | "SPECIFIC")
+      attr_accessor participant_identifiers: ::Array[::String]
+      SENSITIVE: []
+    end
+
     class AutomaticFailConfiguration
       attr_accessor target_section: ::String
       SENSITIVE: []
@@ -1989,6 +1996,7 @@ module Aws::Connect
       attr_accessor content: ::String
       attr_accessor entry_point: Types::TestCaseEntryPoint
       attr_accessor initialization_data: ::String
+      attr_accessor synthetic_customer_configuration: Types::SyntheticCustomerConfiguration
       attr_accessor status: ("PUBLISHED" | "SAVED")
       attr_accessor test_case_id: ::String
       attr_accessor tags: ::Hash[::String, ::String]
@@ -3575,7 +3583,7 @@ module Aws::Connect
     end
 
     class EvaluationContactParticipant
-      attr_accessor contact_participant_role: ("AGENT" | "SYSTEM" | "CUSTOM_BOT" | "CUSTOMER")
+      attr_accessor contact_participant_role: ("AGENT" | "SYSTEM" | "CUSTOM_BOT" | "CUSTOMER" | "LEX_BOT" | "AI_AGENT")
       attr_accessor contact_participant_id: ::String
       SENSITIVE: []
     end
@@ -3694,7 +3702,7 @@ module Aws::Connect
       attr_accessor contact_attribute_key: ::String
       attr_accessor segment_attribute_key: ::String
       attr_accessor evaluation_metadata_field: ("EVALUATION_TYPE")
-      attr_accessor ai_metrics_field: ("AI_SESSION_IS_HANDED_OFF" | "AI_SESSION_SELF_SERVICE_DURATION" | "AI_SESSION_GOAL_SUCCESS_RATE" | "AI_SESSION_COMPLETENESS_SCORE" | "AI_SESSION_FAITHFULNESS_SCORE" | "AI_AGENT_MAX_PROMPT_LATENCY" | "AI_TOOL_MAX_LATENCY" | "AI_TOOL_SELECTION_ACCURACY" | "AI_TOOL_PARAMETER_ACCURACY" | "AI_TOOL_UTILIZATION_ACCURACY")
+      attr_accessor ai_metrics_field: ("AI_SESSION_IS_HANDED_OFF" | "AI_SESSION_SELF_SERVICE_DURATION" | "AI_SESSION_GOAL_SUCCESS_RATE" | "AI_SESSION_COMPLETENESS_SCORE" | "AI_SESSION_FAITHFULNESS_SCORE" | "AI_AGENT_MAX_PROMPT_LATENCY" | "AI_AGENT_INVOCATION_SUCCESS" | "AI_AGENT_GOAL_SUCCESS" | "AI_TOOL_MAX_LATENCY" | "AI_TOOL_SELECTION_ACCURACY" | "AI_TOOL_PARAMETER_ACCURACY" | "AI_TOOL_UTILIZATION_ACCURACY")
       SENSITIVE: []
     end
 
@@ -3878,6 +3886,7 @@ module Aws::Connect
       attr_accessor auto_evaluation_enabled: bool
       attr_accessor evaluation_form_language: ("de-DE" | "en-US" | "es-ES" | "fr-FR" | "it-IT" | "pt-BR" | "ja-JP" | "ko-KR" | "zh-CN" | "ms-MY" | "af-ZA" | "sq-AL" | "am-ET" | "ar-AE" | "ar-SA" | "hy-AM" | "eu-ES" | "be-BY" | "bs-BA" | "bg-BG" | "ca-ES" | "ckb-IR" | "ckb-IQ" | "zh-TW" | "hr-HR" | "cs-CZ" | "da-DK" | "nl-BE" | "nl-NL" | "en-AU" | "en-IN" | "en-IE" | "en-NZ" | "en-AB" | "en-SG" | "en-ZA" | "en-GB" | "en-WL" | "fa-IR" | "fa-AF" | "fi-FI" | "fr-BE" | "fr-CA" | "ga-IE" | "gl-ES" | "ka-GE" | "de-AT" | "de-CH" | "el-GR" | "gu-IN" | "ht-HT" | "he-IL" | "hi-IN" | "hu-HU" | "is-IS" | "id-ID" | "jv-ID" | "km-KH" | "kn-IN" | "kk-KZ" | "lo-LA" | "lv-LV" | "lt-LT" | "mk-MK" | "ml-IN" | "mr-IN" | "ne-NP" | "no-NO" | "or-IN" | "ps-AF" | "pl-PL" | "pt-PT" | "pa-IN" | "ro-RO" | "ru-RU" | "sr-RS" | "si-LK" | "sk-SK" | "sl-SI" | "es-MX" | "es-US" | "su-ID" | "sw-BI" | "sw-KE" | "sw-RW" | "sw-TZ" | "sw-UG" | "sv-SE" | "tl-PH" | "ta-IN" | "te-IN" | "th-TH" | "tr-TR" | "uk-UA" | "uz-UZ" | "vi-VN" | "zu-ZA" | "my-MM" | "so-SO" | "yue-HK" | "et-EE" | "hmn" | "lg-UG" | "cy-GB" | "xh-ZA" | "bn-BD")
       attr_accessor contact_interaction_type: ("AGENT" | "AUTOMATED" | "CUSTOMER")
+      attr_accessor automated_participant_role: ("LEX_BOT" | "AI_AGENT" | "SYSTEM")
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor ai_version: ::String
       SENSITIVE: []
@@ -3950,6 +3959,7 @@ module Aws::Connect
 
     class EvaluationFormTargetConfiguration
       attr_accessor contact_interaction_type: ("AGENT" | "AUTOMATED" | "CUSTOMER")
+      attr_accessor automated_participant_role: ("LEX_BOT" | "AI_AGENT" | "SYSTEM")
       SENSITIVE: []
     end
 
@@ -4119,7 +4129,7 @@ module Aws::Connect
       attr_accessor acknowledger_comment: ::String
       attr_accessor sampling_job_id: ::String
       attr_accessor review_id: ::String
-      attr_accessor contact_participant_role: ("AGENT" | "SYSTEM" | "CUSTOM_BOT" | "CUSTOMER")
+      attr_accessor contact_participant_role: ("AGENT" | "SYSTEM" | "CUSTOM_BOT" | "CUSTOMER" | "LEX_BOT" | "AI_AGENT")
       attr_accessor contact_participant_id: ::String
       attr_accessor earned_points: ::Integer
       attr_accessor max_base_point: ::Integer
@@ -4202,6 +4212,7 @@ module Aws::Connect
       attr_accessor status: ("PASSED" | "FAILED" | "IN_PROGRESS" | "STOPPED")
       attr_accessor timestamp: ::Time
       attr_accessor record: ::String
+      attr_accessor record_type: ("INITIATION" | "EXECUTION_START" | "OBSERVATION" | "COMPLETION" | "MESSAGE")
       SENSITIVE: []
     end
 
@@ -5785,7 +5796,7 @@ module Aws::Connect
     class ListRulesRequest
       attr_accessor instance_id: ::String
       attr_accessor publish_status: ("DRAFT" | "PUBLISHED")
-      attr_accessor event_source_name: ("OnPostCallAnalysisAvailable" | "OnRealTimeCallAnalysisAvailable" | "OnRealTimeChatAnalysisAvailable" | "OnPostChatAnalysisAvailable" | "OnAfterCallWorkAvailable" | "OnAfterChatWorkAvailable" | "OnEmailAnalysisAvailable" | "OnZendeskTicketCreate" | "OnZendeskTicketStatusUpdate" | "OnSalesforceCaseCreate" | "OnContactEvaluationSubmit" | "OnMetricDataUpdate" | "OnCaseCreate" | "OnCaseUpdate" | "OnSlaBreach" | "OnAlertUpdate" | "OnSchedulePublish" | "OnScheduleUpdate" | "OnScheduleTimeOffRequestActivity")
+      attr_accessor event_source_name: ("OnPostCallAnalysisAvailable" | "OnRealTimeCallAnalysisAvailable" | "OnRealTimeChatAnalysisAvailable" | "OnPostChatAnalysisAvailable" | "OnAfterCallWorkAvailable" | "OnAfterChatWorkAvailable" | "OnEmailAnalysisAvailable" | "OnZendeskTicketCreate" | "OnZendeskTicketStatusUpdate" | "OnSalesforceCaseCreate" | "OnContactEvaluationSubmit" | "OnMetricDataUpdate" | "OnCaseCreate" | "OnCaseUpdate" | "OnSlaBreach" | "OnAlertUpdate" | "OnSchedulePublish" | "OnScheduleUpdate" | "OnScheduleTimeOffRequestActivity" | "OnAIAgentLogAvailable")
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
       SENSITIVE: []
@@ -6409,7 +6420,7 @@ module Aws::Connect
     end
 
     class NumericQuestionPropertyValueAutomation
-      attr_accessor label: ("OVERALL_CUSTOMER_SENTIMENT_SCORE" | "OVERALL_AGENT_SENTIMENT_SCORE" | "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT" | "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT" | "NON_TALK_TIME" | "NON_TALK_TIME_PERCENTAGE" | "NUMBER_OF_INTERRUPTIONS" | "CONTACT_DURATION" | "AGENT_INTERACTION_DURATION" | "CUSTOMER_HOLD_TIME" | "LONGEST_HOLD_DURATION" | "NUMBER_OF_HOLDS" | "AGENT_INTERACTION_AND_HOLD_DURATION" | "AI_SESSION_SELF_SERVICE_DURATION" | "AI_SESSION_GOAL_SUCCESS_RATE" | "AI_SESSION_COMPLETENESS_SCORE" | "AI_SESSION_FAITHFULNESS_SCORE" | "AI_AGENT_MAX_PROMPT_LATENCY" | "AI_TOOL_MAX_LATENCY" | "AI_TOOL_SELECTION_ACCURACY" | "AI_TOOL_PARAMETER_ACCURACY" | "AI_TOOL_UTILIZATION_ACCURACY")
+      attr_accessor label: ("OVERALL_CUSTOMER_SENTIMENT_SCORE" | "OVERALL_AGENT_SENTIMENT_SCORE" | "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT" | "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT" | "NON_TALK_TIME" | "NON_TALK_TIME_PERCENTAGE" | "NUMBER_OF_INTERRUPTIONS" | "CONTACT_DURATION" | "AGENT_INTERACTION_DURATION" | "CUSTOMER_HOLD_TIME" | "LONGEST_HOLD_DURATION" | "NUMBER_OF_HOLDS" | "AGENT_INTERACTION_AND_HOLD_DURATION" | "AI_SESSION_SELF_SERVICE_DURATION" | "AI_SESSION_GOAL_SUCCESS_RATE" | "AI_SESSION_COMPLETENESS_SCORE" | "AI_SESSION_FAITHFULNESS_SCORE" | "AI_AGENT_MAX_PROMPT_LATENCY" | "AI_TOOL_MAX_LATENCY" | "AI_TOOL_SELECTION_ACCURACY" | "AI_TOOL_PARAMETER_ACCURACY" | "AI_TOOL_UTILIZATION_ACCURACY" | "AI_AGENT_CONVERSATION_TURNS" | "AI_AGENT_CONTEXT_FIDELITY_SCORE" | "LEX_BOT_INTENTS_SUCCESS_RATE")
       SENSITIVE: []
     end
 
@@ -7493,7 +7504,7 @@ module Aws::Connect
       attr_accessor name: ::String
       attr_accessor rule_id: ::String
       attr_accessor rule_arn: ::String
-      attr_accessor event_source_name: ("OnPostCallAnalysisAvailable" | "OnRealTimeCallAnalysisAvailable" | "OnRealTimeChatAnalysisAvailable" | "OnPostChatAnalysisAvailable" | "OnAfterCallWorkAvailable" | "OnAfterChatWorkAvailable" | "OnEmailAnalysisAvailable" | "OnZendeskTicketCreate" | "OnZendeskTicketStatusUpdate" | "OnSalesforceCaseCreate" | "OnContactEvaluationSubmit" | "OnMetricDataUpdate" | "OnCaseCreate" | "OnCaseUpdate" | "OnSlaBreach" | "OnAlertUpdate" | "OnSchedulePublish" | "OnScheduleUpdate" | "OnScheduleTimeOffRequestActivity")
+      attr_accessor event_source_name: ("OnPostCallAnalysisAvailable" | "OnRealTimeCallAnalysisAvailable" | "OnRealTimeChatAnalysisAvailable" | "OnPostChatAnalysisAvailable" | "OnAfterCallWorkAvailable" | "OnAfterChatWorkAvailable" | "OnEmailAnalysisAvailable" | "OnZendeskTicketCreate" | "OnZendeskTicketStatusUpdate" | "OnSalesforceCaseCreate" | "OnContactEvaluationSubmit" | "OnMetricDataUpdate" | "OnCaseCreate" | "OnCaseUpdate" | "OnSlaBreach" | "OnAlertUpdate" | "OnSchedulePublish" | "OnScheduleUpdate" | "OnScheduleTimeOffRequestActivity" | "OnAIAgentLogAvailable")
       attr_accessor publish_status: ("DRAFT" | "PUBLISHED")
       attr_accessor rule_capability_tiers: ::Array[("GenerativeAI")]
       attr_accessor action_summaries: ::Array[Types::ActionSummary]
@@ -7503,7 +7514,7 @@ module Aws::Connect
     end
 
     class RuleTriggerEventSource
-      attr_accessor event_source_name: ("OnPostCallAnalysisAvailable" | "OnRealTimeCallAnalysisAvailable" | "OnRealTimeChatAnalysisAvailable" | "OnPostChatAnalysisAvailable" | "OnAfterCallWorkAvailable" | "OnAfterChatWorkAvailable" | "OnEmailAnalysisAvailable" | "OnZendeskTicketCreate" | "OnZendeskTicketStatusUpdate" | "OnSalesforceCaseCreate" | "OnContactEvaluationSubmit" | "OnMetricDataUpdate" | "OnCaseCreate" | "OnCaseUpdate" | "OnSlaBreach" | "OnAlertUpdate" | "OnSchedulePublish" | "OnScheduleUpdate" | "OnScheduleTimeOffRequestActivity")
+      attr_accessor event_source_name: ("OnPostCallAnalysisAvailable" | "OnRealTimeCallAnalysisAvailable" | "OnRealTimeChatAnalysisAvailable" | "OnPostChatAnalysisAvailable" | "OnAfterCallWorkAvailable" | "OnAfterChatWorkAvailable" | "OnEmailAnalysisAvailable" | "OnZendeskTicketCreate" | "OnZendeskTicketStatusUpdate" | "OnSalesforceCaseCreate" | "OnContactEvaluationSubmit" | "OnMetricDataUpdate" | "OnCaseCreate" | "OnCaseUpdate" | "OnSlaBreach" | "OnAlertUpdate" | "OnSchedulePublish" | "OnScheduleUpdate" | "OnScheduleTimeOffRequestActivity" | "OnAIAgentLogAvailable")
       attr_accessor integration_association_id: ::String
       SENSITIVE: []
     end
@@ -7534,6 +7545,17 @@ module Aws::Connect
       attr_accessor bucket_name: ::String
       attr_accessor bucket_prefix: ::String
       attr_accessor encryption_config: Types::EncryptionConfig
+      SENSITIVE: []
+    end
+
+    class ScenarioKnownInput
+      attr_accessor input_name: ::String
+      attr_accessor input_value: ::String
+      SENSITIVE: [:input_name, :input_value]
+    end
+
+    class ScenarioStopConditions
+      attr_accessor max_turns: ::Integer
       SENSITIVE: []
     end
 
@@ -8354,6 +8376,7 @@ module Aws::Connect
       attr_accessor instance_id: ::String
       attr_accessor contact_id: ::String
       attr_accessor evaluation_form_id: ::String
+      attr_accessor contact_participant: Types::EvaluationContactParticipant
       attr_accessor auto_evaluation_configuration: Types::AutoEvaluationConfiguration
       attr_accessor client_token: ::String
       attr_accessor tags: ::Hash[::String, ::String]
@@ -8650,6 +8673,7 @@ module Aws::Connect
 
     class SubmitAutoEvaluationActionDefinition
       attr_accessor evaluation_form_id: ::String
+      attr_accessor participant_selection: Types::AutoEvaluationParticipantSelection
       SENSITIVE: []
     end
 
@@ -8693,6 +8717,35 @@ module Aws::Connect
     end
 
     class SuspendContactRecordingResponse < Aws::EmptyStructure
+    end
+
+    class SyntheticCustomerConfiguration
+      attr_accessor enabled: bool
+      attr_accessor persona: Types::SyntheticCustomerPersona
+      attr_accessor scenario: Types::SyntheticCustomerScenario
+      SENSITIVE: []
+    end
+
+    class SyntheticCustomerPersona
+      attr_accessor name: ::String
+      attr_accessor communication_style: ("STANDARD" | "VERBOSE" | "CONCISE" | "TERSE")
+      attr_accessor language: ::String
+      attr_accessor voice: ::String
+      attr_accessor voice_engine: ("STANDARD" | "NEURAL" | "GENERATIVE")
+      attr_accessor domain_knowledge: ::String
+      attr_accessor emotional_state: ("NEUTRAL" | "FRUSTRATED" | "ANGRY" | "ANXIOUS" | "HAPPY" | "CONFUSED")
+      attr_accessor cooperativeness: ("NEUTRAL" | "COOPERATIVE" | "UNCOOPERATIVE")
+      SENSITIVE: []
+    end
+
+    class SyntheticCustomerScenario
+      attr_accessor name: ::String
+      attr_accessor goal: ::String
+      attr_accessor expected_outcome: ::String
+      attr_accessor initial_query: ::String
+      attr_accessor stop_conditions: Types::ScenarioStopConditions
+      attr_accessor known_inputs: ::Array[Types::ScenarioKnownInput]
+      SENSITIVE: []
     end
 
     class TagCondition
@@ -8823,6 +8876,7 @@ module Aws::Connect
       attr_accessor content: ::String
       attr_accessor entry_point: Types::TestCaseEntryPoint
       attr_accessor initialization_data: ::String
+      attr_accessor synthetic_customer_configuration: Types::SyntheticCustomerConfiguration
       attr_accessor description: ::String
       attr_accessor status: ("PUBLISHED" | "SAVED")
       attr_accessor last_modified_time: ::Time
@@ -9615,6 +9669,7 @@ module Aws::Connect
       attr_accessor content: ::String
       attr_accessor entry_point: Types::TestCaseEntryPoint
       attr_accessor initialization_data: ::String
+      attr_accessor synthetic_customer_configuration: Types::SyntheticCustomerConfiguration
       attr_accessor name: ::String
       attr_accessor description: ::String
       attr_accessor status: ("PUBLISHED" | "SAVED")
@@ -9779,7 +9834,7 @@ module Aws::Connect
     class UpdateWorkspaceVisibilityRequest
       attr_accessor instance_id: ::String
       attr_accessor workspace_id: ::String
-      attr_accessor visibility: ("ALL" | "ASSIGNED" | "NONE")
+      attr_accessor visibility: ("ALL" | "ASSIGNED" | "PUBLIC" | "NONE")
       SENSITIVE: []
     end
 
@@ -10090,6 +10145,7 @@ module Aws::Connect
       attr_accessor source_phone_number: ::String
       attr_accessor destination_phone_number: ::String
       attr_accessor flow_id: ::String
+      attr_accessor transcription_language_codes: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -10164,7 +10220,7 @@ module Aws::Connect
     end
 
     class Workspace
-      attr_accessor visibility: ("ALL" | "ASSIGNED" | "NONE")
+      attr_accessor visibility: ("ALL" | "ASSIGNED" | "PUBLIC" | "NONE")
       attr_accessor id: ::String
       attr_accessor name: ::String
       attr_accessor arn: ::String
@@ -10222,7 +10278,7 @@ module Aws::Connect
     class WorkspaceSearchSummary
       attr_accessor id: ::String
       attr_accessor name: ::String
-      attr_accessor visibility: ("ALL" | "ASSIGNED" | "NONE")
+      attr_accessor visibility: ("ALL" | "ASSIGNED" | "PUBLIC" | "NONE")
       attr_accessor description: ::String
       attr_accessor title: ::String
       attr_accessor arn: ::String

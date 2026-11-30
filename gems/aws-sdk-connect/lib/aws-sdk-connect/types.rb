@@ -2451,6 +2451,39 @@ module Aws::Connect
       include Aws::Structure
     end
 
+    # Specifies which automated participants in a contact to evaluate with
+    # an automated evaluation.
+    #
+    # @!attribute [rw] participant_type
+    #   The type of automated participant to evaluate. If the evaluation
+    #   form specifies an automated participant role, this value must match
+    #   it.
+    #   @return [String]
+    #
+    # @!attribute [rw] selection_mode
+    #   Whether to evaluate all participants of the specified type in the
+    #   contact (`ALL`) or only the participants listed in
+    #   `ParticipantIdentifiers` (`SPECIFIC`).
+    #   @return [String]
+    #
+    # @!attribute [rw] participant_identifiers
+    #   The identifiers of the participants to evaluate. Each entry can be a
+    #   resource ID or an ARN of an AI agent or an Amazon Lex bot alias;
+    #   version qualifiers are ignored. This field is required when
+    #   `SelectionMode` is `SPECIFIC`, and is not supported when
+    #   `SelectionMode` is `ALL`.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/AutoEvaluationParticipantSelection AWS API Documentation
+    #
+    class AutoEvaluationParticipantSelection < Struct.new(
+      :participant_type,
+      :selection_mode,
+      :participant_identifiers)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Information about automatic fail configuration for an evaluation form.
     #
     # @!attribute [rw] target_section
@@ -8491,6 +8524,15 @@ module Aws::Connect
     #   Defines the initial custom attributes for your test.
     #   @return [String]
     #
+    # @!attribute [rw] synthetic_customer_configuration
+    #   The configuration of an AI-driven synthetic customer that you use to
+    #   simulate the customer side of the test. If you set `Enabled` to
+    #   `true` and the test case status to `PUBLISHED`, you must provide a
+    #   `Persona` with a `Name`, and a `Scenario` with a `Name`, `Goal`, and
+    #   `ExpectedOutcome`. If the test case status is `SAVED`, you can
+    #   provide a partial configuration.
+    #   @return [Types::SyntheticCustomerConfiguration]
+    #
     # @!attribute [rw] status
     #   Indicates the test status as either SAVED or PUBLISHED. The
     #   PUBLISHED status will initiate validation on the content. The SAVED
@@ -8524,6 +8566,7 @@ module Aws::Connect
       :content,
       :entry_point,
       :initialization_data,
+      :synthetic_customer_configuration,
       :status,
       :test_case_id,
       :tags,
@@ -15285,6 +15328,14 @@ module Aws::Connect
     #   The contact interaction type for this evaluation form.
     #   @return [String]
     #
+    # @!attribute [rw] automated_participant_role
+    #   The role of the automated participant that this evaluation form
+    #   targets. This applies when the `ContactInteractionType` is
+    #   `AUTOMATED`, and identifies which automated participant the
+    #   evaluation is for, such as an Amazon Lex bot (`LEX_BOT`), an AI
+    #   agent (`AI_AGENT`), or the system (`SYSTEM`).
+    #   @return [String]
+    #
     # @!attribute [rw] tags
     #   The tags used to organize, track, or control access for this
     #   resource. For example, \{ "Tags": \{"key1":"value1",
@@ -15315,6 +15366,7 @@ module Aws::Connect
       :auto_evaluation_enabled,
       :evaluation_form_language,
       :contact_interaction_type,
+      :automated_participant_role,
       :tags,
       :ai_version)
       SENSITIVE = []
@@ -15572,10 +15624,19 @@ module Aws::Connect
     #   The contact interaction type for this evaluation form.
     #   @return [String]
     #
+    # @!attribute [rw] automated_participant_role
+    #   The role of the automated participant that this evaluation form
+    #   targets. This applies when the `ContactInteractionType` is
+    #   `AUTOMATED`, and identifies which automated participant the
+    #   evaluation is for, such as an Amazon Lex bot (`LEX_BOT`), an AI
+    #   agent (`AI_AGENT`), or the system (`SYSTEM`).
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/EvaluationFormTargetConfiguration AWS API Documentation
     #
     class EvaluationFormTargetConfiguration < Struct.new(
-      :contact_interaction_type)
+      :contact_interaction_type,
+      :automated_participant_role)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -16520,13 +16581,32 @@ module Aws::Connect
     #   The details of the executed record.
     #   @return [String]
     #
+    # @!attribute [rw] record_type
+    #   The type of the execution record. Valid values:
+    #
+    #   * `INITIATION` - The test case execution was requested. If the
+    #     execution couldn't start, the record includes an error message.
+    #
+    #   * `EXECUTION_START` - The test case execution started.
+    #
+    #   * `OBSERVATION` - An observation in the test case was evaluated.
+    #
+    #   * `MESSAGE` - A message was exchanged during the test, such as a
+    #     turn between the synthetic customer and your flow.
+    #
+    #   * `COMPLETION` - The test case execution ended. This includes
+    #     executions that passed, failed, timed out, or were stopped. The
+    #     record includes the final status.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ExecutionRecord AWS API Documentation
     #
     class ExecutionRecord < Struct.new(
       :observation_id,
       :status,
       :timestamp,
-      :record)
+      :record,
+      :record_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -32685,6 +32765,41 @@ module Aws::Connect
       include Aws::Structure
     end
 
+    # Contains a named value that the synthetic customer provides when
+    # asked.
+    #
+    # @!attribute [rw] input_name
+    #   The name of the input, for example `ReservationId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] input_value
+    #   The value of the input.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ScenarioKnownInput AWS API Documentation
+    #
+    class ScenarioKnownInput < Struct.new(
+      :input_name,
+      :input_value)
+      SENSITIVE = [:input_name, :input_value]
+      include Aws::Structure
+    end
+
+    # Contains the limits that end a synthetic customer simulation.
+    #
+    # @!attribute [rw] max_turns
+    #   The maximum number of exchanges between the synthetic customer and
+    #   your flow. If you don't specify a value, the default is 50.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ScenarioStopConditions AWS API Documentation
+    #
+    class ScenarioStopConditions < Struct.new(
+      :max_turns)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] instance_id
     #   The identifier of the Connect Customer instance. You can find the
     #   instanceId in the ARN of the instance.
@@ -36191,6 +36306,12 @@ module Aws::Connect
     #   The unique identifier for the evaluation form.
     #   @return [String]
     #
+    # @!attribute [rw] contact_participant
+    #   The target contact participant in this evaluation. Specify this when
+    #   you need to evaluate a particular automated participant, such as an
+    #   AI agent or an Amazon Lex bot.
+    #   @return [Types::EvaluationContactParticipant]
+    #
     # @!attribute [rw] auto_evaluation_configuration
     #   Whether automated evaluations are enabled.
     #   @return [Types::AutoEvaluationConfiguration]
@@ -36221,6 +36342,7 @@ module Aws::Connect
       :instance_id,
       :contact_id,
       :evaluation_form_id,
+      :contact_participant,
       :auto_evaluation_configuration,
       :client_token,
       :tags)
@@ -37605,10 +37727,19 @@ module Aws::Connect
     #   The identifier of the auto-evaluation enabled form.
     #   @return [String]
     #
+    # @!attribute [rw] participant_selection
+    #   The automated participants in the contact to evaluate. Amazon
+    #   Connect submits one evaluation for each selected participant. This
+    #   field is required when `TriggerEventSource` is
+    #   `OnAIAgentLogAvailable`, and is not supported for any other event
+    #   source.
+    #   @return [Types::AutoEvaluationParticipantSelection]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SubmitAutoEvaluationActionDefinition AWS API Documentation
     #
     class SubmitAutoEvaluationActionDefinition < Struct.new(
-      :evaluation_form_id)
+      :evaluation_form_id,
+      :participant_selection)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -37755,6 +37886,135 @@ module Aws::Connect
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SuspendContactRecordingResponse AWS API Documentation
     #
     class SuspendContactRecordingResponse < Aws::EmptyStructure; end
+
+    # Contains the configuration of an AI-driven synthetic customer that you
+    # use to simulate the customer side of a test case.
+    #
+    # @!attribute [rw] enabled
+    #   Specifies whether the test case runs with the AI-driven synthetic
+    #   customer. If you set this to `true`, the synthetic customer
+    #   interacts with your flow, and you must include a `Persona` with a
+    #   `Name`, and a `Scenario` with a `Name`, `Goal`, and
+    #   `ExpectedOutcome`, before you publish the test case. If you set this
+    #   to `false`, the test case runs from its observations. Your `Persona`
+    #   and `Scenario` remain part of the test case, so you can turn the
+    #   synthetic customer back on later, but they aren't used in the test.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] persona
+    #   Who the synthetic customer is.
+    #   @return [Types::SyntheticCustomerPersona]
+    #
+    # @!attribute [rw] scenario
+    #   The situation and goal of the synthetic customer.
+    #   @return [Types::SyntheticCustomerScenario]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SyntheticCustomerConfiguration AWS API Documentation
+    #
+    class SyntheticCustomerConfiguration < Struct.new(
+      :enabled,
+      :persona,
+      :scenario)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Defines who the synthetic customer is, including how they communicate,
+    # what they know, and how they behave.
+    #
+    # @!attribute [rw] name
+    #   The name of the persona.
+    #   @return [String]
+    #
+    # @!attribute [rw] communication_style
+    #   How the synthetic customer communicates.
+    #   @return [String]
+    #
+    # @!attribute [rw] language
+    #   The language that the synthetic customer uses, for example `en-US`.
+    #   @return [String]
+    #
+    # @!attribute [rw] voice
+    #   The Amazon Polly voice for the synthetic customer, for example
+    #   `Joanna`.
+    #   @return [String]
+    #
+    # @!attribute [rw] voice_engine
+    #   The Amazon Polly engine that synthesizes the speech of the synthetic
+    #   customer. Choose an engine that the selected `Voice` supports. If
+    #   you don't specify an engine, Amazon Polly uses the standard engine.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_knowledge
+    #   The background knowledge that the synthetic customer brings to the
+    #   conversation.
+    #   @return [String]
+    #
+    # @!attribute [rw] emotional_state
+    #   How the synthetic customer feels during the conversation.
+    #   @return [String]
+    #
+    # @!attribute [rw] cooperativeness
+    #   How cooperative the synthetic customer is.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SyntheticCustomerPersona AWS API Documentation
+    #
+    class SyntheticCustomerPersona < Struct.new(
+      :name,
+      :communication_style,
+      :language,
+      :voice,
+      :voice_engine,
+      :domain_knowledge,
+      :emotional_state,
+      :cooperativeness)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Defines the situation of the synthetic customer, what they're trying
+    # to accomplish, and the result that counts as success.
+    #
+    # @!attribute [rw] name
+    #   The name of the scenario.
+    #   @return [String]
+    #
+    # @!attribute [rw] goal
+    #   What the synthetic customer is trying to accomplish.
+    #   @return [String]
+    #
+    # @!attribute [rw] expected_outcome
+    #   The result that counts as a successful test.
+    #   @return [String]
+    #
+    # @!attribute [rw] initial_query
+    #   The opening message of the synthetic customer.
+    #   @return [String]
+    #
+    # @!attribute [rw] stop_conditions
+    #   The limits that end the simulation if the expected outcome isn't
+    #   reached.
+    #   @return [Types::ScenarioStopConditions]
+    #
+    # @!attribute [rw] known_inputs
+    #   The information that the synthetic customer knows and provides when
+    #   asked, such as a reservation number. You can specify up to 20
+    #   inputs.
+    #   @return [Array<Types::ScenarioKnownInput>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/SyntheticCustomerScenario AWS API Documentation
+    #
+    class SyntheticCustomerScenario < Struct.new(
+      :name,
+      :goal,
+      :expected_outcome,
+      :initial_query,
+      :stop_conditions,
+      :known_inputs)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # A leaf node condition which can be used to specify a tag condition,
     # for example, `HAVE BPO = 123`.
@@ -38220,6 +38480,11 @@ module Aws::Connect
     #   value must be a valid JSON string.
     #   @return [String]
     #
+    # @!attribute [rw] synthetic_customer_configuration
+    #   The configuration of the AI-driven synthetic customer that you use
+    #   to simulate the customer side of the test.
+    #   @return [Types::SyntheticCustomerConfiguration]
+    #
     # @!attribute [rw] description
     #   The description of the test case.
     #   @return [String]
@@ -38254,6 +38519,7 @@ module Aws::Connect
       :content,
       :entry_point,
       :initialization_data,
+      :synthetic_customer_configuration,
       :description,
       :status,
       :last_modified_time,
@@ -41548,6 +41814,16 @@ module Aws::Connect
     #   Defines the test attributes for precise data representation.
     #   @return [String]
     #
+    # @!attribute [rw] synthetic_customer_configuration
+    #   The configuration of an AI-driven synthetic customer that you use to
+    #   simulate the customer side of the test. If you specify this
+    #   parameter, it replaces your entire existing configuration. If you
+    #   omit it, Amazon Connect keeps your existing configuration. If you
+    #   set `Enabled` to `true` and the test case status to `PUBLISHED`, you
+    #   must provide a `Persona` with a `Name`, and a `Scenario` with a
+    #   `Name`, `Goal`, and `ExpectedOutcome`.
+    #   @return [Types::SyntheticCustomerConfiguration]
+    #
     # @!attribute [rw] name
     #   The name of the test case.
     #   @return [String]
@@ -41578,6 +41854,7 @@ module Aws::Connect
       :content,
       :entry_point,
       :initialization_data,
+      :synthetic_customer_configuration,
       :name,
       :description,
       :status,
@@ -42168,7 +42445,9 @@ module Aws::Connect
     # @!attribute [rw] visibility
     #   The visibility setting for the workspace. Valid values are: `ALL`
     #   (available to all users), `ASSIGNED` (available only to assigned
-    #   users and routing profiles), and `NONE` (not visible to any users).
+    #   users and routing profiles), `PUBLIC` (available to end customers
+    #   who sign in with a customer profile), and `NONE` (not visible to any
+    #   users).
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/UpdateWorkspaceVisibilityRequest AWS API Documentation
@@ -43552,12 +43831,20 @@ module Aws::Connect
     #   The flow identifier for the test.
     #   @return [String]
     #
+    # @!attribute [rw] transcription_language_codes
+    #   The language codes that Amazon Connect uses to transcribe the voice
+    #   call during the test, for example `en-US`. You can specify up to 5
+    #   unique codes. If you specify more than one code, Amazon Connect
+    #   identifies the language automatically from those codes.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/VoiceCallEntryPointParameters AWS API Documentation
     #
     class VoiceCallEntryPointParameters < Struct.new(
       :source_phone_number,
       :destination_phone_number,
-      :flow_id)
+      :flow_id,
+      :transcription_language_codes)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -43828,7 +44115,8 @@ module Aws::Connect
     #
     # @!attribute [rw] visibility
     #   Controls who can access the workspace. Valid values are: `ALL` (all
-    #   users), `ASSIGNED` (only assigned users and routing profiles), and
+    #   users), `ASSIGNED` (only assigned users and routing profiles),
+    #   `PUBLIC` (end customers who sign in with a customer profile), and
     #   `NONE` (not visible).
     #   @return [String]
     #

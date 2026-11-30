@@ -93,6 +93,45 @@ module Aws
                            ) -> _AddAssociationResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AddAssociationResponseSuccess
 
+      interface _AddCandidateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AddCandidateResponse]
+        def candidate_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#add_candidate-instance_method
+      def add_candidate: (
+                           leaderboard_arn: ::String,
+                           ?display_name: ::String,
+                           ?labels: Hash[::String, ::String],
+                           candidate_config: {
+                             customer_model_config: {
+                               model_ref: ::String,
+                               dataset_arn: ::String?,
+                               eval_criteria_arn: ::String,
+                               prompt_template_arn: ::String?,
+                               dimensions: Array[
+                                 {
+                                   key: ::String,
+                                   value: ::String
+                                 }
+                               ]?
+                             }?
+                           },
+                           evaluation_results: Array[
+                             {
+                               criterion_name: ::String,
+                               metrics: Hash[::String, ::Float],
+                               producer: ("MLFLOW" | "EXTERNAL")?,
+                               source_id: ::String?,
+                               source_url: ::String?,
+                               references: Hash[::String, ::String]?,
+                               recorded_at: ::Time,
+                               ingested_at: ::Time?
+                             }
+                           ],
+                           ?client_token: ::String
+                         ) -> _AddCandidateResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AddCandidateResponseSuccess
+
       interface _AddInferenceGatewayResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::AddInferenceGatewayResponse]
         def arn: () -> ::String
@@ -1272,6 +1311,12 @@ module Aws
                                       enable_detailed_observability: bool?,
                                       metric_publish_frequency_in_seconds: ::Integer?
                                     },
+                                    ?tracing_config: {
+                                      enable_tracing: bool,
+                                      initial_sampling_percentage: ::Integer,
+                                      large_payload_delivery_s3_uri: ::String?,
+                                      kms_key_id: ::String?
+                                    },
                                     ?cross_region_traffic_config: {
                                       max_invocations_per_second_per_instance: ::Integer,
                                       max_cross_region_percent_per_endpoint: ::Integer
@@ -1803,7 +1848,7 @@ module Aws
       def create_job: (
                         job_name: ::String,
                         role_arn: ::String,
-                        job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "DataTransformation"),
+                        job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation"),
                         job_config_schema_version: ::String,
                         job_config_document: ::String,
                         ?tags: Array[
@@ -1892,6 +1937,31 @@ module Aws
                                ) -> _CreateLabelingJobResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateLabelingJobResponseSuccess
 
+      interface _CreateLeaderboardResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateLeaderboardResponse]
+        def arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#create_leaderboard-instance_method
+      def create_leaderboard: (
+                                name: ::String,
+                                type: ("CUSTOMER_MODEL"),
+                                ?description: ::String,
+                                ?required_metrics: Array[
+                                  {
+                                    criterion_name: ::String,
+                                    metric_names: Array[::String]
+                                  }
+                                ],
+                                ?client_token: ::String,
+                                ?tags: Array[
+                                  {
+                                    key: ::String,
+                                    value: ::String
+                                  }
+                                ]
+                              ) -> _CreateLeaderboardResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateLeaderboardResponseSuccess
+
       interface _CreateMlflowAppResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateMlflowAppResponse]
         def arn: () -> ::String
@@ -1902,6 +1972,10 @@ module Aws
                                artifact_store_uri: ::String,
                                role_arn: ::String,
                                ?kms_key_id: ::String,
+                               ?access_control_configuration: {
+                                 status: ("ENABLED" | "DISABLED")?,
+                                 admin_principal_arn: ::String?
+                               },
                                ?model_registration_mode: ("AutoModelRegistrationEnabled" | "AutoModelRegistrationDisabled"),
                                ?weekly_maintenance_window_start: ::String,
                                ?account_default_status: ("ENABLED" | "DISABLED"),
@@ -2082,6 +2156,38 @@ module Aws
                                                         ]
                                                       ) -> _CreateModelExplainabilityJobDefinitionResponseSuccess
                                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateModelExplainabilityJobDefinitionResponseSuccess
+
+      interface _CreateModelMonitorConfigResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateModelMonitorConfigResponse]
+        def model_monitor_config_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#create_model_monitor_config-instance_method
+      def create_model_monitor_config: (
+                                         model_monitor_config_name: ::String,
+                                         monitoring_source: {
+                                           sage_maker_endpoint: {
+                                             endpoint_name: ::String,
+                                             variant_name: ::String?
+                                           }?,
+                                           bedrock_model: {
+                                             model_id: ::String,
+                                             request_metadata: Hash[::String, ::String]?
+                                           }?
+                                         },
+                                         ?evaluation_config: Params::evaluation_config,
+                                         schedule_config: {
+                                           schedule_expression: ::String
+                                         },
+                                         role_arn: ::String,
+                                         ?tags: Array[
+                                           {
+                                             key: ::String,
+                                             value: ::String
+                                           }
+                                         ],
+                                         ?client_token: ::String
+                                       ) -> _CreateModelMonitorConfigResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateModelMonitorConfigResponseSuccess
 
       interface _CreateModelPackageResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateModelPackageOutput]
@@ -2739,7 +2845,15 @@ module Aws
                                   ]?
                                 }?
                               }
-                            ]
+                            ],
+                            ?project_config: {
+                              repository_config: {
+                                code_commit_config: {
+                                  repository_name: ::String
+                                }?
+                              }?,
+                              leaderboard_arn: ::String?
+                            }
                           ) -> _CreateProjectResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateProjectResponseSuccess
 
@@ -3263,6 +3377,16 @@ module Aws
                               ) -> _DeleteAssociationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAssociationResponseSuccess
 
+      interface _DeleteCandidateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteCandidateResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#delete_candidate-instance_method
+      def delete_candidate: (
+                              leaderboard_arn: ::String,
+                              candidate_id: ::String
+                            ) -> _DeleteCandidateResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteCandidateResponseSuccess
+
       interface _DeleteClusterResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteClusterResponse]
         def cluster_arn: () -> ::String
@@ -3496,9 +3620,18 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#delete_job-instance_method
       def delete_job: (
                         job_name: ::String,
-                        job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "DataTransformation")
+                        job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
                       ) -> _DeleteJobResponseSuccess
                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteJobResponseSuccess
+
+      interface _DeleteLeaderboardResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteLeaderboardResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#delete_leaderboard-instance_method
+      def delete_leaderboard: (
+                                arn: ::String
+                              ) -> _DeleteLeaderboardResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteLeaderboardResponseSuccess
 
       interface _DeleteMlflowAppResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteMlflowAppResponse]
@@ -3543,6 +3676,15 @@ module Aws
                                                         job_definition_name: ::String
                                                       ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _DeleteModelMonitorConfigResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteModelMonitorConfigResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#delete_model_monitor_config-instance_method
+      def delete_model_monitor_config: (
+                                         model_monitor_config_name_or_arn: ::String
+                                       ) -> _DeleteModelMonitorConfigResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteModelMonitorConfigResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#delete_model_package-instance_method
       def delete_model_package: (
@@ -4301,6 +4443,7 @@ module Aws
         def explainer_config: () -> Types::ExplainerConfig
         def shadow_production_variants: () -> ::Array[Types::ProductionVariantSummary]
         def metrics_config: () -> Types::MetricsConfig
+        def tracing_config: () -> Types::TracingConfig
         def cross_region_traffic_config: () -> Types::CrossRegionTrafficConfig
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#describe_endpoint-instance_method
@@ -4324,6 +4467,7 @@ module Aws
         def vpc_config: () -> Types::VpcConfig
         def enable_network_isolation: () -> bool
         def metrics_config: () -> Types::MetricsConfig
+        def tracing_config: () -> Types::TracingConfig
         def cross_region_traffic_config: () -> Types::CrossRegionTrafficConfig
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#describe_endpoint_config-instance_method
@@ -4666,7 +4810,7 @@ module Aws
         def job_name: () -> ::String
         def job_arn: () -> ::String
         def role_arn: () -> ::String
-        def job_category: () -> ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "DataTransformation")
+        def job_category: () -> ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
         def job_config_schema_version: () -> ::String
         def job_config_document: () -> ::String
         def creation_time: () -> ::Time
@@ -4681,19 +4825,19 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#describe_job-instance_method
       def describe_job: (
                           job_name: ::String,
-                          job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "DataTransformation")
+                          job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
                         ) -> _DescribeJobResponseSuccess
                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeJobResponseSuccess
 
       interface _DescribeJobSchemaVersionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeJobSchemaVersionResponse]
-        def job_category: () -> ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "DataTransformation")
+        def job_category: () -> ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
         def job_config_schema_version: () -> ::String
         def job_config_schema: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#describe_job_schema_version-instance_method
       def describe_job_schema_version: (
-                                         job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "DataTransformation"),
+                                         job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation"),
                                          ?job_config_schema_version: ::String
                                        ) -> _DescribeJobSchemaVersionResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeJobSchemaVersionResponseSuccess
@@ -4750,6 +4894,7 @@ module Aws
         def mlflow_version: () -> ::String
         def role_arn: () -> ::String
         def kms_key_id: () -> ::String
+        def access_control_configuration: () -> Types::AccessControlConfiguration
         def status: () -> ("Creating" | "Created" | "CreateFailed" | "Updating" | "Updated" | "UpdateFailed" | "Deleting" | "DeleteFailed" | "Deleted")
         def model_registration_mode: () -> ("AutoModelRegistrationEnabled" | "AutoModelRegistrationDisabled")
         def account_default_status: () -> ("ENABLED" | "DISABLED")
@@ -5203,6 +5348,8 @@ module Aws
         def creation_time: () -> ::Time
         def last_modified_time: () -> ::Time
         def last_modified_by: () -> Types::UserContext
+        def project_type: () -> ("CLASSIC" | "STANDARD")
+        def project_config_details: () -> Types::ProjectConfigDetails
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#describe_project-instance_method
       def describe_project: (
@@ -5576,6 +5723,24 @@ module Aws
                                 ) -> _ExtendTrainingPlanResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ExtendTrainingPlanResponseSuccess
 
+      interface _GetCandidateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetCandidateResponse]
+        def candidate_id: () -> ::String
+        def leaderboard_arn: () -> ::String
+        def display_name: () -> ::String
+        def labels: () -> ::Hash[::String, ::String]
+        def candidate_config: () -> Types::LeaderboardCandidateConfig
+        def evaluation_results: () -> ::Array[Types::LeaderboardEvaluationResult]
+        def creation_time: () -> ::Time
+        def last_modified_time: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#get_candidate-instance_method
+      def get_candidate: (
+                           leaderboard_arn: ::String,
+                           candidate_id: ::String
+                         ) -> _GetCandidateResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCandidateResponseSuccess
+
       interface _GetCapacityReservationUsageResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetCapacityReservationUsageResponse]
         def sm_capacity_reservation_id: () -> ::String
@@ -5622,6 +5787,22 @@ module Aws
                                ) -> _GetEndpointPolicyResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetEndpointPolicyResponseSuccess
 
+      interface _GetLeaderboardResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetLeaderboardResponse]
+        def arn: () -> ::String
+        def name: () -> ::String
+        def type: () -> ("CUSTOMER_MODEL")
+        def description: () -> ::String
+        def required_metrics: () -> ::Array[Types::LeaderboardRequiredMetric]
+        def tags: () -> ::Array[Types::Tag]
+        def creation_time: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#get_leaderboard-instance_method
+      def get_leaderboard: (
+                             arn: ::String
+                           ) -> _GetLeaderboardResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetLeaderboardResponseSuccess
+
       interface _GetLineageGroupPolicyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetLineageGroupPolicyResponse]
         def lineage_group_arn: () -> ::String
@@ -5632,6 +5813,53 @@ module Aws
                                       lineage_group_name: ::String
                                     ) -> _GetLineageGroupPolicyResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetLineageGroupPolicyResponseSuccess
+
+      interface _GetModelMonitorConfigResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetModelMonitorConfigResponse]
+        def model_monitor_config_arn: () -> ::String
+        def model_monitor_config_name: () -> ::String
+        def monitoring_source: () -> Types::MonitoringSource
+        def evaluation_config: () -> Types::EvaluationConfig
+        def schedule_config: () -> Types::ModelMonitorScheduleConfig
+        def status: () -> ("Creating" | "Active" | "Inactive" | "Updating" | "Deleting" | "Failed" | "DeleteFailed")
+        def status_reason: () -> ::String
+        def version: () -> ::Integer
+        def role_arn: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#get_model_monitor_config-instance_method
+      def get_model_monitor_config: (
+                                      model_monitor_config_name_or_arn: ::String
+                                    ) -> _GetModelMonitorConfigResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetModelMonitorConfigResponseSuccess
+
+      interface _GetModelMonitorExecutionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetModelMonitorExecutionResponse]
+        def model_monitor_config_arn: () -> ::String
+        def model_monitor_config_name: () -> ::String
+        def config_version: () -> ::Integer
+        def scheduled_at: () -> ::Time
+        def started_at: () -> ::Time
+        def ended_at: () -> ::Time
+        def status: () -> ("Pending" | "InProgress" | "Completed" | "Failed" | "Stopping" | "Stopped")
+        def failure_reason: () -> ::String
+        def reason_code: () -> ("NoTraffic" | "MostlyUnparsable" | "SpansMissingTraceId" | "NoUsableSpans" | "TracesIncomplete" | "SamplingExcludedAll" | "AllUnevaluable" | "TraceFormatNotSupported")
+        def traces_read: () -> ::Integer
+        def traces_sampled: () -> ::Integer
+        def scorer_count: () -> ::Integer
+        def scorer_invocations_run: () -> ::Integer
+        def scorer_invocations_succeeded: () -> ::Integer
+        def scorer_invocations_failed: () -> ::Integer
+        def per_scorer: () -> ::Array[Types::ModelMonitorScorerStat]
+        def eval_criteria_version: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#get_model_monitor_execution-instance_method
+      def get_model_monitor_execution: (
+                                         model_monitor_config_name_or_arn: ::String,
+                                         scheduled_at: ::Time
+                                       ) -> _GetModelMonitorExecutionResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetModelMonitorExecutionResponseSuccess
 
       interface _GetModelPackageGroupPolicyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetModelPackageGroupPolicyOutput]
@@ -5914,6 +6142,29 @@ module Aws
                                ?next_token: ::String
                              ) -> _ListAutoMLJobsResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAutoMLJobsResponseSuccess
+
+      interface _ListCandidatesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCandidatesResponse]
+        def items: () -> ::Array[Types::LeaderboardCandidateSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#list_candidates-instance_method
+      def list_candidates: (
+                             leaderboard_arn: ::String,
+                             ?filters: {
+                               dataset_arn: ::String?,
+                               eval_criteria_arn: ::String?
+                             },
+                             ?sort_by: ("CREATION_TIME" | "METRIC"),
+                             ?sort_metric: {
+                               criterion_name: ::String,
+                               metric_name: ::String
+                             },
+                             ?sort_order: ("ASCENDING" | "DESCENDING"),
+                             ?max_results: ::Integer,
+                             ?next_token: ::String
+                           ) -> _ListCandidatesResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCandidatesResponseSuccess
 
       interface _ListCandidatesForAutoMLJobResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListCandidatesForAutoMLJobResponse]
@@ -6611,7 +6862,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#list_job_schema_versions-instance_method
       def list_job_schema_versions: (
-                                      job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "DataTransformation"),
+                                      job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation"),
                                       ?next_token: ::String,
                                       ?max_results: ::Integer
                                     ) -> _ListJobSchemaVersionsResponseSuccess
@@ -6624,7 +6875,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#list_jobs-instance_method
       def list_jobs: (
-                       job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "DataTransformation"),
+                       job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation"),
                        ?next_token: ::String,
                        ?max_results: ::Integer,
                        ?creation_time_after: ::Time,
@@ -6675,6 +6926,18 @@ module Aws
                                              ?sort_order: ("Ascending" | "Descending")
                                            ) -> _ListLabelingJobsForWorkteamResponseSuccess
                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListLabelingJobsForWorkteamResponseSuccess
+
+      interface _ListLeaderboardsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListLeaderboardsResponse]
+        def items: () -> ::Array[Types::LeaderboardSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#list_leaderboards-instance_method
+      def list_leaderboards: (
+                               ?max_results: ::Integer,
+                               ?next_token: ::String
+                             ) -> _ListLeaderboardsResponseSuccess
+                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListLeaderboardsResponseSuccess
 
       interface _ListLineageGroupsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListLineageGroupsResponse]
@@ -6841,6 +7104,36 @@ module Aws
                                  ?max_results: ::Integer
                                ) -> _ListModelMetadataResponseSuccess
                              | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListModelMetadataResponseSuccess
+
+      interface _ListModelMonitorConfigsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListModelMonitorConfigsResponse]
+        def model_monitor_config_summaries: () -> ::Array[Types::ModelMonitorConfigSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#list_model_monitor_configs-instance_method
+      def list_model_monitor_configs: (
+                                        target_type: ("SageMakerEndpoint" | "BedrockModel"),
+                                        target_name: ::String,
+                                        ?next_token: ::String,
+                                        ?max_results: ::Integer
+                                      ) -> _ListModelMonitorConfigsResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListModelMonitorConfigsResponseSuccess
+
+      interface _ListModelMonitorExecutionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListModelMonitorExecutionsResponse]
+        def model_monitor_execution_summaries: () -> ::Array[Types::ModelMonitorExecutionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#list_model_monitor_executions-instance_method
+      def list_model_monitor_executions: (
+                                           model_monitor_config_name_or_arn: ::String,
+                                           ?status_equals: ("Pending" | "InProgress" | "Completed" | "Failed" | "Stopping" | "Stopped"),
+                                           ?scheduled_after: ::Time,
+                                           ?scheduled_before: ::Time,
+                                           ?next_token: ::String,
+                                           ?max_results: ::Integer
+                                         ) -> _ListModelMonitorExecutionsResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListModelMonitorExecutionsResponseSuccess
 
       interface _ListModelPackageGroupsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListModelPackageGroupsOutput]
@@ -7182,7 +7475,8 @@ module Aws
                            ?name_contains: ::String,
                            ?next_token: ::String,
                            ?sort_by: ("Name" | "CreationTime"),
-                           ?sort_order: ("Ascending" | "Descending")
+                           ?sort_order: ("Ascending" | "Descending"),
+                           ?project_type: ("CLASSIC" | "STANDARD")
                          ) -> _ListProjectsResponseSuccess
                        | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListProjectsResponseSuccess
 
@@ -7525,6 +7819,7 @@ module Aws
                            ?start_arns: Array[::String],
                            ?direction: ("Both" | "Ascendants" | "Descendants"),
                            ?include_edges: bool,
+                           ?include_source: bool,
                            ?filters: {
                              types: Array[::String]?,
                              lineage_types: Array[("TrialComponent" | "Artifact" | "Context" | "Action")]?,
@@ -7861,7 +8156,7 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#stop_job-instance_method
       def stop_job: (
                       job_name: ::String,
-                      job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "DataTransformation")
+                      job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
                     ) -> _StopJobResponseSuccess
                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StopJobResponseSuccess
 
@@ -8460,7 +8755,11 @@ module Aws
                                ?model_registration_mode: ("AutoModelRegistrationEnabled" | "AutoModelRegistrationDisabled"),
                                ?weekly_maintenance_window_start: ::String,
                                ?default_domain_id_list: Array[::String],
-                               ?account_default_status: ("ENABLED" | "DISABLED")
+                               ?account_default_status: ("ENABLED" | "DISABLED"),
+                               ?access_control_configuration: {
+                                 status: ("ENABLED" | "DISABLED")?,
+                                 admin_principal_arn: ::String?
+                               }
                              ) -> _UpdateMlflowAppResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateMlflowAppResponseSuccess
 
@@ -8491,6 +8790,25 @@ module Aws
                                ?model_card_status: ("Draft" | "PendingReview" | "Approved" | "Archived")
                              ) -> _UpdateModelCardResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateModelCardResponseSuccess
+
+      interface _UpdateModelMonitorConfigResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateModelMonitorConfigResponse]
+        def model_monitor_config_arn: () -> ::String
+        def version: () -> ::Integer
+        def status: () -> ("Creating" | "Active" | "Inactive" | "Updating" | "Deleting" | "Failed" | "DeleteFailed")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#update_model_monitor_config-instance_method
+      def update_model_monitor_config: (
+                                         model_monitor_config_name_or_arn: ::String,
+                                         ?evaluation_config: Params::evaluation_config,
+                                         ?schedule_config: {
+                                           schedule_expression: ::String
+                                         },
+                                         ?role_arn: ::String,
+                                         ?enabled: bool,
+                                         ?client_token: ::String
+                                       ) -> _UpdateModelMonitorConfigResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateModelMonitorConfigResponseSuccess
 
       interface _UpdateModelPackageResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateModelPackageOutput]

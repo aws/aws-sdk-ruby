@@ -550,6 +550,118 @@ module Aws::SageMaker
       req.send_request(options)
     end
 
+    # Adds a candidate and its evaluation metrics to a leaderboard, or adds
+    # evaluation metrics to an existing candidate.
+    #
+    # The candidate configuration (`CandidateConfig`) identifies the
+    # candidate. SageMaker derives the `CandidateId` from the configuration,
+    # so the same configuration always produces the same `CandidateId` on a
+    # leaderboard. The display name and labels aren't part of the identity.
+    #
+    # If a candidate with the same configuration already exists on the
+    # leaderboard, `AddCandidate` updates it as follows:
+    #
+    # * Adds the evaluation metrics in the request to the candidate's
+    #   existing metrics.
+    #
+    # * Replaces the candidate's labels if you specify `Labels`. If you
+    #   don't specify `Labels`, the existing labels are kept.
+    #
+    # * Keeps the existing display name. `DisplayName` takes effect only
+    #   when the candidate is created.
+    #
+    # @option params [required, String] :leaderboard_arn
+    #   The Amazon Resource Name (ARN) of the leaderboard to add the candidate
+    #   to.
+    #
+    # @option params [String] :display_name
+    #   A display name for the candidate. SageMaker uses this value only when
+    #   it creates the candidate. If the candidate already exists, SageMaker
+    #   keeps its existing display name. The display name can't contain
+    #   control characters or format characters.
+    #
+    # @option params [Hash<String,String>] :labels
+    #   Key-value pairs that describe the candidate. Labels aren't part of
+    #   the candidate's identity. If the candidate already exists, these
+    #   labels replace its existing labels. To remove all labels, specify an
+    #   empty map. If you don't specify labels, the existing labels are kept.
+    #   Label keys and values can contain only Unicode letters, numbers,
+    #   spaces, and the following characters: `_ . : / = + - @`.
+    #
+    # @option params [required, Types::LeaderboardCandidateConfig] :candidate_config
+    #   The configuration that identifies the candidate. Candidates with the
+    #   same configuration have the same `CandidateId`.
+    #
+    # @option params [required, Array<Types::LeaderboardEvaluationResult>] :evaluation_results
+    #   The evaluation metrics to add to the candidate, grouped by evaluation
+    #   criterion.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier for the request. If you don't
+    #   specify a client token, the Amazon Web Services SDKs and the Amazon
+    #   Web Services CLI generate one for you.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::AddCandidateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::AddCandidateResponse#candidate_id #candidate_id} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.add_candidate({
+    #     leaderboard_arn: "LeaderboardArn", # required
+    #     display_name: "LeaderboardCandidateDisplayName",
+    #     labels: {
+    #       "LeaderboardLabelKey" => "LeaderboardLabelValue",
+    #     },
+    #     candidate_config: { # required
+    #       customer_model_config: {
+    #         model_ref: "LeaderboardModelRef", # required
+    #         dataset_arn: "LeaderboardDatasetArn",
+    #         eval_criteria_arn: "LeaderboardEvalCriteriaArn", # required
+    #         prompt_template_arn: "LeaderboardPromptTemplateArn",
+    #         dimensions: [
+    #           {
+    #             key: "LeaderboardCandidateDimensionKey", # required
+    #             value: "LeaderboardCandidateDimensionValue", # required
+    #           },
+    #         ],
+    #       },
+    #     },
+    #     evaluation_results: [ # required
+    #       {
+    #         criterion_name: "LeaderboardCriterionName", # required
+    #         metrics: { # required
+    #           "LeaderboardMetricName" => 1.0,
+    #         },
+    #         producer: "MLFLOW", # accepts MLFLOW, EXTERNAL
+    #         source_id: "LeaderboardSourceId",
+    #         source_url: "LeaderboardSourceUrl",
+    #         references: {
+    #           "LeaderboardReferenceKey" => "LeaderboardReferenceValue",
+    #         },
+    #         recorded_at: Time.now, # required
+    #         ingested_at: Time.now,
+    #       },
+    #     ],
+    #     client_token: "LeaderboardClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.candidate_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddCandidate AWS API Documentation
+    #
+    # @overload add_candidate(params = {})
+    # @param [Hash] params ({})
+    def add_candidate(params = {}, options = {})
+      req = build_request(:add_candidate, params)
+      req.send_request(options)
+    end
+
     # Adds an in-cluster inference gateway to a global inference gateway.
     # This operation is asynchronous: the in-cluster inference gateway
     # starts in the `ADDING` status. To check its status, call
@@ -4300,7 +4412,7 @@ module Aws::SageMaker
     #         },
     #       ],
     #       studio_web_portal_settings: {
-    #         hidden_ml_tools: ["DataWrangler"], # accepts DataWrangler, FeatureStore, EmrClusters, AutoMl, Experiments, Training, ModelEvaluation, Pipelines, Models, JumpStart, InferenceRecommender, Endpoints, Projects, InferenceOptimization, PerformanceEvaluation, LakeraGuard, Comet, DeepchecksLLMEvaluation, Fiddler, HyperPodClusters, RunningInstances, Datasets, Evaluators
+    #         hidden_ml_tools: ["DataWrangler"], # accepts DataWrangler, FeatureStore, EmrClusters, AutoMl, Experiments, Training, ModelEvaluation, Pipelines, Models, JumpStart, InferenceRecommender, Endpoints, Projects, InferenceOptimization, PerformanceEvaluation, LakeraGuard, Comet, DeepchecksLLMEvaluation, Fiddler, HyperPodClusters, RunningInstances, Datasets, Evaluators, Optimizer
     #         hidden_app_types: ["JupyterServer"], # accepts JupyterServer, KernelGateway, DetailedProfiler, TensorBoard, CodeEditor, JupyterLab, RStudioServerPro, RSessionGateway, Canvas
     #         hidden_instance_types: ["system"], # accepts system, ml.t3.micro, ml.t3.small, ml.t3.medium, ml.t3.large, ml.t3.xlarge, ml.t3.2xlarge, ml.m5.large, ml.m5.xlarge, ml.m5.2xlarge, ml.m5.4xlarge, ml.m5.8xlarge, ml.m5.12xlarge, ml.m5.16xlarge, ml.m5.24xlarge, ml.m5d.large, ml.m5d.xlarge, ml.m5d.2xlarge, ml.m5d.4xlarge, ml.m5d.8xlarge, ml.m5d.12xlarge, ml.m5d.16xlarge, ml.m5d.24xlarge, ml.c5.large, ml.c5.xlarge, ml.c5.2xlarge, ml.c5.4xlarge, ml.c5.9xlarge, ml.c5.12xlarge, ml.c5.18xlarge, ml.c5.24xlarge, ml.p3.2xlarge, ml.p3.8xlarge, ml.p3.16xlarge, ml.p3dn.24xlarge, ml.g4dn.xlarge, ml.g4dn.2xlarge, ml.g4dn.4xlarge, ml.g4dn.8xlarge, ml.g4dn.12xlarge, ml.g4dn.16xlarge, ml.r5.large, ml.r5.xlarge, ml.r5.2xlarge, ml.r5.4xlarge, ml.r5.8xlarge, ml.r5.12xlarge, ml.r5.16xlarge, ml.r5.24xlarge, ml.g5.xlarge, ml.g5.2xlarge, ml.g5.4xlarge, ml.g5.8xlarge, ml.g5.16xlarge, ml.g5.12xlarge, ml.g5.24xlarge, ml.g5.48xlarge, ml.g6.xlarge, ml.g6.2xlarge, ml.g6.4xlarge, ml.g6.8xlarge, ml.g6.12xlarge, ml.g6.16xlarge, ml.g6.24xlarge, ml.g6.48xlarge, ml.g6e.xlarge, ml.g6e.2xlarge, ml.g6e.4xlarge, ml.g6e.8xlarge, ml.g6e.12xlarge, ml.g6e.16xlarge, ml.g6e.24xlarge, ml.g6e.48xlarge, ml.geospatial.interactive, ml.p4d.24xlarge, ml.p4de.24xlarge, ml.trn1.2xlarge, ml.trn1.32xlarge, ml.trn1n.32xlarge, ml.p5.48xlarge, ml.p5en.48xlarge, ml.p6-b200.48xlarge, ml.m6i.large, ml.m6i.xlarge, ml.m6i.2xlarge, ml.m6i.4xlarge, ml.m6i.8xlarge, ml.m6i.12xlarge, ml.m6i.16xlarge, ml.m6i.24xlarge, ml.m6i.32xlarge, ml.m7i.large, ml.m7i.xlarge, ml.m7i.2xlarge, ml.m7i.4xlarge, ml.m7i.8xlarge, ml.m7i.12xlarge, ml.m7i.16xlarge, ml.m7i.24xlarge, ml.m7i.48xlarge, ml.c6i.large, ml.c6i.xlarge, ml.c6i.2xlarge, ml.c6i.4xlarge, ml.c6i.8xlarge, ml.c6i.12xlarge, ml.c6i.16xlarge, ml.c6i.24xlarge, ml.c6i.32xlarge, ml.c7i.large, ml.c7i.xlarge, ml.c7i.2xlarge, ml.c7i.4xlarge, ml.c7i.8xlarge, ml.c7i.12xlarge, ml.c7i.16xlarge, ml.c7i.24xlarge, ml.c7i.48xlarge, ml.r6i.large, ml.r6i.xlarge, ml.r6i.2xlarge, ml.r6i.4xlarge, ml.r6i.8xlarge, ml.r6i.12xlarge, ml.r6i.16xlarge, ml.r6i.24xlarge, ml.r6i.32xlarge, ml.r7i.large, ml.r7i.xlarge, ml.r7i.2xlarge, ml.r7i.4xlarge, ml.r7i.8xlarge, ml.r7i.12xlarge, ml.r7i.16xlarge, ml.r7i.24xlarge, ml.r7i.48xlarge, ml.m6id.large, ml.m6id.xlarge, ml.m6id.2xlarge, ml.m6id.4xlarge, ml.m6id.8xlarge, ml.m6id.12xlarge, ml.m6id.16xlarge, ml.m6id.24xlarge, ml.m6id.32xlarge, ml.c6id.large, ml.c6id.xlarge, ml.c6id.2xlarge, ml.c6id.4xlarge, ml.c6id.8xlarge, ml.c6id.12xlarge, ml.c6id.16xlarge, ml.c6id.24xlarge, ml.c6id.32xlarge, ml.r6id.large, ml.r6id.xlarge, ml.r6id.2xlarge, ml.r6id.4xlarge, ml.r6id.8xlarge, ml.r6id.12xlarge, ml.r6id.16xlarge, ml.r6id.24xlarge, ml.r6id.32xlarge, ml.p5.4xlarge, ml.g7.2xlarge, ml.g7.4xlarge, ml.g7.8xlarge, ml.g7.12xlarge, ml.g7.24xlarge, ml.g7.48xlarge, ml.g7e.2xlarge, ml.g7e.4xlarge, ml.g7e.8xlarge, ml.g7e.12xlarge, ml.g7e.24xlarge, ml.g7e.48xlarge
     #         hidden_sage_maker_image_version_aliases: [
@@ -5014,6 +5126,10 @@ module Aws::SageMaker
     # @option params [Types::MetricsConfig] :metrics_config
     #   The configuration parameters for utilization metrics.
     #
+    # @option params [Types::TracingConfig] :tracing_config
+    #   The configuration for tracing the inference requests that the endpoint
+    #   receives.
+    #
     # @option params [Types::CrossRegionTrafficConfig] :cross_region_traffic_config
     #   The cross-Region traffic cap for the endpoint. The cap limits the
     #   requests per second that the endpoint accepts from inference routers
@@ -5229,6 +5345,12 @@ module Aws::SageMaker
     #       enable_enhanced_metrics: false,
     #       enable_detailed_observability: false,
     #       metric_publish_frequency_in_seconds: 1,
+    #     },
+    #     tracing_config: {
+    #       enable_tracing: false, # required
+    #       initial_sampling_percentage: 1, # required
+    #       large_payload_delivery_s3_uri: "DestinationS3Uri",
+    #       kms_key_id: "KmsKeyId",
     #     },
     #     cross_region_traffic_config: {
     #       max_invocations_per_second_per_instance: 1, # required
@@ -7389,6 +7511,20 @@ module Aws::SageMaker
     # : Transform datasets into the format you need, for example for model
     #   customization.
     #
+    # GapAnalysis
+    #
+    # : Run a gap analysis job. Analyze completed model evaluation results
+    #   against your evaluation criteria to find the records that fail and
+    #   categorize the failures behind model underperformance in your
+    #   domain.
+    #
+    # GenAIEvaluation
+    #
+    # : Evaluate models against evaluation criteria, such as large language
+    #   model (LLM)-as-a-judge evaluators, or score your own pre-generated
+    #   responses. Use this category to check response quality before you
+    #   deploy.
+    #
     # SyntheticDataGeneration
     #
     # : Generate synthetic training and testing datasets from your context
@@ -7453,7 +7589,7 @@ module Aws::SageMaker
     #   resp = client.create_job({
     #     job_name: "JobName", # required
     #     role_arn: "RoleArn", # required
-    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, DataTransformation
+    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, GenAIEvaluation, GapAnalysis, DataTransformation
     #     job_config_schema_version: "JobSchemaVersion", # required
     #     job_config_document: "JobConfigDocument", # required
     #     tags: [
@@ -7784,6 +7920,90 @@ module Aws::SageMaker
       req.send_request(options)
     end
 
+    # Creates a leaderboard. A leaderboard ranks candidates, such as your
+    # models, by the evaluation metrics that you add to it with
+    # `AddCandidate`.
+    #
+    # The leaderboard name must be unique in your account in the current
+    # Region. If a leaderboard with the same name already exists,
+    # `CreateLeaderboard` returns a `ResourceAlreadyExists` error.
+    #
+    # @option params [required, String] :name
+    #   The name of the leaderboard. The name must be unique in your account
+    #   in the current Region.
+    #
+    # @option params [required, String] :type
+    #   The type of the leaderboard. The type determines what kind of
+    #   candidates the leaderboard ranks.
+    #
+    # @option params [String] :description
+    #   A description of the leaderboard.
+    #
+    # @option params [Array<Types::LeaderboardRequiredMetric>] :required_metrics
+    #   The metrics that you expect each candidate on the leaderboard to
+    #   report, grouped by evaluation criterion. SageMaker stores this list
+    #   with the leaderboard and returns it in `GetLeaderboard`.
+    #   `AddCandidate` doesn't check evaluation metrics against this list.
+    #   You can't change the list after you create the leaderboard.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier for the request. If you don't
+    #   specify a client token, the Amazon Web Services SDKs and the Amazon
+    #   Web Services CLI generate one for you.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   Tags to apply to the leaderboard. You can add tags to your leaderboard
+    #   in the same way you add them in other Amazon Web Services services
+    #   that support tagging. For more information about tagging Amazon Web
+    #   Services resources, see [Tagging your Amazon Web Services
+    #   resources][1] in the *Tagging Amazon Web Services Resources User
+    #   Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html
+    #
+    # @return [Types::CreateLeaderboardResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateLeaderboardResponse#arn #arn} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_leaderboard({
+    #     name: "LeaderboardName", # required
+    #     type: "CUSTOMER_MODEL", # required, accepts CUSTOMER_MODEL
+    #     description: "LeaderboardDescription",
+    #     required_metrics: [
+    #       {
+    #         criterion_name: "LeaderboardCriterionName", # required
+    #         metric_names: ["LeaderboardMetricName"], # required
+    #       },
+    #     ],
+    #     client_token: "LeaderboardClientToken",
+    #     tags: [
+    #       {
+    #         key: "TagKey", # required
+    #         value: "TagValue", # required
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateLeaderboard AWS API Documentation
+    #
+    # @overload create_leaderboard(params = {})
+    # @param [Hash] params ({})
+    def create_leaderboard(params = {}, options = {})
+      req = build_request(:create_leaderboard, params)
+      req.send_request(options)
+    end
+
     # Creates an MLflow Tracking Server using a general purpose Amazon S3
     # bucket as the artifact store.
     #
@@ -7804,6 +8024,13 @@ module Aws::SageMaker
     #   The ID of the Amazon Web Services KMS key used to encrypt the data at
     #   rest associated with the MLflow App. If you don't specify a value,
     #   the MLflow App is not encrypted with a customer-managed key.
+    #
+    # @option params [Types::AccessControlConfiguration] :access_control_configuration
+    #   Specifies the fine-grained access control (FGAC) configuration for the
+    #   MLflow App, including whether FGAC is enabled and the Platform Admin.
+    #   To enable FGAC when you create the app, set `Status` to `ENABLED` and
+    #   specify an `AdminPrincipalArn`. If you don't specify this parameter,
+    #   the app doesn't use FGAC.
     #
     # @option params [String] :model_registration_mode
     #   Whether to enable or disable automatic registration of new MLflow
@@ -7842,6 +8069,10 @@ module Aws::SageMaker
     #     artifact_store_uri: "S3Uri", # required
     #     role_arn: "RoleArn", # required
     #     kms_key_id: "KmsKeyId",
+    #     access_control_configuration: {
+    #       status: "ENABLED", # accepts ENABLED, DISABLED
+    #       admin_principal_arn: "RoleArn",
+    #     },
     #     model_registration_mode: "AutoModelRegistrationEnabled", # accepts AutoModelRegistrationEnabled, AutoModelRegistrationDisabled
     #     weekly_maintenance_window_start: "WeeklyMaintenanceWindowStart",
     #     account_default_status: "ENABLED", # accepts ENABLED, DISABLED
@@ -8655,6 +8886,118 @@ module Aws::SageMaker
     # @param [Hash] params ({})
     def create_model_explainability_job_definition(params = {}, options = {})
       req = build_request(:create_model_explainability_job_definition, params)
+      req.send_request(options)
+    end
+
+    # Creates a model monitor configuration.
+    #
+    # The operation runs synchronously and is idempotent. If you retry the
+    # request with the same `ClientToken`, you get the result of the
+    # original request.
+    #
+    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
+    # and is subject to change. This feature is not recommended for
+    # production environments.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :model_monitor_config_name
+    #   The name of the model monitor configuration.
+    #
+    # @option params [required, Types::MonitoringSource] :monitoring_source
+    #   The source that the model monitor configuration monitors.
+    #
+    # @option params [Types::EvaluationConfig] :evaluation_config
+    #   The evaluation monitoring settings. Specify `EvaluationConfig`.
+    #
+    # @option params [required, Types::ModelMonitorScheduleConfig] :schedule_config
+    #   The schedule on which the model monitor configuration runs.
+    #
+    # @option params [required, String] :role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that the model monitor
+    #   configuration uses.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   A list of key-value pairs to apply to the model monitor configuration.
+    #   For information about tagging, see [Tagging Amazon Web Services
+    #   resources][1] in the *Amazon Web Services General Reference*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, you get the result of the original request
+    #   and no error.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateModelMonitorConfigResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateModelMonitorConfigResponse#model_monitor_config_arn #model_monitor_config_arn} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_model_monitor_config({
+    #     model_monitor_config_name: "ModelMonitorConfigName", # required
+    #     monitoring_source: { # required
+    #       sage_maker_endpoint: {
+    #         endpoint_name: "SageMakerEndpointSourceEndpointNameString", # required
+    #         variant_name: "SageMakerEndpointSourceVariantNameString",
+    #       },
+    #       bedrock_model: {
+    #         model_id: "BedrockModelSourceModelIdString", # required
+    #         request_metadata: {
+    #           "BedrockRequestMetadataKey" => "BedrockRequestMetadataValue",
+    #         },
+    #       },
+    #     },
+    #     evaluation_config: {
+    #       eval_criteria: {
+    #         eval_criteria_arn: "EvalCriteriaConfigEvalCriteriaArnString", # required
+    #         eval_criteria_version: "EvalCriteriaConfigEvalCriteriaVersionString",
+    #         sampling: { # required
+    #           sampling_percentage: 1.0, # required
+    #           max_records: 1,
+    #         },
+    #       },
+    #       eval_criteria_list: [
+    #         {
+    #           eval_criteria_arn: "EvalCriteriaConfigEvalCriteriaArnString", # required
+    #           eval_criteria_version: "EvalCriteriaConfigEvalCriteriaVersionString",
+    #           sampling: { # required
+    #             sampling_percentage: 1.0, # required
+    #             max_records: 1,
+    #           },
+    #         },
+    #       ],
+    #     },
+    #     schedule_config: { # required
+    #       schedule_expression: "ModelMonitorScheduleConfigScheduleExpressionString", # required
+    #     },
+    #     role_arn: "RoleArn", # required
+    #     tags: [
+    #       {
+    #         key: "TagKey", # required
+    #         value: "TagValue", # required
+    #       },
+    #     ],
+    #     client_token: "ModelMonitorClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.model_monitor_config_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateModelMonitorConfig AWS API Documentation
+    #
+    # @overload create_model_monitor_config(params = {})
+    # @param [Hash] params ({})
+    def create_model_monitor_config(params = {}, options = {})
+      req = build_request(:create_model_monitor_config, params)
       req.send_request(options)
     end
 
@@ -10833,9 +11176,20 @@ module Aws::SageMaker
       req.send_request(options)
     end
 
-    # Creates a machine learning (ML) project that can contain one or more
-    # templates that set up an ML pipeline from training to deploying an
-    # approved model.
+    # Creates a machine learning (ML) project. You can create the following
+    # types of projects:
+    #
+    # * `CLASSIC` - A project that contains one or more templates that set
+    #   up an ML pipeline from training to deploying an approved model. To
+    #   create a `CLASSIC` project, specify
+    #   `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
+    #
+    # * `STANDARD` - A project that SageMaker sets up with an Amazon Web
+    #   Services CodeCommit repository and a leaderboard. To create a
+    #   `STANDARD` project, specify `ProjectConfig`.
+    #
+    # `STANDARD` projects are available only in the US East (N. Virginia)
+    # and US West (Oregon) Regions.
     #
     # @option params [required, String] :project_name
     #   The name of the project.
@@ -10867,6 +11221,11 @@ module Aws::SageMaker
     # @option params [Array<Types::CreateTemplateProvider>] :template_providers
     #   An array of template provider configurations for creating
     #   infrastructure resources for the project.
+    #
+    # @option params [Types::ProjectConfig] :project_config
+    #   The configuration for a `STANDARD` project. Specify this to create a
+    #   `STANDARD` project. You can't specify `ProjectConfig` together with
+    #   `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
     #
     # @return [Types::CreateProjectOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -10910,6 +11269,14 @@ module Aws::SageMaker
     #         },
     #       },
     #     ],
+    #     project_config: {
+    #       repository_config: {
+    #         code_commit_config: {
+    #           repository_name: "CodeCommitRepositoryName", # required
+    #         },
+    #       },
+    #       leaderboard_arn: "LeaderboardArn",
+    #     },
     #   })
     #
     # @example Response structure
@@ -12584,7 +12951,7 @@ module Aws::SageMaker
     #         },
     #       ],
     #       studio_web_portal_settings: {
-    #         hidden_ml_tools: ["DataWrangler"], # accepts DataWrangler, FeatureStore, EmrClusters, AutoMl, Experiments, Training, ModelEvaluation, Pipelines, Models, JumpStart, InferenceRecommender, Endpoints, Projects, InferenceOptimization, PerformanceEvaluation, LakeraGuard, Comet, DeepchecksLLMEvaluation, Fiddler, HyperPodClusters, RunningInstances, Datasets, Evaluators
+    #         hidden_ml_tools: ["DataWrangler"], # accepts DataWrangler, FeatureStore, EmrClusters, AutoMl, Experiments, Training, ModelEvaluation, Pipelines, Models, JumpStart, InferenceRecommender, Endpoints, Projects, InferenceOptimization, PerformanceEvaluation, LakeraGuard, Comet, DeepchecksLLMEvaluation, Fiddler, HyperPodClusters, RunningInstances, Datasets, Evaluators, Optimizer
     #         hidden_app_types: ["JupyterServer"], # accepts JupyterServer, KernelGateway, DetailedProfiler, TensorBoard, CodeEditor, JupyterLab, RStudioServerPro, RSessionGateway, Canvas
     #         hidden_instance_types: ["system"], # accepts system, ml.t3.micro, ml.t3.small, ml.t3.medium, ml.t3.large, ml.t3.xlarge, ml.t3.2xlarge, ml.m5.large, ml.m5.xlarge, ml.m5.2xlarge, ml.m5.4xlarge, ml.m5.8xlarge, ml.m5.12xlarge, ml.m5.16xlarge, ml.m5.24xlarge, ml.m5d.large, ml.m5d.xlarge, ml.m5d.2xlarge, ml.m5d.4xlarge, ml.m5d.8xlarge, ml.m5d.12xlarge, ml.m5d.16xlarge, ml.m5d.24xlarge, ml.c5.large, ml.c5.xlarge, ml.c5.2xlarge, ml.c5.4xlarge, ml.c5.9xlarge, ml.c5.12xlarge, ml.c5.18xlarge, ml.c5.24xlarge, ml.p3.2xlarge, ml.p3.8xlarge, ml.p3.16xlarge, ml.p3dn.24xlarge, ml.g4dn.xlarge, ml.g4dn.2xlarge, ml.g4dn.4xlarge, ml.g4dn.8xlarge, ml.g4dn.12xlarge, ml.g4dn.16xlarge, ml.r5.large, ml.r5.xlarge, ml.r5.2xlarge, ml.r5.4xlarge, ml.r5.8xlarge, ml.r5.12xlarge, ml.r5.16xlarge, ml.r5.24xlarge, ml.g5.xlarge, ml.g5.2xlarge, ml.g5.4xlarge, ml.g5.8xlarge, ml.g5.16xlarge, ml.g5.12xlarge, ml.g5.24xlarge, ml.g5.48xlarge, ml.g6.xlarge, ml.g6.2xlarge, ml.g6.4xlarge, ml.g6.8xlarge, ml.g6.12xlarge, ml.g6.16xlarge, ml.g6.24xlarge, ml.g6.48xlarge, ml.g6e.xlarge, ml.g6e.2xlarge, ml.g6e.4xlarge, ml.g6e.8xlarge, ml.g6e.12xlarge, ml.g6e.16xlarge, ml.g6e.24xlarge, ml.g6e.48xlarge, ml.geospatial.interactive, ml.p4d.24xlarge, ml.p4de.24xlarge, ml.trn1.2xlarge, ml.trn1.32xlarge, ml.trn1n.32xlarge, ml.p5.48xlarge, ml.p5en.48xlarge, ml.p6-b200.48xlarge, ml.m6i.large, ml.m6i.xlarge, ml.m6i.2xlarge, ml.m6i.4xlarge, ml.m6i.8xlarge, ml.m6i.12xlarge, ml.m6i.16xlarge, ml.m6i.24xlarge, ml.m6i.32xlarge, ml.m7i.large, ml.m7i.xlarge, ml.m7i.2xlarge, ml.m7i.4xlarge, ml.m7i.8xlarge, ml.m7i.12xlarge, ml.m7i.16xlarge, ml.m7i.24xlarge, ml.m7i.48xlarge, ml.c6i.large, ml.c6i.xlarge, ml.c6i.2xlarge, ml.c6i.4xlarge, ml.c6i.8xlarge, ml.c6i.12xlarge, ml.c6i.16xlarge, ml.c6i.24xlarge, ml.c6i.32xlarge, ml.c7i.large, ml.c7i.xlarge, ml.c7i.2xlarge, ml.c7i.4xlarge, ml.c7i.8xlarge, ml.c7i.12xlarge, ml.c7i.16xlarge, ml.c7i.24xlarge, ml.c7i.48xlarge, ml.r6i.large, ml.r6i.xlarge, ml.r6i.2xlarge, ml.r6i.4xlarge, ml.r6i.8xlarge, ml.r6i.12xlarge, ml.r6i.16xlarge, ml.r6i.24xlarge, ml.r6i.32xlarge, ml.r7i.large, ml.r7i.xlarge, ml.r7i.2xlarge, ml.r7i.4xlarge, ml.r7i.8xlarge, ml.r7i.12xlarge, ml.r7i.16xlarge, ml.r7i.24xlarge, ml.r7i.48xlarge, ml.m6id.large, ml.m6id.xlarge, ml.m6id.2xlarge, ml.m6id.4xlarge, ml.m6id.8xlarge, ml.m6id.12xlarge, ml.m6id.16xlarge, ml.m6id.24xlarge, ml.m6id.32xlarge, ml.c6id.large, ml.c6id.xlarge, ml.c6id.2xlarge, ml.c6id.4xlarge, ml.c6id.8xlarge, ml.c6id.12xlarge, ml.c6id.16xlarge, ml.c6id.24xlarge, ml.c6id.32xlarge, ml.r6id.large, ml.r6id.xlarge, ml.r6id.2xlarge, ml.r6id.4xlarge, ml.r6id.8xlarge, ml.r6id.12xlarge, ml.r6id.16xlarge, ml.r6id.24xlarge, ml.r6id.32xlarge, ml.p5.4xlarge, ml.g7.2xlarge, ml.g7.4xlarge, ml.g7.8xlarge, ml.g7.12xlarge, ml.g7.24xlarge, ml.g7.48xlarge, ml.g7e.2xlarge, ml.g7e.4xlarge, ml.g7e.8xlarge, ml.g7e.12xlarge, ml.g7e.24xlarge, ml.g7e.48xlarge
     #         hidden_sage_maker_image_version_aliases: [
@@ -13123,6 +13490,34 @@ module Aws::SageMaker
     # @param [Hash] params ({})
     def delete_association(params = {}, options = {})
       req = build_request(:delete_association, params)
+      req.send_request(options)
+    end
+
+    # Deletes a candidate and all of its evaluation metrics from a
+    # leaderboard.
+    #
+    # @option params [required, String] :leaderboard_arn
+    #   The Amazon Resource Name (ARN) of the leaderboard that the candidate
+    #   belongs to.
+    #
+    # @option params [required, String] :candidate_id
+    #   The ID of the candidate to delete.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_candidate({
+    #     leaderboard_arn: "LeaderboardArn", # required
+    #     candidate_id: "LeaderboardCandidateId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteCandidate AWS API Documentation
+    #
+    # @overload delete_candidate(params = {})
+    # @param [Hash] params ({})
+    def delete_candidate(params = {}, options = {})
+      req = build_request(:delete_candidate, params)
       req.send_request(options)
     end
 
@@ -13989,7 +14384,7 @@ module Aws::SageMaker
     #
     #   resp = client.delete_job({
     #     job_name: "JobName", # required
-    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, DataTransformation
+    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, GenAIEvaluation, GapAnalysis, DataTransformation
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteJob AWS API Documentation
@@ -13998,6 +14393,32 @@ module Aws::SageMaker
     # @param [Hash] params ({})
     def delete_job(params = {}, options = {})
       req = build_request(:delete_job, params)
+      req.send_request(options)
+    end
+
+    # Deletes a leaderboard and its tags.
+    #
+    # You can't delete a leaderboard that has candidates. Delete its
+    # candidates first with `DeleteCandidate`. If the leaderboard still has
+    # candidates, `DeleteLeaderboard` returns a `ConflictException` error.
+    #
+    # @option params [required, String] :arn
+    #   The Amazon Resource Name (ARN) of the leaderboard to delete.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_leaderboard({
+    #     arn: "LeaderboardArn", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteLeaderboard AWS API Documentation
+    #
+    # @overload delete_leaderboard(params = {})
+    # @param [Hash] params ({})
+    def delete_leaderboard(params = {}, options = {})
+      req = build_request(:delete_leaderboard, params)
       req.send_request(options)
     end
 
@@ -14150,6 +14571,43 @@ module Aws::SageMaker
     # @param [Hash] params ({})
     def delete_model_explainability_job_definition(params = {}, options = {})
       req = build_request(:delete_model_explainability_job_definition, params)
+      req.send_request(options)
+    end
+
+    # Deletes a model monitor configuration. You identify the configuration
+    # by its name or Amazon Resource Name (ARN). Deletion is asynchronous:
+    # the status of the configuration changes to `Deleting`, and SageMaker
+    # AI removes the configuration when deletion completes. The response is
+    # empty.
+    #
+    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
+    # and is subject to change. This feature is not recommended for
+    # production environments.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :model_monitor_config_name_or_arn
+    #   The name or Amazon Resource Name (ARN) of the model monitor
+    #   configuration. Specify one of the following:
+    #
+    #   * The name of the model monitor configuration.
+    #
+    #   * The Amazon Resource Name (ARN) of the model monitor configuration.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_model_monitor_config({
+    #     model_monitor_config_name_or_arn: "ModelMonitorConfigNameOrArn", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteModelMonitorConfig AWS API Documentation
+    #
+    # @overload delete_model_monitor_config(params = {})
+    # @param [Hash] params ({})
+    def delete_model_monitor_config(params = {}, options = {})
+      req = build_request(:delete_model_monitor_config, params)
       req.send_request(options)
     end
 
@@ -17083,7 +17541,7 @@ module Aws::SageMaker
     #   resp.default_user_settings.custom_file_system_configs[0].s3_file_system_config.mount_path #=> String
     #   resp.default_user_settings.custom_file_system_configs[0].s3_file_system_config.s3_uri #=> String
     #   resp.default_user_settings.studio_web_portal_settings.hidden_ml_tools #=> Array
-    #   resp.default_user_settings.studio_web_portal_settings.hidden_ml_tools[0] #=> String, one of "DataWrangler", "FeatureStore", "EmrClusters", "AutoMl", "Experiments", "Training", "ModelEvaluation", "Pipelines", "Models", "JumpStart", "InferenceRecommender", "Endpoints", "Projects", "InferenceOptimization", "PerformanceEvaluation", "LakeraGuard", "Comet", "DeepchecksLLMEvaluation", "Fiddler", "HyperPodClusters", "RunningInstances", "Datasets", "Evaluators"
+    #   resp.default_user_settings.studio_web_portal_settings.hidden_ml_tools[0] #=> String, one of "DataWrangler", "FeatureStore", "EmrClusters", "AutoMl", "Experiments", "Training", "ModelEvaluation", "Pipelines", "Models", "JumpStart", "InferenceRecommender", "Endpoints", "Projects", "InferenceOptimization", "PerformanceEvaluation", "LakeraGuard", "Comet", "DeepchecksLLMEvaluation", "Fiddler", "HyperPodClusters", "RunningInstances", "Datasets", "Evaluators", "Optimizer"
     #   resp.default_user_settings.studio_web_portal_settings.hidden_app_types #=> Array
     #   resp.default_user_settings.studio_web_portal_settings.hidden_app_types[0] #=> String, one of "JupyterServer", "KernelGateway", "DetailedProfiler", "TensorBoard", "CodeEditor", "JupyterLab", "RStudioServerPro", "RSessionGateway", "Canvas"
     #   resp.default_user_settings.studio_web_portal_settings.hidden_instance_types #=> Array
@@ -17357,6 +17815,7 @@ module Aws::SageMaker
     #   * {Types::DescribeEndpointOutput#explainer_config #explainer_config} => Types::ExplainerConfig
     #   * {Types::DescribeEndpointOutput#shadow_production_variants #shadow_production_variants} => Array&lt;Types::ProductionVariantSummary&gt;
     #   * {Types::DescribeEndpointOutput#metrics_config #metrics_config} => Types::MetricsConfig
+    #   * {Types::DescribeEndpointOutput#tracing_config #tracing_config} => Types::TracingConfig
     #   * {Types::DescribeEndpointOutput#cross_region_traffic_config #cross_region_traffic_config} => Types::CrossRegionTrafficConfig
     #
     # @example Request syntax with placeholder values
@@ -17595,6 +18054,10 @@ module Aws::SageMaker
     #   resp.metrics_config.enable_enhanced_metrics #=> Boolean
     #   resp.metrics_config.enable_detailed_observability #=> Boolean
     #   resp.metrics_config.metric_publish_frequency_in_seconds #=> Integer
+    #   resp.tracing_config.enable_tracing #=> Boolean
+    #   resp.tracing_config.initial_sampling_percentage #=> Integer
+    #   resp.tracing_config.large_payload_delivery_s3_uri #=> String
+    #   resp.tracing_config.kms_key_id #=> String
     #   resp.cross_region_traffic_config.max_invocations_per_second_per_instance #=> Integer
     #   resp.cross_region_traffic_config.max_cross_region_percent_per_endpoint #=> Integer
     #
@@ -17634,6 +18097,7 @@ module Aws::SageMaker
     #   * {Types::DescribeEndpointConfigOutput#vpc_config #vpc_config} => Types::VpcConfig
     #   * {Types::DescribeEndpointConfigOutput#enable_network_isolation #enable_network_isolation} => Boolean
     #   * {Types::DescribeEndpointConfigOutput#metrics_config #metrics_config} => Types::MetricsConfig
+    #   * {Types::DescribeEndpointConfigOutput#tracing_config #tracing_config} => Types::TracingConfig
     #   * {Types::DescribeEndpointConfigOutput#cross_region_traffic_config #cross_region_traffic_config} => Types::CrossRegionTrafficConfig
     #
     # @example Request syntax with placeholder values
@@ -17770,6 +18234,10 @@ module Aws::SageMaker
     #   resp.metrics_config.enable_enhanced_metrics #=> Boolean
     #   resp.metrics_config.enable_detailed_observability #=> Boolean
     #   resp.metrics_config.metric_publish_frequency_in_seconds #=> Integer
+    #   resp.tracing_config.enable_tracing #=> Boolean
+    #   resp.tracing_config.initial_sampling_percentage #=> Integer
+    #   resp.tracing_config.large_payload_delivery_s3_uri #=> String
+    #   resp.tracing_config.kms_key_id #=> String
     #   resp.cross_region_traffic_config.max_invocations_per_second_per_instance #=> Integer
     #   resp.cross_region_traffic_config.max_cross_region_percent_per_endpoint #=> Integer
     #
@@ -19148,7 +19616,7 @@ module Aws::SageMaker
     #
     #   resp = client.describe_job({
     #     job_name: "JobName", # required
-    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, DataTransformation
+    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, GenAIEvaluation, GapAnalysis, DataTransformation
     #   })
     #
     # @example Response structure
@@ -19156,7 +19624,7 @@ module Aws::SageMaker
     #   resp.job_name #=> String
     #   resp.job_arn #=> String
     #   resp.role_arn #=> String
-    #   resp.job_category #=> String, one of "AgentRFT", "SyntheticDataGeneration", "DataQualityEvaluation", "AgentRFTEvaluation", "DataTransformation"
+    #   resp.job_category #=> String, one of "AgentRFT", "SyntheticDataGeneration", "DataQualityEvaluation", "AgentRFTEvaluation", "GenAIEvaluation", "GapAnalysis", "DataTransformation"
     #   resp.job_config_schema_version #=> String
     #   resp.job_config_document #=> String
     #   resp.creation_time #=> Time
@@ -19211,13 +19679,13 @@ module Aws::SageMaker
     # @example Request syntax with placeholder values
     #
     #   resp = client.describe_job_schema_version({
-    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, DataTransformation
+    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, GenAIEvaluation, GapAnalysis, DataTransformation
     #     job_config_schema_version: "JobSchemaVersion",
     #   })
     #
     # @example Response structure
     #
-    #   resp.job_category #=> String, one of "AgentRFT", "SyntheticDataGeneration", "DataQualityEvaluation", "AgentRFTEvaluation", "DataTransformation"
+    #   resp.job_category #=> String, one of "AgentRFT", "SyntheticDataGeneration", "DataQualityEvaluation", "AgentRFTEvaluation", "GenAIEvaluation", "GapAnalysis", "DataTransformation"
     #   resp.job_config_schema_version #=> String
     #   resp.job_config_schema #=> String
     #
@@ -19397,6 +19865,7 @@ module Aws::SageMaker
     #   * {Types::DescribeMlflowAppResponse#mlflow_version #mlflow_version} => String
     #   * {Types::DescribeMlflowAppResponse#role_arn #role_arn} => String
     #   * {Types::DescribeMlflowAppResponse#kms_key_id #kms_key_id} => String
+    #   * {Types::DescribeMlflowAppResponse#access_control_configuration #access_control_configuration} => Types::AccessControlConfiguration
     #   * {Types::DescribeMlflowAppResponse#status #status} => String
     #   * {Types::DescribeMlflowAppResponse#model_registration_mode #model_registration_mode} => String
     #   * {Types::DescribeMlflowAppResponse#account_default_status #account_default_status} => String
@@ -19422,6 +19891,8 @@ module Aws::SageMaker
     #   resp.mlflow_version #=> String
     #   resp.role_arn #=> String
     #   resp.kms_key_id #=> String
+    #   resp.access_control_configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.access_control_configuration.admin_principal_arn #=> String
     #   resp.status #=> String, one of "Creating", "Created", "CreateFailed", "Updating", "Updated", "UpdateFailed", "Deleting", "DeleteFailed", "Deleted"
     #   resp.model_registration_mode #=> String, one of "AutoModelRegistrationEnabled", "AutoModelRegistrationDisabled"
     #   resp.account_default_status #=> String, one of "ENABLED", "DISABLED"
@@ -21182,6 +21653,8 @@ module Aws::SageMaker
     #   * {Types::DescribeProjectOutput#creation_time #creation_time} => Time
     #   * {Types::DescribeProjectOutput#last_modified_time #last_modified_time} => Time
     #   * {Types::DescribeProjectOutput#last_modified_by #last_modified_by} => Types::UserContext
+    #   * {Types::DescribeProjectOutput#project_type #project_type} => String
+    #   * {Types::DescribeProjectOutput#project_config_details #project_config_details} => Types::ProjectConfigDetails
     #
     # @example Request syntax with placeholder values
     #
@@ -21228,6 +21701,11 @@ module Aws::SageMaker
     #   resp.last_modified_by.iam_identity.arn #=> String
     #   resp.last_modified_by.iam_identity.principal_id #=> String
     #   resp.last_modified_by.iam_identity.source_identity #=> String
+    #   resp.project_type #=> String, one of "CLASSIC", "STANDARD"
+    #   resp.project_config_details.repository_config.code_commit_config.repository_name #=> String
+    #   resp.project_config_details.repository_url #=> String
+    #   resp.project_config_details.leaderboard_arn #=> String
+    #   resp.project_config_details.status_message #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeProject AWS API Documentation
     #
@@ -22392,7 +22870,7 @@ module Aws::SageMaker
     #   resp.user_settings.custom_file_system_configs[0].s3_file_system_config.mount_path #=> String
     #   resp.user_settings.custom_file_system_configs[0].s3_file_system_config.s3_uri #=> String
     #   resp.user_settings.studio_web_portal_settings.hidden_ml_tools #=> Array
-    #   resp.user_settings.studio_web_portal_settings.hidden_ml_tools[0] #=> String, one of "DataWrangler", "FeatureStore", "EmrClusters", "AutoMl", "Experiments", "Training", "ModelEvaluation", "Pipelines", "Models", "JumpStart", "InferenceRecommender", "Endpoints", "Projects", "InferenceOptimization", "PerformanceEvaluation", "LakeraGuard", "Comet", "DeepchecksLLMEvaluation", "Fiddler", "HyperPodClusters", "RunningInstances", "Datasets", "Evaluators"
+    #   resp.user_settings.studio_web_portal_settings.hidden_ml_tools[0] #=> String, one of "DataWrangler", "FeatureStore", "EmrClusters", "AutoMl", "Experiments", "Training", "ModelEvaluation", "Pipelines", "Models", "JumpStart", "InferenceRecommender", "Endpoints", "Projects", "InferenceOptimization", "PerformanceEvaluation", "LakeraGuard", "Comet", "DeepchecksLLMEvaluation", "Fiddler", "HyperPodClusters", "RunningInstances", "Datasets", "Evaluators", "Optimizer"
     #   resp.user_settings.studio_web_portal_settings.hidden_app_types #=> Array
     #   resp.user_settings.studio_web_portal_settings.hidden_app_types[0] #=> String, one of "JupyterServer", "KernelGateway", "DetailedProfiler", "TensorBoard", "CodeEditor", "JupyterLab", "RStudioServerPro", "RSessionGateway", "Canvas"
     #   resp.user_settings.studio_web_portal_settings.hidden_instance_types #=> Array
@@ -22708,6 +23186,71 @@ module Aws::SageMaker
       req.send_request(options)
     end
 
+    # Returns information about a candidate on a leaderboard, including all
+    # of its evaluation metrics.
+    #
+    # @option params [required, String] :leaderboard_arn
+    #   The Amazon Resource Name (ARN) of the leaderboard that the candidate
+    #   belongs to.
+    #
+    # @option params [required, String] :candidate_id
+    #   The ID of the candidate.
+    #
+    # @return [Types::GetCandidateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetCandidateResponse#candidate_id #candidate_id} => String
+    #   * {Types::GetCandidateResponse#leaderboard_arn #leaderboard_arn} => String
+    #   * {Types::GetCandidateResponse#display_name #display_name} => String
+    #   * {Types::GetCandidateResponse#labels #labels} => Hash&lt;String,String&gt;
+    #   * {Types::GetCandidateResponse#candidate_config #candidate_config} => Types::LeaderboardCandidateConfig
+    #   * {Types::GetCandidateResponse#evaluation_results #evaluation_results} => Array&lt;Types::LeaderboardEvaluationResult&gt;
+    #   * {Types::GetCandidateResponse#creation_time #creation_time} => Time
+    #   * {Types::GetCandidateResponse#last_modified_time #last_modified_time} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_candidate({
+    #     leaderboard_arn: "LeaderboardArn", # required
+    #     candidate_id: "LeaderboardCandidateId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.candidate_id #=> String
+    #   resp.leaderboard_arn #=> String
+    #   resp.display_name #=> String
+    #   resp.labels #=> Hash
+    #   resp.labels["LeaderboardLabelKey"] #=> String
+    #   resp.candidate_config.customer_model_config.model_ref #=> String
+    #   resp.candidate_config.customer_model_config.dataset_arn #=> String
+    #   resp.candidate_config.customer_model_config.eval_criteria_arn #=> String
+    #   resp.candidate_config.customer_model_config.prompt_template_arn #=> String
+    #   resp.candidate_config.customer_model_config.dimensions #=> Array
+    #   resp.candidate_config.customer_model_config.dimensions[0].key #=> String
+    #   resp.candidate_config.customer_model_config.dimensions[0].value #=> String
+    #   resp.evaluation_results #=> Array
+    #   resp.evaluation_results[0].criterion_name #=> String
+    #   resp.evaluation_results[0].metrics #=> Hash
+    #   resp.evaluation_results[0].metrics["LeaderboardMetricName"] #=> Float
+    #   resp.evaluation_results[0].producer #=> String, one of "MLFLOW", "EXTERNAL"
+    #   resp.evaluation_results[0].source_id #=> String
+    #   resp.evaluation_results[0].source_url #=> String
+    #   resp.evaluation_results[0].references #=> Hash
+    #   resp.evaluation_results[0].references["LeaderboardReferenceKey"] #=> String
+    #   resp.evaluation_results[0].recorded_at #=> Time
+    #   resp.evaluation_results[0].ingested_at #=> Time
+    #   resp.creation_time #=> Time
+    #   resp.last_modified_time #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCandidate AWS API Documentation
+    #
+    # @overload get_candidate(params = {})
+    # @param [Hash] params ({})
+    def get_candidate(params = {}, options = {})
+      req = build_request(:get_candidate, params)
+      req.send_request(options)
+    end
+
     # Returns the number of instances in use from a SageMaker Capacity
     # Reservation, for each account that uses them.
     #
@@ -22858,6 +23401,51 @@ module Aws::SageMaker
       req.send_request(options)
     end
 
+    # Returns information about a leaderboard.
+    #
+    # @option params [required, String] :arn
+    #   The Amazon Resource Name (ARN) of the leaderboard.
+    #
+    # @return [Types::GetLeaderboardResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetLeaderboardResponse#arn #arn} => String
+    #   * {Types::GetLeaderboardResponse#name #name} => String
+    #   * {Types::GetLeaderboardResponse#type #type} => String
+    #   * {Types::GetLeaderboardResponse#description #description} => String
+    #   * {Types::GetLeaderboardResponse#required_metrics #required_metrics} => Array&lt;Types::LeaderboardRequiredMetric&gt;
+    #   * {Types::GetLeaderboardResponse#tags #tags} => Array&lt;Types::Tag&gt;
+    #   * {Types::GetLeaderboardResponse#creation_time #creation_time} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_leaderboard({
+    #     arn: "LeaderboardArn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.arn #=> String
+    #   resp.name #=> String
+    #   resp.type #=> String, one of "CUSTOMER_MODEL"
+    #   resp.description #=> String
+    #   resp.required_metrics #=> Array
+    #   resp.required_metrics[0].criterion_name #=> String
+    #   resp.required_metrics[0].metric_names #=> Array
+    #   resp.required_metrics[0].metric_names[0] #=> String
+    #   resp.tags #=> Array
+    #   resp.tags[0].key #=> String
+    #   resp.tags[0].value #=> String
+    #   resp.creation_time #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetLeaderboard AWS API Documentation
+    #
+    # @overload get_leaderboard(params = {})
+    # @param [Hash] params ({})
+    def get_leaderboard(params = {}, options = {})
+      req = build_request(:get_leaderboard, params)
+      req.send_request(options)
+    end
+
     # The resource policy for the lineage group.
     #
     # @option params [required, String] :lineage_group_name
@@ -22885,6 +23473,161 @@ module Aws::SageMaker
     # @param [Hash] params ({})
     def get_lineage_group_policy(params = {}, options = {})
       req = build_request(:get_lineage_group_policy, params)
+      req.send_request(options)
+    end
+
+    # Returns information about a model monitor configuration. You identify
+    # the configuration by its name or Amazon Resource Name (ARN).
+    #
+    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
+    # and is subject to change. This feature is not recommended for
+    # production environments.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :model_monitor_config_name_or_arn
+    #   The name or Amazon Resource Name (ARN) of the model monitor
+    #   configuration. Specify one of the following:
+    #
+    #   * The name of the model monitor configuration.
+    #
+    #   * The Amazon Resource Name (ARN) of the model monitor configuration.
+    #
+    # @return [Types::GetModelMonitorConfigResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetModelMonitorConfigResponse#model_monitor_config_arn #model_monitor_config_arn} => String
+    #   * {Types::GetModelMonitorConfigResponse#model_monitor_config_name #model_monitor_config_name} => String
+    #   * {Types::GetModelMonitorConfigResponse#monitoring_source #monitoring_source} => Types::MonitoringSource
+    #   * {Types::GetModelMonitorConfigResponse#evaluation_config #evaluation_config} => Types::EvaluationConfig
+    #   * {Types::GetModelMonitorConfigResponse#schedule_config #schedule_config} => Types::ModelMonitorScheduleConfig
+    #   * {Types::GetModelMonitorConfigResponse#status #status} => String
+    #   * {Types::GetModelMonitorConfigResponse#status_reason #status_reason} => String
+    #   * {Types::GetModelMonitorConfigResponse#version #version} => Integer
+    #   * {Types::GetModelMonitorConfigResponse#role_arn #role_arn} => String
+    #   * {Types::GetModelMonitorConfigResponse#created_at #created_at} => Time
+    #   * {Types::GetModelMonitorConfigResponse#updated_at #updated_at} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_model_monitor_config({
+    #     model_monitor_config_name_or_arn: "ModelMonitorConfigNameOrArn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.model_monitor_config_arn #=> String
+    #   resp.model_monitor_config_name #=> String
+    #   resp.monitoring_source.sage_maker_endpoint.endpoint_name #=> String
+    #   resp.monitoring_source.sage_maker_endpoint.variant_name #=> String
+    #   resp.monitoring_source.bedrock_model.model_id #=> String
+    #   resp.monitoring_source.bedrock_model.request_metadata #=> Hash
+    #   resp.monitoring_source.bedrock_model.request_metadata["BedrockRequestMetadataKey"] #=> String
+    #   resp.evaluation_config.eval_criteria.eval_criteria_arn #=> String
+    #   resp.evaluation_config.eval_criteria.eval_criteria_version #=> String
+    #   resp.evaluation_config.eval_criteria.sampling.sampling_percentage #=> Float
+    #   resp.evaluation_config.eval_criteria.sampling.max_records #=> Integer
+    #   resp.evaluation_config.eval_criteria_list #=> Array
+    #   resp.evaluation_config.eval_criteria_list[0].eval_criteria_arn #=> String
+    #   resp.evaluation_config.eval_criteria_list[0].eval_criteria_version #=> String
+    #   resp.evaluation_config.eval_criteria_list[0].sampling.sampling_percentage #=> Float
+    #   resp.evaluation_config.eval_criteria_list[0].sampling.max_records #=> Integer
+    #   resp.schedule_config.schedule_expression #=> String
+    #   resp.status #=> String, one of "Creating", "Active", "Inactive", "Updating", "Deleting", "Failed", "DeleteFailed"
+    #   resp.status_reason #=> String
+    #   resp.version #=> Integer
+    #   resp.role_arn #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorConfig AWS API Documentation
+    #
+    # @overload get_model_monitor_config(params = {})
+    # @param [Hash] params ({})
+    def get_model_monitor_config(params = {}, options = {})
+      req = build_request(:get_model_monitor_config, params)
+      req.send_request(options)
+    end
+
+    # Returns information about one execution of a model monitor
+    # configuration. You identify the execution by the name or Amazon
+    # Resource Name (ARN) of the configuration and the time that the
+    # execution was scheduled to run.
+    #
+    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
+    # and is subject to change. This feature is not recommended for
+    # production environments.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :model_monitor_config_name_or_arn
+    #   The name or Amazon Resource Name (ARN) of the model monitor
+    #   configuration. Specify one of the following:
+    #
+    #   * The name of the model monitor configuration.
+    #
+    #   * The Amazon Resource Name (ARN) of the model monitor configuration.
+    #
+    # @option params [required, Time,DateTime,Date,Integer,String] :scheduled_at
+    #   The date and time that the execution was scheduled to run.
+    #
+    # @return [Types::GetModelMonitorExecutionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetModelMonitorExecutionResponse#model_monitor_config_arn #model_monitor_config_arn} => String
+    #   * {Types::GetModelMonitorExecutionResponse#model_monitor_config_name #model_monitor_config_name} => String
+    #   * {Types::GetModelMonitorExecutionResponse#config_version #config_version} => Integer
+    #   * {Types::GetModelMonitorExecutionResponse#scheduled_at #scheduled_at} => Time
+    #   * {Types::GetModelMonitorExecutionResponse#started_at #started_at} => Time
+    #   * {Types::GetModelMonitorExecutionResponse#ended_at #ended_at} => Time
+    #   * {Types::GetModelMonitorExecutionResponse#status #status} => String
+    #   * {Types::GetModelMonitorExecutionResponse#failure_reason #failure_reason} => String
+    #   * {Types::GetModelMonitorExecutionResponse#reason_code #reason_code} => String
+    #   * {Types::GetModelMonitorExecutionResponse#traces_read #traces_read} => Integer
+    #   * {Types::GetModelMonitorExecutionResponse#traces_sampled #traces_sampled} => Integer
+    #   * {Types::GetModelMonitorExecutionResponse#scorer_count #scorer_count} => Integer
+    #   * {Types::GetModelMonitorExecutionResponse#scorer_invocations_run #scorer_invocations_run} => Integer
+    #   * {Types::GetModelMonitorExecutionResponse#scorer_invocations_succeeded #scorer_invocations_succeeded} => Integer
+    #   * {Types::GetModelMonitorExecutionResponse#scorer_invocations_failed #scorer_invocations_failed} => Integer
+    #   * {Types::GetModelMonitorExecutionResponse#per_scorer #per_scorer} => Array&lt;Types::ModelMonitorScorerStat&gt;
+    #   * {Types::GetModelMonitorExecutionResponse#eval_criteria_version #eval_criteria_version} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_model_monitor_execution({
+    #     model_monitor_config_name_or_arn: "ModelMonitorConfigNameOrArn", # required
+    #     scheduled_at: Time.now, # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.model_monitor_config_arn #=> String
+    #   resp.model_monitor_config_name #=> String
+    #   resp.config_version #=> Integer
+    #   resp.scheduled_at #=> Time
+    #   resp.started_at #=> Time
+    #   resp.ended_at #=> Time
+    #   resp.status #=> String, one of "Pending", "InProgress", "Completed", "Failed", "Stopping", "Stopped"
+    #   resp.failure_reason #=> String
+    #   resp.reason_code #=> String, one of "NoTraffic", "MostlyUnparsable", "SpansMissingTraceId", "NoUsableSpans", "TracesIncomplete", "SamplingExcludedAll", "AllUnevaluable", "TraceFormatNotSupported"
+    #   resp.traces_read #=> Integer
+    #   resp.traces_sampled #=> Integer
+    #   resp.scorer_count #=> Integer
+    #   resp.scorer_invocations_run #=> Integer
+    #   resp.scorer_invocations_succeeded #=> Integer
+    #   resp.scorer_invocations_failed #=> Integer
+    #   resp.per_scorer #=> Array
+    #   resp.per_scorer[0].evaluator_arn #=> String
+    #   resp.per_scorer[0].scorer_invocations_run #=> Integer
+    #   resp.per_scorer[0].scorer_invocations_succeeded #=> Integer
+    #   resp.per_scorer[0].scorer_invocations_failed #=> Integer
+    #   resp.per_scorer[0].failure_kind #=> String
+    #   resp.eval_criteria_version #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorExecution AWS API Documentation
+    #
+    # @overload get_model_monitor_execution(params = {})
+    # @param [Hash] params ({})
+    def get_model_monitor_execution(params = {}, options = {})
+      req = build_request(:get_model_monitor_execution, params)
       req.send_request(options)
     end
 
@@ -23979,6 +24722,104 @@ module Aws::SageMaker
     # @param [Hash] params ({})
     def list_auto_ml_jobs(params = {}, options = {})
       req = build_request(:list_auto_ml_jobs, params)
+      req.send_request(options)
+    end
+
+    # Lists the candidates on a leaderboard. You can filter the candidates
+    # by dataset or by evaluation criteria, and sort them by creation time
+    # or by a metric.
+    #
+    # For each evaluation criterion, `ListCandidates` returns the metrics
+    # from the candidate's most recent evaluation run. To get all of a
+    # candidate's evaluation metrics, use `GetCandidate`.
+    #
+    # Changes that you make with `AddCandidate` or `DeleteCandidate` can
+    # take a short time to appear in `ListCandidates` results.
+    #
+    # @option params [required, String] :leaderboard_arn
+    #   The Amazon Resource Name (ARN) of the leaderboard.
+    #
+    # @option params [Types::LeaderboardCandidateFilters] :filters
+    #   Filters that return only the candidates that match all of the filter
+    #   values that you specify.
+    #
+    # @option params [String] :sort_by
+    #   The field to sort the candidates by. If you specify `METRIC`, you must
+    #   also specify `SortMetric`. If you don't specify `SortBy`, the
+    #   candidates are sorted by `CandidateId`.
+    #
+    # @option params [Types::LeaderboardSortMetric] :sort_metric
+    #   The metric to sort the candidates by. Required when `SortBy` is
+    #   `METRIC`. The response includes only the candidates whose most recent
+    #   evaluation run reports this metric.
+    #
+    # @option params [String] :sort_order
+    #   The sort order. The default is `DESCENDING`.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of candidates to return in the response. The
+    #   default is 20.
+    #
+    # @option params [String] :next_token
+    #   If the result of the previous `ListCandidates` request was truncated,
+    #   the response includes a `NextToken`. To retrieve the next set of
+    #   candidates, use the token in the next request. Use the same `Filters`,
+    #   `SortBy`, `SortMetric`, and `SortOrder` as in the previous request.
+    #   Otherwise, `ListCandidates` returns a `ValidationException` error.
+    #
+    # @return [Types::ListCandidatesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListCandidatesResponse#items #items} => Array&lt;Types::LeaderboardCandidateSummary&gt;
+    #   * {Types::ListCandidatesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_candidates({
+    #     leaderboard_arn: "LeaderboardArn", # required
+    #     filters: {
+    #       dataset_arn: "LeaderboardDatasetArn",
+    #       eval_criteria_arn: "LeaderboardEvalCriteriaArn",
+    #     },
+    #     sort_by: "CREATION_TIME", # accepts CREATION_TIME, METRIC
+    #     sort_metric: {
+    #       criterion_name: "LeaderboardCriterionName", # required
+    #       metric_name: "LeaderboardMetricName", # required
+    #     },
+    #     sort_order: "ASCENDING", # accepts ASCENDING, DESCENDING
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].candidate_id #=> String
+    #   resp.items[0].display_name #=> String
+    #   resp.items[0].labels #=> Hash
+    #   resp.items[0].labels["LeaderboardLabelKey"] #=> String
+    #   resp.items[0].candidate_config.customer_model_config.model_ref #=> String
+    #   resp.items[0].candidate_config.customer_model_config.dataset_arn #=> String
+    #   resp.items[0].candidate_config.customer_model_config.eval_criteria_arn #=> String
+    #   resp.items[0].candidate_config.customer_model_config.prompt_template_arn #=> String
+    #   resp.items[0].candidate_config.customer_model_config.dimensions #=> Array
+    #   resp.items[0].candidate_config.customer_model_config.dimensions[0].key #=> String
+    #   resp.items[0].candidate_config.customer_model_config.dimensions[0].value #=> String
+    #   resp.items[0].evaluation_results #=> Array
+    #   resp.items[0].evaluation_results[0].criterion_name #=> String
+    #   resp.items[0].evaluation_results[0].metrics #=> Hash
+    #   resp.items[0].evaluation_results[0].metrics["LeaderboardMetricName"] #=> Float
+    #   resp.items[0].evaluation_results[0].source_id #=> String
+    #   resp.items[0].evaluation_results[0].recorded_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCandidates AWS API Documentation
+    #
+    # @overload list_candidates(params = {})
+    # @param [Hash] params ({})
+    def list_candidates(params = {}, options = {})
+      req = build_request(:list_candidates, params)
       req.send_request(options)
     end
 
@@ -27001,7 +27842,7 @@ module Aws::SageMaker
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_job_schema_versions({
-    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, DataTransformation
+    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, GenAIEvaluation, GapAnalysis, DataTransformation
     #     next_token: "NextToken",
     #     max_results: 1,
     #   })
@@ -27079,7 +27920,7 @@ module Aws::SageMaker
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_jobs({
-    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, DataTransformation
+    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, GenAIEvaluation, GapAnalysis, DataTransformation
     #     next_token: "NextToken",
     #     max_results: 1,
     #     creation_time_after: Time.now,
@@ -27098,7 +27939,7 @@ module Aws::SageMaker
     #   resp.job_summaries #=> Array
     #   resp.job_summaries[0].job_arn #=> String
     #   resp.job_summaries[0].job_name #=> String
-    #   resp.job_summaries[0].job_category #=> String, one of "AgentRFT", "SyntheticDataGeneration", "DataQualityEvaluation", "AgentRFTEvaluation", "DataTransformation"
+    #   resp.job_summaries[0].job_category #=> String, one of "AgentRFT", "SyntheticDataGeneration", "DataQualityEvaluation", "AgentRFTEvaluation", "GenAIEvaluation", "GapAnalysis", "DataTransformation"
     #   resp.job_summaries[0].job_status #=> String, one of "InProgress", "Completed", "Failed", "Stopping", "Stopped", "Deleting", "DeleteFailed"
     #   resp.job_summaries[0].job_secondary_status #=> String, one of "Starting", "Downloading", "Training", "Uploading", "Stopping", "Stopped", "MaxRuntimeExceeded", "Interrupted", "Failed", "Completed", "Restarting", "Pending", "Generating", "PartialGeneration", "Evaluating", "Validating", "Preparing", "Executing", "Publishing", "Finalizing", "Transforming", "Deleting", "DeleteFailed"
     #   resp.job_summaries[0].creation_time #=> Time
@@ -27282,6 +28123,49 @@ module Aws::SageMaker
     # @param [Hash] params ({})
     def list_labeling_jobs_for_workteam(params = {}, options = {})
       req = build_request(:list_labeling_jobs_for_workteam, params)
+      req.send_request(options)
+    end
+
+    # Lists the leaderboards in the caller's account and Region.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of leaderboards to return in the response. The
+    #   default is 20.
+    #
+    # @option params [String] :next_token
+    #   If the result of the previous `ListLeaderboards` request was
+    #   truncated, the response includes a `NextToken`. To retrieve the next
+    #   set of leaderboards, use the token in the next request.
+    #
+    # @return [Types::ListLeaderboardsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListLeaderboardsResponse#items #items} => Array&lt;Types::LeaderboardSummary&gt;
+    #   * {Types::ListLeaderboardsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_leaderboards({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].arn #=> String
+    #   resp.items[0].name #=> String
+    #   resp.items[0].creation_time #=> Time
+    #   resp.items[0].last_modified_time #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListLeaderboards AWS API Documentation
+    #
+    # @overload list_leaderboards(params = {})
+    # @param [Hash] params ({})
+    def list_leaderboards(params = {}, options = {})
+      req = build_request(:list_leaderboards, params)
       req.send_request(options)
     end
 
@@ -27943,6 +28827,144 @@ module Aws::SageMaker
     # @param [Hash] params ({})
     def list_model_metadata(params = {}, options = {})
       req = build_request(:list_model_metadata, params)
+      req.send_request(options)
+    end
+
+    # Lists the model monitor configurations that are attached to a single
+    # target, a SageMaker AI endpoint or an Amazon Bedrock model, in your
+    # account. SageMaker AI lists the configurations newest first. Results
+    # are paginated. To get the next page, use `NextToken`. A target can
+    # have more than one configuration, so the response includes every
+    # configuration that is attached to the target that you specify.
+    #
+    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
+    # and is subject to change. This feature is not recommended for
+    # production environments.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :target_type
+    #   The type of the target whose model monitor configurations you want to
+    #   list.
+    #
+    # @option params [required, String] :target_name
+    #   The name of the target whose model monitor configurations you want to
+    #   list: the endpoint name or the Amazon Bedrock model ID, depending on
+    #   `TargetType`.
+    #
+    # @option params [String] :next_token
+    #   If the previous response was truncated, you receive this token. To get
+    #   the next set of results, use it in your next request.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return in the response.
+    #
+    # @return [Types::ListModelMonitorConfigsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListModelMonitorConfigsResponse#model_monitor_config_summaries #model_monitor_config_summaries} => Array&lt;Types::ModelMonitorConfigSummary&gt;
+    #   * {Types::ListModelMonitorConfigsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_model_monitor_configs({
+    #     target_type: "SageMakerEndpoint", # required, accepts SageMakerEndpoint, BedrockModel
+    #     target_name: "ModelMonitorTargetName", # required
+    #     next_token: "NextToken",
+    #     max_results: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.model_monitor_config_summaries #=> Array
+    #   resp.model_monitor_config_summaries[0].model_monitor_config_arn #=> String
+    #   resp.model_monitor_config_summaries[0].model_monitor_config_name #=> String
+    #   resp.model_monitor_config_summaries[0].status #=> String, one of "Creating", "Active", "Inactive", "Updating", "Deleting", "Failed", "DeleteFailed"
+    #   resp.model_monitor_config_summaries[0].target.target_type #=> String, one of "SageMakerEndpoint", "BedrockModel"
+    #   resp.model_monitor_config_summaries[0].target.target_name #=> String
+    #   resp.model_monitor_config_summaries[0].created_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorConfigs AWS API Documentation
+    #
+    # @overload list_model_monitor_configs(params = {})
+    # @param [Hash] params ({})
+    def list_model_monitor_configs(params = {}, options = {})
+      req = build_request(:list_model_monitor_configs, params)
+      req.send_request(options)
+    end
+
+    # Lists the executions of a model monitor configuration, newest first.
+    # Results are paginated. To get the next page, use `NextToken`.
+    #
+    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
+    # and is subject to change. This feature is not recommended for
+    # production environments.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :model_monitor_config_name_or_arn
+    #   The name or Amazon Resource Name (ARN) of the model monitor
+    #   configuration. Specify one of the following:
+    #
+    #   * The name of the model monitor configuration.
+    #
+    #   * The Amazon Resource Name (ARN) of the model monitor configuration.
+    #
+    # @option params [String] :status_equals
+    #   A filter that returns only executions with the specified status.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :scheduled_after
+    #   A filter that returns only executions that were scheduled to run after
+    #   the specified time.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :scheduled_before
+    #   A filter that returns only executions that were scheduled to run
+    #   before the specified time.
+    #
+    # @option params [String] :next_token
+    #   If the previous response was truncated, you receive this token. To get
+    #   the next set of results, use it in your next request.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return in the response.
+    #
+    # @return [Types::ListModelMonitorExecutionsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListModelMonitorExecutionsResponse#model_monitor_execution_summaries #model_monitor_execution_summaries} => Array&lt;Types::ModelMonitorExecutionSummary&gt;
+    #   * {Types::ListModelMonitorExecutionsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_model_monitor_executions({
+    #     model_monitor_config_name_or_arn: "ModelMonitorConfigNameOrArn", # required
+    #     status_equals: "Pending", # accepts Pending, InProgress, Completed, Failed, Stopping, Stopped
+    #     scheduled_after: Time.now,
+    #     scheduled_before: Time.now,
+    #     next_token: "NextToken",
+    #     max_results: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.model_monitor_execution_summaries #=> Array
+    #   resp.model_monitor_execution_summaries[0].scheduled_at #=> Time
+    #   resp.model_monitor_execution_summaries[0].status #=> String, one of "Pending", "InProgress", "Completed", "Failed", "Stopping", "Stopped"
+    #   resp.model_monitor_execution_summaries[0].started_at #=> Time
+    #   resp.model_monitor_execution_summaries[0].ended_at #=> Time
+    #   resp.model_monitor_execution_summaries[0].traces_sampled #=> Integer
+    #   resp.model_monitor_execution_summaries[0].reason_code #=> String, one of "NoTraffic", "MostlyUnparsable", "SpansMissingTraceId", "NoUsableSpans", "TracesIncomplete", "SamplingExcludedAll", "AllUnevaluable", "TraceFormatNotSupported"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorExecutions AWS API Documentation
+    #
+    # @overload list_model_monitor_executions(params = {})
+    # @param [Hash] params ({})
+    def list_model_monitor_executions(params = {}, options = {})
+      req = build_request(:list_model_monitor_executions, params)
       req.send_request(options)
     end
 
@@ -29431,6 +30453,10 @@ module Aws::SageMaker
     # @option params [String] :sort_order
     #   The sort order for results. The default is `Ascending`.
     #
+    # @option params [String] :project_type
+    #   A filter that returns only projects of the specified type. A `CLASSIC`
+    #   filter also returns projects that have no project type.
+    #
     # @return [Types::ListProjectsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::ListProjectsOutput#project_summary_list #project_summary_list} => Array&lt;Types::ProjectSummary&gt;
@@ -29448,6 +30474,7 @@ module Aws::SageMaker
     #     next_token: "NextToken",
     #     sort_by: "Name", # accepts Name, CreationTime
     #     sort_order: "Ascending", # accepts Ascending, Descending
+    #     project_type: "CLASSIC", # accepts CLASSIC, STANDARD
     #   })
     #
     # @example Response structure
@@ -29459,6 +30486,7 @@ module Aws::SageMaker
     #   resp.project_summary_list[0].project_id #=> String
     #   resp.project_summary_list[0].creation_time #=> Time
     #   resp.project_summary_list[0].project_status #=> String, one of "Pending", "CreateInProgress", "CreateCompleted", "CreateFailed", "DeleteInProgress", "DeleteFailed", "DeleteCompleted", "UpdateInProgress", "UpdateCompleted", "UpdateFailed"
+    #   resp.project_summary_list[0].project_type #=> String, one of "CLASSIC", "STANDARD"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListProjects AWS API Documentation
@@ -30999,6 +32027,10 @@ module Aws::SageMaker
     #
     #   [1]: https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html
     #
+    # @option params [Boolean] :include_source
+    #   Set to `True` to include the `Source` of each lineage entity in the
+    #   response. The default is `False`.
+    #
     # @option params [Types::QueryFilters] :filters
     #   A set of filtering parameters that allow you to specify which entities
     #   should be returned.
@@ -31042,6 +32074,7 @@ module Aws::SageMaker
     #     start_arns: ["AssociationEntityArn"],
     #     direction: "Both", # accepts Both, Ascendants, Descendants
     #     include_edges: false,
+    #     include_source: false,
     #     filters: {
     #       types: ["String40"],
     #       lineage_types: ["TrialComponent"], # accepts TrialComponent, Artifact, Context, Action
@@ -31064,6 +32097,7 @@ module Aws::SageMaker
     #   resp.vertices[0].arn #=> String
     #   resp.vertices[0].type #=> String
     #   resp.vertices[0].lineage_type #=> String, one of "TrialComponent", "Artifact", "Context", "Action"
+    #   resp.vertices[0].source.source_uri #=> String
     #   resp.edges #=> Array
     #   resp.edges[0].source_arn #=> String
     #   resp.edges[0].destination_arn #=> String
@@ -32257,7 +33291,7 @@ module Aws::SageMaker
     #
     #   resp = client.stop_job({
     #     job_name: "JobName", # required
-    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, DataTransformation
+    #     job_category: "AgentRFT", # required, accepts AgentRFT, SyntheticDataGeneration, DataQualityEvaluation, AgentRFTEvaluation, GenAIEvaluation, GapAnalysis, DataTransformation
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/StopJob AWS API Documentation
@@ -33772,7 +34806,7 @@ module Aws::SageMaker
     #         },
     #       ],
     #       studio_web_portal_settings: {
-    #         hidden_ml_tools: ["DataWrangler"], # accepts DataWrangler, FeatureStore, EmrClusters, AutoMl, Experiments, Training, ModelEvaluation, Pipelines, Models, JumpStart, InferenceRecommender, Endpoints, Projects, InferenceOptimization, PerformanceEvaluation, LakeraGuard, Comet, DeepchecksLLMEvaluation, Fiddler, HyperPodClusters, RunningInstances, Datasets, Evaluators
+    #         hidden_ml_tools: ["DataWrangler"], # accepts DataWrangler, FeatureStore, EmrClusters, AutoMl, Experiments, Training, ModelEvaluation, Pipelines, Models, JumpStart, InferenceRecommender, Endpoints, Projects, InferenceOptimization, PerformanceEvaluation, LakeraGuard, Comet, DeepchecksLLMEvaluation, Fiddler, HyperPodClusters, RunningInstances, Datasets, Evaluators, Optimizer
     #         hidden_app_types: ["JupyterServer"], # accepts JupyterServer, KernelGateway, DetailedProfiler, TensorBoard, CodeEditor, JupyterLab, RStudioServerPro, RSessionGateway, Canvas
     #         hidden_instance_types: ["system"], # accepts system, ml.t3.micro, ml.t3.small, ml.t3.medium, ml.t3.large, ml.t3.xlarge, ml.t3.2xlarge, ml.m5.large, ml.m5.xlarge, ml.m5.2xlarge, ml.m5.4xlarge, ml.m5.8xlarge, ml.m5.12xlarge, ml.m5.16xlarge, ml.m5.24xlarge, ml.m5d.large, ml.m5d.xlarge, ml.m5d.2xlarge, ml.m5d.4xlarge, ml.m5d.8xlarge, ml.m5d.12xlarge, ml.m5d.16xlarge, ml.m5d.24xlarge, ml.c5.large, ml.c5.xlarge, ml.c5.2xlarge, ml.c5.4xlarge, ml.c5.9xlarge, ml.c5.12xlarge, ml.c5.18xlarge, ml.c5.24xlarge, ml.p3.2xlarge, ml.p3.8xlarge, ml.p3.16xlarge, ml.p3dn.24xlarge, ml.g4dn.xlarge, ml.g4dn.2xlarge, ml.g4dn.4xlarge, ml.g4dn.8xlarge, ml.g4dn.12xlarge, ml.g4dn.16xlarge, ml.r5.large, ml.r5.xlarge, ml.r5.2xlarge, ml.r5.4xlarge, ml.r5.8xlarge, ml.r5.12xlarge, ml.r5.16xlarge, ml.r5.24xlarge, ml.g5.xlarge, ml.g5.2xlarge, ml.g5.4xlarge, ml.g5.8xlarge, ml.g5.16xlarge, ml.g5.12xlarge, ml.g5.24xlarge, ml.g5.48xlarge, ml.g6.xlarge, ml.g6.2xlarge, ml.g6.4xlarge, ml.g6.8xlarge, ml.g6.12xlarge, ml.g6.16xlarge, ml.g6.24xlarge, ml.g6.48xlarge, ml.g6e.xlarge, ml.g6e.2xlarge, ml.g6e.4xlarge, ml.g6e.8xlarge, ml.g6e.12xlarge, ml.g6e.16xlarge, ml.g6e.24xlarge, ml.g6e.48xlarge, ml.geospatial.interactive, ml.p4d.24xlarge, ml.p4de.24xlarge, ml.trn1.2xlarge, ml.trn1.32xlarge, ml.trn1n.32xlarge, ml.p5.48xlarge, ml.p5en.48xlarge, ml.p6-b200.48xlarge, ml.m6i.large, ml.m6i.xlarge, ml.m6i.2xlarge, ml.m6i.4xlarge, ml.m6i.8xlarge, ml.m6i.12xlarge, ml.m6i.16xlarge, ml.m6i.24xlarge, ml.m6i.32xlarge, ml.m7i.large, ml.m7i.xlarge, ml.m7i.2xlarge, ml.m7i.4xlarge, ml.m7i.8xlarge, ml.m7i.12xlarge, ml.m7i.16xlarge, ml.m7i.24xlarge, ml.m7i.48xlarge, ml.c6i.large, ml.c6i.xlarge, ml.c6i.2xlarge, ml.c6i.4xlarge, ml.c6i.8xlarge, ml.c6i.12xlarge, ml.c6i.16xlarge, ml.c6i.24xlarge, ml.c6i.32xlarge, ml.c7i.large, ml.c7i.xlarge, ml.c7i.2xlarge, ml.c7i.4xlarge, ml.c7i.8xlarge, ml.c7i.12xlarge, ml.c7i.16xlarge, ml.c7i.24xlarge, ml.c7i.48xlarge, ml.r6i.large, ml.r6i.xlarge, ml.r6i.2xlarge, ml.r6i.4xlarge, ml.r6i.8xlarge, ml.r6i.12xlarge, ml.r6i.16xlarge, ml.r6i.24xlarge, ml.r6i.32xlarge, ml.r7i.large, ml.r7i.xlarge, ml.r7i.2xlarge, ml.r7i.4xlarge, ml.r7i.8xlarge, ml.r7i.12xlarge, ml.r7i.16xlarge, ml.r7i.24xlarge, ml.r7i.48xlarge, ml.m6id.large, ml.m6id.xlarge, ml.m6id.2xlarge, ml.m6id.4xlarge, ml.m6id.8xlarge, ml.m6id.12xlarge, ml.m6id.16xlarge, ml.m6id.24xlarge, ml.m6id.32xlarge, ml.c6id.large, ml.c6id.xlarge, ml.c6id.2xlarge, ml.c6id.4xlarge, ml.c6id.8xlarge, ml.c6id.12xlarge, ml.c6id.16xlarge, ml.c6id.24xlarge, ml.c6id.32xlarge, ml.r6id.large, ml.r6id.xlarge, ml.r6id.2xlarge, ml.r6id.4xlarge, ml.r6id.8xlarge, ml.r6id.12xlarge, ml.r6id.16xlarge, ml.r6id.24xlarge, ml.r6id.32xlarge, ml.p5.4xlarge, ml.g7.2xlarge, ml.g7.4xlarge, ml.g7.8xlarge, ml.g7.12xlarge, ml.g7.24xlarge, ml.g7.48xlarge, ml.g7e.2xlarge, ml.g7e.4xlarge, ml.g7e.8xlarge, ml.g7e.12xlarge, ml.g7e.24xlarge, ml.g7e.48xlarge
     #         hidden_sage_maker_image_version_aliases: [
@@ -35103,6 +36137,15 @@ module Aws::SageMaker
     # @option params [String] :account_default_status
     #   Indicates whether this this MLflow App is the default for the account.
     #
+    # @option params [Types::AccessControlConfiguration] :access_control_configuration
+    #   Specifies the fine-grained access control (FGAC) configuration for the
+    #   MLflow App. Use this parameter to enable or disable FGAC, or to change
+    #   the Platform Admin. Enable FGAC when you need to control which IAM
+    #   principals can access specific MLflow resources in the app. If you
+    #   disable FGAC, the app stops enforcing permissions. If you re-enable
+    #   FGAC, the app enforces the permissions that you configured before you
+    #   disabled it.
+    #
     # @return [Types::UpdateMlflowAppResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateMlflowAppResponse#arn #arn} => String
@@ -35117,6 +36160,10 @@ module Aws::SageMaker
     #     weekly_maintenance_window_start: "WeeklyMaintenanceWindowStart",
     #     default_domain_id_list: ["DomainId"],
     #     account_default_status: "ENABLED", # accepts ENABLED, DISABLED
+    #     access_control_configuration: {
+    #       status: "ENABLED", # accepts ENABLED, DISABLED
+    #       admin_principal_arn: "RoleArn",
+    #     },
     #   })
     #
     # @example Response structure
@@ -35248,6 +36295,119 @@ module Aws::SageMaker
     # @param [Hash] params ({})
     def update_model_card(params = {}, options = {})
       req = build_request(:update_model_card, params)
+      req.send_request(options)
+    end
+
+    # Updates a model monitor configuration. Parameters that you don't
+    # specify keep their current values. If another request modifies the
+    # configuration at the same time, you get a `ConflictException`.
+    #
+    # The operation runs synchronously and is idempotent. If you retry the
+    # request with the same `ClientToken`, you get the result of the
+    # original request.
+    #
+    # <note markdown="1"> This operation is in public preview release for Amazon SageMaker AI
+    # and is subject to change. This feature is not recommended for
+    # production environments.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :model_monitor_config_name_or_arn
+    #   The name or Amazon Resource Name (ARN) of the model monitor
+    #   configuration. Specify one of the following:
+    #
+    #   * The name of the model monitor configuration.
+    #
+    #   * The Amazon Resource Name (ARN) of the model monitor configuration.
+    #
+    # @option params [Types::EvaluationConfig] :evaluation_config
+    #   The evaluation monitoring settings. The settings that you specify
+    #   replace the current evaluation settings. If you omit this parameter,
+    #   the current value doesn't change.
+    #
+    # @option params [Types::ModelMonitorScheduleConfig] :schedule_config
+    #   The schedule on which the model monitor configuration runs. If you
+    #   omit this parameter, the current value doesn't change.
+    #
+    # @option params [String] :role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that the model monitor
+    #   configuration uses. If you omit this parameter, the current value
+    #   doesn't change.
+    #
+    # @option params [Boolean] :enabled
+    #   Specifies whether the model monitor configuration is enabled. Use this
+    #   parameter to pause or resume the configuration.
+    #
+    #   * `true` - Resume the configuration. The status becomes `Active`, and
+    #     the configuration runs on its schedule.
+    #
+    #   * `false` - Pause the configuration. The status becomes `Inactive`.
+    #     The configuration keeps its schedule but doesn't run.
+    #
+    #   If you omit this parameter, the configuration stays enabled or
+    #   disabled as it is. You can enable or disable a configuration only when
+    #   its status is `Active` or `Inactive`. Otherwise, you get a
+    #   `ConflictException`.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, you get the result of the original request
+    #   and no error.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::UpdateModelMonitorConfigResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateModelMonitorConfigResponse#model_monitor_config_arn #model_monitor_config_arn} => String
+    #   * {Types::UpdateModelMonitorConfigResponse#version #version} => Integer
+    #   * {Types::UpdateModelMonitorConfigResponse#status #status} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_model_monitor_config({
+    #     model_monitor_config_name_or_arn: "ModelMonitorConfigNameOrArn", # required
+    #     evaluation_config: {
+    #       eval_criteria: {
+    #         eval_criteria_arn: "EvalCriteriaConfigEvalCriteriaArnString", # required
+    #         eval_criteria_version: "EvalCriteriaConfigEvalCriteriaVersionString",
+    #         sampling: { # required
+    #           sampling_percentage: 1.0, # required
+    #           max_records: 1,
+    #         },
+    #       },
+    #       eval_criteria_list: [
+    #         {
+    #           eval_criteria_arn: "EvalCriteriaConfigEvalCriteriaArnString", # required
+    #           eval_criteria_version: "EvalCriteriaConfigEvalCriteriaVersionString",
+    #           sampling: { # required
+    #             sampling_percentage: 1.0, # required
+    #             max_records: 1,
+    #           },
+    #         },
+    #       ],
+    #     },
+    #     schedule_config: {
+    #       schedule_expression: "ModelMonitorScheduleConfigScheduleExpressionString", # required
+    #     },
+    #     role_arn: "RoleArn",
+    #     enabled: false,
+    #     client_token: "ModelMonitorClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.model_monitor_config_arn #=> String
+    #   resp.version #=> Integer
+    #   resp.status #=> String, one of "Creating", "Active", "Inactive", "Updating", "Deleting", "Failed", "DeleteFailed"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateModelMonitorConfig AWS API Documentation
+    #
+    # @overload update_model_monitor_config(params = {})
+    # @param [Hash] params ({})
+    def update_model_monitor_config(params = {}, options = {})
+      req = build_request(:update_model_monitor_config, params)
       req.send_request(options)
     end
 
@@ -36865,7 +38025,7 @@ module Aws::SageMaker
     #         },
     #       ],
     #       studio_web_portal_settings: {
-    #         hidden_ml_tools: ["DataWrangler"], # accepts DataWrangler, FeatureStore, EmrClusters, AutoMl, Experiments, Training, ModelEvaluation, Pipelines, Models, JumpStart, InferenceRecommender, Endpoints, Projects, InferenceOptimization, PerformanceEvaluation, LakeraGuard, Comet, DeepchecksLLMEvaluation, Fiddler, HyperPodClusters, RunningInstances, Datasets, Evaluators
+    #         hidden_ml_tools: ["DataWrangler"], # accepts DataWrangler, FeatureStore, EmrClusters, AutoMl, Experiments, Training, ModelEvaluation, Pipelines, Models, JumpStart, InferenceRecommender, Endpoints, Projects, InferenceOptimization, PerformanceEvaluation, LakeraGuard, Comet, DeepchecksLLMEvaluation, Fiddler, HyperPodClusters, RunningInstances, Datasets, Evaluators, Optimizer
     #         hidden_app_types: ["JupyterServer"], # accepts JupyterServer, KernelGateway, DetailedProfiler, TensorBoard, CodeEditor, JupyterLab, RStudioServerPro, RSessionGateway, Canvas
     #         hidden_instance_types: ["system"], # accepts system, ml.t3.micro, ml.t3.small, ml.t3.medium, ml.t3.large, ml.t3.xlarge, ml.t3.2xlarge, ml.m5.large, ml.m5.xlarge, ml.m5.2xlarge, ml.m5.4xlarge, ml.m5.8xlarge, ml.m5.12xlarge, ml.m5.16xlarge, ml.m5.24xlarge, ml.m5d.large, ml.m5d.xlarge, ml.m5d.2xlarge, ml.m5d.4xlarge, ml.m5d.8xlarge, ml.m5d.12xlarge, ml.m5d.16xlarge, ml.m5d.24xlarge, ml.c5.large, ml.c5.xlarge, ml.c5.2xlarge, ml.c5.4xlarge, ml.c5.9xlarge, ml.c5.12xlarge, ml.c5.18xlarge, ml.c5.24xlarge, ml.p3.2xlarge, ml.p3.8xlarge, ml.p3.16xlarge, ml.p3dn.24xlarge, ml.g4dn.xlarge, ml.g4dn.2xlarge, ml.g4dn.4xlarge, ml.g4dn.8xlarge, ml.g4dn.12xlarge, ml.g4dn.16xlarge, ml.r5.large, ml.r5.xlarge, ml.r5.2xlarge, ml.r5.4xlarge, ml.r5.8xlarge, ml.r5.12xlarge, ml.r5.16xlarge, ml.r5.24xlarge, ml.g5.xlarge, ml.g5.2xlarge, ml.g5.4xlarge, ml.g5.8xlarge, ml.g5.16xlarge, ml.g5.12xlarge, ml.g5.24xlarge, ml.g5.48xlarge, ml.g6.xlarge, ml.g6.2xlarge, ml.g6.4xlarge, ml.g6.8xlarge, ml.g6.12xlarge, ml.g6.16xlarge, ml.g6.24xlarge, ml.g6.48xlarge, ml.g6e.xlarge, ml.g6e.2xlarge, ml.g6e.4xlarge, ml.g6e.8xlarge, ml.g6e.12xlarge, ml.g6e.16xlarge, ml.g6e.24xlarge, ml.g6e.48xlarge, ml.geospatial.interactive, ml.p4d.24xlarge, ml.p4de.24xlarge, ml.trn1.2xlarge, ml.trn1.32xlarge, ml.trn1n.32xlarge, ml.p5.48xlarge, ml.p5en.48xlarge, ml.p6-b200.48xlarge, ml.m6i.large, ml.m6i.xlarge, ml.m6i.2xlarge, ml.m6i.4xlarge, ml.m6i.8xlarge, ml.m6i.12xlarge, ml.m6i.16xlarge, ml.m6i.24xlarge, ml.m6i.32xlarge, ml.m7i.large, ml.m7i.xlarge, ml.m7i.2xlarge, ml.m7i.4xlarge, ml.m7i.8xlarge, ml.m7i.12xlarge, ml.m7i.16xlarge, ml.m7i.24xlarge, ml.m7i.48xlarge, ml.c6i.large, ml.c6i.xlarge, ml.c6i.2xlarge, ml.c6i.4xlarge, ml.c6i.8xlarge, ml.c6i.12xlarge, ml.c6i.16xlarge, ml.c6i.24xlarge, ml.c6i.32xlarge, ml.c7i.large, ml.c7i.xlarge, ml.c7i.2xlarge, ml.c7i.4xlarge, ml.c7i.8xlarge, ml.c7i.12xlarge, ml.c7i.16xlarge, ml.c7i.24xlarge, ml.c7i.48xlarge, ml.r6i.large, ml.r6i.xlarge, ml.r6i.2xlarge, ml.r6i.4xlarge, ml.r6i.8xlarge, ml.r6i.12xlarge, ml.r6i.16xlarge, ml.r6i.24xlarge, ml.r6i.32xlarge, ml.r7i.large, ml.r7i.xlarge, ml.r7i.2xlarge, ml.r7i.4xlarge, ml.r7i.8xlarge, ml.r7i.12xlarge, ml.r7i.16xlarge, ml.r7i.24xlarge, ml.r7i.48xlarge, ml.m6id.large, ml.m6id.xlarge, ml.m6id.2xlarge, ml.m6id.4xlarge, ml.m6id.8xlarge, ml.m6id.12xlarge, ml.m6id.16xlarge, ml.m6id.24xlarge, ml.m6id.32xlarge, ml.c6id.large, ml.c6id.xlarge, ml.c6id.2xlarge, ml.c6id.4xlarge, ml.c6id.8xlarge, ml.c6id.12xlarge, ml.c6id.16xlarge, ml.c6id.24xlarge, ml.c6id.32xlarge, ml.r6id.large, ml.r6id.xlarge, ml.r6id.2xlarge, ml.r6id.4xlarge, ml.r6id.8xlarge, ml.r6id.12xlarge, ml.r6id.16xlarge, ml.r6id.24xlarge, ml.r6id.32xlarge, ml.p5.4xlarge, ml.g7.2xlarge, ml.g7.4xlarge, ml.g7.8xlarge, ml.g7.12xlarge, ml.g7.24xlarge, ml.g7.48xlarge, ml.g7e.2xlarge, ml.g7e.4xlarge, ml.g7e.8xlarge, ml.g7e.12xlarge, ml.g7e.24xlarge, ml.g7e.48xlarge
     #         hidden_sage_maker_image_version_aliases: [
@@ -37173,7 +38333,7 @@ module Aws::SageMaker
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sagemaker'
-      context[:gem_version] = '1.419.0'
+      context[:gem_version] = '1.420.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

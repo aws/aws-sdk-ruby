@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.83.0 (2026-11-30)
+------------------
+
+* Feature - ECR Public now supports premium content.
+
 1.82.0 (2026-11-18)
 ------------------
 

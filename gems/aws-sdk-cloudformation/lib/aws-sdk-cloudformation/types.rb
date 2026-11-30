@@ -1068,16 +1068,16 @@ module Aws::CloudFormation
     #   [ExecuteChangeSet][1] API operation must not be specified. This must
     #   be one of these values:
     #
-    #   * `DELETE` - Deletes the change set if the stack creation fails.
-    #     This is only valid when the `ChangeSetType` parameter is set to
-    #     `CREATE`. If the deletion of the stack fails, the status of the
-    #     stack is `DELETE_FAILED`.
+    #   * `DELETE` – Deletes the stack if the stack creation fails. This is
+    #     only valid when the `ChangeSetType` parameter is set to `CREATE`.
+    #     If the deletion of the stack fails, the status of the stack is
+    #     `DELETE_FAILED`.
     #
-    #   * `DO_NOTHING` - if the stack creation fails, do nothing. This is
+    #   * `DO_NOTHING` – If the stack creation fails, do nothing. This is
     #     equivalent to specifying `true` for the `DisableRollback`
     #     parameter to the [ExecuteChangeSet][1] API operation.
     #
-    #   * `ROLLBACK` - if the stack creation fails, roll back the stack.
+    #   * `ROLLBACK` – If the stack creation fails, roll back the stack.
     #     This is equivalent to specifying `false` for the `DisableRollback`
     #     parameter to the [ExecuteChangeSet][1] API operation.
     #
@@ -2823,16 +2823,16 @@ module Aws::CloudFormation
     #   [ExecuteChangeSet][1] API operation must not be specified. This must
     #   be one of these values:
     #
-    #   * `DELETE` - Deletes the change set if the stack creation fails.
-    #     This is only valid when the `ChangeSetType` parameter is set to
-    #     `CREATE`. If the deletion of the stack fails, the status of the
-    #     stack is `DELETE_FAILED`.
+    #   * `DELETE` – Deletes the stack if the stack creation fails. This is
+    #     only valid when the `ChangeSetType` parameter is set to `CREATE`.
+    #     If the deletion of the stack fails, the status of the stack is
+    #     `DELETE_FAILED`.
     #
-    #   * `DO_NOTHING` - if the stack creation fails, do nothing. This is
+    #   * `DO_NOTHING` – If the stack creation fails, do nothing. This is
     #     equivalent to specifying `true` for the `DisableRollback`
     #     parameter to the [ExecuteChangeSet][1] API operation.
     #
-    #   * `ROLLBACK` - if the stack creation fails, roll back the stack.
+    #   * `ROLLBACK` – If the stack creation fails, roll back the stack.
     #     This is equivalent to specifying `false` for the `DisableRollback`
     #     parameter to the [ExecuteChangeSet][1] API operation.
     #
@@ -5127,6 +5127,10 @@ module Aws::CloudFormation
     #   `TargetType` and `TargetId` filters.
     #   @return [String]
     #
+    # @!attribute [rw] hook_category
+    #   The category of the Hook, either `MANAGED` or `CUSTOM`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/HookResultSummary AWS API Documentation
     #
     class HookResultSummary < Struct.new(
@@ -5142,7 +5146,8 @@ module Aws::CloudFormation
       :target_type,
       :target_id,
       :type_arn,
-      :hook_execution_target)
+      :hook_execution_target,
+      :hook_category)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5463,6 +5468,21 @@ module Aws::CloudFormation
     #   token from a previous call.)
     #   @return [String]
     #
+    # @!attribute [rw] hook_category
+    #   Filters results by Hook category. Can be used alone or with a
+    #   `CHANGE_SET` target. Can't be used with `TypeArn` or `Status`.
+    #   Valid values are:
+    #
+    #   MANAGED
+    #
+    #   : Results from Hooks managed by Amazon Web Services.
+    #
+    #   CUSTOM
+    #
+    #   : Results from all other Hooks, including Amazon Web Services
+    #     published Hooks that you activate.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/ListHookResultsInput AWS API Documentation
     #
     class ListHookResultsInput < Struct.new(
@@ -5470,7 +5490,8 @@ module Aws::CloudFormation
       :target_id,
       :type_arn,
       :status,
-      :next_token)
+      :next_token,
+      :hook_category)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -12037,20 +12058,34 @@ module Aws::CloudFormation
     # @!attribute [rw] category
     #   The category of extensions to return.
     #
-    #   * `REGISTERED`: Private extensions that have been registered for
-    #     this account and Region.
+    #   REGISTERED
     #
-    #   * `ACTIVATED`: Public extensions that have been activated for this
-    #     account and Region.
+    #   : Private extensions that have been registered for this account and
+    #     Region.
     #
-    #   * `THIRD_PARTY`: Extensions available for use from publishers other
-    #     than Amazon. This includes:
+    #   ACTIVATED
+    #
+    #   : Public extensions that have been activated for this account and
+    #     Region.
+    #
+    #   THIRD\_PARTY
+    #
+    #   : Extensions available for use from publishers other than Amazon.
+    #     This includes:
     #
     #     * Private extensions registered in the account.
     #
     #     * Public extensions from publishers other than Amazon, whether
     #       activated or not.
-    #   * `AWS_TYPES`: Extensions available for use from Amazon.
+    #
+    #   AWS\_TYPES
+    #
+    #   : Extensions available for use from Amazon.
+    #
+    #   AWS\_MANAGED
+    #
+    #   : Hooks managed by Amazon. Use with `Type` set to `HOOK` and
+    #     `Visibility` set to `PUBLIC`.
     #   @return [String]
     #
     # @!attribute [rw] publisher_id

@@ -8272,7 +8272,7 @@ module Aws::QuickSight
     #
     #   resp = client.delete_identity_propagation_config({
     #     aws_account_id: "AwsAccountId", # required
-    #     service: "REDSHIFT", # required, accepts REDSHIFT, QBUSINESS, ATHENA, GLUE_DATA_CATALOG
+    #     service: "REDSHIFT", # required, accepts REDSHIFT, QBUSINESS, ATHENA, GLUE_DATA_CATALOG, KIRO
     #   })
     #
     # @example Response structure
@@ -18245,7 +18245,7 @@ module Aws::QuickSight
     # @example Response structure
     #
     #   resp.services #=> Array
-    #   resp.services[0].service #=> String, one of "REDSHIFT", "QBUSINESS", "ATHENA", "GLUE_DATA_CATALOG"
+    #   resp.services[0].service #=> String, one of "REDSHIFT", "QBUSINESS", "ATHENA", "GLUE_DATA_CATALOG", "KIRO"
     #   resp.services[0].authorized_targets #=> Array
     #   resp.services[0].authorized_targets[0] #=> String
     #   resp.next_token #=> String
@@ -27219,7 +27219,7 @@ module Aws::QuickSight
     #
     #   resp = client.update_identity_propagation_config({
     #     aws_account_id: "AwsAccountId", # required
-    #     service: "REDSHIFT", # required, accepts REDSHIFT, QBUSINESS, ATHENA, GLUE_DATA_CATALOG
+    #     service: "REDSHIFT", # required, accepts REDSHIFT, QBUSINESS, ATHENA, GLUE_DATA_CATALOG, KIRO
     #     authorized_targets: ["String"],
     #   })
     #
@@ -29847,7 +29847,7 @@ module Aws::QuickSight
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-quicksight'
-      context[:gem_version] = '1.215.0'
+      context[:gem_version] = '1.216.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -82,6 +82,22 @@ module Aws
                   | (?Hash[Symbol, untyped]) -> instance
 
 
+      interface _AuthorizePaymentIntentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AuthorizePaymentIntentResponse]
+        def payment_intent: () -> Types::PaymentIntent
+        def capture: () -> Types::Capture
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCore/Client.html#authorize_payment_intent-instance_method
+      def authorize_payment_intent: (
+                                      ?user_id: ::String,
+                                      ?agent_name: ::String,
+                                      payment_manager_arn: ::String,
+                                      payment_intent_id: ::String,
+                                      ?partner_callback_result: ::String,
+                                      ?client_token: ::String
+                                    ) -> _AuthorizePaymentIntentResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AuthorizePaymentIntentResponseSuccess
+
       interface _BatchCreateMemoryRecordsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::BatchCreateMemoryRecordsOutput]
         def successful_records: () -> ::Array[Types::MemoryRecordOutput]
@@ -165,6 +181,39 @@ module Aws
                                        ) -> _BatchUpdateMemoryRecordsResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchUpdateMemoryRecordsResponseSuccess
 
+      interface _CancelPaymentIntentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelPaymentIntentResponse]
+        def payment_intent: () -> Types::PaymentIntent
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCore/Client.html#cancel_payment_intent-instance_method
+      def cancel_payment_intent: (
+                                   ?user_id: ::String,
+                                   ?agent_name: ::String,
+                                   payment_manager_arn: ::String,
+                                   payment_intent_id: ::String,
+                                   ?client_token: ::String
+                                 ) -> _CancelPaymentIntentResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelPaymentIntentResponseSuccess
+
+      interface _CapturePaymentIntentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CapturePaymentIntentResponse]
+        def payment_intent: () -> Types::PaymentIntent
+        def capture: () -> Types::Capture
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCore/Client.html#capture_payment_intent-instance_method
+      def capture_payment_intent: (
+                                    ?user_id: ::String,
+                                    ?agent_name: ::String,
+                                    payment_manager_arn: ::String,
+                                    payment_intent_id: ::String,
+                                    ?capture_amount: {
+                                      value: ::String,
+                                      currency: ("USD" | "EUR")
+                                    },
+                                    ?client_token: ::String
+                                  ) -> _CapturePaymentIntentResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CapturePaymentIntentResponseSuccess
+
       interface _CompleteResourceTokenAuthResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CompleteResourceTokenAuthResponse]
       end
@@ -213,6 +262,24 @@ module Aws
                             ?tags: Hash[::String, ::String]
                           ) -> _CreateABTestResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateABTestResponseSuccess
+
+      interface _CreateBuyerApprovalUrlResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateBuyerApprovalUrlResponse]
+        def payment_intent_id: () -> ::String
+        def payment_intent_version: () -> ::Integer
+        def buyer_approval_url: () -> ::String
+        def expires_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCore/Client.html#create_buyer_approval_url-instance_method
+      def create_buyer_approval_url: (
+                                       ?user_id: ::String,
+                                       ?agent_name: ::String,
+                                       payment_manager_arn: ::String,
+                                       payment_intent_id: ::String,
+                                       parent_origin: ::String,
+                                       ?client_token: ::String
+                                     ) -> _CreateBuyerApprovalUrlResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateBuyerApprovalUrlResponseSuccess
 
       interface _CreateEventResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateEventOutput]
@@ -322,6 +389,58 @@ module Aws
                                        ?client_token: ::String
                                      ) -> _CreatePaymentInstrumentResponseSuccess
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePaymentInstrumentResponseSuccess
+
+      interface _CreatePaymentIntentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreatePaymentIntentResponse]
+        def payment_intent: () -> Types::PaymentIntent
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCore/Client.html#create_payment_intent-instance_method
+      def create_payment_intent: (
+                                   ?user_id: ::String,
+                                   ?agent_name: ::String,
+                                   payment_manager_arn: ::String,
+                                   payment_connector_id: ::String,
+                                   checkout_details: {
+                                     line_items: Array[
+                                       {
+                                         sku: ::String,
+                                         quantity: ::Integer,
+                                         amount: {
+                                           value: ::String,
+                                           currency: ("USD" | "EUR")
+                                         }
+                                       }
+                                     ]?,
+                                     total_amount: {
+                                       value: ::String,
+                                       currency: ("USD" | "EUR")
+                                     },
+                                     amount_breakdown: {
+                                       shipping: {
+                                         value: ::String,
+                                         currency: ("USD" | "EUR")
+                                       }?,
+                                       tax: {
+                                         value: ::String,
+                                         currency: ("USD" | "EUR")
+                                       }?,
+                                       discount: {
+                                         value: ::String,
+                                         currency: ("USD" | "EUR")
+                                       }?
+                                     }?,
+                                     amount_mode: ("EXACT" | "UPTO")?,
+                                     return_url: ::String?,
+                                     reference_id: ::String?,
+                                     merchant: {
+                                       name: ::String,
+                                       website: ::String?
+                                     }
+                                   },
+                                   capture_strategy: ("INSTANT" | "FUTURE" | "SETUP"),
+                                   ?client_token: ::String
+                                 ) -> _CreatePaymentIntentResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePaymentIntentResponseSuccess
 
       interface _CreatePaymentSessionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreatePaymentSessionResponse]
@@ -713,6 +832,19 @@ module Aws
                                           ) -> _GetPaymentInstrumentBalanceResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPaymentInstrumentBalanceResponseSuccess
 
+      interface _GetPaymentIntentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPaymentIntentResponse]
+        def payment_intent: () -> Types::PaymentIntent
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCore/Client.html#get_payment_intent-instance_method
+      def get_payment_intent: (
+                                ?user_id: ::String,
+                                ?agent_name: ::String,
+                                payment_manager_arn: ::String,
+                                payment_intent_id: ::String
+                              ) -> _GetPaymentIntentResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPaymentIntentResponseSuccess
+
       interface _GetPaymentSessionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetPaymentSessionResponse]
         def payment_session: () -> Types::PaymentSession
@@ -801,6 +933,10 @@ module Aws
                                             request_path: ::String,
                                             request_body: ::String,
                                             include_authorization_signature: bool?
+                                          }?,
+                                          stripe_token_request: {
+                                          }?,
+                                          pay_pal_token_request: {
                                           }?
                                         }
                                       ) -> _GetResourcePaymentTokenResponseSuccess
@@ -875,6 +1011,24 @@ module Aws
                          ?client_token: ::String
                        ) -> _IngestDataResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _IngestDataResponseSuccess
+
+      interface _InitiatePaymentIntentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::InitiatePaymentIntentResponse]
+        def payment_manager_arn: () -> ::String
+        def payment_connector_id: () -> ::String
+        def payment_intent_id: () -> ::String
+        def partner_intent_reference: () -> ::String
+        def partner_intent_data: () -> untyped
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCore/Client.html#initiate_payment_intent-instance_method
+      def initiate_payment_intent: (
+                                     ?user_id: ::String,
+                                     ?agent_name: ::String,
+                                     payment_manager_arn: ::String,
+                                     payment_intent_id: ::String,
+                                     ?client_token: ::String
+                                   ) -> _InitiatePaymentIntentResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _InitiatePaymentIntentResponseSuccess
 
       interface _InvokeAgentRuntimeResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::InvokeAgentRuntimeResponse]

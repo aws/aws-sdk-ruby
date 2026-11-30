@@ -715,6 +715,12 @@ module Aws::BedrockAgentCoreControl
     #   compute type, which provisions Amazon Web Services managed compute in
     #   your account.
     #
+    # @option params [Array<Types::CpuConfiguration>] :cpu_configurations
+    #   The CPU configurations for the AgentCore Runtime. Defaults to a single
+    #   ARM64 configuration when omitted. At most one entry is permitted.
+    #   Immutable after creation. Supported only with Runtime platform version
+    #   V2.
+    #
     # @option params [Hash<String,String>] :tags
     #   A map of tag keys and values to assign to the agent runtime. Tags
     #   enable you to categorize your resources in different ways, for
@@ -914,6 +920,11 @@ module Aws::BedrockAgentCoreControl
     #         },
     #       },
     #     },
+    #     cpu_configurations: [
+    #       {
+    #         architecture: "ARM64", # required, accepts ARM64, X86_64
+    #       },
+    #     ],
     #     tags: {
     #       "TagKey" => "TagValue",
     #     },
@@ -5035,9 +5046,10 @@ module Aws::BedrockAgentCoreControl
     #   payment provider.
     #
     #   For an `AwsBilling` payment connector, omit this parameter or specify
-    #   an empty list. The service uses the AWS Marketplace service-linked
-    #   role in your account, which must exist before you create the
-    #   connector, and you must have permission to call `iam:GetRole` on it.
+    #   an empty list. The service uses the Amazon Web Services Marketplace
+    #   service-linked role in your account, which must exist before you
+    #   create the connector, and you must have permission to call
+    #   `iam:GetRole` on it.
     #
     # @option params [String] :provision_mode
     #   The provision mode for creating the payment connector. If you don't
@@ -5080,13 +5092,22 @@ module Aws::BedrockAgentCoreControl
     #     payment_manager_id: "PaymentManagerId", # required
     #     name: "PaymentConnectorName", # required
     #     description: "PaymentsDescription",
-    #     type: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy, AwsBilling
+    #     type: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy, Stripe, PayPal, AmazonPay, AwsBilling
     #     credential_provider_configurations: [
     #       {
     #         coinbase_cdp: {
     #           credential_provider_arn: "PaymentCredentialProviderArn", # required
     #         },
     #         stripe_privy: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         stripe: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         pay_pal: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         amazon_pay: {
     #           credential_provider_arn: "PaymentCredentialProviderArn", # required
     #         },
     #         aws_billing: {
@@ -5103,10 +5124,13 @@ module Aws::BedrockAgentCoreControl
     #   resp.payment_connector_id #=> String
     #   resp.payment_manager_id #=> String
     #   resp.name #=> String
-    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy", "AwsBilling"
+    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay", "AwsBilling"
     #   resp.credential_provider_configurations #=> Array
     #   resp.credential_provider_configurations[0].coinbase_cdp.credential_provider_arn #=> String
     #   resp.credential_provider_configurations[0].stripe_privy.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].stripe.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].pay_pal.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].amazon_pay.credential_provider_arn #=> String
     #   resp.credential_provider_configurations[0].aws_billing.iam_role_arn #=> String
     #   resp.created_at #=> Time
     #   resp.status #=> String, one of "CREATING", "UPDATING", "DELETING", "READY", "CREATE_FAILED", "UPDATE_FAILED", "DELETE_FAILED", "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED", "PENDING_AUTHENTICATION", "PROVISIONING", "AUTHENTICATION_EXPIRED", "AUTHENTICATION_FAILED"
@@ -5149,7 +5173,7 @@ module Aws::BedrockAgentCoreControl
     #
     #   resp = client.create_payment_credential_provider({
     #     name: "CredentialProviderName", # required
-    #     credential_provider_vendor: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy
+    #     credential_provider_vendor: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy, Stripe, PayPal, AmazonPay
     #     provider_configuration_input: { # required
     #       coinbase_cdp_configuration: {
     #         api_key_id: "CoinbaseCdpApiKeyIdType", # required
@@ -5182,6 +5206,37 @@ module Aws::BedrockAgentCoreControl
     #         },
     #         authorization_id: "StripePrivyAuthorizationIdType", # required
     #       },
+    #       stripe_configuration: {
+    #         restricted_key: "DefaultStripeRestrictedKeyType",
+    #         restricted_key_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         restricted_key_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         publishable_key: "StripePublishableKeyType",
+    #       },
+    #       pay_pal_configuration: {
+    #         client_id: "PayPalClientIdType", # required
+    #         client_secret: "DefaultPayPalClientSecretType",
+    #         client_secret_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         client_secret_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         environment: "LIVE", # required, accepts LIVE, SANDBOX
+    #       },
+    #       amazon_pay_configuration: {
+    #         merchant_id: "AmazonPayMerchantIdType", # required
+    #         store_id: "AmazonPayStoreIdType", # required
+    #         authorization_token: "DefaultAmazonPayAuthorizationTokenType",
+    #         authorization_token_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         authorization_token_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         environment: "LIVE", # required, accepts LIVE, SANDBOX
+    #         amazon_pay_region: "NA", # required, accepts NA, EU
+    #       },
     #     },
     #     tags: {
     #       "TagKey" => "TagValue",
@@ -5191,7 +5246,7 @@ module Aws::BedrockAgentCoreControl
     # @example Response structure
     #
     #   resp.name #=> String
-    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay"
     #   resp.credential_provider_arn #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_id #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_secret_arn.secret_arn #=> String
@@ -5208,6 +5263,23 @@ module Aws::BedrockAgentCoreControl
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_json_key #=> String
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_source #=> String, one of "MANAGED", "EXTERNAL"
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_json_key #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.stripe_configuration.connected_account_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.publishable_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_id #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_json_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.pay_pal_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.merchant_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.store_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_json_key #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.amazon_pay_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.amazon_pay_region #=> String, one of "NA", "EU"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreatePaymentCredentialProvider AWS API Documentation
     #
@@ -7444,6 +7516,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetAgentRuntimeResponse#platform_version #platform_version} => String
     #   * {Types::GetAgentRuntimeResponse#allowed_ports #allowed_ports} => Array&lt;Types::AllowedPort&gt;
     #   * {Types::GetAgentRuntimeResponse#resource_configurations #resource_configurations} => Array&lt;Types::ResourceConfiguration&gt;
+    #   * {Types::GetAgentRuntimeResponse#cpu_configurations #cpu_configurations} => Array&lt;Types::CpuConfiguration&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -7558,6 +7631,8 @@ module Aws::BedrockAgentCoreControl
     #   resp.allowed_ports[0].port_range.to #=> Integer
     #   resp.resource_configurations #=> Array
     #   resp.resource_configurations[0].minimum_memory_in_mi_b #=> Integer
+    #   resp.cpu_configurations #=> Array
+    #   resp.cpu_configurations[0].architecture #=> String, one of "ARM64", "X86_64"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetAgentRuntime AWS API Documentation
     #
@@ -9450,11 +9525,14 @@ module Aws::BedrockAgentCoreControl
     #   resp.payment_connector_id #=> String
     #   resp.name #=> String
     #   resp.description #=> String
-    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy", "AwsBilling"
+    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay", "AwsBilling"
     #   resp.provision_mode #=> String, one of "MANUAL", "QUICK_CREATE"
     #   resp.credential_provider_configurations #=> Array
     #   resp.credential_provider_configurations[0].coinbase_cdp.credential_provider_arn #=> String
     #   resp.credential_provider_configurations[0].stripe_privy.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].stripe.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].pay_pal.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].amazon_pay.credential_provider_arn #=> String
     #   resp.credential_provider_configurations[0].aws_billing.iam_role_arn #=> String
     #   resp.created_at #=> Time
     #   resp.last_updated_at #=> Time
@@ -9496,7 +9574,7 @@ module Aws::BedrockAgentCoreControl
     #
     #   resp.name #=> String
     #   resp.credential_provider_arn #=> String
-    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay"
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_id #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_secret_arn.secret_arn #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_secret_json_key #=> String
@@ -9512,6 +9590,23 @@ module Aws::BedrockAgentCoreControl
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_json_key #=> String
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_source #=> String, one of "MANAGED", "EXTERNAL"
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_json_key #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.stripe_configuration.connected_account_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.publishable_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_id #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_json_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.pay_pal_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.merchant_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.store_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_json_key #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.amazon_pay_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.amazon_pay_region #=> String, one of "NA", "EU"
     #   resp.created_time #=> Time
     #   resp.last_updated_time #=> Time
     #   resp.tags #=> Hash
@@ -11736,7 +11831,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.payment_connectors #=> Array
     #   resp.payment_connectors[0].payment_connector_id #=> String
     #   resp.payment_connectors[0].name #=> String
-    #   resp.payment_connectors[0].type #=> String, one of "CoinbaseCDP", "StripePrivy", "AwsBilling"
+    #   resp.payment_connectors[0].type #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay", "AwsBilling"
     #   resp.payment_connectors[0].provision_mode #=> String, one of "MANUAL", "QUICK_CREATE"
     #   resp.payment_connectors[0].status #=> String, one of "CREATING", "UPDATING", "DELETING", "READY", "CREATE_FAILED", "UPDATE_FAILED", "DELETE_FAILED", "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED", "PENDING_AUTHENTICATION", "PROVISIONING", "AUTHENTICATION_EXPIRED", "AUTHENTICATION_FAILED"
     #   resp.payment_connectors[0].last_updated_at #=> Time
@@ -11777,7 +11872,7 @@ module Aws::BedrockAgentCoreControl
     #
     #   resp.credential_providers #=> Array
     #   resp.credential_providers[0].name #=> String
-    #   resp.credential_providers[0].credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.credential_providers[0].credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay"
     #   resp.credential_providers[0].credential_provider_arn #=> String
     #   resp.credential_providers[0].created_time #=> Time
     #   resp.credential_providers[0].last_updated_time #=> Time
@@ -13248,6 +13343,10 @@ module Aws::BedrockAgentCoreControl
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
     #
+    # @option params [Array<Types::CpuConfiguration>] :cpu_configurations
+    #   The CPU configurations for the AgentCore Runtime. Immutable after
+    #   creation. Supported only with Runtime platform version V2.
+    #
     # @return [Types::UpdateAgentRuntimeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateAgentRuntimeResponse#agent_runtime_arn #agent_runtime_arn} => String
@@ -13446,6 +13545,11 @@ module Aws::BedrockAgentCoreControl
     #       },
     #     ],
     #     client_token: "ClientToken",
+    #     cpu_configurations: [
+    #       {
+    #         architecture: "ARM64", # required, accepts ARM64, X86_64
+    #       },
+    #     ],
     #   })
     #
     # @example Response structure
@@ -17182,13 +17286,22 @@ module Aws::BedrockAgentCoreControl
     #     payment_manager_id: "PaymentManagerId", # required
     #     payment_connector_id: "PaymentConnectorId", # required
     #     description: "PaymentsDescription",
-    #     type: "CoinbaseCDP", # accepts CoinbaseCDP, StripePrivy, AwsBilling
+    #     type: "CoinbaseCDP", # accepts CoinbaseCDP, StripePrivy, Stripe, PayPal, AmazonPay, AwsBilling
     #     credential_provider_configurations: [
     #       {
     #         coinbase_cdp: {
     #           credential_provider_arn: "PaymentCredentialProviderArn", # required
     #         },
     #         stripe_privy: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         stripe: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         pay_pal: {
+    #           credential_provider_arn: "PaymentCredentialProviderArn", # required
+    #         },
+    #         amazon_pay: {
     #           credential_provider_arn: "PaymentCredentialProviderArn", # required
     #         },
     #         aws_billing: {
@@ -17204,10 +17317,13 @@ module Aws::BedrockAgentCoreControl
     #   resp.payment_connector_id #=> String
     #   resp.payment_manager_id #=> String
     #   resp.name #=> String
-    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy", "AwsBilling"
+    #   resp.type #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay", "AwsBilling"
     #   resp.credential_provider_configurations #=> Array
     #   resp.credential_provider_configurations[0].coinbase_cdp.credential_provider_arn #=> String
     #   resp.credential_provider_configurations[0].stripe_privy.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].stripe.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].pay_pal.credential_provider_arn #=> String
+    #   resp.credential_provider_configurations[0].amazon_pay.credential_provider_arn #=> String
     #   resp.credential_provider_configurations[0].aws_billing.iam_role_arn #=> String
     #   resp.last_updated_at #=> Time
     #   resp.status #=> String, one of "CREATING", "UPDATING", "DELETING", "READY", "CREATE_FAILED", "UPDATE_FAILED", "DELETE_FAILED", "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED", "PENDING_AUTHENTICATION", "PROVISIONING", "AUTHENTICATION_EXPIRED", "AUTHENTICATION_FAILED"
@@ -17248,7 +17364,7 @@ module Aws::BedrockAgentCoreControl
     #
     #   resp = client.update_payment_credential_provider({
     #     name: "CredentialProviderName", # required
-    #     credential_provider_vendor: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy
+    #     credential_provider_vendor: "CoinbaseCDP", # required, accepts CoinbaseCDP, StripePrivy, Stripe, PayPal, AmazonPay
     #     provider_configuration_input: { # required
     #       coinbase_cdp_configuration: {
     #         api_key_id: "CoinbaseCdpApiKeyIdType", # required
@@ -17281,13 +17397,44 @@ module Aws::BedrockAgentCoreControl
     #         },
     #         authorization_id: "StripePrivyAuthorizationIdType", # required
     #       },
+    #       stripe_configuration: {
+    #         restricted_key: "DefaultStripeRestrictedKeyType",
+    #         restricted_key_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         restricted_key_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         publishable_key: "StripePublishableKeyType",
+    #       },
+    #       pay_pal_configuration: {
+    #         client_id: "PayPalClientIdType", # required
+    #         client_secret: "DefaultPayPalClientSecretType",
+    #         client_secret_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         client_secret_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         environment: "LIVE", # required, accepts LIVE, SANDBOX
+    #       },
+    #       amazon_pay_configuration: {
+    #         merchant_id: "AmazonPayMerchantIdType", # required
+    #         store_id: "AmazonPayStoreIdType", # required
+    #         authorization_token: "DefaultAmazonPayAuthorizationTokenType",
+    #         authorization_token_source: "MANAGED", # accepts MANAGED, EXTERNAL
+    #         authorization_token_config: {
+    #           secret_id: "SecretIdType", # required
+    #           json_key: "SecretJsonKeyType", # required
+    #         },
+    #         environment: "LIVE", # required, accepts LIVE, SANDBOX
+    #         amazon_pay_region: "NA", # required, accepts NA, EU
+    #       },
     #     },
     #   })
     #
     # @example Response structure
     #
     #   resp.name #=> String
-    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy"
+    #   resp.credential_provider_vendor #=> String, one of "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay"
     #   resp.credential_provider_arn #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_id #=> String
     #   resp.provider_configuration_output.coinbase_cdp_configuration.api_key_secret_arn.secret_arn #=> String
@@ -17304,6 +17451,23 @@ module Aws::BedrockAgentCoreControl
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_json_key #=> String
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_private_key_source #=> String, one of "MANAGED", "EXTERNAL"
     #   resp.provider_configuration_output.stripe_privy_configuration.authorization_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_json_key #=> String
+    #   resp.provider_configuration_output.stripe_configuration.restricted_key_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.stripe_configuration.connected_account_id #=> String
+    #   resp.provider_configuration_output.stripe_configuration.publishable_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_id #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_json_key #=> String
+    #   resp.provider_configuration_output.pay_pal_configuration.client_secret_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.pay_pal_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.merchant_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.store_id #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_arn.secret_arn #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_json_key #=> String
+    #   resp.provider_configuration_output.amazon_pay_configuration.authorization_token_source #=> String, one of "MANAGED", "EXTERNAL"
+    #   resp.provider_configuration_output.amazon_pay_configuration.environment #=> String, one of "LIVE", "SANDBOX"
+    #   resp.provider_configuration_output.amazon_pay_configuration.amazon_pay_region #=> String, one of "NA", "EU"
     #   resp.created_time #=> Time
     #   resp.last_updated_time #=> Time
     #
@@ -18169,7 +18333,7 @@ module Aws::BedrockAgentCoreControl
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagentcorecontrol'
-      context[:gem_version] = '1.97.0'
+      context[:gem_version] = '1.98.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

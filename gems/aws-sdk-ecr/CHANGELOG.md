@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.149.0 (2026-11-30)
+------------------
+
+* Feature - ECR Pull Through Cache Support for ECR Public release
+
 1.148.0 (2026-11-18)
 ------------------
 

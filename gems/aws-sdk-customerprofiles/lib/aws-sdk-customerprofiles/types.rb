@@ -712,6 +712,69 @@ module Aws::CustomerProfiles
       include Aws::Structure
     end
 
+    # @!attribute [rw] domain_name
+    #   The unique name of the Customer Profiles domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] intent_domain
+    #   The intent domain of the intent definition. The only supported value
+    #   is `DEFAULT`.
+    #   @return [String]
+    #
+    # @!attribute [rw] intents
+    #   A list of intent types to generate. Intent types that aren't
+    #   enabled in the intent definition are returned in `Errors` with the
+    #   `INTENT_NOT_ENABLED` error code.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] key_name
+    #   A searchable identifier of a customer profile. You can use a
+    #   predefined key, such as `_profileId`, `_phone`, or `_email`, or a
+    #   custom-defined key. For more information, see [Key definitions in
+    #   Customer Profiles object type mappings][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/mapping-key-definitions.html#object-type-mapping-default-search-keys
+    #   @return [String]
+    #
+    # @!attribute [rw] key_values
+    #   A list of key values. Provide one value for each field of the search
+    #   key.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/BatchGetIntentForProfileRequest AWS API Documentation
+    #
+    class BatchGetIntentForProfileRequest < Struct.new(
+      :domain_name,
+      :intent_domain,
+      :intents,
+      :key_name,
+      :key_values)
+      SENSITIVE = [:key_values]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] intents
+    #   A list of the intents that were generated. The list is empty if no
+    #   intent could be generated.
+    #   @return [Array<Types::IntentResult>]
+    #
+    # @!attribute [rw] errors
+    #   A list of errors for the requested intent types that couldn't be
+    #   generated. The list is empty if every requested intent was
+    #   generated.
+    #   @return [Array<Types::IntentError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/BatchGetIntentForProfileResponse AWS API Documentation
+    #
+    class BatchGetIntentForProfileResponse < Struct.new(
+      :intents,
+      :errors)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Error object describing why a specific profile failed.
     #
     # @!attribute [rw] code
@@ -1665,6 +1728,14 @@ module Aws::CustomerProfiles
     #   criteria of a segment definition.
     #   @return [String]
     #
+    # @!attribute [rw] intent_filter_definition
+    #   Defines a filter on the intents of a profile. When set, the
+    #   destination is triggered only if the event trigger conditions are
+    #   met and the profile's intents also meet this filter. The intent
+    #   types used in the filter must be enabled in the intent definition of
+    #   the domain.
+    #   @return [Types::IntentFilterDefinition]
+    #
     # @!attribute [rw] event_trigger_limits
     #   Defines limits controlling whether an event triggers the
     #   destination, based on ingestion latency and the number of
@@ -1684,6 +1755,7 @@ module Aws::CustomerProfiles
       :description,
       :event_trigger_conditions,
       :segment_filter,
+      :intent_filter_definition,
       :event_trigger_limits,
       :tags)
       SENSITIVE = [:description, :event_trigger_conditions]
@@ -1712,6 +1784,11 @@ module Aws::CustomerProfiles
     #   criteria of a segment definition.
     #   @return [String]
     #
+    # @!attribute [rw] intent_filter_definition
+    #   The filter on the intents of a profile. The destination is triggered
+    #   only for profiles whose intents meet this filter.
+    #   @return [Types::IntentFilterDefinition]
+    #
     # @!attribute [rw] event_trigger_limits
     #   Defines limits controlling whether an event triggers the
     #   destination, based on ingestion latency and the number of
@@ -1738,6 +1815,7 @@ module Aws::CustomerProfiles
       :description,
       :event_trigger_conditions,
       :segment_filter,
+      :intent_filter_definition,
       :event_trigger_limits,
       :created_at,
       :last_updated_at,
@@ -2612,6 +2690,28 @@ module Aws::CustomerProfiles
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # @!attribute [rw] domain_name
+    #   The unique name of the Customer Profiles domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] intent_domain
+    #   The intent domain of the intent definition. The only supported value
+    #   is `DEFAULT`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/DeleteIntentDefinitionRequest AWS API Documentation
+    #
+    class DeleteIntentDefinitionRequest < Struct.new(
+      :domain_name,
+      :intent_domain)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/DeleteIntentDefinitionResponse AWS API Documentation
+    #
+    class DeleteIntentDefinitionResponse < Aws::EmptyStructure; end
 
     # @!attribute [rw] profile_id
     #   The unique identifier of a customer profile.
@@ -4308,6 +4408,11 @@ module Aws::CustomerProfiles
     #   criteria of a segment definition.
     #   @return [String]
     #
+    # @!attribute [rw] intent_filter_definition
+    #   The filter on the intents of a profile. The destination is triggered
+    #   only for profiles whose intents meet this filter.
+    #   @return [Types::IntentFilterDefinition]
+    #
     # @!attribute [rw] event_trigger_limits
     #   Defines limits controlling whether an event triggers the
     #   destination, based on ingestion latency and the number of
@@ -4334,6 +4439,7 @@ module Aws::CustomerProfiles
       :description,
       :event_trigger_conditions,
       :segment_filter,
+      :intent_filter_definition,
       :event_trigger_limits,
       :created_at,
       :last_updated_at,
@@ -4542,6 +4648,57 @@ module Aws::CustomerProfiles
       :role_arn,
       :event_trigger_names,
       :scope)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The unique name of the Customer Profiles domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] intent_domain
+    #   The intent domain of the intent definition. The only supported value
+    #   is `DEFAULT`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetIntentDefinitionRequest AWS API Documentation
+    #
+    class GetIntentDefinitionRequest < Struct.new(
+      :domain_name,
+      :intent_domain)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The unique name of the Customer Profiles domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] intent_domain
+    #   The intent domain of the intent definition.
+    #   @return [String]
+    #
+    # @!attribute [rw] intents
+    #   The intent configurations of the intent definition.
+    #   @return [Array<Types::IntentConfig>]
+    #
+    # @!attribute [rw] created_at
+    #   The timestamp of when the intent definition was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_updated_at
+    #   The timestamp of when the intent definition was most recently
+    #   updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetIntentDefinitionResponse AWS API Documentation
+    #
+    class GetIntentDefinitionResponse < Struct.new(
+      :domain_name,
+      :intent_domain,
+      :intents,
+      :created_at,
+      :last_updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6176,6 +6333,232 @@ module Aws::CustomerProfiles
       include Aws::Structure
     end
 
+    # Identifies an intent by its intent domain and intent type.
+    #
+    # @!attribute [rw] intent_domain
+    #   The intent domain of the intent. The only supported value is
+    #   `DEFAULT`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The intent type. You can use `PRICE_SENSITIVITY`,
+    #   `UPGRADE_UPSELL_PROPENSITY`, or `LAST_SEARCH_INTENT`.
+    #   `WEB_SESSION_SUMMARY` can't be used in an intent filter.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/Intent AWS API Documentation
+    #
+    class Intent < Struct.new(
+      :intent_domain,
+      :type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration of a single intent type. Specify exactly one member.
+    #
+    # @note IntentConfig is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note IntentConfig is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of IntentConfig corresponding to the set member.
+    #
+    # @!attribute [rw] price_sensitivity_config
+    #   The configuration of the `PRICE_SENSITIVITY` intent type.
+    #   @return [Types::PriceSensitivityConfig]
+    #
+    # @!attribute [rw] web_session_summary_config
+    #   The configuration of the `WEB_SESSION_SUMMARY` intent type.
+    #   @return [Types::WebSessionSummaryConfig]
+    #
+    # @!attribute [rw] upgrade_upsell_propensity_config
+    #   The configuration of the `UPGRADE_UPSELL_PROPENSITY` intent type.
+    #   @return [Types::UpgradeUpsellPropensityConfig]
+    #
+    # @!attribute [rw] last_search_intent_config
+    #   The configuration of the `LAST_SEARCH_INTENT` intent type.
+    #   @return [Types::LastSearchIntentConfig]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/IntentConfig AWS API Documentation
+    #
+    class IntentConfig < Struct.new(
+      :price_sensitivity_config,
+      :web_session_summary_config,
+      :upgrade_upsell_propensity_config,
+      :last_search_intent_config,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class PriceSensitivityConfig < IntentConfig; end
+      class WebSessionSummaryConfig < IntentConfig; end
+      class UpgradeUpsellPropensityConfig < IntentConfig; end
+      class LastSearchIntentConfig < IntentConfig; end
+      class Unknown < IntentConfig; end
+    end
+
+    # An error for an intent type that couldn't be generated.
+    #
+    # @!attribute [rw] intent_type
+    #   The intent type that couldn't be generated.
+    #   @return [String]
+    #
+    # @!attribute [rw] code
+    #   The error code that describes why the intent couldn't be generated.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A message that describes the error.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/IntentError AWS API Documentation
+    #
+    class IntentError < Struct.new(
+      :intent_type,
+      :code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A condition that an intent of a profile must meet.
+    #
+    # @!attribute [rw] intent
+    #   The intent to evaluate.
+    #   @return [Types::Intent]
+    #
+    # @!attribute [rw] comparison_operator
+    #   The operator used to compare the intent against the values. For
+    #   `PRICE_SENSITIVITY` and `UPGRADE_UPSELL_PROPENSITY`, use
+    #   `INCLUSIVE`, `EXCLUSIVE`, `EQUAL`, `GREATER_THAN`,
+    #   `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, or `LESS_THAN_OR_EQUAL`. For
+    #   `LAST_SEARCH_INTENT`, use `CONTAINS`.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   A list of values used for comparison. For `PRICE_SENSITIVITY` and
+    #   `UPGRADE_UPSELL_PROPENSITY`, specify exactly one value, `HIGH` or
+    #   `LOW`. For `LAST_SEARCH_INTENT`, specify up to 10 search phrases.
+    #   The condition is met if the last search intent of the profile
+    #   contains any of the phrases.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/IntentFilterCondition AWS API Documentation
+    #
+    class IntentFilterCondition < Struct.new(
+      :intent,
+      :comparison_operator,
+      :values)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Defines a filter on the intents of a profile. An event trigger with an
+    # intent filter triggers the destination only for profiles whose intents
+    # meet the filter.
+    #
+    # @!attribute [rw] groups
+    #   A list of groups of intent conditions. Only one group is supported.
+    #   @return [Array<Types::IntentFilterGroup>]
+    #
+    # @!attribute [rw] logical_operator
+    #   The operator used to combine the groups.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/IntentFilterDefinition AWS API Documentation
+    #
+    class IntentFilterDefinition < Struct.new(
+      :groups,
+      :logical_operator)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A group of intent conditions that are combined using a logical
+    # operator.
+    #
+    # @!attribute [rw] conditions
+    #   A list of intent conditions. You can specify up to 5 conditions, and
+    #   each intent type can appear at most once in a group.
+    #   @return [Array<Types::IntentFilterCondition>]
+    #
+    # @!attribute [rw] logical_operator
+    #   The operator used to combine the conditions in the group.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/IntentFilterGroup AWS API Documentation
+    #
+    class IntentFilterGroup < Struct.new(
+      :conditions,
+      :logical_operator)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An intent generated for a profile.
+    #
+    # @!attribute [rw] intent_type
+    #   The intent type.
+    #   @return [String]
+    #
+    # @!attribute [rw] summary
+    #   A natural language summary of the intent. This is returned for the
+    #   `WEB_SESSION_SUMMARY` and `LAST_SEARCH_INTENT` intent types.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The classification of the intent, such as `HIGH` or `LOW`. This is
+    #   returned for the `PRICE_SENSITIVITY` and `UPGRADE_UPSELL_PROPENSITY`
+    #   intent types.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/IntentResult AWS API Documentation
+    #
+    class IntentResult < Struct.new(
+      :intent_type,
+      :summary,
+      :value)
+      SENSITIVE = [:summary, :value]
+      include Aws::Structure
+    end
+
+    # The intent types that are available for an intent domain.
+    #
+    # @!attribute [rw] intent_domain
+    #   The intent domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] types
+    #   The intent types that are available for the intent domain.
+    #   @return [Array<Types::IntentTypeInfo>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/IntentTypeGroup AWS API Documentation
+    #
+    class IntentTypeGroup < Struct.new(
+      :intent_domain,
+      :types)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Information about an intent type.
+    #
+    # @!attribute [rw] intent_type
+    #   The intent type.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the intent type.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/IntentTypeInfo AWS API Documentation
+    #
+    class IntentTypeInfo < Struct.new(
+      :intent_type,
+      :description)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # An internal service error occurred.
     #
     # @!attribute [rw] message
@@ -6229,6 +6612,20 @@ module Aws::CustomerProfiles
       :number_of_profiles_reviewed,
       :number_of_matches_found,
       :number_of_merges_done)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration of the `LAST_SEARCH_INTENT` intent type.
+    #
+    # @!attribute [rw] enabled
+    #   Whether the intent type is enabled.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/LastSearchIntentConfig AWS API Documentation
+    #
+    class LastSearchIntentConfig < Struct.new(
+      :enabled)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6894,6 +7291,50 @@ module Aws::CustomerProfiles
     # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListIntegrationsResponse AWS API Documentation
     #
     class ListIntegrationsResponse < Struct.new(
+      :items,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] intent_domain
+    #   The intent domain to return intent types for. If you don't specify
+    #   a value, intent types for all intent domains are returned.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return per page. The value must be
+    #   between 10 and 100. The default value is 10.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListIntentTypesRequest AWS API Documentation
+    #
+    class ListIntentTypesRequest < Struct.new(
+      :intent_domain,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] items
+    #   A list of intent types, grouped by intent domain.
+    #   @return [Array<Types::IntentTypeGroup>]
+    #
+    # @!attribute [rw] next_token
+    #   If there are additional results, this is the token for the next set
+    #   of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListIntentTypesResponse AWS API Documentation
+    #
+    class ListIntentTypesResponse < Struct.new(
       :items,
       :next_token)
       SENSITIVE = []
@@ -8156,6 +8597,20 @@ module Aws::CustomerProfiles
       include Aws::Structure
     end
 
+    # The configuration of the `PRICE_SENSITIVITY` intent type.
+    #
+    # @!attribute [rw] enabled
+    #   Whether the intent type is enabled.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/PriceSensitivityConfig AWS API Documentation
+    #
+    class PriceSensitivityConfig < Struct.new(
+      :enabled)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The standard profile of a customer.
     #
     # @!attribute [rw] profile_id
@@ -8856,6 +9311,83 @@ module Aws::CustomerProfiles
       :role_arn,
       :event_trigger_names,
       :scope)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The unique name of the Customer Profiles domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] intent_domain
+    #   The intent domain of the intent definition. The only supported value
+    #   is `DEFAULT`.
+    #   @return [String]
+    #
+    # @!attribute [rw] intents
+    #   A list of intent configurations. Each entry configures one intent
+    #   type, and each intent type can appear at most once. At least one
+    #   intent type must be enabled.
+    #   @return [Array<Types::IntentConfig>]
+    #
+    # @!attribute [rw] tags
+    #   The tags used to organize, track, or control access for this
+    #   resource. You can specify tags only when you create the intent
+    #   definition. If you specify tags when you update an existing intent
+    #   definition, the operation returns a `BadRequestException`.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/PutIntentDefinitionRequest AWS API Documentation
+    #
+    class PutIntentDefinitionRequest < Struct.new(
+      :domain_name,
+      :intent_domain,
+      :intents,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The unique name of the Customer Profiles domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] intent_domain
+    #   The intent domain of the intent definition.
+    #   @return [String]
+    #
+    # @!attribute [rw] intent_definition_arn
+    #   The Amazon Resource Name of the intent definition.
+    #   @return [String]
+    #
+    # @!attribute [rw] intents
+    #   The intent configurations of the intent definition.
+    #   @return [Array<Types::IntentConfig>]
+    #
+    # @!attribute [rw] created_at
+    #   The timestamp of when the intent definition was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_updated_at
+    #   The timestamp of when the intent definition was most recently
+    #   updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags used to organize, track, or control access for this
+    #   resource.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/PutIntentDefinitionResponse AWS API Documentation
+    #
+    class PutIntentDefinitionResponse < Struct.new(
+      :domain_name,
+      :intent_domain,
+      :intent_definition_arn,
+      :intents,
+      :created_at,
+      :last_updated_at,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -11236,6 +11768,14 @@ module Aws::CustomerProfiles
     #   criteria of a segment definition.
     #   @return [String]
     #
+    # @!attribute [rw] intent_filter_definition
+    #   Defines a filter on the intents of a profile. When set, the
+    #   destination is triggered only if the event trigger conditions are
+    #   met and the profile's intents also meet this filter. The intent
+    #   types used in the filter must be enabled in the intent definition of
+    #   the domain.
+    #   @return [Types::IntentFilterDefinition]
+    #
     # @!attribute [rw] event_trigger_limits
     #   Defines limits controlling whether an event triggers the
     #   destination, based on ingestion latency and the number of
@@ -11251,6 +11791,7 @@ module Aws::CustomerProfiles
       :description,
       :event_trigger_conditions,
       :segment_filter,
+      :intent_filter_definition,
       :event_trigger_limits)
       SENSITIVE = [:description, :event_trigger_conditions]
       include Aws::Structure
@@ -11278,6 +11819,11 @@ module Aws::CustomerProfiles
     #   criteria of a segment definition.
     #   @return [String]
     #
+    # @!attribute [rw] intent_filter_definition
+    #   The filter on the intents of a profile. The destination is triggered
+    #   only for profiles whose intents meet this filter.
+    #   @return [Types::IntentFilterDefinition]
+    #
     # @!attribute [rw] event_trigger_limits
     #   Defines limits controlling whether an event triggers the
     #   destination, based on ingestion latency and the number of
@@ -11304,6 +11850,7 @@ module Aws::CustomerProfiles
       :description,
       :event_trigger_conditions,
       :segment_filter,
+      :intent_filter_definition,
       :event_trigger_limits,
       :created_at,
       :last_updated_at,
@@ -11516,6 +12063,20 @@ module Aws::CustomerProfiles
       include Aws::Structure
     end
 
+    # The configuration of the `UPGRADE_UPSELL_PROPENSITY` intent type.
+    #
+    # @!attribute [rw] enabled
+    #   Whether the intent type is enabled.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/UpgradeUpsellPropensityConfig AWS API Documentation
+    #
+    class UpgradeUpsellPropensityConfig < Struct.new(
+      :enabled)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The summary information for an individual upload job.
     #
     # @!attribute [rw] job_id
@@ -11583,6 +12144,20 @@ module Aws::CustomerProfiles
     class ValueRange < Struct.new(
       :start,
       :end)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration of the `WEB_SESSION_SUMMARY` intent type.
+    #
+    # @!attribute [rw] enabled
+    #   Whether the intent type is enabled.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/WebSessionSummaryConfig AWS API Documentation
+    #
+    class WebSessionSummaryConfig < Struct.new(
+      :enabled)
       SENSITIVE = []
       include Aws::Structure
     end

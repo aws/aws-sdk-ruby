@@ -1030,7 +1030,8 @@ module Aws
                                ?target_id: ::String,
                                ?type_arn: ::String,
                                ?status: ("HOOK_IN_PROGRESS" | "HOOK_COMPLETE_SUCCEEDED" | "HOOK_COMPLETE_FAILED" | "HOOK_FAILED"),
-                               ?next_token: ::String
+                               ?next_token: ::String,
+                               ?hook_category: ("MANAGED" | "CUSTOM")
                              ) -> _ListHookResultsResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListHookResultsResponseSuccess
 
@@ -1293,7 +1294,7 @@ module Aws
                         ?deprecated_status: ("LIVE" | "DEPRECATED"),
                         ?type: ("RESOURCE" | "MODULE" | "HOOK"),
                         ?filters: {
-                          category: ("REGISTERED" | "ACTIVATED" | "THIRD_PARTY" | "AWS_TYPES")?,
+                          category: ("REGISTERED" | "ACTIVATED" | "THIRD_PARTY" | "AWS_TYPES" | "AWS_MANAGED")?,
                           publisher_id: ::String?,
                           type_name_prefix: ::String?
                         },

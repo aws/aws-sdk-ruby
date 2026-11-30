@@ -39,6 +39,7 @@ module Aws::BedrockAgentCoreControl
     AgentInsightStoreSummaryList = Shapes::ListShape.new(name: 'AgentInsightStoreSummaryList')
     AgentManagedRuntimeType = Shapes::StringShape.new(name: 'AgentManagedRuntimeType')
     AgentRuntime = Shapes::StructureShape.new(name: 'AgentRuntime')
+    AgentRuntimeArchitecture = Shapes::StringShape.new(name: 'AgentRuntimeArchitecture')
     AgentRuntimeArn = Shapes::StringShape.new(name: 'AgentRuntimeArn')
     AgentRuntimeArtifact = Shapes::UnionShape.new(name: 'AgentRuntimeArtifact')
     AgentRuntimeEndpoint = Shapes::StructureShape.new(name: 'AgentRuntimeEndpoint')
@@ -71,6 +72,12 @@ module Aws::BedrockAgentCoreControl
     AllowedStringValue = Shapes::StringShape.new(name: 'AllowedStringValue')
     AllowedStringValuesList = Shapes::ListShape.new(name: 'AllowedStringValuesList')
     AllowedWorkloadConfiguration = Shapes::StructureShape.new(name: 'AllowedWorkloadConfiguration')
+    AmazonPayConfigurationInput = Shapes::StructureShape.new(name: 'AmazonPayConfigurationInput')
+    AmazonPayConfigurationOutput = Shapes::StructureShape.new(name: 'AmazonPayConfigurationOutput')
+    AmazonPayEnvironmentType = Shapes::StringShape.new(name: 'AmazonPayEnvironmentType')
+    AmazonPayMerchantIdType = Shapes::StringShape.new(name: 'AmazonPayMerchantIdType')
+    AmazonPayRegionType = Shapes::StringShape.new(name: 'AmazonPayRegionType')
+    AmazonPayStoreIdType = Shapes::StringShape.new(name: 'AmazonPayStoreIdType')
     ApiGatewayTargetConfiguration = Shapes::StructureShape.new(name: 'ApiGatewayTargetConfiguration')
     ApiGatewayToolConfiguration = Shapes::StructureShape.new(name: 'ApiGatewayToolConfiguration')
     ApiGatewayToolFilter = Shapes::StructureShape.new(name: 'ApiGatewayToolFilter')
@@ -241,6 +248,8 @@ module Aws::BedrockAgentCoreControl
     ContentConfiguration = Shapes::StructureShape.new(name: 'ContentConfiguration')
     ContentLevel = Shapes::StringShape.new(name: 'ContentLevel')
     ContentType = Shapes::StringShape.new(name: 'ContentType')
+    CpuConfiguration = Shapes::StructureShape.new(name: 'CpuConfiguration')
+    CpuConfigurations = Shapes::ListShape.new(name: 'CpuConfigurations')
     CpuOptions = Shapes::StructureShape.new(name: 'CpuOptions')
     CreateAgentRuntimeEndpointRequest = Shapes::StructureShape.new(name: 'CreateAgentRuntimeEndpointRequest')
     CreateAgentRuntimeEndpointResponse = Shapes::StructureShape.new(name: 'CreateAgentRuntimeEndpointResponse')
@@ -349,13 +358,16 @@ module Aws::BedrockAgentCoreControl
     DatasetVersionSummaryList = Shapes::ListShape.new(name: 'DatasetVersionSummaryList')
     DateTimestamp = Shapes::TimestampShape.new(name: 'DateTimestamp', timestampFormat: "iso8601")
     DecryptionFailure = Shapes::StructureShape.new(name: 'DecryptionFailure')
+    DefaultAmazonPayAuthorizationTokenType = Shapes::StringShape.new(name: 'DefaultAmazonPayAuthorizationTokenType')
     DefaultApiKeyType = Shapes::StringShape.new(name: 'DefaultApiKeyType')
     DefaultClientIdType = Shapes::StringShape.new(name: 'DefaultClientIdType')
     DefaultClientSecretType = Shapes::StringShape.new(name: 'DefaultClientSecretType')
     DefaultCoinbaseCdpApiKeySecretType = Shapes::StringShape.new(name: 'DefaultCoinbaseCdpApiKeySecretType')
     DefaultCoinbaseCdpWalletSecretType = Shapes::StringShape.new(name: 'DefaultCoinbaseCdpWalletSecretType')
+    DefaultPayPalClientSecretType = Shapes::StringShape.new(name: 'DefaultPayPalClientSecretType')
     DefaultStripePrivyAppSecretType = Shapes::StringShape.new(name: 'DefaultStripePrivyAppSecretType')
     DefaultStripePrivyAuthorizationPrivateKeyType = Shapes::StringShape.new(name: 'DefaultStripePrivyAuthorizationPrivateKeyType')
+    DefaultStripeRestrictedKeyType = Shapes::StringShape.new(name: 'DefaultStripeRestrictedKeyType')
     Definition = Shapes::StringShape.new(name: 'Definition')
     DeleteAgentRuntimeEndpointRequest = Shapes::StructureShape.new(name: 'DeleteAgentRuntimeEndpointRequest')
     DeleteAgentRuntimeEndpointResponse = Shapes::StructureShape.new(name: 'DeleteAgentRuntimeEndpointResponse')
@@ -1079,6 +1091,10 @@ module Aws::BedrockAgentCoreControl
     PassthroughEndpoint = Shapes::StringShape.new(name: 'PassthroughEndpoint')
     PassthroughProtocolType = Shapes::StringShape.new(name: 'PassthroughProtocolType')
     PassthroughTargetConfiguration = Shapes::StructureShape.new(name: 'PassthroughTargetConfiguration')
+    PayPalClientIdType = Shapes::StringShape.new(name: 'PayPalClientIdType')
+    PayPalConfigurationInput = Shapes::StructureShape.new(name: 'PayPalConfigurationInput')
+    PayPalConfigurationOutput = Shapes::StructureShape.new(name: 'PayPalConfigurationOutput')
+    PayPalEnvironmentType = Shapes::StringShape.new(name: 'PayPalEnvironmentType')
     PaymentConnectorAuthorizationUrl = Shapes::StringShape.new(name: 'PaymentConnectorAuthorizationUrl')
     PaymentConnectorId = Shapes::StringShape.new(name: 'PaymentConnectorId')
     PaymentConnectorName = Shapes::StringShape.new(name: 'PaymentConnectorName')
@@ -1332,10 +1348,14 @@ module Aws::BedrockAgentCoreControl
     StringListValidation = Shapes::StructureShape.new(name: 'StringListValidation')
     StringListValidationMaxItemsInteger = Shapes::IntegerShape.new(name: 'StringListValidationMaxItemsInteger')
     StringValidation = Shapes::StructureShape.new(name: 'StringValidation')
+    StripeConfigurationInput = Shapes::StructureShape.new(name: 'StripeConfigurationInput')
+    StripeConfigurationOutput = Shapes::StructureShape.new(name: 'StripeConfigurationOutput')
+    StripeConnectedAccountIdType = Shapes::StringShape.new(name: 'StripeConnectedAccountIdType')
     StripePrivyAppIdType = Shapes::StringShape.new(name: 'StripePrivyAppIdType')
     StripePrivyAuthorizationIdType = Shapes::StringShape.new(name: 'StripePrivyAuthorizationIdType')
     StripePrivyConfigurationInput = Shapes::StructureShape.new(name: 'StripePrivyConfigurationInput')
     StripePrivyConfigurationOutput = Shapes::StructureShape.new(name: 'StripePrivyConfigurationOutput')
+    StripePublishableKeyType = Shapes::StringShape.new(name: 'StripePublishableKeyType')
     SubmitRegistryRecordForApprovalRequest = Shapes::StructureShape.new(name: 'SubmitRegistryRecordForApprovalRequest')
     SubmitRegistryRecordForApprovalResponse = Shapes::StructureShape.new(name: 'SubmitRegistryRecordForApprovalResponse')
     SubnetId = Shapes::StringShape.new(name: 'SubnetId')
@@ -1666,6 +1686,24 @@ module Aws::BedrockAgentCoreControl
     AllowedWorkloadConfiguration.add_member(:hosting_environments, Shapes::ShapeRef.new(shape: HostingEnvironmentListType, location_name: "hostingEnvironments"))
     AllowedWorkloadConfiguration.add_member(:workload_identities, Shapes::ShapeRef.new(shape: WorkloadIdentityNameListType, location_name: "workloadIdentities"))
     AllowedWorkloadConfiguration.struct_class = Types::AllowedWorkloadConfiguration
+
+    AmazonPayConfigurationInput.add_member(:merchant_id, Shapes::ShapeRef.new(shape: AmazonPayMerchantIdType, required: true, location_name: "merchantId"))
+    AmazonPayConfigurationInput.add_member(:store_id, Shapes::ShapeRef.new(shape: AmazonPayStoreIdType, required: true, location_name: "storeId"))
+    AmazonPayConfigurationInput.add_member(:authorization_token, Shapes::ShapeRef.new(shape: DefaultAmazonPayAuthorizationTokenType, location_name: "authorizationToken"))
+    AmazonPayConfigurationInput.add_member(:authorization_token_source, Shapes::ShapeRef.new(shape: SecretSourceType, location_name: "authorizationTokenSource"))
+    AmazonPayConfigurationInput.add_member(:authorization_token_config, Shapes::ShapeRef.new(shape: SecretReference, location_name: "authorizationTokenConfig"))
+    AmazonPayConfigurationInput.add_member(:environment, Shapes::ShapeRef.new(shape: AmazonPayEnvironmentType, required: true, location_name: "environment"))
+    AmazonPayConfigurationInput.add_member(:amazon_pay_region, Shapes::ShapeRef.new(shape: AmazonPayRegionType, required: true, location_name: "amazonPayRegion"))
+    AmazonPayConfigurationInput.struct_class = Types::AmazonPayConfigurationInput
+
+    AmazonPayConfigurationOutput.add_member(:merchant_id, Shapes::ShapeRef.new(shape: AmazonPayMerchantIdType, required: true, location_name: "merchantId"))
+    AmazonPayConfigurationOutput.add_member(:store_id, Shapes::ShapeRef.new(shape: AmazonPayStoreIdType, required: true, location_name: "storeId"))
+    AmazonPayConfigurationOutput.add_member(:authorization_token_arn, Shapes::ShapeRef.new(shape: Secret, required: true, location_name: "authorizationTokenArn"))
+    AmazonPayConfigurationOutput.add_member(:authorization_token_json_key, Shapes::ShapeRef.new(shape: SecretJsonKeyType, location_name: "authorizationTokenJsonKey"))
+    AmazonPayConfigurationOutput.add_member(:authorization_token_source, Shapes::ShapeRef.new(shape: SecretSourceType, location_name: "authorizationTokenSource"))
+    AmazonPayConfigurationOutput.add_member(:environment, Shapes::ShapeRef.new(shape: AmazonPayEnvironmentType, required: true, location_name: "environment"))
+    AmazonPayConfigurationOutput.add_member(:amazon_pay_region, Shapes::ShapeRef.new(shape: AmazonPayRegionType, location_name: "amazonPayRegion"))
+    AmazonPayConfigurationOutput.struct_class = Types::AmazonPayConfigurationOutput
 
     ApiGatewayTargetConfiguration.add_member(:rest_api_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "restApiId"))
     ApiGatewayTargetConfiguration.add_member(:stage, Shapes::ShapeRef.new(shape: String, required: true, location_name: "stage"))
@@ -2084,6 +2122,11 @@ module Aws::BedrockAgentCoreControl
     ContentConfiguration.add_member(:level, Shapes::ShapeRef.new(shape: ContentLevel, location_name: "level"))
     ContentConfiguration.struct_class = Types::ContentConfiguration
 
+    CpuConfiguration.add_member(:architecture, Shapes::ShapeRef.new(shape: AgentRuntimeArchitecture, required: true, location_name: "architecture"))
+    CpuConfiguration.struct_class = Types::CpuConfiguration
+
+    CpuConfigurations.member = Shapes::ShapeRef.new(shape: CpuConfiguration)
+
     CpuOptions.add_member(:nested_virtualization, Shapes::ShapeRef.new(shape: NestedVirtualization, location_name: "nestedVirtualization"))
     CpuOptions.struct_class = Types::CpuOptions
 
@@ -2118,6 +2161,7 @@ module Aws::BedrockAgentCoreControl
     CreateAgentRuntimeRequest.add_member(:environment_variables, Shapes::ShapeRef.new(shape: EnvironmentVariablesMap, location_name: "environmentVariables"))
     CreateAgentRuntimeRequest.add_member(:filesystem_configurations, Shapes::ShapeRef.new(shape: FilesystemConfigurations, location_name: "filesystemConfigurations"))
     CreateAgentRuntimeRequest.add_member(:capacity_provider_configuration, Shapes::ShapeRef.new(shape: CapacityProviderConfiguration, location_name: "capacityProviderConfiguration"))
+    CreateAgentRuntimeRequest.add_member(:cpu_configurations, Shapes::ShapeRef.new(shape: CpuConfigurations, location_name: "cpuConfigurations"))
     CreateAgentRuntimeRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagsMap, location_name: "tags"))
     CreateAgentRuntimeRequest.add_member(:platform_version, Shapes::ShapeRef.new(shape: PlatformVersion, location_name: "platformVersion"))
     CreateAgentRuntimeRequest.add_member(:allowed_ports, Shapes::ShapeRef.new(shape: AllowedPorts, location_name: "allowedPorts"))
@@ -2639,10 +2683,16 @@ module Aws::BedrockAgentCoreControl
 
     CredentialsProviderConfiguration.add_member(:coinbase_cdp, Shapes::ShapeRef.new(shape: PaymentCredentialProviderConfiguration, location_name: "coinbaseCDP"))
     CredentialsProviderConfiguration.add_member(:stripe_privy, Shapes::ShapeRef.new(shape: PaymentCredentialProviderConfiguration, location_name: "stripePrivy"))
+    CredentialsProviderConfiguration.add_member(:stripe, Shapes::ShapeRef.new(shape: PaymentCredentialProviderConfiguration, location_name: "stripe"))
+    CredentialsProviderConfiguration.add_member(:pay_pal, Shapes::ShapeRef.new(shape: PaymentCredentialProviderConfiguration, location_name: "payPal"))
+    CredentialsProviderConfiguration.add_member(:amazon_pay, Shapes::ShapeRef.new(shape: PaymentCredentialProviderConfiguration, location_name: "amazonPay"))
     CredentialsProviderConfiguration.add_member(:aws_billing, Shapes::ShapeRef.new(shape: AwsBillingConnectorConfiguration, location_name: "awsBilling"))
     CredentialsProviderConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     CredentialsProviderConfiguration.add_member_subclass(:coinbase_cdp, Types::CredentialsProviderConfiguration::CoinbaseCdp)
     CredentialsProviderConfiguration.add_member_subclass(:stripe_privy, Types::CredentialsProviderConfiguration::StripePrivy)
+    CredentialsProviderConfiguration.add_member_subclass(:stripe, Types::CredentialsProviderConfiguration::Stripe)
+    CredentialsProviderConfiguration.add_member_subclass(:pay_pal, Types::CredentialsProviderConfiguration::PayPal)
+    CredentialsProviderConfiguration.add_member_subclass(:amazon_pay, Types::CredentialsProviderConfiguration::AmazonPay)
     CredentialsProviderConfiguration.add_member_subclass(:aws_billing, Types::CredentialsProviderConfiguration::AwsBilling)
     CredentialsProviderConfiguration.add_member_subclass(:unknown, Types::CredentialsProviderConfiguration::Unknown)
     CredentialsProviderConfiguration.struct_class = Types::CredentialsProviderConfiguration
@@ -3494,6 +3544,7 @@ module Aws::BedrockAgentCoreControl
     GetAgentRuntimeResponse.add_member(:platform_version, Shapes::ShapeRef.new(shape: PlatformVersion, location_name: "platformVersion"))
     GetAgentRuntimeResponse.add_member(:allowed_ports, Shapes::ShapeRef.new(shape: AllowedPorts, location_name: "allowedPorts"))
     GetAgentRuntimeResponse.add_member(:resource_configurations, Shapes::ShapeRef.new(shape: ResourceConfigurations, location_name: "resourceConfigurations"))
+    GetAgentRuntimeResponse.add_member(:cpu_configurations, Shapes::ShapeRef.new(shape: CpuConfigurations, location_name: "cpuConfigurations"))
     GetAgentRuntimeResponse.struct_class = Types::GetAgentRuntimeResponse
 
     GetApiKeyCredentialProviderRequest.add_member(:name, Shapes::ShapeRef.new(shape: CredentialProviderName, required: true, location_name: "name"))
@@ -5386,6 +5437,20 @@ module Aws::BedrockAgentCoreControl
     PassthroughTargetConfiguration.add_member(:static_query_parameter_conflict_resolution, Shapes::ShapeRef.new(shape: StaticQueryParameterConflictResolution, location_name: "staticQueryParameterConflictResolution"))
     PassthroughTargetConfiguration.struct_class = Types::PassthroughTargetConfiguration
 
+    PayPalConfigurationInput.add_member(:client_id, Shapes::ShapeRef.new(shape: PayPalClientIdType, required: true, location_name: "clientId"))
+    PayPalConfigurationInput.add_member(:client_secret, Shapes::ShapeRef.new(shape: DefaultPayPalClientSecretType, location_name: "clientSecret"))
+    PayPalConfigurationInput.add_member(:client_secret_source, Shapes::ShapeRef.new(shape: SecretSourceType, location_name: "clientSecretSource"))
+    PayPalConfigurationInput.add_member(:client_secret_config, Shapes::ShapeRef.new(shape: SecretReference, location_name: "clientSecretConfig"))
+    PayPalConfigurationInput.add_member(:environment, Shapes::ShapeRef.new(shape: PayPalEnvironmentType, required: true, location_name: "environment"))
+    PayPalConfigurationInput.struct_class = Types::PayPalConfigurationInput
+
+    PayPalConfigurationOutput.add_member(:client_id, Shapes::ShapeRef.new(shape: PayPalClientIdType, required: true, location_name: "clientId"))
+    PayPalConfigurationOutput.add_member(:client_secret_arn, Shapes::ShapeRef.new(shape: Secret, required: true, location_name: "clientSecretArn"))
+    PayPalConfigurationOutput.add_member(:client_secret_json_key, Shapes::ShapeRef.new(shape: SecretJsonKeyType, location_name: "clientSecretJsonKey"))
+    PayPalConfigurationOutput.add_member(:client_secret_source, Shapes::ShapeRef.new(shape: SecretSourceType, location_name: "clientSecretSource"))
+    PayPalConfigurationOutput.add_member(:environment, Shapes::ShapeRef.new(shape: PayPalEnvironmentType, required: true, location_name: "environment"))
+    PayPalConfigurationOutput.struct_class = Types::PayPalConfigurationOutput
+
     PaymentConnectorSummaries.member = Shapes::ShapeRef.new(shape: PaymentConnectorSummary)
 
     PaymentConnectorSummary.add_member(:payment_connector_id, Shapes::ShapeRef.new(shape: PaymentConnectorId, required: true, location_name: "paymentConnectorId"))
@@ -5424,17 +5489,29 @@ module Aws::BedrockAgentCoreControl
 
     PaymentProviderConfigurationInput.add_member(:coinbase_cdp_configuration, Shapes::ShapeRef.new(shape: CoinbaseCdpConfigurationInput, location_name: "coinbaseCdpConfiguration"))
     PaymentProviderConfigurationInput.add_member(:stripe_privy_configuration, Shapes::ShapeRef.new(shape: StripePrivyConfigurationInput, location_name: "stripePrivyConfiguration"))
+    PaymentProviderConfigurationInput.add_member(:stripe_configuration, Shapes::ShapeRef.new(shape: StripeConfigurationInput, location_name: "stripeConfiguration"))
+    PaymentProviderConfigurationInput.add_member(:pay_pal_configuration, Shapes::ShapeRef.new(shape: PayPalConfigurationInput, location_name: "payPalConfiguration"))
+    PaymentProviderConfigurationInput.add_member(:amazon_pay_configuration, Shapes::ShapeRef.new(shape: AmazonPayConfigurationInput, location_name: "amazonPayConfiguration"))
     PaymentProviderConfigurationInput.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     PaymentProviderConfigurationInput.add_member_subclass(:coinbase_cdp_configuration, Types::PaymentProviderConfigurationInput::CoinbaseCdpConfiguration)
     PaymentProviderConfigurationInput.add_member_subclass(:stripe_privy_configuration, Types::PaymentProviderConfigurationInput::StripePrivyConfiguration)
+    PaymentProviderConfigurationInput.add_member_subclass(:stripe_configuration, Types::PaymentProviderConfigurationInput::StripeConfiguration)
+    PaymentProviderConfigurationInput.add_member_subclass(:pay_pal_configuration, Types::PaymentProviderConfigurationInput::PayPalConfiguration)
+    PaymentProviderConfigurationInput.add_member_subclass(:amazon_pay_configuration, Types::PaymentProviderConfigurationInput::AmazonPayConfiguration)
     PaymentProviderConfigurationInput.add_member_subclass(:unknown, Types::PaymentProviderConfigurationInput::Unknown)
     PaymentProviderConfigurationInput.struct_class = Types::PaymentProviderConfigurationInput
 
     PaymentProviderConfigurationOutput.add_member(:coinbase_cdp_configuration, Shapes::ShapeRef.new(shape: CoinbaseCdpConfigurationOutput, location_name: "coinbaseCdpConfiguration"))
     PaymentProviderConfigurationOutput.add_member(:stripe_privy_configuration, Shapes::ShapeRef.new(shape: StripePrivyConfigurationOutput, location_name: "stripePrivyConfiguration"))
+    PaymentProviderConfigurationOutput.add_member(:stripe_configuration, Shapes::ShapeRef.new(shape: StripeConfigurationOutput, location_name: "stripeConfiguration"))
+    PaymentProviderConfigurationOutput.add_member(:pay_pal_configuration, Shapes::ShapeRef.new(shape: PayPalConfigurationOutput, location_name: "payPalConfiguration"))
+    PaymentProviderConfigurationOutput.add_member(:amazon_pay_configuration, Shapes::ShapeRef.new(shape: AmazonPayConfigurationOutput, location_name: "amazonPayConfiguration"))
     PaymentProviderConfigurationOutput.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     PaymentProviderConfigurationOutput.add_member_subclass(:coinbase_cdp_configuration, Types::PaymentProviderConfigurationOutput::CoinbaseCdpConfiguration)
     PaymentProviderConfigurationOutput.add_member_subclass(:stripe_privy_configuration, Types::PaymentProviderConfigurationOutput::StripePrivyConfiguration)
+    PaymentProviderConfigurationOutput.add_member_subclass(:stripe_configuration, Types::PaymentProviderConfigurationOutput::StripeConfiguration)
+    PaymentProviderConfigurationOutput.add_member_subclass(:pay_pal_configuration, Types::PaymentProviderConfigurationOutput::PayPalConfiguration)
+    PaymentProviderConfigurationOutput.add_member_subclass(:amazon_pay_configuration, Types::PaymentProviderConfigurationOutput::AmazonPayConfiguration)
     PaymentProviderConfigurationOutput.add_member_subclass(:unknown, Types::PaymentProviderConfigurationOutput::Unknown)
     PaymentProviderConfigurationOutput.struct_class = Types::PaymentProviderConfigurationOutput
 
@@ -6015,6 +6092,19 @@ module Aws::BedrockAgentCoreControl
     StringValidation.add_member(:allowed_values, Shapes::ShapeRef.new(shape: AllowedStringValuesList, required: true, location_name: "allowedValues"))
     StringValidation.struct_class = Types::StringValidation
 
+    StripeConfigurationInput.add_member(:restricted_key, Shapes::ShapeRef.new(shape: DefaultStripeRestrictedKeyType, location_name: "restrictedKey"))
+    StripeConfigurationInput.add_member(:restricted_key_source, Shapes::ShapeRef.new(shape: SecretSourceType, location_name: "restrictedKeySource"))
+    StripeConfigurationInput.add_member(:restricted_key_config, Shapes::ShapeRef.new(shape: SecretReference, location_name: "restrictedKeyConfig"))
+    StripeConfigurationInput.add_member(:publishable_key, Shapes::ShapeRef.new(shape: StripePublishableKeyType, location_name: "publishableKey"))
+    StripeConfigurationInput.struct_class = Types::StripeConfigurationInput
+
+    StripeConfigurationOutput.add_member(:restricted_key_arn, Shapes::ShapeRef.new(shape: Secret, required: true, location_name: "restrictedKeyArn"))
+    StripeConfigurationOutput.add_member(:restricted_key_json_key, Shapes::ShapeRef.new(shape: SecretJsonKeyType, location_name: "restrictedKeyJsonKey"))
+    StripeConfigurationOutput.add_member(:restricted_key_source, Shapes::ShapeRef.new(shape: SecretSourceType, location_name: "restrictedKeySource"))
+    StripeConfigurationOutput.add_member(:connected_account_id, Shapes::ShapeRef.new(shape: StripeConnectedAccountIdType, location_name: "connectedAccountId"))
+    StripeConfigurationOutput.add_member(:publishable_key, Shapes::ShapeRef.new(shape: StripePublishableKeyType, location_name: "publishableKey"))
+    StripeConfigurationOutput.struct_class = Types::StripeConfigurationOutput
+
     StripePrivyConfigurationInput.add_member(:app_id, Shapes::ShapeRef.new(shape: StripePrivyAppIdType, required: true, location_name: "appId"))
     StripePrivyConfigurationInput.add_member(:app_secret, Shapes::ShapeRef.new(shape: DefaultStripePrivyAppSecretType, location_name: "appSecret"))
     StripePrivyConfigurationInput.add_member(:app_secret_source, Shapes::ShapeRef.new(shape: SecretSourceType, location_name: "appSecretSource"))
@@ -6285,6 +6375,7 @@ module Aws::BedrockAgentCoreControl
     UpdateAgentRuntimeRequest.add_member(:allowed_ports, Shapes::ShapeRef.new(shape: AllowedPorts, location_name: "allowedPorts"))
     UpdateAgentRuntimeRequest.add_member(:resource_configurations, Shapes::ShapeRef.new(shape: ResourceConfigurations, location_name: "resourceConfigurations"))
     UpdateAgentRuntimeRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    UpdateAgentRuntimeRequest.add_member(:cpu_configurations, Shapes::ShapeRef.new(shape: CpuConfigurations, location_name: "cpuConfigurations"))
     UpdateAgentRuntimeRequest.struct_class = Types::UpdateAgentRuntimeRequest
 
     UpdateAgentRuntimeResponse.add_member(:agent_runtime_arn, Shapes::ShapeRef.new(shape: AgentRuntimeArn, required: true, location_name: "agentRuntimeArn"))

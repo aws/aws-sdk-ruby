@@ -56,12 +56,20 @@ module Aws
       ]?
     }
 
+      type context_configuration = {
+      entries: Array[
+        Params::context_configuration_entry
+      ],
+      max_merged_context_characters: ::Integer?
+    }
+
       type orchestration_ai_agent_configuration = {
       orchestration_ai_prompt_id: ::String?,
       orchestration_ai_guardrail_id: ::String?,
       tool_configurations: Array[
         Params::tool_configuration
       ]?,
+      context_configuration: Params::context_configuration?,
       multi_agent_configurations: Array[
         Params::multi_agent_configuration
       ]?,
@@ -188,6 +196,30 @@ module Aws
           value: ::String
         }?
       }
+    }
+
+      type destination_configuration = {
+      destination_type: ("CONTEXT_DATA"),
+      destination: {
+        context_data: {
+          key: ::String
+        }?
+      }
+    }
+
+      type data_configuration = {
+      context_fulfillment_timing: ("SESSION_INITIALIZATION" | "BEFORE_EACH_TURN"),
+      context_fulfillment_configuration: {
+        data_request_fulfillment_configuration: {
+          data_request_type: ("CUSTOMER_PROFILE" | "CASES" | "EMAIL" | "TASK"),
+          max_single_context_characters: ::Integer?
+        }?
+      }
+    }
+
+      type context_configuration_entry = {
+      destination_configuration: Params::destination_configuration,
+      data_configuration: Params::data_configuration
     }
 
       type delegate_agent_configuration = {

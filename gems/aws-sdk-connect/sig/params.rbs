@@ -160,7 +160,7 @@ module Aws
 
       type evaluation_form_numeric_question_automation = {
       property_value: {
-        label: ("OVERALL_CUSTOMER_SENTIMENT_SCORE" | "OVERALL_AGENT_SENTIMENT_SCORE" | "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT" | "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT" | "NON_TALK_TIME" | "NON_TALK_TIME_PERCENTAGE" | "NUMBER_OF_INTERRUPTIONS" | "CONTACT_DURATION" | "AGENT_INTERACTION_DURATION" | "CUSTOMER_HOLD_TIME" | "LONGEST_HOLD_DURATION" | "NUMBER_OF_HOLDS" | "AGENT_INTERACTION_AND_HOLD_DURATION" | "AI_SESSION_SELF_SERVICE_DURATION" | "AI_SESSION_GOAL_SUCCESS_RATE" | "AI_SESSION_COMPLETENESS_SCORE" | "AI_SESSION_FAITHFULNESS_SCORE" | "AI_AGENT_MAX_PROMPT_LATENCY" | "AI_TOOL_MAX_LATENCY" | "AI_TOOL_SELECTION_ACCURACY" | "AI_TOOL_PARAMETER_ACCURACY" | "AI_TOOL_UTILIZATION_ACCURACY")
+        label: ("OVERALL_CUSTOMER_SENTIMENT_SCORE" | "OVERALL_AGENT_SENTIMENT_SCORE" | "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT" | "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT" | "NON_TALK_TIME" | "NON_TALK_TIME_PERCENTAGE" | "NUMBER_OF_INTERRUPTIONS" | "CONTACT_DURATION" | "AGENT_INTERACTION_DURATION" | "CUSTOMER_HOLD_TIME" | "LONGEST_HOLD_DURATION" | "NUMBER_OF_HOLDS" | "AGENT_INTERACTION_AND_HOLD_DURATION" | "AI_SESSION_SELF_SERVICE_DURATION" | "AI_SESSION_GOAL_SUCCESS_RATE" | "AI_SESSION_COMPLETENESS_SCORE" | "AI_SESSION_FAITHFULNESS_SCORE" | "AI_AGENT_MAX_PROMPT_LATENCY" | "AI_TOOL_MAX_LATENCY" | "AI_TOOL_SELECTION_ACCURACY" | "AI_TOOL_PARAMETER_ACCURACY" | "AI_TOOL_UTILIZATION_ACCURACY" | "AI_AGENT_CONVERSATION_TURNS" | "AI_AGENT_CONTEXT_FIDELITY_SCORE" | "LEX_BOT_INTENTS_SUCCESS_RATE")
       }?,
       answer_source: {
         source_type: ("CONTACT_LENS_DATA" | "GEN_AI" | "CONDITION")
@@ -275,7 +275,7 @@ module Aws
       contact_attribute_key: ::String?,
       segment_attribute_key: ::String?,
       evaluation_metadata_field: ("EVALUATION_TYPE")?,
-      ai_metrics_field: ("AI_SESSION_IS_HANDED_OFF" | "AI_SESSION_SELF_SERVICE_DURATION" | "AI_SESSION_GOAL_SUCCESS_RATE" | "AI_SESSION_COMPLETENESS_SCORE" | "AI_SESSION_FAITHFULNESS_SCORE" | "AI_AGENT_MAX_PROMPT_LATENCY" | "AI_TOOL_MAX_LATENCY" | "AI_TOOL_SELECTION_ACCURACY" | "AI_TOOL_PARAMETER_ACCURACY" | "AI_TOOL_UTILIZATION_ACCURACY")?
+      ai_metrics_field: ("AI_SESSION_IS_HANDED_OFF" | "AI_SESSION_SELF_SERVICE_DURATION" | "AI_SESSION_GOAL_SUCCESS_RATE" | "AI_SESSION_COMPLETENESS_SCORE" | "AI_SESSION_FAITHFULNESS_SCORE" | "AI_AGENT_MAX_PROMPT_LATENCY" | "AI_AGENT_INVOCATION_SUCCESS" | "AI_AGENT_GOAL_SUCCESS" | "AI_TOOL_MAX_LATENCY" | "AI_TOOL_SELECTION_ACCURACY" | "AI_TOOL_PARAMETER_ACCURACY" | "AI_TOOL_UTILIZATION_ACCURACY")?
     }
 
       type evaluation_form_item_enablement_expression = {
@@ -543,6 +543,15 @@ module Aws
       case_sla_configuration: Params::case_sla_configuration?
     }
 
+      type submit_auto_evaluation_action_definition = {
+      evaluation_form_id: ::String,
+      participant_selection: {
+        participant_type: ("AI_AGENT" | "LEX_BOT"),
+        selection_mode: ("ALL" | "SPECIFIC"),
+        participant_identifiers: Array[::String]?
+      }?
+    }
+
       type send_in_app_notification_action_definition = {
       content: Hash[("en_US" | "de_DE" | "es_ES" | "fr_FR" | "id_ID" | "it_IT" | "ja_JP" | "ko_KR" | "pt_BR" | "zh_CN" | "zh_TW"), ::String],
       recipient: {
@@ -572,9 +581,7 @@ module Aws
       }?,
       end_associated_emails_action: {
       }?,
-      submit_auto_evaluation_action: {
-        evaluation_form_id: ::String
-      }?,
+      submit_auto_evaluation_action: Params::submit_auto_evaluation_action_definition?,
       extract_information_action: {
         rules_extraction_definitions: Array[
           {
@@ -673,11 +680,45 @@ module Aws
       voice_call_entry_point_parameters: {
         source_phone_number: ::String?,
         destination_phone_number: ::String?,
-        flow_id: ::String?
+        flow_id: ::String?,
+        transcription_language_codes: Array[::String]?
       }?,
       chat_entry_point_parameters: {
         flow_id: ::String?
       }?
+    }
+
+      type synthetic_customer_persona = {
+      name: ::String?,
+      communication_style: ("STANDARD" | "VERBOSE" | "CONCISE" | "TERSE")?,
+      language: ::String?,
+      voice: ::String?,
+      voice_engine: ("STANDARD" | "NEURAL" | "GENERATIVE")?,
+      domain_knowledge: ::String?,
+      emotional_state: ("NEUTRAL" | "FRUSTRATED" | "ANGRY" | "ANXIOUS" | "HAPPY" | "CONFUSED")?,
+      cooperativeness: ("NEUTRAL" | "COOPERATIVE" | "UNCOOPERATIVE")?
+    }
+
+      type synthetic_customer_scenario = {
+      name: ::String?,
+      goal: ::String?,
+      expected_outcome: ::String?,
+      initial_query: ::String?,
+      stop_conditions: {
+        max_turns: ::Integer?
+      }?,
+      known_inputs: Array[
+        {
+          input_name: ::String,
+          input_value: ::String
+        }
+      ]?
+    }
+
+      type synthetic_customer_configuration = {
+      enabled: bool,
+      persona: Params::synthetic_customer_persona?,
+      scenario: Params::synthetic_customer_scenario?
     }
 
       type after_contact_work_config_per_channel = {

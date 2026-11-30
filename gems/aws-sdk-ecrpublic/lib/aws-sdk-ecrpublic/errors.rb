@@ -27,7 +27,12 @@ module Aws::ECRPublic
   # See {Seahorse::Client::RequestContext} for more information.
   #
   # ## Error Classes
+  # * {AssociationAlreadyExistsException}
+  # * {AssociationNotFoundException}
+  # * {ConflictException}
+  # * {DeletionNotAllowedException}
   # * {EmptyUploadException}
+  # * {EntitlementNotFoundException}
   # * {ImageAlreadyExistsException}
   # * {ImageDigestDoesNotMatchException}
   # * {ImageNotFoundException}
@@ -40,6 +45,7 @@ module Aws::ECRPublic
   # * {LayerPartTooSmallException}
   # * {LayersNotFoundException}
   # * {LimitExceededException}
+  # * {PublisherReportNotFoundException}
   # * {ReferencedImagesNotFoundException}
   # * {RegistryNotFoundException}
   # * {RepositoryAlreadyExistsException}
@@ -47,10 +53,12 @@ module Aws::ECRPublic
   # * {RepositoryNotEmptyException}
   # * {RepositoryNotFoundException}
   # * {RepositoryPolicyNotFoundException}
+  # * {ScanNotFoundException}
   # * {ServerException}
   # * {TooManyTagsException}
   # * {UnsupportedCommandException}
   # * {UploadNotFoundException}
+  # * {ValidationException}
   #
   # Additionally, error classes are dynamically generated for service errors based on the error code
   # if they are not defined above.
@@ -58,11 +66,86 @@ module Aws::ECRPublic
 
     extend Aws::Errors::DynamicErrors
 
+    class AssociationAlreadyExistsException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::ECRPublic::Types::AssociationAlreadyExistsException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    class AssociationNotFoundException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::ECRPublic::Types::AssociationNotFoundException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    class ConflictException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::ECRPublic::Types::ConflictException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    class DeletionNotAllowedException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::ECRPublic::Types::DeletionNotAllowedException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
     class EmptyUploadException < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::ECRPublic::Types::EmptyUploadException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    class EntitlementNotFoundException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::ECRPublic::Types::EntitlementNotFoundException] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end
@@ -273,6 +356,21 @@ module Aws::ECRPublic
       end
     end
 
+    class PublisherReportNotFoundException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::ECRPublic::Types::PublisherReportNotFoundException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
     class ReferencedImagesNotFoundException < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
@@ -378,6 +476,21 @@ module Aws::ECRPublic
       end
     end
 
+    class ScanNotFoundException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::ECRPublic::Types::ScanNotFoundException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
     class ServerException < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
@@ -428,6 +541,21 @@ module Aws::ECRPublic
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::ECRPublic::Types::UploadNotFoundException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+    end
+
+    class ValidationException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::ECRPublic::Types::ValidationException] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end

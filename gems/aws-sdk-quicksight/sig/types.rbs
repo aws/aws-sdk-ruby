@@ -917,7 +917,7 @@ module Aws::QuickSight
     end
 
     class AuthorizedTargetsByService
-      attr_accessor service: ("REDSHIFT" | "QBUSINESS" | "ATHENA" | "GLUE_DATA_CATALOG")
+      attr_accessor service: ("REDSHIFT" | "QBUSINESS" | "ATHENA" | "GLUE_DATA_CATALOG" | "KIRO")
       attr_accessor authorized_targets: ::Array[::String]
       SENSITIVE: []
     end
@@ -4669,7 +4669,7 @@ module Aws::QuickSight
 
     class DeleteIdentityPropagationConfigRequest
       attr_accessor aws_account_id: ::String
-      attr_accessor service: ("REDSHIFT" | "QBUSINESS" | "ATHENA" | "GLUE_DATA_CATALOG")
+      attr_accessor service: ("REDSHIFT" | "QBUSINESS" | "ATHENA" | "GLUE_DATA_CATALOG" | "KIRO")
       SENSITIVE: []
     end
 
@@ -13925,7 +13925,7 @@ module Aws::QuickSight
 
     class UpdateIdentityPropagationConfigRequest
       attr_accessor aws_account_id: ::String
-      attr_accessor service: ("REDSHIFT" | "QBUSINESS" | "ATHENA" | "GLUE_DATA_CATALOG")
+      attr_accessor service: ("REDSHIFT" | "QBUSINESS" | "ATHENA" | "GLUE_DATA_CATALOG" | "KIRO")
       attr_accessor authorized_targets: ::Array[::String]
       SENSITIVE: []
     end

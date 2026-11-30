@@ -889,6 +889,7 @@ module Aws::CloudFormation
       attr_accessor target_id: ::String
       attr_accessor type_arn: ::String
       attr_accessor hook_execution_target: ::String
+      attr_accessor hook_category: ("MANAGED" | "CUSTOM")
       SENSITIVE: []
     end
 
@@ -972,6 +973,7 @@ module Aws::CloudFormation
       attr_accessor type_arn: ::String
       attr_accessor status: ("HOOK_IN_PROGRESS" | "HOOK_COMPLETE_SUCCEEDED" | "HOOK_COMPLETE_FAILED" | "HOOK_FAILED")
       attr_accessor next_token: ::String
+      attr_accessor hook_category: ("MANAGED" | "CUSTOM")
       SENSITIVE: []
     end
 
@@ -2153,7 +2155,7 @@ module Aws::CloudFormation
     end
 
     class TypeFilters
-      attr_accessor category: ("REGISTERED" | "ACTIVATED" | "THIRD_PARTY" | "AWS_TYPES")
+      attr_accessor category: ("REGISTERED" | "ACTIVATED" | "THIRD_PARTY" | "AWS_TYPES" | "AWS_MANAGED")
       attr_accessor publisher_id: ::String
       attr_accessor type_name_prefix: ::String
       SENSITIVE: []
