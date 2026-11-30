@@ -45,7 +45,9 @@ for different buckets.
           private
 
           # Providers are called with only the bucket; the default provider
-          # reads the requesting client from this thread-local.
+          # reads the requesting client from this thread-local. Thread#[] is
+          # fiber-local, so code in another thread or fiber (e.g. an override
+          # calling super there) gets the provider's :client instead.
           def express_credentials_for(context, bucket)
             previous = Thread.current[:aws_sdk_s3_express_client]
             Thread.current[:aws_sdk_s3_express_client] = context.client

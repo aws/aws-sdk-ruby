@@ -260,6 +260,69 @@ module Aws
           expect { session_token(client) }.to raise_error('error')
           expect(Thread.current[:aws_sdk_s3_express_client]).to be_nil
         end
+
+        it 'restores the previous requesting client after nested requests' do
+          nested = express_client('akid-b')
+          provider = Class.new(Aws::S3::ExpressCredentialsProvider) do
+            define_method(:express_credentials_for) do |bucket|
+              nested.get_object(bucket: bucket, key: 'key')
+              super(bucket)
+            end
+          end.new
+          client = express_client('akid-a', express_credentials_provider: provider)
+          Thread.current[:aws_sdk_s3_express_client] = :previous
+          expect(session_token(client)).to eq('s3-session-akid-a')
+          expect(Thread.current[:aws_sdk_s3_express_client]).to eq(:previous)
+        ensure
+          Thread.current[:aws_sdk_s3_express_client] = nil
+        end
+
+        it 'uses the requesting client for concurrent requests sharing a provider' do
+          provider = Aws::S3::ExpressCredentialsProvider.new
+          a, b = %w[akid-a akid-b].map { |k| express_client(k, express_credentials_provider: provider) }
+          main = Thread.current
+          a_waiting, b_waiting, a_done = Array.new(3) { Queue.new }
+          # a resolves credentials while b's request is in progress
+          allow(provider).to receive(:express_credentials_for).and_wrap_original do |m, *args|
+            if Thread.current == main
+              b_waiting << true
+              a_done.pop
+            else
+              a_waiting << true
+              b_waiting.pop
+            end
+            m.call(*args)
+          end
+          thread_a = Thread.new do
+            session_token(a)
+          ensure
+            a_done << true
+          end
+          a_waiting.pop
+          token_b = session_token(b)
+          expect([thread_a.value, token_b]).to eq(%w[s3-session-akid-a s3-session-akid-b])
+        end
+
+        it 'uses the requesting client for providers that delegate to the default provider' do
+          inner = Aws::S3::ExpressCredentialsProvider.new(client: express_client('akid-a'))
+          provider = Class.new do
+            define_method(:express_credentials_for) { |bucket| inner.express_credentials_for(bucket) }
+            attr_accessor :client
+          end.new
+          client = express_client('akid-b', express_credentials_provider: provider)
+          expect(session_token(client)).to eq('s3-session-akid-b')
+        end
+
+        it 'uses the provider client when super is called in another fiber' do
+          subclass = Class.new(Aws::S3::ExpressCredentialsProvider) do
+            def express_credentials_for(bucket)
+              Fiber.new { super }.resume
+            end
+          end
+          provider = subclass.new(client: express_client('akid-a'))
+          client = express_client('akid-b', express_credentials_provider: provider)
+          expect(session_token(client)).to eq('s3-session-akid-a')
+        end
       end
 
       # does not have http checksum trait, but requires a checksum (md5)
