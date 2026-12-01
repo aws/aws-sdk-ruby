@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.194.0 (2026-12-01)
+------------------
+
+* Feature - Adds workload identity support for EKS Pod Identity associations. Use the new workloadIdentityConfig field to give each workload a SPIFFE ID in addition to its IAM role permissions. The SPIFFE ID is delivered in the workload's AWS credentials, or as an X.509 certificate or JWT.
+
 1.193.0 (2026-11-18)
 ------------------
 

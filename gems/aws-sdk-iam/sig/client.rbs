@@ -394,6 +394,89 @@ module Aws
                                      ) -> _CreateVirtualMFADeviceResponseSuccess
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateVirtualMFADeviceResponseSuccess
 
+      interface _CreateWorkloadIdentityProviderResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateWorkloadIdentityProviderResponse]
+        def arn: () -> ::String
+        def resource_scope: () -> ("ACCOUNT" | "ORGANIZATION")
+        def provider_name: () -> ::String
+        def provider_id: () -> ::String
+        def description: () -> ::String
+        def scheme: () -> ("NONE" | "SPIFFE")
+        def workload_identity_domain: () -> ::String
+        def outbound_signers: () -> Types::WorkloadIdentityOutboundSigners
+        def tags: () -> ::Array[Types::Tag]
+        def create_date: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#create_workload_identity_provider-instance_method
+      def create_workload_identity_provider: (
+                                               provider_name: ::String,
+                                               ?description: ::String,
+                                               scheme: ("NONE" | "SPIFFE"),
+                                               ?workload_identity_domain: ::String,
+                                               ?resource_scope: ("ACCOUNT" | "ORGANIZATION"),
+                                               ?tags: Array[
+                                                 {
+                                                   key: ::String,
+                                                   value: ::String
+                                                 }
+                                               ]
+                                             ) -> _CreateWorkloadIdentityProviderResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateWorkloadIdentityProviderResponseSuccess
+
+      interface _CreateWorkloadIdentityProviderOutboundSignerResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateWorkloadIdentityProviderOutboundSignerResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#create_workload_identity_provider_outbound_signer-instance_method
+      def create_workload_identity_provider_outbound_signer: (
+                                                               workload_identity_provider_arn: ::String,
+                                                               outbound_signer: {
+                                                                 x509: {
+                                                                   certificate_authority_id: ::String,
+                                                                   account_id: ::String
+                                                                 }?
+                                                               },
+                                                               ?signing_delay_in_hours: ::Integer
+                                                             ) -> _CreateWorkloadIdentityProviderOutboundSignerResponseSuccess
+                                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateWorkloadIdentityProviderOutboundSignerResponseSuccess
+
+      interface _CreateWorkloadIdentityTemplateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateWorkloadIdentityTemplateResponse]
+        def name: () -> ::String
+        def template_id: () -> ::String
+        def description: () -> ::String
+        def resource_scope: () -> ("ACCOUNT" | "ORGANIZATION")
+        def arn: () -> ::String
+        def workload_identity_provider_arn: () -> ::String
+        def path_prefix: () -> ::String
+        def path_pattern: () -> ::String
+        def attestation_policy: () -> ::String
+        def tags: () -> ::Array[Types::Tag]
+        def create_date: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#create_workload_identity_template-instance_method
+      def create_workload_identity_template: (
+                                               ?name: ::String,
+                                               ?description: ::String,
+                                               ?resource_scope: ("ACCOUNT" | "ORGANIZATION"),
+                                               ?workload_identity_provider_arn: ::String,
+                                               ?path_prefix: ::String,
+                                               ?path_pattern: ::String,
+                                               ?attestation_policy: ::String,
+                                               ?tags: Array[
+                                                 {
+                                                   key: ::String,
+                                                   value: ::String
+                                                 }
+                                               ],
+                                               ?template_definition: {
+                                                 template_definition_arn: ::String,
+                                                 replacement_values: Hash[::String, {
+                                                     values: Array[::String]
+                                                   }]?
+                                               }
+                                             ) -> _CreateWorkloadIdentityTemplateResponseSuccess
+                                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateWorkloadIdentityTemplateResponseSuccess
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#deactivate_mfa_device-instance_method
       def deactivate_mfa_device: (
                                    ?user_name: ::String,
@@ -549,6 +632,63 @@ module Aws
                                      ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      interface _DeleteWorkloadIdentityProviderResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteWorkloadIdentityProviderResponse]
+        def deletion_task_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#delete_workload_identity_provider-instance_method
+      def delete_workload_identity_provider: (
+                                               workload_identity_provider_arn: ::String
+                                             ) -> _DeleteWorkloadIdentityProviderResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWorkloadIdentityProviderResponseSuccess
+
+      interface _DeleteWorkloadIdentityProviderOutboundSignerResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteWorkloadIdentityProviderOutboundSignerResponse]
+        def workload_identity_provider_arn: () -> ::String
+        def outbound_signer: () -> Types::WorkloadIdentityOutboundSignerConfiguration
+        def status: () -> ("SUCCEEDED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#delete_workload_identity_provider_outbound_signer-instance_method
+      def delete_workload_identity_provider_outbound_signer: (
+                                                               workload_identity_provider_arn: ::String,
+                                                               outbound_signer: {
+                                                                 x509: {
+                                                                   certificate_authority_id: ::String,
+                                                                   account_id: ::String
+                                                                 }?
+                                                               }
+                                                             ) -> _DeleteWorkloadIdentityProviderOutboundSignerResponseSuccess
+                                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWorkloadIdentityProviderOutboundSignerResponseSuccess
+
+      interface _DeleteWorkloadIdentityProviderResourcePolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteWorkloadIdentityProviderResourcePolicyResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#delete_workload_identity_provider_resource_policy-instance_method
+      def delete_workload_identity_provider_resource_policy: (
+                                                               workload_identity_provider_arn: ::String
+                                                             ) -> _DeleteWorkloadIdentityProviderResourcePolicyResponseSuccess
+                                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWorkloadIdentityProviderResourcePolicyResponseSuccess
+
+      interface _DeleteWorkloadIdentityTemplateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteWorkloadIdentityTemplateResponse]
+        def workload_identity_template_arn: () -> ::String
+        def status: () -> ("SUCCEEDED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#delete_workload_identity_template-instance_method
+      def delete_workload_identity_template: (
+                                               workload_identity_template_arn: ::String
+                                             ) -> _DeleteWorkloadIdentityTemplateResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWorkloadIdentityTemplateResponseSuccess
+
+      interface _DeleteWorkloadIdentityTemplateAttestationPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteWorkloadIdentityTemplateAttestationPolicyResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#delete_workload_identity_template_attestation_policy-instance_method
+      def delete_workload_identity_template_attestation_policy: (
+                                                                  workload_identity_template_arn: ::String
+                                                                ) -> _DeleteWorkloadIdentityTemplateAttestationPolicyResponseSuccess
+                                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWorkloadIdentityTemplateAttestationPolicyResponseSuccess
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#detach_group_policy-instance_method
       def detach_group_policy: (
                                  group_name: ::String,
@@ -570,10 +710,20 @@ module Aws
                               ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      interface _DisableOrganizationLevelResourcesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisableOrganizationLevelResourcesResponse]
+        def organization_id: () -> ::String
+        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#disable_organization_level_resources-instance_method
+      def disable_organization_level_resources: (
+                                                ) -> _DisableOrganizationLevelResourcesResponseSuccess
+                                              | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisableOrganizationLevelResourcesResponseSuccess
+
       interface _DisableOrganizationsRootCredentialsManagementResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DisableOrganizationsRootCredentialsManagementResponse]
         def organization_id: () -> ::String
-        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions")]
+        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#disable_organizations_root_credentials_management-instance_method
       def disable_organizations_root_credentials_management: (
@@ -583,7 +733,7 @@ module Aws
       interface _DisableOrganizationsRootSessionsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DisableOrganizationsRootSessionsResponse]
         def organization_id: () -> ::String
-        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions")]
+        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#disable_organizations_root_sessions-instance_method
       def disable_organizations_root_sessions: (
@@ -594,6 +744,16 @@ module Aws
       def disable_outbound_web_identity_federation: () -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      interface _DisableWorkloadIdentityProviderOutboundSignerResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisableWorkloadIdentityProviderOutboundSignerResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#disable_workload_identity_provider_outbound_signer-instance_method
+      def disable_workload_identity_provider_outbound_signer: (
+                                                                workload_identity_provider_arn: ::String,
+                                                                signer_type: ("X509" | "JWT")
+                                                              ) -> _DisableWorkloadIdentityProviderOutboundSignerResponseSuccess
+                                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisableWorkloadIdentityProviderOutboundSignerResponseSuccess
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#enable_mfa_device-instance_method
       def enable_mfa_device: (
                                user_name: ::String,
@@ -603,10 +763,20 @@ module Aws
                              ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      interface _EnableOrganizationLevelResourcesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::EnableOrganizationLevelResourcesResponse]
+        def organization_id: () -> ::String
+        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#enable_organization_level_resources-instance_method
+      def enable_organization_level_resources: (
+                                               ) -> _EnableOrganizationLevelResourcesResponseSuccess
+                                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _EnableOrganizationLevelResourcesResponseSuccess
+
       interface _EnableOrganizationsRootCredentialsManagementResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::EnableOrganizationsRootCredentialsManagementResponse]
         def organization_id: () -> ::String
-        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions")]
+        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#enable_organizations_root_credentials_management-instance_method
       def enable_organizations_root_credentials_management: (
@@ -616,7 +786,7 @@ module Aws
       interface _EnableOrganizationsRootSessionsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::EnableOrganizationsRootSessionsResponse]
         def organization_id: () -> ::String
-        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions")]
+        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#enable_organizations_root_sessions-instance_method
       def enable_organizations_root_sessions: (
@@ -630,6 +800,17 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#enable_outbound_web_identity_federation-instance_method
       def enable_outbound_web_identity_federation: () -> _EnableOutboundWebIdentityFederationResponseSuccess
                                                  | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _EnableOutboundWebIdentityFederationResponseSuccess
+
+      interface _EnableWorkloadIdentityProviderOutboundSignerResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::EnableWorkloadIdentityProviderOutboundSignerResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#enable_workload_identity_provider_outbound_signer-instance_method
+      def enable_workload_identity_provider_outbound_signer: (
+                                                               workload_identity_provider_arn: ::String,
+                                                               signer_type: ("X509" | "JWT"),
+                                                               ?signing_delay_in_hours: ::Integer
+                                                             ) -> _EnableWorkloadIdentityProviderOutboundSignerResponseSuccess
+                                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _EnableWorkloadIdentityProviderOutboundSignerResponseSuccess
 
       interface _GenerateCredentialReportResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GenerateCredentialReportResponse]
@@ -1048,6 +1229,77 @@ module Aws
                            ) -> _GetUserPolicyResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetUserPolicyResponseSuccess
 
+      interface _GetWorkloadIdentityProviderResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetWorkloadIdentityProviderResponse]
+        def arn: () -> ::String
+        def resource_scope: () -> ("ACCOUNT" | "ORGANIZATION")
+        def provider_name: () -> ::String
+        def provider_id: () -> ::String
+        def description: () -> ::String
+        def scheme: () -> ("NONE" | "SPIFFE")
+        def workload_identity_domain: () -> ::String
+        def outbound_signers: () -> Types::WorkloadIdentityOutboundSigners
+        def tags: () -> ::Array[Types::Tag]
+        def create_date: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#get_workload_identity_provider-instance_method
+      def get_workload_identity_provider: (
+                                            workload_identity_provider_arn: ::String
+                                          ) -> _GetWorkloadIdentityProviderResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetWorkloadIdentityProviderResponseSuccess
+
+      interface _GetWorkloadIdentityProviderDeletionStatusResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetWorkloadIdentityProviderDeletionStatusResponse]
+        def workload_identity_provider_arn: () -> ::String
+        def status: () -> ("SUCCEEDED" | "IN_PROGRESS" | "FAILED" | "NOT_STARTED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#get_workload_identity_provider_deletion_status-instance_method
+      def get_workload_identity_provider_deletion_status: (
+                                                            deletion_task_id: ::String
+                                                          ) -> _GetWorkloadIdentityProviderDeletionStatusResponseSuccess
+                                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetWorkloadIdentityProviderDeletionStatusResponseSuccess
+
+      interface _GetWorkloadIdentityProviderResourcePolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetWorkloadIdentityProviderResourcePolicyResponse]
+        def arn: () -> ::String
+        def policy_document: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#get_workload_identity_provider_resource_policy-instance_method
+      def get_workload_identity_provider_resource_policy: (
+                                                            workload_identity_provider_arn: ::String
+                                                          ) -> _GetWorkloadIdentityProviderResourcePolicyResponseSuccess
+                                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetWorkloadIdentityProviderResourcePolicyResponseSuccess
+
+      interface _GetWorkloadIdentityTemplateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetWorkloadIdentityTemplateResponse]
+        def name: () -> ::String
+        def template_id: () -> ::String
+        def description: () -> ::String
+        def resource_scope: () -> ("ACCOUNT" | "ORGANIZATION")
+        def arn: () -> ::String
+        def workload_identity_provider_arn: () -> ::String
+        def path_prefix: () -> ::String
+        def path_pattern: () -> ::String
+        def tags: () -> ::Array[Types::Tag]
+        def create_date: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#get_workload_identity_template-instance_method
+      def get_workload_identity_template: (
+                                            workload_identity_template_arn: ::String
+                                          ) -> _GetWorkloadIdentityTemplateResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetWorkloadIdentityTemplateResponseSuccess
+
+      interface _GetWorkloadIdentityTemplateAttestationPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetWorkloadIdentityTemplateAttestationPolicyResponse]
+        def workload_identity_template_arn: () -> ::String
+        def attestation_policy: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#get_workload_identity_template_attestation_policy-instance_method
+      def get_workload_identity_template_attestation_policy: (
+                                                               workload_identity_template_arn: ::String
+                                                             ) -> _GetWorkloadIdentityTemplateAttestationPolicyResponseSuccess
+                                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetWorkloadIdentityTemplateAttestationPolicyResponseSuccess
+
       interface _ListAccessKeysResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListAccessKeysResponse]
         def access_key_metadata: () -> ::Array[Types::AccessKeyMetadata]
@@ -1291,7 +1543,7 @@ module Aws
       interface _ListOrganizationsFeaturesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListOrganizationsFeaturesResponse]
         def organization_id: () -> ::String
-        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions")]
+        def enabled_features: () -> ::Array[("RootCredentialsManagement" | "RootSessions" | "OrganizationIamResources")]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#list_organizations_features-instance_method
       def list_organizations_features: (
@@ -1550,6 +1802,78 @@ module Aws
                                     ) -> _ListVirtualMFADevicesResponseSuccess
                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListVirtualMFADevicesResponseSuccess
 
+      interface _ListWorkloadIdentityProviderOutboundSignersResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListWorkloadIdentityProviderOutboundSignersResponse]
+        def outbound_signers: () -> ::Array[Types::WorkloadIdentityOutboundSignerSummary]
+        def is_truncated: () -> bool
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#list_workload_identity_provider_outbound_signers-instance_method
+      def list_workload_identity_provider_outbound_signers: (
+                                                              workload_identity_provider_arn: ::String,
+                                                              ?marker: ::String,
+                                                              ?max_items: ::Integer
+                                                            ) -> _ListWorkloadIdentityProviderOutboundSignersResponseSuccess
+                                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListWorkloadIdentityProviderOutboundSignersResponseSuccess
+
+      interface _ListWorkloadIdentityProviderTagsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListWorkloadIdentityProviderTagsResponse]
+        def tags: () -> ::Array[Types::Tag]
+        def is_truncated: () -> bool
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#list_workload_identity_provider_tags-instance_method
+      def list_workload_identity_provider_tags: (
+                                                  workload_identity_provider_arn: ::String,
+                                                  ?marker: ::String,
+                                                  ?max_items: ::Integer
+                                                ) -> _ListWorkloadIdentityProviderTagsResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListWorkloadIdentityProviderTagsResponseSuccess
+
+      interface _ListWorkloadIdentityProvidersResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListWorkloadIdentityProvidersResponse]
+        def workload_identity_providers: () -> ::Array[Types::WorkloadIdentityProviderListEntry]
+        def is_truncated: () -> bool
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#list_workload_identity_providers-instance_method
+      def list_workload_identity_providers: (
+                                              ?resource_scope: ("ACCOUNT" | "ORGANIZATION"),
+                                              ?marker: ::String,
+                                              ?max_items: ::Integer
+                                            ) -> _ListWorkloadIdentityProvidersResponseSuccess
+                                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListWorkloadIdentityProvidersResponseSuccess
+
+      interface _ListWorkloadIdentityTemplateTagsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListWorkloadIdentityTemplateTagsResponse]
+        def tags: () -> ::Array[Types::Tag]
+        def is_truncated: () -> bool
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#list_workload_identity_template_tags-instance_method
+      def list_workload_identity_template_tags: (
+                                                  workload_identity_template_arn: ::String,
+                                                  ?marker: ::String,
+                                                  ?max_items: ::Integer
+                                                ) -> _ListWorkloadIdentityTemplateTagsResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListWorkloadIdentityTemplateTagsResponseSuccess
+
+      interface _ListWorkloadIdentityTemplatesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListWorkloadIdentityTemplatesResponse]
+        def workload_identity_templates: () -> ::Array[Types::WorkloadIdentityTemplateSummary]
+        def is_truncated: () -> bool
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#list_workload_identity_templates-instance_method
+      def list_workload_identity_templates: (
+                                              workload_identity_provider_arn: ::String,
+                                              ?resource_scope: ("ACCOUNT" | "ORGANIZATION"),
+                                              ?marker: ::String,
+                                              ?max_items: ::Integer,
+                                              ?filter: ::String
+                                            ) -> _ListWorkloadIdentityTemplatesResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListWorkloadIdentityTemplatesResponseSuccess
+
       interface _PutAccountPropertiesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutAccountPropertiesResponse]
       end
@@ -1596,6 +1920,26 @@ module Aws
                              policy_document: ::String
                            ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _PutWorkloadIdentityProviderResourcePolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutWorkloadIdentityProviderResourcePolicyResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#put_workload_identity_provider_resource_policy-instance_method
+      def put_workload_identity_provider_resource_policy: (
+                                                            workload_identity_provider_arn: ::String,
+                                                            policy_document: ::String
+                                                          ) -> _PutWorkloadIdentityProviderResourcePolicyResponseSuccess
+                                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutWorkloadIdentityProviderResourcePolicyResponseSuccess
+
+      interface _PutWorkloadIdentityTemplateAttestationPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutWorkloadIdentityTemplateAttestationPolicyResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#put_workload_identity_template_attestation_policy-instance_method
+      def put_workload_identity_template_attestation_policy: (
+                                                               workload_identity_template_arn: ::String,
+                                                               attestation_policy: ::String
+                                                             ) -> _PutWorkloadIdentityTemplateAttestationPolicyResponseSuccess
+                                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutWorkloadIdentityTemplateAttestationPolicyResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#reject_delegation_request-instance_method
       def reject_delegation_request: (
@@ -1833,6 +2177,30 @@ module Aws
                     ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#tag_workload_identity_provider-instance_method
+      def tag_workload_identity_provider: (
+                                            workload_identity_provider_arn: ::String,
+                                            tags: Array[
+                                              {
+                                                key: ::String,
+                                                value: ::String
+                                              }
+                                            ]
+                                          ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#tag_workload_identity_template-instance_method
+      def tag_workload_identity_template: (
+                                            workload_identity_template_arn: ::String,
+                                            tags: Array[
+                                              {
+                                                key: ::String,
+                                                value: ::String
+                                              }
+                                            ]
+                                          ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#untag_instance_profile-instance_method
       def untag_instance_profile: (
                                     instance_profile_name: ::String,
@@ -1888,6 +2256,20 @@ module Aws
                         tag_keys: Array[::String]
                       ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#untag_workload_identity_provider-instance_method
+      def untag_workload_identity_provider: (
+                                              workload_identity_provider_arn: ::String,
+                                              tag_keys: Array[::String]
+                                            ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#untag_workload_identity_template-instance_method
+      def untag_workload_identity_template: (
+                                              workload_identity_template_arn: ::String,
+                                              tag_keys: Array[::String]
+                                            ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#update_access_key-instance_method
       def update_access_key: (
@@ -2041,6 +2423,22 @@ module Aws
                          ?new_user_name: ::String
                        ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _UpdateWorkloadIdentityProviderOutboundSignerResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateWorkloadIdentityProviderOutboundSignerResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IAM/Client.html#update_workload_identity_provider_outbound_signer-instance_method
+      def update_workload_identity_provider_outbound_signer: (
+                                                               workload_identity_provider_arn: ::String,
+                                                               outbound_signer: {
+                                                                 x509: {
+                                                                   certificate_authority_id: ::String,
+                                                                   account_id: ::String
+                                                                 }?
+                                                               },
+                                                               ?signing_delay_in_hours: ::Integer
+                                                             ) -> _UpdateWorkloadIdentityProviderOutboundSignerResponseSuccess
+                                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateWorkloadIdentityProviderOutboundSignerResponseSuccess
 
       interface _UploadSSHPublicKeyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UploadSSHPublicKeyResponse]

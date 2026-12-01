@@ -120,6 +120,9 @@
   "Artifact": {
     "models": "artifact/2018-05-10"
   },
+  "Assurance": {
+    "models": "assurance/2022-07-26"
+  },
   "Athena": {
     "models": "athena/2017-05-18"
   },
@@ -385,6 +388,9 @@
   },
   "ConnectWisdomService": {
     "models": "wisdom/2020-10-19"
+  },
+  "Context": {
+    "models": "context/2022-07-26"
   },
   "Continuum": {
     "models": "continuum/2022-07-26"

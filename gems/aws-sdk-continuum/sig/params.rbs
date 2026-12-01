@@ -25,6 +25,70 @@ module Aws
       ]?
     }
 
+      type environment_configuration = {
+      network: {
+        allowed_domains: Array[::String]?
+      }?,
+      scan_frequency: ::String?,
+      patch_creation_policy: ("ENABLED" | "DISABLED")?,
+      focus_mode: ("COMPREHENSIVE" | "FOCUSED")?,
+      issue_budget: {
+        max_issues_per_scan: ::Integer
+      }?
+    }
+
+      type supply_chain_policy = {
+      name: ::String,
+      description: ::String?,
+      rules: Array[
+        Params::rule
+      ]
+    }
+
+      type deny_when = {
+      all_of: Array[
+        Params::condition
+      ]
+    }
+
+      type rule = {
+      rule_id: ::String,
+      enforcement_mode: ("AUDIT" | "ENFORCE"),
+      deny_when: Params::deny_when
+    }
+
+      type condition_value = {
+      package_identity: {
+        ecosystem: ::String,
+        name: ::String,
+        version: ::String?,
+        version_range: ::String?
+      }?,
+      severity: ("LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "UNTRIAGED")?,
+      string_value: ::String?,
+      string_set: Array[::String]?
+    }
+
+      type condition = {
+      signal: ("PACKAGE_IDENTITY" | "INSPECTOR_SEVERITY" | "KEV" | "MALICIOUS"),
+      operator: ("MATCHES" | "AT_LEAST" | "EQUALS" | "NOT_EQUALS" | "IN" | "PRESENT"),
+      value: Params::condition_value?
+    }
+
+      type supply_chain_policy_exception = {
+      name: ::String,
+      policy_arn: ::String,
+      rule_ids: Array[::String],
+      package: {
+        ecosystem: ::String,
+        name: ::String,
+        version: ::String?,
+        version_range: ::String?
+      },
+      justification: ::String,
+      expires_at: ::Time
+    }
+
     end
   end
 end

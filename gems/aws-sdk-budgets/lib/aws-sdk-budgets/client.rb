@@ -538,6 +538,13 @@ module Aws::Budgets
     #         amount: "NumericValue", # required
     #         unit: "UnitValue", # required
     #       },
+    #       budget_limit_dimensions: [
+    #         {
+    #           type: "DIMENSION", # required, accepts DIMENSION
+    #           key: "BudgetLimitDimensionKey", # required
+    #         },
+    #       ],
+    #       spend_attributions: ["IDENTITY_CENTER_USER"], # accepts IDENTITY_CENTER_USER, IAM_PRINCIPAL
     #       planned_budget_limits: {
     #         "GenericString" => {
     #           amount: "NumericValue", # required
@@ -560,7 +567,7 @@ module Aws::Budgets
     #         include_discount: false,
     #         use_amortized: false,
     #       },
-    #       time_unit: "DAILY", # required, accepts DAILY, MONTHLY, QUARTERLY, ANNUALLY, CUSTOM
+    #       time_unit: "DAILY", # required, accepts DAILY, WEEKLY, MONTHLY, QUARTERLY, ANNUALLY, CUSTOM
     #       time_period: {
     #         start: Time.now,
     #         end: Time.now,
@@ -600,8 +607,13 @@ module Aws::Budgets
     #           # recursive Expression
     #         },
     #         dimensions: {
-    #           key: "AZ", # required, accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, INVOICING_ENTITY, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, RESERVATION_MODIFIED, TAG_KEY, COST_CATEGORY_NAME
+    #           key: "AZ", # required, accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, IDENTITY_CENTER_USER, IDENTITY_CENTER_GROUP, IAM_PRINCIPAL, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, INVOICING_ENTITY, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, RESERVATION_MODIFIED, TAG_KEY, COST_CATEGORY_NAME
     #           values: ["Value"], # required
+    #           match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
+    #         },
+    #         identity_center_attributes: {
+    #           key: "organization", # required, accepts organization, division, department, costCenter
+    #           values: ["IdentityCenterAttributeValue"],
     #           match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
     #         },
     #         tags: {
@@ -620,11 +632,20 @@ module Aws::Budgets
     #           match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
     #         },
     #       },
-    #       metrics: ["BlendedCost"], # accepts BlendedCost, UnblendedCost, AmortizedCost, NetUnblendedCost, NetAmortizedCost, UsageQuantity, NormalizedUsageAmount, Hours
+    #       metrics: ["BlendedCost"], # accepts BlendedCost, UnblendedCost, AmortizedCost, NetUnblendedCost, NetAmortizedCost, UsageQuantity, NormalizedUsageAmount, Hours, PublicOnDemandCost, EstimatedContractedCost
     #       billing_view_arn: "BillingViewArn",
     #       health_status: {
     #         status: "HEALTHY", # accepts HEALTHY, UNHEALTHY
-    #         status_reason: "BILLING_VIEW_NO_ACCESS", # accepts BILLING_VIEW_NO_ACCESS, BILLING_VIEW_UNHEALTHY, FILTER_INVALID, MULTI_YEAR_HISTORICAL_DATA_DISABLED
+    #         status_reason: "BILLING_VIEW_NO_ACCESS", # accepts BILLING_VIEW_NO_ACCESS, BILLING_VIEW_UNHEALTHY, FILTER_INVALID, MULTI_YEAR_HISTORICAL_DATA_DISABLED, IDENTITY_CENTER_PREFERENCE_CHANGED
+    #         last_updated_time: Time.now,
+    #       },
+    #       spend_summary: {
+    #         principals_with_spend: 1,
+    #         limits_reached: 1,
+    #         total_spend: {
+    #           amount: "NumericValue", # required
+    #           unit: "UnitValue", # required
+    #         },
     #         last_updated_time: Time.now,
     #       },
     #     },
@@ -636,6 +657,7 @@ module Aws::Budgets
     #           threshold: 1.0, # required
     #           threshold_type: "PERCENTAGE", # accepts PERCENTAGE, ABSOLUTE_VALUE
     #           notification_state: "OK", # accepts OK, ALARM
+    #           in_alarm_count: 1,
     #         },
     #         subscribers: [ # required
     #           {
@@ -714,7 +736,7 @@ module Aws::Budgets
     #     account_id: "AccountId", # required
     #     budget_name: "BudgetName", # required
     #     notification_type: "ACTUAL", # required, accepts ACTUAL, FORECASTED
-    #     action_type: "APPLY_IAM_POLICY", # required, accepts APPLY_IAM_POLICY, APPLY_SCP_POLICY, RUN_SSM_DOCUMENTS
+    #     action_type: "APPLY_IAM_POLICY", # required, accepts APPLY_IAM_POLICY, APPLY_SCP_POLICY, RUN_SSM_DOCUMENTS, BLOCK_SERVICE
     #     action_threshold: { # required
     #       action_threshold_value: 1.0, # required
     #       action_threshold_type: "PERCENTAGE", # required, accepts PERCENTAGE, ABSOLUTE_VALUE
@@ -734,6 +756,9 @@ module Aws::Budgets
     #         action_sub_type: "STOP_EC2_INSTANCES", # required, accepts STOP_EC2_INSTANCES, STOP_RDS_INSTANCES
     #         region: "Region", # required
     #         instance_ids: ["InstanceId"], # required
+    #       },
+    #       block_service_action_definition: {
+    #         service: "BEDROCK", # required, accepts BEDROCK
     #       },
     #     },
     #     execution_role_arn: "RoleArn", # required
@@ -797,6 +822,7 @@ module Aws::Budgets
     #       threshold: 1.0, # required
     #       threshold_type: "PERCENTAGE", # accepts PERCENTAGE, ABSOLUTE_VALUE
     #       notification_state: "OK", # accepts OK, ALARM
+    #       in_alarm_count: 1,
     #     },
     #     subscribers: [ # required
     #       {
@@ -843,6 +869,7 @@ module Aws::Budgets
     #       threshold: 1.0, # required
     #       threshold_type: "PERCENTAGE", # accepts PERCENTAGE, ABSOLUTE_VALUE
     #       notification_state: "OK", # accepts OK, ALARM
+    #       in_alarm_count: 1,
     #     },
     #     subscriber: { # required
     #       subscription_type: "SNS", # required, accepts SNS, EMAIL
@@ -923,7 +950,7 @@ module Aws::Budgets
     #   resp.action.action_id #=> String
     #   resp.action.budget_name #=> String
     #   resp.action.notification_type #=> String, one of "ACTUAL", "FORECASTED"
-    #   resp.action.action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS"
+    #   resp.action.action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS", "BLOCK_SERVICE"
     #   resp.action.action_threshold.action_threshold_value #=> Float
     #   resp.action.action_threshold.action_threshold_type #=> String, one of "PERCENTAGE", "ABSOLUTE_VALUE"
     #   resp.action.definition.iam_action_definition.policy_arn #=> String
@@ -940,6 +967,7 @@ module Aws::Budgets
     #   resp.action.definition.ssm_action_definition.region #=> String
     #   resp.action.definition.ssm_action_definition.instance_ids #=> Array
     #   resp.action.definition.ssm_action_definition.instance_ids[0] #=> String
+    #   resp.action.definition.block_service_action_definition.service #=> String, one of "BEDROCK"
     #   resp.action.execution_role_arn #=> String
     #   resp.action.approval_model #=> String, one of "AUTOMATIC", "MANUAL"
     #   resp.action.status #=> String, one of "STANDBY", "PENDING", "EXECUTION_IN_PROGRESS", "EXECUTION_SUCCESS", "EXECUTION_FAILURE", "REVERSE_IN_PROGRESS", "REVERSE_SUCCESS", "REVERSE_FAILURE", "RESET_IN_PROGRESS", "RESET_FAILURE"
@@ -982,6 +1010,7 @@ module Aws::Budgets
     #       threshold: 1.0, # required
     #       threshold_type: "PERCENTAGE", # accepts PERCENTAGE, ABSOLUTE_VALUE
     #       notification_state: "OK", # accepts OK, ALARM
+    #       in_alarm_count: 1,
     #     },
     #   })
     #
@@ -1023,6 +1052,7 @@ module Aws::Budgets
     #       threshold: 1.0, # required
     #       threshold_type: "PERCENTAGE", # accepts PERCENTAGE, ABSOLUTE_VALUE
     #       notification_state: "OK", # accepts OK, ALARM
+    #       in_alarm_count: 1,
     #     },
     #     subscriber: { # required
     #       subscription_type: "SNS", # required, accepts SNS, EMAIL
@@ -1076,6 +1106,11 @@ module Aws::Budgets
     #   resp.budget.budget_name #=> String
     #   resp.budget.budget_limit.amount #=> String
     #   resp.budget.budget_limit.unit #=> String
+    #   resp.budget.budget_limit_dimensions #=> Array
+    #   resp.budget.budget_limit_dimensions[0].type #=> String, one of "DIMENSION"
+    #   resp.budget.budget_limit_dimensions[0].key #=> String
+    #   resp.budget.spend_attributions #=> Array
+    #   resp.budget.spend_attributions[0] #=> String, one of "IDENTITY_CENTER_USER", "IAM_PRINCIPAL"
     #   resp.budget.planned_budget_limits #=> Hash
     #   resp.budget.planned_budget_limits["GenericString"].amount #=> String
     #   resp.budget.planned_budget_limits["GenericString"].unit #=> String
@@ -1093,7 +1128,7 @@ module Aws::Budgets
     #   resp.budget.cost_types.include_support #=> Boolean
     #   resp.budget.cost_types.include_discount #=> Boolean
     #   resp.budget.cost_types.use_amortized #=> Boolean
-    #   resp.budget.time_unit #=> String, one of "DAILY", "MONTHLY", "QUARTERLY", "ANNUALLY", "CUSTOM"
+    #   resp.budget.time_unit #=> String, one of "DAILY", "WEEKLY", "MONTHLY", "QUARTERLY", "ANNUALLY", "CUSTOM"
     #   resp.budget.time_period.start #=> Time
     #   resp.budget.time_period.end #=> Time
     #   resp.budget.calculated_spend.actual_spend.amount #=> String
@@ -1111,11 +1146,16 @@ module Aws::Budgets
     #   resp.budget.filter_expression.and #=> Array
     #   resp.budget.filter_expression.and[0] #=> Types::Expression
     #   resp.budget.filter_expression.not #=> Types::Expression
-    #   resp.budget.filter_expression.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "INVOICING_ENTITY", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "RESERVATION_MODIFIED", "TAG_KEY", "COST_CATEGORY_NAME"
+    #   resp.budget.filter_expression.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "IDENTITY_CENTER_USER", "IDENTITY_CENTER_GROUP", "IAM_PRINCIPAL", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "INVOICING_ENTITY", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "RESERVATION_MODIFIED", "TAG_KEY", "COST_CATEGORY_NAME"
     #   resp.budget.filter_expression.dimensions.values #=> Array
     #   resp.budget.filter_expression.dimensions.values[0] #=> String
     #   resp.budget.filter_expression.dimensions.match_options #=> Array
     #   resp.budget.filter_expression.dimensions.match_options[0] #=> String, one of "EQUALS", "ABSENT", "STARTS_WITH", "ENDS_WITH", "CONTAINS", "GREATER_THAN_OR_EQUAL", "CASE_SENSITIVE", "CASE_INSENSITIVE"
+    #   resp.budget.filter_expression.identity_center_attributes.key #=> String, one of "organization", "division", "department", "costCenter"
+    #   resp.budget.filter_expression.identity_center_attributes.values #=> Array
+    #   resp.budget.filter_expression.identity_center_attributes.values[0] #=> String
+    #   resp.budget.filter_expression.identity_center_attributes.match_options #=> Array
+    #   resp.budget.filter_expression.identity_center_attributes.match_options[0] #=> String, one of "EQUALS", "ABSENT", "STARTS_WITH", "ENDS_WITH", "CONTAINS", "GREATER_THAN_OR_EQUAL", "CASE_SENSITIVE", "CASE_INSENSITIVE"
     #   resp.budget.filter_expression.tags.key #=> String
     #   resp.budget.filter_expression.tags.values #=> Array
     #   resp.budget.filter_expression.tags.values[0] #=> String
@@ -1132,11 +1172,16 @@ module Aws::Budgets
     #   resp.budget.filter_expression.product_attributes.match_options #=> Array
     #   resp.budget.filter_expression.product_attributes.match_options[0] #=> String, one of "EQUALS", "ABSENT", "STARTS_WITH", "ENDS_WITH", "CONTAINS", "GREATER_THAN_OR_EQUAL", "CASE_SENSITIVE", "CASE_INSENSITIVE"
     #   resp.budget.metrics #=> Array
-    #   resp.budget.metrics[0] #=> String, one of "BlendedCost", "UnblendedCost", "AmortizedCost", "NetUnblendedCost", "NetAmortizedCost", "UsageQuantity", "NormalizedUsageAmount", "Hours"
+    #   resp.budget.metrics[0] #=> String, one of "BlendedCost", "UnblendedCost", "AmortizedCost", "NetUnblendedCost", "NetAmortizedCost", "UsageQuantity", "NormalizedUsageAmount", "Hours", "PublicOnDemandCost", "EstimatedContractedCost"
     #   resp.budget.billing_view_arn #=> String
     #   resp.budget.health_status.status #=> String, one of "HEALTHY", "UNHEALTHY"
-    #   resp.budget.health_status.status_reason #=> String, one of "BILLING_VIEW_NO_ACCESS", "BILLING_VIEW_UNHEALTHY", "FILTER_INVALID", "MULTI_YEAR_HISTORICAL_DATA_DISABLED"
+    #   resp.budget.health_status.status_reason #=> String, one of "BILLING_VIEW_NO_ACCESS", "BILLING_VIEW_UNHEALTHY", "FILTER_INVALID", "MULTI_YEAR_HISTORICAL_DATA_DISABLED", "IDENTITY_CENTER_PREFERENCE_CHANGED"
     #   resp.budget.health_status.last_updated_time #=> Time
+    #   resp.budget.spend_summary.principals_with_spend #=> Integer
+    #   resp.budget.spend_summary.limits_reached #=> Integer
+    #   resp.budget.spend_summary.total_spend.amount #=> String
+    #   resp.budget.spend_summary.total_spend.unit #=> String
+    #   resp.budget.spend_summary.last_updated_time #=> Time
     #
     # @overload describe_budget(params = {})
     # @param [Hash] params ({})
@@ -1183,7 +1228,7 @@ module Aws::Budgets
     #   resp.action.action_id #=> String
     #   resp.action.budget_name #=> String
     #   resp.action.notification_type #=> String, one of "ACTUAL", "FORECASTED"
-    #   resp.action.action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS"
+    #   resp.action.action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS", "BLOCK_SERVICE"
     #   resp.action.action_threshold.action_threshold_value #=> Float
     #   resp.action.action_threshold.action_threshold_type #=> String, one of "PERCENTAGE", "ABSOLUTE_VALUE"
     #   resp.action.definition.iam_action_definition.policy_arn #=> String
@@ -1200,6 +1245,7 @@ module Aws::Budgets
     #   resp.action.definition.ssm_action_definition.region #=> String
     #   resp.action.definition.ssm_action_definition.instance_ids #=> Array
     #   resp.action.definition.ssm_action_definition.instance_ids[0] #=> String
+    #   resp.action.definition.block_service_action_definition.service #=> String, one of "BEDROCK"
     #   resp.action.execution_role_arn #=> String
     #   resp.action.approval_model #=> String, one of "AUTOMATIC", "MANUAL"
     #   resp.action.status #=> String, one of "STANDBY", "PENDING", "EXECUTION_IN_PROGRESS", "EXECUTION_SUCCESS", "EXECUTION_FAILURE", "REVERSE_IN_PROGRESS", "REVERSE_SUCCESS", "REVERSE_FAILURE", "RESET_IN_PROGRESS", "RESET_FAILURE"
@@ -1274,7 +1320,7 @@ module Aws::Budgets
     #   resp.action_histories[0].action_history_details.action.action_id #=> String
     #   resp.action_histories[0].action_history_details.action.budget_name #=> String
     #   resp.action_histories[0].action_history_details.action.notification_type #=> String, one of "ACTUAL", "FORECASTED"
-    #   resp.action_histories[0].action_history_details.action.action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS"
+    #   resp.action_histories[0].action_history_details.action.action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS", "BLOCK_SERVICE"
     #   resp.action_histories[0].action_history_details.action.action_threshold.action_threshold_value #=> Float
     #   resp.action_histories[0].action_history_details.action.action_threshold.action_threshold_type #=> String, one of "PERCENTAGE", "ABSOLUTE_VALUE"
     #   resp.action_histories[0].action_history_details.action.definition.iam_action_definition.policy_arn #=> String
@@ -1291,6 +1337,7 @@ module Aws::Budgets
     #   resp.action_histories[0].action_history_details.action.definition.ssm_action_definition.region #=> String
     #   resp.action_histories[0].action_history_details.action.definition.ssm_action_definition.instance_ids #=> Array
     #   resp.action_histories[0].action_history_details.action.definition.ssm_action_definition.instance_ids[0] #=> String
+    #   resp.action_histories[0].action_history_details.action.definition.block_service_action_definition.service #=> String, one of "BEDROCK"
     #   resp.action_histories[0].action_history_details.action.execution_role_arn #=> String
     #   resp.action_histories[0].action_history_details.action.approval_model #=> String, one of "AUTOMATIC", "MANUAL"
     #   resp.action_histories[0].action_history_details.action.status #=> String, one of "STANDBY", "PENDING", "EXECUTION_IN_PROGRESS", "EXECUTION_SUCCESS", "EXECUTION_FAILURE", "REVERSE_IN_PROGRESS", "REVERSE_SUCCESS", "REVERSE_FAILURE", "RESET_IN_PROGRESS", "RESET_FAILURE"
@@ -1318,6 +1365,11 @@ module Aws::Budgets
     # @option params [String] :next_token
     #   A generic string.
     #
+    # @option params [Array<String>] :metrics
+    #   The metrics to filter by. If you specify this parameter, the response
+    #   includes only the actions for budgets that use one of the specified
+    #   metrics.
+    #
     # @return [Types::DescribeBudgetActionsForAccountResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::DescribeBudgetActionsForAccountResponse#actions #actions} => Array&lt;Types::Action&gt;
@@ -1331,6 +1383,7 @@ module Aws::Budgets
     #     account_id: "AccountId", # required
     #     max_results: 1,
     #     next_token: "GenericString",
+    #     metrics: ["BlendedCost"], # accepts BlendedCost, UnblendedCost, AmortizedCost, NetUnblendedCost, NetAmortizedCost, UsageQuantity, NormalizedUsageAmount, Hours, PublicOnDemandCost, EstimatedContractedCost
     #   })
     #
     # @example Response structure
@@ -1339,7 +1392,7 @@ module Aws::Budgets
     #   resp.actions[0].action_id #=> String
     #   resp.actions[0].budget_name #=> String
     #   resp.actions[0].notification_type #=> String, one of "ACTUAL", "FORECASTED"
-    #   resp.actions[0].action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS"
+    #   resp.actions[0].action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS", "BLOCK_SERVICE"
     #   resp.actions[0].action_threshold.action_threshold_value #=> Float
     #   resp.actions[0].action_threshold.action_threshold_type #=> String, one of "PERCENTAGE", "ABSOLUTE_VALUE"
     #   resp.actions[0].definition.iam_action_definition.policy_arn #=> String
@@ -1356,6 +1409,7 @@ module Aws::Budgets
     #   resp.actions[0].definition.ssm_action_definition.region #=> String
     #   resp.actions[0].definition.ssm_action_definition.instance_ids #=> Array
     #   resp.actions[0].definition.ssm_action_definition.instance_ids[0] #=> String
+    #   resp.actions[0].definition.block_service_action_definition.service #=> String, one of "BEDROCK"
     #   resp.actions[0].execution_role_arn #=> String
     #   resp.actions[0].approval_model #=> String, one of "AUTOMATIC", "MANUAL"
     #   resp.actions[0].status #=> String, one of "STANDBY", "PENDING", "EXECUTION_IN_PROGRESS", "EXECUTION_SUCCESS", "EXECUTION_FAILURE", "REVERSE_IN_PROGRESS", "REVERSE_SUCCESS", "REVERSE_FAILURE", "RESET_IN_PROGRESS", "RESET_FAILURE"
@@ -1413,7 +1467,7 @@ module Aws::Budgets
     #   resp.actions[0].action_id #=> String
     #   resp.actions[0].budget_name #=> String
     #   resp.actions[0].notification_type #=> String, one of "ACTUAL", "FORECASTED"
-    #   resp.actions[0].action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS"
+    #   resp.actions[0].action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS", "BLOCK_SERVICE"
     #   resp.actions[0].action_threshold.action_threshold_value #=> Float
     #   resp.actions[0].action_threshold.action_threshold_type #=> String, one of "PERCENTAGE", "ABSOLUTE_VALUE"
     #   resp.actions[0].definition.iam_action_definition.policy_arn #=> String
@@ -1430,6 +1484,7 @@ module Aws::Budgets
     #   resp.actions[0].definition.ssm_action_definition.region #=> String
     #   resp.actions[0].definition.ssm_action_definition.instance_ids #=> Array
     #   resp.actions[0].definition.ssm_action_definition.instance_ids[0] #=> String
+    #   resp.actions[0].definition.block_service_action_definition.service #=> String, one of "BEDROCK"
     #   resp.actions[0].execution_role_arn #=> String
     #   resp.actions[0].approval_model #=> String, one of "AUTOMATIC", "MANUAL"
     #   resp.actions[0].status #=> String, one of "STANDBY", "PENDING", "EXECUTION_IN_PROGRESS", "EXECUTION_SUCCESS", "EXECUTION_FAILURE", "REVERSE_IN_PROGRESS", "REVERSE_SUCCESS", "REVERSE_FAILURE", "RESET_IN_PROGRESS", "RESET_FAILURE"
@@ -1458,6 +1513,11 @@ module Aws::Budgets
     # @option params [String] :next_token
     #   A generic string.
     #
+    # @option params [Array<String>] :metrics
+    #   The metrics to filter by. If you specify this parameter, the response
+    #   includes only the notifications for budgets that use one of the
+    #   specified metrics.
+    #
     # @return [Types::DescribeBudgetNotificationsForAccountResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::DescribeBudgetNotificationsForAccountResponse#budget_notifications_for_account #budget_notifications_for_account} => Array&lt;Types::BudgetNotificationsForAccount&gt;
@@ -1471,6 +1531,7 @@ module Aws::Budgets
     #     account_id: "AccountId", # required
     #     max_results: 1,
     #     next_token: "GenericString",
+    #     metrics: ["BlendedCost"], # accepts BlendedCost, UnblendedCost, AmortizedCost, NetUnblendedCost, NetAmortizedCost, UsageQuantity, NormalizedUsageAmount, Hours, PublicOnDemandCost, EstimatedContractedCost
     #   })
     #
     # @example Response structure
@@ -1482,6 +1543,7 @@ module Aws::Budgets
     #   resp.budget_notifications_for_account[0].notifications[0].threshold #=> Float
     #   resp.budget_notifications_for_account[0].notifications[0].threshold_type #=> String, one of "PERCENTAGE", "ABSOLUTE_VALUE"
     #   resp.budget_notifications_for_account[0].notifications[0].notification_state #=> String, one of "OK", "ALARM"
+    #   resp.budget_notifications_for_account[0].notifications[0].in_alarm_count #=> Integer
     #   resp.budget_notifications_for_account[0].budget_name #=> String
     #   resp.next_token #=> String
     #
@@ -1555,7 +1617,7 @@ module Aws::Budgets
     #   resp.budget_performance_history.cost_types.include_support #=> Boolean
     #   resp.budget_performance_history.cost_types.include_discount #=> Boolean
     #   resp.budget_performance_history.cost_types.use_amortized #=> Boolean
-    #   resp.budget_performance_history.time_unit #=> String, one of "DAILY", "MONTHLY", "QUARTERLY", "ANNUALLY", "CUSTOM"
+    #   resp.budget_performance_history.time_unit #=> String, one of "DAILY", "WEEKLY", "MONTHLY", "QUARTERLY", "ANNUALLY", "CUSTOM"
     #   resp.budget_performance_history.billing_view_arn #=> String
     #   resp.budget_performance_history.budgeted_and_actual_amounts_list #=> Array
     #   resp.budget_performance_history.budgeted_and_actual_amounts_list[0].budgeted_amount.amount #=> String
@@ -1569,11 +1631,16 @@ module Aws::Budgets
     #   resp.budget_performance_history.filter_expression.and #=> Array
     #   resp.budget_performance_history.filter_expression.and[0] #=> Types::Expression
     #   resp.budget_performance_history.filter_expression.not #=> Types::Expression
-    #   resp.budget_performance_history.filter_expression.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "INVOICING_ENTITY", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "RESERVATION_MODIFIED", "TAG_KEY", "COST_CATEGORY_NAME"
+    #   resp.budget_performance_history.filter_expression.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "IDENTITY_CENTER_USER", "IDENTITY_CENTER_GROUP", "IAM_PRINCIPAL", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "INVOICING_ENTITY", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "RESERVATION_MODIFIED", "TAG_KEY", "COST_CATEGORY_NAME"
     #   resp.budget_performance_history.filter_expression.dimensions.values #=> Array
     #   resp.budget_performance_history.filter_expression.dimensions.values[0] #=> String
     #   resp.budget_performance_history.filter_expression.dimensions.match_options #=> Array
     #   resp.budget_performance_history.filter_expression.dimensions.match_options[0] #=> String, one of "EQUALS", "ABSENT", "STARTS_WITH", "ENDS_WITH", "CONTAINS", "GREATER_THAN_OR_EQUAL", "CASE_SENSITIVE", "CASE_INSENSITIVE"
+    #   resp.budget_performance_history.filter_expression.identity_center_attributes.key #=> String, one of "organization", "division", "department", "costCenter"
+    #   resp.budget_performance_history.filter_expression.identity_center_attributes.values #=> Array
+    #   resp.budget_performance_history.filter_expression.identity_center_attributes.values[0] #=> String
+    #   resp.budget_performance_history.filter_expression.identity_center_attributes.match_options #=> Array
+    #   resp.budget_performance_history.filter_expression.identity_center_attributes.match_options[0] #=> String, one of "EQUALS", "ABSENT", "STARTS_WITH", "ENDS_WITH", "CONTAINS", "GREATER_THAN_OR_EQUAL", "CASE_SENSITIVE", "CASE_INSENSITIVE"
     #   resp.budget_performance_history.filter_expression.tags.key #=> String
     #   resp.budget_performance_history.filter_expression.tags.values #=> Array
     #   resp.budget_performance_history.filter_expression.tags.values[0] #=> String
@@ -1590,13 +1657,216 @@ module Aws::Budgets
     #   resp.budget_performance_history.filter_expression.product_attributes.match_options #=> Array
     #   resp.budget_performance_history.filter_expression.product_attributes.match_options[0] #=> String, one of "EQUALS", "ABSENT", "STARTS_WITH", "ENDS_WITH", "CONTAINS", "GREATER_THAN_OR_EQUAL", "CASE_SENSITIVE", "CASE_INSENSITIVE"
     #   resp.budget_performance_history.metrics #=> Array
-    #   resp.budget_performance_history.metrics[0] #=> String, one of "BlendedCost", "UnblendedCost", "AmortizedCost", "NetUnblendedCost", "NetAmortizedCost", "UsageQuantity", "NormalizedUsageAmount", "Hours"
+    #   resp.budget_performance_history.metrics[0] #=> String, one of "BlendedCost", "UnblendedCost", "AmortizedCost", "NetUnblendedCost", "NetAmortizedCost", "UsageQuantity", "NormalizedUsageAmount", "Hours", "PublicOnDemandCost", "EstimatedContractedCost"
     #   resp.next_token #=> String
     #
     # @overload describe_budget_performance_history(params = {})
     # @param [Hash] params ({})
     def describe_budget_performance_history(params = {}, options = {})
       req = build_request(:describe_budget_performance_history, params)
+      req.send_request(options)
+    end
+
+    # Describes the spend of a budget for the budget's current period. Use
+    # this operation with a budget that uses the `PublicOnDemandCost` or
+    # `EstimatedContractedCost` metric.
+    #
+    # By default, the response has one row for each budget limit. If the
+    # budget has `BudgetLimitDimensions`, set `GroupBy` to the budget's
+    # `SpendAttributions` key to get one row for each principal instead. Use
+    # `FilterExpression` to return only some principals. Rows are sorted by
+    # spend, from highest to lowest.
+    #
+    # Results are paginated. Use the `NextToken` parameter to retrieve
+    # additional results.
+    #
+    # @option params [required, String] :account_id
+    #   The `accountId` that is associated with the budget.
+    #
+    # @option params [required, String] :budget_name
+    #   The name of the budget whose spend you want to describe.
+    #
+    # @option params [Array<Types::GroupDefinition>] :group_by
+    #   How to group the spend. You can specify no entry or one entry. To get
+    #   one row for each principal, specify one `DIMENSION` entry whose key is
+    #   the budget's `SpendAttributions` value. If you don't specify
+    #   `GroupBy`, the response uses the budget's `BudgetLimitDimensions`.
+    #
+    # @option params [Types::Expression] :filter_expression
+    #   The principals to return spend for. Specify one `Dimensions` clause
+    #   whose key is the budget's `SpendAttributions` value, with the
+    #   `EQUALS` match option and 1 to 20 principal IDs. If you don't specify
+    #   `FilterExpression`, Amazon Web Services Budgets returns spend for
+    #   every principal that has spend in the budget.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return in one page. Valid range is 1
+    #   to 1000. If you don't specify `MaxResults`, the default is 100.
+    #
+    # @option params [String] :next_token
+    #   The pagination token that you include in your request to indicate the
+    #   next set of results that you want to retrieve.
+    #
+    # @return [Types::DescribeBudgetSpendResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeBudgetSpendResponse#budget_limit #budget_limit} => Types::Spend
+    #   * {Types::DescribeBudgetSpendResponse#budget_limit_dimensions #budget_limit_dimensions} => Array&lt;Types::BudgetLimitDimension&gt;
+    #   * {Types::DescribeBudgetSpendResponse#group_definitions #group_definitions} => Array&lt;Types::GroupDefinition&gt;
+    #   * {Types::DescribeBudgetSpendResponse#spend_by_group #spend_by_group} => Array&lt;Types::SpendGroup&gt;
+    #   * {Types::DescribeBudgetSpendResponse#time_period #time_period} => Types::TimePeriod
+    #   * {Types::DescribeBudgetSpendResponse#last_updated_time #last_updated_time} => Time
+    #   * {Types::DescribeBudgetSpendResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_budget_spend({
+    #     account_id: "AccountId", # required
+    #     budget_name: "BudgetName", # required
+    #     group_by: [
+    #       {
+    #         type: "DIMENSION", # required, accepts DIMENSION
+    #         key: "BudgetLimitDimensionKey", # required
+    #       },
+    #     ],
+    #     filter_expression: {
+    #       or: [
+    #         {
+    #           # recursive Expression
+    #         },
+    #       ],
+    #       and: [
+    #         {
+    #           # recursive Expression
+    #         },
+    #       ],
+    #       not: {
+    #         # recursive Expression
+    #       },
+    #       dimensions: {
+    #         key: "AZ", # required, accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, IDENTITY_CENTER_USER, IDENTITY_CENTER_GROUP, IAM_PRINCIPAL, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, INVOICING_ENTITY, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, RESERVATION_MODIFIED, TAG_KEY, COST_CATEGORY_NAME
+    #         values: ["Value"], # required
+    #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
+    #       },
+    #       identity_center_attributes: {
+    #         key: "organization", # required, accepts organization, division, department, costCenter
+    #         values: ["IdentityCenterAttributeValue"],
+    #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
+    #       },
+    #       tags: {
+    #         key: "TagKey",
+    #         values: ["Value"],
+    #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
+    #       },
+    #       cost_categories: {
+    #         key: "CostCategoryName",
+    #         values: ["Value"],
+    #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
+    #       },
+    #       product_attributes: {
+    #         key: "ProductAttributeName", # required
+    #         values: ["Value"],
+    #         match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
+    #       },
+    #     },
+    #     max_results: 1,
+    #     next_token: "SpendPaginationToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.budget_limit.amount #=> String
+    #   resp.budget_limit.unit #=> String
+    #   resp.budget_limit_dimensions #=> Array
+    #   resp.budget_limit_dimensions[0].type #=> String, one of "DIMENSION"
+    #   resp.budget_limit_dimensions[0].key #=> String
+    #   resp.group_definitions #=> Array
+    #   resp.group_definitions[0].type #=> String, one of "DIMENSION"
+    #   resp.group_definitions[0].key #=> String
+    #   resp.spend_by_group #=> Array
+    #   resp.spend_by_group[0].keys #=> Array
+    #   resp.spend_by_group[0].keys[0] #=> String
+    #   resp.spend_by_group[0].spend.amount #=> String
+    #   resp.spend_by_group[0].spend.unit #=> String
+    #   resp.spend_by_group[0].limit_status #=> String, one of "WITHIN_LIMIT", "LIMIT_REACHED"
+    #   resp.spend_by_group[0].last_usage_time #=> Time
+    #   resp.time_period.start #=> Time
+    #   resp.time_period.end #=> Time
+    #   resp.last_updated_time #=> Time
+    #   resp.next_token #=> String
+    #
+    # @overload describe_budget_spend(params = {})
+    # @param [Hash] params ({})
+    def describe_budget_spend(params = {}, options = {})
+      req = build_request(:describe_budget_spend, params)
+      req.send_request(options)
+    end
+
+    # Describes one principal's spend in each user-based budget in the
+    # account, for each budget's current period. A user-based budget uses
+    # the `PublicOnDemandCost` or `EstimatedContractedCost` metric.
+    #
+    # Results are paginated. Use the `NextToken` parameter to retrieve
+    # additional results.
+    #
+    # @option params [required, String] :account_id
+    #   The `accountId` that is associated with the budgets.
+    #
+    # @option params [required, Types::SpendPrincipal] :principal
+    #   The principal whose spend you want to describe.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return in one page. Valid range is 1
+    #   to 1000. If you don't specify `MaxResults`, the default is 100.
+    #
+    # @option params [String] :next_token
+    #   The pagination token that you include in your request to indicate the
+    #   next set of results that you want to retrieve.
+    #
+    # @return [Types::DescribeBudgetSpendForPrincipalResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeBudgetSpendForPrincipalResponse#spend_by_budget #spend_by_budget} => Array&lt;Types::PerBudgetSpendItem&gt;
+    #   * {Types::DescribeBudgetSpendForPrincipalResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_budget_spend_for_principal({
+    #     account_id: "AccountId", # required
+    #     principal: { # required
+    #       type: "IDENTITY_CENTER_USER", # required, accepts IDENTITY_CENTER_USER, IAM_PRINCIPAL
+    #       id: "SpendPrincipalInputId", # required
+    #     },
+    #     max_results: 1,
+    #     next_token: "SpendPaginationToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.spend_by_budget #=> Array
+    #   resp.spend_by_budget[0].budget_name #=> String
+    #   resp.spend_by_budget[0].budget_limit.amount #=> String
+    #   resp.spend_by_budget[0].budget_limit.unit #=> String
+    #   resp.spend_by_budget[0].time_period.start #=> Time
+    #   resp.spend_by_budget[0].time_period.end #=> Time
+    #   resp.spend_by_budget[0].spend.amount #=> String
+    #   resp.spend_by_budget[0].spend.unit #=> String
+    #   resp.spend_by_budget[0].limit_status #=> String, one of "WITHIN_LIMIT", "LIMIT_REACHED"
+    #   resp.spend_by_budget[0].last_usage_time #=> Time
+    #   resp.spend_by_budget[0].budget_limit_dimensions #=> Array
+    #   resp.spend_by_budget[0].budget_limit_dimensions[0].type #=> String, one of "DIMENSION"
+    #   resp.spend_by_budget[0].budget_limit_dimensions[0].key #=> String
+    #   resp.spend_by_budget[0].last_updated_time #=> Time
+    #   resp.spend_by_budget[0].keys #=> Array
+    #   resp.spend_by_budget[0].keys[0] #=> String
+    #   resp.next_token #=> String
+    #
+    # @overload describe_budget_spend_for_principal(params = {})
+    # @param [Hash] params ({})
+    def describe_budget_spend_for_principal(params = {}, options = {})
+      req = build_request(:describe_budget_spend_for_principal, params)
       req.send_request(options)
     end
 
@@ -1627,6 +1897,10 @@ module Aws::Budgets
     #   see detailed filtering logic applied to the budgets, such as Amazon
     #   Web Services services or tags that are being tracked.
     #
+    # @option params [Array<String>] :metrics
+    #   The metrics to filter by. If you specify this parameter, the response
+    #   includes only budgets that use one of the specified metrics.
+    #
     # @return [Types::DescribeBudgetsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::DescribeBudgetsResponse#budgets #budgets} => Array&lt;Types::Budget&gt;
@@ -1641,6 +1915,7 @@ module Aws::Budgets
     #     max_results: 1,
     #     next_token: "GenericString",
     #     show_filter_expression: false,
+    #     metrics: ["BlendedCost"], # accepts BlendedCost, UnblendedCost, AmortizedCost, NetUnblendedCost, NetAmortizedCost, UsageQuantity, NormalizedUsageAmount, Hours, PublicOnDemandCost, EstimatedContractedCost
     #   })
     #
     # @example Response structure
@@ -1649,6 +1924,11 @@ module Aws::Budgets
     #   resp.budgets[0].budget_name #=> String
     #   resp.budgets[0].budget_limit.amount #=> String
     #   resp.budgets[0].budget_limit.unit #=> String
+    #   resp.budgets[0].budget_limit_dimensions #=> Array
+    #   resp.budgets[0].budget_limit_dimensions[0].type #=> String, one of "DIMENSION"
+    #   resp.budgets[0].budget_limit_dimensions[0].key #=> String
+    #   resp.budgets[0].spend_attributions #=> Array
+    #   resp.budgets[0].spend_attributions[0] #=> String, one of "IDENTITY_CENTER_USER", "IAM_PRINCIPAL"
     #   resp.budgets[0].planned_budget_limits #=> Hash
     #   resp.budgets[0].planned_budget_limits["GenericString"].amount #=> String
     #   resp.budgets[0].planned_budget_limits["GenericString"].unit #=> String
@@ -1666,7 +1946,7 @@ module Aws::Budgets
     #   resp.budgets[0].cost_types.include_support #=> Boolean
     #   resp.budgets[0].cost_types.include_discount #=> Boolean
     #   resp.budgets[0].cost_types.use_amortized #=> Boolean
-    #   resp.budgets[0].time_unit #=> String, one of "DAILY", "MONTHLY", "QUARTERLY", "ANNUALLY", "CUSTOM"
+    #   resp.budgets[0].time_unit #=> String, one of "DAILY", "WEEKLY", "MONTHLY", "QUARTERLY", "ANNUALLY", "CUSTOM"
     #   resp.budgets[0].time_period.start #=> Time
     #   resp.budgets[0].time_period.end #=> Time
     #   resp.budgets[0].calculated_spend.actual_spend.amount #=> String
@@ -1684,11 +1964,16 @@ module Aws::Budgets
     #   resp.budgets[0].filter_expression.and #=> Array
     #   resp.budgets[0].filter_expression.and[0] #=> Types::Expression
     #   resp.budgets[0].filter_expression.not #=> Types::Expression
-    #   resp.budgets[0].filter_expression.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "INVOICING_ENTITY", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "RESERVATION_MODIFIED", "TAG_KEY", "COST_CATEGORY_NAME"
+    #   resp.budgets[0].filter_expression.dimensions.key #=> String, one of "AZ", "INSTANCE_TYPE", "LINKED_ACCOUNT", "LINKED_ACCOUNT_NAME", "OPERATION", "PURCHASE_TYPE", "REGION", "IDENTITY_CENTER_USER", "IDENTITY_CENTER_GROUP", "IAM_PRINCIPAL", "SERVICE", "SERVICE_CODE", "USAGE_TYPE", "USAGE_TYPE_GROUP", "RECORD_TYPE", "OPERATING_SYSTEM", "TENANCY", "SCOPE", "PLATFORM", "SUBSCRIPTION_ID", "LEGAL_ENTITY_NAME", "INVOICING_ENTITY", "DEPLOYMENT_OPTION", "DATABASE_ENGINE", "CACHE_ENGINE", "INSTANCE_TYPE_FAMILY", "BILLING_ENTITY", "RESERVATION_ID", "RESOURCE_ID", "RIGHTSIZING_TYPE", "SAVINGS_PLANS_TYPE", "SAVINGS_PLAN_ARN", "PAYMENT_OPTION", "RESERVATION_MODIFIED", "TAG_KEY", "COST_CATEGORY_NAME"
     #   resp.budgets[0].filter_expression.dimensions.values #=> Array
     #   resp.budgets[0].filter_expression.dimensions.values[0] #=> String
     #   resp.budgets[0].filter_expression.dimensions.match_options #=> Array
     #   resp.budgets[0].filter_expression.dimensions.match_options[0] #=> String, one of "EQUALS", "ABSENT", "STARTS_WITH", "ENDS_WITH", "CONTAINS", "GREATER_THAN_OR_EQUAL", "CASE_SENSITIVE", "CASE_INSENSITIVE"
+    #   resp.budgets[0].filter_expression.identity_center_attributes.key #=> String, one of "organization", "division", "department", "costCenter"
+    #   resp.budgets[0].filter_expression.identity_center_attributes.values #=> Array
+    #   resp.budgets[0].filter_expression.identity_center_attributes.values[0] #=> String
+    #   resp.budgets[0].filter_expression.identity_center_attributes.match_options #=> Array
+    #   resp.budgets[0].filter_expression.identity_center_attributes.match_options[0] #=> String, one of "EQUALS", "ABSENT", "STARTS_WITH", "ENDS_WITH", "CONTAINS", "GREATER_THAN_OR_EQUAL", "CASE_SENSITIVE", "CASE_INSENSITIVE"
     #   resp.budgets[0].filter_expression.tags.key #=> String
     #   resp.budgets[0].filter_expression.tags.values #=> Array
     #   resp.budgets[0].filter_expression.tags.values[0] #=> String
@@ -1705,11 +1990,16 @@ module Aws::Budgets
     #   resp.budgets[0].filter_expression.product_attributes.match_options #=> Array
     #   resp.budgets[0].filter_expression.product_attributes.match_options[0] #=> String, one of "EQUALS", "ABSENT", "STARTS_WITH", "ENDS_WITH", "CONTAINS", "GREATER_THAN_OR_EQUAL", "CASE_SENSITIVE", "CASE_INSENSITIVE"
     #   resp.budgets[0].metrics #=> Array
-    #   resp.budgets[0].metrics[0] #=> String, one of "BlendedCost", "UnblendedCost", "AmortizedCost", "NetUnblendedCost", "NetAmortizedCost", "UsageQuantity", "NormalizedUsageAmount", "Hours"
+    #   resp.budgets[0].metrics[0] #=> String, one of "BlendedCost", "UnblendedCost", "AmortizedCost", "NetUnblendedCost", "NetAmortizedCost", "UsageQuantity", "NormalizedUsageAmount", "Hours", "PublicOnDemandCost", "EstimatedContractedCost"
     #   resp.budgets[0].billing_view_arn #=> String
     #   resp.budgets[0].health_status.status #=> String, one of "HEALTHY", "UNHEALTHY"
-    #   resp.budgets[0].health_status.status_reason #=> String, one of "BILLING_VIEW_NO_ACCESS", "BILLING_VIEW_UNHEALTHY", "FILTER_INVALID", "MULTI_YEAR_HISTORICAL_DATA_DISABLED"
+    #   resp.budgets[0].health_status.status_reason #=> String, one of "BILLING_VIEW_NO_ACCESS", "BILLING_VIEW_UNHEALTHY", "FILTER_INVALID", "MULTI_YEAR_HISTORICAL_DATA_DISABLED", "IDENTITY_CENTER_PREFERENCE_CHANGED"
     #   resp.budgets[0].health_status.last_updated_time #=> Time
+    #   resp.budgets[0].spend_summary.principals_with_spend #=> Integer
+    #   resp.budgets[0].spend_summary.limits_reached #=> Integer
+    #   resp.budgets[0].spend_summary.total_spend.amount #=> String
+    #   resp.budgets[0].spend_summary.total_spend.unit #=> String
+    #   resp.budgets[0].spend_summary.last_updated_time #=> Time
     #   resp.next_token #=> String
     #
     # @overload describe_budgets(params = {})
@@ -1760,6 +2050,7 @@ module Aws::Budgets
     #   resp.notifications[0].threshold #=> Float
     #   resp.notifications[0].threshold_type #=> String, one of "PERCENTAGE", "ABSOLUTE_VALUE"
     #   resp.notifications[0].notification_state #=> String, one of "OK", "ALARM"
+    #   resp.notifications[0].in_alarm_count #=> Integer
     #   resp.next_token #=> String
     #
     # @overload describe_notifications_for_budget(params = {})
@@ -1807,6 +2098,7 @@ module Aws::Budgets
     #       threshold: 1.0, # required
     #       threshold_type: "PERCENTAGE", # accepts PERCENTAGE, ABSOLUTE_VALUE
     #       notification_state: "OK", # accepts OK, ALARM
+    #       in_alarm_count: 1,
     #     },
     #     max_results: 1,
     #     next_token: "GenericString",
@@ -1998,6 +2290,13 @@ module Aws::Budgets
     #         amount: "NumericValue", # required
     #         unit: "UnitValue", # required
     #       },
+    #       budget_limit_dimensions: [
+    #         {
+    #           type: "DIMENSION", # required, accepts DIMENSION
+    #           key: "BudgetLimitDimensionKey", # required
+    #         },
+    #       ],
+    #       spend_attributions: ["IDENTITY_CENTER_USER"], # accepts IDENTITY_CENTER_USER, IAM_PRINCIPAL
     #       planned_budget_limits: {
     #         "GenericString" => {
     #           amount: "NumericValue", # required
@@ -2020,7 +2319,7 @@ module Aws::Budgets
     #         include_discount: false,
     #         use_amortized: false,
     #       },
-    #       time_unit: "DAILY", # required, accepts DAILY, MONTHLY, QUARTERLY, ANNUALLY, CUSTOM
+    #       time_unit: "DAILY", # required, accepts DAILY, WEEKLY, MONTHLY, QUARTERLY, ANNUALLY, CUSTOM
     #       time_period: {
     #         start: Time.now,
     #         end: Time.now,
@@ -2060,8 +2359,13 @@ module Aws::Budgets
     #           # recursive Expression
     #         },
     #         dimensions: {
-    #           key: "AZ", # required, accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, INVOICING_ENTITY, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, RESERVATION_MODIFIED, TAG_KEY, COST_CATEGORY_NAME
+    #           key: "AZ", # required, accepts AZ, INSTANCE_TYPE, LINKED_ACCOUNT, LINKED_ACCOUNT_NAME, OPERATION, PURCHASE_TYPE, REGION, IDENTITY_CENTER_USER, IDENTITY_CENTER_GROUP, IAM_PRINCIPAL, SERVICE, SERVICE_CODE, USAGE_TYPE, USAGE_TYPE_GROUP, RECORD_TYPE, OPERATING_SYSTEM, TENANCY, SCOPE, PLATFORM, SUBSCRIPTION_ID, LEGAL_ENTITY_NAME, INVOICING_ENTITY, DEPLOYMENT_OPTION, DATABASE_ENGINE, CACHE_ENGINE, INSTANCE_TYPE_FAMILY, BILLING_ENTITY, RESERVATION_ID, RESOURCE_ID, RIGHTSIZING_TYPE, SAVINGS_PLANS_TYPE, SAVINGS_PLAN_ARN, PAYMENT_OPTION, RESERVATION_MODIFIED, TAG_KEY, COST_CATEGORY_NAME
     #           values: ["Value"], # required
+    #           match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
+    #         },
+    #         identity_center_attributes: {
+    #           key: "organization", # required, accepts organization, division, department, costCenter
+    #           values: ["IdentityCenterAttributeValue"],
     #           match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
     #         },
     #         tags: {
@@ -2080,11 +2384,20 @@ module Aws::Budgets
     #           match_options: ["EQUALS"], # accepts EQUALS, ABSENT, STARTS_WITH, ENDS_WITH, CONTAINS, GREATER_THAN_OR_EQUAL, CASE_SENSITIVE, CASE_INSENSITIVE
     #         },
     #       },
-    #       metrics: ["BlendedCost"], # accepts BlendedCost, UnblendedCost, AmortizedCost, NetUnblendedCost, NetAmortizedCost, UsageQuantity, NormalizedUsageAmount, Hours
+    #       metrics: ["BlendedCost"], # accepts BlendedCost, UnblendedCost, AmortizedCost, NetUnblendedCost, NetAmortizedCost, UsageQuantity, NormalizedUsageAmount, Hours, PublicOnDemandCost, EstimatedContractedCost
     #       billing_view_arn: "BillingViewArn",
     #       health_status: {
     #         status: "HEALTHY", # accepts HEALTHY, UNHEALTHY
-    #         status_reason: "BILLING_VIEW_NO_ACCESS", # accepts BILLING_VIEW_NO_ACCESS, BILLING_VIEW_UNHEALTHY, FILTER_INVALID, MULTI_YEAR_HISTORICAL_DATA_DISABLED
+    #         status_reason: "BILLING_VIEW_NO_ACCESS", # accepts BILLING_VIEW_NO_ACCESS, BILLING_VIEW_UNHEALTHY, FILTER_INVALID, MULTI_YEAR_HISTORICAL_DATA_DISABLED, IDENTITY_CENTER_PREFERENCE_CHANGED
+    #         last_updated_time: Time.now,
+    #       },
+    #       spend_summary: {
+    #         principals_with_spend: 1,
+    #         limits_reached: 1,
+    #         total_spend: {
+    #           amount: "NumericValue", # required
+    #           unit: "UnitValue", # required
+    #         },
     #         last_updated_time: Time.now,
     #       },
     #     },
@@ -2167,6 +2480,9 @@ module Aws::Budgets
     #         region: "Region", # required
     #         instance_ids: ["InstanceId"], # required
     #       },
+    #       block_service_action_definition: {
+    #         service: "BEDROCK", # required, accepts BEDROCK
+    #       },
     #     },
     #     execution_role_arn: "RoleArn",
     #     approval_model: "AUTOMATIC", # accepts AUTOMATIC, MANUAL
@@ -2185,7 +2501,7 @@ module Aws::Budgets
     #   resp.old_action.action_id #=> String
     #   resp.old_action.budget_name #=> String
     #   resp.old_action.notification_type #=> String, one of "ACTUAL", "FORECASTED"
-    #   resp.old_action.action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS"
+    #   resp.old_action.action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS", "BLOCK_SERVICE"
     #   resp.old_action.action_threshold.action_threshold_value #=> Float
     #   resp.old_action.action_threshold.action_threshold_type #=> String, one of "PERCENTAGE", "ABSOLUTE_VALUE"
     #   resp.old_action.definition.iam_action_definition.policy_arn #=> String
@@ -2202,6 +2518,7 @@ module Aws::Budgets
     #   resp.old_action.definition.ssm_action_definition.region #=> String
     #   resp.old_action.definition.ssm_action_definition.instance_ids #=> Array
     #   resp.old_action.definition.ssm_action_definition.instance_ids[0] #=> String
+    #   resp.old_action.definition.block_service_action_definition.service #=> String, one of "BEDROCK"
     #   resp.old_action.execution_role_arn #=> String
     #   resp.old_action.approval_model #=> String, one of "AUTOMATIC", "MANUAL"
     #   resp.old_action.status #=> String, one of "STANDBY", "PENDING", "EXECUTION_IN_PROGRESS", "EXECUTION_SUCCESS", "EXECUTION_FAILURE", "REVERSE_IN_PROGRESS", "REVERSE_SUCCESS", "REVERSE_FAILURE", "RESET_IN_PROGRESS", "RESET_FAILURE"
@@ -2211,7 +2528,7 @@ module Aws::Budgets
     #   resp.new_action.action_id #=> String
     #   resp.new_action.budget_name #=> String
     #   resp.new_action.notification_type #=> String, one of "ACTUAL", "FORECASTED"
-    #   resp.new_action.action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS"
+    #   resp.new_action.action_type #=> String, one of "APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS", "BLOCK_SERVICE"
     #   resp.new_action.action_threshold.action_threshold_value #=> Float
     #   resp.new_action.action_threshold.action_threshold_type #=> String, one of "PERCENTAGE", "ABSOLUTE_VALUE"
     #   resp.new_action.definition.iam_action_definition.policy_arn #=> String
@@ -2228,6 +2545,7 @@ module Aws::Budgets
     #   resp.new_action.definition.ssm_action_definition.region #=> String
     #   resp.new_action.definition.ssm_action_definition.instance_ids #=> Array
     #   resp.new_action.definition.ssm_action_definition.instance_ids[0] #=> String
+    #   resp.new_action.definition.block_service_action_definition.service #=> String, one of "BEDROCK"
     #   resp.new_action.execution_role_arn #=> String
     #   resp.new_action.approval_model #=> String, one of "AUTOMATIC", "MANUAL"
     #   resp.new_action.status #=> String, one of "STANDBY", "PENDING", "EXECUTION_IN_PROGRESS", "EXECUTION_SUCCESS", "EXECUTION_FAILURE", "REVERSE_IN_PROGRESS", "REVERSE_SUCCESS", "REVERSE_FAILURE", "RESET_IN_PROGRESS", "RESET_FAILURE"
@@ -2270,6 +2588,7 @@ module Aws::Budgets
     #       threshold: 1.0, # required
     #       threshold_type: "PERCENTAGE", # accepts PERCENTAGE, ABSOLUTE_VALUE
     #       notification_state: "OK", # accepts OK, ALARM
+    #       in_alarm_count: 1,
     #     },
     #     new_notification: { # required
     #       notification_type: "ACTUAL", # required, accepts ACTUAL, FORECASTED
@@ -2277,6 +2596,7 @@ module Aws::Budgets
     #       threshold: 1.0, # required
     #       threshold_type: "PERCENTAGE", # accepts PERCENTAGE, ABSOLUTE_VALUE
     #       notification_state: "OK", # accepts OK, ALARM
+    #       in_alarm_count: 1,
     #     },
     #   })
     #
@@ -2318,6 +2638,7 @@ module Aws::Budgets
     #       threshold: 1.0, # required
     #       threshold_type: "PERCENTAGE", # accepts PERCENTAGE, ABSOLUTE_VALUE
     #       notification_state: "OK", # accepts OK, ALARM
+    #       in_alarm_count: 1,
     #     },
     #     old_subscriber: { # required
     #       subscription_type: "SNS", # required, accepts SNS, EMAIL
@@ -2354,7 +2675,7 @@ module Aws::Budgets
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-budgets'
-      context[:gem_version] = '1.126.0'
+      context[:gem_version] = '1.127.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

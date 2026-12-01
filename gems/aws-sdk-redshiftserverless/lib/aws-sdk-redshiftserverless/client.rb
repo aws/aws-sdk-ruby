@@ -872,6 +872,71 @@ module Aws::RedshiftServerless
       req.send_request(options)
     end
 
+    # Associates an IAM principal with an Amazon Redshift system-defined
+    # role on Amazon Redshift Serverless with express configuration. When
+    # the principal connects to the regional endpoint, its database user
+    # gets the associated system-defined role for monitoring, operational,
+    # or administrative tasks. A role association doesn't give access to
+    # your data. You must also have separate permissions to obtain
+    # credentials and connect to the regional endpoint. To associate
+    # multiple principals or role types, submit a separate request for each
+    # association. You can associate up to 10 principals with each role
+    # type.
+    #
+    # @option params [required, String] :target_arn
+    #   The Amazon Resource Name (ARN) of the default endpoint. Only
+    #   `express-default` is supported, and it must be in the same Amazon Web
+    #   Services account as the caller. The ARN format is
+    #   `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`,
+    #   for example
+    #   `arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default`.
+    #
+    # @option params [required, String] :role_type
+    #   The case-sensitive system-defined role to associate the principal
+    #   with. Valid values are `sys:superuser`, `sys:operator`, `sys:dba`,
+    #   `sys:secadmin`, and `sys:monitor`. On the express configuration,
+    #   `sys:operator`, `sys:dba`, and `sys:superuser` give the same
+    #   permissions.
+    #
+    # @option params [required, Types::PrincipalInput] :principal
+    #   The IAM role or IAM user to associate with the role type, specified by
+    #   its ARN. The principal must exist and must be in the same Amazon Web
+    #   Services account as the caller.
+    #
+    # @return [Types::CreateRoleAssociationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateRoleAssociationResponse#target_arn #target_arn} => String
+    #   * {Types::CreateRoleAssociationResponse#role_type #role_type} => String
+    #   * {Types::CreateRoleAssociationResponse#principal #principal} => Types::PrincipalOutput
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_role_association({
+    #     target_arn: "AmazonResourceName", # required
+    #     role_type: "RoleTypeName", # required
+    #     principal: { # required
+    #       iam: {
+    #         arn: "IamRoleArn", # required
+    #       },
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.target_arn #=> String
+    #   resp.role_type #=> String
+    #   resp.principal.iam.arn #=> String
+    #   resp.principal.iam.resolved_unique_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateRoleAssociation AWS API Documentation
+    #
+    # @overload create_role_association(params = {})
+    # @param [Hash] params ({})
+    def create_role_association(params = {}, options = {})
+      req = build_request(:create_role_association, params)
+      req.send_request(options)
+    end
+
     # Creates a scheduled action. A scheduled action contains a schedule and
     # an Amazon Redshift API action. For example, you can create a schedule
     # of when to run the `CreateSnapshot` API operation.
@@ -1539,6 +1604,63 @@ module Aws::RedshiftServerless
       req.send_request(options)
     end
 
+    # Removes the association, if it exists, between an IAM principal and an
+    # Amazon Redshift system-defined role on Amazon Redshift Serverless with
+    # express configuration. This operation is idempotent. If the
+    # association doesn't exist, the request still succeeds.
+    #
+    # @option params [required, String] :target_arn
+    #   The Amazon Resource Name (ARN) of the default endpoint. Only
+    #   `express-default` is supported, and it must be in the same Amazon Web
+    #   Services account as the caller. The ARN format is
+    #   `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`,
+    #   for example
+    #   `arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default`.
+    #
+    # @option params [required, String] :role_type
+    #   The case-sensitive system-defined role to remove the principal from.
+    #   Valid values are `sys:superuser`, `sys:operator`, `sys:dba`,
+    #   `sys:secadmin`, and `sys:monitor`.
+    #
+    # @option params [required, Types::PrincipalInput] :principal
+    #   The IAM role or IAM user to remove from the role type. Specify the ARN
+    #   used to create the association. The IAM principal doesn't need to
+    #   exist when you delete the association.
+    #
+    # @return [Types::DeleteRoleAssociationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteRoleAssociationResponse#target_arn #target_arn} => String
+    #   * {Types::DeleteRoleAssociationResponse#role_type #role_type} => String
+    #   * {Types::DeleteRoleAssociationResponse#principal #principal} => Types::PrincipalOutput
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_role_association({
+    #     target_arn: "AmazonResourceName", # required
+    #     role_type: "RoleTypeName", # required
+    #     principal: { # required
+    #       iam: {
+    #         arn: "IamRoleArn", # required
+    #       },
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.target_arn #=> String
+    #   resp.role_type #=> String
+    #   resp.principal.iam.arn #=> String
+    #   resp.principal.iam.resolved_unique_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteRoleAssociation AWS API Documentation
+    #
+    # @overload delete_role_association(params = {})
+    # @param [Hash] params ({})
+    def delete_role_association(params = {}, options = {})
+      req = build_request(:delete_role_association, params)
+      req.send_request(options)
+    end
+
     # Deletes a scheduled action.
     #
     # @option params [required, String] :scheduled_action_name
@@ -1931,6 +2053,57 @@ module Aws::RedshiftServerless
     # @param [Hash] params ({})
     def get_endpoint_access(params = {}, options = {})
       req = build_request(:get_endpoint_access, params)
+      req.send_request(options)
+    end
+
+    # Returns the configuration of Amazon Redshift Serverless with express
+    # configuration. The first call in an Amazon Web Services account and
+    # Amazon Web Services Region activates Amazon Redshift Serverless with
+    # express configuration in that Region. To use this operation, you must
+    # have the `redshift-serverless:GetExpressConfiguration` permission, and
+    # the `iam:CreateServiceLinkedRole` permission if the account doesn't
+    # already have the Amazon Redshift service-linked role.
+    #
+    # @return [Types::GetExpressConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetExpressConfigurationResponse#express_configuration #express_configuration} => Types::ExpressConfiguration
+    #
+    # @example Response structure
+    #
+    #   resp.express_configuration.workgroup_arn #=> String
+    #   resp.express_configuration.workgroup_name #=> String
+    #   resp.express_configuration.config_parameters #=> Array
+    #   resp.express_configuration.config_parameters[0].parameter_key #=> String
+    #   resp.express_configuration.config_parameters[0].parameter_value #=> String
+    #   resp.express_configuration.max_capacity #=> Integer
+    #   resp.express_configuration.endpoint.address #=> String
+    #   resp.express_configuration.endpoint.port #=> Integer
+    #   resp.express_configuration.endpoint.vpc_endpoints #=> Array
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].vpc_endpoint_id #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].vpc_id #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces #=> Array
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
+    #   resp.express_configuration.db_name #=> String
+    #   resp.express_configuration.logging_configuration.log_exports #=> Array
+    #   resp.express_configuration.logging_configuration.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.s3_tables #=> Array
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.s3_tables[0] #=> String
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.s3_table_namespace #=> String
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.s3_table_granularity #=> String, one of "workgroup", "account"
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.enabled_all #=> Boolean
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.last_ingestion_times #=> Hash
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.last_ingestion_times["String"] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetExpressConfiguration AWS API Documentation
+    #
+    # @overload get_express_configuration(params = {})
+    # @param [Hash] params ({})
+    def get_express_configuration(params = {}, options = {})
+      req = build_request(:get_express_configuration, params)
       req.send_request(options)
     end
 
@@ -2863,6 +3036,55 @@ module Aws::RedshiftServerless
     # @param [Hash] params ({})
     def list_reservations(params = {}, options = {})
       req = build_request(:list_reservations, params)
+      req.send_request(options)
+    end
+
+    # Returns the role associations on Amazon Redshift Serverless with
+    # express configuration, grouped by role type. The response isn't
+    # paginated: it contains at most five role types with up to 10
+    # principals each.
+    #
+    # @option params [required, String] :target_arn
+    #   The Amazon Resource Name (ARN) of the default endpoint. Only
+    #   `express-default` is supported, and it must be in the same Amazon Web
+    #   Services account as the caller. The ARN format is
+    #   `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`,
+    #   for example
+    #   `arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default`.
+    #
+    # @option params [String] :role_type
+    #   The case-sensitive system-defined role to list principals for. Valid
+    #   values are `sys:superuser`, `sys:operator`, `sys:dba`, `sys:secadmin`,
+    #   and `sys:monitor`. When omitted, returns all existing role
+    #   associations for the target, grouped by role type.
+    #
+    # @return [Types::ListRoleAssociationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListRoleAssociationsResponse#target_arn #target_arn} => String
+    #   * {Types::ListRoleAssociationsResponse#role_associations #role_associations} => Array&lt;Types::RoleAssociationEntry&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_role_associations({
+    #     target_arn: "AmazonResourceName", # required
+    #     role_type: "RoleTypeName",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.target_arn #=> String
+    #   resp.role_associations #=> Array
+    #   resp.role_associations[0].role_type #=> String
+    #   resp.role_associations[0].principals #=> Array
+    #   resp.role_associations[0].principals[0].iam.arn #=> String
+    #   resp.role_associations[0].principals[0].iam.resolved_unique_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListRoleAssociations AWS API Documentation
+    #
+    # @overload list_role_associations(params = {})
+    # @param [Hash] params ({})
+    def list_role_associations(params = {}, options = {})
+      req = build_request(:list_role_associations, params)
       req.send_request(options)
     end
 
@@ -3877,6 +4099,123 @@ module Aws::RedshiftServerless
       req.send_request(options)
     end
 
+    # Updates the configuration of Amazon Redshift Serverless with express
+    # configuration. Each request can update only one of `configParameters`,
+    # `maxCapacity`, or `loggingConfiguration`.
+    #
+    # @option params [Array<Types::ConfigParameter>] :config_parameters
+    #   An array of parameters to set for advanced control over a database.
+    #   The update merges with the current parameters: a parameter that you
+    #   leave out of the request keeps its current value. You can set the
+    #   following parameters:
+    #
+    #   * `datestyle`, `enable_case_sensitive_identifier`,
+    #     `enable_large_strings_opt_in`, `enable_user_activity_logging`,
+    #     `query_group`, `search_path`, and `use_fips_ssl`.
+    #
+    #   * Query monitoring rules. To remove a rule, set its value to `-1`.
+    #     Setting `max_query_execution_time` to `-1` also removes its default
+    #     limit. The rules and their valid ranges are as follows:
+    #
+    #     * `max_io_skew` – 0–99
+    #
+    #     * `max_join_row_count` – 0–999,999,999,999,999
+    #
+    #     * `max_nested_loop_join_row_count` – 0–999,999,999,999,999
+    #
+    #     * `max_query_blocks_read` – 0–1,048,575 (1 MB blocks)
+    #
+    #     * `max_query_execution_time` – 0–86,399 seconds (default `14400`)
+    #
+    #     * `max_query_queue_time` – 0–86,399 seconds
+    #
+    #     * `max_query_temp_blocks_to_disk` – 0–319,815,679 (1 MB blocks)
+    #
+    #     * `max_return_row_count` – 0–999,999,999,999,999
+    #
+    #     * `max_scan_row_count` – 0–999,999,999,999,999
+    #
+    #   The following parameters, which Amazon Redshift Serverless supports,
+    #   aren't supported on the express configuration:
+    #   `wlm_json_configuration`, `require_ssl`, `max_query_cpu_time`,
+    #   `max_query_cpu_usage_percent`, and `max_cpu_skew`. TLS is always
+    #   required.
+    #
+    # @option params [Integer] :max_capacity
+    #   The maximum capacity that Amazon Redshift Serverless with express
+    #   configuration uses to serve queries, in Redshift Processing Units
+    #   (RPUs). Valid values are 64–1024, in multiples of 8. To remove a
+    #   previously set maximum capacity, specify `-1`. Without a maximum
+    #   capacity, capacity scales up to 512 RPUs.
+    #
+    # @option params [Types::LoggingConfiguration] :logging_configuration
+    #   The logging configuration to update: either the audit logs exported to
+    #   Amazon CloudWatch, or publishing system tables to Amazon S3 Tables.
+    #   You can change only one of the two in a single request.
+    #
+    # @return [Types::UpdateExpressConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateExpressConfigurationResponse#express_configuration #express_configuration} => Types::ExpressConfiguration
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_express_configuration({
+    #     config_parameters: [
+    #       {
+    #         parameter_key: "ParameterKey",
+    #         parameter_value: "ParameterValue",
+    #       },
+    #     ],
+    #     max_capacity: 1,
+    #     logging_configuration: {
+    #       log_exports: ["useractivitylog"], # accepts useractivitylog, userlog, connectionlog
+    #       log_destination_type: "s3table", # accepts s3table, cloudwatch
+    #       s3_table_action: "Enable", # accepts Enable, Disable
+    #       s3_table_names: ["S3TableName"],
+    #       s3_table_kms_key_id: "KmsKeyId",
+    #       s3_table_granularity: "workgroup", # accepts workgroup, account
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.express_configuration.workgroup_arn #=> String
+    #   resp.express_configuration.workgroup_name #=> String
+    #   resp.express_configuration.config_parameters #=> Array
+    #   resp.express_configuration.config_parameters[0].parameter_key #=> String
+    #   resp.express_configuration.config_parameters[0].parameter_value #=> String
+    #   resp.express_configuration.max_capacity #=> Integer
+    #   resp.express_configuration.endpoint.address #=> String
+    #   resp.express_configuration.endpoint.port #=> Integer
+    #   resp.express_configuration.endpoint.vpc_endpoints #=> Array
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].vpc_endpoint_id #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].vpc_id #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces #=> Array
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces[0].network_interface_id #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces[0].subnet_id #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces[0].private_ip_address #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces[0].availability_zone #=> String
+    #   resp.express_configuration.endpoint.vpc_endpoints[0].network_interfaces[0].ipv6_address #=> String
+    #   resp.express_configuration.db_name #=> String
+    #   resp.express_configuration.logging_configuration.log_exports #=> Array
+    #   resp.express_configuration.logging_configuration.log_exports[0] #=> String, one of "useractivitylog", "userlog", "connectionlog"
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.s3_tables #=> Array
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.s3_tables[0] #=> String
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.s3_table_namespace #=> String
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.s3_table_granularity #=> String, one of "workgroup", "account"
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.enabled_all #=> Boolean
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.last_ingestion_times #=> Hash
+    #   resp.express_configuration.logging_configuration.s3_table_publish_status.last_ingestion_times["String"] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateExpressConfiguration AWS API Documentation
+    #
+    # @overload update_express_configuration(params = {})
+    # @param [Hash] params ({})
+    def update_express_configuration(params = {}, options = {})
+      req = build_request(:update_express_configuration, params)
+      req.send_request(options)
+    end
+
     # Modifies the lakehouse configuration for a namespace. This operation
     # allows you to manage Amazon Redshift federated permissions and Amazon
     # Web Services IAM Identity Center trusted identity propagation.
@@ -4579,7 +4918,7 @@ module Aws::RedshiftServerless
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-redshiftserverless'
-      context[:gem_version] = '1.88.0'
+      context[:gem_version] = '1.89.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

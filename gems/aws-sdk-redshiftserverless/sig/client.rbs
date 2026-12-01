@@ -166,6 +166,24 @@ module Aws
                               ) -> _CreateReservationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateReservationResponseSuccess
 
+      interface _CreateRoleAssociationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateRoleAssociationResponse]
+        def target_arn: () -> ::String
+        def role_type: () -> ::String
+        def principal: () -> Types::PrincipalOutput
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#create_role_association-instance_method
+      def create_role_association: (
+                                     target_arn: ::String,
+                                     role_type: ::String,
+                                     principal: {
+                                       iam: {
+                                         arn: ::String
+                                       }?
+                                     }
+                                   ) -> _CreateRoleAssociationResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateRoleAssociationResponseSuccess
+
       interface _CreateScheduledActionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateScheduledActionResponse]
         def scheduled_action: () -> Types::ScheduledActionResponse
@@ -310,6 +328,24 @@ module Aws
                                   ) -> _DeleteResourcePolicyResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteResourcePolicyResponseSuccess
 
+      interface _DeleteRoleAssociationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteRoleAssociationResponse]
+        def target_arn: () -> ::String
+        def role_type: () -> ::String
+        def principal: () -> Types::PrincipalOutput
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#delete_role_association-instance_method
+      def delete_role_association: (
+                                     target_arn: ::String,
+                                     role_type: ::String,
+                                     principal: {
+                                       iam: {
+                                         arn: ::String
+                                       }?
+                                     }
+                                   ) -> _DeleteRoleAssociationResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteRoleAssociationResponseSuccess
+
       interface _DeleteScheduledActionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteScheduledActionResponse]
         def scheduled_action: () -> Types::ScheduledActionResponse
@@ -399,6 +435,15 @@ module Aws
                                  endpoint_name: ::String
                                ) -> _GetEndpointAccessResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetEndpointAccessResponseSuccess
+
+      interface _GetExpressConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetExpressConfigurationResponse]
+        def express_configuration: () -> Types::ExpressConfiguration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#get_express_configuration-instance_method
+      def get_express_configuration: (
+                                     ) -> _GetExpressConfigurationResponseSuccess
+                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetExpressConfigurationResponseSuccess
 
       interface _GetIdentityCenterAuthTokenResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetIdentityCenterAuthTokenResponse]
@@ -616,6 +661,18 @@ module Aws
                                ?max_results: ::Integer
                              ) -> _ListReservationsResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListReservationsResponseSuccess
+
+      interface _ListRoleAssociationsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListRoleAssociationsResponse]
+        def target_arn: () -> ::String
+        def role_associations: () -> ::Array[Types::RoleAssociationEntry]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#list_role_associations-instance_method
+      def list_role_associations: (
+                                    target_arn: ::String,
+                                    ?role_type: ::String
+                                  ) -> _ListRoleAssociationsResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListRoleAssociationsResponseSuccess
 
       interface _ListScheduledActionsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListScheduledActionsResponse]
@@ -855,6 +912,30 @@ module Aws
                                     ?vpc_security_group_ids: Array[::String]
                                   ) -> _UpdateEndpointAccessResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateEndpointAccessResponseSuccess
+
+      interface _UpdateExpressConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateExpressConfigurationResponse]
+        def express_configuration: () -> Types::ExpressConfiguration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RedshiftServerless/Client.html#update_express_configuration-instance_method
+      def update_express_configuration: (
+                                          ?config_parameters: Array[
+                                            {
+                                              parameter_key: ::String?,
+                                              parameter_value: ::String?
+                                            }
+                                          ],
+                                          ?max_capacity: ::Integer,
+                                          ?logging_configuration: {
+                                            log_exports: Array[("useractivitylog" | "userlog" | "connectionlog")]?,
+                                            log_destination_type: ("s3table" | "cloudwatch")?,
+                                            s3_table_action: ("Enable" | "Disable")?,
+                                            s3_table_names: Array[::String]?,
+                                            s3_table_kms_key_id: ::String?,
+                                            s3_table_granularity: ("workgroup" | "account")?
+                                          }
+                                        ) -> _UpdateExpressConfigurationResponseSuccess
+                                      | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateExpressConfigurationResponseSuccess
 
       interface _UpdateLakehouseConfigurationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateLakehouseConfigurationResponse]

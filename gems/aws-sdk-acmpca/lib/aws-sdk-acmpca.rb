@@ -23,7 +23,7 @@ Aws::Plugins::GlobalConfiguration.add_identifier(:acmpca)
 # structure.
 #
 #     acmpca = Aws::ACMPCA::Client.new
-#     resp = acmpca.create_certificate_authority(params)
+#     resp = acmpca.batch_create_certificate_authority_replica(params)
 #
 # See {Client} for more information.
 #
@@ -55,7 +55,7 @@ module Aws::ACMPCA
   autoload :EndpointProvider, 'aws-sdk-acmpca/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-acmpca/endpoints'
 
-  GEM_VERSION = '1.127.0'
+  GEM_VERSION = '1.128.0'
 
 end
 

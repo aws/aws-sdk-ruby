@@ -391,6 +391,61 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] target_arn
+    #   The Amazon Resource Name (ARN) of the default endpoint. Only
+    #   `express-default` is supported, and it must be in the same Amazon
+    #   Web Services account as the caller. The ARN format is
+    #   `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`,
+    #   for example
+    #   `arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default`.
+    #   @return [String]
+    #
+    # @!attribute [rw] role_type
+    #   The case-sensitive system-defined role to associate the principal
+    #   with. Valid values are `sys:superuser`, `sys:operator`, `sys:dba`,
+    #   `sys:secadmin`, and `sys:monitor`. On the express configuration,
+    #   `sys:operator`, `sys:dba`, and `sys:superuser` give the same
+    #   permissions.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The IAM role or IAM user to associate with the role type, specified
+    #   by its ARN. The principal must exist and must be in the same Amazon
+    #   Web Services account as the caller.
+    #   @return [Types::PrincipalInput]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateRoleAssociationRequest AWS API Documentation
+    #
+    class CreateRoleAssociationRequest < Struct.new(
+      :target_arn,
+      :role_type,
+      :principal)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] target_arn
+    #   The Amazon Resource Name (ARN) of the default endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] role_type
+    #   The system-defined role the principal is associated with.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The associated principal, including its resolved unique ID.
+    #   @return [Types::PrincipalOutput]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/CreateRoleAssociationResponse AWS API Documentation
+    #
+    class CreateRoleAssociationResponse < Struct.new(
+      :target_arn,
+      :role_type,
+      :principal)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] scheduled_action_name
     #   The name of the scheduled action.
     #   @return [String]
@@ -894,6 +949,61 @@ module Aws::RedshiftServerless
     #
     class DeleteResourcePolicyResponse < Aws::EmptyStructure; end
 
+    # @!attribute [rw] target_arn
+    #   The Amazon Resource Name (ARN) of the default endpoint. Only
+    #   `express-default` is supported, and it must be in the same Amazon
+    #   Web Services account as the caller. The ARN format is
+    #   `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`,
+    #   for example
+    #   `arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default`.
+    #   @return [String]
+    #
+    # @!attribute [rw] role_type
+    #   The case-sensitive system-defined role to remove the principal from.
+    #   Valid values are `sys:superuser`, `sys:operator`, `sys:dba`,
+    #   `sys:secadmin`, and `sys:monitor`.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The IAM role or IAM user to remove from the role type. Specify the
+    #   ARN used to create the association. The IAM principal doesn't need
+    #   to exist when you delete the association.
+    #   @return [Types::PrincipalInput]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteRoleAssociationRequest AWS API Documentation
+    #
+    class DeleteRoleAssociationRequest < Struct.new(
+      :target_arn,
+      :role_type,
+      :principal)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] target_arn
+    #   The Amazon Resource Name (ARN) of the default endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] role_type
+    #   The system-defined role specified in the request.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The principal from the request. If the request removed an existing
+    #   association, the response includes its resolved unique ID. If no
+    #   association existed, the response omits the resolved unique ID.
+    #   @return [Types::PrincipalOutput]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/DeleteRoleAssociationResponse AWS API Documentation
+    #
+    class DeleteRoleAssociationResponse < Struct.new(
+      :target_arn,
+      :role_type,
+      :principal)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] scheduled_action_name
     #   The name of the scheduled action to delete.
     #   @return [String]
@@ -1114,6 +1224,107 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # The configuration of Amazon Redshift Serverless with express
+    # configuration.
+    #
+    # @!attribute [rw] workgroup_arn
+    #   The Amazon Resource Name (ARN) of the default endpoint, in the form
+    #   `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`.
+    #   @return [String]
+    #
+    # @!attribute [rw] workgroup_name
+    #   The name of the default endpoint. The value is always
+    #   `express-default`.
+    #   @return [String]
+    #
+    # @!attribute [rw] config_parameters
+    #   An array of parameters that are set for Amazon Redshift Serverless
+    #   with express configuration. The response includes default values for
+    #   parameters that you haven't set. Query monitoring rule parameters
+    #   such as `max_join_row_count` are not returned when they are not set
+    #   or are set to `-1`. The exception is `max_query_execution_time`,
+    #   which defaults to `14400`.
+    #   @return [Array<Types::ConfigParameter>]
+    #
+    # @!attribute [rw] max_capacity
+    #   The maximum capacity that Amazon Redshift Serverless with express
+    #   configuration uses to serve queries, in Redshift Processing Units
+    #   (RPUs). The response omits this field when no maximum capacity is
+    #   set. In that case, capacity scales up to 512 RPUs.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] endpoint
+    #   The service-managed regional endpoint that you run queries against,
+    #   in the form
+    #   `express-default.express.region.redshift-serverless.amazonaws.com`.
+    #   The port is always `5439`.
+    #   @return [Types::Endpoint]
+    #
+    # @!attribute [rw] db_name
+    #   The name of the database. The value is always `dev`.
+    #   @return [String]
+    #
+    # @!attribute [rw] logging_configuration
+    #   The logging configuration of Amazon Redshift Serverless with express
+    #   configuration: the audit logs exported to Amazon CloudWatch and the
+    #   status of publishing system tables to Amazon S3 Tables.
+    #   @return [Types::LoggingConfigurationStatus]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ExpressConfiguration AWS API Documentation
+    #
+    class ExpressConfiguration < Struct.new(
+      :workgroup_arn,
+      :workgroup_name,
+      :config_parameters,
+      :max_capacity,
+      :endpoint,
+      :db_name,
+      :logging_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the state of publishing system tables to Amazon S3 Tables
+    # for Amazon Redshift Serverless with express configuration.
+    #
+    # @!attribute [rw] s3_tables
+    #   The system tables currently being published.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] s3_table_namespace
+    #   The identifier of the namespace in the S3 table bucket that holds
+    #   the published tables.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_table_granularity
+    #   The scope currently in effect: `workgroup` (Amazon Redshift
+    #   Serverless with express configuration) or `account` (the Amazon Web
+    #   Services account).
+    #   @return [String]
+    #
+    # @!attribute [rw] enabled_all
+    #   `true` when every current and future system table is published,
+    #   rather than an explicit list of tables.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] last_ingestion_times
+    #   A map of system table name to the time that table last received
+    #   data, as an ISO-8601 timestamp. A table that hasn't been ingested
+    #   yet is absent from the map. Use it to judge data freshness.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ExpressS3TablePublishStatus AWS API Documentation
+    #
+    class ExpressS3TablePublishStatus < Struct.new(
+      :s3_tables,
+      :s3_table_namespace,
+      :s3_table_granularity,
+      :enabled_all,
+      :last_ingestion_times)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] db_name
     #   The name of the database to get temporary authorization to log on
     #   to.
@@ -1260,6 +1471,25 @@ module Aws::RedshiftServerless
     #
     class GetEndpointAccessResponse < Struct.new(
       :endpoint)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetExpressConfigurationRequest AWS API Documentation
+    #
+    class GetExpressConfigurationRequest < Aws::EmptyStructure; end
+
+    # @!attribute [rw] express_configuration
+    #   The configuration of Amazon Redshift Serverless with express
+    #   configuration.
+    #   @return [Types::ExpressConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/GetExpressConfigurationResponse AWS API Documentation
+    #
+    class GetExpressConfigurationResponse < Struct.new(
+      :express_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1586,6 +1816,47 @@ module Aws::RedshiftServerless
     #
     class GetWorkgroupResponse < Struct.new(
       :workgroup)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An IAM role or IAM user, identified by its ARN.
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the IAM role or IAM user. The principal must be in the
+    #   same account as the caller.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/IamPrincipalInput AWS API Documentation
+    #
+    class IamPrincipalInput < Struct.new(
+      :arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An IAM role or IAM user in a role association.
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the IAM role or IAM user.
+    #   @return [String]
+    #
+    # @!attribute [rw] resolved_unique_id
+    #   The unique ID that IAM assigned to the principal. Amazon Redshift
+    #   looks up this ID from the principal ARN when it creates the
+    #   association. Role IDs begin with `AROA`, and user IDs begin with
+    #   `AIDA`. The association is tied to this ID. A deleted and recreated
+    #   IAM principal with the same ARN doesn't inherit the previous
+    #   principal's association. The response omits this field when an
+    #   idempotent `DeleteRoleAssociation` request finds no existing
+    #   association.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/IamPrincipalOutput AWS API Documentation
+    #
+    class IamPrincipalOutput < Struct.new(
+      :arn,
+      :resolved_unique_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2051,6 +2322,49 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # @!attribute [rw] target_arn
+    #   The Amazon Resource Name (ARN) of the default endpoint. Only
+    #   `express-default` is supported, and it must be in the same Amazon
+    #   Web Services account as the caller. The ARN format is
+    #   `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`,
+    #   for example
+    #   `arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default`.
+    #   @return [String]
+    #
+    # @!attribute [rw] role_type
+    #   The case-sensitive system-defined role to list principals for. Valid
+    #   values are `sys:superuser`, `sys:operator`, `sys:dba`,
+    #   `sys:secadmin`, and `sys:monitor`. When omitted, returns all
+    #   existing role associations for the target, grouped by role type.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListRoleAssociationsRequest AWS API Documentation
+    #
+    class ListRoleAssociationsRequest < Struct.new(
+      :target_arn,
+      :role_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] target_arn
+    #   The Amazon Resource Name (ARN) of the default endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] role_associations
+    #   The existing role associations, grouped by role type. The list is
+    #   empty when no associations match the request.
+    #   @return [Array<Types::RoleAssociationEntry>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/ListRoleAssociationsResponse AWS API Documentation
+    #
+    class ListRoleAssociationsResponse < Struct.new(
+      :target_arn,
+      :role_associations)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] next_token
     #   If `nextToken` is returned, there are more results available. The
     #   value of `nextToken` is a unique pagination token for each page.
@@ -2434,6 +2748,103 @@ module Aws::RedshiftServerless
       include Aws::Structure
     end
 
+    # Specifies a change to the logging configuration of Amazon Redshift
+    # Serverless with express configuration. `logDestinationType` selects
+    # the destination. When it is `s3table`, the S3 Tables members apply.
+    # Omit `logExports` in this case. When it is `cloudwatch` or omitted,
+    # `logExports` is required. Omit the S3 Tables members in this case.
+    #
+    # @!attribute [rw] log_exports
+    #   The types of logs to export to Amazon CloudWatch. Available export
+    #   types are `userlog`, `connectionlog`, and `useractivitylog`. Specify
+    #   an empty list to stop exporting logs. Required when
+    #   `logDestinationType` is `cloudwatch` or omitted. Can't be specified
+    #   when `logDestinationType` is `s3table`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] log_destination_type
+    #   The destination for the log data. Valid values:
+    #
+    #   * `cloudwatch` - Exports audit logs to Amazon CloudWatch. This is
+    #     the default.
+    #
+    #   * `s3table` - Publishes system tables to Amazon S3 Tables.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_table_action
+    #   Whether to enable or disable publishing system tables to Amazon S3
+    #   Tables. Valid values are `Enable` and `Disable`, and they are
+    #   case-sensitive. When omitted, defaults to `Enable`. Valid only when
+    #   `logDestinationType` is `s3table`.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_table_names
+    #   The system tables to publish (on enable) or to stop publishing (on
+    #   disable). Each value is either a system table view name that begins
+    #   with `sys_` or the keyword `all`, in lowercase. Omitting this field,
+    #   passing an empty list, or including `all` each select every current
+    #   and future system table. Each name must be 1-128 characters, and the
+    #   list can contain up to 256 names. Valid only when
+    #   `logDestinationType` is `s3table`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] s3_table_kms_key_id
+    #   The identifier of the Key Management Service key used to encrypt the
+    #   published Amazon S3 Tables data. When omitted, the data is encrypted
+    #   with SSE-S3 (Amazon S3 managed keys). Valid only when
+    #   `logDestinationType` is `s3table`.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_table_granularity
+    #   The scope of the Amazon S3 Tables destination. Valid only when
+    #   `logDestinationType` is `s3table`. Valid values are case-sensitive:
+    #
+    #   * `workgroup` - Scopes the published tables to Amazon Redshift
+    #     Serverless with express configuration. This is the default.
+    #
+    #   * `account` - Scopes the published tables to the Amazon Web Services
+    #     account.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/LoggingConfiguration AWS API Documentation
+    #
+    class LoggingConfiguration < Struct.new(
+      :log_exports,
+      :log_destination_type,
+      :s3_table_action,
+      :s3_table_names,
+      :s3_table_kms_key_id,
+      :s3_table_granularity)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The current logging configuration of Amazon Redshift Serverless with
+    # express configuration.
+    #
+    # @!attribute [rw] log_exports
+    #   The types of logs exported to Amazon CloudWatch for Amazon Redshift
+    #   Serverless with express configuration. An empty list means no logs
+    #   are exported.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] s3_table_publish_status
+    #   The current status of publishing system tables to Amazon S3 Tables.
+    #   This field is present only when publishing to S3 Tables is
+    #   configured. An `UpdateExpressConfiguration` response includes it
+    #   only when the request enables publishing to S3 Tables. To read the
+    #   status after any other update, call `GetExpressConfiguration`.
+    #   @return [Types::ExpressS3TablePublishStatus]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/LoggingConfigurationStatus AWS API Documentation
+    #
+    class LoggingConfigurationStatus < Struct.new(
+      :log_exports,
+      :s3_table_publish_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A collection of Amazon Redshift compute resources managed by Glue.
     #
     # @!attribute [rw] managed_workgroup_name
@@ -2638,6 +3049,49 @@ module Aws::RedshiftServerless
       :level)
       SENSITIVE = []
       include Aws::Structure
+    end
+
+    # An identity principal to associate with or remove from a role type.
+    # Only IAM principals are supported.
+    #
+    # @note PrincipalInput is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @!attribute [rw] iam
+    #   An IAM role or IAM user.
+    #   @return [Types::IamPrincipalInput]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/PrincipalInput AWS API Documentation
+    #
+    class PrincipalInput < Struct.new(
+      :iam,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class Iam < PrincipalInput; end
+      class Unknown < PrincipalInput; end
+    end
+
+    # An identity principal returned in a role association.
+    #
+    # @note PrincipalOutput is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of PrincipalOutput corresponding to the set member.
+    #
+    # @!attribute [rw] iam
+    #   An IAM role or IAM user.
+    #   @return [Types::IamPrincipalOutput]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/PrincipalOutput AWS API Documentation
+    #
+    class PrincipalOutput < Struct.new(
+      :iam,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class Iam < PrincipalOutput; end
+      class Unknown < PrincipalOutput; end
     end
 
     # @!attribute [rw] resource_arn
@@ -3135,6 +3589,25 @@ module Aws::RedshiftServerless
     #
     class RestoreTableFromSnapshotResponse < Struct.new(
       :table_restore_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A system-defined role and the principals associated with it.
+    #
+    # @!attribute [rw] role_type
+    #   The system-defined role.
+    #   @return [String]
+    #
+    # @!attribute [rw] principals
+    #   The principals associated with the role type.
+    #   @return [Array<Types::PrincipalOutput>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/RoleAssociationEntry AWS API Documentation
+    #
+    class RoleAssociationEntry < Struct.new(
+      :role_type,
+      :principals)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3883,6 +4356,82 @@ module Aws::RedshiftServerless
     #
     class UpdateEndpointAccessResponse < Struct.new(
       :endpoint)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] config_parameters
+    #   An array of parameters to set for advanced control over a database.
+    #   The update merges with the current parameters: a parameter that you
+    #   leave out of the request keeps its current value. You can set the
+    #   following parameters:
+    #
+    #   * `datestyle`, `enable_case_sensitive_identifier`,
+    #     `enable_large_strings_opt_in`, `enable_user_activity_logging`,
+    #     `query_group`, `search_path`, and `use_fips_ssl`.
+    #
+    #   * Query monitoring rules. To remove a rule, set its value to `-1`.
+    #     Setting `max_query_execution_time` to `-1` also removes its
+    #     default limit. The rules and their valid ranges are as follows:
+    #
+    #     * `max_io_skew` – 0–99
+    #
+    #     * `max_join_row_count` – 0–999,999,999,999,999
+    #
+    #     * `max_nested_loop_join_row_count` – 0–999,999,999,999,999
+    #
+    #     * `max_query_blocks_read` – 0–1,048,575 (1 MB blocks)
+    #
+    #     * `max_query_execution_time` – 0–86,399 seconds (default `14400`)
+    #
+    #     * `max_query_queue_time` – 0–86,399 seconds
+    #
+    #     * `max_query_temp_blocks_to_disk` – 0–319,815,679 (1 MB blocks)
+    #
+    #     * `max_return_row_count` – 0–999,999,999,999,999
+    #
+    #     * `max_scan_row_count` – 0–999,999,999,999,999
+    #
+    #   The following parameters, which Amazon Redshift Serverless supports,
+    #   aren't supported on the express configuration:
+    #   `wlm_json_configuration`, `require_ssl`, `max_query_cpu_time`,
+    #   `max_query_cpu_usage_percent`, and `max_cpu_skew`. TLS is always
+    #   required.
+    #   @return [Array<Types::ConfigParameter>]
+    #
+    # @!attribute [rw] max_capacity
+    #   The maximum capacity that Amazon Redshift Serverless with express
+    #   configuration uses to serve queries, in Redshift Processing Units
+    #   (RPUs). Valid values are 64–1024, in multiples of 8. To remove a
+    #   previously set maximum capacity, specify `-1`. Without a maximum
+    #   capacity, capacity scales up to 512 RPUs.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] logging_configuration
+    #   The logging configuration to update: either the audit logs exported
+    #   to Amazon CloudWatch, or publishing system tables to Amazon S3
+    #   Tables. You can change only one of the two in a single request.
+    #   @return [Types::LoggingConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateExpressConfigurationRequest AWS API Documentation
+    #
+    class UpdateExpressConfigurationRequest < Struct.new(
+      :config_parameters,
+      :max_capacity,
+      :logging_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] express_configuration
+    #   The updated configuration of Amazon Redshift Serverless with express
+    #   configuration.
+    #   @return [Types::ExpressConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/redshift-serverless-2021-04-21/UpdateExpressConfigurationResponse AWS API Documentation
+    #
+    class UpdateExpressConfigurationResponse < Struct.new(
+      :express_configuration)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -2084,6 +2084,126 @@ module Aws::STS
       req.send_request(options)
     end
 
+    # Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for
+    # the workload identity of the calling session. Your workload can use
+    # the certificate to prove its identity to peers, for example in mutual
+    # TLS (mTLS). The X.509 signer of the workload identity provider that
+    # issued the workload identity of the session signs the certificate in
+    # the Amazon Web Services Region that you send the request to.
+    #
+    # You can call `GetCertificate` only with temporary credentials for a
+    # role session that has a workload identity, and the workload identity
+    # provider must use the SPIFFE naming scheme. You can't call it with
+    # long-term IAM user credentials or with federated user credentials from
+    # GetFederationToken. Amazon Web Services STS denies the request if the
+    # calling session doesn't have a workload identity. Amazon Web Services
+    # STS also denies the request if the workload identity template or
+    # provider of the session no longer exists.
+    #
+    # Amazon Web Services STS takes the identity in the certificate from the
+    # calling session, not from the request. Amazon Web Services STS uses
+    # only the public key from the certificate signing request (CSR) that
+    # you provide. The certificate chain in the response can include the
+    # root certificate authority (CA) certificate, so don't use it as a
+    # source of trust anchors. To verify certificates that Amazon Web
+    # Services STS issues, get trust anchors only from GetTrustBundles.
+    #
+    # To call `GetCertificate`, you must have permission for the
+    # `sts:GetCertificate` action. Because Amazon Web Services STS issues
+    # the certificate on your behalf, you must also have permission for the
+    # `acm-pca:IssueCertificate` and `acm-pca:GetCertificate` actions on the
+    # certificate authority (CA) that the signer of the workload identity
+    # provider uses.
+    #
+    # Amazon Web Services STS returns some errors from Amazon Web Services
+    # Private CA to you. If Amazon Web Services Private CA denies the
+    # request, the request fails with an access denied error. Check your
+    # permissions on the CA. If the account that owns the CA has exceeded
+    # its Amazon Web Services Private CA quota for issuing certificates, the
+    # request fails with a throttling error. Check the quotas for Amazon Web
+    # Services Private CA in that account.
+    #
+    # <note markdown="1"> The `GetCertificate` API is not available on the STS global endpoint.
+    # Send requests to an STS endpoint in an Amazon Web Services Region.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :certificate_signing_request
+    #   A PEM-encoded PKCS #10 certificate signing request (CSR) that contains
+    #   the public key for the certificate. The CSR must be signed with the
+    #   matching private key.
+    #
+    #   Amazon Web Services STS uses only the public key from the CSR. Amazon
+    #   Web Services STS ignores the subject, subject alternative names
+    #   (SANs), and requested extensions in the CSR. The signing algorithm of
+    #   the certificate is set by the signer of the workload identity
+    #   provider, not by the CSR.
+    #
+    #   The CSR can be up to 32,768 characters long. If the CSR is blank,
+    #   can't be parsed, has a signature that doesn't verify, or uses a key
+    #   type or key size that the signer doesn't support, the request fails
+    #   with `MalformedCertificateSigningRequestException`.
+    #
+    # @option params [Integer] :max_duration_seconds
+    #   The time, in seconds, that the certificate is valid. The value can
+    #   range from 3,600 seconds (1 hour) to 43,200 seconds (12 hours). If you
+    #   don't specify a value, the certificate is valid for 43,200 seconds
+    #   (12 hours).
+    #
+    #   The expiration of the calling session doesn't limit this value. The
+    #   certificate can remain valid after the session that requested it
+    #   expires. This differs from `GetWebIdentityToken`, which rejects a
+    #   token duration that ends after the calling session expires.
+    #
+    # @return [Types::GetCertificateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetCertificateResponse#certificate #certificate} => String
+    #   * {Types::GetCertificateResponse#certificate_chain #certificate_chain} => String
+    #   * {Types::GetCertificateResponse#not_before #not_before} => Time
+    #   * {Types::GetCertificateResponse#not_after #not_after} => Time
+    #   * {Types::GetCertificateResponse#subject #subject} => String
+    #
+    #
+    # @example Example: To get an X.509 certificate for the workload identity of the calling session
+    #
+    #   resp = client.get_certificate({
+    #     certificate_signing_request: "-----BEGIN CERTIFICATE REQUEST-----\nMIIBETCBuAIBADAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXAMPLE...\n-----END CERTIFICATE REQUEST-----", 
+    #     max_duration_seconds: 3600, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     certificate: "-----BEGIN CERTIFICATE-----\nMIICxzCCAk2gAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----", 
+    #     certificate_chain: "-----BEGIN CERTIFICATE-----\nMIICIjCCAaigAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----", 
+    #     not_after: Time.parse("2026-11-12T18:00:00Z"), 
+    #     not_before: Time.parse("2026-11-12T16:55:00Z"), 
+    #     subject: "spiffe://example.org/payments/checkout", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_certificate({
+    #     certificate_signing_request: "certificateSigningRequestType", # required
+    #     max_duration_seconds: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.certificate #=> String
+    #   resp.certificate_chain #=> String
+    #   resp.not_before #=> Time
+    #   resp.not_after #=> Time
+    #   resp.subject #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetCertificate AWS API Documentation
+    #
+    # @overload get_certificate(params = {})
+    # @param [Hash] params ({})
+    def get_certificate(params = {}, options = {})
+      req = build_request(:get_certificate, params)
+      req.send_request(options)
+    end
+
     # Exchanges a trade-in token for temporary Amazon Web Services
     # credentials with the permissions associated with the assumed
     # principal. This operation allows you to obtain credentials for a
@@ -2507,12 +2627,13 @@ module Aws::STS
     #   \\u00FF). It can also include the tab (\\u0009), linefeed (\\u000A),
     #   and carriage return (\\u000D) characters.
     #
-    #   <note markdown="1"> An internal conversion compresses the inline scope down policy into a
-    #   packed binary format that has a separate limit. If the packed policy
-    #   exceeds this limit, the request fails with `PackedPolicyTooLarge`.
+    #   <note markdown="1"> If the session token exceeds the maximum allowed size,
+    #   `GetScopedCredentials` returns a `PackedPolicyTooLarge` error. Reduce
+    #   the size of the scope down policy and try again.
     #
-    #    If the document is not valid IAM policy JSON, the request fails with
-    #   `MalformedPolicyDocument`.
+    #    If the document is not valid IAM policy JSON, `GetScopedCredentials`
+    #   returns a `MalformedPolicyDocument` error. Correct the policy document
+    #   and try again.
     #
     #    </note>
     #
@@ -2770,6 +2891,90 @@ module Aws::STS
       req.send_request(options)
     end
 
+    # Returns the trust bundles for a workload identity provider. Relying
+    # parties use a trust bundle to verify the X509-SVIDs and JWT-SVIDs of
+    # the workloads of that provider. For more information, see
+    # GetCertificate and GetWebIdentityToken.
+    #
+    # A trust bundle contains the public keys that the provider currently
+    # publishes. Amazon Web Services STS publishes the key of a new signer
+    # before the signer starts signing. After a signer stops signing, Amazon
+    # Web Services STS continues to publish its key for at least as long as
+    # any certificate or token that it signed is valid. Get the trust bundle
+    # again at the interval in its `spiffe_refresh_hint` value, and trust
+    # every key that it contains. If the provider has no signers, the trust
+    # bundle contains no keys.
+    #
+    # You can get the trust bundles for a provider that your account owns.
+    # For a provider that an organization owns, you can get its trust
+    # bundles from any account in that organization. If you specify a
+    # provider that doesn't exist or that is outside that scope, the
+    # request fails with `ResourceNotFoundException`.
+    #
+    # You can call `GetTrustBundles` with long-term or temporary
+    # credentials. You must have permission for the `sts:GetTrustBundles`
+    # action. The action doesn't support resource-level permissions.
+    #
+    # <note markdown="1"> The `GetTrustBundles` API is not available on the STS global endpoint.
+    # Send requests to an STS endpoint in an Amazon Web Services Region.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider. The
+    #   ARN of a provider that an account owns contains the account ID, and
+    #   the ARN of a provider that an organization owns contains the
+    #   organization ID in place of the account ID. For example:
+    #
+    #   * `arn:aws:iam::444455556666:workload-identity-provider/provider-id`
+    #
+    #   * `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/provider-id`
+    #
+    #   If the value isn't a valid workload identity provider ARN, the
+    #   request fails with a validation error.
+    #
+    # @return [Types::GetTrustBundlesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetTrustBundlesResponse#trust_bundles #trust_bundles} => Array&lt;Types::TrustBundleEntry&gt;
+    #
+    #
+    # @example Example: To get the trust bundles for a workload identity provider
+    #
+    #   resp = client.get_trust_bundles({
+    #     provider_arn: "arn:aws:iam::444455556666:workload-identity-provider/provider-id", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     trust_bundles: [
+    #       {
+    #         bundle: "{\"spiffe_refresh_hint\":300,\"keys\":[{\"use\":\"x509-svid\",\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"x5c\":[\"MIICIjCCAaigAwIBAgIQEXAMPLE...\"]},{\"use\":\"jwt-svid\",\"kty\":\"EC\",\"crv\":\"P-384\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"kid\":\"EXAMPLEKEYID\"}]}", 
+    #         trust_domain: "example.org", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_trust_bundles({
+    #     provider_arn: "arnType", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.trust_bundles #=> Array
+    #   resp.trust_bundles[0].trust_domain #=> String
+    #   resp.trust_bundles[0].bundle #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetTrustBundles AWS API Documentation
+    #
+    # @overload get_trust_bundles(params = {})
+    # @param [Hash] params ({})
+    def get_trust_bundles(params = {}, options = {})
+      req = build_request(:get_trust_bundles, params)
+      req.send_request(options)
+    end
+
     # Returns a signed JSON Web Token (JWT) that represents the calling
     # Amazon Web Services identity or, if you set `SubjectMode` to
     # `OriginIdentity`, the human user or workload on whose behalf the
@@ -2778,11 +2983,38 @@ module Aws::STS
     # signed by Amazon Web Services STS and can be publicly verified using
     # the verification keys published at the issuer's JWKS endpoint.
     #
-    # The `sub` (subject) claim contains the identity that `SubjectMode`
-    # selects. Whichever subject mode you use, the `principal_id` claim
-    # under the `https://sts.amazonaws.com/` namespace contains the ARN of
-    # the principal that requested the token, when that principal has an
-    # ARN. For a role session, this is the ARN of the role.
+    # For a token of type `AWSIdentity` (the default), the `sub` (subject)
+    # claim contains the identity that `SubjectMode` selects. Whichever
+    # subject mode you use, the `principal_id` claim under the
+    # `https://sts.amazonaws.com/` namespace contains the ARN of the
+    # principal that requested the token, when that principal has an ARN.
+    # For a role session, this is the ARN of the role.
+    #
+    # If you set `TokenType` to `JWT_SVID`, Amazon Web Services STS instead
+    # returns a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the
+    # workload identity of the calling session. You can request a JWT-SVID
+    # only with temporary credentials for a role session that has a workload
+    # identity, and the workload identity provider must use the SPIFFE
+    # naming scheme. Amazon Web Services STS sets the `sub` claim to the
+    # SPIFFE ID of the workload and the `iss` claim from the workload
+    # identity provider, and signs the token with the JWT signer of the
+    # provider.
+    #
+    # A JWT-SVID contains only the `sub`, `aud`, `iss`, `iat`, `exp`, and
+    # `jti` claims. You must specify exactly one audience for a JWT-SVID,
+    # and you can't specify `Tags`.
+    #
+    # The `iss` claim of a JWT-SVID identifies a public issuer endpoint that
+    # publishes OpenID Connect (OIDC) discovery metadata and a JSON Web Key
+    # Set (JWKS) for the provider. Services that verify the token (relying
+    # parties) can verify a JWT-SVID through standard OIDC discovery from
+    # the `iss` value, in the same way as a token of type `AWSIdentity`.
+    # They can also verify it with the trust bundle that GetTrustBundles
+    # returns.
+    #
+    # `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If
+    # you specify `TokenType`, with either value, you can't also specify
+    # `SubjectMode` or `Scope`.
     #
     # <note markdown="1"> The `GetWebIdentityToken` API is not available on the STS Global
     # endpoint.
@@ -2796,6 +3028,9 @@ module Aws::STS
     #   should verify this claim to ensure the token was intended for their
     #   use.
     #
+    #   If you set `TokenType` to `JWT_SVID`, you must specify exactly one
+    #   audience.
+    #
     # @option params [Integer] :duration_seconds
     #   The duration, in seconds, for which the JSON Web Token (JWT) will
     #   remain valid. The value can range from 60 seconds (1 minute) to 3600
@@ -2804,10 +3039,18 @@ module Aws::STS
     #   should be used for proof of identity, then exchanged for credentials
     #   or short-lived tokens in the external service.
     #
+    #   The token can't remain valid after the calling session expires. If
+    #   the requested duration ends after the calling session expires, Amazon
+    #   Web Services STS rejects the request with
+    #   `SessionDurationEscalationException`. This applies to both token
+    #   types. A certificate from GetCertificate, in contrast, can remain
+    #   valid after the session that requested it expires.
+    #
     # @option params [required, String] :signing_algorithm
     #   The cryptographic algorithm to use for signing the JSON Web Token
     #   (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA
-    #   using P-384 curve with SHA-384).
+    #   using P-384 curve with SHA-384). You can use either algorithm with
+    #   both token types, `AWSIdentity` and `JWT_SVID`.
     #
     # @option params [String] :scope
     #   One or more OAuth 2.0 scope values to include in the JSON Web Token
@@ -2823,6 +3066,10 @@ module Aws::STS
     #
     #   You can't repeat a scope value. Scope values are case sensitive. This
     #   means that `read` and `READ` are separate values.
+    #
+    #   `Scope` and `TokenType` are mutually exclusive. If you specify both,
+    #   Amazon Web Services STS rejects the request with a validation error,
+    #   whichever value of `TokenType` you specify.
     #
     #   You can specify `Scope` only when `SubjectMode` is `OriginIdentity`
     #   and you request exactly one audience. To specify `Scope`, the calling
@@ -2840,6 +3087,10 @@ module Aws::STS
     #   JSON Web Token (JWT). Valid values are `AWSIdentity` and
     #   `OriginIdentity`. If you don't specify a value, Amazon Web Services
     #   STS uses `AWSIdentity`.
+    #
+    #   `SubjectMode` and `TokenType` are mutually exclusive. If you specify
+    #   both, Amazon Web Services STS rejects the request with a validation
+    #   error, whichever value of `TokenType` you specify.
     #
     #   * `AWSIdentity` – The `sub` claim contains the ARN of the calling
     #     Amazon Web Services principal.
@@ -2872,6 +3123,43 @@ module Aws::STS
     #   tags are added as custom claims to the JWT and can be used by the
     #   downstream service for authorization decisions.
     #
+    #   You can't specify `Tags` if you set `TokenType` to `JWT_SVID`.
+    #
+    # @option params [String] :token_type
+    #   The type of token to return. Valid values are `AWSIdentity` and
+    #   `JWT_SVID`. If you don't specify a value, Amazon Web Services STS
+    #   uses `AWSIdentity`. Each value returns the following type of token:
+    #
+    #   AWSIdentity
+    #
+    #   : A JSON Web Token (JWT) that represents the calling Amazon Web
+    #     Services identity. You can verify it with the keys at the issuer's
+    #     JSON Web Key Set (JWKS) endpoint.
+    #
+    #   JWT\_SVID
+    #
+    #   : A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the
+    #     workload identity of the calling session. You can request a JWT-SVID
+    #     only with temporary credentials for a role session that has a
+    #     workload identity, and the workload identity provider must use the
+    #     SPIFFE naming scheme. Amazon Web Services STS sets the `sub` claim
+    #     to the SPIFFE ID of the workload and the `iss` claim from the
+    #     workload identity provider. You can't set either value in the
+    #     request. You can verify a JWT-SVID through OIDC discovery from its
+    #     `iss` claim, or with the trust bundle that `GetTrustBundles`
+    #     returns.
+    #
+    #     With `JWT_SVID`, you must specify exactly one audience, and you
+    #     can't specify `Tags`.
+    #
+    #   `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If
+    #   you specify `TokenType`, with either value, and also specify
+    #   `SubjectMode` or `Scope`, Amazon Web Services STS rejects the request
+    #   with a validation error.
+    #
+    #   You can use the `sts:TokenType` condition key in a policy to control
+    #   which token types a principal can request.
+    #
     # @return [Types::GetWebIdentityTokenResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::GetWebIdentityTokenResponse#web_identity_token #web_identity_token} => String
@@ -2891,6 +3179,7 @@ module Aws::STS
     #         value: "tagValueType", # required
     #       },
     #     ],
+    #     token_type: "AWSIdentity", # accepts AWSIdentity, JWT_SVID
     #   })
     #
     # @example Response structure
@@ -2904,6 +3193,157 @@ module Aws::STS
     # @param [Hash] params ({})
     def get_web_identity_token(params = {}, options = {})
       req = build_request(:get_web_identity_token, params)
+      req.send_request(options)
+    end
+
+    # Issues a workload identity context for a workload that an Amazon Web
+    # Services service runs for you. The service passes the context to
+    # AssumeRole in `ProvidedContexts` to get temporary security credentials
+    # for the workload. The resulting role session has the workload
+    # identity. If the workload identity provider uses the SPIFFE naming
+    # scheme, your workload can then call GetCertificate, or
+    # GetWebIdentityToken with a `TokenType` of `JWT_SVID`.
+    #
+    # Amazon Web Services services that run workloads call this operation
+    # with their own service credentials. You don't call it yourself. The
+    # service describes the workload in an attestation document, and names a
+    # workload identity template in `WorkloadIdentityTemplateArn`. Amazon
+    # Web Services STS builds the identity of the workload from the template
+    # and the attested values.
+    #
+    # The service must also name the account and the resource that it acts
+    # for, which Amazon Web Services STS makes available as the
+    # `aws:SourceAccount` and `aws:SourceArn` condition keys. For a template
+    # that an account owns, the source account must be that account. For one
+    # that an organization owns, the source account must be a member of that
+    # organization.
+    #
+    # Amazon Web Services STS issues the context only if the template has an
+    # attestation policy, and that policy allows the calling service to
+    # issue it for the attested values. The attestation policy sees each
+    # attested value as a condition key whose name begins with
+    # `aws:WorkloadAttestation/aws/`. If the policy doesn't allow the
+    # request, or the template doesn't exist, the request fails with
+    # `AccessDenied`.
+    #
+    # A context can be redeemed only by the service that requested it, with
+    # the same source account and source ARN, only for the role in
+    # `TargetRoleArn`, and only until `Expiration`. The role session that
+    # `AssumeRole` returns ends no later than `SessionExpiration`. The trust
+    # policy of the role must allow the `sts:AssumeRole` action for the
+    # calling service.
+    #
+    # <note markdown="1"> The `IssueWorkloadIdentityContext` API is not available on the STS
+    # global endpoint or in every partition. Send requests to an STS
+    # endpoint in an Amazon Web Services Region where the API is available.
+    #
+    #  </note>
+    #
+    # @option params [String] :workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the workload identity template that
+    #   Amazon Web Services STS uses to build the identity of the workload
+    #   from the attested values. The ARN of a template that an organization
+    #   owns contains the organization ID in place of the account ID.
+    #
+    #   If you don't specify a template, the request fails with a validation
+    #   error.
+    #
+    # @option params [required, String] :attestation_document
+    #   The facts that the calling service attests about the workload, as a
+    #   JSON object. The keys and value types that the document can contain
+    #   are set for each calling service. The document must be a single JSON
+    #   object of up to 2,048 characters, with at least one key. Each value is
+    #   a non-empty string of printable characters.
+    #
+    #   Amazon Web Services STS records the attestation document in the
+    #   CloudTrail event for the request, so don't put secrets in it. If the
+    #   document isn't valid, the request fails with
+    #   `InvalidAttestationDocumentException`.
+    #
+    # @option params [String] :target_role_arn
+    #   The Amazon Resource Name (ARN) of the role that the calling service
+    #   assumes with the context. The role must be in the account that owns
+    #   the template. For a template that an organization owns, the role must
+    #   be in the source account. If the role doesn't exist or is in another
+    #   account, the request fails with `AccessDenied`.
+    #
+    #   If you don't specify a role, the response contains only the `Subject`
+    #   and the `ProviderArn`, with no context assertion to pass to
+    #   `AssumeRole`.
+    #
+    # @option params [Integer] :duration_seconds
+    #   The time, in seconds, during which the calling service can pass the
+    #   context to `AssumeRole`. The value can range from 60 seconds (1
+    #   minute) to 300 seconds (5 minutes). If you don't specify a value, the
+    #   value is 60 seconds.
+    #
+    # @option params [Integer] :session_duration_seconds
+    #   The longest time, in seconds, that a role session from this context
+    #   can last, counted from when Amazon Web Services STS issues the
+    #   context. The value can range from 900 seconds (15 minutes) to 43,200
+    #   seconds (12 hours). The role session that `AssumeRole` returns ends at
+    #   the earlier of this time and the session duration that the
+    #   `AssumeRole` request sets.
+    #
+    #   If you don't specify a value, the context doesn't limit the session
+    #   duration.
+    #
+    # @return [Types::IssueWorkloadIdentityContextResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::IssueWorkloadIdentityContextResponse#provided_context #provided_context} => Types::ProvidedContext
+    #   * {Types::IssueWorkloadIdentityContextResponse#subject #subject} => String
+    #   * {Types::IssueWorkloadIdentityContextResponse#audience #audience} => String
+    #   * {Types::IssueWorkloadIdentityContextResponse#expiration #expiration} => Time
+    #   * {Types::IssueWorkloadIdentityContextResponse#session_expiration #session_expiration} => Time
+    #
+    #
+    # @example Example: To issue a workload identity context for a workload
+    #
+    #   resp = client.issue_workload_identity_context({
+    #     attestation_document: "{\"ClusterName\":\"prod-cluster\",\"Namespace\":\"payments\",\"ServiceAccount\":\"checkout\"}", 
+    #     duration_seconds: 60, 
+    #     session_duration_seconds: 3600, 
+    #     target_role_arn: "arn:aws:iam::444455556666:role/checkout-role", 
+    #     workload_identity_template_arn: "arn:aws:iam::444455556666:workload-identity-template/checkout", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     audience: "eks.amazonaws.com", 
+    #     expiration: Time.parse("2026-11-27T18:01:00Z"), 
+    #     provided_context: {
+    #       context_assertion: "AQoDYXdzEXAMPLE...", 
+    #       provider_arn: "arn:aws:iam::444455556666:workload-identity-provider/provider-id", 
+    #     }, 
+    #     session_expiration: Time.parse("2026-11-27T19:00:00Z"), 
+    #     subject: "spiffe://example.org/payments/checkout", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.issue_workload_identity_context({
+    #     workload_identity_template_arn: "workloadIdentityTemplateArnType",
+    #     attestation_document: "attestationDocumentType", # required
+    #     target_role_arn: "arnType",
+    #     duration_seconds: 1,
+    #     session_duration_seconds: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.provided_context.provider_arn #=> String
+    #   resp.provided_context.context_assertion #=> String
+    #   resp.subject #=> String
+    #   resp.audience #=> String
+    #   resp.expiration #=> Time
+    #   resp.session_expiration #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/IssueWorkloadIdentityContext AWS API Documentation
+    #
+    # @overload issue_workload_identity_context(params = {})
+    # @param [Hash] params ({})
+    def issue_workload_identity_context(params = {}, options = {})
+      req = build_request(:issue_workload_identity_context, params)
       req.send_request(options)
     end
 
@@ -2925,7 +3365,7 @@ module Aws::STS
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-core'
-      context[:gem_version] = '3.272.0'
+      context[:gem_version] = '3.273.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

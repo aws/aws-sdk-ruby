@@ -34,7 +34,7 @@ require 'aws-sdk-core/plugins/defaults_mode'
 require 'aws-sdk-core/plugins/recursion_detection'
 require 'aws-sdk-core/plugins/telemetry'
 require 'aws-sdk-core/plugins/sign'
-require 'aws-sdk-core/plugins/protocols/json_rpc'
+require 'aws-sdk-core/plugins/protocols/rest_json'
 
 module Aws::Athena
   # An API client for Athena.  To construct a client, you need to configure a `:region` and `:credentials`.
@@ -84,7 +84,7 @@ module Aws::Athena
     add_plugin(Aws::Plugins::RecursionDetection)
     add_plugin(Aws::Plugins::Telemetry)
     add_plugin(Aws::Plugins::Sign)
-    add_plugin(Aws::Plugins::Protocols::JsonRpc)
+    add_plugin(Aws::Plugins::Protocols::RestJson)
     add_plugin(Aws::Athena::Plugins::Endpoints)
 
     # @overload initialize(options)
@@ -360,13 +360,6 @@ module Aws::Athena
     #     * `ENV['AWS_SIGV4A_SIGNING_REGION_SET']`
     #     * `~/.aws/config`
     #
-    #   @option options [Boolean] :simple_json (false)
-    #     Disables request parameter conversion, validation, and formatting.
-    #     Also disables response data type conversions. The request parameters
-    #     hash must be formatted exactly as the API expects.This option is useful
-    #     when you want to ensure the highest level of performance by avoiding
-    #     overhead of walking request parameters and response data structures.
-    #
     #   @option options [Boolean] :stub_responses (false)
     #     Causes the client to return stubbed responses. By default
     #     fake responses are generated and returned. You can specify
@@ -523,6 +516,11 @@ module Aws::Athena
     #   resp.named_queries[0].query_string #=> String
     #   resp.named_queries[0].named_query_id #=> String
     #   resp.named_queries[0].work_group #=> String
+    #   resp.named_queries[0].compatibility_result.id #=> String
+    #   resp.named_queries[0].compatibility_result.target_query #=> String
+    #   resp.named_queries[0].compatibility_result.status #=> String, one of "SUCCEEDED", "FAILED"
+    #   resp.named_queries[0].compatibility_result.confidence #=> String, one of "NO_TRANSLATION_NEEDED", "TRANSLATED_TO_TARGET_DIALECT", "TRANSLATION_NEEDS_HUMAN_REVIEW"
+    #   resp.named_queries[0].compatibility_result.result_summary #=> String
     #   resp.unprocessed_named_query_ids #=> Array
     #   resp.unprocessed_named_query_ids[0].named_query_id #=> String
     #   resp.unprocessed_named_query_ids[0].error_code #=> String
@@ -641,6 +639,7 @@ module Aws::Athena
     #   resp.query_executions[0].statistics.service_processing_time_in_millis #=> Integer
     #   resp.query_executions[0].statistics.result_reuse_information.reused_previous_result #=> Boolean
     #   resp.query_executions[0].statistics.dpu_count #=> Float
+    #   resp.query_executions[0].statistics.dpu_consumed_in_millis #=> Integer
     #   resp.query_executions[0].work_group #=> String
     #   resp.query_executions[0].engine_version.selected_engine_version #=> String
     #   resp.query_executions[0].engine_version.effective_engine_version #=> String
@@ -650,6 +649,29 @@ module Aws::Athena
     #   resp.query_executions[0].query_results_s3_access_grants_configuration.enable_s3_access_grants #=> Boolean
     #   resp.query_executions[0].query_results_s3_access_grants_configuration.create_user_level_prefix #=> Boolean
     #   resp.query_executions[0].query_results_s3_access_grants_configuration.authentication_type #=> String, one of "DIRECTORY_IDENTITY"
+    #   resp.query_executions[0].engine_configuration.coordinator_dpu_size #=> Integer
+    #   resp.query_executions[0].engine_configuration.max_concurrent_dpus #=> Integer
+    #   resp.query_executions[0].engine_configuration.default_executor_dpu_size #=> Integer
+    #   resp.query_executions[0].engine_configuration.additional_configs #=> Hash
+    #   resp.query_executions[0].engine_configuration.additional_configs["KeyString"] #=> String
+    #   resp.query_executions[0].engine_configuration.spark_properties #=> Hash
+    #   resp.query_executions[0].engine_configuration.spark_properties["KeyString"] #=> String
+    #   resp.query_executions[0].engine_configuration.classifications #=> Array
+    #   resp.query_executions[0].engine_configuration.classifications[0].name #=> String
+    #   resp.query_executions[0].engine_configuration.classifications[0].properties #=> Hash
+    #   resp.query_executions[0].engine_configuration.classifications[0].properties["KeyString"] #=> String
+    #   resp.query_executions[0].compatibility_result.id #=> String
+    #   resp.query_executions[0].compatibility_result.target_query #=> String
+    #   resp.query_executions[0].compatibility_result.status #=> String, one of "SUCCEEDED", "FAILED"
+    #   resp.query_executions[0].compatibility_result.confidence #=> String, one of "NO_TRANSLATION_NEEDED", "TRANSLATED_TO_TARGET_DIALECT", "TRANSLATION_NEEDS_HUMAN_REVIEW"
+    #   resp.query_executions[0].compatibility_result.source_query_execution_id #=> String
+    #   resp.query_executions[0].compatibility_result.target_query_execution_id #=> String
+    #   resp.query_executions[0].compatibility_result.target_query_execution_attempts #=> Array
+    #   resp.query_executions[0].compatibility_result.target_query_execution_attempts[0] #=> String
+    #   resp.query_executions[0].compatibility_result.result_summary #=> String
+    #   resp.query_executions[0].compatibility_context.id #=> String
+    #   resp.query_executions[0].compatibility_context.source_query_execution_id #=> String
+    #   resp.query_executions[0].compatibility_context.source_work_group #=> String
     #   resp.unprocessed_query_execution_ids #=> Array
     #   resp.unprocessed_query_execution_ids[0].query_execution_id #=> String
     #   resp.unprocessed_query_execution_ids[0].error_code #=> String
@@ -1085,8 +1107,8 @@ module Aws::Athena
     #   account.
     #
     # @option params [String] :kms_key_arn
-    #   The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS
-    #   KMS) key to use for encrypting the system table data.
+    #   The Amazon Resource Name (ARN) of the Key Management Service (KMS) key
+    #   to use for encrypting the system table data.
     #
     # @option params [Array<Types::Tag>] :tags
     #   The tags to add to the system table configuration.
@@ -1781,6 +1803,11 @@ module Aws::Athena
     #   resp.named_query.query_string #=> String
     #   resp.named_query.named_query_id #=> String
     #   resp.named_query.work_group #=> String
+    #   resp.named_query.compatibility_result.id #=> String
+    #   resp.named_query.compatibility_result.target_query #=> String
+    #   resp.named_query.compatibility_result.status #=> String, one of "SUCCEEDED", "FAILED"
+    #   resp.named_query.compatibility_result.confidence #=> String, one of "NO_TRANSLATION_NEEDED", "TRANSLATED_TO_TARGET_DIALECT", "TRANSLATION_NEEDS_HUMAN_REVIEW"
+    #   resp.named_query.compatibility_result.result_summary #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/GetNamedQuery AWS API Documentation
     #
@@ -1913,6 +1940,7 @@ module Aws::Athena
     #   resp.query_execution.statistics.service_processing_time_in_millis #=> Integer
     #   resp.query_execution.statistics.result_reuse_information.reused_previous_result #=> Boolean
     #   resp.query_execution.statistics.dpu_count #=> Float
+    #   resp.query_execution.statistics.dpu_consumed_in_millis #=> Integer
     #   resp.query_execution.work_group #=> String
     #   resp.query_execution.engine_version.selected_engine_version #=> String
     #   resp.query_execution.engine_version.effective_engine_version #=> String
@@ -1922,6 +1950,29 @@ module Aws::Athena
     #   resp.query_execution.query_results_s3_access_grants_configuration.enable_s3_access_grants #=> Boolean
     #   resp.query_execution.query_results_s3_access_grants_configuration.create_user_level_prefix #=> Boolean
     #   resp.query_execution.query_results_s3_access_grants_configuration.authentication_type #=> String, one of "DIRECTORY_IDENTITY"
+    #   resp.query_execution.engine_configuration.coordinator_dpu_size #=> Integer
+    #   resp.query_execution.engine_configuration.max_concurrent_dpus #=> Integer
+    #   resp.query_execution.engine_configuration.default_executor_dpu_size #=> Integer
+    #   resp.query_execution.engine_configuration.additional_configs #=> Hash
+    #   resp.query_execution.engine_configuration.additional_configs["KeyString"] #=> String
+    #   resp.query_execution.engine_configuration.spark_properties #=> Hash
+    #   resp.query_execution.engine_configuration.spark_properties["KeyString"] #=> String
+    #   resp.query_execution.engine_configuration.classifications #=> Array
+    #   resp.query_execution.engine_configuration.classifications[0].name #=> String
+    #   resp.query_execution.engine_configuration.classifications[0].properties #=> Hash
+    #   resp.query_execution.engine_configuration.classifications[0].properties["KeyString"] #=> String
+    #   resp.query_execution.compatibility_result.id #=> String
+    #   resp.query_execution.compatibility_result.target_query #=> String
+    #   resp.query_execution.compatibility_result.status #=> String, one of "SUCCEEDED", "FAILED"
+    #   resp.query_execution.compatibility_result.confidence #=> String, one of "NO_TRANSLATION_NEEDED", "TRANSLATED_TO_TARGET_DIALECT", "TRANSLATION_NEEDS_HUMAN_REVIEW"
+    #   resp.query_execution.compatibility_result.source_query_execution_id #=> String
+    #   resp.query_execution.compatibility_result.target_query_execution_id #=> String
+    #   resp.query_execution.compatibility_result.target_query_execution_attempts #=> Array
+    #   resp.query_execution.compatibility_result.target_query_execution_attempts[0] #=> String
+    #   resp.query_execution.compatibility_result.result_summary #=> String
+    #   resp.query_execution.compatibility_context.id #=> String
+    #   resp.query_execution.compatibility_context.source_query_execution_id #=> String
+    #   resp.query_execution.compatibility_context.source_work_group #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/GetQueryExecution AWS API Documentation
     #
@@ -1930,6 +1981,48 @@ module Aws::Athena
     def get_query_execution(params = {}, options = {})
       req = build_request(:get_query_execution, params)
       req.send_request(options)
+    end
+
+    # Returns query results as a raw binary stream for a single query
+    # execution specified by `QueryExecutionId`. Streams the raw result data
+    # in Apache Arrow Inter-Process Communication (IPC) Stream format
+    # without transformation. Use StartQueryExecution to run a query.
+    #
+    # @option params [required, String] :query_execution_id
+    #   The unique ID of the query execution.
+    #
+    # @option params [String] :range
+    #   An optional byte range header. Format: `bytes=N-M`. When specified,
+    #   returns HTTP 206 with the requested byte slice.
+    #
+    # @return [Types::GetQueryResultStreamOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetQueryResultStreamOutput#body #body} => IO
+    #   * {Types::GetQueryResultStreamOutput#content_type #content_type} => String
+    #   * {Types::GetQueryResultStreamOutput#content_range #content_range} => String
+    #   * {Types::GetQueryResultStreamOutput#accept_ranges #accept_ranges} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_query_result_stream({
+    #     query_execution_id: "QueryExecutionId", # required
+    #     range: "RangeHeaderString",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.body #=> IO
+    #   resp.content_type #=> String
+    #   resp.content_range #=> String
+    #   resp.accept_ranges #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/GetQueryResultStream AWS API Documentation
+    #
+    # @overload get_query_result_stream(params = {})
+    # @param [Hash] params ({})
+    def get_query_result_stream(params = {}, options = {}, &block)
+      req = build_request(:get_query_result_stream, params)
+      req.send_request(options, &block)
     end
 
     # Streams the results of a single query execution specified by
@@ -3605,6 +3698,12 @@ module Aws::Athena
     #   SparkProperties), as these are used only with StartSession to
     #   configure Apache Spark-based sessions.
     #
+    # @option params [String] :engine_version
+    #   The engine version to run this query on, overriding the engine version
+    #   of the workgroup for this query only. Possible values are determined
+    #   by the output of `ListEngineVersions`. `AUTO` is not supported. If not
+    #   specified, the query runs on the engine version of the workgroup.
+    #
     # @return [Types::StartQueryExecutionOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::StartQueryExecutionOutput#query_execution_id #query_execution_id} => String
@@ -3656,6 +3755,7 @@ module Aws::Athena
     #         },
     #       ],
     #     },
+    #     engine_version: "NameString",
     #   })
     #
     # @example Response structure
@@ -4226,10 +4326,10 @@ module Aws::Athena
     #   `ALL`.
     #
     # @option params [String] :kms_key_arn
-    #   The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS
-    #   KMS) key to use for encrypting the system table data. The encryption
-    #   key is immutable while the system table exists, so a change takes
-    #   effect only after the table has been deleted.
+    #   The Amazon Resource Name (ARN) of the Key Management Service (KMS) key
+    #   to use for encrypting the system table data. The encryption key is
+    #   immutable while the system table exists, so a change takes effect only
+    #   after the table has been deleted.
     #
     # @return [Types::UpdateSystemTableConfigurationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -4396,7 +4496,7 @@ module Aws::Athena
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-athena'
-      context[:gem_version] = '1.137.0'
+      context[:gem_version] = '1.138.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

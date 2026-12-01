@@ -457,6 +457,8 @@ module Aws::EKS
     VpcConfigResponse = Shapes::StructureShape.new(name: 'VpcConfigResponse')
     WarmPoolConfig = Shapes::StructureShape.new(name: 'WarmPoolConfig')
     WarmPoolState = Shapes::StringShape.new(name: 'WarmPoolState')
+    WorkloadIdentityConfigRequest = Shapes::StructureShape.new(name: 'WorkloadIdentityConfigRequest')
+    WorkloadIdentityConfigResponse = Shapes::StructureShape.new(name: 'WorkloadIdentityConfigResponse')
     ZeroCapacity = Shapes::IntegerShape.new(name: 'ZeroCapacity')
     ZonalShiftConfigRequest = Shapes::StructureShape.new(name: 'ZonalShiftConfigRequest')
     ZonalShiftConfigResponse = Shapes::StructureShape.new(name: 'ZonalShiftConfigResponse')
@@ -1048,6 +1050,7 @@ module Aws::EKS
     CreatePodIdentityAssociationRequest.add_member(:disable_session_tags, Shapes::ShapeRef.new(shape: BoxedBoolean, location_name: "disableSessionTags"))
     CreatePodIdentityAssociationRequest.add_member(:target_role_arn, Shapes::ShapeRef.new(shape: String, location_name: "targetRoleArn"))
     CreatePodIdentityAssociationRequest.add_member(:policy, Shapes::ShapeRef.new(shape: String, location_name: "policy"))
+    CreatePodIdentityAssociationRequest.add_member(:workload_identity_config, Shapes::ShapeRef.new(shape: WorkloadIdentityConfigRequest, location_name: "workloadIdentityConfig"))
     CreatePodIdentityAssociationRequest.struct_class = Types::CreatePodIdentityAssociationRequest
 
     CreatePodIdentityAssociationResponse.add_member(:association, Shapes::ShapeRef.new(shape: PodIdentityAssociation, location_name: "association"))
@@ -1818,6 +1821,7 @@ module Aws::EKS
     PodIdentityAssociation.add_member(:target_role_arn, Shapes::ShapeRef.new(shape: String, location_name: "targetRoleArn"))
     PodIdentityAssociation.add_member(:external_id, Shapes::ShapeRef.new(shape: String, location_name: "externalId"))
     PodIdentityAssociation.add_member(:policy, Shapes::ShapeRef.new(shape: String, location_name: "policy"))
+    PodIdentityAssociation.add_member(:workload_identity_config, Shapes::ShapeRef.new(shape: WorkloadIdentityConfigResponse, location_name: "workloadIdentityConfig"))
     PodIdentityAssociation.struct_class = Types::PodIdentityAssociation
 
     PodIdentityAssociationSummaries.member = Shapes::ShapeRef.new(shape: PodIdentityAssociationSummary)
@@ -2127,6 +2131,7 @@ module Aws::EKS
     UpdatePodIdentityAssociationRequest.add_member(:disable_session_tags, Shapes::ShapeRef.new(shape: BoxedBoolean, location_name: "disableSessionTags"))
     UpdatePodIdentityAssociationRequest.add_member(:target_role_arn, Shapes::ShapeRef.new(shape: String, location_name: "targetRoleArn"))
     UpdatePodIdentityAssociationRequest.add_member(:policy, Shapes::ShapeRef.new(shape: String, location_name: "policy"))
+    UpdatePodIdentityAssociationRequest.add_member(:workload_identity_config, Shapes::ShapeRef.new(shape: WorkloadIdentityConfigRequest, location_name: "workloadIdentityConfig"))
     UpdatePodIdentityAssociationRequest.struct_class = Types::UpdatePodIdentityAssociationRequest
 
     UpdatePodIdentityAssociationResponse.add_member(:association, Shapes::ShapeRef.new(shape: PodIdentityAssociation, location_name: "association"))
@@ -2170,6 +2175,16 @@ module Aws::EKS
     WarmPoolConfig.add_member(:pool_state, Shapes::ShapeRef.new(shape: WarmPoolState, location_name: "poolState"))
     WarmPoolConfig.add_member(:reuse_on_scale_in, Shapes::ShapeRef.new(shape: BoxedBoolean, location_name: "reuseOnScaleIn"))
     WarmPoolConfig.struct_class = Types::WarmPoolConfig
+
+    WorkloadIdentityConfigRequest.add_member(:enabled, Shapes::ShapeRef.new(shape: BoxedBoolean, location_name: "enabled"))
+    WorkloadIdentityConfigRequest.add_member(:template_arn, Shapes::ShapeRef.new(shape: String, location_name: "templateArn"))
+    WorkloadIdentityConfigRequest.add_member(:provider_arn, Shapes::ShapeRef.new(shape: String, location_name: "providerArn"))
+    WorkloadIdentityConfigRequest.struct_class = Types::WorkloadIdentityConfigRequest
+
+    WorkloadIdentityConfigResponse.add_member(:enabled, Shapes::ShapeRef.new(shape: BoxedBoolean, location_name: "enabled"))
+    WorkloadIdentityConfigResponse.add_member(:template_arn, Shapes::ShapeRef.new(shape: String, location_name: "templateArn"))
+    WorkloadIdentityConfigResponse.add_member(:provider_arn, Shapes::ShapeRef.new(shape: String, location_name: "providerArn"))
+    WorkloadIdentityConfigResponse.struct_class = Types::WorkloadIdentityConfigResponse
 
     ZonalShiftConfigRequest.add_member(:enabled, Shapes::ShapeRef.new(shape: BoxedBoolean, location_name: "enabled"))
     ZonalShiftConfigRequest.struct_class = Types::ZonalShiftConfigRequest

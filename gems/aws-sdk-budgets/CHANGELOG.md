@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.127.0 (2026-12-01)
+------------------
+
+* Feature - AI Cost Governance - Account-level and user-based cost budgets
+
 1.126.0 (2026-11-18)
 ------------------
 

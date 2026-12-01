@@ -48,10 +48,14 @@ module Aws::IAM
     end
 
     # The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    # session for the user.
+    # session that uses this login profile (the user name and password).
     #
-    # This member is omitted when the setting is unset. In that case, no
-    # default value is returned and the existing sign-in session behavior
+    # This setting applies only to sessions created through OAuth-based
+    # flows (`signin:CreateOAuth2Token`). It does not affect Amazon Web
+    # Services Management Console browser sessions or traditional STS
+    # sessions.
+    #
+    # If no value is configured, the existing sign-in session behavior
     # applies.
     # @return [Integer]
     def max_signin_session_duration
@@ -229,10 +233,16 @@ module Aws::IAM
     #   sign-in.
     # @option options [Integer] :max_signin_session_duration
     #   The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    #   session for this IAM user. This setting can have a value from 1 hour
-    #   (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not
+    #   session that uses this login profile, which is the IAM user's user
+    #   name and password. This setting can have a value from 1 hour (3600
+    #   seconds) to 90 days (7776000 seconds), inclusive. If you do not
     #   specify a value, the setting remains unset and the existing sign-in
     #   session behavior applies.
+    #
+    #   This setting applies only to sessions created through OAuth-based
+    #   flows (`signin:CreateOAuth2Token`). It does not affect Amazon Web
+    #   Services Management Console browser sessions or traditional STS
+    #   sessions.
     #
     #   <note markdown="1"> This setting is not supported for the root user.
     #
@@ -300,9 +310,14 @@ module Aws::IAM
     #   specified IAM user to set a new password on next sign-in.
     # @option options [Integer] :max_signin_session_duration
     #   The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    #   session for the specified IAM user. This setting can have a value from
-    #   1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and
-    #   replaces any value currently configured for the user.
+    #   session that uses the specified IAM user's login profile (user name
+    #   and password). This setting can have a value from 1 hour (3600
+    #   seconds) to 90 days (7776000 seconds), inclusive.
+    #
+    #   This setting applies only to sessions created through OAuth-based
+    #   flows (`signin:CreateOAuth2Token`). It does not affect Amazon Web
+    #   Services Management Console browser sessions or traditional STS
+    #   sessions.
     #
     #   If you omit both this parameter and `ResetMaxSigninSessionDuration`,
     #   the current setting is unchanged. You cannot specify this parameter
@@ -317,11 +332,10 @@ module Aws::IAM
     #
     #    </note>
     # @option options [Boolean] :reset_max_signin_session_duration
-    #   Specifies whether to clear the maximum sign-in session duration for
-    #   the specified IAM user. Set this value to `true` to return the setting
-    #   to its unset state, so that the existing sign-in session behavior
-    #   applies. When the setting is unset, the user's
-    #   `MaxSigninSessionDuration` is omitted from responses.
+    #   Specifies whether to clear the maximum sign-in session duration on the
+    #   specified IAM user's login profile. Set this value to `true` to
+    #   return the setting to its unset state, so that the existing sign-in
+    #   session behavior applies.
     #
     #   If you set this value to `false` or omit it, the current setting is
     #   not cleared. You cannot set this value to `true` and specify

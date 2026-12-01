@@ -10,9 +10,8 @@
 module Aws::Continuum
   module Types
 
-    # The request is not authorized. Verify that your credentials and
-    # request signature are valid and that you have permission to perform
-    # this action.
+    # You don't have permission to perform this action. Verify that your
+    # IAM policy includes the required permissions.
     #
     # @!attribute [rw] message
     #   Error description.
@@ -361,11 +360,83 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # The request could not be completed due to a conflict with the current
-    # state of the resource.
+    # A single condition: a signal, an operator, and a value. The service
+    # checks that the operator and value are valid for the signal when the
+    # policy is created or updated.
+    #
+    # @!attribute [rw] signal
+    #   The package attribute that the condition tests.
+    #   @return [String]
+    #
+    # @!attribute [rw] operator
+    #   How the signal is compared with the value.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The value to compare the signal with. Omit it for the PRESENT
+    #   operator, which takes no value.
+    #   @return [Types::ConditionValue]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/Condition AWS API Documentation
+    #
+    class Condition < Struct.new(
+      :signal,
+      :operator,
+      :value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The value of a condition. Specify exactly one member, matching the
+    # signal and operator: `packageIdentity` for PACKAGE\_IDENTITY with
+    # MATCHES, `severity` for INSPECTOR\_SEVERITY with AT\_LEAST, EQUALS, or
+    # NOT\_EQUALS, `stringValue` for EQUALS or NOT\_EQUALS, and `stringSet`
+    # for IN.
+    #
+    # @note ConditionValue is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note ConditionValue is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ConditionValue corresponding to the set member.
+    #
+    # @!attribute [rw] package_identity
+    #   The package to match, for the PACKAGE\_IDENTITY signal.
+    #   @return [Types::PackageIdentity]
+    #
+    # @!attribute [rw] severity
+    #   An Amazon Inspector severity, for the INSPECTOR\_SEVERITY signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] string_value
+    #   A single value, for the EQUALS and NOT\_EQUALS operators.
+    #   @return [String]
+    #
+    # @!attribute [rw] string_set
+    #   A set of up to 20 values, for the IN operator.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ConditionValue AWS API Documentation
+    #
+    class ConditionValue < Struct.new(
+      :package_identity,
+      :severity,
+      :string_value,
+      :string_set,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class PackageIdentity < ConditionValue; end
+      class Severity < ConditionValue; end
+      class StringValue < ConditionValue; end
+      class StringSet < ConditionValue; end
+      class Unknown < ConditionValue; end
+    end
+
+    # The request conflicts with the current state of the resource. Check
+    # the state of the resource and try again.
     #
     # @!attribute [rw] message
-    #   Description of the conflict.
+    #   Error description.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ConflictException AWS API Documentation
@@ -598,7 +669,8 @@ module Aws::Continuum
 
     # Specifies the name and type-specific configuration of the new
     # environment. Source and operating-policy settings belong to
-    # configuration.codeConfiguration.
+    # configuration.codeConfiguration. Pentest settings belong to
+    # configuration.pentestConfiguration.
     #
     # @!attribute [rw] name
     #   The customer-visible name of the environment.
@@ -651,36 +723,41 @@ module Aws::Continuum
     # Specifies the provider configuration and name for the new integration.
     #
     # @!attribute [rw] client_token
-    #   An optional token identifying one create attempt within the
-    #   caller's account, Region, and operation. SDKs generate a token when
-    #   omitted. If a request reaches the service without a token, the
-    #   service generates one for that request. Each request without a token
-    #   starts a new attempt. To replay an attempt, supply the same token
-    #   and identical input. Authorized users and roles in the same account
-    #   can retry an attempt this way. Token records are retained for eight
-    #   hours after success or terminal failure, including after deletion of
-    #   a successfully created integration. Different input with the same
-    #   token returns ValidationException.
+    #   Optional idempotency token identifying one create attempt within the
+    #   caller's account, Region, and operation. The service treats
+    #   requests with the same token and identical input as replays of the
+    #   first attempt.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The name for the integration.
+    #   Caller-provided name for the new integration. Unique per account.
     #   @return [String]
     #
     # @!attribute [rw] provider_configuration
-    #   The provider-specific configuration required to create the
-    #   integration. Only one member may be specified.
+    #   Provider-specific configuration. Exactly one union member is set.
     #   @return [Types::ProviderConfiguration]
+    #
+    # @!attribute [rw] kms_key_id
+    #   Optional customer managed KMS key ID. If present, Continuum
+    #   provisions a Miyu CMK domain on this key and binds the
+    #   integration's secrets to it.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   Tags to add to the integration when it's created.
+    #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateIntegrationInput AWS API Documentation
     #
     class CreateIntegrationInput < Struct.new(
       :client_token,
       :name,
-      :provider_configuration)
+      :provider_configuration,
+      :kms_key_id,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -690,25 +767,296 @@ module Aws::Continuum
     # since been deleted.
     #
     # @!attribute [rw] integration_id
-    #   The unique identifier of the created integration.
+    #   Unique identifier of the created integration.
     #   @return [String]
     #
     # @!attribute [rw] integration_arn
-    #   The ARN of the created integration.
+    #   ARN of the created integration.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the integration was created.
+    #   Time at which the integration was created.
     #   @return [Time]
+    #
+    # @!attribute [rw] kms_key_id
+    #   Identifier of the customer managed KMS key, in key ARN form,
+    #   resolved from the request's kmsKeyId. As in KMS responses, the key
+    #   ID is returned as the key ARN. Present only when the request
+    #   supplied kmsKeyId.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the integration.
+    #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateIntegrationOutput AWS API Documentation
     #
     class CreateIntegrationOutput < Struct.new(
       :integration_id,
       :integration_arn,
-      :created_at)
+      :created_at,
+      :kms_key_id,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
+    end
+
+    # Input for `CreatePackageDecision`.
+    #
+    # @!attribute [rw] purl
+    #   The package URL (purl) of the package version to evaluate, such as
+    #   `pkg:npm/lodash@4.17.21`.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   Idempotency token. Generated SDKs fill it automatically. Within one
+    #   hour, the same token with the same parameters returns the original
+    #   decision, and the same token with different parameters returns
+    #   ValidationException. Requests without a token are rejected with
+    #   ValidationException.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreatePackageDecisionRequest AWS API Documentation
+    #
+    class CreatePackageDecisionRequest < Struct.new(
+      :purl,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `CreatePackageDecision`.
+    #
+    # @!attribute [rw] decision_id
+    #   The ID of the decision. Use it with GetPackageDecision and
+    #   ListDecisionEvidence.
+    #   @return [String]
+    #
+    # @!attribute [rw] canonical_purl
+    #   The package URL (purl) that was evaluated, as accepted by the
+    #   service.
+    #   @return [String]
+    #
+    # @!attribute [rw] evaluated_action
+    #   The result of policy evaluation: DENY when the malicious-package
+    #   baseline or a deny rule matched and no policy exception suppressed
+    #   it, otherwise ALLOW.
+    #   @return [String]
+    #
+    # @!attribute [rw] enforcement_action
+    #   The action to take. It differs from evaluatedAction only when
+    #   enforcementMode is AUDIT: evaluatedAction is then DENY and
+    #   enforcementAction is ALLOW.
+    #   @return [String]
+    #
+    # @!attribute [rw] enforcement_mode
+    #   The strongest enforcement mode among matches that a policy exception
+    #   didn't suppress: ENFORCE for the malicious-package baseline or an
+    #   enforced rule, AUDIT for an audit-mode rule. NONE when there is no
+    #   such match, including when policy exceptions suppressed every match.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   Why the decision was made.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreatePackageDecisionResponse AWS API Documentation
+    #
+    class CreatePackageDecisionResponse < Struct.new(
+      :decision_id,
+      :canonical_purl,
+      :evaluated_action,
+      :enforcement_action,
+      :enforcement_mode,
+      :reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `CreateSupplyChainPolicyException`.
+    #
+    # @!attribute [rw] exception
+    #   The exception to create: the policy and rules it suppresses, the
+    #   package it applies to, a justification, and an expiry time.
+    #   @return [Types::SupplyChainPolicyException]
+    #
+    # @!attribute [rw] tags
+    #   Tags to add to the policy exception when it's created.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] client_token
+    #   Idempotency token. Generated SDKs fill it automatically. Within one
+    #   hour, the same token with the same exception returns the exception
+    #   it created. The same token with a different exception, or after that
+    #   exception was deleted, returns ConflictException. Tags are not
+    #   compared, and a repeated create leaves the exception's tags
+    #   unchanged.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateSupplyChainPolicyExceptionRequest AWS API Documentation
+    #
+    class CreateSupplyChainPolicyExceptionRequest < Struct.new(
+      :exception,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `CreateSupplyChainPolicyException`.
+    #
+    # @!attribute [rw] id
+    #   Opaque identifier generated by the service.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the policy exception.
+    #   @return [String]
+    #
+    # @!attribute [rw] exception
+    #   The policy exception as stored.
+    #   @return [Types::SupplyChainPolicyException]
+    #
+    # @!attribute [rw] status
+    #   Computed from expiresAt at read time.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time the policy exception was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time the policy exception was last updated. Equal to createdAt
+    #   for a new exception.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the policy exception.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateSupplyChainPolicyExceptionResponse AWS API Documentation
+    #
+    class CreateSupplyChainPolicyExceptionResponse < Struct.new(
+      :id,
+      :arn,
+      :exception,
+      :status,
+      :created_at,
+      :updated_at,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `CreateSupplyChainPolicy`.
+    #
+    # @!attribute [rw] policy
+    #   The policy to create: its name, description, and rules.
+    #   @return [Types::SupplyChainPolicy]
+    #
+    # @!attribute [rw] tags
+    #   Tags to add to the policy when it's created.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] client_token
+    #   Idempotency token. Generated SDKs fill it automatically. Within one
+    #   hour, the same token with the same policy returns the policy it
+    #   created. The same token with a different policy, or after that
+    #   policy was deleted, returns ConflictException. Tags are not
+    #   compared, and a repeated create leaves the policy's tags unchanged.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateSupplyChainPolicyRequest AWS API Documentation
+    #
+    class CreateSupplyChainPolicyRequest < Struct.new(
+      :policy,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `CreateSupplyChainPolicy`.
+    #
+    # @!attribute [rw] id
+    #   Opaque identifier generated by the service.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy
+    #   The policy as stored.
+    #   @return [Types::SupplyChainPolicy]
+    #
+    # @!attribute [rw] created_at
+    #   The time the policy was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time the policy was last updated. Equal to createdAt for a new
+    #   policy.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the policy.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateSupplyChainPolicyResponse AWS API Documentation
+    #
+    class CreateSupplyChainPolicyResponse < Struct.new(
+      :id,
+      :arn,
+      :policy,
+      :created_at,
+      :updated_at,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # One item of evidence recorded for a decision. Exactly one member is
+    # set.
+    #
+    # @note DecisionEvidence is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of DecisionEvidence corresponding to the set member.
+    #
+    # @!attribute [rw] mandatory_baseline
+    #   The service-managed malicious-package baseline matched the package.
+    #   @return [Types::MandatoryBaselineEvidence]
+    #
+    # @!attribute [rw] policy_rule_match
+    #   A rule in one of your policies matched the package.
+    #   @return [Types::PolicyRuleMatchEvidence]
+    #
+    # @!attribute [rw] policy_exception
+    #   A policy exception suppressed one or more matching rules.
+    #   @return [Types::PolicyExceptionEvidence]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DecisionEvidence AWS API Documentation
+    #
+    class DecisionEvidence < Struct.new(
+      :mandatory_baseline,
+      :policy_rule_match,
+      :policy_exception,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class MandatoryBaseline < DecisionEvidence; end
+      class PolicyRuleMatch < DecisionEvidence; end
+      class PolicyException < DecisionEvidence; end
+      class Unknown < DecisionEvidence; end
     end
 
     # Specifies the Collector to delete.
@@ -753,6 +1101,83 @@ module Aws::Continuum
       include Aws::Structure
     end
 
+    # Input for `DeleteSupplyChainPolicyException`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy exception to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteSupplyChainPolicyExceptionRequest AWS API Documentation
+    #
+    class DeleteSupplyChainPolicyExceptionRequest < Struct.new(
+      :id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `DeleteSupplyChainPolicy`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteSupplyChainPolicyRequest AWS API Documentation
+    #
+    class DeleteSupplyChainPolicyRequest < Struct.new(
+      :id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The state of a delivered pull or merge request, as Continuum last read
+    # it from GitHub or GitLab. Continuum reads it again each time a scan of
+    # the environment is queued.
+    #
+    # @!attribute [rw] state
+    #   Whether the pull or merge request is still open, was merged, or was
+    #   closed without being merged.
+    #   @return [String]
+    #
+    # @!attribute [rw] merged_at
+    #   When it was merged. Present only when `state` is MERGED and the
+    #   provider reported the time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] closed_at
+    #   When it was closed, merged or not. Absent while it is open.
+    #   @return [Time]
+    #
+    # @!attribute [rw] checked_at
+    #   When Continuum last read it from the provider.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeliveredChangeRequest AWS API Documentation
+    #
+    class DeliveredChangeRequest < Struct.new(
+      :state,
+      :merged_at,
+      :closed_at,
+      :checked_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The conditions of a rule. All of them must be true for the rule to
+    # match.
+    #
+    # @!attribute [rw] all_of
+    #   The conditions, from 1 to 20. All of them must be true for the rule
+    #   to match.
+    #   @return [Array<Types::Condition>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DenyWhen AWS API Documentation
+    #
+    class DenyWhen < Struct.new(
+      :all_of)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Identity only. Future providers may add union members without
     # duplicating state.
     #
@@ -767,11 +1192,17 @@ module Aws::Continuum
     #   request once it is opened.
     #   @return [Types::GitHubTarget]
     #
+    # @!attribute [rw] gitlab
+    #   The GitLab project the patch is delivered to, including the merge
+    #   request once it is opened.
+    #   @return [Types::GitLabTarget]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DestinationTarget AWS API Documentation
     #
     class DestinationTarget < Struct.new(
       :s3,
       :github,
+      :gitlab,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -779,6 +1210,7 @@ module Aws::Continuum
 
       class S3 < DestinationTarget; end
       class Github < DestinationTarget; end
+      class Gitlab < DestinationTarget; end
       class Unknown < DestinationTarget; end
     end
 
@@ -819,12 +1251,24 @@ module Aws::Continuum
     #   Defaults to DISABLED.
     #   @return [String]
     #
+    # @!attribute [rw] focus_mode
+    #   Which findings Continuum pursues, by the severity reported when the
+    #   finding is created. Defaults to COMPREHENSIVE.
+    #   @return [String]
+    #
+    # @!attribute [rw] issue_budget
+    #   Caps the new issues each scan may start. Absent, or maxIssuesPerScan
+    #   0, means no cap. A change takes effect at the next scan.
+    #   @return [Types::IssueBudget]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/EnvironmentConfiguration AWS API Documentation
     #
     class EnvironmentConfiguration < Struct.new(
       :network,
       :scan_frequency,
-      :patch_creation_policy)
+      :patch_creation_policy,
+      :focus_mode,
+      :issue_budget)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -900,7 +1344,8 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] repository
-    #   Repository selected from that integration in owner/repository form.
+    #   Repository selected from that integration: owner/repository for
+    #   GitHub, or the project's full (possibly nested) path for GitLab.
     #   @return [String]
     #
     # @!attribute [rw] default_branch
@@ -1281,6 +1726,12 @@ module Aws::Continuum
     #   The file the finding is about, when it has a code location.
     #   @return [String]
     #
+    # @!attribute [rw] not_pursued_reason
+    #   May be present when status is NOT\_PURSUED: why Continuum did not
+    #   pursue it. Only findings submitted with CreateCodeFinding are listed
+    #   when not pursued, so in practice FOCUS\_MODE.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/FindingSummary AWS API Documentation
     #
     class FindingSummary < Struct.new(
@@ -1304,7 +1755,8 @@ module Aws::Continuum
       :title,
       :severity,
       :category,
-      :file_path)
+      :file_path,
+      :not_pursued_reason)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1765,6 +2217,12 @@ module Aws::Continuum
     #   discarding. Absent while the finding is still in flight.
     #   @return [Time]
     #
+    # @!attribute [rw] not_pursued_reason
+    #   May be present when status is NOT\_PURSUED: why Continuum did not
+    #   pursue it. Only findings submitted with CreateCodeFinding are
+    #   returned when not pursued, so in practice FOCUS\_MODE.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeFindingOutput AWS API Documentation
     #
     class GetCodeFindingOutput < Struct.new(
@@ -1817,7 +2275,8 @@ module Aws::Continuum
       :discard_reasoning,
       :duplicate_of_issue_id,
       :created_issue_id,
-      :completed_at)
+      :completed_at,
+      :not_pursued_reason)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2279,6 +2738,15 @@ module Aws::Continuum
     #   The timestamp when the integration was last updated.
     #   @return [Time]
     #
+    # @!attribute [rw] kms_key_id
+    #   Customer managed KMS key ID, if the integration was created with
+    #   one.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the integration.
+    #   @return [Hash<String,String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetIntegrationOutput AWS API Documentation
     #
     class GetIntegrationOutput < Struct.new(
@@ -2288,7 +2756,80 @@ module Aws::Continuum
       :integration_type,
       :provider_details,
       :created_at,
-      :updated_at)
+      :updated_at,
+      :kms_key_id,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `GetPackageDecision`.
+    #
+    # @!attribute [rw] decision_id
+    #   The ID of the decision, as returned by CreatePackageDecision.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetPackageDecisionRequest AWS API Documentation
+    #
+    class GetPackageDecisionRequest < Struct.new(
+      :decision_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `GetPackageDecision`.
+    #
+    # @!attribute [rw] decision_id
+    #   The ID of the decision.
+    #   @return [String]
+    #
+    # @!attribute [rw] evaluated_at
+    #   The time the package was evaluated. Policy exceptions are applied
+    #   based on this time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] completed_at
+    #   The time the decision was recorded.
+    #   @return [Time]
+    #
+    # @!attribute [rw] canonical_purl
+    #   The package URL (purl) that was evaluated, as accepted by the
+    #   service.
+    #   @return [String]
+    #
+    # @!attribute [rw] evaluated_action
+    #   The result of policy evaluation: DENY when the malicious-package
+    #   baseline or a deny rule matched and no policy exception suppressed
+    #   it, otherwise ALLOW.
+    #   @return [String]
+    #
+    # @!attribute [rw] enforcement_action
+    #   The action the caller was told to take. It differs from
+    #   evaluatedAction only when enforcementMode is AUDIT.
+    #   @return [String]
+    #
+    # @!attribute [rw] enforcement_mode
+    #   The strongest enforcement mode among matches that a policy exception
+    #   didn't suppress: ENFORCE for the malicious-package baseline or an
+    #   enforced rule, AUDIT for an audit-mode rule. NONE when there is no
+    #   such match, including when policy exceptions suppressed every match.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   Why the decision was made.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetPackageDecisionResponse AWS API Documentation
+    #
+    class GetPackageDecisionResponse < Struct.new(
+      :decision_id,
+      :evaluated_at,
+      :completed_at,
+      :canonical_purl,
+      :evaluated_action,
+      :enforcement_action,
+      :enforcement_mode,
+      :reason)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2333,29 +2874,240 @@ module Aws::Continuum
       include Aws::Structure
     end
 
+    # Input for `GetSupplyChainManagedPolicy`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the service-managed policy. ListSupplyChainPolicies
+    #   returns the IDs.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainManagedPolicyRequest AWS API Documentation
+    #
+    class GetSupplyChainManagedPolicyRequest < Struct.new(
+      :id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `GetSupplyChainManagedPolicy`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the service-managed policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the service-managed policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] managed_by
+    #   The AWS service that manages the policy, as a service principal.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy
+    #   The name, description, and rules of the policy.
+    #   @return [Types::SupplyChainPolicy]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainManagedPolicyResponse AWS API Documentation
+    #
+    class GetSupplyChainManagedPolicyResponse < Struct.new(
+      :id,
+      :arn,
+      :managed_by,
+      :policy)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `GetSupplyChainPolicyException`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy exception.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainPolicyExceptionRequest AWS API Documentation
+    #
+    class GetSupplyChainPolicyExceptionRequest < Struct.new(
+      :id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `GetSupplyChainPolicyException`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy exception.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the policy exception.
+    #   @return [String]
+    #
+    # @!attribute [rw] exception
+    #   The definition of the policy exception.
+    #   @return [Types::SupplyChainPolicyException]
+    #
+    # @!attribute [rw] status
+    #   Computed from expiresAt at read time.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time the policy exception was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time the policy exception was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the policy exception.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainPolicyExceptionResponse AWS API Documentation
+    #
+    class GetSupplyChainPolicyExceptionResponse < Struct.new(
+      :id,
+      :arn,
+      :exception,
+      :status,
+      :created_at,
+      :updated_at,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `GetSupplyChainPolicy`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainPolicyRequest AWS API Documentation
+    #
+    class GetSupplyChainPolicyRequest < Struct.new(
+      :id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `GetSupplyChainPolicy`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy
+    #   The name, description, and rules of the policy.
+    #   @return [Types::SupplyChainPolicy]
+    #
+    # @!attribute [rw] created_at
+    #   The time the policy was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time the policy was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the policy.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetSupplyChainPolicyResponse AWS API Documentation
+    #
+    class GetSupplyChainPolicyResponse < Struct.new(
+      :id,
+      :arn,
+      :policy,
+      :created_at,
+      :updated_at,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `GetVulnerability`.
+    #
+    # @!attribute [rw] vulnerability_id
+    #   The vulnerability ID, such as CVE-2024-1234 or an ID from
+    #   MandatoryBaselineEvidence.vulnerabilityIds.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetVulnerabilityRequest AWS API Documentation
+    #
+    class GetVulnerabilityRequest < Struct.new(
+      :vulnerability_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `GetVulnerability`.
+    #
+    # @!attribute [rw] id
+    #   The vulnerability ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] malicious
+    #   Whether Amazon Inspector classifies this vulnerability as malicious.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] severity
+    #   Amazon Inspector's severity rating.
+    #   @return [String]
+    #
+    # @!attribute [rw] analysis_state
+    #   Amazon Inspector's analysis state.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the vulnerability.
+    #   @return [String]
+    #
+    # @!attribute [rw] cwes
+    #   The CWE numbers of the weaknesses behind the vulnerability.
+    #   @return [Array<Integer>]
+    #
+    # @!attribute [rw] advisory_urls
+    #   URLs of advisories that describe the vulnerability.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetVulnerabilityResponse AWS API Documentation
+    #
+    class GetVulnerabilityResponse < Struct.new(
+      :id,
+      :malicious,
+      :severity,
+      :analysis_state,
+      :description,
+      :cwes,
+      :advisory_urls)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Write-only OAuth credentials used to authorize a GitHub.com
     # integration. Not stored or returned after creation.
     #
     # @!attribute [rw] authorization_code
-    #   The OAuth authorization code returned by GitHub after the user
+    #   OAuth authorization code returned by GitHub after the user
     #   authorizes the application.
     #   @return [String]
     #
     # @!attribute [rw] state
-    #   The `state` returned by GitHub in the OAuth callback. It must be the
-    #   state that StartIntegrationAuthorization returned to the same AWS
-    #   account, and the authorization request must have sent that call's
-    #   codeChallenge. The state can be redeemed once. A stage that enforces
-    #   authorization sessions rejects a missing, expired, already used, or
-    #   other-account state with ValidationException; restart the
-    #   authorization with StartIntegrationAuthorization.
+    #   Opaque `state` echoed back by GitHub in its OAuth callback. Must
+    #   match the state that StartIntegrationAuthorization returned to the
+    #   same AWS account; the authorization request must have sent that
+    #   call's codeChallenge. The state can be redeemed once.
     #   @return [String]
     #
     # @!attribute [rw] redirect_url
-    #   The redirect URL used to obtain the authorization code. Must match
-    #   one of the redirect URLs registered on the GitHub App. If omitted,
-    #   the App's default redirect URL is used. Not stored or returned
-    #   after creation.
+    #   Optional redirect URL used to obtain the authorization code. Must
+    #   match one of the redirect URLs registered on the GitHub App. If
+    #   omitted, the App's default redirect URL is used. Not stored or
+    #   returned.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GitHubAuthorizationConfiguration AWS API Documentation
@@ -2364,7 +3116,7 @@ module Aws::Continuum
       :authorization_code,
       :state,
       :redirect_url)
-      SENSITIVE = [:authorization_code, :state]
+      SENSITIVE = [:authorization_code, :state, :redirect_url]
       include Aws::Structure
     end
 
@@ -2377,9 +3129,9 @@ module Aws::Continuum
     #   @return [Types::GitHubAuthorizationConfiguration]
     #
     # @!attribute [rw] organization_name
-    #   The name of the GitHub organization to associate with the
-    #   integration. If not specified, the integration is associated with
-    #   the authenticated user's personal account.
+    #   Optional name of the GitHub organization to associate with the
+    #   integration. If omitted, the integration is associated with the
+    #   authenticated user's personal account.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GitHubConfiguration AWS API Documentation
@@ -2439,8 +3191,7 @@ module Aws::Continuum
     # Configuration for a GitLab integration using a pasted access token.
     #
     # @!attribute [rw] instance_url
-    #   The HTTPS base URL of the GitLab instance (gitlab.com or
-    #   self-managed).
+    #   HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
     #   @return [String]
     #
     # @!attribute [rw] target_type
@@ -2448,14 +3199,12 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] target_path
-    #   The group or project path the integration targets.
+    #   Group or project path the integration targets.
     #   @return [String]
     #
     # @!attribute [rw] access_token
-    #   The GitLab access token (personal, group or project). Write-only;
-    #   not stored or returned after creation. If the token carries the
-    #   self-rotate scope, rotation is opted in and Continuum manages the
-    #   token thereafter.
+    #   GitLab access token. Write-only; not stored or returned after
+    #   creation.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GitLabConfiguration AWS API Documentation
@@ -2507,7 +3256,41 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # A summary of an integration returned in list responses.
+    # The GitLab project a patch is delivered to, and the merge request that
+    # carries it once opened.
+    #
+    # @!attribute [rw] project_path
+    #   The project's full path (for example `group/subgroup/project`) as
+    #   the Build recorded it.
+    #   @return [String]
+    #
+    # @!attribute [rw] merge_request_number
+    #   Project-scoped merge request number assigned by GitLab (the `!N` it
+    #   shows; its API calls it the IID).
+    #   @return [Integer]
+    #
+    # @!attribute [rw] merge_request_uri
+    #   Canonical HTTPS URL returned by GitLab for the opened merge request.
+    #   Absent until publication has returned a merge request.
+    #   @return [String]
+    #
+    # @!attribute [rw] head_sha
+    #   The head commit SHA of the merge request. Absent until the merge
+    #   request is opened.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GitLabTarget AWS API Documentation
+    #
+    class GitLabTarget < Struct.new(
+      :project_path,
+      :merge_request_number,
+      :merge_request_uri,
+      :head_sha)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary of a Continuum integration returned in list responses.
     #
     # @!attribute [rw] integration_id
     #   The unique identifier of the integration.
@@ -2537,6 +3320,11 @@ module Aws::Continuum
     #   The timestamp when the integration was last updated.
     #   @return [Time]
     #
+    # @!attribute [rw] kms_key_id
+    #   ARN of the customer managed KMS key, if the integration was created
+    #   with one.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IntegrationSummary AWS API Documentation
     #
     class IntegrationSummary < Struct.new(
@@ -2546,13 +3334,13 @@ module Aws::Continuum
       :integration_type,
       :provider_details,
       :created_at,
-      :updated_at)
+      :updated_at,
+      :kms_key_id)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # The request couldn't be processed because of an internal server
-    # issue. Try again later. If the problem persists, contact AWS Support.
+    # An unexpected error occurred on the server. Try the request again.
     #
     # @!attribute [rw] message
     #   Error description.
@@ -2689,6 +3477,29 @@ module Aws::Continuum
       include Aws::Structure
     end
 
+    # Per-scan cap on new issues. When a scan produces more pursued findings
+    # than the cap, Continuum starts issues for the highest-ranked findings
+    # (severity, then CVSS base score) after the scan completes, and records
+    # the rest as NOT\_PURSUED with notPursuedReason ISSUE\_BUDGET. Like
+    # scan-produced findings not pursued because of the focus mode, those
+    # findings are retained by the service but are not returned by
+    # GetCodeFinding or ListCodeFindings. The cap applies only to findings a
+    # scan produces, never to findings submitted with CreateCodeFinding. 0
+    # removes the cap. The cap in force when a scan starts applies to that
+    # scan; a change takes effect at the next scan.
+    #
+    # @!attribute [rw] max_issues_per_scan
+    #   Maximum new issues per scan, 1 to 1000. 0 removes the cap.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IssueBudget AWS API Documentation
+    #
+    class IssueBudget < Struct.new(
+      :max_issues_per_scan)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Customer delivery of the patches Continuum produced for an issue,
     # summarized across the issue's PATCH artifacts when the issue is read.
     # Each artifact keeps its own `delivery.destination` with the full
@@ -2720,6 +3531,11 @@ module Aws::Continuum
     #   Present only when failedCount is greater than zero.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] skipped_reasons
+    #   Distinct modeled reasons of the skipped deliveries, in ascending
+    #   order. Absent when no skipped delivery has a reason.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IssuePatchDelivery AWS API Documentation
     #
     class IssuePatchDelivery < Struct.new(
@@ -2727,7 +3543,8 @@ module Aws::Continuum
       :patch_count,
       :succeeded_count,
       :failed_count,
-      :failure_reasons)
+      :failure_reasons,
+      :skipped_reasons)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3168,6 +3985,51 @@ module Aws::Continuum
       include Aws::Structure
     end
 
+    # Input for `ListDecisionEvidence`.
+    #
+    # @!attribute [rw] decision_id
+    #   The ID of the decision, as returned by CreatePackageDecision.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of evidence items to return, from 1 to 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token returned by a previous call, to get the next page of
+    #   evidence.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListDecisionEvidenceRequest AWS API Documentation
+    #
+    class ListDecisionEvidenceRequest < Struct.new(
+      :decision_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `ListDecisionEvidence`.
+    #
+    # @!attribute [rw] evidence
+    #   The evidence recorded for the decision.
+    #   @return [Array<Types::DecisionEvidence>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to pass in the next call to get the next page of evidence.
+    #   Absent when there is no more evidence.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListDecisionEvidenceResponse AWS API Documentation
+    #
+    class ListDecisionEvidenceResponse < Struct.new(
+      :evidence,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Specifies pagination parameters for listing environments.
     #
     # Response-filtering justification: filtering is intentionally omitted
@@ -3225,12 +4087,12 @@ module Aws::Continuum
     # Specifies pagination parameters for listing integrations.
     #
     # @!attribute [rw] max_results
-    #   The maximum number of results to return in a single call.
+    #   Maximum number of integrations to return per page.
     #   @return [Integer]
     #
     # @!attribute [rw] next_token
-    #   A pagination token returned by a previous call. Set to null for the
-    #   first request; use the returned token for subsequent calls.
+    #   Pagination token returned by a previous call. Omit for the first
+    #   request.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListIntegrationsInput AWS API Documentation
@@ -3251,8 +4113,8 @@ module Aws::Continuum
     #   @return [Array<Types::IntegrationSummary>]
     #
     # @!attribute [rw] next_token
-    #   A pagination token to retrieve the next page of results. Absent when
-    #   there are no more results.
+    #   Pagination token for the next page. Absent when there are no more
+    #   results.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListIntegrationsOutput AWS API Documentation
@@ -3260,6 +4122,316 @@ module Aws::Continuum
     class ListIntegrationsOutput < Struct.new(
       :items,
       :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `ListPackageDecisions`.
+    #
+    # @!attribute [rw] completed_after
+    #   Only return decisions completed at or after this time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] completed_before
+    #   Only return decisions completed before this time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of decisions to return, from 1 to 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token returned by a previous call, to get the next page of
+    #   decisions.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPackageDecisionsRequest AWS API Documentation
+    #
+    class ListPackageDecisionsRequest < Struct.new(
+      :completed_after,
+      :completed_before,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `ListPackageDecisions`.
+    #
+    # @!attribute [rw] decisions
+    #   The decisions, newest first.
+    #   @return [Array<Types::PackageDecisionSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to pass in the next call to get the next page of
+    #   decisions. Absent when there are no more decisions.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPackageDecisionsResponse AWS API Documentation
+    #
+    class ListPackageDecisionsResponse < Struct.new(
+      :decisions,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `ListSupplyChainPolicies`.
+    #
+    # @!attribute [rw] policy_type
+    #   Filters the response by policy ownership. When omitted, both
+    #   customer-managed and service-managed policies are returned.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of policies to return, from 1 to 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token returned by a previous call, to get the next page of
+    #   policies.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListSupplyChainPoliciesRequest AWS API Documentation
+    #
+    class ListSupplyChainPoliciesRequest < Struct.new(
+      :policy_type,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `ListSupplyChainPolicies`.
+    #
+    # @!attribute [rw] policies
+    #   The policies, one entry per policy.
+    #   @return [Array<Types::PolicyListEntry>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to pass in the next call to get the next page of policies.
+    #   Absent when there are no more policies.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListSupplyChainPoliciesResponse AWS API Documentation
+    #
+    class ListSupplyChainPoliciesResponse < Struct.new(
+      :policies,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `ListSupplyChainPolicyExceptions`.
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of policy exceptions to return, from 1 to 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token returned by a previous call, to get the next page of
+    #   policy exceptions.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListSupplyChainPolicyExceptionsRequest AWS API Documentation
+    #
+    class ListSupplyChainPolicyExceptionsRequest < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `ListSupplyChainPolicyExceptions`.
+    #
+    # @!attribute [rw] exceptions
+    #   The policy exceptions.
+    #   @return [Array<Types::PolicyExceptionSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to pass in the next call to get the next page of policy
+    #   exceptions. Absent when there are no more policy exceptions.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListSupplyChainPolicyExceptionsResponse AWS API Documentation
+    #
+    class ListSupplyChainPolicyExceptionsResponse < Struct.new(
+      :exceptions,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] resource_arn
+    #   The ARN of the resource whose tags to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListTagsForResourceInput AWS API Documentation
+    #
+    class ListTagsForResourceInput < Struct.new(
+      :resource_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tags
+    #   The tags on the resource, as a map of tag keys to tag values.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListTagsForResourceOutput AWS API Documentation
+    #
+    class ListTagsForResourceOutput < Struct.new(
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Metadata for a read-only policy managed by an AWS service.
+    #
+    # @!attribute [rw] id
+    #   The ID of the service-managed policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_type
+    #   Identifies this entry as a service-managed policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the service-managed policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] managed_by
+    #   The AWS service that manages the policy, as a service principal.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The display name of the policy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ManagedPolicySummary AWS API Documentation
+    #
+    class ManagedPolicySummary < Struct.new(
+      :id,
+      :policy_type,
+      :arn,
+      :managed_by,
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Evidence that the service-managed malicious-package baseline matched
+    # the package.
+    #
+    # @!attribute [rw] baseline_arn
+    #   The ARN of the service-managed policy that matched.
+    #   @return [String]
+    #
+    # @!attribute [rw] vulnerability_ids
+    #   The vulnerability IDs that Amazon Inspector associated with the
+    #   package at evaluation time, returned unchanged. The list doesn't
+    #   say which ID caused the malicious verdict. Pass any of them to
+    #   GetVulnerability.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/MandatoryBaselineEvidence AWS API Documentation
+    #
+    class MandatoryBaselineEvidence < Struct.new(
+      :baseline_arn,
+      :vulnerability_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A package decision returned by ListPackageDecisions.
+    #
+    # @!attribute [rw] decision_id
+    #   The ID of the decision.
+    #   @return [String]
+    #
+    # @!attribute [rw] evaluated_at
+    #   The time the package was evaluated. Policy exceptions are applied
+    #   based on this time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] completed_at
+    #   The time the decision was recorded.
+    #   @return [Time]
+    #
+    # @!attribute [rw] canonical_purl
+    #   The package URL (purl) that was evaluated, as accepted by the
+    #   service.
+    #   @return [String]
+    #
+    # @!attribute [rw] evaluated_action
+    #   The result of policy evaluation: DENY when the malicious-package
+    #   baseline or a deny rule matched and no policy exception suppressed
+    #   it, otherwise ALLOW.
+    #   @return [String]
+    #
+    # @!attribute [rw] enforcement_action
+    #   The action the caller was told to take. It differs from
+    #   evaluatedAction only when enforcementMode is AUDIT.
+    #   @return [String]
+    #
+    # @!attribute [rw] enforcement_mode
+    #   The strongest enforcement mode among matches that a policy exception
+    #   didn't suppress: ENFORCE for the malicious-package baseline or an
+    #   enforced rule, AUDIT for an audit-mode rule. NONE when there is no
+    #   such match, including when policy exceptions suppressed every match.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   Why the decision was made.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PackageDecisionSummary AWS API Documentation
+    #
+    class PackageDecisionSummary < Struct.new(
+      :decision_id,
+      :evaluated_at,
+      :completed_at,
+      :canonical_purl,
+      :evaluated_action,
+      :enforcement_action,
+      :enforcement_mode,
+      :reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Identifies a package or a set of versions of a package. The ecosystem
+    # and name are required; the version members narrow the match when
+    # present. Omitting both version members matches every version.
+    #
+    # @!attribute [rw] ecosystem
+    #   The package ecosystem, such as `npm` or `pypi`.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The package name, as used in its ecosystem.
+    #   @return [String]
+    #
+    # @!attribute [rw] version
+    #   Exact version. Mutually exclusive with versionRange, validated
+    #   server-side.
+    #   @return [String]
+    #
+    # @!attribute [rw] version_range
+    #   A version range as one or more comparisons separated by commas, such
+    #   as `>=1.0, <2.0`. Each comparison is `=`, `>`, `>=`, `<`, or `<=`
+    #   followed by a version in the ecosystem's own format. Ecosystem
+    #   shorthands such as `^1.0` or `~=1.2` aren't accepted. Mutually
+    #   exclusive with version.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PackageIdentity AWS API Documentation
+    #
+    class PackageIdentity < Struct.new(
+      :ecosystem,
+      :name,
+      :version,
+      :version_range)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3334,12 +4506,20 @@ module Aws::Continuum
     #   When the delivery status last changed.
     #   @return [Time]
     #
+    # @!attribute [rw] change_request
+    #   The pull request (GitHub) or merge request (GitLab) this patch was
+    #   delivered as, as Continuum last read it from the provider. Absent
+    #   until Continuum first reads it, and for deliveries that are not a
+    #   pull or merge request.
+    #   @return [Types::DeliveredChangeRequest]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PatchDelivery AWS API Documentation
     #
     class PatchDelivery < Struct.new(
       :status,
       :target,
-      :updated_at)
+      :updated_at,
+      :change_request)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3379,6 +4559,178 @@ module Aws::Continuum
       :flow_verdicts,
       :reasoning_chain,
       :exploit_artifact)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Evidence that a policy exception applied to the decision.
+    #
+    # @!attribute [rw] exception_arn
+    #   The ARN of the policy exception.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_arn
+    #   The ARN of the policy that the exception applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] rule_ids
+    #   The IDs of the rules that the exception suppressed.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PolicyExceptionEvidence AWS API Documentation
+    #
+    class PolicyExceptionEvidence < Struct.new(
+      :exception_arn,
+      :policy_arn,
+      :rule_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Metadata returned by ListSupplyChainPolicyExceptions. Use
+    # GetSupplyChainPolicyException to retrieve package scope and
+    # justification.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy exception.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the policy exception.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The display name of the policy exception.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_arn
+    #   The ARN of the policy that the exception applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] rule_ids
+    #   The IDs of the rules that the exception suppresses.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] status
+    #   Computed from expiresAt at read time.
+    #   @return [String]
+    #
+    # @!attribute [rw] expires_at
+    #   The time the policy exception expires.
+    #   @return [Time]
+    #
+    # @!attribute [rw] created_at
+    #   The time the policy exception was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time the policy exception was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PolicyExceptionSummary AWS API Documentation
+    #
+    class PolicyExceptionSummary < Struct.new(
+      :id,
+      :arn,
+      :name,
+      :policy_arn,
+      :rule_ids,
+      :status,
+      :expires_at,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # One customer-owned or service-managed policy returned by the list
+    # operation.
+    #
+    # @note PolicyListEntry is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of PolicyListEntry corresponding to the set member.
+    #
+    # @!attribute [rw] policy
+    #   A customer-managed policy.
+    #   @return [Types::PolicySummary]
+    #
+    # @!attribute [rw] managed_policy
+    #   A service-managed policy.
+    #   @return [Types::ManagedPolicySummary]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PolicyListEntry AWS API Documentation
+    #
+    class PolicyListEntry < Struct.new(
+      :policy,
+      :managed_policy,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class Policy < PolicyListEntry; end
+      class ManagedPolicy < PolicyListEntry; end
+      class Unknown < PolicyListEntry; end
+    end
+
+    # Evidence that a rule in one of your policies matched the package.
+    #
+    # @!attribute [rw] policy_arn
+    #   The ARN of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] rule_id
+    #   The ID of the rule that matched.
+    #   @return [String]
+    #
+    # @!attribute [rw] enforcement_mode
+    #   The enforcement mode of the rule.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PolicyRuleMatchEvidence AWS API Documentation
+    #
+    class PolicyRuleMatchEvidence < Struct.new(
+      :policy_arn,
+      :rule_id,
+      :enforcement_mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Metadata returned by ListSupplyChainPolicies. Use GetSupplyChainPolicy
+    # to retrieve rules and description.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_type
+    #   Identifies this entry as a customer-managed policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The display name of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time the policy was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time the policy was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PolicySummary AWS API Documentation
+    #
+    class PolicySummary < Struct.new(
+      :id,
+      :policy_type,
+      :arn,
+      :name,
+      :created_at,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3482,8 +4834,8 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Provider-specific configuration for creating an integration. Only one
-    # member may be specified.
+    # Provider-specific configuration for a Continuum integration. Exactly
+    # one member is set.
     #
     # @note ProviderConfiguration is a union - when making an API calls you must set exactly one of the members.
     #
@@ -3516,7 +4868,7 @@ module Aws::Continuum
       class Unknown < ProviderConfiguration; end
     end
 
-    # Provider-specific details for an integration. Only one member will be
+    # Provider-specific details for an integration. Exactly one member is
     # present.
     #
     # @note ProviderDetails is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ProviderDetails corresponding to the set member.
@@ -3680,17 +5032,45 @@ module Aws::Continuum
     #
     class RemoveKubernetesClusterRole < Aws::EmptyStructure; end
 
-    # The specified resource was not found. Verify that the resource
-    # identifier is correct and that the resource exists.
+    # The resource you requested doesn't exist. Check the identifier and
+    # try again.
     #
     # @!attribute [rw] message
-    #   Description of the resource that was not found.
+    #   Error description.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ResourceNotFoundException AWS API Documentation
     #
     class ResourceNotFoundException < Struct.new(
       :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A single deny rule. The rule matches a package when all of its
+    # conditions are true. When several rules match, the strongest
+    # enforcement mode wins.
+    #
+    # @!attribute [rw] rule_id
+    #   The identifier of the rule, unique within the policy. Policy
+    #   exceptions and decision evidence refer to rules by this ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] enforcement_mode
+    #   What happens when the rule matches. ENFORCE denies the package.
+    #   AUDIT records the match and allows the package.
+    #   @return [String]
+    #
+    # @!attribute [rw] deny_when
+    #   The conditions that must all be true for the rule to match.
+    #   @return [Types::DenyWhen]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/Rule AWS API Documentation
+    #
+    class Rule < Struct.new(
+      :rule_id,
+      :enforcement_mode,
+      :deny_when)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3702,11 +5082,12 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] role_arn
-    #   Role Continuum will assume to read from the source bucket.
+    #   IAM role Continuum assumes to read from the source bucket.
     #   @return [String]
     #
     # @!attribute [rw] external_id
-    #   Caller-provided external ID required by the role trust policy.
+    #   Caller-provided external ID required by the role's trust policy.
+    #   Sensitive; never returned on read operations.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/S3Configuration AWS API Documentation
@@ -3720,15 +5101,15 @@ module Aws::Continuum
     end
 
     # Public details for a customer-managed S3 integration. The sensitive
-    # external ID is intentionally omitted.
+    # external ID is omitted.
     #
     # @!attribute [rw] bucket
     #   Customer-managed S3 bucket name.
     #   @return [String]
     #
     # @!attribute [rw] role_arn
-    #   IAM role assumed by Continuum to read a customer-managed S3
-    #   integration.
+    #   IAM role Continuum assumes to read from a customer-managed S3
+    #   bucket.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/S3Details AWS API Documentation
@@ -3765,19 +5146,19 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # The request would exceed a service quota. Review your quota and
-    # request an increase if needed.
+    # The request would exceed a service quota. Request a quota increase or
+    # reduce your usage, then try again.
     #
     # @!attribute [rw] message
-    #   Description of the quota that was exceeded.
+    #   Error description.
     #   @return [String]
     #
     # @!attribute [rw] quota_code
-    #   The quota code for the exceeded limit.
+    #   Code identifying the quota that would be exceeded.
     #   @return [String]
     #
     # @!attribute [rw] service_code
-    #   The service code for the exceeded limit.
+    #   Code identifying the service that owns the quota.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ServiceQuotaExceededException AWS API Documentation
@@ -4108,16 +5489,13 @@ module Aws::Continuum
     # integration will use.
     #
     # @!attribute [rw] provider_type
-    #   The provider to authorize. Only GITHUB is supported.
+    #   Provider to authorize.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The name the integration will be created with. When specified, the
-    #   request fails with ConflictException if an integration with this
-    #   name already exists in the account, before the caller leaves for the
-    #   provider. The name is only checked: it is not reserved, stored, or
-    #   authorized. CreateIntegration requires its own name, checks it
-    #   again, and may use a different one.
+    #   Optional name the resulting integration will be created with. When
+    #   set, the service pre-reserves the name against the forwarded
+    #   customer account.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartIntegrationAuthorizationInput AWS API Documentation
@@ -4132,24 +5510,24 @@ module Aws::Continuum
     # Contains the values to send to the provider's authorization endpoint.
     #
     # @!attribute [rw] state
-    #   An opaque value to send as the OAuth `state` parameter. Pass the
-    #   value the provider returns in its callback to CreateIntegration as
-    #   `authorization.state`.
+    #   Opaque value to send as the OAuth `state` parameter. Pass the value
+    #   the provider returns in its callback to CreateIntegration as
+    #   `providerConfiguration.github.authorization.state`.
     #   @return [String]
     #
     # @!attribute [rw] code_challenge
-    #   The PKCE code challenge to send as the OAuth `code_challenge`
-    #   parameter.
+    #   PKCE code challenge to send as the OAuth `code_challenge` parameter.
     #   @return [String]
     #
     # @!attribute [rw] code_challenge_method
-    #   The PKCE challenge method to send as the OAuth
-    #   `code_challenge_method` parameter.
+    #   PKCE challenge method to send as the OAuth `code_challenge_method`
+    #   parameter.
     #   @return [String]
     #
     # @!attribute [rw] expires_at
-    #   The time after which CreateIntegration no longer accepts this
-    #   authorization.
+    #   Time after which CreateIntegration no longer accepts this
+    #   authorization. Uses the same date-time wire format as every other
+    #   Continuum integration timestamp.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartIntegrationAuthorizationOutput AWS API Documentation
@@ -4162,6 +5540,99 @@ module Aws::Continuum
       SENSITIVE = [:state]
       include Aws::Structure
     end
+
+    # A deny-only policy owned by one account in one Region. A policy holds
+    # up to five rules, and each rule is evaluated on its own. A package is
+    # denied when an ENFORCE rule matches it and no active policy exception
+    # suppresses that rule.
+    #
+    # @!attribute [rw] name
+    #   The display name of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] rules
+    #   The deny rules of the policy, from 1 to 5.
+    #   @return [Array<Types::Rule>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SupplyChainPolicy AWS API Documentation
+    #
+    class SupplyChainPolicy < Struct.new(
+      :name,
+      :description,
+      :rules)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Temporarily suppresses specific rules of exactly one referenced
+    # customer or service-managed policy. An exception never produces an
+    # allow decision.
+    #
+    # @!attribute [rw] name
+    #   Customer-chosen display name.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_arn
+    #   The ARN of the policy that the exception applies to, either a
+    #   customer-managed or a service-managed policy in the same account and
+    #   Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] rule_ids
+    #   The IDs of the rules in that policy to suppress.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] package
+    #   The package that the exception applies to. Rules are suppressed only
+    #   for packages that match this identity.
+    #   @return [Types::PackageIdentity]
+    #
+    # @!attribute [rw] justification
+    #   Why the exception is needed.
+    #   @return [String]
+    #
+    # @!attribute [rw] expires_at
+    #   Must be in the future and no later than 365 days after the exception
+    #   was originally created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SupplyChainPolicyException AWS API Documentation
+    #
+    class SupplyChainPolicyException < Struct.new(
+      :name,
+      :policy_arn,
+      :rule_ids,
+      :package,
+      :justification,
+      :expires_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] resource_arn
+    #   The ARN of the resource to tag.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add, as a map of tag keys to tag values.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/TagResourceInput AWS API Documentation
+    #
+    class TagResourceInput < Struct.new(
+      :resource_arn,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/TagResourceOutput AWS API Documentation
+    #
+    class TagResourceOutput < Aws::EmptyStructure; end
 
     # The request was denied due to request throttling.
     #
@@ -4177,6 +5648,27 @@ module Aws::Continuum
       include Aws::Structure
     end
 
+    # @!attribute [rw] resource_arn
+    #   The ARN of the resource to untag.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_keys
+    #   The keys of the tags to remove.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UntagResourceInput AWS API Documentation
+    #
+    class UntagResourceInput < Struct.new(
+      :resource_arn,
+      :tag_keys)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UntagResourceOutput AWS API Documentation
+    #
+    class UntagResourceOutput < Aws::EmptyStructure; end
+
     # Mutable source and operating-policy settings for a code environment.
     #
     # @!attribute [rw] source_configuration
@@ -4189,7 +5681,9 @@ module Aws::Continuum
     #   network policy; a network without allowedDomains allows no domains.
     #   Builds accepted before the change keep the domains they were
     #   accepted with. patchCreationPolicy replaces the patch creation
-    #   policy. scanFrequency updates scan cadence. Omitted members preserve
+    #   policy. scanFrequency updates scan cadence. focusMode replaces the
+    #   focus mode and applies only to findings created after the change;
+    #   findings created before it are unaffected. Omitted members preserve
     #   their stored values.
     #   @return [Types::EnvironmentConfiguration]
     #
@@ -4297,14 +5791,15 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Specifies the mutable environment properties. Supply a name or a
-    # change under configuration.codeConfiguration. Its
-    # sourceConfiguration.s3Sources and
-    # sourceConfiguration.repositorySources replace the S3 source and
+    # Specifies the mutable environment properties. Supply a name, a change
+    # under configuration.codeConfiguration, or
+    # configuration.pentestConfiguration. Its sourceConfiguration.s3Sources
+    # and sourceConfiguration.repositorySources replace the S3 source and
     # repository selections. Its environmentConfiguration has patch
     # semantics: omitted members preserve stored values, scanFrequency
-    # updates scan cadence, and network and patchCreationPolicy replace the
-    # corresponding policies.
+    # updates scan cadence, and network, patchCreationPolicy and focusMode
+    # replace the corresponding policies. A focusMode change applies only to
+    # findings created after it; findings created before it are unaffected.
     #
     # @!attribute [rw] environment_id
     #   The unique identifier of the environment to update.
@@ -4363,9 +5858,9 @@ module Aws::Continuum
     #   @return [Time]
     #
     # @!attribute [rw] configuration
-    #   Type-specific state, including Collector details and the latest
-    #   scan. Read source and operating-policy settings through
-    #   GetEnvironment.
+    #   Type-specific state, including Collector details, the latest scan,
+    #   and the pentest configuration. Read source and operating-policy
+    #   settings through GetEnvironment.
     #   @return [Types::EnvironmentConfigurationDetails]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateEnvironmentOutput AWS API Documentation
@@ -4390,7 +5885,7 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] provider_configuration
-    #   The provider-specific changes to apply. The member must match the
+    #   Provider-specific changes to apply. The union member must match the
     #   integration's provider type, and only S3 integrations can be
     #   updated.
     #   @return [Types::UpdateProviderConfiguration]
@@ -4408,26 +5903,25 @@ module Aws::Continuum
     # sensitive external ID is omitted.
     #
     # @!attribute [rw] integration_id
-    #   The unique identifier for an Integration resource.
+    #   Unique identifier of a Continuum integration.
     #   @return [String]
     #
     # @!attribute [rw] integration_arn
-    #   The Amazon Resource Name (ARN) of an Integration resource, of the
-    #   form
+    #   ARN of a Continuum integration, of the form
     #   arn:\{partition}:continuum:\{region}:\{account}:integrations/\{integrationId}.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The name for an integration.
+    #   Caller-provided name of a Continuum integration.
     #   @return [String]
     #
     # @!attribute [rw] integration_type
-    #   The immutable provider type for an integration.
+    #   Provider type for a Continuum integration.
     #   @return [String]
     #
     # @!attribute [rw] provider_details
-    #   Provider-specific details for an integration. Only one member will
-    #   be present.
+    #   Provider-specific details for an integration. Exactly one member is
+    #   present.
     #   @return [Types::ProviderDetails]
     #
     # @!attribute [rw] created_at
@@ -4452,8 +5946,8 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Provider-specific changes for updating an integration. Only S3
-    # integrations can be updated, so S3 is the only member.
+    # Provider-specific changes for updating a Continuum integration. Only
+    # S3 is supported.
     #
     # @note UpdateProviderConfiguration is a union - when making an API calls you must set exactly one of the members.
     #
@@ -4478,15 +5972,13 @@ module Aws::Continuum
     # bucket cannot be changed.
     #
     # @!attribute [rw] role_arn
-    #   The role to use. Supply the current role when rotating only the
-    #   external ID. The caller must be allowed to pass this exact role to
-    #   Continuum.
+    #   Role to use. Supply the current role when rotating only the external
+    #   ID.
     #   @return [String]
     #
     # @!attribute [rw] external_id
-    #   The replacement external ID used when assuming the supplied role. If
-    #   omitted, the existing external ID is preserved. This value is
-    #   sensitive and is never included in the public integration response.
+    #   If omitted, the existing external ID is preserved. Sensitive; never
+    #   included on read.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateS3Configuration AWS API Documentation
@@ -4495,6 +5987,119 @@ module Aws::Continuum
       :role_arn,
       :external_id)
       SENSITIVE = [:external_id]
+      include Aws::Structure
+    end
+
+    # Input for `UpdateSupplyChainPolicyException`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy exception to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] exception
+    #   The updated policy exception. The name and policyArn must match the
+    #   existing exception.
+    #   @return [Types::SupplyChainPolicyException]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateSupplyChainPolicyExceptionRequest AWS API Documentation
+    #
+    class UpdateSupplyChainPolicyExceptionRequest < Struct.new(
+      :id,
+      :exception)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `UpdateSupplyChainPolicyException`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy exception.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the policy exception.
+    #   @return [String]
+    #
+    # @!attribute [rw] exception
+    #   The policy exception as stored after the update.
+    #   @return [Types::SupplyChainPolicyException]
+    #
+    # @!attribute [rw] status
+    #   Computed from expiresAt at read time.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The time the policy exception was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time of this update.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateSupplyChainPolicyExceptionResponse AWS API Documentation
+    #
+    class UpdateSupplyChainPolicyExceptionResponse < Struct.new(
+      :id,
+      :arn,
+      :exception,
+      :status,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for `UpdateSupplyChainPolicy`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy
+    #   The updated policy. The name must match the existing name, and the
+    #   rules must include every existing rule ID.
+    #   @return [Types::SupplyChainPolicy]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateSupplyChainPolicyRequest AWS API Documentation
+    #
+    class UpdateSupplyChainPolicyRequest < Struct.new(
+      :id,
+      :policy)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for `UpdateSupplyChainPolicy`.
+    #
+    # @!attribute [rw] id
+    #   The ID of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy
+    #   The policy as stored after the update.
+    #   @return [Types::SupplyChainPolicy]
+    #
+    # @!attribute [rw] created_at
+    #   The time the policy was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The time of this update.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateSupplyChainPolicyResponse AWS API Documentation
+    #
+    class UpdateSupplyChainPolicyResponse < Struct.new(
+      :id,
+      :arn,
+      :policy,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -4562,10 +6167,15 @@ module Aws::Continuum
       include Aws::Structure
     end
 
+    # The request isn't valid. Check the request parameters and try again.
+    #
     # @!attribute [rw] message
+    #   Error description.
     #   @return [String]
     #
     # @!attribute [rw] field_list
+    #   The fields that failed validation, if the failure is about specific
+    #   fields.
     #   @return [Array<Types::ValidationExceptionField>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationException AWS API Documentation
@@ -4577,10 +6187,14 @@ module Aws::Continuum
       include Aws::Structure
     end
 
+    # A field that failed validation.
+    #
     # @!attribute [rw] path
+    #   The path to the field that failed validation.
     #   @return [String]
     #
     # @!attribute [rw] message
+    #   Why the field failed validation.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationExceptionField AWS API Documentation
@@ -4614,12 +6228,24 @@ module Aws::Continuum
     #   which was not.
     #   @return [String]
     #
+    # @!attribute [rw] setting
+    #   Agent-declared real boundary, conditions and substitutions. Absent:
+    #   not recorded.
+    #   @return [Types::ValidationProofSetting]
+    #
+    # @!attribute [rw] result_materials
+    #   Runtime before/after states of paths declared before the gate. Empty
+    #   means none declared. Absent: result materials were not recorded.
+    #   @return [Array<Types::ValidationProofResultMaterial>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationExecutedProof AWS API Documentation
     #
     class ValidationExecutedProof < Struct.new(
       :code,
       :output,
-      :observed_effect)
+      :observed_effect,
+      :setting,
+      :result_materials)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4668,18 +6294,34 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # The executed proof's program. Further members, such as command,
-    # workingDirectory and supportingInputs, can be added later as optional
-    # details.
+    # The whole declared harness and its invocation. Declaration
+    # completeness is not guaranteed.
     #
     # @!attribute [rw] proof_code
-    #   Proof program files, main file first, in their retained order.
+    #   Runtime pre-gate text of declared program files, helpers, payloads,
+    #   fixtures and configuration, in declaration order with the main file
+    #   first when retained. Zero-byte helpers are skipped; whitespace-only
+    #   nonempty files are retained. Legacy content has one unnamed payload
+    #   entry. Command present and no entry having a path means
+    #   command-only: one actual command entry.
     #   @return [Array<Types::ValidationProofMaterial>]
+    #
+    # @!attribute [rw] command
+    #   Exact command the existing gate ran. Absent: invocation was not
+    #   recorded.
+    #   @return [String]
+    #
+    # @!attribute [rw] working_directory
+    #   Repository-relative gate directory; a single dot means root. Absent:
+    #   not recorded.
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationProofCode AWS API Documentation
     #
     class ValidationProofCode < Struct.new(
-      :proof_code)
+      :proof_code,
+      :command,
+      :working_directory)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4688,13 +6330,21 @@ module Aws::Continuum
     # be added later as optional details.
     #
     # @!attribute [rw] content
-    #   The file's non-blank text, exactly as retained.
+    #   Pre-gate file text, including whitespace-only files, or the actual
+    #   command for command-only.
+    #   @return [String]
+    #
+    # @!attribute [rw] path
+    #   Where the file lived, relative to the validation workspace root,
+    #   e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or
+    #   when not recorded.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationProofMaterial AWS API Documentation
     #
     class ValidationProofMaterial < Struct.new(
-      :content)
+      :content,
+      :path)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4711,6 +6361,66 @@ module Aws::Continuum
     #
     class ValidationProofOutput < Struct.new(
       :console_output)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # One predeclared result path, read by the runtime around the existing
+    # gate.
+    #
+    # @!attribute [rw] path
+    #   Canonical workspace-relative path or sandbox /tmp/... path.
+    #   @return [String]
+    #
+    # @!attribute [rw] change
+    #   Computed by comparing runtime reads, never selected by the agent.
+    #   @return [String]
+    #
+    # @!attribute [rw] before
+    #   Present iff the result existed before the gate. Empty text is a real
+    #   zero-byte file. MODIFIED and DELETED require it. UNCHANGED has both
+    #   contents present and equal, or both absent.
+    #   @return [String]
+    #
+    # @!attribute [rw] after
+    #   Present iff the result existed after the gate. Empty text is a real
+    #   zero-byte file. CREATED and MODIFIED require it. UNCHANGED has both
+    #   contents present and equal, or both absent.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationProofResultMaterial AWS API Documentation
+    #
+    class ValidationProofResultMaterial < Struct.new(
+      :path,
+      :change,
+      :before,
+      :after)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Agent-declared boundary, prerequisites and substitutions, not verified
+    # inventory.
+    #
+    # @!attribute [rw] test_boundary
+    #   What was exercised for real. Plain text, including literal technical
+    #   expressions.
+    #   @return [String]
+    #
+    # @!attribute [rw] conditions
+    #   Preconditions the agent declared. Empty means none declared.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] substitutions
+    #   Mocks or substitutes the agent declared. Empty means none declared.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationProofSetting AWS API Documentation
+    #
+    class ValidationProofSetting < Struct.new(
+      :test_boundary,
+      :conditions,
+      :substitutions)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4732,11 +6442,55 @@ module Aws::Continuum
     #   `ValidationExecutedProof.observedEffect`.
     #   @return [String]
     #
+    # @!attribute [rw] diagram
+    #   Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+    #   @return [String]
+    #
+    # @!attribute [rw] references
+    #   Exact source lines cited by diagram nodes. Absent: none retained.
+    #   @return [Array<Types::ValidationSourceReference>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationSourceAnalysis AWS API Documentation
     #
     class ValidationSourceAnalysis < Struct.new(
       :summary,
-      :inferred_effect)
+      :inferred_effect,
+      :diagram,
+      :references)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Source lines retained by the runtime, apart from secret redaction.
+    #
+    # @!attribute [rw] node_id
+    #   The diagram node supported by these lines.
+    #   @return [String]
+    #
+    # @!attribute [rw] path
+    #   File relative to the validation workspace root.
+    #   @return [String]
+    #
+    # @!attribute [rw] start_line
+    #   First line, one-based and inclusive.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] end_line
+    #   Last line, inclusive. Absent means one line.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] excerpt
+    #   Exact source text read by the runtime, apart from secret redaction.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationSourceReference AWS API Documentation
+    #
+    class ValidationSourceReference < Struct.new(
+      :node_id,
+      :path,
+      :start_line,
+      :end_line,
+      :excerpt)
       SENSITIVE = []
       include Aws::Structure
     end

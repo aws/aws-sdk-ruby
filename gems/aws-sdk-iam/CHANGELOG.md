@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.169.0 (2026-12-01)
+------------------
+
+* Feature - Adds support for agent and workload identity (preview). New APIs let you create and manage workload identity providers, workload identity templates and their attestation policies, outbound signers, and tags, and turn on organization-level resources.
+
 1.168.0 (2026-11-19)
 ------------------
 

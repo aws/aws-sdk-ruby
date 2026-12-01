@@ -54,7 +54,6 @@ module Aws
                       ?secret_access_key: String,
                       ?session_token: String,
                       ?sigv4a_signing_region_set: Array[String],
-                      ?simple_json: bool,
                       ?stub_responses: untyped,
                       ?telemetry_provider: Aws::Telemetry::TelemetryProviderBase,
                       ?token_provider: untyped,
@@ -485,6 +484,20 @@ module Aws
                                ) -> _GetQueryExecutionResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetQueryExecutionResponseSuccess
 
+      interface _GetQueryResultStreamResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetQueryResultStreamOutput]
+        def body: () -> ::IO
+        def content_type: () -> ::String
+        def content_range: () -> ::String
+        def accept_ranges: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Athena/Client.html#get_query_result_stream-instance_method
+      def get_query_result_stream: (
+                                     query_execution_id: ::String,
+                                     ?range: ::String
+                                   ) ?{ (*untyped) -> void } -> _GetQueryResultStreamResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) ?{ (*untyped) -> void } -> _GetQueryResultStreamResponseSuccess
+
       interface _GetQueryResultsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetQueryResultsOutput]
         def update_count: () -> ::Integer
@@ -894,7 +907,8 @@ module Aws
                                        max_age_in_minutes: ::Integer?
                                      }?
                                    },
-                                   ?engine_configuration: Params::engine_configuration
+                                   ?engine_configuration: Params::engine_configuration,
+                                   ?engine_version: ::String
                                  ) -> _StartQueryExecutionResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartQueryExecutionResponseSuccess
 

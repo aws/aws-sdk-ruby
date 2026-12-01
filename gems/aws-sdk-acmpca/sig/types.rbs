@@ -45,6 +45,32 @@ module Aws::ACMPCA
       SENSITIVE: []
     end
 
+    class Association
+      attr_accessor certificate_authority_arn: ::String
+      attr_accessor associated_resource_arn: ::String
+      attr_accessor created_at: ::Time
+      SENSITIVE: []
+    end
+
+    class BatchCreateCertificateAuthorityReplicaRequest
+      attr_accessor certificate_authority_arn: ::String
+      attr_accessor replicas: ::Array[Types::BatchCreateCertificateAuthorityReplicaRequestEntry]
+      SENSITIVE: []
+    end
+
+    class BatchCreateCertificateAuthorityReplicaRequestEntry
+      attr_accessor replica_region: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor idempotency_token: ::String
+      SENSITIVE: []
+    end
+
+    class BatchCreateCertificateAuthorityReplicaResponse
+      attr_accessor successful: ::Array[Types::Replica]
+      attr_accessor failed: ::Array[Types::FailedReplica]
+      SENSITIVE: []
+    end
+
     class CertificateAuthority
       attr_accessor arn: ::String
       attr_accessor owner_account: ::String
@@ -60,7 +86,9 @@ module Aws::ACMPCA
       attr_accessor revocation_configuration: Types::RevocationConfiguration
       attr_accessor restorable_until: ::Time
       attr_accessor key_storage_security_standard: ("FIPS_140_2_LEVEL_2_OR_HIGHER" | "FIPS_140_2_LEVEL_3_OR_HIGHER" | "CCPC_LEVEL_1_OR_HIGHER")
-      attr_accessor usage_mode: ("GENERAL_PURPOSE" | "SHORT_LIVED_CERTIFICATE")
+      attr_accessor usage_mode: ("GENERAL_PURPOSE" | "SHORT_LIVED_CERTIFICATE" | "SERVICE_AFFILIATED")
+      attr_accessor service_affiliation: Types::ServiceAffiliation
+      attr_accessor multi_region_configuration: Types::MultiRegionConfiguration
       SENSITIVE: []
     end
 
@@ -82,6 +110,18 @@ module Aws::ACMPCA
       SENSITIVE: []
     end
 
+    class ConflictException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      SENSITIVE: []
+    end
+
+    class CreateCertificateAuthorityAssociationRequest
+      attr_accessor certificate_authority_arn: ::String
+      attr_accessor associated_resource_arn: ::String
+      SENSITIVE: []
+    end
+
     class CreateCertificateAuthorityAuditReportRequest
       attr_accessor certificate_authority_arn: ::String
       attr_accessor s3_bucket_name: ::String
@@ -95,6 +135,19 @@ module Aws::ACMPCA
       SENSITIVE: []
     end
 
+    class CreateCertificateAuthorityReplicaRequest
+      attr_accessor certificate_authority_arn: ::String
+      attr_accessor replica_region: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor idempotency_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateCertificateAuthorityReplicaResponse
+      attr_accessor replica: Types::Replica
+      SENSITIVE: []
+    end
+
     class CreateCertificateAuthorityRequest
       attr_accessor certificate_authority_configuration: Types::CertificateAuthorityConfiguration
       attr_accessor revocation_configuration: Types::RevocationConfiguration
@@ -102,7 +155,8 @@ module Aws::ACMPCA
       attr_accessor idempotency_token: ::String
       attr_accessor key_storage_security_standard: ("FIPS_140_2_LEVEL_2_OR_HIGHER" | "FIPS_140_2_LEVEL_3_OR_HIGHER" | "CCPC_LEVEL_1_OR_HIGHER")
       attr_accessor tags: ::Array[Types::Tag]
-      attr_accessor usage_mode: ("GENERAL_PURPOSE" | "SHORT_LIVED_CERTIFICATE")
+      attr_accessor usage_mode: ("GENERAL_PURPOSE" | "SHORT_LIVED_CERTIFICATE" | "SERVICE_AFFILIATED")
+      attr_accessor service_affiliation: Types::ServiceAffiliation
       SENSITIVE: []
     end
 
@@ -115,7 +169,7 @@ module Aws::ACMPCA
       attr_accessor certificate_authority_arn: ::String
       attr_accessor principal: ::String
       attr_accessor source_account: ::String
-      attr_accessor actions: ::Array[("IssueCertificate" | "GetCertificate" | "ListPermissions")]
+      attr_accessor actions: ::Array[("IssueCertificate" | "GetCertificate" | "ListPermissions" | "CreateCertificateAuthorityAssociation" | "DescribeCertificateAuthority" | "GetCertificateAuthorityCertificate" | "DeleteCertificateAuthorityAssociation")]
       SENSITIVE: []
     end
 
@@ -152,6 +206,12 @@ module Aws::ACMPCA
       attr_accessor object_identifier: ::String
       attr_accessor value: ::String
       attr_accessor critical: bool
+      SENSITIVE: []
+    end
+
+    class DeleteCertificateAuthorityAssociationRequest
+      attr_accessor certificate_authority_arn: ::String
+      attr_accessor associated_resource_arn: ::String
       SENSITIVE: []
     end
 
@@ -215,6 +275,13 @@ module Aws::ACMPCA
       attr_accessor key_usage: Types::KeyUsage
       attr_accessor subject_alternative_names: ::Array[Types::GeneralName]
       attr_accessor custom_extensions: ::Array[Types::CustomExtension]
+      SENSITIVE: []
+    end
+
+    class FailedReplica
+      attr_accessor region: ::String
+      attr_accessor failure_reason: ("REQUEST_TIMED_OUT" | "LIMIT_EXCEEDED" | "INVALID_TAG" | "CONFLICT" | "REQUEST_IN_PROGRESS" | "OTHER")
+      attr_accessor message: ::String
       SENSITIVE: []
     end
 
@@ -324,11 +391,14 @@ module Aws::ACMPCA
       attr_accessor validity: Types::Validity
       attr_accessor validity_not_before: Types::Validity
       attr_accessor idempotency_token: ::String
+      attr_accessor return_values: ("ARN" | "CERTIFICATE")
       SENSITIVE: []
     end
 
     class IssueCertificateResponse
       attr_accessor certificate_arn: ::String
+      attr_accessor certificate: ::String
+      attr_accessor certificate_chain: ::String
       SENSITIVE: []
     end
 
@@ -360,6 +430,33 @@ module Aws::ACMPCA
     class ListCertificateAuthoritiesResponse
       attr_accessor next_token: ::String
       attr_accessor certificate_authorities: ::Array[Types::CertificateAuthority]
+      SENSITIVE: []
+    end
+
+    class ListCertificateAuthorityAssociationsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor certificate_authority_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ListCertificateAuthorityAssociationsResponse
+      attr_accessor next_token: ::String
+      attr_accessor associations: ::Array[Types::Association]
+      attr_accessor service_affiliation: Types::ServiceAffiliation
+      SENSITIVE: []
+    end
+
+    class ListCertificateAuthorityReplicasRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor certificate_authority_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ListCertificateAuthorityReplicasResponse
+      attr_accessor next_token: ::String
+      attr_accessor replicas: ::Array[Types::Replica]
       SENSITIVE: []
     end
 
@@ -404,6 +501,11 @@ module Aws::ACMPCA
       SENSITIVE: []
     end
 
+    class MultiRegionConfiguration
+      attr_accessor multi_region_type: ("PRIMARY" | "REPLICA")
+      SENSITIVE: []
+    end
+
     class OcspConfiguration
       attr_accessor enabled: bool
       attr_accessor ocsp_custom_cname: ::String
@@ -421,7 +523,7 @@ module Aws::ACMPCA
       attr_accessor created_at: ::Time
       attr_accessor principal: ::String
       attr_accessor source_account: ::String
-      attr_accessor actions: ::Array[("IssueCertificate" | "GetCertificate" | "ListPermissions")]
+      attr_accessor actions: ::Array[("IssueCertificate" | "GetCertificate" | "ListPermissions" | "CreateCertificateAuthorityAssociation" | "DescribeCertificateAuthority" | "GetCertificateAuthorityCertificate" | "DeleteCertificateAuthorityAssociation")]
       attr_accessor policy: ::String
       SENSITIVE: []
     end
@@ -454,6 +556,14 @@ module Aws::ACMPCA
       SENSITIVE: []
     end
 
+    class Replica
+      attr_accessor arn: ::String
+      attr_accessor region: ::String
+      attr_accessor status: ("CREATING" | "PENDING_CERTIFICATE" | "ACTIVE" | "DELETED" | "DISABLED" | "EXPIRED" | "FAILED")
+      attr_accessor failure_reason: ("REQUEST_TIMED_OUT" | "UNSUPPORTED_ALGORITHM" | "OTHER")
+      SENSITIVE: []
+    end
+
     class RequestAlreadyProcessedException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -465,6 +575,11 @@ module Aws::ACMPCA
     end
 
     class RequestInProgressException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceInUseException
       attr_accessor message: ::String
       SENSITIVE: []
     end
@@ -489,6 +604,11 @@ module Aws::ACMPCA
       attr_accessor certificate_authority_arn: ::String
       attr_accessor certificate_serial: ::String
       attr_accessor revocation_reason: ("UNSPECIFIED" | "KEY_COMPROMISE" | "CERTIFICATE_AUTHORITY_COMPROMISE" | "AFFILIATION_CHANGED" | "SUPERSEDED" | "CESSATION_OF_OPERATION" | "PRIVILEGE_WITHDRAWN" | "A_A_COMPROMISE")
+      SENSITIVE: []
+    end
+
+    class ServiceAffiliation
+      attr_accessor service_affiliation_code: ::String
       SENSITIVE: []
     end
 

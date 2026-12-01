@@ -89,13 +89,21 @@ module Aws::AgentRegistryControl
     #   Present when the gateway has a workload identity configured.
     #   @return [Types::WorkloadIdentityDetails]
     #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   associated with the AgentCore Gateway resource. Present when the
+    #   gateway has a workload identity template configured. Otherwise, this
+    #   field is absent.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/AgentCoreGatewaySourceDetails AWS API Documentation
     #
     class AgentCoreGatewaySourceDetails < Struct.new(
       :protocol_type,
       :authorizer_type,
       :authorizer_configuration,
-      :workload_identity_details)
+      :workload_identity_details,
+      :workload_identity_template_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -134,12 +142,20 @@ module Aws::AgentRegistryControl
     #   Present when the runtime has a workload identity configured.
     #   @return [Types::WorkloadIdentityDetails]
     #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   associated with the AgentCore Runtime resource. Present when the
+    #   runtime has a workload identity template configured. Otherwise, this
+    #   field is absent.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/AgentCoreRuntimeSourceDetails AWS API Documentation
     #
     class AgentCoreRuntimeSourceDetails < Struct.new(
       :protocol_configuration,
       :authorizer_configuration,
-      :workload_identity_details)
+      :workload_identity_details,
+      :workload_identity_template_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -312,27 +328,38 @@ module Aws::AgentRegistryControl
     end
 
     # @!attribute [rw] record_arn
-    #   The Record being associated.
+    #   The Amazon Resource Name (ARN) of the registry record to associate
+    #   with the publisher. The registry record must be `APPROVED`.
     #   @return [String]
     #
     # @!attribute [rw] publisher_arn
-    #   The Publisher to associate the Record with.
+    #   The Amazon Resource Name (ARN) of the publisher to associate the
+    #   registry record with. The publisher must be `ACTIVE`.
     #   @return [String]
     #
     # @!attribute [rw] subdomain
-    #   Optional single DNS label placed in front of the publisher domain
-    #   (e.g. "agents" -&gt; agents.acme.com). Absent means the Record sits
-    #   directly on the publisher domain.
+    #   An optional Domain Name System (DNS) label to place in front of the
+    #   publisher's domain in the public identifier. For example, `agents`
+    #   with the domain `example.com` produces the authority
+    #   `agents.example.com`. If you omit it, the public identifier uses the
+    #   publisher's domain. The label can contain letters, digits, and
+    #   hyphens, can't start or end with a hyphen, and can be up to 63
+    #   characters long.
     #   @return [String]
     #
     # @!attribute [rw] categories
-    #   Optional categorization/hierarchy applied to the public identifier.
+    #   An optional ordered list of categories to include in the public
+    #   identifier, after the domain. You can specify up to 8 categories.
+    #   Each category can be up to 64 characters long and can contain
+    #   lowercase letters, digits, periods (.), underscores (\_), and
+    #   hyphens (-).
     #   @return [Array<String>]
     #
     # @!attribute [rw] client_token
-    #   Optional client-provided idempotency token. Retries carrying the
-    #   same token return the originally-created association instead of
-    #   creating a duplicate.
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same client token, the service returns the original
+    #   association instead of creating a new one.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -350,65 +377,60 @@ module Aws::AgentRegistryControl
       include Aws::Structure
     end
 
-    # The new association between the registry record and the publisher,
+    # The association between the registry record and the publisher,
     # including the record's public identifier. A retry with the original
-    # clientToken returns the original association.
+    # `clientToken` returns the original association.
     #
     # @!attribute [rw] record_arn
-    #   Registry Record Amazon Resource Name
+    #   The Amazon Resource Name (ARN) of the associated registry record.
     #   @return [String]
     #
     # @!attribute [rw] public_identifier
-    #   Server-generated public identifier. This is a URN, NOT an ARN: the
-    #   public identifier is a public-facing, provider-neutral name (a
-    #   Record may be hosted outside AWS), so it deliberately does not use
-    #   the arn: scheme.
+    #   The public identifier assigned to the registry record. It has the
+    #   form `urn:air:authority:[category/...]name[:kind]`:
     #
-    #   Layout:
-    #   `urn:air:[<subdomain>.]<domain>:<namespace>:<identity>[;<kind>]`
+    #   * `authority` - The publisher's domain, prefixed by the subdomain
+    #     if you specified one, in lowercase.
     #
-    #   * authority `[<subdomain>.]<domain>` — the publisher FQDN, with the
-    #     optional subdomain folded in as a leading label (e.g.
-    #     `agents.acme.com`; without a subdomain, just `acme.com`).
-    #   * `<namespace>` — the association's category values concatenated
-    #     with `:` (zero-or-more segments; absent when no categories were
-    #     supplied).
-    #   * `<identity>` — the Record name: letters, digits, `.`, `_`, `/` and
-    #     `-`, as Vestry allows.
-    #   * `<kind>` — the artifact kind from the Record's `recordType`
-    #     (ai-catalog issue 59): `MCP` is `mcp`, `AGENT` and `CUSTOM` are
-    #     `agent`, `SKILL` is `skill`, `WEB_BOT` is `webbot`. Absent for
-    #     `GATEWAY` and when the association carried no `recordType`. The
-    #     kind is part of the identifier, so `urn:air:acme.com:x;mcp` and
-    #     `urn:air:acme.com:x` are two identifiers. Belfry mints `;`; the
-    #     pattern also admits `#`, `+`, `$` and `@`, so identifiers minted
-    #     with `#` before the delimiter settled on `;` stay valid until
-    #     they're re-minted. Examples: `urn:air:acme.com:finance-agent` (no
-    #     subdomain/categories),
-    #     `urn:air:agents.acme.com:financial:money:finance-agent`,
-    #     `urn:air:acme.com:weather;mcp`.
+    #   * `category` - The categories that you specified, in order, each
+    #     followed by `/`. Absent if you specified none.
+    #
+    #   * `name` - The registry record's name.
+    #
+    #   * `kind` - A suffix derived from the record type: `mcp` for `MCP`,
+    #     `agent` for `AGENT` and `CUSTOM`, `skill` for `SKILL`, and
+    #     `webbot` for `WEB_BOT`. Gateway records have no suffix.
+    #
+    #   For example, `urn:air:example.com:finance-agent`,
+    #   `urn:air:agents.example.com:financial/money/finance-agent`, and
+    #   `urn:air:example.com:weather:mcp`.
     #   @return [String]
     #
     # @!attribute [rw] publisher
-    #   ARN for an Identifier resource. Global (region-less) resource, so
-    #   the region field is empty; the resource segment carries the
-    #   identifier value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level
-    #   c2j plugin runs to preserve @idempotencyToken) showing the correct
-    #   shape name. GlobalCP renames this to `identifierArn` in its own
-    #   coral-export projection.
+    #   The Amazon Resource Name (ARN) of the publisher that the registry
+    #   record is associated with.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The Record&lt;-&gt;Publisher association's status.
+    #   The status of the association. A newly created association is
+    #   `PENDING_APPROVAL`. A retry with the original `clientToken` returns
+    #   the association's current status, which is one of the following:
+    #
+    #   * `PENDING_APPROVAL` - The association is waiting for a curator to
+    #     approve or reject it.
+    #
+    #   * `APPROVED` - A curator approved the association.
+    #
+    #   * `REJECTED` - A curator rejected the association.
+    #
+    #   * `SUSPENDED` - The association was approved but is suspended, for
+    #     example because the publisher's domain could no longer be
+    #     verified. `statusReason`, when present, describes why.
     #   @return [String]
     #
     # @!attribute [rw] status_reason
-    #   The reason for the association's current status, such as why it is
-    #   suspended. Present only when a reason is available.
+    #   The reason for the association's current status. Present only when
+    #   a reason is available.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/AssociatePublisherResponse AWS API Documentation
@@ -419,7 +441,7 @@ module Aws::AgentRegistryControl
       :publisher,
       :status,
       :status_reason)
-      SENSITIVE = []
+      SENSITIVE = [:status_reason]
       include Aws::Structure
     end
 
@@ -527,9 +549,14 @@ module Aws::AgentRegistryControl
     # The customer-defined auto-detection settings for a registry.
     #
     # @!attribute [rw] scope
-    #   The source from which resources are detected. For example,
-    #   `ORGANIZATION` sources resources from all member accounts of an
-    #   Amazon Web Services organization.
+    #   The registry detects resources from this source. Valid values are:
+    #
+    #   * `ORGANIZATION` – Sources resources from the management account and
+    #     all member accounts of an Amazon Web Services organization.
+    #
+    #   * `ACCOUNT` – Sources resources from only the Amazon Web Services
+    #     account that owns the registry, and doesn't require an
+    #     organization.
     #   @return [String]
     #
     # @!attribute [rw] enabled
@@ -591,9 +618,7 @@ module Aws::AgentRegistryControl
     end
 
     # @!attribute [rw] value
-    #   The identifier value. Discriminated union — exactly one member is
-    #   set. GA supports `domain` only; other identifier types are added as
-    #   new members (backward-compatible) in a later task.
+    #   The domain that the publisher represents.
     #   @return [Types::Identifier]
     #
     # @!attribute [rw] tags
@@ -602,10 +627,10 @@ module Aws::AgentRegistryControl
     #   @return [Hash<String,String>]
     #
     # @!attribute [rw] client_token
-    #   Optional client-provided idempotency token. Retries of the same
-    #   Create request carrying the same token return the originally-created
-    #   resource instead of creating a duplicate. Forwarded to
-    #   BelfryGlobalCP. Optional and backward-compatible.
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same client token, the service returns the existing
+    #   publisher instead of creating a new one.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -621,45 +646,37 @@ module Aws::AgentRegistryControl
       include Aws::Structure
     end
 
-    # The new publisher, in ACTION\_REQUIRED, with the domainChallenge to
-    # publish as a DNS TXT record. A retry with the original clientToken
+    # The new publisher, in `ACTION_REQUIRED`, with the `domainChallenge` to
+    # publish as a DNS TXT record. A retry with the original `clientToken`
     # returns the existing publisher.
     #
     # @!attribute [rw] value
-    #   The identifier value. Discriminated union — exactly one member is
-    #   set. GA supports `domain` only; other identifier types are added as
-    #   new members (backward-compatible) in a later task.
+    #   The domain that the publisher represents.
     #   @return [Types::Identifier]
     #
     # @!attribute [rw] identifier_type
-    #   The identifier type. `DOMAIN` is the only supported value.
+    #   The type of the publisher's identifier. `DOMAIN` is the only
+    #   supported value.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The domain verification status of the publisher:
-    #
-    #   * `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT
-    #     record described by `domainChallenge`.
-    #   * `ACTIVE`: The domain is verified. You can associate registry
-    #     records with the publisher.
-    #   * `SUSPENDED`: The domain was verified, but a later check found the
-    #     TXT record missing or changed. The publisher returns to `ACTIVE`
-    #     when the record is found again, and becomes `FAILED` if the record
-    #     stays missing.
-    #   * `FAILED`: Verification didn't succeed, for example because the
-    #     TXT record wasn't found in time or another account verified the
-    #     domain first. Call `ValidatePublisher` to try again.
-    #   * `DELETING`: A delete is in progress.
+    #   The domain verification status of the publisher. A newly created
+    #   publisher is `ACTION_REQUIRED`. A retry with the original
+    #   `clientToken` returns the publisher's current status.
     #   @return [String]
     #
     # @!attribute [rw] status_reason
-    #   The reason for the publisher's current status, such as why
-    #   verification failed. Present only when a reason is available.
+    #   The reason for the publisher's current status. Present only when a
+    #   reason is available.
     #   @return [String]
     #
     # @!attribute [rw] domain_challenge
-    #   Server-generated DNS-01 challenge the caller must publish to prove
-    #   ownership.
+    #   The Domain Name System (DNS) TXT record to create to prove that you
+    #   control the publisher's domain. While the publisher is
+    #   `ACTION_REQUIRED`, create a TXT record with this `recordName` and
+    #   `recordValue`. After the registry finds the record, the publisher
+    #   becomes `ACTIVE`. You can then associate registry records with it by
+    #   calling `AssociatePublisher`.
     #   @return [Types::DomainChallenge]
     #
     # @!attribute [rw] tags
@@ -675,16 +692,7 @@ module Aws::AgentRegistryControl
     #   @return [Time]
     #
     # @!attribute [rw] publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so
-    #   the region field is empty; the resource segment carries the
-    #   identifier value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level
-    #   c2j plugin runs to preserve @idempotencyToken) showing the correct
-    #   shape name. GlobalCP renames this to `identifierArn` in its own
-    #   coral-export projection.
+    #   The Amazon Resource Name (ARN) of the publisher.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/CreatePublisherResponse AWS API Documentation
@@ -699,7 +707,7 @@ module Aws::AgentRegistryControl
       :created_at,
       :updated_at,
       :publisher_arn)
-      SENSITIVE = []
+      SENSITIVE = [:status_reason]
       include Aws::Structure
     end
 
@@ -870,6 +878,14 @@ module Aws::AgentRegistryControl
     #   Registry Control API.
     #   @return [Types::AutoDetectionConfiguration]
     #
+    # @!attribute [rw] record_visibility_configuration
+    #   The registry's record visibility configuration, as a stringified
+    #   JSON object. It controls which records each caller can discover. To
+    #   use this field, you must also have the
+    #   `agent-registry:PutRecordVisibilityConfiguration` permission on
+    #   `registry/*`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/CreateRegistryRequest AWS API Documentation
     #
     class CreateRegistryRequest < Struct.new(
@@ -881,8 +897,9 @@ module Aws::AgentRegistryControl
       :tags,
       :approval_configuration,
       :custom_metadata_schema_configuration,
-      :auto_detection_configuration)
-      SENSITIVE = [:description, :custom_metadata_schema_configuration]
+      :auto_detection_configuration,
+      :record_visibility_configuration)
+      SENSITIVE = [:description, :custom_metadata_schema_configuration, :record_visibility_configuration]
       include Aws::Structure
     end
 
@@ -897,6 +914,27 @@ module Aws::AgentRegistryControl
     class CreateRegistryResponse < Struct.new(
       :registry_arn)
       SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The record visibility configuration in force for a registry.
+    #
+    # @!attribute [rw] document
+    #   The configuration document, as a stringified JSON object.
+    #   @return [String]
+    #
+    # @!attribute [rw] revision
+    #   The revision of the configuration. Pass it as `revision` in a `put`
+    #   or `delete` to apply the change only if the configuration hasn't
+    #   changed since you read it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/CurrentRecordVisibilityConfiguration AWS API Documentation
+    #
+    class CurrentRecordVisibilityConfiguration < Struct.new(
+      :document,
+      :revision)
+      SENSITIVE = [:document]
       include Aws::Structure
     end
 
@@ -1018,16 +1056,7 @@ module Aws::AgentRegistryControl
     end
 
     # @!attribute [rw] publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so
-    #   the region field is empty; the resource segment carries the
-    #   identifier value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level
-    #   c2j plugin runs to preserve @idempotencyToken) showing the correct
-    #   shape name. GlobalCP renames this to `identifierArn` in its own
-    #   coral-export projection.
+    #   The Amazon Resource Name (ARN) of the publisher to delete.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/DeletePublisherRequest AWS API Documentation
@@ -1090,11 +1119,8 @@ module Aws::AgentRegistryControl
       include Aws::Structure
     end
 
-    # This exception is thrown on a database (or other dependency) error.
-    # Modeled as a server error so SDKs retry it (5xx) and it feeds
-    # server-error alarming. Marked @retryable because it represents a
-    # transient downstream failure that is safe to retry (matches the
-    # forwarder's own retry-on-DependencyException behavior).
+    # A service that the request depends on returned an error or was
+    # unavailable. Retry the request.
     #
     # @!attribute [rw] message
     #   @return [String]
@@ -1199,8 +1225,33 @@ module Aws::AgentRegistryControl
       include Aws::Structure
     end
 
+    # The source details for a registry record that was auto-detected from
+    # an Amazon Web Services DevOps Agent agent space.
+    #
+    # @!attribute [rw] created_at
+    #   The timestamp when you created the agent space in Amazon Web
+    #   Services DevOps Agent. This differs from the creation time of the
+    #   registry record.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp when you last updated the agent space in Amazon Web
+    #   Services DevOps Agent. This differs from the last update time of the
+    #   registry record.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/DevOpsAgentAgentSpaceSourceDetails AWS API Documentation
+    #
+    class DevOpsAgentAgentSpaceSourceDetails < Struct.new(
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] record_arn
-    #   Registry Record Amazon Resource Name
+    #   The Amazon Resource Name (ARN) of the registry record to
+    #   disassociate from its publisher.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/DisassociatePublisherRequest AWS API Documentation
@@ -1233,8 +1284,8 @@ module Aws::AgentRegistryControl
       include Aws::Structure
     end
 
-    # Server-generated DNS-01 challenge the caller must publish to prove
-    # ownership.
+    # The Domain Name System (DNS) TXT record that you create to prove that
+    # you control a publisher's domain.
     #
     # @!attribute [rw] record_name
     #   The name of the DNS TXT record to create, such as
@@ -1252,6 +1303,55 @@ module Aws::AgentRegistryControl
     class DomainChallenge < Struct.new(
       :record_name,
       :record_value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The source details for a registry record that was auto-detected from
+    # an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment.
+    #
+    # @!attribute [rw] cluster_arn
+    #   The Amazon Resource Name (ARN) of the Amazon Elastic Kubernetes
+    #   Service (Amazon EKS) cluster that runs the Deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace
+    #   The Kubernetes namespace of the Deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] deployment_name
+    #   The name of the Kubernetes Deployment.
+    #   @return [String]
+    #
+    # @!attribute [rw] service_account_name
+    #   The Kubernetes service account that the Deployment's pods run as.
+    #   Absent when the pod template does not set one, in which case the
+    #   pods run as the namespace's default service account.
+    #   @return [String]
+    #
+    # @!attribute [rw] workload_type
+    #   The value of the `agent-registry.amazonaws.com/workload-type` label
+    #   on the Deployment. The registry record type is derived from this
+    #   value.
+    #   @return [String]
+    #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   of the Amazon EKS Pod Identity association for the Deployment's
+    #   service account. Absent when the service account has no association,
+    #   the association has no template, or its workload identity is
+    #   disabled.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/EksDeploymentSourceDetails AWS API Documentation
+    #
+    class EksDeploymentSourceDetails < Struct.new(
+      :cluster_arn,
+      :namespace,
+      :deployment_name,
+      :service_account_name,
+      :workload_type,
+      :workload_identity_template_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1276,16 +1376,7 @@ module Aws::AgentRegistryControl
     end
 
     # @!attribute [rw] publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so
-    #   the region field is empty; the resource segment carries the
-    #   identifier value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level
-    #   c2j plugin runs to preserve @idempotencyToken) showing the correct
-    #   shape name. GlobalCP renames this to `identifierArn` in its own
-    #   coral-export projection.
+    #   The Amazon Resource Name (ARN) of the publisher to get.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/GetPublisherRequest AWS API Documentation
@@ -1402,6 +1493,29 @@ module Aws::AgentRegistryControl
     #   against the latest schema.
     #   @return [String]
     #
+    # @!attribute [rw] quarantine_status
+    #   The quarantine status of the workload that the record describes.
+    #   Absent when the workload is not quarantined.
+    #   @return [String]
+    #
+    # @!attribute [rw] quarantined_by
+    #   The Amazon Web Services account ID that quarantined the workload.
+    #   @return [String]
+    #
+    # @!attribute [rw] quarantined_at
+    #   The timestamp when the workload was quarantined.
+    #   @return [Time]
+    #
+    # @!attribute [rw] quarantine_reason
+    #   The reason that the account in `quarantinedBy` gave for the
+    #   quarantine.
+    #   @return [String]
+    #
+    # @!attribute [rw] publisher_association
+    #   The association between the registry record and a publisher. Present
+    #   only when the registry record is associated with a publisher.
+    #   @return [Types::RegistryRecordPublisherAssociation]
+    #
     # @!attribute [rw] artifact
     #   The skill package of the record's latest revision, including a
     #   revision in `DRAFT` or `PENDING_APPROVAL` status, as a download URL
@@ -1446,9 +1560,14 @@ module Aws::AgentRegistryControl
       :created_by,
       :custom_metadata,
       :custom_metadata_schema_compliance_status,
+      :quarantine_status,
+      :quarantined_by,
+      :quarantined_at,
+      :quarantine_reason,
+      :publisher_association,
       :artifact,
       :synchronized_source)
-      SENSITIVE = [:description, :custom_metadata]
+      SENSITIVE = [:description, :custom_metadata, :quarantine_reason]
       include Aws::Structure
     end
 
@@ -1518,6 +1637,12 @@ module Aws::AgentRegistryControl
     #   auto-detection was configured for the registry.
     #   @return [Types::AutoDetection]
     #
+    # @!attribute [rw] record_visibility_configuration_state
+    #   The registry's record visibility configuration and any pending
+    #   change. Only the registry owner's account receives this member.
+    #   Absent when the registry has no configuration and no pending change.
+    #   @return [Types::RecordVisibilityConfigurationState]
+    #
     # @!attribute [rw] created_at
     #   The timestamp when the registry was created
     #   @return [Time]
@@ -1540,6 +1665,7 @@ module Aws::AgentRegistryControl
       :status,
       :status_reason,
       :auto_detection,
+      :record_visibility_configuration_state,
       :created_at,
       :updated_at)
       SENSITIVE = [:description, :custom_metadata_schema_configuration]
@@ -1589,16 +1715,17 @@ module Aws::AgentRegistryControl
       include Aws::Structure
     end
 
-    # The identifier value. Discriminated union — exactly one member is set.
-    # GA supports `domain` only; other identifier types are added as new
-    # members (backward-compatible) in a later task.
+    # Identifies a publisher by one of the supported identifier types. A
+    # domain name is the only supported type.
     #
     # @note Identifier is a union - when making an API calls you must set exactly one of the members.
     #
     # @note Identifier is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of Identifier corresponding to the set member.
     #
     # @!attribute [rw] domain
-    #   FQDN per RFC-1035/1123, case-insensitive, at least two labels.
+    #   The fully qualified domain name of the publisher, such as
+    #   `example.com`. The name must have at least two labels and can be up
+    #   to 253 characters long. Domain names aren't case sensitive.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/Identifier AWS API Documentation
@@ -1629,24 +1756,17 @@ module Aws::AgentRegistryControl
     end
 
     # @!attribute [rw] publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so
-    #   the region field is empty; the resource segment carries the
-    #   identifier value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level
-    #   c2j plugin runs to preserve @idempotencyToken) showing the correct
-    #   shape name. GlobalCP renames this to `identifierArn` in its own
-    #   coral-export projection.
+    #   The Amazon Resource Name (ARN) of a publisher. If you specify it,
+    #   only the associations for this publisher are returned.
     #   @return [String]
     #
     # @!attribute [rw] max_results
-    #   Maximum number of items to be listed
+    #   The maximum number of results to return in a single call.
     #   @return [Integer]
     #
     # @!attribute [rw] next_token
-    #   Opaque continuation token of previous paginated response
+    #   The token for the next page of results. Use the value returned in
+    #   the previous response.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListPublisherAssociationsRequest AWS API Documentation
@@ -1664,7 +1784,8 @@ module Aws::AgentRegistryControl
     #   @return [Array<Types::PublisherAssociation>]
     #
     # @!attribute [rw] next_token
-    #   Opaque continuation token of previous paginated response
+    #   The token to use to get the next page of results. Absent when there
+    #   are no more results.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListPublisherAssociationsResponse AWS API Documentation
@@ -1677,11 +1798,12 @@ module Aws::AgentRegistryControl
     end
 
     # @!attribute [rw] max_results
-    #   Maximum number of items to be listed
+    #   The maximum number of results to return in a single call.
     #   @return [Integer]
     #
     # @!attribute [rw] next_token
-    #   Opaque continuation token of previous paginated response
+    #   The token for the next page of results. Use the value returned in
+    #   the previous response.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListPublishersRequest AWS API Documentation
@@ -1698,7 +1820,8 @@ module Aws::AgentRegistryControl
     #   @return [Array<Types::PublisherSummary>]
     #
     # @!attribute [rw] next_token
-    #   Opaque continuation token of previous paginated response
+    #   The token to use to get the next page of results. Absent when there
+    #   are no more results.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListPublishersResponse AWS API Documentation
@@ -1985,6 +2108,27 @@ module Aws::AgentRegistryControl
       include Aws::Structure
     end
 
+    # A record visibility configuration change that hasn't taken effect
+    # yet.
+    #
+    # @!attribute [rw] change
+    #   The type of change.
+    #   @return [String]
+    #
+    # @!attribute [rw] document
+    #   The configuration document to apply, as a stringified JSON object.
+    #   Present only for a `PUT` change.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/PendingRecordVisibilityConfiguration AWS API Documentation
+    #
+    class PendingRecordVisibilityConfiguration < Struct.new(
+      :change,
+      :document)
+      SENSITIVE = [:document]
+      include Aws::Structure
+    end
+
     # A private network endpoint used to reach a resource over a private
     # path. Exactly one member is set.
     #
@@ -2107,30 +2251,35 @@ module Aws::AgentRegistryControl
     # for its domain.
     #
     # @!attribute [rw] value
-    #   The identifier value. Discriminated union — exactly one member is
-    #   set. GA supports `domain` only; other identifier types are added as
-    #   new members (backward-compatible) in a later task.
+    #   The domain that the publisher represents.
     #   @return [Types::Identifier]
     #
     # @!attribute [rw] identifier_type
-    #   The identifier type. `DOMAIN` is the only supported value.
+    #   The type of the publisher's identifier. `DOMAIN` is the only
+    #   supported value.
     #   @return [String]
     #
     # @!attribute [rw] status
     #   The domain verification status of the publisher:
     #
-    #   * `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT
+    #   * `ACTION_REQUIRED` - The registry is waiting to find the DNS TXT
     #     record described by `domainChallenge`.
-    #   * `ACTIVE`: The domain is verified. You can associate registry
+    #
+    #   * `ACTIVE` - The domain is verified. You can associate registry
     #     records with the publisher.
-    #   * `SUSPENDED`: The domain was verified, but a later check found the
+    #
+    #   * `SUSPENDED` - The domain was verified, but a later check found the
     #     TXT record missing or changed. The publisher returns to `ACTIVE`
     #     when the record is found again, and becomes `FAILED` if the record
-    #     stays missing.
-    #   * `FAILED`: Verification didn't succeed, for example because the
+    #     stays missing. If you can't restore the record, call
+    #     `ValidatePublisher` to restart verification with a new challenge.
+    #
+    #   * `FAILED` - Verification didn't succeed, for example because the
     #     TXT record wasn't found in time or another account verified the
     #     domain first. Call `ValidatePublisher` to try again.
-    #   * `DELETING`: A delete is in progress.
+    #
+    #   * `DELETING` - A delete is in progress. You can't associate
+    #     registry records with the publisher.
     #   @return [String]
     #
     # @!attribute [rw] status_reason
@@ -2139,8 +2288,8 @@ module Aws::AgentRegistryControl
     #   @return [String]
     #
     # @!attribute [rw] domain_challenge
-    #   Server-generated DNS-01 challenge the caller must publish to prove
-    #   ownership.
+    #   The DNS TXT record to create to verify that you control the
+    #   publisher's domain.
     #   @return [Types::DomainChallenge]
     #
     # @!attribute [rw] tags
@@ -2156,16 +2305,7 @@ module Aws::AgentRegistryControl
     #   @return [Time]
     #
     # @!attribute [rw] publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so
-    #   the region field is empty; the resource segment carries the
-    #   identifier value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level
-    #   c2j plugin runs to preserve @idempotencyToken) showing the correct
-    #   shape name. GlobalCP renames this to `identifierArn` in its own
-    #   coral-export projection.
+    #   The Amazon Resource Name (ARN) of the publisher.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/Publisher AWS API Documentation
@@ -2180,63 +2320,56 @@ module Aws::AgentRegistryControl
       :created_at,
       :updated_at,
       :publisher_arn)
-      SENSITIVE = []
+      SENSITIVE = [:status_reason]
       include Aws::Structure
     end
 
     # An association between a registry record and a publisher, including
-    # the record's public identifier.
+    # the public identifier assigned to the registry record.
     #
     # @!attribute [rw] record_arn
-    #   Registry Record Amazon Resource Name
+    #   The Amazon Resource Name (ARN) of the associated registry record.
     #   @return [String]
     #
     # @!attribute [rw] public_identifier
-    #   Server-generated public identifier. This is a URN, NOT an ARN: the
-    #   public identifier is a public-facing, provider-neutral name (a
-    #   Record may be hosted outside AWS), so it deliberately does not use
-    #   the arn: scheme.
+    #   The public identifier assigned to the registry record. It has the
+    #   form `urn:air:authority:[category/...]name[:kind]`:
     #
-    #   Layout:
-    #   `urn:air:[<subdomain>.]<domain>:<namespace>:<identity>[;<kind>]`
+    #   * `authority` - The publisher's domain, prefixed by the subdomain
+    #     if you specified one, in lowercase.
     #
-    #   * authority `[<subdomain>.]<domain>` — the publisher FQDN, with the
-    #     optional subdomain folded in as a leading label (e.g.
-    #     `agents.acme.com`; without a subdomain, just `acme.com`).
-    #   * `<namespace>` — the association's category values concatenated
-    #     with `:` (zero-or-more segments; absent when no categories were
-    #     supplied).
-    #   * `<identity>` — the Record name: letters, digits, `.`, `_`, `/` and
-    #     `-`, as Vestry allows.
-    #   * `<kind>` — the artifact kind from the Record's `recordType`
-    #     (ai-catalog issue 59): `MCP` is `mcp`, `AGENT` and `CUSTOM` are
-    #     `agent`, `SKILL` is `skill`, `WEB_BOT` is `webbot`. Absent for
-    #     `GATEWAY` and when the association carried no `recordType`. The
-    #     kind is part of the identifier, so `urn:air:acme.com:x;mcp` and
-    #     `urn:air:acme.com:x` are two identifiers. Belfry mints `;`; the
-    #     pattern also admits `#`, `+`, `$` and `@`, so identifiers minted
-    #     with `#` before the delimiter settled on `;` stay valid until
-    #     they're re-minted. Examples: `urn:air:acme.com:finance-agent` (no
-    #     subdomain/categories),
-    #     `urn:air:agents.acme.com:financial:money:finance-agent`,
-    #     `urn:air:acme.com:weather;mcp`.
+    #   * `category` - The categories that you specified, in order, each
+    #     followed by `/`. Absent if you specified none.
+    #
+    #   * `name` - The registry record's name.
+    #
+    #   * `kind` - A suffix derived from the record type: `mcp` for `MCP`,
+    #     `agent` for `AGENT` and `CUSTOM`, `skill` for `SKILL`, and
+    #     `webbot` for `WEB_BOT`. Gateway records have no suffix.
+    #
+    #   For example, `urn:air:example.com:finance-agent`,
+    #   `urn:air:agents.example.com:financial/money/finance-agent`, and
+    #   `urn:air:example.com:weather:mcp`.
     #   @return [String]
     #
     # @!attribute [rw] publisher
-    #   ARN for an Identifier resource. Global (region-less) resource, so
-    #   the region field is empty; the resource segment carries the
-    #   identifier value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level
-    #   c2j plugin runs to preserve @idempotencyToken) showing the correct
-    #   shape name. GlobalCP renames this to `identifierArn` in its own
-    #   coral-export projection.
+    #   The Amazon Resource Name (ARN) of the publisher that the registry
+    #   record is associated with.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The Record&lt;-&gt;Publisher association's status.
+    #   The status of the association is one of the following:
+    #
+    #   * `PENDING_APPROVAL` - The association is waiting for a curator to
+    #     approve or reject it.
+    #
+    #   * `APPROVED` - A curator approved the association.
+    #
+    #   * `REJECTED` - A curator rejected the association.
+    #
+    #   * `SUSPENDED` - The association was approved but is suspended, for
+    #     example because the publisher's domain could no longer be
+    #     verified. `statusReason`, when present, describes why.
     #   @return [String]
     #
     # @!attribute [rw] status_reason
@@ -2252,26 +2385,45 @@ module Aws::AgentRegistryControl
       :publisher,
       :status,
       :status_reason)
-      SENSITIVE = []
+      SENSITIVE = [:status_reason]
       include Aws::Structure
     end
 
-    # Lightweight projection for list results.
+    # Summary information about a publisher.
     #
     # @!attribute [rw] value
-    #   The identifier value. Discriminated union — exactly one member is
-    #   set. GA supports `domain` only; other identifier types are added as
-    #   new members (backward-compatible) in a later task.
+    #   The domain that the publisher represents.
     #   @return [Types::Identifier]
     #
     # @!attribute [rw] identifier_type
-    #   The identifier type. `DOMAIN` is the only supported value.
+    #   The type of the publisher's identifier. `DOMAIN` is the only
+    #   supported value.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The domain verification status of the publisher: `ACTION_REQUIRED`,
-    #   `ACTIVE`, `SUSPENDED`, `FAILED`, or `DELETING`. Only an `ACTIVE`
-    #   publisher accepts new registry record associations.
+    #   The domain verification status of the publisher. Only an `ACTIVE`
+    #   publisher accepts new registry record associations. The status is
+    #   one of the following:
+    #
+    #   * `ACTION_REQUIRED` - The registry is waiting to find the Domain
+    #     Name System (DNS) TXT record described by the publisher's
+    #     `domainChallenge`, which `GetPublisher` returns.
+    #
+    #   * `ACTIVE` - The domain is verified. You can associate registry
+    #     records with the publisher.
+    #
+    #   * `SUSPENDED` - The domain was verified, but a later check found the
+    #     TXT record missing or changed. The publisher returns to `ACTIVE`
+    #     when the record is found again, and becomes `FAILED` if the record
+    #     stays missing. If you can't restore the record, call
+    #     `ValidatePublisher` to restart verification with a new challenge.
+    #
+    #   * `FAILED` - Verification didn't succeed, for example because the
+    #     TXT record wasn't found in time or another account verified the
+    #     domain first. Call `ValidatePublisher` to try again.
+    #
+    #   * `DELETING` - A delete is in progress. You can't associate
+    #     registry records with the publisher.
     #   @return [String]
     #
     # @!attribute [rw] created_at
@@ -2279,26 +2431,17 @@ module Aws::AgentRegistryControl
     #   @return [Time]
     #
     # @!attribute [rw] publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so
-    #   the region field is empty; the resource segment carries the
-    #   identifier value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level
-    #   c2j plugin runs to preserve @idempotencyToken) showing the correct
-    #   shape name. GlobalCP renames this to `identifierArn` in its own
-    #   coral-export projection.
+    #   The Amazon Resource Name (ARN) of the publisher.
     #   @return [String]
     #
     # @!attribute [rw] association_count
     #   The number of registry records associated with the publisher, in any
-    #   association status. Omitted when the count isn't available.
+    #   association status. Absent when the count isn't available.
     #   @return [Integer]
     #
     # @!attribute [rw] pending_association_approval_count
-    #   The number of the publisher's associations that are in
-    #   PENDING\_APPROVAL. Omitted when the count isn't available.
+    #   The number of the publisher's associations that are
+    #   `PENDING_APPROVAL`. Absent when the count isn't available.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/PublisherSummary AWS API Documentation
@@ -2311,6 +2454,96 @@ module Aws::AgentRegistryControl
       :publisher_arn,
       :association_count,
       :pending_association_approval_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] registry_id
+    #   The identifier of the registry. You can specify:
+    #
+    #   * The registry ARN.
+    #
+    #   * The registry ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] record_id
+    #   The identifier of the registry record. You can specify:
+    #
+    #   * The registry record ARN.
+    #
+    #   * The registry record ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   The reason for quarantining the workload.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/QuarantineRegisteredWorkloadRequest AWS API Documentation
+    #
+    class QuarantineRegisteredWorkloadRequest < Struct.new(
+      :registry_id,
+      :record_id,
+      :reason)
+      SENSITIVE = [:reason]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] registry_arn
+    #   The ARN of the registry.
+    #   @return [String]
+    #
+    # @!attribute [rw] record_arn
+    #   The ARN of the registry record.
+    #   @return [String]
+    #
+    # @!attribute [rw] record_id
+    #   The ID of the registry record.
+    #   @return [String]
+    #
+    # @!attribute [rw] quarantine_status
+    #   The quarantine status of the record. Because the operation is
+    #   asynchronous, this is `QUARANTINING`.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   The reason you provided for the quarantine.
+    #   @return [String]
+    #
+    # @!attribute [rw] quarantine_requested_at
+    #   The timestamp when you requested the quarantine.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/QuarantineRegisteredWorkloadResponse AWS API Documentation
+    #
+    class QuarantineRegisteredWorkloadResponse < Struct.new(
+      :registry_arn,
+      :record_arn,
+      :record_id,
+      :quarantine_status,
+      :reason,
+      :quarantine_requested_at)
+      SENSITIVE = [:reason]
+      include Aws::Structure
+    end
+
+    # The source details for a registry record that was auto-detected from
+    # an Amazon Quick agent.
+    #
+    # @!attribute [rw] created_at
+    #   The timestamp when you created the agent in Amazon Quick. This
+    #   differs from the creation time of the registry record.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp when you last updated the agent in Amazon Quick. This
+    #   differs from the last update time of the registry record.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/QuickAgentSourceDetails AWS API Documentation
+    #
+    class QuickAgentSourceDetails < Struct.new(
+      :created_at,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2333,6 +2566,107 @@ module Aws::AgentRegistryControl
       :schema)
       SENSITIVE = [:schema]
       include Aws::Structure
+    end
+
+    # Removes a registry's record visibility configuration.
+    #
+    # @!attribute [rw] revision
+    #   The `recordVisibilityConfigurationState.current.revision` value from
+    #   your last read of the registry. If it doesn't match the
+    #   configuration in force, the request fails with a
+    #   `ConflictException`. `NO_CONFIG` on a delete fails with a
+    #   `ValidationException`. Omit the revision to remove the configuration
+    #   unconditionally.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/RecordVisibilityConfigurationDelete AWS API Documentation
+    #
+    class RecordVisibilityConfigurationDelete < Struct.new(
+      :revision)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Adds a record visibility configuration or replaces the whole existing
+    # configuration.
+    #
+    # @!attribute [rw] document
+    #   The configuration document, as a stringified JSON object.
+    #   @return [String]
+    #
+    # @!attribute [rw] revision
+    #   The `recordVisibilityConfigurationState.current.revision` value from
+    #   your last read of the registry, or `NO_CONFIG` to put the
+    #   configuration only if the registry has none. If the precondition
+    #   isn't met, the request fails with a `ConflictException`. Omit the
+    #   revision to put the configuration unconditionally.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/RecordVisibilityConfigurationPut AWS API Documentation
+    #
+    class RecordVisibilityConfigurationPut < Struct.new(
+      :document,
+      :revision)
+      SENSITIVE = [:document]
+      include Aws::Structure
+    end
+
+    # A registry's record visibility configuration: the configuration in
+    # force and any change that hasn't taken effect yet.
+    #
+    # @!attribute [rw] current
+    #   The configuration in force. Absent when the registry has no
+    #   configuration.
+    #   @return [Types::CurrentRecordVisibilityConfiguration]
+    #
+    # @!attribute [rw] pending
+    #   The change that hasn't taken effect yet. While the registry is
+    #   `UPDATE_FAILED` with this change pending, an `UpdateRegistry`
+    #   request without `recordVisibilityConfiguration` fails with a
+    #   `ConflictException`.
+    #   @return [Types::PendingRecordVisibilityConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/RecordVisibilityConfigurationState AWS API Documentation
+    #
+    class RecordVisibilityConfigurationState < Struct.new(
+      :current,
+      :pending)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A change to a registry's record visibility configuration. Specify
+    # exactly one of the following members:
+    #
+    # * `put` – Adds a configuration or replaces the whole existing
+    #   configuration.
+    #
+    # * `delete` – Removes the configuration.
+    #
+    # @note RecordVisibilityConfigurationUpdate is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @!attribute [rw] put
+    #   Adds a record visibility configuration or replaces the whole
+    #   existing configuration.
+    #   @return [Types::RecordVisibilityConfigurationPut]
+    #
+    # @!attribute [rw] delete
+    #   Removes the record visibility configuration.
+    #   @return [Types::RecordVisibilityConfigurationDelete]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/RecordVisibilityConfigurationUpdate AWS API Documentation
+    #
+    class RecordVisibilityConfigurationUpdate < Struct.new(
+      :put,
+      :delete,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class Put < RecordVisibilityConfigurationUpdate; end
+      class Delete < RecordVisibilityConfigurationUpdate; end
+      class Unknown < RecordVisibilityConfigurationUpdate; end
     end
 
     # A single filter applied to a ListRegistries request.
@@ -2566,6 +2900,54 @@ module Aws::AgentRegistryControl
       include Aws::Structure
     end
 
+    # The association between a registry record and a publisher.
+    #
+    # @!attribute [rw] public_identifier
+    #   The public identifier assigned to the registry record. It has the
+    #   form `urn:air:authority:[category/...]name[:kind]`:
+    #
+    #   * `authority` - The publisher's domain, prefixed by the subdomain
+    #     if you specified one, in lowercase.
+    #
+    #   * `category` - The categories that you specified, in order, each
+    #     followed by `/`. Absent if you specified none.
+    #
+    #   * `name` - The registry record's name.
+    #
+    #   * `kind` - A suffix derived from the record type: `mcp` for `MCP`,
+    #     `agent` for `AGENT` and `CUSTOM`, `skill` for `SKILL`, and
+    #     `webbot` for `WEB_BOT`. Gateway records have no suffix.
+    #
+    #   For example, `urn:air:example.com:finance-agent`,
+    #   `urn:air:agents.example.com:financial/money/finance-agent`, and
+    #   `urn:air:example.com:weather:mcp`.
+    #   @return [String]
+    #
+    # @!attribute [rw] publisher_arn
+    #   The Amazon Resource Name (ARN) of the publisher that the registry
+    #   record is associated with.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_reason
+    #   The reason for the association's current status, such as why it is
+    #   suspended. Present only when a reason is available.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/RegistryRecordPublisherAssociation AWS API Documentation
+    #
+    class RegistryRecordPublisherAssociation < Struct.new(
+      :public_identifier,
+      :publisher_arn,
+      :status,
+      :status_reason)
+      SENSITIVE = [:status_reason]
+      include Aws::Structure
+    end
+
     # A summary of a registry record returned by list operations. Contains
     # identifying and lifecycle fields but omits descriptor content.
     #
@@ -2634,9 +3016,19 @@ module Aws::AgentRegistryControl
     #   auto-detection.
     #   @return [Array<Types::ProvenanceSummary>]
     #
+    # @!attribute [rw] publisher_association
+    #   The association between the registry record and a publisher. Present
+    #   only when the registry record is associated with a publisher.
+    #   @return [Types::RegistryRecordPublisherAssociation]
+    #
     # @!attribute [rw] custom_metadata_schema_compliance_status
     #   Indicates whether this record's custom metadata conforms to the
     #   registry's current schema.
+    #   @return [String]
+    #
+    # @!attribute [rw] quarantine_status
+    #   The quarantine status of the workload that the record describes.
+    #   Absent when the workload is not quarantined.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/RegistryRecordSummary AWS API Documentation
@@ -2656,7 +3048,9 @@ module Aws::AgentRegistryControl
       :created_by_auto_detection,
       :created_by,
       :provenance_summary_list,
-      :custom_metadata_schema_compliance_status)
+      :publisher_association,
+      :custom_metadata_schema_compliance_status,
+      :quarantine_status)
       SENSITIVE = [:description]
       include Aws::Structure
     end
@@ -2927,11 +3321,32 @@ module Aws::AgentRegistryControl
     #   source type is `AWS::BedrockAgentCore::Gateway`.
     #   @return [Types::AgentCoreGatewaySourceDetails]
     #
+    # @!attribute [rw] quick_agent
+    #   The source details for a registry record that was auto-detected from
+    #   an Amazon Quick agent. Populated when the source type is
+    #   `AWS::QuickSight::Agent`.
+    #   @return [Types::QuickAgentSourceDetails]
+    #
+    # @!attribute [rw] devops_agent_agent_space
+    #   The source details for a registry record that was auto-detected from
+    #   an Amazon Web Services DevOps Agent agent space. Populated when the
+    #   source type is `AWS::DevOpsAgent::AgentSpace`.
+    #   @return [Types::DevOpsAgentAgentSpaceSourceDetails]
+    #
+    # @!attribute [rw] eks_deployment
+    #   The source details for a registry record that was auto-detected from
+    #   an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment.
+    #   Populated when the source type is `AWS::EKS::Deployment`.
+    #   @return [Types::EksDeploymentSourceDetails]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/SourceDetails AWS API Documentation
     #
     class SourceDetails < Struct.new(
       :agentcore_runtime,
       :agentcore_gateway,
+      :quick_agent,
+      :devops_agent_agent_space,
+      :eks_deployment,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -2939,6 +3354,9 @@ module Aws::AgentRegistryControl
 
       class AgentcoreRuntime < SourceDetails; end
       class AgentcoreGateway < SourceDetails; end
+      class QuickAgent < SourceDetails; end
+      class DevopsAgentAgentSpace < SourceDetails; end
+      class EksDeployment < SourceDetails; end
       class Unknown < SourceDetails; end
     end
 
@@ -3031,6 +3449,59 @@ module Aws::AgentRegistryControl
       include Aws::Structure
     end
 
+    # @!attribute [rw] registry_id
+    #   The identifier of the registry. You can specify:
+    #
+    #   * The registry ARN.
+    #
+    #   * The registry ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] record_id
+    #   The identifier of the registry record. You can specify:
+    #
+    #   * The registry record ARN.
+    #
+    #   * The registry record ID.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UnquarantineRegisteredWorkloadRequest AWS API Documentation
+    #
+    class UnquarantineRegisteredWorkloadRequest < Struct.new(
+      :registry_id,
+      :record_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] registry_arn
+    #   The ARN of the registry.
+    #   @return [String]
+    #
+    # @!attribute [rw] record_arn
+    #   The ARN of the registry record.
+    #   @return [String]
+    #
+    # @!attribute [rw] record_id
+    #   The ID of the registry record.
+    #   @return [String]
+    #
+    # @!attribute [rw] quarantine_status
+    #   The quarantine status of the record. Because the operation is
+    #   asynchronous, this is `UNQUARANTINING`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UnquarantineRegisteredWorkloadResponse AWS API Documentation
+    #
+    class UnquarantineRegisteredWorkloadResponse < Struct.new(
+      :registry_arn,
+      :record_arn,
+      :record_id,
+      :quarantine_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] resource_arn
     #   The Amazon Resource Name (ARN) of the resource to remove tags from.
     #   Supported resources include registries and registry records.
@@ -3055,15 +3526,17 @@ module Aws::AgentRegistryControl
     class UntagResourceResponse < Aws::EmptyStructure; end
 
     # @!attribute [rw] record_arn
-    #   Registry Record Amazon Resource Name
+    #   The Amazon Resource Name (ARN) of the registry record whose
+    #   publisher association you're deciding on.
     #   @return [String]
     #
     # @!attribute [rw] approval_status
-    #   The curator's decision on a Record's Publisher association.
+    #   The decision on the association: `APPROVED` or `REJECTED`.
     #   @return [String]
     #
     # @!attribute [rw] approval_status_reason
-    #   The curator's reason for the decision; may be empty.
+    #   The reason for the decision. Can be an empty string, and can be up
+    #   to 255 characters long.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UpdatePublisherAssociationApprovalStatusRequest AWS API Documentation
@@ -3072,7 +3545,7 @@ module Aws::AgentRegistryControl
       :record_arn,
       :approval_status,
       :approval_status_reason)
-      SENSITIVE = []
+      SENSITIVE = [:approval_status_reason]
       include Aws::Structure
     end
 
@@ -3276,6 +3749,24 @@ module Aws::AgentRegistryControl
     #   against the latest schema.
     #   @return [String]
     #
+    # @!attribute [rw] quarantine_status
+    #   The quarantine status of the workload that the record describes.
+    #   Absent when the workload is not quarantined.
+    #   @return [String]
+    #
+    # @!attribute [rw] quarantined_by
+    #   The Amazon Web Services account ID that quarantined the workload.
+    #   @return [String]
+    #
+    # @!attribute [rw] quarantined_at
+    #   The timestamp when the workload was quarantined.
+    #   @return [Time]
+    #
+    # @!attribute [rw] quarantine_reason
+    #   The reason that the account in `quarantinedBy` gave for the
+    #   quarantine.
+    #   @return [String]
+    #
     # @!attribute [rw] authorization_data
     #   The authorization that a GitHub user must complete before the
     #   record's synchronization starts. Present only in this response, and
@@ -3306,8 +3797,12 @@ module Aws::AgentRegistryControl
       :created_by,
       :custom_metadata,
       :custom_metadata_schema_compliance_status,
+      :quarantine_status,
+      :quarantined_by,
+      :quarantined_at,
+      :quarantine_reason,
       :authorization_data)
-      SENSITIVE = [:description, :custom_metadata]
+      SENSITIVE = [:description, :custom_metadata, :quarantine_reason]
       include Aws::Structure
     end
 
@@ -3418,6 +3913,14 @@ module Aws::AgentRegistryControl
     #   `optionalValue` to replace it.
     #   @return [Types::UpdatedAutoDetectionConfiguration]
     #
+    # @!attribute [rw] record_visibility_configuration
+    #   The change to the registry's record visibility configuration. Omit
+    #   this field to leave the configuration unchanged, unless a failed
+    #   update left a `pending` change. To use this field, you must also
+    #   have the `agent-registry:PutRecordVisibilityConfiguration`
+    #   permission on the registry.
+    #   @return [Types::RecordVisibilityConfigurationUpdate]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UpdateRegistryRequest AWS API Documentation
     #
     class UpdateRegistryRequest < Struct.new(
@@ -3427,7 +3930,8 @@ module Aws::AgentRegistryControl
       :discovery_configuration,
       :approval_configuration,
       :custom_metadata_schema_configuration,
-      :auto_detection_configuration)
+      :auto_detection_configuration,
+      :record_visibility_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3484,6 +3988,12 @@ module Aws::AgentRegistryControl
     #   auto-detection was configured for the registry.
     #   @return [Types::AutoDetection]
     #
+    # @!attribute [rw] record_visibility_configuration_state
+    #   The registry's record visibility configuration and any pending
+    #   change, as this update leaves them. Absent when the registry has no
+    #   configuration and no pending change.
+    #   @return [Types::RecordVisibilityConfigurationState]
+    #
     # @!attribute [rw] created_at
     #   The timestamp when the registry was created
     #   @return [Time]
@@ -3506,6 +4016,7 @@ module Aws::AgentRegistryControl
       :status,
       :status_reason,
       :auto_detection,
+      :record_visibility_configuration_state,
       :created_at,
       :updated_at)
       SENSITIVE = [:description, :custom_metadata_schema_configuration]
@@ -4308,16 +4819,7 @@ module Aws::AgentRegistryControl
     end
 
     # @!attribute [rw] publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so
-    #   the region field is empty; the resource segment carries the
-    #   identifier value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level
-    #   c2j plugin runs to preserve @idempotencyToken) showing the correct
-    #   shape name. GlobalCP renames this to `identifierArn` in its own
-    #   coral-export projection.
+    #   The Amazon Resource Name (ARN) of the publisher to verify again.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ValidatePublisherRequest AWS API Documentation
@@ -4328,44 +4830,31 @@ module Aws::AgentRegistryControl
       include Aws::Structure
     end
 
-    # The publisher after verification restarts, in ACTION\_REQUIRED with a
-    # new domainChallenge.
+    # The publisher after verification restarts, in `ACTION_REQUIRED` with a
+    # new `domainChallenge`.
     #
     # @!attribute [rw] value
-    #   The identifier value. Discriminated union — exactly one member is
-    #   set. GA supports `domain` only; other identifier types are added as
-    #   new members (backward-compatible) in a later task.
+    #   The domain that the publisher represents.
     #   @return [Types::Identifier]
     #
     # @!attribute [rw] identifier_type
-    #   The identifier type. `DOMAIN` is the only supported value.
+    #   The type of the publisher's identifier. `DOMAIN` is the only
+    #   supported value.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The domain verification status of the publisher:
-    #
-    #   * `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT
-    #     record described by `domainChallenge`.
-    #   * `ACTIVE`: The domain is verified. You can associate registry
-    #     records with the publisher.
-    #   * `SUSPENDED`: The domain was verified, but a later check found the
-    #     TXT record missing or changed. The publisher returns to `ACTIVE`
-    #     when the record is found again, and becomes `FAILED` if the record
-    #     stays missing.
-    #   * `FAILED`: Verification didn't succeed, for example because the
-    #     TXT record wasn't found in time or another account verified the
-    #     domain first. Call `ValidatePublisher` to try again.
-    #   * `DELETING`: A delete is in progress.
+    #   The domain verification status of the publisher. After verification
+    #   restarts, the status is `ACTION_REQUIRED`.
     #   @return [String]
     #
     # @!attribute [rw] status_reason
-    #   The reason for the publisher's current status, such as why
-    #   verification failed. Present only when a reason is available.
+    #   The reason for the publisher's current status. Present only when a
+    #   reason is available.
     #   @return [String]
     #
     # @!attribute [rw] domain_challenge
-    #   Server-generated DNS-01 challenge the caller must publish to prove
-    #   ownership.
+    #   The new DNS TXT record to create to verify that you control the
+    #   publisher's domain.
     #   @return [Types::DomainChallenge]
     #
     # @!attribute [rw] tags
@@ -4381,16 +4870,7 @@ module Aws::AgentRegistryControl
     #   @return [Time]
     #
     # @!attribute [rw] publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so
-    #   the region field is empty; the resource segment carries the
-    #   identifier value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level
-    #   c2j plugin runs to preserve @idempotencyToken) showing the correct
-    #   shape name. GlobalCP renames this to `identifierArn` in its own
-    #   coral-export projection.
+    #   The Amazon Resource Name (ARN) of the publisher.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ValidatePublisherResponse AWS API Documentation
@@ -4405,7 +4885,7 @@ module Aws::AgentRegistryControl
       :created_at,
       :updated_at,
       :publisher_arn)
-      SENSITIVE = []
+      SENSITIVE = [:status_reason]
       include Aws::Structure
     end
 

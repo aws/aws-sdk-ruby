@@ -1,0 +1,2062 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::Assurance
+  module Types
+
+    class AcceptInvitationInput
+      attr_accessor environment_arn: ::String
+      SENSITIVE: []
+    end
+
+    class AcceptInvitationOutput
+      attr_accessor status: ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED")
+      SENSITIVE: []
+    end
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AccountOutcome
+      attr_accessor account_id: ::String
+      attr_accessor outcome_percentage: ::Float
+      attr_accessor findings_summary: ::String
+      SENSITIVE: [:findings_summary]
+    end
+
+    class ActionCallDetail
+      attr_accessor service: ::String
+      attr_accessor api: ::String
+      attr_accessor success_count: ::Integer
+      attr_accessor failure_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class AnnotationSummary
+      attr_accessor environment: ::String
+      attr_accessor evidence_id: ::String
+      attr_accessor evidence_version: ::Integer
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor assessment_id: ::String
+      SENSITIVE: []
+    end
+
+    class AssessmentFilter
+      attr_accessor name: ("framework" | "framework-version" | "control-id" | "assessment-id" | "status")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class AssessmentJournalRecord
+      attr_accessor record_id: ::String
+      attr_accessor record_type: ("phase_start" | "narrative" | "thinking" | "tool_start" | "tool_result" | "executed_scan_plan" | "error")
+      attr_accessor phase: ("gathering_context" | "evaluating" | "auditor" | "finalising" | "needs_input" | "failed")
+      attr_accessor created_at: ::Time
+      attr_accessor content: ::String
+      attr_accessor invocation_id: ::String
+      SENSITIVE: []
+    end
+
+    class AssessmentOutcomeDataPoint
+      attr_accessor timestamp: ::Time
+      attr_accessor outcomes: ::Array[Types::AssessmentOutcomeEntry]
+      SENSITIVE: []
+    end
+
+    class AssessmentOutcomeEntry
+      attr_accessor control_id: ::String
+      attr_accessor outcome_percentage: ::Float
+      SENSITIVE: []
+    end
+
+    class AssessmentSummary
+      attr_accessor assessment_id: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor project: ::String
+      attr_accessor status: ("SCHEDULED" | "IN_PROGRESS" | "NEEDS_ATTENTION" | "FINISHED" | "NOT_APPLICABLE" | "ERROR" | "USER_ERROR")
+      attr_accessor outcome_percentage: ::Float
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor trigger: ("SCHEDULE" | "DETECTED_CHANGE" | "USER_ACTION")
+      SENSITIVE: []
+    end
+
+    class AssignPermissionSetInput
+      attr_accessor environment_arn: ::String
+      attr_accessor principal_type: ("USER" | "GROUP")
+      attr_accessor principal_id: ::String
+      attr_accessor permission_set_id: ::String
+      attr_accessor scopes: ::Array[Types::AssignmentScope]
+      SENSITIVE: []
+    end
+
+    class AssignPermissionSetOutput
+      attr_accessor assignment_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class AssignmentScope
+      attr_accessor type: ("ENVIRONMENT" | "PROJECT")
+      attr_accessor id: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetCommentError
+      attr_accessor key: Types::CommentKey
+      attr_accessor code: ::String
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetCommentInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor keys: ::Array[Types::CommentKey]
+      SENSITIVE: []
+    end
+
+    class BatchGetCommentOutput
+      attr_accessor comments: ::Array[Types::Comment]
+      attr_accessor errors: ::Array[Types::BatchGetCommentError]
+      SENSITIVE: []
+    end
+
+    class BatchGetControlError
+      attr_accessor key: Types::ControlKey
+      attr_accessor code: ::String
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetControlInput
+      attr_accessor environment_arn: ::String
+      attr_accessor keys: ::Array[Types::ControlKey]
+      SENSITIVE: []
+    end
+
+    class BatchGetControlOutput
+      attr_accessor controls: ::Array[Types::Control]
+      attr_accessor errors: ::Array[Types::BatchGetControlError]
+      SENSITIVE: []
+    end
+
+    class BatchGetTaskError
+      attr_accessor key: Types::TaskKey
+      attr_accessor code: ::String
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetTaskInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor keys: ::Array[Types::TaskKey]
+      SENSITIVE: []
+    end
+
+    class BatchGetTaskOutput
+      attr_accessor tasks: ::Array[Types::Task]
+      attr_accessor errors: ::Array[Types::BatchGetTaskError]
+      SENSITIVE: []
+    end
+
+    class ChatChunkEvent
+      attr_accessor message: ::String
+      attr_accessor event_type: untyped
+      SENSITIVE: [:message]
+    end
+
+    class ChatErrorEvent
+      attr_accessor message: ::String
+      attr_accessor event_type: untyped
+      SENSITIVE: []
+    end
+
+    class ChatInput
+      attr_accessor message: ::String
+      attr_accessor session_id: ::String
+      attr_accessor environment_arn: ::String
+      attr_accessor expected_sequence_number: ::Integer
+      SENSITIVE: [:message]
+    end
+
+    class ChatMessage
+      attr_accessor author: ("user" | "agent")
+      attr_accessor content: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor sequence_number: ::Integer
+      SENSITIVE: [:content]
+    end
+
+    class ChatOutput
+      attr_accessor event_stream: Types::ChatEventStream
+      attr_accessor session_id: ::String
+      attr_accessor sequence_number: ::Integer
+      SENSITIVE: []
+    end
+
+    class ChatResponseEvent
+      attr_accessor event_type: untyped
+      SENSITIVE: []
+    end
+
+    class ChatSessionSummary
+      attr_accessor session_id: ::String
+      attr_accessor last_message_at: ::Time
+      attr_accessor sequence_number: ::Integer
+      SENSITIVE: []
+    end
+
+    class ChatToolCallEvent
+      attr_accessor message: ::String
+      attr_accessor event_description: ::String
+      attr_accessor event_type: untyped
+      SENSITIVE: [:message]
+    end
+
+    class Comment
+      attr_accessor environment: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor task_id: ::String
+      attr_accessor comment_id: ::String
+      attr_accessor content: ::String
+      attr_accessor added_by: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:content]
+    end
+
+    class CommentFilter
+      attr_accessor name: ("task-id")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class CommentKey
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor comment_id: ::String
+      SENSITIVE: []
+    end
+
+    class CommentSummary
+      attr_accessor environment: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor task_id: ::String
+      attr_accessor comment_id: ::String
+      SENSITIVE: []
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ConnectionFilter
+      attr_accessor name: ("connection-type")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class ConnectionItem
+      attr_accessor id: ::String
+      attr_accessor kind: ("REPOSITORY" | "SITE" | "LIBRARY" | "FOLDER" | "FILE")
+      attr_accessor name: ::String
+      attr_accessor url: ::String
+      attr_accessor size_bytes: ::Integer
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:id, :name, :url]
+    end
+
+    class ConnectionProviderConfig
+      attr_accessor s3: Types::S3ConnectionConfig
+      attr_accessor github: Types::GitHubConnectionConfig
+      attr_accessor sharepoint: Types::SharePointConnectionConfig
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class S3 < ConnectionProviderConfig
+      end
+      class Github < ConnectionProviderConfig
+      end
+      class Sharepoint < ConnectionProviderConfig
+      end
+      class Unknown < ConnectionProviderConfig
+      end
+    end
+
+    class ConnectionProviderKey
+      attr_accessor s3: Types::S3ConnectionKey
+      attr_accessor github: Types::GitHubConnectionKey
+      attr_accessor sharepoint: Types::SharePointConnectionKey
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class S3 < ConnectionProviderKey
+      end
+      class Github < ConnectionProviderKey
+      end
+      class Sharepoint < ConnectionProviderKey
+      end
+      class Unknown < ConnectionProviderKey
+      end
+    end
+
+    class Control
+      attr_accessor type: ("MANAGED" | "CUSTOM")
+      attr_accessor framework: ::String
+      attr_accessor control_id: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor group_id: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor requirements: ::Array[Types::Requirement]
+      attr_accessor control_intents: ::Array[::String]
+      attr_accessor workflow_type: ("automated-scan" | "document" | "hybrid")
+      attr_accessor status: ("ACTIVE" | "PENDING" | "PRE_PROD")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ControlGroup
+      attr_accessor type: ("MANAGED" | "CUSTOM")
+      attr_accessor framework: ::String
+      attr_accessor control_id: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("ACTIVE" | "PENDING" | "PRE_PROD")
+      SENSITIVE: []
+    end
+
+    class ControlGroupSummary
+      attr_accessor type: ("MANAGED" | "CUSTOM")
+      attr_accessor control_id: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("ACTIVE" | "PENDING" | "PRE_PROD")
+      SENSITIVE: []
+    end
+
+    class ControlKey
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      SENSITIVE: []
+    end
+
+    class ControlReference
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      SENSITIVE: []
+    end
+
+    class ControlReferenceDetail
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor link_source: ("AUTO" | "MANUAL")
+      SENSITIVE: []
+    end
+
+    class ControlSummary
+      attr_accessor type: ("MANAGED" | "CUSTOM")
+      attr_accessor control_id: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor workflow_type: ("automated-scan" | "document" | "hybrid")
+      attr_accessor status: ("ACTIVE" | "PENDING" | "PRE_PROD")
+      SENSITIVE: []
+    end
+
+    class CreateCommentInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor task_id: ::String
+      attr_accessor content: ::String
+      SENSITIVE: [:content]
+    end
+
+    class CreateCommentOutput
+      attr_accessor comment_id: ::String
+      SENSITIVE: []
+    end
+
+    class CreateControlGroupInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor display_order: ::Integer
+      SENSITIVE: []
+    end
+
+    class CreateControlGroupOutput < Aws::EmptyStructure
+    end
+
+    class CreateControlInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor parent_control_id: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor requirements: ::Array[Types::Requirement]
+      attr_accessor display_order: ::Integer
+      attr_accessor control_intents: ::Array[::String]
+      attr_accessor workflow_type: ("automated-scan" | "document" | "hybrid")
+      SENSITIVE: []
+    end
+
+    class CreateControlOutput < Aws::EmptyStructure
+    end
+
+    class CreateEnvironmentConnectionInput
+      attr_accessor environment_arn: ::String
+      attr_accessor provider_config: Types::ConnectionProviderConfig
+      SENSITIVE: []
+    end
+
+    class CreateEnvironmentConnectionOutput
+      attr_accessor status: ("ACTIVE" | "PENDING")
+      attr_accessor authorization_url: ::String
+      SENSITIVE: [:authorization_url]
+    end
+
+    class CreateEnvironmentInput
+      attr_accessor environment_name: ::String
+      attr_accessor description: ::String
+      attr_accessor domain_prefix: ::String
+      attr_accessor operator_role: ::String
+      attr_accessor identity_store: Types::IdentityStoreConfig
+      attr_accessor kms_key_arn: ::String
+      attr_accessor regions: ::Array[::String]
+      attr_accessor environment_scope: ("ORGANIZATION" | "SINGLE_ACCOUNT")
+      attr_accessor organizational_unit_ids: ::Array[::String]
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateEnvironmentOutput
+      attr_accessor environment_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CreateFrameworkInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
+    class CreateFrameworkOutput
+      attr_accessor framework: Types::Framework
+      SENSITIVE: []
+    end
+
+    class CreateInvitationInput
+      attr_accessor environment_arn: ::String
+      attr_accessor invitee_account_id: ::String
+      SENSITIVE: []
+    end
+
+    class CreateInvitationOutput
+      attr_accessor status: ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED")
+      attr_accessor expires_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CreatePermissionSetInput
+      attr_accessor environment_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor permissions: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class CreatePermissionSetOutput
+      attr_accessor permission_set_id: ::String
+      SENSITIVE: []
+    end
+
+    class CreateProjectInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor resource_filters: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class CreateProjectOutput
+      attr_accessor project: ::String
+      attr_accessor resource_filters: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class DeleteCommentInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor comment_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteCommentOutput < Aws::EmptyStructure
+    end
+
+    class DeleteControlGroupInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteControlGroupOutput < Aws::EmptyStructure
+    end
+
+    class DeleteControlInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteControlOutput < Aws::EmptyStructure
+    end
+
+    class DeleteEnvironmentConnectionInput
+      attr_accessor environment_arn: ::String
+      attr_accessor connection_id: ::String
+      attr_accessor provider_config: Types::ConnectionProviderKey
+      SENSITIVE: []
+    end
+
+    class DeleteEnvironmentConnectionOutput < Aws::EmptyStructure
+    end
+
+    class DeleteEnvironmentInput
+      attr_accessor environment_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteEnvironmentOutput < Aws::EmptyStructure
+    end
+
+    class DeleteEvidenceInput
+      attr_accessor environment_arn: ::String
+      attr_accessor evidence_id: ::String
+      attr_accessor project: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteEvidenceOutput < Aws::EmptyStructure
+    end
+
+    class DeleteFrameworkInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteFrameworkOutput < Aws::EmptyStructure
+    end
+
+    class DeleteInvitationInput
+      attr_accessor environment_arn: ::String
+      attr_accessor invitee_account_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteInvitationOutput < Aws::EmptyStructure
+    end
+
+    class DeletePermissionSetInput
+      attr_accessor environment_arn: ::String
+      attr_accessor permission_set_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeletePermissionSetOutput < Aws::EmptyStructure
+    end
+
+    class DeleteProjectInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteProjectOutput
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class DeregisterOrganizationDelegatedAdminInput
+      attr_accessor account_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeregisterOrganizationDelegatedAdminOutput
+      attr_accessor account_id: ::String
+      attr_accessor organization_id: ::String
+      SENSITIVE: []
+    end
+
+    class DisableFrameworkInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor project: ::String
+      SENSITIVE: []
+    end
+
+    class DisableFrameworkOutput
+      attr_accessor environment: ::String
+      attr_accessor framework: ::String
+      attr_accessor project: ::String
+      SENSITIVE: []
+    end
+
+    class DiscoveredResource
+      attr_accessor resource_identifier: ::String
+      attr_accessor resource_type: ::String
+      attr_accessor account_id: ::String
+      attr_accessor region: ::String
+      SENSITIVE: []
+    end
+
+    class EnableFrameworkInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor project: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor assessment_mode: ("SCHEDULED" | "CONTINUOUS")
+      SENSITIVE: []
+    end
+
+    class EnableFrameworkOutput
+      attr_accessor environment: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor project: ::String
+      attr_accessor type: ("MANAGED" | "CUSTOM")
+      attr_accessor assessment_mode: ("SCHEDULED" | "CONTINUOUS")
+      SENSITIVE: []
+    end
+
+    class EnabledFrameworkFilter
+      attr_accessor name: ("framework" | "framework-version" | "project" | "type")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class EnabledFrameworkSummary
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor assessment_mode: ("SCHEDULED" | "CONTINUOUS")
+      attr_accessor project: ::String
+      attr_accessor type: ("MANAGED" | "CUSTOM")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class Environment
+      attr_accessor environment_id: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor environment_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor identity_store: Types::IdentityStoreInfo
+      attr_accessor domain_prefix: ::String
+      attr_accessor service_role: ::String
+      attr_accessor operator_role: ::String
+      attr_accessor kms_key_arn: ::String
+      attr_accessor status: ("CREATED")
+      attr_accessor regions: ::Array[::String]
+      attr_accessor environment_scope: ("ORGANIZATION" | "SINGLE_ACCOUNT")
+      attr_accessor organizational_unit_ids: ::Array[::String]
+      attr_accessor evidence_location: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class EnvironmentConnectionSummary
+      attr_accessor connection_type: ("s3" | "github" | "sharepoint")
+      attr_accessor status: ("ACTIVE" | "PENDING")
+      attr_accessor connection_id: ::String
+      attr_accessor s3: Types::S3ConnectionDetails
+      attr_accessor github: Types::GitHubConnectionDetails
+      attr_accessor sharepoint: Types::SharePointConnectionDetails
+      attr_accessor created_at: ::Time
+      SENSITIVE: []
+    end
+
+    class EnvironmentLookup
+      attr_accessor environment_arn: ::String
+      attr_accessor domain: ::String
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class EnvironmentArn < EnvironmentLookup
+      end
+      class Domain < EnvironmentLookup
+      end
+      class Unknown < EnvironmentLookup
+      end
+    end
+
+    class EnvironmentSummary
+      attr_accessor environment_id: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor environment_arn: ::String
+      attr_accessor status: ("CREATED")
+      SENSITIVE: []
+    end
+
+    class EvidenceFilter
+      attr_accessor name: ("evidence-id" | "status" | "framework" | "framework-version" | "control-id" | "purpose" | "connection-type")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class EvidenceSummary
+      attr_accessor evidence_id: ::String
+      attr_accessor version: ::Integer
+      attr_accessor title: ::String
+      attr_accessor project: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor status: ("VALID" | "SCANNING" | "QUARANTINED" | "SCAN_FAILED" | "NOT_AUTO_ANALYZED" | "VALID_AUTO_ANALYZED")
+      attr_accessor linked_controls: ::Array[Types::ControlReferenceDetail]
+      attr_accessor uploaded_by: ::String
+      attr_accessor connection_type: ("s3" | "github" | "sharepoint")
+      attr_accessor link_mode: ("AUTO" | "MANUAL" | "DISABLED")
+      attr_accessor purpose: ("CONTROL_EVIDENCE" | "SCAN_EVIDENCE" | "FRAMEWORK_SOURCE")
+      attr_accessor last_auto_analysis_started_at: ::Time
+      SENSITIVE: [:title]
+    end
+
+    class Framework
+      attr_accessor type: ("MANAGED" | "CUSTOM")
+      attr_accessor framework_name: ::String
+      attr_accessor environment: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("ACTIVE" | "PENDING" | "PRE_PROD")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class FrameworkSummary
+      attr_accessor type: ("MANAGED" | "CUSTOM")
+      attr_accessor framework: ::String
+      attr_accessor environment: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor title: ::String
+      attr_accessor status: ("ACTIVE" | "PENDING" | "PRE_PROD")
+      SENSITIVE: []
+    end
+
+    class GetAnnotationInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor assessment_id: ::String
+      attr_accessor evidence_id: ::String
+      attr_accessor evidence_version: ::Integer
+      SENSITIVE: []
+    end
+
+    class GetAnnotationOutput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor assessment_id: ::String
+      attr_accessor evidence_id: ::String
+      attr_accessor evidence_version: ::Integer
+      attr_accessor notes: ::String
+      attr_accessor created_at: ::Time
+      SENSITIVE: [:notes]
+    end
+
+    class GetAssessmentInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor project: ::String
+      attr_accessor assessment_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetAssessmentOutput
+      attr_accessor assessment_id: ::String
+      attr_accessor environment: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor project: ::String
+      attr_accessor status: ("SCHEDULED" | "IN_PROGRESS" | "NEEDS_ATTENTION" | "FINISHED" | "NOT_APPLICABLE" | "ERROR" | "USER_ERROR")
+      attr_accessor result: ::String
+      attr_accessor outcome_percentage: ::Float
+      attr_accessor context: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor organization_summary: Types::OrganizationSummary
+      attr_accessor trigger: ("SCHEDULE" | "DETECTED_CHANGE" | "USER_ACTION")
+      SENSITIVE: [:result]
+    end
+
+    class GetAssessmentReportContentInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor export_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetAssessmentReportContentOutput
+      attr_accessor content: ::String
+      attr_accessor content_type: ("application/pdf")
+      SENSITIVE: [:content]
+    end
+
+    class GetAssessmentReportExportInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor export_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetAssessmentReportExportOutput
+      attr_accessor export_id: ::String
+      attr_accessor status: ("QUEUED" | "IN_PROGRESS" | "COMPLETED" | "FAILED")
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor control_ids: ::Array[::String]
+      attr_accessor failure_reason: ("SYSTEM_ERROR" | "ENCRYPTED_CONTENT_UNREADABLE")
+      attr_accessor failure_message: ::String
+      SENSITIVE: [:failure_message]
+    end
+
+    class GetChatMessagesInput
+      attr_accessor environment_arn: ::String
+      attr_accessor session_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetChatMessagesOutput
+      attr_accessor messages: ::Array[Types::ChatMessage]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetCommentInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor comment_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetCommentOutput
+      attr_accessor comment: Types::Comment
+      SENSITIVE: []
+    end
+
+    class GetControlGroupInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor control_id: ::String
+      attr_accessor framework_version: ::String
+      SENSITIVE: []
+    end
+
+    class GetControlGroupOutput
+      attr_accessor control_group: Types::ControlGroup
+      SENSITIVE: []
+    end
+
+    class GetControlInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor control_id: ::String
+      attr_accessor framework_version: ::String
+      SENSITIVE: []
+    end
+
+    class GetControlOutput
+      attr_accessor control: Types::Control
+      SENSITIVE: []
+    end
+
+    class GetControlStatusInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetControlStatusOutput
+      attr_accessor control_id: ::String
+      attr_accessor control_group_id: ::String
+      attr_accessor status: ("COMPLIANT" | "NEEDS_ATTENTION" | "NOT_APPLICABLE" | "NOT_ASSESSED")
+      attr_accessor outcome_percentage: ::Float
+      attr_accessor applicable_requirement_count: ::Integer
+      attr_accessor excluded_requirement_count: ::Integer
+      attr_accessor status_override: Types::StatusOverride
+      attr_accessor last_assessment_id: ::String
+      attr_accessor last_assessed_at: ::Time
+      attr_accessor last_assessment_status: ("SCHEDULED" | "IN_PROGRESS" | "NEEDS_ATTENTION" | "FINISHED" | "NOT_APPLICABLE" | "ERROR" | "USER_ERROR")
+      attr_accessor requirement_statuses: ::Array[Types::RequirementStatus]
+      SENSITIVE: []
+    end
+
+    class GetEnvironmentInput
+      attr_accessor lookup: Types::EnvironmentLookup
+      SENSITIVE: []
+    end
+
+    class GetEnvironmentOutput
+      attr_accessor environment: Types::Environment
+      SENSITIVE: []
+    end
+
+    class GetEvidenceContentInput
+      attr_accessor environment_arn: ::String
+      attr_accessor evidence_id: ::String
+      attr_accessor evidence_version: ::Integer
+      attr_accessor project: ::String
+      SENSITIVE: []
+    end
+
+    class GetEvidenceContentOutput
+      attr_accessor content: ::String
+      attr_accessor content_type: ::String
+      attr_accessor title: ::String
+      attr_accessor checksum: ::String
+      attr_accessor version: ::Integer
+      SENSITIVE: [:content, :title]
+    end
+
+    class GetEvidenceInput
+      attr_accessor environment_arn: ::String
+      attr_accessor evidence_id: ::String
+      attr_accessor evidence_version: ::Integer
+      attr_accessor project: ::String
+      SENSITIVE: []
+    end
+
+    class GetEvidenceOutput
+      attr_accessor evidence_id: ::String
+      attr_accessor version: ::Integer
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor status: ("VALID" | "SCANNING" | "QUARANTINED" | "SCAN_FAILED" | "NOT_AUTO_ANALYZED" | "VALID_AUTO_ANALYZED")
+      attr_accessor checksum: ::String
+      attr_accessor reference: ::String
+      attr_accessor linked_controls: ::Array[Types::ControlReferenceDetail]
+      attr_accessor uploaded_by: ::String
+      attr_accessor link_mode: ("AUTO" | "MANUAL" | "DISABLED")
+      attr_accessor purpose: ("CONTROL_EVIDENCE" | "SCAN_EVIDENCE" | "FRAMEWORK_SOURCE")
+      attr_accessor last_auto_analysis_started_at: ::Time
+      SENSITIVE: [:title, :description, :reference]
+    end
+
+    class GetFrameworkInput
+      attr_accessor framework: ::String
+      attr_accessor environment_arn: ::String
+      attr_accessor framework_version: ::String
+      SENSITIVE: []
+    end
+
+    class GetFrameworkOutput
+      attr_accessor framework: Types::Framework
+      SENSITIVE: []
+    end
+
+    class GetInvitationInput
+      attr_accessor environment_arn: ::String
+      attr_accessor invitee_account_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetInvitationOutput
+      attr_accessor environment_arn: ::String
+      attr_accessor invitee_account_id: ::String
+      attr_accessor status: ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED")
+      attr_accessor role_arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor expires_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetPermissionSetInput
+      attr_accessor environment_arn: ::String
+      attr_accessor permission_set_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetPermissionSetOutput
+      attr_accessor permission_set: Types::PermissionSetDetail
+      SENSITIVE: []
+    end
+
+    class GetProjectInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      SENSITIVE: []
+    end
+
+    class GetProjectOutput
+      attr_accessor project: ::String
+      attr_accessor resource_filters: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class GetResourceActivitiesQueryResultsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor query_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class GetResourceActivitiesQueryResultsOutput
+      attr_accessor status: ("RUNNING" | "COMPLETE" | "FAILED" | "EXPIRED")
+      attr_accessor entries: ::Array[Types::ResourceActivitiesEntry]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetTaskInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor task_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetTaskOutput
+      attr_accessor task: Types::Task
+      SENSITIVE: []
+    end
+
+    class GitHubConnectionConfig
+      attr_accessor account: ::String
+      SENSITIVE: []
+    end
+
+    class GitHubConnectionDetails
+      attr_accessor account: ::String
+      SENSITIVE: []
+    end
+
+    class GitHubConnectionKey
+      attr_accessor account: ::String
+      SENSITIVE: []
+    end
+
+    class IdentityStoreConfig
+      attr_accessor instance_arn: ::String
+      attr_accessor identity_center_role: ::String
+      SENSITIVE: []
+    end
+
+    class IdentityStoreInfo
+      attr_accessor application_arn: ::String
+      attr_accessor instance_arn: ::String
+      attr_accessor region: ::String
+      attr_accessor identity_center_role: ::String
+      SENSITIVE: []
+    end
+
+    class IdentityStoreUpdate
+      attr_accessor config: Types::IdentityStoreConfig
+      attr_accessor disabled: bool
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Config < IdentityStoreUpdate
+      end
+      class Disabled < IdentityStoreUpdate
+      end
+      class Unknown < IdentityStoreUpdate
+      end
+    end
+
+    class InboundInvitationSummary
+      attr_accessor environment_arn: ::String
+      attr_accessor status: ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED")
+      attr_accessor expires_at: ::Time
+      SENSITIVE: []
+    end
+
+    class IntegrityException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class InvitationSummary
+      attr_accessor invitee_account_id: ::String
+      attr_accessor status: ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED")
+      attr_accessor expires_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ListAssessmentAnnotationsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor assessment_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAssessmentAnnotationsOutput
+      attr_accessor annotations: ::Array[Types::AnnotationSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAssessmentJournalRecordsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor assessment_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListAssessmentJournalRecordsOutput
+      attr_accessor records: ::Array[Types::AssessmentJournalRecord]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAssessmentOutcomesInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor resource_identifier: ::String
+      attr_accessor aggregation_level: ("FRAMEWORK" | "CONTROL")
+      attr_accessor start_time: ::Time
+      attr_accessor end_time: ::Time
+      attr_accessor period: ("ONE_HOUR" | "ONE_DAY")
+      attr_accessor statistic: ("LAST" | "MAX" | "MIN" | "AVG")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAssessmentOutcomesOutput
+      attr_accessor assessment_outcomes: ::Array[Types::AssessmentOutcomeDataPoint]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAssessmentsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor filters: ::Array[Types::AssessmentFilter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAssessmentsOutput
+      attr_accessor assessments: ::Array[Types::AssessmentSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListChatSessionsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListChatSessionsOutput
+      attr_accessor sessions: ::Array[Types::ChatSessionSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCommentsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor filters: ::Array[Types::CommentFilter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCommentsOutput
+      attr_accessor comments: ::Array[Types::CommentSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListConnectionItemsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor connection_id: ::String
+      attr_accessor provider_config: Types::ConnectionProviderKey
+      attr_accessor parent_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: [:parent_id]
+    end
+
+    class ListConnectionItemsOutput
+      attr_accessor items: ::Array[Types::ConnectionItem]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListControlGroupsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListControlGroupsOutput
+      attr_accessor control_groups: ::Array[Types::ControlGroupSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListControlResourcesInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor project: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListControlResourcesOutput
+      attr_accessor resources: ::Array[Types::DiscoveredResource]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListControlsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_group_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListControlsOutput
+      attr_accessor controls: ::Array[Types::ControlSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDiscoveredResourcesInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor account_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDiscoveredResourcesOutput
+      attr_accessor resource_identifiers: ::Array[Types::DiscoveredResource]
+      attr_accessor coverage: ("COMPLETE" | "PARTIAL")
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEnabledFrameworksInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor filters: ::Array[Types::EnabledFrameworkFilter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEnabledFrameworksOutput
+      attr_accessor enabled_frameworks: ::Array[Types::EnabledFrameworkSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEnvironmentConnectionsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor filters: ::Array[Types::ConnectionFilter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEnvironmentConnectionsOutput
+      attr_accessor items: ::Array[Types::EnvironmentConnectionSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEnvironmentsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEnvironmentsOutput
+      attr_accessor environments: ::Array[Types::EnvironmentSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEvidenceAnnotationsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor evidence_id: ::String
+      attr_accessor evidence_version: ::Integer
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEvidenceAnnotationsOutput
+      attr_accessor annotations: ::Array[Types::AnnotationSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEvidenceInput
+      attr_accessor environment_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor project: ::String
+      attr_accessor filters: ::Array[Types::EvidenceFilter]
+      SENSITIVE: []
+    end
+
+    class ListEvidenceOutput
+      attr_accessor evidence: ::Array[Types::EvidenceSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListFrameworksInput
+      attr_accessor type: ("MANAGED" | "CUSTOM")
+      attr_accessor environment_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListFrameworksOutput
+      attr_accessor frameworks: ::Array[Types::FrameworkSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListInboundInvitationsInput
+      attr_accessor status: ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListInboundInvitationsOutput
+      attr_accessor invitation_summaries: ::Array[Types::InboundInvitationSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListOutboundInvitationsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor status: ("PENDING" | "ACTIVE" | "REJECTED" | "REVOKED" | "EXPIRED")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListOutboundInvitationsOutput
+      attr_accessor invitation_summaries: ::Array[Types::InvitationSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPermissionSetAssignmentsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPermissionSetAssignmentsOutput
+      attr_accessor assignments: ::Array[Types::PermissionSetAssignment]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPermissionSetsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPermissionSetsOutput
+      attr_accessor permission_sets: ::Array[Types::PermissionSetSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListProjectsInput
+      attr_accessor environment_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListProjectsOutput
+      attr_accessor projects: ::Array[Types::ProjectSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceInput
+      attr_accessor resource_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceOutput
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class ListTaskHistoryInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor task_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTaskHistoryOutput
+      attr_accessor history: ::Array[Types::TaskHistoryEntry]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTasksInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor filters: ::Array[Types::TaskFilter]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTasksOutput
+      attr_accessor tasks: ::Array[Types::TaskSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class OrganizationSummary
+      attr_accessor total_accounts: ::Integer
+      attr_accessor evaluated_accounts: ::Integer
+      attr_accessor passed_count: ::Integer
+      attr_accessor failed_count: ::Integer
+      attr_accessor partially_passed_count: ::Integer
+      attr_accessor not_applicable_count: ::Integer
+      attr_accessor failed_run_count: ::Integer
+      attr_accessor lowest_scoring_accounts: ::Array[Types::AccountOutcome]
+      SENSITIVE: []
+    end
+
+    class OrganizationalUnitIdsUpdate
+      attr_accessor organizational_unit_ids: ::Array[::String]
+      attr_accessor cleared: bool
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class OrganizationalUnitIds < OrganizationalUnitIdsUpdate
+      end
+      class Cleared < OrganizationalUnitIdsUpdate
+      end
+      class Unknown < OrganizationalUnitIdsUpdate
+      end
+    end
+
+    class PermissionSetAssignment
+      attr_accessor assignment_id: ::String
+      attr_accessor principal_type: ("USER" | "GROUP")
+      attr_accessor principal_id: ::String
+      attr_accessor permission_set_id: ::String
+      attr_accessor scope_type: ("ENVIRONMENT" | "PROJECT")
+      attr_accessor scope_id: ::String
+      attr_accessor created_at: ::Time
+      SENSITIVE: []
+    end
+
+    class PermissionSetDetail
+      attr_accessor permission_set_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor permissions: ::Array[::String]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class PermissionSetSummary
+      attr_accessor permission_set_id: ::String
+      attr_accessor name: ::String
+      attr_accessor permission_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class ProjectSummary
+      attr_accessor project: ::String
+      SENSITIVE: []
+    end
+
+    class PublishFrameworkInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      SENSITIVE: []
+    end
+
+    class PublishFrameworkOutput
+      attr_accessor framework: Types::Framework
+      SENSITIVE: []
+    end
+
+    class PutControlStatusOverrideInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor requirement_id: ::String
+      attr_accessor type: ("NOT_APPLICABLE" | "NONE")
+      attr_accessor justification: ::String
+      SENSITIVE: [:justification]
+    end
+
+    class PutControlStatusOverrideOutput
+      attr_accessor status_override: Types::StatusOverride
+      SENSITIVE: []
+    end
+
+    class PutEvidenceInput
+      attr_accessor environment_arn: ::String
+      attr_accessor content: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor evidence_id: ::String
+      attr_accessor content_mime_type: ::String
+      attr_accessor project: ::String
+      attr_accessor reference: ::String
+      attr_accessor connection_id: ::String
+      attr_accessor control_references: ::Array[Types::ControlReference]
+      attr_accessor link_mode: ("AUTO" | "MANUAL" | "DISABLED")
+      attr_accessor purpose: ("CONTROL_EVIDENCE" | "SCAN_EVIDENCE" | "FRAMEWORK_SOURCE")
+      SENSITIVE: [:content, :title, :description, :reference]
+    end
+
+    class PutEvidenceOutput
+      attr_accessor evidence_id: ::String
+      attr_accessor version: ::Integer
+      SENSITIVE: []
+    end
+
+    class RegisterOrganizationDelegatedAdminInput
+      attr_accessor account_id: ::String
+      SENSITIVE: []
+    end
+
+    class RegisterOrganizationDelegatedAdminOutput
+      attr_accessor account_id: ::String
+      attr_accessor organization_id: ::String
+      SENSITIVE: []
+    end
+
+    class RejectInvitationInput
+      attr_accessor environment_arn: ::String
+      SENSITIVE: []
+    end
+
+    class RejectInvitationOutput < Aws::EmptyStructure
+    end
+
+    class Requirement
+      attr_accessor id: ::String
+      attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
+    class RequirementStatus
+      attr_accessor requirement_id: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("met" | "partial" | "not_met" | "not_applicable" | "unable_to_assess")
+      attr_accessor status_override: Types::StatusOverride
+      attr_accessor rationale: ::String
+      attr_accessor task_id: ::String
+      SENSITIVE: [:rationale]
+    end
+
+    class ResourceActivitiesEntry
+      attr_accessor action_detail: Types::ActionCallDetail
+      attr_accessor resource_detail: Types::ResourceCallDetail
+      attr_accessor session_detail: Types::SessionDetail
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class ActionDetail < ResourceActivitiesEntry
+      end
+      class ResourceDetail < ResourceActivitiesEntry
+      end
+      class SessionDetail < ResourceActivitiesEntry
+      end
+      class Unknown < ResourceActivitiesEntry
+      end
+    end
+
+    class ResourceActivitiesFilter
+      attr_accessor name: ("sessionId")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class ResourceCallDetail
+      attr_accessor resource_type: ::String
+      attr_accessor arn: ::String
+      attr_accessor access_type: ("WRITE" | "READ")
+      attr_accessor success_count: ::Integer
+      attr_accessor failure_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class ResourceNotFoundException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class RevokePermissionSetInput
+      attr_accessor environment_arn: ::String
+      attr_accessor assignment_id: ::String
+      SENSITIVE: []
+    end
+
+    class RevokePermissionSetOutput < Aws::EmptyStructure
+    end
+
+    class S3ConnectionConfig
+      attr_accessor source_uri: ::String
+      attr_accessor expected_bucket_owner: ::String
+      SENSITIVE: []
+    end
+
+    class S3ConnectionDetails
+      attr_accessor source_uri: ::String
+      attr_accessor expected_bucket_owner: ::String
+      SENSITIVE: []
+    end
+
+    class S3ConnectionKey
+      attr_accessor source_uri: ::String
+      SENSITIVE: []
+    end
+
+    class ServiceQuotaExceededException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class SessionDetail
+      attr_accessor session_id: ::String
+      SENSITIVE: []
+    end
+
+    class SharePointConnectionConfig
+      attr_accessor tenant_id: ::String
+      attr_accessor sites: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class SharePointConnectionDetails
+      attr_accessor tenant_id: ::String
+      attr_accessor site_url: ::String
+      attr_accessor sites: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class SharePointConnectionKey
+      attr_accessor tenant_id: ::String
+      SENSITIVE: []
+    end
+
+    class StartAssessmentInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor project: ::String
+      attr_accessor context: ::String
+      SENSITIVE: []
+    end
+
+    class StartAssessmentOutput
+      attr_accessor assessment_id: ::String
+      SENSITIVE: []
+    end
+
+    class StartAssessmentReportExportInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class StartAssessmentReportExportOutput
+      attr_accessor export_id: ::String
+      SENSITIVE: []
+    end
+
+    class StartResourceActivitiesQueryInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor actor_arn: ::String
+      attr_accessor start_time: ::Time
+      attr_accessor end_time: ::Time
+      attr_accessor aggregation_levels: ::Array[("ACTION" | "RESOURCE" | "SESSION")]
+      attr_accessor filters: ::Array[Types::ResourceActivitiesFilter]
+      SENSITIVE: []
+    end
+
+    class StartResourceActivitiesQueryOutput
+      attr_accessor query_id: ::String
+      SENSITIVE: []
+    end
+
+    class StatusOverride
+      attr_accessor type: ("NOT_APPLICABLE" | "NONE")
+      attr_accessor justification: ::String
+      attr_accessor declared_by: ::String
+      attr_accessor declared_at: ::Time
+      SENSITIVE: [:justification]
+    end
+
+    class Tag
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class TagResourceInput
+      attr_accessor resource_arn: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class TagResourceOutput < Aws::EmptyStructure
+    end
+
+    class Task
+      attr_accessor environment: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor task_id: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("OPEN" | "PENDING" | "COMPLETED" | "CANCELLED")
+      attr_accessor created_by: ::String
+      attr_accessor due_at: ::Time
+      attr_accessor priority: ("HIGH" | "MEDIUM" | "LOW")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:description]
+    end
+
+    class TaskFilter
+      attr_accessor name: ("framework" | "framework-version" | "control-id" | "task-id" | "status" | "priority" | "assessment-id")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class TaskHistoryEntry
+      attr_accessor comment: ::String
+      attr_accessor modified_by: ::String
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:comment]
+    end
+
+    class TaskKey
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor task_id: ::String
+      SENSITIVE: []
+    end
+
+    class TaskSummary
+      attr_accessor environment: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor task_id: ::String
+      attr_accessor title: ::String
+      attr_accessor status: ("OPEN" | "PENDING" | "COMPLETED" | "CANCELLED")
+      attr_accessor created_by: ::String
+      attr_accessor assessment_id: ::String
+      attr_accessor due_at: ::Time
+      attr_accessor priority: ("HIGH" | "MEDIUM" | "LOW")
+      SENSITIVE: []
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class UntagResourceInput
+      attr_accessor resource_arn: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UntagResourceOutput < Aws::EmptyStructure
+    end
+
+    class UpdateCommentInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor comment_id: ::String
+      attr_accessor content: ::String
+      SENSITIVE: [:content]
+    end
+
+    class UpdateCommentOutput < Aws::EmptyStructure
+    end
+
+    class UpdateControlGroupInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor display_order: ::Integer
+      SENSITIVE: []
+    end
+
+    class UpdateControlGroupOutput < Aws::EmptyStructure
+    end
+
+    class UpdateControlInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor parent_control_id: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor requirements: ::Array[Types::Requirement]
+      attr_accessor display_order: ::Integer
+      attr_accessor control_intents: ::Array[::String]
+      attr_accessor workflow_type: ("automated-scan" | "document" | "hybrid")
+      SENSITIVE: []
+    end
+
+    class UpdateControlOutput < Aws::EmptyStructure
+    end
+
+    class UpdateEnvironmentInput
+      attr_accessor environment_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor identity_store: Types::IdentityStoreUpdate
+      attr_accessor operator_role: ::String
+      attr_accessor kms_key_arn: ::String
+      attr_accessor regions: ::Array[::String]
+      attr_accessor environment_scope: ("ORGANIZATION" | "SINGLE_ACCOUNT")
+      attr_accessor organizational_unit_ids: Types::OrganizationalUnitIdsUpdate
+      SENSITIVE: []
+    end
+
+    class UpdateEnvironmentOutput < Aws::EmptyStructure
+    end
+
+    class UpdateEvidenceInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor evidence_id: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor add_control_reference_links: ::Array[Types::ControlReference]
+      attr_accessor remove_control_reference_links: ::Array[Types::ControlReference]
+      attr_accessor link_mode: ("AUTO" | "MANUAL" | "DISABLED")
+      SENSITIVE: [:title, :description]
+    end
+
+    class UpdateEvidenceOutput < Aws::EmptyStructure
+    end
+
+    class UpdateFrameworkInput
+      attr_accessor environment_arn: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateFrameworkOutput
+      attr_accessor framework: Types::Framework
+      SENSITIVE: []
+    end
+
+    class UpdatePermissionSetInput
+      attr_accessor environment_arn: ::String
+      attr_accessor permission_set_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor permissions: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UpdatePermissionSetOutput < Aws::EmptyStructure
+    end
+
+    class UpdateProjectInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor resource_filters: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UpdateProjectOutput
+      attr_accessor project: ::String
+      attr_accessor resource_filters: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UpdateTaskInput
+      attr_accessor environment_arn: ::String
+      attr_accessor project: ::String
+      attr_accessor framework: ::String
+      attr_accessor framework_version: ::String
+      attr_accessor control_id: ::String
+      attr_accessor assessment_id: ::String
+      attr_accessor task_id: ::String
+      attr_accessor status: ("OPEN" | "PENDING" | "COMPLETED" | "CANCELLED")
+      attr_accessor due_at: ::Time
+      attr_accessor priority: ("HIGH" | "MEDIUM" | "LOW")
+      SENSITIVE: []
+    end
+
+    class UpdateTaskOutput
+      attr_accessor task: Types::Task
+      SENSITIVE: []
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ChatEventStream < Enumerator[untyped, untyped]
+      def event_types: () -> [:chunk, :tool_call, :response, :chat_error]
+    end
+  end
+end

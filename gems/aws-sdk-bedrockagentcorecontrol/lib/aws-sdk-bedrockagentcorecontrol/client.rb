@@ -741,10 +741,20 @@ module Aws::BedrockAgentCoreControl
     #   minimum amount of memory to allocate to the runtime. You can specify
     #   at most one resource configuration.
     #
+    # @option params [String] :workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of a workload identity template that
+    #   gives the AgentCore Runtime an identity, so that the agent's AWS
+    #   calls carry that identity. The template must be in your own account or
+    #   owned by your organization, and you need the
+    #   `iam:PassWorkloadIdentityTemplate` permission to pass it. Supported
+    #   only on a runtime that uses platform version V2 or the Instances
+    #   compute type. Agent and workload identity is in preview.
+    #
     # @return [Types::CreateAgentRuntimeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateAgentRuntimeResponse#agent_runtime_arn #agent_runtime_arn} => String
     #   * {Types::CreateAgentRuntimeResponse#workload_identity_details #workload_identity_details} => Types::WorkloadIdentityDetails
+    #   * {Types::CreateAgentRuntimeResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #   * {Types::CreateAgentRuntimeResponse#agent_runtime_id #agent_runtime_id} => String
     #   * {Types::CreateAgentRuntimeResponse#agent_runtime_version #agent_runtime_version} => String
     #   * {Types::CreateAgentRuntimeResponse#created_at #created_at} => Time
@@ -943,12 +953,14 @@ module Aws::BedrockAgentCoreControl
     #         minimum_memory_in_mi_b: 1, # required
     #       },
     #     ],
+    #     workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #   })
     #
     # @example Response structure
     #
     #   resp.agent_runtime_arn #=> String
     #   resp.workload_identity_details.workload_identity_arn #=> String
+    #   resp.workload_identity_template_arn #=> String
     #   resp.agent_runtime_id #=> String
     #   resp.agent_runtime_version #=> String
     #   resp.created_at #=> Time
@@ -2172,6 +2184,12 @@ module Aws::BedrockAgentCoreControl
     #   discovery URLs instead of the inbound Host header. Specify this when
     #   clients reach the gateway through your own proxy or custom domain.
     #
+    # @option params [String] :workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   for the gateway. The template defines the workload identity format of
+    #   the gateway and grants permission for the gateway to render the
+    #   workload identity.
+    #
     # @return [Types::CreateGatewayResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateGatewayResponse#gateway_arn #gateway_arn} => String
@@ -2197,6 +2215,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::CreateGatewayResponse#web_acl_arn #web_acl_arn} => String
     #   * {Types::CreateGatewayResponse#waf_configuration #waf_configuration} => Types::WafConfiguration
     #   * {Types::CreateGatewayResponse#domain_override #domain_override} => Types::DomainOverride
+    #   * {Types::CreateGatewayResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -2336,6 +2355,7 @@ module Aws::BedrockAgentCoreControl
     #       default_domain: "PublicDomainName", # required
     #       alternate_domains: ["PublicDomainName"],
     #     },
+    #     workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #   })
     #
     # @example Response structure
@@ -2426,6 +2446,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.domain_override.default_domain #=> String
     #   resp.domain_override.alternate_domains #=> Array
     #   resp.domain_override.alternate_domains[0] #=> String
+    #   resp.workload_identity_template_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreateGateway AWS API Documentation
     #
@@ -3064,7 +3085,7 @@ module Aws::BedrockAgentCoreControl
     #     },
     #     credential_provider_configurations: [
     #       {
-    #         credential_provider_type: "GATEWAY_IAM_ROLE", # required, accepts GATEWAY_IAM_ROLE, OAUTH, API_KEY, CALLER_IAM_CREDENTIALS, JWT_PASSTHROUGH
+    #         credential_provider_type: "GATEWAY_IAM_ROLE", # required, accepts GATEWAY_IAM_ROLE, OAUTH, API_KEY, CALLER_IAM_CREDENTIALS, JWT_PASSTHROUGH, JWT_SVID
     #         credential_provider: {
     #           oauth_credential_provider: {
     #             provider_arn: "OAuthCredentialProviderArn", # required
@@ -3084,6 +3105,10 @@ module Aws::BedrockAgentCoreControl
     #           iam_credential_provider: {
     #             service: "IamCredentialProviderServiceString", # required
     #             region: "IamCredentialProviderRegionString",
+    #           },
+    #           svid_credential_provider: {
+    #             audiences: ["JWTSvidAudience"],
+    #             signing_algorithm: "RS256", # accepts RS256, ES384
     #           },
     #         },
     #       },
@@ -3216,7 +3241,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.target_configuration.inference.provider.operations[0].models #=> Array
     #   resp.target_configuration.inference.provider.operations[0].models[0].model #=> String
     #   resp.credential_provider_configurations #=> Array
-    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH"
+    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH", "JWT_SVID"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
@@ -3230,6 +3255,9 @@ module Aws::BedrockAgentCoreControl
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_location #=> String, one of "HEADER", "QUERY_PARAMETER"
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences #=> Array
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences[0] #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.signing_algorithm #=> String, one of "RS256", "ES384"
     #   resp.last_synchronized_at #=> Time
     #   resp.metadata_configuration.allowed_request_headers #=> Array
     #   resp.metadata_configuration.allowed_request_headers[0] #=> String
@@ -5703,6 +5731,41 @@ module Aws::BedrockAgentCoreControl
     #   enable you to categorize your resources in different ways, for
     #   example, by purpose, owner, or environment.
     #
+    # @option params [Hash<String,Types::CreatePolicyInformationProviderConfiguration>] :policy_information_provider_configuration
+    #   The third-party guardrail providers to register on the policy engine,
+    #   keyed by provider ID. After you register a provider, the policies in
+    #   the policy engine can call its checks in a guardrails condition block
+    #   (`when guardrails` or `unless guardrails`). Valid provider IDs:
+    #
+    #   CheckPoint
+    #
+    #   : Check Point AI Guardrails
+    #
+    #   Netskope
+    #
+    #   : Netskope AI Guardrails
+    #
+    #   PromptSecurity
+    #
+    #   : Prompt Security
+    #
+    #   Rubrik
+    #
+    #   : Rubrik Agent Cloud
+    #
+    #   Zscaler
+    #
+    #   : Zscaler AI Guard
+    #
+    #   For more information about each provider, see [Supported
+    #   providers][1]. Amazon Bedrock Guardrails (`BedrockGuardrails`) is a
+    #   built-in provider on every policy engine. You can't include it in
+    #   this map.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers
+    #
     # @return [Types::CreatePolicyEngineResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreatePolicyEngineResponse#policy_engine_id #policy_engine_id} => String
@@ -5714,6 +5777,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::CreatePolicyEngineResponse#encryption_key_arn #encryption_key_arn} => String
     #   * {Types::CreatePolicyEngineResponse#description #description} => String
     #   * {Types::CreatePolicyEngineResponse#status_reasons #status_reasons} => Array&lt;String&gt;
+    #   * {Types::CreatePolicyEngineResponse#policy_information_provider_configuration #policy_information_provider_configuration} => Hash&lt;String,Types::PolicyInformationProviderConfiguration&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -5724,6 +5788,18 @@ module Aws::BedrockAgentCoreControl
     #     encryption_key_arn: "KmsKeyArn",
     #     tags: {
     #       "TagKey" => "TagValue",
+    #     },
+    #     policy_information_provider_configuration: {
+    #       "PolicyInformationProviderTemplateId" => {
+    #         credential_provider: { # required
+    #           api_key: {
+    #             arn: "ApiKeyCredentialProviderArn", # required
+    #           },
+    #           iam: {
+    #           },
+    #         },
+    #         url: "PolicyInformationProviderUrl",
+    #       },
     #     },
     #   })
     #
@@ -5739,6 +5815,44 @@ module Aws::BedrockAgentCoreControl
     #   resp.description #=> String
     #   resp.status_reasons #=> Array
     #   resp.status_reasons[0] #=> String
+    #   resp.policy_information_provider_configuration #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].credential_provider.api_key.arn #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].url #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].settings #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required[0] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/CreatePolicyEngine AWS API Documentation
     #
@@ -7296,6 +7410,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::DeletePolicyEngineResponse#encryption_key_arn #encryption_key_arn} => String
     #   * {Types::DeletePolicyEngineResponse#description #description} => String
     #   * {Types::DeletePolicyEngineResponse#status_reasons #status_reasons} => Array&lt;String&gt;
+    #   * {Types::DeletePolicyEngineResponse#policy_information_provider_configuration #policy_information_provider_configuration} => Hash&lt;String,Types::PolicyInformationProviderConfiguration&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -7315,6 +7430,44 @@ module Aws::BedrockAgentCoreControl
     #   resp.description #=> String
     #   resp.status_reasons #=> Array
     #   resp.status_reasons[0] #=> String
+    #   resp.policy_information_provider_configuration #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].credential_provider.api_key.arn #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].url #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].settings #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required[0] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/DeletePolicyEngine AWS API Documentation
     #
@@ -7505,6 +7658,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetAgentRuntimeResponse#failure_reason #failure_reason} => String
     #   * {Types::GetAgentRuntimeResponse#description #description} => String
     #   * {Types::GetAgentRuntimeResponse#workload_identity_details #workload_identity_details} => Types::WorkloadIdentityDetails
+    #   * {Types::GetAgentRuntimeResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #   * {Types::GetAgentRuntimeResponse#agent_runtime_artifact #agent_runtime_artifact} => Types::AgentRuntimeArtifact
     #   * {Types::GetAgentRuntimeResponse#protocol_configuration #protocol_configuration} => Types::ProtocolConfiguration
     #   * {Types::GetAgentRuntimeResponse#environment_variables #environment_variables} => Hash&lt;String,String&gt;
@@ -7517,6 +7671,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetAgentRuntimeResponse#allowed_ports #allowed_ports} => Array&lt;Types::AllowedPort&gt;
     #   * {Types::GetAgentRuntimeResponse#resource_configurations #resource_configurations} => Array&lt;Types::ResourceConfiguration&gt;
     #   * {Types::GetAgentRuntimeResponse#cpu_configurations #cpu_configurations} => Array&lt;Types::CpuConfiguration&gt;
+    #   * {Types::GetAgentRuntimeResponse#quarantine_status #quarantine_status} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -7548,6 +7703,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.failure_reason #=> String
     #   resp.description #=> String
     #   resp.workload_identity_details.workload_identity_arn #=> String
+    #   resp.workload_identity_template_arn #=> String
     #   resp.agent_runtime_artifact.container_configuration.container_uri #=> String
     #   resp.agent_runtime_artifact.code_configuration.code.s3.bucket #=> String
     #   resp.agent_runtime_artifact.code_configuration.code.s3.prefix #=> String
@@ -7633,6 +7789,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.resource_configurations[0].minimum_memory_in_mi_b #=> Integer
     #   resp.cpu_configurations #=> Array
     #   resp.cpu_configurations[0].architecture #=> String, one of "ARM64", "X86_64"
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetAgentRuntime AWS API Documentation
     #
@@ -7665,6 +7822,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetAgentRuntimeEndpointResponse#failure_reason #failure_reason} => String
     #   * {Types::GetAgentRuntimeEndpointResponse#name #name} => String
     #   * {Types::GetAgentRuntimeEndpointResponse#id #id} => String
+    #   * {Types::GetAgentRuntimeEndpointResponse#quarantine_status #quarantine_status} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -7686,6 +7844,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.failure_reason #=> String
     #   resp.name #=> String
     #   resp.id #=> String
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetAgentRuntimeEndpoint AWS API Documentation
     #
@@ -8392,6 +8551,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetGatewayResponse#web_acl_arn #web_acl_arn} => String
     #   * {Types::GetGatewayResponse#waf_configuration #waf_configuration} => Types::WafConfiguration
     #   * {Types::GetGatewayResponse#domain_override #domain_override} => Types::DomainOverride
+    #   * {Types::GetGatewayResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -8487,6 +8647,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.domain_override.default_domain #=> String
     #   resp.domain_override.alternate_domains #=> Array
     #   resp.domain_override.alternate_domains[0] #=> String
+    #   resp.workload_identity_template_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/GetGateway AWS API Documentation
     #
@@ -8791,7 +8952,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.target_configuration.inference.provider.operations[0].models #=> Array
     #   resp.target_configuration.inference.provider.operations[0].models[0].model #=> String
     #   resp.credential_provider_configurations #=> Array
-    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH"
+    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH", "JWT_SVID"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
@@ -8805,6 +8966,9 @@ module Aws::BedrockAgentCoreControl
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_location #=> String, one of "HEADER", "QUERY_PARAMETER"
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences #=> Array
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences[0] #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.signing_algorithm #=> String, one of "RS256", "ES384"
     #   resp.last_synchronized_at #=> Time
     #   resp.metadata_configuration.allowed_request_headers #=> Array
     #   resp.metadata_configuration.allowed_request_headers[0] #=> String
@@ -9806,6 +9970,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::GetPolicyEngineResponse#encryption_key_arn #encryption_key_arn} => String
     #   * {Types::GetPolicyEngineResponse#description #description} => String
     #   * {Types::GetPolicyEngineResponse#status_reasons #status_reasons} => Array&lt;String&gt;
+    #   * {Types::GetPolicyEngineResponse#policy_information_provider_configuration #policy_information_provider_configuration} => Hash&lt;String,Types::PolicyInformationProviderConfiguration&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -9825,6 +9990,44 @@ module Aws::BedrockAgentCoreControl
     #   resp.description #=> String
     #   resp.status_reasons #=> Array
     #   resp.status_reasons[0] #=> String
+    #   resp.policy_information_provider_configuration #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].credential_provider.api_key.arn #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].url #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].settings #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required[0] #=> String
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -11502,6 +11705,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.items[0].updated_at #=> Time
     #   resp.items[0].authorizer_type #=> String, one of "CUSTOM_JWT", "AWS_IAM", "NONE", "AUTHENTICATE_ONLY"
     #   resp.items[0].protocol_type #=> String, one of "MCP"
+    #   resp.items[0].workload_identity_template_arn #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/ListGateways AWS API Documentation
@@ -12114,6 +12318,44 @@ module Aws::BedrockAgentCoreControl
     #   resp.policy_engines[0].description #=> String
     #   resp.policy_engines[0].status_reasons #=> Array
     #   resp.policy_engines[0].status_reasons[0] #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].credential_provider.api_key.arn #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].url #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].settings #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required[0] #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required[0] #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required[0] #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required[0] #=> String
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields #=> Hash
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required #=> Array
+    #   resp.policy_engines[0].policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required[0] #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/ListPolicyEngines AWS API Documentation
@@ -13082,7 +13324,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.targets[0].target_configuration.inference.provider.operations[0].models #=> Array
     #   resp.targets[0].target_configuration.inference.provider.operations[0].models[0].model #=> String
     #   resp.targets[0].credential_provider_configurations #=> Array
-    #   resp.targets[0].credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH"
+    #   resp.targets[0].credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH", "JWT_SVID"
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
@@ -13096,6 +13338,9 @@ module Aws::BedrockAgentCoreControl
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_location #=> String, one of "HEADER", "QUERY_PARAMETER"
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.targets[0].credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.targets[0].credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences #=> Array
+    #   resp.targets[0].credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences[0] #=> String
+    #   resp.targets[0].credential_provider_configurations[0].credential_provider.svid_credential_provider.signing_algorithm #=> String, one of "RS256", "ES384"
     #   resp.targets[0].last_synchronized_at #=> Time
     #   resp.targets[0].metadata_configuration.allowed_request_headers #=> Array
     #   resp.targets[0].metadata_configuration.allowed_request_headers[0] #=> String
@@ -13347,11 +13592,21 @@ module Aws::BedrockAgentCoreControl
     #   The CPU configurations for the AgentCore Runtime. Immutable after
     #   creation. Supported only with Runtime platform version V2.
     #
+    # @option params [String] :workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of a workload identity template to
+    #   replace the runtime's current template. You can change the template
+    #   only on a runtime that was created with one; a runtime created without
+    #   a template can't have one added. Omit this field to keep the
+    #   runtime's current template. The new template must be in your own
+    #   account or owned by your organization, and you need the
+    #   `iam:PassWorkloadIdentityTemplate` permission to pass it.
+    #
     # @return [Types::UpdateAgentRuntimeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateAgentRuntimeResponse#agent_runtime_arn #agent_runtime_arn} => String
     #   * {Types::UpdateAgentRuntimeResponse#agent_runtime_id #agent_runtime_id} => String
     #   * {Types::UpdateAgentRuntimeResponse#workload_identity_details #workload_identity_details} => Types::WorkloadIdentityDetails
+    #   * {Types::UpdateAgentRuntimeResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #   * {Types::UpdateAgentRuntimeResponse#agent_runtime_version #agent_runtime_version} => String
     #   * {Types::UpdateAgentRuntimeResponse#created_at #created_at} => Time
     #   * {Types::UpdateAgentRuntimeResponse#last_updated_at #last_updated_at} => Time
@@ -13550,6 +13805,7 @@ module Aws::BedrockAgentCoreControl
     #         architecture: "ARM64", # required, accepts ARM64, X86_64
     #       },
     #     ],
+    #     workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #   })
     #
     # @example Response structure
@@ -13557,6 +13813,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.agent_runtime_arn #=> String
     #   resp.agent_runtime_id #=> String
     #   resp.workload_identity_details.workload_identity_arn #=> String
+    #   resp.workload_identity_template_arn #=> String
     #   resp.agent_runtime_version #=> String
     #   resp.created_at #=> Time
     #   resp.last_updated_at #=> Time
@@ -14294,6 +14551,12 @@ module Aws::BedrockAgentCoreControl
     #   when clients reach the gateway through your own proxy or custom
     #   domain.
     #
+    # @option params [String] :workload_identity_template_arn
+    #   The updated Amazon Resource Name (ARN) of the IAM workload identity
+    #   template for the gateway. The template defines the workload identity
+    #   format of the gateway and grants permission for the gateway to render
+    #   the workload identity.
+    #
     # @return [Types::UpdateGatewayResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateGatewayResponse#gateway_arn #gateway_arn} => String
@@ -14319,6 +14582,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::UpdateGatewayResponse#web_acl_arn #web_acl_arn} => String
     #   * {Types::UpdateGatewayResponse#waf_configuration #waf_configuration} => Types::WafConfiguration
     #   * {Types::UpdateGatewayResponse#domain_override #domain_override} => Types::DomainOverride
+    #   * {Types::UpdateGatewayResponse#workload_identity_template_arn #workload_identity_template_arn} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -14463,6 +14727,7 @@ module Aws::BedrockAgentCoreControl
     #       default_domain: "PublicDomainName", # required
     #       alternate_domains: ["PublicDomainName"],
     #     },
+    #     workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #   })
     #
     # @example Response structure
@@ -14553,6 +14818,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.domain_override.default_domain #=> String
     #   resp.domain_override.alternate_domains #=> Array
     #   resp.domain_override.alternate_domains[0] #=> String
+    #   resp.workload_identity_template_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdateGateway AWS API Documentation
     #
@@ -15146,7 +15412,7 @@ module Aws::BedrockAgentCoreControl
     #     },
     #     credential_provider_configurations: [
     #       {
-    #         credential_provider_type: "GATEWAY_IAM_ROLE", # required, accepts GATEWAY_IAM_ROLE, OAUTH, API_KEY, CALLER_IAM_CREDENTIALS, JWT_PASSTHROUGH
+    #         credential_provider_type: "GATEWAY_IAM_ROLE", # required, accepts GATEWAY_IAM_ROLE, OAUTH, API_KEY, CALLER_IAM_CREDENTIALS, JWT_PASSTHROUGH, JWT_SVID
     #         credential_provider: {
     #           oauth_credential_provider: {
     #             provider_arn: "OAuthCredentialProviderArn", # required
@@ -15166,6 +15432,10 @@ module Aws::BedrockAgentCoreControl
     #           iam_credential_provider: {
     #             service: "IamCredentialProviderServiceString", # required
     #             region: "IamCredentialProviderRegionString",
+    #           },
+    #           svid_credential_provider: {
+    #             audiences: ["JWTSvidAudience"],
+    #             signing_algorithm: "RS256", # accepts RS256, ES384
     #           },
     #         },
     #       },
@@ -15298,7 +15568,7 @@ module Aws::BedrockAgentCoreControl
     #   resp.target_configuration.inference.provider.operations[0].models #=> Array
     #   resp.target_configuration.inference.provider.operations[0].models[0].model #=> String
     #   resp.credential_provider_configurations #=> Array
-    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH"
+    #   resp.credential_provider_configurations[0].credential_provider_type #=> String, one of "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH", "JWT_SVID"
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
@@ -15312,6 +15582,9 @@ module Aws::BedrockAgentCoreControl
     #   resp.credential_provider_configurations[0].credential_provider.api_key_credential_provider.credential_location #=> String, one of "HEADER", "QUERY_PARAMETER"
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences #=> Array
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.audiences[0] #=> String
+    #   resp.credential_provider_configurations[0].credential_provider.svid_credential_provider.signing_algorithm #=> String, one of "RS256", "ES384"
     #   resp.last_synchronized_at #=> Time
     #   resp.metadata_configuration.allowed_request_headers #=> Array
     #   resp.metadata_configuration.allowed_request_headers[0] #=> String
@@ -17771,6 +18044,23 @@ module Aws::BedrockAgentCoreControl
     # @option params [Types::UpdatedDescription] :description
     #   The new description for the policy engine.
     #
+    # @option params [Hash<String,Types::UpdatedPolicyInformationProviderConfiguration>] :policy_information_provider_configuration
+    #   Specifies the changes to make to the third-party guardrail providers
+    #   registered on the policy engine, keyed by provider ID. Only the
+    #   providers and fields that you include change. For each provider ID, do
+    #   one of the following:
+    #
+    #   * To register the provider or change its configuration, set the
+    #     `providerConfiguration` field of the entry.
+    #
+    #   * To remove the provider from the policy engine, send an empty object
+    #     as the entry. You can't remove a provider while a policy in the
+    #     policy engine depends on it.
+    #
+    #   Valid provider IDs are `CheckPoint`, `Netskope`, `PromptSecurity`,
+    #   `Rubrik`, and `Zscaler`. You can't include the built-in
+    #   `BedrockGuardrails` provider in this map.
+    #
     # @return [Types::UpdatePolicyEngineResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdatePolicyEngineResponse#policy_engine_id #policy_engine_id} => String
@@ -17782,6 +18072,7 @@ module Aws::BedrockAgentCoreControl
     #   * {Types::UpdatePolicyEngineResponse#encryption_key_arn #encryption_key_arn} => String
     #   * {Types::UpdatePolicyEngineResponse#description #description} => String
     #   * {Types::UpdatePolicyEngineResponse#status_reasons #status_reasons} => Array&lt;String&gt;
+    #   * {Types::UpdatePolicyEngineResponse#policy_information_provider_configuration #policy_information_provider_configuration} => Hash&lt;String,Types::PolicyInformationProviderConfiguration&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -17789,6 +18080,22 @@ module Aws::BedrockAgentCoreControl
     #     policy_engine_id: "ResourceId", # required
     #     description: {
     #       optional_value: "Description",
+    #     },
+    #     policy_information_provider_configuration: {
+    #       "PolicyInformationProviderTemplateId" => {
+    #         provider_configuration: {
+    #           credential_provider: {
+    #             api_key: {
+    #               arn: "ApiKeyCredentialProviderArn", # required
+    #             },
+    #             iam: {
+    #             },
+    #           },
+    #           url: {
+    #             optional_value: "PolicyInformationProviderUrl",
+    #           },
+    #         },
+    #       },
     #     },
     #   })
     #
@@ -17804,6 +18111,44 @@ module Aws::BedrockAgentCoreControl
     #   resp.description #=> String
     #   resp.status_reasons #=> Array
     #   resp.status_reasons[0] #=> String
+    #   resp.policy_information_provider_configuration #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].credential_provider.api_key.arn #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].url #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].settings #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].output_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].input_type.required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].argument_types[0].required[0] #=> String
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.parameter_type #=> String, one of "string", "integer", "long", "bool", "decimal", "set", "record"
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.items #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields #=> Hash
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.fields["String"] #=> Types::PolicyInformationProviderParameterType
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required #=> Array
+    #   resp.policy_information_provider_configuration["PolicyInformationProviderTemplateId"].provider_capabilities["PolicyInformationProviderCapabilityName"].available_methods["PolicyInformationProviderMethodName"].output_type.required[0] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-control-2023-06-05/UpdatePolicyEngine AWS API Documentation
     #
@@ -18333,7 +18678,7 @@ module Aws::BedrockAgentCoreControl
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagentcorecontrol'
-      context[:gem_version] = '1.98.0'
+      context[:gem_version] = '1.99.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

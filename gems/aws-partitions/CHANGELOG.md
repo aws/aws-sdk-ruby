@@ -1,6 +1,13 @@
 Unreleased Changes
 ------------------
 
+1.1315.0 (2026-12-01)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::Context`.
+
+* Feature - Added support for enumerating regions for `Aws::Assurance`.
+
 1.1314.0 (2026-12-01)
 ------------------
 

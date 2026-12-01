@@ -84,6 +84,8 @@ module Aws
       class OpenIdIdpCommunicationErrorException < ServiceError
         def message: () -> ::String
       end
+      class OrganizationLevelResourcesExistException < ServiceError
+      end
       class OrganizationNotFoundException < ServiceError
       end
       class OrganizationNotInAllFeaturesModeException < ServiceError

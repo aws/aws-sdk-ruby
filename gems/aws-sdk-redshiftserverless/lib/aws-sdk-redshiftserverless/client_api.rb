@@ -37,6 +37,8 @@ module Aws::RedshiftServerless
     CreateReservationRequest = Shapes::StructureShape.new(name: 'CreateReservationRequest')
     CreateReservationRequestOfferingIdString = Shapes::StringShape.new(name: 'CreateReservationRequestOfferingIdString')
     CreateReservationResponse = Shapes::StructureShape.new(name: 'CreateReservationResponse')
+    CreateRoleAssociationRequest = Shapes::StructureShape.new(name: 'CreateRoleAssociationRequest')
+    CreateRoleAssociationResponse = Shapes::StructureShape.new(name: 'CreateRoleAssociationResponse')
     CreateScheduledActionRequest = Shapes::StructureShape.new(name: 'CreateScheduledActionRequest')
     CreateScheduledActionResponse = Shapes::StructureShape.new(name: 'CreateScheduledActionResponse')
     CreateSnapshotCopyConfigurationRequest = Shapes::StructureShape.new(name: 'CreateSnapshotCopyConfigurationRequest')
@@ -62,6 +64,8 @@ module Aws::RedshiftServerless
     DeleteNamespaceResponse = Shapes::StructureShape.new(name: 'DeleteNamespaceResponse')
     DeleteResourcePolicyRequest = Shapes::StructureShape.new(name: 'DeleteResourcePolicyRequest')
     DeleteResourcePolicyResponse = Shapes::StructureShape.new(name: 'DeleteResourcePolicyResponse')
+    DeleteRoleAssociationRequest = Shapes::StructureShape.new(name: 'DeleteRoleAssociationRequest')
+    DeleteRoleAssociationResponse = Shapes::StructureShape.new(name: 'DeleteRoleAssociationResponse')
     DeleteScheduledActionRequest = Shapes::StructureShape.new(name: 'DeleteScheduledActionRequest')
     DeleteScheduledActionResponse = Shapes::StructureShape.new(name: 'DeleteScheduledActionResponse')
     DeleteSnapshotCopyConfigurationRequest = Shapes::StructureShape.new(name: 'DeleteSnapshotCopyConfigurationRequest')
@@ -78,12 +82,18 @@ module Aws::RedshiftServerless
     Endpoint = Shapes::StructureShape.new(name: 'Endpoint')
     EndpointAccess = Shapes::StructureShape.new(name: 'EndpointAccess')
     EndpointAccessList = Shapes::ListShape.new(name: 'EndpointAccessList')
+    ExpressConfiguration = Shapes::StructureShape.new(name: 'ExpressConfiguration')
+    ExpressConfigurationName = Shapes::StringShape.new(name: 'ExpressConfigurationName')
+    ExpressS3TableGranularity = Shapes::StringShape.new(name: 'ExpressS3TableGranularity')
+    ExpressS3TablePublishStatus = Shapes::StructureShape.new(name: 'ExpressS3TablePublishStatus')
     GetCredentialsRequest = Shapes::StructureShape.new(name: 'GetCredentialsRequest')
     GetCredentialsResponse = Shapes::StructureShape.new(name: 'GetCredentialsResponse')
     GetCustomDomainAssociationRequest = Shapes::StructureShape.new(name: 'GetCustomDomainAssociationRequest')
     GetCustomDomainAssociationResponse = Shapes::StructureShape.new(name: 'GetCustomDomainAssociationResponse')
     GetEndpointAccessRequest = Shapes::StructureShape.new(name: 'GetEndpointAccessRequest')
     GetEndpointAccessResponse = Shapes::StructureShape.new(name: 'GetEndpointAccessResponse')
+    GetExpressConfigurationRequest = Shapes::StructureShape.new(name: 'GetExpressConfigurationRequest')
+    GetExpressConfigurationResponse = Shapes::StructureShape.new(name: 'GetExpressConfigurationResponse')
     GetIdentityCenterAuthTokenRequest = Shapes::StructureShape.new(name: 'GetIdentityCenterAuthTokenRequest')
     GetIdentityCenterAuthTokenResponse = Shapes::StructureShape.new(name: 'GetIdentityCenterAuthTokenResponse')
     GetNamespaceRequest = Shapes::StructureShape.new(name: 'GetNamespaceRequest')
@@ -110,8 +120,11 @@ module Aws::RedshiftServerless
     GetUsageLimitResponse = Shapes::StructureShape.new(name: 'GetUsageLimitResponse')
     GetWorkgroupRequest = Shapes::StructureShape.new(name: 'GetWorkgroupRequest')
     GetWorkgroupResponse = Shapes::StructureShape.new(name: 'GetWorkgroupResponse')
+    IamPrincipalInput = Shapes::StructureShape.new(name: 'IamPrincipalInput')
+    IamPrincipalOutput = Shapes::StructureShape.new(name: 'IamPrincipalOutput')
     IamRoleArn = Shapes::StringShape.new(name: 'IamRoleArn')
     IamRoleArnList = Shapes::ListShape.new(name: 'IamRoleArnList')
+    IamUniqueId = Shapes::StringShape.new(name: 'IamUniqueId')
     IdentityConfiguration = Shapes::StructureShape.new(name: 'IdentityConfiguration')
     IdentityFederationMode = Shapes::StringShape.new(name: 'IdentityFederationMode')
     IdentityFederationSetting = Shapes::StructureShape.new(name: 'IdentityFederationSetting')
@@ -145,6 +158,8 @@ module Aws::RedshiftServerless
     ListReservationsRequest = Shapes::StructureShape.new(name: 'ListReservationsRequest')
     ListReservationsRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListReservationsRequestMaxResultsInteger')
     ListReservationsResponse = Shapes::StructureShape.new(name: 'ListReservationsResponse')
+    ListRoleAssociationsRequest = Shapes::StructureShape.new(name: 'ListRoleAssociationsRequest')
+    ListRoleAssociationsResponse = Shapes::StructureShape.new(name: 'ListRoleAssociationsResponse')
     ListScheduledActionsRequest = Shapes::StructureShape.new(name: 'ListScheduledActionsRequest')
     ListScheduledActionsRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListScheduledActionsRequestMaxResultsInteger')
     ListScheduledActionsResponse = Shapes::StructureShape.new(name: 'ListScheduledActionsResponse')
@@ -171,6 +186,8 @@ module Aws::RedshiftServerless
     LogDestinationType = Shapes::StringShape.new(name: 'LogDestinationType')
     LogExport = Shapes::StringShape.new(name: 'LogExport')
     LogExportList = Shapes::ListShape.new(name: 'LogExportList')
+    LoggingConfiguration = Shapes::StructureShape.new(name: 'LoggingConfiguration')
+    LoggingConfigurationStatus = Shapes::StructureShape.new(name: 'LoggingConfigurationStatus')
     Long = Shapes::IntegerShape.new(name: 'Long')
     ManagedWorkgroupListItem = Shapes::StructureShape.new(name: 'ManagedWorkgroupListItem')
     ManagedWorkgroupName = Shapes::StringShape.new(name: 'ManagedWorkgroupName')
@@ -192,6 +209,9 @@ module Aws::RedshiftServerless
     PerformanceTarget = Shapes::StructureShape.new(name: 'PerformanceTarget')
     PerformanceTargetLevelInteger = Shapes::IntegerShape.new(name: 'PerformanceTargetLevelInteger')
     PerformanceTargetStatus = Shapes::StringShape.new(name: 'PerformanceTargetStatus')
+    PrincipalInput = Shapes::UnionShape.new(name: 'PrincipalInput')
+    PrincipalOutput = Shapes::UnionShape.new(name: 'PrincipalOutput')
+    PrincipalOutputList = Shapes::ListShape.new(name: 'PrincipalOutputList')
     PutResourcePolicyRequest = Shapes::StructureShape.new(name: 'PutResourcePolicyRequest')
     PutResourcePolicyResponse = Shapes::StructureShape.new(name: 'PutResourcePolicyResponse')
     RecoveryPoint = Shapes::StructureShape.new(name: 'RecoveryPoint')
@@ -213,6 +233,9 @@ module Aws::RedshiftServerless
     RestoreTableFromRecoveryPointResponse = Shapes::StructureShape.new(name: 'RestoreTableFromRecoveryPointResponse')
     RestoreTableFromSnapshotRequest = Shapes::StructureShape.new(name: 'RestoreTableFromSnapshotRequest')
     RestoreTableFromSnapshotResponse = Shapes::StructureShape.new(name: 'RestoreTableFromSnapshotResponse')
+    RoleAssociationEntry = Shapes::StructureShape.new(name: 'RoleAssociationEntry')
+    RoleAssociationList = Shapes::ListShape.new(name: 'RoleAssociationList')
+    RoleTypeName = Shapes::StringShape.new(name: 'RoleTypeName')
     S3TableAction = Shapes::StringShape.new(name: 'S3TableAction')
     S3TableGranularity = Shapes::StringShape.new(name: 'S3TableGranularity')
     S3TableLastIngestionTimeMap = Shapes::MapShape.new(name: 'S3TableLastIngestionTimeMap')
@@ -265,6 +288,8 @@ module Aws::RedshiftServerless
     UpdateCustomDomainAssociationResponse = Shapes::StructureShape.new(name: 'UpdateCustomDomainAssociationResponse')
     UpdateEndpointAccessRequest = Shapes::StructureShape.new(name: 'UpdateEndpointAccessRequest')
     UpdateEndpointAccessResponse = Shapes::StructureShape.new(name: 'UpdateEndpointAccessResponse')
+    UpdateExpressConfigurationRequest = Shapes::StructureShape.new(name: 'UpdateExpressConfigurationRequest')
+    UpdateExpressConfigurationResponse = Shapes::StructureShape.new(name: 'UpdateExpressConfigurationResponse')
     UpdateLakehouseConfigurationRequest = Shapes::StructureShape.new(name: 'UpdateLakehouseConfigurationRequest')
     UpdateLakehouseConfigurationResponse = Shapes::StructureShape.new(name: 'UpdateLakehouseConfigurationResponse')
     UpdateNamespaceRequest = Shapes::StructureShape.new(name: 'UpdateNamespaceRequest')
@@ -379,6 +404,16 @@ module Aws::RedshiftServerless
     CreateReservationResponse.add_member(:reservation, Shapes::ShapeRef.new(shape: Reservation, location_name: "reservation"))
     CreateReservationResponse.struct_class = Types::CreateReservationResponse
 
+    CreateRoleAssociationRequest.add_member(:target_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location_name: "targetArn"))
+    CreateRoleAssociationRequest.add_member(:role_type, Shapes::ShapeRef.new(shape: RoleTypeName, required: true, location_name: "roleType"))
+    CreateRoleAssociationRequest.add_member(:principal, Shapes::ShapeRef.new(shape: PrincipalInput, required: true, location_name: "principal"))
+    CreateRoleAssociationRequest.struct_class = Types::CreateRoleAssociationRequest
+
+    CreateRoleAssociationResponse.add_member(:target_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, location_name: "targetArn"))
+    CreateRoleAssociationResponse.add_member(:role_type, Shapes::ShapeRef.new(shape: RoleTypeName, location_name: "roleType"))
+    CreateRoleAssociationResponse.add_member(:principal, Shapes::ShapeRef.new(shape: PrincipalOutput, location_name: "principal"))
+    CreateRoleAssociationResponse.struct_class = Types::CreateRoleAssociationResponse
+
     CreateScheduledActionRequest.add_member(:scheduled_action_name, Shapes::ShapeRef.new(shape: ScheduledActionName, required: true, location_name: "scheduledActionName"))
     CreateScheduledActionRequest.add_member(:target_action, Shapes::ShapeRef.new(shape: TargetAction, required: true, location_name: "targetAction"))
     CreateScheduledActionRequest.add_member(:schedule, Shapes::ShapeRef.new(shape: Schedule, required: true, location_name: "schedule"))
@@ -472,6 +507,16 @@ module Aws::RedshiftServerless
 
     DeleteResourcePolicyResponse.struct_class = Types::DeleteResourcePolicyResponse
 
+    DeleteRoleAssociationRequest.add_member(:target_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location_name: "targetArn"))
+    DeleteRoleAssociationRequest.add_member(:role_type, Shapes::ShapeRef.new(shape: RoleTypeName, required: true, location_name: "roleType"))
+    DeleteRoleAssociationRequest.add_member(:principal, Shapes::ShapeRef.new(shape: PrincipalInput, required: true, location_name: "principal"))
+    DeleteRoleAssociationRequest.struct_class = Types::DeleteRoleAssociationRequest
+
+    DeleteRoleAssociationResponse.add_member(:target_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, location_name: "targetArn"))
+    DeleteRoleAssociationResponse.add_member(:role_type, Shapes::ShapeRef.new(shape: RoleTypeName, location_name: "roleType"))
+    DeleteRoleAssociationResponse.add_member(:principal, Shapes::ShapeRef.new(shape: PrincipalOutput, location_name: "principal"))
+    DeleteRoleAssociationResponse.struct_class = Types::DeleteRoleAssociationResponse
+
     DeleteScheduledActionRequest.add_member(:scheduled_action_name, Shapes::ShapeRef.new(shape: ScheduledActionName, required: true, location_name: "scheduledActionName"))
     DeleteScheduledActionRequest.struct_class = Types::DeleteScheduledActionRequest
 
@@ -524,6 +569,22 @@ module Aws::RedshiftServerless
 
     EndpointAccessList.member = Shapes::ShapeRef.new(shape: EndpointAccess)
 
+    ExpressConfiguration.add_member(:workgroup_arn, Shapes::ShapeRef.new(shape: String, location_name: "workgroupArn"))
+    ExpressConfiguration.add_member(:workgroup_name, Shapes::ShapeRef.new(shape: ExpressConfigurationName, location_name: "workgroupName"))
+    ExpressConfiguration.add_member(:config_parameters, Shapes::ShapeRef.new(shape: ConfigParameterList, location_name: "configParameters"))
+    ExpressConfiguration.add_member(:max_capacity, Shapes::ShapeRef.new(shape: Integer, location_name: "maxCapacity"))
+    ExpressConfiguration.add_member(:endpoint, Shapes::ShapeRef.new(shape: Endpoint, location_name: "endpoint"))
+    ExpressConfiguration.add_member(:db_name, Shapes::ShapeRef.new(shape: String, location_name: "dbName"))
+    ExpressConfiguration.add_member(:logging_configuration, Shapes::ShapeRef.new(shape: LoggingConfigurationStatus, location_name: "loggingConfiguration"))
+    ExpressConfiguration.struct_class = Types::ExpressConfiguration
+
+    ExpressS3TablePublishStatus.add_member(:s3_tables, Shapes::ShapeRef.new(shape: S3TableNameList, location_name: "s3Tables"))
+    ExpressS3TablePublishStatus.add_member(:s3_table_namespace, Shapes::ShapeRef.new(shape: String, location_name: "s3TableNamespace"))
+    ExpressS3TablePublishStatus.add_member(:s3_table_granularity, Shapes::ShapeRef.new(shape: ExpressS3TableGranularity, location_name: "s3TableGranularity"))
+    ExpressS3TablePublishStatus.add_member(:enabled_all, Shapes::ShapeRef.new(shape: Boolean, location_name: "enabledAll"))
+    ExpressS3TablePublishStatus.add_member(:last_ingestion_times, Shapes::ShapeRef.new(shape: S3TableLastIngestionTimeMap, location_name: "lastIngestionTimes"))
+    ExpressS3TablePublishStatus.struct_class = Types::ExpressS3TablePublishStatus
+
     GetCredentialsRequest.add_member(:db_name, Shapes::ShapeRef.new(shape: DbName, location_name: "dbName"))
     GetCredentialsRequest.add_member(:duration_seconds, Shapes::ShapeRef.new(shape: Integer, location_name: "durationSeconds"))
     GetCredentialsRequest.add_member(:workgroup_name, Shapes::ShapeRef.new(shape: WorkgroupName, location_name: "workgroupName"))
@@ -551,6 +612,11 @@ module Aws::RedshiftServerless
 
     GetEndpointAccessResponse.add_member(:endpoint, Shapes::ShapeRef.new(shape: EndpointAccess, location_name: "endpoint"))
     GetEndpointAccessResponse.struct_class = Types::GetEndpointAccessResponse
+
+    GetExpressConfigurationRequest.struct_class = Types::GetExpressConfigurationRequest
+
+    GetExpressConfigurationResponse.add_member(:express_configuration, Shapes::ShapeRef.new(shape: ExpressConfiguration, required: true, location_name: "expressConfiguration"))
+    GetExpressConfigurationResponse.struct_class = Types::GetExpressConfigurationResponse
 
     GetIdentityCenterAuthTokenRequest.add_member(:workgroup_names, Shapes::ShapeRef.new(shape: WorkgroupNameList, required: true, location_name: "workgroupNames"))
     GetIdentityCenterAuthTokenRequest.struct_class = Types::GetIdentityCenterAuthTokenRequest
@@ -626,6 +692,13 @@ module Aws::RedshiftServerless
 
     GetWorkgroupResponse.add_member(:workgroup, Shapes::ShapeRef.new(shape: Workgroup, required: true, location_name: "workgroup"))
     GetWorkgroupResponse.struct_class = Types::GetWorkgroupResponse
+
+    IamPrincipalInput.add_member(:arn, Shapes::ShapeRef.new(shape: IamRoleArn, required: true, location_name: "arn"))
+    IamPrincipalInput.struct_class = Types::IamPrincipalInput
+
+    IamPrincipalOutput.add_member(:arn, Shapes::ShapeRef.new(shape: IamRoleArn, required: true, location_name: "arn"))
+    IamPrincipalOutput.add_member(:resolved_unique_id, Shapes::ShapeRef.new(shape: IamUniqueId, location_name: "resolvedUniqueId"))
+    IamPrincipalOutput.struct_class = Types::IamPrincipalOutput
 
     IamRoleArnList.member = Shapes::ShapeRef.new(shape: IamRoleArn)
 
@@ -715,6 +788,14 @@ module Aws::RedshiftServerless
     ListReservationsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "nextToken"))
     ListReservationsResponse.struct_class = Types::ListReservationsResponse
 
+    ListRoleAssociationsRequest.add_member(:target_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location_name: "targetArn"))
+    ListRoleAssociationsRequest.add_member(:role_type, Shapes::ShapeRef.new(shape: RoleTypeName, location_name: "roleType"))
+    ListRoleAssociationsRequest.struct_class = Types::ListRoleAssociationsRequest
+
+    ListRoleAssociationsResponse.add_member(:target_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, location_name: "targetArn"))
+    ListRoleAssociationsResponse.add_member(:role_associations, Shapes::ShapeRef.new(shape: RoleAssociationList, required: true, location_name: "roleAssociations"))
+    ListRoleAssociationsResponse.struct_class = Types::ListRoleAssociationsResponse
+
     ListScheduledActionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "nextToken"))
     ListScheduledActionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ListScheduledActionsRequestMaxResultsInteger, location_name: "maxResults"))
     ListScheduledActionsRequest.add_member(:namespace_name, Shapes::ShapeRef.new(shape: NamespaceName, location_name: "namespaceName"))
@@ -791,6 +872,18 @@ module Aws::RedshiftServerless
 
     LogExportList.member = Shapes::ShapeRef.new(shape: LogExport)
 
+    LoggingConfiguration.add_member(:log_exports, Shapes::ShapeRef.new(shape: LogExportList, location_name: "logExports"))
+    LoggingConfiguration.add_member(:log_destination_type, Shapes::ShapeRef.new(shape: LogDestinationType, location_name: "logDestinationType"))
+    LoggingConfiguration.add_member(:s3_table_action, Shapes::ShapeRef.new(shape: S3TableAction, location_name: "s3TableAction"))
+    LoggingConfiguration.add_member(:s3_table_names, Shapes::ShapeRef.new(shape: S3TableNameList, location_name: "s3TableNames"))
+    LoggingConfiguration.add_member(:s3_table_kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, location_name: "s3TableKmsKeyId"))
+    LoggingConfiguration.add_member(:s3_table_granularity, Shapes::ShapeRef.new(shape: ExpressS3TableGranularity, location_name: "s3TableGranularity"))
+    LoggingConfiguration.struct_class = Types::LoggingConfiguration
+
+    LoggingConfigurationStatus.add_member(:log_exports, Shapes::ShapeRef.new(shape: LogExportList, location_name: "logExports"))
+    LoggingConfigurationStatus.add_member(:s3_table_publish_status, Shapes::ShapeRef.new(shape: ExpressS3TablePublishStatus, location_name: "s3TablePublishStatus"))
+    LoggingConfigurationStatus.struct_class = Types::LoggingConfigurationStatus
+
     ManagedWorkgroupListItem.add_member(:managed_workgroup_name, Shapes::ShapeRef.new(shape: ManagedWorkgroupName, location_name: "managedWorkgroupName"))
     ManagedWorkgroupListItem.add_member(:managed_workgroup_id, Shapes::ShapeRef.new(shape: String, location_name: "managedWorkgroupId"))
     ManagedWorkgroupListItem.add_member(:source_arn, Shapes::ShapeRef.new(shape: SourceArn, location_name: "sourceArn"))
@@ -835,6 +928,20 @@ module Aws::RedshiftServerless
     PerformanceTarget.add_member(:status, Shapes::ShapeRef.new(shape: PerformanceTargetStatus, location_name: "status"))
     PerformanceTarget.add_member(:level, Shapes::ShapeRef.new(shape: PerformanceTargetLevelInteger, location_name: "level"))
     PerformanceTarget.struct_class = Types::PerformanceTarget
+
+    PrincipalInput.add_member(:iam, Shapes::ShapeRef.new(shape: IamPrincipalInput, location_name: "iam"))
+    PrincipalInput.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    PrincipalInput.add_member_subclass(:iam, Types::PrincipalInput::Iam)
+    PrincipalInput.add_member_subclass(:unknown, Types::PrincipalInput::Unknown)
+    PrincipalInput.struct_class = Types::PrincipalInput
+
+    PrincipalOutput.add_member(:iam, Shapes::ShapeRef.new(shape: IamPrincipalOutput, location_name: "iam"))
+    PrincipalOutput.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    PrincipalOutput.add_member_subclass(:iam, Types::PrincipalOutput::Iam)
+    PrincipalOutput.add_member_subclass(:unknown, Types::PrincipalOutput::Unknown)
+    PrincipalOutput.struct_class = Types::PrincipalOutput
+
+    PrincipalOutputList.member = Shapes::ShapeRef.new(shape: PrincipalOutput)
 
     PutResourcePolicyRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: String, required: true, location_name: "resourceArn"))
     PutResourcePolicyRequest.add_member(:policy, Shapes::ShapeRef.new(shape: String, required: true, location_name: "policy"))
@@ -936,6 +1043,12 @@ module Aws::RedshiftServerless
 
     RestoreTableFromSnapshotResponse.add_member(:table_restore_status, Shapes::ShapeRef.new(shape: TableRestoreStatus, location_name: "tableRestoreStatus"))
     RestoreTableFromSnapshotResponse.struct_class = Types::RestoreTableFromSnapshotResponse
+
+    RoleAssociationEntry.add_member(:role_type, Shapes::ShapeRef.new(shape: RoleTypeName, required: true, location_name: "roleType"))
+    RoleAssociationEntry.add_member(:principals, Shapes::ShapeRef.new(shape: PrincipalOutputList, required: true, location_name: "principals"))
+    RoleAssociationEntry.struct_class = Types::RoleAssociationEntry
+
+    RoleAssociationList.member = Shapes::ShapeRef.new(shape: RoleAssociationEntry)
 
     S3TableLastIngestionTimeMap.key = Shapes::ShapeRef.new(shape: String)
     S3TableLastIngestionTimeMap.value = Shapes::ShapeRef.new(shape: String)
@@ -1103,6 +1216,14 @@ module Aws::RedshiftServerless
 
     UpdateEndpointAccessResponse.add_member(:endpoint, Shapes::ShapeRef.new(shape: EndpointAccess, location_name: "endpoint"))
     UpdateEndpointAccessResponse.struct_class = Types::UpdateEndpointAccessResponse
+
+    UpdateExpressConfigurationRequest.add_member(:config_parameters, Shapes::ShapeRef.new(shape: ConfigParameterList, location_name: "configParameters"))
+    UpdateExpressConfigurationRequest.add_member(:max_capacity, Shapes::ShapeRef.new(shape: Integer, location_name: "maxCapacity"))
+    UpdateExpressConfigurationRequest.add_member(:logging_configuration, Shapes::ShapeRef.new(shape: LoggingConfiguration, location_name: "loggingConfiguration"))
+    UpdateExpressConfigurationRequest.struct_class = Types::UpdateExpressConfigurationRequest
+
+    UpdateExpressConfigurationResponse.add_member(:express_configuration, Shapes::ShapeRef.new(shape: ExpressConfiguration, required: true, location_name: "expressConfiguration"))
+    UpdateExpressConfigurationResponse.struct_class = Types::UpdateExpressConfigurationResponse
 
     UpdateLakehouseConfigurationRequest.add_member(:namespace_name, Shapes::ShapeRef.new(shape: NamespaceName, required: true, location_name: "namespaceName"))
     UpdateLakehouseConfigurationRequest.add_member(:lakehouse_registration, Shapes::ShapeRef.new(shape: LakehouseRegistration, location_name: "lakehouseRegistration"))
@@ -1350,6 +1471,20 @@ module Aws::RedshiftServerless
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
+      api.add_operation(:create_role_association, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateRoleAssociation"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateRoleAssociationRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateRoleAssociationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:create_scheduled_action, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateScheduledAction"
         o.http_method = "POST"
@@ -1467,6 +1602,19 @@ module Aws::RedshiftServerless
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
+      api.add_operation(:delete_role_association, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteRoleAssociation"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteRoleAssociationRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteRoleAssociationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:delete_scheduled_action, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteScheduledAction"
         o.http_method = "POST"
@@ -1562,6 +1710,19 @@ module Aws::RedshiftServerless
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
+      api.add_operation(:get_express_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetExpressConfiguration"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetExpressConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetExpressConfigurationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
       api.add_operation(:get_identity_center_auth_token, Seahorse::Model::Operation.new.tap do |o|
@@ -1826,6 +1987,19 @@ module Aws::RedshiftServerless
         )
       end)
 
+      api.add_operation(:list_role_associations, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListRoleAssociations"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListRoleAssociationsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListRoleAssociationsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:list_scheduled_actions, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListScheduledActions"
         o.http_method = "POST"
@@ -2070,6 +2244,19 @@ module Aws::RedshiftServerless
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: UpdateEndpointAccessRequest)
         o.output = Shapes::ShapeRef.new(shape: UpdateEndpointAccessResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:update_express_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateExpressConfiguration"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UpdateExpressConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateExpressConfigurationResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)

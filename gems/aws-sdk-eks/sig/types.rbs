@@ -711,6 +711,7 @@ module Aws::EKS
       attr_accessor disable_session_tags: bool
       attr_accessor target_role_arn: ::String
       attr_accessor policy: ::String
+      attr_accessor workload_identity_config: Types::WorkloadIdentityConfigRequest
       SENSITIVE: []
     end
 
@@ -1754,6 +1755,7 @@ module Aws::EKS
       attr_accessor target_role_arn: ::String
       attr_accessor external_id: ::String
       attr_accessor policy: ::String
+      attr_accessor workload_identity_config: Types::WorkloadIdentityConfigResponse
       SENSITIVE: []
     end
 
@@ -2162,6 +2164,7 @@ module Aws::EKS
       attr_accessor disable_session_tags: bool
       attr_accessor target_role_arn: ::String
       attr_accessor policy: ::String
+      attr_accessor workload_identity_config: Types::WorkloadIdentityConfigRequest
       SENSITIVE: []
     end
 
@@ -2220,6 +2223,20 @@ module Aws::EKS
       attr_accessor max_group_prepared_capacity: ::Integer
       attr_accessor pool_state: ("STOPPED" | "RUNNING" | "HIBERNATED")
       attr_accessor reuse_on_scale_in: bool
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityConfigRequest
+      attr_accessor enabled: bool
+      attr_accessor template_arn: ::String
+      attr_accessor provider_arn: ::String
+      SENSITIVE: []
+    end
+
+    class WorkloadIdentityConfigResponse
+      attr_accessor enabled: bool
+      attr_accessor template_arn: ::String
+      attr_accessor provider_arn: ::String
       SENSITIVE: []
     end
 

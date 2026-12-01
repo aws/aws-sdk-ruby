@@ -663,11 +663,15 @@ module Aws
       iam_credential_provider: {
         service: ::String,
         region: ::String?
+      }?,
+      svid_credential_provider: {
+        audiences: Array[::String]?,
+        signing_algorithm: ("RS256" | "ES384")?
       }?
     }
 
       type credential_provider_configuration = {
-      credential_provider_type: ("GATEWAY_IAM_ROLE" | "OAUTH" | "API_KEY" | "CALLER_IAM_CREDENTIALS" | "JWT_PASSTHROUGH"),
+      credential_provider_type: ("GATEWAY_IAM_ROLE" | "OAUTH" | "API_KEY" | "CALLER_IAM_CREDENTIALS" | "JWT_PASSTHROUGH" | "JWT_SVID"),
       credential_provider: Params::credential_provider?
     }
 

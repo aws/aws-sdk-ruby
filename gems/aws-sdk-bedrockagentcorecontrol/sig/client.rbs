@@ -121,6 +121,7 @@ module Aws
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateAgentRuntimeResponse]
         def agent_runtime_arn: () -> ::String
         def workload_identity_details: () -> Types::WorkloadIdentityDetails
+        def workload_identity_template_arn: () -> ::String
         def agent_runtime_id: () -> ::String
         def agent_runtime_version: () -> ::String
         def created_at: () -> ::Time
@@ -173,7 +174,8 @@ module Aws
                                     {
                                       minimum_memory_in_mi_b: ::Integer
                                     }
-                                  ]
+                                  ],
+                                  ?workload_identity_template_arn: ::String
                                 ) -> _CreateAgentRuntimeResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAgentRuntimeResponseSuccess
 
@@ -569,6 +571,7 @@ module Aws
         def web_acl_arn: () -> ::String
         def waf_configuration: () -> Types::WafConfiguration
         def domain_override: () -> Types::DomainOverride
+        def workload_identity_template_arn: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#create_gateway-instance_method
       def create_gateway: (
@@ -593,7 +596,8 @@ module Aws
                             ?domain_override: {
                               default_domain: ::String,
                               alternate_domains: Array[::String]?
-                            }
+                            },
+                            ?workload_identity_template_arn: ::String
                           ) -> _CreateGatewayResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateGatewayResponseSuccess
 
@@ -956,6 +960,7 @@ module Aws
         def encryption_key_arn: () -> ::String
         def description: () -> ::String
         def status_reasons: () -> ::Array[::String]
+        def policy_information_provider_configuration: () -> ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#create_policy_engine-instance_method
       def create_policy_engine: (
@@ -963,7 +968,17 @@ module Aws
                                   ?description: ::String,
                                   ?client_token: ::String,
                                   ?encryption_key_arn: ::String,
-                                  ?tags: Hash[::String, ::String]
+                                  ?tags: Hash[::String, ::String],
+                                  ?policy_information_provider_configuration: Hash[::String, {
+                                      credential_provider: {
+                                        api_key: {
+                                          arn: ::String
+                                        }?,
+                                        iam: {
+                                        }?
+                                      },
+                                      url: ::String?
+                                    }]
                                 ) -> _CreatePolicyEngineResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePolicyEngineResponseSuccess
 
@@ -1373,6 +1388,7 @@ module Aws
         def encryption_key_arn: () -> ::String
         def description: () -> ::String
         def status_reasons: () -> ::Array[::String]
+        def policy_information_provider_configuration: () -> ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#delete_policy_engine-instance_method
       def delete_policy_engine: (
@@ -1451,6 +1467,7 @@ module Aws
         def failure_reason: () -> ::String
         def description: () -> ::String
         def workload_identity_details: () -> Types::WorkloadIdentityDetails
+        def workload_identity_template_arn: () -> ::String
         def agent_runtime_artifact: () -> Types::AgentRuntimeArtifact
         def protocol_configuration: () -> Types::ProtocolConfiguration
         def environment_variables: () -> ::Hash[::String, ::String]
@@ -1463,6 +1480,7 @@ module Aws
         def allowed_ports: () -> ::Array[Types::AllowedPort]
         def resource_configurations: () -> ::Array[Types::ResourceConfiguration]
         def cpu_configurations: () -> ::Array[Types::CpuConfiguration]
+        def quarantine_status: () -> ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#get_agent_runtime-instance_method
       def get_agent_runtime: (
@@ -1484,6 +1502,7 @@ module Aws
         def failure_reason: () -> ::String
         def name: () -> ::String
         def id: () -> ::String
+        def quarantine_status: () -> ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#get_agent_runtime_endpoint-instance_method
       def get_agent_runtime_endpoint: (
@@ -1728,6 +1747,7 @@ module Aws
         def web_acl_arn: () -> ::String
         def waf_configuration: () -> Types::WafConfiguration
         def domain_override: () -> Types::DomainOverride
+        def workload_identity_template_arn: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#get_gateway-instance_method
       def get_gateway: (
@@ -1970,6 +1990,7 @@ module Aws
         def encryption_key_arn: () -> ::String
         def description: () -> ::String
         def status_reasons: () -> ::Array[::String]
+        def policy_information_provider_configuration: () -> ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#get_policy_engine-instance_method
       def get_policy_engine: (
@@ -2842,6 +2863,7 @@ module Aws
         def agent_runtime_arn: () -> ::String
         def agent_runtime_id: () -> ::String
         def workload_identity_details: () -> Types::WorkloadIdentityDetails
+        def workload_identity_template_arn: () -> ::String
         def agent_runtime_version: () -> ::String
         def created_at: () -> ::Time
         def last_updated_at: () -> ::Time
@@ -2896,7 +2918,8 @@ module Aws
                                     {
                                       architecture: ("ARM64" | "X86_64")
                                     }
-                                  ]
+                                  ],
+                                  ?workload_identity_template_arn: ::String
                                 ) -> _UpdateAgentRuntimeResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAgentRuntimeResponseSuccess
 
@@ -3093,6 +3116,7 @@ module Aws
         def web_acl_arn: () -> ::String
         def waf_configuration: () -> Types::WafConfiguration
         def domain_override: () -> Types::DomainOverride
+        def workload_identity_template_arn: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#update_gateway-instance_method
       def update_gateway: (
@@ -3124,7 +3148,8 @@ module Aws
                             ?domain_override: {
                               default_domain: ::String,
                               alternate_domains: Array[::String]?
-                            }
+                            },
+                            ?workload_identity_template_arn: ::String
                           ) -> _UpdateGatewayResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateGatewayResponseSuccess
 
@@ -3558,13 +3583,28 @@ module Aws
         def encryption_key_arn: () -> ::String
         def description: () -> ::String
         def status_reasons: () -> ::Array[::String]
+        def policy_information_provider_configuration: () -> ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#update_policy_engine-instance_method
       def update_policy_engine: (
                                   policy_engine_id: ::String,
                                   ?description: {
                                     optional_value: ::String?
-                                  }
+                                  },
+                                  ?policy_information_provider_configuration: Hash[::String, {
+                                      provider_configuration: {
+                                        credential_provider: {
+                                          api_key: {
+                                            arn: ::String
+                                          }?,
+                                          iam: {
+                                          }?
+                                        }?,
+                                        url: {
+                                          optional_value: ::String?
+                                        }?
+                                      }?
+                                    }]
                                 ) -> _UpdatePolicyEngineResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePolicyEngineResponseSuccess
 

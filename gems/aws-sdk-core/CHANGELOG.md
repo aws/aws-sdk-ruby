@@ -1,6 +1,13 @@
 Unreleased Changes
 ------------------
 
+3.273.0 (2026-12-01)
+------------------
+
+* Feature - Updated Aws::STS::Client with the latest API changes.
+
+* Feature - Adds support for agent and workload identity (preview). AWS services can attest workloads and obtain verified identities for them from AWS STS. These identities are carried into role sessions, can be used to request JWT-SVIDs and X.509-SVIDs, and can be referenced in IAM policy conditions.
+
 3.272.0 (2026-11-23)
 ------------------
 

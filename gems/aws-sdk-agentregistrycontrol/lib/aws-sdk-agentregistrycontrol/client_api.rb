@@ -39,7 +39,10 @@ module Aws::AgentRegistryControl
     AssociatePublisherRequest = Shapes::StructureShape.new(name: 'AssociatePublisherRequest')
     AssociatePublisherResponse = Shapes::StructureShape.new(name: 'AssociatePublisherResponse')
     AssociationApprovalStatus = Shapes::StringShape.new(name: 'AssociationApprovalStatus')
+    AssociationPublicIdentifier = Shapes::StringShape.new(name: 'AssociationPublicIdentifier')
+    AssociationPublisherArn = Shapes::StringShape.new(name: 'AssociationPublisherArn')
     AssociationStatus = Shapes::StringShape.new(name: 'AssociationStatus')
+    AssociationStatusReason = Shapes::StringShape.new(name: 'AssociationStatusReason')
     AuthorizationAttemptId = Shapes::StringShape.new(name: 'AuthorizationAttemptId')
     AuthorizationData = Shapes::UnionShape.new(name: 'AuthorizationData')
     AuthorizerConfiguration = Shapes::UnionShape.new(name: 'AuthorizerConfiguration')
@@ -68,6 +71,7 @@ module Aws::AgentRegistryControl
     CreateRegistryResponse = Shapes::StructureShape.new(name: 'CreateRegistryResponse')
     CreatorAccountId = Shapes::StringShape.new(name: 'CreatorAccountId')
     CredentialProviderArn = Shapes::StringShape.new(name: 'CredentialProviderArn')
+    CurrentRecordVisibilityConfiguration = Shapes::StructureShape.new(name: 'CurrentRecordVisibilityConfiguration')
     CustomClaimValidationType = Shapes::StructureShape.new(name: 'CustomClaimValidationType')
     CustomClaimValidationsType = Shapes::ListShape.new(name: 'CustomClaimValidationsType')
     CustomDescriptor = Shapes::StructureShape.new(name: 'CustomDescriptor')
@@ -91,11 +95,14 @@ module Aws::AgentRegistryControl
     DescriptorSourceFromUrl = Shapes::StructureShape.new(name: 'DescriptorSourceFromUrl')
     DescriptorSourceUrl = Shapes::StringShape.new(name: 'DescriptorSourceUrl')
     Descriptors = Shapes::StructureShape.new(name: 'Descriptors')
+    DevOpsAgentAgentSpaceSourceDetails = Shapes::StructureShape.new(name: 'DevOpsAgentAgentSpaceSourceDetails')
     DisassociatePublisherRequest = Shapes::StructureShape.new(name: 'DisassociatePublisherRequest')
     DiscoveryConfiguration = Shapes::StructureShape.new(name: 'DiscoveryConfiguration')
     DiscoveryUrl = Shapes::StringShape.new(name: 'DiscoveryUrl')
     DomainChallenge = Shapes::StructureShape.new(name: 'DomainChallenge')
     DomainName = Shapes::StringShape.new(name: 'DomainName')
+    EksClusterArn = Shapes::StringShape.new(name: 'EksClusterArn')
+    EksDeploymentSourceDetails = Shapes::StructureShape.new(name: 'EksDeploymentSourceDetails')
     EncryptionConfiguration = Shapes::StructureShape.new(name: 'EncryptionConfiguration')
     EndpointIpAddressType = Shapes::StringShape.new(name: 'EndpointIpAddressType')
     FilterValue = Shapes::StringShape.new(name: 'FilterValue')
@@ -117,6 +124,9 @@ module Aws::AgentRegistryControl
     InboundTokenClaimValueType = Shapes::StringShape.new(name: 'InboundTokenClaimValueType')
     InternalServerException = Shapes::StructureShape.new(name: 'InternalServerException')
     KmsKeyArn = Shapes::StringShape.new(name: 'KmsKeyArn')
+    KubernetesLabelValue = Shapes::StringShape.new(name: 'KubernetesLabelValue')
+    KubernetesNamespace = Shapes::StringShape.new(name: 'KubernetesNamespace')
+    KubernetesObjectName = Shapes::StringShape.new(name: 'KubernetesObjectName')
     ListPublisherAssociationsRequest = Shapes::StructureShape.new(name: 'ListPublisherAssociationsRequest')
     ListPublisherAssociationsResponse = Shapes::StructureShape.new(name: 'ListPublisherAssociationsResponse')
     ListPublishersRequest = Shapes::StructureShape.new(name: 'ListPublishersRequest')
@@ -140,6 +150,7 @@ module Aws::AgentRegistryControl
     OAuthAuthorizationUrl = Shapes::StringShape.new(name: 'OAuthAuthorizationUrl')
     OAuthReturnUrl = Shapes::StringShape.new(name: 'OAuthReturnUrl')
     OAuthUserId = Shapes::StringShape.new(name: 'OAuthUserId')
+    PendingRecordVisibilityConfiguration = Shapes::StructureShape.new(name: 'PendingRecordVisibilityConfiguration')
     PresignedDownloadUrl = Shapes::StringShape.new(name: 'PresignedDownloadUrl')
     PrivateEndpoint = Shapes::UnionShape.new(name: 'PrivateEndpoint')
     PrivateEndpointOverride = Shapes::StructureShape.new(name: 'PrivateEndpointOverride')
@@ -159,10 +170,23 @@ module Aws::AgentRegistryControl
     PublisherSummaryAssociationCountInteger = Shapes::IntegerShape.new(name: 'PublisherSummaryAssociationCountInteger')
     PublisherSummaryList = Shapes::ListShape.new(name: 'PublisherSummaryList')
     PublisherSummaryPendingAssociationApprovalCountInteger = Shapes::IntegerShape.new(name: 'PublisherSummaryPendingAssociationApprovalCountInteger')
+    QuarantineActionReason = Shapes::StringShape.new(name: 'QuarantineActionReason')
+    QuarantineActorAccountId = Shapes::StringShape.new(name: 'QuarantineActorAccountId')
+    QuarantineRegisteredWorkloadRequest = Shapes::StructureShape.new(name: 'QuarantineRegisteredWorkloadRequest')
+    QuarantineRegisteredWorkloadResponse = Shapes::StructureShape.new(name: 'QuarantineRegisteredWorkloadResponse')
+    QuarantineStatus = Shapes::StringShape.new(name: 'QuarantineStatus')
+    QuickAgentSourceDetails = Shapes::StructureShape.new(name: 'QuickAgentSourceDetails')
     RecordIdentifier = Shapes::StringShape.new(name: 'RecordIdentifier')
     RecordType = Shapes::StringShape.new(name: 'RecordType')
     RecordTypeSchemaOverride = Shapes::StructureShape.new(name: 'RecordTypeSchemaOverride')
     RecordTypeSchemaOverrideList = Shapes::ListShape.new(name: 'RecordTypeSchemaOverrideList')
+    RecordVisibilityConfigurationChange = Shapes::StringShape.new(name: 'RecordVisibilityConfigurationChange')
+    RecordVisibilityConfigurationDelete = Shapes::StructureShape.new(name: 'RecordVisibilityConfigurationDelete')
+    RecordVisibilityConfigurationDocument = Shapes::StringShape.new(name: 'RecordVisibilityConfigurationDocument')
+    RecordVisibilityConfigurationPut = Shapes::StructureShape.new(name: 'RecordVisibilityConfigurationPut')
+    RecordVisibilityConfigurationRevision = Shapes::StringShape.new(name: 'RecordVisibilityConfigurationRevision')
+    RecordVisibilityConfigurationState = Shapes::StructureShape.new(name: 'RecordVisibilityConfigurationState')
+    RecordVisibilityConfigurationUpdate = Shapes::UnionShape.new(name: 'RecordVisibilityConfigurationUpdate')
     RegistryArn = Shapes::StringShape.new(name: 'RegistryArn')
     RegistryAuthorizerType = Shapes::StringShape.new(name: 'RegistryAuthorizerType')
     RegistryFilter = Shapes::StructureShape.new(name: 'RegistryFilter')
@@ -187,6 +211,7 @@ module Aws::AgentRegistryControl
     RegistryRecordName = Shapes::StringShape.new(name: 'RegistryRecordName')
     RegistryRecordOAuthCredentialProvider = Shapes::StructureShape.new(name: 'RegistryRecordOAuthCredentialProvider')
     RegistryRecordOAuthGrantType = Shapes::StringShape.new(name: 'RegistryRecordOAuthGrantType')
+    RegistryRecordPublisherAssociation = Shapes::StructureShape.new(name: 'RegistryRecordPublisherAssociation')
     RegistryRecordStatus = Shapes::StringShape.new(name: 'RegistryRecordStatus')
     RegistryRecordSummary = Shapes::StructureShape.new(name: 'RegistryRecordSummary')
     RegistryRecordSummaryList = Shapes::ListShape.new(name: 'RegistryRecordSummaryList')
@@ -233,6 +258,8 @@ module Aws::AgentRegistryControl
     TagsMap = Shapes::MapShape.new(name: 'TagsMap')
     ThrottlingException = Shapes::StructureShape.new(name: 'ThrottlingException')
     Timestamp = Shapes::TimestampShape.new(name: 'Timestamp')
+    UnquarantineRegisteredWorkloadRequest = Shapes::StructureShape.new(name: 'UnquarantineRegisteredWorkloadRequest')
+    UnquarantineRegisteredWorkloadResponse = Shapes::StructureShape.new(name: 'UnquarantineRegisteredWorkloadResponse')
     UntagResourceRequest = Shapes::StructureShape.new(name: 'UntagResourceRequest')
     UntagResourceResponse = Shapes::StructureShape.new(name: 'UntagResourceResponse')
     UpdatePublisherAssociationApprovalStatusRequest = Shapes::StructureShape.new(name: 'UpdatePublisherAssociationApprovalStatusRequest')
@@ -296,6 +323,7 @@ module Aws::AgentRegistryControl
     VpcIdentifier = Shapes::StringShape.new(name: 'VpcIdentifier')
     WorkloadIdentityDetails = Shapes::StructureShape.new(name: 'WorkloadIdentityDetails')
     WorkloadIdentityDetailsWorkloadIdentityArnString = Shapes::StringShape.new(name: 'WorkloadIdentityDetailsWorkloadIdentityArnString')
+    WorkloadIdentityTemplateArn = Shapes::StringShape.new(name: 'WorkloadIdentityTemplateArn')
     errorMessage = Shapes::StringShape.new(name: 'errorMessage')
 
     A2aAgentCardDescriptor.add_member(:data, Shapes::ShapeRef.new(shape: DescriptorData, location_name: "data"))
@@ -313,6 +341,7 @@ module Aws::AgentRegistryControl
     AgentCoreGatewaySourceDetails.add_member(:authorizer_type, Shapes::ShapeRef.new(shape: String, location_name: "authorizerType"))
     AgentCoreGatewaySourceDetails.add_member(:authorizer_configuration, Shapes::ShapeRef.new(shape: AuthorizerConfiguration, location_name: "authorizerConfiguration"))
     AgentCoreGatewaySourceDetails.add_member(:workload_identity_details, Shapes::ShapeRef.new(shape: WorkloadIdentityDetails, location_name: "workloadIdentityDetails"))
+    AgentCoreGatewaySourceDetails.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     AgentCoreGatewaySourceDetails.struct_class = Types::AgentCoreGatewaySourceDetails
 
     AgentCoreRuntimeProtocolConfiguration.add_member(:server_protocol, Shapes::ShapeRef.new(shape: AgentCoreRuntimeServerProtocol, location_name: "serverProtocol"))
@@ -321,6 +350,7 @@ module Aws::AgentRegistryControl
     AgentCoreRuntimeSourceDetails.add_member(:protocol_configuration, Shapes::ShapeRef.new(shape: AgentCoreRuntimeProtocolConfiguration, location_name: "protocolConfiguration"))
     AgentCoreRuntimeSourceDetails.add_member(:authorizer_configuration, Shapes::ShapeRef.new(shape: AuthorizerConfiguration, location_name: "authorizerConfiguration"))
     AgentCoreRuntimeSourceDetails.add_member(:workload_identity_details, Shapes::ShapeRef.new(shape: WorkloadIdentityDetails, location_name: "workloadIdentityDetails"))
+    AgentCoreRuntimeSourceDetails.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     AgentCoreRuntimeSourceDetails.struct_class = Types::AgentCoreRuntimeSourceDetails
 
     AgentSkillsAdditionalData.add_member(:skill_md, Shapes::ShapeRef.new(shape: AgentSkillsMdDescriptor, location_name: "skillMd"))
@@ -432,7 +462,7 @@ module Aws::AgentRegistryControl
     CreateRegistryRecordRequest.add_member(:display_name, Shapes::ShapeRef.new(shape: RegistryRecordDisplayName, location_name: "displayName"))
     CreateRegistryRecordRequest.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "description"))
     CreateRegistryRecordRequest.add_member(:record_type, Shapes::ShapeRef.new(shape: RecordType, required: true, location_name: "recordType"))
-    CreateRegistryRecordRequest.add_member(:descriptors, Shapes::ShapeRef.new(shape: Descriptors, required: true, location_name: "descriptors"))
+    CreateRegistryRecordRequest.add_member(:descriptors, Shapes::ShapeRef.new(shape: Descriptors, location_name: "descriptors"))
     CreateRegistryRecordRequest.add_member(:artifact, Shapes::ShapeRef.new(shape: RegistryRecordArtifactUpload, location_name: "artifact"))
     CreateRegistryRecordRequest.add_member(:record_version, Shapes::ShapeRef.new(shape: RegistryRecordVersion, location_name: "recordVersion"))
     CreateRegistryRecordRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
@@ -455,10 +485,15 @@ module Aws::AgentRegistryControl
     CreateRegistryRequest.add_member(:approval_configuration, Shapes::ShapeRef.new(shape: ApprovalConfiguration, location_name: "approvalConfiguration"))
     CreateRegistryRequest.add_member(:custom_metadata_schema_configuration, Shapes::ShapeRef.new(shape: CustomMetadataSchemaConfiguration, location_name: "customMetadataSchemaConfiguration"))
     CreateRegistryRequest.add_member(:auto_detection_configuration, Shapes::ShapeRef.new(shape: AutoDetectionConfiguration, location_name: "autoDetectionConfiguration"))
+    CreateRegistryRequest.add_member(:record_visibility_configuration, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationDocument, location_name: "recordVisibilityConfiguration"))
     CreateRegistryRequest.struct_class = Types::CreateRegistryRequest
 
     CreateRegistryResponse.add_member(:registry_arn, Shapes::ShapeRef.new(shape: RegistryArn, required: true, location_name: "registryArn"))
     CreateRegistryResponse.struct_class = Types::CreateRegistryResponse
+
+    CurrentRecordVisibilityConfiguration.add_member(:document, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationDocument, required: true, location_name: "document"))
+    CurrentRecordVisibilityConfiguration.add_member(:revision, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationRevision, required: true, location_name: "revision"))
+    CurrentRecordVisibilityConfiguration.struct_class = Types::CurrentRecordVisibilityConfiguration
 
     CustomClaimValidationType.add_member(:inbound_token_claim_name, Shapes::ShapeRef.new(shape: InboundTokenClaimNameType, required: true, location_name: "inboundTokenClaimName"))
     CustomClaimValidationType.add_member(:inbound_token_claim_value_type, Shapes::ShapeRef.new(shape: InboundTokenClaimValueType, required: true, location_name: "inboundTokenClaimValueType"))
@@ -520,6 +555,10 @@ module Aws::AgentRegistryControl
     Descriptors.add_member(:signature_agent_card, Shapes::ShapeRef.new(shape: SignatureAgentCardDescriptor, location_name: "signatureAgentCard"))
     Descriptors.struct_class = Types::Descriptors
 
+    DevOpsAgentAgentSpaceSourceDetails.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTimestamp, location_name: "createdAt"))
+    DevOpsAgentAgentSpaceSourceDetails.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTimestamp, location_name: "updatedAt"))
+    DevOpsAgentAgentSpaceSourceDetails.struct_class = Types::DevOpsAgentAgentSpaceSourceDetails
+
     DisassociatePublisherRequest.add_member(:record_arn, Shapes::ShapeRef.new(shape: RegistryRecordArn, required: true, location: "uri", location_name: "recordArn"))
     DisassociatePublisherRequest.struct_class = Types::DisassociatePublisherRequest
 
@@ -530,6 +569,14 @@ module Aws::AgentRegistryControl
     DomainChallenge.add_member(:record_name, Shapes::ShapeRef.new(shape: ChallengeRecordName, required: true, location_name: "recordName"))
     DomainChallenge.add_member(:record_value, Shapes::ShapeRef.new(shape: ChallengeRecordValue, required: true, location_name: "recordValue"))
     DomainChallenge.struct_class = Types::DomainChallenge
+
+    EksDeploymentSourceDetails.add_member(:cluster_arn, Shapes::ShapeRef.new(shape: EksClusterArn, required: true, location_name: "clusterArn"))
+    EksDeploymentSourceDetails.add_member(:namespace, Shapes::ShapeRef.new(shape: KubernetesNamespace, required: true, location_name: "namespace"))
+    EksDeploymentSourceDetails.add_member(:deployment_name, Shapes::ShapeRef.new(shape: KubernetesObjectName, required: true, location_name: "deploymentName"))
+    EksDeploymentSourceDetails.add_member(:service_account_name, Shapes::ShapeRef.new(shape: KubernetesObjectName, location_name: "serviceAccountName"))
+    EksDeploymentSourceDetails.add_member(:workload_type, Shapes::ShapeRef.new(shape: KubernetesLabelValue, required: true, location_name: "workloadType"))
+    EksDeploymentSourceDetails.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
+    EksDeploymentSourceDetails.struct_class = Types::EksDeploymentSourceDetails
 
     EncryptionConfiguration.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, required: true, location_name: "kmsKeyArn"))
     EncryptionConfiguration.struct_class = Types::EncryptionConfiguration
@@ -561,6 +608,11 @@ module Aws::AgentRegistryControl
     GetRegistryRecordResponse.add_member(:created_by, Shapes::ShapeRef.new(shape: CreatorAccountId, location_name: "createdBy"))
     GetRegistryRecordResponse.add_member(:custom_metadata, Shapes::ShapeRef.new(shape: CustomMetadataDocument, location_name: "customMetadata"))
     GetRegistryRecordResponse.add_member(:custom_metadata_schema_compliance_status, Shapes::ShapeRef.new(shape: CustomMetadataSchemaComplianceStatus, location_name: "customMetadataSchemaComplianceStatus"))
+    GetRegistryRecordResponse.add_member(:quarantine_status, Shapes::ShapeRef.new(shape: QuarantineStatus, location_name: "quarantineStatus"))
+    GetRegistryRecordResponse.add_member(:quarantined_by, Shapes::ShapeRef.new(shape: QuarantineActorAccountId, location_name: "quarantinedBy"))
+    GetRegistryRecordResponse.add_member(:quarantined_at, Shapes::ShapeRef.new(shape: DateTimestamp, location_name: "quarantinedAt"))
+    GetRegistryRecordResponse.add_member(:quarantine_reason, Shapes::ShapeRef.new(shape: QuarantineActionReason, location_name: "quarantineReason"))
+    GetRegistryRecordResponse.add_member(:publisher_association, Shapes::ShapeRef.new(shape: RegistryRecordPublisherAssociation, location_name: "publisherAssociation"))
     GetRegistryRecordResponse.add_member(:artifact, Shapes::ShapeRef.new(shape: RegistryRecordArtifactDownload, location_name: "artifact"))
     GetRegistryRecordResponse.add_member(:synchronized_source, Shapes::ShapeRef.new(shape: RegistryRecordSynchronizedSource, location_name: "synchronizedSource"))
     GetRegistryRecordResponse.struct_class = Types::GetRegistryRecordResponse
@@ -579,6 +631,7 @@ module Aws::AgentRegistryControl
     GetRegistryResponse.add_member(:status, Shapes::ShapeRef.new(shape: RegistryStatus, required: true, location_name: "status"))
     GetRegistryResponse.add_member(:status_reason, Shapes::ShapeRef.new(shape: String, location_name: "statusReason"))
     GetRegistryResponse.add_member(:auto_detection, Shapes::ShapeRef.new(shape: AutoDetection, location_name: "autoDetection"))
+    GetRegistryResponse.add_member(:record_visibility_configuration_state, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationState, location_name: "recordVisibilityConfigurationState"))
     GetRegistryResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "createdAt"))
     GetRegistryResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "updatedAt"))
     GetRegistryResponse.struct_class = Types::GetRegistryResponse
@@ -671,6 +724,10 @@ module Aws::AgentRegistryControl
     OAuth2AuthorizationData.add_member(:expires_at, Shapes::ShapeRef.new(shape: DateTimestamp, location_name: "expiresAt"))
     OAuth2AuthorizationData.struct_class = Types::OAuth2AuthorizationData
 
+    PendingRecordVisibilityConfiguration.add_member(:change, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationChange, required: true, location_name: "change"))
+    PendingRecordVisibilityConfiguration.add_member(:document, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationDocument, location_name: "document"))
+    PendingRecordVisibilityConfiguration.struct_class = Types::PendingRecordVisibilityConfiguration
+
     PrivateEndpoint.add_member(:self_managed_lattice_resource, Shapes::ShapeRef.new(shape: SelfManagedLatticeResource, location_name: "selfManagedLatticeResource"))
     PrivateEndpoint.add_member(:managed_vpc_resource, Shapes::ShapeRef.new(shape: ManagedVpcResource, location_name: "managedVpcResource"))
     PrivateEndpoint.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
@@ -731,11 +788,47 @@ module Aws::AgentRegistryControl
 
     PublisherSummaryList.member = Shapes::ShapeRef.new(shape: PublisherSummary)
 
+    QuarantineRegisteredWorkloadRequest.add_member(:registry_id, Shapes::ShapeRef.new(shape: RegistryIdentifier, required: true, location: "uri", location_name: "registryId"))
+    QuarantineRegisteredWorkloadRequest.add_member(:record_id, Shapes::ShapeRef.new(shape: RecordIdentifier, required: true, location: "uri", location_name: "recordId"))
+    QuarantineRegisteredWorkloadRequest.add_member(:reason, Shapes::ShapeRef.new(shape: QuarantineActionReason, required: true, location_name: "reason"))
+    QuarantineRegisteredWorkloadRequest.struct_class = Types::QuarantineRegisteredWorkloadRequest
+
+    QuarantineRegisteredWorkloadResponse.add_member(:registry_arn, Shapes::ShapeRef.new(shape: RegistryArn, required: true, location_name: "registryArn"))
+    QuarantineRegisteredWorkloadResponse.add_member(:record_arn, Shapes::ShapeRef.new(shape: RegistryRecordArn, required: true, location_name: "recordArn"))
+    QuarantineRegisteredWorkloadResponse.add_member(:record_id, Shapes::ShapeRef.new(shape: RegistryRecordId, required: true, location_name: "recordId"))
+    QuarantineRegisteredWorkloadResponse.add_member(:quarantine_status, Shapes::ShapeRef.new(shape: QuarantineStatus, required: true, location_name: "quarantineStatus"))
+    QuarantineRegisteredWorkloadResponse.add_member(:reason, Shapes::ShapeRef.new(shape: QuarantineActionReason, required: true, location_name: "reason"))
+    QuarantineRegisteredWorkloadResponse.add_member(:quarantine_requested_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "quarantineRequestedAt"))
+    QuarantineRegisteredWorkloadResponse.struct_class = Types::QuarantineRegisteredWorkloadResponse
+
+    QuickAgentSourceDetails.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTimestamp, location_name: "createdAt"))
+    QuickAgentSourceDetails.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTimestamp, location_name: "updatedAt"))
+    QuickAgentSourceDetails.struct_class = Types::QuickAgentSourceDetails
+
     RecordTypeSchemaOverride.add_member(:record_type, Shapes::ShapeRef.new(shape: RecordType, required: true, location_name: "recordType"))
     RecordTypeSchemaOverride.add_member(:schema, Shapes::ShapeRef.new(shape: CustomMetadataSchemaDefinition, required: true, location_name: "schema"))
     RecordTypeSchemaOverride.struct_class = Types::RecordTypeSchemaOverride
 
     RecordTypeSchemaOverrideList.member = Shapes::ShapeRef.new(shape: RecordTypeSchemaOverride)
+
+    RecordVisibilityConfigurationDelete.add_member(:revision, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationRevision, location_name: "revision"))
+    RecordVisibilityConfigurationDelete.struct_class = Types::RecordVisibilityConfigurationDelete
+
+    RecordVisibilityConfigurationPut.add_member(:document, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationDocument, required: true, location_name: "document"))
+    RecordVisibilityConfigurationPut.add_member(:revision, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationRevision, location_name: "revision"))
+    RecordVisibilityConfigurationPut.struct_class = Types::RecordVisibilityConfigurationPut
+
+    RecordVisibilityConfigurationState.add_member(:current, Shapes::ShapeRef.new(shape: CurrentRecordVisibilityConfiguration, location_name: "current"))
+    RecordVisibilityConfigurationState.add_member(:pending, Shapes::ShapeRef.new(shape: PendingRecordVisibilityConfiguration, location_name: "pending"))
+    RecordVisibilityConfigurationState.struct_class = Types::RecordVisibilityConfigurationState
+
+    RecordVisibilityConfigurationUpdate.add_member(:put, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationPut, location_name: "put"))
+    RecordVisibilityConfigurationUpdate.add_member(:delete, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationDelete, location_name: "delete"))
+    RecordVisibilityConfigurationUpdate.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    RecordVisibilityConfigurationUpdate.add_member_subclass(:put, Types::RecordVisibilityConfigurationUpdate::Put)
+    RecordVisibilityConfigurationUpdate.add_member_subclass(:delete, Types::RecordVisibilityConfigurationUpdate::Delete)
+    RecordVisibilityConfigurationUpdate.add_member_subclass(:unknown, Types::RecordVisibilityConfigurationUpdate::Unknown)
+    RecordVisibilityConfigurationUpdate.struct_class = Types::RecordVisibilityConfigurationUpdate
 
     RegistryFilter.add_member(:name, Shapes::ShapeRef.new(shape: RegistryFilterName, required: true, location_name: "name"))
     RegistryFilter.add_member(:values, Shapes::ShapeRef.new(shape: FilterValues, required: true, location_name: "values"))
@@ -783,6 +876,12 @@ module Aws::AgentRegistryControl
     RegistryRecordOAuthCredentialProvider.add_member(:return_url, Shapes::ShapeRef.new(shape: OAuthReturnUrl, location_name: "returnUrl"))
     RegistryRecordOAuthCredentialProvider.struct_class = Types::RegistryRecordOAuthCredentialProvider
 
+    RegistryRecordPublisherAssociation.add_member(:public_identifier, Shapes::ShapeRef.new(shape: AssociationPublicIdentifier, required: true, location_name: "publicIdentifier"))
+    RegistryRecordPublisherAssociation.add_member(:publisher_arn, Shapes::ShapeRef.new(shape: AssociationPublisherArn, required: true, location_name: "publisherArn"))
+    RegistryRecordPublisherAssociation.add_member(:status, Shapes::ShapeRef.new(shape: AssociationStatus, required: true, location_name: "status"))
+    RegistryRecordPublisherAssociation.add_member(:status_reason, Shapes::ShapeRef.new(shape: AssociationStatusReason, location_name: "statusReason"))
+    RegistryRecordPublisherAssociation.struct_class = Types::RegistryRecordPublisherAssociation
+
     RegistryRecordSummary.add_member(:registry_arn, Shapes::ShapeRef.new(shape: RegistryArn, required: true, location_name: "registryArn"))
     RegistryRecordSummary.add_member(:record_arn, Shapes::ShapeRef.new(shape: RegistryRecordArn, required: true, location_name: "recordArn"))
     RegistryRecordSummary.add_member(:record_id, Shapes::ShapeRef.new(shape: RegistryRecordId, required: true, location_name: "recordId"))
@@ -797,7 +896,9 @@ module Aws::AgentRegistryControl
     RegistryRecordSummary.add_member(:created_by_auto_detection, Shapes::ShapeRef.new(shape: Boolean, location_name: "createdByAutoDetection"))
     RegistryRecordSummary.add_member(:created_by, Shapes::ShapeRef.new(shape: CreatorAccountId, location_name: "createdBy"))
     RegistryRecordSummary.add_member(:provenance_summary_list, Shapes::ShapeRef.new(shape: ProvenanceSummaryList, location_name: "provenanceSummaryList"))
+    RegistryRecordSummary.add_member(:publisher_association, Shapes::ShapeRef.new(shape: RegistryRecordPublisherAssociation, location_name: "publisherAssociation"))
     RegistryRecordSummary.add_member(:custom_metadata_schema_compliance_status, Shapes::ShapeRef.new(shape: CustomMetadataSchemaComplianceStatus, location_name: "customMetadataSchemaComplianceStatus"))
+    RegistryRecordSummary.add_member(:quarantine_status, Shapes::ShapeRef.new(shape: QuarantineStatus, location_name: "quarantineStatus"))
     RegistryRecordSummary.struct_class = Types::RegistryRecordSummary
 
     RegistryRecordSummaryList.member = Shapes::ShapeRef.new(shape: RegistryRecordSummary)
@@ -863,9 +964,15 @@ module Aws::AgentRegistryControl
 
     SourceDetails.add_member(:agentcore_runtime, Shapes::ShapeRef.new(shape: AgentCoreRuntimeSourceDetails, location_name: "agentcoreRuntime"))
     SourceDetails.add_member(:agentcore_gateway, Shapes::ShapeRef.new(shape: AgentCoreGatewaySourceDetails, location_name: "agentcoreGateway"))
+    SourceDetails.add_member(:quick_agent, Shapes::ShapeRef.new(shape: QuickAgentSourceDetails, location_name: "quickAgent"))
+    SourceDetails.add_member(:devops_agent_agent_space, Shapes::ShapeRef.new(shape: DevOpsAgentAgentSpaceSourceDetails, location_name: "devopsAgentAgentSpace"))
+    SourceDetails.add_member(:eks_deployment, Shapes::ShapeRef.new(shape: EksDeploymentSourceDetails, location_name: "eksDeployment"))
     SourceDetails.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     SourceDetails.add_member_subclass(:agentcore_runtime, Types::SourceDetails::AgentcoreRuntime)
     SourceDetails.add_member_subclass(:agentcore_gateway, Types::SourceDetails::AgentcoreGateway)
+    SourceDetails.add_member_subclass(:quick_agent, Types::SourceDetails::QuickAgent)
+    SourceDetails.add_member_subclass(:devops_agent_agent_space, Types::SourceDetails::DevopsAgentAgentSpace)
+    SourceDetails.add_member_subclass(:eks_deployment, Types::SourceDetails::EksDeployment)
     SourceDetails.add_member_subclass(:unknown, Types::SourceDetails::Unknown)
     SourceDetails.struct_class = Types::SourceDetails
 
@@ -898,6 +1005,16 @@ module Aws::AgentRegistryControl
 
     ThrottlingException.add_member(:message, Shapes::ShapeRef.new(shape: NonBlankString, location_name: "message"))
     ThrottlingException.struct_class = Types::ThrottlingException
+
+    UnquarantineRegisteredWorkloadRequest.add_member(:registry_id, Shapes::ShapeRef.new(shape: RegistryIdentifier, required: true, location: "uri", location_name: "registryId"))
+    UnquarantineRegisteredWorkloadRequest.add_member(:record_id, Shapes::ShapeRef.new(shape: RecordIdentifier, required: true, location: "uri", location_name: "recordId"))
+    UnquarantineRegisteredWorkloadRequest.struct_class = Types::UnquarantineRegisteredWorkloadRequest
+
+    UnquarantineRegisteredWorkloadResponse.add_member(:registry_arn, Shapes::ShapeRef.new(shape: RegistryArn, required: true, location_name: "registryArn"))
+    UnquarantineRegisteredWorkloadResponse.add_member(:record_arn, Shapes::ShapeRef.new(shape: RegistryRecordArn, required: true, location_name: "recordArn"))
+    UnquarantineRegisteredWorkloadResponse.add_member(:record_id, Shapes::ShapeRef.new(shape: RegistryRecordId, required: true, location_name: "recordId"))
+    UnquarantineRegisteredWorkloadResponse.add_member(:quarantine_status, Shapes::ShapeRef.new(shape: QuarantineStatus, required: true, location_name: "quarantineStatus"))
+    UnquarantineRegisteredWorkloadResponse.struct_class = Types::UnquarantineRegisteredWorkloadResponse
 
     UntagResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: ResourceArn, required: true, location: "uri", location_name: "resourceArn"))
     UntagResourceRequest.add_member(:tag_keys, Shapes::ShapeRef.new(shape: TagKeyList, required: true, location: "querystring", location_name: "tagKeys"))
@@ -945,6 +1062,10 @@ module Aws::AgentRegistryControl
     UpdateRegistryRecordResponse.add_member(:created_by, Shapes::ShapeRef.new(shape: CreatorAccountId, location_name: "createdBy"))
     UpdateRegistryRecordResponse.add_member(:custom_metadata, Shapes::ShapeRef.new(shape: CustomMetadataDocument, location_name: "customMetadata"))
     UpdateRegistryRecordResponse.add_member(:custom_metadata_schema_compliance_status, Shapes::ShapeRef.new(shape: CustomMetadataSchemaComplianceStatus, location_name: "customMetadataSchemaComplianceStatus"))
+    UpdateRegistryRecordResponse.add_member(:quarantine_status, Shapes::ShapeRef.new(shape: QuarantineStatus, location_name: "quarantineStatus"))
+    UpdateRegistryRecordResponse.add_member(:quarantined_by, Shapes::ShapeRef.new(shape: QuarantineActorAccountId, location_name: "quarantinedBy"))
+    UpdateRegistryRecordResponse.add_member(:quarantined_at, Shapes::ShapeRef.new(shape: DateTimestamp, location_name: "quarantinedAt"))
+    UpdateRegistryRecordResponse.add_member(:quarantine_reason, Shapes::ShapeRef.new(shape: QuarantineActionReason, location_name: "quarantineReason"))
     UpdateRegistryRecordResponse.add_member(:authorization_data, Shapes::ShapeRef.new(shape: AuthorizationData, location_name: "authorizationData"))
     UpdateRegistryRecordResponse.struct_class = Types::UpdateRegistryRecordResponse
 
@@ -969,6 +1090,7 @@ module Aws::AgentRegistryControl
     UpdateRegistryRequest.add_member(:approval_configuration, Shapes::ShapeRef.new(shape: UpdatedApprovalConfiguration, location_name: "approvalConfiguration"))
     UpdateRegistryRequest.add_member(:custom_metadata_schema_configuration, Shapes::ShapeRef.new(shape: UpdatedCustomMetadataSchemaConfiguration, location_name: "customMetadataSchemaConfiguration"))
     UpdateRegistryRequest.add_member(:auto_detection_configuration, Shapes::ShapeRef.new(shape: UpdatedAutoDetectionConfiguration, location_name: "autoDetectionConfiguration"))
+    UpdateRegistryRequest.add_member(:record_visibility_configuration, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationUpdate, location_name: "recordVisibilityConfiguration"))
     UpdateRegistryRequest.struct_class = Types::UpdateRegistryRequest
 
     UpdateRegistryResponse.add_member(:name, Shapes::ShapeRef.new(shape: RegistryName, required: true, location_name: "name"))
@@ -982,6 +1104,7 @@ module Aws::AgentRegistryControl
     UpdateRegistryResponse.add_member(:status, Shapes::ShapeRef.new(shape: RegistryStatus, required: true, location_name: "status"))
     UpdateRegistryResponse.add_member(:status_reason, Shapes::ShapeRef.new(shape: String, location_name: "statusReason"))
     UpdateRegistryResponse.add_member(:auto_detection, Shapes::ShapeRef.new(shape: AutoDetection, location_name: "autoDetection"))
+    UpdateRegistryResponse.add_member(:record_visibility_configuration_state, Shapes::ShapeRef.new(shape: RecordVisibilityConfigurationState, location_name: "recordVisibilityConfigurationState"))
     UpdateRegistryResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "createdAt"))
     UpdateRegistryResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "updatedAt"))
     UpdateRegistryResponse.struct_class = Types::UpdateRegistryResponse
@@ -1420,6 +1543,20 @@ module Aws::AgentRegistryControl
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
+      api.add_operation(:quarantine_registered_workload, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "QuarantineRegisteredWorkload"
+        o.http_method = "POST"
+        o.http_request_uri = "/registries/{registryId}/records/{recordId}/quarantine"
+        o.input = Shapes::ShapeRef.new(shape: QuarantineRegisteredWorkloadRequest)
+        o.output = Shapes::ShapeRef.new(shape: QuarantineRegisteredWorkloadResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+      end)
+
       api.add_operation(:submit_registry_record_for_approval, Seahorse::Model::Operation.new.tap do |o|
         o.name = "SubmitRegistryRecordForApproval"
         o.http_method = "POST"
@@ -1446,6 +1583,20 @@ module Aws::AgentRegistryControl
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+      end)
+
+      api.add_operation(:unquarantine_registered_workload, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UnquarantineRegisteredWorkload"
+        o.http_method = "POST"
+        o.http_request_uri = "/registries/{registryId}/records/{recordId}/unquarantine"
+        o.input = Shapes::ShapeRef.new(shape: UnquarantineRegisteredWorkloadRequest)
+        o.output = Shapes::ShapeRef.new(shape: UnquarantineRegisteredWorkloadResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
       api.add_operation(:untag_resource, Seahorse::Model::Operation.new.tap do |o|

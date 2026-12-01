@@ -619,6 +619,91 @@ module Aws::Athena
       include Aws::Structure
     end
 
+    # Identifies the original query that a DuckDB query was translated from
+    # as part of a compatibility validation.
+    #
+    # @!attribute [rw] id
+    #   The unique ID of the translation.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_query_execution_id
+    #   The ID of the original query execution that was translated.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_work_group
+    #   The name of the workgroup that ran the original query.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/CompatibilityContext AWS API Documentation
+    #
+    class CompatibilityContext < Struct.new(
+      :id,
+      :source_query_execution_id,
+      :source_work_group)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The result of translating a query to DuckDB, and of validating the
+    # translated query, if performed.
+    #
+    # @!attribute [rw] id
+    #   The unique ID of the translation.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_query
+    #   The translated query string for DuckDB.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the translation, and of the validation if one was run.
+    #   Valid values are `SUCCEEDED` and `FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] confidence
+    #   The confidence that the translated query is equivalent to the
+    #   original query. Valid values are `NO_TRANSLATION_NEEDED`,
+    #   `TRANSLATED_TO_TARGET_DIALECT`, and
+    #   `TRANSLATION_NEEDS_HUMAN_REVIEW`.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_query_execution_id
+    #   The ID of a previous query execution whose translation result was
+    #   reused for this query, if any.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_query_execution_id
+    #   The ID of the query execution that ran the translated query on
+    #   DuckDB for validation.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_query_execution_attempts
+    #   The IDs of all query executions that were attempted to validate the
+    #   translated query on DuckDB. Present only when the translated query
+    #   was validated.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] result_summary
+    #   A JSON-formatted summary of the validation, including execution and
+    #   data validation checks, the checks that passed and failed, and the
+    #   execution times of the original and translated queries.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/CompatibilityResult AWS API Documentation
+    #
+    class CompatibilityResult < Struct.new(
+      :id,
+      :target_query,
+      :status,
+      :confidence,
+      :source_query_execution_id,
+      :target_query_execution_id,
+      :target_query_execution_attempts,
+      :result_summary)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] target_dpus
     #   The number of requested data processing units.
     #   @return [Integer]
@@ -965,8 +1050,8 @@ module Aws::Athena
     #   @return [String]
     #
     # @!attribute [rw] kms_key_arn
-    #   The Amazon Resource Name (ARN) of the AWS Key Management Service
-    #   (AWS KMS) key to use for encrypting the system table data.
+    #   The Amazon Resource Name (ARN) of the Key Management Service (KMS)
+    #   key to use for encrypting the system table data.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -989,8 +1074,8 @@ module Aws::Athena
     #   @return [String]
     #
     # @!attribute [rw] kms_key_arn
-    #   The Amazon Resource Name (ARN) of the AWS Key Management Service
-    #   (AWS KMS) key used for encrypting the system table data.
+    #   The Amazon Resource Name (ARN) of the Key Management Service (KMS)
+    #   key used for encrypting the system table data.
     #   @return [String]
     #
     # @!attribute [rw] created_at
@@ -2028,6 +2113,51 @@ module Aws::Athena
     #   The unique ID of the query execution.
     #   @return [String]
     #
+    # @!attribute [rw] range
+    #   An optional byte range header. Format: `bytes=N-M`. When specified,
+    #   returns HTTP 206 with the requested byte slice.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/GetQueryResultStreamInput AWS API Documentation
+    #
+    class GetQueryResultStreamInput < Struct.new(
+      :query_execution_id,
+      :range)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] body
+    #   The raw binary stream of query result data.
+    #   @return [IO]
+    #
+    # @!attribute [rw] content_type
+    #   The MIME type of the result data.
+    #   @return [String]
+    #
+    # @!attribute [rw] content_range
+    #   The content range for partial responses (HTTP 206).
+    #   @return [String]
+    #
+    # @!attribute [rw] accept_ranges
+    #   Indicates the server accepts byte-range requests. Value: `bytes`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/GetQueryResultStreamOutput AWS API Documentation
+    #
+    class GetQueryResultStreamOutput < Struct.new(
+      :body,
+      :content_type,
+      :content_range,
+      :accept_ranges)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] query_execution_id
+    #   The unique ID of the query execution.
+    #   @return [String]
+    #
     # @!attribute [rw] next_token
     #   A token generated by the Athena service that specifies where to
     #   continue pagination if a previous request was truncated. To obtain
@@ -2287,8 +2417,8 @@ module Aws::Athena
     #   @return [String]
     #
     # @!attribute [rw] kms_key_arn
-    #   The Amazon Resource Name (ARN) of the AWS Key Management Service
-    #   (AWS KMS) key used for encrypting the system table data.
+    #   The Amazon Resource Name (ARN) of the Key Management Service (KMS)
+    #   key used for encrypting the system table data.
     #   @return [String]
     #
     # @!attribute [rw] created_at
@@ -3528,6 +3658,11 @@ module Aws::Athena
     #   The name of the workgroup that contains the named query.
     #   @return [String]
     #
+    # @!attribute [rw] compatibility_result
+    #   The result of translating the named query to DuckDB, if a
+    #   translation has been performed.
+    #   @return [Types::NamedQueryCompatibilityResult]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/NamedQuery AWS API Documentation
     #
     class NamedQuery < Struct.new(
@@ -3536,7 +3671,47 @@ module Aws::Athena
       :database,
       :query_string,
       :named_query_id,
-      :work_group)
+      :work_group,
+      :compatibility_result)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The result of translating a named query to DuckDB.
+    #
+    # @!attribute [rw] id
+    #   The unique ID of the translation.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_query
+    #   The translated query string for DuckDB.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the translation. Valid values are `SUCCEEDED` and
+    #   `FAILED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] confidence
+    #   The confidence that the translated query is equivalent to the
+    #   original query. Valid values are `NO_TRANSLATION_NEEDED`,
+    #   `TRANSLATED_TO_TARGET_DIALECT`, and
+    #   `TRANSLATION_NEEDS_HUMAN_REVIEW`.
+    #   @return [String]
+    #
+    # @!attribute [rw] result_summary
+    #   A JSON-formatted summary of the translation, including any
+    #   validation checks that were run and their results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/NamedQueryCompatibilityResult AWS API Documentation
+    #
+    class NamedQueryCompatibilityResult < Struct.new(
+      :id,
+      :target_query,
+      :status,
+      :confidence,
+      :result_summary)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3753,6 +3928,24 @@ module Aws::Athena
     #   results.
     #   @return [Types::QueryResultsS3AccessGrantsConfiguration]
     #
+    # @!attribute [rw] engine_configuration
+    #   The effective engine configuration that was applied to the query,
+    #   such as the minimum and maximum number of DPUs used when the query
+    #   runs in a capacity reservation.
+    #   @return [Types::EngineConfiguration]
+    #
+    # @!attribute [rw] compatibility_result
+    #   The result of translating this query to DuckDB, and of validating
+    #   the translated query, if performed. Returned only for queries in the
+    #   `SUCCEEDED` state.
+    #   @return [Types::CompatibilityResult]
+    #
+    # @!attribute [rw] compatibility_context
+    #   For a query that ran on DuckDB as part of a compatibility
+    #   validation, identifies the original query that it was translated
+    #   from.
+    #   @return [Types::CompatibilityContext]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/QueryExecution AWS API Documentation
     #
     class QueryExecution < Struct.new(
@@ -3769,7 +3962,10 @@ module Aws::Athena
       :engine_version,
       :execution_parameters,
       :substatement_type,
-      :query_results_s3_access_grants_configuration)
+      :query_results_s3_access_grants_configuration,
+      :engine_configuration,
+      :compatibility_result,
+      :compatibility_context)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3860,6 +4056,12 @@ module Aws::Athena
     #   the query.
     #   @return [Float]
     #
+    # @!attribute [rw] dpu_consumed_in_millis
+    #   The compute that the query consumed, in DPU-milliseconds (the number
+    #   of DPUs multiplied by the time, in milliseconds, that they were
+    #   used).
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/QueryExecutionStatistics AWS API Documentation
     #
     class QueryExecutionStatistics < Struct.new(
@@ -3872,7 +4074,8 @@ module Aws::Athena
       :query_planning_time_in_millis,
       :service_processing_time_in_millis,
       :result_reuse_information,
-      :dpu_count)
+      :dpu_count,
+      :dpu_consumed_in_millis)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4148,6 +4351,21 @@ module Aws::Athena
       :identifier,
       :children,
       :remote_sources)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The byte range specified in the `Range` header cannot be satisfied for
+    # the query result. Returned with HTTP status code 416.
+    #
+    # @!attribute [rw] message
+    #   A message describing why the requested range cannot be satisfied.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/RangeNotSatisfiableException AWS API Documentation
+    #
+    class RangeNotSatisfiableException < Struct.new(
+      :message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4811,6 +5029,14 @@ module Aws::Athena
     #   configure Apache Spark-based sessions.
     #   @return [Types::EngineConfiguration]
     #
+    # @!attribute [rw] engine_version
+    #   The engine version to run this query on, overriding the engine
+    #   version of the workgroup for this query only. Possible values are
+    #   determined by the output of `ListEngineVersions`. `AUTO` is not
+    #   supported. If not specified, the query runs on the engine version of
+    #   the workgroup.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/StartQueryExecutionInput AWS API Documentation
     #
     class StartQueryExecutionInput < Struct.new(
@@ -4821,7 +5047,8 @@ module Aws::Athena
       :work_group,
       :execution_parameters,
       :result_reuse_configuration,
-      :engine_configuration)
+      :engine_configuration,
+      :engine_version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5540,10 +5767,10 @@ module Aws::Athena
     #   @return [String]
     #
     # @!attribute [rw] kms_key_arn
-    #   The Amazon Resource Name (ARN) of the AWS Key Management Service
-    #   (AWS KMS) key to use for encrypting the system table data. The
-    #   encryption key is immutable while the system table exists, so a
-    #   change takes effect only after the table has been deleted.
+    #   The Amazon Resource Name (ARN) of the Key Management Service (KMS)
+    #   key to use for encrypting the system table data. The encryption key
+    #   is immutable while the system table exists, so a change takes effect
+    #   only after the table has been deleted.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/athena-2017-05-18/UpdateSystemTableConfigurationInput AWS API Documentation
@@ -5560,8 +5787,8 @@ module Aws::Athena
     #   @return [String]
     #
     # @!attribute [rw] kms_key_arn
-    #   The Amazon Resource Name (ARN) of the AWS Key Management Service
-    #   (AWS KMS) key used for encrypting the system table data.
+    #   The Amazon Resource Name (ARN) of the Key Management Service (KMS)
+    #   key used for encrypting the system table data.
     #   @return [String]
     #
     # @!attribute [rw] created_at

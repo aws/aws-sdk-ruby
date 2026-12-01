@@ -49,6 +49,7 @@ module Aws::BedrockAgentCoreControl
     AgentRuntimeEndpoints = Shapes::ListShape.new(name: 'AgentRuntimeEndpoints')
     AgentRuntimeId = Shapes::StringShape.new(name: 'AgentRuntimeId')
     AgentRuntimeName = Shapes::StringShape.new(name: 'AgentRuntimeName')
+    AgentRuntimeQuarantineStatus = Shapes::StringShape.new(name: 'AgentRuntimeQuarantineStatus')
     AgentRuntimeStatus = Shapes::StringShape.new(name: 'AgentRuntimeStatus')
     AgentRuntimeVersion = Shapes::StringShape.new(name: 'AgentRuntimeVersion')
     AgentRuntimeVersionSummary = Shapes::StructureShape.new(name: 'AgentRuntimeVersionSummary')
@@ -305,6 +306,8 @@ module Aws::BedrockAgentCoreControl
     CreatePaymentManagerResponse = Shapes::StructureShape.new(name: 'CreatePaymentManagerResponse')
     CreatePolicyEngineRequest = Shapes::StructureShape.new(name: 'CreatePolicyEngineRequest')
     CreatePolicyEngineResponse = Shapes::StructureShape.new(name: 'CreatePolicyEngineResponse')
+    CreatePolicyInformationProviderConfiguration = Shapes::StructureShape.new(name: 'CreatePolicyInformationProviderConfiguration')
+    CreatePolicyInformationProviderConfigurations = Shapes::MapShape.new(name: 'CreatePolicyInformationProviderConfigurations')
     CreatePolicyRequest = Shapes::StructureShape.new(name: 'CreatePolicyRequest')
     CreatePolicyResponse = Shapes::StructureShape.new(name: 'CreatePolicyResponse')
     CreateRegistryRecordRequest = Shapes::StructureShape.new(name: 'CreateRegistryRecordRequest')
@@ -814,6 +817,8 @@ module Aws::BedrockAgentCoreControl
     InvocationConfigurationInput = Shapes::StructureShape.new(name: 'InvocationConfigurationInput')
     InvocationConfigurationInputPayloadDeliveryBucketNameString = Shapes::StringShape.new(name: 'InvocationConfigurationInputPayloadDeliveryBucketNameString')
     IssuerUrlType = Shapes::StringShape.new(name: 'IssuerUrlType')
+    JWTSvidAudience = Shapes::StringShape.new(name: 'JWTSvidAudience')
+    JWTSvidAudienceList = Shapes::ListShape.new(name: 'JWTSvidAudienceList')
     KeyType = Shapes::StringShape.new(name: 'KeyType')
     KinesisResource = Shapes::StructureShape.new(name: 'KinesisResource')
     KinesisResourceContentConfigurationsList = Shapes::ListShape.new(name: 'KinesisResourceContentConfigurationsList')
@@ -1143,6 +1148,26 @@ module Aws::BedrockAgentCoreControl
     PolicyGenerationSummary = Shapes::StructureShape.new(name: 'PolicyGenerationSummary')
     PolicyGenerationSummaryList = Shapes::ListShape.new(name: 'PolicyGenerationSummaryList')
     PolicyGenerations = Shapes::ListShape.new(name: 'PolicyGenerations')
+    PolicyInformationProviderApiKeyCredentialProvider = Shapes::StructureShape.new(name: 'PolicyInformationProviderApiKeyCredentialProvider')
+    PolicyInformationProviderCapabilities = Shapes::MapShape.new(name: 'PolicyInformationProviderCapabilities')
+    PolicyInformationProviderCapability = Shapes::StructureShape.new(name: 'PolicyInformationProviderCapability')
+    PolicyInformationProviderCapabilityName = Shapes::StringShape.new(name: 'PolicyInformationProviderCapabilityName')
+    PolicyInformationProviderConfiguration = Shapes::StructureShape.new(name: 'PolicyInformationProviderConfiguration')
+    PolicyInformationProviderConfigurations = Shapes::MapShape.new(name: 'PolicyInformationProviderConfigurations')
+    PolicyInformationProviderCredentialProvider = Shapes::UnionShape.new(name: 'PolicyInformationProviderCredentialProvider')
+    PolicyInformationProviderFields = Shapes::MapShape.new(name: 'PolicyInformationProviderFields')
+    PolicyInformationProviderIamCredentials = Shapes::StructureShape.new(name: 'PolicyInformationProviderIamCredentials')
+    PolicyInformationProviderMethod = Shapes::StructureShape.new(name: 'PolicyInformationProviderMethod')
+    PolicyInformationProviderMethodName = Shapes::StringShape.new(name: 'PolicyInformationProviderMethodName')
+    PolicyInformationProviderMethods = Shapes::MapShape.new(name: 'PolicyInformationProviderMethods')
+    PolicyInformationProviderParameterType = Shapes::StructureShape.new(name: 'PolicyInformationProviderParameterType')
+    PolicyInformationProviderParameterTypeName = Shapes::StringShape.new(name: 'PolicyInformationProviderParameterTypeName')
+    PolicyInformationProviderParameterTypes = Shapes::ListShape.new(name: 'PolicyInformationProviderParameterTypes')
+    PolicyInformationProviderRequiredFields = Shapes::ListShape.new(name: 'PolicyInformationProviderRequiredFields')
+    PolicyInformationProviderSettingName = Shapes::StringShape.new(name: 'PolicyInformationProviderSettingName')
+    PolicyInformationProviderSettings = Shapes::MapShape.new(name: 'PolicyInformationProviderSettings')
+    PolicyInformationProviderTemplateId = Shapes::StringShape.new(name: 'PolicyInformationProviderTemplateId')
+    PolicyInformationProviderUrl = Shapes::StringShape.new(name: 'PolicyInformationProviderUrl')
     PolicyName = Shapes::StringShape.new(name: 'PolicyName')
     PolicyStatement = Shapes::StructureShape.new(name: 'PolicyStatement')
     PolicyStatus = Shapes::StringShape.new(name: 'PolicyStatus')
@@ -1366,6 +1391,8 @@ module Aws::BedrockAgentCoreControl
     SummaryMemoryStrategyInput = Shapes::StructureShape.new(name: 'SummaryMemoryStrategyInput')
     SummaryOverrideConfigurationInput = Shapes::StructureShape.new(name: 'SummaryOverrideConfigurationInput')
     SummaryOverrideConsolidationConfigurationInput = Shapes::StructureShape.new(name: 'SummaryOverrideConsolidationConfigurationInput')
+    SvidCredentialProvider = Shapes::StructureShape.new(name: 'SvidCredentialProvider')
+    SvidSigningAlgorithm = Shapes::StringShape.new(name: 'SvidSigningAlgorithm')
     SynchronizationConfiguration = Shapes::StructureShape.new(name: 'SynchronizationConfiguration')
     SynchronizationType = Shapes::StringShape.new(name: 'SynchronizationType')
     SynchronizeGatewayTargetsRequest = Shapes::StructureShape.new(name: 'SynchronizeGatewayTargetsRequest')
@@ -1488,6 +1515,8 @@ module Aws::BedrockAgentCoreControl
     UpdatePaymentManagerResponse = Shapes::StructureShape.new(name: 'UpdatePaymentManagerResponse')
     UpdatePolicyEngineRequest = Shapes::StructureShape.new(name: 'UpdatePolicyEngineRequest')
     UpdatePolicyEngineResponse = Shapes::StructureShape.new(name: 'UpdatePolicyEngineResponse')
+    UpdatePolicyInformationProviderConfiguration = Shapes::StructureShape.new(name: 'UpdatePolicyInformationProviderConfiguration')
+    UpdatePolicyInformationProviderConfigurations = Shapes::MapShape.new(name: 'UpdatePolicyInformationProviderConfigurations')
     UpdatePolicyRequest = Shapes::StructureShape.new(name: 'UpdatePolicyRequest')
     UpdatePolicyResponse = Shapes::StructureShape.new(name: 'UpdatePolicyResponse')
     UpdateRegistryRecordRequest = Shapes::StructureShape.new(name: 'UpdateRegistryRecordRequest')
@@ -1512,6 +1541,8 @@ module Aws::BedrockAgentCoreControl
     UpdatedHarnessMemoryConfiguration = Shapes::StructureShape.new(name: 'UpdatedHarnessMemoryConfiguration')
     UpdatedMcpDescriptor = Shapes::StructureShape.new(name: 'UpdatedMcpDescriptor')
     UpdatedMcpDescriptorFields = Shapes::StructureShape.new(name: 'UpdatedMcpDescriptorFields')
+    UpdatedPolicyInformationProviderConfiguration = Shapes::StructureShape.new(name: 'UpdatedPolicyInformationProviderConfiguration')
+    UpdatedPolicyInformationProviderUrl = Shapes::StructureShape.new(name: 'UpdatedPolicyInformationProviderUrl')
     UpdatedServerDefinition = Shapes::StructureShape.new(name: 'UpdatedServerDefinition')
     UpdatedSkillDefinition = Shapes::StructureShape.new(name: 'UpdatedSkillDefinition')
     UpdatedSkillMdDefinition = Shapes::StructureShape.new(name: 'UpdatedSkillMdDefinition')
@@ -1556,6 +1587,7 @@ module Aws::BedrockAgentCoreControl
     WorkloadIdentityList = Shapes::ListShape.new(name: 'WorkloadIdentityList')
     WorkloadIdentityNameListType = Shapes::ListShape.new(name: 'WorkloadIdentityNameListType')
     WorkloadIdentityNameType = Shapes::StringShape.new(name: 'WorkloadIdentityNameType')
+    WorkloadIdentityTemplateArn = Shapes::StringShape.new(name: 'WorkloadIdentityTemplateArn')
     WorkloadIdentityType = Shapes::StructureShape.new(name: 'WorkloadIdentityType')
     entryPoint = Shapes::StringShape.new(name: 'entryPoint')
 
@@ -2166,10 +2198,12 @@ module Aws::BedrockAgentCoreControl
     CreateAgentRuntimeRequest.add_member(:platform_version, Shapes::ShapeRef.new(shape: PlatformVersion, location_name: "platformVersion"))
     CreateAgentRuntimeRequest.add_member(:allowed_ports, Shapes::ShapeRef.new(shape: AllowedPorts, location_name: "allowedPorts"))
     CreateAgentRuntimeRequest.add_member(:resource_configurations, Shapes::ShapeRef.new(shape: ResourceConfigurations, location_name: "resourceConfigurations"))
+    CreateAgentRuntimeRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     CreateAgentRuntimeRequest.struct_class = Types::CreateAgentRuntimeRequest
 
     CreateAgentRuntimeResponse.add_member(:agent_runtime_arn, Shapes::ShapeRef.new(shape: AgentRuntimeArn, required: true, location_name: "agentRuntimeArn"))
     CreateAgentRuntimeResponse.add_member(:workload_identity_details, Shapes::ShapeRef.new(shape: WorkloadIdentityDetails, location_name: "workloadIdentityDetails"))
+    CreateAgentRuntimeResponse.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     CreateAgentRuntimeResponse.add_member(:agent_runtime_id, Shapes::ShapeRef.new(shape: AgentRuntimeId, required: true, location_name: "agentRuntimeId"))
     CreateAgentRuntimeResponse.add_member(:agent_runtime_version, Shapes::ShapeRef.new(shape: AgentRuntimeVersion, required: true, location_name: "agentRuntimeVersion"))
     CreateAgentRuntimeResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "createdAt"))
@@ -2363,6 +2397,7 @@ module Aws::BedrockAgentCoreControl
     CreateGatewayRequest.add_member(:exception_level, Shapes::ShapeRef.new(shape: ExceptionLevel, location_name: "exceptionLevel"))
     CreateGatewayRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagsMap, location_name: "tags"))
     CreateGatewayRequest.add_member(:domain_override, Shapes::ShapeRef.new(shape: DomainOverride, location_name: "domainOverride"))
+    CreateGatewayRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     CreateGatewayRequest.struct_class = Types::CreateGatewayRequest
 
     CreateGatewayResponse.add_member(:gateway_arn, Shapes::ShapeRef.new(shape: GatewayArn, required: true, location_name: "gatewayArn"))
@@ -2388,6 +2423,7 @@ module Aws::BedrockAgentCoreControl
     CreateGatewayResponse.add_member(:web_acl_arn, Shapes::ShapeRef.new(shape: WebAclArn, location_name: "webAclArn"))
     CreateGatewayResponse.add_member(:waf_configuration, Shapes::ShapeRef.new(shape: WafConfiguration, location_name: "wafConfiguration"))
     CreateGatewayResponse.add_member(:domain_override, Shapes::ShapeRef.new(shape: DomainOverride, location_name: "domainOverride"))
+    CreateGatewayResponse.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     CreateGatewayResponse.struct_class = Types::CreateGatewayResponse
 
     CreateGatewayRuleRequest.add_member(:gateway_identifier, Shapes::ShapeRef.new(shape: GatewayIdentifier, required: true, location: "uri", location_name: "gatewayIdentifier"))
@@ -2588,6 +2624,7 @@ module Aws::BedrockAgentCoreControl
     CreatePolicyEngineRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
     CreatePolicyEngineRequest.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "encryptionKeyArn"))
     CreatePolicyEngineRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagsMap, location_name: "tags"))
+    CreatePolicyEngineRequest.add_member(:policy_information_provider_configuration, Shapes::ShapeRef.new(shape: CreatePolicyInformationProviderConfigurations, location_name: "policyInformationProviderConfiguration"))
     CreatePolicyEngineRequest.struct_class = Types::CreatePolicyEngineRequest
 
     CreatePolicyEngineResponse.add_member(:policy_engine_id, Shapes::ShapeRef.new(shape: ResourceId, required: true, location_name: "policyEngineId"))
@@ -2599,7 +2636,15 @@ module Aws::BedrockAgentCoreControl
     CreatePolicyEngineResponse.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "encryptionKeyArn"))
     CreatePolicyEngineResponse.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "description"))
     CreatePolicyEngineResponse.add_member(:status_reasons, Shapes::ShapeRef.new(shape: PolicyStatusReasons, required: true, location_name: "statusReasons"))
+    CreatePolicyEngineResponse.add_member(:policy_information_provider_configuration, Shapes::ShapeRef.new(shape: PolicyInformationProviderConfigurations, location_name: "policyInformationProviderConfiguration"))
     CreatePolicyEngineResponse.struct_class = Types::CreatePolicyEngineResponse
+
+    CreatePolicyInformationProviderConfiguration.add_member(:credential_provider, Shapes::ShapeRef.new(shape: PolicyInformationProviderCredentialProvider, required: true, location_name: "credentialProvider"))
+    CreatePolicyInformationProviderConfiguration.add_member(:url, Shapes::ShapeRef.new(shape: PolicyInformationProviderUrl, location_name: "url"))
+    CreatePolicyInformationProviderConfiguration.struct_class = Types::CreatePolicyInformationProviderConfiguration
+
+    CreatePolicyInformationProviderConfigurations.key = Shapes::ShapeRef.new(shape: PolicyInformationProviderTemplateId)
+    CreatePolicyInformationProviderConfigurations.value = Shapes::ShapeRef.new(shape: CreatePolicyInformationProviderConfiguration)
 
     CreatePolicyRequest.add_member(:name, Shapes::ShapeRef.new(shape: PolicyName, required: true, location_name: "name"))
     CreatePolicyRequest.add_member(:definition, Shapes::ShapeRef.new(shape: PolicyDefinition, required: true, location_name: "definition"))
@@ -2662,10 +2707,12 @@ module Aws::BedrockAgentCoreControl
     CredentialProvider.add_member(:oauth_credential_provider, Shapes::ShapeRef.new(shape: OAuthCredentialProvider, location_name: "oauthCredentialProvider"))
     CredentialProvider.add_member(:api_key_credential_provider, Shapes::ShapeRef.new(shape: ApiKeyCredentialProvider, location_name: "apiKeyCredentialProvider"))
     CredentialProvider.add_member(:iam_credential_provider, Shapes::ShapeRef.new(shape: IamCredentialProvider, location_name: "iamCredentialProvider"))
+    CredentialProvider.add_member(:svid_credential_provider, Shapes::ShapeRef.new(shape: SvidCredentialProvider, location_name: "svidCredentialProvider"))
     CredentialProvider.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     CredentialProvider.add_member_subclass(:oauth_credential_provider, Types::CredentialProvider::OauthCredentialProvider)
     CredentialProvider.add_member_subclass(:api_key_credential_provider, Types::CredentialProvider::ApiKeyCredentialProvider)
     CredentialProvider.add_member_subclass(:iam_credential_provider, Types::CredentialProvider::IamCredentialProvider)
+    CredentialProvider.add_member_subclass(:svid_credential_provider, Types::CredentialProvider::SvidCredentialProvider)
     CredentialProvider.add_member_subclass(:unknown, Types::CredentialProvider::Unknown)
     CredentialProvider.struct_class = Types::CredentialProvider
 
@@ -3089,6 +3136,7 @@ module Aws::BedrockAgentCoreControl
     DeletePolicyEngineResponse.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "encryptionKeyArn"))
     DeletePolicyEngineResponse.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "description"))
     DeletePolicyEngineResponse.add_member(:status_reasons, Shapes::ShapeRef.new(shape: PolicyStatusReasons, required: true, location_name: "statusReasons"))
+    DeletePolicyEngineResponse.add_member(:policy_information_provider_configuration, Shapes::ShapeRef.new(shape: PolicyInformationProviderConfigurations, location_name: "policyInformationProviderConfiguration"))
     DeletePolicyEngineResponse.struct_class = Types::DeletePolicyEngineResponse
 
     DeletePolicyRequest.add_member(:policy_engine_id, Shapes::ShapeRef.new(shape: ResourceId, required: true, location: "uri", location_name: "policyEngineId"))
@@ -3462,6 +3510,7 @@ module Aws::BedrockAgentCoreControl
     GatewaySummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "updatedAt"))
     GatewaySummary.add_member(:authorizer_type, Shapes::ShapeRef.new(shape: AuthorizerType, required: true, location_name: "authorizerType"))
     GatewaySummary.add_member(:protocol_type, Shapes::ShapeRef.new(shape: GatewayProtocolType, location_name: "protocolType"))
+    GatewaySummary.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     GatewaySummary.struct_class = Types::GatewaySummary
 
     GatewayTarget.add_member(:gateway_arn, Shapes::ShapeRef.new(shape: GatewayArn, required: true, location_name: "gatewayArn"))
@@ -3513,6 +3562,7 @@ module Aws::BedrockAgentCoreControl
     GetAgentRuntimeEndpointResponse.add_member(:failure_reason, Shapes::ShapeRef.new(shape: String, location_name: "failureReason"))
     GetAgentRuntimeEndpointResponse.add_member(:name, Shapes::ShapeRef.new(shape: EndpointName, required: true, location_name: "name"))
     GetAgentRuntimeEndpointResponse.add_member(:id, Shapes::ShapeRef.new(shape: AgentRuntimeEndpointId, required: true, location_name: "id"))
+    GetAgentRuntimeEndpointResponse.add_member(:quarantine_status, Shapes::ShapeRef.new(shape: AgentRuntimeQuarantineStatus, location_name: "quarantineStatus"))
     GetAgentRuntimeEndpointResponse.struct_class = Types::GetAgentRuntimeEndpointResponse
 
     GetAgentRuntimeRequest.add_member(:agent_runtime_id, Shapes::ShapeRef.new(shape: AgentRuntimeId, required: true, location: "uri", location_name: "agentRuntimeId"))
@@ -3533,6 +3583,7 @@ module Aws::BedrockAgentCoreControl
     GetAgentRuntimeResponse.add_member(:failure_reason, Shapes::ShapeRef.new(shape: String, location_name: "failureReason"))
     GetAgentRuntimeResponse.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "description"))
     GetAgentRuntimeResponse.add_member(:workload_identity_details, Shapes::ShapeRef.new(shape: WorkloadIdentityDetails, location_name: "workloadIdentityDetails"))
+    GetAgentRuntimeResponse.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     GetAgentRuntimeResponse.add_member(:agent_runtime_artifact, Shapes::ShapeRef.new(shape: AgentRuntimeArtifact, location_name: "agentRuntimeArtifact"))
     GetAgentRuntimeResponse.add_member(:protocol_configuration, Shapes::ShapeRef.new(shape: ProtocolConfiguration, location_name: "protocolConfiguration"))
     GetAgentRuntimeResponse.add_member(:environment_variables, Shapes::ShapeRef.new(shape: EnvironmentVariablesMap, location_name: "environmentVariables"))
@@ -3545,6 +3596,7 @@ module Aws::BedrockAgentCoreControl
     GetAgentRuntimeResponse.add_member(:allowed_ports, Shapes::ShapeRef.new(shape: AllowedPorts, location_name: "allowedPorts"))
     GetAgentRuntimeResponse.add_member(:resource_configurations, Shapes::ShapeRef.new(shape: ResourceConfigurations, location_name: "resourceConfigurations"))
     GetAgentRuntimeResponse.add_member(:cpu_configurations, Shapes::ShapeRef.new(shape: CpuConfigurations, location_name: "cpuConfigurations"))
+    GetAgentRuntimeResponse.add_member(:quarantine_status, Shapes::ShapeRef.new(shape: AgentRuntimeQuarantineStatus, location_name: "quarantineStatus"))
     GetAgentRuntimeResponse.struct_class = Types::GetAgentRuntimeResponse
 
     GetApiKeyCredentialProviderRequest.add_member(:name, Shapes::ShapeRef.new(shape: CredentialProviderName, required: true, location_name: "name"))
@@ -3758,6 +3810,7 @@ module Aws::BedrockAgentCoreControl
     GetGatewayResponse.add_member(:web_acl_arn, Shapes::ShapeRef.new(shape: WebAclArn, location_name: "webAclArn"))
     GetGatewayResponse.add_member(:waf_configuration, Shapes::ShapeRef.new(shape: WafConfiguration, location_name: "wafConfiguration"))
     GetGatewayResponse.add_member(:domain_override, Shapes::ShapeRef.new(shape: DomainOverride, location_name: "domainOverride"))
+    GetGatewayResponse.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     GetGatewayResponse.struct_class = Types::GetGatewayResponse
 
     GetGatewayRuleRequest.add_member(:gateway_identifier, Shapes::ShapeRef.new(shape: GatewayIdentifier, required: true, location: "uri", location_name: "gatewayIdentifier"))
@@ -3917,6 +3970,7 @@ module Aws::BedrockAgentCoreControl
     GetPolicyEngineResponse.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "encryptionKeyArn"))
     GetPolicyEngineResponse.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "description"))
     GetPolicyEngineResponse.add_member(:status_reasons, Shapes::ShapeRef.new(shape: PolicyStatusReasons, required: true, location_name: "statusReasons"))
+    GetPolicyEngineResponse.add_member(:policy_information_provider_configuration, Shapes::ShapeRef.new(shape: PolicyInformationProviderConfigurations, location_name: "policyInformationProviderConfiguration"))
     GetPolicyEngineResponse.struct_class = Types::GetPolicyEngineResponse
 
     GetPolicyEngineSummaryRequest.add_member(:policy_engine_id, Shapes::ShapeRef.new(shape: ResourceId, required: true, location: "uri", location_name: "policyEngineId"))
@@ -4566,6 +4620,8 @@ module Aws::BedrockAgentCoreControl
     InvocationConfigurationInput.add_member(:topic_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "topicArn"))
     InvocationConfigurationInput.add_member(:payload_delivery_bucket_name, Shapes::ShapeRef.new(shape: InvocationConfigurationInputPayloadDeliveryBucketNameString, required: true, location_name: "payloadDeliveryBucketName"))
     InvocationConfigurationInput.struct_class = Types::InvocationConfigurationInput
+
+    JWTSvidAudienceList.member = Shapes::ShapeRef.new(shape: JWTSvidAudience)
 
     KinesisResource.add_member(:data_stream_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "dataStreamArn"))
     KinesisResource.add_member(:content_configurations, Shapes::ShapeRef.new(shape: KinesisResourceContentConfigurationsList, required: true, location_name: "contentConfigurations"))
@@ -5552,6 +5608,7 @@ module Aws::BedrockAgentCoreControl
     PolicyEngine.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "encryptionKeyArn"))
     PolicyEngine.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "description"))
     PolicyEngine.add_member(:status_reasons, Shapes::ShapeRef.new(shape: PolicyStatusReasons, required: true, location_name: "statusReasons"))
+    PolicyEngine.add_member(:policy_information_provider_configuration, Shapes::ShapeRef.new(shape: PolicyInformationProviderConfigurations, location_name: "policyInformationProviderConfiguration"))
     PolicyEngine.struct_class = Types::PolicyEngine
 
     PolicyEngineSummary.add_member(:policy_engine_id, Shapes::ShapeRef.new(shape: ResourceId, required: true, location_name: "policyEngineId"))
@@ -5605,6 +5662,60 @@ module Aws::BedrockAgentCoreControl
     PolicyGenerationSummaryList.member = Shapes::ShapeRef.new(shape: PolicyGenerationSummary)
 
     PolicyGenerations.member = Shapes::ShapeRef.new(shape: PolicyGeneration)
+
+    PolicyInformationProviderApiKeyCredentialProvider.add_member(:arn, Shapes::ShapeRef.new(shape: ApiKeyCredentialProviderArn, required: true, location_name: "arn"))
+    PolicyInformationProviderApiKeyCredentialProvider.struct_class = Types::PolicyInformationProviderApiKeyCredentialProvider
+
+    PolicyInformationProviderCapabilities.key = Shapes::ShapeRef.new(shape: PolicyInformationProviderCapabilityName)
+    PolicyInformationProviderCapabilities.value = Shapes::ShapeRef.new(shape: PolicyInformationProviderCapability)
+
+    PolicyInformationProviderCapability.add_member(:argument_types, Shapes::ShapeRef.new(shape: PolicyInformationProviderParameterTypes, required: true, location_name: "argumentTypes"))
+    PolicyInformationProviderCapability.add_member(:output_type, Shapes::ShapeRef.new(shape: PolicyInformationProviderParameterType, required: true, location_name: "outputType"))
+    PolicyInformationProviderCapability.add_member(:available_methods, Shapes::ShapeRef.new(shape: PolicyInformationProviderMethods, location_name: "availableMethods"))
+    PolicyInformationProviderCapability.struct_class = Types::PolicyInformationProviderCapability
+
+    PolicyInformationProviderConfiguration.add_member(:credential_provider, Shapes::ShapeRef.new(shape: PolicyInformationProviderCredentialProvider, required: true, location_name: "credentialProvider"))
+    PolicyInformationProviderConfiguration.add_member(:url, Shapes::ShapeRef.new(shape: PolicyInformationProviderUrl, required: true, location_name: "url"))
+    PolicyInformationProviderConfiguration.add_member(:settings, Shapes::ShapeRef.new(shape: PolicyInformationProviderSettings, required: true, location_name: "settings"))
+    PolicyInformationProviderConfiguration.add_member(:provider_capabilities, Shapes::ShapeRef.new(shape: PolicyInformationProviderCapabilities, required: true, location_name: "providerCapabilities"))
+    PolicyInformationProviderConfiguration.struct_class = Types::PolicyInformationProviderConfiguration
+
+    PolicyInformationProviderConfigurations.key = Shapes::ShapeRef.new(shape: PolicyInformationProviderTemplateId)
+    PolicyInformationProviderConfigurations.value = Shapes::ShapeRef.new(shape: PolicyInformationProviderConfiguration)
+
+    PolicyInformationProviderCredentialProvider.add_member(:api_key, Shapes::ShapeRef.new(shape: PolicyInformationProviderApiKeyCredentialProvider, location_name: "apiKey"))
+    PolicyInformationProviderCredentialProvider.add_member(:iam, Shapes::ShapeRef.new(shape: PolicyInformationProviderIamCredentials, location_name: "iam"))
+    PolicyInformationProviderCredentialProvider.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    PolicyInformationProviderCredentialProvider.add_member_subclass(:api_key, Types::PolicyInformationProviderCredentialProvider::ApiKey)
+    PolicyInformationProviderCredentialProvider.add_member_subclass(:iam, Types::PolicyInformationProviderCredentialProvider::Iam)
+    PolicyInformationProviderCredentialProvider.add_member_subclass(:unknown, Types::PolicyInformationProviderCredentialProvider::Unknown)
+    PolicyInformationProviderCredentialProvider.struct_class = Types::PolicyInformationProviderCredentialProvider
+
+    PolicyInformationProviderFields.key = Shapes::ShapeRef.new(shape: String)
+    PolicyInformationProviderFields.value = Shapes::ShapeRef.new(shape: PolicyInformationProviderParameterType)
+
+    PolicyInformationProviderIamCredentials.struct_class = Types::PolicyInformationProviderIamCredentials
+
+    PolicyInformationProviderMethod.add_member(:input_type, Shapes::ShapeRef.new(shape: PolicyInformationProviderParameterType, required: true, location_name: "inputType"))
+    PolicyInformationProviderMethod.add_member(:argument_types, Shapes::ShapeRef.new(shape: PolicyInformationProviderParameterTypes, required: true, location_name: "argumentTypes"))
+    PolicyInformationProviderMethod.add_member(:output_type, Shapes::ShapeRef.new(shape: PolicyInformationProviderParameterType, required: true, location_name: "outputType"))
+    PolicyInformationProviderMethod.struct_class = Types::PolicyInformationProviderMethod
+
+    PolicyInformationProviderMethods.key = Shapes::ShapeRef.new(shape: PolicyInformationProviderMethodName)
+    PolicyInformationProviderMethods.value = Shapes::ShapeRef.new(shape: PolicyInformationProviderMethod)
+
+    PolicyInformationProviderParameterType.add_member(:parameter_type, Shapes::ShapeRef.new(shape: PolicyInformationProviderParameterTypeName, required: true, location_name: "paramType"))
+    PolicyInformationProviderParameterType.add_member(:items, Shapes::ShapeRef.new(shape: PolicyInformationProviderParameterType, location_name: "items"))
+    PolicyInformationProviderParameterType.add_member(:fields, Shapes::ShapeRef.new(shape: PolicyInformationProviderFields, location_name: "fields"))
+    PolicyInformationProviderParameterType.add_member(:required, Shapes::ShapeRef.new(shape: PolicyInformationProviderRequiredFields, location_name: "required"))
+    PolicyInformationProviderParameterType.struct_class = Types::PolicyInformationProviderParameterType
+
+    PolicyInformationProviderParameterTypes.member = Shapes::ShapeRef.new(shape: PolicyInformationProviderParameterType)
+
+    PolicyInformationProviderRequiredFields.member = Shapes::ShapeRef.new(shape: String)
+
+    PolicyInformationProviderSettings.key = Shapes::ShapeRef.new(shape: PolicyInformationProviderSettingName)
+    PolicyInformationProviderSettings.value = Shapes::ShapeRef.new(shape: Document)
 
     PolicyStatement.add_member(:statement, Shapes::ShapeRef.new(shape: Statement, required: true, location_name: "statement"))
     PolicyStatement.struct_class = Types::PolicyStatement
@@ -6164,6 +6275,10 @@ module Aws::BedrockAgentCoreControl
     SummaryOverrideConsolidationConfigurationInput.add_member(:model_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "modelId"))
     SummaryOverrideConsolidationConfigurationInput.struct_class = Types::SummaryOverrideConsolidationConfigurationInput
 
+    SvidCredentialProvider.add_member(:audiences, Shapes::ShapeRef.new(shape: JWTSvidAudienceList, location_name: "audiences"))
+    SvidCredentialProvider.add_member(:signing_algorithm, Shapes::ShapeRef.new(shape: SvidSigningAlgorithm, location_name: "signingAlgorithm"))
+    SvidCredentialProvider.struct_class = Types::SvidCredentialProvider
+
     SynchronizationConfiguration.add_member(:from_url, Shapes::ShapeRef.new(shape: FromUrlSynchronizationConfiguration, location_name: "fromUrl"))
     SynchronizationConfiguration.struct_class = Types::SynchronizationConfiguration
 
@@ -6376,11 +6491,13 @@ module Aws::BedrockAgentCoreControl
     UpdateAgentRuntimeRequest.add_member(:resource_configurations, Shapes::ShapeRef.new(shape: ResourceConfigurations, location_name: "resourceConfigurations"))
     UpdateAgentRuntimeRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
     UpdateAgentRuntimeRequest.add_member(:cpu_configurations, Shapes::ShapeRef.new(shape: CpuConfigurations, location_name: "cpuConfigurations"))
+    UpdateAgentRuntimeRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     UpdateAgentRuntimeRequest.struct_class = Types::UpdateAgentRuntimeRequest
 
     UpdateAgentRuntimeResponse.add_member(:agent_runtime_arn, Shapes::ShapeRef.new(shape: AgentRuntimeArn, required: true, location_name: "agentRuntimeArn"))
     UpdateAgentRuntimeResponse.add_member(:agent_runtime_id, Shapes::ShapeRef.new(shape: AgentRuntimeId, required: true, location_name: "agentRuntimeId"))
     UpdateAgentRuntimeResponse.add_member(:workload_identity_details, Shapes::ShapeRef.new(shape: WorkloadIdentityDetails, location_name: "workloadIdentityDetails"))
+    UpdateAgentRuntimeResponse.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     UpdateAgentRuntimeResponse.add_member(:agent_runtime_version, Shapes::ShapeRef.new(shape: AgentRuntimeVersion, required: true, location_name: "agentRuntimeVersion"))
     UpdateAgentRuntimeResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "createdAt"))
     UpdateAgentRuntimeResponse.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: DateTimestamp, required: true, location_name: "lastUpdatedAt"))
@@ -6522,6 +6639,7 @@ module Aws::BedrockAgentCoreControl
     UpdateGatewayRequest.add_member(:exception_level, Shapes::ShapeRef.new(shape: ExceptionLevel, location_name: "exceptionLevel"))
     UpdateGatewayRequest.add_member(:waf_configuration, Shapes::ShapeRef.new(shape: WafConfiguration, location_name: "wafConfiguration"))
     UpdateGatewayRequest.add_member(:domain_override, Shapes::ShapeRef.new(shape: DomainOverride, location_name: "domainOverride"))
+    UpdateGatewayRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     UpdateGatewayRequest.struct_class = Types::UpdateGatewayRequest
 
     UpdateGatewayResponse.add_member(:gateway_arn, Shapes::ShapeRef.new(shape: GatewayArn, required: true, location_name: "gatewayArn"))
@@ -6547,6 +6665,7 @@ module Aws::BedrockAgentCoreControl
     UpdateGatewayResponse.add_member(:web_acl_arn, Shapes::ShapeRef.new(shape: WebAclArn, location_name: "webAclArn"))
     UpdateGatewayResponse.add_member(:waf_configuration, Shapes::ShapeRef.new(shape: WafConfiguration, location_name: "wafConfiguration"))
     UpdateGatewayResponse.add_member(:domain_override, Shapes::ShapeRef.new(shape: DomainOverride, location_name: "domainOverride"))
+    UpdateGatewayResponse.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateArn, location_name: "workloadIdentityTemplateArn"))
     UpdateGatewayResponse.struct_class = Types::UpdateGatewayResponse
 
     UpdateGatewayRuleRequest.add_member(:gateway_identifier, Shapes::ShapeRef.new(shape: GatewayIdentifier, required: true, location: "uri", location_name: "gatewayIdentifier"))
@@ -6738,6 +6857,7 @@ module Aws::BedrockAgentCoreControl
 
     UpdatePolicyEngineRequest.add_member(:policy_engine_id, Shapes::ShapeRef.new(shape: ResourceId, required: true, location: "uri", location_name: "policyEngineId"))
     UpdatePolicyEngineRequest.add_member(:description, Shapes::ShapeRef.new(shape: UpdatedDescription, location_name: "description"))
+    UpdatePolicyEngineRequest.add_member(:policy_information_provider_configuration, Shapes::ShapeRef.new(shape: UpdatePolicyInformationProviderConfigurations, location_name: "policyInformationProviderConfiguration"))
     UpdatePolicyEngineRequest.struct_class = Types::UpdatePolicyEngineRequest
 
     UpdatePolicyEngineResponse.add_member(:policy_engine_id, Shapes::ShapeRef.new(shape: ResourceId, required: true, location_name: "policyEngineId"))
@@ -6749,7 +6869,15 @@ module Aws::BedrockAgentCoreControl
     UpdatePolicyEngineResponse.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "encryptionKeyArn"))
     UpdatePolicyEngineResponse.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "description"))
     UpdatePolicyEngineResponse.add_member(:status_reasons, Shapes::ShapeRef.new(shape: PolicyStatusReasons, required: true, location_name: "statusReasons"))
+    UpdatePolicyEngineResponse.add_member(:policy_information_provider_configuration, Shapes::ShapeRef.new(shape: PolicyInformationProviderConfigurations, location_name: "policyInformationProviderConfiguration"))
     UpdatePolicyEngineResponse.struct_class = Types::UpdatePolicyEngineResponse
+
+    UpdatePolicyInformationProviderConfiguration.add_member(:credential_provider, Shapes::ShapeRef.new(shape: PolicyInformationProviderCredentialProvider, location_name: "credentialProvider"))
+    UpdatePolicyInformationProviderConfiguration.add_member(:url, Shapes::ShapeRef.new(shape: UpdatedPolicyInformationProviderUrl, location_name: "url"))
+    UpdatePolicyInformationProviderConfiguration.struct_class = Types::UpdatePolicyInformationProviderConfiguration
+
+    UpdatePolicyInformationProviderConfigurations.key = Shapes::ShapeRef.new(shape: PolicyInformationProviderTemplateId)
+    UpdatePolicyInformationProviderConfigurations.value = Shapes::ShapeRef.new(shape: UpdatedPolicyInformationProviderConfiguration)
 
     UpdatePolicyRequest.add_member(:policy_engine_id, Shapes::ShapeRef.new(shape: ResourceId, required: true, location: "uri", location_name: "policyEngineId"))
     UpdatePolicyRequest.add_member(:policy_id, Shapes::ShapeRef.new(shape: ResourceId, required: true, location: "uri", location_name: "policyId"))
@@ -6888,6 +7016,12 @@ module Aws::BedrockAgentCoreControl
     UpdatedMcpDescriptorFields.add_member(:server, Shapes::ShapeRef.new(shape: UpdatedServerDefinition, location_name: "server"))
     UpdatedMcpDescriptorFields.add_member(:tools, Shapes::ShapeRef.new(shape: UpdatedToolsDefinition, location_name: "tools"))
     UpdatedMcpDescriptorFields.struct_class = Types::UpdatedMcpDescriptorFields
+
+    UpdatedPolicyInformationProviderConfiguration.add_member(:provider_configuration, Shapes::ShapeRef.new(shape: UpdatePolicyInformationProviderConfiguration, location_name: "providerConfiguration"))
+    UpdatedPolicyInformationProviderConfiguration.struct_class = Types::UpdatedPolicyInformationProviderConfiguration
+
+    UpdatedPolicyInformationProviderUrl.add_member(:optional_value, Shapes::ShapeRef.new(shape: PolicyInformationProviderUrl, location_name: "optionalValue"))
+    UpdatedPolicyInformationProviderUrl.struct_class = Types::UpdatedPolicyInformationProviderUrl
 
     UpdatedServerDefinition.add_member(:optional_value, Shapes::ShapeRef.new(shape: ServerDefinition, location_name: "optionalValue"))
     UpdatedServerDefinition.struct_class = Types::UpdatedServerDefinition
@@ -7450,6 +7584,7 @@ module Aws::BedrockAgentCoreControl
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
@@ -9643,6 +9778,7 @@ module Aws::BedrockAgentCoreControl
         o.http_request_uri = "/policy-engines/{policyEngineId}"
         o.input = Shapes::ShapeRef.new(shape: UpdatePolicyEngineRequest)
         o.output = Shapes::ShapeRef.new(shape: UpdatePolicyEngineResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)

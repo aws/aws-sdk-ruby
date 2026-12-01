@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.171.0 (2026-12-01)
+------------------
+
+* Feature - Cost Explorer adds dimensions for, IAM center user, IAM principal and IAM Identity Center group, and an estimated contracted cost metric.
+
 1.170.0 (2026-11-19)
 ------------------
 

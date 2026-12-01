@@ -149,9 +149,10 @@ module Aws
                                ]?
                              },
                              ?auto_detection_configuration: {
-                               scope: ("ORGANIZATION"),
+                               scope: ("ORGANIZATION" | "ACCOUNT"),
                                enabled: bool
-                             }
+                             },
+                             ?record_visibility_configuration: ::String
                            ) -> _CreateRegistryResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateRegistryResponseSuccess
 
@@ -168,7 +169,7 @@ module Aws
                                     ?display_name: ::String,
                                     ?description: ::String,
                                     record_type: ("MCP" | "AGENT" | "CUSTOM" | "SKILL" | "GATEWAY" | "WEB_BOT"),
-                                    descriptors: {
+                                    ?descriptors: {
                                       mcp_server: {
                                         data: ::String?,
                                         data_schema_version: ::String?,
@@ -299,6 +300,7 @@ module Aws
         def status: () -> ("CREATING" | "READY" | "UPDATING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
         def status_reason: () -> ::String
         def auto_detection: () -> Types::AutoDetection
+        def record_visibility_configuration_state: () -> Types::RecordVisibilityConfigurationState
         def created_at: () -> ::Time
         def updated_at: () -> ::Time
       end
@@ -328,6 +330,11 @@ module Aws
         def created_by: () -> ::String
         def custom_metadata: () -> untyped
         def custom_metadata_schema_compliance_status: () -> ("COMPLIANT" | "NON_COMPLIANT")
+        def quarantine_status: () -> ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
+        def quarantined_by: () -> ::String
+        def quarantined_at: () -> ::Time
+        def quarantine_reason: () -> ::String
+        def publisher_association: () -> Types::RegistryRecordPublisherAssociation
         def artifact: () -> Types::RegistryRecordArtifactDownload
         def synchronized_source: () -> Types::RegistryRecordSynchronizedSource
       end
@@ -410,6 +417,23 @@ module Aws
                                   ) -> _ListTagsForResourceResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
 
+      interface _QuarantineRegisteredWorkloadResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::QuarantineRegisteredWorkloadResponse]
+        def registry_arn: () -> ::String
+        def record_arn: () -> ::String
+        def record_id: () -> ::String
+        def quarantine_status: () -> ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
+        def reason: () -> ::String
+        def quarantine_requested_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AgentRegistryControl/Client.html#quarantine_registered_workload-instance_method
+      def quarantine_registered_workload: (
+                                            registry_id: ::String,
+                                            record_id: ::String,
+                                            reason: ::String
+                                          ) -> _QuarantineRegisteredWorkloadResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _QuarantineRegisteredWorkloadResponseSuccess
+
       interface _SubmitRegistryRecordForApprovalResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::SubmitRegistryRecordForApprovalResponse]
         def registry_arn: () -> ::String
@@ -434,6 +458,20 @@ module Aws
                           tags: Hash[::String, ::String]
                         ) -> _TagResourceResponseSuccess
                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _UnquarantineRegisteredWorkloadResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UnquarantineRegisteredWorkloadResponse]
+        def registry_arn: () -> ::String
+        def record_arn: () -> ::String
+        def record_id: () -> ::String
+        def quarantine_status: () -> ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AgentRegistryControl/Client.html#unquarantine_registered_workload-instance_method
+      def unquarantine_registered_workload: (
+                                              registry_id: ::String,
+                                              record_id: ::String
+                                            ) -> _UnquarantineRegisteredWorkloadResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UnquarantineRegisteredWorkloadResponseSuccess
 
       interface _UntagResourceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceResponse]
@@ -469,6 +507,7 @@ module Aws
         def status: () -> ("CREATING" | "READY" | "UPDATING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
         def status_reason: () -> ::String
         def auto_detection: () -> Types::AutoDetection
+        def record_visibility_configuration_state: () -> Types::RecordVisibilityConfigurationState
         def created_at: () -> ::Time
         def updated_at: () -> ::Time
       end
@@ -502,8 +541,17 @@ module Aws
                              },
                              ?auto_detection_configuration: {
                                optional_value: {
-                                 scope: ("ORGANIZATION"),
+                                 scope: ("ORGANIZATION" | "ACCOUNT"),
                                  enabled: bool
+                               }?
+                             },
+                             ?record_visibility_configuration: {
+                               put: {
+                                 document: ::String,
+                                 revision: ::String?
+                               }?,
+                               delete: {
+                                 revision: ::String?
                                }?
                              }
                            ) -> _UpdateRegistryResponseSuccess
@@ -529,6 +577,10 @@ module Aws
         def created_by: () -> ::String
         def custom_metadata: () -> untyped
         def custom_metadata_schema_compliance_status: () -> ("COMPLIANT" | "NON_COMPLIANT")
+        def quarantine_status: () -> ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
+        def quarantined_by: () -> ::String
+        def quarantined_at: () -> ::Time
+        def quarantine_reason: () -> ::String
         def authorization_data: () -> Types::AuthorizationData
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/AgentRegistryControl/Client.html#update_registry_record-instance_method

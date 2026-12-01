@@ -30,6 +30,7 @@ module Aws::AgentRegistryControl
       attr_accessor authorizer_type: ::String
       attr_accessor authorizer_configuration: Types::AuthorizerConfiguration
       attr_accessor workload_identity_details: Types::WorkloadIdentityDetails
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: []
     end
 
@@ -42,6 +43,7 @@ module Aws::AgentRegistryControl
       attr_accessor protocol_configuration: Types::AgentCoreRuntimeProtocolConfiguration
       attr_accessor authorizer_configuration: Types::AuthorizerConfiguration
       attr_accessor workload_identity_details: Types::WorkloadIdentityDetails
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: []
     end
 
@@ -103,7 +105,7 @@ module Aws::AgentRegistryControl
       attr_accessor publisher: ::String
       attr_accessor status: ("PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "SUSPENDED")
       attr_accessor status_reason: ::String
-      SENSITIVE: []
+      SENSITIVE: [:status_reason]
     end
 
     class AuthorizationData
@@ -142,7 +144,7 @@ module Aws::AgentRegistryControl
     end
 
     class AutoDetectionConfiguration
-      attr_accessor scope: ("ORGANIZATION")
+      attr_accessor scope: ("ORGANIZATION" | "ACCOUNT")
       attr_accessor enabled: bool
       SENSITIVE: []
     end
@@ -183,7 +185,7 @@ module Aws::AgentRegistryControl
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       attr_accessor publisher_arn: ::String
-      SENSITIVE: []
+      SENSITIVE: [:status_reason]
     end
 
     class CreateRegistryRecordRequest
@@ -219,12 +221,19 @@ module Aws::AgentRegistryControl
       attr_accessor approval_configuration: Types::ApprovalConfiguration
       attr_accessor custom_metadata_schema_configuration: Types::CustomMetadataSchemaConfiguration
       attr_accessor auto_detection_configuration: Types::AutoDetectionConfiguration
-      SENSITIVE: [:description, :custom_metadata_schema_configuration]
+      attr_accessor record_visibility_configuration: ::String
+      SENSITIVE: [:description, :custom_metadata_schema_configuration, :record_visibility_configuration]
     end
 
     class CreateRegistryResponse
       attr_accessor registry_arn: ::String
       SENSITIVE: []
+    end
+
+    class CurrentRecordVisibilityConfiguration
+      attr_accessor document: ::String
+      attr_accessor revision: ::String
+      SENSITIVE: [:document]
     end
 
     class CustomClaimValidationType
@@ -307,6 +316,12 @@ module Aws::AgentRegistryControl
       SENSITIVE: []
     end
 
+    class DevOpsAgentAgentSpaceSourceDetails
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
     class DisassociatePublisherRequest
       attr_accessor record_arn: ::String
       SENSITIVE: []
@@ -321,6 +336,16 @@ module Aws::AgentRegistryControl
     class DomainChallenge
       attr_accessor record_name: ::String
       attr_accessor record_value: ::String
+      SENSITIVE: []
+    end
+
+    class EksDeploymentSourceDetails
+      attr_accessor cluster_arn: ::String
+      attr_accessor namespace: ::String
+      attr_accessor deployment_name: ::String
+      attr_accessor service_account_name: ::String
+      attr_accessor workload_type: ::String
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: []
     end
 
@@ -359,9 +384,14 @@ module Aws::AgentRegistryControl
       attr_accessor created_by: ::String
       attr_accessor custom_metadata: untyped
       attr_accessor custom_metadata_schema_compliance_status: ("COMPLIANT" | "NON_COMPLIANT")
+      attr_accessor quarantine_status: ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
+      attr_accessor quarantined_by: ::String
+      attr_accessor quarantined_at: ::Time
+      attr_accessor quarantine_reason: ::String
+      attr_accessor publisher_association: Types::RegistryRecordPublisherAssociation
       attr_accessor artifact: Types::RegistryRecordArtifactDownload
       attr_accessor synchronized_source: Types::RegistryRecordSynchronizedSource
-      SENSITIVE: [:description, :custom_metadata]
+      SENSITIVE: [:description, :custom_metadata, :quarantine_reason]
     end
 
     class GetRegistryRequest
@@ -381,6 +411,7 @@ module Aws::AgentRegistryControl
       attr_accessor status: ("CREATING" | "READY" | "UPDATING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
       attr_accessor status_reason: ::String
       attr_accessor auto_detection: Types::AutoDetection
+      attr_accessor record_visibility_configuration_state: Types::RecordVisibilityConfigurationState
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       SENSITIVE: [:description, :custom_metadata_schema_configuration]
@@ -513,6 +544,12 @@ module Aws::AgentRegistryControl
       SENSITIVE: [:authorization_url, :user_id]
     end
 
+    class PendingRecordVisibilityConfiguration
+      attr_accessor change: ("PUT" | "DELETE")
+      attr_accessor document: ::String
+      SENSITIVE: [:document]
+    end
+
     class PrivateEndpoint
       attr_accessor self_managed_lattice_resource: Types::SelfManagedLatticeResource
       attr_accessor managed_vpc_resource: Types::ManagedVpcResource
@@ -536,7 +573,7 @@ module Aws::AgentRegistryControl
     class Provenance
       attr_accessor relation: ("DETECTED_FROM")
       attr_accessor source_id: ::String
-      attr_accessor source_type: ("AWS::BedrockAgentCore::Runtime" | "AWS::BedrockAgentCore::Gateway")
+      attr_accessor source_type: ("AWS::BedrockAgentCore::Runtime" | "AWS::BedrockAgentCore::Gateway" | "AWS::QuickSight::Agent" | "AWS::DevOpsAgent::AgentSpace" | "AWS::EKS::Deployment")
       attr_accessor source_details: Types::SourceDetails
       SENSITIVE: []
     end
@@ -544,7 +581,7 @@ module Aws::AgentRegistryControl
     class ProvenanceSummary
       attr_accessor relation: ("DETECTED_FROM")
       attr_accessor source_id: ::String
-      attr_accessor source_type: ("AWS::BedrockAgentCore::Runtime" | "AWS::BedrockAgentCore::Gateway")
+      attr_accessor source_type: ("AWS::BedrockAgentCore::Runtime" | "AWS::BedrockAgentCore::Gateway" | "AWS::QuickSight::Agent" | "AWS::DevOpsAgent::AgentSpace" | "AWS::EKS::Deployment")
       SENSITIVE: []
     end
 
@@ -558,7 +595,7 @@ module Aws::AgentRegistryControl
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       attr_accessor publisher_arn: ::String
-      SENSITIVE: []
+      SENSITIVE: [:status_reason]
     end
 
     class PublisherAssociation
@@ -567,7 +604,7 @@ module Aws::AgentRegistryControl
       attr_accessor publisher: ::String
       attr_accessor status: ("PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "SUSPENDED")
       attr_accessor status_reason: ::String
-      SENSITIVE: []
+      SENSITIVE: [:status_reason]
     end
 
     class PublisherSummary
@@ -581,10 +618,64 @@ module Aws::AgentRegistryControl
       SENSITIVE: []
     end
 
+    class QuarantineRegisteredWorkloadRequest
+      attr_accessor registry_id: ::String
+      attr_accessor record_id: ::String
+      attr_accessor reason: ::String
+      SENSITIVE: [:reason]
+    end
+
+    class QuarantineRegisteredWorkloadResponse
+      attr_accessor registry_arn: ::String
+      attr_accessor record_arn: ::String
+      attr_accessor record_id: ::String
+      attr_accessor quarantine_status: ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
+      attr_accessor reason: ::String
+      attr_accessor quarantine_requested_at: ::Time
+      SENSITIVE: [:reason]
+    end
+
+    class QuickAgentSourceDetails
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
     class RecordTypeSchemaOverride
       attr_accessor record_type: ("MCP" | "AGENT" | "CUSTOM" | "SKILL" | "GATEWAY" | "WEB_BOT")
       attr_accessor schema: ::String
       SENSITIVE: [:schema]
+    end
+
+    class RecordVisibilityConfigurationDelete
+      attr_accessor revision: ::String
+      SENSITIVE: []
+    end
+
+    class RecordVisibilityConfigurationPut
+      attr_accessor document: ::String
+      attr_accessor revision: ::String
+      SENSITIVE: [:document]
+    end
+
+    class RecordVisibilityConfigurationState
+      attr_accessor current: Types::CurrentRecordVisibilityConfiguration
+      attr_accessor pending: Types::PendingRecordVisibilityConfiguration
+      SENSITIVE: []
+    end
+
+    class RecordVisibilityConfigurationUpdate
+      attr_accessor put: Types::RecordVisibilityConfigurationPut
+      attr_accessor delete: Types::RecordVisibilityConfigurationDelete
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Put < RecordVisibilityConfigurationUpdate
+      end
+      class Delete < RecordVisibilityConfigurationUpdate
+      end
+      class Unknown < RecordVisibilityConfigurationUpdate
+      end
     end
 
     class RegistryFilter
@@ -647,6 +738,14 @@ module Aws::AgentRegistryControl
       SENSITIVE: [:custom_parameters]
     end
 
+    class RegistryRecordPublisherAssociation
+      attr_accessor public_identifier: ::String
+      attr_accessor publisher_arn: ::String
+      attr_accessor status: ("PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "SUSPENDED")
+      attr_accessor status_reason: ::String
+      SENSITIVE: [:status_reason]
+    end
+
     class RegistryRecordSummary
       attr_accessor registry_arn: ::String
       attr_accessor record_arn: ::String
@@ -662,7 +761,9 @@ module Aws::AgentRegistryControl
       attr_accessor created_by_auto_detection: bool
       attr_accessor created_by: ::String
       attr_accessor provenance_summary_list: ::Array[Types::ProvenanceSummary]
+      attr_accessor publisher_association: Types::RegistryRecordPublisherAssociation
       attr_accessor custom_metadata_schema_compliance_status: ("COMPLIANT" | "NON_COMPLIANT")
+      attr_accessor quarantine_status: ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
       SENSITIVE: [:description]
     end
 
@@ -744,12 +845,21 @@ module Aws::AgentRegistryControl
     class SourceDetails
       attr_accessor agentcore_runtime: Types::AgentCoreRuntimeSourceDetails
       attr_accessor agentcore_gateway: Types::AgentCoreGatewaySourceDetails
+      attr_accessor quick_agent: Types::QuickAgentSourceDetails
+      attr_accessor devops_agent_agent_space: Types::DevOpsAgentAgentSpaceSourceDetails
+      attr_accessor eks_deployment: Types::EksDeploymentSourceDetails
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class AgentcoreRuntime < SourceDetails
       end
       class AgentcoreGateway < SourceDetails
+      end
+      class QuickAgent < SourceDetails
+      end
+      class DevopsAgentAgentSpace < SourceDetails
+      end
+      class EksDeployment < SourceDetails
       end
       class Unknown < SourceDetails
       end
@@ -784,6 +894,20 @@ module Aws::AgentRegistryControl
       SENSITIVE: []
     end
 
+    class UnquarantineRegisteredWorkloadRequest
+      attr_accessor registry_id: ::String
+      attr_accessor record_id: ::String
+      SENSITIVE: []
+    end
+
+    class UnquarantineRegisteredWorkloadResponse
+      attr_accessor registry_arn: ::String
+      attr_accessor record_arn: ::String
+      attr_accessor record_id: ::String
+      attr_accessor quarantine_status: ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
+      SENSITIVE: []
+    end
+
     class UntagResourceRequest
       attr_accessor resource_arn: ::String
       attr_accessor tag_keys: ::Array[::String]
@@ -797,7 +921,7 @@ module Aws::AgentRegistryControl
       attr_accessor record_arn: ::String
       attr_accessor approval_status: ("APPROVED" | "REJECTED")
       attr_accessor approval_status_reason: ::String
-      SENSITIVE: []
+      SENSITIVE: [:approval_status_reason]
     end
 
     class UpdatePublisherAssociationApprovalStatusResponse < Aws::EmptyStructure
@@ -839,8 +963,12 @@ module Aws::AgentRegistryControl
       attr_accessor created_by: ::String
       attr_accessor custom_metadata: untyped
       attr_accessor custom_metadata_schema_compliance_status: ("COMPLIANT" | "NON_COMPLIANT")
+      attr_accessor quarantine_status: ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
+      attr_accessor quarantined_by: ::String
+      attr_accessor quarantined_at: ::Time
+      attr_accessor quarantine_reason: ::String
       attr_accessor authorization_data: Types::AuthorizationData
-      SENSITIVE: [:description, :custom_metadata]
+      SENSITIVE: [:description, :custom_metadata, :quarantine_reason]
     end
 
     class UpdateRegistryRecordStatusRequest
@@ -869,6 +997,7 @@ module Aws::AgentRegistryControl
       attr_accessor approval_configuration: Types::UpdatedApprovalConfiguration
       attr_accessor custom_metadata_schema_configuration: Types::UpdatedCustomMetadataSchemaConfiguration
       attr_accessor auto_detection_configuration: Types::UpdatedAutoDetectionConfiguration
+      attr_accessor record_visibility_configuration: Types::RecordVisibilityConfigurationUpdate
       SENSITIVE: []
     end
 
@@ -884,6 +1013,7 @@ module Aws::AgentRegistryControl
       attr_accessor status: ("CREATING" | "READY" | "UPDATING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
       attr_accessor status_reason: ::String
       attr_accessor auto_detection: Types::AutoDetection
+      attr_accessor record_visibility_configuration_state: Types::RecordVisibilityConfigurationState
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       SENSITIVE: [:description, :custom_metadata_schema_configuration]
@@ -1136,7 +1266,7 @@ module Aws::AgentRegistryControl
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       attr_accessor publisher_arn: ::String
-      SENSITIVE: []
+      SENSITIVE: [:status_reason]
     end
 
     class ValidationException

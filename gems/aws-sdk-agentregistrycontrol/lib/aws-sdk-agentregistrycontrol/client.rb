@@ -482,37 +482,67 @@ module Aws::AgentRegistryControl
 
     # @!group API Operations
 
-    # Associate a registry record with a publisher and assign the record a
-    # public identifier under the publisher's domain. The registry record
-    # must be APPROVED and the publisher must be ACTIVE. A registry record
-    # can have only one publisher association. The new association starts in
-    # PENDING\_APPROVAL until a curator approves or rejects it. A
-    # ConflictException (HTTP 409) means the publisher is not ACTIVE yet,
-    # the registry record already has an association, or another registry
-    # record already holds the public identifier. To retry safely, repeat
-    # the request with the same clientToken; a retry returns the original
-    # association. If the publisher has reached its association quota, the
-    # request fails with ServiceQuotaExceededException (HTTP 402). Remove an
-    # unused association or request a quota increase.
+    # Associates a registry record in Amazon Web Services Agent Registry
+    # with a publisher and assigns the record a public identifier under the
+    # publisher's verified domain. The registry record must be `APPROVED`,
+    # and the publisher must be `ACTIVE`. A registry record supports only
+    # one publisher association. The new association starts in
+    # `PENDING_APPROVAL`. A curator approves or rejects it by calling
+    # `UpdatePublisherAssociationApprovalStatus`.
+    #
+    # The request fails with `ConflictException` in these cases:
+    #
+    # * The publisher isn't `ACTIVE`. Call `GetPublisher` to check its
+    #   status.
+    #
+    # * The registry record already has an association. To change it, call
+    #   `DisassociatePublisher` first.
+    #
+    # * Another registry record already uses the same public identifier.
+    #   Specify a different `subdomain` or different `categories`.
+    #
+    # To retry safely, repeat the request with the same `clientToken`. A
+    # retry returns the original association instead of failing.
+    #
+    # If the publisher has reached its association quota, the request fails
+    # with `ServiceQuotaExceededException`. You can remove an unused
+    # association or request a quota increase.
+    #
+    # If your account doesn't own the registry record, the request fails
+    # with `AccessDeniedException`. Call the operation from the account that
+    # owns the registry record.
+    #
+    # If a service that the request depends on is temporarily unavailable,
+    # the request fails with `DependencyException`. Retry the request.
     #
     # @option params [required, String] :record_arn
-    #   The Record being associated.
+    #   The Amazon Resource Name (ARN) of the registry record to associate
+    #   with the publisher. The registry record must be `APPROVED`.
     #
     # @option params [required, String] :publisher_arn
-    #   The Publisher to associate the Record with.
+    #   The Amazon Resource Name (ARN) of the publisher to associate the
+    #   registry record with. The publisher must be `ACTIVE`.
     #
     # @option params [String] :subdomain
-    #   Optional single DNS label placed in front of the publisher domain
-    #   (e.g. "agents" -&gt; agents.acme.com). Absent means the Record sits
-    #   directly on the publisher domain.
+    #   An optional Domain Name System (DNS) label to place in front of the
+    #   publisher's domain in the public identifier. For example, `agents`
+    #   with the domain `example.com` produces the authority
+    #   `agents.example.com`. If you omit it, the public identifier uses the
+    #   publisher's domain. The label can contain letters, digits, and
+    #   hyphens, can't start or end with a hyphen, and can be up to 63
+    #   characters long.
     #
     # @option params [Array<String>] :categories
-    #   Optional categorization/hierarchy applied to the public identifier.
+    #   An optional ordered list of categories to include in the public
+    #   identifier, after the domain. You can specify up to 8 categories. Each
+    #   category can be up to 64 characters long and can contain lowercase
+    #   letters, digits, periods (.), underscores (\_), and hyphens (-).
     #
     # @option params [String] :client_token
-    #   Optional client-provided idempotency token. Retries carrying the same
-    #   token return the originally-created association instead of creating a
-    #   duplicate.
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, the service returns the original
+    #   association instead of creating a new one.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
@@ -552,34 +582,32 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
-    # Create a publisher for a domain you control. The publisher starts in
-    # ACTION\_REQUIRED, and the response includes a domainChallenge. To
-    # verify the domain, create a DNS TXT record with the challenge's
-    # recordName and recordValue. When the registry finds the record, the
-    # publisher becomes ACTIVE and you can associate registry records with
-    # it. Your account can have one publisher per domain. Creating a second
-    # publisher for the same domain fails with ConflictException unless the
-    # request repeats the original clientToken, which returns the existing
-    # publisher. The request also fails with ConflictException when another
-    # account has already verified the domain. If your account has reached
-    # its Publisher quota, the request fails with
-    # ServiceQuotaExceededException (HTTP 402). Delete an unused Publisher
-    # or request a quota increase.
+    # Creates a publisher for a domain that you control. With a publisher,
+    # you can assign public identifiers under your domain to registry
+    # records. The publisher starts in `ACTION_REQUIRED` and becomes
+    # `ACTIVE` after you complete the `domainChallenge` in the response.
+    #
+    # Your account can have one publisher for each domain. Creating a second
+    # publisher for the same domain fails with `ConflictException`, unless
+    # the request repeats the original `clientToken`, which returns the
+    # existing publisher. The request also fails with `ConflictException` if
+    # another account has already verified the domain. If your account has
+    # reached its publisher quota, the request fails with
+    # `ServiceQuotaExceededException`. You can delete an unused publisher or
+    # request a quota increase.
     #
     # @option params [required, Types::Identifier] :value
-    #   The identifier value. Discriminated union — exactly one member is set.
-    #   GA supports `domain` only; other identifier types are added as new
-    #   members (backward-compatible) in a later task.
+    #   The domain that the publisher represents.
     #
     # @option params [Hash<String,String>] :tags
     #   The tags to attach to the publisher. Each tag is a key-value pair. You
     #   can attach up to 50 tags.
     #
     # @option params [String] :client_token
-    #   Optional client-provided idempotency token. Retries of the same Create
-    #   request carrying the same token return the originally-created resource
-    #   instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional
-    #   and backward-compatible.
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, the service returns the existing publisher
+    #   instead of creating a new one.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
@@ -679,6 +707,13 @@ module Aws::AgentRegistryControl
     #   registries whose records are managed exclusively through the Agent
     #   Registry Control API.
     #
+    # @option params [String] :record_visibility_configuration
+    #   The registry's record visibility configuration, as a stringified JSON
+    #   object. It controls which records each caller can discover. To use
+    #   this field, you must also have the
+    #   `agent-registry:PutRecordVisibilityConfiguration` permission on
+    #   `registry/*`.
+    #
     # @return [Types::CreateRegistryResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateRegistryResponse#registry_arn #registry_arn} => String
@@ -767,9 +802,10 @@ module Aws::AgentRegistryControl
     #       ],
     #     },
     #     auto_detection_configuration: {
-    #       scope: "ORGANIZATION", # required, accepts ORGANIZATION
+    #       scope: "ORGANIZATION", # required, accepts ORGANIZATION, ACCOUNT
     #       enabled: false, # required
     #     },
+    #     record_visibility_configuration: "RecordVisibilityConfigurationDocument",
     #   })
     #
     # @example Response structure
@@ -812,7 +848,7 @@ module Aws::AgentRegistryControl
     #   The type of the registry record, which determines the descriptor
     #   format
     #
-    # @option params [required, Types::Descriptors] :descriptors
+    # @option params [Types::Descriptors] :descriptors
     #   The typed descriptor content for the registry record
     #
     # @option params [Types::RegistryRecordArtifactUpload] :artifact
@@ -863,7 +899,7 @@ module Aws::AgentRegistryControl
     #     display_name: "RegistryRecordDisplayName",
     #     description: "Description",
     #     record_type: "MCP", # required, accepts MCP, AGENT, CUSTOM, SKILL, GATEWAY, WEB_BOT
-    #     descriptors: { # required
+    #     descriptors: {
     #       mcp_server: {
     #         data: "DescriptorData",
     #         data_schema_version: "DataSchemaVersion",
@@ -1103,7 +1139,7 @@ module Aws::AgentRegistryControl
     #       {
     #         relation: "DETECTED_FROM", # required, accepts DETECTED_FROM
     #         source_id: "SourceId", # required
-    #         source_type: "AWS::BedrockAgentCore::Runtime", # accepts AWS::BedrockAgentCore::Runtime, AWS::BedrockAgentCore::Gateway
+    #         source_type: "AWS::BedrockAgentCore::Runtime", # accepts AWS::BedrockAgentCore::Runtime, AWS::BedrockAgentCore::Gateway, AWS::QuickSight::Agent, AWS::DevOpsAgent::AgentSpace, AWS::EKS::Deployment
     #         source_details: {
     #           agentcore_runtime: {
     #             protocol_configuration: {
@@ -1168,6 +1204,7 @@ module Aws::AgentRegistryControl
     #             workload_identity_details: {
     #               workload_identity_arn: "WorkloadIdentityDetailsWorkloadIdentityArnString", # required
     #             },
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #           },
     #           agentcore_gateway: {
     #             protocol_type: "MCP", # accepts MCP
@@ -1231,6 +1268,23 @@ module Aws::AgentRegistryControl
     #             workload_identity_details: {
     #               workload_identity_arn: "WorkloadIdentityDetailsWorkloadIdentityArnString", # required
     #             },
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
+    #           },
+    #           quick_agent: {
+    #             created_at: Time.now,
+    #             updated_at: Time.now,
+    #           },
+    #           devops_agent_agent_space: {
+    #             created_at: Time.now,
+    #             updated_at: Time.now,
+    #           },
+    #           eks_deployment: {
+    #             cluster_arn: "EksClusterArn", # required
+    #             namespace: "KubernetesNamespace", # required
+    #             deployment_name: "KubernetesObjectName", # required
+    #             service_account_name: "KubernetesObjectName",
+    #             workload_type: "KubernetesLabelValue", # required
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #           },
     #         },
     #       },
@@ -1260,27 +1314,18 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
-    # Delete a publisher. A successful call returns an empty response. You
-    # can't delete a publisher that has registry record associations;
-    # disassociate every registry record from it first. The request fails
-    # with ConflictException while the publisher has associations or another
-    # delete is in progress. Association removals can take a few seconds to
-    # be reflected, so a delete that follows a disassociation can briefly
-    # fail with ConflictException; retry after a short wait. If the
-    # publisher ARN names your account and the publisher doesn't exist, the
-    # request fails with ResourceNotFoundException.
+    # Deletes a publisher. You can't delete a publisher that has registry
+    # record associations. Call `DisassociatePublisher` for each associated
+    # registry record first. The request fails with `ConflictException`
+    # while the publisher has associations or while another delete of the
+    # publisher is in progress. Association removals can take a few seconds
+    # to take effect, so a delete that follows a disassociation can briefly
+    # fail with `ConflictException`. Retry after a short wait. If the
+    # publisher ARN is in your account and the publisher doesn't exist, the
+    # request fails with `ResourceNotFoundException`.
     #
     # @option params [required, String] :publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so the
-    #   region field is empty; the resource segment carries the identifier
-    #   value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level c2j
-    #   plugin runs to preserve @idempotencyToken) showing the correct shape
-    #   name. GlobalCP renames this to `identifierArn` in its own coral-export
-    #   projection.
+    #   The Amazon Resource Name (ARN) of the publisher to delete.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -1354,14 +1399,14 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
-    # Remove a registry record's publisher association and release its
-    # public identifier. A successful call returns an empty response.
-    # Disassociating a registry record that has no association succeeds. If
-    # another account created the association, the request fails with
-    # AccessDeniedException.
+    # Removes the publisher association from a registry record and releases
+    # the record's public identifier. Disassociating a registry record that
+    # has no association succeeds. If another account created the
+    # association, the request fails with `AccessDeniedException`.
     #
     # @option params [required, String] :record_arn
-    #   Registry Record Amazon Resource Name
+    #   The Amazon Resource Name (ARN) of the registry record to disassociate
+    #   from its publisher.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -1380,22 +1425,13 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
-    # Get a publisher, including its verification status and the DNS
-    # challenge for its domain. If the publisher ARN names your account and
-    # the publisher doesn't exist, the request fails with
-    # ResourceNotFoundException.
+    # Gets a publisher, including its domain verification status and the
+    # Domain Name System (DNS) challenge for its domain. If the publisher
+    # ARN is in your account and the publisher doesn't exist, the request
+    # fails with `ResourceNotFoundException`.
     #
     # @option params [required, String] :publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so the
-    #   region field is empty; the resource segment carries the identifier
-    #   value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level c2j
-    #   plugin runs to preserve @idempotencyToken) showing the correct shape
-    #   name. GlobalCP renames this to `identifierArn` in its own coral-export
-    #   projection.
+    #   The Amazon Resource Name (ARN) of the publisher to get.
     #
     # @return [Types::Publisher] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1456,6 +1492,7 @@ module Aws::AgentRegistryControl
     #   * {Types::GetRegistryResponse#status #status} => String
     #   * {Types::GetRegistryResponse#status_reason #status_reason} => String
     #   * {Types::GetRegistryResponse#auto_detection #auto_detection} => Types::AutoDetection
+    #   * {Types::GetRegistryResponse#record_visibility_configuration_state #record_visibility_configuration_state} => Types::RecordVisibilityConfigurationState
     #   * {Types::GetRegistryResponse#created_at #created_at} => Time
     #   * {Types::GetRegistryResponse#updated_at #updated_at} => Time
     #
@@ -1517,10 +1554,14 @@ module Aws::AgentRegistryControl
     #   resp.custom_metadata_schema_configuration.record_type_schema_overrides[0].schema #=> String
     #   resp.status #=> String, one of "CREATING", "READY", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "DELETING", "DELETE_FAILED"
     #   resp.status_reason #=> String
-    #   resp.auto_detection.configuration.scope #=> String, one of "ORGANIZATION"
+    #   resp.auto_detection.configuration.scope #=> String, one of "ORGANIZATION", "ACCOUNT"
     #   resp.auto_detection.configuration.enabled #=> Boolean
     #   resp.auto_detection.status #=> String, one of "ACTIVE", "INACTIVE"
     #   resp.auto_detection.status_reason #=> String
+    #   resp.record_visibility_configuration_state.current.document #=> String
+    #   resp.record_visibility_configuration_state.current.revision #=> String
+    #   resp.record_visibility_configuration_state.pending.change #=> String, one of "PUT", "DELETE"
+    #   resp.record_visibility_configuration_state.pending.document #=> String
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
     #
@@ -1570,6 +1611,11 @@ module Aws::AgentRegistryControl
     #   * {Types::GetRegistryRecordResponse#created_by #created_by} => String
     #   * {Types::GetRegistryRecordResponse#custom_metadata #custom_metadata} => Hash,Array,String,Numeric,Boolean
     #   * {Types::GetRegistryRecordResponse#custom_metadata_schema_compliance_status #custom_metadata_schema_compliance_status} => String
+    #   * {Types::GetRegistryRecordResponse#quarantine_status #quarantine_status} => String
+    #   * {Types::GetRegistryRecordResponse#quarantined_by #quarantined_by} => String
+    #   * {Types::GetRegistryRecordResponse#quarantined_at #quarantined_at} => Time
+    #   * {Types::GetRegistryRecordResponse#quarantine_reason #quarantine_reason} => String
+    #   * {Types::GetRegistryRecordResponse#publisher_association #publisher_association} => Types::RegistryRecordPublisherAssociation
     #   * {Types::GetRegistryRecordResponse#artifact #artifact} => Types::RegistryRecordArtifactDownload
     #   * {Types::GetRegistryRecordResponse#synchronized_source #synchronized_source} => Types::RegistryRecordSynchronizedSource
     #
@@ -1704,7 +1750,7 @@ module Aws::AgentRegistryControl
     #   resp.provenance #=> Array
     #   resp.provenance[0].relation #=> String, one of "DETECTED_FROM"
     #   resp.provenance[0].source_id #=> String
-    #   resp.provenance[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway"
+    #   resp.provenance[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway", "AWS::QuickSight::Agent", "AWS::DevOpsAgent::AgentSpace", "AWS::EKS::Deployment"
     #   resp.provenance[0].source_details.agentcore_runtime.protocol_configuration.server_protocol #=> String, one of "HTTP", "A2A", "MCP", "AGUI"
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.allowed_audience #=> Array
@@ -1743,6 +1789,7 @@ module Aws::AgentRegistryControl
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.tags["TagKey"] #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.routing_domain #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.workload_identity_details.workload_identity_arn #=> String
+    #   resp.provenance[0].source_details.agentcore_runtime.workload_identity_template_arn #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.protocol_type #=> String, one of "MCP"
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_type #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
@@ -1782,9 +1829,28 @@ module Aws::AgentRegistryControl
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.tags["TagKey"] #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.routing_domain #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.workload_identity_details.workload_identity_arn #=> String
+    #   resp.provenance[0].source_details.agentcore_gateway.workload_identity_template_arn #=> String
+    #   resp.provenance[0].source_details.quick_agent.created_at #=> Time
+    #   resp.provenance[0].source_details.quick_agent.updated_at #=> Time
+    #   resp.provenance[0].source_details.devops_agent_agent_space.created_at #=> Time
+    #   resp.provenance[0].source_details.devops_agent_agent_space.updated_at #=> Time
+    #   resp.provenance[0].source_details.eks_deployment.cluster_arn #=> String
+    #   resp.provenance[0].source_details.eks_deployment.namespace #=> String
+    #   resp.provenance[0].source_details.eks_deployment.deployment_name #=> String
+    #   resp.provenance[0].source_details.eks_deployment.service_account_name #=> String
+    #   resp.provenance[0].source_details.eks_deployment.workload_type #=> String
+    #   resp.provenance[0].source_details.eks_deployment.workload_identity_template_arn #=> String
     #   resp.created_by_auto_detection #=> Boolean
     #   resp.created_by #=> String
     #   resp.custom_metadata_schema_compliance_status #=> String, one of "COMPLIANT", "NON_COMPLIANT"
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
+    #   resp.quarantined_by #=> String
+    #   resp.quarantined_at #=> Time
+    #   resp.quarantine_reason #=> String
+    #   resp.publisher_association.public_identifier #=> String
+    #   resp.publisher_association.publisher_arn #=> String
+    #   resp.publisher_association.status #=> String, one of "PENDING_APPROVAL", "APPROVED", "REJECTED", "SUSPENDED"
+    #   resp.publisher_association.status_reason #=> String
     #   resp.artifact.sha256 #=> String
     #   resp.artifact.download_url #=> String
     #   resp.synchronized_source.s3.url #=> String
@@ -1809,29 +1875,23 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
-    # List the registry record associations your account created. Pass
-    # publisherArn to list only the associations for that publisher; omit it
-    # to list associations across all publishers. Results are eventually
-    # consistent, so an association you just created or removed can take a
-    # few seconds to appear in or disappear from the list.
+    # Lists the registry record associations that your account created.
+    # Specify `publisherArn` to list only the associations for that
+    # publisher, or omit it to list associations across all of your
+    # publishers. Results are eventually consistent, so an association that
+    # you just created or removed can take a few seconds to appear in or
+    # disappear from the list.
     #
     # @option params [String] :publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so the
-    #   region field is empty; the resource segment carries the identifier
-    #   value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level c2j
-    #   plugin runs to preserve @idempotencyToken) showing the correct shape
-    #   name. GlobalCP renames this to `identifierArn` in its own coral-export
-    #   projection.
+    #   The Amazon Resource Name (ARN) of a publisher. If you specify it, only
+    #   the associations for this publisher are returned.
     #
     # @option params [Integer] :max_results
-    #   Maximum number of items to be listed
+    #   The maximum number of results to return in a single call.
     #
     # @option params [String] :next_token
-    #   Opaque continuation token of previous paginated response
+    #   The token for the next page of results. Use the value returned in the
+    #   previous response.
     #
     # @return [Types::ListPublisherAssociationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1867,14 +1927,15 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
-    # List the publishers your account owns, followed by the ACTIVE
-    # publishers shared with your account.
+    # Lists the publishers that your account owns, followed by the `ACTIVE`
+    # publishers that are shared with your account.
     #
     # @option params [Integer] :max_results
-    #   Maximum number of items to be listed
+    #   The maximum number of results to return in a single call.
     #
     # @option params [String] :next_token
-    #   Opaque continuation token of previous paginated response
+    #   The token for the next page of results. Use the value returned in the
+    #   previous response.
     #
     # @return [Types::ListPublishersResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1989,7 +2050,7 @@ module Aws::AgentRegistryControl
     #   resp.registries[0].discovery_configuration.authorizer_type #=> String, one of "CUSTOM_JWT", "AWS_IAM"
     #   resp.registries[0].status #=> String, one of "CREATING", "READY", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "DELETING", "DELETE_FAILED"
     #   resp.registries[0].status_reason #=> String
-    #   resp.registries[0].auto_detection.configuration.scope #=> String, one of "ORGANIZATION"
+    #   resp.registries[0].auto_detection.configuration.scope #=> String, one of "ORGANIZATION", "ACCOUNT"
     #   resp.registries[0].auto_detection.configuration.enabled #=> Boolean
     #   resp.registries[0].auto_detection.status #=> String, one of "ACTIVE", "INACTIVE"
     #   resp.registries[0].auto_detection.status_reason #=> String
@@ -2061,8 +2122,13 @@ module Aws::AgentRegistryControl
     #   resp.registry_records[0].provenance_summary_list #=> Array
     #   resp.registry_records[0].provenance_summary_list[0].relation #=> String, one of "DETECTED_FROM"
     #   resp.registry_records[0].provenance_summary_list[0].source_id #=> String
-    #   resp.registry_records[0].provenance_summary_list[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway"
+    #   resp.registry_records[0].provenance_summary_list[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway", "AWS::QuickSight::Agent", "AWS::DevOpsAgent::AgentSpace", "AWS::EKS::Deployment"
+    #   resp.registry_records[0].publisher_association.public_identifier #=> String
+    #   resp.registry_records[0].publisher_association.publisher_arn #=> String
+    #   resp.registry_records[0].publisher_association.status #=> String, one of "PENDING_APPROVAL", "APPROVED", "REJECTED", "SUSPENDED"
+    #   resp.registry_records[0].publisher_association.status_reason #=> String
     #   resp.registry_records[0].custom_metadata_schema_compliance_status #=> String, one of "COMPLIANT", "NON_COMPLIANT"
+    #   resp.registry_records[0].quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListRegistryRecords AWS API Documentation
@@ -2103,6 +2169,63 @@ module Aws::AgentRegistryControl
     # @param [Hash] params ({})
     def list_tags_for_resource(params = {}, options = {})
       req = build_request(:list_tags_for_resource, params)
+      req.send_request(options)
+    end
+
+    # Quarantines the workload that a registry record describes. The service
+    # denies invocations of the workload and stops its active sessions. The
+    # operation is asynchronous, so call `GetRegistryRecord` to check the
+    # quarantine status.
+    #
+    # @option params [required, String] :registry_id
+    #   The identifier of the registry. You can specify:
+    #
+    #   * The registry ARN.
+    #
+    #   * The registry ID.
+    #
+    # @option params [required, String] :record_id
+    #   The identifier of the registry record. You can specify:
+    #
+    #   * The registry record ARN.
+    #
+    #   * The registry record ID.
+    #
+    # @option params [required, String] :reason
+    #   The reason for quarantining the workload.
+    #
+    # @return [Types::QuarantineRegisteredWorkloadResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::QuarantineRegisteredWorkloadResponse#registry_arn #registry_arn} => String
+    #   * {Types::QuarantineRegisteredWorkloadResponse#record_arn #record_arn} => String
+    #   * {Types::QuarantineRegisteredWorkloadResponse#record_id #record_id} => String
+    #   * {Types::QuarantineRegisteredWorkloadResponse#quarantine_status #quarantine_status} => String
+    #   * {Types::QuarantineRegisteredWorkloadResponse#reason #reason} => String
+    #   * {Types::QuarantineRegisteredWorkloadResponse#quarantine_requested_at #quarantine_requested_at} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.quarantine_registered_workload({
+    #     registry_id: "RegistryIdentifier", # required
+    #     record_id: "RecordIdentifier", # required
+    #     reason: "QuarantineActionReason", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.registry_arn #=> String
+    #   resp.record_arn #=> String
+    #   resp.record_id #=> String
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
+    #   resp.reason #=> String
+    #   resp.quarantine_requested_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/QuarantineRegisteredWorkload AWS API Documentation
+    #
+    # @overload quarantine_registered_workload(params = {})
+    # @param [Hash] params ({})
+    def quarantine_registered_workload(params = {}, options = {})
+      req = build_request(:quarantine_registered_workload, params)
       req.send_request(options)
     end
 
@@ -2184,6 +2307,56 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
+    # Lifts the quarantine on the workload that a registry record describes.
+    # You can call this operation from any registry that has auto-detection
+    # enabled and whose auto-detected record comes from the quarantined
+    # workload. This operation is asynchronous. Call `GetRegistryRecord` to
+    # confirm that the record no longer has a quarantine status.
+    #
+    # @option params [required, String] :registry_id
+    #   The identifier of the registry. You can specify:
+    #
+    #   * The registry ARN.
+    #
+    #   * The registry ID.
+    #
+    # @option params [required, String] :record_id
+    #   The identifier of the registry record. You can specify:
+    #
+    #   * The registry record ARN.
+    #
+    #   * The registry record ID.
+    #
+    # @return [Types::UnquarantineRegisteredWorkloadResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UnquarantineRegisteredWorkloadResponse#registry_arn #registry_arn} => String
+    #   * {Types::UnquarantineRegisteredWorkloadResponse#record_arn #record_arn} => String
+    #   * {Types::UnquarantineRegisteredWorkloadResponse#record_id #record_id} => String
+    #   * {Types::UnquarantineRegisteredWorkloadResponse#quarantine_status #quarantine_status} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.unquarantine_registered_workload({
+    #     registry_id: "RegistryIdentifier", # required
+    #     record_id: "RecordIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.registry_arn #=> String
+    #   resp.record_arn #=> String
+    #   resp.record_id #=> String
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UnquarantineRegisteredWorkload AWS API Documentation
+    #
+    # @overload unquarantine_registered_workload(params = {})
+    # @param [Hash] params ({})
+    def unquarantine_registered_workload(params = {}, options = {})
+      req = build_request(:unquarantine_registered_workload, params)
+      req.send_request(options)
+    end
+
     # Removes one or more tags from the specified Amazon Web Services Agent
     # Registry resource. The operation removes only the tags whose keys you
     # supply; other tags on the resource remain unchanged.
@@ -2214,25 +2387,27 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
-    # Record the curator's decision (APPROVED or REJECTED) on a registry
-    # record's publisher association. A successful call returns an empty
-    # response. Repeating the decision the association already holds changes
-    # nothing; the same approvalStatus with a different approvalStatusReason
-    # updates the reason. If the caller has no publisher association for the
-    # registry record, the request fails with AccessDeniedException. A
-    # ConflictException (HTTP 409) means the association is not in a state
-    # that accepts the decision (e.g. not
-    # PENDING\_APPROVAL/APPROVED/REJECTED) or it changed while the request
-    # was being applied; read it again before deciding whether to resubmit.
+    # Records a curator's decision, `APPROVED` or `REJECTED`, on the
+    # publisher association of a registry record. Repeating the decision
+    # that the association already has changes nothing. The same
+    # `approvalStatus` with a different `approvalStatusReason` updates the
+    # reason. If you have no access to a publisher association for the
+    # registry record, the request fails with `AccessDeniedException`. The
+    # request fails with `ConflictException` if the association isn't in a
+    # status that accepts the decision, such as `SUSPENDED`, or if it
+    # changed while the request was being applied. Get the association again
+    # before you decide whether to resubmit.
     #
     # @option params [required, String] :record_arn
-    #   Registry Record Amazon Resource Name
+    #   The Amazon Resource Name (ARN) of the registry record whose publisher
+    #   association you're deciding on.
     #
     # @option params [required, String] :approval_status
-    #   The curator's decision on a Record's Publisher association.
+    #   The decision on the association: `APPROVED` or `REJECTED`.
     #
     # @option params [required, String] :approval_status_reason
-    #   The curator's reason for the decision; may be empty.
+    #   The reason for the decision. Can be an empty string, and can be up to
+    #   255 characters long.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -2288,6 +2463,13 @@ module Aws::AgentRegistryControl
     #   unchanged. Supply an empty wrapper to unset it. Supply `optionalValue`
     #   to replace it.
     #
+    # @option params [Types::RecordVisibilityConfigurationUpdate] :record_visibility_configuration
+    #   The change to the registry's record visibility configuration. Omit
+    #   this field to leave the configuration unchanged, unless a failed
+    #   update left a `pending` change. To use this field, you must also have
+    #   the `agent-registry:PutRecordVisibilityConfiguration` permission on
+    #   the registry.
+    #
     # @return [Types::UpdateRegistryResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateRegistryResponse#name #name} => String
@@ -2301,6 +2483,7 @@ module Aws::AgentRegistryControl
     #   * {Types::UpdateRegistryResponse#status #status} => String
     #   * {Types::UpdateRegistryResponse#status_reason #status_reason} => String
     #   * {Types::UpdateRegistryResponse#auto_detection #auto_detection} => Types::AutoDetection
+    #   * {Types::UpdateRegistryResponse#record_visibility_configuration_state #record_visibility_configuration_state} => Types::RecordVisibilityConfigurationState
     #   * {Types::UpdateRegistryResponse#created_at #created_at} => Time
     #   * {Types::UpdateRegistryResponse#updated_at #updated_at} => Time
     #
@@ -2390,8 +2573,17 @@ module Aws::AgentRegistryControl
     #     },
     #     auto_detection_configuration: {
     #       optional_value: {
-    #         scope: "ORGANIZATION", # required, accepts ORGANIZATION
+    #         scope: "ORGANIZATION", # required, accepts ORGANIZATION, ACCOUNT
     #         enabled: false, # required
+    #       },
+    #     },
+    #     record_visibility_configuration: {
+    #       put: {
+    #         document: "RecordVisibilityConfigurationDocument", # required
+    #         revision: "RecordVisibilityConfigurationRevision",
+    #       },
+    #       delete: {
+    #         revision: "RecordVisibilityConfigurationRevision",
     #       },
     #     },
     #   })
@@ -2448,10 +2640,14 @@ module Aws::AgentRegistryControl
     #   resp.custom_metadata_schema_configuration.record_type_schema_overrides[0].schema #=> String
     #   resp.status #=> String, one of "CREATING", "READY", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "DELETING", "DELETE_FAILED"
     #   resp.status_reason #=> String
-    #   resp.auto_detection.configuration.scope #=> String, one of "ORGANIZATION"
+    #   resp.auto_detection.configuration.scope #=> String, one of "ORGANIZATION", "ACCOUNT"
     #   resp.auto_detection.configuration.enabled #=> Boolean
     #   resp.auto_detection.status #=> String, one of "ACTIVE", "INACTIVE"
     #   resp.auto_detection.status_reason #=> String
+    #   resp.record_visibility_configuration_state.current.document #=> String
+    #   resp.record_visibility_configuration_state.current.revision #=> String
+    #   resp.record_visibility_configuration_state.pending.change #=> String, one of "PUT", "DELETE"
+    #   resp.record_visibility_configuration_state.pending.document #=> String
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
     #
@@ -2564,6 +2760,10 @@ module Aws::AgentRegistryControl
     #   * {Types::UpdateRegistryRecordResponse#created_by #created_by} => String
     #   * {Types::UpdateRegistryRecordResponse#custom_metadata #custom_metadata} => Hash,Array,String,Numeric,Boolean
     #   * {Types::UpdateRegistryRecordResponse#custom_metadata_schema_compliance_status #custom_metadata_schema_compliance_status} => String
+    #   * {Types::UpdateRegistryRecordResponse#quarantine_status #quarantine_status} => String
+    #   * {Types::UpdateRegistryRecordResponse#quarantined_by #quarantined_by} => String
+    #   * {Types::UpdateRegistryRecordResponse#quarantined_at #quarantined_at} => Time
+    #   * {Types::UpdateRegistryRecordResponse#quarantine_reason #quarantine_reason} => String
     #   * {Types::UpdateRegistryRecordResponse#authorization_data #authorization_data} => Types::AuthorizationData
     #
     # @example Request syntax with placeholder values
@@ -2898,7 +3098,7 @@ module Aws::AgentRegistryControl
     #       {
     #         relation: "DETECTED_FROM", # required, accepts DETECTED_FROM
     #         source_id: "SourceId", # required
-    #         source_type: "AWS::BedrockAgentCore::Runtime", # accepts AWS::BedrockAgentCore::Runtime, AWS::BedrockAgentCore::Gateway
+    #         source_type: "AWS::BedrockAgentCore::Runtime", # accepts AWS::BedrockAgentCore::Runtime, AWS::BedrockAgentCore::Gateway, AWS::QuickSight::Agent, AWS::DevOpsAgent::AgentSpace, AWS::EKS::Deployment
     #         source_details: {
     #           agentcore_runtime: {
     #             protocol_configuration: {
@@ -2963,6 +3163,7 @@ module Aws::AgentRegistryControl
     #             workload_identity_details: {
     #               workload_identity_arn: "WorkloadIdentityDetailsWorkloadIdentityArnString", # required
     #             },
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #           },
     #           agentcore_gateway: {
     #             protocol_type: "MCP", # accepts MCP
@@ -3026,6 +3227,23 @@ module Aws::AgentRegistryControl
     #             workload_identity_details: {
     #               workload_identity_arn: "WorkloadIdentityDetailsWorkloadIdentityArnString", # required
     #             },
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
+    #           },
+    #           quick_agent: {
+    #             created_at: Time.now,
+    #             updated_at: Time.now,
+    #           },
+    #           devops_agent_agent_space: {
+    #             created_at: Time.now,
+    #             updated_at: Time.now,
+    #           },
+    #           eks_deployment: {
+    #             cluster_arn: "EksClusterArn", # required
+    #             namespace: "KubernetesNamespace", # required
+    #             deployment_name: "KubernetesObjectName", # required
+    #             service_account_name: "KubernetesObjectName",
+    #             workload_type: "KubernetesLabelValue", # required
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #           },
     #         },
     #       },
@@ -3156,7 +3374,7 @@ module Aws::AgentRegistryControl
     #   resp.provenance #=> Array
     #   resp.provenance[0].relation #=> String, one of "DETECTED_FROM"
     #   resp.provenance[0].source_id #=> String
-    #   resp.provenance[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway"
+    #   resp.provenance[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway", "AWS::QuickSight::Agent", "AWS::DevOpsAgent::AgentSpace", "AWS::EKS::Deployment"
     #   resp.provenance[0].source_details.agentcore_runtime.protocol_configuration.server_protocol #=> String, one of "HTTP", "A2A", "MCP", "AGUI"
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.allowed_audience #=> Array
@@ -3195,6 +3413,7 @@ module Aws::AgentRegistryControl
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.tags["TagKey"] #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.routing_domain #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.workload_identity_details.workload_identity_arn #=> String
+    #   resp.provenance[0].source_details.agentcore_runtime.workload_identity_template_arn #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.protocol_type #=> String, one of "MCP"
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_type #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
@@ -3234,9 +3453,24 @@ module Aws::AgentRegistryControl
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.tags["TagKey"] #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.routing_domain #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.workload_identity_details.workload_identity_arn #=> String
+    #   resp.provenance[0].source_details.agentcore_gateway.workload_identity_template_arn #=> String
+    #   resp.provenance[0].source_details.quick_agent.created_at #=> Time
+    #   resp.provenance[0].source_details.quick_agent.updated_at #=> Time
+    #   resp.provenance[0].source_details.devops_agent_agent_space.created_at #=> Time
+    #   resp.provenance[0].source_details.devops_agent_agent_space.updated_at #=> Time
+    #   resp.provenance[0].source_details.eks_deployment.cluster_arn #=> String
+    #   resp.provenance[0].source_details.eks_deployment.namespace #=> String
+    #   resp.provenance[0].source_details.eks_deployment.deployment_name #=> String
+    #   resp.provenance[0].source_details.eks_deployment.service_account_name #=> String
+    #   resp.provenance[0].source_details.eks_deployment.workload_type #=> String
+    #   resp.provenance[0].source_details.eks_deployment.workload_identity_template_arn #=> String
     #   resp.created_by_auto_detection #=> Boolean
     #   resp.created_by #=> String
     #   resp.custom_metadata_schema_compliance_status #=> String, one of "COMPLIANT", "NON_COMPLIANT"
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
+    #   resp.quarantined_by #=> String
+    #   resp.quarantined_at #=> Time
+    #   resp.quarantine_reason #=> String
     #   resp.authorization_data.oauth2.authorization_url #=> String
     #   resp.authorization_data.oauth2.user_id #=> String
     #   resp.authorization_data.oauth2.authorization_attempt_id #=> String
@@ -3306,25 +3540,17 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
-    # Restart domain verification for a publisher in FAILED or SUSPENDED.
-    # The publisher returns to ACTION\_REQUIRED with a new domainChallenge,
-    # which the response includes. Update the DNS TXT record with the new
-    # recordValue; the previous value no longer verifies the domain. The
-    # request fails with ConflictException when the publisher is ACTIVE,
-    # verification is already in progress (ACTION\_REQUIRED), or the
-    # publisher is being deleted.
+    # Restarts domain verification for a publisher that is `FAILED` or
+    # `SUSPENDED`. The publisher returns to `ACTION_REQUIRED` with a new
+    # `domainChallenge`, which the response includes. Update the Domain Name
+    # System (DNS) TXT record with the new `recordValue`. The previous value
+    # no longer verifies the domain. The request fails with
+    # `ConflictException` if the publisher is `ACTIVE`, verification is
+    # already in progress (`ACTION_REQUIRED`), or the publisher is being
+    # deleted.
     #
     # @option params [required, String] :publisher_arn
-    #   ARN for an Identifier resource. Global (region-less) resource, so the
-    #   region field is empty; the resource segment carries the identifier
-    #   value, which may contain dots.
-    #
-    #   Named `PublisherIdentifierArn` (RegionalCP's local name) so
-    #   RegionalCP consumes it without a rename — which keeps its c2j/SDK
-    #   model (generated from the un-projected source, where the top-level c2j
-    #   plugin runs to preserve @idempotencyToken) showing the correct shape
-    #   name. GlobalCP renames this to `identifierArn` in its own coral-export
-    #   projection.
+    #   The Amazon Resource Name (ARN) of the publisher to verify again.
     #
     # @return [Types::ValidatePublisherResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -3385,7 +3611,7 @@ module Aws::AgentRegistryControl
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-agentregistrycontrol'
-      context[:gem_version] = '1.20.0'
+      context[:gem_version] = '1.21.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

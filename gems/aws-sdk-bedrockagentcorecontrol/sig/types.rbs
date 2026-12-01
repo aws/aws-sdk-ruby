@@ -758,12 +758,14 @@ module Aws::BedrockAgentCoreControl
       attr_accessor platform_version: ::String
       attr_accessor allowed_ports: ::Array[Types::AllowedPort]
       attr_accessor resource_configurations: ::Array[Types::ResourceConfiguration]
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description, :environment_variables]
     end
 
     class CreateAgentRuntimeResponse
       attr_accessor agent_runtime_arn: ::String
       attr_accessor workload_identity_details: Types::WorkloadIdentityDetails
+      attr_accessor workload_identity_template_arn: ::String
       attr_accessor agent_runtime_id: ::String
       attr_accessor agent_runtime_version: ::String
       attr_accessor created_at: ::Time
@@ -1003,6 +1005,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor exception_level: ("DEBUG")
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor domain_override: Types::DomainOverride
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -1030,6 +1033,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor web_acl_arn: ::String
       attr_accessor waf_configuration: Types::WafConfiguration
       attr_accessor domain_override: Types::DomainOverride
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -1272,6 +1276,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor client_token: ::String
       attr_accessor encryption_key_arn: ::String
       attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::CreatePolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
     end
 
@@ -1285,7 +1290,14 @@ module Aws::BedrockAgentCoreControl
       attr_accessor encryption_key_arn: ::String
       attr_accessor description: ::String
       attr_accessor status_reasons: ::Array[::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
+    end
+
+    class CreatePolicyInformationProviderConfiguration
+      attr_accessor credential_provider: Types::PolicyInformationProviderCredentialProvider
+      attr_accessor url: ::String
+      SENSITIVE: []
     end
 
     class CreatePolicyRequest
@@ -1366,6 +1378,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor oauth_credential_provider: Types::OAuthCredentialProvider
       attr_accessor api_key_credential_provider: Types::ApiKeyCredentialProvider
       attr_accessor iam_credential_provider: Types::IamCredentialProvider
+      attr_accessor svid_credential_provider: Types::SvidCredentialProvider
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -1375,12 +1388,14 @@ module Aws::BedrockAgentCoreControl
       end
       class IamCredentialProvider < CredentialProvider
       end
+      class SvidCredentialProvider < CredentialProvider
+      end
       class Unknown < CredentialProvider
       end
     end
 
     class CredentialProviderConfiguration
-      attr_accessor credential_provider_type: ("GATEWAY_IAM_ROLE" | "OAUTH" | "API_KEY" | "CALLER_IAM_CREDENTIALS" | "JWT_PASSTHROUGH")
+      attr_accessor credential_provider_type: ("GATEWAY_IAM_ROLE" | "OAUTH" | "API_KEY" | "CALLER_IAM_CREDENTIALS" | "JWT_PASSTHROUGH" | "JWT_SVID")
       attr_accessor credential_provider: Types::CredentialProvider
       SENSITIVE: []
     end
@@ -1974,6 +1989,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor encryption_key_arn: ::String
       attr_accessor description: ::String
       attr_accessor status_reasons: ::Array[::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
     end
 
@@ -2448,6 +2464,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor updated_at: ::Time
       attr_accessor authorizer_type: ("CUSTOM_JWT" | "AWS_IAM" | "NONE" | "AUTHENTICATE_ONLY")
       attr_accessor protocol_type: ("MCP")
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -2507,6 +2524,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor failure_reason: ::String
       attr_accessor name: ::String
       attr_accessor id: ::String
+      attr_accessor quarantine_status: ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
       SENSITIVE: [:name]
     end
 
@@ -2531,6 +2549,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor failure_reason: ::String
       attr_accessor description: ::String
       attr_accessor workload_identity_details: Types::WorkloadIdentityDetails
+      attr_accessor workload_identity_template_arn: ::String
       attr_accessor agent_runtime_artifact: Types::AgentRuntimeArtifact
       attr_accessor protocol_configuration: Types::ProtocolConfiguration
       attr_accessor environment_variables: ::Hash[::String, ::String]
@@ -2543,6 +2562,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor allowed_ports: ::Array[Types::AllowedPort]
       attr_accessor resource_configurations: ::Array[Types::ResourceConfiguration]
       attr_accessor cpu_configurations: ::Array[Types::CpuConfiguration]
+      attr_accessor quarantine_status: ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
       SENSITIVE: [:description, :environment_variables]
     end
 
@@ -2804,6 +2824,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor web_acl_arn: ::String
       attr_accessor waf_configuration: Types::WafConfiguration
       attr_accessor domain_override: Types::DomainOverride
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -3007,6 +3028,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor encryption_key_arn: ::String
       attr_accessor description: ::String
       attr_accessor status_reasons: ::Array[::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
     end
 
@@ -5231,6 +5253,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor encryption_key_arn: ::String
       attr_accessor description: ::String
       attr_accessor status_reasons: ::Array[::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
     end
 
@@ -5283,6 +5306,58 @@ module Aws::BedrockAgentCoreControl
       attr_accessor updated_at: ::Time
       attr_accessor status: ("GENERATING" | "GENERATED" | "GENERATE_FAILED" | "DELETE_FAILED")
       attr_accessor findings: ::String
+      SENSITIVE: []
+    end
+
+    class PolicyInformationProviderApiKeyCredentialProvider
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class PolicyInformationProviderCapability
+      attr_accessor argument_types: ::Array[Types::PolicyInformationProviderParameterType]
+      attr_accessor output_type: Types::PolicyInformationProviderParameterType
+      attr_accessor available_methods: ::Hash[::String, Types::PolicyInformationProviderMethod]
+      SENSITIVE: []
+    end
+
+    class PolicyInformationProviderConfiguration
+      attr_accessor credential_provider: Types::PolicyInformationProviderCredentialProvider
+      attr_accessor url: ::String
+      attr_accessor settings: ::Hash[::String, untyped]
+      attr_accessor provider_capabilities: ::Hash[::String, Types::PolicyInformationProviderCapability]
+      SENSITIVE: []
+    end
+
+    class PolicyInformationProviderCredentialProvider
+      attr_accessor api_key: Types::PolicyInformationProviderApiKeyCredentialProvider
+      attr_accessor iam: Types::PolicyInformationProviderIamCredentials
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class ApiKey < PolicyInformationProviderCredentialProvider
+      end
+      class Iam < PolicyInformationProviderCredentialProvider
+      end
+      class Unknown < PolicyInformationProviderCredentialProvider
+      end
+    end
+
+    class PolicyInformationProviderIamCredentials < Aws::EmptyStructure
+    end
+
+    class PolicyInformationProviderMethod
+      attr_accessor input_type: Types::PolicyInformationProviderParameterType
+      attr_accessor argument_types: ::Array[Types::PolicyInformationProviderParameterType]
+      attr_accessor output_type: Types::PolicyInformationProviderParameterType
+      SENSITIVE: []
+    end
+
+    class PolicyInformationProviderParameterType
+      attr_accessor parameter_type: ("string" | "integer" | "long" | "bool" | "decimal" | "set" | "record")
+      attr_accessor items: Types::PolicyInformationProviderParameterType
+      attr_accessor fields: ::Hash[::String, Types::PolicyInformationProviderParameterType]
+      attr_accessor required: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -6033,6 +6108,12 @@ module Aws::BedrockAgentCoreControl
       SENSITIVE: [:append_to_prompt]
     end
 
+    class SvidCredentialProvider
+      attr_accessor audiences: ::Array[::String]
+      attr_accessor signing_algorithm: ("RS256" | "ES384")
+      SENSITIVE: []
+    end
+
     class SynchronizationConfiguration
       attr_accessor from_url: Types::FromUrlSynchronizationConfiguration
       SENSITIVE: []
@@ -6302,6 +6383,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor resource_configurations: ::Array[Types::ResourceConfiguration]
       attr_accessor client_token: ::String
       attr_accessor cpu_configurations: ::Array[Types::CpuConfiguration]
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description, :environment_variables]
     end
 
@@ -6309,6 +6391,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor agent_runtime_arn: ::String
       attr_accessor agent_runtime_id: ::String
       attr_accessor workload_identity_details: Types::WorkloadIdentityDetails
+      attr_accessor workload_identity_template_arn: ::String
       attr_accessor agent_runtime_version: ::String
       attr_accessor created_at: ::Time
       attr_accessor last_updated_at: ::Time
@@ -6482,6 +6565,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor exception_level: ("DEBUG")
       attr_accessor waf_configuration: Types::WafConfiguration
       attr_accessor domain_override: Types::DomainOverride
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -6509,6 +6593,7 @@ module Aws::BedrockAgentCoreControl
       attr_accessor web_acl_arn: ::String
       attr_accessor waf_configuration: Types::WafConfiguration
       attr_accessor domain_override: Types::DomainOverride
+      attr_accessor workload_identity_template_arn: ::String
       SENSITIVE: [:description]
     end
 
@@ -6742,6 +6827,7 @@ module Aws::BedrockAgentCoreControl
     class UpdatePolicyEngineRequest
       attr_accessor policy_engine_id: ::String
       attr_accessor description: Types::UpdatedDescription
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::UpdatedPolicyInformationProviderConfiguration]
       SENSITIVE: []
     end
 
@@ -6755,7 +6841,14 @@ module Aws::BedrockAgentCoreControl
       attr_accessor encryption_key_arn: ::String
       attr_accessor description: ::String
       attr_accessor status_reasons: ::Array[::String]
+      attr_accessor policy_information_provider_configuration: ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       SENSITIVE: [:description]
+    end
+
+    class UpdatePolicyInformationProviderConfiguration
+      attr_accessor credential_provider: Types::PolicyInformationProviderCredentialProvider
+      attr_accessor url: Types::UpdatedPolicyInformationProviderUrl
+      SENSITIVE: []
     end
 
     class UpdatePolicyRequest
@@ -6939,6 +7032,16 @@ module Aws::BedrockAgentCoreControl
     class UpdatedMcpDescriptorFields
       attr_accessor server: Types::UpdatedServerDefinition
       attr_accessor tools: Types::UpdatedToolsDefinition
+      SENSITIVE: []
+    end
+
+    class UpdatedPolicyInformationProviderConfiguration
+      attr_accessor provider_configuration: Types::UpdatePolicyInformationProviderConfiguration
+      SENSITIVE: []
+    end
+
+    class UpdatedPolicyInformationProviderUrl
+      attr_accessor optional_value: ::String
       SENSITIVE: []
     end
 

@@ -1195,10 +1195,16 @@ module Aws::IAM
     #
     # @!attribute [rw] max_signin_session_duration
     #   The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    #   session for this IAM user. This setting can have a value from 1 hour
-    #   (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do
-    #   not specify a value, the setting remains unset and the existing
-    #   sign-in session behavior applies.
+    #   session that uses this login profile, which is the IAM user's user
+    #   name and password. This setting can have a value from 1 hour (3600
+    #   seconds) to 90 days (7776000 seconds), inclusive. If you do not
+    #   specify a value, the setting remains unset and the existing sign-in
+    #   session behavior applies.
+    #
+    #   This setting applies only to sessions created through OAuth-based
+    #   flows (`signin:CreateOAuth2Token`). It does not affect Amazon Web
+    #   Services Management Console browser sessions or traditional STS
+    #   sessions.
     #
     #   <note markdown="1"> This setting is not supported for the root user.
     #
@@ -1707,13 +1713,16 @@ module Aws::IAM
     #   @return [Integer]
     #
     # @!attribute [rw] max_signin_session_duration
-    #   The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    #   session for users who sign in with this role. This setting can have
-    #   a value from 1 hour (3600 seconds) to 90 days (7776000 seconds),
-    #   inclusive. If you do not specify a value, the setting remains unset
-    #   and the existing sign-in session behavior applies.
-    #
-    #   This setting is independent of `MaxSessionDuration`.
+    #   The maximum Amazon Web Services Sign-In duration (in seconds) for
+    #   users who authenticate with the specified role through OAuth-based
+    #   flows (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws
+    #   login`), Amazon Web Services SDKs, and MCP clients. This setting
+    #   does not affect Amazon Web Services Management Console browser
+    #   sessions or traditional STS sessions. This setting can have a value
+    #   from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive.
+    #   This setting is independent of `MaxSessionDuration`. If this
+    #   parameter is not set, the default session duration equals the
+    #   role's `MaxSessionDuration`.
     #   @return [Integer]
     #
     # @!attribute [rw] permissions_boundary
@@ -2212,6 +2221,413 @@ module Aws::IAM
     #
     class CreateVirtualMFADeviceResponse < Struct.new(
       :virtual_mfa_device)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] outbound_signer
+    #   The certificate authority to attach. Specify the `X509` member.
+    #   @return [Types::WorkloadIdentityOutboundSignerConfiguration]
+    #
+    # @!attribute [rw] signing_delay_in_hours
+    #   The number of hours before the new signer starts signing. During
+    #   that time IAM publishes the signer's trust material, so verifiers
+    #   can obtain it before the signer starts signing.
+    #
+    #   Default: 1.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityProviderOutboundSignerRequest AWS API Documentation
+    #
+    class CreateWorkloadIdentityProviderOutboundSignerRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :outbound_signer,
+      :signing_delay_in_hours)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityProviderOutboundSignerResponse AWS API Documentation
+    #
+    class CreateWorkloadIdentityProviderOutboundSignerResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] provider_name
+    #   The friendly name of the provider to create. The name must be unique
+    #   within the collection the provider is created in, and it becomes the
+    #   resource name segment of the provider's ARN.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the provider. If you omit it, the provider carries
+    #   no description and responses omit the `Description` element.
+    #   @return [String]
+    #
+    # @!attribute [rw] scheme
+    #   The naming scheme of the identifiers minted under the provider.
+    #
+    #   * `SPIFFE` – Renders the identifier in the form defined by SPIFFE
+    #     (Secure Production Identity Framework For Everyone), an open
+    #     standard for workload identity, rooted at the provider's
+    #     `WorkloadIdentityDomain`.
+    #
+    #   * `NONE` – Renders the path alone, with neither the `spiffe://`
+    #     prefix nor the domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] workload_identity_domain
+    #   The domain that roots the identifiers minted under the provider. Use
+    #   lowercase characters only.
+    #
+    #   This parameter is required when `Scheme` is `SPIFFE`, because the
+    #   domain is the naming root rendered into every identifier. Do not
+    #   include it when `Scheme` is `NONE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_scope
+    #   The scope the provider is created at, which is fixed at creation.
+    #   `ACCOUNT` creates the provider in your account and `ORGANIZATION`
+    #   creates it in your organization. If you do not include this
+    #   parameter, it defaults to `ACCOUNT`.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   A list of tags that you want to attach to the new provider. Each tag
+    #   consists of a key name and an associated value. Both members of a
+    #   tag are required. Tag keys are case sensitive, and two tag keys that
+    #   differ only in case are rejected with `InvalidInputException`. For
+    #   more information about tagging, see [Tagging IAM resources][1] in
+    #   the *IAM User Guide*.
+    #
+    #   <note markdown="1"> If any one of the tags is invalid or if you exceed the allowed
+    #   maximum number of tags, then the entire request fails and the
+    #   resource is not created.
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityProviderRequest AWS API Documentation
+    #
+    class CreateWorkloadIdentityProviderRequest < Struct.new(
+      :provider_name,
+      :description,
+      :scheme,
+      :workload_identity_domain,
+      :resource_scope,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [CreateWorkloadIdentityProvider][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) specifying the provider, for example
+    #   `arn:aws:iam::111122223333:workload-identity-provider/PaymentsProd`.
+    #   For more information about ARNs, see [Amazon Resource Names
+    #   (ARNs)][1] in the *Amazon Web Services General Reference*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_scope
+    #   The resolved scope of the provider, so `ACCOUNT` is reported when
+    #   the request omitted it.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_name
+    #   The friendly name of the provider, as supplied on the request.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_id
+    #   The unique identifier of the provider, which does not change for the
+    #   life of the provider. IAM prefixes it with `AWPA` for an
+    #   account-scoped provider and `AWPO` for an organization-scoped
+    #   provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the provider. Present only when the provider
+    #   carries one.
+    #   @return [String]
+    #
+    # @!attribute [rw] scheme
+    #   The naming scheme of the provider. `SPIFFE` roots every identifier
+    #   at the provider's domain, and `NONE` renders the path alone.
+    #   @return [String]
+    #
+    # @!attribute [rw] workload_identity_domain
+    #   The domain that roots the identifiers minted under the provider.
+    #   Present only when a domain is claimed.
+    #   @return [String]
+    #
+    # @!attribute [rw] outbound_signers
+    #   The provider's outbound signing material. On a create this carries
+    #   the JWT signers only, one for each supported signing algorithm, plus
+    #   the publishing endpoints. The `X509` list is empty, because you
+    #   attach a certificate authority after the provider exists. Present
+    #   only when the provider holds signing material.
+    #   @return [Types::WorkloadIdentityOutboundSigners]
+    #
+    # @!attribute [rw] tags
+    #   The tags attached to the provider. Present only when the provider
+    #   carries tags. For more information about tagging, see [Tagging IAM
+    #   resources][1] in the *IAM User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] create_date
+    #   The date and time, in ISO 8601 date-time format, when the provider
+    #   was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityProviderResponse AWS API Documentation
+    #
+    class CreateWorkloadIdentityProviderResponse < Struct.new(
+      :arn,
+      :resource_scope,
+      :provider_name,
+      :provider_id,
+      :description,
+      :scheme,
+      :workload_identity_domain,
+      :outbound_signers,
+      :tags,
+      :create_date)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] name
+    #   The name of the template. It is the leaf of the template's own
+    #   resource ARN and it does not appear in any rendered identifier.
+    #
+    #   Required in direct authoring mode, and forbidden in template
+    #   definition mode.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the template. If you omit it, the template carries
+    #   no description and responses omit the `Description` element.
+    #
+    #   Forbidden in template definition mode.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_scope
+    #   The scope the template is created at. An `ORGANIZATION`-scoped
+    #   template belongs to your organization. If you do not include this
+    #   parameter, it defaults to `ACCOUNT`.
+    #
+    #   An `ORGANIZATION`-scoped template must reference an
+    #   organization-scoped provider. An `ACCOUNT`-scoped template can
+    #   reference an account-scoped provider in your account or an
+    #   organization-scoped provider in your organization.
+    #
+    #   Forbidden in template definition mode.
+    #   @return [String]
+    #
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider to
+    #   create the template under.
+    #
+    #   Required in direct authoring mode, and forbidden in template
+    #   definition mode, where the service renders it from the definition.
+    #   @return [String]
+    #
+    # @!attribute [rw] path_prefix
+    #   The namespace between the provider's naming root and the rendered
+    #   pattern. Segments only, with no leading slash, no trailing slash and
+    #   no empty segment.
+    #
+    #   Forbidden in template definition mode.
+    #   @return [String]
+    #
+    # @!attribute [rw] path_pattern
+    #   The pattern that workload identifiers are rendered from. For the
+    #   pattern grammar, and for the checks the regular expression cannot
+    #   express, see [WorkloadIdentityTemplatePathPatternType][1].
+    #
+    #   Required in direct authoring mode, and forbidden in template
+    #   definition mode, where the service renders it from the definition.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplatePathPatternType.html
+    #   @return [String]
+    #
+    # @!attribute [rw] attestation_policy
+    #   The attestation policy that decides which workloads can be attested
+    #   through the template. A policy supplied here is equivalent to one
+    #   supplied later by [PutWorkloadIdentityTemplateAttestationPolicy][1].
+    #
+    #   Forbidden in template definition mode, where the service renders the
+    #   policy from the definition.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   A list of tags that you want to attach to the new template. Each tag
+    #   consists of a key name and an associated value. Tag keys are case
+    #   sensitive, and two tag keys that differ only in case are rejected
+    #   with `InvalidInputException`. For more information about tagging,
+    #   see [Tagging IAM resources][1] in the *IAM User Guide*.
+    #
+    #   `Tags` is accepted in both modes. A template definition never
+    #   carries tags of its own.
+    #
+    #   <note markdown="1"> If any one of the tags is invalid or if you exceed the allowed
+    #   maximum number of tags, then the entire request fails and the
+    #   resource is not created.
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] template_definition
+    #   The service-owned definition to render the template from, carrying
+    #   only the values that definition leaves open. For the values a
+    #   definition leaves open and the name of each, see
+    #   [WorkloadIdentityTemplateDefinitionType][1].
+    #
+    #   Supplying this parameter selects template definition mode. It is
+    #   forbidden in direct authoring mode.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html
+    #   @return [Types::WorkloadIdentityTemplateDefinitionType]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityTemplateRequest AWS API Documentation
+    #
+    class CreateWorkloadIdentityTemplateRequest < Struct.new(
+      :name,
+      :description,
+      :resource_scope,
+      :workload_identity_provider_arn,
+      :path_prefix,
+      :path_pattern,
+      :attestation_policy,
+      :tags,
+      :template_definition)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [CreateWorkloadIdentityTemplate][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html
+    #
+    # @!attribute [rw] name
+    #   The name of the template. In template definition mode, the service
+    #   renders it from the definition.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_id
+    #   The template's immutable identifier, which is distinct from its
+    #   ARN. IAM prefixes it with `AWTA` for an account-scoped template and
+    #   `AWTO` for an organization-scoped template. A template that is
+    #   deleted and recreated under the same name keeps the ARN but gets a
+    #   new identifier.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the template. Omitted when none was supplied.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_scope
+    #   The resolved scope, so you learn which scope applied even when you
+    #   omitted the parameter.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The template's own Amazon Resource Name (ARN). `Name` is its leaf.
+    #   For more information about ARNs, see [Amazon Resource Names
+    #   (ARNs)][1] in the *Amazon Web Services General Reference*.
+    #
+    #   For an `ORGANIZATION`-scoped template, the account segment of the
+    #   ARN is the organization ID, for example
+    #   `arn:aws:iam::o-abc123def4:workload-identity-template/PaymentsFleet`.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+    #   @return [String]
+    #
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the provider the template was
+    #   created under. In template definition mode, the service renders it
+    #   from the definition.
+    #   @return [String]
+    #
+    # @!attribute [rw] path_prefix
+    #   The namespace the pattern sits under. Omitted when none was
+    #   supplied.
+    #   @return [String]
+    #
+    # @!attribute [rw] path_pattern
+    #   The pattern that workload identifiers are rendered from.
+    #   @return [String]
+    #
+    # @!attribute [rw] attestation_policy
+    #   The attestation policy set by this call. Echoed when a policy was
+    #   set by this call, and omitted otherwise.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags attached to the template. Omitted when no tags were
+    #   supplied. For more information about tagging, see [Tagging IAM
+    #   resources][1] in the *IAM User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] create_date
+    #   The date and time, in ISO 8601 date-time format, when the template
+    #   was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/CreateWorkloadIdentityTemplateResponse AWS API Documentation
+    #
+    class CreateWorkloadIdentityTemplateResponse < Struct.new(
+      :name,
+      :template_id,
+      :description,
+      :resource_scope,
+      :arn,
+      :workload_identity_provider_arn,
+      :path_prefix,
+      :path_pattern,
+      :attestation_policy,
+      :tags,
+      :create_date)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3082,6 +3498,163 @@ module Aws::IAM
       include Aws::Structure
     end
 
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] outbound_signer
+    #   The certificate authority of the signer to delete. Specify the
+    #   `X509` member. `AccountId` must match the account recorded for the
+    #   signer.
+    #   @return [Types::WorkloadIdentityOutboundSignerConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderOutboundSignerRequest AWS API Documentation
+    #
+    class DeleteWorkloadIdentityProviderOutboundSignerRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :outbound_signer)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [DeleteWorkloadIdentityProviderOutboundSigner][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html
+    #
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The provider's Amazon Resource Name (ARN), exactly as specified in
+    #   the request.
+    #   @return [String]
+    #
+    # @!attribute [rw] outbound_signer
+    #   The certificate authority whose signer was removed, exactly as
+    #   specified in the request.
+    #   @return [Types::WorkloadIdentityOutboundSignerConfiguration]
+    #
+    # @!attribute [rw] status
+    #   The status of the deletion. The value is `SUCCEEDED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderOutboundSignerResponse AWS API Documentation
+    #
+    class DeleteWorkloadIdentityProviderOutboundSignerResponse < Struct.new(
+      :workload_identity_provider_arn,
+      :outbound_signer,
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the provider to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderRequest AWS API Documentation
+    #
+    class DeleteWorkloadIdentityProviderRequest < Struct.new(
+      :workload_identity_provider_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the provider whose resource policy
+    #   you want to remove.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderResourcePolicyRequest AWS API Documentation
+    #
+    class DeleteWorkloadIdentityProviderResourcePolicyRequest < Struct.new(
+      :workload_identity_provider_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderResourcePolicyResponse AWS API Documentation
+    #
+    class DeleteWorkloadIdentityProviderResourcePolicyResponse < Aws::EmptyStructure; end
+
+    # Contains the response to a successful
+    # [DeleteWorkloadIdentityProvider][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html
+    #
+    # @!attribute [rw] deletion_task_id
+    #   The identifier of the deletion. Pass it to
+    #   [GetWorkloadIdentityProviderDeletionStatus][1] to read the
+    #   deletion's status.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityProviderResponse AWS API Documentation
+    #
+    class DeleteWorkloadIdentityProviderResponse < Struct.new(
+      :deletion_task_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the template whose policy is
+    #   removed.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityTemplateAttestationPolicyRequest AWS API Documentation
+    #
+    class DeleteWorkloadIdentityTemplateAttestationPolicyRequest < Struct.new(
+      :workload_identity_template_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityTemplateAttestationPolicyResponse AWS API Documentation
+    #
+    class DeleteWorkloadIdentityTemplateAttestationPolicyResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the template to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityTemplateRequest AWS API Documentation
+    #
+    class DeleteWorkloadIdentityTemplateRequest < Struct.new(
+      :workload_identity_template_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [DeleteWorkloadIdentityTemplate][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html
+    #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the deleted template.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the deletion.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DeleteWorkloadIdentityTemplateResponse AWS API Documentation
+    #
+    class DeleteWorkloadIdentityTemplateResponse < Struct.new(
+      :workload_identity_template_arn,
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The reason that the service-linked role deletion failed.
     #
     # This data type is used as a response element in the
@@ -3219,6 +3792,32 @@ module Aws::IAM
 
     # @api private
     #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableOrganizationLevelResourcesRequest AWS API Documentation
+    #
+    class DisableOrganizationLevelResourcesRequest < Aws::EmptyStructure; end
+
+    # @!attribute [rw] organization_id
+    #   The unique identifier (ID) of the organization that the calling
+    #   account belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] enabled_features
+    #   The features that are enabled for your organization after this call.
+    #   This is the organization's complete set of enabled features, so the
+    #   feature that you disabled is no longer in the list.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableOrganizationLevelResourcesResponse AWS API Documentation
+    #
+    class DisableOrganizationLevelResourcesResponse < Struct.new(
+      :organization_id,
+      :enabled_features)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @api private
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableOrganizationsRootCredentialsManagementRequest AWS API Documentation
     #
     class DisableOrganizationsRootCredentialsManagementRequest < Aws::EmptyStructure; end
@@ -3264,6 +3863,29 @@ module Aws::IAM
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] signer_type
+    #   The credential format to disable. The value must be `X509`. IAM
+    #   rejects `JWT`, because IAM manages the outbound signers for JWT
+    #   credentials, and you cannot disable, enable or delete them.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableWorkloadIdentityProviderOutboundSignerRequest AWS API Documentation
+    #
+    class DisableWorkloadIdentityProviderOutboundSignerRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :signer_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/DisableWorkloadIdentityProviderOutboundSignerResponse AWS API Documentation
+    #
+    class DisableWorkloadIdentityProviderOutboundSignerResponse < Aws::EmptyStructure; end
 
     # The request was rejected because the same certificate is associated
     # with an IAM user in the account.
@@ -3367,6 +3989,32 @@ module Aws::IAM
 
     # @api private
     #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableOrganizationLevelResourcesRequest AWS API Documentation
+    #
+    class EnableOrganizationLevelResourcesRequest < Aws::EmptyStructure; end
+
+    # @!attribute [rw] organization_id
+    #   The unique identifier (ID) of the organization that the calling
+    #   account belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] enabled_features
+    #   The features that are enabled for your organization after this call.
+    #   This is the organization's complete set of enabled features, not
+    #   only the feature that you enabled.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableOrganizationLevelResourcesResponse AWS API Documentation
+    #
+    class EnableOrganizationLevelResourcesResponse < Struct.new(
+      :organization_id,
+      :enabled_features)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @api private
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableOrganizationsRootCredentialsManagementRequest AWS API Documentation
     #
     class EnableOrganizationsRootCredentialsManagementRequest < Aws::EmptyStructure; end
@@ -3426,6 +4074,36 @@ module Aws::IAM
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] signer_type
+    #   The credential format to resume. The value must be `X509`. IAM
+    #   rejects `JWT`, because IAM manages the outbound signers for JWT
+    #   credentials, and you cannot disable, enable or delete them.
+    #   @return [String]
+    #
+    # @!attribute [rw] signing_delay_in_hours
+    #   The number of hours before each resumed signer starts signing.
+    #
+    #   Default: 1.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableWorkloadIdentityProviderOutboundSignerRequest AWS API Documentation
+    #
+    class EnableWorkloadIdentityProviderOutboundSignerRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :signer_type,
+      :signing_delay_in_hours)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/EnableWorkloadIdentityProviderOutboundSignerResponse AWS API Documentation
+    #
+    class EnableWorkloadIdentityProviderOutboundSignerResponse < Aws::EmptyStructure; end
 
     # The request was rejected because it attempted to create a resource
     # that already exists.
@@ -5787,6 +6465,330 @@ module Aws::IAM
     #
     class GetUserResponse < Struct.new(
       :user)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] deletion_task_id
+    #   The identifier of the deletion to read, which is the value returned
+    #   by [DeleteWorkloadIdentityProvider][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderDeletionStatusRequest AWS API Documentation
+    #
+    class GetWorkloadIdentityProviderDeletionStatusRequest < Struct.new(
+      :deletion_task_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [GetWorkloadIdentityProviderDeletionStatus][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html
+    #
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the provider the deletion applied
+    #   to.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The state of the deletion. `SUCCEEDED` means the deletion completed.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderDeletionStatusResponse AWS API Documentation
+    #
+    class GetWorkloadIdentityProviderDeletionStatusResponse < Struct.new(
+      :workload_identity_provider_arn,
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the provider to read.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderRequest AWS API Documentation
+    #
+    class GetWorkloadIdentityProviderRequest < Struct.new(
+      :workload_identity_provider_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the provider whose resource policy
+    #   you want to read.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderResourcePolicyRequest AWS API Documentation
+    #
+    class GetWorkloadIdentityProviderResourcePolicyRequest < Struct.new(
+      :workload_identity_provider_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [GetWorkloadIdentityProviderResourcePolicy][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderResourcePolicy.html
+    #
+    # @!attribute [rw] arn
+    #   The provider's Amazon Resource Name (ARN). Note that this element
+    #   is named `Arn`, not `WorkloadIdentityProviderArn` as on the request.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_document
+    #   The resource policy attached to the provider, returned exactly as
+    #   stored.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderResourcePolicyResponse AWS API Documentation
+    #
+    class GetWorkloadIdentityProviderResourcePolicyResponse < Struct.new(
+      :arn,
+      :policy_document)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful [GetWorkloadIdentityProvider][1]
+    # request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) specifying the provider. For more
+    #   information about ARNs, see [Amazon Resource Names (ARNs)][1] in the
+    #   *Amazon Web Services General Reference*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_scope
+    #   The scope the provider was created at.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_name
+    #   The friendly name of the provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_id
+    #   The unique identifier of the provider, which does not change for the
+    #   life of the provider. IAM prefixes it with `AWPA` for an
+    #   account-scoped provider and `AWPO` for an organization-scoped
+    #   provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the provider. Present only when the provider
+    #   carries one.
+    #   @return [String]
+    #
+    # @!attribute [rw] scheme
+    #   The naming scheme of the provider. `SPIFFE` roots every identifier
+    #   at the provider's domain, and `NONE` renders the path alone.
+    #   @return [String]
+    #
+    # @!attribute [rw] workload_identity_domain
+    #   The domain that roots the identifiers minted under the provider.
+    #   Present only when a domain is claimed.
+    #   @return [String]
+    #
+    # @!attribute [rw] outbound_signers
+    #   The provider's outbound signing material. Present only when the
+    #   provider holds signing material.
+    #
+    #   This element reports at most ten signers per credential format and
+    #   omits retired entries. To see every entry, including retired ones,
+    #   call [ListWorkloadIdentityProviderOutboundSigners][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html
+    #   @return [Types::WorkloadIdentityOutboundSigners]
+    #
+    # @!attribute [rw] tags
+    #   The tags attached to the provider. Present only when the provider
+    #   carries tags. For more information about tagging, see [Tagging IAM
+    #   resources][1] in the *IAM User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] create_date
+    #   The date and time, in ISO 8601 date-time format, when the provider
+    #   was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityProviderResponse AWS API Documentation
+    #
+    class GetWorkloadIdentityProviderResponse < Struct.new(
+      :arn,
+      :resource_scope,
+      :provider_name,
+      :provider_id,
+      :description,
+      :scheme,
+      :workload_identity_domain,
+      :outbound_signers,
+      :tags,
+      :create_date)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the template whose policy is
+    #   retrieved.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityTemplateAttestationPolicyRequest AWS API Documentation
+    #
+    class GetWorkloadIdentityTemplateAttestationPolicyRequest < Struct.new(
+      :workload_identity_template_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [GetWorkloadIdentityTemplateAttestationPolicy][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html
+    #
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the template, echoed from the
+    #   request.
+    #   @return [String]
+    #
+    # @!attribute [rw] attestation_policy
+    #   The template's attestation policy. A success always carries a
+    #   policy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityTemplateAttestationPolicyResponse AWS API Documentation
+    #
+    class GetWorkloadIdentityTemplateAttestationPolicyResponse < Struct.new(
+      :workload_identity_template_arn,
+      :attestation_policy)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the template to retrieve.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityTemplateRequest AWS API Documentation
+    #
+    class GetWorkloadIdentityTemplateRequest < Struct.new(
+      :workload_identity_template_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful [GetWorkloadIdentityTemplate][1]
+    # request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplate.html
+    #
+    # @!attribute [rw] name
+    #   The name of the template.
+    #   @return [String]
+    #
+    # @!attribute [rw] template_id
+    #   The template's immutable identifier, which is distinct from its
+    #   ARN. IAM prefixes it with `AWTA` for an account-scoped template and
+    #   `AWTO` for an organization-scoped template. A template that is
+    #   deleted and recreated under the same name keeps the ARN but gets a
+    #   new identifier.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the template. Omitted when the template carries
+    #   none.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_scope
+    #   The scope the template is stored at.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The template's own Amazon Resource Name (ARN). For more information
+    #   about ARNs, see [Amazon Resource Names (ARNs)][1] in the *Amazon Web
+    #   Services General Reference*.
+    #
+    #   For an `ORGANIZATION`-scoped template, the account segment of the
+    #   ARN is the organization ID, for example
+    #   `arn:aws:iam::o-abc123def4:workload-identity-template/PaymentsFleet`.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+    #   @return [String]
+    #
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the provider the template was
+    #   created under.
+    #   @return [String]
+    #
+    # @!attribute [rw] path_prefix
+    #   The namespace the pattern sits under. Omitted when the template
+    #   carries none.
+    #   @return [String]
+    #
+    # @!attribute [rw] path_pattern
+    #   The pattern that workload identifiers are rendered from.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags attached to the template. Omitted when the template carries
+    #   none. For more information about tagging, see [Tagging IAM
+    #   resources][1] in the *IAM User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] create_date
+    #   The date and time, in ISO 8601 date-time format, when the template
+    #   was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/GetWorkloadIdentityTemplateResponse AWS API Documentation
+    #
+    class GetWorkloadIdentityTemplateResponse < Struct.new(
+      :name,
+      :template_id,
+      :description,
+      :resource_scope,
+      :arn,
+      :workload_identity_provider_arn,
+      :path_prefix,
+      :path_pattern,
+      :tags,
+      :create_date)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9035,6 +10037,395 @@ module Aws::IAM
       include Aws::Structure
     end
 
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] marker
+    #   Use this parameter only when paginating results and only after you
+    #   receive a response indicating that the results are truncated. Set it
+    #   to the value of the `Marker` element in the response that you
+    #   received to indicate where the next call should start.
+    #
+    #   Pass the value unmodified. A marker only works with the same
+    #   provider ARN, spelled exactly as in the request that returned it.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_items
+    #   Use this only when paginating results to indicate the maximum number
+    #   of items you want in the response. If additional items exist beyond
+    #   the maximum you specify, the `IsTruncated` response element is
+    #   `true`.
+    #
+    #   If you do not include this parameter, the number of items defaults
+    #   to 100. Note that IAM might return fewer results, even when there
+    #   are more results available. In that case, the `IsTruncated` response
+    #   element returns `true`, and `Marker` contains a value to include in
+    #   the subsequent call that tells the service where to continue from.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviderOutboundSignersRequest AWS API Documentation
+    #
+    class ListWorkloadIdentityProviderOutboundSignersRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :marker,
+      :max_items)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [ListWorkloadIdentityProviderOutboundSigners][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html
+    #
+    # @!attribute [rw] outbound_signers
+    #   The outbound signers on this page. The list is empty when the
+    #   provider has no signers.
+    #   @return [Array<Types::WorkloadIdentityOutboundSignerSummary>]
+    #
+    # @!attribute [rw] is_truncated
+    #   A flag that indicates whether there are more items to return. If
+    #   your results were truncated, you can make a subsequent pagination
+    #   request using the `Marker` request parameter to retrieve more items.
+    #   Note that IAM might return fewer than the `MaxItems` number of
+    #   results even when there are more results available. We recommend
+    #   that you check `IsTruncated` after every call to ensure that you
+    #   receive all your results.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] marker
+    #   When `IsTruncated` is `true`, this element is present and contains
+    #   the value to use for the `Marker` parameter in a subsequent
+    #   pagination request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviderOutboundSignersResponse AWS API Documentation
+    #
+    class ListWorkloadIdentityProviderOutboundSignersResponse < Struct.new(
+      :outbound_signers,
+      :is_truncated,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider for
+    #   which you want to see the list of tags.
+    #   @return [String]
+    #
+    # @!attribute [rw] marker
+    #   Use this parameter only when paginating results and only after you
+    #   receive a response indicating that the results are truncated. Set it
+    #   to the value of the `Marker` element in the response that you
+    #   received to indicate where the next call should start.
+    #
+    #   Omit it on the first call.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_items
+    #   Use this only when paginating results to indicate the maximum number
+    #   of tags you want in the response. If additional tags exist beyond
+    #   the maximum you specify, the `IsTruncated` response element is
+    #   `true`.
+    #
+    #   There is no default value, so a request that omits this parameter
+    #   leaves the page size to the service. IAM might return fewer results
+    #   even when there are more results available. In that case, the
+    #   `IsTruncated` response element returns `true`, and `Marker` contains
+    #   a value to include in the subsequent call that tells the service
+    #   where to continue from.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviderTagsRequest AWS API Documentation
+    #
+    class ListWorkloadIdentityProviderTagsRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :marker,
+      :max_items)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [ListWorkloadIdentityProviderTags][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderTags.html
+    #
+    # @!attribute [rw] tags
+    #   The tags that are currently attached to the workload identity
+    #   provider. Each tag consists of a key name and an associated value.
+    #   The list is empty when the provider carries no tags.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] is_truncated
+    #   A flag that indicates whether there are more items to return. If
+    #   your results were truncated, you can make a subsequent pagination
+    #   request using the `Marker` request parameter to retrieve more items.
+    #   Note that IAM might return fewer than the `MaxItems` number of
+    #   results even when there are more results available. We recommend
+    #   that you check `IsTruncated` after every call to ensure that you
+    #   receive all your results.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] marker
+    #   When `IsTruncated` is `true`, this element is present and contains
+    #   the value to use for the `Marker` parameter in a subsequent
+    #   pagination request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProviderTagsResponse AWS API Documentation
+    #
+    class ListWorkloadIdentityProviderTagsResponse < Struct.new(
+      :tags,
+      :is_truncated,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] resource_scope
+    #   The collection to list. `ACCOUNT` lists the providers in your
+    #   account and `ORGANIZATION` lists the providers in your organization.
+    #   If you do not include this parameter, it defaults to `ACCOUNT`.
+    #   @return [String]
+    #
+    # @!attribute [rw] marker
+    #   Use this parameter only when paginating results and only after you
+    #   receive a response indicating that the results are truncated. Set it
+    #   to the value of the `Marker` element in the response that you
+    #   received to indicate where the next call should start.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_items
+    #   Use this only when paginating results to indicate the maximum number
+    #   of items you want in the response. If additional items exist beyond
+    #   the maximum you specify, the `IsTruncated` response element is
+    #   `true`. Note that IAM might return fewer results, even when there
+    #   are more results available. In that case, the `IsTruncated` response
+    #   element returns `true`, and `Marker` contains a value to include in
+    #   the subsequent call that tells the service where to continue from.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProvidersRequest AWS API Documentation
+    #
+    class ListWorkloadIdentityProvidersRequest < Struct.new(
+      :resource_scope,
+      :marker,
+      :max_items)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [ListWorkloadIdentityProviders][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviders.html
+    #
+    # @!attribute [rw] workload_identity_providers
+    #   A list of providers. The list is empty when the collection holds no
+    #   provider.
+    #   @return [Array<Types::WorkloadIdentityProviderListEntry>]
+    #
+    # @!attribute [rw] is_truncated
+    #   A flag that indicates whether there are more items to return. If
+    #   your results were truncated, you can make a subsequent pagination
+    #   request using the `Marker` request parameter to retrieve more items.
+    #   Note that IAM might return fewer than the `MaxItems` number of
+    #   results even when there are more results available. We recommend
+    #   that you check `IsTruncated` after every call to ensure that you
+    #   receive all your results.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] marker
+    #   When `IsTruncated` is `true`, this element is present and contains
+    #   the value to use for the `Marker` parameter in a subsequent
+    #   pagination request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityProvidersResponse AWS API Documentation
+    #
+    class ListWorkloadIdentityProvidersResponse < Struct.new(
+      :workload_identity_providers,
+      :is_truncated,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the workload identity template for
+    #   which you want to see the list of tags.
+    #   @return [String]
+    #
+    # @!attribute [rw] marker
+    #   Use this parameter only when paginating results and only after you
+    #   receive a response indicating that the results are truncated. Set it
+    #   to the value of the `Marker` element in the response that you
+    #   received to indicate where the next call should start.
+    #
+    #   Omit it on the first call.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_items
+    #   Use this only when paginating results to indicate the maximum number
+    #   of tags you want in the response. If additional tags exist beyond
+    #   the maximum you specify, the `IsTruncated` response element is
+    #   `true`.
+    #
+    #   There is no default value, so a request that omits this parameter
+    #   leaves the page size to the service. IAM might return fewer results
+    #   even when there are more results available. In that case, the
+    #   `IsTruncated` response element returns `true`, and `Marker` contains
+    #   a value to include in the subsequent call that tells the service
+    #   where to continue from.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityTemplateTagsRequest AWS API Documentation
+    #
+    class ListWorkloadIdentityTemplateTagsRequest < Struct.new(
+      :workload_identity_template_arn,
+      :marker,
+      :max_items)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [ListWorkloadIdentityTemplateTags][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplateTags.html
+    #
+    # @!attribute [rw] tags
+    #   The tags that are currently attached to the workload identity
+    #   template. Each tag consists of a key name and an associated value.
+    #   The list is empty when the template carries no tags.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] is_truncated
+    #   A flag that indicates whether there are more items to return. If
+    #   your results were truncated, you can make a subsequent pagination
+    #   request using the `Marker` request parameter to retrieve more items.
+    #   Note that IAM might return fewer than the `MaxItems` number of
+    #   results even when there are more results available. We recommend
+    #   that you check `IsTruncated` after every call to ensure that you
+    #   receive all your results.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] marker
+    #   When `IsTruncated` is `true`, this element is present and contains
+    #   the value to use for the `Marker` parameter in a subsequent
+    #   pagination request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityTemplateTagsResponse AWS API Documentation
+    #
+    class ListWorkloadIdentityTemplateTagsResponse < Struct.new(
+      :tags,
+      :is_truncated,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider
+    #   whose templates are listed.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_scope
+    #   The scope to list templates at.
+    #   @return [String]
+    #
+    # @!attribute [rw] marker
+    #   Use this parameter only when paginating results and only after you
+    #   receive a response indicating that the results are truncated. Set it
+    #   to the value of the `Marker` element in the response that you
+    #   received to indicate where the next call should start.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_items
+    #   Use this only when paginating results to indicate the maximum number
+    #   of items you want in the response. If additional items exist beyond
+    #   the maximum you specify, the `IsTruncated` response element is
+    #   `true`. Note that IAM might return fewer results, even when there
+    #   are more results available. In that case, the `IsTruncated` response
+    #   element returns `true`, and `Marker` contains a value to include in
+    #   the subsequent call that tells the service where to continue from.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] filter
+    #   A filter expression that narrows the page to templates whose
+    #   attestation policy admits a given service principal.
+    #
+    #   The only supported attribute is `service_principal` and the only
+    #   supported filter type is `=`, so an expression reads
+    #   `service_principal = "eks.amazonaws.com"`. The value is the service
+    #   principal as it is written in a policy, for example
+    #   `eks.amazonaws.com`. Whitespace around `=` is optional. If you omit
+    #   the filter, the list is not filtered. A filter that is present but
+    #   blank is rejected. A value that IAM does not recognize as a service
+    #   principal returns `InvalidInputException` rather than an empty page.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityTemplatesRequest AWS API Documentation
+    #
+    class ListWorkloadIdentityTemplatesRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :resource_scope,
+      :marker,
+      :max_items,
+      :filter)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the response to a successful
+    # [ListWorkloadIdentityTemplates][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplates.html
+    #
+    # @!attribute [rw] workload_identity_templates
+    #   A list of templates. The list is empty when nothing matches.
+    #   @return [Array<Types::WorkloadIdentityTemplateSummary>]
+    #
+    # @!attribute [rw] is_truncated
+    #   A flag that indicates whether there are more items to return. If
+    #   your results were truncated, you can make a subsequent pagination
+    #   request using the `Marker` request parameter to retrieve more items.
+    #   Note that IAM might return fewer than the `MaxItems` number of
+    #   results even when there are more results available. We recommend
+    #   that you check `IsTruncated` after every call to ensure that you
+    #   receive all your results.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] marker
+    #   When `IsTruncated` is `true`, this element is present and contains
+    #   the value to use for the `Marker` parameter in a subsequent
+    #   pagination request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/ListWorkloadIdentityTemplatesResponse AWS API Documentation
+    #
+    class ListWorkloadIdentityTemplatesResponse < Struct.new(
+      :workload_identity_templates,
+      :is_truncated,
+      :marker)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains the user name and password create date for a user.
     #
     # This data type is used as a response element in the
@@ -9061,10 +10452,14 @@ module Aws::IAM
     #
     # @!attribute [rw] max_signin_session_duration
     #   The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    #   session for the user.
+    #   session that uses this login profile (the user name and password).
     #
-    #   This member is omitted when the setting is unset. In that case, no
-    #   default value is returned and the existing sign-in session behavior
+    #   This setting applies only to sessions created through OAuth-based
+    #   flows (`signin:CreateOAuth2Token`). It does not affect Amazon Web
+    #   Services Management Console browser sessions or traditional STS
+    #   sessions.
+    #
+    #   If no value is configured, the existing sign-in session behavior
     #   applies.
     #   @return [Integer]
     #
@@ -9374,6 +10769,14 @@ module Aws::IAM
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # The request was rejected because your organization still has
+    # organization-level resources. Delete them before you disable
+    # organization-level resources for your organization.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/OrganizationLevelResourcesExistException AWS API Documentation
+    #
+    class OrganizationLevelResourcesExistException < Aws::EmptyStructure; end
 
     # The request was rejected because no organization is associated with
     # your account.
@@ -10422,6 +11825,57 @@ module Aws::IAM
       include Aws::Structure
     end
 
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the provider to attach the policy
+    #   to.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_document
+    #   The resource policy to attach, written whole.
+    #
+    #   Application-level quotas can bind sooner than the length constraint
+    #   shown here, in which case the request returns
+    #   `LimitExceededException`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/PutWorkloadIdentityProviderResourcePolicyRequest AWS API Documentation
+    #
+    class PutWorkloadIdentityProviderResourcePolicyRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :policy_document)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/PutWorkloadIdentityProviderResourcePolicyResponse AWS API Documentation
+    #
+    class PutWorkloadIdentityProviderResourcePolicyResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the template whose policy is set.
+    #   @return [String]
+    #
+    # @!attribute [rw] attestation_policy
+    #   The attestation policy to set on the template.
+    #
+    #   The policy's conditions must fit the template's stored
+    #   `PathPattern`. A policy that does not returns
+    #   `InvalidInputException`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/PutWorkloadIdentityTemplateAttestationPolicyRequest AWS API Documentation
+    #
+    class PutWorkloadIdentityTemplateAttestationPolicyRequest < Struct.new(
+      :workload_identity_template_arn,
+      :attestation_policy)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/PutWorkloadIdentityTemplateAttestationPolicyResponse AWS API Documentation
+    #
+    class PutWorkloadIdentityTemplateAttestationPolicyResponse < Aws::EmptyStructure; end
+
     # @!attribute [rw] delegation_request_id
     #   The unique identifier of the delegation request to reject.
     #   @return [String]
@@ -10807,13 +12261,14 @@ module Aws::IAM
     #   @return [Integer]
     #
     # @!attribute [rw] max_signin_session_duration
-    #   The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    #   session for users who sign in with this role. This value is
-    #   independent of `MaxSessionDuration`.
-    #
-    #   This member is omitted when the setting is unset. In that case, no
-    #   default value is returned and the existing sign-in session behavior
-    #   applies.
+    #   The maximum Amazon Web Services Sign-In duration (in seconds) for
+    #   users who authenticate with the specified role through OAuth-based
+    #   flows (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws
+    #   login`), Amazon Web Services SDKs, and MCP clients. This setting
+    #   does not affect Amazon Web Services Management Console browser
+    #   sessions or traditional STS sessions. This setting is independent of
+    #   `MaxSessionDuration`. If this setting is not set, the existing
+    #   session duration behavior applies.
     #   @return [Integer]
     #
     # @!attribute [rw] permissions_boundary
@@ -12940,6 +14395,58 @@ module Aws::IAM
       include Aws::Structure
     end
 
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider to
+    #   which you want to add tags.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add to the workload identity provider. Each tag consists
+    #   of a key name and an associated value. No member can be null, and
+    #   IAM rejects a tag key in the reserved `aws:` namespace.
+    #
+    #   <note markdown="1"> If any one of the tags is invalid or if you exceed the allowed
+    #   maximum number of tags, then the entire request fails and the
+    #   provider's tags are not changed.
+    #
+    #    </note>
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/TagWorkloadIdentityProviderRequest AWS API Documentation
+    #
+    class TagWorkloadIdentityProviderRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the workload identity template to
+    #   which you want to add tags.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add to the workload identity template. Each tag consists
+    #   of a key name and an associated value. No member can be null, and
+    #   IAM rejects a tag key in the reserved `aws:` namespace.
+    #
+    #   <note markdown="1"> If any one of the tags is invalid or if you exceed the allowed
+    #   maximum number of tags, then the entire request fails and the
+    #   template's tags are not changed.
+    #
+    #    </note>
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/TagWorkloadIdentityTemplateRequest AWS API Documentation
+    #
+    class TagWorkloadIdentityTemplateRequest < Struct.new(
+      :workload_identity_template_arn,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains details about the most recent attempt to access an action
     # within the service.
     #
@@ -13255,6 +14762,46 @@ module Aws::IAM
     #
     class UntagUserRequest < Struct.new(
       :user_name,
+      :tag_keys)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider
+    #   from which you want to remove tags.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_keys
+    #   A list of key names as a simple array of strings. The tags with
+    #   matching keys are removed from the specified workload identity
+    #   provider. No member can be null.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UntagWorkloadIdentityProviderRequest AWS API Documentation
+    #
+    class UntagWorkloadIdentityProviderRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :tag_keys)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the workload identity template
+    #   from which you want to remove tags.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_keys
+    #   A list of key names as a simple array of strings. The tags with
+    #   matching keys are removed from the specified workload identity
+    #   template. No member can be null.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UntagWorkloadIdentityTemplateRequest AWS API Documentation
+    #
+    class UntagWorkloadIdentityTemplateRequest < Struct.new(
+      :workload_identity_template_arn,
       :tag_keys)
       SENSITIVE = []
       include Aws::Structure
@@ -13578,9 +15125,14 @@ module Aws::IAM
     #
     # @!attribute [rw] max_signin_session_duration
     #   The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    #   session for the specified IAM user. This setting can have a value
-    #   from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive,
-    #   and replaces any value currently configured for the user.
+    #   session that uses the specified IAM user's login profile (user name
+    #   and password). This setting can have a value from 1 hour (3600
+    #   seconds) to 90 days (7776000 seconds), inclusive.
+    #
+    #   This setting applies only to sessions created through OAuth-based
+    #   flows (`signin:CreateOAuth2Token`). It does not affect Amazon Web
+    #   Services Management Console browser sessions or traditional STS
+    #   sessions.
     #
     #   If you omit both this parameter and `ResetMaxSigninSessionDuration`,
     #   the current setting is unchanged. You cannot specify this parameter
@@ -13597,11 +15149,10 @@ module Aws::IAM
     #   @return [Integer]
     #
     # @!attribute [rw] reset_max_signin_session_duration
-    #   Specifies whether to clear the maximum sign-in session duration for
-    #   the specified IAM user. Set this value to `true` to return the
-    #   setting to its unset state, so that the existing sign-in session
-    #   behavior applies. When the setting is unset, the user's
-    #   `MaxSigninSessionDuration` is omitted from responses.
+    #   Specifies whether to clear the maximum sign-in session duration on
+    #   the specified IAM user's login profile. Set this value to `true` to
+    #   return the setting to its unset state, so that the existing sign-in
+    #   session behavior applies.
     #
     #   If you set this value to `false` or omit it, the current setting is
     #   not cleared. You cannot set this value to `true` and specify
@@ -13801,11 +15352,17 @@ module Aws::IAM
     #   @return [Integer]
     #
     # @!attribute [rw] max_signin_session_duration
-    #   The maximum duration (in seconds) of an Amazon Web Services Sign-In
-    #   session for users who sign in with the specified role. This setting
-    #   can have a value from 1 hour (3600 seconds) to 90 days (7776000
-    #   seconds), inclusive, and replaces any value currently configured for
-    #   the role. This setting is independent of `MaxSessionDuration`.
+    #   The maximum Amazon Web Services Sign-In duration (in seconds) for
+    #   users who authenticate with the specified role through OAuth-based
+    #   flows (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws
+    #   login`), Amazon Web Services SDKs, and MCP clients. This setting
+    #   does not affect Amazon Web Services Management Console browser
+    #   sessions or traditional STS sessions. This setting can have a value
+    #   from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive,
+    #   and overrides any value currently configured for the role. This
+    #   setting is independent of `MaxSessionDuration`. If this parameter is
+    #   not set, the default session duration equals the role's
+    #   `MaxSessionDuration`.
     #
     #   If you omit both this parameter and `ResetMaxSigninSessionDuration`,
     #   the current setting is unchanged. You cannot specify this parameter
@@ -13824,8 +15381,6 @@ module Aws::IAM
     #   Specifies whether to clear the role's maximum sign-in session
     #   duration. Set this value to `true` to return the setting to its
     #   unset state, so that the existing sign-in session behavior applies.
-    #   When the setting is unset, the role's `MaxSigninSessionDuration` is
-    #   omitted from responses.
     #
     #   If you set this value to `false` or omit it, the current setting is
     #   not cleared. You cannot set this value to `true` and specify
@@ -14185,6 +15740,34 @@ module Aws::IAM
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] outbound_signer
+    #   The certificate authority to rotate to. Specify the `X509` member.
+    #   @return [Types::WorkloadIdentityOutboundSignerConfiguration]
+    #
+    # @!attribute [rw] signing_delay_in_hours
+    #   The number of hours before the incoming authority starts signing.
+    #
+    #   Default: 24.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UpdateWorkloadIdentityProviderOutboundSignerRequest AWS API Documentation
+    #
+    class UpdateWorkloadIdentityProviderOutboundSignerRequest < Struct.new(
+      :workload_identity_provider_arn,
+      :outbound_signer,
+      :signing_delay_in_hours)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/UpdateWorkloadIdentityProviderOutboundSignerResponse AWS API Documentation
+    #
+    class UpdateWorkloadIdentityProviderOutboundSignerResponse < Aws::EmptyStructure; end
 
     # @!attribute [rw] user_name
     #   The name of the IAM user to associate the SSH public key with.
@@ -14757,6 +16340,563 @@ module Aws::IAM
       :enable_date,
       :tags)
       SENSITIVE = [:base_32_string_seed, :qr_code_png]
+      include Aws::Structure
+    end
+
+    # Contains the read-only form of one JWT outbound signer, as reported in
+    # the `Jwt` member of a [WorkloadIdentityOutboundSigners][1] object.
+    #
+    # IAM creates these keys with the provider and rotates them on its own
+    # schedule, so you attach nothing here. What you read back is which
+    # algorithm each key signs under, and since when.
+    #
+    # This data type carries no status and no retirement times, unlike the
+    # X.509 signer detail, because these keys are never disabled, deleted or
+    # scheduled to stop. Every key reported is signing.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSigners.html
+    #
+    # @!attribute [rw] signing_algorithm
+    #   The JSON Web Signature (JWS) algorithm, `alg`, that the key signs
+    #   under. It matches both the `alg` header of the credentials this key
+    #   issues and the `alg` of its JWKS entry.
+    #   @return [String]
+    #
+    # @!attribute [rw] configuration
+    #   The key's own configuration.
+    #   @return [Types::WorkloadIdentityJwtSignerConfiguration]
+    #
+    # @!attribute [rw] start_signing_time
+    #   The date and time, in ISO 8601 date-time format, when the provider
+    #   was created. These keys sign from the moment the provider exists,
+    #   with no propagation wait.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityJwtOutboundSignerDetail AWS API Documentation
+    #
+    class WorkloadIdentityJwtOutboundSignerDetail < Struct.new(
+      :signing_algorithm,
+      :configuration,
+      :start_signing_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the configuration of an IAM-managed JWT signing key.
+    #
+    # @!attribute [rw] key_algorithm
+    #   The key's algorithm, for example `ECC_NIST_P384`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityJwtSignerConfiguration AWS API Documentation
+    #
+    class WorkloadIdentityJwtSignerConfiguration < Struct.new(
+      :key_algorithm)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the certificate authority of an X.509 outbound signer, as you
+    # specify it on the [CreateWorkloadIdentityProviderOutboundSigner][1],
+    # [UpdateWorkloadIdentityProviderOutboundSigner][2] and
+    # [DeleteWorkloadIdentityProviderOutboundSigner][3] operations.
+    #
+    # This data type is a union, and `X509` is its only member. There is no
+    # JWT member, because IAM manages JWT signing keys itself.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html
+    # [2]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html
+    # [3]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html
+    #
+    # @note WorkloadIdentityOutboundSignerConfiguration is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note WorkloadIdentityOutboundSignerConfiguration is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of WorkloadIdentityOutboundSignerConfiguration corresponding to the set member.
+    #
+    # @!attribute [rw] x509
+    #   The Amazon Web Services Private CA certificate authority of the
+    #   X.509 signer.
+    #   @return [Types::WorkloadIdentityPrivateCa]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityOutboundSignerConfiguration AWS API Documentation
+    #
+    class WorkloadIdentityOutboundSignerConfiguration < Struct.new(
+      :x509,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class X509 < WorkloadIdentityOutboundSignerConfiguration; end
+      class Unknown < WorkloadIdentityOutboundSignerConfiguration; end
+    end
+
+    # Contains the authority of a listed outbound signer.
+    #
+    # This data type is a union: only one member is set, and `SignerType` on
+    # the enclosing [WorkloadIdentityOutboundSignerSummary][1] says which
+    # one.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSignerSummary.html
+    #
+    # @note WorkloadIdentityOutboundSignerDetailConfiguration is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of WorkloadIdentityOutboundSignerDetailConfiguration corresponding to the set member.
+    #
+    # @!attribute [rw] x509
+    #   The Amazon Web Services Private CA certificate authority of the
+    #   signer. Set when `SignerType` is `X509`.
+    #   @return [Types::WorkloadIdentityPrivateCa]
+    #
+    # @!attribute [rw] jwt
+    #   The IAM-managed signing key of the signer. Set when `SignerType` is
+    #   `JWT`.
+    #   @return [Types::WorkloadIdentityJwtSignerConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityOutboundSignerDetailConfiguration AWS API Documentation
+    #
+    class WorkloadIdentityOutboundSignerDetailConfiguration < Struct.new(
+      :x509,
+      :jwt,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class X509 < WorkloadIdentityOutboundSignerDetailConfiguration; end
+      class Jwt < WorkloadIdentityOutboundSignerDetailConfiguration; end
+      class Unknown < WorkloadIdentityOutboundSignerDetailConfiguration; end
+    end
+
+    # Contains information about one outbound signer of a workload identity
+    # provider.
+    #
+    # This data type is used as a response element in the
+    # [ListWorkloadIdentityProviderOutboundSigners][1] operation. It is the
+    # flat form of what [WorkloadIdentityOutboundSigners][2] reports per
+    # credential format, so `SignerType` tells you an entry's format and
+    # which member of `Configuration` is set.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html
+    # [2]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSigners.html
+    #
+    # @!attribute [rw] signer_type
+    #   The credential format of the signer. It is also the value you pass
+    #   to [DisableWorkloadIdentityProviderOutboundSigner][1] or
+    #   [EnableWorkloadIdentityProviderOutboundSigner][2] to act on the
+    #   signers of that format.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html
+    #   [2]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html
+    #   @return [String]
+    #
+    # @!attribute [rw] configuration
+    #   The signer's authority. The `X509` member is set for X.509 signers
+    #   and the `Jwt` member for JWT signers.
+    #   @return [Types::WorkloadIdentityOutboundSignerDetailConfiguration]
+    #
+    # @!attribute [rw] status
+    #   The signer's status. IAM calculates it from the signer's times
+    #   rather than storing it. The start time counts as inside the signing
+    #   window and the end time as outside it. Returned for X.509 signers
+    #   only.
+    #
+    #   * `IN_TRANSITION` – Attached, but `StartSigningTime` has not
+    #     arrived. IAM publishes the signer's trust material so that
+    #     verifiers can obtain it before the signer starts signing.
+    #
+    #   * `ACTIVE` – Signing new credentials. This is the only status that
+    #     issues credentials.
+    #
+    #   * `VALIDATING` – No longer signing, but IAM still publishes the
+    #     signer's trust material, so credentials it issued still verify.
+    #
+    #   * `INACTIVE` – Retired. The signer neither signs nor verifies.
+    #   @return [String]
+    #
+    # @!attribute [rw] signing_algorithm
+    #   The JSON Web Signature (JWS) algorithm, `alg`, that the signer uses.
+    #   Returned for JWT signers only.
+    #   @return [String]
+    #
+    # @!attribute [rw] start_signing_time
+    #   The date and time, in ISO 8601 date-time format, when the signer
+    #   starts or started signing. For JWT signers, this is when the
+    #   provider was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] end_signing_time
+    #   The date and time, in ISO 8601 date-time format, when the signer
+    #   stops or stopped signing. Absent while there is no end to the
+    #   signing window. Returned for X.509 signers only.
+    #   @return [Time]
+    #
+    # @!attribute [rw] discovery_expiration_time
+    #   The date and time, in ISO 8601 date-time format, when the signer's
+    #   trust material stops being published. Absent while the trust
+    #   material remains published. Returned for X.509 signers only.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityOutboundSignerSummary AWS API Documentation
+    #
+    class WorkloadIdentityOutboundSignerSummary < Struct.new(
+      :signer_type,
+      :configuration,
+      :status,
+      :signing_algorithm,
+      :start_signing_time,
+      :end_signing_time,
+      :discovery_expiration_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains a workload identity provider's outbound signing material. An
+    # outbound signer is the signing authority a provider uses to issue
+    # credentials of one format.
+    #
+    # This data type is used as a response element in the
+    # [CreateWorkloadIdentityProvider][1] and
+    # [GetWorkloadIdentityProvider][2] operations. None of the outbound
+    # signer operations returns it.
+    #
+    # The two format members are named `X509` and `Jwt`, after the
+    # credential the signers under them issue, and they are spelled the way
+    # the `SignerType` enumeration spells them. A format with no signer
+    # reports an empty list, a format in the middle of a rotation reports
+    # both entries, and retired entries are omitted. There is one
+    # `OidcIssuerUri` and one `BundleEndpointUrl` per provider, covering
+    # every signer reported here.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html
+    # [2]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html
+    #
+    # @!attribute [rw] x509
+    #   The provider's X.509 outbound signers. The list is empty until a
+    #   certificate authority is attached.
+    #   @return [Array<Types::WorkloadIdentityX509OutboundSignerDetail>]
+    #
+    # @!attribute [rw] jwt
+    #   The provider's JSON Web Token (JWT) outbound signers, one for each
+    #   supported signing algorithm, created with the provider.
+    #   @return [Array<Types::WorkloadIdentityJwtOutboundSignerDetail>]
+    #
+    # @!attribute [rw] oidc_issuer_uri
+    #   The issuer URI of the provider. It matches the `iss` claim of the
+    #   JWT SPIFFE Verifiable Identity Document (SVID) credentials that the
+    #   provider issues, and it is the OpenID Connect (OIDC) discovery root
+    #   for the provider's JSON Web Key Set (JWKS).
+    #   @return [String]
+    #
+    # @!attribute [rw] bundle_endpoint_url
+    #   The SPIFFE trust bundle endpoint for the provider's trust domain.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityOutboundSigners AWS API Documentation
+    #
+    class WorkloadIdentityOutboundSigners < Struct.new(
+      :x509,
+      :jwt,
+      :oidc_issuer_uri,
+      :bundle_endpoint_url)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains an Amazon Web Services Private CA certificate authority,
+    # identified by its ID and its owning account.
+    #
+    # @!attribute [rw] certificate_authority_id
+    #   The certificate authority's ID, which is the last segment of its
+    #   Amazon Resource Name (ARN), for example
+    #   `a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`. IAM looks the certificate
+    #   authority up in the Amazon Web Services Region of the IAM endpoint
+    #   you call.
+    #   @return [String]
+    #
+    # @!attribute [rw] account_id
+    #   The account that owns the certificate authority. You must specify it
+    #   even when the certificate authority is in your own account.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityPrivateCa AWS API Documentation
+    #
+    class WorkloadIdentityPrivateCa < Struct.new(
+      :certificate_authority_id,
+      :account_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about one workload identity provider. This data
+    # type is used as a response element in the
+    # [ListWorkloadIdentityProviders][1] operation.
+    #
+    # The entry is trimmed for enumeration, so a principal that is granted
+    # the list operation does not thereby read every provider's full
+    # configuration. To read a provider whole, call
+    # [GetWorkloadIdentityProvider][2].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviders.html
+    # [2]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) specifying the provider. For more
+    #   information about ARNs, see [Amazon Resource Names (ARNs)][1] in the
+    #   *Amazon Web Services General Reference*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_name
+    #   The friendly name that identifies the provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_id
+    #   The unique identifier of the provider, which does not change for the
+    #   life of the provider. IAM prefixes it with `AWPA` for an
+    #   account-scoped provider and `AWPO` for an organization-scoped
+    #   provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_scope
+    #   The scope the provider was created at.
+    #   @return [String]
+    #
+    # @!attribute [rw] scheme
+    #   The naming scheme of the identifiers minted under the provider.
+    #   `SPIFFE` roots every identifier at the provider's domain, and
+    #   `NONE` renders the path alone.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the provider. Present only when the provider
+    #   carries one.
+    #   @return [String]
+    #
+    # @!attribute [rw] workload_identity_domain
+    #   The rendered naming root of the provider. Present only when a domain
+    #   is claimed.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_date
+    #   The date and time, in ISO 8601 date-time format, when the provider
+    #   was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityProviderListEntry AWS API Documentation
+    #
+    class WorkloadIdentityProviderListEntry < Struct.new(
+      :arn,
+      :provider_name,
+      :provider_id,
+      :resource_scope,
+      :scheme,
+      :description,
+      :workload_identity_domain,
+      :create_date)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains one entry of the `ReplacementValues` map of a
+    # [WorkloadIdentityTemplateDefinitionType][1] object.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html
+    #
+    # @!attribute [rw] values
+    #   The values this entry supplies to the template definition.
+    #
+    #   The value is a list rather than a single string because a policy
+    #   condition routinely takes several values.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityReplacementValueEntry AWS API Documentation
+    #
+    class WorkloadIdentityReplacementValueEntry < Struct.new(
+      :values)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Names a service-owned template definition and carries only the values
+    # that definition leaves open.
+    #
+    # This data type is used as a request parameter in the
+    # [CreateWorkloadIdentityTemplate][1] operation, where supplying it
+    # selects the template definition mode. In that mode the service renders
+    # `PathPattern` and `AttestationPolicy` from the definition, so you
+    # author neither.
+    #
+    # There is no `Tags` member here. Tags are the request's top-level
+    # `Tags` parameter in both modes, as on every other create operation, so
+    # a definition carries only the values it leaves open and
+    # `ReplacementValues` is never a channel for tags.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html
+    #
+    # @!attribute [rw] template_definition_arn
+    #   The Amazon Resource Name (ARN) of the service-owned template
+    #   definition to render from.
+    #   @return [String]
+    #
+    # @!attribute [rw] replacement_values
+    #   The values the definition leaves open, keyed by the name the
+    #   definition gives each one.
+    #   @return [Hash<String,Types::WorkloadIdentityReplacementValueEntry>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityTemplateDefinitionType AWS API Documentation
+    #
+    class WorkloadIdentityTemplateDefinitionType < Struct.new(
+      :template_definition_arn,
+      :replacement_values)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about one workload identity template, as the
+    # template appears on a [ListWorkloadIdentityTemplates][1] page.
+    #
+    # The summary does not carry the attestation policy or the tags. Both
+    # are read through their own operations,
+    # [GetWorkloadIdentityTemplateAttestationPolicy][2] and
+    # [ListWorkloadIdentityTemplateTags][3].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplates.html
+    # [2]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html
+    # [3]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplateTags.html
+    #
+    # @!attribute [rw] name
+    #   The name of the template, and the leaf of its own resource ARN.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The template's own Amazon Resource Name (ARN). For more information
+    #   about ARNs, see [Amazon Resource Names (ARNs)][1] in the *Amazon Web
+    #   Services General Reference*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+    #   @return [String]
+    #
+    # @!attribute [rw] workload_identity_provider_arn
+    #   The Amazon Resource Name (ARN) of the provider the template was
+    #   created under.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_scope
+    #   The scope the template is stored at.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the template.
+    #   @return [String]
+    #
+    # @!attribute [rw] path_prefix
+    #   The namespace the pattern sits under.
+    #   @return [String]
+    #
+    # @!attribute [rw] path_pattern
+    #   The pattern that workload identifiers are rendered from.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_date
+    #   The date and time, in ISO 8601 date-time format, when the template
+    #   was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityTemplateSummary AWS API Documentation
+    #
+    class WorkloadIdentityTemplateSummary < Struct.new(
+      :name,
+      :arn,
+      :workload_identity_provider_arn,
+      :resource_scope,
+      :description,
+      :path_prefix,
+      :path_pattern,
+      :create_date)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the read-only form of one X.509 outbound signer, as reported
+    # in the `X509` member of a [WorkloadIdentityOutboundSigners][1] object.
+    #
+    # The times and the status say the same thing two ways. The times are
+    # authoritative, so you can always reconstruct the state by comparing
+    # them to the current time. `Status` is IAM's own reading of those
+    # times, so the common question of whether a signer is signing does not
+    # require the arithmetic.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSigners.html
+    #
+    # @!attribute [rw] configuration
+    #   The certificate authority that you attached, read back.
+    #   @return [Types::WorkloadIdentityPrivateCa]
+    #
+    # @!attribute [rw] status
+    #   The signer's status, which IAM derives from the signer's times
+    #   rather than storing. For what each value means, see
+    #   [WorkloadIdentityOutboundSignerSummary][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSignerSummary.html
+    #   @return [String]
+    #
+    # @!attribute [rw] start_signing_time
+    #   The date and time, in ISO 8601 date-time format, when the signer
+    #   begins or began signing.
+    #   @return [Time]
+    #
+    # @!attribute [rw] end_signing_time
+    #   The date and time, in ISO 8601 date-time format, when the signer
+    #   stops or stopped signing. Absent while the signer has no scheduled
+    #   end, which is the steady state. It is set once a rotation, a disable
+    #   or a delete takes the signer out of service.
+    #   @return [Time]
+    #
+    # @!attribute [rw] discovery_expiration_time
+    #   The date and time, in ISO 8601 date-time format, when the signer's
+    #   trust material stops being published. Absent while the trust
+    #   material stays published. Once set, it is later than
+    #   `EndSigningTime`, because the trust material outlives the signing
+    #   window so that credentials the signer already issued keep verifying
+    #   until they expire.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/iam-2010-05-08/WorkloadIdentityX509OutboundSignerDetail AWS API Documentation
+    #
+    class WorkloadIdentityX509OutboundSignerDetail < Struct.new(
+      :configuration,
+      :status,
+      :start_signing_time,
+      :end_signing_time,
+      :discovery_expiration_time)
+      SENSITIVE = []
       include Aws::Structure
     end
 

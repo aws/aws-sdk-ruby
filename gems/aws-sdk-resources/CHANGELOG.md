@@ -1,6 +1,13 @@
 Unreleased Changes
 ------------------
 
+3.287.0 (2026-12-01)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-context` gem.
+
+* Feature - Added a dependency on the new `aws-sdk-assurance` gem.
+
 3.286.0 (2026-12-01)
 ------------------
 

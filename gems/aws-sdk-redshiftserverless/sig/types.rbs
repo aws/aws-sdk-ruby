@@ -109,6 +109,20 @@ module Aws::RedshiftServerless
       SENSITIVE: []
     end
 
+    class CreateRoleAssociationRequest
+      attr_accessor target_arn: ::String
+      attr_accessor role_type: ::String
+      attr_accessor principal: Types::PrincipalInput
+      SENSITIVE: []
+    end
+
+    class CreateRoleAssociationResponse
+      attr_accessor target_arn: ::String
+      attr_accessor role_type: ::String
+      attr_accessor principal: Types::PrincipalOutput
+      SENSITIVE: []
+    end
+
     class CreateScheduledActionRequest
       attr_accessor scheduled_action_name: ::String
       attr_accessor target_action: Types::TargetAction
@@ -238,6 +252,20 @@ module Aws::RedshiftServerless
     class DeleteResourcePolicyResponse < Aws::EmptyStructure
     end
 
+    class DeleteRoleAssociationRequest
+      attr_accessor target_arn: ::String
+      attr_accessor role_type: ::String
+      attr_accessor principal: Types::PrincipalInput
+      SENSITIVE: []
+    end
+
+    class DeleteRoleAssociationResponse
+      attr_accessor target_arn: ::String
+      attr_accessor role_type: ::String
+      attr_accessor principal: Types::PrincipalOutput
+      SENSITIVE: []
+    end
+
     class DeleteScheduledActionRequest
       attr_accessor scheduled_action_name: ::String
       SENSITIVE: []
@@ -314,6 +342,26 @@ module Aws::RedshiftServerless
       SENSITIVE: []
     end
 
+    class ExpressConfiguration
+      attr_accessor workgroup_arn: ::String
+      attr_accessor workgroup_name: ::String
+      attr_accessor config_parameters: ::Array[Types::ConfigParameter]
+      attr_accessor max_capacity: ::Integer
+      attr_accessor endpoint: Types::Endpoint
+      attr_accessor db_name: ::String
+      attr_accessor logging_configuration: Types::LoggingConfigurationStatus
+      SENSITIVE: []
+    end
+
+    class ExpressS3TablePublishStatus
+      attr_accessor s3_tables: ::Array[::String]
+      attr_accessor s3_table_namespace: ::String
+      attr_accessor s3_table_granularity: ("workgroup" | "account")
+      attr_accessor enabled_all: bool
+      attr_accessor last_ingestion_times: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
     class GetCredentialsRequest
       attr_accessor db_name: ::String
       attr_accessor duration_seconds: ::Integer
@@ -351,6 +399,14 @@ module Aws::RedshiftServerless
 
     class GetEndpointAccessResponse
       attr_accessor endpoint: Types::EndpointAccess
+      SENSITIVE: []
+    end
+
+    class GetExpressConfigurationRequest < Aws::EmptyStructure
+    end
+
+    class GetExpressConfigurationResponse
+      attr_accessor express_configuration: Types::ExpressConfiguration
       SENSITIVE: []
     end
 
@@ -474,6 +530,17 @@ module Aws::RedshiftServerless
 
     class GetWorkgroupResponse
       attr_accessor workgroup: Types::Workgroup
+      SENSITIVE: []
+    end
+
+    class IamPrincipalInput
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class IamPrincipalOutput
+      attr_accessor arn: ::String
+      attr_accessor resolved_unique_id: ::String
       SENSITIVE: []
     end
 
@@ -603,6 +670,18 @@ module Aws::RedshiftServerless
       SENSITIVE: []
     end
 
+    class ListRoleAssociationsRequest
+      attr_accessor target_arn: ::String
+      attr_accessor role_type: ::String
+      SENSITIVE: []
+    end
+
+    class ListRoleAssociationsResponse
+      attr_accessor target_arn: ::String
+      attr_accessor role_associations: ::Array[Types::RoleAssociationEntry]
+      SENSITIVE: []
+    end
+
     class ListScheduledActionsRequest
       attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
@@ -709,6 +788,22 @@ module Aws::RedshiftServerless
       SENSITIVE: []
     end
 
+    class LoggingConfiguration
+      attr_accessor log_exports: ::Array[("useractivitylog" | "userlog" | "connectionlog")]
+      attr_accessor log_destination_type: ("s3table" | "cloudwatch")
+      attr_accessor s3_table_action: ("Enable" | "Disable")
+      attr_accessor s3_table_names: ::Array[::String]
+      attr_accessor s3_table_kms_key_id: ::String
+      attr_accessor s3_table_granularity: ("workgroup" | "account")
+      SENSITIVE: []
+    end
+
+    class LoggingConfigurationStatus
+      attr_accessor log_exports: ::Array[("useractivitylog" | "userlog" | "connectionlog")]
+      attr_accessor s3_table_publish_status: Types::ExpressS3TablePublishStatus
+      SENSITIVE: []
+    end
+
     class ManagedWorkgroupListItem
       attr_accessor managed_workgroup_name: ::String
       attr_accessor managed_workgroup_id: ::String
@@ -752,6 +847,28 @@ module Aws::RedshiftServerless
       attr_accessor status: ("ENABLED" | "DISABLED")
       attr_accessor level: ::Integer
       SENSITIVE: []
+    end
+
+    class PrincipalInput
+      attr_accessor iam: Types::IamPrincipalInput
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Iam < PrincipalInput
+      end
+      class Unknown < PrincipalInput
+      end
+    end
+
+    class PrincipalOutput
+      attr_accessor iam: Types::IamPrincipalOutput
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Iam < PrincipalOutput
+      end
+      class Unknown < PrincipalOutput
+      end
     end
 
     class PutResourcePolicyRequest
@@ -876,6 +993,12 @@ module Aws::RedshiftServerless
 
     class RestoreTableFromSnapshotResponse
       attr_accessor table_restore_status: Types::TableRestoreStatus
+      SENSITIVE: []
+    end
+
+    class RoleAssociationEntry
+      attr_accessor role_type: ::String
+      attr_accessor principals: ::Array[Types::PrincipalOutput]
       SENSITIVE: []
     end
 
@@ -1067,6 +1190,18 @@ module Aws::RedshiftServerless
 
     class UpdateEndpointAccessResponse
       attr_accessor endpoint: Types::EndpointAccess
+      SENSITIVE: []
+    end
+
+    class UpdateExpressConfigurationRequest
+      attr_accessor config_parameters: ::Array[Types::ConfigParameter]
+      attr_accessor max_capacity: ::Integer
+      attr_accessor logging_configuration: Types::LoggingConfiguration
+      SENSITIVE: []
+    end
+
+    class UpdateExpressConfigurationResponse
+      attr_accessor express_configuration: Types::ExpressConfiguration
       SENSITIVE: []
     end
 

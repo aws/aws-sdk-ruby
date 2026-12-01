@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.10.0 (2026-12-01)
+------------------
+
+* Feature - Adds Continuum for Software Supply Chain APIs to check open source packages against known malicious packages and your own policies, and to manage those policies and their exceptions.
+
 1.9.0 (2026-11-18)
 ------------------
 
