@@ -21,7 +21,7 @@ module Aws
 
       def initialize(options = {})
         @enabled = options[:filter_sensitive_params] != false
-        @additional_filters = options[:filter] || []
+        @additional_filters = (options[:filter] || []).map { |name| filter_name(name) }
       end
 
       # Returns a copy with sensitive values replaced by "[FILTERED]".
@@ -70,7 +70,7 @@ module Aws
         filtered = {}
         values.each_pair do |key, value|
           filtered[key] =
-            if @enabled && @additional_filters.include?(key)
+            if @enabled && @additional_filters.include?(filter_name(key))
               '[FILTERED]'
             else
               filter_ref(value, shape.value)
@@ -114,7 +114,7 @@ module Aws
 
         filtered = {}
         values.each_pair do |key, value|
-          filtered[key] = if @enabled && filters.include?(key)
+          filtered[key] = if @enabled && filters.include?(filter_name(key))
             '[FILTERED]'
           elsif shape
             filter_ref(value, member_ref(shape, key))
@@ -127,6 +127,12 @@ module Aws
 
       def filter_array(values, type)
         values.map { |value| filter_by_class(value, value.class) }
+      end
+
+      # Filter lists hold Symbols, but members may also be passed with String
+      # keys, which the SDK otherwise accepts. Compare both as Symbols.
+      def filter_name(key)
+        key.is_a?(String) ? key.to_sym : key
       end
 
     end
