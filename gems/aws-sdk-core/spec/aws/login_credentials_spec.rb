@@ -416,6 +416,30 @@ module Aws
           end
         end
 
+        context 'malformed cached token' do
+          it 'raises InvalidLoginToken for a cache file that is not a JSON object' do
+            mock_token_file(login_session, [])
+            expect do
+              LoginCredentials.new(login_session: login_session, client: client)
+            end.to raise_error(Errors::InvalidLoginToken, /malformed/)
+          end
+
+          it 'raises InvalidLoginToken for an access token that is not an object' do
+            mock_token_file(login_session, cached_token.merge('accessToken' => 'oops'))
+            expect do
+              LoginCredentials.new(login_session: login_session, client: client)
+            end.to raise_error(Errors::InvalidLoginToken, /malformed/)
+          end
+
+          it 'raises InvalidLoginToken for an expiration that is not a date' do
+            malformed = cached_token.merge('accessToken' => cached_token['accessToken'].merge('expiresAt' => 'not-a-date'))
+            mock_token_file(login_session, malformed)
+            expect do
+              LoginCredentials.new(login_session: login_session, client: client)
+            end.to raise_error(Errors::InvalidLoginToken, /malformed/)
+          end
+        end
+
         context 'missing access token' do
           let(:cached_token) do
             {

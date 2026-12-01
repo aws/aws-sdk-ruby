@@ -54,7 +54,7 @@ module Aws
       # First reload the token from disk to ensure it hasn't been refreshed externally
       token_json = read_cached_token
       # A token that still holds credentials rejected by a service must not be reused, even if it is fresh
-      unless invalidated?(token_json['accessToken']['accessKeyId'])
+      unless rejected_access_key_id?(token_json['accessToken']['accessKeyId'])
         update_creds(token_json['accessToken'])
         # if the reloaded token is fresh use it without contacting Sign-In
         return unless refresh_needed?
@@ -94,6 +94,8 @@ module Aws
     end
 
     def validate_cached_token(cached_token)
+      raise Errors::InvalidLoginToken, 'Cached login token is malformed. Please reauthenticate.' unless cached_token.is_a?(Hash)
+
       required_cached_token_fields = %w[accessToken clientId refreshToken dpopKey]
       missing_fields = required_cached_token_fields.reject { |field| cached_token[field] }
       unless missing_fields.empty?
@@ -102,14 +104,20 @@ module Aws
       end
 
       access_token = cached_token['accessToken']
+      raise Errors::InvalidLoginToken, 'Cached login token is malformed. Please reauthenticate.' unless access_token.is_a?(Hash)
+
       required_access_token_fields = %w[accessKeyId secretAccessKey sessionToken accountId expiresAt]
       missing_fields = required_access_token_fields.reject { |field| access_token[field] }
 
-      return if missing_fields.empty?
+      unless missing_fields.empty?
+        raise Errors::InvalidLoginToken,
+              "Access token in cached login token is missing required field(s): #{missing_fields}. " \
+              'Please reauthenticate.'
+      end
 
-      raise Errors::InvalidLoginToken,
-            "Access token in cached login token is missing required field(s): #{missing_fields}. " \
-            'Please reauthenticate.'
+      Time.parse(access_token['expiresAt'].to_s)
+    rescue ArgumentError, TypeError
+      raise Errors::InvalidLoginToken, 'Cached login token is malformed. Please reauthenticate.'
     end
 
     def update_creds(access_token)

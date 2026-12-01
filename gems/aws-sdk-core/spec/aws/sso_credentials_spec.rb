@@ -153,6 +153,67 @@ module Aws
           expect { sso_creds.credentials }.to raise_error(Errors::InvalidSSOToken)
           expect(sso_creds.rate_limited?).to be(false)
         end
+
+        context 'an expired token that cannot be refreshed' do
+          let(:expired_token_error) { SSOTokenProvider::ExpiredTokenError.new('Token is invalid and failed to refresh.') }
+
+          it 'keeps using valid cached role credentials and backs off' do
+            sso_creds = SSOCredentials.new(sso_opts)
+            allow(Time).to receive(:now).and_return(expiration - 10 * 60) # advisory window, credentials still valid
+            allow(token_provider).to receive(:token).and_raise(expired_token_error)
+
+            expect(sso_creds.credentials.access_key_id).to eq('akid')
+            expect(sso_creds.rate_limited?).to be(true)
+          end
+
+          it 'is non-recoverable once the cached role credentials have expired' do
+            sso_creds = SSOCredentials.new(sso_opts)
+            allow(Time).to receive(:now).and_return(expiration + 60)
+            allow(token_provider).to receive(:token).and_raise(expired_token_error)
+
+            expect { sso_creds.credentials }.to raise_error(SSOTokenProvider::ExpiredTokenError)
+            expect(sso_creds.rate_limited?).to be(false)
+          end
+
+          it 'is non-recoverable on the initial fetch' do
+            allow(token_provider).to receive(:token).and_raise(expired_token_error)
+
+            expect { SSOCredentials.new(sso_opts) }.to raise_error(SSOTokenProvider::ExpiredTokenError)
+          end
+
+          it 'still raises a missing or malformed token immediately while role credentials are valid' do
+            sso_creds = SSOCredentials.new(sso_opts)
+            allow(Time).to receive(:now).and_return(expiration - 10 * 60)
+            allow(token_provider).to receive(:token)
+              .and_raise(Errors::InvalidSSOToken.new(SSOCredentials::SSO_LOGIN_GUIDANCE))
+
+            expect { sso_creds.credentials }.to raise_error(Errors::InvalidSSOToken)
+          end
+        end
+
+        context 'GetRoleCredentials without an expiration' do
+          [nil, 0].each do |missing|
+            it "raises an error that names the expiration on the initial fetch (#{missing.inspect})" do
+              client.stub_responses(:get_role_credentials,
+                                    role_credentials: sso_resp[:role_credentials].merge(expiration: missing))
+
+              expect { SSOCredentials.new(sso_opts) }
+                .to raise_error(Errors::MissingCredentialsError, /without an expiration/)
+            end
+
+            it "keeps the cached credentials and backs off when a refresh returns it (#{missing.inspect})" do
+              sso_creds = SSOCredentials.new(sso_opts)
+              client.stub_responses(:get_role_credentials,
+                                    role_credentials: sso_resp[:role_credentials].merge(expiration: missing,
+                                                                                         access_key_id: 'new'))
+              allow(Time).to receive(:now).and_return(expiration - 10 * 60)
+
+              expect(sso_creds.credentials.access_key_id).to eq('akid')
+              expect(sso_creds.expiration).to eq(expiration)
+              expect(sso_creds.rate_limited?).to be(true)
+            end
+          end
+        end
       end
 
       describe '#expiration' do
@@ -291,6 +352,25 @@ module Aws
           mock_token_file(sso_start_url, cached_token)
           expect { SSOCredentials.new(sso_opts) }
             .to raise_error(SSO::Errors::UnauthorizedException)
+        end
+
+        it 'keeps using valid cached role credentials when the token has expired' do
+          mock_token_file(sso_start_url, cached_token)
+          sso_creds = SSOCredentials.new(sso_opts)
+          allow(Time).to receive(:now).and_return(expiration - 10 * 60)
+          mock_token_file(sso_start_url, 'accessToken' => legacy_token, 'expiresAt' => one_hour_ago) # DateTime.now is not stubbed
+
+          expect(sso_creds.credentials.access_key_id).to eq('akid')
+          expect(sso_creds.rate_limited?).to be(true)
+        end
+
+        it 'raises once the cached role credentials have also expired' do
+          mock_token_file(sso_start_url, cached_token)
+          sso_creds = SSOCredentials.new(sso_opts)
+          allow(Time).to receive(:now).and_return(expiration + 60)
+          mock_token_file(sso_start_url, 'accessToken' => legacy_token, 'expiresAt' => one_hour_ago) # DateTime.now is not stubbed
+
+          expect { sso_creds.credentials }.to raise_error(Errors::InvalidSSOCredentials)
         end
 
         it 'reads a new token from disc for each refresh' do

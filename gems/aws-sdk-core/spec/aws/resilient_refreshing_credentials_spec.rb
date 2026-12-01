@@ -25,6 +25,8 @@ module Aws
           @advisory_window = seed[:advisory_window]
           @credentials = seed[:credentials]
           @expiration = seed[:expiration]
+          @invalidated_access_key_ids = Set.new
+          @invalidated_mutex = Mutex.new
         end
 
         def expect_response(response, lifetime)
@@ -37,6 +39,7 @@ module Aws
           case response
           when 'freshCredentials' then set_creds(lifetime || 3600)
           when 'staleCredentials' then set_creds(-1)
+          when 'sameCredentials' then set_creds(lifetime || 3600, @credentials.access_key_id)
           when 'error' then raise 'recoverable refresh failure'
           when 'nonRecoverableError' then raise RefreshingCredentialsTestError
           when 'partialFailure'
@@ -55,8 +58,8 @@ module Aws
 
         private
 
-        def set_creds(lifetime)
-          @credentials = Credentials.new('FRESH-AKID', 'secret', 'token')
+        def set_creds(lifetime, access_key_id = 'FRESH-AKID')
+          @credentials = Credentials.new(access_key_id, 'secret', 'token')
           @expiration = Time.now + lifetime
         end
       end
@@ -325,6 +328,8 @@ module Aws
           include ResilientRefreshingCredentials
 
           attr_reader :source_calls, :entered, :release
+          # what the gated source returns: :fresh, :same (the cached access key id) or :error
+          attr_accessor :outcome
 
           def initialize(seed)
             @mutex = Mutex.new
@@ -335,6 +340,8 @@ module Aws
             @advisory_window = seed[:advisory_window]
             @credentials = seed[:credentials]
             @expiration = seed[:expiration]
+            @invalidated_access_key_ids = Set.new
+            @invalidated_mutex = Mutex.new
             @source_calls = 0
             @entered = Queue.new
             @release = Queue.new
@@ -347,7 +354,10 @@ module Aws
             @source_calls += 1
             @entered << :in
             @release.pop
-            @credentials = Credentials.new('FRESH-AKID', 'secret', 'token')
+            raise 'source down' if outcome == :error
+
+            akid = outcome == :same ? 'CACHED-AKID' : 'FRESH-AKID'
+            @credentials = Credentials.new(akid, 'secret', 'token')
             @expiration = Time.now + 3600
           end
 
@@ -407,20 +417,140 @@ module Aws
         expect(results).to all(eq('FRESH-AKID'))
       end
 
-      it 'does not block or mutate state when invalidate runs while a refresh holds the lock' do
-        resolver = build_gated_resolver(ttl: 30, advisory_window: 600)
+      describe 'invalidate while a refresh holds the lock' do
+        def invalidate_during_refresh(resolver, outcome)
+          resolver.outcome = outcome
+          refresher = Thread.new { resolver.credentials }
+          resolver.entered.pop # refresher now holds the lock inside #refresh
 
-        refresher = Thread.new { resolver.credentials }
-        resolver.entered.pop # refresher now holds the lock inside #refresh
+          rejected = double('identity', access_key_id: 'CACHED-AKID')
+          expect { resolver.invalidate(rejected) }.not_to raise_error # records the key, never waits
 
-        rejected = double('identity', access_key_id: 'CACHED-AKID')
-        expect { resolver.invalidate(rejected) }.not_to raise_error
+          resolver.release << :go
+          refresher.join
+        end
 
-        resolver.release << :go
-        refresher.join
+        it 'fails a refresh that returns the rejected access key id and applies the backoff' do
+          resolver = build_gated_resolver(ttl: 30, advisory_window: 600)
+          allow(resolver).to receive(:warn)
 
-        expect(resolver.source_calls).to eq(1)
-        expect(resolver.credentials.access_key_id).to eq('FRESH-AKID')
+          invalidate_during_refresh(resolver, :same)
+
+          expect(resolver.source_calls).to eq(1)
+          expect(resolver.rate_limited?).to be(true)
+          expect(resolver.credentials.access_key_id).to eq('CACHED-AKID')
+          expect(resolver.source_calls).to eq(1) # the backoff blocks another call
+        end
+
+        it 'ignores the rejection when the refresh returns a different access key id' do
+          resolver = build_gated_resolver(ttl: 30, advisory_window: 600)
+
+          invalidate_during_refresh(resolver, :fresh)
+
+          expect(resolver.rate_limited?).to be(false)
+          expect(resolver.credentials.access_key_id).to eq('FRESH-AKID')
+          expect(resolver.source_calls).to eq(1)
+        end
+
+        it 'expires the cached credentials and backs off 60 to 90 seconds when the refresh fails' do
+          now = Time.now
+          allow(Time).to receive(:now) { now }
+          resolver = build_gated_resolver(ttl: 400, advisory_window: 600)
+          allow(resolver).to receive(:warn)
+
+          invalidate_during_refresh(resolver, :error)
+
+          expect(resolver.credentials.access_key_id).to eq('CACHED-AKID')
+          expect(resolver.instance_variable_get(:@expiration)).to eq(now)
+          now += 59
+          expect(resolver.rate_limited?).to be(true)
+          now += 32
+          expect(resolver.rate_limited?).to be(false)
+        end
+
+        it 'records keys from concurrent invalidations without error' do
+          resolver = build_gated_resolver(ttl: 30, advisory_window: 600)
+          allow(resolver).to receive(:warn)
+          resolver.outcome = :same
+          refresher = Thread.new { resolver.credentials }
+          resolver.entered.pop
+
+          threads = Array.new(SWARM_SIZE) do
+            Thread.new { resolver.invalidate(double('identity', access_key_id: 'CACHED-AKID')) }
+          end
+          threads.each(&:join)
+          resolver.release << :go
+          refresher.join
+
+          expect(resolver.rate_limited?).to be(true)
+        end
+
+        it 'does not record a key the cache no longer holds' do
+          resolver = build_gated_resolver(ttl: 30, advisory_window: 600)
+          resolver.outcome = :same
+          refresher = Thread.new { resolver.credentials }
+          resolver.entered.pop
+
+          resolver.invalidate(double('identity', access_key_id: 'OLDER-AKID'))
+          resolver.release << :go
+          refresher.join
+
+          expect(resolver.rate_limited?).to be(false)
+        end
+      end
+    end
+
+    describe 'invalidate and an active refresh backoff' do
+      it 'shortens a backoff of more than 90 seconds to 60 to 90 seconds' do
+        resolver = build_resolver(resolver_class, 'cachedCredentials' => 'advisory', 'refreshBackoffSeconds' => 600)
+        resolver.expect_response('error', nil)
+        resolver.credentials # fails and arms a 600 second backoff
+        expect(resolver.rate_limited?).to be(true)
+
+        allow(resolver).to receive(:refresh_backoff).and_return(75)
+        resolver.invalidate(fake_identity(@seeded_akid))
+
+        @now += 76
+        expect(resolver.rate_limited?).to be(false)
+      end
+
+      it 'leaves a backoff of 90 seconds or less alone' do
+        resolver = build_resolver(resolver_class, 'cachedCredentials' => 'advisory', 'refreshBackoffSeconds' => 80)
+        resolver.expect_response('error', nil)
+        resolver.credentials
+        allow(resolver).to receive(:refresh_backoff).and_return(61)
+
+        resolver.invalidate(fake_identity(@seeded_akid))
+
+        @now += 70
+        expect(resolver.rate_limited?).to be(true)
+      end
+    end
+
+    describe 'refresh responses without an expiration' do
+      let(:no_expiration_class) do
+        Class.new(resolver_class) do
+          def refresh
+            @source_calls = (@source_calls || 0) + 1
+            @credentials = Credentials.new('NO-EXP-AKID', 'secret', 'token')
+            @expiration = nil
+          end
+        end
+      end
+
+      it 'treats a response without an expiration as a failed refresh when the cached credentials have one' do
+        resolver = build_resolver(no_expiration_class, 'cachedCredentials' => 'advisory')
+
+        expect(resolver.credentials.access_key_id).to eq(@seeded_akid)
+        expect(resolver.rate_limited?).to be(true)
+        expect(resolver.instance_variable_get(:@expiration)).not_to be_nil
+      end
+
+      it 'caches credentials without an expiration on the initial fetch' do
+        resolver = build_resolver(no_expiration_class, 'cachedCredentials' => 'none')
+
+        expect(resolver.credentials.access_key_id).to eq('NO-EXP-AKID')
+        expect(resolver.instance_variable_get(:@expiration)).to be_nil
       end
     end
 
@@ -503,6 +633,26 @@ module Aws
             expect(provider.credentials.access_key_id).to eq('AKID-2')
           end
         end
+      end
+
+      it 'contacts a source that keeps returning the rejected credentials once per backoff, not once per request' do
+        stable_class = Class.new(provider_class) do
+          def refresh
+            @source_calls += 1
+            @credentials = Credentials.new('AKID-1', 'secret', 'token')
+            @expiration = Time.now + 3600
+          end
+        end
+        stub_request(:post, 'https://sts.us-east-1.amazonaws.com/')
+          .to_return(status: 403, body: error_body('ExpiredToken'))
+        provider = stable_class.new
+        client = STS::Client.new(region: 'us-east-1', credentials: provider, retry_backoff: ->(_context) {})
+        allow(provider).to receive(:warn)
+
+        3.times { expect { client.get_caller_identity }.to raise_error(STS::Errors::ExpiredToken) }
+
+        expect(provider.source_calls).to eq(2) # initial fetch + one refresh that returned the rejected key
+        expect(provider.rate_limited?).to be(true)
       end
 
       def get_caller_identity_body

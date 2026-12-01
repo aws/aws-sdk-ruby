@@ -10,6 +10,13 @@ module Aws
     SSO_REQUIRED_OPTS = [:sso_region, :sso_session].freeze
 
     # @api private
+    # The cached token has expired and could not be refreshed. Unlike a
+    # missing or malformed token, role credentials that are still valid
+    # keep working, so {SSOCredentials} treats it as recoverable until they
+    # expire.
+    class ExpiredTokenError < Errors::InvalidSSOToken; end
+
+    # @api private
     SSO_LOGIN_GUIDANCE = 'The SSO session associated with this profile has '\
     'expired or is otherwise invalid. To refresh this SSO session run '\
     'aws sso login with the corresponding profile.'.freeze
@@ -88,7 +95,7 @@ module Aws
 
       if !@token.expiration || @token.expiration < Time.now
         # Token is hard expired, raise an exception
-        raise Errors::InvalidSSOToken, 'Token is invalid and failed to refresh.'
+        raise ExpiredTokenError, 'Token is invalid and failed to refresh.'
       end
     end
 

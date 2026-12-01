@@ -28,6 +28,24 @@ module Aws
       end
     end
 
+    # @api private
+    # Signals a refresh that returned the access key id a target service
+    # rejected, so the refresh made no progress.
+    class RejectedCredentialsError < RuntimeError
+      def initialize(*_args)
+        super('the credential source returned the credentials that the service rejected')
+      end
+    end
+
+    # @api private
+    # Signals a refresh response without an expiration while the cached
+    # credentials have one.
+    class MissingExpirationError < RuntimeError
+      def initialize(*_args)
+        super('the credential source returned credentials without an expiration')
+      end
+    end
+
     # @param [Hash] options
     # @option options [Proc] :before_refresh A Proc called before credentials are refreshed.
     #   It accepts `self` as the only argument.
@@ -50,7 +68,8 @@ module Aws
       @cached_error = nil
       @cached_error_expires_at = nil
       @advisory_window = nil
-      @invalidated_access_key_id = nil
+      @invalidated_access_key_ids = Set.new
+      @invalidated_mutex = Mutex.new
       fetch_initial_credentials
     end
 
@@ -75,14 +94,24 @@ module Aws
       end
     end
 
-    # Mark cached credentials for refresh after a target service rejects them
+    # Mark cached credentials for refresh after a target service rejects them.
+    # Never waits for the refresh lock. When a refresh holds it, the rejected
+    # access key id is recorded and checked against that refresh's result.
     def invalidate(rejected_credentials)
-      return unless @mutex.try_lock
+      access_key_id = rejected_credentials.access_key_id
+      unless @mutex.try_lock
+        cached = @credentials
+        record_rejected_access_key_id(access_key_id) unless cached && cached.access_key_id != access_key_id
+        return
+      end
 
       begin
-        if @credentials && @credentials.access_key_id == rejected_credentials.access_key_id
+        if @credentials && @credentials.access_key_id == access_key_id
           @expiration = Time.now
-          @invalidated_access_key_id = rejected_credentials.access_key_id
+          record_rejected_access_key_id(access_key_id)
+          if @next_refresh_allowed_at && @next_refresh_allowed_at > Time.now + 90
+            @next_refresh_allowed_at = Time.now + refresh_backoff
+          end
         end
       ensure
         @mutex.unlock
@@ -184,23 +213,31 @@ module Aws
       prior = [@credentials, @expiration]
       @before_refresh&.call(self)
       refresh
-      stale_response?(prior) ? StaleCredentialsError.new : nil
+      response_error(prior)
     rescue StandardError => e
       @credentials, @expiration = prior unless currently_valid?(prior)
       e
     end
 
-    # Checks whether #refresh returned a response whose Expiration is
-    # already in the past. On an initial fetch (no prior credentials) this
-    # is still the best available response and is cached as a success. On a
-    # refresh, it must be treated as a failure so the existing cached
-    # credentials are retained instead.
-    def stale_response?(prior)
-      return false if @expiration.nil? || @expiration > Time.now
-      return false if prior[0].nil?
+    # Returns the error for a #refresh response that is not a success, after
+    # restoring the prior credentials, or nil. On an initial fetch (no prior
+    # credentials) every response is cached, even one whose Expiration is
+    # already in the past. On a refresh, a response is a failure when it:
+    # * is already expired,
+    # * has no expiration while the cached credentials have one, or
+    # * has an access key id that a target service rejected.
+    def response_error(prior)
+      return nil if prior[0].nil?
 
-      @credentials, @expiration = prior
-      true
+      error = if @expiration.nil?
+                MissingExpirationError.new if prior[1]
+              elsif @expiration <= Time.now
+                StaleCredentialsError.new
+              elsif rejected_access_key_id?(@credentials.access_key_id)
+                RejectedCredentialsError.new
+              end
+      @credentials, @expiration = prior if error
+      error
     end
 
     def currently_valid?(prior)
@@ -217,6 +254,12 @@ module Aws
 
       raise error if mandatory_refresh_needed? && !@static_stability
 
+      # A rejection recorded while this refresh held the lock could not move
+      # the expiration. Apply it now, so the backoff is the one for credentials
+      # with no lifetime left.
+      if @credentials && @expiration && @expiration > Time.now && rejected_access_key_id?(@credentials.access_key_id)
+        @expiration = Time.now
+      end
       @next_refresh_allowed_at = Time.now + refresh_backoff
       log_refresh_failure(error)
       @credentials
@@ -226,12 +269,16 @@ module Aws
       @next_refresh_allowed_at = nil
       @cached_error = nil
       @cached_error_expires_at = nil
-      @invalidated_access_key_id = nil
+      @invalidated_mutex.synchronize { @invalidated_access_key_ids.clear }
       @advisory_window = select_advisory_window
     end
 
-    def invalidated?(access_key_id)
-      !@invalidated_access_key_id.nil? && @invalidated_access_key_id == access_key_id
+    def record_rejected_access_key_id(access_key_id)
+      @invalidated_mutex.synchronize { @invalidated_access_key_ids << access_key_id }
+    end
+
+    def rejected_access_key_id?(access_key_id)
+      @invalidated_mutex.synchronize { @invalidated_access_key_ids.include?(access_key_id) }
     end
 
     def refresh_needed?
