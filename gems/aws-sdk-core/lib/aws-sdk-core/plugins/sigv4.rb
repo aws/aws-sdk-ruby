@@ -36,6 +36,17 @@ module Aws
           )
         end
 
+        option(:sigv4a_signer) do |config|
+          traits = config.service.traits
+          trait = traits['aws.auth#sigv4a'] || traits['aws.auth#sigv4']
+          Aws::Core::SigV4Signer.new(
+            service: trait['name'],
+            region: config.region,
+            credentials_provider: config.credentials_provider,
+            signing_algorithm: 'sigv4a'
+          )
+        end
+
         def after_initialize(client)
           client.config.auth_schemes['aws.auth#sigv4'] = Smithy::Client::AuthScheme.new(
             identity_provider: client.config.credentials_provider,
@@ -44,16 +55,21 @@ module Aws
           )
           client.config.auth_schemes['aws.auth#sigv4a'] = Smithy::Client::AuthScheme.new(
             identity_provider: client.config.credentials_provider,
-            scheme_id: 'aws.auth#sigva4',
-            signer: client.config.sigv4_signer
+            scheme_id: 'aws.auth#sigv4a',
+            signer: client.config.sigv4a_signer
           )
         end
 
         # @api private
         class Handler < Smithy::Client::Handler
           def call(context)
-            if context.auth.scheme_id == 'aws.auth#sigv4'
+            case context.auth.scheme_id
+            when 'aws.auth#sigv4'
               track_features(context.config.credentials_provider) { @handler.call(context) }
+            when 'aws.auth#sigv4a'
+              Smithy::Client::Features.track('SIGV4A_SIGNING') do
+                track_features(context.config.credentials_provider) { @handler.call(context) }
+              end
             else
               @handler.call(context)
             end
