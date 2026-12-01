@@ -53,6 +53,7 @@ module Aws
       allow(STS::Client).to receive(:new).and_return(client)
       allow(SecureRandom).to receive(:uuid).and_return(uuid)
       allow(client).to receive(:assume_role_with_web_identity).and_return(resp)
+      allow_any_instance_of(AssumeRoleWebIdentityCredentials).to receive(:sleep)
     end
 
     it 'constructs a default client when not given' do
@@ -200,6 +201,91 @@ module Aws
             web_identity_token_file: token_file_path
           )
         end.to raise_error(error.class)
+      end
+    end
+
+    describe 'retries within a refresh attempt' do
+      let(:expired_token_error) { STS::Errors::ExpiredTokenException.new(nil, 'token expired') }
+
+      before do
+        token_file.write('token-1')
+        token_file.flush
+      end
+
+      def build
+        AssumeRoleWebIdentityCredentials.new(role_arn: 'arn', web_identity_token_file: token_file_path)
+      end
+
+      %w[ExpiredToken ExpiredTokenException].each do |code|
+        it "reloads the token and calls STS again after #{code}" do
+          error = STS::Errors.error_class(code).new(nil, 'token expired')
+          tokens = []
+          calls = 0
+          allow(client).to receive(:assume_role_with_web_identity) do |params|
+            tokens << params[:web_identity_token]
+            calls += 1
+            if calls == 1
+              File.write(token_file_path, 'token-2')
+              raise error
+            end
+            resp
+          end
+
+          expect(build.credentials.access_key_id).to eq('akid')
+          expect(tokens).to eq(%w[token-1 token-2])
+        end
+      end
+
+      it 'makes at most 4 attempts, then fails the refresh' do
+        allow(client).to receive(:assume_role_with_web_identity).and_raise(expired_token_error)
+
+        expect { build }.to raise_error(Aws::Errors::MissingCredentialsError)
+        expect(client).to have_received(:assume_role_with_web_identity).exactly(4).times
+      end
+
+      it 'applies the refresh backoff only after the retries are spent' do
+        allow(credentials).to receive(:expiration).and_return(Time.now + 30) # mandatory window
+        creds = build
+        attempts = 0
+        allow(client).to receive(:assume_role_with_web_identity) do
+          attempts += 1
+          raise expired_token_error
+        end
+        allow(creds).to receive(:warn)
+
+        expect(creds.credentials.access_key_id).to eq('akid')
+        expect(attempts).to eq(4)
+        expect(creds.rate_limited?).to be(true)
+      end
+
+      it 'retries a token that cannot be loaded until it appears' do
+        File.delete(token_file_path)
+        loads = 0
+        allow(File).to receive(:exist?).and_call_original
+        allow(File).to receive(:exist?).with(token_file_path) { (loads += 1) > 2 }
+        allow(File).to receive(:read).and_call_original
+        allow(File).to receive(:read).with(token_file_path).and_return('token-late')
+        expect(client).to receive(:assume_role_with_web_identity)
+          .with(hash_including(web_identity_token: 'token-late')).once.and_return(resp)
+
+        expect(build.credentials.access_key_id).to eq('akid')
+        expect(loads).to eq(3)
+      end
+
+      it 'does not retry other service errors' do
+        error = STS::Errors::IDPCommunicationError.new(nil, 'idp down')
+        allow(client).to receive(:assume_role_with_web_identity).and_raise(error)
+
+        expect { build }.to raise_error(Aws::Errors::MissingCredentialsError)
+        expect(client).to have_received(:assume_role_with_web_identity).once
+      end
+
+      it 'does not retry non-recoverable errors' do
+        error = STS::Errors::AccessDenied.new(nil, 'nope')
+        allow(client).to receive(:assume_role_with_web_identity).and_raise(error)
+
+        expect { build }.to raise_error(STS::Errors::AccessDenied)
+        expect(client).to have_received(:assume_role_with_web_identity).once
       end
     end
 
