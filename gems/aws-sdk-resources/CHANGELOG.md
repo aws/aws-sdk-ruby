@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+3.286.0 (2026-12-01)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-amplifygen3` gem.
+
 3.285.0 (2026-11-29)
 ------------------
 

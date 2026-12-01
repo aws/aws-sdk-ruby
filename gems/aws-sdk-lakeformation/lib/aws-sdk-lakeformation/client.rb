@@ -507,7 +507,7 @@ module Aws::LakeFormation
     #     resource: { # required
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -599,6 +599,226 @@ module Aws::LakeFormation
     # @param [Hash] params ({})
     def add_lf_tags_to_resource(params = {}, options = {})
       req = build_request(:add_lf_tags_to_resource, params)
+      req.send_request(options)
+    end
+
+    # Returns the effective access of a principal on a resource, and the
+    # Lake Formation permissions and row-level security policies that
+    # contributed to it.
+    #
+    # @option params [required, Types::DataLakePrincipal] :principal
+    #   The principal whose access to analyze.
+    #
+    # @option params [Array<String>] :groups
+    #   For an IAM Identity Center principal, the Amazon Resource Name (ARN)
+    #   of the Identity and Access Management (IAM) role that its session
+    #   uses. Only one role is supported.
+    #
+    # @option params [Array<Types::ContextAttribute>] :context_attributes
+    #   Attributes that override the principal's attributes for the analysis.
+    #   You can specify up to 50 attributes. If you don't specify any, the
+    #   analysis uses the principal's existing attributes.
+    #
+    # @option params [required, Types::Resource] :resource
+    #   The resource on which to analyze access.
+    #
+    # @return [Types::AnalyzeAccessResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::AnalyzeAccessResponse#access_decision #access_decision} => Types::AccessDecision
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.analyze_access({
+    #     principal: { # required
+    #       data_lake_principal_identifier: "DataLakePrincipalString",
+    #     },
+    #     groups: ["ValueString"],
+    #     context_attributes: [
+    #       {
+    #         key: "ContextAttributeKey",
+    #         value: "ContextAttributeValue",
+    #         provider_type: "IAM", # accepts IAM, IDP
+    #       },
+    #     ],
+    #     resource: { # required
+    #       any_resource: {
+    #         catalog_id: "CatalogIdString",
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
+    #       },
+    #       catalog: {
+    #         id: "CatalogIdString",
+    #       },
+    #       database: {
+    #         catalog_id: "CatalogIdString",
+    #         name: "NameString", # required
+    #       },
+    #       table: {
+    #         catalog_id: "CatalogIdString",
+    #         database_name: "NameString", # required
+    #         name: "NameString",
+    #         table_wildcard: {
+    #         },
+    #       },
+    #       table_with_columns: {
+    #         catalog_id: "CatalogIdString",
+    #         database_name: "NameString", # required
+    #         name: "NameString", # required
+    #         column_names: ["NameString"],
+    #         column_wildcard: {
+    #           excluded_column_names: ["NameString"],
+    #         },
+    #       },
+    #       data_location: {
+    #         catalog_id: "CatalogIdString",
+    #         resource_arn: "ResourceArnString", # required
+    #       },
+    #       data_cells_filter: {
+    #         table_catalog_id: "CatalogIdString",
+    #         database_name: "NameString",
+    #         table_name: "NameString",
+    #         name: "NameString",
+    #       },
+    #       lf_tag: {
+    #         catalog_id: "CatalogIdString",
+    #         tag_key: "NameString", # required
+    #         tag_values: ["LFTagValue"], # required
+    #       },
+    #       lf_tag_policy: {
+    #         catalog_id: "CatalogIdString",
+    #         resource_type: "DATABASE", # required, accepts DATABASE, TABLE
+    #         expression: [
+    #           {
+    #             tag_key: "LFTagKey", # required
+    #             tag_values: ["LFTagValue"], # required
+    #           },
+    #         ],
+    #         expression_name: "NameString",
+    #       },
+    #       lf_tag_expression: {
+    #         catalog_id: "CatalogIdString",
+    #         name: "NameString", # required
+    #       },
+    #       rls_policy: {
+    #         catalog_id: "CatalogIdString",
+    #         name: "NameString", # required
+    #       },
+    #       user_defined_function: {
+    #         catalog_id: "CatalogIdString",
+    #         database_name: "NameString", # required
+    #         name: "NameString",
+    #         user_defined_function_wildcard: {
+    #         },
+    #       },
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.access_decision.principal.data_lake_principal_identifier #=> String
+    #   resp.access_decision.authorized_actions #=> Array
+    #   resp.access_decision.authorized_actions[0] #=> String, one of "ALL", "SELECT", "ALTER", "DROP", "DELETE", "INSERT", "DESCRIBE", "CREATE_DATABASE", "CREATE_TABLE", "DATA_LOCATION_ACCESS", "CREATE_LF_TAG", "ASSOCIATE", "GRANT_WITH_LF_TAG_EXPRESSION", "CREATE_LF_TAG_EXPRESSION", "CREATE_CATALOG", "SUPER_USER", "EXECUTE"
+    #   resp.access_decision.select_action_details.authorized_columns #=> Array
+    #   resp.access_decision.select_action_details.authorized_columns[0] #=> String
+    #   resp.access_decision.select_action_details.row_filter.filter_expression #=> String
+    #   resp.access_decision.select_action_details.cell_filters #=> Array
+    #   resp.access_decision.select_action_details.cell_filters[0].column_name #=> String
+    #   resp.access_decision.select_action_details.cell_filters[0].row_filter_expression #=> String
+    #   resp.access_decision.contributing_grants #=> Array
+    #   resp.access_decision.contributing_grants[0].principal.data_lake_principal_identifier #=> String
+    #   resp.access_decision.contributing_grants[0].resource.any_resource.catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.any_resource.resource_type #=> String, one of "TABLE", "ALL"
+    #   resp.access_decision.contributing_grants[0].resource.catalog.id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.database.catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.database.name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.table.catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.table.database_name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.table.name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.table_with_columns.catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.table_with_columns.database_name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.table_with_columns.name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.table_with_columns.column_names #=> Array
+    #   resp.access_decision.contributing_grants[0].resource.table_with_columns.column_names[0] #=> String
+    #   resp.access_decision.contributing_grants[0].resource.table_with_columns.column_wildcard.excluded_column_names #=> Array
+    #   resp.access_decision.contributing_grants[0].resource.table_with_columns.column_wildcard.excluded_column_names[0] #=> String
+    #   resp.access_decision.contributing_grants[0].resource.data_location.catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.data_location.resource_arn #=> String
+    #   resp.access_decision.contributing_grants[0].resource.data_cells_filter.table_catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.data_cells_filter.database_name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.data_cells_filter.table_name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.data_cells_filter.name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag.catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag.tag_key #=> String
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag.tag_values #=> Array
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag.tag_values[0] #=> String
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag_policy.catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag_policy.resource_type #=> String, one of "DATABASE", "TABLE"
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag_policy.expression #=> Array
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag_policy.expression[0].tag_key #=> String
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag_policy.expression[0].tag_values #=> Array
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag_policy.expression[0].tag_values[0] #=> String
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag_policy.expression_name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag_expression.catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.lf_tag_expression.name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.rls_policy.catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.rls_policy.name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.user_defined_function.catalog_id #=> String
+    #   resp.access_decision.contributing_grants[0].resource.user_defined_function.database_name #=> String
+    #   resp.access_decision.contributing_grants[0].resource.user_defined_function.name #=> String
+    #   resp.access_decision.contributing_grants[0].actions #=> Array
+    #   resp.access_decision.contributing_grants[0].actions[0] #=> String, one of "ALL", "SELECT", "ALTER", "DROP", "DELETE", "INSERT", "DESCRIBE", "CREATE_DATABASE", "CREATE_TABLE", "DATA_LOCATION_ACCESS", "CREATE_LF_TAG", "ASSOCIATE", "GRANT_WITH_LF_TAG_EXPRESSION", "CREATE_LF_TAG_EXPRESSION", "CREATE_CATALOG", "SUPER_USER", "EXECUTE"
+    #   resp.access_decision.contributing_grants[0].issuing_source #=> String
+    #   resp.access_decision.contributing_grants[0].condition.expression #=> String
+    #   resp.access_decision.contributing_rls_policies #=> Array
+    #   resp.access_decision.contributing_rls_policies[0].principal.data_lake_principal_identifier #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.any_resource.catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.any_resource.resource_type #=> String, one of "TABLE", "ALL"
+    #   resp.access_decision.contributing_rls_policies[0].resource.catalog.id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.database.catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.database.name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.table.catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.table.database_name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.table.name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.table_with_columns.catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.table_with_columns.database_name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.table_with_columns.name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.table_with_columns.column_names #=> Array
+    #   resp.access_decision.contributing_rls_policies[0].resource.table_with_columns.column_names[0] #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.table_with_columns.column_wildcard.excluded_column_names #=> Array
+    #   resp.access_decision.contributing_rls_policies[0].resource.table_with_columns.column_wildcard.excluded_column_names[0] #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.data_location.catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.data_location.resource_arn #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.data_cells_filter.table_catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.data_cells_filter.database_name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.data_cells_filter.table_name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.data_cells_filter.name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag.catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag.tag_key #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag.tag_values #=> Array
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag.tag_values[0] #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag_policy.catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag_policy.resource_type #=> String, one of "DATABASE", "TABLE"
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag_policy.expression #=> Array
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag_policy.expression[0].tag_key #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag_policy.expression[0].tag_values #=> Array
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag_policy.expression[0].tag_values[0] #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag_policy.expression_name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag_expression.catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.lf_tag_expression.name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.rls_policy.catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.rls_policy.name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.user_defined_function.catalog_id #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.user_defined_function.database_name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].resource.user_defined_function.name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].policy_name #=> String
+    #   resp.access_decision.contributing_rls_policies[0].issuing_source #=> String
+    #   resp.access_decision.contributing_rls_policies[0].condition.expression #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/AnalyzeAccess AWS API Documentation
+    #
+    # @overload analyze_access(params = {})
+    # @param [Hash] params ({})
+    def analyze_access(params = {}, options = {})
+      req = build_request(:analyze_access, params)
       req.send_request(options)
     end
 
@@ -711,7 +931,7 @@ module Aws::LakeFormation
     #     resource: { # required
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -825,7 +1045,7 @@ module Aws::LakeFormation
     #         resource: {
     #           any_resource: {
     #             catalog_id: "CatalogIdString",
-    #             resource_type: "TABLE", # required, accepts TABLE
+    #             resource_type: "TABLE", # required, accepts TABLE, ALL
     #           },
     #           catalog: {
     #             id: "CatalogIdString",
@@ -907,7 +1127,7 @@ module Aws::LakeFormation
     #   resp.failures[0].request_entry.id #=> String
     #   resp.failures[0].request_entry.principal.data_lake_principal_identifier #=> String
     #   resp.failures[0].request_entry.resource.any_resource.catalog_id #=> String
-    #   resp.failures[0].request_entry.resource.any_resource.resource_type #=> String, one of "TABLE"
+    #   resp.failures[0].request_entry.resource.any_resource.resource_type #=> String, one of "TABLE", "ALL"
     #   resp.failures[0].request_entry.resource.catalog.id #=> String
     #   resp.failures[0].request_entry.resource.database.catalog_id #=> String
     #   resp.failures[0].request_entry.resource.database.name #=> String
@@ -991,7 +1211,7 @@ module Aws::LakeFormation
     #         resource: {
     #           any_resource: {
     #             catalog_id: "CatalogIdString",
-    #             resource_type: "TABLE", # required, accepts TABLE
+    #             resource_type: "TABLE", # required, accepts TABLE, ALL
     #           },
     #           catalog: {
     #             id: "CatalogIdString",
@@ -1073,7 +1293,7 @@ module Aws::LakeFormation
     #   resp.failures[0].request_entry.id #=> String
     #   resp.failures[0].request_entry.principal.data_lake_principal_identifier #=> String
     #   resp.failures[0].request_entry.resource.any_resource.catalog_id #=> String
-    #   resp.failures[0].request_entry.resource.any_resource.resource_type #=> String, one of "TABLE"
+    #   resp.failures[0].request_entry.resource.any_resource.resource_type #=> String, one of "TABLE", "ALL"
     #   resp.failures[0].request_entry.resource.catalog.id #=> String
     #   resp.failures[0].request_entry.resource.database.catalog_id #=> String
     #   resp.failures[0].request_entry.resource.database.name #=> String
@@ -1409,7 +1629,7 @@ module Aws::LakeFormation
     #     resource: { # required
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -1683,7 +1903,7 @@ module Aws::LakeFormation
     #     resource: { # required
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -2017,7 +2237,7 @@ module Aws::LakeFormation
     #     resource: { # required
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -2239,6 +2459,9 @@ module Aws::LakeFormation
     #   resp.data_lake_settings.external_data_filtering_allow_list[0].data_lake_principal_identifier #=> String
     #   resp.data_lake_settings.authorized_session_tag_value_list #=> Array
     #   resp.data_lake_settings.authorized_session_tag_value_list[0] #=> String
+    #   resp.data_lake_settings.idp_settings.scope #=> Array
+    #   resp.data_lake_settings.idp_settings.scope[0].data_lake_principal_identifier #=> String
+    #   resp.data_lake_settings.idp_settings.use_iam_role_grants #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/GetDataLakeSettings AWS API Documentation
     #
@@ -2292,7 +2515,7 @@ module Aws::LakeFormation
     #   resp.permissions #=> Array
     #   resp.permissions[0].principal.data_lake_principal_identifier #=> String
     #   resp.permissions[0].resource.any_resource.catalog_id #=> String
-    #   resp.permissions[0].resource.any_resource.resource_type #=> String, one of "TABLE"
+    #   resp.permissions[0].resource.any_resource.resource_type #=> String, one of "TABLE", "ALL"
     #   resp.permissions[0].resource.catalog.id #=> String
     #   resp.permissions[0].resource.database.catalog_id #=> String
     #   resp.permissions[0].resource.database.name #=> String
@@ -2616,7 +2839,7 @@ module Aws::LakeFormation
     #     resource: { # required
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -3239,7 +3462,7 @@ module Aws::LakeFormation
     #     resource: { # required
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -3518,7 +3741,7 @@ module Aws::LakeFormation
     #     resource: {
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -3593,7 +3816,7 @@ module Aws::LakeFormation
     #
     #   resp.lake_formation_opt_ins_info_list #=> Array
     #   resp.lake_formation_opt_ins_info_list[0].resource.any_resource.catalog_id #=> String
-    #   resp.lake_formation_opt_ins_info_list[0].resource.any_resource.resource_type #=> String, one of "TABLE"
+    #   resp.lake_formation_opt_ins_info_list[0].resource.any_resource.resource_type #=> String, one of "TABLE", "ALL"
     #   resp.lake_formation_opt_ins_info_list[0].resource.catalog.id #=> String
     #   resp.lake_formation_opt_ins_info_list[0].resource.database.catalog_id #=> String
     #   resp.lake_formation_opt_ins_info_list[0].resource.database.name #=> String
@@ -3715,7 +3938,7 @@ module Aws::LakeFormation
     #     resource: {
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -3792,7 +4015,7 @@ module Aws::LakeFormation
     #   resp.principal_resource_permissions #=> Array
     #   resp.principal_resource_permissions[0].principal.data_lake_principal_identifier #=> String
     #   resp.principal_resource_permissions[0].resource.any_resource.catalog_id #=> String
-    #   resp.principal_resource_permissions[0].resource.any_resource.resource_type #=> String, one of "TABLE"
+    #   resp.principal_resource_permissions[0].resource.any_resource.resource_type #=> String, one of "TABLE", "ALL"
     #   resp.principal_resource_permissions[0].resource.catalog.id #=> String
     #   resp.principal_resource_permissions[0].resource.database.catalog_id #=> String
     #   resp.principal_resource_permissions[0].resource.database.name #=> String
@@ -3927,7 +4150,7 @@ module Aws::LakeFormation
     #     resource: {
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -4009,7 +4232,7 @@ module Aws::LakeFormation
     #   resp.rls_policy_attachments[0].policy_name #=> String
     #   resp.rls_policy_attachments[0].principal.data_lake_principal_identifier #=> String
     #   resp.rls_policy_attachments[0].resource.any_resource.catalog_id #=> String
-    #   resp.rls_policy_attachments[0].resource.any_resource.resource_type #=> String, one of "TABLE"
+    #   resp.rls_policy_attachments[0].resource.any_resource.resource_type #=> String, one of "TABLE", "ALL"
     #   resp.rls_policy_attachments[0].resource.catalog.id #=> String
     #   resp.rls_policy_attachments[0].resource.database.catalog_id #=> String
     #   resp.rls_policy_attachments[0].resource.database.name #=> String
@@ -4300,6 +4523,14 @@ module Aws::LakeFormation
     #         },
     #       ],
     #       authorized_session_tag_value_list: ["NameString"],
+    #       idp_settings: {
+    #         scope: [
+    #           {
+    #             data_lake_principal_identifier: "DataLakePrincipalString",
+    #           },
+    #         ],
+    #         use_iam_role_grants: false,
+    #       },
     #     },
     #   })
     #
@@ -4421,7 +4652,7 @@ module Aws::LakeFormation
     #     resource: { # required
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -4561,7 +4792,7 @@ module Aws::LakeFormation
     #     resource: { # required
     #       any_resource: {
     #         catalog_id: "CatalogIdString",
-    #         resource_type: "TABLE", # required, accepts TABLE
+    #         resource_type: "TABLE", # required, accepts TABLE, ALL
     #       },
     #       catalog: {
     #         id: "CatalogIdString",
@@ -5249,7 +5480,7 @@ module Aws::LakeFormation
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-lakeformation'
-      context[:gem_version] = '1.109.0'
+      context[:gem_version] = '1.110.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.676.0 (2026-12-01)
+------------------
+
+* Feature - Amazon EBS now supports multi-AZ volumes that synchronously replicate writes across two AZs, with RPO 0 and sub-10-second failover. New Adaptive Volumes (gp3a, io2a) charge only for data stored, not provisioned size, so you can size for growth. Adds TRIM support for all volume types.
+
 1.675.0 (2026-11-29)
 ------------------
 

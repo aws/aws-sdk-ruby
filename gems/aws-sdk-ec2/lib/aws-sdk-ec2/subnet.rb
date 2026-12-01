@@ -386,11 +386,20 @@ module Aws::EC2
     #           iops: 1,
     #           snapshot_id: "SnapshotId",
     #           volume_size: 1,
-    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #           kms_key_id: "String",
     #           throughput: 1,
     #           outpost_arn: "String",
     #           availability_zone: "String",
+    #           multi_availability_zone_configuration: {
+    #             configuration_type: "multi-az-1", # accepts multi-az-1
+    #             standby_availability_zones: [
+    #               {
+    #                 availability_zone: "SupplementaryAvailabilityZoneName",
+    #                 availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #               },
+    #             ],
+    #           },
     #           encrypted: false,
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",

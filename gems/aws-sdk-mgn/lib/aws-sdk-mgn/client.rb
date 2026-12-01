@@ -1026,14 +1026,14 @@ module Aws::Mgn
     #     boot_mode: "LEGACY_BIOS", # accepts LEGACY_BIOS, UEFI, USE_SOURCE
     #     small_volume_max_size: 1,
     #     small_volume_conf: {
-    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard
+    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard, gp3a, io2a
     #       iops: 1,
     #       throughput: 1,
     #       volume_initialization_rate: 1,
     #       delete_on_termination: false,
     #     },
     #     large_volume_conf: {
-    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard
+    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard, gp3a, io2a
     #       iops: 1,
     #       throughput: 1,
     #       volume_initialization_rate: 1,
@@ -1076,12 +1076,12 @@ module Aws::Mgn
     #   resp.licensing.os_byol #=> Boolean
     #   resp.boot_mode #=> String, one of "LEGACY_BIOS", "UEFI", "USE_SOURCE"
     #   resp.small_volume_max_size #=> Integer
-    #   resp.small_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard"
+    #   resp.small_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard", "gp3a", "io2a"
     #   resp.small_volume_conf.iops #=> Integer
     #   resp.small_volume_conf.throughput #=> Integer
     #   resp.small_volume_conf.volume_initialization_rate #=> Integer
     #   resp.small_volume_conf.delete_on_termination #=> Boolean
-    #   resp.large_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard"
+    #   resp.large_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard", "gp3a", "io2a"
     #   resp.large_volume_conf.iops #=> Integer
     #   resp.large_volume_conf.throughput #=> Integer
     #   resp.large_volume_conf.volume_initialization_rate #=> Integer
@@ -2063,12 +2063,12 @@ module Aws::Mgn
     #   resp.items[0].licensing.os_byol #=> Boolean
     #   resp.items[0].boot_mode #=> String, one of "LEGACY_BIOS", "UEFI", "USE_SOURCE"
     #   resp.items[0].small_volume_max_size #=> Integer
-    #   resp.items[0].small_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard"
+    #   resp.items[0].small_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard", "gp3a", "io2a"
     #   resp.items[0].small_volume_conf.iops #=> Integer
     #   resp.items[0].small_volume_conf.throughput #=> Integer
     #   resp.items[0].small_volume_conf.volume_initialization_rate #=> Integer
     #   resp.items[0].small_volume_conf.delete_on_termination #=> Boolean
-    #   resp.items[0].large_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard"
+    #   resp.items[0].large_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard", "gp3a", "io2a"
     #   resp.items[0].large_volume_conf.iops #=> Integer
     #   resp.items[0].large_volume_conf.throughput #=> Integer
     #   resp.items[0].large_volume_conf.volume_initialization_rate #=> Integer
@@ -2744,12 +2744,12 @@ module Aws::Mgn
     #
     #   resp.source_server_id #=> String
     #   resp.small_volume_max_size #=> Integer
-    #   resp.small_volume_configuration.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard"
+    #   resp.small_volume_configuration.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard", "gp3a", "io2a"
     #   resp.small_volume_configuration.iops #=> Integer
     #   resp.small_volume_configuration.throughput #=> Integer
     #   resp.small_volume_configuration.volume_initialization_rate #=> Integer
     #   resp.small_volume_configuration.delete_on_termination #=> String, one of "ENABLED", "DISABLED"
-    #   resp.large_volume_configuration.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard"
+    #   resp.large_volume_configuration.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard", "gp3a", "io2a"
     #   resp.large_volume_configuration.iops #=> Integer
     #   resp.large_volume_configuration.throughput #=> Integer
     #   resp.large_volume_configuration.volume_initialization_rate #=> Integer
@@ -7475,14 +7475,14 @@ module Aws::Mgn
     #     account_id: "AccountID",
     #     small_volume_max_size: 1,
     #     small_volume_configuration: {
-    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard
+    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard, gp3a, io2a
     #       iops: 1,
     #       throughput: 1,
     #       volume_initialization_rate: 1,
     #       delete_on_termination: "ENABLED", # accepts ENABLED, DISABLED
     #     },
     #     large_volume_configuration: {
-    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard
+    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard, gp3a, io2a
     #       iops: 1,
     #       throughput: 1,
     #       volume_initialization_rate: 1,
@@ -7494,12 +7494,12 @@ module Aws::Mgn
     #
     #   resp.source_server_id #=> String
     #   resp.small_volume_max_size #=> Integer
-    #   resp.small_volume_configuration.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard"
+    #   resp.small_volume_configuration.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard", "gp3a", "io2a"
     #   resp.small_volume_configuration.iops #=> Integer
     #   resp.small_volume_configuration.throughput #=> Integer
     #   resp.small_volume_configuration.volume_initialization_rate #=> Integer
     #   resp.small_volume_configuration.delete_on_termination #=> String, one of "ENABLED", "DISABLED"
-    #   resp.large_volume_configuration.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard"
+    #   resp.large_volume_configuration.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard", "gp3a", "io2a"
     #   resp.large_volume_configuration.iops #=> Integer
     #   resp.large_volume_configuration.throughput #=> Integer
     #   resp.large_volume_configuration.volume_initialization_rate #=> Integer
@@ -7635,14 +7635,14 @@ module Aws::Mgn
     #     boot_mode: "LEGACY_BIOS", # accepts LEGACY_BIOS, UEFI, USE_SOURCE
     #     small_volume_max_size: 1,
     #     small_volume_conf: {
-    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard
+    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard, gp3a, io2a
     #       iops: 1,
     #       throughput: 1,
     #       volume_initialization_rate: 1,
     #       delete_on_termination: false,
     #     },
     #     large_volume_conf: {
-    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard
+    #       volume_type: "io1", # accepts io1, io2, gp3, gp2, st1, sc1, standard, gp3a, io2a
     #       iops: 1,
     #       throughput: 1,
     #       volume_initialization_rate: 1,
@@ -7685,12 +7685,12 @@ module Aws::Mgn
     #   resp.licensing.os_byol #=> Boolean
     #   resp.boot_mode #=> String, one of "LEGACY_BIOS", "UEFI", "USE_SOURCE"
     #   resp.small_volume_max_size #=> Integer
-    #   resp.small_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard"
+    #   resp.small_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard", "gp3a", "io2a"
     #   resp.small_volume_conf.iops #=> Integer
     #   resp.small_volume_conf.throughput #=> Integer
     #   resp.small_volume_conf.volume_initialization_rate #=> Integer
     #   resp.small_volume_conf.delete_on_termination #=> Boolean
-    #   resp.large_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard"
+    #   resp.large_volume_conf.volume_type #=> String, one of "io1", "io2", "gp3", "gp2", "st1", "sc1", "standard", "gp3a", "io2a"
     #   resp.large_volume_conf.iops #=> Integer
     #   resp.large_volume_conf.throughput #=> Integer
     #   resp.large_volume_conf.volume_initialization_rate #=> Integer
@@ -8765,7 +8765,7 @@ module Aws::Mgn
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-mgn'
-      context[:gem_version] = '1.90.0'
+      context[:gem_version] = '1.91.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

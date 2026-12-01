@@ -268,6 +268,7 @@ module Aws
             'AgentRegistryControl' => 'agent-registry-control',
             'Amplify' => 'amplify',
             'AmplifyBackend' => 'amplifybackend',
+            'AmplifyGen3' => 'amplifygen3',
             'AmplifyUIBuilder' => 'amplifyuibuilder',
             'ApiGatewayManagementApi' => 'execute-api',
             'ApiGatewayV2' => 'apigateway',

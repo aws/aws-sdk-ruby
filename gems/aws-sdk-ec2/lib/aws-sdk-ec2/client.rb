@@ -3932,6 +3932,9 @@ module Aws::EC2
     #   * {Types::VolumeAttachment#associated_resource #associated_resource} => String
     #   * {Types::VolumeAttachment#instance_owning_service #instance_owning_service} => String
     #   * {Types::VolumeAttachment#ebs_card_index #ebs_card_index} => Integer
+    #   * {Types::VolumeAttachment#availability_zone #availability_zone} => String
+    #   * {Types::VolumeAttachment#availability_zone_id #availability_zone_id} => String
+    #   * {Types::VolumeAttachment#trim_state #trim_state} => String
     #   * {Types::VolumeAttachment#volume_id #volume_id} => String
     #   * {Types::VolumeAttachment#instance_id #instance_id} => String
     #   * {Types::VolumeAttachment#device #device} => String
@@ -3974,6 +3977,9 @@ module Aws::EC2
     #   resp.associated_resource #=> String
     #   resp.instance_owning_service #=> String
     #   resp.ebs_card_index #=> Integer
+    #   resp.availability_zone #=> String
+    #   resp.availability_zone_id #=> String
+    #   resp.trim_state #=> String, one of "enabled", "disabled"
     #   resp.volume_id #=> String
     #   resp.instance_id #=> String
     #   resp.device #=> String
@@ -6063,18 +6069,22 @@ module Aws::EC2
     #
     # @option params [Integer] :iops
     #   The number of I/O operations per second (IOPS) to provision for the
-    #   volume copy. Required for `io1` and `io2` volumes. Optional for `gp3`
-    #   volumes. Omit for all other volume types. Full provisioned IOPS
-    #   performance can be achieved only once the volume copy is fully
-    #   initialized.
+    #   volume copy. Required for `io1`, `io2`, and `io2a` volumes. Optional
+    #   for `gp3` and `gp3a` volumes. Omit for all other volume types. Full
+    #   provisioned IOPS performance can be achieved only once the volume copy
+    #   is fully initialized.
     #
     #   Valid ranges:
     #
     #   * gp3: `3,000 `(*default*)` - 80,000` IOPS
     #
+    #   * gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+    #
     #   * io1: `100 - 64,000` IOPS
     #
     #   * io2: `100 - 256,000` IOPS
+    #
+    #   * io2a: `100 - 256,000` IOPS
     #
     #   <note markdown="1"> [ Instances built on the Nitro System][1] can support up to 256,000
     #   IOPS. Other instances can support up to 32,000 IOPS.
@@ -6096,9 +6106,13 @@ module Aws::EC2
     #
     #   * gp3: `65,536` GiB
     #
+    #   * gp3a: `65,536` GiB
+    #
     #   * io1: `16,384` GiB
     #
     #   * io2: `65,536` GiB
+    #
+    #   * io2a: `65,536` GiB
     #
     #   * st1 and sc1: `16,384` GiB
     #
@@ -6121,8 +6135,8 @@ module Aws::EC2
     #   Indicates whether to enable Amazon EBS Multi-Attach for the volume
     #   copy. If you enable Multi-Attach, you can attach the volume to up to
     #   16 Nitro instances in the same Availability Zone simultaneously.
-    #   Supported with `io1` and `io2` volumes only. For more information, see
-    #   [ Amazon EBS Multi-Attach][1].
+    #   Supported with `io1`, `io2`, and `io2a` volumes only. For more
+    #   information, see [ Amazon EBS Multi-Attach][1].
     #
     #
     #
@@ -6130,8 +6144,8 @@ module Aws::EC2
     #
     # @option params [Integer] :throughput
     #   The throughput to provision for the volume copy, in MiB/s. Supported
-    #   for `gp3` volumes only. Omit for all other volume types. Full
-    #   provisioned throughput performance can be achieved only once the
+    #   for `gp3` and `gp3a` volumes only. Omit for all other volume types.
+    #   Full provisioned throughput performance can be achieved only once the
     #   volume copy is fully initialized.
     #
     #   Valid Range: `125 - 2000` MiB/s
@@ -6175,7 +6189,7 @@ module Aws::EC2
     #     source_volume_id: "VolumeId", # required
     #     iops: 1,
     #     size: 1,
-    #     volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #     volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #     dry_run: false,
     #     tag_specifications: [
     #       {
@@ -6205,7 +6219,7 @@ module Aws::EC2
     #   resp.volumes[0].tags #=> Array
     #   resp.volumes[0].tags[0].key #=> String
     #   resp.volumes[0].tags[0].value #=> String
-    #   resp.volumes[0].volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.volumes[0].volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.volumes[0].fast_restored #=> Boolean
     #   resp.volumes[0].multi_attach_enabled #=> Boolean
     #   resp.volumes[0].throughput #=> Integer
@@ -6216,6 +6230,11 @@ module Aws::EC2
     #   resp.volumes[0].volume_initialization_rate #=> Integer
     #   resp.volumes[0].volume_arn #=> String
     #   resp.volumes[0].owner_id #=> String
+    #   resp.volumes[0].multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.volumes[0].multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.volumes[0].multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.volumes[0].multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.volumes[0].trim_on_attach #=> String, one of "enabled", "disabled"
     #   resp.volumes[0].volume_id #=> String
     #   resp.volumes[0].size #=> Integer
     #   resp.volumes[0].snapshot_id #=> String
@@ -6227,6 +6246,9 @@ module Aws::EC2
     #   resp.volumes[0].attachments[0].associated_resource #=> String
     #   resp.volumes[0].attachments[0].instance_owning_service #=> String
     #   resp.volumes[0].attachments[0].ebs_card_index #=> Integer
+    #   resp.volumes[0].attachments[0].availability_zone #=> String
+    #   resp.volumes[0].attachments[0].availability_zone_id #=> String
+    #   resp.volumes[0].attachments[0].trim_state #=> String, one of "enabled", "disabled"
     #   resp.volumes[0].attachments[0].volume_id #=> String
     #   resp.volumes[0].attachments[0].instance_id #=> String
     #   resp.volumes[0].attachments[0].device #=> String
@@ -8900,7 +8922,16 @@ module Aws::EC2
     #                   kms_key_id: "KmsKeyId",
     #                   snapshot_id: "SnapshotId",
     #                   volume_size: 1,
-    #                   volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #                   volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
+    #                   multi_availability_zone_configuration: {
+    #                     configuration_type: "multi-az-1", # accepts multi-az-1
+    #                     standby_availability_zones: [
+    #                       {
+    #                         availability_zone: "SupplementaryAvailabilityZoneName",
+    #                         availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #                       },
+    #                     ],
+    #                   },
     #                 },
     #                 no_device: "String",
     #               },
@@ -9078,7 +9109,11 @@ module Aws::EC2
     #   resp.errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
+    #   resp.errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].no_device #=> String
     #   resp.errors[0].launch_template_and_overrides.overrides.availability_zone_id #=> String
     #   resp.errors[0].lifecycle #=> String, one of "spot", "on-demand", "interruptible-capacity-reservation", "capacity-block"
@@ -9150,7 +9185,11 @@ module Aws::EC2
     #   resp.instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
+    #   resp.instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].no_device #=> String
     #   resp.instances[0].launch_template_and_overrides.overrides.availability_zone_id #=> String
     #   resp.instances[0].lifecycle #=> String, one of "spot", "on-demand", "interruptible-capacity-reservation", "capacity-block"
@@ -9688,11 +9727,20 @@ module Aws::EC2
     #           iops: 1,
     #           snapshot_id: "SnapshotId",
     #           volume_size: 1,
-    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #           kms_key_id: "String",
     #           throughput: 1,
     #           outpost_arn: "String",
     #           availability_zone: "String",
+    #           multi_availability_zone_configuration: {
+    #             configuration_type: "multi-az-1", # accepts multi-az-1
+    #             standby_availability_zones: [
+    #               {
+    #                 availability_zone: "SupplementaryAvailabilityZoneName",
+    #                 availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #               },
+    #             ],
+    #           },
     #           encrypted: false,
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
@@ -11746,10 +11794,19 @@ module Aws::EC2
     #             kms_key_id: "KmsKeyId",
     #             snapshot_id: "SnapshotId",
     #             volume_size: 1,
-    #             volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #             volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #             throughput: 1,
     #             volume_initialization_rate: 1,
     #             ebs_card_index: 1,
+    #             multi_availability_zone_configuration: {
+    #               configuration_type: "multi-az-1", # accepts multi-az-1
+    #               standby_availability_zones: [
+    #                 {
+    #                   availability_zone: "SupplementaryAvailabilityZoneName",
+    #                   availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #                 },
+    #               ],
+    #             },
     #           },
     #           no_device: "String",
     #         },
@@ -12204,10 +12261,19 @@ module Aws::EC2
     #             kms_key_id: "KmsKeyId",
     #             snapshot_id: "SnapshotId",
     #             volume_size: 1,
-    #             volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #             volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #             throughput: 1,
     #             volume_initialization_rate: 1,
     #             ebs_card_index: 1,
+    #             multi_availability_zone_configuration: {
+    #               configuration_type: "multi-az-1", # accepts multi-az-1
+    #               standby_availability_zones: [
+    #                 {
+    #                   availability_zone: "SupplementaryAvailabilityZoneName",
+    #                   availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #                 },
+    #               ],
+    #             },
     #           },
     #           no_device: "String",
     #         },
@@ -12483,10 +12549,14 @@ module Aws::EC2
     #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.throughput #=> Integer
     #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.launch_template_version.launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.launch_template_version.launch_template_data.block_device_mappings[0].no_device #=> String
     #   resp.launch_template_version.launch_template_data.network_interfaces #=> Array
     #   resp.launch_template_version.launch_template_data.network_interfaces[0].associate_carrier_ip_address #=> Boolean
@@ -20900,7 +20970,7 @@ module Aws::EC2
     # [3]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-volume.html
     #
     # @option params [String] :availability_zone
-    #   The ID of the Availability Zone in which to create the volume. For
+    #   The name of the Availability Zone in which to create the volume. For
     #   example, `us-east-1a`.
     #
     #   Either `AvailabilityZone` or `AvailabilityZoneId` must be specified,
@@ -20931,16 +21001,20 @@ module Aws::EC2
     #
     # @option params [Integer] :iops
     #   The number of I/O operations per second (IOPS) to provision for the
-    #   volume. Required for `io1` and `io2` volumes. Optional for `gp3`
-    #   volumes. Omit for all other volume types.
+    #   volume. Required for `io1`, `io2`, and `io2a` volumes. Optional for
+    #   `gp3` and `gp3a` volumes. Omit for all other volume types.
     #
     #   Valid ranges:
     #
     #   * gp3: `3,000 `(*default*)` - 80,000` IOPS
     #
+    #   * gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+    #
     #   * io1: `100 - 64,000` IOPS
     #
     #   * io2: `100 - 256,000` IOPS
+    #
+    #   * io2a: `100 - 256,000` IOPS
     #
     #   <note markdown="1"> [ Instances built on the Nitro System][1] can support up to 256,000
     #   IOPS. Other instances can support up to 32,000 IOPS.
@@ -20994,9 +21068,13 @@ module Aws::EC2
     #
     #   * gp3: `1 - 65,536` GiB
     #
+    #   * gp3a: `1 - 65,536` GiB
+    #
     #   * io1: `4 - 16,384` GiB
     #
     #   * io2: `4 - 65,536` GiB
+    #
+    #   * io2a: `4 - 65,536` GiB
     #
     #   * st1 and sc1: `125 - 16,384` GiB
     #
@@ -21011,7 +21089,11 @@ module Aws::EC2
     #
     #   * General Purpose SSD: `gp2` \| `gp3`
     #
+    #   * General Purpose Adaptive SSD: `gp3a`
+    #
     #   * Provisioned IOPS SSD: `io1` \| `io2`
+    #
+    #   * Provisioned IOPS Adaptive SSD: `io2a`
     #
     #   * Throughput Optimized HDD: `st1`
     #
@@ -21038,8 +21120,9 @@ module Aws::EC2
     #   Indicates whether to enable Amazon EBS Multi-Attach. If you enable
     #   Multi-Attach, you can attach the volume to up to 16 [Instances built
     #   on the Nitro System][1] in the same Availability Zone. This parameter
-    #   is supported with `io1` and `io2` volumes only. For more information,
-    #   see [ Amazon EBS Multi-Attach][2] in the *Amazon EBS User Guide*.
+    #   is supported with `io1`, `io2`, and `io2a` volumes only. For more
+    #   information, see [ Amazon EBS Multi-Attach][2] in the *Amazon EBS User
+    #   Guide*.
     #
     #
     #
@@ -21048,7 +21131,7 @@ module Aws::EC2
     #
     # @option params [Integer] :throughput
     #   The throughput to provision for the volume, in MiB/s. Supported for
-    #   `gp3` volumes only. Omit for all other volume types.
+    #   `gp3` and `gp3a` volumes only. Omit for all other volume types.
     #
     #   Valid Range: `125 - 2000` MiB/s
     #
@@ -21099,6 +21182,37 @@ module Aws::EC2
     # @option params [Types::OperatorRequest] :operator
     #   Reserved for internal use.
     #
+    # @option params [Types::MultiAvailabilityZoneVolumeConfigurationRequest] :multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration for the volume. To create a
+    #   Multi-Availability Zone volume, specify the configuration type and the
+    #   standby Availability Zone.
+    #
+    # @option params [String] :trim_on_attach
+    #   Specifies whether the volume reports TRIM support to the operating
+    #   system when the volume is attached to an EC2 instance. Amazon EBS
+    #   applies this intent only when the volume attaches to an EC2 instance,
+    #   and TRIM support on the volume stays the same for the life of the
+    #   attachment. To check whether an attached volume is reporting TRIM
+    #   support, use `TrimState` in the attachments of the volume using
+    #   `DescribeVolumes`. Volumes created from a snapshot don't inherit the
+    #   source volume's setting. For more information, see [Amazon EBS
+    #   TRIM][1] in the *Amazon EBS User Guide*.
+    #
+    #   If you omit this parameter, the default is `enabled` for `gp3a` and
+    #   `io2a` volumes, and `disabled` for `gp2`, `gp3`, `io1`, `io2`, `sc1`,
+    #   and `st1` volumes.
+    #
+    #   Valid values:
+    #
+    #   * `enabled`: The volume reports TRIM support to the operating system.
+    #
+    #   * `disabled`: The volume does not report TRIM support to the operating
+    #     system.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html
+    #
     # @option params [Boolean] :dry_run
     #   Checks whether you have the required permissions for the action,
     #   without actually making the request, and provides an error response.
@@ -21121,6 +21235,8 @@ module Aws::EC2
     #   * {Types::Volume#volume_initialization_rate #volume_initialization_rate} => Integer
     #   * {Types::Volume#volume_arn #volume_arn} => String
     #   * {Types::Volume#owner_id #owner_id} => String
+    #   * {Types::Volume#multi_availability_zone_configuration #multi_availability_zone_configuration} => Types::MultiAvailabilityZoneVolumeConfiguration
+    #   * {Types::Volume#trim_on_attach #trim_on_attach} => String
     #   * {Types::Volume#volume_id #volume_id} => String
     #   * {Types::Volume#size #size} => Integer
     #   * {Types::Volume#snapshot_id #snapshot_id} => String
@@ -21183,6 +21299,77 @@ module Aws::EC2
     #     volume_type: "io1", 
     #   }
     #
+    # @example Example: To create a volume that reports TRIM support
+    #
+    #   # This example creates a 100 GiB General Purpose SSD (gp3a) volume in the Availability Zone ``us-east-1a`` that reports
+    #   # TRIM support to the operating system when it is attached to an instance.
+    #
+    #   resp = client.create_volume({
+    #     availability_zone: "us-east-1a", 
+    #     size: 100, 
+    #     trim_on_attach: "enabled", 
+    #     volume_type: "gp3a", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     availability_zone: "us-east-1a", 
+    #     availability_zone_id: "use1-az1", 
+    #     create_time: Time.parse("2026-11-23T18:52:32.724Z"), 
+    #     iops: 3000, 
+    #     multi_attach_enabled: false, 
+    #     size: 100, 
+    #     snapshot_id: "", 
+    #     state: "creating", 
+    #     throughput: 125, 
+    #     trim_on_attach: "enabled", 
+    #     volume_id: "vol-1234567890abcdef0", 
+    #     volume_type: "gp3a", 
+    #   }
+    #
+    # @example Example: To create a Multi-AZ volume
+    #
+    #   # This example creates a 100 GiB General Purpose SSD (gp3) Multi-AZ volume with its active replica in the Availability
+    #   # Zone ``us-east-1a`` and its standby replica in the Availability Zone ``us-east-1b``.
+    #
+    #   resp = client.create_volume({
+    #     availability_zone: "us-east-1a", 
+    #     multi_availability_zone_configuration: {
+    #       configuration_type: "multi-az-1", 
+    #       standby_availability_zones: [
+    #         {
+    #           availability_zone: "us-east-1b", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #     size: 100, 
+    #     volume_type: "gp3", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     availability_zone: "us-east-1a", 
+    #     availability_zone_id: "use1-az1", 
+    #     create_time: Time.parse("2026-11-11T18:52:32.724Z"), 
+    #     iops: 3000, 
+    #     multi_attach_enabled: false, 
+    #     multi_availability_zone_configuration: {
+    #       configuration_type: "multi-az-1", 
+    #       standby_availability_zones: [
+    #         {
+    #           availability_zone: "us-east-1b", 
+    #           availability_zone_id: "use1-az2", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #     size: 100, 
+    #     snapshot_id: "", 
+    #     state: "creating", 
+    #     throughput: 125, 
+    #     volume_id: "vol-1234567890abcdef0", 
+    #     volume_type: "gp3", 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_volume({
@@ -21194,7 +21381,7 @@ module Aws::EC2
     #     outpost_arn: "String",
     #     size: 1,
     #     snapshot_id: "SnapshotId",
-    #     volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #     volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #     tag_specifications: [
     #       {
     #         resource_type: "capacity-reservation", # accepts capacity-reservation, client-vpn-endpoint, customer-gateway, carrier-gateway, coip-pool, declarative-policies-report, dedicated-host, dhcp-options, egress-only-internet-gateway, elastic-ip, elastic-gpu, export-image-task, export-instance-task, fca-policy, fleet, fpga-image, host-reservation, image, image-usage-report, import-image-task, import-snapshot-task, instance, instance-event-window, internet-gateway, ipam, ipam-pool, ipam-scope, ipv4pool-ec2, ipv6pool-ec2, key-pair, launch-template, local-gateway, local-gateway-route-table, local-gateway-virtual-interface, local-gateway-virtual-interface-group, local-gateway-route-table-vpc-association, local-gateway-route-table-virtual-interface-group-association, natgateway, network-acl, network-interface, network-insights-analysis, network-insights-path, network-insights-access-scope, network-insights-access-scope-analysis, outpost-lag, placement-group, prefix-list, replace-root-volume-task, reserved-instances, route-table, security-group, security-group-rule, service-link-virtual-interface, snapshot, spot-fleet-request, spot-instances-request, subnet, subnet-cidr-reservation, traffic-mirror-filter, traffic-mirror-session, traffic-mirror-target, transit-gateway, transit-gateway-attachment, transit-gateway-connect-peer, transit-gateway-multicast-domain, transit-gateway-policy-table, transit-gateway-metering-policy, transit-gateway-route-table, transit-gateway-route-table-announcement, volume, vpc, vpc-endpoint, vpc-endpoint-connection, vpc-endpoint-service, vpc-endpoint-service-permission, vpc-peering-connection, vpn-connection, vpn-gateway, vpc-flow-log, capacity-reservation-fleet, traffic-mirror-filter-rule, vpc-endpoint-connection-device-type, verified-access-instance, verified-access-group, verified-access-endpoint, verified-access-policy, verified-access-trust-provider, vpn-connection-device-type, vpc-block-public-access-exclusion, vpc-encryption-control, route-server, route-server-endpoint, route-server-peer, ipam-resource-discovery, ipam-resource-discovery-association, instance-connect-endpoint, verified-access-endpoint-target, ipam-external-resource-verification-token, capacity-block, mac-modification-task, ipam-prefix-list-resolver, ipam-policy, ipam-prefix-list-resolver-target, ipam-internet-registry-association, secondary-interface, secondary-network, secondary-subnet, capacity-manager-data-export, vpn-concentrator, ipam-pool-allocation, capacity-reservation-cancellation-quote, application-status-check, capacity-reservation-modification-quote, secondary-network-acl, secondary-network-acl-association, metric-category, virtual-edge-network-gateway, virtual-edge-network-gateway-route-table, virtual-edge-network-gateway-route-table-association, virtual-edge-network-route-server-peer
@@ -21213,6 +21400,16 @@ module Aws::EC2
     #     operator: {
     #       principal: "String",
     #     },
+    #     multi_availability_zone_configuration: {
+    #       configuration_type: "multi-az-1", # accepts multi-az-1
+    #       standby_availability_zones: [
+    #         {
+    #           availability_zone: "SupplementaryAvailabilityZoneName",
+    #           availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #         },
+    #       ],
+    #     },
+    #     trim_on_attach: "enabled", # accepts enabled, disabled
     #     dry_run: false,
     #   })
     #
@@ -21225,7 +21422,7 @@ module Aws::EC2
     #   resp.tags #=> Array
     #   resp.tags[0].key #=> String
     #   resp.tags[0].value #=> String
-    #   resp.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.fast_restored #=> Boolean
     #   resp.multi_attach_enabled #=> Boolean
     #   resp.throughput #=> Integer
@@ -21236,6 +21433,11 @@ module Aws::EC2
     #   resp.volume_initialization_rate #=> Integer
     #   resp.volume_arn #=> String
     #   resp.owner_id #=> String
+    #   resp.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.trim_on_attach #=> String, one of "enabled", "disabled"
     #   resp.volume_id #=> String
     #   resp.size #=> Integer
     #   resp.snapshot_id #=> String
@@ -21247,6 +21449,9 @@ module Aws::EC2
     #   resp.attachments[0].associated_resource #=> String
     #   resp.attachments[0].instance_owning_service #=> String
     #   resp.attachments[0].ebs_card_index #=> Integer
+    #   resp.attachments[0].availability_zone #=> String
+    #   resp.attachments[0].availability_zone_id #=> String
+    #   resp.attachments[0].trim_state #=> String, one of "enabled", "disabled"
     #   resp.attachments[0].volume_id #=> String
     #   resp.attachments[0].instance_id #=> String
     #   resp.attachments[0].device #=> String
@@ -33804,7 +34009,11 @@ module Aws::EC2
     #   resp.fleets[0].launch_template_configs[0].overrides[0].block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.fleets[0].launch_template_configs[0].overrides[0].block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.fleets[0].launch_template_configs[0].overrides[0].block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.fleets[0].launch_template_configs[0].overrides[0].block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.fleets[0].launch_template_configs[0].overrides[0].block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
+    #   resp.fleets[0].launch_template_configs[0].overrides[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.fleets[0].launch_template_configs[0].overrides[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.fleets[0].launch_template_configs[0].overrides[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.fleets[0].launch_template_configs[0].overrides[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.fleets[0].launch_template_configs[0].overrides[0].block_device_mappings[0].no_device #=> String
     #   resp.fleets[0].launch_template_configs[0].overrides[0].availability_zone_id #=> String
     #   resp.fleets[0].target_capacity_specification.total_target_capacity #=> Integer
@@ -33906,7 +34115,11 @@ module Aws::EC2
     #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
+    #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.block_device_mappings[0].no_device #=> String
     #   resp.fleets[0].errors[0].launch_template_and_overrides.overrides.availability_zone_id #=> String
     #   resp.fleets[0].errors[0].lifecycle #=> String, one of "spot", "on-demand", "interruptible-capacity-reservation", "capacity-block"
@@ -33978,7 +34191,11 @@ module Aws::EC2
     #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
+    #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.block_device_mappings[0].no_device #=> String
     #   resp.fleets[0].instances[0].launch_template_and_overrides.overrides.availability_zone_id #=> String
     #   resp.fleets[0].instances[0].lifecycle #=> String, one of "spot", "on-demand", "interruptible-capacity-reservation", "capacity-block"
@@ -34910,11 +35127,15 @@ module Aws::EC2
     #   resp.block_device_mappings[0].ebs.iops #=> Integer
     #   resp.block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.block_device_mappings[0].ebs.throughput #=> Integer
     #   resp.block_device_mappings[0].ebs.outpost_arn #=> String
     #   resp.block_device_mappings[0].ebs.availability_zone #=> String
+    #   resp.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.block_device_mappings[0].ebs.encrypted #=> Boolean
     #   resp.block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.block_device_mappings[0].ebs.availability_zone_id #=> String
@@ -35365,8 +35586,8 @@ module Aws::EC2
     #     EBS volume, in GiB.
     #
     #   * `block-device-mapping.volume-type` - The volume type of the Amazon
-    #     EBS volume (`io1` \| `io2` \| `gp2` \| `gp3` \| `sc1 `\| `st1` \|
-    #     `standard`).
+    #     EBS volume (`io1` \| `io2` \| `io2a` \| `gp2` \| `gp3` \| `gp3a` \|
+    #     `sc1 `\| `st1` \| `standard`).
     #
     #   * `block-device-mapping.encrypted` - A Boolean that indicates whether
     #     the Amazon EBS volume is encrypted.
@@ -35629,11 +35850,15 @@ module Aws::EC2
     #   resp.images[0].block_device_mappings[0].ebs.iops #=> Integer
     #   resp.images[0].block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.images[0].block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.images[0].block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.images[0].block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.images[0].block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.images[0].block_device_mappings[0].ebs.throughput #=> Integer
     #   resp.images[0].block_device_mappings[0].ebs.outpost_arn #=> String
     #   resp.images[0].block_device_mappings[0].ebs.availability_zone #=> String
+    #   resp.images[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.images[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.images[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.images[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.images[0].block_device_mappings[0].ebs.encrypted #=> Boolean
     #   resp.images[0].block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.images[0].block_device_mappings[0].ebs.availability_zone_id #=> String
@@ -36013,6 +36238,11 @@ module Aws::EC2
     #   resp.block_device_mappings[0].ebs.operator.principal #=> String
     #   resp.block_device_mappings[0].ebs.operator.hidden_by_default #=> Boolean
     #   resp.block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.block_device_mappings[0].ebs.trim_state #=> String, one of "enabled", "disabled"
     #   resp.disable_api_termination.value #=> Boolean
     #   resp.ena_support.value #=> Boolean
     #   resp.enclave_options.enabled #=> Boolean
@@ -38299,6 +38529,11 @@ module Aws::EC2
     #   resp.reservations[0].instances[0].block_device_mappings[0].ebs.operator.principal #=> String
     #   resp.reservations[0].instances[0].block_device_mappings[0].ebs.operator.hidden_by_default #=> Boolean
     #   resp.reservations[0].instances[0].block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.reservations[0].instances[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.reservations[0].instances[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.reservations[0].instances[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.reservations[0].instances[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.reservations[0].instances[0].block_device_mappings[0].ebs.trim_state #=> String, one of "enabled", "disabled"
     #   resp.reservations[0].instances[0].client_token #=> String
     #   resp.reservations[0].instances[0].ebs_optimized #=> Boolean
     #   resp.reservations[0].instances[0].ena_support #=> Boolean
@@ -40020,10 +40255,14 @@ module Aws::EC2
     #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.throughput #=> Integer
     #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.launch_template_versions[0].launch_template_data.block_device_mappings[0].no_device #=> String
     #   resp.launch_template_versions[0].launch_template_data.network_interfaces #=> Array
     #   resp.launch_template_versions[0].launch_template_data.network_interfaces[0].associate_carrier_ip_address #=> Boolean
@@ -48146,11 +48385,15 @@ module Aws::EC2
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.iops #=> Integer
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.throughput #=> Integer
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.outpost_arn #=> String
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.availability_zone #=> String
+    #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.encrypted #=> Boolean
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.availability_zone_id #=> String
@@ -48431,9 +48674,10 @@ module Aws::EC2
     #     volume, in GiB.
     #
     #   * `launch.block-device-mapping.volume-type` - The type of EBS volume:
-    #     `gp2` or `gp3` for General Purpose SSD, `io1` or `io2` for
-    #     Provisioned IOPS SSD, `st1` for Throughput Optimized HDD, `sc1` for
-    #     Cold HDD, or `standard` for Magnetic.
+    #     `gp2` or `gp3` for General Purpose SSD, `gp3a` for General Purpose
+    #     Adaptive SSD, `io1` or `io2` for Provisioned IOPS SSD, `io2a` for
+    #     Provisioned IOPS Adaptive SSD, `st1` for Throughput Optimized HDD,
+    #     `sc1` for Cold HDD, or `standard` for Magnetic.
     #
     #   * `launch.group-id` - The ID of the security group for the instance.
     #
@@ -48620,11 +48864,15 @@ module Aws::EC2
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.iops #=> Integer
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.throughput #=> Integer
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.outpost_arn #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.availability_zone #=> String
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.encrypted #=> Boolean
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.availability_zone_id #=> String
@@ -52900,6 +53148,95 @@ module Aws::EC2
     #     ], 
     #   }
     #
+    # @example Example: To describe the status of a Multi-AZ volume
+    #
+    #   # This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0``. The Multi-AZ status details show
+    #   # that the data on the standby replica is in sync with the active replica and that the volume is ready to fail over.
+    #
+    #   resp = client.describe_volume_status({
+    #     volume_ids: [
+    #       "vol-1234567890abcdef0", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     volume_statuses: [
+    #       {
+    #         actions: [
+    #         ], 
+    #         availability_zone: "us-east-1a", 
+    #         availability_zone_id: "use1-az1", 
+    #         events: [
+    #         ], 
+    #         multi_availability_zone_status_details: {
+    #           failover_readiness: "ready", 
+    #           replication_data_state: "in-sync", 
+    #         }, 
+    #         volume_id: "vol-1234567890abcdef0", 
+    #         volume_status: {
+    #           details: [
+    #             {
+    #               name: "io-enabled", 
+    #               status: "passed", 
+    #             }, 
+    #             {
+    #               name: "io-performance", 
+    #               status: "not-applicable", 
+    #             }, 
+    #           ], 
+    #           status: "ok", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Example: To describe the status of a Multi-AZ volume that is catching up
+    #
+    #   # This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0`` while data written to the active
+    #   # replica during an out-of-sync period is being replicated to the standby replica. The volume is not ready to fail over
+    #   # until the catch-up completes.
+    #
+    #   resp = client.describe_volume_status({
+    #     volume_ids: [
+    #       "vol-1234567890abcdef0", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     volume_statuses: [
+    #       {
+    #         actions: [
+    #         ], 
+    #         availability_zone: "us-east-1a", 
+    #         availability_zone_id: "use1-az1", 
+    #         events: [
+    #         ], 
+    #         multi_availability_zone_status_details: {
+    #           catchup_progress: 40, 
+    #           catchup_total_bytes: 10737418240, 
+    #           failover_readiness: "not-ready", 
+    #           replication_data_state: "catching-up", 
+    #         }, 
+    #         volume_id: "vol-1234567890abcdef0", 
+    #         volume_status: {
+    #           details: [
+    #             {
+    #               name: "io-enabled", 
+    #               status: "passed", 
+    #             }, 
+    #             {
+    #               name: "io-performance", 
+    #               status: "not-applicable", 
+    #             }, 
+    #           ], 
+    #           status: "ok", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.describe_volume_status({
@@ -52949,6 +53286,10 @@ module Aws::EC2
     #   resp.volume_statuses[0].operator.managed #=> Boolean
     #   resp.volume_statuses[0].operator.principal #=> String
     #   resp.volume_statuses[0].operator.hidden_by_default #=> Boolean
+    #   resp.volume_statuses[0].multi_availability_zone_status_details.replication_data_state #=> String, one of "in-sync", "out-of-sync", "catching-up", "insufficient-data"
+    #   resp.volume_statuses[0].multi_availability_zone_status_details.failover_readiness #=> String, one of "ready", "not-ready", "insufficient-data"
+    #   resp.volume_statuses[0].multi_availability_zone_status_details.catchup_progress #=> Integer
+    #   resp.volume_statuses[0].multi_availability_zone_status_details.catchup_total_bytes #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVolumeStatus AWS API Documentation
     #
@@ -53059,8 +53400,8 @@ module Aws::EC2
     #
     #   * `volume-id` - The volume ID.
     #
-    #   * `volume-type` - The Amazon EBS volume type (`gp2` \| `gp3` \| `io1`
-    #     \| `io2` \| `st1` \| `sc1`\| `standard`)
+    #   * `volume-type` - The Amazon EBS volume type (`gp2` \| `gp3` \| `gp3a`
+    #     \| `io1` \| `io2` \| `io2a` \| `st1` \| `sc1`\| `standard`)
     #
     # @option params [String] :next_token
     #   The token returned from a previous paginated request. Pagination
@@ -53163,6 +53504,91 @@ module Aws::EC2
     #     ], 
     #   }
     #
+    # @example Example: To describe the TRIM setting and state of a volume
+    #
+    #   # This example describes the volume ``vol-1234567890abcdef0``. The response shows the volume's TrimOnAttach setting and
+    #   # the TrimState of its attachment to the instance ``i-1234567890abcdef0``.
+    #
+    #   resp = client.describe_volumes({
+    #     volume_ids: [
+    #       "vol-1234567890abcdef0", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     volumes: [
+    #       {
+    #         attachments: [
+    #           {
+    #             attach_time: Time.parse("2026-11-23T19:02:11.000Z"), 
+    #             delete_on_termination: false, 
+    #             device: "/dev/sdf", 
+    #             instance_id: "i-1234567890abcdef0", 
+    #             state: "attached", 
+    #             trim_state: "enabled", 
+    #             volume_id: "vol-1234567890abcdef0", 
+    #           }, 
+    #         ], 
+    #         availability_zone: "us-east-1a", 
+    #         availability_zone_id: "use1-az1", 
+    #         create_time: Time.parse("2026-11-23T18:52:32.724Z"), 
+    #         encrypted: false, 
+    #         iops: 3000, 
+    #         multi_attach_enabled: false, 
+    #         size: 100, 
+    #         snapshot_id: "", 
+    #         state: "in-use", 
+    #         throughput: 125, 
+    #         trim_on_attach: "enabled", 
+    #         volume_id: "vol-1234567890abcdef0", 
+    #         volume_type: "gp3a", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Example: To describe a Multi-AZ volume
+    #
+    #   # This example describes the Multi-AZ volume ``vol-1234567890abcdef0``. The response includes the volume's Multi-AZ
+    #   # configuration, which lists its standby Availability Zone.
+    #
+    #   resp = client.describe_volumes({
+    #     volume_ids: [
+    #       "vol-1234567890abcdef0", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     volumes: [
+    #       {
+    #         attachments: [
+    #         ], 
+    #         availability_zone: "us-east-1a", 
+    #         availability_zone_id: "use1-az1", 
+    #         create_time: Time.parse("2026-11-11T18:52:32.724Z"), 
+    #         encrypted: false, 
+    #         iops: 3000, 
+    #         multi_attach_enabled: false, 
+    #         multi_availability_zone_configuration: {
+    #           configuration_type: "multi-az-1", 
+    #           standby_availability_zones: [
+    #             {
+    #               availability_zone: "us-east-1b", 
+    #               availability_zone_id: "use1-az2", 
+    #             }, 
+    #           ], 
+    #         }, 
+    #         size: 100, 
+    #         snapshot_id: "", 
+    #         state: "available", 
+    #         throughput: 125, 
+    #         volume_id: "vol-1234567890abcdef0", 
+    #         volume_type: "gp3", 
+    #       }, 
+    #     ], 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.describe_volumes({
@@ -53190,7 +53616,7 @@ module Aws::EC2
     #   resp.volumes[0].tags #=> Array
     #   resp.volumes[0].tags[0].key #=> String
     #   resp.volumes[0].tags[0].value #=> String
-    #   resp.volumes[0].volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.volumes[0].volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.volumes[0].fast_restored #=> Boolean
     #   resp.volumes[0].multi_attach_enabled #=> Boolean
     #   resp.volumes[0].throughput #=> Integer
@@ -53201,6 +53627,11 @@ module Aws::EC2
     #   resp.volumes[0].volume_initialization_rate #=> Integer
     #   resp.volumes[0].volume_arn #=> String
     #   resp.volumes[0].owner_id #=> String
+    #   resp.volumes[0].multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.volumes[0].multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.volumes[0].multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.volumes[0].multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.volumes[0].trim_on_attach #=> String, one of "enabled", "disabled"
     #   resp.volumes[0].volume_id #=> String
     #   resp.volumes[0].size #=> Integer
     #   resp.volumes[0].snapshot_id #=> String
@@ -53212,6 +53643,9 @@ module Aws::EC2
     #   resp.volumes[0].attachments[0].associated_resource #=> String
     #   resp.volumes[0].attachments[0].instance_owning_service #=> String
     #   resp.volumes[0].attachments[0].ebs_card_index #=> Integer
+    #   resp.volumes[0].attachments[0].availability_zone #=> String
+    #   resp.volumes[0].attachments[0].availability_zone_id #=> String
+    #   resp.volumes[0].attachments[0].trim_state #=> String, one of "enabled", "disabled"
     #   resp.volumes[0].attachments[0].volume_id #=> String
     #   resp.volumes[0].attachments[0].instance_id #=> String
     #   resp.volumes[0].attachments[0].device #=> String
@@ -53266,7 +53700,8 @@ module Aws::EC2
     #   * `original-size` - The original size of the volume, in GiB.
     #
     #   * `original-volume-type` - The original volume type of the volume
-    #     (standard \| io1 \| io2 \| gp2 \| sc1 \| st1).
+    #     (standard \| io1 \| io2 \| io2a \| gp2 \| gp3 \| gp3a \| sc1 \|
+    #     st1).
     #
     #   * `originalMultiAttachEnabled` - Indicates whether Multi-Attach
     #     support was enabled (true \| false).
@@ -53278,7 +53713,8 @@ module Aws::EC2
     #   * `target-size` - The target size of the volume, in GiB.
     #
     #   * `target-volume-type` - The target volume type of the volume
-    #     (standard \| io1 \| io2 \| gp2 \| sc1 \| st1).
+    #     (standard \| io1 \| io2 \| io2a \| gp2 \| gp3 \| gp3a \| sc1 \|
+    #     st1).
     #
     #   * `targetMultiAttachEnabled` - Indicates whether Multi-Attach support
     #     is to be enabled (true \| false).
@@ -53310,6 +53746,95 @@ module Aws::EC2
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
+    #
+    # @example Example: To describe a modification of the TRIM setting of a volume
+    #
+    #   # This example describes the modification that changed the TrimOnAttach setting of the volume ``vol-1234567890abcdef0``
+    #   # from ``enabled`` to ``disabled``.
+    #
+    #   resp = client.describe_volumes_modifications({
+    #     volume_ids: [
+    #       "vol-1234567890abcdef0", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     volumes_modifications: [
+    #       {
+    #         end_time: Time.parse("2026-11-23T20:16:37.000Z"), 
+    #         modification_state: "completed", 
+    #         original_iops: 3000, 
+    #         original_multi_attach_enabled: false, 
+    #         original_size: 100, 
+    #         original_throughput: 125, 
+    #         original_trim_on_attach: "enabled", 
+    #         original_volume_type: "gp3a", 
+    #         progress: 100, 
+    #         start_time: Time.parse("2026-11-23T20:15:10.000Z"), 
+    #         target_iops: 3000, 
+    #         target_multi_attach_enabled: false, 
+    #         target_size: 100, 
+    #         target_throughput: 125, 
+    #         target_trim_on_attach: "disabled", 
+    #         target_volume_type: "gp3a", 
+    #         volume_id: "vol-1234567890abcdef0", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Example: To describe a modification of a Multi-AZ volume
+    #
+    #   # This example describes the modification that moved the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0``
+    #   # from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.
+    #
+    #   resp = client.describe_volumes_modifications({
+    #     volume_ids: [
+    #       "vol-1234567890abcdef0", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     volumes_modifications: [
+    #       {
+    #         end_time: Time.parse("2026-11-11T20:42:37.000Z"), 
+    #         modification_state: "completed", 
+    #         original_iops: 3000, 
+    #         original_multi_attach_enabled: false, 
+    #         original_multi_availability_zone_configuration: {
+    #           configuration_type: "multi-az-1", 
+    #           standby_availability_zones: [
+    #             {
+    #               availability_zone: "us-east-1b", 
+    #               availability_zone_id: "use1-az2", 
+    #             }, 
+    #           ], 
+    #         }, 
+    #         original_size: 100, 
+    #         original_throughput: 125, 
+    #         original_volume_type: "gp3", 
+    #         progress: 100, 
+    #         start_time: Time.parse("2026-11-11T20:15:10.000Z"), 
+    #         target_iops: 3000, 
+    #         target_multi_attach_enabled: false, 
+    #         target_multi_availability_zone_configuration: {
+    #           configuration_type: "multi-az-1", 
+    #           standby_availability_zones: [
+    #             {
+    #               availability_zone: "us-east-1c", 
+    #               availability_zone_id: "use1-az4", 
+    #             }, 
+    #           ], 
+    #         }, 
+    #         target_size: 100, 
+    #         target_throughput: 125, 
+    #         target_volume_type: "gp3", 
+    #         volume_id: "vol-1234567890abcdef0", 
+    #       }, 
+    #     ], 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.describe_volumes_modifications({
@@ -53335,12 +53860,12 @@ module Aws::EC2
     #   resp.volumes_modifications[0].status_message #=> String
     #   resp.volumes_modifications[0].target_size #=> Integer
     #   resp.volumes_modifications[0].target_iops #=> Integer
-    #   resp.volumes_modifications[0].target_volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.volumes_modifications[0].target_volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.volumes_modifications[0].target_throughput #=> Integer
     #   resp.volumes_modifications[0].target_multi_attach_enabled #=> Boolean
     #   resp.volumes_modifications[0].original_size #=> Integer
     #   resp.volumes_modifications[0].original_iops #=> Integer
-    #   resp.volumes_modifications[0].original_volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.volumes_modifications[0].original_volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.volumes_modifications[0].original_throughput #=> Integer
     #   resp.volumes_modifications[0].original_multi_attach_enabled #=> Boolean
     #   resp.volumes_modifications[0].progress #=> Integer
@@ -53349,6 +53874,16 @@ module Aws::EC2
     #   resp.volumes_modifications[0].operator.managed #=> Boolean
     #   resp.volumes_modifications[0].operator.principal #=> String
     #   resp.volumes_modifications[0].operator.hidden_by_default #=> Boolean
+    #   resp.volumes_modifications[0].original_multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.volumes_modifications[0].original_multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.volumes_modifications[0].original_multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.volumes_modifications[0].original_multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.volumes_modifications[0].target_multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.volumes_modifications[0].target_multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.volumes_modifications[0].target_multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.volumes_modifications[0].target_multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.volumes_modifications[0].target_trim_on_attach #=> String, one of "enabled", "disabled"
+    #   resp.volumes_modifications[0].original_trim_on_attach #=> String, one of "enabled", "disabled"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DescribeVolumesModifications AWS API Documentation
     #
@@ -55598,6 +56133,9 @@ module Aws::EC2
     #   * {Types::VolumeAttachment#associated_resource #associated_resource} => String
     #   * {Types::VolumeAttachment#instance_owning_service #instance_owning_service} => String
     #   * {Types::VolumeAttachment#ebs_card_index #ebs_card_index} => Integer
+    #   * {Types::VolumeAttachment#availability_zone #availability_zone} => String
+    #   * {Types::VolumeAttachment#availability_zone_id #availability_zone_id} => String
+    #   * {Types::VolumeAttachment#trim_state #trim_state} => String
     #   * {Types::VolumeAttachment#volume_id #volume_id} => String
     #   * {Types::VolumeAttachment#instance_id #instance_id} => String
     #   * {Types::VolumeAttachment#device #device} => String
@@ -55638,6 +56176,9 @@ module Aws::EC2
     #   resp.associated_resource #=> String
     #   resp.instance_owning_service #=> String
     #   resp.ebs_card_index #=> Integer
+    #   resp.availability_zone #=> String
+    #   resp.availability_zone_id #=> String
+    #   resp.trim_state #=> String, one of "enabled", "disabled"
     #   resp.volume_id #=> String
     #   resp.instance_id #=> String
     #   resp.device #=> String
@@ -59719,6 +60260,105 @@ module Aws::EC2
       req.send_request(options)
     end
 
+    # Initiates a failover for a single Multi-Availability Zone (Multi-AZ)
+    # EBS volume, or fails over all Multi-AZ volumes that are attached to an
+    # instance and have their active replica in the instance's Availability
+    # Zone. During a failover, EBS promotes the standby replica to the
+    # active replica. After the failover, the volume's active and standby
+    # Availability Zones are swapped.
+    #
+    # Specify either a `VolumeId` or an `InstanceId`:
+    #
+    # * `VolumeId`: Fails over the specified volume.
+    #
+    # * `InstanceId`: Fails over all Multi-AZ volumes that are attached to
+    #   the instance and have their active replica in the instance's
+    #   Availability Zone. The following attached volumes are not failed
+    #   over:
+    #
+    #   * Volumes that are not Multi-AZ volumes.
+    #
+    #   * Multi-AZ volumes whose standby replica is in the instance's
+    #     Availability Zone.
+    #   When you specify `InstanceId`, all of the volumes fail over
+    #   together, and the failover is crash-consistent across all of the
+    #   volumes. The failover is atomic: either all of the volumes fail
+    #   over, or none of them do.
+    #
+    # @option params [String] :volume_id
+    #   The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's
+    #   active replica must be in the Availability Zone specified by
+    #   `SourceActiveAvailabilityZone` or `SourceActiveAvailabilityZoneId`.
+    #
+    #   Either `VolumeId` or `InstanceId` must be specified, but not both.
+    #
+    # @option params [String] :instance_id
+    #   The ID of the instance. The instance must be in the Availability Zone
+    #   specified by `SourceActiveAvailabilityZone` or
+    #   `SourceActiveAvailabilityZoneId`. EBS fails over all Multi-AZ volumes
+    #   that are attached to the instance and have their active replica in the
+    #   specified Availability Zone.
+    #
+    #   Either `VolumeId` or `InstanceId` must be specified, but not both.
+    #
+    # @option params [String] :source_active_availability_zone
+    #   The name of the Availability Zone that the volume's active replica is
+    #   in, or that the instance is in. For example, `us-east-1a`.
+    #
+    #   Either `SourceActiveAvailabilityZone` or
+    #   `SourceActiveAvailabilityZoneId` must be specified, but not both.
+    #
+    # @option params [String] :source_active_availability_zone_id
+    #   The ID of the Availability Zone that the volume's active replica is
+    #   in, or that the instance is in. For example, `use1-az1`.
+    #
+    #   Either `SourceActiveAvailabilityZone` or
+    #   `SourceActiveAvailabilityZoneId` must be specified, but not both.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #
+    # @return [Types::FailoverVolumesResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::FailoverVolumesResult#volume_failovers #volume_failovers} => Array&lt;Types::VolumeFailoverInfo&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.failover_volumes({
+    #     volume_id: "VolumeId",
+    #     instance_id: "InstanceIdWithVolumeResolver",
+    #     source_active_availability_zone: "SupplementaryAvailabilityZoneName",
+    #     source_active_availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.volume_failovers #=> Array
+    #   resp.volume_failovers[0].volume_id #=> String
+    #   resp.volume_failovers[0].source_active_availability_zone #=> String
+    #   resp.volume_failovers[0].source_active_availability_zone_id #=> String
+    #   resp.volume_failovers[0].source_standby_availability_zones #=> Array
+    #   resp.volume_failovers[0].source_standby_availability_zones[0].availability_zone #=> String
+    #   resp.volume_failovers[0].source_standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.volume_failovers[0].target_active_availability_zone #=> String
+    #   resp.volume_failovers[0].target_active_availability_zone_id #=> String
+    #   resp.volume_failovers[0].target_standby_availability_zones #=> Array
+    #   resp.volume_failovers[0].target_standby_availability_zones[0].availability_zone #=> String
+    #   resp.volume_failovers[0].target_standby_availability_zones[0].availability_zone_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/FailoverVolumes AWS API Documentation
+    #
+    # @overload failover_volumes(params = {})
+    # @param [Hash] params ({})
+    def failover_volumes(params = {}, options = {})
+      req = build_request(:failover_volumes, params)
+      req.send_request(options)
+    end
+
     # Returns the currently negotiated security parameters for an active VPN
     # tunnel, including IKE version, DH groups, encryption algorithms, and
     # integrity algorithms.
@@ -63297,10 +63937,14 @@ module Aws::EC2
     #   resp.launch_template_data.block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.launch_template_data.block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.launch_template_data.block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.launch_template_data.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.launch_template_data.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.launch_template_data.block_device_mappings[0].ebs.throughput #=> Integer
     #   resp.launch_template_data.block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.launch_template_data.block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.launch_template_data.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.launch_template_data.block_device_mappings[0].no_device #=> String
     #   resp.launch_template_data.network_interfaces #=> Array
     #   resp.launch_template_data.network_interfaces[0].associate_carrier_ip_address #=> Boolean
@@ -66982,7 +67626,7 @@ module Aws::EC2
     #
     #   resp.volumes #=> Array
     #   resp.volumes[0].volume_id #=> String
-    #   resp.volumes[0].volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.volumes[0].volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.volumes[0].state #=> String, one of "creating", "available", "in-use", "deleting", "deleted", "error"
     #   resp.volumes[0].size #=> Integer
     #   resp.volumes[0].iops #=> Integer
@@ -66998,6 +67642,10 @@ module Aws::EC2
     #   resp.volumes[0].create_time #=> Time
     #   resp.volumes[0].recycle_bin_enter_time #=> Time
     #   resp.volumes[0].recycle_bin_exit_time #=> Time
+    #   resp.volumes[0].multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.volumes[0].multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.volumes[0].multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.volumes[0].multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ListVolumesInRecycleBin AWS API Documentation
@@ -68276,7 +68924,16 @@ module Aws::EC2
     #                   kms_key_id: "KmsKeyId",
     #                   snapshot_id: "SnapshotId",
     #                   volume_size: 1,
-    #                   volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #                   volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
+    #                   multi_availability_zone_configuration: {
+    #                     configuration_type: "multi-az-1", # accepts multi-az-1
+    #                     standby_availability_zones: [
+    #                       {
+    #                         availability_zone: "SupplementaryAvailabilityZoneName",
+    #                         availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #                       },
+    #                     ],
+    #                   },
     #                 },
     #                 no_device: "String",
     #               },
@@ -74009,9 +74666,13 @@ module Aws::EC2
     #
     #   * `gp3`: 1 - 65,536 GiB
     #
+    #   * `gp3a`: 1 - 65,536 GiB
+    #
     #   * `io1`: 4 - 16,384 GiB
     #
     #   * `io2`: 4 - 65,536 GiB
+    #
+    #   * `io2a`: 4 - 65,536 GiB
     #
     #   * `st1` and `sc1`: 125 - 16,384 GiB
     #
@@ -74031,15 +74692,19 @@ module Aws::EC2
     #
     # @option params [Integer] :iops
     #   The target IOPS rate of the volume. This parameter is valid only for
-    #   `gp3`, `io1`, and `io2` volumes.
+    #   `gp3`, `gp3a`, `io1`, `io2`, and `io2a` volumes.
     #
     #   The following are the supported values for each volume type:
     #
     #   * `gp3`: 3,000 - 80,000 IOPS
     #
+    #   * `gp3a`: 1,000 - 80,000 IOPS
+    #
     #   * `io1`: 100 - 64,000 IOPS
     #
     #   * `io2`: 100 - 256,000 IOPS
+    #
+    #   * `io2a`: 100 - 256,000 IOPS
     #
     #   <note markdown="1"> [ Instances built on the Nitro System][1] can support up to 256,000
     #   IOPS. Other instances can support up to 32,000 IOPS.
@@ -74047,8 +74712,8 @@ module Aws::EC2
     #    </note>
     #
     #   Default: The existing value is retained if you keep the same volume
-    #   type. If you change the volume type to `io1`, `io2`, or `gp3`, the
-    #   default is 3,000.
+    #   type. If you change the volume type to `io1`, `io2`, `io2a`, `gp3`, or
+    #   `gp3a`, the default is 3,000.
     #
     #
     #
@@ -74056,10 +74721,10 @@ module Aws::EC2
     #
     # @option params [Integer] :throughput
     #   The target throughput of the volume, in MiB/s. This parameter is valid
-    #   only for `gp3` volumes. The maximum value is 2,000.
+    #   only for `gp3` and `gp3a` volumes. The maximum value is 2,000.
     #
     #   Default: The existing value is retained if the source and target
-    #   volume type is `gp3`. Otherwise, the default value is 125.
+    #   volume type is `gp3` or `gp3a`. Otherwise, the default value is 125.
     #
     #   Valid Range: Minimum value of 125. Maximum value of 2,000.
     #
@@ -74067,17 +74732,191 @@ module Aws::EC2
     #   Specifies whether to enable Amazon EBS Multi-Attach. If you enable
     #   Multi-Attach, you can attach the volume to up to 16 [ Nitro-based
     #   instances][1] in the same Availability Zone. This parameter is
-    #   supported with `io1` and `io2` volumes only. For more information, see
-    #   [ Amazon EBS Multi-Attach][2] in the *Amazon EBS User Guide*.
+    #   supported with `io1`, `io2`, and `io2a` volumes only. For more
+    #   information, see [ Amazon EBS Multi-Attach][2] in the *Amazon EBS User
+    #   Guide*.
     #
     #
     #
     #   [1]: https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html
     #   [2]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html
     #
+    # @option params [Types::MultiAvailabilityZoneVolumeConfigurationModifyRequest] :multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration for the volume. To move the
+    #   standby replica to a different Availability Zone, specify the new
+    #   standby Availability Zone in `StandbyAvailabilityZones`.
+    #
+    # @option params [String] :trim_on_attach
+    #   Specifies whether the volume reports TRIM support to the operating
+    #   system when the volume is attached to an EC2 instance. Amazon EBS
+    #   applies this intent only when the volume attaches to an EC2 instance,
+    #   and TRIM support on the volume stays the same for the life of the
+    #   attachment. To check whether an attached volume is reporting TRIM
+    #   support, use `TrimState` in the attachments of the volume using
+    #   `DescribeVolumes`. Volumes created from a snapshot don't inherit the
+    #   source volume's setting. For more information, see [Amazon EBS
+    #   TRIM][1] in the *Amazon EBS User Guide*.
+    #
+    #   If you use `ModifyVolume` to change this setting, you must detach and
+    #   reattach the volume to the EC2 instance.
+    #
+    #   Valid values:
+    #
+    #   * `enabled`: The volume reports TRIM support to the operating system.
+    #
+    #   * `disabled`: The volume does not report TRIM support to the operating
+    #     system.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html
+    #
     # @return [Types::ModifyVolumeResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::ModifyVolumeResult#volume_modification #volume_modification} => Types::VolumeModification
+    #
+    #
+    # @example Example: To change the TRIM setting of a volume
+    #
+    #   # This example changes the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` to ``disabled``. The new setting
+    #   # applies the next time the volume is attached to an instance.
+    #
+    #   resp = client.modify_volume({
+    #     trim_on_attach: "disabled", 
+    #     volume_id: "vol-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     volume_modification: {
+    #       modification_state: "modifying", 
+    #       original_iops: 3000, 
+    #       original_multi_attach_enabled: false, 
+    #       original_size: 100, 
+    #       original_throughput: 125, 
+    #       original_trim_on_attach: "enabled", 
+    #       original_volume_type: "gp3a", 
+    #       progress: 0, 
+    #       start_time: Time.parse("2026-11-23T20:15:10.000Z"), 
+    #       target_iops: 3000, 
+    #       target_multi_attach_enabled: false, 
+    #       target_size: 100, 
+    #       target_throughput: 125, 
+    #       target_trim_on_attach: "disabled", 
+    #       target_volume_type: "gp3a", 
+    #       volume_id: "vol-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Example: To move the standby replica of a Multi-AZ volume to a different Availability Zone
+    #
+    #   # This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone
+    #   # ``us-east-1b`` to the Availability Zone ``us-east-1c``.
+    #
+    #   resp = client.modify_volume({
+    #     multi_availability_zone_configuration: {
+    #       standby_availability_zones: [
+    #         {
+    #           availability_zone: "us-east-1c", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #     volume_id: "vol-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     volume_modification: {
+    #       modification_state: "modifying", 
+    #       original_iops: 3000, 
+    #       original_multi_attach_enabled: false, 
+    #       original_multi_availability_zone_configuration: {
+    #         configuration_type: "multi-az-1", 
+    #         standby_availability_zones: [
+    #           {
+    #             availability_zone: "us-east-1b", 
+    #             availability_zone_id: "use1-az2", 
+    #           }, 
+    #         ], 
+    #       }, 
+    #       original_size: 100, 
+    #       original_throughput: 125, 
+    #       original_volume_type: "gp3", 
+    #       progress: 0, 
+    #       start_time: Time.parse("2026-11-11T20:15:10.000Z"), 
+    #       target_iops: 3000, 
+    #       target_multi_attach_enabled: false, 
+    #       target_multi_availability_zone_configuration: {
+    #         configuration_type: "multi-az-1", 
+    #         standby_availability_zones: [
+    #           {
+    #             availability_zone: "us-east-1c", 
+    #             availability_zone_id: "use1-az4", 
+    #           }, 
+    #         ], 
+    #       }, 
+    #       target_size: 100, 
+    #       target_throughput: 125, 
+    #       target_volume_type: "gp3", 
+    #       volume_id: "vol-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Example: To move the standby replica of a Multi-AZ volume that is attached in its standby Availability Zone
+    #
+    #   # This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` to the Availability Zone with
+    #   # the ID ``use1-az4``. Because the volume is attached to an instance in its current standby Availability Zone, the example
+    #   # force-detaches the volume from that instance as part of the move.
+    #
+    #   resp = client.modify_volume({
+    #     multi_availability_zone_configuration: {
+    #       force_detach_standby: true, 
+    #       standby_availability_zones: [
+    #         {
+    #           availability_zone_id: "use1-az4", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #     volume_id: "vol-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     volume_modification: {
+    #       modification_state: "modifying", 
+    #       original_iops: 3000, 
+    #       original_multi_attach_enabled: false, 
+    #       original_multi_availability_zone_configuration: {
+    #         configuration_type: "multi-az-1", 
+    #         standby_availability_zones: [
+    #           {
+    #             availability_zone: "us-east-1b", 
+    #             availability_zone_id: "use1-az2", 
+    #           }, 
+    #         ], 
+    #       }, 
+    #       original_size: 100, 
+    #       original_throughput: 125, 
+    #       original_volume_type: "gp3", 
+    #       progress: 0, 
+    #       start_time: Time.parse("2026-11-11T20:15:10.000Z"), 
+    #       target_iops: 3000, 
+    #       target_multi_attach_enabled: false, 
+    #       target_multi_availability_zone_configuration: {
+    #         configuration_type: "multi-az-1", 
+    #         standby_availability_zones: [
+    #           {
+    #             availability_zone: "us-east-1c", 
+    #             availability_zone_id: "use1-az4", 
+    #           }, 
+    #         ], 
+    #       }, 
+    #       target_size: 100, 
+    #       target_throughput: 125, 
+    #       target_volume_type: "gp3", 
+    #       volume_id: "vol-1234567890abcdef0", 
+    #     }, 
+    #   }
     #
     # @example Request syntax with placeholder values
     #
@@ -74085,10 +74924,21 @@ module Aws::EC2
     #     dry_run: false,
     #     volume_id: "VolumeId", # required
     #     size: 1,
-    #     volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #     volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #     iops: 1,
     #     throughput: 1,
     #     multi_attach_enabled: false,
+    #     multi_availability_zone_configuration: {
+    #       configuration_type: "multi-az-1", # accepts multi-az-1
+    #       force_detach_standby: false,
+    #       standby_availability_zones: [
+    #         {
+    #           availability_zone: "SupplementaryAvailabilityZoneName",
+    #           availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #         },
+    #       ],
+    #     },
+    #     trim_on_attach: "enabled", # accepts enabled, disabled
     #   })
     #
     # @example Response structure
@@ -74098,12 +74948,12 @@ module Aws::EC2
     #   resp.volume_modification.status_message #=> String
     #   resp.volume_modification.target_size #=> Integer
     #   resp.volume_modification.target_iops #=> Integer
-    #   resp.volume_modification.target_volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.volume_modification.target_volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.volume_modification.target_throughput #=> Integer
     #   resp.volume_modification.target_multi_attach_enabled #=> Boolean
     #   resp.volume_modification.original_size #=> Integer
     #   resp.volume_modification.original_iops #=> Integer
-    #   resp.volume_modification.original_volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.volume_modification.original_volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.volume_modification.original_throughput #=> Integer
     #   resp.volume_modification.original_multi_attach_enabled #=> Boolean
     #   resp.volume_modification.progress #=> Integer
@@ -74112,6 +74962,16 @@ module Aws::EC2
     #   resp.volume_modification.operator.managed #=> Boolean
     #   resp.volume_modification.operator.principal #=> String
     #   resp.volume_modification.operator.hidden_by_default #=> Boolean
+    #   resp.volume_modification.original_multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.volume_modification.original_multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.volume_modification.original_multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.volume_modification.original_multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.volume_modification.target_multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.volume_modification.target_multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.volume_modification.target_multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.volume_modification.target_multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.volume_modification.target_trim_on_attach #=> String, one of "enabled", "disabled"
+    #   resp.volume_modification.original_trim_on_attach #=> String, one of "enabled", "disabled"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifyVolume AWS API Documentation
     #
@@ -77296,11 +78156,20 @@ module Aws::EC2
     #           iops: 1,
     #           snapshot_id: "SnapshotId",
     #           volume_size: 1,
-    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #           kms_key_id: "String",
     #           throughput: 1,
     #           outpost_arn: "String",
     #           availability_zone: "String",
+    #           multi_availability_zone_configuration: {
+    #             configuration_type: "multi-az-1", # accepts multi-az-1
+    #             standby_availability_zones: [
+    #               {
+    #                 availability_zone: "SupplementaryAvailabilityZoneName",
+    #                 availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #               },
+    #             ],
+    #           },
     #           encrypted: false,
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
@@ -79052,11 +79921,20 @@ module Aws::EC2
     #                 iops: 1,
     #                 snapshot_id: "SnapshotId",
     #                 volume_size: 1,
-    #                 volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #                 volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #                 kms_key_id: "String",
     #                 throughput: 1,
     #                 outpost_arn: "String",
     #                 availability_zone: "String",
+    #                 multi_availability_zone_configuration: {
+    #                   configuration_type: "multi-az-1", # accepts multi-az-1
+    #                   standby_availability_zones: [
+    #                     {
+    #                       availability_zone: "SupplementaryAvailabilityZoneName",
+    #                       availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #                     },
+    #                   ],
+    #                 },
     #                 encrypted: false,
     #                 volume_initialization_rate: 1,
     #                 availability_zone_id: "String",
@@ -79557,11 +80435,20 @@ module Aws::EC2
     #             iops: 1,
     #             snapshot_id: "SnapshotId",
     #             volume_size: 1,
-    #             volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #             volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #             kms_key_id: "String",
     #             throughput: 1,
     #             outpost_arn: "String",
     #             availability_zone: "String",
+    #             multi_availability_zone_configuration: {
+    #               configuration_type: "multi-az-1", # accepts multi-az-1
+    #               standby_availability_zones: [
+    #                 {
+    #                   availability_zone: "SupplementaryAvailabilityZoneName",
+    #                   availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #                 },
+    #               ],
+    #             },
     #             encrypted: false,
     #             volume_initialization_rate: 1,
     #             availability_zone_id: "String",
@@ -79691,11 +80578,15 @@ module Aws::EC2
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.iops #=> Integer
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.snapshot_id #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_size #=> Integer
-    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3"
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_type #=> String, one of "standard", "io1", "io2", "gp2", "sc1", "st1", "gp3", "gp3a", "io2a"
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.kms_key_id #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.throughput #=> Integer
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.outpost_arn #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.availability_zone #=> String
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.encrypted #=> Boolean
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.availability_zone_id #=> String
@@ -81315,11 +82206,20 @@ module Aws::EC2
     #           iops: 1,
     #           snapshot_id: "SnapshotId",
     #           volume_size: 1,
-    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #           kms_key_id: "String",
     #           throughput: 1,
     #           outpost_arn: "String",
     #           availability_zone: "String",
+    #           multi_availability_zone_configuration: {
+    #             configuration_type: "multi-az-1", # accepts multi-az-1
+    #             standby_availability_zones: [
+    #               {
+    #                 availability_zone: "SupplementaryAvailabilityZoneName",
+    #                 availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #               },
+    #             ],
+    #           },
     #           encrypted: false,
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
@@ -81563,6 +82463,11 @@ module Aws::EC2
     #   resp.instances[0].block_device_mappings[0].ebs.operator.principal #=> String
     #   resp.instances[0].block_device_mappings[0].ebs.operator.hidden_by_default #=> Boolean
     #   resp.instances[0].block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.instances[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
+    #   resp.instances[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones #=> Array
+    #   resp.instances[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone #=> String
+    #   resp.instances[0].block_device_mappings[0].ebs.multi_availability_zone_configuration.standby_availability_zones[0].availability_zone_id #=> String
+    #   resp.instances[0].block_device_mappings[0].ebs.trim_state #=> String, one of "enabled", "disabled"
     #   resp.instances[0].client_token #=> String
     #   resp.instances[0].ebs_optimized #=> Boolean
     #   resp.instances[0].ena_support #=> Boolean
@@ -84711,7 +85616,7 @@ module Aws::EC2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ec2'
-      context[:gem_version] = '1.675.0'
+      context[:gem_version] = '1.676.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

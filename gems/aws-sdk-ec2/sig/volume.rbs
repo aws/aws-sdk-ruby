@@ -34,7 +34,7 @@ module Aws
       def tags: () -> ::Array[Types::Tag]
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Volume.html#volume_type-instance_method
-      def volume_type: () -> ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      def volume_type: () -> ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Volume.html#fast_restored-instance_method
       def fast_restored: () -> bool
@@ -59,6 +59,12 @@ module Aws
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Volume.html#owner_id-instance_method
       def owner_id: () -> ::String
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Volume.html#multi_availability_zone_configuration-instance_method
+      def multi_availability_zone_configuration: () -> Types::MultiAvailabilityZoneVolumeConfiguration
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Volume.html#trim_on_attach-instance_method
+      def trim_on_attach: () -> ("enabled" | "disabled")
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Volume.html#size-instance_method
       def size: () -> ::Integer

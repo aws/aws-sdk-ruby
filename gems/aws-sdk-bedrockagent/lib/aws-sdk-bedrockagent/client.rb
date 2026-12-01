@@ -2343,6 +2343,22 @@ module Aws::BedrockAgent
     #   Contains details about the configuration of the vector database used
     #   for the knowledge base.
     #
+    # @option params [String] :user_context_mode_for_retrieval
+    #   Specifies the end-user identity that you want the knowledge base to
+    #   use to filter retrieval results by document access controls. If you
+    #   don't specify a value, the knowledge base uses `API_INPUT_ONLY`.
+    #
+    # @option params [Array<Types::TrustedIdentitySource>] :trusted_identity_sources
+    #   Specifies up to 5 identity sources that you want the knowledge base to
+    #   trust for identity-enhanced sessions. An identity source is an AWS IAM
+    #   Identity Center identity store or an AWS Identity and Access
+    #   Management (IAM) identity provider.
+    #
+    #   By default, the knowledge base trusts sessions from an identity store
+    #   or identity provider in your account. Use this list to also trust
+    #   identity sources in other accounts. The list applies only when
+    #   `userContextModeForRetrieval` isn't `API_INPUT_ONLY`.
+    #
     # @option params [Hash<String,String>] :tags
     #   Specify the key-value pairs for the tags that you want to attach to
     #   your knowledge base in this object.
@@ -2577,6 +2593,13 @@ module Aws::BedrockAgent
     #         index_name: "IndexName",
     #       },
     #     },
+    #     user_context_mode_for_retrieval: "API_INPUT_ONLY", # accepts API_INPUT_ONLY, IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT, IDENTITY_ENHANCED_SESSION
+    #     trusted_identity_sources: [
+    #       {
+    #         identity_store_arn: "IdentityStoreArn",
+    #         identity_provider_arn: "IdentityProviderArn",
+    #       },
+    #     ],
     #     tags: {
     #       "TagKey" => "TagValue",
     #     },
@@ -2696,6 +2719,10 @@ module Aws::BedrockAgent
     #   resp.knowledge_base.metadata_configurations[0].name #=> String
     #   resp.knowledge_base.metadata_configurations[0].type #=> String, one of "STRING", "STRING_LIST"
     #   resp.knowledge_base.metadata_configurations[0].searchability #=> String, one of "ENABLED", "DISABLED"
+    #   resp.knowledge_base.user_context_mode_for_retrieval #=> String, one of "API_INPUT_ONLY", "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT", "IDENTITY_ENHANCED_SESSION"
+    #   resp.knowledge_base.trusted_identity_sources #=> Array
+    #   resp.knowledge_base.trusted_identity_sources[0].identity_store_arn #=> String
+    #   resp.knowledge_base.trusted_identity_sources[0].identity_provider_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agent-2023-06-05/CreateKnowledgeBase AWS API Documentation
     #
@@ -5009,6 +5036,10 @@ module Aws::BedrockAgent
     #   resp.knowledge_base.metadata_configurations[0].name #=> String
     #   resp.knowledge_base.metadata_configurations[0].type #=> String, one of "STRING", "STRING_LIST"
     #   resp.knowledge_base.metadata_configurations[0].searchability #=> String, one of "ENABLED", "DISABLED"
+    #   resp.knowledge_base.user_context_mode_for_retrieval #=> String, one of "API_INPUT_ONLY", "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT", "IDENTITY_ENHANCED_SESSION"
+    #   resp.knowledge_base.trusted_identity_sources #=> Array
+    #   resp.knowledge_base.trusted_identity_sources[0].identity_store_arn #=> String
+    #   resp.knowledge_base.trusted_identity_sources[0].identity_provider_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agent-2023-06-05/GetKnowledgeBase AWS API Documentation
     #
@@ -8270,6 +8301,21 @@ module Aws::BedrockAgent
     #   no longer searchable. An empty list removes all configurations. If you
     #   don't specify a list, the existing configurations don't change.
     #
+    # @option params [String] :user_context_mode_for_retrieval
+    #   Specifies the end-user identity that you want the knowledge base to
+    #   use to filter retrieval results by document access controls. If you
+    #   don't specify a value, the knowledge base keeps its current value.
+    #
+    # @option params [Array<Types::TrustedIdentitySource>] :trusted_identity_sources
+    #   Specifies up to 5 identity sources that you want the knowledge base to
+    #   trust for identity-enhanced sessions. An identity source is an AWS IAM
+    #   Identity Center identity store or an AWS Identity and Access
+    #   Management (IAM) identity provider.
+    #
+    #   The list that you specify replaces the existing list. To remove all
+    #   identity sources, specify an empty list. If you don't specify a list,
+    #   the knowledge base keeps its current identity sources.
+    #
     # @return [Types::UpdateKnowledgeBaseResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateKnowledgeBaseResponse#knowledge_base #knowledge_base} => Types::KnowledgeBase
@@ -8507,6 +8553,13 @@ module Aws::BedrockAgent
     #         searchability: "ENABLED", # required, accepts ENABLED, DISABLED
     #       },
     #     ],
+    #     user_context_mode_for_retrieval: "API_INPUT_ONLY", # accepts API_INPUT_ONLY, IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT, IDENTITY_ENHANCED_SESSION
+    #     trusted_identity_sources: [
+    #       {
+    #         identity_store_arn: "IdentityStoreArn",
+    #         identity_provider_arn: "IdentityProviderArn",
+    #       },
+    #     ],
     #   })
     #
     # @example Response structure
@@ -8623,6 +8676,10 @@ module Aws::BedrockAgent
     #   resp.knowledge_base.metadata_configurations[0].name #=> String
     #   resp.knowledge_base.metadata_configurations[0].type #=> String, one of "STRING", "STRING_LIST"
     #   resp.knowledge_base.metadata_configurations[0].searchability #=> String, one of "ENABLED", "DISABLED"
+    #   resp.knowledge_base.user_context_mode_for_retrieval #=> String, one of "API_INPUT_ONLY", "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT", "IDENTITY_ENHANCED_SESSION"
+    #   resp.knowledge_base.trusted_identity_sources #=> Array
+    #   resp.knowledge_base.trusted_identity_sources[0].identity_store_arn #=> String
+    #   resp.knowledge_base.trusted_identity_sources[0].identity_provider_arn #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agent-2023-06-05/UpdateKnowledgeBase AWS API Documentation
     #
@@ -9258,7 +9315,7 @@ module Aws::BedrockAgent
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagent'
-      context[:gem_version] = '1.98.0'
+      context[:gem_version] = '1.99.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

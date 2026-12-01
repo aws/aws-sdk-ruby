@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.91.0 (2026-12-01)
+------------------
+
+* Feature - Adds support for the gp3a and io2a EBS volume types in launch configuration templates and launch configuration defaults.
+
 1.90.0 (2026-11-18)
 ------------------
 

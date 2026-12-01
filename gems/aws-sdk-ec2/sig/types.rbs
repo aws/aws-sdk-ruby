@@ -2255,7 +2255,7 @@ module Aws::EC2
       attr_accessor source_volume_id: ::String
       attr_accessor iops: ::Integer
       attr_accessor size: ::Integer
-      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
       attr_accessor dry_run: bool
       attr_accessor tag_specifications: ::Array[Types::TagSpecification]
       attr_accessor multi_attach_enabled: bool
@@ -4229,13 +4229,15 @@ module Aws::EC2
       attr_accessor outpost_arn: ::String
       attr_accessor size: ::Integer
       attr_accessor snapshot_id: ::String
-      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
       attr_accessor tag_specifications: ::Array[Types::TagSpecification]
       attr_accessor multi_attach_enabled: bool
       attr_accessor throughput: ::Integer
       attr_accessor client_token: ::String
       attr_accessor volume_initialization_rate: ::Integer
       attr_accessor operator: Types::OperatorRequest
+      attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfigurationRequest
+      attr_accessor trim_on_attach: ("enabled" | "disabled")
       attr_accessor dry_run: bool
       SENSITIVE: []
     end
@@ -9703,11 +9705,12 @@ module Aws::EC2
       attr_accessor iops: ::Integer
       attr_accessor snapshot_id: ::String
       attr_accessor volume_size: ::Integer
-      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
       attr_accessor kms_key_id: ::String
       attr_accessor throughput: ::Integer
       attr_accessor outpost_arn: ::String
       attr_accessor availability_zone: ::String
+      attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfiguration
       attr_accessor encrypted: bool
       attr_accessor volume_initialization_rate: ::Integer
       attr_accessor availability_zone_id: ::String
@@ -9723,7 +9726,8 @@ module Aws::EC2
       attr_accessor kms_key_id: ::String
       attr_accessor snapshot_id: ::String
       attr_accessor volume_size: ::Integer
-      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
+      attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfiguration
       SENSITIVE: []
     end
 
@@ -9759,6 +9763,8 @@ module Aws::EC2
       attr_accessor volume_owner_id: ::String
       attr_accessor operator: Types::OperatorResponse
       attr_accessor ebs_card_index: ::Integer
+      attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfiguration
+      attr_accessor trim_state: ("enabled" | "disabled")
       SENSITIVE: []
     end
 
@@ -10459,6 +10465,26 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class FailoverAvailabilityZone
+      attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
+      SENSITIVE: []
+    end
+
+    class FailoverVolumesRequest
+      attr_accessor volume_id: ::String
+      attr_accessor instance_id: ::String
+      attr_accessor source_active_availability_zone: ::String
+      attr_accessor source_active_availability_zone_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class FailoverVolumesResult
+      attr_accessor volume_failovers: ::Array[Types::VolumeFailoverInfo]
+      SENSITIVE: []
+    end
+
     class FastLaunchLaunchTemplateSpecificationRequest
       attr_accessor launch_template_id: ::String
       attr_accessor launch_template_name: ::String
@@ -10594,7 +10620,8 @@ module Aws::EC2
       attr_accessor kms_key_id: ::String
       attr_accessor snapshot_id: ::String
       attr_accessor volume_size: ::Integer
-      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
+      attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfigurationRequest
       SENSITIVE: []
     end
 
@@ -14139,10 +14166,11 @@ module Aws::EC2
       attr_accessor kms_key_id: ::String
       attr_accessor snapshot_id: ::String
       attr_accessor volume_size: ::Integer
-      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
       attr_accessor throughput: ::Integer
       attr_accessor volume_initialization_rate: ::Integer
       attr_accessor ebs_card_index: ::Integer
+      attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfiguration
       SENSITIVE: []
     end
 
@@ -14153,10 +14181,11 @@ module Aws::EC2
       attr_accessor kms_key_id: ::String
       attr_accessor snapshot_id: ::String
       attr_accessor volume_size: ::Integer
-      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
       attr_accessor throughput: ::Integer
       attr_accessor volume_initialization_rate: ::Integer
       attr_accessor ebs_card_index: ::Integer
+      attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfigurationRequest
       SENSITIVE: []
     end
 
@@ -16044,10 +16073,12 @@ module Aws::EC2
       attr_accessor dry_run: bool
       attr_accessor volume_id: ::String
       attr_accessor size: ::Integer
-      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
       attr_accessor iops: ::Integer
       attr_accessor throughput: ::Integer
       attr_accessor multi_attach_enabled: bool
+      attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfigurationModifyRequest
+      attr_accessor trim_on_attach: ("enabled" | "disabled")
       SENSITIVE: []
     end
 
@@ -16380,6 +16411,33 @@ module Aws::EC2
     class MovingAddressStatus
       attr_accessor move_status: ("movingToVpc" | "restoringToClassic")
       attr_accessor public_ip: ::String
+      SENSITIVE: []
+    end
+
+    class MultiAvailabilityZoneStatusDetails
+      attr_accessor replication_data_state: ("in-sync" | "out-of-sync" | "catching-up" | "insufficient-data")
+      attr_accessor failover_readiness: ("ready" | "not-ready" | "insufficient-data")
+      attr_accessor catchup_progress: ::Integer
+      attr_accessor catchup_total_bytes: ::Integer
+      SENSITIVE: []
+    end
+
+    class MultiAvailabilityZoneVolumeConfiguration
+      attr_accessor configuration_type: ("multi-az-1")
+      attr_accessor standby_availability_zones: ::Array[Types::StandbyVolumeAvailabilityZone]
+      SENSITIVE: []
+    end
+
+    class MultiAvailabilityZoneVolumeConfigurationModifyRequest
+      attr_accessor configuration_type: ("multi-az-1")
+      attr_accessor force_detach_standby: bool
+      attr_accessor standby_availability_zones: ::Array[Types::StandbyVolumeAvailabilityZoneRequest]
+      SENSITIVE: []
+    end
+
+    class MultiAvailabilityZoneVolumeConfigurationRequest
+      attr_accessor configuration_type: ("multi-az-1")
+      attr_accessor standby_availability_zones: ::Array[Types::StandbyVolumeAvailabilityZoneRequest]
       SENSITIVE: []
     end
 
@@ -19466,6 +19524,18 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class StandbyVolumeAvailabilityZone
+      attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
+      SENSITIVE: []
+    end
+
+    class StandbyVolumeAvailabilityZoneRequest
+      attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
+      SENSITIVE: []
+    end
+
     class StartDeclarativePoliciesReportRequest
       attr_accessor dry_run: bool
       attr_accessor s3_bucket: ::String
@@ -21126,7 +21196,7 @@ module Aws::EC2
       attr_accessor source_volume_id: ::String
       attr_accessor iops: ::Integer
       attr_accessor tags: ::Array[Types::Tag]
-      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
       attr_accessor fast_restored: bool
       attr_accessor multi_attach_enabled: bool
       attr_accessor throughput: ::Integer
@@ -21135,6 +21205,8 @@ module Aws::EC2
       attr_accessor volume_initialization_rate: ::Integer
       attr_accessor volume_arn: ::String
       attr_accessor owner_id: ::String
+      attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfiguration
+      attr_accessor trim_on_attach: ("enabled" | "disabled")
       attr_accessor volume_id: ::String
       attr_accessor size: ::Integer
       attr_accessor snapshot_id: ::String
@@ -21152,6 +21224,9 @@ module Aws::EC2
       attr_accessor associated_resource: ::String
       attr_accessor instance_owning_service: ::String
       attr_accessor ebs_card_index: ::Integer
+      attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
+      attr_accessor trim_state: ("enabled" | "disabled")
       attr_accessor volume_id: ::String
       attr_accessor instance_id: ::String
       attr_accessor device: ::String
@@ -21165,30 +21240,45 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class VolumeFailoverInfo
+      attr_accessor volume_id: ::String
+      attr_accessor source_active_availability_zone: ::String
+      attr_accessor source_active_availability_zone_id: ::String
+      attr_accessor source_standby_availability_zones: ::Array[Types::FailoverAvailabilityZone]
+      attr_accessor target_active_availability_zone: ::String
+      attr_accessor target_active_availability_zone_id: ::String
+      attr_accessor target_standby_availability_zones: ::Array[Types::FailoverAvailabilityZone]
+      SENSITIVE: []
+    end
+
     class VolumeModification
       attr_accessor volume_id: ::String
       attr_accessor modification_state: ("modifying" | "optimizing" | "completed" | "failed")
       attr_accessor status_message: ::String
       attr_accessor target_size: ::Integer
       attr_accessor target_iops: ::Integer
-      attr_accessor target_volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor target_volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
       attr_accessor target_throughput: ::Integer
       attr_accessor target_multi_attach_enabled: bool
       attr_accessor original_size: ::Integer
       attr_accessor original_iops: ::Integer
-      attr_accessor original_volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor original_volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
       attr_accessor original_throughput: ::Integer
       attr_accessor original_multi_attach_enabled: bool
       attr_accessor progress: ::Integer
       attr_accessor start_time: ::Time
       attr_accessor end_time: ::Time
       attr_accessor operator: Types::OperatorResponse
+      attr_accessor original_multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfiguration
+      attr_accessor target_multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfiguration
+      attr_accessor target_trim_on_attach: ("enabled" | "disabled")
+      attr_accessor original_trim_on_attach: ("enabled" | "disabled")
       SENSITIVE: []
     end
 
     class VolumeRecycleBinInfo
       attr_accessor volume_id: ::String
-      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+      attr_accessor volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
       attr_accessor state: ("creating" | "available" | "in-use" | "deleting" | "deleted" | "error")
       attr_accessor size: ::Integer
       attr_accessor iops: ::Integer
@@ -21202,6 +21292,7 @@ module Aws::EC2
       attr_accessor create_time: ::Time
       attr_accessor recycle_bin_enter_time: ::Time
       attr_accessor recycle_bin_exit_time: ::Time
+      attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfiguration
       SENSITIVE: []
     end
 
@@ -21252,6 +21343,7 @@ module Aws::EC2
       attr_accessor initialization_status_details: Types::InitializationStatusDetails
       attr_accessor availability_zone_id: ::String
       attr_accessor operator: Types::OperatorResponse
+      attr_accessor multi_availability_zone_status_details: Types::MultiAvailabilityZoneStatusDetails
       SENSITIVE: []
     end
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.115.0 (2026-12-01)
+------------------
+
+* Feature - This release adds Amazon EBS gp3a and io2a volume types to Compute Optimizer EBS volume and idle recommendations, and adds the VolumeConsumedBytes utilization metric to EBS recommendation and export APIs.
+
 1.114.0 (2026-11-18)
 ------------------
 

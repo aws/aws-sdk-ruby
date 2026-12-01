@@ -734,6 +734,9 @@ module Aws::WAFV2
     #   * For an Amplify application:
     #     `arn:partition:amplify:region:account-id:apps/app-id `
     #
+    #   * For an Amazon Web Services Amplify Gen 3 application:
+    #     `arn:partition:amplifygen3:region:account-id:app/app-name `
+    #
     #   * For an Amazon Bedrock AgentCore Gateway:
     #     `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
     #     `
@@ -1413,8 +1416,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -1836,8 +1839,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -1887,8 +1890,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -1989,8 +1992,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2048,8 +2051,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2167,8 +2170,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2685,8 +2688,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2766,8 +2769,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2888,8 +2891,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2940,8 +2943,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -2992,8 +2995,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -3039,8 +3042,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -3079,8 +3082,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -3125,8 +3128,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -3308,6 +3311,9 @@ module Aws::WAFV2
     #
     #   * For an Amplify application:
     #     `arn:partition:amplify:region:account-id:apps/app-id `
+    #
+    #   * For an Amazon Web Services Amplify Gen 3 application:
+    #     `arn:partition:amplifygen3:region:account-id:app/app-name `
     #
     #   * For an Amazon Bedrock AgentCore Gateway:
     #     `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
@@ -4309,8 +4315,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -4353,8 +4359,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -4394,8 +4400,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -4445,8 +4451,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -4566,8 +4572,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -4677,8 +4683,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -4749,8 +4755,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -5024,8 +5030,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -5093,8 +5099,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -5324,6 +5330,9 @@ module Aws::WAFV2
     #   * For an Amplify application:
     #     `arn:partition:amplify:region:account-id:apps/app-id `
     #
+    #   * For an Amazon Web Services Amplify Gen 3 application:
+    #     `arn:partition:amplifygen3:region:account-id:app/app-name `
+    #
     #   * For an Amazon Bedrock AgentCore Gateway:
     #     `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
     #     `
@@ -5357,8 +5366,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6281,8 +6290,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6358,8 +6367,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6427,8 +6436,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6488,8 +6497,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6560,8 +6569,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6682,8 +6691,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6798,8 +6807,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6859,8 +6868,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -6946,8 +6955,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -7059,8 +7068,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -7166,8 +7175,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -7349,8 +7358,8 @@ module Aws::WAFV2
 
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -8823,8 +8832,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -11950,8 +11959,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -12064,8 +12073,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -12161,8 +12170,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -12232,8 +12241,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -12340,8 +12349,8 @@ module Aws::WAFV2
     #
     # @!attribute [rw] scope
     #   Specifies whether this is for a global resource type, such as a
-    #   Amazon CloudFront distribution. For an Amplify application, use
-    #   `CLOUDFRONT`.
+    #   Amazon CloudFront distribution. For an Amplify or Amazon Web
+    #   Services Amplify Gen 3 application, use `CLOUDFRONT`.
     #
     #   To work with CloudFront, you must also specify the Region US East
     #   (N. Virginia) as follows:
@@ -13133,8 +13142,9 @@ module Aws::WAFV2
     # types include Amazon CloudFront distribution, Amazon API Gateway REST
     # API, Application Load Balancer, Elastic Load Balancing for Envoy
     # proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner
-    # service, Amplify application, Amazon Web Services Verified Access
-    # instance, and Amazon Bedrock AgentCore Gateway.
+    # service, Amplify application, Amazon Web Services Amplify Gen 3
+    # application, Amazon Web Services Verified Access instance, and Amazon
+    # Bedrock AgentCore Gateway.
     #
     # @!attribute [rw] name
     #   The name of the web ACL. You cannot change the name of a web ACL

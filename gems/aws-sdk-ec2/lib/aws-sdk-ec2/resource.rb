@@ -89,11 +89,20 @@ module Aws::EC2
     #           iops: 1,
     #           snapshot_id: "SnapshotId",
     #           volume_size: 1,
-    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #           kms_key_id: "String",
     #           throughput: 1,
     #           outpost_arn: "String",
     #           availability_zone: "String",
+    #           multi_availability_zone_configuration: {
+    #             configuration_type: "multi-az-1", # accepts multi-az-1
+    #             standby_availability_zones: [
+    #               {
+    #                 availability_zone: "SupplementaryAvailabilityZoneName",
+    #                 availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #               },
+    #             ],
+    #           },
     #           encrypted: false,
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
@@ -1543,7 +1552,7 @@ module Aws::EC2
     #     outpost_arn: "String",
     #     size: 1,
     #     snapshot_id: "SnapshotId",
-    #     volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #     volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #     tag_specifications: [
     #       {
     #         resource_type: "capacity-reservation", # accepts capacity-reservation, client-vpn-endpoint, customer-gateway, carrier-gateway, coip-pool, declarative-policies-report, dedicated-host, dhcp-options, egress-only-internet-gateway, elastic-ip, elastic-gpu, export-image-task, export-instance-task, fca-policy, fleet, fpga-image, host-reservation, image, image-usage-report, import-image-task, import-snapshot-task, instance, instance-event-window, internet-gateway, ipam, ipam-pool, ipam-scope, ipv4pool-ec2, ipv6pool-ec2, key-pair, launch-template, local-gateway, local-gateway-route-table, local-gateway-virtual-interface, local-gateway-virtual-interface-group, local-gateway-route-table-vpc-association, local-gateway-route-table-virtual-interface-group-association, natgateway, network-acl, network-interface, network-insights-analysis, network-insights-path, network-insights-access-scope, network-insights-access-scope-analysis, outpost-lag, placement-group, prefix-list, replace-root-volume-task, reserved-instances, route-table, security-group, security-group-rule, service-link-virtual-interface, snapshot, spot-fleet-request, spot-instances-request, subnet, subnet-cidr-reservation, traffic-mirror-filter, traffic-mirror-session, traffic-mirror-target, transit-gateway, transit-gateway-attachment, transit-gateway-connect-peer, transit-gateway-multicast-domain, transit-gateway-policy-table, transit-gateway-metering-policy, transit-gateway-route-table, transit-gateway-route-table-announcement, volume, vpc, vpc-endpoint, vpc-endpoint-connection, vpc-endpoint-service, vpc-endpoint-service-permission, vpc-peering-connection, vpn-connection, vpn-gateway, vpc-flow-log, capacity-reservation-fleet, traffic-mirror-filter-rule, vpc-endpoint-connection-device-type, verified-access-instance, verified-access-group, verified-access-endpoint, verified-access-policy, verified-access-trust-provider, vpn-connection-device-type, vpc-block-public-access-exclusion, vpc-encryption-control, route-server, route-server-endpoint, route-server-peer, ipam-resource-discovery, ipam-resource-discovery-association, instance-connect-endpoint, verified-access-endpoint-target, ipam-external-resource-verification-token, capacity-block, mac-modification-task, ipam-prefix-list-resolver, ipam-policy, ipam-prefix-list-resolver-target, ipam-internet-registry-association, secondary-interface, secondary-network, secondary-subnet, capacity-manager-data-export, vpn-concentrator, ipam-pool-allocation, capacity-reservation-cancellation-quote, application-status-check, capacity-reservation-modification-quote, secondary-network-acl, secondary-network-acl-association, metric-category, virtual-edge-network-gateway, virtual-edge-network-gateway-route-table, virtual-edge-network-gateway-route-table-association, virtual-edge-network-route-server-peer
@@ -1562,11 +1571,21 @@ module Aws::EC2
     #     operator: {
     #       principal: "String",
     #     },
+    #     multi_availability_zone_configuration: {
+    #       configuration_type: "multi-az-1", # accepts multi-az-1
+    #       standby_availability_zones: [
+    #         {
+    #           availability_zone: "SupplementaryAvailabilityZoneName",
+    #           availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #         },
+    #       ],
+    #     },
+    #     trim_on_attach: "enabled", # accepts enabled, disabled
     #     dry_run: false,
     #   })
     # @param [Hash] options ({})
     # @option options [String] :availability_zone
-    #   The ID of the Availability Zone in which to create the volume. For
+    #   The name of the Availability Zone in which to create the volume. For
     #   example, `us-east-1a`.
     #
     #   Either `AvailabilityZone` or `AvailabilityZoneId` must be specified,
@@ -1594,16 +1613,20 @@ module Aws::EC2
     #   [2]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption-requirements.html#ebs-encryption_supported_instances
     # @option options [Integer] :iops
     #   The number of I/O operations per second (IOPS) to provision for the
-    #   volume. Required for `io1` and `io2` volumes. Optional for `gp3`
-    #   volumes. Omit for all other volume types.
+    #   volume. Required for `io1`, `io2`, and `io2a` volumes. Optional for
+    #   `gp3` and `gp3a` volumes. Omit for all other volume types.
     #
     #   Valid ranges:
     #
     #   * gp3: `3,000 `(*default*)` - 80,000` IOPS
     #
+    #   * gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+    #
     #   * io1: `100 - 64,000` IOPS
     #
     #   * io2: `100 - 256,000` IOPS
+    #
+    #   * io2a: `100 - 256,000` IOPS
     #
     #   <note markdown="1"> [ Instances built on the Nitro System][1] can support up to 256,000
     #   IOPS. Other instances can support up to 32,000 IOPS.
@@ -1654,9 +1677,13 @@ module Aws::EC2
     #
     #   * gp3: `1 - 65,536` GiB
     #
+    #   * gp3a: `1 - 65,536` GiB
+    #
     #   * io1: `4 - 16,384` GiB
     #
     #   * io2: `4 - 65,536` GiB
+    #
+    #   * io2a: `4 - 65,536` GiB
     #
     #   * st1 and sc1: `125 - 16,384` GiB
     #
@@ -1669,7 +1696,11 @@ module Aws::EC2
     #
     #   * General Purpose SSD: `gp2` \| `gp3`
     #
+    #   * General Purpose Adaptive SSD: `gp3a`
+    #
     #   * Provisioned IOPS SSD: `io1` \| `io2`
+    #
+    #   * Provisioned IOPS Adaptive SSD: `io2a`
     #
     #   * Throughput Optimized HDD: `st1`
     #
@@ -1694,8 +1725,9 @@ module Aws::EC2
     #   Indicates whether to enable Amazon EBS Multi-Attach. If you enable
     #   Multi-Attach, you can attach the volume to up to 16 [Instances built
     #   on the Nitro System][1] in the same Availability Zone. This parameter
-    #   is supported with `io1` and `io2` volumes only. For more information,
-    #   see [ Amazon EBS Multi-Attach][2] in the *Amazon EBS User Guide*.
+    #   is supported with `io1`, `io2`, and `io2a` volumes only. For more
+    #   information, see [ Amazon EBS Multi-Attach][2] in the *Amazon EBS User
+    #   Guide*.
     #
     #
     #
@@ -1703,7 +1735,7 @@ module Aws::EC2
     #   [2]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html
     # @option options [Integer] :throughput
     #   The throughput to provision for the volume, in MiB/s. Supported for
-    #   `gp3` volumes only. Omit for all other volume types.
+    #   `gp3` and `gp3a` volumes only. Omit for all other volume types.
     #
     #   Valid Range: `125 - 2000` MiB/s
     # @option options [String] :client_token
@@ -1747,6 +1779,35 @@ module Aws::EC2
     #   [1]: https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html
     # @option options [Types::OperatorRequest] :operator
     #   Reserved for internal use.
+    # @option options [Types::MultiAvailabilityZoneVolumeConfigurationRequest] :multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration for the volume. To create a
+    #   Multi-Availability Zone volume, specify the configuration type and the
+    #   standby Availability Zone.
+    # @option options [String] :trim_on_attach
+    #   Specifies whether the volume reports TRIM support to the operating
+    #   system when the volume is attached to an EC2 instance. Amazon EBS
+    #   applies this intent only when the volume attaches to an EC2 instance,
+    #   and TRIM support on the volume stays the same for the life of the
+    #   attachment. To check whether an attached volume is reporting TRIM
+    #   support, use `TrimState` in the attachments of the volume using
+    #   `DescribeVolumes`. Volumes created from a snapshot don't inherit the
+    #   source volume's setting. For more information, see [Amazon EBS
+    #   TRIM][1] in the *Amazon EBS User Guide*.
+    #
+    #   If you omit this parameter, the default is `enabled` for `gp3a` and
+    #   `io2a` volumes, and `disabled` for `gp2`, `gp3`, `io1`, `io2`, `sc1`,
+    #   and `st1` volumes.
+    #
+    #   Valid values:
+    #
+    #   * `enabled`: The volume reports TRIM support to the operating system.
+    #
+    #   * `disabled`: The volume does not report TRIM support to the operating
+    #     system.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html
     # @option options [Boolean] :dry_run
     #   Checks whether you have the required permissions for the action,
     #   without actually making the request, and provides an error response.
@@ -2067,11 +2128,20 @@ module Aws::EC2
     #           iops: 1,
     #           snapshot_id: "SnapshotId",
     #           volume_size: 1,
-    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #           kms_key_id: "String",
     #           throughput: 1,
     #           outpost_arn: "String",
     #           availability_zone: "String",
+    #           multi_availability_zone_configuration: {
+    #             configuration_type: "multi-az-1", # accepts multi-az-1
+    #             standby_availability_zones: [
+    #               {
+    #                 availability_zone: "SupplementaryAvailabilityZoneName",
+    #                 availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #               },
+    #             ],
+    #           },
     #           encrypted: false,
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
@@ -2487,8 +2557,8 @@ module Aws::EC2
     #     EBS volume, in GiB.
     #
     #   * `block-device-mapping.volume-type` - The volume type of the Amazon
-    #     EBS volume (`io1` \| `io2` \| `gp2` \| `gp3` \| `sc1 `\| `st1` \|
-    #     `standard`).
+    #     EBS volume (`io1` \| `io2` \| `io2a` \| `gp2` \| `gp3` \| `gp3a` \|
+    #     `sc1 `\| `st1` \| `standard`).
     #
     #   * `block-device-mapping.encrypted` - A Boolean that indicates whether
     #     the Amazon EBS volume is encrypted.
@@ -4412,8 +4482,8 @@ module Aws::EC2
     #
     #   * `volume-id` - The volume ID.
     #
-    #   * `volume-type` - The Amazon EBS volume type (`gp2` \| `gp3` \| `io1`
-    #     \| `io2` \| `st1` \| `sc1`\| `standard`)
+    #   * `volume-type` - The Amazon EBS volume type (`gp2` \| `gp3` \| `gp3a`
+    #     \| `io1` \| `io2` \| `io2a` \| `st1` \| `sc1`\| `standard`)
     # @return [Volume::Collection]
     def volumes(options = {})
       batches = Enumerator.new do |y|

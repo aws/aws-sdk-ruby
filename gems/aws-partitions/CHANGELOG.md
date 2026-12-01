@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.1314.0 (2026-12-01)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::AmplifyGen3`.
+
 1.1313.0 (2026-11-29)
 ------------------
 

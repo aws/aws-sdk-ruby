@@ -792,7 +792,7 @@ module Aws::Mgn
     end
 
     class LaunchTemplateDiskConf
-      attr_accessor volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard")
+      attr_accessor volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard" | "gp3a" | "io2a")
       attr_accessor iops: ::Integer
       attr_accessor throughput: ::Integer
       attr_accessor volume_initialization_rate: ::Integer
@@ -2037,7 +2037,7 @@ module Aws::Mgn
     end
 
     class SourceServerVolumeConfiguration
-      attr_accessor volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard")
+      attr_accessor volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard" | "gp3a" | "io2a")
       attr_accessor iops: ::Integer
       attr_accessor throughput: ::Integer
       attr_accessor volume_initialization_rate: ::Integer

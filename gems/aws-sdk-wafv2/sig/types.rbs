@@ -1262,7 +1262,7 @@ module Aws::WAFV2
 
     class ListResourcesForWebACLRequest
       attr_accessor web_acl_arn: ::String
-      attr_accessor resource_type: ("APPLICATION_LOAD_BALANCER" | "API_GATEWAY" | "APPSYNC" | "COGNITO_USER_POOL" | "APP_RUNNER_SERVICE" | "VERIFIED_ACCESS_INSTANCE" | "AMPLIFY" | "ELB_PROXY" | "AGENTCORE_GATEWAY")
+      attr_accessor resource_type: ("APPLICATION_LOAD_BALANCER" | "API_GATEWAY" | "APPSYNC" | "COGNITO_USER_POOL" | "APP_RUNNER_SERVICE" | "VERIFIED_ACCESS_INSTANCE" | "AMPLIFY" | "AMPLIFY_GEN_3" | "ELB_PROXY" | "AGENTCORE_GATEWAY")
       SENSITIVE: []
     end
 

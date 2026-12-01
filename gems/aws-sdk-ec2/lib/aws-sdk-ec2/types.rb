@@ -10009,18 +10009,22 @@ module Aws::EC2
     #
     # @!attribute [rw] iops
     #   The number of I/O operations per second (IOPS) to provision for the
-    #   volume copy. Required for `io1` and `io2` volumes. Optional for
-    #   `gp3` volumes. Omit for all other volume types. Full provisioned
-    #   IOPS performance can be achieved only once the volume copy is fully
-    #   initialized.
+    #   volume copy. Required for `io1`, `io2`, and `io2a` volumes. Optional
+    #   for `gp3` and `gp3a` volumes. Omit for all other volume types. Full
+    #   provisioned IOPS performance can be achieved only once the volume
+    #   copy is fully initialized.
     #
     #   Valid ranges:
     #
     #   * gp3: `3,000 `(*default*)` - 80,000` IOPS
     #
+    #   * gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+    #
     #   * io1: `100 - 64,000` IOPS
     #
     #   * io2: `100 - 256,000` IOPS
+    #
+    #   * io2a: `100 - 256,000` IOPS
     #
     #   <note markdown="1"> [ Instances built on the Nitro System][1] can support up to 256,000
     #   IOPS. Other instances can support up to 32,000 IOPS.
@@ -10043,9 +10047,13 @@ module Aws::EC2
     #
     #   * gp3: `65,536` GiB
     #
+    #   * gp3a: `65,536` GiB
+    #
     #   * io1: `16,384` GiB
     #
     #   * io2: `65,536` GiB
+    #
+    #   * io2a: `65,536` GiB
     #
     #   * st1 and sc1: `16,384` GiB
     #
@@ -10072,8 +10080,8 @@ module Aws::EC2
     #   Indicates whether to enable Amazon EBS Multi-Attach for the volume
     #   copy. If you enable Multi-Attach, you can attach the volume to up to
     #   16 Nitro instances in the same Availability Zone simultaneously.
-    #   Supported with `io1` and `io2` volumes only. For more information,
-    #   see [ Amazon EBS Multi-Attach][1].
+    #   Supported with `io1`, `io2`, and `io2a` volumes only. For more
+    #   information, see [ Amazon EBS Multi-Attach][1].
     #
     #
     #
@@ -10082,9 +10090,9 @@ module Aws::EC2
     #
     # @!attribute [rw] throughput
     #   The throughput to provision for the volume copy, in MiB/s. Supported
-    #   for `gp3` volumes only. Omit for all other volume types. Full
-    #   provisioned throughput performance can be achieved only once the
-    #   volume copy is fully initialized.
+    #   for `gp3` and `gp3a` volumes only. Omit for all other volume types.
+    #   Full provisioned throughput performance can be achieved only once
+    #   the volume copy is fully initialized.
     #
     #   Valid Range: `125 - 2000` MiB/s
     #   @return [Integer]
@@ -19431,7 +19439,7 @@ module Aws::EC2
     end
 
     # @!attribute [rw] availability_zone
-    #   The ID of the Availability Zone in which to create the volume. For
+    #   The name of the Availability Zone in which to create the volume. For
     #   example, `us-east-1a`.
     #
     #   Either `AvailabilityZone` or `AvailabilityZoneId` must be specified,
@@ -19465,16 +19473,20 @@ module Aws::EC2
     #
     # @!attribute [rw] iops
     #   The number of I/O operations per second (IOPS) to provision for the
-    #   volume. Required for `io1` and `io2` volumes. Optional for `gp3`
-    #   volumes. Omit for all other volume types.
+    #   volume. Required for `io1`, `io2`, and `io2a` volumes. Optional for
+    #   `gp3` and `gp3a` volumes. Omit for all other volume types.
     #
     #   Valid ranges:
     #
     #   * gp3: `3,000 `(*default*)` - 80,000` IOPS
     #
+    #   * gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
+    #
     #   * io1: `100 - 64,000` IOPS
     #
     #   * io2: `100 - 256,000` IOPS
+    #
+    #   * io2a: `100 - 256,000` IOPS
     #
     #   <note markdown="1"> [ Instances built on the Nitro System][1] can support up to 256,000
     #   IOPS. Other instances can support up to 32,000 IOPS.
@@ -19532,9 +19544,13 @@ module Aws::EC2
     #
     #   * gp3: `1 - 65,536` GiB
     #
+    #   * gp3a: `1 - 65,536` GiB
+    #
     #   * io1: `4 - 16,384` GiB
     #
     #   * io2: `4 - 65,536` GiB
+    #
+    #   * io2a: `4 - 65,536` GiB
     #
     #   * st1 and sc1: `125 - 16,384` GiB
     #
@@ -19551,7 +19567,11 @@ module Aws::EC2
     #
     #   * General Purpose SSD: `gp2` \| `gp3`
     #
+    #   * General Purpose Adaptive SSD: `gp3a`
+    #
     #   * Provisioned IOPS SSD: `io1` \| `io2`
+    #
+    #   * Provisioned IOPS Adaptive SSD: `io2a`
     #
     #   * Throughput Optimized HDD: `st1`
     #
@@ -19580,9 +19600,9 @@ module Aws::EC2
     #   Indicates whether to enable Amazon EBS Multi-Attach. If you enable
     #   Multi-Attach, you can attach the volume to up to 16 [Instances built
     #   on the Nitro System][1] in the same Availability Zone. This
-    #   parameter is supported with `io1` and `io2` volumes only. For more
-    #   information, see [ Amazon EBS Multi-Attach][2] in the *Amazon EBS
-    #   User Guide*.
+    #   parameter is supported with `io1`, `io2`, and `io2a` volumes only.
+    #   For more information, see [ Amazon EBS Multi-Attach][2] in the
+    #   *Amazon EBS User Guide*.
     #
     #
     #
@@ -19592,7 +19612,7 @@ module Aws::EC2
     #
     # @!attribute [rw] throughput
     #   The throughput to provision for the volume, in MiB/s. Supported for
-    #   `gp3` volumes only. Omit for all other volume types.
+    #   `gp3` and `gp3a` volumes only. Omit for all other volume types.
     #
     #   Valid Range: `125 - 2000` MiB/s
     #   @return [Integer]
@@ -19649,6 +19669,40 @@ module Aws::EC2
     #   Reserved for internal use.
     #   @return [Types::OperatorRequest]
     #
+    # @!attribute [rw] multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration for the volume. To create
+    #   a Multi-Availability Zone volume, specify the configuration type and
+    #   the standby Availability Zone.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfigurationRequest]
+    #
+    # @!attribute [rw] trim_on_attach
+    #   Specifies whether the volume reports TRIM support to the operating
+    #   system when the volume is attached to an EC2 instance. Amazon EBS
+    #   applies this intent only when the volume attaches to an EC2
+    #   instance, and TRIM support on the volume stays the same for the life
+    #   of the attachment. To check whether an attached volume is reporting
+    #   TRIM support, use `TrimState` in the attachments of the volume using
+    #   `DescribeVolumes`. Volumes created from a snapshot don't inherit
+    #   the source volume's setting. For more information, see [Amazon EBS
+    #   TRIM][1] in the *Amazon EBS User Guide*.
+    #
+    #   If you omit this parameter, the default is `enabled` for `gp3a` and
+    #   `io2a` volumes, and `disabled` for `gp2`, `gp3`, `io1`, `io2`,
+    #   `sc1`, and `st1` volumes.
+    #
+    #   Valid values:
+    #
+    #   * `enabled`: The volume reports TRIM support to the operating
+    #     system.
+    #
+    #   * `disabled`: The volume does not report TRIM support to the
+    #     operating system.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html
+    #   @return [String]
+    #
     # @!attribute [rw] dry_run
     #   Checks whether you have the required permissions for the action,
     #   without actually making the request, and provides an error response.
@@ -19674,6 +19728,8 @@ module Aws::EC2
       :client_token,
       :volume_initialization_rate,
       :operator,
+      :multi_availability_zone_configuration,
+      :trim_on_attach,
       :dry_run)
       SENSITIVE = []
       include Aws::Structure
@@ -29528,8 +29584,8 @@ module Aws::EC2
     #     EBS volume, in GiB.
     #
     #   * `block-device-mapping.volume-type` - The volume type of the Amazon
-    #     EBS volume (`io1` \| `io2` \| `gp2` \| `gp3` \| `sc1 `\| `st1` \|
-    #     `standard`).
+    #     EBS volume (`io1` \| `io2` \| `io2a` \| `gp2` \| `gp3` \| `gp3a`
+    #     \| `sc1 `\| `st1` \| `standard`).
     #
     #   * `block-device-mapping.encrypted` - A Boolean that indicates
     #     whether the Amazon EBS volume is encrypted.
@@ -37315,9 +37371,10 @@ module Aws::EC2
     #     volume, in GiB.
     #
     #   * `launch.block-device-mapping.volume-type` - The type of EBS
-    #     volume: `gp2` or `gp3` for General Purpose SSD, `io1` or `io2` for
-    #     Provisioned IOPS SSD, `st1` for Throughput Optimized HDD, `sc1`
-    #     for Cold HDD, or `standard` for Magnetic.
+    #     volume: `gp2` or `gp3` for General Purpose SSD, `gp3a` for General
+    #     Purpose Adaptive SSD, `io1` or `io2` for Provisioned IOPS SSD,
+    #     `io2a` for Provisioned IOPS Adaptive SSD, `st1` for Throughput
+    #     Optimized HDD, `sc1` for Cold HDD, or `standard` for Magnetic.
     #
     #   * `launch.group-id` - The ID of the security group for the instance.
     #
@@ -40251,7 +40308,8 @@ module Aws::EC2
     #   * `original-size` - The original size of the volume, in GiB.
     #
     #   * `original-volume-type` - The original volume type of the volume
-    #     (standard \| io1 \| io2 \| gp2 \| sc1 \| st1).
+    #     (standard \| io1 \| io2 \| io2a \| gp2 \| gp3 \| gp3a \| sc1 \|
+    #     st1).
     #
     #   * `originalMultiAttachEnabled` - Indicates whether Multi-Attach
     #     support was enabled (true \| false).
@@ -40263,7 +40321,8 @@ module Aws::EC2
     #   * `target-size` - The target size of the volume, in GiB.
     #
     #   * `target-volume-type` - The target volume type of the volume
-    #     (standard \| io1 \| io2 \| gp2 \| sc1 \| st1).
+    #     (standard \| io1 \| io2 \| io2a \| gp2 \| gp3 \| gp3a \| sc1 \|
+    #     st1).
     #
     #   * `targetMultiAttachEnabled` - Indicates whether Multi-Attach
     #     support is to be enabled (true \| false).
@@ -40405,7 +40464,7 @@ module Aws::EC2
     #   * `volume-id` - The volume ID.
     #
     #   * `volume-type` - The Amazon EBS volume type (`gp2` \| `gp3` \|
-    #     `io1` \| `io2` \| `st1` \| `sc1`\| `standard`)
+    #     `gp3a` \| `io1` \| `io2` \| `io2a` \| `st1` \| `sc1`\| `standard`)
     #   @return [Array<Types::Filter>]
     #
     # @!attribute [rw] next_token
@@ -44334,26 +44393,30 @@ module Aws::EC2
     #   @return [Boolean]
     #
     # @!attribute [rw] iops
-    #   The number of I/O operations per second (IOPS). For `gp3`, `io1`,
-    #   and `io2` volumes, this represents the number of IOPS that are
-    #   provisioned for the volume. For `gp2` volumes, this represents the
-    #   baseline performance of the volume and the rate at which the volume
-    #   accumulates I/O credits for bursting.
+    #   The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    #   `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    #   that are provisioned for the volume. For `gp2` volumes, this
+    #   represents the baseline performance of the volume and the rate at
+    #   which the volume accumulates I/O credits for bursting.
     #
     #   The following are the supported values for each volume type:
     #
     #   * `gp3`: 3,000 - 80,000 IOPS
     #
+    #   * `gp3a`: 1,000 - 80,000 IOPS
+    #
     #   * `io1`: 100 - 64,000 IOPS
     #
     #   * `io2`: 100 - 256,000 IOPS
     #
-    #   For `io2` volumes, you can achieve up to 256,000 IOPS on [instances
-    #   built on the Nitro System][1]. On other instances, you can achieve
-    #   performance up to 32,000 IOPS.
+    #   * `io2a`: 100 - 256,000 IOPS
     #
-    #   This parameter is required for `io1` and `io2` volumes. The default
-    #   for `gp3` volumes is 3,000 IOPS.
+    #   For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
+    #   [instances built on the Nitro System][1]. On other instances, you
+    #   can achieve performance up to 32,000 IOPS.
+    #
+    #   This parameter is required for `io1`, `io2`, and `io2a` volumes. The
+    #   default for `gp3` and `gp3a` volumes is 3,000 IOPS.
     #
     #
     #
@@ -44376,9 +44439,13 @@ module Aws::EC2
     #
     #   * `gp3`: 1 - 65,536 GiB
     #
+    #   * `gp3a`: 1 - 65,536 GiB
+    #
     #   * `io1`: 4 - 16,384 GiB
     #
     #   * `io2`: 4 - 65,536 GiB
+    #
+    #   * `io2a`: 4 - 65,536 GiB
     #
     #   * `st1` and `sc1`: 125 - 16,384 GiB
     #
@@ -44412,7 +44479,7 @@ module Aws::EC2
     # @!attribute [rw] throughput
     #   The throughput that the volume supports, in MiB/s.
     #
-    #   This parameter is valid only for `gp3` volumes.
+    #   This parameter is valid only for `gp3` and `gp3a` volumes.
     #
     #   Valid Range: Minimum value of 125. Maximum value of 2,000.
     #   @return [Integer]
@@ -44448,6 +44515,12 @@ module Aws::EC2
     #   [5]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html
     #   [6]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html
     #   @return [String]
+    #
+    # @!attribute [rw] multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration for the volume. To create
+    #   a Multi-Availability Zone volume, specify the configuration type and
+    #   the standby Availability Zone.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfiguration]
     #
     # @!attribute [rw] encrypted
     #   Indicates whether the encryption state of an EBS volume is changed
@@ -44574,6 +44647,7 @@ module Aws::EC2
       :throughput,
       :outpost_arn,
       :availability_zone,
+      :multi_availability_zone_configuration,
       :encrypted,
       :volume_initialization_rate,
       :availability_zone_id,
@@ -44593,11 +44667,11 @@ module Aws::EC2
     #   @return [Boolean]
     #
     # @!attribute [rw] iops
-    #   The number of I/O operations per second (IOPS). For `gp3`, `io1`,
-    #   and `io2` volumes, this represents the number of IOPS that are
-    #   provisioned for the volume. For `gp2` volumes, this represents the
-    #   baseline performance of the volume and the rate at which the volume
-    #   accumulates I/O credits for bursting.
+    #   The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    #   `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    #   that are provisioned for the volume. For `gp2` volumes, this
+    #   represents the baseline performance of the volume and the rate at
+    #   which the volume accumulates I/O credits for bursting.
     #   @return [Integer]
     #
     # @!attribute [rw] throughput
@@ -44626,6 +44700,11 @@ module Aws::EC2
     #   [1]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
     #   @return [String]
     #
+    # @!attribute [rw] multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration of the volume. Returned
+    #   only for Multi-Availability Zone volumes.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EbsBlockDeviceResponse AWS API Documentation
     #
     class EbsBlockDeviceResponse < Struct.new(
@@ -44636,7 +44715,8 @@ module Aws::EC2
       :kms_key_id,
       :snapshot_id,
       :volume_size,
-      :volume_type)
+      :volume_type,
+      :multi_availability_zone_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -44795,6 +44875,30 @@ module Aws::EC2
     #   cards. The default EBS card index is 0.
     #   @return [Integer]
     #
+    # @!attribute [rw] multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration of the volume. Returned
+    #   only for Multi-Availability Zone volumes.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfiguration]
+    #
+    # @!attribute [rw] trim_state
+    #   A read-only value that indicates whether the volume is reporting
+    #   TRIM support to the operating system for this attachment. Amazon EBS
+    #   sets this value from the volume's `TrimOnAttach` setting when the
+    #   volume attaches, and the value doesn't change for the life of the
+    #   attachment. You can't set `TrimState` directly. To change it,
+    #   modify `TrimOnAttach`, then detach and reattach the volume. For
+    #   volumes with Multi-Attach enabled, each attachment has its own
+    #   `TrimState`. This value isn't returned for unattached volumes.
+    #
+    #   Valid values:
+    #
+    #   * `enabled`: The volume reports TRIM support to the operating
+    #     system.
+    #
+    #   * `disabled`: The volume does not report TRIM support to the
+    #     operating system.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EbsInstanceBlockDevice AWS API Documentation
     #
     class EbsInstanceBlockDevice < Struct.new(
@@ -44805,7 +44909,9 @@ module Aws::EC2
       :associated_resource,
       :volume_owner_id,
       :operator,
-      :ebs_card_index)
+      :ebs_card_index,
+      :multi_availability_zone_configuration,
+      :trim_state)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -47658,6 +47764,92 @@ module Aws::EC2
       include Aws::Structure
     end
 
+    # Describes an Availability Zone by both its name and ID.
+    #
+    # @!attribute [rw] availability_zone
+    #   The name of the Availability Zone.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/FailoverAvailabilityZone AWS API Documentation
+    #
+    class FailoverAvailabilityZone < Struct.new(
+      :availability_zone,
+      :availability_zone_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] volume_id
+    #   The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's
+    #   active replica must be in the Availability Zone specified by
+    #   `SourceActiveAvailabilityZone` or `SourceActiveAvailabilityZoneId`.
+    #
+    #   Either `VolumeId` or `InstanceId` must be specified, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] instance_id
+    #   The ID of the instance. The instance must be in the Availability
+    #   Zone specified by `SourceActiveAvailabilityZone` or
+    #   `SourceActiveAvailabilityZoneId`. EBS fails over all Multi-AZ
+    #   volumes that are attached to the instance and have their active
+    #   replica in the specified Availability Zone.
+    #
+    #   Either `VolumeId` or `InstanceId` must be specified, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_active_availability_zone
+    #   The name of the Availability Zone that the volume's active replica
+    #   is in, or that the instance is in. For example, `us-east-1a`.
+    #
+    #   Either `SourceActiveAvailabilityZone` or
+    #   `SourceActiveAvailabilityZoneId` must be specified, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_active_availability_zone_id
+    #   The ID of the Availability Zone that the volume's active replica is
+    #   in, or that the instance is in. For example, `use1-az1`.
+    #
+    #   Either `SourceActiveAvailabilityZone` or
+    #   `SourceActiveAvailabilityZoneId` must be specified, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/FailoverVolumesRequest AWS API Documentation
+    #
+    class FailoverVolumesRequest < Struct.new(
+      :volume_id,
+      :instance_id,
+      :source_active_availability_zone,
+      :source_active_availability_zone_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] volume_failovers
+    #   The failover details for each volume that was failed over, including
+    #   its volume ID and the Availability Zones that it failed over from
+    #   and to.
+    #   @return [Array<Types::VolumeFailoverInfo>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/FailoverVolumesResult AWS API Documentation
+    #
+    class FailoverVolumesResult < Struct.new(
+      :volume_failovers)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Request to create a launch template for a Windows fast launch enabled
     # AMI.
     #
@@ -48357,26 +48549,30 @@ module Aws::EC2
     #   @return [Boolean]
     #
     # @!attribute [rw] iops
-    #   The number of I/O operations per second (IOPS). For `gp3`, `io1`,
-    #   and `io2` volumes, this represents the number of IOPS that are
-    #   provisioned for the volume. For `gp2` volumes, this represents the
-    #   baseline performance of the volume and the rate at which the volume
-    #   accumulates I/O credits for bursting.
+    #   The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    #   `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    #   that are provisioned for the volume. For `gp2` volumes, this
+    #   represents the baseline performance of the volume and the rate at
+    #   which the volume accumulates I/O credits for bursting.
     #
     #   The following are the supported values for each volume type:
     #
     #   * `gp3`: 3,000 - 80,000 IOPS
     #
+    #   * `gp3a`: 1,000 - 80,000 IOPS
+    #
     #   * `io1`: 100 - 64,000 IOPS
     #
     #   * `io2`: 100 - 256,000 IOPS
     #
-    #   For `io2` volumes, you can achieve up to 256,000 IOPS on [instances
-    #   built on the Nitro System][1]. On other instances, you can achieve
-    #   performance up to 32,000 IOPS.
+    #   * `io2a`: 100 - 256,000 IOPS
     #
-    #   This parameter is required for `io1` and `io2` volumes. The default
-    #   for `gp3` volumes is 3,000 IOPS.
+    #   For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
+    #   [instances built on the Nitro System][1]. On other instances, you
+    #   can achieve performance up to 32,000 IOPS.
+    #
+    #   This parameter is required for `io1`, `io2`, and `io2a` volumes. The
+    #   default for `gp3` and `gp3a` volumes is 3,000 IOPS.
     #
     #
     #
@@ -48386,7 +48582,7 @@ module Aws::EC2
     # @!attribute [rw] throughput
     #   The throughput that the volume supports, in MiB/s.
     #
-    #   This parameter is valid only for `gp3` volumes.
+    #   This parameter is valid only for `gp3` and `gp3a` volumes.
     #
     #   Valid Range: Minimum value of 125. Maximum value of 2,000.
     #   @return [Integer]
@@ -48422,9 +48618,13 @@ module Aws::EC2
     #
     #   * `gp3`: 1 - 65,536 GiB
     #
+    #   * `gp3a`: 1 - 65,536 GiB
+    #
     #   * `io1`: 4 - 16,384 GiB
     #
     #   * `io2`: 4 - 65,536 GiB
+    #
+    #   * `io2a`: 4 - 65,536 GiB
     #
     #   * `st1` and `sc1`: 125 - 16,384 GiB
     #
@@ -48440,6 +48640,12 @@ module Aws::EC2
     #   [1]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
     #   @return [String]
     #
+    # @!attribute [rw] multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration for the volume. To create
+    #   a Multi-Availability Zone volume, specify the configuration type and
+    #   the standby Availability Zone.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfigurationRequest]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/FleetEbsBlockDeviceRequest AWS API Documentation
     #
     class FleetEbsBlockDeviceRequest < Struct.new(
@@ -48450,7 +48656,8 @@ module Aws::EC2
       :kms_key_id,
       :snapshot_id,
       :volume_size,
-      :volume_type)
+      :volume_type,
+      :multi_availability_zone_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -65774,6 +65981,11 @@ module Aws::EC2
     #   cards. The default EBS card index is 0.
     #   @return [Integer]
     #
+    # @!attribute [rw] multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration of the volume. Returned
+    #   only for Multi-Availability Zone volumes.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/LaunchTemplateEbsBlockDevice AWS API Documentation
     #
     class LaunchTemplateEbsBlockDevice < Struct.new(
@@ -65786,7 +65998,8 @@ module Aws::EC2
       :volume_type,
       :throughput,
       :volume_initialization_rate,
-      :ebs_card_index)
+      :ebs_card_index,
+      :multi_availability_zone_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -65805,26 +66018,30 @@ module Aws::EC2
     #   @return [Boolean]
     #
     # @!attribute [rw] iops
-    #   The number of I/O operations per second (IOPS). For `gp3`, `io1`,
-    #   and `io2` volumes, this represents the number of IOPS that are
-    #   provisioned for the volume. For `gp2` volumes, this represents the
-    #   baseline performance of the volume and the rate at which the volume
-    #   accumulates I/O credits for bursting.
+    #   The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    #   `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    #   that are provisioned for the volume. For `gp2` volumes, this
+    #   represents the baseline performance of the volume and the rate at
+    #   which the volume accumulates I/O credits for bursting.
     #
     #   The following are the supported values for each volume type:
     #
     #   * `gp3`: 3,000 - 80,000 IOPS
     #
+    #   * `gp3a`: 1,000 - 80,000 IOPS
+    #
     #   * `io1`: 100 - 64,000 IOPS
     #
     #   * `io2`: 100 - 256,000 IOPS
     #
-    #   For `io2` volumes, you can achieve up to 256,000 IOPS on [instances
-    #   built on the Nitro System][1]. On other instances, you can achieve
-    #   performance up to 32,000 IOPS.
+    #   * `io2a`: 100 - 256,000 IOPS
     #
-    #   This parameter is supported for `io1`, `io2`, and `gp3` volumes
-    #   only.
+    #   For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on
+    #   [instances built on the Nitro System][1]. On other instances, you
+    #   can achieve performance up to 32,000 IOPS.
+    #
+    #   This parameter is supported for `io1`, `io2`, `io2a`, `gp3`, and
+    #   `gp3a` volumes only.
     #
     #
     #
@@ -65849,9 +66066,13 @@ module Aws::EC2
     #
     #   * `gp3`: 1 - 65,536 GiB
     #
+    #   * `gp3a`: 1 - 65,536 GiB
+    #
     #   * `io1`: 4 - 16,384 GiB
     #
     #   * `io2`: 4 - 65,536 GiB
+    #
+    #   * `io2a`: 4 - 65,536 GiB
     #
     #   * `st1` and `sc1`: 125 - 16,384 GiB
     #
@@ -65868,8 +66089,8 @@ module Aws::EC2
     #   @return [String]
     #
     # @!attribute [rw] throughput
-    #   The throughput to provision for a `gp3` volume, with a maximum of
-    #   2,000 MiB/s.
+    #   The throughput to provision for a `gp3` or `gp3a` volume, with a
+    #   maximum of 2,000 MiB/s.
     #
     #   Valid Range: Minimum value of 125. Maximum value of 2,000.
     #   @return [Integer]
@@ -65914,6 +66135,12 @@ module Aws::EC2
     #   cards. The default EBS card index is 0.
     #   @return [Integer]
     #
+    # @!attribute [rw] multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration for the volume. To create
+    #   a Multi-Availability Zone volume, specify the configuration type and
+    #   the standby Availability Zone.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfigurationRequest]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/LaunchTemplateEbsBlockDeviceRequest AWS API Documentation
     #
     class LaunchTemplateEbsBlockDeviceRequest < Struct.new(
@@ -65926,7 +66153,8 @@ module Aws::EC2
       :volume_type,
       :throughput,
       :volume_initialization_rate,
-      :ebs_card_index)
+      :ebs_card_index,
+      :multi_availability_zone_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -74589,9 +74817,13 @@ module Aws::EC2
     #
     #   * `gp3`: 1 - 65,536 GiB
     #
+    #   * `gp3a`: 1 - 65,536 GiB
+    #
     #   * `io1`: 4 - 16,384 GiB
     #
     #   * `io2`: 4 - 65,536 GiB
+    #
+    #   * `io2a`: 4 - 65,536 GiB
     #
     #   * `st1` and `sc1`: 125 - 16,384 GiB
     #
@@ -74613,15 +74845,19 @@ module Aws::EC2
     #
     # @!attribute [rw] iops
     #   The target IOPS rate of the volume. This parameter is valid only for
-    #   `gp3`, `io1`, and `io2` volumes.
+    #   `gp3`, `gp3a`, `io1`, `io2`, and `io2a` volumes.
     #
     #   The following are the supported values for each volume type:
     #
     #   * `gp3`: 3,000 - 80,000 IOPS
     #
+    #   * `gp3a`: 1,000 - 80,000 IOPS
+    #
     #   * `io1`: 100 - 64,000 IOPS
     #
     #   * `io2`: 100 - 256,000 IOPS
+    #
+    #   * `io2a`: 100 - 256,000 IOPS
     #
     #   <note markdown="1"> [ Instances built on the Nitro System][1] can support up to 256,000
     #   IOPS. Other instances can support up to 32,000 IOPS.
@@ -74629,8 +74865,8 @@ module Aws::EC2
     #    </note>
     #
     #   Default: The existing value is retained if you keep the same volume
-    #   type. If you change the volume type to `io1`, `io2`, or `gp3`, the
-    #   default is 3,000.
+    #   type. If you change the volume type to `io1`, `io2`, `io2a`, `gp3`,
+    #   or `gp3a`, the default is 3,000.
     #
     #
     #
@@ -74639,10 +74875,10 @@ module Aws::EC2
     #
     # @!attribute [rw] throughput
     #   The target throughput of the volume, in MiB/s. This parameter is
-    #   valid only for `gp3` volumes. The maximum value is 2,000.
+    #   valid only for `gp3` and `gp3a` volumes. The maximum value is 2,000.
     #
     #   Default: The existing value is retained if the source and target
-    #   volume type is `gp3`. Otherwise, the default value is 125.
+    #   volume type is `gp3` or `gp3a`. Otherwise, the default value is 125.
     #
     #   Valid Range: Minimum value of 125. Maximum value of 2,000.
     #   @return [Integer]
@@ -74651,14 +74887,48 @@ module Aws::EC2
     #   Specifies whether to enable Amazon EBS Multi-Attach. If you enable
     #   Multi-Attach, you can attach the volume to up to 16 [ Nitro-based
     #   instances][1] in the same Availability Zone. This parameter is
-    #   supported with `io1` and `io2` volumes only. For more information,
-    #   see [ Amazon EBS Multi-Attach][2] in the *Amazon EBS User Guide*.
+    #   supported with `io1`, `io2`, and `io2a` volumes only. For more
+    #   information, see [ Amazon EBS Multi-Attach][2] in the *Amazon EBS
+    #   User Guide*.
     #
     #
     #
     #   [1]: https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html
     #   [2]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html
     #   @return [Boolean]
+    #
+    # @!attribute [rw] multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration for the volume. To move
+    #   the standby replica to a different Availability Zone, specify the
+    #   new standby Availability Zone in `StandbyAvailabilityZones`.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfigurationModifyRequest]
+    #
+    # @!attribute [rw] trim_on_attach
+    #   Specifies whether the volume reports TRIM support to the operating
+    #   system when the volume is attached to an EC2 instance. Amazon EBS
+    #   applies this intent only when the volume attaches to an EC2
+    #   instance, and TRIM support on the volume stays the same for the life
+    #   of the attachment. To check whether an attached volume is reporting
+    #   TRIM support, use `TrimState` in the attachments of the volume using
+    #   `DescribeVolumes`. Volumes created from a snapshot don't inherit
+    #   the source volume's setting. For more information, see [Amazon EBS
+    #   TRIM][1] in the *Amazon EBS User Guide*.
+    #
+    #   If you use `ModifyVolume` to change this setting, you must detach
+    #   and reattach the volume to the EC2 instance.
+    #
+    #   Valid values:
+    #
+    #   * `enabled`: The volume reports TRIM support to the operating
+    #     system.
+    #
+    #   * `disabled`: The volume does not report TRIM support to the
+    #     operating system.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html
+    #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/ModifyVolumeRequest AWS API Documentation
     #
@@ -74669,7 +74939,9 @@ module Aws::EC2
       :volume_type,
       :iops,
       :throughput,
-      :multi_attach_enabled)
+      :multi_attach_enabled,
+      :multi_availability_zone_configuration,
+      :trim_on_attach)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -76085,6 +76357,158 @@ module Aws::EC2
       include Aws::Structure
     end
 
+    # The status information related to a Multi-Availability Zone volume.
+    #
+    # @!attribute [rw] replication_data_state
+    #   The state of data replication between the active and standby
+    #   replicas of the volume.
+    #
+    #   Valid values:
+    #
+    #   * `in-sync`: The standby replica maintains the same data as the
+    #     active replica.
+    #
+    #   * `catching-up`: Replication has resumed and is catching up on data
+    #     that was written to the active replica while the volume was
+    #     out-of-sync.
+    #
+    #   * `out-of-sync`: Replication has stopped and the volume was
+    #     out-of-sync.
+    #
+    #   * `insufficient-data`: There is not enough data to determine the
+    #     replication data state.
+    #   @return [String]
+    #
+    # @!attribute [rw] failover_readiness
+    #   The readiness of the volume to fail over to its standby Availability
+    #   Zone. Failover readiness reflects both the health of the standby
+    #   Availability Zone infrastructure and the data replication state.
+    #   This value is based on the most recent metric view and might not
+    #   reflect the real-time state. If you need to fail over, call
+    #   `FailoverVolumes`, which performs a real-time readiness check.
+    #
+    #   Valid values:
+    #
+    #   * `ready`: The volume can fail over to its standby Availability
+    #     Zone.
+    #
+    #   * `not-ready`: The volume cannot fail over at this time.
+    #
+    #   * `insufficient-data`: There is not enough data to determine
+    #     failover readiness.
+    #   @return [String]
+    #
+    # @!attribute [rw] catchup_progress
+    #   When `replicationDataState` is `catching-up`, the data that was
+    #   written to the active replica while the volume was out-of-sync is
+    #   being replicated to the standby replica. This value is the
+    #   percentage of that data that has been replicated, from 0 to 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] catchup_total_bytes
+    #   When `replicationDataState` is `catching-up`, the total number of
+    #   bytes that were written to the active replica while the volume was
+    #   out-of-sync and must be replicated to the standby replica. This
+    #   value does not change during the catch-up. Use `catchupProgress` to
+    #   monitor how much has been replicated.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/MultiAvailabilityZoneStatusDetails AWS API Documentation
+    #
+    class MultiAvailabilityZoneStatusDetails < Struct.new(
+      :replication_data_state,
+      :failover_readiness,
+      :catchup_progress,
+      :catchup_total_bytes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The Multi-Availability Zone configuration of a volume.
+    #
+    # @!attribute [rw] configuration_type
+    #   The type of Multi-Availability Zone configuration for the volume.
+    #
+    #   Valid values: `multi-az-1`. For this configuration, the volume is
+    #   synchronously replicated to a standby replica in a second
+    #   Availability Zone.
+    #   @return [String]
+    #
+    # @!attribute [rw] standby_availability_zones
+    #   The standby Availability Zone of the Multi-Availability Zone volume.
+    #   @return [Array<Types::StandbyVolumeAvailabilityZone>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/MultiAvailabilityZoneVolumeConfiguration AWS API Documentation
+    #
+    class MultiAvailabilityZoneVolumeConfiguration < Struct.new(
+      :configuration_type,
+      :standby_availability_zones)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The Multi-Availability Zone configuration to apply when modifying a
+    # volume.
+    #
+    # @!attribute [rw] configuration_type
+    #   The type of Multi-Availability Zone configuration for the volume. To
+    #   change the standby Availability Zone, you do not need to specify
+    #   this parameter, only `StandbyAvailabilityZones`.
+    #
+    #   Valid values: `multi-az-1`
+    #   @return [String]
+    #
+    # @!attribute [rw] force_detach_standby
+    #   Specifies whether to force-detach the volume from any instance in
+    #   the current standby Availability Zone as part of relocating the
+    #   standby replica. Before EBS can relocate the standby replica, the
+    #   volume must be detached from the current standby Availability Zone.
+    #   Set this parameter to `true` to have EBS detach it for you instead
+    #   of detaching it yourself first. If the volume is attached and you do
+    #   not set this parameter, the request fails. Setting it to `true` is
+    #   highly recommended when the standby Availability Zone is
+    #   unavailable, because a normal detach might not complete.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] standby_availability_zones
+    #   The Availability Zone to move the standby replica to. You must
+    #   specify exactly one.
+    #   @return [Array<Types::StandbyVolumeAvailabilityZoneRequest>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/MultiAvailabilityZoneVolumeConfigurationModifyRequest AWS API Documentation
+    #
+    class MultiAvailabilityZoneVolumeConfigurationModifyRequest < Struct.new(
+      :configuration_type,
+      :force_detach_standby,
+      :standby_availability_zones)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The Multi-Availability Zone configuration to apply to a volume.
+    #
+    # @!attribute [rw] configuration_type
+    #   The type of Multi-Availability Zone configuration for the volume.
+    #
+    #   Valid values: `multi-az-1`. For this configuration, the volume is
+    #   synchronously replicated to a standby replica in a second
+    #   Availability Zone.
+    #   @return [String]
+    #
+    # @!attribute [rw] standby_availability_zones
+    #   The standby Availability Zone for the Multi-Availability Zone
+    #   volume. You must specify exactly one.
+    #   @return [Array<Types::StandbyVolumeAvailabilityZoneRequest>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/MultiAvailabilityZoneVolumeConfigurationRequest AWS API Documentation
+    #
+    class MultiAvailabilityZoneVolumeConfigurationRequest < Struct.new(
+      :configuration_type,
+      :standby_availability_zones)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes the cost allocation policy document for NAT gateways.
     #
     # @!attribute [rw] reporting_granularity
@@ -76724,11 +77148,10 @@ module Aws::EC2
     #
     #   * `active`: The firewall inspects traffic for the VPC.
     #
-    #   * `disabling`: Amazon Web Services is removing the firewall from the
-    #     VPC.
+    #   * `disabling`: AWS is removing the firewall from the VPC.
     #
-    #   * `pending`: Amazon Web Services is setting up the firewall for the
-    #     VPC. The firewall might not inspect traffic yet.
+    #   * `pending`: AWS is setting up the firewall for the VPC. The
+    #     firewall might not inspect traffic yet.
     #   @return [String]
     #
     # @!attribute [rw] firewall_mode
@@ -91101,6 +91524,51 @@ module Aws::EC2
       include Aws::Structure
     end
 
+    # A standby Availability Zone of a Multi-Availability Zone volume.
+    #
+    # @!attribute [rw] availability_zone
+    #   The name of the standby Availability Zone.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the standby Availability Zone.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/StandbyVolumeAvailabilityZone AWS API Documentation
+    #
+    class StandbyVolumeAvailabilityZone < Struct.new(
+      :availability_zone,
+      :availability_zone_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A standby Availability Zone for a Multi-Availability Zone volume.
+    #
+    # @!attribute [rw] availability_zone
+    #   The name of the standby Availability Zone. For example,
+    #   `us-east-1a`.
+    #
+    #   Either `AvailabilityZone` or `AvailabilityZoneId` must be specified,
+    #   but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the standby Availability Zone. For example, `use1-az1`.
+    #
+    #   Either `AvailabilityZone` or `AvailabilityZoneId` must be specified,
+    #   but not both.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/StandbyVolumeAvailabilityZoneRequest AWS API Documentation
+    #
+    class StandbyVolumeAvailabilityZoneRequest < Struct.new(
+      :availability_zone,
+      :availability_zone_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] dry_run
     #   Checks whether you have the required permissions for the action,
     #   without actually making the request, and provides an error response.
@@ -98030,11 +98498,11 @@ module Aws::EC2
     #   @return [String]
     #
     # @!attribute [rw] iops
-    #   The number of I/O operations per second (IOPS). For `gp3`, `io1`,
-    #   and `io2` volumes, this represents the number of IOPS that are
-    #   provisioned for the volume. For `gp2` volumes, this represents the
-    #   baseline performance of the volume and the rate at which the volume
-    #   accumulates I/O credits for bursting.
+    #   The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    #   `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    #   that are provisioned for the volume. For `gp2` volumes, this
+    #   represents the baseline performance of the volume and the rate at
+    #   which the volume accumulates I/O credits for bursting.
     #   @return [Integer]
     #
     # @!attribute [rw] tags
@@ -98087,6 +98555,35 @@ module Aws::EC2
     #
     # @!attribute [rw] owner_id
     #   The ID of the Amazon Web Services account that owns the volume.
+    #   @return [String]
+    #
+    # @!attribute [rw] multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration of the volume. Returned
+    #   only for Multi-Availability Zone volumes.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfiguration]
+    #
+    # @!attribute [rw] trim_on_attach
+    #   Specifies whether the volume reports TRIM support to the operating
+    #   system when the volume is attached to an EC2 instance. Amazon EBS
+    #   applies this intent only when the volume attaches to an EC2
+    #   instance, and TRIM support on the volume stays the same for the life
+    #   of the attachment. To check whether an attached volume is reporting
+    #   TRIM support, use `TrimState` in the attachments of the volume.
+    #   Volumes created from a snapshot don't inherit the source volume's
+    #   setting. For more information, see [Amazon EBS TRIM][1] in the
+    #   *Amazon EBS User Guide*.
+    #
+    #   Valid values:
+    #
+    #   * `enabled`: The volume reports TRIM support to the operating
+    #     system.
+    #
+    #   * `disabled`: The volume does not report TRIM support to the
+    #     operating system.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html
     #   @return [String]
     #
     # @!attribute [rw] volume_id
@@ -98147,6 +98644,8 @@ module Aws::EC2
       :volume_initialization_rate,
       :volume_arn,
       :owner_id,
+      :multi_availability_zone_configuration,
+      :trim_on_attach,
       :volume_id,
       :size,
       :snapshot_id,
@@ -98184,6 +98683,43 @@ module Aws::EC2
     #   cards. The default EBS card index is 0.
     #   @return [Integer]
     #
+    # @!attribute [rw] availability_zone
+    #   The name of the Availability Zone of the attachment. For a
+    #   Multi-Availability Zone volume, compare this value with the
+    #   volume's `AvailabilityZone` (the active Availability Zone) and the
+    #   standby Availability Zone in its
+    #   `MultiAvailabilityZoneConfiguration` to determine whether the
+    #   instance is in the active or the standby Availability Zone.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone of the attachment. For a
+    #   Multi-Availability Zone volume, compare this value with the
+    #   volume's `AvailabilityZoneId` (the active Availability Zone) and
+    #   the standby Availability Zone ID in its
+    #   `MultiAvailabilityZoneConfiguration` to determine whether the
+    #   instance is in the active or the standby Availability Zone.
+    #   @return [String]
+    #
+    # @!attribute [rw] trim_state
+    #   A read-only value that indicates whether the volume is reporting
+    #   TRIM support to the operating system for this attachment. Amazon EBS
+    #   sets this value from the volume's `TrimOnAttach` setting when the
+    #   volume attaches, and the value doesn't change for the life of the
+    #   attachment. You can't set `TrimState` directly. To change it,
+    #   modify `TrimOnAttach`, then detach and reattach the volume. For
+    #   volumes with Multi-Attach enabled, each attachment has its own
+    #   `TrimState`. This value isn't returned for unattached volumes.
+    #
+    #   Valid values:
+    #
+    #   * `enabled`: The volume reports TRIM support to the operating
+    #     system.
+    #
+    #   * `disabled`: The volume does not report TRIM support to the
+    #     operating system.
+    #   @return [String]
+    #
     # @!attribute [rw] volume_id
     #   The ID of the volume.
     #   @return [String]
@@ -98217,6 +98753,9 @@ module Aws::EC2
       :associated_resource,
       :instance_owning_service,
       :ebs_card_index,
+      :availability_zone,
+      :availability_zone_id,
+      :trim_state,
       :volume_id,
       :instance_id,
       :device,
@@ -98236,6 +98775,56 @@ module Aws::EC2
     #
     class VolumeDetail < Struct.new(
       :size)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a single volume that was failed over, including its active
+    # and standby Availability Zones before and after the failover.
+    #
+    # @!attribute [rw] volume_id
+    #   The ID of the volume.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_active_availability_zone
+    #   The name of the Availability Zone that was active before the
+    #   failover.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_active_availability_zone_id
+    #   The ID of the Availability Zone that was active before the failover.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_standby_availability_zones
+    #   The Availability Zone that was standby before the failover. Each
+    #   entry includes the Availability Zone name and ID.
+    #   @return [Array<Types::FailoverAvailabilityZone>]
+    #
+    # @!attribute [rw] target_active_availability_zone
+    #   The name of the Availability Zone that will become active after the
+    #   failover.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_active_availability_zone_id
+    #   The ID of the Availability Zone that will become active after the
+    #   failover.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_standby_availability_zones
+    #   The Availability Zone that will become standby after the failover.
+    #   Each entry includes the Availability Zone name and ID.
+    #   @return [Array<Types::FailoverAvailabilityZone>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VolumeFailoverInfo AWS API Documentation
+    #
+    class VolumeFailoverInfo < Struct.new(
+      :volume_id,
+      :source_active_availability_zone,
+      :source_active_availability_zone_id,
+      :source_standby_availability_zones,
+      :target_active_availability_zone,
+      :target_active_availability_zone_id,
+      :target_standby_availability_zones)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -98310,6 +98899,24 @@ module Aws::EC2
     #   The service provider that manages the resource.
     #   @return [Types::OperatorResponse]
     #
+    # @!attribute [rw] original_multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration of the volume before the
+    #   modification.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfiguration]
+    #
+    # @!attribute [rw] target_multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration that the volume is being
+    #   modified to.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfiguration]
+    #
+    # @!attribute [rw] target_trim_on_attach
+    #   The `TrimOnAttach` setting that the volume is being modified to.
+    #   @return [String]
+    #
+    # @!attribute [rw] original_trim_on_attach
+    #   The `TrimOnAttach` setting of the volume before the modification.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VolumeModification AWS API Documentation
     #
     class VolumeModification < Struct.new(
@@ -98329,7 +98936,11 @@ module Aws::EC2
       :progress,
       :start_time,
       :end_time,
-      :operator)
+      :operator,
+      :original_multi_availability_zone_configuration,
+      :target_multi_availability_zone_configuration,
+      :target_trim_on_attach,
+      :original_trim_on_attach)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -98403,6 +99014,12 @@ module Aws::EC2
     #   the Recycle Bin.
     #   @return [Time]
     #
+    # @!attribute [rw] multi_availability_zone_configuration
+    #   The Multi-Availability Zone configuration of the volume when it was
+    #   sent to the Recycle Bin. Returned only for Multi-Availability Zone
+    #   volumes.
+    #   @return [Types::MultiAvailabilityZoneVolumeConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VolumeRecycleBinInfo AWS API Documentation
     #
     class VolumeRecycleBinInfo < Struct.new(
@@ -98420,7 +99037,8 @@ module Aws::EC2
       :operator,
       :create_time,
       :recycle_bin_enter_time,
-      :recycle_bin_exit_time)
+      :recycle_bin_exit_time,
+      :multi_availability_zone_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -98617,6 +99235,11 @@ module Aws::EC2
     #   The service provider that manages the resource.
     #   @return [Types::OperatorResponse]
     #
+    # @!attribute [rw] multi_availability_zone_status_details
+    #   The status information related to the Multi-Availability Zone
+    #   volume. Returned only for Multi-Availability Zone volumes.
+    #   @return [Types::MultiAvailabilityZoneStatusDetails]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VolumeStatusItem AWS API Documentation
     #
     class VolumeStatusItem < Struct.new(
@@ -98629,7 +99252,8 @@ module Aws::EC2
       :attachment_statuses,
       :initialization_status_details,
       :availability_zone_id,
-      :operator)
+      :operator,
+      :multi_availability_zone_status_details)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -277,11 +277,20 @@ module Aws
                                 iops: ::Integer?,
                                 snapshot_id: ::String?,
                                 volume_size: ::Integer?,
-                                volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")?,
+                                volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")?,
                                 kms_key_id: ::String?,
                                 throughput: ::Integer?,
                                 outpost_arn: ::String?,
                                 availability_zone: ::String?,
+                                multi_availability_zone_configuration: {
+                                  configuration_type: ("multi-az-1")?,
+                                  standby_availability_zones: Array[
+                                    {
+                                      availability_zone: ::String?,
+                                      availability_zone_id: ::String?
+                                    }
+                                  ]?
+                                }?,
                                 encrypted: bool?,
                                 volume_initialization_rate: ::Integer?,
                                 availability_zone_id: ::String?,

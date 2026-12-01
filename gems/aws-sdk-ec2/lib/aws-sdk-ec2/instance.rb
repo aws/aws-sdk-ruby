@@ -817,11 +817,20 @@ module Aws::EC2
     #           iops: 1,
     #           snapshot_id: "SnapshotId",
     #           volume_size: 1,
-    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3
+    #           volume_type: "standard", # accepts standard, io1, io2, gp2, sc1, st1, gp3, gp3a, io2a
     #           kms_key_id: "String",
     #           throughput: 1,
     #           outpost_arn: "String",
     #           availability_zone: "String",
+    #           multi_availability_zone_configuration: {
+    #             configuration_type: "multi-az-1", # accepts multi-az-1
+    #             standby_availability_zones: [
+    #               {
+    #                 availability_zone: "SupplementaryAvailabilityZoneName",
+    #                 availability_zone_id: "SupplementaryAvailabilityZoneId",
+    #               },
+    #             ],
+    #           },
     #           encrypted: false,
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
@@ -1840,8 +1849,8 @@ module Aws::EC2
     #
     #   * `volume-id` - The volume ID.
     #
-    #   * `volume-type` - The Amazon EBS volume type (`gp2` \| `gp3` \| `io1`
-    #     \| `io2` \| `st1` \| `sc1`\| `standard`)
+    #   * `volume-type` - The Amazon EBS volume type (`gp2` \| `gp3` \| `gp3a`
+    #     \| `io1` \| `io2` \| `io2a` \| `st1` \| `sc1`\| `standard`)
     # @return [Volume::Collection]
     def volumes(options = {})
       batches = Enumerator.new do |y|

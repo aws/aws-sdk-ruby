@@ -467,6 +467,7 @@ module Aws::EC2
     CarrierGatewayMaxResults = Shapes::IntegerShape.new(name: 'CarrierGatewayMaxResults')
     CarrierGatewaySet = Shapes::ListShape.new(name: 'CarrierGatewaySet')
     CarrierGatewayState = Shapes::StringShape.new(name: 'CarrierGatewayState')
+    CatchupProgress = Shapes::IntegerShape.new(name: 'CatchupProgress')
     CertificateArn = Shapes::StringShape.new(name: 'CertificateArn')
     CertificateAuthentication = Shapes::StructureShape.new(name: 'CertificateAuthentication')
     CertificateAuthenticationRequest = Shapes::StructureShape.new(name: 'CertificateAuthenticationRequest')
@@ -1946,6 +1947,11 @@ module Aws::EC2
     FailedCapacityReservationFleetCancellationResultSet = Shapes::ListShape.new(name: 'FailedCapacityReservationFleetCancellationResultSet')
     FailedQueuedPurchaseDeletion = Shapes::StructureShape.new(name: 'FailedQueuedPurchaseDeletion')
     FailedQueuedPurchaseDeletionSet = Shapes::ListShape.new(name: 'FailedQueuedPurchaseDeletionSet')
+    FailoverAvailabilityZone = Shapes::StructureShape.new(name: 'FailoverAvailabilityZone')
+    FailoverAvailabilityZoneList = Shapes::ListShape.new(name: 'FailoverAvailabilityZoneList')
+    FailoverReadiness = Shapes::StringShape.new(name: 'FailoverReadiness')
+    FailoverVolumesRequest = Shapes::StructureShape.new(name: 'FailoverVolumesRequest')
+    FailoverVolumesResult = Shapes::StructureShape.new(name: 'FailoverVolumesResult')
     FastLaunchImageIdList = Shapes::ListShape.new(name: 'FastLaunchImageIdList')
     FastLaunchLaunchTemplateSpecificationRequest = Shapes::StructureShape.new(name: 'FastLaunchLaunchTemplateSpecificationRequest')
     FastLaunchLaunchTemplateSpecificationResponse = Shapes::StructureShape.new(name: 'FastLaunchLaunchTemplateSpecificationResponse')
@@ -3228,6 +3234,11 @@ module Aws::EC2
     MoveStatus = Shapes::StringShape.new(name: 'MoveStatus')
     MovingAddressStatus = Shapes::StructureShape.new(name: 'MovingAddressStatus')
     MovingAddressStatusSet = Shapes::ListShape.new(name: 'MovingAddressStatusSet')
+    MultiAvailabilityZoneStatusDetails = Shapes::StructureShape.new(name: 'MultiAvailabilityZoneStatusDetails')
+    MultiAvailabilityZoneVolumeConfiguration = Shapes::StructureShape.new(name: 'MultiAvailabilityZoneVolumeConfiguration')
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest = Shapes::StructureShape.new(name: 'MultiAvailabilityZoneVolumeConfigurationModifyRequest')
+    MultiAvailabilityZoneVolumeConfigurationRequest = Shapes::StructureShape.new(name: 'MultiAvailabilityZoneVolumeConfigurationRequest')
+    MultiAzConfigurationType = Shapes::StringShape.new(name: 'MultiAzConfigurationType')
     MulticastSupportValue = Shapes::StringShape.new(name: 'MulticastSupportValue')
     MultipathResilienceMode = Shapes::StringShape.new(name: 'MultipathResilienceMode')
     MultipathResilienceStatus = Shapes::StringShape.new(name: 'MultipathResilienceStatus')
@@ -3602,6 +3613,7 @@ module Aws::EC2
     ReplaceVpnTunnelRequest = Shapes::StructureShape.new(name: 'ReplaceVpnTunnelRequest')
     ReplaceVpnTunnelResult = Shapes::StructureShape.new(name: 'ReplaceVpnTunnelResult')
     ReplacementStrategy = Shapes::StringShape.new(name: 'ReplacementStrategy')
+    ReplicationDataState = Shapes::StringShape.new(name: 'ReplicationDataState')
     ReportInstanceReasonCodes = Shapes::StringShape.new(name: 'ReportInstanceReasonCodes')
     ReportInstanceStatusRequest = Shapes::StructureShape.new(name: 'ReportInstanceStatusRequest')
     ReportInstanceStatusRequestDescription = Shapes::StringShape.new(name: 'ReportInstanceStatusRequestDescription')
@@ -4000,6 +4012,10 @@ module Aws::EC2
     StaleIpPermissionSet = Shapes::ListShape.new(name: 'StaleIpPermissionSet')
     StaleSecurityGroup = Shapes::StructureShape.new(name: 'StaleSecurityGroup')
     StaleSecurityGroupSet = Shapes::ListShape.new(name: 'StaleSecurityGroupSet')
+    StandbyVolumeAvailabilityZone = Shapes::StructureShape.new(name: 'StandbyVolumeAvailabilityZone')
+    StandbyVolumeAvailabilityZoneList = Shapes::ListShape.new(name: 'StandbyVolumeAvailabilityZoneList')
+    StandbyVolumeAvailabilityZoneRequest = Shapes::StructureShape.new(name: 'StandbyVolumeAvailabilityZoneRequest')
+    StandbyVolumeAvailabilityZonesRequestList = Shapes::ListShape.new(name: 'StandbyVolumeAvailabilityZonesRequestList')
     StartDeclarativePoliciesReportRequest = Shapes::StructureShape.new(name: 'StartDeclarativePoliciesReportRequest')
     StartDeclarativePoliciesReportResult = Shapes::StructureShape.new(name: 'StartDeclarativePoliciesReportResult')
     StartInstancesRequest = Shapes::StructureShape.new(name: 'StartInstancesRequest')
@@ -4058,6 +4074,8 @@ module Aws::EC2
     SuccessfulSuppressionResponseObject = Shapes::StructureShape.new(name: 'SuccessfulSuppressionResponseObject')
     SuccessfulSuppressionResponseSet = Shapes::ListShape.new(name: 'SuccessfulSuppressionResponseSet')
     SummaryStatus = Shapes::StringShape.new(name: 'SummaryStatus')
+    SupplementaryAvailabilityZoneId = Shapes::StringShape.new(name: 'SupplementaryAvailabilityZoneId')
+    SupplementaryAvailabilityZoneName = Shapes::StringShape.new(name: 'SupplementaryAvailabilityZoneName')
     SupportabilityInstanceTypeList = Shapes::ListShape.new(name: 'SupportabilityInstanceTypeList')
     SupportabilityMarketType = Shapes::StringShape.new(name: 'SupportabilityMarketType')
     SupportabilityScore = Shapes::StringShape.new(name: 'SupportabilityScore')
@@ -4278,6 +4296,8 @@ module Aws::EC2
     TransitGatewayVpcAttachmentList = Shapes::ListShape.new(name: 'TransitGatewayVpcAttachmentList')
     TransitGatewayVpcAttachmentOptions = Shapes::StructureShape.new(name: 'TransitGatewayVpcAttachmentOptions')
     TransportProtocol = Shapes::StringShape.new(name: 'TransportProtocol')
+    TrimOnAttach = Shapes::StringShape.new(name: 'TrimOnAttach')
+    TrimState = Shapes::StringShape.new(name: 'TrimState')
     TrunkInterfaceAssociation = Shapes::StructureShape.new(name: 'TrunkInterfaceAssociation')
     TrunkInterfaceAssociationId = Shapes::StringShape.new(name: 'TrunkInterfaceAssociationId')
     TrunkInterfaceAssociationIdList = Shapes::ListShape.new(name: 'TrunkInterfaceAssociationIdList')
@@ -4468,6 +4488,8 @@ module Aws::EC2
     VolumeAttachmentState = Shapes::StringShape.new(name: 'VolumeAttachmentState')
     VolumeAttributeName = Shapes::StringShape.new(name: 'VolumeAttributeName')
     VolumeDetail = Shapes::StructureShape.new(name: 'VolumeDetail')
+    VolumeFailoverInfo = Shapes::StructureShape.new(name: 'VolumeFailoverInfo')
+    VolumeFailoverInfoList = Shapes::ListShape.new(name: 'VolumeFailoverInfoList')
     VolumeId = Shapes::StringShape.new(name: 'VolumeId')
     VolumeIdStringList = Shapes::ListShape.new(name: 'VolumeIdStringList')
     VolumeIdWithResolver = Shapes::StringShape.new(name: 'VolumeIdWithResolver')
@@ -8051,6 +8073,8 @@ module Aws::EC2
     CreateVolumeRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateVolumeRequest.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "VolumeInitializationRate"))
     CreateVolumeRequest.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorRequest, location_name: "Operator"))
+    CreateVolumeRequest.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfigurationRequest, location_name: "MultiAvailabilityZoneConfiguration"))
+    CreateVolumeRequest.add_member(:trim_on_attach, Shapes::ShapeRef.new(shape: TrimOnAttach, location_name: "TrimOnAttach"))
     CreateVolumeRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "dryRun"))
     CreateVolumeRequest.struct_class = Types::CreateVolumeRequest
 
@@ -12003,6 +12027,7 @@ module Aws::EC2
     EbsBlockDevice.add_member(:throughput, Shapes::ShapeRef.new(shape: Integer, location_name: "throughput"))
     EbsBlockDevice.add_member(:outpost_arn, Shapes::ShapeRef.new(shape: String, location_name: "outpostArn"))
     EbsBlockDevice.add_member(:availability_zone, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZone"))
+    EbsBlockDevice.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
     EbsBlockDevice.add_member(:encrypted, Shapes::ShapeRef.new(shape: Boolean, location_name: "encrypted"))
     EbsBlockDevice.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "VolumeInitializationRate"))
     EbsBlockDevice.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "AvailabilityZoneId"))
@@ -12017,6 +12042,7 @@ module Aws::EC2
     EbsBlockDeviceResponse.add_member(:snapshot_id, Shapes::ShapeRef.new(shape: SnapshotId, location_name: "snapshotId"))
     EbsBlockDeviceResponse.add_member(:volume_size, Shapes::ShapeRef.new(shape: Integer, location_name: "volumeSize"))
     EbsBlockDeviceResponse.add_member(:volume_type, Shapes::ShapeRef.new(shape: VolumeType, location_name: "volumeType"))
+    EbsBlockDeviceResponse.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
     EbsBlockDeviceResponse.struct_class = Types::EbsBlockDeviceResponse
 
     EbsCardInfo.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: EbsCardIndex, location_name: "ebsCardIndex"))
@@ -12048,6 +12074,8 @@ module Aws::EC2
     EbsInstanceBlockDevice.add_member(:volume_owner_id, Shapes::ShapeRef.new(shape: String, location_name: "volumeOwnerId"))
     EbsInstanceBlockDevice.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorResponse, location_name: "operator"))
     EbsInstanceBlockDevice.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "ebsCardIndex"))
+    EbsInstanceBlockDevice.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
+    EbsInstanceBlockDevice.add_member(:trim_state, Shapes::ShapeRef.new(shape: TrimState, location_name: "trimState"))
     EbsInstanceBlockDevice.struct_class = Types::EbsInstanceBlockDevice
 
     EbsInstanceBlockDeviceSpecification.add_member(:volume_id, Shapes::ShapeRef.new(shape: VolumeId, location_name: "volumeId"))
@@ -12611,6 +12639,22 @@ module Aws::EC2
 
     FailedQueuedPurchaseDeletionSet.member = Shapes::ShapeRef.new(shape: FailedQueuedPurchaseDeletion, location_name: "item")
 
+    FailoverAvailabilityZone.add_member(:availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "availabilityZone"))
+    FailoverAvailabilityZone.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "availabilityZoneId"))
+    FailoverAvailabilityZone.struct_class = Types::FailoverAvailabilityZone
+
+    FailoverAvailabilityZoneList.member = Shapes::ShapeRef.new(shape: FailoverAvailabilityZone, location_name: "item")
+
+    FailoverVolumesRequest.add_member(:volume_id, Shapes::ShapeRef.new(shape: VolumeId, location_name: "VolumeId"))
+    FailoverVolumesRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceIdWithVolumeResolver, location_name: "InstanceId"))
+    FailoverVolumesRequest.add_member(:source_active_availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "SourceActiveAvailabilityZone"))
+    FailoverVolumesRequest.add_member(:source_active_availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "SourceActiveAvailabilityZoneId"))
+    FailoverVolumesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    FailoverVolumesRequest.struct_class = Types::FailoverVolumesRequest
+
+    FailoverVolumesResult.add_member(:volume_failovers, Shapes::ShapeRef.new(shape: VolumeFailoverInfoList, location_name: "volumeFailoverSet"))
+    FailoverVolumesResult.struct_class = Types::FailoverVolumesResult
+
     FastLaunchImageIdList.member = Shapes::ShapeRef.new(shape: ImageId, location_name: "ImageId")
 
     FastLaunchLaunchTemplateSpecificationRequest.add_member(:launch_template_id, Shapes::ShapeRef.new(shape: LaunchTemplateId, location_name: "LaunchTemplateId"))
@@ -12726,6 +12770,7 @@ module Aws::EC2
     FleetEbsBlockDeviceRequest.add_member(:snapshot_id, Shapes::ShapeRef.new(shape: SnapshotId, location_name: "SnapshotId"))
     FleetEbsBlockDeviceRequest.add_member(:volume_size, Shapes::ShapeRef.new(shape: Integer, location_name: "VolumeSize"))
     FleetEbsBlockDeviceRequest.add_member(:volume_type, Shapes::ShapeRef.new(shape: VolumeType, location_name: "VolumeType"))
+    FleetEbsBlockDeviceRequest.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfigurationRequest, location_name: "MultiAvailabilityZoneConfiguration"))
     FleetEbsBlockDeviceRequest.struct_class = Types::FleetEbsBlockDeviceRequest
 
     FleetIamInstanceProfileSpecificationRequest.add_member(:arn, Shapes::ShapeRef.new(shape: String, location_name: "Arn"))
@@ -15856,6 +15901,7 @@ module Aws::EC2
     LaunchTemplateEbsBlockDevice.add_member(:throughput, Shapes::ShapeRef.new(shape: Integer, location_name: "throughput"))
     LaunchTemplateEbsBlockDevice.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "volumeInitializationRate"))
     LaunchTemplateEbsBlockDevice.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "ebsCardIndex"))
+    LaunchTemplateEbsBlockDevice.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
     LaunchTemplateEbsBlockDevice.struct_class = Types::LaunchTemplateEbsBlockDevice
 
     LaunchTemplateEbsBlockDeviceRequest.add_member(:encrypted, Shapes::ShapeRef.new(shape: Boolean, location_name: "Encrypted"))
@@ -15868,6 +15914,7 @@ module Aws::EC2
     LaunchTemplateEbsBlockDeviceRequest.add_member(:throughput, Shapes::ShapeRef.new(shape: Integer, location_name: "Throughput"))
     LaunchTemplateEbsBlockDeviceRequest.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "VolumeInitializationRate"))
     LaunchTemplateEbsBlockDeviceRequest.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "EbsCardIndex"))
+    LaunchTemplateEbsBlockDeviceRequest.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfigurationRequest, location_name: "MultiAvailabilityZoneConfiguration"))
     LaunchTemplateEbsBlockDeviceRequest.struct_class = Types::LaunchTemplateEbsBlockDeviceRequest
 
     LaunchTemplateElasticInferenceAccelerator.add_member(:type, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Type"))
@@ -17399,6 +17446,8 @@ module Aws::EC2
     ModifyVolumeRequest.add_member(:iops, Shapes::ShapeRef.new(shape: Integer, location_name: "Iops"))
     ModifyVolumeRequest.add_member(:throughput, Shapes::ShapeRef.new(shape: Integer, location_name: "Throughput"))
     ModifyVolumeRequest.add_member(:multi_attach_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "MultiAttachEnabled"))
+    ModifyVolumeRequest.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfigurationModifyRequest, location_name: "MultiAvailabilityZoneConfiguration"))
+    ModifyVolumeRequest.add_member(:trim_on_attach, Shapes::ShapeRef.new(shape: TrimOnAttach, location_name: "TrimOnAttach"))
     ModifyVolumeRequest.struct_class = Types::ModifyVolumeRequest
 
     ModifyVolumeResult.add_member(:volume_modification, Shapes::ShapeRef.new(shape: VolumeModification, location_name: "volumeModification"))
@@ -17648,6 +17697,25 @@ module Aws::EC2
     MovingAddressStatus.struct_class = Types::MovingAddressStatus
 
     MovingAddressStatusSet.member = Shapes::ShapeRef.new(shape: MovingAddressStatus, location_name: "item")
+
+    MultiAvailabilityZoneStatusDetails.add_member(:replication_data_state, Shapes::ShapeRef.new(shape: ReplicationDataState, location_name: "replicationDataState"))
+    MultiAvailabilityZoneStatusDetails.add_member(:failover_readiness, Shapes::ShapeRef.new(shape: FailoverReadiness, location_name: "failoverReadiness"))
+    MultiAvailabilityZoneStatusDetails.add_member(:catchup_progress, Shapes::ShapeRef.new(shape: CatchupProgress, location_name: "catchupProgress"))
+    MultiAvailabilityZoneStatusDetails.add_member(:catchup_total_bytes, Shapes::ShapeRef.new(shape: Long, location_name: "catchupTotalBytes"))
+    MultiAvailabilityZoneStatusDetails.struct_class = Types::MultiAvailabilityZoneStatusDetails
+
+    MultiAvailabilityZoneVolumeConfiguration.add_member(:configuration_type, Shapes::ShapeRef.new(shape: MultiAzConfigurationType, location_name: "configurationType"))
+    MultiAvailabilityZoneVolumeConfiguration.add_member(:standby_availability_zones, Shapes::ShapeRef.new(shape: StandbyVolumeAvailabilityZoneList, location_name: "standbyAvailabilityZoneSet", metadata: {"queryName" => "StandbyAvailabilityZone"}))
+    MultiAvailabilityZoneVolumeConfiguration.struct_class = Types::MultiAvailabilityZoneVolumeConfiguration
+
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest.add_member(:configuration_type, Shapes::ShapeRef.new(shape: MultiAzConfigurationType, location_name: "ConfigurationType"))
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest.add_member(:force_detach_standby, Shapes::ShapeRef.new(shape: Boolean, location_name: "ForceDetachStandby"))
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest.add_member(:standby_availability_zones, Shapes::ShapeRef.new(shape: StandbyVolumeAvailabilityZonesRequestList, location_name: "StandbyAvailabilityZone"))
+    MultiAvailabilityZoneVolumeConfigurationModifyRequest.struct_class = Types::MultiAvailabilityZoneVolumeConfigurationModifyRequest
+
+    MultiAvailabilityZoneVolumeConfigurationRequest.add_member(:configuration_type, Shapes::ShapeRef.new(shape: MultiAzConfigurationType, location_name: "ConfigurationType"))
+    MultiAvailabilityZoneVolumeConfigurationRequest.add_member(:standby_availability_zones, Shapes::ShapeRef.new(shape: StandbyVolumeAvailabilityZonesRequestList, location_name: "StandbyAvailabilityZone"))
+    MultiAvailabilityZoneVolumeConfigurationRequest.struct_class = Types::MultiAvailabilityZoneVolumeConfigurationRequest
 
     NatFlexCostAllocationPolicyDocument.add_member(:reporting_granularity, Shapes::ShapeRef.new(shape: FlexCostAllocationReportingGranularityList, required: true, location_name: "ReportingGranularity"))
     NatFlexCostAllocationPolicyDocument.add_member(:dimensions, Shapes::ShapeRef.new(shape: FlexCostAllocationCostDimensionList, required: true, location_name: "Dimensions"))
@@ -20472,6 +20540,18 @@ module Aws::EC2
 
     StaleSecurityGroupSet.member = Shapes::ShapeRef.new(shape: StaleSecurityGroup, location_name: "item")
 
+    StandbyVolumeAvailabilityZone.add_member(:availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "availabilityZone"))
+    StandbyVolumeAvailabilityZone.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "availabilityZoneId"))
+    StandbyVolumeAvailabilityZone.struct_class = Types::StandbyVolumeAvailabilityZone
+
+    StandbyVolumeAvailabilityZoneList.member = Shapes::ShapeRef.new(shape: StandbyVolumeAvailabilityZone, location_name: "item")
+
+    StandbyVolumeAvailabilityZoneRequest.add_member(:availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "AvailabilityZone"))
+    StandbyVolumeAvailabilityZoneRequest.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "AvailabilityZoneId"))
+    StandbyVolumeAvailabilityZoneRequest.struct_class = Types::StandbyVolumeAvailabilityZoneRequest
+
+    StandbyVolumeAvailabilityZonesRequestList.member = Shapes::ShapeRef.new(shape: StandbyVolumeAvailabilityZoneRequest, location_name: "StandbyAvailabilityZone")
+
     StartDeclarativePoliciesReportRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
     StartDeclarativePoliciesReportRequest.add_member(:s3_bucket, Shapes::ShapeRef.new(shape: String, required: true, location_name: "S3Bucket"))
     StartDeclarativePoliciesReportRequest.add_member(:s3_prefix, Shapes::ShapeRef.new(shape: String, location_name: "S3Prefix"))
@@ -22030,6 +22110,8 @@ module Aws::EC2
     Volume.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "volumeInitializationRate"))
     Volume.add_member(:volume_arn, Shapes::ShapeRef.new(shape: String, location_name: "volumeArn"))
     Volume.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
+    Volume.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
+    Volume.add_member(:trim_on_attach, Shapes::ShapeRef.new(shape: TrimOnAttach, location_name: "trimOnAttach"))
     Volume.add_member(:volume_id, Shapes::ShapeRef.new(shape: String, location_name: "volumeId"))
     Volume.add_member(:size, Shapes::ShapeRef.new(shape: Integer, location_name: "size"))
     Volume.add_member(:snapshot_id, Shapes::ShapeRef.new(shape: String, location_name: "snapshotId"))
@@ -22045,6 +22127,9 @@ module Aws::EC2
     VolumeAttachment.add_member(:associated_resource, Shapes::ShapeRef.new(shape: String, location_name: "associatedResource"))
     VolumeAttachment.add_member(:instance_owning_service, Shapes::ShapeRef.new(shape: String, location_name: "instanceOwningService"))
     VolumeAttachment.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "ebsCardIndex"))
+    VolumeAttachment.add_member(:availability_zone, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZone"))
+    VolumeAttachment.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZoneId"))
+    VolumeAttachment.add_member(:trim_state, Shapes::ShapeRef.new(shape: TrimState, location_name: "trimState"))
     VolumeAttachment.add_member(:volume_id, Shapes::ShapeRef.new(shape: String, location_name: "volumeId"))
     VolumeAttachment.add_member(:instance_id, Shapes::ShapeRef.new(shape: String, location_name: "instanceId"))
     VolumeAttachment.add_member(:device, Shapes::ShapeRef.new(shape: String, location_name: "device"))
@@ -22056,6 +22141,17 @@ module Aws::EC2
 
     VolumeDetail.add_member(:size, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "size"))
     VolumeDetail.struct_class = Types::VolumeDetail
+
+    VolumeFailoverInfo.add_member(:volume_id, Shapes::ShapeRef.new(shape: VolumeId, location_name: "volumeId"))
+    VolumeFailoverInfo.add_member(:source_active_availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "sourceActiveAvailabilityZone"))
+    VolumeFailoverInfo.add_member(:source_active_availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "sourceActiveAvailabilityZoneId"))
+    VolumeFailoverInfo.add_member(:source_standby_availability_zones, Shapes::ShapeRef.new(shape: FailoverAvailabilityZoneList, location_name: "sourceStandbyAvailabilityZoneSet"))
+    VolumeFailoverInfo.add_member(:target_active_availability_zone, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneName, location_name: "targetActiveAvailabilityZone"))
+    VolumeFailoverInfo.add_member(:target_active_availability_zone_id, Shapes::ShapeRef.new(shape: SupplementaryAvailabilityZoneId, location_name: "targetActiveAvailabilityZoneId"))
+    VolumeFailoverInfo.add_member(:target_standby_availability_zones, Shapes::ShapeRef.new(shape: FailoverAvailabilityZoneList, location_name: "targetStandbyAvailabilityZoneSet"))
+    VolumeFailoverInfo.struct_class = Types::VolumeFailoverInfo
+
+    VolumeFailoverInfoList.member = Shapes::ShapeRef.new(shape: VolumeFailoverInfo, location_name: "item")
 
     VolumeIdStringList.member = Shapes::ShapeRef.new(shape: VolumeId, location_name: "VolumeId")
 
@@ -22078,6 +22174,10 @@ module Aws::EC2
     VolumeModification.add_member(:start_time, Shapes::ShapeRef.new(shape: DateTime, location_name: "startTime"))
     VolumeModification.add_member(:end_time, Shapes::ShapeRef.new(shape: DateTime, location_name: "endTime"))
     VolumeModification.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorResponse, location_name: "operator"))
+    VolumeModification.add_member(:original_multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "originalMultiAvailabilityZoneConfiguration"))
+    VolumeModification.add_member(:target_multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "targetMultiAvailabilityZoneConfiguration"))
+    VolumeModification.add_member(:target_trim_on_attach, Shapes::ShapeRef.new(shape: TrimOnAttach, location_name: "targetTrimOnAttach"))
+    VolumeModification.add_member(:original_trim_on_attach, Shapes::ShapeRef.new(shape: TrimOnAttach, location_name: "originalTrimOnAttach"))
     VolumeModification.struct_class = Types::VolumeModification
 
     VolumeModificationList.member = Shapes::ShapeRef.new(shape: VolumeModification, location_name: "item")
@@ -22097,6 +22197,7 @@ module Aws::EC2
     VolumeRecycleBinInfo.add_member(:create_time, Shapes::ShapeRef.new(shape: DateTime, location_name: "createTime"))
     VolumeRecycleBinInfo.add_member(:recycle_bin_enter_time, Shapes::ShapeRef.new(shape: MillisecondDateTime, location_name: "recycleBinEnterTime"))
     VolumeRecycleBinInfo.add_member(:recycle_bin_exit_time, Shapes::ShapeRef.new(shape: MillisecondDateTime, location_name: "recycleBinExitTime"))
+    VolumeRecycleBinInfo.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
     VolumeRecycleBinInfo.struct_class = Types::VolumeRecycleBinInfo
 
     VolumeRecycleBinInfoList.member = Shapes::ShapeRef.new(shape: VolumeRecycleBinInfo, location_name: "item")
@@ -22145,6 +22246,7 @@ module Aws::EC2
     VolumeStatusItem.add_member(:initialization_status_details, Shapes::ShapeRef.new(shape: InitializationStatusDetails, location_name: "initializationStatusDetails"))
     VolumeStatusItem.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "availabilityZoneId"))
     VolumeStatusItem.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorResponse, location_name: "operator"))
+    VolumeStatusItem.add_member(:multi_availability_zone_status_details, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneStatusDetails, location_name: "multiAvailabilityZoneStatusDetails"))
     VolumeStatusItem.struct_class = Types::VolumeStatusItem
 
     VolumeStatusList.member = Shapes::ShapeRef.new(shape: VolumeStatusItem, location_name: "item")
@@ -28225,6 +28327,14 @@ module Aws::EC2
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: ExportVerifiedAccessInstanceClientConfigurationRequest)
         o.output = Shapes::ShapeRef.new(shape: ExportVerifiedAccessInstanceClientConfigurationResult)
+      end)
+
+      api.add_operation(:failover_volumes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "FailoverVolumes"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: FailoverVolumesRequest)
+        o.output = Shapes::ShapeRef.new(shape: FailoverVolumesResult)
       end)
 
       api.add_operation(:get_active_vpn_tunnel_status, Seahorse::Model::Operation.new.tap do |o|

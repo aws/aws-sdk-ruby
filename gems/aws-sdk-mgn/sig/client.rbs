@@ -253,14 +253,14 @@ module Aws
                                                   ?boot_mode: ("LEGACY_BIOS" | "UEFI" | "USE_SOURCE"),
                                                   ?small_volume_max_size: ::Integer,
                                                   ?small_volume_conf: {
-                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard")?,
+                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard" | "gp3a" | "io2a")?,
                                                     iops: ::Integer?,
                                                     throughput: ::Integer?,
                                                     volume_initialization_rate: ::Integer?,
                                                     delete_on_termination: bool?
                                                   },
                                                   ?large_volume_conf: {
-                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard")?,
+                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard" | "gp3a" | "io2a")?,
                                                     iops: ::Integer?,
                                                     throughput: ::Integer?,
                                                     volume_initialization_rate: ::Integer?,
@@ -1866,14 +1866,14 @@ module Aws
                                                   ?account_id: ::String,
                                                   ?small_volume_max_size: ::Integer,
                                                   ?small_volume_configuration: {
-                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard")?,
+                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard" | "gp3a" | "io2a")?,
                                                     iops: ::Integer?,
                                                     throughput: ::Integer?,
                                                     volume_initialization_rate: ::Integer?,
                                                     delete_on_termination: ("ENABLED" | "DISABLED")?
                                                   },
                                                   ?large_volume_configuration: {
-                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard")?,
+                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard" | "gp3a" | "io2a")?,
                                                     iops: ::Integer?,
                                                     throughput: ::Integer?,
                                                     volume_initialization_rate: ::Integer?,
@@ -1923,14 +1923,14 @@ module Aws
                                                   ?boot_mode: ("LEGACY_BIOS" | "UEFI" | "USE_SOURCE"),
                                                   ?small_volume_max_size: ::Integer,
                                                   ?small_volume_conf: {
-                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard")?,
+                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard" | "gp3a" | "io2a")?,
                                                     iops: ::Integer?,
                                                     throughput: ::Integer?,
                                                     volume_initialization_rate: ::Integer?,
                                                     delete_on_termination: bool?
                                                   },
                                                   ?large_volume_conf: {
-                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard")?,
+                                                    volume_type: ("io1" | "io2" | "gp3" | "gp2" | "st1" | "sc1" | "standard" | "gp3a" | "io2a")?,
                                                     iops: ::Integer?,
                                                     throughput: ::Integer?,
                                                     volume_initialization_rate: ::Integer?,

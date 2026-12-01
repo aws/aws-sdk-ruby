@@ -54,11 +54,11 @@ module Aws::EC2
       data[:source_volume_id]
     end
 
-    # The number of I/O operations per second (IOPS). For `gp3`, `io1`, and
-    # `io2` volumes, this represents the number of IOPS that are provisioned
-    # for the volume. For `gp2` volumes, this represents the baseline
-    # performance of the volume and the rate at which the volume accumulates
-    # I/O credits for bursting.
+    # The number of I/O operations per second (IOPS). For `gp3`, `gp3a`,
+    # `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS
+    # that are provisioned for the volume. For `gp2` volumes, this
+    # represents the baseline performance of the volume and the rate at
+    # which the volume accumulates I/O credits for bursting.
     # @return [Integer]
     def iops
       data[:iops]
@@ -133,6 +133,38 @@ module Aws::EC2
     # @return [String]
     def owner_id
       data[:owner_id]
+    end
+
+    # The Multi-Availability Zone configuration of the volume. Returned only
+    # for Multi-Availability Zone volumes.
+    # @return [Types::MultiAvailabilityZoneVolumeConfiguration]
+    def multi_availability_zone_configuration
+      data[:multi_availability_zone_configuration]
+    end
+
+    # Specifies whether the volume reports TRIM support to the operating
+    # system when the volume is attached to an EC2 instance. Amazon EBS
+    # applies this intent only when the volume attaches to an EC2 instance,
+    # and TRIM support on the volume stays the same for the life of the
+    # attachment. To check whether an attached volume is reporting TRIM
+    # support, use `TrimState` in the attachments of the volume. Volumes
+    # created from a snapshot don't inherit the source volume's setting.
+    # For more information, see [Amazon EBS TRIM][1] in the *Amazon EBS User
+    # Guide*.
+    #
+    # Valid values:
+    #
+    # * `enabled`: The volume reports TRIM support to the operating system.
+    #
+    # * `disabled`: The volume does not report TRIM support to the operating
+    #   system.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html
+    # @return [String]
+    def trim_on_attach
+      data[:trim_on_attach]
     end
 
     # The size of the volume, in GiBs.

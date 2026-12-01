@@ -14,6 +14,9 @@ module Aws::LakeFormation
 
     include Seahorse::Model
 
+    AccessContribution = Shapes::StructureShape.new(name: 'AccessContribution')
+    AccessContributionList = Shapes::ListShape.new(name: 'AccessContributionList')
+    AccessDecision = Shapes::StructureShape.new(name: 'AccessDecision')
     AccessDeniedException = Shapes::StructureShape.new(name: 'AccessDeniedException')
     AccessKeyIdString = Shapes::StringShape.new(name: 'AccessKeyIdString')
     AccountIdString = Shapes::StringShape.new(name: 'AccountIdString')
@@ -23,6 +26,9 @@ module Aws::LakeFormation
     AdditionalContextMap = Shapes::MapShape.new(name: 'AdditionalContextMap')
     AllRowsWildcard = Shapes::StructureShape.new(name: 'AllRowsWildcard')
     AlreadyExistsException = Shapes::StructureShape.new(name: 'AlreadyExistsException')
+    AnalyzeAccessGroupList = Shapes::ListShape.new(name: 'AnalyzeAccessGroupList')
+    AnalyzeAccessRequest = Shapes::StructureShape.new(name: 'AnalyzeAccessRequest')
+    AnalyzeAccessResponse = Shapes::StructureShape.new(name: 'AnalyzeAccessResponse')
     AnyResource = Shapes::StructureShape.new(name: 'AnyResource')
     AnyResourceSupportedTypes = Shapes::StringShape.new(name: 'AnyResourceSupportedTypes')
     ApplicationArn = Shapes::StringShape.new(name: 'ApplicationArn')
@@ -48,6 +54,8 @@ module Aws::LakeFormation
     CancelTransactionResponse = Shapes::StructureShape.new(name: 'CancelTransactionResponse')
     CatalogIdString = Shapes::StringShape.new(name: 'CatalogIdString')
     CatalogResource = Shapes::StructureShape.new(name: 'CatalogResource')
+    CellFilter = Shapes::StructureShape.new(name: 'CellFilter')
+    CellFilters = Shapes::ListShape.new(name: 'CellFilters')
     Column = Shapes::StructureShape.new(name: 'Column')
     ColumnLFTag = Shapes::StructureShape.new(name: 'ColumnLFTag')
     ColumnLFTagsList = Shapes::ListShape.new(name: 'ColumnLFTagsList')
@@ -61,6 +69,11 @@ module Aws::LakeFormation
     ConcurrentModificationException = Shapes::StructureShape.new(name: 'ConcurrentModificationException')
     Condition = Shapes::StructureShape.new(name: 'Condition')
     ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
+    ContextAttribute = Shapes::StructureShape.new(name: 'ContextAttribute')
+    ContextAttributeKey = Shapes::StringShape.new(name: 'ContextAttributeKey')
+    ContextAttributeProviderType = Shapes::StringShape.new(name: 'ContextAttributeProviderType')
+    ContextAttributeValue = Shapes::StringShape.new(name: 'ContextAttributeValue')
+    ContextAttributesList = Shapes::ListShape.new(name: 'ContextAttributesList')
     ContextKey = Shapes::StringShape.new(name: 'ContextKey')
     ContextValue = Shapes::StringShape.new(name: 'ContextValue')
     CreateDataCellsFilterRequest = Shapes::StructureShape.new(name: 'CreateDataCellsFilterRequest')
@@ -129,6 +142,9 @@ module Aws::LakeFormation
     ExtendTransactionRequest = Shapes::StructureShape.new(name: 'ExtendTransactionRequest')
     ExtendTransactionResponse = Shapes::StructureShape.new(name: 'ExtendTransactionResponse')
     ExternalFilteringConfiguration = Shapes::StructureShape.new(name: 'ExternalFilteringConfiguration')
+    FederationSourceErrorCode = Shapes::StringShape.new(name: 'FederationSourceErrorCode')
+    FederationSourceException = Shapes::StructureShape.new(name: 'FederationSourceException')
+    FederationSourceRetryableException = Shapes::StructureShape.new(name: 'FederationSourceRetryableException')
     FieldNameString = Shapes::StringShape.new(name: 'FieldNameString')
     FilterCondition = Shapes::StructureShape.new(name: 'FilterCondition')
     FilterConditionList = Shapes::ListShape.new(name: 'FilterConditionList')
@@ -182,6 +198,8 @@ module Aws::LakeFormation
     Identifier = Shapes::StringShape.new(name: 'Identifier')
     IdentityCenterInstanceArn = Shapes::StringShape.new(name: 'IdentityCenterInstanceArn')
     IdentityString = Shapes::StringShape.new(name: 'IdentityString')
+    IdpScopeList = Shapes::ListShape.new(name: 'IdpScopeList')
+    IdpSettings = Shapes::StructureShape.new(name: 'IdpSettings')
     Integer = Shapes::IntegerShape.new(name: 'Integer')
     InternalServiceException = Shapes::StructureShape.new(name: 'InternalServiceException')
     InvalidInputException = Shapes::StructureShape.new(name: 'InvalidInputException')
@@ -261,6 +279,8 @@ module Aws::LakeFormation
     QuerySessionContext = Shapes::StructureShape.new(name: 'QuerySessionContext')
     QueryStateString = Shapes::StringShape.new(name: 'QueryStateString')
     RAMResourceShareArn = Shapes::StringShape.new(name: 'RAMResourceShareArn')
+    RLSContribution = Shapes::StructureShape.new(name: 'RLSContribution')
+    RLSContributionList = Shapes::ListShape.new(name: 'RLSContributionList')
     RLSPolicy = Shapes::StructureShape.new(name: 'RLSPolicy')
     RLSPolicyAttachment = Shapes::StructureShape.new(name: 'RLSPolicyAttachment')
     RLSPolicyAttachmentList = Shapes::ListShape.new(name: 'RLSPolicyAttachmentList')
@@ -299,6 +319,7 @@ module Aws::LakeFormation
     SearchTablesByLFTagsRequest = Shapes::StructureShape.new(name: 'SearchTablesByLFTagsRequest')
     SearchTablesByLFTagsResponse = Shapes::StructureShape.new(name: 'SearchTablesByLFTagsResponse')
     SecretAccessKeyString = Shapes::StringShape.new(name: 'SecretAccessKeyString')
+    SelectActionDetails = Shapes::StructureShape.new(name: 'SelectActionDetails')
     ServiceAuthorization = Shapes::StringShape.new(name: 'ServiceAuthorization')
     ServiceIntegrationList = Shapes::ListShape.new(name: 'ServiceIntegrationList')
     ServiceIntegrationUnion = Shapes::UnionShape.new(name: 'ServiceIntegrationUnion')
@@ -379,6 +400,22 @@ module Aws::LakeFormation
     WriteOperation = Shapes::StructureShape.new(name: 'WriteOperation')
     WriteOperationList = Shapes::ListShape.new(name: 'WriteOperationList')
 
+    AccessContribution.add_member(:principal, Shapes::ShapeRef.new(shape: DataLakePrincipal, location_name: "Principal"))
+    AccessContribution.add_member(:resource, Shapes::ShapeRef.new(shape: Resource, location_name: "Resource"))
+    AccessContribution.add_member(:actions, Shapes::ShapeRef.new(shape: PermissionList, location_name: "Actions"))
+    AccessContribution.add_member(:issuing_source, Shapes::ShapeRef.new(shape: ValueString, location_name: "IssuingSource"))
+    AccessContribution.add_member(:condition, Shapes::ShapeRef.new(shape: Condition, location_name: "Condition"))
+    AccessContribution.struct_class = Types::AccessContribution
+
+    AccessContributionList.member = Shapes::ShapeRef.new(shape: AccessContribution)
+
+    AccessDecision.add_member(:principal, Shapes::ShapeRef.new(shape: DataLakePrincipal, location_name: "Principal"))
+    AccessDecision.add_member(:authorized_actions, Shapes::ShapeRef.new(shape: PermissionList, location_name: "AuthorizedActions"))
+    AccessDecision.add_member(:select_action_details, Shapes::ShapeRef.new(shape: SelectActionDetails, location_name: "SelectActionDetails"))
+    AccessDecision.add_member(:contributing_grants, Shapes::ShapeRef.new(shape: AccessContributionList, location_name: "ContributingGrants"))
+    AccessDecision.add_member(:contributing_rls_policies, Shapes::ShapeRef.new(shape: RLSContributionList, location_name: "ContributingRLSPolicies"))
+    AccessDecision.struct_class = Types::AccessDecision
+
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: MessageString, location_name: "Message"))
     AccessDeniedException.struct_class = Types::AccessDeniedException
 
@@ -403,6 +440,17 @@ module Aws::LakeFormation
 
     AlreadyExistsException.add_member(:message, Shapes::ShapeRef.new(shape: MessageString, location_name: "Message"))
     AlreadyExistsException.struct_class = Types::AlreadyExistsException
+
+    AnalyzeAccessGroupList.member = Shapes::ShapeRef.new(shape: ValueString)
+
+    AnalyzeAccessRequest.add_member(:principal, Shapes::ShapeRef.new(shape: DataLakePrincipal, required: true, location_name: "Principal"))
+    AnalyzeAccessRequest.add_member(:groups, Shapes::ShapeRef.new(shape: AnalyzeAccessGroupList, location_name: "Groups"))
+    AnalyzeAccessRequest.add_member(:context_attributes, Shapes::ShapeRef.new(shape: ContextAttributesList, location_name: "ContextAttributes"))
+    AnalyzeAccessRequest.add_member(:resource, Shapes::ShapeRef.new(shape: Resource, required: true, location_name: "Resource"))
+    AnalyzeAccessRequest.struct_class = Types::AnalyzeAccessRequest
+
+    AnalyzeAccessResponse.add_member(:access_decision, Shapes::ShapeRef.new(shape: AccessDecision, location_name: "AccessDecision"))
+    AnalyzeAccessResponse.struct_class = Types::AnalyzeAccessResponse
 
     AnyResource.add_member(:catalog_id, Shapes::ShapeRef.new(shape: CatalogIdString, location_name: "CatalogId"))
     AnyResource.add_member(:resource_type, Shapes::ShapeRef.new(shape: AnyResourceSupportedTypes, required: true, location_name: "ResourceType"))
@@ -472,6 +520,12 @@ module Aws::LakeFormation
     CatalogResource.add_member(:id, Shapes::ShapeRef.new(shape: CatalogIdString, location_name: "Id"))
     CatalogResource.struct_class = Types::CatalogResource
 
+    CellFilter.add_member(:column_name, Shapes::ShapeRef.new(shape: NameString, location_name: "ColumnName"))
+    CellFilter.add_member(:row_filter_expression, Shapes::ShapeRef.new(shape: PredicateString, location_name: "RowFilterExpression"))
+    CellFilter.struct_class = Types::CellFilter
+
+    CellFilters.member = Shapes::ShapeRef.new(shape: CellFilter)
+
     Column.add_member(:name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "Name"))
     Column.add_member(:type, Shapes::ShapeRef.new(shape: ColumnTypeString, location_name: "Type"))
     Column.struct_class = Types::Column
@@ -503,6 +557,13 @@ module Aws::LakeFormation
 
     ConflictException.add_member(:message, Shapes::ShapeRef.new(shape: MessageString, location_name: "Message"))
     ConflictException.struct_class = Types::ConflictException
+
+    ContextAttribute.add_member(:key, Shapes::ShapeRef.new(shape: ContextAttributeKey, location_name: "Key"))
+    ContextAttribute.add_member(:value, Shapes::ShapeRef.new(shape: ContextAttributeValue, location_name: "Value"))
+    ContextAttribute.add_member(:provider_type, Shapes::ShapeRef.new(shape: ContextAttributeProviderType, location_name: "ProviderType"))
+    ContextAttribute.struct_class = Types::ContextAttribute
+
+    ContextAttributesList.member = Shapes::ShapeRef.new(shape: ContextAttribute)
 
     CreateDataCellsFilterRequest.add_member(:table_data, Shapes::ShapeRef.new(shape: DataCellsFilter, required: true, location_name: "TableData"))
     CreateDataCellsFilterRequest.struct_class = Types::CreateDataCellsFilterRequest
@@ -581,6 +642,7 @@ module Aws::LakeFormation
     DataLakeSettings.add_member(:allow_full_table_external_data_access, Shapes::ShapeRef.new(shape: NullableBoolean, location_name: "AllowFullTableExternalDataAccess"))
     DataLakeSettings.add_member(:external_data_filtering_allow_list, Shapes::ShapeRef.new(shape: DataLakePrincipalList, location_name: "ExternalDataFilteringAllowList"))
     DataLakeSettings.add_member(:authorized_session_tag_value_list, Shapes::ShapeRef.new(shape: AuthorizedSessionTagValueList, location_name: "AuthorizedSessionTagValueList"))
+    DataLakeSettings.add_member(:idp_settings, Shapes::ShapeRef.new(shape: IdpSettings, location_name: "IdpSettings"))
     DataLakeSettings.struct_class = Types::DataLakeSettings
 
     DataLocationResource.add_member(:catalog_id, Shapes::ShapeRef.new(shape: CatalogIdString, location_name: "CatalogId"))
@@ -710,6 +772,13 @@ module Aws::LakeFormation
     ExternalFilteringConfiguration.add_member(:status, Shapes::ShapeRef.new(shape: EnableStatus, required: true, location_name: "Status"))
     ExternalFilteringConfiguration.add_member(:authorized_targets, Shapes::ShapeRef.new(shape: ScopeTargets, required: true, location_name: "AuthorizedTargets"))
     ExternalFilteringConfiguration.struct_class = Types::ExternalFilteringConfiguration
+
+    FederationSourceException.add_member(:federation_source_error_code, Shapes::ShapeRef.new(shape: FederationSourceErrorCode, location_name: "FederationSourceErrorCode"))
+    FederationSourceException.add_member(:message, Shapes::ShapeRef.new(shape: MessageString, location_name: "Message"))
+    FederationSourceException.struct_class = Types::FederationSourceException
+
+    FederationSourceRetryableException.add_member(:message, Shapes::ShapeRef.new(shape: MessageString, location_name: "Message"))
+    FederationSourceRetryableException.struct_class = Types::FederationSourceRetryableException
 
     FilterCondition.add_member(:field, Shapes::ShapeRef.new(shape: FieldNameString, location_name: "Field"))
     FilterCondition.add_member(:comparison_operator, Shapes::ShapeRef.new(shape: ComparisonOperator, location_name: "ComparisonOperator"))
@@ -903,6 +972,12 @@ module Aws::LakeFormation
     GrantPermissionsRequest.struct_class = Types::GrantPermissionsRequest
 
     GrantPermissionsResponse.struct_class = Types::GrantPermissionsResponse
+
+    IdpScopeList.member = Shapes::ShapeRef.new(shape: DataLakePrincipal)
+
+    IdpSettings.add_member(:scope, Shapes::ShapeRef.new(shape: IdpScopeList, location_name: "Scope"))
+    IdpSettings.add_member(:use_iam_role_grants, Shapes::ShapeRef.new(shape: NullableBoolean, location_name: "UseIAMRoleGrants"))
+    IdpSettings.struct_class = Types::IdpSettings
 
     InternalServiceException.add_member(:message, Shapes::ShapeRef.new(shape: MessageString, location_name: "Message"))
     InternalServiceException.struct_class = Types::InternalServiceException
@@ -1133,6 +1208,15 @@ module Aws::LakeFormation
     QuerySessionContext.add_member(:additional_context, Shapes::ShapeRef.new(shape: AdditionalContextMap, location_name: "AdditionalContext"))
     QuerySessionContext.struct_class = Types::QuerySessionContext
 
+    RLSContribution.add_member(:principal, Shapes::ShapeRef.new(shape: DataLakePrincipal, location_name: "Principal"))
+    RLSContribution.add_member(:resource, Shapes::ShapeRef.new(shape: Resource, location_name: "Resource"))
+    RLSContribution.add_member(:policy_name, Shapes::ShapeRef.new(shape: ValueString, location_name: "PolicyName"))
+    RLSContribution.add_member(:issuing_source, Shapes::ShapeRef.new(shape: ValueString, location_name: "IssuingSource"))
+    RLSContribution.add_member(:condition, Shapes::ShapeRef.new(shape: Condition, location_name: "Condition"))
+    RLSContribution.struct_class = Types::RLSContribution
+
+    RLSContributionList.member = Shapes::ShapeRef.new(shape: RLSContribution)
+
     RLSPolicy.add_member(:catalog_id, Shapes::ShapeRef.new(shape: CatalogIdString, location_name: "CatalogId"))
     RLSPolicy.add_member(:name, Shapes::ShapeRef.new(shape: NameString, location_name: "Name"))
     RLSPolicy.add_member(:attachment_columns, Shapes::ShapeRef.new(shape: ColumnList, location_name: "AttachmentColumns"))
@@ -1258,6 +1342,11 @@ module Aws::LakeFormation
     SearchTablesByLFTagsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     SearchTablesByLFTagsResponse.add_member(:table_list, Shapes::ShapeRef.new(shape: TableLFTagsList, location_name: "TableList"))
     SearchTablesByLFTagsResponse.struct_class = Types::SearchTablesByLFTagsResponse
+
+    SelectActionDetails.add_member(:authorized_columns, Shapes::ShapeRef.new(shape: ColumnNames, location_name: "AuthorizedColumns"))
+    SelectActionDetails.add_member(:row_filter, Shapes::ShapeRef.new(shape: RowFilter, location_name: "RowFilter"))
+    SelectActionDetails.add_member(:cell_filters, Shapes::ShapeRef.new(shape: CellFilters, location_name: "CellFilters"))
+    SelectActionDetails.struct_class = Types::SelectActionDetails
 
     ServiceIntegrationList.member = Shapes::ShapeRef.new(shape: ServiceIntegrationUnion)
 
@@ -1491,6 +1580,22 @@ module Aws::LakeFormation
         o.errors << Shapes::ShapeRef.new(shape: OperationTimeoutException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+      end)
+
+      api.add_operation(:analyze_access, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AnalyzeAccess"
+        o.http_method = "POST"
+        o.http_request_uri = "/AnalyzeAccess"
+        o.input = Shapes::ShapeRef.new(shape: AnalyzeAccessRequest)
+        o.output = Shapes::ShapeRef.new(shape: AnalyzeAccessResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: EntityNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: OperationTimeoutException)
+        o.errors << Shapes::ShapeRef.new(shape: GlueEncryptionException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: FederationSourceException)
+        o.errors << Shapes::ShapeRef.new(shape: FederationSourceRetryableException)
       end)
 
       api.add_operation(:assume_decorated_role_with_saml, Seahorse::Model::Operation.new.tap do |o|

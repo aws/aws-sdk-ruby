@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.120.0 (2026-12-01)
+------------------
+
+* Feature - Amazon Data Lifecycle Manager now supports MultiAvailabilityZone policies for Amazon EBS Multi-AZ volumes. One policy per Region automatically snapshots every Multi-AZ volume every 15 minutes and keeps the latest snapshot, with optional cross-Region copy for disaster recovery.
+
 1.119.0 (2026-11-18)
 ------------------
 

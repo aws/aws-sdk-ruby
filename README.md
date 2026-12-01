@@ -330,6 +330,7 @@ RubyGems.org page under "LINKS" section.
 | AWS Abuse Signal API                                  | Aws::AbuseSignal                         | aws-sdk-abusesignal                         | 2026-01-12  |
 | AWS Account                                           | Aws::Account                             | aws-sdk-account                             | 2021-02-01  |
 | AWS Amplify                                           | Aws::Amplify                             | aws-sdk-amplify                             | 2017-07-25  |
+| AWS Amplify Gen 3                                     | Aws::AmplifyGen3                         | aws-sdk-amplifygen3                         | 2025-09-18  |
 | AWS Amplify UI Builder                                | Aws::AmplifyUIBuilder                    | aws-sdk-amplifyuibuilder                    | 2021-08-11  |
 | AWS App Mesh                                          | Aws::AppMesh                             | aws-sdk-appmesh                             | 2019-01-25  |
 | AWS App Monetization                                  | Aws::AppMonetization                     | aws-sdk-appmonetization                     | 2022-07-26  |

@@ -7089,11 +7089,11 @@ module Aws::Mgn
     #   @return [String]
     #
     # @!attribute [rw] iops
-    #   Provisioned IOPS, for io1, io2 and gp3 volumes.
+    #   Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.
     #   @return [Integer]
     #
     # @!attribute [rw] throughput
-    #   Throughput in MiB/s, for gp3 volumes only.
+    #   Throughput in MiB/s, for gp3 and gp3a volumes only.
     #   @return [Integer]
     #
     # @!attribute [rw] volume_initialization_rate

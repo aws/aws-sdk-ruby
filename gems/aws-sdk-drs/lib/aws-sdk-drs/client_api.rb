@@ -210,6 +210,7 @@ module Aws::Drs
     ListTagsForResourceResponse = Shapes::StructureShape.new(name: 'ListTagsForResourceResponse')
     MaxResultsReplicatingSourceServers = Shapes::IntegerShape.new(name: 'MaxResultsReplicatingSourceServers')
     MaxResultsType = Shapes::IntegerShape.new(name: 'MaxResultsType')
+    MultiAzEnabledType = Shapes::StringShape.new(name: 'MultiAzEnabledType')
     NetworkInterface = Shapes::StructureShape.new(name: 'NetworkInterface')
     NetworkInterfaces = Shapes::ListShape.new(name: 'NetworkInterfaces')
     OS = Shapes::StructureShape.new(name: 'OS')
@@ -1405,6 +1406,7 @@ module Aws::Drs
     SourceServer.add_member(:reversed_direction_source_server_arn, Shapes::ShapeRef.new(shape: SourceServerARN, location_name: "reversedDirectionSourceServerArn"))
     SourceServer.add_member(:source_network_id, Shapes::ShapeRef.new(shape: SourceNetworkID, location_name: "sourceNetworkID"))
     SourceServer.add_member(:agent_version, Shapes::ShapeRef.new(shape: AgentVersion, location_name: "agentVersion"))
+    SourceServer.add_member(:multi_az_enabled_type, Shapes::ShapeRef.new(shape: MultiAzEnabledType, location_name: "multiAzEnabledType"))
     SourceServer.struct_class = Types::SourceServer
 
     SourceServerIDs.member = Shapes::ShapeRef.new(shape: SourceServerID)

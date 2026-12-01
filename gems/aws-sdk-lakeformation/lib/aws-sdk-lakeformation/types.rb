@@ -10,6 +10,75 @@
 module Aws::LakeFormation
   module Types
 
+    # A permission that contributed to a principal's access.
+    #
+    # @!attribute [rw] principal
+    #   The principal that the permission was granted to.
+    #   @return [Types::DataLakePrincipal]
+    #
+    # @!attribute [rw] resource
+    #   The resource that the permission was granted on.
+    #   @return [Types::Resource]
+    #
+    # @!attribute [rw] actions
+    #   The permissions that contributed to the principal's access.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] issuing_source
+    #   How the permission applies to the principal, for example `Explicitly
+    #   Granted` or `Data Lake Administrator`.
+    #   @return [String]
+    #
+    # @!attribute [rw] condition
+    #   The condition of the permission.
+    #   @return [Types::Condition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/AccessContribution AWS API Documentation
+    #
+    class AccessContribution < Struct.new(
+      :principal,
+      :resource,
+      :actions,
+      :issuing_source,
+      :condition)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A principal's effective access on a resource.
+    #
+    # @!attribute [rw] principal
+    #   The principal.
+    #   @return [Types::DataLakePrincipal]
+    #
+    # @!attribute [rw] authorized_actions
+    #   The actions the principal is authorized to perform on the resource.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] select_action_details
+    #   Details about the principal's `SELECT` access on the table.
+    #   @return [Types::SelectActionDetails]
+    #
+    # @!attribute [rw] contributing_grants
+    #   The permissions that contributed to the principal's access.
+    #   @return [Array<Types::AccessContribution>]
+    #
+    # @!attribute [rw] contributing_rls_policies
+    #   The row-level security policies that filter the principal's rows.
+    #   @return [Array<Types::RLSContribution>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/AccessDecision AWS API Documentation
+    #
+    class AccessDecision < Struct.new(
+      :principal,
+      :authorized_actions,
+      :select_action_details,
+      :contributing_grants,
+      :contributing_rls_policies)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Access to a resource was denied.
     #
     # @!attribute [rw] message
@@ -115,6 +184,49 @@ module Aws::LakeFormation
     #
     class AlreadyExistsException < Struct.new(
       :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] principal
+    #   The principal whose access to analyze.
+    #   @return [Types::DataLakePrincipal]
+    #
+    # @!attribute [rw] groups
+    #   For an IAM Identity Center principal, the Amazon Resource Name (ARN)
+    #   of the Identity and Access Management (IAM) role that its session
+    #   uses. Only one role is supported.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] context_attributes
+    #   Attributes that override the principal's attributes for the
+    #   analysis. You can specify up to 50 attributes. If you don't specify
+    #   any, the analysis uses the principal's existing attributes.
+    #   @return [Array<Types::ContextAttribute>]
+    #
+    # @!attribute [rw] resource
+    #   The resource on which to analyze access.
+    #   @return [Types::Resource]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/AnalyzeAccessRequest AWS API Documentation
+    #
+    class AnalyzeAccessRequest < Struct.new(
+      :principal,
+      :groups,
+      :context_attributes,
+      :resource)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] access_decision
+    #   The principal's access on the resource.
+    #   @return [Types::AccessDecision]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/AnalyzeAccessResponse AWS API Documentation
+    #
+    class AnalyzeAccessResponse < Struct.new(
+      :access_decision)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -416,6 +528,25 @@ module Aws::LakeFormation
       include Aws::Structure
     end
 
+    # A row filter that applies to a column.
+    #
+    # @!attribute [rw] column_name
+    #   The name of the column.
+    #   @return [String]
+    #
+    # @!attribute [rw] row_filter_expression
+    #   The filter expression for the column.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/CellFilter AWS API Documentation
+    #
+    class CellFilter < Struct.new(
+      :column_name,
+      :row_filter_expression)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A column in a table that a row-level security policy's filter
     # expression can reference.
     #
@@ -535,6 +666,31 @@ module Aws::LakeFormation
     #
     class ConflictException < Struct.new(
       :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An attribute used to analyze a principal's access.
+    #
+    # @!attribute [rw] key
+    #   The key of the attribute.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The value of the attribute.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_type
+    #   The source of the attribute: `IAM` for IAM principal tags or `IDP`
+    #   for identity provider claims.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/ContextAttribute AWS API Documentation
+    #
+    class ContextAttribute < Struct.new(
+      :key,
+      :value,
+      :provider_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -968,6 +1124,14 @@ module Aws::LakeFormation
     #   administrative APIs.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] idp_settings
+    #   Use these settings to control access for a session with a propagated
+    #   identity from an external identity provider (IdP).
+    #
+    #   If you omit `IdpSettings` from a `PutDataLakeSettings` request, Lake
+    #   Formation preserves your stored IdP settings.
+    #   @return [Types::IdpSettings]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/DataLakeSettings AWS API Documentation
     #
     class DataLakeSettings < Struct.new(
@@ -980,7 +1144,8 @@ module Aws::LakeFormation
       :allow_external_data_filtering,
       :allow_full_table_external_data_access,
       :external_data_filtering_allow_list,
-      :authorized_session_tag_value_list)
+      :authorized_session_tag_value_list,
+      :idp_settings)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1529,6 +1694,43 @@ module Aws::LakeFormation
     class ExternalFilteringConfiguration < Struct.new(
       :status,
       :authorized_targets)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A generic exception encapsulating exceptions from the federation
+    # source that are not actionable by query engines.
+    #
+    # @!attribute [rw] federation_source_error_code
+    #   The error code that the federation source returned, such as
+    #   `AccessDeniedException` or `ThrottlingException`.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A message describing the problem.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/FederationSourceException AWS API Documentation
+    #
+    class FederationSourceException < Struct.new(
+      :federation_source_error_code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The federation source failed. This failure might be temporary. Retry
+    # the request.
+    #
+    # @!attribute [rw] message
+    #   The error message that the federation source returned, which
+    #   describes why the request failed.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/FederationSourceRetryableException AWS API Documentation
+    #
+    class FederationSourceRetryableException < Struct.new(
+      :message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2489,6 +2691,77 @@ module Aws::LakeFormation
     # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/GrantPermissionsResponse AWS API Documentation
     #
     class GrantPermissionsResponse < Aws::EmptyStructure; end
+
+    # This structure contains settings for a session with a propagated
+    # identity from an external IdP. It includes `Scope` and
+    # `UseIAMRoleGrants`.
+    #
+    # You can update the fields independently with `PutDataLakeSettings`. If
+    # you omit a field, Lake Formation preserves its stored value.
+    #
+    # If you have not stored IdP settings, `GetDataLakeSettings` omits
+    # `IdpSettings`. Lake Formation uses an empty `Scope` and `true` for
+    # `UseIAMRoleGrants` as defaults.
+    #
+    # @!attribute [rw] scope
+    #   Use this list to identify trusted external accounts whose IAM roles
+    #   carry a propagated identity. This trust applies when sessions use
+    #   permissions that your account issues. Omit a scope entry for IAM
+    #   roles in your own account.
+    #
+    #   You can include up to 100 unique entries. Each
+    #   `DataLakePrincipalIdentifier` must contain one of the following:
+    #
+    #   * An Amazon Web Services account ID - Identifies a single account.
+    #
+    #   * An organization ARN - Identifies the accounts in an organization.
+    #
+    #   * An organizational unit (OU) ARN - Identifies the accounts in an
+    #     OU.
+    #
+    #   For new organization or OU entries, specify your own organization or
+    #   one of its OUs.
+    #
+    #   To replace the stored scope, supply a list in `PutDataLakeSettings`.
+    #   To preserve the stored scope, omit `Scope`. To clear the scope,
+    #   supply an empty list.
+    #   @return [Array<Types::DataLakePrincipal>]
+    #
+    # @!attribute [rw] use_iam_role_grants
+    #   Specifies whether Lake Formation includes IAM role permissions when
+    #   authorizing a session with a propagated identity. This setting
+    #   applies to permissions that your account grants to the session's
+    #   IAM role.
+    #
+    #   You can specify the following values:
+    #
+    #   * `true` (default) - Lake Formation combines applicable permissions
+    #     for the session's IAM role with permissions applicable to the
+    #     propagated identity.
+    #
+    #   * `false` - Lake Formation excludes the IAM role permissions and
+    #     continues to evaluate permissions applicable to the propagated
+    #     identity.
+    #
+    #   Lake Formation uses the setting of the account that issues each
+    #   grant. If a producer account grants permissions directly to a
+    #   consumer account's IAM role, Lake Formation uses the producer's
+    #   setting. If the consumer account re-grants permissions to that IAM
+    #   role, Lake Formation uses the consumer's setting.
+    #
+    #   To keep the stored value, omit `UseIAMRoleGrants` from your
+    #   `PutDataLakeSettings` request. Lake Formation preserves `Scope`
+    #   unless you also supply that field.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/IdpSettings AWS API Documentation
+    #
+    class IdpSettings < Struct.new(
+      :scope,
+      :use_iam_role_grants)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # An internal service error occurred.
     #
@@ -3510,6 +3783,41 @@ module Aws::LakeFormation
       include Aws::Structure
     end
 
+    # A row-level security policy attached to a principal.
+    #
+    # @!attribute [rw] principal
+    #   The principal that the policy is attached to.
+    #   @return [Types::DataLakePrincipal]
+    #
+    # @!attribute [rw] resource
+    #   The resource that the policy is attached to.
+    #   @return [Types::Resource]
+    #
+    # @!attribute [rw] policy_name
+    #   The name of the row-level security policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] issuing_source
+    #   How the policy applies to the principal, for example `Explicitly
+    #   Attached`.
+    #   @return [String]
+    #
+    # @!attribute [rw] condition
+    #   The condition of the attachment.
+    #   @return [Types::Condition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/RLSContribution AWS API Documentation
+    #
+    class RLSContribution < Struct.new(
+      :principal,
+      :resource,
+      :policy_name,
+      :issuing_source,
+      :condition)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A structure that describes a row-level security policy, including the
     # columns its filter expression references and the filter expression
     # itself.
@@ -4122,6 +4430,33 @@ module Aws::LakeFormation
     class SearchTablesByLFTagsResponse < Struct.new(
       :next_token,
       :table_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Details about a principal's `SELECT` access on a table.
+    #
+    # @!attribute [rw] authorized_columns
+    #   The columns the principal can access. Present only when access is
+    #   limited to some columns.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] row_filter
+    #   The row filter that applies to the principal's access. Present only
+    #   when access is limited to some rows.
+    #   @return [Types::RowFilter]
+    #
+    # @!attribute [rw] cell_filters
+    #   The row filter that applies to each column. Present only when
+    #   different row filters apply to different columns.
+    #   @return [Array<Types::CellFilter>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lakeformation-2017-03-31/SelectActionDetails AWS API Documentation
+    #
+    class SelectActionDetails < Struct.new(
+      :authorized_columns,
+      :row_filter,
+      :cell_filters)
       SENSITIVE = []
       include Aws::Structure
     end

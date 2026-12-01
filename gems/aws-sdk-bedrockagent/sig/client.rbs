@@ -306,6 +306,13 @@ module Aws
                                    role_arn: ::String,
                                    knowledge_base_configuration: Params::knowledge_base_configuration,
                                    ?storage_configuration: Params::storage_configuration,
+                                   ?user_context_mode_for_retrieval: ("API_INPUT_ONLY" | "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT" | "IDENTITY_ENHANCED_SESSION"),
+                                   ?trusted_identity_sources: Array[
+                                     {
+                                       identity_store_arn: ::String?,
+                                       identity_provider_arn: ::String?
+                                     }
+                                   ],
                                    ?tags: Hash[::String, ::String]
                                  ) -> _CreateKnowledgeBaseResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateKnowledgeBaseResponseSuccess
@@ -1469,6 +1476,13 @@ module Aws
                                        name: ::String,
                                        type: ("STRING" | "STRING_LIST"),
                                        searchability: ("ENABLED" | "DISABLED")
+                                     }
+                                   ],
+                                   ?user_context_mode_for_retrieval: ("API_INPUT_ONLY" | "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT" | "IDENTITY_ENHANCED_SESSION"),
+                                   ?trusted_identity_sources: Array[
+                                     {
+                                       identity_store_arn: ::String?,
+                                       identity_provider_arn: ::String?
                                      }
                                    ]
                                  ) -> _UpdateKnowledgeBaseResponseSuccess

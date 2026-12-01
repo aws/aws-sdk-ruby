@@ -678,6 +678,7 @@ module Aws::Drs
     #   resp.source_server.reversed_direction_source_server_arn #=> String
     #   resp.source_server.source_network_id #=> String
     #   resp.source_server.agent_version #=> String
+    #   resp.source_server.multi_az_enabled_type #=> String, one of "MULTI_AZ_ENABLED_VOLUME"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/drs-2020-02-26/CreateExtendedSourceServer AWS API Documentation
     #
@@ -1922,6 +1923,7 @@ module Aws::Drs
     #   resp.items[0].reversed_direction_source_server_arn #=> String
     #   resp.items[0].source_network_id #=> String
     #   resp.items[0].agent_version #=> String
+    #   resp.items[0].multi_az_enabled_type #=> String, one of "MULTI_AZ_ENABLED_VOLUME"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/drs-2020-02-26/DescribeSourceServers AWS API Documentation
@@ -2001,6 +2003,7 @@ module Aws::Drs
     #   * {Types::SourceServer#reversed_direction_source_server_arn #reversed_direction_source_server_arn} => String
     #   * {Types::SourceServer#source_network_id #source_network_id} => String
     #   * {Types::SourceServer#agent_version #agent_version} => String
+    #   * {Types::SourceServer#multi_az_enabled_type #multi_az_enabled_type} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -2076,6 +2079,7 @@ module Aws::Drs
     #   resp.reversed_direction_source_server_arn #=> String
     #   resp.source_network_id #=> String
     #   resp.agent_version #=> String
+    #   resp.multi_az_enabled_type #=> String, one of "MULTI_AZ_ENABLED_VOLUME"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/drs-2020-02-26/DisconnectSourceServer AWS API Documentation
     #
@@ -2397,10 +2401,10 @@ module Aws::Drs
     #   resp.replicated_disks #=> Array
     #   resp.replicated_disks[0].device_name #=> String
     #   resp.replicated_disks[0].is_boot_disk #=> Boolean
-    #   resp.replicated_disks[0].staging_disk_type #=> String, one of "AUTO", "GP2", "GP3", "IO1", "SC1", "ST1", "STANDARD"
+    #   resp.replicated_disks[0].staging_disk_type #=> String, one of "AUTO", "GP2", "GP3", "IO1", "IO2", "SC1", "ST1", "STANDARD"
     #   resp.replicated_disks[0].iops #=> Integer
     #   resp.replicated_disks[0].throughput #=> Integer
-    #   resp.replicated_disks[0].optimized_staging_disk_type #=> String, one of "AUTO", "GP2", "GP3", "IO1", "SC1", "ST1", "STANDARD"
+    #   resp.replicated_disks[0].optimized_staging_disk_type #=> String, one of "AUTO", "GP2", "GP3", "IO1", "IO2", "SC1", "ST1", "STANDARD"
     #   resp.ebs_encryption #=> String, one of "DEFAULT", "CUSTOM", "NONE"
     #   resp.ebs_encryption_key_arn #=> String
     #   resp.bandwidth_throttling #=> Integer
@@ -2977,6 +2981,7 @@ module Aws::Drs
     #   * {Types::SourceServer#reversed_direction_source_server_arn #reversed_direction_source_server_arn} => String
     #   * {Types::SourceServer#source_network_id #source_network_id} => String
     #   * {Types::SourceServer#agent_version #agent_version} => String
+    #   * {Types::SourceServer#multi_az_enabled_type #multi_az_enabled_type} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -3052,6 +3057,7 @@ module Aws::Drs
     #   resp.reversed_direction_source_server_arn #=> String
     #   resp.source_network_id #=> String
     #   resp.agent_version #=> String
+    #   resp.multi_az_enabled_type #=> String, one of "MULTI_AZ_ENABLED_VOLUME"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/drs-2020-02-26/RetryDataReplication AWS API Documentation
     #
@@ -3435,6 +3441,7 @@ module Aws::Drs
     #   resp.source_server.reversed_direction_source_server_arn #=> String
     #   resp.source_server.source_network_id #=> String
     #   resp.source_server.agent_version #=> String
+    #   resp.source_server.multi_az_enabled_type #=> String, one of "MULTI_AZ_ENABLED_VOLUME"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/drs-2020-02-26/StartReplication AWS API Documentation
     #
@@ -3675,6 +3682,7 @@ module Aws::Drs
     #   resp.source_server.reversed_direction_source_server_arn #=> String
     #   resp.source_server.source_network_id #=> String
     #   resp.source_server.agent_version #=> String
+    #   resp.source_server.multi_az_enabled_type #=> String, one of "MULTI_AZ_ENABLED_VOLUME"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/drs-2020-02-26/StopReplication AWS API Documentation
     #
@@ -4329,10 +4337,10 @@ module Aws::Drs
     #       {
     #         device_name: "BoundedString",
     #         is_boot_disk: false,
-    #         staging_disk_type: "AUTO", # accepts AUTO, GP2, GP3, IO1, SC1, ST1, STANDARD
+    #         staging_disk_type: "AUTO", # accepts AUTO, GP2, GP3, IO1, IO2, SC1, ST1, STANDARD
     #         iops: 1,
     #         throughput: 1,
-    #         optimized_staging_disk_type: "AUTO", # accepts AUTO, GP2, GP3, IO1, SC1, ST1, STANDARD
+    #         optimized_staging_disk_type: "AUTO", # accepts AUTO, GP2, GP3, IO1, IO2, SC1, ST1, STANDARD
     #       },
     #     ],
     #     ebs_encryption: "DEFAULT", # accepts DEFAULT, CUSTOM, NONE
@@ -4370,10 +4378,10 @@ module Aws::Drs
     #   resp.replicated_disks #=> Array
     #   resp.replicated_disks[0].device_name #=> String
     #   resp.replicated_disks[0].is_boot_disk #=> Boolean
-    #   resp.replicated_disks[0].staging_disk_type #=> String, one of "AUTO", "GP2", "GP3", "IO1", "SC1", "ST1", "STANDARD"
+    #   resp.replicated_disks[0].staging_disk_type #=> String, one of "AUTO", "GP2", "GP3", "IO1", "IO2", "SC1", "ST1", "STANDARD"
     #   resp.replicated_disks[0].iops #=> Integer
     #   resp.replicated_disks[0].throughput #=> Integer
-    #   resp.replicated_disks[0].optimized_staging_disk_type #=> String, one of "AUTO", "GP2", "GP3", "IO1", "SC1", "ST1", "STANDARD"
+    #   resp.replicated_disks[0].optimized_staging_disk_type #=> String, one of "AUTO", "GP2", "GP3", "IO1", "IO2", "SC1", "ST1", "STANDARD"
     #   resp.ebs_encryption #=> String, one of "DEFAULT", "CUSTOM", "NONE"
     #   resp.ebs_encryption_key_arn #=> String
     #   resp.bandwidth_throttling #=> Integer
@@ -4569,7 +4577,7 @@ module Aws::Drs
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-drs'
-      context[:gem_version] = '1.84.0'
+      context[:gem_version] = '1.85.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

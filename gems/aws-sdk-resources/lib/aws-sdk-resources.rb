@@ -22,6 +22,7 @@ module Aws
   autoload :AgentRegistryControl, 'aws-sdk-agentregistrycontrol'
   autoload :Amplify, 'aws-sdk-amplify'
   autoload :AmplifyBackend, 'aws-sdk-amplifybackend'
+  autoload :AmplifyGen3, 'aws-sdk-amplifygen3'
   autoload :AmplifyUIBuilder, 'aws-sdk-amplifyuibuilder'
   autoload :ApiGatewayManagementApi, 'aws-sdk-apigatewaymanagementapi'
   autoload :ApiGatewayV2, 'aws-sdk-apigatewayv2'

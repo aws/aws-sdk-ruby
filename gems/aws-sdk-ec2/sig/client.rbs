@@ -785,6 +785,9 @@ module Aws
         def associated_resource: () -> ::String
         def instance_owning_service: () -> ::String
         def ebs_card_index: () -> ::Integer
+        def availability_zone: () -> ::String
+        def availability_zone_id: () -> ::String
+        def trim_state: () -> ("enabled" | "disabled")
         def volume_id: () -> ::String
         def instance_id: () -> ::String
         def device: () -> ::String
@@ -1150,7 +1153,7 @@ module Aws
                           source_volume_id: ::String,
                           ?iops: ::Integer,
                           ?size: ::Integer,
-                          ?volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3"),
+                          ?volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a"),
                           ?dry_run: bool,
                           ?tag_specifications: Array[
                             {
@@ -4272,7 +4275,7 @@ module Aws
         def source_volume_id: () -> ::String
         def iops: () -> ::Integer
         def tags: () -> ::Array[Types::Tag]
-        def volume_type: () -> ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3")
+        def volume_type: () -> ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a")
         def fast_restored: () -> bool
         def multi_attach_enabled: () -> bool
         def throughput: () -> ::Integer
@@ -4281,6 +4284,8 @@ module Aws
         def volume_initialization_rate: () -> ::Integer
         def volume_arn: () -> ::String
         def owner_id: () -> ::String
+        def multi_availability_zone_configuration: () -> Types::MultiAvailabilityZoneVolumeConfiguration
+        def trim_on_attach: () -> ("enabled" | "disabled")
         def volume_id: () -> ::String
         def size: () -> ::Integer
         def snapshot_id: () -> ::String
@@ -4301,7 +4306,7 @@ module Aws
                            ?outpost_arn: ::String,
                            ?size: ::Integer,
                            ?snapshot_id: ::String,
-                           ?volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3"),
+                           ?volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a"),
                            ?tag_specifications: Array[
                              {
                                resource_type: ("capacity-reservation" | "client-vpn-endpoint" | "customer-gateway" | "carrier-gateway" | "coip-pool" | "declarative-policies-report" | "dedicated-host" | "dhcp-options" | "egress-only-internet-gateway" | "elastic-ip" | "elastic-gpu" | "export-image-task" | "export-instance-task" | "fca-policy" | "fleet" | "fpga-image" | "host-reservation" | "image" | "image-usage-report" | "import-image-task" | "import-snapshot-task" | "instance" | "instance-event-window" | "internet-gateway" | "ipam" | "ipam-pool" | "ipam-scope" | "ipv4pool-ec2" | "ipv6pool-ec2" | "key-pair" | "launch-template" | "local-gateway" | "local-gateway-route-table" | "local-gateway-virtual-interface" | "local-gateway-virtual-interface-group" | "local-gateway-route-table-vpc-association" | "local-gateway-route-table-virtual-interface-group-association" | "natgateway" | "network-acl" | "network-interface" | "network-insights-analysis" | "network-insights-path" | "network-insights-access-scope" | "network-insights-access-scope-analysis" | "outpost-lag" | "placement-group" | "prefix-list" | "replace-root-volume-task" | "reserved-instances" | "route-table" | "security-group" | "security-group-rule" | "service-link-virtual-interface" | "snapshot" | "spot-fleet-request" | "spot-instances-request" | "subnet" | "subnet-cidr-reservation" | "traffic-mirror-filter" | "traffic-mirror-session" | "traffic-mirror-target" | "transit-gateway" | "transit-gateway-attachment" | "transit-gateway-connect-peer" | "transit-gateway-multicast-domain" | "transit-gateway-policy-table" | "transit-gateway-metering-policy" | "transit-gateway-route-table" | "transit-gateway-route-table-announcement" | "volume" | "vpc" | "vpc-endpoint" | "vpc-endpoint-connection" | "vpc-endpoint-service" | "vpc-endpoint-service-permission" | "vpc-peering-connection" | "vpn-connection" | "vpn-gateway" | "vpc-flow-log" | "capacity-reservation-fleet" | "traffic-mirror-filter-rule" | "vpc-endpoint-connection-device-type" | "verified-access-instance" | "verified-access-group" | "verified-access-endpoint" | "verified-access-policy" | "verified-access-trust-provider" | "vpn-connection-device-type" | "vpc-block-public-access-exclusion" | "vpc-encryption-control" | "route-server" | "route-server-endpoint" | "route-server-peer" | "ipam-resource-discovery" | "ipam-resource-discovery-association" | "instance-connect-endpoint" | "verified-access-endpoint-target" | "ipam-external-resource-verification-token" | "capacity-block" | "mac-modification-task" | "ipam-prefix-list-resolver" | "ipam-policy" | "ipam-prefix-list-resolver-target" | "ipam-internet-registry-association" | "secondary-interface" | "secondary-network" | "secondary-subnet" | "capacity-manager-data-export" | "vpn-concentrator" | "ipam-pool-allocation" | "capacity-reservation-cancellation-quote" | "application-status-check" | "capacity-reservation-modification-quote" | "secondary-network-acl" | "secondary-network-acl-association" | "metric-category" | "virtual-edge-network-gateway" | "virtual-edge-network-gateway-route-table" | "virtual-edge-network-gateway-route-table-association" | "virtual-edge-network-route-server-peer")?,
@@ -4320,6 +4325,16 @@ module Aws
                            ?operator: {
                              principal: ::String?
                            },
+                           ?multi_availability_zone_configuration: {
+                             configuration_type: ("multi-az-1")?,
+                             standby_availability_zones: Array[
+                               {
+                                 availability_zone: ::String?,
+                                 availability_zone_id: ::String?
+                               }
+                             ]?
+                           },
+                           ?trim_on_attach: ("enabled" | "disabled"),
                            ?dry_run: bool
                          ) -> _CreateVolumeResponseSuccess
                        | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateVolumeResponseSuccess
@@ -10100,6 +10115,9 @@ module Aws
         def associated_resource: () -> ::String
         def instance_owning_service: () -> ::String
         def ebs_card_index: () -> ::Integer
+        def availability_zone: () -> ::String
+        def availability_zone_id: () -> ::String
+        def trim_state: () -> ("enabled" | "disabled")
         def volume_id: () -> ::String
         def instance_id: () -> ::String
         def device: () -> ::String
@@ -11042,6 +11060,20 @@ module Aws
                                                                   ?dry_run: bool
                                                                 ) -> _ExportVerifiedAccessInstanceClientConfigurationResponseSuccess
                                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ExportVerifiedAccessInstanceClientConfigurationResponseSuccess
+
+      interface _FailoverVolumesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::FailoverVolumesResult]
+        def volume_failovers: () -> ::Array[Types::VolumeFailoverInfo]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Client.html#failover_volumes-instance_method
+      def failover_volumes: (
+                              ?volume_id: ::String,
+                              ?instance_id: ::String,
+                              ?source_active_availability_zone: ::String,
+                              ?source_active_availability_zone_id: ::String,
+                              ?dry_run: bool
+                            ) -> _FailoverVolumesResponseSuccess
+                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _FailoverVolumesResponseSuccess
 
       interface _GetActiveVpnTunnelStatusResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetActiveVpnTunnelStatusResult]
@@ -14117,10 +14149,21 @@ module Aws
                            ?dry_run: bool,
                            volume_id: ::String,
                            ?size: ::Integer,
-                           ?volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3"),
+                           ?volume_type: ("standard" | "io1" | "io2" | "gp2" | "sc1" | "st1" | "gp3" | "gp3a" | "io2a"),
                            ?iops: ::Integer,
                            ?throughput: ::Integer,
-                           ?multi_attach_enabled: bool
+                           ?multi_attach_enabled: bool,
+                           ?multi_availability_zone_configuration: {
+                             configuration_type: ("multi-az-1")?,
+                             force_detach_standby: bool?,
+                             standby_availability_zones: Array[
+                               {
+                                 availability_zone: ::String?,
+                                 availability_zone_id: ::String?
+                               }
+                             ]?
+                           },
+                           ?trim_on_attach: ("enabled" | "disabled")
                          ) -> _ModifyVolumeResponseSuccess
                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyVolumeResponseSuccess
 
