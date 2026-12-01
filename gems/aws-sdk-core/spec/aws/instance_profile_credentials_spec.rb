@@ -473,6 +473,31 @@ module Aws
           expect(c.send(:rate_limited?)).to be(true)
         end
 
+        it 'given credentials without an expiration, a failed refresh keeps them and waits 5 to 6 minutes' do
+          no_expiration = %({"Code":"Success","AccessKeyId":"akid","SecretAccessKey":"secret","Token":"token"})
+          stub_request(:get, "#{ipv4_endpoint_creds_path}profile-name")
+            .with(headers: { 'x-aws-ec2-metadata-token' => 'my-token' })
+            .to_return(
+              { status: 200, body: no_expiration },
+              { status: 200, body: '{"Code":"AssumeRoleUnauthorizedAccess","Message":"denied"}' },
+              { status: 200, body: no_expiration }
+            )
+          c = InstanceProfileCredentials.new
+          expect(c.credentials.access_key_id).to eq('akid')
+          expect(c.expiration).to be_nil
+
+          expect(c.credentials.access_key_id).to eq('akid') # the refresh fails, the credentials stay
+          expect(c.send(:rate_limited?)).to be(true)
+
+          now = Time.now
+          allow(Time).to receive(:now).and_return(now + 200)
+          c.credentials
+          expect(a_request(:get, "#{ipv4_endpoint_creds_path}profile-name")).to have_been_made.times(2)
+          allow(Time).to receive(:now).and_return(now + 370)
+          c.credentials
+          expect(a_request(:get, "#{ipv4_endpoint_creds_path}profile-name")).to have_been_made.times(3)
+        end
+
         it 'raises MissingCredentialsError on non-200 response from profile endpoint' do
           stub_request(:get, "#{ipv4_endpoint_creds_path}profile-name")
             .with(headers: { 'x-aws-ec2-metadata-token' => 'my-token' })

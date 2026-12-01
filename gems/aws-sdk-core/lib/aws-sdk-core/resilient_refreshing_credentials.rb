@@ -252,6 +252,8 @@ module Aws
         return @credentials
       end
 
+      return handle_failure_without_expiration(error, raise_to_caller: raise_to_caller) if @credentials && @expiration.nil?
+
       raise error if mandatory_refresh_needed? && !@static_stability
 
       # A rejection recorded while this refresh held the lock could not move
@@ -262,6 +264,15 @@ module Aws
       end
       @next_refresh_allowed_at = Time.now + refresh_backoff
       log_refresh_failure(error)
+      @credentials
+    end
+
+    # Credentials without an expiration (IMDS, container, SSO and Cognito sources
+    # can return them) cannot follow the refresh lifecycle as refresh windows and
+    # backoff are computed from the expiration. They keep each provider's behavior
+    # from before the lifecycle, which providers override. By default, a failed
+    # refresh keeps the cached credentials and the next call resolves again.
+    def handle_failure_without_expiration(_error, raise_to_caller:) # rubocop:disable Lint/UnusedMethodArgument
       @credentials
     end
 

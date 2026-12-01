@@ -127,6 +127,18 @@ module Aws
             .to eq(cognito_creds.expiration)
         end
 
+        it 'raises a failed refresh of credentials without an expiration to the caller' do
+          no_expiration = double('credentials', access_key_id: 'akid', secret_key: 'secret',
+                                                session_token: 'session', expiration: nil)
+          allow(client).to receive(:get_credentials_for_identity)
+            .and_return(double('client-resp', credentials: no_expiration))
+          creds = CognitoIdentityCredentials.new(client: client, identity_id: identity_id)
+          allow(client).to receive(:get_credentials_for_identity).and_raise(RuntimeError, 'unreachable')
+
+          expect { creds.credentials }.to raise_error(RuntimeError, 'unreachable')
+          expect(creds.rate_limited?).to be(false)
+        end
+
         it 'calls before_refresh with self' do
           before_refresh_called = false
           before_refresh = proc do |cred_provider|

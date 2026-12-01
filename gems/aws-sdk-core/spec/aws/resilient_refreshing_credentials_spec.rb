@@ -546,6 +546,26 @@ module Aws
         expect(resolver.instance_variable_get(:@expiration)).not_to be_nil
       end
 
+      it 'keeps the cached credentials and resolves again on the next call when a refresh fails' do
+        failing_class = Class.new(no_expiration_class) do
+          attr_accessor :failing
+
+          def refresh
+            raise 'source unavailable' if failing
+
+            super
+          end
+        end
+        resolver = build_resolver(failing_class, 'cachedCredentials' => 'none')
+        resolver.credentials
+        resolver.failing = true
+
+        expect(resolver.credentials.access_key_id).to eq('NO-EXP-AKID')
+        expect(resolver.rate_limited?).to be(false)
+        resolver.failing = false
+        expect { resolver.credentials }.to change { resolver.source_calls }.by(1)
+      end
+
       it 'caches credentials without an expiration on the initial fetch' do
         resolver = build_resolver(no_expiration_class, 'cachedCredentials' => 'none')
 

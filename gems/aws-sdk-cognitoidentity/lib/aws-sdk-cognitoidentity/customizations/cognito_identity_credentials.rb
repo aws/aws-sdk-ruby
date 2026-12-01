@@ -128,6 +128,12 @@ module Aws
         )
         @expiration = resp.credentials.expiration
       end
+
+      # Credentials without an expiration keep the Cognito behavior from before the
+      # refresh lifecycle: a failed refresh is raised to the caller.
+      def handle_failure_without_expiration(error, raise_to_caller:) # rubocop:disable Lint/UnusedMethodArgument
+        raise error
+      end
     end
   end
 end

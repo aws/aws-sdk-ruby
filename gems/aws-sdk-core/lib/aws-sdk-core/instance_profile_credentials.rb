@@ -197,6 +197,15 @@ module Aws
       raise Aws::Errors::MetadataParserError
     end
 
+    # Credentials without an expiration keep the IMDS behavior from before the
+    # refresh lifecycle: keep the cached credentials and do not ask IMDS again for
+    # 5 to 6 minutes.
+    def handle_failure_without_expiration(error, raise_to_caller:) # rubocop:disable Lint/UnusedMethodArgument
+      @next_refresh_allowed_at = Time.now + rand(300..360)
+      log_refresh_failure(error)
+      @credentials
+    end
+
     # A response without an access key ID is a failed refresh, so the cached
     # credentials are kept rather than replaced with empty ones.
     def raise_if_missing_credentials(creds_hash)
