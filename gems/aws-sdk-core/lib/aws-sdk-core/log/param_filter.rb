@@ -131,8 +131,10 @@ module Aws
 
       # Filter lists hold Symbols, but members may also be passed with String
       # keys, which the SDK otherwise accepts. Compare both as Symbols.
+      # A String that is not validly encoded cannot become a Symbol and cannot
+      # match a member name, so it is compared as-is.
       def filter_name(key)
-        key.is_a?(String) ? key.to_sym : key
+        key.is_a?(String) && key.valid_encoding? ? key.to_sym : key
       end
 
     end

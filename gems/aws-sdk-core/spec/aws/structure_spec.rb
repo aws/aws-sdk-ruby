@@ -87,6 +87,18 @@ module Aws
         struct = Type.new(trait: 'trait', access_token: 'secret')
         expect(struct.to_s).to include('"[FILTERED]"')
       end
+
+      it 'handles hash keys that are not validly encoded' do
+        class InvalidKeyType < Structure.new(
+          :trait, :access_token)
+          SENSITIVE = [:access_token]
+          include Aws::Structure
+        end
+        invalid_key = (+"\xFFkey").force_encoding(Encoding::UTF_8)
+        struct = InvalidKeyType.new(trait: { invalid_key => 'value' }, access_token: 'secret')
+        expect { struct.to_s }.not_to raise_error
+        expect(struct.to_s).to include('"[FILTERED]"')
+      end
     end
 
     describe 'Union' do

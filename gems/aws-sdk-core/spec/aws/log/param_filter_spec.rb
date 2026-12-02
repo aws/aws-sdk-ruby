@@ -108,6 +108,25 @@ module Aws
             )
           end
 
+          context 'that are not validly encoded' do
+            let(:invalid_key) { (+"\xFFkey").force_encoding(Encoding::UTF_8) }
+
+            it 'leaves them as-is instead of raising' do
+              params = { invalid_key => 'visible', 'password' => 'peccy' }
+              [SensitiveType, OldServiceType, nil].each do |type|
+                expect(subject.filter(params, type)).to eq(
+                  invalid_key => 'visible', 'password' => '[FILTERED]'
+                )
+              end
+            end
+
+            it 'accepts them in the :filter option' do
+              filter = Aws::Log::ParamFilter.new(filter: [invalid_key])
+              expect(filter.filter({ invalid_key => 'secret' }, SensitiveType))
+                .to eq(invalid_key => '[FILTERED]')
+            end
+          end
+
           context 'when disabled' do
             subject { Aws::Log::ParamFilter.new(filter_sensitive_params: false) }
 
@@ -352,6 +371,12 @@ module Aws
 
             it 'does not filter ordinary String map keys using the global name list' do
               params = { 'string_map' => { 'password' => 'visible', 'name' => 'visible' } }
+              expect(subject.filter(params, input_ref)).to eq(params)
+            end
+
+            it 'leaves map keys that are not validly encoded as-is instead of raising' do
+              invalid_key = (+"\xFFkey").force_encoding(Encoding::UTF_8)
+              params = { string_map: { invalid_key => 'visible' } }
               expect(subject.filter(params, input_ref)).to eq(params)
             end
 
