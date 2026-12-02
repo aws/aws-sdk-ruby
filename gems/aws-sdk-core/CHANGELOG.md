@@ -1,7 +1,7 @@
 Unreleased Changes
 ------------------
 
-* Issue - Filter sensitive parameters from logs when they are passed with String keys.
+* Feature - Filter sensitive parameters from logs when they are passed with String keys.
 
 3.273.0 (2026-12-01)
 ------------------
