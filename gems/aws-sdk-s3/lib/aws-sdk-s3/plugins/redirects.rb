@@ -11,10 +11,10 @@ module Aws
           docstring: <<-DOCS)
 When `true`, this client will follow 307 redirects returned
 by Amazon S3. Redirects to the same scheme, host and port are
-always followed. Redirects elsewhere are only followed to an HTTPS
-Amazon S3 host in the same partition, and only when the client uses
-an SDK-resolved endpoint or a configured `:endpoint` that is itself
-an HTTPS Amazon S3 host.
+always followed. Redirects elsewhere are only followed to an
+Amazon S3 host in the same partition, never from HTTPS to HTTP, and
+only when the client uses an SDK-resolved endpoint or a configured
+`:endpoint` that is itself an Amazon S3 host.
           DOCS
 
         # @api private
@@ -22,10 +22,11 @@ an HTTPS Amazon S3 host.
 
           # The part of an S3 host before the partition DNS suffix, such as
           # "bucket.s3.us-west-2" or "ap-123.s3-accesspoint.us-east-1". Other
-          # AWS hosts (API Gateway, ELB, EC2) can be customer-controlled.
+          # AWS hosts (API Gateway, ELB, EC2) and S3 website endpoints serve
+          # customer-controlled responses.
           S3_HOST_PREFIX = /
             (?:\A|\.)
-            (?<service>s3|s3-[a-z0-9-]+|s3express-[a-z0-9-]+)
+            (?<service>s3|s3-(?!website)[a-z0-9-]+|s3express-[a-z0-9-]+)
             (?:\.dualstack)?
             (?:\.(?<region>[a-z0-9-]+))?
             \z
@@ -73,19 +74,18 @@ an HTTPS Amazon S3 host.
           end
 
           # Only a 307 from Amazon S3 may move the request to another origin:
-          # the endpoint is SDK-resolved, or it is itself an HTTPS S3 host.
+          # the endpoint is SDK-resolved, or it is itself an S3 host.
           # Any other endpoint could name any host it likes.
           def allowed?(config, current, target)
             return true if same_origin?(current, target)
+            return false if current.scheme == 'https' && target.scheme != 'https'
             return false unless config.regional_endpoint || s3_host?(config.region, current)
 
             s3_host?(config.region, target)
           end
 
           def s3_host?(region, uri)
-            uri.scheme == 'https' &&
-              uri.port == uri.default_port &&
-              s3_hostname?(region, uri.host)
+            uri.port == uri.default_port && s3_hostname?(region, uri.host)
           end
 
           def same_origin?(uri, other)

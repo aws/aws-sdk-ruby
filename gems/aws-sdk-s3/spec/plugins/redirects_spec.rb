@@ -141,24 +141,53 @@ module Aws
             expect(resp.body.read).to eq('data')
           end
 
-          it 'does not follow a redirect to a non-S3 AWS host' do
-            target = 'https://abc123.execute-api.us-west-2.amazonaws.com/key'
+          {
+            'a non-S3 AWS host' => 'https://abc123.execute-api.us-west-2.amazonaws.com/key',
+            'an HTTP downgrade' => 'http://bucket.s3.us-west-2.amazonaws.com/key'
+          }.each do |description, target|
+            it "does not follow a redirect to #{description}" do
+              stub_redirect(original, target)
+
+              expect_not_followed(stub_ok(target))
+            end
+          end
+        end
+
+        context 'with a configured Amazon S3 endpoint over HTTP' do
+          let(:original) { 'http://bucket.s3.amazonaws.com/key' }
+
+          before { client_opts[:endpoint] = 'http://s3.amazonaws.com' }
+
+          it 'follows a redirect to an Amazon S3 host in the same partition' do
+            target = 'http://bucket.s3-us-west-2.amazonaws.com/key'
+            stub_redirect(original, target)
+            stub_ok(target)
+
+            resp = client.get_object(bucket: 'bucket', key: 'key')
+
+            expect(resp.body.read).to eq('data')
+          end
+
+          it 'does not follow a redirect to a non-S3 host' do
+            target = 'http://169.254.169.254/latest/meta-data/'
             stub_redirect(original, target)
 
             expect_not_followed(stub_ok(target))
           end
         end
 
-        context 'with a custom endpoint on a non-S3 AWS host' do
-          it 'does not follow a redirect to an Amazon S3 host' do
-            client_opts.merge!(
-              endpoint: 'https://abc123.execute-api.us-west-2.amazonaws.com',
-              force_path_style: true
-            )
-            target = 'https://bucket.s3.us-west-2.amazonaws.com/key'
-            stub_redirect('https://abc123.execute-api.us-west-2.amazonaws.com/bucket/key', target)
+        {
+          'a non-S3 AWS host' => 'https://abc123.execute-api.us-west-2.amazonaws.com',
+          'an S3 website endpoint' => 'http://site.s3-website-us-east-1.amazonaws.com'
+        }.each do |description, endpoint|
+          context "with a custom endpoint on #{description}" do
+            it 'does not follow a redirect to an Amazon S3 host' do
+              client_opts.merge!(endpoint: endpoint, force_path_style: true)
+              target = 'https://bucket.s3.us-west-2.amazonaws.com/key'
+              stub_redirect("#{endpoint}/bucket/key", target)
 
-            expect_not_followed(stub_ok(target))
+              expect_not_followed(stub_ok(target))
+            end
           end
         end
 
