@@ -192,19 +192,19 @@ module Aws
     # @return [Boolean] `true` when the profile in the shared config file is
     #   resolved by the credential daemon provider.
     def credential_daemon_profile?(profile)
-      !credential_daemon_profile_kind(profile).nil?
+      !credential_daemon_profile_kind(credential_daemon_profile_config(profile)).nil?
     end
 
     # @api private
     # @return [Boolean] `true` when the profile in the shared config file
     #   sources SSO role credentials from the credential daemon.
     def credential_daemon_sso_profile?(profile)
-      credential_daemon_profile_kind(profile) == :sso
+      credential_daemon_profile_kind(credential_daemon_profile_config(profile)) == :sso
     end
 
     # @api private
-    # Builds a {CredentialDaemonCredentials} provider for a profile in the
-    # shared config file that sets `credential_daemon`.
+    # Builds a {CredentialDaemonCredentials} provider for a profile that sets
+    # `credential_daemon` in the shared config or credentials file.
     #
     # @param [Hash] opts
     # @option opts [String] :profile
@@ -213,17 +213,17 @@ module Aws
     # @return [CredentialDaemonCredentials, nil]
     def credential_daemon_credentials_from_config(opts = {})
       p = opts[:profile] || @profile_name
-      kind = credential_daemon_profile_kind(p)
+      prof_config = credential_daemon_profile_config(p)
+      kind = credential_daemon_profile_kind(prof_config)
       return unless kind
 
       if kind == :sso_partial
         # raises the SSO provider's error for the missing key
-        sso_credentials_from_profile(@parsed_config, p)
+        sso_credentials_from_profile((@parsed_config || {}).merge(p => prof_config), p)
         raise ArgumentError,
               "Profile #{p} sets credential_daemon with only one of sso_account_id and sso_role_name"
       end
 
-      prof_config = @parsed_config[p]
       name = prof_config['credential_daemon']
       CredentialDaemonCredentials.validate_credential_name!(name, p)
       cred_config = @parsed_credentials.fetch(p, {})
@@ -460,14 +460,23 @@ module Aws
       end
     end
 
-    # Returns nil when the profile is not resolved by the credential daemon:
-    # credential_daemon is only read from the shared config file. A profile
-    # with an SSO session or start URL but neither sso_account_id nor
-    # sso_role_name is resolved as if credential_daemon were absent.
-    def credential_daemon_profile_kind(profile)
-      return unless @config_enabled && @parsed_config &&
-                    (prof_config = @parsed_config[profile]) &&
-                    prof_config.key?('credential_daemon')
+    # The profile's settings from both shared files, with the credentials file
+    # winning, or nil when config is disabled.
+    def credential_daemon_profile_config(profile)
+      return unless @config_enabled
+
+      from_config = @parsed_config && @parsed_config[profile]
+      from_credentials = @parsed_credentials[profile]
+      return unless from_config || from_credentials
+
+      (from_config || {}).merge(from_credentials || {})
+    end
+
+    # Returns nil when the profile is not resolved by the credential daemon.
+    # A profile with an SSO session or start URL but neither sso_account_id
+    # nor sso_role_name is resolved as if credential_daemon were absent.
+    def credential_daemon_profile_kind(prof_config)
+      return unless prof_config&.key?('credential_daemon')
 
       if prof_config['sso_session'] || prof_config['sso_start_url']
         case (prof_config.keys & SSO_CREDENTIAL_PROFILE_KEYS).size
