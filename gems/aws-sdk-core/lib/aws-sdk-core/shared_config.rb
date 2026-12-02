@@ -189,15 +189,15 @@ module Aws
     end
 
     # @api private
-    # @return [Boolean] `true` when the profile in the shared config file is
-    #   resolved by the credential daemon provider.
+    # @return [Boolean] `true` when the credential daemon provider resolves
+    #   the profile.
     def credential_daemon_profile?(profile)
       !credential_daemon_profile_kind(credential_daemon_profile_config(profile)).nil?
     end
 
     # @api private
-    # @return [Boolean] `true` when the profile in the shared config file
-    #   sources SSO role credentials from the credential daemon.
+    # @return [Boolean] `true` when the credential daemon provides the
+    #   profile's SSO role credentials.
     def credential_daemon_sso_profile?(profile)
       credential_daemon_profile_kind(credential_daemon_profile_config(profile)) == :sso
     end

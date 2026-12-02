@@ -20,7 +20,7 @@ module Aws
   #     ec2 = Aws::EC2::Client.new(credentials: credentials)
   #
   # The default credential provider chain uses this provider for a profile
-  # in the shared config file that sets `credential_daemon`.
+  # that sets `credential_daemon` in the shared config or credentials file.
   #
   # The socket is found in this order, on every fetch:
   #

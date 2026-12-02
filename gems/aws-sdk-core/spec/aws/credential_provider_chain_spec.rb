@@ -367,7 +367,7 @@ module Aws
       end
     end
 
-    it 'keeps the default missing bearer token message for other profiles' do
+    it 'keeps the default missing bearer token message for a daemon profile without SSO' do
       expect_bearer_signer_error('dev', 'unable to sign request without token set')
     end
   end

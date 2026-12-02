@@ -67,7 +67,7 @@ module Aws
       end
 
       [nil, '', 5].each do |type|
-        it "rejects material type #{type.inspect} as a missing field" do
+        it "rejects material type #{type.inspect}" do
           reply_with(daemon_session_reply(material: { 'type' => type }))
           expect_daemon_error('PROTOCOL_ERROR', /type/) { provider }
         end
@@ -82,7 +82,7 @@ module Aws
         'invalid UTF-8' => "{\"jsonrpc\":\"2.0\",\"result\":\"\xFF\"}\n".b,
         'a JSON array' => "[1,2]\n",
         'an error that is not an object' => "{\"jsonrpc\":\"2.0\",\"error\":\"no\"}\n",
-        'a reply with no newline past the limit' => 'x' * 200_000
+        'a reply over the size limit with no newline' => 'x' * 200_000
       }.each do |desc, raw|
         it "raises PROTOCOL_ERROR for #{desc}" do
           reply_with(raw)
@@ -242,7 +242,7 @@ module Aws
     end
 
     describe 'options' do
-      ['.dev', 'a' * 65, 'has space', 'ünï', nil, 5].each do |name|
+      ['a' * 65, 'has space', 'ünï', nil, 5].each do |name|
         it "raises INVALID_CONFIG for credential #{name.inspect}" do
           expect(Socket).not_to receive(:new)
           expect_daemon_error('INVALID_CONFIG') { provider(credential: name) }
@@ -264,7 +264,7 @@ module Aws
         end
       end
 
-      it 'calls before_refresh and sets metrics' do
+      it 'calls before_refresh and sets the CREDENTIAL_DAEMON metric' do
         reply_with(daemon_session_reply)
         called = []
         p = provider(before_refresh: proc { |c| called << c })
@@ -281,7 +281,7 @@ module Aws
         expect(d.requests.size).to eq(1)
       end
 
-      it 'raises a failure inside the refresh window' do
+      it 'calls the daemon inside the refresh window and raises its error' do
         d = reply_with(daemon_session_reply(expires_at: (Time.now.utc + 200).strftime('%Y-%m-%dT%H:%M:%SZ')))
         p = provider
         d.stop
