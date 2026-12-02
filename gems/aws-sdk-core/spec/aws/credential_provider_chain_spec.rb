@@ -311,7 +311,7 @@ module Aws
       expect(CredentialProviderChain.new(client.config).resolve.credentials.access_key_id).to eq('ASIADAEMON')
     end
 
-    context 'with the old daemon_credential key' do
+    context 'with the unsupported daemon_credential key' do
       let(:config_file) { "[profile dev]\ndaemon_credential = dev\n" }
 
       it 'is not a credential daemon profile' do
