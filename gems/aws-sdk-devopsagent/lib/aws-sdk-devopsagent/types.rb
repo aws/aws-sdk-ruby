@@ -138,6 +138,11 @@ module Aws::DevOpsAgent
     #   Remote A2A agent-specific service details (SigV4 auth).
     #   @return [Types::RegisteredRemoteAgentSigV4Details]
     #
+    # @!attribute [rw] agentspace
+    #   The registered AgentSpace service details. This member is present
+    #   when the associated or registered service is of type AgentSpace.
+    #   @return [Types::RegisteredAgentSpaceServiceDetails]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/AdditionalServiceDetails AWS API Documentation
     #
     class AdditionalServiceDetails < Struct.new(
@@ -156,6 +161,7 @@ module Aws::DevOpsAgent
       :mcpserversigv4,
       :remoteagent,
       :remoteagentsigv4,
+      :agentspace,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -176,6 +182,7 @@ module Aws::DevOpsAgent
       class Mcpserversigv4 < AdditionalServiceDetails; end
       class Remoteagent < AdditionalServiceDetails; end
       class Remoteagentsigv4 < AdditionalServiceDetails; end
+      class Agentspace < AdditionalServiceDetails; end
       class Unknown < AdditionalServiceDetails; end
     end
 
@@ -258,6 +265,56 @@ module Aws::DevOpsAgent
       :preferences,
       :aws_source_mode)
       SENSITIVE = [:description]
+      include Aws::Structure
+    end
+
+    # Configuration for linking this AgentSpace to another AgentSpace.
+    # Specify the target AgentSpace and the type of relationship to
+    # establish.
+    #
+    # @!attribute [rw] target_agent_space_arn
+    #   The Amazon Resource Name (ARN) of the target AgentSpace resource to
+    #   associate.
+    #   @return [String]
+    #
+    # @!attribute [rw] relationship_type
+    #   The type of relationship to establish with the target AgentSpace.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_agent_space_name
+    #   The name of the target AgentSpace resource.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_agent_space_description
+    #   The description of the target AgentSpace resource.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/AgentSpaceConfiguration AWS API Documentation
+    #
+    class AgentSpaceConfiguration < Struct.new(
+      :target_agent_space_arn,
+      :relationship_type,
+      :target_agent_space_name,
+      :target_agent_space_description)
+      SENSITIVE = [:target_agent_space_description]
+      include Aws::Structure
+    end
+
+    # Contains the service details for an AgentSpace integration, including
+    # the role that AWS DevOps Agent assumes as this AgentSpace's identity
+    # when it calls linked AgentSpaces.
+    #
+    # @!attribute [rw] assumable_role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent
+    #   assumes as this AgentSpace's identity when it calls linked
+    #   AgentSpaces.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/AgentSpaceServiceDetails AWS API Documentation
+    #
+    class AgentSpaceServiceDetails < Struct.new(
+      :assumable_role_arn)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -5107,6 +5164,23 @@ module Aws::DevOpsAgent
       include Aws::Structure
     end
 
+    # Contains the configuration details for a service of type AgentSpace
+    # that has been registered.
+    #
+    # @!attribute [rw] assumable_role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent
+    #   assumes as this AgentSpace's identity when it calls linked
+    #   AgentSpaces.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/RegisteredAgentSpaceServiceDetails AWS API Documentation
+    #
+    class RegisteredAgentSpaceServiceDetails < Struct.new(
+      :assumable_role_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Details specific to a registered Azure DevOps service.
     #
     # @!attribute [rw] organization_name
@@ -6344,6 +6418,12 @@ module Aws::DevOpsAgent
     #   DevOps Agent service.
     #   @return [Types::MSTeamsConfiguration]
     #
+    # @!attribute [rw] agentspace
+    #   The configuration for a service of type AgentSpace. Specify this
+    #   configuration when associating or registering another AgentSpace as
+    #   a service.
+    #   @return [Types::AgentSpaceConfiguration]
+    #
     # @!attribute [rw] release_management
     #   Release management network environment configuration
     #   @return [Types::ReleaseManagementConfiguration]
@@ -6372,6 +6452,7 @@ module Aws::DevOpsAgent
       :remoteagent,
       :remoteagentsigv4,
       :msteams,
+      :agentspace,
       :release_management,
       :unknown)
       SENSITIVE = []
@@ -6399,6 +6480,7 @@ module Aws::DevOpsAgent
       class Remoteagent < ServiceConfiguration; end
       class Remoteagentsigv4 < ServiceConfiguration; end
       class Msteams < ServiceConfiguration; end
+      class Agentspace < ServiceConfiguration; end
       class ReleaseManagement < ServiceConfiguration; end
       class Unknown < ServiceConfiguration; end
     end
@@ -6465,6 +6547,11 @@ module Aws::DevOpsAgent
     #   Remote A2A agent service details (SigV4 auth).
     #   @return [Types::RemoteAgentSigV4ServiceDetails]
     #
+    # @!attribute [rw] agentspace
+    #   The service-specific configuration details to use when registering a
+    #   service of type AgentSpace.
+    #   @return [Types::AgentSpaceServiceDetails]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/devops-agent-2026-01-01/ServiceDetails AWS API Documentation
     #
     class ServiceDetails < Struct.new(
@@ -6482,6 +6569,7 @@ module Aws::DevOpsAgent
       :mcpserversigv4,
       :remoteagent,
       :remoteagentsigv4,
+      :agentspace,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -6501,6 +6589,7 @@ module Aws::DevOpsAgent
       class Mcpserversigv4 < ServiceDetails; end
       class Remoteagent < ServiceDetails; end
       class Remoteagentsigv4 < ServiceDetails; end
+      class Agentspace < ServiceDetails; end
       class Unknown < ServiceDetails; end
     end
 

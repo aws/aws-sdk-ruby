@@ -13,6 +13,7 @@ module Aws
 
       class AccessDeniedException < ServiceError
         def message: () -> ::String
+        def reason_code: () -> ::String
       end
       class ConflictException < ServiceError
         def message: () -> ::String
@@ -51,6 +52,7 @@ module Aws
         def message: () -> ::String
         def reason: () -> ::String
         def fields: () -> ::String
+        def reason_code: () -> ::String
       end
     end
   end

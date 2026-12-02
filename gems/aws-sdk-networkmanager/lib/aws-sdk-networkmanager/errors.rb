@@ -56,6 +56,11 @@ module Aws::NetworkManager
       def message
         @message || @data[:message]
       end
+
+      # @return [String]
+      def reason_code
+        @data[:reason_code]
+      end
     end
 
     class ConflictException < ServiceError
@@ -245,6 +250,11 @@ module Aws::NetworkManager
       # @return [String]
       def fields
         @data[:fields]
+      end
+
+      # @return [String]
+      def reason_code
+        @data[:reason_code]
       end
     end
 

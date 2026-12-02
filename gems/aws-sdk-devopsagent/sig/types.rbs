@@ -39,6 +39,7 @@ module Aws::DevOpsAgent
       attr_accessor mcpserversigv4: Types::RegisteredMCPServerSigV4Details
       attr_accessor remoteagent: Types::RegisteredRemoteAgentDetails
       attr_accessor remoteagentsigv4: Types::RegisteredRemoteAgentSigV4Details
+      attr_accessor agentspace: Types::RegisteredAgentSpaceServiceDetails
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -72,6 +73,8 @@ module Aws::DevOpsAgent
       end
       class Remoteagentsigv4 < AdditionalServiceDetails
       end
+      class Agentspace < AdditionalServiceDetails
+      end
       class Unknown < AdditionalServiceDetails
       end
     end
@@ -98,6 +101,19 @@ module Aws::DevOpsAgent
       attr_accessor preferences: ::Hash[("elevatedActionsEnabled"), bool]
       attr_accessor aws_source_mode: ("standalone" | "organization")
       SENSITIVE: [:description]
+    end
+
+    class AgentSpaceConfiguration
+      attr_accessor target_agent_space_arn: ::String
+      attr_accessor relationship_type: ("lead" | "member" | "dependency" | "consumer")
+      attr_accessor target_agent_space_name: ::String
+      attr_accessor target_agent_space_description: ::String
+      SENSITIVE: [:target_agent_space_description]
+    end
+
+    class AgentSpaceServiceDetails
+      attr_accessor assumable_role_arn: ::String
+      SENSITIVE: []
     end
 
     class ApprovalAction
@@ -1068,7 +1084,7 @@ module Aws::DevOpsAgent
     class ListServicesInput
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
-      attr_accessor filter_service_type: ("github" | "slack" | "azure" | "azuredevops" | "msteams" | "dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4")
+      attr_accessor filter_service_type: ("github" | "slack" | "azure" | "azuredevops" | "msteams" | "dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4" | "agentspace")
       SENSITIVE: []
     end
 
@@ -1490,7 +1506,7 @@ module Aws::DevOpsAgent
     end
 
     class RegisterServiceInput
-      attr_accessor service: ("dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4")
+      attr_accessor service: ("dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4" | "agentspace")
       attr_accessor service_details: Types::ServiceDetails
       attr_accessor kms_key_arn: ::String
       attr_accessor private_connection_name: ::String
@@ -1506,6 +1522,11 @@ module Aws::DevOpsAgent
       attr_accessor additional_step: Types::AdditionalServiceRegistrationStep
       attr_accessor kms_key_arn: ::String
       attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class RegisteredAgentSpaceServiceDetails
+      attr_accessor assumable_role_arn: ::String
       SENSITIVE: []
     end
 
@@ -1597,7 +1618,7 @@ module Aws::DevOpsAgent
 
     class RegisteredService
       attr_accessor service_id: ::String
-      attr_accessor service_type: ("github" | "slack" | "azure" | "azuredevops" | "msteams" | "dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4")
+      attr_accessor service_type: ("github" | "slack" | "azure" | "azuredevops" | "msteams" | "dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4" | "agentspace")
       attr_accessor name: ::String
       attr_accessor accessible_resources: ::Array[untyped]
       attr_accessor additional_service_details: Types::AdditionalServiceDetails
@@ -1874,6 +1895,7 @@ module Aws::DevOpsAgent
       attr_accessor remoteagent: Types::RemoteAgentConfiguration
       attr_accessor remoteagentsigv4: Types::RemoteAgentSigV4Configuration
       attr_accessor msteams: Types::MSTeamsConfiguration
+      attr_accessor agentspace: Types::AgentSpaceConfiguration
       attr_accessor release_management: Types::ReleaseManagementConfiguration
       attr_accessor unknown: untyped
       SENSITIVE: []
@@ -1920,6 +1942,8 @@ module Aws::DevOpsAgent
       end
       class Msteams < ServiceConfiguration
       end
+      class Agentspace < ServiceConfiguration
+      end
       class ReleaseManagement < ServiceConfiguration
       end
       class Unknown < ServiceConfiguration
@@ -1941,6 +1965,7 @@ module Aws::DevOpsAgent
       attr_accessor mcpserversigv4: Types::MCPServerSigV4ServiceDetails
       attr_accessor remoteagent: Types::RemoteAgentServiceDetails
       attr_accessor remoteagentsigv4: Types::RemoteAgentSigV4ServiceDetails
+      attr_accessor agentspace: Types::AgentSpaceServiceDetails
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -1971,6 +1996,8 @@ module Aws::DevOpsAgent
       class Remoteagent < ServiceDetails
       end
       class Remoteagentsigv4 < ServiceDetails
+      end
+      class Agentspace < ServiceDetails
       end
       class Unknown < ServiceDetails
       end

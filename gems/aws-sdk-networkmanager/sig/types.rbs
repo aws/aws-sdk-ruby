@@ -26,6 +26,7 @@ module Aws::NetworkManager
 
     class AccessDeniedException
       attr_accessor message: ::String
+      attr_accessor reason_code: ("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER" | "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR" | "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED" | "NOT_IN_OWNER_ORGANIZATION" | "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE")
       SENSITIVE: []
     end
 
@@ -81,6 +82,21 @@ module Aws::NetworkManager
 
     class AssociateLinkResponse
       attr_accessor link_association: Types::LinkAssociation
+      SENSITIVE: []
+    end
+
+    class AssociateNetworkScopePrincipalRequest
+      attr_accessor network_scope_id: ::String
+      attr_accessor principal: ::String
+      SENSITIVE: []
+    end
+
+    class AssociateNetworkScopePrincipalResponse
+      attr_accessor network_scope_id: ::String
+      attr_accessor principal: ::String
+      attr_accessor principal_regions: ::Array[::String]
+      attr_accessor state: ("ASSOCIATING" | "ASSOCIATED" | "FAILED" | "DISASSOCIATING" | "DISASSOCIATED" | "INACTIVE")
+      attr_accessor state_reason: Types::NetworkScopePrincipalStateReason
       SENSITIVE: []
     end
 
@@ -391,6 +407,9 @@ module Aws::NetworkManager
       attr_accessor change_set_state: ("PENDING_GENERATION" | "FAILED_GENERATION" | "READY_TO_EXECUTE" | "EXECUTING" | "EXECUTION_SUCCEEDED" | "OUT_OF_DATE")
       attr_accessor policy_errors: ::Array[Types::CoreNetworkPolicyError]
       attr_accessor policy_document: ::String
+      attr_accessor dry_run_state: ("PENDING" | "AVAILABLE" | "STALE" | "FAILED")
+      attr_accessor dry_run_updated_at: ::Time
+      attr_accessor dry_run_failure_reason: ::String
       SENSITIVE: []
     end
 
@@ -606,6 +625,20 @@ module Aws::NetworkManager
 
     class CreateLinkResponse
       attr_accessor link: Types::Link
+      SENSITIVE: []
+    end
+
+    class CreateNetworkScopeRequest
+      attr_accessor name: ::String
+      attr_accessor access_mode: ("ACCOUNTS" | "ORGANIZATIONS")
+      attr_accessor network_scope_regions: ::Array[::String]
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateNetworkScopeResponse
+      attr_accessor network_scope: Types::NetworkScope
       SENSITIVE: []
     end
 
@@ -842,6 +875,16 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class DeleteNetworkScopeRequest
+      attr_accessor network_scope_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteNetworkScopeResponse
+      attr_accessor network_scope: Types::NetworkScope
+      SENSITIVE: []
+    end
+
     class DeletePeeringRequest
       attr_accessor peering_id: ::String
       SENSITIVE: []
@@ -983,6 +1026,20 @@ module Aws::NetworkManager
 
     class DisassociateLinkResponse
       attr_accessor link_association: Types::LinkAssociation
+      SENSITIVE: []
+    end
+
+    class DisassociateNetworkScopePrincipalRequest
+      attr_accessor network_scope_id: ::String
+      attr_accessor principal: ::String
+      SENSITIVE: []
+    end
+
+    class DisassociateNetworkScopePrincipalResponse
+      attr_accessor network_scope_id: ::String
+      attr_accessor principal: ::String
+      attr_accessor state: ("ASSOCIATING" | "ASSOCIATED" | "FAILED" | "DISASSOCIATING" | "DISASSOCIATED" | "INACTIVE")
+      attr_accessor state_reason: Types::NetworkScopePrincipalStateReason
       SENSITIVE: []
     end
 
@@ -1278,7 +1335,7 @@ module Aws::NetworkManager
       attr_accessor subnet_of_matches: ::Array[::String]
       attr_accessor supernet_of_matches: ::Array[::String]
       attr_accessor prefix_list_ids: ::Array[::String]
-      attr_accessor states: ::Array[("ACTIVE" | "BLACKHOLE")]
+      attr_accessor states: ::Array[("ACTIVE" | "BLACKHOLE" | "PENDING_DEPLOYMENT")]
       attr_accessor types: ::Array[("PROPAGATED" | "STATIC" | "SYSTEM")]
       attr_accessor destination_filters: ::Hash[::String, ::Array[::String]]
       attr_accessor max_results: ::Integer
@@ -1294,6 +1351,16 @@ module Aws::NetworkManager
       attr_accessor route_table_timestamp: ::Time
       attr_accessor network_routes: ::Array[Types::NetworkRoute]
       attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetNetworkScopeRequest
+      attr_accessor network_scope_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetNetworkScopeResponse
+      attr_accessor network_scope: Types::NetworkScope
       SENSITIVE: []
     end
 
@@ -1619,6 +1686,33 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class ListCoreNetworkDryRunRoutesRequest
+      attr_accessor core_network_id: ::String
+      attr_accessor edge_location: ::String
+      attr_accessor segment_name: ::String
+      attr_accessor network_function_group_name: ::String
+      attr_accessor policy_version_id: ::Integer
+      attr_accessor exact_cidr_matches: ::Array[::String]
+      attr_accessor longest_prefix_matches: ::Array[::String]
+      attr_accessor subnet_of_matches: ::Array[::String]
+      attr_accessor supernet_of_matches: ::Array[::String]
+      attr_accessor prefix_list_ids: ::Array[::String]
+      attr_accessor states: ::Array[("ACTIVE" | "BLACKHOLE" | "PENDING_DEPLOYMENT")]
+      attr_accessor types: ::Array[("PROPAGATED" | "STATIC" | "SYSTEM")]
+      attr_accessor destination_filters: ::Hash[::String, ::Array[::String]]
+      attr_accessor dry_run_change_states: ::Array[("ADDED" | "REMOVED" | "UPDATED" | "NO_CHANGES")]
+      attr_accessor is_overlapping_route: bool
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCoreNetworkDryRunRoutesResponse
+      attr_accessor network_routes: ::Array[Types::NetworkRoute]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListCoreNetworkPolicyVersionsRequest
       attr_accessor core_network_id: ::String
       attr_accessor max_results: ::Integer
@@ -1678,6 +1772,32 @@ module Aws::NetworkManager
 
     class ListCoreNetworksResponse
       attr_accessor core_networks: ::Array[Types::CoreNetworkSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNetworkScopePrincipalsRequest
+      attr_accessor network_scope_id: ::String
+      attr_accessor principals: ::Array[::String]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNetworkScopePrincipalsResponse
+      attr_accessor network_scope_principals: ::Array[Types::NetworkScopePrincipal]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNetworkScopesRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNetworkScopesResponse
+      attr_accessor network_scopes: ::Array[Types::NetworkScopeSummary]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -1826,8 +1946,10 @@ module Aws::NetworkManager
       attr_accessor destination_cidr_block: ::String
       attr_accessor destinations: ::Array[Types::NetworkRouteDestination]
       attr_accessor prefix_list_id: ::String
-      attr_accessor state: ("ACTIVE" | "BLACKHOLE")
+      attr_accessor state: ("ACTIVE" | "BLACKHOLE" | "PENDING_DEPLOYMENT")
       attr_accessor type: ("PROPAGATED" | "STATIC" | "SYSTEM")
+      attr_accessor is_overlapping_route: bool
+      attr_accessor dry_run_change_state: ("ADDED" | "REMOVED" | "UPDATED" | "NO_CHANGES")
       SENSITIVE: []
     end
 
@@ -1839,6 +1961,50 @@ module Aws::NetworkManager
       attr_accessor edge_location: ::String
       attr_accessor resource_type: ::String
       attr_accessor resource_id: ::String
+      SENSITIVE: []
+    end
+
+    class NetworkScope
+      attr_accessor network_scope_id: ::String
+      attr_accessor network_scope_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor access_mode: ("ACCOUNTS" | "ORGANIZATIONS")
+      attr_accessor network_scope_regions: ::Array[::String]
+      attr_accessor state: ("PENDING" | "AVAILABLE" | "UPDATING" | "DELETING" | "DELETED" | "FAILED")
+      attr_accessor state_reason: Types::NetworkScopeStateReason
+      attr_accessor created_at: ::Time
+      SENSITIVE: []
+    end
+
+    class NetworkScopePrincipal
+      attr_accessor network_scope_id: ::String
+      attr_accessor principal: ::String
+      attr_accessor principal_regions: ::Array[::String]
+      attr_accessor state: ("ASSOCIATING" | "ASSOCIATED" | "FAILED" | "DISASSOCIATING" | "DISASSOCIATED" | "INACTIVE")
+      attr_accessor state_reason: Types::NetworkScopePrincipalStateReason
+      SENSITIVE: []
+    end
+
+    class NetworkScopePrincipalStateReason
+      attr_accessor code: ("ORGANIZATION_ACCESS_LOST" | "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER" | "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED" | "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR" | "NOT_IN_OWNER_ORGANIZATION" | "ORGANIZATIONAL_UNIT_DELETED" | "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE" | "REGION_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED" | "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class NetworkScopeStateReason
+      attr_accessor code: ("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER" | "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED" | "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR" | "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED" | "PRINCIPALS_NOT_FULLY_COVERED")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class NetworkScopeSummary
+      attr_accessor network_scope_id: ::String
+      attr_accessor network_scope_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor access_mode: ("ACCOUNTS" | "ORGANIZATIONS")
+      attr_accessor state: ("PENDING" | "AVAILABLE" | "UPDATING" | "DELETING" | "DELETED" | "FAILED")
+      attr_accessor state_reason: Types::NetworkScopeStateReason
+      attr_accessor created_at: ::Time
       SENSITIVE: []
     end
 
@@ -2206,6 +2372,20 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class StartCoreNetworkPolicyDryRunRequest
+      attr_accessor core_network_id: ::String
+      attr_accessor policy_version_id: ::Integer
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class StartCoreNetworkPolicyDryRunResponse
+      attr_accessor core_network_id: ::String
+      attr_accessor policy_version_id: ::Integer
+      attr_accessor dry_run_state: ("PENDING" | "AVAILABLE" | "STALE" | "FAILED")
+      SENSITIVE: []
+    end
+
     class StartOrganizationServiceAccessUpdateRequest
       attr_accessor action: ::String
       SENSITIVE: []
@@ -2418,6 +2598,18 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class UpdateNetworkScopeRequest
+      attr_accessor network_scope_id: ::String
+      attr_accessor name: ::String
+      attr_accessor network_scope_regions: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UpdateNetworkScopeResponse
+      attr_accessor network_scope: Types::NetworkScope
+      SENSITIVE: []
+    end
+
     class UpdateSiteRequest
       attr_accessor global_network_id: ::String
       attr_accessor site_id: ::String
@@ -2461,6 +2653,7 @@ module Aws::NetworkManager
       attr_accessor message: ::String
       attr_accessor reason: ("UnknownOperation" | "CannotParse" | "FieldValidationFailed" | "Other")
       attr_accessor fields: ::Array[Types::ValidationExceptionField]
+      attr_accessor reason_code: ("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER" | "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR" | "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED" | "NOT_IN_OWNER_ORGANIZATION" | "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE")
       SENSITIVE: []
     end
 

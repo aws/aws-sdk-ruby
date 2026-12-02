@@ -138,6 +138,21 @@ module Aws
                           ) -> _AssociateLinkResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateLinkResponseSuccess
 
+      interface _AssociateNetworkScopePrincipalResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateNetworkScopePrincipalResponse]
+        def network_scope_id: () -> ::String
+        def principal: () -> ::String
+        def principal_regions: () -> ::Array[::String]
+        def state: () -> ("ASSOCIATING" | "ASSOCIATED" | "FAILED" | "DISASSOCIATING" | "DISASSOCIATED" | "INACTIVE")
+        def state_reason: () -> Types::NetworkScopePrincipalStateReason
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#associate_network_scope_principal-instance_method
+      def associate_network_scope_principal: (
+                                               network_scope_id: ::String,
+                                               principal: ::String
+                                             ) -> _AssociateNetworkScopePrincipalResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateNetworkScopePrincipalResponseSuccess
+
       interface _AssociateTransitGatewayConnectPeerResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::AssociateTransitGatewayConnectPeerResponse]
         def transit_gateway_connect_peer_association: () -> Types::TransitGatewayConnectPeerAssociation
@@ -378,6 +393,25 @@ module Aws
                          ]
                        ) -> _CreateLinkResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateLinkResponseSuccess
+
+      interface _CreateNetworkScopeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateNetworkScopeResponse]
+        def network_scope: () -> Types::NetworkScope
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#create_network_scope-instance_method
+      def create_network_scope: (
+                                  name: ::String,
+                                  access_mode: ("ACCOUNTS" | "ORGANIZATIONS"),
+                                  network_scope_regions: Array[::String],
+                                  ?tags: Array[
+                                    {
+                                      key: ::String?,
+                                      value: ::String?
+                                    }
+                                  ],
+                                  ?client_token: ::String
+                                ) -> _CreateNetworkScopeResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateNetworkScopeResponseSuccess
 
       interface _CreateSiteResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateSiteResponse]
@@ -664,6 +698,16 @@ module Aws
                        ) -> _DeleteLinkResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteLinkResponseSuccess
 
+      interface _DeleteNetworkScopeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteNetworkScopeResponse]
+        def network_scope: () -> Types::NetworkScope
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#delete_network_scope-instance_method
+      def delete_network_scope: (
+                                  network_scope_id: ::String
+                                ) -> _DeleteNetworkScopeResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteNetworkScopeResponseSuccess
+
       interface _DeletePeeringResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeletePeeringResponse]
         def peering: () -> Types::Peering
@@ -784,6 +828,20 @@ module Aws
                                link_id: ::String
                              ) -> _DisassociateLinkResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateLinkResponseSuccess
+
+      interface _DisassociateNetworkScopePrincipalResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateNetworkScopePrincipalResponse]
+        def network_scope_id: () -> ::String
+        def principal: () -> ::String
+        def state: () -> ("ASSOCIATING" | "ASSOCIATED" | "FAILED" | "DISASSOCIATING" | "DISASSOCIATED" | "INACTIVE")
+        def state_reason: () -> Types::NetworkScopePrincipalStateReason
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#disassociate_network_scope_principal-instance_method
+      def disassociate_network_scope_principal: (
+                                                  network_scope_id: ::String,
+                                                  principal: ::String
+                                                ) -> _DisassociateNetworkScopePrincipalResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateNetworkScopePrincipalResponseSuccess
 
       interface _DisassociateTransitGatewayConnectPeerResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateTransitGatewayConnectPeerResponse]
@@ -1090,13 +1148,23 @@ module Aws
                                 ?subnet_of_matches: Array[::String],
                                 ?supernet_of_matches: Array[::String],
                                 ?prefix_list_ids: Array[::String],
-                                ?states: Array[("ACTIVE" | "BLACKHOLE")],
+                                ?states: Array[("ACTIVE" | "BLACKHOLE" | "PENDING_DEPLOYMENT")],
                                 ?types: Array[("PROPAGATED" | "STATIC" | "SYSTEM")],
                                 ?destination_filters: Hash[::String, Array[::String]],
                                 ?max_results: ::Integer,
                                 ?next_token: ::String
                               ) -> _GetNetworkRoutesResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetNetworkRoutesResponseSuccess
+
+      interface _GetNetworkScopeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetNetworkScopeResponse]
+        def network_scope: () -> Types::NetworkScope
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#get_network_scope-instance_method
+      def get_network_scope: (
+                               network_scope_id: ::String
+                             ) -> _GetNetworkScopeResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetNetworkScopeResponseSuccess
 
       interface _GetNetworkTelemetryResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetNetworkTelemetryResponse]
@@ -1381,6 +1449,33 @@ module Aws
                          ) -> _ListContextsResponseSuccess
                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListContextsResponseSuccess
 
+      interface _ListCoreNetworkDryRunRoutesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCoreNetworkDryRunRoutesResponse]
+        def network_routes: () -> ::Array[Types::NetworkRoute]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#list_core_network_dry_run_routes-instance_method
+      def list_core_network_dry_run_routes: (
+                                              core_network_id: ::String,
+                                              edge_location: ::String,
+                                              ?segment_name: ::String,
+                                              ?network_function_group_name: ::String,
+                                              policy_version_id: ::Integer,
+                                              ?exact_cidr_matches: Array[::String],
+                                              ?longest_prefix_matches: Array[::String],
+                                              ?subnet_of_matches: Array[::String],
+                                              ?supernet_of_matches: Array[::String],
+                                              ?prefix_list_ids: Array[::String],
+                                              ?states: Array[("ACTIVE" | "BLACKHOLE" | "PENDING_DEPLOYMENT")],
+                                              ?types: Array[("PROPAGATED" | "STATIC" | "SYSTEM")],
+                                              ?destination_filters: Hash[::String, Array[::String]],
+                                              ?dry_run_change_states: Array[("ADDED" | "REMOVED" | "UPDATED" | "NO_CHANGES")],
+                                              ?is_overlapping_route: bool,
+                                              ?max_results: ::Integer,
+                                              ?next_token: ::String
+                                            ) -> _ListCoreNetworkDryRunRoutesResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCoreNetworkDryRunRoutesResponseSuccess
+
       interface _ListCoreNetworkPolicyVersionsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListCoreNetworkPolicyVersionsResponse]
         def core_network_policy_versions: () -> ::Array[Types::CoreNetworkPolicyVersion]
@@ -1443,6 +1538,32 @@ module Aws
                                 ?next_token: ::String
                               ) -> _ListCoreNetworksResponseSuccess
                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCoreNetworksResponseSuccess
+
+      interface _ListNetworkScopePrincipalsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListNetworkScopePrincipalsResponse]
+        def network_scope_principals: () -> ::Array[Types::NetworkScopePrincipal]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#list_network_scope_principals-instance_method
+      def list_network_scope_principals: (
+                                           network_scope_id: ::String,
+                                           ?principals: Array[::String],
+                                           ?max_results: ::Integer,
+                                           ?next_token: ::String
+                                         ) -> _ListNetworkScopePrincipalsResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListNetworkScopePrincipalsResponseSuccess
+
+      interface _ListNetworkScopesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListNetworkScopesResponse]
+        def network_scopes: () -> ::Array[Types::NetworkScopeSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#list_network_scopes-instance_method
+      def list_network_scopes: (
+                                 ?max_results: ::Integer,
+                                 ?next_token: ::String
+                               ) -> _ListNetworkScopesResponseSuccess
+                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListNetworkScopesResponseSuccess
 
       interface _ListOrganizationServiceAccessStatusResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListOrganizationServiceAccessStatusResponse]
@@ -1603,6 +1724,20 @@ module Aws
                                                  policy_version_id: ::Integer
                                                ) -> _RestoreCoreNetworkPolicyVersionResponseSuccess
                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreCoreNetworkPolicyVersionResponseSuccess
+
+      interface _StartCoreNetworkPolicyDryRunResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartCoreNetworkPolicyDryRunResponse]
+        def core_network_id: () -> ::String
+        def policy_version_id: () -> ::Integer
+        def dry_run_state: () -> ("PENDING" | "AVAILABLE" | "STALE" | "FAILED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#start_core_network_policy_dry_run-instance_method
+      def start_core_network_policy_dry_run: (
+                                               core_network_id: ::String,
+                                               policy_version_id: ::Integer,
+                                               ?client_token: ::String
+                                             ) -> _StartCoreNetworkPolicyDryRunResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartCoreNetworkPolicyDryRunResponseSuccess
 
       interface _StartOrganizationServiceAccessUpdateResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::StartOrganizationServiceAccessUpdateResponse]
@@ -1796,6 +1931,18 @@ module Aws
                                               metadata: Hash[::String, ::String]
                                             ) -> _UpdateNetworkResourceMetadataResponseSuccess
                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateNetworkResourceMetadataResponseSuccess
+
+      interface _UpdateNetworkScopeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateNetworkScopeResponse]
+        def network_scope: () -> Types::NetworkScope
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/NetworkManager/Client.html#update_network_scope-instance_method
+      def update_network_scope: (
+                                  network_scope_id: ::String,
+                                  ?name: ::String,
+                                  ?network_scope_regions: Array[::String]
+                                ) -> _UpdateNetworkScopeResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateNetworkScopeResponseSuccess
 
       interface _UpdateSiteResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSiteResponse]

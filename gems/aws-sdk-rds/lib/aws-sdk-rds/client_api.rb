@@ -21,6 +21,8 @@ module Aws::RDS
     ActivityStreamModeList = Shapes::ListShape.new(name: 'ActivityStreamModeList')
     ActivityStreamPolicyStatus = Shapes::StringShape.new(name: 'ActivityStreamPolicyStatus')
     ActivityStreamStatus = Shapes::StringShape.new(name: 'ActivityStreamStatus')
+    AddDBClusterToDBClusterGroupMessage = Shapes::StructureShape.new(name: 'AddDBClusterToDBClusterGroupMessage')
+    AddDBClusterToDBClusterGroupMessageDBClusterGroupUpgradeWaveInteger = Shapes::IntegerShape.new(name: 'AddDBClusterToDBClusterGroupMessageDBClusterGroupUpgradeWaveInteger')
     AddRoleToDBClusterMessage = Shapes::StructureShape.new(name: 'AddRoleToDBClusterMessage')
     AddRoleToDBInstanceMessage = Shapes::StructureShape.new(name: 'AddRoleToDBInstanceMessage')
     AddSourceIdentifierToSubscriptionMessage = Shapes::StructureShape.new(name: 'AddSourceIdentifierToSubscriptionMessage')
@@ -56,6 +58,7 @@ module Aws::RDS
     AwsBackupRecoveryPointArn = Shapes::StringShape.new(name: 'AwsBackupRecoveryPointArn')
     BacktrackDBClusterMessage = Shapes::StructureShape.new(name: 'BacktrackDBClusterMessage')
     BackupPolicyNotFoundFault = Shapes::StructureShape.new(name: 'BackupPolicyNotFoundFault', error: {"code" => "BackupPolicyNotFoundFault", "httpStatusCode" => 404, "senderFault" => true})
+    BackupWindow = Shapes::StringShape.new(name: 'BackupWindow')
     BlueGreenDeployment = Shapes::StructureShape.new(name: 'BlueGreenDeployment')
     BlueGreenDeploymentAlreadyExistsFault = Shapes::StructureShape.new(name: 'BlueGreenDeploymentAlreadyExistsFault', error: {"code" => "BlueGreenDeploymentAlreadyExistsFault", "httpStatusCode" => 400, "senderFault" => true})
     BlueGreenDeploymentIdentifier = Shapes::StringShape.new(name: 'BlueGreenDeploymentIdentifier')
@@ -70,6 +73,15 @@ module Aws::RDS
     BlueGreenDeploymentTaskStatus = Shapes::StringShape.new(name: 'BlueGreenDeploymentTaskStatus')
     Boolean = Shapes::BooleanShape.new(name: 'Boolean')
     BooleanOptional = Shapes::BooleanShape.new(name: 'BooleanOptional')
+    Branch = Shapes::StructureShape.new(name: 'Branch')
+    BranchAlreadyExistsFault = Shapes::StructureShape.new(name: 'BranchAlreadyExistsFault', error: {"code" => "BranchAlreadyExists", "httpStatusCode" => 400, "senderFault" => true})
+    BranchList = Shapes::ListShape.new(name: 'BranchList')
+    BranchName = Shapes::StringShape.new(name: 'BranchName')
+    BranchNotFoundFault = Shapes::StructureShape.new(name: 'BranchNotFoundFault', error: {"code" => "BranchNotFound", "httpStatusCode" => 404, "senderFault" => true})
+    BranchQuotaExceededFault = Shapes::StructureShape.new(name: 'BranchQuotaExceededFault', error: {"code" => "BranchQuotaExceeded", "httpStatusCode" => 400, "senderFault" => true})
+    BranchScalingConfiguration = Shapes::StructureShape.new(name: 'BranchScalingConfiguration')
+    BranchSourceIdentifier = Shapes::StringShape.new(name: 'BranchSourceIdentifier')
+    BranchStatus = Shapes::StringShape.new(name: 'BranchStatus')
     BucketName = Shapes::StringShape.new(name: 'BucketName')
     CACertificateIdentifiersList = Shapes::ListShape.new(name: 'CACertificateIdentifiersList')
     CancelDBCapacityReservationRequest = Shapes::StructureShape.new(name: 'CancelDBCapacityReservationRequest')
@@ -101,11 +113,17 @@ module Aws::RDS
     CopyOptionGroupResult = Shapes::StructureShape.new(name: 'CopyOptionGroupResult')
     CreateBlueGreenDeploymentRequest = Shapes::StructureShape.new(name: 'CreateBlueGreenDeploymentRequest')
     CreateBlueGreenDeploymentResponse = Shapes::StructureShape.new(name: 'CreateBlueGreenDeploymentResponse')
+    CreateBranchMessage = Shapes::StructureShape.new(name: 'CreateBranchMessage')
+    CreateBranchResult = Shapes::StructureShape.new(name: 'CreateBranchResult')
     CreateCustomDBEngineVersionFault = Shapes::StructureShape.new(name: 'CreateCustomDBEngineVersionFault', error: {"code" => "CreateCustomDBEngineVersionFault", "httpStatusCode" => 400, "senderFault" => true})
     CreateCustomDBEngineVersionMessage = Shapes::StructureShape.new(name: 'CreateCustomDBEngineVersionMessage')
     CreateDBCapacityReservationRequest = Shapes::StructureShape.new(name: 'CreateDBCapacityReservationRequest')
     CreateDBCapacityReservationResponse = Shapes::StructureShape.new(name: 'CreateDBCapacityReservationResponse')
     CreateDBClusterEndpointMessage = Shapes::StructureShape.new(name: 'CreateDBClusterEndpointMessage')
+    CreateDBClusterGroupMessage = Shapes::StructureShape.new(name: 'CreateDBClusterGroupMessage')
+    CreateDBClusterGroupResult = Shapes::StructureShape.new(name: 'CreateDBClusterGroupResult')
+    CreateDBClusterGroupSnapshotMessage = Shapes::StructureShape.new(name: 'CreateDBClusterGroupSnapshotMessage')
+    CreateDBClusterGroupSnapshotResult = Shapes::StructureShape.new(name: 'CreateDBClusterGroupSnapshotResult')
     CreateDBClusterMessage = Shapes::StructureShape.new(name: 'CreateDBClusterMessage')
     CreateDBClusterParameterGroupMessage = Shapes::StructureShape.new(name: 'CreateDBClusterParameterGroupMessage')
     CreateDBClusterParameterGroupResult = Shapes::StructureShape.new(name: 'CreateDBClusterParameterGroupResult')
@@ -129,6 +147,8 @@ module Aws::RDS
     CreateDBSnapshotResult = Shapes::StructureShape.new(name: 'CreateDBSnapshotResult')
     CreateDBSubnetGroupMessage = Shapes::StructureShape.new(name: 'CreateDBSubnetGroupMessage')
     CreateDBSubnetGroupResult = Shapes::StructureShape.new(name: 'CreateDBSubnetGroupResult')
+    CreateDataGroupMessage = Shapes::StructureShape.new(name: 'CreateDataGroupMessage')
+    CreateDataGroupResult = Shapes::StructureShape.new(name: 'CreateDataGroupResult')
     CreateEventSubscriptionMessage = Shapes::StructureShape.new(name: 'CreateEventSubscriptionMessage')
     CreateEventSubscriptionResult = Shapes::StructureShape.new(name: 'CreateEventSubscriptionResult')
     CreateGlobalClusterMessage = Shapes::StructureShape.new(name: 'CreateGlobalClusterMessage')
@@ -166,6 +186,7 @@ module Aws::RDS
     DBClusterAutomatedBackupMessage = Shapes::StructureShape.new(name: 'DBClusterAutomatedBackupMessage')
     DBClusterAutomatedBackupNotFoundFault = Shapes::StructureShape.new(name: 'DBClusterAutomatedBackupNotFoundFault', error: {"code" => "DBClusterAutomatedBackupNotFoundFault", "httpStatusCode" => 404, "senderFault" => true})
     DBClusterAutomatedBackupQuotaExceededFault = Shapes::StructureShape.new(name: 'DBClusterAutomatedBackupQuotaExceededFault', error: {"code" => "DBClusterAutomatedBackupQuotaExceededFault", "httpStatusCode" => 400, "senderFault" => true})
+    DBClusterAutomatedBackupsArn = Shapes::StringShape.new(name: 'DBClusterAutomatedBackupsArn')
     DBClusterBacktrack = Shapes::StructureShape.new(name: 'DBClusterBacktrack')
     DBClusterBacktrackList = Shapes::ListShape.new(name: 'DBClusterBacktrackList')
     DBClusterBacktrackMessage = Shapes::StructureShape.new(name: 'DBClusterBacktrackMessage')
@@ -177,6 +198,41 @@ module Aws::RDS
     DBClusterEndpointMessage = Shapes::StructureShape.new(name: 'DBClusterEndpointMessage')
     DBClusterEndpointNotFoundFault = Shapes::StructureShape.new(name: 'DBClusterEndpointNotFoundFault', error: {"code" => "DBClusterEndpointNotFoundFault", "httpStatusCode" => 400, "senderFault" => true})
     DBClusterEndpointQuotaExceededFault = Shapes::StructureShape.new(name: 'DBClusterEndpointQuotaExceededFault', error: {"code" => "DBClusterEndpointQuotaExceededFault", "httpStatusCode" => 403, "senderFault" => true})
+    DBClusterGroup = Shapes::StructureShape.new(name: 'DBClusterGroup')
+    DBClusterGroupAlreadyExistsFault = Shapes::StructureShape.new(name: 'DBClusterGroupAlreadyExistsFault', error: {"code" => "DBClusterGroupAlreadyExists", "httpStatusCode" => 400, "senderFault" => true})
+    DBClusterGroupArn = Shapes::StringShape.new(name: 'DBClusterGroupArn')
+    DBClusterGroupAutomatedBackup = Shapes::StructureShape.new(name: 'DBClusterGroupAutomatedBackup')
+    DBClusterGroupAutomatedBackupArn = Shapes::StringShape.new(name: 'DBClusterGroupAutomatedBackupArn')
+    DBClusterGroupAutomatedBackupList = Shapes::ListShape.new(name: 'DBClusterGroupAutomatedBackupList')
+    DBClusterGroupAutomatedBackupMember = Shapes::StructureShape.new(name: 'DBClusterGroupAutomatedBackupMember')
+    DBClusterGroupAutomatedBackupMemberList = Shapes::ListShape.new(name: 'DBClusterGroupAutomatedBackupMemberList')
+    DBClusterGroupAutomatedBackupNotFoundFault = Shapes::StructureShape.new(name: 'DBClusterGroupAutomatedBackupNotFoundFault', error: {"code" => "DBClusterGroupAutomatedBackupNotFound", "httpStatusCode" => 404, "senderFault" => true})
+    DBClusterGroupAutomatedBackupStatus = Shapes::StringShape.new(name: 'DBClusterGroupAutomatedBackupStatus')
+    DBClusterGroupEngine = Shapes::StringShape.new(name: 'DBClusterGroupEngine')
+    DBClusterGroupIdentifier = Shapes::StringShape.new(name: 'DBClusterGroupIdentifier')
+    DBClusterGroupList = Shapes::ListShape.new(name: 'DBClusterGroupList')
+    DBClusterGroupMarker = Shapes::StringShape.new(name: 'DBClusterGroupMarker')
+    DBClusterGroupMaxRecords = Shapes::IntegerShape.new(name: 'DBClusterGroupMaxRecords')
+    DBClusterGroupMember = Shapes::StructureShape.new(name: 'DBClusterGroupMember')
+    DBClusterGroupMemberList = Shapes::ListShape.new(name: 'DBClusterGroupMemberList')
+    DBClusterGroupMemberQuotaExceededFault = Shapes::StructureShape.new(name: 'DBClusterGroupMemberQuotaExceededFault', error: {"code" => "DBClusterGroupMemberQuotaExceeded", "httpStatusCode" => 400, "senderFault" => true})
+    DBClusterGroupMemberSnapshot = Shapes::StructureShape.new(name: 'DBClusterGroupMemberSnapshot')
+    DBClusterGroupMemberSnapshotList = Shapes::ListShape.new(name: 'DBClusterGroupMemberSnapshotList')
+    DBClusterGroupNotFoundFault = Shapes::StructureShape.new(name: 'DBClusterGroupNotFoundFault', error: {"code" => "DBClusterGroupNotFound", "httpStatusCode" => 404, "senderFault" => true})
+    DBClusterGroupPendingModifiedValues = Shapes::StructureShape.new(name: 'DBClusterGroupPendingModifiedValues')
+    DBClusterGroupQuotaExceededFault = Shapes::StructureShape.new(name: 'DBClusterGroupQuotaExceededFault', error: {"code" => "DBClusterGroupQuotaExceeded", "httpStatusCode" => 400, "senderFault" => true})
+    DBClusterGroupRegion = Shapes::StringShape.new(name: 'DBClusterGroupRegion')
+    DBClusterGroupResourceId = Shapes::StringShape.new(name: 'DBClusterGroupResourceId')
+    DBClusterGroupSnapshot = Shapes::StructureShape.new(name: 'DBClusterGroupSnapshot')
+    DBClusterGroupSnapshotAlreadyExistsFault = Shapes::StructureShape.new(name: 'DBClusterGroupSnapshotAlreadyExistsFault', error: {"code" => "DBClusterGroupSnapshotAlreadyExists", "httpStatusCode" => 400, "senderFault" => true})
+    DBClusterGroupSnapshotArn = Shapes::StringShape.new(name: 'DBClusterGroupSnapshotArn')
+    DBClusterGroupSnapshotIdentifier = Shapes::StringShape.new(name: 'DBClusterGroupSnapshotIdentifier')
+    DBClusterGroupSnapshotList = Shapes::ListShape.new(name: 'DBClusterGroupSnapshotList')
+    DBClusterGroupSnapshotNotFoundFault = Shapes::StructureShape.new(name: 'DBClusterGroupSnapshotNotFoundFault', error: {"code" => "DBClusterGroupSnapshotNotFound", "httpStatusCode" => 404, "senderFault" => true})
+    DBClusterGroupSnapshotQuotaExceededFault = Shapes::StructureShape.new(name: 'DBClusterGroupSnapshotQuotaExceededFault', error: {"code" => "DBClusterGroupSnapshotQuotaExceeded", "httpStatusCode" => 400, "senderFault" => true})
+    DBClusterGroupSnapshotStatus = Shapes::StringShape.new(name: 'DBClusterGroupSnapshotStatus')
+    DBClusterGroupSnapshotType = Shapes::StringShape.new(name: 'DBClusterGroupSnapshotType')
+    DBClusterGroupStatus = Shapes::StringShape.new(name: 'DBClusterGroupStatus')
     DBClusterIdentifier = Shapes::StringShape.new(name: 'DBClusterIdentifier')
     DBClusterList = Shapes::ListShape.new(name: 'DBClusterList')
     DBClusterMember = Shapes::StructureShape.new(name: 'DBClusterMember')
@@ -192,6 +248,7 @@ module Aws::RDS
     DBClusterParameterGroupNotFoundFault = Shapes::StructureShape.new(name: 'DBClusterParameterGroupNotFoundFault', error: {"code" => "DBClusterParameterGroupNotFound", "httpStatusCode" => 404, "senderFault" => true})
     DBClusterParameterGroupsMessage = Shapes::StructureShape.new(name: 'DBClusterParameterGroupsMessage')
     DBClusterQuotaExceededFault = Shapes::StructureShape.new(name: 'DBClusterQuotaExceededFault', error: {"code" => "DBClusterQuotaExceededFault", "httpStatusCode" => 403, "senderFault" => true})
+    DBClusterResourceId = Shapes::StringShape.new(name: 'DBClusterResourceId')
     DBClusterRole = Shapes::StructureShape.new(name: 'DBClusterRole')
     DBClusterRoleAlreadyExistsFault = Shapes::StructureShape.new(name: 'DBClusterRoleAlreadyExistsFault', error: {"code" => "DBClusterRoleAlreadyExists", "httpStatusCode" => 400, "senderFault" => true})
     DBClusterRoleNotFoundFault = Shapes::StructureShape.new(name: 'DBClusterRoleNotFoundFault', error: {"code" => "DBClusterRoleNotFound", "httpStatusCode" => 404, "senderFault" => true})
@@ -202,6 +259,9 @@ module Aws::RDS
     DBClusterSnapshotAttribute = Shapes::StructureShape.new(name: 'DBClusterSnapshotAttribute')
     DBClusterSnapshotAttributeList = Shapes::ListShape.new(name: 'DBClusterSnapshotAttributeList')
     DBClusterSnapshotAttributesResult = Shapes::StructureShape.new(name: 'DBClusterSnapshotAttributesResult')
+    DBClusterSnapshotDataGroup = Shapes::StructureShape.new(name: 'DBClusterSnapshotDataGroup')
+    DBClusterSnapshotDataGroupNotFoundFault = Shapes::StructureShape.new(name: 'DBClusterSnapshotDataGroupNotFoundFault', error: {"code" => "DBClusterSnapshotDataGroupNotFoundFault", "httpStatusCode" => 404, "senderFault" => true})
+    DBClusterSnapshotDataGroupsList = Shapes::ListShape.new(name: 'DBClusterSnapshotDataGroupsList')
     DBClusterSnapshotList = Shapes::ListShape.new(name: 'DBClusterSnapshotList')
     DBClusterSnapshotMessage = Shapes::StructureShape.new(name: 'DBClusterSnapshotMessage')
     DBClusterSnapshotNotFoundFault = Shapes::StructureShape.new(name: 'DBClusterSnapshotNotFoundFault', error: {"code" => "DBClusterSnapshotNotFoundFault", "httpStatusCode" => 404, "senderFault" => true})
@@ -307,15 +367,43 @@ module Aws::RDS
     DBSubnetQuotaExceededFault = Shapes::StructureShape.new(name: 'DBSubnetQuotaExceededFault', error: {"code" => "DBSubnetQuotaExceededFault", "httpStatusCode" => 400, "senderFault" => true})
     DBUpgradeDependencyFailureFault = Shapes::StructureShape.new(name: 'DBUpgradeDependencyFailureFault', error: {"code" => "DBUpgradeDependencyFailure", "httpStatusCode" => 400, "senderFault" => true})
     DataFilter = Shapes::StringShape.new(name: 'DataFilter')
+    DataGroup = Shapes::StructureShape.new(name: 'DataGroup')
+    DataGroupArn = Shapes::StringShape.new(name: 'DataGroupArn')
+    DataGroupDomainIdentifier = Shapes::StringShape.new(name: 'DataGroupDomainIdentifier')
+    DataGroupEndpointAlreadyExistsFault = Shapes::StructureShape.new(name: 'DataGroupEndpointAlreadyExistsFault', error: {"code" => "DataGroupEndpointAlreadyExistsFault", "httpStatusCode" => 400, "senderFault" => true})
+    DataGroupEndpointName = Shapes::StringShape.new(name: 'DataGroupEndpointName')
+    DataGroupEndpointNameRequiredFault = Shapes::StructureShape.new(name: 'DataGroupEndpointNameRequiredFault', error: {"code" => "DataGroupEndpointNameRequiredFault", "httpStatusCode" => 400, "senderFault" => true})
+    DataGroupEndpointQuotaExceededFault = Shapes::StructureShape.new(name: 'DataGroupEndpointQuotaExceededFault', error: {"code" => "DataGroupEndpointQuotaExceededFault", "httpStatusCode" => 400, "senderFault" => true})
+    DataGroupIdentifier = Shapes::StringShape.new(name: 'DataGroupIdentifier')
+    DataGroupList = Shapes::ListShape.new(name: 'DataGroupList')
+    DataGroupName = Shapes::StringShape.new(name: 'DataGroupName')
+    DataGroupNameInUseFault = Shapes::StructureShape.new(name: 'DataGroupNameInUseFault', error: {"code" => "DataGroupNameInUseFault", "httpStatusCode" => 400, "senderFault" => true})
+    DataGroupNotFoundFault = Shapes::StructureShape.new(name: 'DataGroupNotFoundFault', error: {"code" => "DataGroupNotFoundFault", "httpStatusCode" => 404, "senderFault" => true})
+    DataGroupQuotaExceededFault = Shapes::StructureShape.new(name: 'DataGroupQuotaExceededFault', error: {"code" => "DataGroupQuotaExceededFault", "httpStatusCode" => 400, "senderFault" => true})
+    DataGroupRestoreConfiguration = Shapes::StructureShape.new(name: 'DataGroupRestoreConfiguration')
+    DataGroupRestoreConfigurationList = Shapes::ListShape.new(name: 'DataGroupRestoreConfigurationList')
+    DataGroupRestoreWindow = Shapes::StructureShape.new(name: 'DataGroupRestoreWindow')
+    DataGroupRestoreWindowList = Shapes::ListShape.new(name: 'DataGroupRestoreWindowList')
+    DataGroupRestoreWindowNotFoundFault = Shapes::StructureShape.new(name: 'DataGroupRestoreWindowNotFoundFault', error: {"code" => "DataGroupRestoreWindowNotFoundFault", "httpStatusCode" => 404, "senderFault" => true})
+    DataGroupStatus = Shapes::StringShape.new(name: 'DataGroupStatus')
+    DataRules = Shapes::StringShape.new(name: 'DataRules')
     DatabaseArn = Shapes::StringShape.new(name: 'DatabaseArn')
     DatabaseInsightsMode = Shapes::StringShape.new(name: 'DatabaseInsightsMode')
     DefaultAuthScheme = Shapes::StringShape.new(name: 'DefaultAuthScheme')
     DeleteBlueGreenDeploymentRequest = Shapes::StructureShape.new(name: 'DeleteBlueGreenDeploymentRequest')
     DeleteBlueGreenDeploymentResponse = Shapes::StructureShape.new(name: 'DeleteBlueGreenDeploymentResponse')
+    DeleteBranchMessage = Shapes::StructureShape.new(name: 'DeleteBranchMessage')
+    DeleteBranchResult = Shapes::StructureShape.new(name: 'DeleteBranchResult')
     DeleteCustomDBEngineVersionMessage = Shapes::StructureShape.new(name: 'DeleteCustomDBEngineVersionMessage')
     DeleteDBClusterAutomatedBackupMessage = Shapes::StructureShape.new(name: 'DeleteDBClusterAutomatedBackupMessage')
     DeleteDBClusterAutomatedBackupResult = Shapes::StructureShape.new(name: 'DeleteDBClusterAutomatedBackupResult')
     DeleteDBClusterEndpointMessage = Shapes::StructureShape.new(name: 'DeleteDBClusterEndpointMessage')
+    DeleteDBClusterGroupAutomatedBackupMessage = Shapes::StructureShape.new(name: 'DeleteDBClusterGroupAutomatedBackupMessage')
+    DeleteDBClusterGroupAutomatedBackupResult = Shapes::StructureShape.new(name: 'DeleteDBClusterGroupAutomatedBackupResult')
+    DeleteDBClusterGroupMessage = Shapes::StructureShape.new(name: 'DeleteDBClusterGroupMessage')
+    DeleteDBClusterGroupResult = Shapes::StructureShape.new(name: 'DeleteDBClusterGroupResult')
+    DeleteDBClusterGroupSnapshotMessage = Shapes::StructureShape.new(name: 'DeleteDBClusterGroupSnapshotMessage')
+    DeleteDBClusterGroupSnapshotResult = Shapes::StructureShape.new(name: 'DeleteDBClusterGroupSnapshotResult')
     DeleteDBClusterMessage = Shapes::StructureShape.new(name: 'DeleteDBClusterMessage')
     DeleteDBClusterParameterGroupMessage = Shapes::StructureShape.new(name: 'DeleteDBClusterParameterGroupMessage')
     DeleteDBClusterResult = Shapes::StructureShape.new(name: 'DeleteDBClusterResult')
@@ -335,6 +423,8 @@ module Aws::RDS
     DeleteDBSnapshotMessage = Shapes::StructureShape.new(name: 'DeleteDBSnapshotMessage')
     DeleteDBSnapshotResult = Shapes::StructureShape.new(name: 'DeleteDBSnapshotResult')
     DeleteDBSubnetGroupMessage = Shapes::StructureShape.new(name: 'DeleteDBSubnetGroupMessage')
+    DeleteDataGroupMessage = Shapes::StructureShape.new(name: 'DeleteDataGroupMessage')
+    DeleteDataGroupResult = Shapes::StructureShape.new(name: 'DeleteDataGroupResult')
     DeleteEventSubscriptionMessage = Shapes::StructureShape.new(name: 'DeleteEventSubscriptionMessage')
     DeleteEventSubscriptionResult = Shapes::StructureShape.new(name: 'DeleteEventSubscriptionResult')
     DeleteGlobalClusterMessage = Shapes::StructureShape.new(name: 'DeleteGlobalClusterMessage')
@@ -348,16 +438,28 @@ module Aws::RDS
     DescribeAccountAttributesMessage = Shapes::StructureShape.new(name: 'DescribeAccountAttributesMessage')
     DescribeBlueGreenDeploymentsRequest = Shapes::StructureShape.new(name: 'DescribeBlueGreenDeploymentsRequest')
     DescribeBlueGreenDeploymentsResponse = Shapes::StructureShape.new(name: 'DescribeBlueGreenDeploymentsResponse')
+    DescribeBranchesMessage = Shapes::StructureShape.new(name: 'DescribeBranchesMessage')
+    DescribeBranchesResponse = Shapes::StructureShape.new(name: 'DescribeBranchesResponse')
     DescribeCertificatesMessage = Shapes::StructureShape.new(name: 'DescribeCertificatesMessage')
     DescribeDBCapacityReservationsRequest = Shapes::StructureShape.new(name: 'DescribeDBCapacityReservationsRequest')
     DescribeDBCapacityReservationsResponse = Shapes::StructureShape.new(name: 'DescribeDBCapacityReservationsResponse')
     DescribeDBClusterAutomatedBackupsMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterAutomatedBackupsMessage')
     DescribeDBClusterBacktracksMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterBacktracksMessage')
     DescribeDBClusterEndpointsMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterEndpointsMessage')
+    DescribeDBClusterGroupAutomatedBackupMembersMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterGroupAutomatedBackupMembersMessage')
+    DescribeDBClusterGroupAutomatedBackupMembersResponse = Shapes::StructureShape.new(name: 'DescribeDBClusterGroupAutomatedBackupMembersResponse')
+    DescribeDBClusterGroupAutomatedBackupsMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterGroupAutomatedBackupsMessage')
+    DescribeDBClusterGroupAutomatedBackupsResponse = Shapes::StructureShape.new(name: 'DescribeDBClusterGroupAutomatedBackupsResponse')
+    DescribeDBClusterGroupSnapshotsMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterGroupSnapshotsMessage')
+    DescribeDBClusterGroupSnapshotsResponse = Shapes::StructureShape.new(name: 'DescribeDBClusterGroupSnapshotsResponse')
+    DescribeDBClusterGroupsMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterGroupsMessage')
+    DescribeDBClusterGroupsResponse = Shapes::StructureShape.new(name: 'DescribeDBClusterGroupsResponse')
     DescribeDBClusterParameterGroupsMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterParameterGroupsMessage')
     DescribeDBClusterParametersMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterParametersMessage')
     DescribeDBClusterSnapshotAttributesMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterSnapshotAttributesMessage')
     DescribeDBClusterSnapshotAttributesResult = Shapes::StructureShape.new(name: 'DescribeDBClusterSnapshotAttributesResult')
+    DescribeDBClusterSnapshotDataGroupsMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterSnapshotDataGroupsMessage')
+    DescribeDBClusterSnapshotDataGroupsResponse = Shapes::StructureShape.new(name: 'DescribeDBClusterSnapshotDataGroupsResponse')
     DescribeDBClusterSnapshotsMessage = Shapes::StructureShape.new(name: 'DescribeDBClusterSnapshotsMessage')
     DescribeDBClustersMessage = Shapes::StructureShape.new(name: 'DescribeDBClustersMessage')
     DescribeDBEngineVersionsMessage = Shapes::StructureShape.new(name: 'DescribeDBEngineVersionsMessage')
@@ -388,6 +490,10 @@ module Aws::RDS
     DescribeDBSnapshotTenantDatabasesMessage = Shapes::StructureShape.new(name: 'DescribeDBSnapshotTenantDatabasesMessage')
     DescribeDBSnapshotsMessage = Shapes::StructureShape.new(name: 'DescribeDBSnapshotsMessage')
     DescribeDBSubnetGroupsMessage = Shapes::StructureShape.new(name: 'DescribeDBSubnetGroupsMessage')
+    DescribeDataGroupRestoreWindowsMessage = Shapes::StructureShape.new(name: 'DescribeDataGroupRestoreWindowsMessage')
+    DescribeDataGroupRestoreWindowsResponse = Shapes::StructureShape.new(name: 'DescribeDataGroupRestoreWindowsResponse')
+    DescribeDataGroupsMessage = Shapes::StructureShape.new(name: 'DescribeDataGroupsMessage')
+    DescribeDataGroupsResponse = Shapes::StructureShape.new(name: 'DescribeDataGroupsResponse')
     DescribeEngineDefaultClusterParametersMessage = Shapes::StructureShape.new(name: 'DescribeEngineDefaultClusterParametersMessage')
     DescribeEngineDefaultClusterParametersResult = Shapes::StructureShape.new(name: 'DescribeEngineDefaultClusterParametersResult')
     DescribeEngineDefaultParametersMessage = Shapes::StructureShape.new(name: 'DescribeEngineDefaultParametersMessage')
@@ -437,6 +543,7 @@ module Aws::RDS
     EngineDefaults = Shapes::StructureShape.new(name: 'EngineDefaults')
     EngineFamily = Shapes::StringShape.new(name: 'EngineFamily')
     EngineModeList = Shapes::ListShape.new(name: 'EngineModeList')
+    EngineVersion = Shapes::StringShape.new(name: 'EngineVersion')
     Event = Shapes::StructureShape.new(name: 'Event')
     EventCategoriesList = Shapes::ListShape.new(name: 'EventCategoriesList')
     EventCategoriesMap = Shapes::StructureShape.new(name: 'EventCategoriesMap')
@@ -482,6 +589,7 @@ module Aws::RDS
     IamRoleNotFoundFault = Shapes::StructureShape.new(name: 'IamRoleNotFoundFault', error: {"code" => "IamRoleNotFound", "httpStatusCode" => 404, "senderFault" => true})
     InstanceQuotaExceededFault = Shapes::StructureShape.new(name: 'InstanceQuotaExceededFault', error: {"code" => "InstanceQuotaExceeded", "httpStatusCode" => 400, "senderFault" => true})
     InsufficientAvailableIPsInSubnetFault = Shapes::StructureShape.new(name: 'InsufficientAvailableIPsInSubnetFault', error: {"code" => "InsufficientAvailableIPsInSubnetFault", "httpStatusCode" => 400, "senderFault" => true})
+    InsufficientCapacityFault = Shapes::StructureShape.new(name: 'InsufficientCapacityFault', error: {"code" => "InsufficientCapacity", "httpStatusCode" => 400, "senderFault" => true})
     InsufficientDBClusterCapacityFault = Shapes::StructureShape.new(name: 'InsufficientDBClusterCapacityFault', error: {"code" => "InsufficientDBClusterCapacityFault", "httpStatusCode" => 403, "senderFault" => true})
     InsufficientDBInstanceCapacityFault = Shapes::StructureShape.new(name: 'InsufficientDBInstanceCapacityFault', error: {"code" => "InsufficientDBInstanceCapacity", "httpStatusCode" => 400, "senderFault" => true})
     InsufficientStorageClusterCapacityFault = Shapes::StructureShape.new(name: 'InsufficientStorageClusterCapacityFault', error: {"code" => "InsufficientStorageClusterCapacity", "httpStatusCode" => 400, "senderFault" => true})
@@ -499,13 +607,19 @@ module Aws::RDS
     IntegrationName = Shapes::StringShape.new(name: 'IntegrationName')
     IntegrationNotFoundFault = Shapes::StructureShape.new(name: 'IntegrationNotFoundFault', error: {"code" => "IntegrationNotFoundFault", "httpStatusCode" => 404, "senderFault" => true})
     IntegrationQuotaExceededFault = Shapes::StructureShape.new(name: 'IntegrationQuotaExceededFault', error: {"code" => "IntegrationQuotaExceededFault", "httpStatusCode" => 400, "senderFault" => true})
+    IntegrationStatistics = Shapes::StructureShape.new(name: 'IntegrationStatistics')
     IntegrationStatus = Shapes::StringShape.new(name: 'IntegrationStatus')
     InvalidBlueGreenDeploymentStateFault = Shapes::StructureShape.new(name: 'InvalidBlueGreenDeploymentStateFault', error: {"code" => "InvalidBlueGreenDeploymentStateFault", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidBranchSourceFault = Shapes::StructureShape.new(name: 'InvalidBranchSourceFault', error: {"code" => "InvalidBranchSource", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidBranchStateFault = Shapes::StructureShape.new(name: 'InvalidBranchStateFault', error: {"code" => "InvalidBranchState", "httpStatusCode" => 400, "senderFault" => true})
     InvalidCustomDBEngineVersionStateFault = Shapes::StructureShape.new(name: 'InvalidCustomDBEngineVersionStateFault', error: {"code" => "InvalidCustomDBEngineVersionStateFault", "httpStatusCode" => 400, "senderFault" => true})
     InvalidDBCapacityReservationStateFault = Shapes::StructureShape.new(name: 'InvalidDBCapacityReservationStateFault', error: {"code" => "InvalidDBCapacityReservationState", "httpStatusCode" => 400, "senderFault" => true})
     InvalidDBClusterAutomatedBackupStateFault = Shapes::StructureShape.new(name: 'InvalidDBClusterAutomatedBackupStateFault', error: {"code" => "InvalidDBClusterAutomatedBackupStateFault", "httpStatusCode" => 400, "senderFault" => true})
     InvalidDBClusterCapacityFault = Shapes::StructureShape.new(name: 'InvalidDBClusterCapacityFault', error: {"code" => "InvalidDBClusterCapacityFault", "httpStatusCode" => 400, "senderFault" => true})
     InvalidDBClusterEndpointStateFault = Shapes::StructureShape.new(name: 'InvalidDBClusterEndpointStateFault', error: {"code" => "InvalidDBClusterEndpointStateFault", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidDBClusterGroupAutomatedBackupStateFault = Shapes::StructureShape.new(name: 'InvalidDBClusterGroupAutomatedBackupStateFault', error: {"code" => "InvalidDBClusterGroupAutomatedBackupState", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidDBClusterGroupSnapshotStateFault = Shapes::StructureShape.new(name: 'InvalidDBClusterGroupSnapshotStateFault', error: {"code" => "InvalidDBClusterGroupSnapshotState", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidDBClusterGroupStateFault = Shapes::StructureShape.new(name: 'InvalidDBClusterGroupStateFault', error: {"code" => "InvalidDBClusterGroupState", "httpStatusCode" => 400, "senderFault" => true})
     InvalidDBClusterSnapshotStateFault = Shapes::StructureShape.new(name: 'InvalidDBClusterSnapshotStateFault', error: {"code" => "InvalidDBClusterSnapshotStateFault", "httpStatusCode" => 400, "senderFault" => true})
     InvalidDBClusterStateFault = Shapes::StructureShape.new(name: 'InvalidDBClusterStateFault', error: {"code" => "InvalidDBClusterStateFault", "httpStatusCode" => 400, "senderFault" => true})
     InvalidDBInstanceAutomatedBackupStateFault = Shapes::StructureShape.new(name: 'InvalidDBInstanceAutomatedBackupStateFault', error: {"code" => "InvalidDBInstanceAutomatedBackupState", "httpStatusCode" => 400, "senderFault" => true})
@@ -519,6 +633,7 @@ module Aws::RDS
     InvalidDBSubnetGroupFault = Shapes::StructureShape.new(name: 'InvalidDBSubnetGroupFault', error: {"code" => "InvalidDBSubnetGroupFault", "httpStatusCode" => 400, "senderFault" => true})
     InvalidDBSubnetGroupStateFault = Shapes::StructureShape.new(name: 'InvalidDBSubnetGroupStateFault', error: {"code" => "InvalidDBSubnetGroupStateFault", "httpStatusCode" => 400, "senderFault" => true})
     InvalidDBSubnetStateFault = Shapes::StructureShape.new(name: 'InvalidDBSubnetStateFault', error: {"code" => "InvalidDBSubnetStateFault", "httpStatusCode" => 400, "senderFault" => true})
+    InvalidDataGroupStateFault = Shapes::StructureShape.new(name: 'InvalidDataGroupStateFault', error: {"code" => "InvalidDataGroupStateFault", "httpStatusCode" => 400, "senderFault" => true})
     InvalidEventSubscriptionStateFault = Shapes::StructureShape.new(name: 'InvalidEventSubscriptionStateFault', error: {"code" => "InvalidEventSubscriptionState", "httpStatusCode" => 400, "senderFault" => true})
     InvalidExportOnlyFault = Shapes::StructureShape.new(name: 'InvalidExportOnlyFault', error: {"code" => "InvalidExportOnly", "httpStatusCode" => 400, "senderFault" => true})
     InvalidExportSourceStateFault = Shapes::StructureShape.new(name: 'InvalidExportSourceStateFault', error: {"code" => "InvalidExportSourceState", "httpStatusCode" => 400, "senderFault" => true})
@@ -534,6 +649,7 @@ module Aws::RDS
     IssueDetails = Shapes::StructureShape.new(name: 'IssueDetails')
     KMSKeyNotAccessibleFault = Shapes::StructureShape.new(name: 'KMSKeyNotAccessibleFault', error: {"code" => "KMSKeyNotAccessibleFault", "httpStatusCode" => 400, "senderFault" => true})
     KeyList = Shapes::ListShape.new(name: 'KeyList')
+    KmsKeyArn = Shapes::StringShape.new(name: 'KmsKeyArn')
     KmsKeyIdOrArn = Shapes::StringShape.new(name: 'KmsKeyIdOrArn')
     LifecycleSupportName = Shapes::StringShape.new(name: 'LifecycleSupportName')
     LimitlessDatabase = Shapes::StructureShape.new(name: 'LimitlessDatabase')
@@ -543,12 +659,17 @@ module Aws::RDS
     LogTypeList = Shapes::ListShape.new(name: 'LogTypeList')
     Long = Shapes::IntegerShape.new(name: 'Long')
     LongOptional = Shapes::IntegerShape.new(name: 'LongOptional')
+    MaintenanceWindow = Shapes::StringShape.new(name: 'MaintenanceWindow')
     MajorEngineVersion = Shapes::StringShape.new(name: 'MajorEngineVersion')
     Marker = Shapes::StringShape.new(name: 'Marker')
     MasterUserAuthenticationType = Shapes::StringShape.new(name: 'MasterUserAuthenticationType')
     MasterUserSecret = Shapes::StructureShape.new(name: 'MasterUserSecret')
     MaxDBShardGroupLimitReached = Shapes::StructureShape.new(name: 'MaxDBShardGroupLimitReached', error: {"code" => "MaxDBShardGroupLimitReached", "httpStatusCode" => 400, "senderFault" => true})
     MaxRecords = Shapes::IntegerShape.new(name: 'MaxRecords')
+    MemberClusterOverride = Shapes::StructureShape.new(name: 'MemberClusterOverride')
+    MemberClusterOverrideList = Shapes::ListShape.new(name: 'MemberClusterOverrideList')
+    MemberClusterProvisioningConfiguration = Shapes::StructureShape.new(name: 'MemberClusterProvisioningConfiguration')
+    MembershipInterval = Shapes::StructureShape.new(name: 'MembershipInterval')
     Metric = Shapes::StructureShape.new(name: 'Metric')
     MetricList = Shapes::ListShape.new(name: 'MetricList')
     MetricQuery = Shapes::StructureShape.new(name: 'MetricQuery')
@@ -567,7 +688,10 @@ module Aws::RDS
     ModifyDBCapacityReservationRequest = Shapes::StructureShape.new(name: 'ModifyDBCapacityReservationRequest')
     ModifyDBCapacityReservationResponse = Shapes::StructureShape.new(name: 'ModifyDBCapacityReservationResponse')
     ModifyDBClusterEndpointMessage = Shapes::StructureShape.new(name: 'ModifyDBClusterEndpointMessage')
+    ModifyDBClusterGroupMessage = Shapes::StructureShape.new(name: 'ModifyDBClusterGroupMessage')
+    ModifyDBClusterGroupResult = Shapes::StructureShape.new(name: 'ModifyDBClusterGroupResult')
     ModifyDBClusterMessage = Shapes::StructureShape.new(name: 'ModifyDBClusterMessage')
+    ModifyDBClusterMessageDBClusterGroupUpgradeWaveInteger = Shapes::IntegerShape.new(name: 'ModifyDBClusterMessageDBClusterGroupUpgradeWaveInteger')
     ModifyDBClusterParameterGroupMessage = Shapes::StructureShape.new(name: 'ModifyDBClusterParameterGroupMessage')
     ModifyDBClusterResult = Shapes::StructureShape.new(name: 'ModifyDBClusterResult')
     ModifyDBClusterSnapshotAttributeMessage = Shapes::StructureShape.new(name: 'ModifyDBClusterSnapshotAttributeMessage')
@@ -589,6 +713,8 @@ module Aws::RDS
     ModifyDBSnapshotResult = Shapes::StructureShape.new(name: 'ModifyDBSnapshotResult')
     ModifyDBSubnetGroupMessage = Shapes::StructureShape.new(name: 'ModifyDBSubnetGroupMessage')
     ModifyDBSubnetGroupResult = Shapes::StructureShape.new(name: 'ModifyDBSubnetGroupResult')
+    ModifyDataGroupMessage = Shapes::StructureShape.new(name: 'ModifyDataGroupMessage')
+    ModifyDataGroupResult = Shapes::StructureShape.new(name: 'ModifyDataGroupResult')
     ModifyEventSubscriptionMessage = Shapes::StructureShape.new(name: 'ModifyEventSubscriptionMessage')
     ModifyEventSubscriptionResult = Shapes::StructureShape.new(name: 'ModifyEventSubscriptionResult')
     ModifyGlobalClusterMessage = Shapes::StructureShape.new(name: 'ModifyGlobalClusterMessage')
@@ -598,6 +724,9 @@ module Aws::RDS
     ModifyOptionGroupResult = Shapes::StructureShape.new(name: 'ModifyOptionGroupResult')
     ModifyTenantDatabaseMessage = Shapes::StructureShape.new(name: 'ModifyTenantDatabaseMessage')
     ModifyTenantDatabaseResult = Shapes::StructureShape.new(name: 'ModifyTenantDatabaseResult')
+    MoveDataGroupMessage = Shapes::StructureShape.new(name: 'MoveDataGroupMessage')
+    MoveDataGroupOperation = Shapes::StringShape.new(name: 'MoveDataGroupOperation')
+    MoveDataGroupResult = Shapes::StructureShape.new(name: 'MoveDataGroupResult')
     NetworkTypeNotSupported = Shapes::StructureShape.new(name: 'NetworkTypeNotSupported', error: {"code" => "NetworkTypeNotSupported", "httpStatusCode" => 400, "senderFault" => true})
     OperatorSensitiveString = Shapes::StringShape.new(name: 'OperatorSensitiveString')
     Option = Shapes::StructureShape.new(name: 'Option')
@@ -676,6 +805,7 @@ module Aws::RDS
     ReferenceDetails = Shapes::StructureShape.new(name: 'ReferenceDetails')
     RegisterDBProxyTargetsRequest = Shapes::StructureShape.new(name: 'RegisterDBProxyTargetsRequest')
     RegisterDBProxyTargetsResponse = Shapes::StructureShape.new(name: 'RegisterDBProxyTargetsResponse')
+    RemoveDBClusterFromDBClusterGroupMessage = Shapes::StructureShape.new(name: 'RemoveDBClusterFromDBClusterGroupMessage')
     RemoveFromGlobalClusterMessage = Shapes::StructureShape.new(name: 'RemoveFromGlobalClusterMessage')
     RemoveFromGlobalClusterResult = Shapes::StructureShape.new(name: 'RemoveFromGlobalClusterResult')
     RemoveRoleFromDBClusterMessage = Shapes::StructureShape.new(name: 'RemoveRoleFromDBClusterMessage')
@@ -702,6 +832,10 @@ module Aws::RDS
     RestoreDBClusterFromS3Result = Shapes::StructureShape.new(name: 'RestoreDBClusterFromS3Result')
     RestoreDBClusterFromSnapshotMessage = Shapes::StructureShape.new(name: 'RestoreDBClusterFromSnapshotMessage')
     RestoreDBClusterFromSnapshotResult = Shapes::StructureShape.new(name: 'RestoreDBClusterFromSnapshotResult')
+    RestoreDBClusterGroupFromSnapshotMessage = Shapes::StructureShape.new(name: 'RestoreDBClusterGroupFromSnapshotMessage')
+    RestoreDBClusterGroupFromSnapshotResult = Shapes::StructureShape.new(name: 'RestoreDBClusterGroupFromSnapshotResult')
+    RestoreDBClusterGroupToPointInTimeMessage = Shapes::StructureShape.new(name: 'RestoreDBClusterGroupToPointInTimeMessage')
+    RestoreDBClusterGroupToPointInTimeResult = Shapes::StructureShape.new(name: 'RestoreDBClusterGroupToPointInTimeResult')
     RestoreDBClusterToPointInTimeMessage = Shapes::StructureShape.new(name: 'RestoreDBClusterToPointInTimeMessage')
     RestoreDBClusterToPointInTimeResult = Shapes::StructureShape.new(name: 'RestoreDBClusterToPointInTimeResult')
     RestoreDBInstanceFromDBSnapshotMessage = Shapes::StructureShape.new(name: 'RestoreDBInstanceFromDBSnapshotMessage')
@@ -711,8 +845,13 @@ module Aws::RDS
     RestoreDBInstanceToPointInTimeMessage = Shapes::StructureShape.new(name: 'RestoreDBInstanceToPointInTimeMessage')
     RestoreDBInstanceToPointInTimeResult = Shapes::StructureShape.new(name: 'RestoreDBInstanceToPointInTimeResult')
     RestoreWindow = Shapes::StructureShape.new(name: 'RestoreWindow')
+    ResyncIntegrationMessage = Shapes::StructureShape.new(name: 'ResyncIntegrationMessage')
     RevokeDBSecurityGroupIngressMessage = Shapes::StructureShape.new(name: 'RevokeDBSecurityGroupIngressMessage')
     RevokeDBSecurityGroupIngressResult = Shapes::StructureShape.new(name: 'RevokeDBSecurityGroupIngressResult')
+    RoutingEndpointConfiguration = Shapes::StructureShape.new(name: 'RoutingEndpointConfiguration')
+    RoutingEndpointConfigurationInfo = Shapes::StructureShape.new(name: 'RoutingEndpointConfigurationInfo')
+    RoutingEndpointConfigurationParameterMap = Shapes::MapShape.new(name: 'RoutingEndpointConfigurationParameterMap')
+    RoutingEndpointStatus = Shapes::StringShape.new(name: 'RoutingEndpointStatus')
     SNSInvalidTopicFault = Shapes::StructureShape.new(name: 'SNSInvalidTopicFault', error: {"code" => "SNSInvalidTopic", "httpStatusCode" => 400, "senderFault" => true})
     SNSNoAuthorizationFault = Shapes::StructureShape.new(name: 'SNSNoAuthorizationFault', error: {"code" => "SNSNoAuthorization", "httpStatusCode" => 400, "senderFault" => true})
     SNSTopicArnNotFoundFault = Shapes::StructureShape.new(name: 'SNSTopicArnNotFoundFault', error: {"code" => "SNSTopicArnNotFound", "httpStatusCode" => 404, "senderFault" => true})
@@ -763,6 +902,7 @@ module Aws::RDS
     StringList = Shapes::ListShape.new(name: 'StringList')
     Subnet = Shapes::StructureShape.new(name: 'Subnet')
     SubnetAlreadyInUse = Shapes::StructureShape.new(name: 'SubnetAlreadyInUse', error: {"code" => "SubnetAlreadyInUse", "httpStatusCode" => 400, "senderFault" => true})
+    SubnetGroupName = Shapes::StringShape.new(name: 'SubnetGroupName')
     SubnetIdentifierList = Shapes::ListShape.new(name: 'SubnetIdentifierList')
     SubnetList = Shapes::ListShape.new(name: 'SubnetList')
     SubscriptionAlreadyExistFault = Shapes::StructureShape.new(name: 'SubscriptionAlreadyExistFault', error: {"code" => "SubscriptionAlreadyExist", "httpStatusCode" => 400, "senderFault" => true})
@@ -783,6 +923,8 @@ module Aws::RDS
     SwitchoverReadReplicaResult = Shapes::StructureShape.new(name: 'SwitchoverReadReplicaResult')
     SwitchoverTimeout = Shapes::IntegerShape.new(name: 'SwitchoverTimeout')
     TStamp = Shapes::TimestampShape.new(name: 'TStamp')
+    TableIdentifier = Shapes::StringShape.new(name: 'TableIdentifier')
+    TableIdentifierList = Shapes::ListShape.new(name: 'TableIdentifierList')
     Tag = Shapes::StructureShape.new(name: 'Tag')
     TagList = Shapes::ListShape.new(name: 'TagList')
     TagListMessage = Shapes::StructureShape.new(name: 'TagListMessage')
@@ -842,6 +984,11 @@ module Aws::RDS
     AccountQuotaList.member = Shapes::ShapeRef.new(shape: AccountQuota, location_name: "AccountQuota")
 
     ActivityStreamModeList.member = Shapes::ShapeRef.new(shape: String)
+
+    AddDBClusterToDBClusterGroupMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, required: true, location_name: "DBClusterGroupIdentifier"))
+    AddDBClusterToDBClusterGroupMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBClusterIdentifier"))
+    AddDBClusterToDBClusterGroupMessage.add_member(:db_cluster_group_upgrade_wave, Shapes::ShapeRef.new(shape: AddDBClusterToDBClusterGroupMessageDBClusterGroupUpgradeWaveInteger, location_name: "DBClusterGroupUpgradeWave"))
+    AddDBClusterToDBClusterGroupMessage.struct_class = Types::AddDBClusterToDBClusterGroupMessage
 
     AddRoleToDBClusterMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBClusterIdentifier"))
     AddRoleToDBClusterMessage.add_member(:role_arn, Shapes::ShapeRef.new(shape: IAMRoleArn, required: true, location_name: "RoleArn"))
@@ -981,6 +1128,41 @@ module Aws::RDS
     BlueGreenDeploymentTask.struct_class = Types::BlueGreenDeploymentTask
 
     BlueGreenDeploymentTaskList.member = Shapes::ShapeRef.new(shape: BlueGreenDeploymentTask)
+
+    Branch.add_member(:branch_arn, Shapes::ShapeRef.new(shape: String, location_name: "BranchArn"))
+    Branch.add_member(:branch_create_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "BranchCreateTime"))
+    Branch.add_member(:branch_expiry_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "BranchExpiryTime"))
+    Branch.add_member(:branch_name, Shapes::ShapeRef.new(shape: BranchName, location_name: "BranchName"))
+    Branch.add_member(:branch_resource_id, Shapes::ShapeRef.new(shape: String, location_name: "BranchResourceId"))
+    Branch.add_member(:db_cluster_parameter_group, Shapes::ShapeRef.new(shape: String, location_name: "DBClusterParameterGroup"))
+    Branch.add_member(:db_subnet_group, Shapes::ShapeRef.new(shape: String, location_name: "DBSubnetGroup"))
+    Branch.add_member(:endpoint, Shapes::ShapeRef.new(shape: String, location_name: "Endpoint"))
+    Branch.add_member(:engine, Shapes::ShapeRef.new(shape: String, location_name: "Engine"))
+    Branch.add_member(:engine_version, Shapes::ShapeRef.new(shape: String, location_name: "EngineVersion"))
+    Branch.add_member(:http_endpoint_enabled, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "HttpEndpointEnabled"))
+    Branch.add_member(:iam_database_authentication_enabled, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "IAMDatabaseAuthenticationEnabled"))
+    Branch.add_member(:internet_access_gateway_enabled, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "InternetAccessGatewayEnabled"))
+    Branch.add_member(:port, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "Port"))
+    Branch.add_member(:root_arn, Shapes::ShapeRef.new(shape: String, location_name: "RootArn"))
+    Branch.add_member(:scaling_configuration, Shapes::ShapeRef.new(shape: BranchScalingConfiguration, location_name: "ScalingConfiguration"))
+    Branch.add_member(:source_arn, Shapes::ShapeRef.new(shape: String, location_name: "SourceArn"))
+    Branch.add_member(:status, Shapes::ShapeRef.new(shape: BranchStatus, location_name: "Status"))
+    Branch.add_member(:tag_list, Shapes::ShapeRef.new(shape: TagList, location_name: "TagList"))
+    Branch.add_member(:ttl_seconds, Shapes::ShapeRef.new(shape: LongOptional, location_name: "TtlSeconds"))
+    Branch.add_member(:vpc_security_groups, Shapes::ShapeRef.new(shape: VpcSecurityGroupMembershipList, location_name: "VpcSecurityGroups"))
+    Branch.struct_class = Types::Branch
+
+    BranchAlreadyExistsFault.struct_class = Types::BranchAlreadyExistsFault
+
+    BranchList.member = Shapes::ShapeRef.new(shape: Branch, location_name: "Branch")
+
+    BranchNotFoundFault.struct_class = Types::BranchNotFoundFault
+
+    BranchQuotaExceededFault.struct_class = Types::BranchQuotaExceededFault
+
+    BranchScalingConfiguration.add_member(:max_capacity, Shapes::ShapeRef.new(shape: DoubleOptional, location_name: "MaxCapacity"))
+    BranchScalingConfiguration.add_member(:seconds_until_auto_pause, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "SecondsUntilAutoPause"))
+    BranchScalingConfiguration.struct_class = Types::BranchScalingConfiguration
 
     CACertificateIdentifiersList.member = Shapes::ShapeRef.new(shape: String)
 
@@ -1134,6 +1316,17 @@ module Aws::RDS
     CreateBlueGreenDeploymentResponse.add_member(:blue_green_deployment, Shapes::ShapeRef.new(shape: BlueGreenDeployment, location_name: "BlueGreenDeployment"))
     CreateBlueGreenDeploymentResponse.struct_class = Types::CreateBlueGreenDeploymentResponse
 
+    CreateBranchMessage.add_member(:branch_name, Shapes::ShapeRef.new(shape: BranchName, required: true, location_name: "BranchName"))
+    CreateBranchMessage.add_member(:scaling_configuration, Shapes::ShapeRef.new(shape: BranchScalingConfiguration, location_name: "ScalingConfiguration"))
+    CreateBranchMessage.add_member(:source_branch_name, Shapes::ShapeRef.new(shape: BranchSourceIdentifier, location_name: "SourceBranchName"))
+    CreateBranchMessage.add_member(:source_db_cluster_identifier, Shapes::ShapeRef.new(shape: BranchSourceIdentifier, required: true, location_name: "SourceDBClusterIdentifier"))
+    CreateBranchMessage.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateBranchMessage.add_member(:ttl_seconds, Shapes::ShapeRef.new(shape: LongOptional, location_name: "TtlSeconds"))
+    CreateBranchMessage.struct_class = Types::CreateBranchMessage
+
+    CreateBranchResult.add_member(:branch, Shapes::ShapeRef.new(shape: Branch, location_name: "Branch"))
+    CreateBranchResult.struct_class = Types::CreateBranchResult
+
     CreateCustomDBEngineVersionFault.struct_class = Types::CreateCustomDBEngineVersionFault
 
     CreateCustomDBEngineVersionMessage.add_member(:engine, Shapes::ShapeRef.new(shape: CustomEngineName, required: true, location_name: "Engine"))
@@ -1172,6 +1365,32 @@ module Aws::RDS
     CreateDBClusterEndpointMessage.add_member(:excluded_members, Shapes::ShapeRef.new(shape: StringList, location_name: "ExcludedMembers"))
     CreateDBClusterEndpointMessage.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
     CreateDBClusterEndpointMessage.struct_class = Types::CreateDBClusterEndpointMessage
+
+    CreateDBClusterGroupMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, required: true, location_name: "DBClusterGroupIdentifier"))
+    CreateDBClusterGroupMessage.add_member(:engine, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Engine"))
+    CreateDBClusterGroupMessage.add_member(:preferred_maintenance_window, Shapes::ShapeRef.new(shape: String, location_name: "PreferredMaintenanceWindow"))
+    CreateDBClusterGroupMessage.add_member(:copy_tags_to_snapshot, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "CopyTagsToSnapshot"))
+    CreateDBClusterGroupMessage.add_member(:preferred_backup_window, Shapes::ShapeRef.new(shape: String, location_name: "PreferredBackupWindow"))
+    CreateDBClusterGroupMessage.add_member(:backup_retention_period, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "BackupRetentionPeriod"))
+    CreateDBClusterGroupMessage.add_member(:deletion_protection, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "DeletionProtection"))
+    CreateDBClusterGroupMessage.add_member(:enable_routing, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableRouting"))
+    CreateDBClusterGroupMessage.add_member(:routing_endpoint_configuration, Shapes::ShapeRef.new(shape: RoutingEndpointConfiguration, location_name: "RoutingEndpointConfiguration"))
+    CreateDBClusterGroupMessage.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateDBClusterGroupMessage.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecifications"))
+    CreateDBClusterGroupMessage.add_member(:admin_username, Shapes::ShapeRef.new(shape: String, location_name: "AdminUsername"))
+    CreateDBClusterGroupMessage.add_member(:admin_user_password, Shapes::ShapeRef.new(shape: SensitiveString, location_name: "AdminUserPassword"))
+    CreateDBClusterGroupMessage.struct_class = Types::CreateDBClusterGroupMessage
+
+    CreateDBClusterGroupResult.add_member(:db_cluster_group, Shapes::ShapeRef.new(shape: DBClusterGroup, location_name: "DBClusterGroup"))
+    CreateDBClusterGroupResult.struct_class = Types::CreateDBClusterGroupResult
+
+    CreateDBClusterGroupSnapshotMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, required: true, location_name: "DBClusterGroupIdentifier"))
+    CreateDBClusterGroupSnapshotMessage.add_member(:db_cluster_group_snapshot_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotIdentifier, required: true, location_name: "DBClusterGroupSnapshotIdentifier"))
+    CreateDBClusterGroupSnapshotMessage.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateDBClusterGroupSnapshotMessage.struct_class = Types::CreateDBClusterGroupSnapshotMessage
+
+    CreateDBClusterGroupSnapshotResult.add_member(:db_cluster_group_snapshot, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshot, location_name: "DBClusterGroupSnapshot"))
+    CreateDBClusterGroupSnapshotResult.struct_class = Types::CreateDBClusterGroupSnapshotResult
 
     CreateDBClusterMessage.add_member(:availability_zones, Shapes::ShapeRef.new(shape: AvailabilityZones, location_name: "AvailabilityZones"))
     CreateDBClusterMessage.add_member(:backup_retention_period, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "BackupRetentionPeriod"))
@@ -1460,6 +1679,18 @@ module Aws::RDS
     CreateDBSubnetGroupResult.add_member(:db_subnet_group, Shapes::ShapeRef.new(shape: DBSubnetGroup, location_name: "DBSubnetGroup"))
     CreateDBSubnetGroupResult.struct_class = Types::CreateDBSubnetGroupResult
 
+    CreateDataGroupMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: DBClusterIdentifier, required: true, location_name: "DBClusterIdentifier"))
+    CreateDataGroupMessage.add_member(:data_group_name, Shapes::ShapeRef.new(shape: DataGroupName, required: true, location_name: "DataGroupName"))
+    CreateDataGroupMessage.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyIdOrArn, location_name: "KmsKeyId"))
+    CreateDataGroupMessage.add_member(:additional_encryption_context, Shapes::ShapeRef.new(shape: EncryptionContextMap, location_name: "AdditionalEncryptionContext"))
+    CreateDataGroupMessage.add_member(:enable_endpoint, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableEndpoint"))
+    CreateDataGroupMessage.add_member(:data_group_endpoint_name, Shapes::ShapeRef.new(shape: DataGroupEndpointName, location_name: "DataGroupEndpointName"))
+    CreateDataGroupMessage.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateDataGroupMessage.struct_class = Types::CreateDataGroupMessage
+
+    CreateDataGroupResult.add_member(:data_group, Shapes::ShapeRef.new(shape: DataGroup, location_name: "DataGroup"))
+    CreateDataGroupResult.struct_class = Types::CreateDataGroupResult
+
     CreateEventSubscriptionMessage.add_member(:subscription_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "SubscriptionName"))
     CreateEventSubscriptionMessage.add_member(:sns_topic_arn, Shapes::ShapeRef.new(shape: String, required: true, location_name: "SnsTopicArn"))
     CreateEventSubscriptionMessage.add_member(:source_type, Shapes::ShapeRef.new(shape: String, location_name: "SourceType"))
@@ -1494,6 +1725,7 @@ module Aws::RDS
     CreateIntegrationMessage.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
     CreateIntegrationMessage.add_member(:data_filter, Shapes::ShapeRef.new(shape: DataFilter, location_name: "DataFilter"))
     CreateIntegrationMessage.add_member(:description, Shapes::ShapeRef.new(shape: IntegrationDescription, location_name: "Description"))
+    CreateIntegrationMessage.add_member(:data_rules, Shapes::ShapeRef.new(shape: DataRules, location_name: "DataRules"))
     CreateIntegrationMessage.struct_class = Types::CreateIntegrationMessage
 
     CreateOptionGroupMessage.add_member(:option_group_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "OptionGroupName"))
@@ -1648,6 +1880,10 @@ module Aws::RDS
     DBCluster.add_member(:engine_lifecycle_support, Shapes::ShapeRef.new(shape: String, location_name: "EngineLifecycleSupport"))
     DBCluster.add_member(:vpc_networking_enabled, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "VPCNetworkingEnabled"))
     DBCluster.add_member(:internet_access_gateway_enabled, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "InternetAccessGatewayEnabled"))
+    DBCluster.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, location_name: "DBClusterGroupIdentifier"))
+    DBCluster.add_member(:db_cluster_group_upgrade_wave, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "DBClusterGroupUpgradeWave"))
+    DBCluster.add_member(:custom_data_group_present, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "CustomDataGroupPresent"))
+    DBCluster.add_member(:data_group_domain_identifier, Shapes::ShapeRef.new(shape: DataGroupDomainIdentifier, location_name: "DataGroupDomainIdentifier"))
     DBCluster.struct_class = Types::DBCluster
 
     DBClusterAlreadyExistsFault.struct_class = Types::DBClusterAlreadyExistsFault
@@ -1686,6 +1922,7 @@ module Aws::RDS
     DBClusterAutomatedBackup.add_member(:storage_throughput, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "StorageThroughput"))
     DBClusterAutomatedBackup.add_member(:aws_backup_recovery_point_arn, Shapes::ShapeRef.new(shape: String, location_name: "AwsBackupRecoveryPointArn"))
     DBClusterAutomatedBackup.add_member(:tag_list, Shapes::ShapeRef.new(shape: TagList, location_name: "TagList"))
+    DBClusterAutomatedBackup.add_member(:custom_data_group_present, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "CustomDataGroupPresent"))
     DBClusterAutomatedBackup.struct_class = Types::DBClusterAutomatedBackup
 
     DBClusterAutomatedBackupList.member = Shapes::ShapeRef.new(shape: DBClusterAutomatedBackup, location_name: "DBClusterAutomatedBackup")
@@ -1744,6 +1981,109 @@ module Aws::RDS
     DBClusterEndpointNotFoundFault.struct_class = Types::DBClusterEndpointNotFoundFault
 
     DBClusterEndpointQuotaExceededFault.struct_class = Types::DBClusterEndpointQuotaExceededFault
+
+    DBClusterGroup.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, location_name: "DBClusterGroupIdentifier"))
+    DBClusterGroup.add_member(:db_cluster_group_resource_id, Shapes::ShapeRef.new(shape: String, location_name: "DBClusterGroupResourceId"))
+    DBClusterGroup.add_member(:db_cluster_group_arn, Shapes::ShapeRef.new(shape: String, location_name: "DBClusterGroupArn"))
+    DBClusterGroup.add_member(:status, Shapes::ShapeRef.new(shape: DBClusterGroupStatus, location_name: "Status"))
+    DBClusterGroup.add_member(:engine, Shapes::ShapeRef.new(shape: String, location_name: "Engine"))
+    DBClusterGroup.add_member(:min_engine_version, Shapes::ShapeRef.new(shape: String, location_name: "MinEngineVersion"))
+    DBClusterGroup.add_member(:max_engine_version, Shapes::ShapeRef.new(shape: String, location_name: "MaxEngineVersion"))
+    DBClusterGroup.add_member(:pending_modified_values, Shapes::ShapeRef.new(shape: DBClusterGroupPendingModifiedValues, location_name: "PendingModifiedValues"))
+    DBClusterGroup.add_member(:preferred_maintenance_window, Shapes::ShapeRef.new(shape: String, location_name: "PreferredMaintenanceWindow"))
+    DBClusterGroup.add_member(:copy_tags_to_snapshot, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "CopyTagsToSnapshot"))
+    DBClusterGroup.add_member(:preferred_backup_window, Shapes::ShapeRef.new(shape: String, location_name: "PreferredBackupWindow"))
+    DBClusterGroup.add_member(:backup_retention_period, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "BackupRetentionPeriod"))
+    DBClusterGroup.add_member(:earliest_restorable_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "EarliestRestorableTime"))
+    DBClusterGroup.add_member(:latest_restorable_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "LatestRestorableTime"))
+    DBClusterGroup.add_member(:db_cluster_group_create_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "DBClusterGroupCreateTime"))
+    DBClusterGroup.add_member(:deletion_protection, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "DeletionProtection"))
+    DBClusterGroup.add_member(:routing_enabled, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "RoutingEnabled"))
+    DBClusterGroup.add_member(:routing_endpoint_configuration_info, Shapes::ShapeRef.new(shape: RoutingEndpointConfigurationInfo, location_name: "RoutingEndpointConfigurationInfo"))
+    DBClusterGroup.add_member(:tag_list, Shapes::ShapeRef.new(shape: TagList, location_name: "TagList"))
+    DBClusterGroup.add_member(:db_cluster_group_members, Shapes::ShapeRef.new(shape: DBClusterGroupMemberList, location_name: "DBClusterGroupMembers"))
+    DBClusterGroup.add_member(:admin_username, Shapes::ShapeRef.new(shape: String, location_name: "AdminUsername"))
+    DBClusterGroup.struct_class = Types::DBClusterGroup
+
+    DBClusterGroupAlreadyExistsFault.struct_class = Types::DBClusterGroupAlreadyExistsFault
+
+    DBClusterGroupAutomatedBackup.add_member(:engine, Shapes::ShapeRef.new(shape: DBClusterGroupEngine, location_name: "Engine"))
+    DBClusterGroupAutomatedBackup.add_member(:db_cluster_group_automated_backup_arn, Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupArn, location_name: "DBClusterGroupAutomatedBackupArn"))
+    DBClusterGroupAutomatedBackup.add_member(:db_cluster_group_arn, Shapes::ShapeRef.new(shape: DBClusterGroupArn, location_name: "DBClusterGroupArn"))
+    DBClusterGroupAutomatedBackup.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, location_name: "DBClusterGroupIdentifier"))
+    DBClusterGroupAutomatedBackup.add_member(:db_cluster_group_resource_id, Shapes::ShapeRef.new(shape: DBClusterGroupResourceId, location_name: "DBClusterGroupResourceId"))
+    DBClusterGroupAutomatedBackup.add_member(:restore_window, Shapes::ShapeRef.new(shape: RestoreWindow, location_name: "RestoreWindow"))
+    DBClusterGroupAutomatedBackup.add_member(:region, Shapes::ShapeRef.new(shape: DBClusterGroupRegion, location_name: "Region"))
+    DBClusterGroupAutomatedBackup.add_member(:status, Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupStatus, location_name: "Status"))
+    DBClusterGroupAutomatedBackup.add_member(:backup_retention_period, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "BackupRetentionPeriod"))
+    DBClusterGroupAutomatedBackup.add_member(:preferred_backup_window, Shapes::ShapeRef.new(shape: BackupWindow, location_name: "PreferredBackupWindow"))
+    DBClusterGroupAutomatedBackup.add_member(:db_cluster_group_create_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "DBClusterGroupCreateTime"))
+    DBClusterGroupAutomatedBackup.add_member(:tag_list, Shapes::ShapeRef.new(shape: TagList, location_name: "TagList"))
+    DBClusterGroupAutomatedBackup.struct_class = Types::DBClusterGroupAutomatedBackup
+
+    DBClusterGroupAutomatedBackupList.member = Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackup, location_name: "DBClusterGroupAutomatedBackup")
+
+    DBClusterGroupAutomatedBackupMember.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: DBClusterIdentifier, location_name: "DBClusterIdentifier"))
+    DBClusterGroupAutomatedBackupMember.add_member(:db_cluster_resource_id, Shapes::ShapeRef.new(shape: DBClusterResourceId, location_name: "DBClusterResourceId"))
+    DBClusterGroupAutomatedBackupMember.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyIdOrArn, location_name: "KmsKeyId"))
+    DBClusterGroupAutomatedBackupMember.add_member(:storage_encryption_type, Shapes::ShapeRef.new(shape: StorageEncryptionType, location_name: "StorageEncryptionType"))
+    DBClusterGroupAutomatedBackupMember.add_member(:enable_iam_database_authentication, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableIAMDatabaseAuthentication"))
+    DBClusterGroupAutomatedBackupMember.add_member(:engine_version, Shapes::ShapeRef.new(shape: EngineVersion, location_name: "EngineVersion"))
+    DBClusterGroupAutomatedBackupMember.add_member(:membership_interval, Shapes::ShapeRef.new(shape: MembershipInterval, location_name: "MembershipInterval"))
+    DBClusterGroupAutomatedBackupMember.struct_class = Types::DBClusterGroupAutomatedBackupMember
+
+    DBClusterGroupAutomatedBackupMemberList.member = Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupMember, location_name: "DBClusterGroupAutomatedBackupMember")
+
+    DBClusterGroupAutomatedBackupNotFoundFault.struct_class = Types::DBClusterGroupAutomatedBackupNotFoundFault
+
+    DBClusterGroupList.member = Shapes::ShapeRef.new(shape: DBClusterGroup, location_name: "DBClusterGroup")
+
+    DBClusterGroupMember.add_member(:db_cluster_arn, Shapes::ShapeRef.new(shape: String, location_name: "DBClusterArn"))
+    DBClusterGroupMember.struct_class = Types::DBClusterGroupMember
+
+    DBClusterGroupMemberList.member = Shapes::ShapeRef.new(shape: DBClusterGroupMember, location_name: "DBClusterGroupMember")
+
+    DBClusterGroupMemberQuotaExceededFault.struct_class = Types::DBClusterGroupMemberQuotaExceededFault
+
+    DBClusterGroupMemberSnapshot.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: DBClusterIdentifier, location_name: "DBClusterIdentifier"))
+    DBClusterGroupMemberSnapshot.add_member(:db_cluster_resource_id, Shapes::ShapeRef.new(shape: DBClusterResourceId, location_name: "DBClusterResourceId"))
+    DBClusterGroupMemberSnapshot.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyIdOrArn, location_name: "KmsKeyId"))
+    DBClusterGroupMemberSnapshot.add_member(:engine_version, Shapes::ShapeRef.new(shape: EngineVersion, location_name: "EngineVersion"))
+    DBClusterGroupMemberSnapshot.add_member(:storage_encryption_type, Shapes::ShapeRef.new(shape: StorageEncryptionType, location_name: "StorageEncryptionType"))
+    DBClusterGroupMemberSnapshot.struct_class = Types::DBClusterGroupMemberSnapshot
+
+    DBClusterGroupMemberSnapshotList.member = Shapes::ShapeRef.new(shape: DBClusterGroupMemberSnapshot, location_name: "DBClusterGroupMemberSnapshot")
+
+    DBClusterGroupNotFoundFault.struct_class = Types::DBClusterGroupNotFoundFault
+
+    DBClusterGroupPendingModifiedValues.add_member(:engine_version, Shapes::ShapeRef.new(shape: String, location_name: "EngineVersion"))
+    DBClusterGroupPendingModifiedValues.struct_class = Types::DBClusterGroupPendingModifiedValues
+
+    DBClusterGroupQuotaExceededFault.struct_class = Types::DBClusterGroupQuotaExceededFault
+
+    DBClusterGroupSnapshot.add_member(:db_cluster_group_snapshot_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotIdentifier, location_name: "DBClusterGroupSnapshotIdentifier"))
+    DBClusterGroupSnapshot.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, location_name: "DBClusterGroupIdentifier"))
+    DBClusterGroupSnapshot.add_member(:db_cluster_group_resource_id, Shapes::ShapeRef.new(shape: DBClusterGroupResourceId, location_name: "DBClusterGroupResourceId"))
+    DBClusterGroupSnapshot.add_member(:db_cluster_group_snapshot_arn, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotArn, location_name: "DBClusterGroupSnapshotArn"))
+    DBClusterGroupSnapshot.add_member(:snapshot_type, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotType, location_name: "SnapshotType"))
+    DBClusterGroupSnapshot.add_member(:snapshot_create_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "SnapshotCreateTime"))
+    DBClusterGroupSnapshot.add_member(:engine, Shapes::ShapeRef.new(shape: DBClusterGroupEngine, location_name: "Engine"))
+    DBClusterGroupSnapshot.add_member(:status, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotStatus, location_name: "Status"))
+    DBClusterGroupSnapshot.add_member(:snapshot_database_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "SnapshotDatabaseTime"))
+    DBClusterGroupSnapshot.add_member(:db_cluster_group_member_snapshots, Shapes::ShapeRef.new(shape: DBClusterGroupMemberSnapshotList, location_name: "DBClusterGroupMemberSnapshots"))
+    DBClusterGroupSnapshot.add_member(:backup_retention_period, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "BackupRetentionPeriod"))
+    DBClusterGroupSnapshot.add_member(:preferred_backup_window, Shapes::ShapeRef.new(shape: BackupWindow, location_name: "PreferredBackupWindow"))
+    DBClusterGroupSnapshot.add_member(:admin_username, Shapes::ShapeRef.new(shape: String, location_name: "AdminUsername"))
+    DBClusterGroupSnapshot.add_member(:tag_list, Shapes::ShapeRef.new(shape: TagList, location_name: "TagList"))
+    DBClusterGroupSnapshot.struct_class = Types::DBClusterGroupSnapshot
+
+    DBClusterGroupSnapshotAlreadyExistsFault.struct_class = Types::DBClusterGroupSnapshotAlreadyExistsFault
+
+    DBClusterGroupSnapshotList.member = Shapes::ShapeRef.new(shape: DBClusterGroupSnapshot, location_name: "DBClusterGroupSnapshot")
+
+    DBClusterGroupSnapshotNotFoundFault.struct_class = Types::DBClusterGroupSnapshotNotFoundFault
+
+    DBClusterGroupSnapshotQuotaExceededFault.struct_class = Types::DBClusterGroupSnapshotQuotaExceededFault
 
     DBClusterList.member = Shapes::ShapeRef.new(shape: DBCluster, location_name: "DBCluster")
 
@@ -1832,6 +2172,7 @@ module Aws::RDS
     DBClusterSnapshot.add_member(:storage_throughput, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "StorageThroughput"))
     DBClusterSnapshot.add_member(:db_cluster_resource_id, Shapes::ShapeRef.new(shape: String, location_name: "DbClusterResourceId"))
     DBClusterSnapshot.add_member(:db_system_id, Shapes::ShapeRef.new(shape: String, location_name: "DBSystemId"))
+    DBClusterSnapshot.add_member(:custom_data_group_present, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "CustomDataGroupPresent"))
     DBClusterSnapshot.struct_class = Types::DBClusterSnapshot
 
     DBClusterSnapshotAlreadyExistsFault.struct_class = Types::DBClusterSnapshotAlreadyExistsFault
@@ -1845,6 +2186,20 @@ module Aws::RDS
     DBClusterSnapshotAttributesResult.add_member(:db_cluster_snapshot_identifier, Shapes::ShapeRef.new(shape: String, location_name: "DBClusterSnapshotIdentifier"))
     DBClusterSnapshotAttributesResult.add_member(:db_cluster_snapshot_attributes, Shapes::ShapeRef.new(shape: DBClusterSnapshotAttributeList, location_name: "DBClusterSnapshotAttributes"))
     DBClusterSnapshotAttributesResult.struct_class = Types::DBClusterSnapshotAttributesResult
+
+    DBClusterSnapshotDataGroup.add_member(:db_cluster_snapshot_identifier, Shapes::ShapeRef.new(shape: String, location_name: "DBClusterSnapshotIdentifier"))
+    DBClusterSnapshotDataGroup.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: DBClusterIdentifier, location_name: "DBClusterIdentifier"))
+    DBClusterSnapshotDataGroup.add_member(:data_group_name, Shapes::ShapeRef.new(shape: DataGroupName, location_name: "DataGroupName"))
+    DBClusterSnapshotDataGroup.add_member(:data_group_identifier, Shapes::ShapeRef.new(shape: DataGroupIdentifier, location_name: "DataGroupIdentifier"))
+    DBClusterSnapshotDataGroup.add_member(:db_cluster_snapshot_create_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "DBClusterSnapshotCreateTime"))
+    DBClusterSnapshotDataGroup.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "KmsKeyId"))
+    DBClusterSnapshotDataGroup.add_member(:additional_encryption_context, Shapes::ShapeRef.new(shape: EncryptionContextMap, location_name: "AdditionalEncryptionContext"))
+    DBClusterSnapshotDataGroup.add_member(:storage_encryption_type, Shapes::ShapeRef.new(shape: StorageEncryptionType, location_name: "StorageEncryptionType"))
+    DBClusterSnapshotDataGroup.struct_class = Types::DBClusterSnapshotDataGroup
+
+    DBClusterSnapshotDataGroupNotFoundFault.struct_class = Types::DBClusterSnapshotDataGroupNotFoundFault
+
+    DBClusterSnapshotDataGroupsList.member = Shapes::ShapeRef.new(shape: DBClusterSnapshotDataGroup, location_name: "DBClusterSnapshotDataGroup")
 
     DBClusterSnapshotList.member = Shapes::ShapeRef.new(shape: DBClusterSnapshot, location_name: "DBClusterSnapshot")
 
@@ -1898,7 +2253,9 @@ module Aws::RDS
     DBEngineVersion.add_member(:supported_ca_certificate_identifiers, Shapes::ShapeRef.new(shape: CACertificateIdentifiersList, location_name: "SupportedCACertificateIdentifiers"))
     DBEngineVersion.add_member(:supports_local_write_forwarding, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "SupportsLocalWriteForwarding"))
     DBEngineVersion.add_member(:supports_integrations, Shapes::ShapeRef.new(shape: Boolean, location_name: "SupportsIntegrations"))
+    DBEngineVersion.add_member(:supports_data_groups, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "SupportsDataGroups"))
     DBEngineVersion.add_member(:serverless_v2_features_support, Shapes::ShapeRef.new(shape: ServerlessV2FeaturesSupport, location_name: "ServerlessV2FeaturesSupport"))
+    DBEngineVersion.add_member(:supports_db_cluster_group, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "SupportsDBClusterGroup"))
     DBEngineVersion.struct_class = Types::DBEngineVersion
 
     DBEngineVersionList.member = Shapes::ShapeRef.new(shape: DBEngineVersion, location_name: "DBEngineVersion")
@@ -2403,12 +2760,68 @@ module Aws::RDS
 
     DBUpgradeDependencyFailureFault.struct_class = Types::DBUpgradeDependencyFailureFault
 
+    DataGroup.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: DBClusterIdentifier, location_name: "DBClusterIdentifier"))
+    DataGroup.add_member(:target_db_cluster_identifier, Shapes::ShapeRef.new(shape: DBClusterIdentifier, location_name: "TargetDBClusterIdentifier"))
+    DataGroup.add_member(:data_group_name, Shapes::ShapeRef.new(shape: DataGroupName, location_name: "DataGroupName"))
+    DataGroup.add_member(:data_group_identifier, Shapes::ShapeRef.new(shape: DataGroupIdentifier, location_name: "DataGroupIdentifier"))
+    DataGroup.add_member(:data_group_arn, Shapes::ShapeRef.new(shape: DataGroupArn, location_name: "DataGroupArn"))
+    DataGroup.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyIdOrArn, location_name: "KmsKeyId"))
+    DataGroup.add_member(:additional_encryption_context, Shapes::ShapeRef.new(shape: EncryptionContextMap, location_name: "AdditionalEncryptionContext"))
+    DataGroup.add_member(:status, Shapes::ShapeRef.new(shape: DataGroupStatus, location_name: "Status"))
+    DataGroup.add_member(:endpoint, Shapes::ShapeRef.new(shape: String, location_name: "Endpoint"))
+    DataGroup.add_member(:reader_endpoint, Shapes::ShapeRef.new(shape: String, location_name: "ReaderEndpoint"))
+    DataGroup.add_member(:hosted_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "HostedZoneId"))
+    DataGroup.add_member(:tag_list, Shapes::ShapeRef.new(shape: TagList, location_name: "TagList"))
+    DataGroup.add_member(:data_group_create_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "DataGroupCreateTime"))
+    DataGroup.add_member(:storage_encryption_type, Shapes::ShapeRef.new(shape: StorageEncryptionType, location_name: "StorageEncryptionType"))
+    DataGroup.struct_class = Types::DataGroup
+
+    DataGroupEndpointAlreadyExistsFault.struct_class = Types::DataGroupEndpointAlreadyExistsFault
+
+    DataGroupEndpointNameRequiredFault.struct_class = Types::DataGroupEndpointNameRequiredFault
+
+    DataGroupEndpointQuotaExceededFault.struct_class = Types::DataGroupEndpointQuotaExceededFault
+
+    DataGroupList.member = Shapes::ShapeRef.new(shape: DataGroup, location_name: "DataGroup")
+
+    DataGroupNameInUseFault.struct_class = Types::DataGroupNameInUseFault
+
+    DataGroupNotFoundFault.struct_class = Types::DataGroupNotFoundFault
+
+    DataGroupQuotaExceededFault.struct_class = Types::DataGroupQuotaExceededFault
+
+    DataGroupRestoreConfiguration.add_member(:data_group_identifier, Shapes::ShapeRef.new(shape: DataGroupIdentifier, required: true, location_name: "DataGroupIdentifier"))
+    DataGroupRestoreConfiguration.add_member(:additional_encryption_context, Shapes::ShapeRef.new(shape: EncryptionContextMap, location_name: "AdditionalEncryptionContext"))
+    DataGroupRestoreConfiguration.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyIdOrArn, location_name: "KmsKeyId"))
+    DataGroupRestoreConfiguration.struct_class = Types::DataGroupRestoreConfiguration
+
+    DataGroupRestoreConfigurationList.member = Shapes::ShapeRef.new(shape: DataGroupRestoreConfiguration, location_name: "DataGroupRestoreConfiguration")
+
+    DataGroupRestoreWindow.add_member(:data_group_identifier, Shapes::ShapeRef.new(shape: DataGroupIdentifier, location_name: "DataGroupIdentifier"))
+    DataGroupRestoreWindow.add_member(:db_cluster_automated_backups_arn, Shapes::ShapeRef.new(shape: DBClusterAutomatedBackupsArn, location_name: "DBClusterAutomatedBackupsArn"))
+    DataGroupRestoreWindow.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "KmsKeyId"))
+    DataGroupRestoreWindow.add_member(:storage_encryption_type, Shapes::ShapeRef.new(shape: StorageEncryptionType, location_name: "StorageEncryptionType"))
+    DataGroupRestoreWindow.add_member(:additional_encryption_context, Shapes::ShapeRef.new(shape: EncryptionContextMap, location_name: "AdditionalEncryptionContext"))
+    DataGroupRestoreWindow.add_member(:restore_window, Shapes::ShapeRef.new(shape: RestoreWindow, location_name: "RestoreWindow"))
+    DataGroupRestoreWindow.struct_class = Types::DataGroupRestoreWindow
+
+    DataGroupRestoreWindowList.member = Shapes::ShapeRef.new(shape: DataGroupRestoreWindow, location_name: "DataGroupRestoreWindow")
+
+    DataGroupRestoreWindowNotFoundFault.struct_class = Types::DataGroupRestoreWindowNotFoundFault
+
     DeleteBlueGreenDeploymentRequest.add_member(:blue_green_deployment_identifier, Shapes::ShapeRef.new(shape: BlueGreenDeploymentIdentifier, required: true, location_name: "BlueGreenDeploymentIdentifier"))
     DeleteBlueGreenDeploymentRequest.add_member(:delete_target, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "DeleteTarget"))
     DeleteBlueGreenDeploymentRequest.struct_class = Types::DeleteBlueGreenDeploymentRequest
 
     DeleteBlueGreenDeploymentResponse.add_member(:blue_green_deployment, Shapes::ShapeRef.new(shape: BlueGreenDeployment, location_name: "BlueGreenDeployment"))
     DeleteBlueGreenDeploymentResponse.struct_class = Types::DeleteBlueGreenDeploymentResponse
+
+    DeleteBranchMessage.add_member(:branch_name, Shapes::ShapeRef.new(shape: BranchSourceIdentifier, required: true, location_name: "BranchName"))
+    DeleteBranchMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: BranchSourceIdentifier, required: true, location_name: "DBClusterIdentifier"))
+    DeleteBranchMessage.struct_class = Types::DeleteBranchMessage
+
+    DeleteBranchResult.add_member(:branch, Shapes::ShapeRef.new(shape: Branch, location_name: "Branch"))
+    DeleteBranchResult.struct_class = Types::DeleteBranchResult
 
     DeleteCustomDBEngineVersionMessage.add_member(:engine, Shapes::ShapeRef.new(shape: CustomEngineName, required: true, location_name: "Engine"))
     DeleteCustomDBEngineVersionMessage.add_member(:engine_version, Shapes::ShapeRef.new(shape: CustomEngineVersion, required: true, location_name: "EngineVersion"))
@@ -2422,6 +2835,25 @@ module Aws::RDS
 
     DeleteDBClusterEndpointMessage.add_member(:db_cluster_endpoint_identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBClusterEndpointIdentifier"))
     DeleteDBClusterEndpointMessage.struct_class = Types::DeleteDBClusterEndpointMessage
+
+    DeleteDBClusterGroupAutomatedBackupMessage.add_member(:db_cluster_group_resource_id, Shapes::ShapeRef.new(shape: DBClusterGroupResourceId, required: true, location_name: "DBClusterGroupResourceId"))
+    DeleteDBClusterGroupAutomatedBackupMessage.struct_class = Types::DeleteDBClusterGroupAutomatedBackupMessage
+
+    DeleteDBClusterGroupAutomatedBackupResult.add_member(:db_cluster_group_automated_backup, Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackup, location_name: "DBClusterGroupAutomatedBackup"))
+    DeleteDBClusterGroupAutomatedBackupResult.struct_class = Types::DeleteDBClusterGroupAutomatedBackupResult
+
+    DeleteDBClusterGroupMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, required: true, location_name: "DBClusterGroupIdentifier"))
+    DeleteDBClusterGroupMessage.add_member(:delete_automated_backups, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "DeleteAutomatedBackups"))
+    DeleteDBClusterGroupMessage.struct_class = Types::DeleteDBClusterGroupMessage
+
+    DeleteDBClusterGroupResult.add_member(:db_cluster_group, Shapes::ShapeRef.new(shape: DBClusterGroup, location_name: "DBClusterGroup"))
+    DeleteDBClusterGroupResult.struct_class = Types::DeleteDBClusterGroupResult
+
+    DeleteDBClusterGroupSnapshotMessage.add_member(:db_cluster_group_snapshot_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotIdentifier, required: true, location_name: "DBClusterGroupSnapshotIdentifier"))
+    DeleteDBClusterGroupSnapshotMessage.struct_class = Types::DeleteDBClusterGroupSnapshotMessage
+
+    DeleteDBClusterGroupSnapshotResult.add_member(:db_cluster_group_snapshot, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshot, location_name: "DBClusterGroupSnapshot"))
+    DeleteDBClusterGroupSnapshotResult.struct_class = Types::DeleteDBClusterGroupSnapshotResult
 
     DeleteDBClusterMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBClusterIdentifier"))
     DeleteDBClusterMessage.add_member(:skip_final_snapshot, Shapes::ShapeRef.new(shape: Boolean, location_name: "SkipFinalSnapshot"))
@@ -2488,6 +2920,12 @@ module Aws::RDS
     DeleteDBSubnetGroupMessage.add_member(:db_subnet_group_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBSubnetGroupName"))
     DeleteDBSubnetGroupMessage.struct_class = Types::DeleteDBSubnetGroupMessage
 
+    DeleteDataGroupMessage.add_member(:data_group_identifier, Shapes::ShapeRef.new(shape: DataGroupIdentifier, required: true, location_name: "DataGroupIdentifier"))
+    DeleteDataGroupMessage.struct_class = Types::DeleteDataGroupMessage
+
+    DeleteDataGroupResult.add_member(:data_group, Shapes::ShapeRef.new(shape: DataGroup, location_name: "DataGroup"))
+    DeleteDataGroupResult.struct_class = Types::DeleteDataGroupResult
+
     DeleteEventSubscriptionMessage.add_member(:subscription_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "SubscriptionName"))
     DeleteEventSubscriptionMessage.struct_class = Types::DeleteEventSubscriptionMessage
 
@@ -2535,6 +2973,17 @@ module Aws::RDS
     DescribeBlueGreenDeploymentsResponse.add_member(:marker, Shapes::ShapeRef.new(shape: String, location_name: "Marker"))
     DescribeBlueGreenDeploymentsResponse.struct_class = Types::DescribeBlueGreenDeploymentsResponse
 
+    DescribeBranchesMessage.add_member(:branch_name, Shapes::ShapeRef.new(shape: BranchSourceIdentifier, location_name: "BranchName"))
+    DescribeBranchesMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: BranchSourceIdentifier, location_name: "DBClusterIdentifier"))
+    DescribeBranchesMessage.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filters"))
+    DescribeBranchesMessage.add_member(:marker, Shapes::ShapeRef.new(shape: Marker, location_name: "Marker"))
+    DescribeBranchesMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: MaxRecords, location_name: "MaxRecords"))
+    DescribeBranchesMessage.struct_class = Types::DescribeBranchesMessage
+
+    DescribeBranchesResponse.add_member(:branches, Shapes::ShapeRef.new(shape: BranchList, location_name: "Branches"))
+    DescribeBranchesResponse.add_member(:marker, Shapes::ShapeRef.new(shape: Marker, location_name: "Marker"))
+    DescribeBranchesResponse.struct_class = Types::DescribeBranchesResponse
+
     DescribeCertificatesMessage.add_member(:certificate_identifier, Shapes::ShapeRef.new(shape: String, location_name: "CertificateIdentifier"))
     DescribeCertificatesMessage.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filters"))
     DescribeCertificatesMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "MaxRecords"))
@@ -2572,6 +3021,51 @@ module Aws::RDS
     DescribeDBClusterEndpointsMessage.add_member(:marker, Shapes::ShapeRef.new(shape: String, location_name: "Marker"))
     DescribeDBClusterEndpointsMessage.struct_class = Types::DescribeDBClusterEndpointsMessage
 
+    DescribeDBClusterGroupAutomatedBackupMembersMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, location_name: "DBClusterGroupIdentifier"))
+    DescribeDBClusterGroupAutomatedBackupMembersMessage.add_member(:db_cluster_group_resource_id, Shapes::ShapeRef.new(shape: DBClusterGroupResourceId, location_name: "DBClusterGroupResourceId"))
+    DescribeDBClusterGroupAutomatedBackupMembersMessage.add_member(:db_cluster_resource_id, Shapes::ShapeRef.new(shape: DBClusterResourceId, location_name: "DBClusterResourceId"))
+    DescribeDBClusterGroupAutomatedBackupMembersMessage.add_member(:restore_to_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "RestoreToTime"))
+    DescribeDBClusterGroupAutomatedBackupMembersMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: DBClusterGroupMaxRecords, location_name: "MaxRecords"))
+    DescribeDBClusterGroupAutomatedBackupMembersMessage.add_member(:marker, Shapes::ShapeRef.new(shape: DBClusterGroupMarker, location_name: "Marker"))
+    DescribeDBClusterGroupAutomatedBackupMembersMessage.struct_class = Types::DescribeDBClusterGroupAutomatedBackupMembersMessage
+
+    DescribeDBClusterGroupAutomatedBackupMembersResponse.add_member(:db_cluster_group_automated_backup_members, Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupMemberList, location_name: "DBClusterGroupAutomatedBackupMembers"))
+    DescribeDBClusterGroupAutomatedBackupMembersResponse.add_member(:marker, Shapes::ShapeRef.new(shape: DBClusterGroupMarker, location_name: "Marker"))
+    DescribeDBClusterGroupAutomatedBackupMembersResponse.struct_class = Types::DescribeDBClusterGroupAutomatedBackupMembersResponse
+
+    DescribeDBClusterGroupAutomatedBackupsMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, location_name: "DBClusterGroupIdentifier"))
+    DescribeDBClusterGroupAutomatedBackupsMessage.add_member(:db_cluster_group_resource_id, Shapes::ShapeRef.new(shape: DBClusterGroupResourceId, location_name: "DBClusterGroupResourceId"))
+    DescribeDBClusterGroupAutomatedBackupsMessage.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filters"))
+    DescribeDBClusterGroupAutomatedBackupsMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: DBClusterGroupMaxRecords, location_name: "MaxRecords"))
+    DescribeDBClusterGroupAutomatedBackupsMessage.add_member(:marker, Shapes::ShapeRef.new(shape: DBClusterGroupMarker, location_name: "Marker"))
+    DescribeDBClusterGroupAutomatedBackupsMessage.struct_class = Types::DescribeDBClusterGroupAutomatedBackupsMessage
+
+    DescribeDBClusterGroupAutomatedBackupsResponse.add_member(:db_cluster_group_automated_backups, Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupList, location_name: "DBClusterGroupAutomatedBackups"))
+    DescribeDBClusterGroupAutomatedBackupsResponse.add_member(:marker, Shapes::ShapeRef.new(shape: DBClusterGroupMarker, location_name: "Marker"))
+    DescribeDBClusterGroupAutomatedBackupsResponse.struct_class = Types::DescribeDBClusterGroupAutomatedBackupsResponse
+
+    DescribeDBClusterGroupSnapshotsMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, location_name: "DBClusterGroupIdentifier"))
+    DescribeDBClusterGroupSnapshotsMessage.add_member(:db_cluster_group_snapshot_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotIdentifier, location_name: "DBClusterGroupSnapshotIdentifier"))
+    DescribeDBClusterGroupSnapshotsMessage.add_member(:snapshot_type, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotType, location_name: "SnapshotType"))
+    DescribeDBClusterGroupSnapshotsMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "MaxRecords"))
+    DescribeDBClusterGroupSnapshotsMessage.add_member(:marker, Shapes::ShapeRef.new(shape: String, location_name: "Marker"))
+    DescribeDBClusterGroupSnapshotsMessage.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filters"))
+    DescribeDBClusterGroupSnapshotsMessage.struct_class = Types::DescribeDBClusterGroupSnapshotsMessage
+
+    DescribeDBClusterGroupSnapshotsResponse.add_member(:db_cluster_group_snapshots, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotList, location_name: "DBClusterGroupSnapshots"))
+    DescribeDBClusterGroupSnapshotsResponse.add_member(:marker, Shapes::ShapeRef.new(shape: String, location_name: "Marker"))
+    DescribeDBClusterGroupSnapshotsResponse.struct_class = Types::DescribeDBClusterGroupSnapshotsResponse
+
+    DescribeDBClusterGroupsMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, location_name: "DBClusterGroupIdentifier"))
+    DescribeDBClusterGroupsMessage.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filters"))
+    DescribeDBClusterGroupsMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "MaxRecords"))
+    DescribeDBClusterGroupsMessage.add_member(:marker, Shapes::ShapeRef.new(shape: String, location_name: "Marker"))
+    DescribeDBClusterGroupsMessage.struct_class = Types::DescribeDBClusterGroupsMessage
+
+    DescribeDBClusterGroupsResponse.add_member(:db_cluster_groups, Shapes::ShapeRef.new(shape: DBClusterGroupList, location_name: "DBClusterGroups"))
+    DescribeDBClusterGroupsResponse.add_member(:marker, Shapes::ShapeRef.new(shape: String, location_name: "Marker"))
+    DescribeDBClusterGroupsResponse.struct_class = Types::DescribeDBClusterGroupsResponse
+
     DescribeDBClusterParameterGroupsMessage.add_member(:db_cluster_parameter_group_name, Shapes::ShapeRef.new(shape: String, location_name: "DBClusterParameterGroupName"))
     DescribeDBClusterParameterGroupsMessage.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filters"))
     DescribeDBClusterParameterGroupsMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "MaxRecords"))
@@ -2590,6 +3084,16 @@ module Aws::RDS
 
     DescribeDBClusterSnapshotAttributesResult.add_member(:db_cluster_snapshot_attributes_result, Shapes::ShapeRef.new(shape: DBClusterSnapshotAttributesResult, location_name: "DBClusterSnapshotAttributesResult"))
     DescribeDBClusterSnapshotAttributesResult.struct_class = Types::DescribeDBClusterSnapshotAttributesResult
+
+    DescribeDBClusterSnapshotDataGroupsMessage.add_member(:db_cluster_snapshot_identifier, Shapes::ShapeRef.new(shape: String, location_name: "DBClusterSnapshotIdentifier"))
+    DescribeDBClusterSnapshotDataGroupsMessage.add_member(:data_group_identifier, Shapes::ShapeRef.new(shape: DataGroupIdentifier, location_name: "DataGroupIdentifier"))
+    DescribeDBClusterSnapshotDataGroupsMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "MaxRecords"))
+    DescribeDBClusterSnapshotDataGroupsMessage.add_member(:marker, Shapes::ShapeRef.new(shape: Marker, location_name: "Marker"))
+    DescribeDBClusterSnapshotDataGroupsMessage.struct_class = Types::DescribeDBClusterSnapshotDataGroupsMessage
+
+    DescribeDBClusterSnapshotDataGroupsResponse.add_member(:db_cluster_snapshot_data_groups, Shapes::ShapeRef.new(shape: DBClusterSnapshotDataGroupsList, location_name: "DBClusterSnapshotDataGroups"))
+    DescribeDBClusterSnapshotDataGroupsResponse.add_member(:marker, Shapes::ShapeRef.new(shape: Marker, location_name: "Marker"))
+    DescribeDBClusterSnapshotDataGroupsResponse.struct_class = Types::DescribeDBClusterSnapshotDataGroupsResponse
 
     DescribeDBClusterSnapshotsMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: String, location_name: "DBClusterIdentifier"))
     DescribeDBClusterSnapshotsMessage.add_member(:db_cluster_snapshot_identifier, Shapes::ShapeRef.new(shape: String, location_name: "DBClusterSnapshotIdentifier"))
@@ -2776,6 +3280,28 @@ module Aws::RDS
     DescribeDBSubnetGroupsMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "MaxRecords"))
     DescribeDBSubnetGroupsMessage.add_member(:marker, Shapes::ShapeRef.new(shape: String, location_name: "Marker"))
     DescribeDBSubnetGroupsMessage.struct_class = Types::DescribeDBSubnetGroupsMessage
+
+    DescribeDataGroupRestoreWindowsMessage.add_member(:data_group_identifier, Shapes::ShapeRef.new(shape: DataGroupIdentifier, location_name: "DataGroupIdentifier"))
+    DescribeDataGroupRestoreWindowsMessage.add_member(:db_cluster_automated_backups_arn, Shapes::ShapeRef.new(shape: DBClusterAutomatedBackupsArn, location_name: "DBClusterAutomatedBackupsArn"))
+    DescribeDataGroupRestoreWindowsMessage.add_member(:restore_to_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "RestoreToTime"))
+    DescribeDataGroupRestoreWindowsMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "MaxRecords"))
+    DescribeDataGroupRestoreWindowsMessage.add_member(:marker, Shapes::ShapeRef.new(shape: Marker, location_name: "Marker"))
+    DescribeDataGroupRestoreWindowsMessage.struct_class = Types::DescribeDataGroupRestoreWindowsMessage
+
+    DescribeDataGroupRestoreWindowsResponse.add_member(:data_group_restore_windows, Shapes::ShapeRef.new(shape: DataGroupRestoreWindowList, location_name: "DataGroupRestoreWindows"))
+    DescribeDataGroupRestoreWindowsResponse.add_member(:marker, Shapes::ShapeRef.new(shape: Marker, location_name: "Marker"))
+    DescribeDataGroupRestoreWindowsResponse.struct_class = Types::DescribeDataGroupRestoreWindowsResponse
+
+    DescribeDataGroupsMessage.add_member(:data_group_identifier, Shapes::ShapeRef.new(shape: DataGroupIdentifier, location_name: "DataGroupIdentifier"))
+    DescribeDataGroupsMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: DBClusterIdentifier, location_name: "DBClusterIdentifier"))
+    DescribeDataGroupsMessage.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filters"))
+    DescribeDataGroupsMessage.add_member(:max_records, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "MaxRecords"))
+    DescribeDataGroupsMessage.add_member(:marker, Shapes::ShapeRef.new(shape: Marker, location_name: "Marker"))
+    DescribeDataGroupsMessage.struct_class = Types::DescribeDataGroupsMessage
+
+    DescribeDataGroupsResponse.add_member(:data_groups, Shapes::ShapeRef.new(shape: DataGroupList, location_name: "DataGroups"))
+    DescribeDataGroupsResponse.add_member(:marker, Shapes::ShapeRef.new(shape: Marker, location_name: "Marker"))
+    DescribeDataGroupsResponse.struct_class = Types::DescribeDataGroupsResponse
 
     DescribeEngineDefaultClusterParametersMessage.add_member(:db_parameter_group_family, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBParameterGroupFamily"))
     DescribeEngineDefaultClusterParametersMessage.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "Filters"))
@@ -3156,6 +3682,8 @@ module Aws::RDS
 
     InsufficientAvailableIPsInSubnetFault.struct_class = Types::InsufficientAvailableIPsInSubnetFault
 
+    InsufficientCapacityFault.struct_class = Types::InsufficientCapacityFault
+
     InsufficientDBClusterCapacityFault.struct_class = Types::InsufficientDBClusterCapacityFault
 
     InsufficientDBInstanceCapacityFault.struct_class = Types::InsufficientDBInstanceCapacityFault
@@ -3170,10 +3698,14 @@ module Aws::RDS
     Integration.add_member(:additional_encryption_context, Shapes::ShapeRef.new(shape: EncryptionContextMap, location_name: "AdditionalEncryptionContext"))
     Integration.add_member(:status, Shapes::ShapeRef.new(shape: IntegrationStatus, location_name: "Status"))
     Integration.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    Integration.add_member(:error_message, Shapes::ShapeRef.new(shape: String, location_name: "ErrorMessage"))
+    Integration.add_member(:integration_create_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "IntegrationCreateTime"))
     Integration.add_member(:data_filter, Shapes::ShapeRef.new(shape: DataFilter, location_name: "DataFilter"))
     Integration.add_member(:description, Shapes::ShapeRef.new(shape: IntegrationDescription, location_name: "Description"))
+    Integration.add_member(:data_rules, Shapes::ShapeRef.new(shape: DataRules, location_name: "DataRules"))
     Integration.add_member(:create_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "CreateTime"))
     Integration.add_member(:errors, Shapes::ShapeRef.new(shape: IntegrationErrorList, location_name: "Errors"))
+    Integration.add_member(:statistics, Shapes::ShapeRef.new(shape: IntegrationStatistics, location_name: "Statistics"))
     Integration.struct_class = Types::Integration
 
     IntegrationAlreadyExistsFault.struct_class = Types::IntegrationAlreadyExistsFault
@@ -3192,7 +3724,17 @@ module Aws::RDS
 
     IntegrationQuotaExceededFault.struct_class = Types::IntegrationQuotaExceededFault
 
+    IntegrationStatistics.add_member(:replication_lag_milliseconds, Shapes::ShapeRef.new(shape: LongOptional, location_name: "ReplicationLagMilliseconds"))
+    IntegrationStatistics.add_member(:tables_replicating, Shapes::ShapeRef.new(shape: LongOptional, location_name: "TablesReplicating"))
+    IntegrationStatistics.add_member(:tables_errored, Shapes::ShapeRef.new(shape: LongOptional, location_name: "TablesErrored"))
+    IntegrationStatistics.add_member(:tables_dropped, Shapes::ShapeRef.new(shape: LongOptional, location_name: "TablesDropped"))
+    IntegrationStatistics.struct_class = Types::IntegrationStatistics
+
     InvalidBlueGreenDeploymentStateFault.struct_class = Types::InvalidBlueGreenDeploymentStateFault
+
+    InvalidBranchSourceFault.struct_class = Types::InvalidBranchSourceFault
+
+    InvalidBranchStateFault.struct_class = Types::InvalidBranchStateFault
 
     InvalidCustomDBEngineVersionStateFault.struct_class = Types::InvalidCustomDBEngineVersionStateFault
 
@@ -3203,6 +3745,12 @@ module Aws::RDS
     InvalidDBClusterCapacityFault.struct_class = Types::InvalidDBClusterCapacityFault
 
     InvalidDBClusterEndpointStateFault.struct_class = Types::InvalidDBClusterEndpointStateFault
+
+    InvalidDBClusterGroupAutomatedBackupStateFault.struct_class = Types::InvalidDBClusterGroupAutomatedBackupStateFault
+
+    InvalidDBClusterGroupSnapshotStateFault.struct_class = Types::InvalidDBClusterGroupSnapshotStateFault
+
+    InvalidDBClusterGroupStateFault.struct_class = Types::InvalidDBClusterGroupStateFault
 
     InvalidDBClusterSnapshotStateFault.struct_class = Types::InvalidDBClusterSnapshotStateFault
 
@@ -3229,6 +3777,8 @@ module Aws::RDS
     InvalidDBSubnetGroupStateFault.struct_class = Types::InvalidDBSubnetGroupStateFault
 
     InvalidDBSubnetStateFault.struct_class = Types::InvalidDBSubnetStateFault
+
+    InvalidDataGroupStateFault.struct_class = Types::InvalidDataGroupStateFault
 
     InvalidEventSubscriptionStateFault.struct_class = Types::InvalidEventSubscriptionStateFault
 
@@ -3277,6 +3827,26 @@ module Aws::RDS
     MasterUserSecret.struct_class = Types::MasterUserSecret
 
     MaxDBShardGroupLimitReached.struct_class = Types::MaxDBShardGroupLimitReached
+
+    MemberClusterOverride.add_member(:source_db_cluster_resource_id, Shapes::ShapeRef.new(shape: DBClusterResourceId, required: true, location_name: "SourceDBClusterResourceId"))
+    MemberClusterOverride.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: DBClusterIdentifier, location_name: "DBClusterIdentifier"))
+    MemberClusterOverride.add_member(:provisioning_configuration, Shapes::ShapeRef.new(shape: MemberClusterProvisioningConfiguration, location_name: "ProvisioningConfiguration"))
+    MemberClusterOverride.struct_class = Types::MemberClusterOverride
+
+    MemberClusterOverrideList.member = Shapes::ShapeRef.new(shape: MemberClusterOverride, location_name: "MemberClusterOverride")
+
+    MemberClusterProvisioningConfiguration.add_member(:copy_tags_to_snapshot, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "CopyTagsToSnapshot"))
+    MemberClusterProvisioningConfiguration.add_member(:db_subnet_group_name, Shapes::ShapeRef.new(shape: SubnetGroupName, location_name: "DBSubnetGroupName"))
+    MemberClusterProvisioningConfiguration.add_member(:deletion_protection, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "DeletionProtection"))
+    MemberClusterProvisioningConfiguration.add_member(:engine_lifecycle_support, Shapes::ShapeRef.new(shape: String, location_name: "EngineLifecycleSupport"))
+    MemberClusterProvisioningConfiguration.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyIdOrArn, location_name: "KmsKeyId"))
+    MemberClusterProvisioningConfiguration.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    MemberClusterProvisioningConfiguration.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecifications"))
+    MemberClusterProvisioningConfiguration.struct_class = Types::MemberClusterProvisioningConfiguration
+
+    MembershipInterval.add_member(:start, Shapes::ShapeRef.new(shape: TStamp, location_name: "Start"))
+    MembershipInterval.add_member(:end, Shapes::ShapeRef.new(shape: TStamp, location_name: "End"))
+    MembershipInterval.struct_class = Types::MembershipInterval
 
     Metric.add_member(:name, Shapes::ShapeRef.new(shape: String, location_name: "Name"))
     Metric.add_member(:references, Shapes::ShapeRef.new(shape: MetricReferenceList, location_name: "References"))
@@ -3358,6 +3928,23 @@ module Aws::RDS
     ModifyDBClusterEndpointMessage.add_member(:excluded_members, Shapes::ShapeRef.new(shape: StringList, location_name: "ExcludedMembers"))
     ModifyDBClusterEndpointMessage.struct_class = Types::ModifyDBClusterEndpointMessage
 
+    ModifyDBClusterGroupMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, required: true, location_name: "DBClusterGroupIdentifier"))
+    ModifyDBClusterGroupMessage.add_member(:preferred_maintenance_window, Shapes::ShapeRef.new(shape: String, location_name: "PreferredMaintenanceWindow"))
+    ModifyDBClusterGroupMessage.add_member(:preferred_backup_window, Shapes::ShapeRef.new(shape: String, location_name: "PreferredBackupWindow"))
+    ModifyDBClusterGroupMessage.add_member(:backup_retention_period, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "BackupRetentionPeriod"))
+    ModifyDBClusterGroupMessage.add_member(:copy_tags_to_snapshot, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "CopyTagsToSnapshot"))
+    ModifyDBClusterGroupMessage.add_member(:deletion_protection, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "DeletionProtection"))
+    ModifyDBClusterGroupMessage.add_member(:enable_routing, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableRouting"))
+    ModifyDBClusterGroupMessage.add_member(:routing_endpoint_configuration, Shapes::ShapeRef.new(shape: RoutingEndpointConfiguration, location_name: "RoutingEndpointConfiguration"))
+    ModifyDBClusterGroupMessage.add_member(:engine_version, Shapes::ShapeRef.new(shape: String, location_name: "EngineVersion"))
+    ModifyDBClusterGroupMessage.add_member(:apply_immediately, Shapes::ShapeRef.new(shape: Boolean, location_name: "ApplyImmediately"))
+    ModifyDBClusterGroupMessage.add_member(:admin_username, Shapes::ShapeRef.new(shape: String, location_name: "AdminUsername"))
+    ModifyDBClusterGroupMessage.add_member(:admin_user_password, Shapes::ShapeRef.new(shape: SensitiveString, location_name: "AdminUserPassword"))
+    ModifyDBClusterGroupMessage.struct_class = Types::ModifyDBClusterGroupMessage
+
+    ModifyDBClusterGroupResult.add_member(:db_cluster_group, Shapes::ShapeRef.new(shape: DBClusterGroup, location_name: "DBClusterGroup"))
+    ModifyDBClusterGroupResult.struct_class = Types::ModifyDBClusterGroupResult
+
     ModifyDBClusterMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBClusterIdentifier"))
     ModifyDBClusterMessage.add_member(:new_db_cluster_identifier, Shapes::ShapeRef.new(shape: String, location_name: "NewDBClusterIdentifier"))
     ModifyDBClusterMessage.add_member(:apply_immediately, Shapes::ShapeRef.new(shape: Boolean, location_name: "ApplyImmediately"))
@@ -3409,6 +3996,7 @@ module Aws::RDS
     ModifyDBClusterMessage.add_member(:enable_internet_access_gateway, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableInternetAccessGateway"))
     ModifyDBClusterMessage.add_member(:enable_vpc_networking, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableVPCNetworking"))
     ModifyDBClusterMessage.add_member(:db_subnet_group_name, Shapes::ShapeRef.new(shape: String, location_name: "DBSubnetGroupName"))
+    ModifyDBClusterMessage.add_member(:db_cluster_group_upgrade_wave, Shapes::ShapeRef.new(shape: ModifyDBClusterMessageDBClusterGroupUpgradeWaveInteger, location_name: "DBClusterGroupUpgradeWave"))
     ModifyDBClusterMessage.struct_class = Types::ModifyDBClusterMessage
 
     ModifyDBClusterParameterGroupMessage.add_member(:db_cluster_parameter_group_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBClusterParameterGroupName"))
@@ -3570,6 +4158,14 @@ module Aws::RDS
     ModifyDBSubnetGroupResult.add_member(:db_subnet_group, Shapes::ShapeRef.new(shape: DBSubnetGroup, location_name: "DBSubnetGroup"))
     ModifyDBSubnetGroupResult.struct_class = Types::ModifyDBSubnetGroupResult
 
+    ModifyDataGroupMessage.add_member(:data_group_identifier, Shapes::ShapeRef.new(shape: DataGroupIdentifier, required: true, location_name: "DataGroupIdentifier"))
+    ModifyDataGroupMessage.add_member(:enable_endpoint, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableEndpoint"))
+    ModifyDataGroupMessage.add_member(:data_group_endpoint_name, Shapes::ShapeRef.new(shape: DataGroupEndpointName, location_name: "DataGroupEndpointName"))
+    ModifyDataGroupMessage.struct_class = Types::ModifyDataGroupMessage
+
+    ModifyDataGroupResult.add_member(:data_group, Shapes::ShapeRef.new(shape: DataGroup, location_name: "DataGroup"))
+    ModifyDataGroupResult.struct_class = Types::ModifyDataGroupResult
+
     ModifyEventSubscriptionMessage.add_member(:subscription_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "SubscriptionName"))
     ModifyEventSubscriptionMessage.add_member(:sns_topic_arn, Shapes::ShapeRef.new(shape: String, location_name: "SnsTopicArn"))
     ModifyEventSubscriptionMessage.add_member(:source_type, Shapes::ShapeRef.new(shape: String, location_name: "SourceType"))
@@ -3594,6 +4190,7 @@ module Aws::RDS
     ModifyIntegrationMessage.add_member(:integration_name, Shapes::ShapeRef.new(shape: IntegrationName, location_name: "IntegrationName"))
     ModifyIntegrationMessage.add_member(:data_filter, Shapes::ShapeRef.new(shape: DataFilter, location_name: "DataFilter"))
     ModifyIntegrationMessage.add_member(:description, Shapes::ShapeRef.new(shape: IntegrationDescription, location_name: "Description"))
+    ModifyIntegrationMessage.add_member(:data_rules, Shapes::ShapeRef.new(shape: DataRules, location_name: "DataRules"))
     ModifyIntegrationMessage.struct_class = Types::ModifyIntegrationMessage
 
     ModifyOptionGroupMessage.add_member(:option_group_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "OptionGroupName"))
@@ -3616,6 +4213,14 @@ module Aws::RDS
 
     ModifyTenantDatabaseResult.add_member(:tenant_database, Shapes::ShapeRef.new(shape: TenantDatabase, location_name: "TenantDatabase"))
     ModifyTenantDatabaseResult.struct_class = Types::ModifyTenantDatabaseResult
+
+    MoveDataGroupMessage.add_member(:data_group_identifier, Shapes::ShapeRef.new(shape: DataGroupIdentifier, required: true, location_name: "DataGroupIdentifier"))
+    MoveDataGroupMessage.add_member(:move_operation, Shapes::ShapeRef.new(shape: MoveDataGroupOperation, required: true, location_name: "MoveOperation"))
+    MoveDataGroupMessage.add_member(:target_db_cluster_identifier, Shapes::ShapeRef.new(shape: DBClusterIdentifier, location_name: "TargetDBClusterIdentifier"))
+    MoveDataGroupMessage.struct_class = Types::MoveDataGroupMessage
+
+    MoveDataGroupResult.add_member(:data_group, Shapes::ShapeRef.new(shape: DataGroup, location_name: "DataGroup"))
+    MoveDataGroupResult.struct_class = Types::MoveDataGroupResult
 
     NetworkTypeNotSupported.struct_class = Types::NetworkTypeNotSupported
 
@@ -3778,6 +4383,7 @@ module Aws::RDS
     OrderableDBInstanceOption.add_member(:supports_additional_storage_volumes, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "SupportsAdditionalStorageVolumes"))
     OrderableDBInstanceOption.add_member(:supports_http_endpoint, Shapes::ShapeRef.new(shape: Boolean, location_name: "SupportsHttpEndpoint"))
     OrderableDBInstanceOption.add_member(:available_additional_storage_volumes_options, Shapes::ShapeRef.new(shape: AvailableAdditionalStorageVolumesOptionList, location_name: "AvailableAdditionalStorageVolumesOptions"))
+    OrderableDBInstanceOption.add_member(:supports_db_cluster_group, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "SupportsDBClusterGroup"))
     OrderableDBInstanceOption.struct_class = Types::OrderableDBInstanceOption
 
     OrderableDBInstanceOptionsList.member = Shapes::ShapeRef.new(shape: OrderableDBInstanceOption, location_name: "OrderableDBInstanceOption")
@@ -3982,6 +4588,10 @@ module Aws::RDS
     RegisterDBProxyTargetsResponse.add_member(:db_proxy_targets, Shapes::ShapeRef.new(shape: TargetList, location_name: "DBProxyTargets"))
     RegisterDBProxyTargetsResponse.struct_class = Types::RegisterDBProxyTargetsResponse
 
+    RemoveDBClusterFromDBClusterGroupMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, required: true, location_name: "DBClusterGroupIdentifier"))
+    RemoveDBClusterFromDBClusterGroupMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBClusterIdentifier"))
+    RemoveDBClusterFromDBClusterGroupMessage.struct_class = Types::RemoveDBClusterFromDBClusterGroupMessage
+
     RemoveFromGlobalClusterMessage.add_member(:global_cluster_identifier, Shapes::ShapeRef.new(shape: GlobalClusterIdentifier, required: true, location_name: "GlobalClusterIdentifier"))
     RemoveFromGlobalClusterMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DbClusterIdentifier"))
     RemoveFromGlobalClusterMessage.struct_class = Types::RemoveFromGlobalClusterMessage
@@ -4161,10 +4771,54 @@ module Aws::RDS
     RestoreDBClusterFromSnapshotMessage.add_member(:enable_vpc_networking, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableVPCNetworking"))
     RestoreDBClusterFromSnapshotMessage.add_member(:enable_internet_access_gateway, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableInternetAccessGateway"))
     RestoreDBClusterFromSnapshotMessage.add_member(:associated_roles, Shapes::ShapeRef.new(shape: DBClusterAssociatedRoles, location_name: "AssociatedRoles"))
+    RestoreDBClusterFromSnapshotMessage.add_member(:data_group_restore_configurations, Shapes::ShapeRef.new(shape: DataGroupRestoreConfigurationList, location_name: "DataGroupRestoreConfigurations"))
     RestoreDBClusterFromSnapshotMessage.struct_class = Types::RestoreDBClusterFromSnapshotMessage
 
     RestoreDBClusterFromSnapshotResult.add_member(:db_cluster, Shapes::ShapeRef.new(shape: DBCluster, location_name: "DBCluster"))
     RestoreDBClusterFromSnapshotResult.struct_class = Types::RestoreDBClusterFromSnapshotResult
+
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, required: true, location_name: "DBClusterGroupIdentifier"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:member_cluster_provisioning_configuration, Shapes::ShapeRef.new(shape: MemberClusterProvisioningConfiguration, location_name: "MemberClusterProvisioningConfiguration"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:member_cluster_overrides, Shapes::ShapeRef.new(shape: MemberClusterOverrideList, location_name: "MemberClusterOverrides"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:preferred_maintenance_window, Shapes::ShapeRef.new(shape: MaintenanceWindow, location_name: "PreferredMaintenanceWindow"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:copy_tags_to_snapshot, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "CopyTagsToSnapshot"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:preferred_backup_window, Shapes::ShapeRef.new(shape: BackupWindow, location_name: "PreferredBackupWindow"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:backup_retention_period, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "BackupRetentionPeriod"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:deletion_protection, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "DeletionProtection"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:enable_routing, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableRouting"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:routing_endpoint_configuration, Shapes::ShapeRef.new(shape: RoutingEndpointConfiguration, location_name: "RoutingEndpointConfiguration"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecifications"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:admin_username, Shapes::ShapeRef.new(shape: String, location_name: "AdminUsername"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:admin_user_password, Shapes::ShapeRef.new(shape: SensitiveString, location_name: "AdminUserPassword"))
+    RestoreDBClusterGroupFromSnapshotMessage.add_member(:db_cluster_group_snapshot_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotIdentifier, required: true, location_name: "DBClusterGroupSnapshotIdentifier"))
+    RestoreDBClusterGroupFromSnapshotMessage.struct_class = Types::RestoreDBClusterGroupFromSnapshotMessage
+
+    RestoreDBClusterGroupFromSnapshotResult.add_member(:db_cluster_group, Shapes::ShapeRef.new(shape: DBClusterGroup, location_name: "DBClusterGroup"))
+    RestoreDBClusterGroupFromSnapshotResult.struct_class = Types::RestoreDBClusterGroupFromSnapshotResult
+
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, required: true, location_name: "DBClusterGroupIdentifier"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:member_cluster_provisioning_configuration, Shapes::ShapeRef.new(shape: MemberClusterProvisioningConfiguration, location_name: "MemberClusterProvisioningConfiguration"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:member_cluster_overrides, Shapes::ShapeRef.new(shape: MemberClusterOverrideList, location_name: "MemberClusterOverrides"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:preferred_maintenance_window, Shapes::ShapeRef.new(shape: MaintenanceWindow, location_name: "PreferredMaintenanceWindow"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:copy_tags_to_snapshot, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "CopyTagsToSnapshot"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:preferred_backup_window, Shapes::ShapeRef.new(shape: BackupWindow, location_name: "PreferredBackupWindow"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:backup_retention_period, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "BackupRetentionPeriod"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:deletion_protection, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "DeletionProtection"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:enable_routing, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableRouting"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:routing_endpoint_configuration, Shapes::ShapeRef.new(shape: RoutingEndpointConfiguration, location_name: "RoutingEndpointConfiguration"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:tag_specifications, Shapes::ShapeRef.new(shape: TagSpecificationList, location_name: "TagSpecifications"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:admin_username, Shapes::ShapeRef.new(shape: String, location_name: "AdminUsername"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:admin_user_password, Shapes::ShapeRef.new(shape: SensitiveString, location_name: "AdminUserPassword"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:source_db_cluster_group_identifier, Shapes::ShapeRef.new(shape: DBClusterGroupIdentifier, location_name: "SourceDBClusterGroupIdentifier"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:source_db_cluster_group_resource_id, Shapes::ShapeRef.new(shape: DBClusterGroupResourceId, location_name: "SourceDBClusterGroupResourceId"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:restore_to_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "RestoreToTime"))
+    RestoreDBClusterGroupToPointInTimeMessage.add_member(:use_latest_restorable_time, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "UseLatestRestorableTime"))
+    RestoreDBClusterGroupToPointInTimeMessage.struct_class = Types::RestoreDBClusterGroupToPointInTimeMessage
+
+    RestoreDBClusterGroupToPointInTimeResult.add_member(:db_cluster_group, Shapes::ShapeRef.new(shape: DBClusterGroup, location_name: "DBClusterGroup"))
+    RestoreDBClusterGroupToPointInTimeResult.struct_class = Types::RestoreDBClusterGroupToPointInTimeResult
 
     RestoreDBClusterToPointInTimeMessage.add_member(:db_cluster_identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBClusterIdentifier"))
     RestoreDBClusterToPointInTimeMessage.add_member(:restore_type, Shapes::ShapeRef.new(shape: String, location_name: "RestoreType"))
@@ -4207,6 +4861,7 @@ module Aws::RDS
     RestoreDBClusterToPointInTimeMessage.add_member(:enable_vpc_networking, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableVPCNetworking"))
     RestoreDBClusterToPointInTimeMessage.add_member(:enable_internet_access_gateway, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "EnableInternetAccessGateway"))
     RestoreDBClusterToPointInTimeMessage.add_member(:associated_roles, Shapes::ShapeRef.new(shape: DBClusterAssociatedRoles, location_name: "AssociatedRoles"))
+    RestoreDBClusterToPointInTimeMessage.add_member(:data_group_restore_configurations, Shapes::ShapeRef.new(shape: DataGroupRestoreConfigurationList, location_name: "DataGroupRestoreConfigurations"))
     RestoreDBClusterToPointInTimeMessage.struct_class = Types::RestoreDBClusterToPointInTimeMessage
 
     RestoreDBClusterToPointInTimeResult.add_member(:db_cluster, Shapes::ShapeRef.new(shape: DBCluster, location_name: "DBCluster"))
@@ -4388,6 +5043,11 @@ module Aws::RDS
     RestoreWindow.add_member(:latest_time, Shapes::ShapeRef.new(shape: TStamp, location_name: "LatestTime"))
     RestoreWindow.struct_class = Types::RestoreWindow
 
+    ResyncIntegrationMessage.add_member(:integration_identifier, Shapes::ShapeRef.new(shape: IntegrationIdentifier, required: true, location_name: "IntegrationIdentifier"))
+    ResyncIntegrationMessage.add_member(:tables, Shapes::ShapeRef.new(shape: TableIdentifierList, location_name: "Tables"))
+    ResyncIntegrationMessage.add_member(:full_resync, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "FullResync"))
+    ResyncIntegrationMessage.struct_class = Types::ResyncIntegrationMessage
+
     RevokeDBSecurityGroupIngressMessage.add_member(:db_security_group_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "DBSecurityGroupName"))
     RevokeDBSecurityGroupIngressMessage.add_member(:cidrip, Shapes::ShapeRef.new(shape: String, location_name: "CIDRIP"))
     RevokeDBSecurityGroupIngressMessage.add_member(:ec2_security_group_name, Shapes::ShapeRef.new(shape: String, location_name: "EC2SecurityGroupName"))
@@ -4397,6 +5057,26 @@ module Aws::RDS
 
     RevokeDBSecurityGroupIngressResult.add_member(:db_security_group, Shapes::ShapeRef.new(shape: DBSecurityGroup, location_name: "DBSecurityGroup"))
     RevokeDBSecurityGroupIngressResult.struct_class = Types::RevokeDBSecurityGroupIngressResult
+
+    RoutingEndpointConfiguration.add_member(:vpc_subnet_ids, Shapes::ShapeRef.new(shape: SubnetIdentifierList, location_name: "VpcSubnetIds"))
+    RoutingEndpointConfiguration.add_member(:vpc_security_group_ids, Shapes::ShapeRef.new(shape: VpcSecurityGroupIdList, location_name: "VpcSecurityGroupIds"))
+    RoutingEndpointConfiguration.add_member(:network_type, Shapes::ShapeRef.new(shape: EndpointNetworkType, location_name: "NetworkType"))
+    RoutingEndpointConfiguration.add_member(:parameters, Shapes::ShapeRef.new(shape: RoutingEndpointConfigurationParameterMap, location_name: "Parameters"))
+    RoutingEndpointConfiguration.struct_class = Types::RoutingEndpointConfiguration
+
+    RoutingEndpointConfigurationInfo.add_member(:vpc_subnet_ids, Shapes::ShapeRef.new(shape: SubnetIdentifierList, location_name: "VpcSubnetIds"))
+    RoutingEndpointConfigurationInfo.add_member(:vpc_security_group_ids, Shapes::ShapeRef.new(shape: VpcSecurityGroupIdList, location_name: "VpcSecurityGroupIds"))
+    RoutingEndpointConfigurationInfo.add_member(:network_type, Shapes::ShapeRef.new(shape: EndpointNetworkType, location_name: "NetworkType"))
+    RoutingEndpointConfigurationInfo.add_member(:status, Shapes::ShapeRef.new(shape: RoutingEndpointStatus, location_name: "Status"))
+    RoutingEndpointConfigurationInfo.add_member(:endpoint, Shapes::ShapeRef.new(shape: String, location_name: "Endpoint"))
+    RoutingEndpointConfigurationInfo.add_member(:reader_endpoint, Shapes::ShapeRef.new(shape: String, location_name: "ReaderEndpoint"))
+    RoutingEndpointConfigurationInfo.add_member(:port, Shapes::ShapeRef.new(shape: IntegerOptional, location_name: "Port"))
+    RoutingEndpointConfigurationInfo.add_member(:vpc_id, Shapes::ShapeRef.new(shape: String, location_name: "VpcId"))
+    RoutingEndpointConfigurationInfo.add_member(:parameters, Shapes::ShapeRef.new(shape: RoutingEndpointConfigurationParameterMap, location_name: "Parameters"))
+    RoutingEndpointConfigurationInfo.struct_class = Types::RoutingEndpointConfigurationInfo
+
+    RoutingEndpointConfigurationParameterMap.key = Shapes::ShapeRef.new(shape: String)
+    RoutingEndpointConfigurationParameterMap.value = Shapes::ShapeRef.new(shape: String)
 
     SNSInvalidTopicFault.struct_class = Types::SNSInvalidTopicFault
 
@@ -4616,6 +5296,8 @@ module Aws::RDS
     SwitchoverReadReplicaResult.add_member(:db_instance, Shapes::ShapeRef.new(shape: DBInstance, location_name: "DBInstance"))
     SwitchoverReadReplicaResult.struct_class = Types::SwitchoverReadReplicaResult
 
+    TableIdentifierList.member = Shapes::ShapeRef.new(shape: TableIdentifier)
+
     Tag.add_member(:key, Shapes::ShapeRef.new(shape: String, location_name: "Key"))
     Tag.add_member(:value, Shapes::ShapeRef.new(shape: String, location_name: "Value"))
     Tag.struct_class = Types::Tag
@@ -4695,6 +5377,7 @@ module Aws::RDS
     UpgradeTarget.add_member(:supports_limitless_database, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "SupportsLimitlessDatabase"))
     UpgradeTarget.add_member(:supports_local_write_forwarding, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "SupportsLocalWriteForwarding"))
     UpgradeTarget.add_member(:supports_integrations, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "SupportsIntegrations"))
+    UpgradeTarget.add_member(:supports_data_groups, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "SupportsDataGroups"))
     UpgradeTarget.struct_class = Types::UpgradeTarget
 
     UserAuthConfig.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
@@ -4777,6 +5460,19 @@ module Aws::RDS
         "xmlNamespace" => "http://rds.amazonaws.com/doc/2014-10-31/",
       }
 
+      api.add_operation(:add_db_cluster_to_db_cluster_group, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AddDBClusterToDBClusterGroup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AddDBClusterToDBClusterGroupMessage)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupMemberQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterGroupStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+      end)
+
       api.add_operation(:add_role_to_db_cluster, Seahorse::Model::Operation.new.tap do |o|
         o.name = "AddRoleToDBCluster"
         o.http_method = "POST"
@@ -4826,12 +5522,17 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: DBProxyEndpointNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterEndpointStateFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBInstanceStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBShardGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBInstanceNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBProxyTargetGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
         o.errors << Shapes::ShapeRef.new(shape: DBCapacityReservationNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: BranchNotFoundFault)
       end)
 
       api.add_operation(:apply_pending_maintenance_action, Seahorse::Model::Operation.new.tap do |o|
@@ -4842,6 +5543,7 @@ module Aws::RDS
         o.output = Shapes::ShapeRef.new(shape: ApplyPendingMaintenanceActionResult)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterGroupStateFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBInstanceStateFault)
       end)
 
@@ -4968,6 +5670,23 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: DBClusterQuotaExceededFault)
       end)
 
+      api.add_operation(:create_branch, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateBranch"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateBranchMessage)
+        o.output = Shapes::ShapeRef.new(shape: CreateBranchResult)
+        o.errors << Shapes::ShapeRef.new(shape: BranchQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidBranchSourceFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidVPCNetworkStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidBranchStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: BranchAlreadyExistsFault)
+        o.errors << Shapes::ShapeRef.new(shape: InsufficientCapacityFault)
+        o.errors << Shapes::ShapeRef.new(shape: BranchNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+      end)
+
       api.add_operation(:create_custom_db_engine_version, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateCustomDBEngineVersion"
         o.http_method = "POST"
@@ -5040,6 +5759,30 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBInstanceStateFault)
         o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+      end)
+
+      api.add_operation(:create_db_cluster_group, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateDBClusterGroup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateDBClusterGroupMessage)
+        o.output = Shapes::ShapeRef.new(shape: CreateDBClusterGroupResult)
+        o.errors << Shapes::ShapeRef.new(shape: InsufficientAvailableIPsInSubnetFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAlreadyExistsFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidSubnet)
+      end)
+
+      api.add_operation(:create_db_cluster_group_snapshot, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateDBClusterGroupSnapshot"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateDBClusterGroupSnapshotMessage)
+        o.output = Shapes::ShapeRef.new(shape: CreateDBClusterGroupSnapshotResult)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotAlreadyExistsFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterGroupStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupNotFoundFault)
       end)
 
       api.add_operation(:create_db_cluster_parameter_group, Seahorse::Model::Operation.new.tap do |o|
@@ -5218,6 +5961,22 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: InvalidSubnet)
       end)
 
+      api.add_operation(:create_data_group, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateDataGroup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateDataGroupMessage)
+        o.output = Shapes::ShapeRef.new(shape: CreateDataGroupResult)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupNameInUseFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupEndpointNameRequiredFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupEndpointQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: KMSKeyNotAccessibleFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupEndpointAlreadyExistsFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+      end)
+
       api.add_operation(:create_event_subscription, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateEventSubscription"
         o.http_method = "POST"
@@ -5294,6 +6053,17 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: BlueGreenDeploymentNotFoundFault)
       end)
 
+      api.add_operation(:delete_branch, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteBranch"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteBranchMessage)
+        o.output = Shapes::ShapeRef.new(shape: DeleteBranchResult)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidBranchStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: BranchNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+      end)
+
       api.add_operation(:delete_custom_db_engine_version, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteCustomDBEngineVersion"
         o.http_method = "POST"
@@ -5339,6 +6109,36 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: DBClusterEndpointNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterEndpointStateFault)
+      end)
+
+      api.add_operation(:delete_db_cluster_group, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteDBClusterGroup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteDBClusterGroupMessage)
+        o.output = Shapes::ShapeRef.new(shape: DeleteDBClusterGroupResult)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterGroupStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupNotFoundFault)
+      end)
+
+      api.add_operation(:delete_db_cluster_group_automated_backup, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteDBClusterGroupAutomatedBackup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteDBClusterGroupAutomatedBackupMessage)
+        o.output = Shapes::ShapeRef.new(shape: DeleteDBClusterGroupAutomatedBackupResult)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterGroupAutomatedBackupStateFault)
+      end)
+
+      api.add_operation(:delete_db_cluster_group_snapshot, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteDBClusterGroupSnapshot"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteDBClusterGroupSnapshotMessage)
+        o.output = Shapes::ShapeRef.new(shape: DeleteDBClusterGroupSnapshotResult)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterGroupSnapshotStateFault)
       end)
 
       api.add_operation(:delete_db_cluster_parameter_group, Seahorse::Model::Operation.new.tap do |o|
@@ -5458,6 +6258,17 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: DBSubnetGroupNotFoundFault)
       end)
 
+      api.add_operation(:delete_data_group, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteDataGroup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteDataGroupMessage)
+        o.output = Shapes::ShapeRef.new(shape: DeleteDataGroupResult)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDataGroupStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupNotFoundFault)
+      end)
+
       api.add_operation(:delete_event_subscription, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteEventSubscription"
         o.http_method = "POST"
@@ -5546,6 +6357,22 @@ module Aws::RDS
         )
       end)
 
+      api.add_operation(:describe_branches, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeBranches"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeBranchesMessage)
+        o.output = Shapes::ShapeRef.new(shape: DescribeBranchesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: BranchNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_records",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
       api.add_operation(:describe_certificates, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DescribeCertificates"
         o.http_method = "POST"
@@ -5622,6 +6449,66 @@ module Aws::RDS
         )
       end)
 
+      api.add_operation(:describe_db_cluster_group_automated_backup_members, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeDBClusterGroupAutomatedBackupMembers"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeDBClusterGroupAutomatedBackupMembersMessage)
+        o.output = Shapes::ShapeRef.new(shape: DescribeDBClusterGroupAutomatedBackupMembersResponse)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupNotFoundFault)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_records",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_db_cluster_group_automated_backups, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeDBClusterGroupAutomatedBackups"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeDBClusterGroupAutomatedBackupsMessage)
+        o.output = Shapes::ShapeRef.new(shape: DescribeDBClusterGroupAutomatedBackupsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupNotFoundFault)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_records",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_db_cluster_group_snapshots, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeDBClusterGroupSnapshots"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeDBClusterGroupSnapshotsMessage)
+        o.output = Shapes::ShapeRef.new(shape: DescribeDBClusterGroupSnapshotsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotNotFoundFault)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_records",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_db_cluster_groups, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeDBClusterGroups"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeDBClusterGroupsMessage)
+        o.output = Shapes::ShapeRef.new(shape: DescribeDBClusterGroupsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupNotFoundFault)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_records",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
       api.add_operation(:describe_db_cluster_parameter_groups, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DescribeDBClusterParameterGroups"
         o.http_method = "POST"
@@ -5659,6 +6546,22 @@ module Aws::RDS
         o.input = Shapes::ShapeRef.new(shape: DescribeDBClusterSnapshotAttributesMessage)
         o.output = Shapes::ShapeRef.new(shape: DescribeDBClusterSnapshotAttributesResult)
         o.errors << Shapes::ShapeRef.new(shape: DBClusterSnapshotNotFoundFault)
+      end)
+
+      api.add_operation(:describe_db_cluster_snapshot_data_groups, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeDBClusterSnapshotDataGroups"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeDBClusterSnapshotDataGroupsMessage)
+        o.output = Shapes::ShapeRef.new(shape: DescribeDBClusterSnapshotDataGroupsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterSnapshotNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterSnapshotDataGroupNotFoundFault)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_records",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
       end)
 
       api.add_operation(:describe_db_cluster_snapshots, Seahorse::Model::Operation.new.tap do |o|
@@ -5946,6 +6849,38 @@ module Aws::RDS
         o.input = Shapes::ShapeRef.new(shape: DescribeDBSubnetGroupsMessage)
         o.output = Shapes::ShapeRef.new(shape: DBSubnetGroupMessage)
         o.errors << Shapes::ShapeRef.new(shape: DBSubnetGroupNotFoundFault)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_records",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_data_group_restore_windows, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeDataGroupRestoreWindows"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeDataGroupRestoreWindowsMessage)
+        o.output = Shapes::ShapeRef.new(shape: DescribeDataGroupRestoreWindowsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterAutomatedBackupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupRestoreWindowNotFoundFault)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_records",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
+      api.add_operation(:describe_data_groups, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DescribeDataGroups"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DescribeDataGroupsMessage)
+        o.output = Shapes::ShapeRef.new(shape: DescribeDataGroupsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_records",
           tokens: {
@@ -6279,11 +7214,16 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: BlueGreenDeploymentNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBSnapshotNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBProxyEndpointNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBShardGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBInstanceNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBProxyTargetGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBCapacityReservationNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: BranchNotFoundFault)
       end)
 
       api.add_operation(:modify_activity_stream, Seahorse::Model::Operation.new.tap do |o|
@@ -6379,6 +7319,19 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterEndpointStateFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBInstanceStateFault)
+      end)
+
+      api.add_operation(:modify_db_cluster_group, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ModifyDBClusterGroup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ModifyDBClusterGroupMessage)
+        o.output = Shapes::ShapeRef.new(shape: ModifyDBClusterGroupResult)
+        o.errors << Shapes::ShapeRef.new(shape: InsufficientAvailableIPsInSubnetFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterGroupStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAlreadyExistsFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidSubnet)
       end)
 
       api.add_operation(:modify_db_cluster_parameter_group, Seahorse::Model::Operation.new.tap do |o|
@@ -6533,6 +7486,21 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: InvalidSubnet)
       end)
 
+      api.add_operation(:modify_data_group, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ModifyDataGroup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ModifyDataGroupMessage)
+        o.output = Shapes::ShapeRef.new(shape: ModifyDataGroupResult)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDataGroupStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupEndpointNameRequiredFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupEndpointQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupEndpointAlreadyExistsFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+      end)
+
       api.add_operation(:modify_event_subscription, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ModifyEventSubscription"
         o.http_method = "POST"
@@ -6592,6 +7560,22 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: TenantDatabaseAlreadyExistsFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBInstanceStateFault)
         o.errors << Shapes::ShapeRef.new(shape: KMSKeyNotAccessibleFault)
+      end)
+
+      api.add_operation(:move_data_group, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "MoveDataGroup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: MoveDataGroupMessage)
+        o.output = Shapes::ShapeRef.new(shape: MoveDataGroupResult)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDataGroupStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupNameInUseFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupEndpointQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: KMSKeyNotAccessibleFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
       end)
 
       api.add_operation(:promote_read_replica, Seahorse::Model::Operation.new.tap do |o|
@@ -6674,6 +7658,18 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
       end)
 
+      api.add_operation(:remove_db_cluster_from_db_cluster_group, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "RemoveDBClusterFromDBClusterGroup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: RemoveDBClusterFromDBClusterGroupMessage)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterGroupStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+      end)
+
       api.add_operation(:remove_from_global_cluster, Seahorse::Model::Operation.new.tap do |o|
         o.name = "RemoveFromGlobalCluster"
         o.http_method = "POST"
@@ -6733,12 +7729,17 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: DBProxyEndpointNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterEndpointStateFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBInstanceStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBShardGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBClusterNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBInstanceNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBProxyTargetGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterStateFault)
         o.errors << Shapes::ShapeRef.new(shape: DBCapacityReservationNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DataGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: BranchNotFoundFault)
       end)
 
       api.add_operation(:reset_db_cluster_parameter_group, Seahorse::Model::Operation.new.tap do |o|
@@ -6815,6 +7816,45 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: DBClusterRoleQuotaExceededFault)
         o.errors << Shapes::ShapeRef.new(shape: DBSubnetGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRestoreFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterQuotaExceededFault)
+      end)
+
+      api.add_operation(:restore_db_cluster_group_from_snapshot, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "RestoreDBClusterGroupFromSnapshot"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: RestoreDBClusterGroupFromSnapshotMessage)
+        o.output = Shapes::ShapeRef.new(shape: RestoreDBClusterGroupFromSnapshotResult)
+        o.errors << Shapes::ShapeRef.new(shape: InsufficientAvailableIPsInSubnetFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidVPCNetworkStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterAlreadyExistsFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAlreadyExistsFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBSubnetGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: KMSKeyNotAccessibleFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupSnapshotNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidSubnet)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterGroupSnapshotStateFault)
+      end)
+
+      api.add_operation(:restore_db_cluster_group_to_point_in_time, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "RestoreDBClusterGroupToPointInTime"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: RestoreDBClusterGroupToPointInTimeMessage)
+        o.output = Shapes::ShapeRef.new(shape: RestoreDBClusterGroupToPointInTimeResult)
+        o.errors << Shapes::ShapeRef.new(shape: InsufficientAvailableIPsInSubnetFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAlreadyExistsFault)
+        o.errors << Shapes::ShapeRef.new(shape: KMSKeyNotAccessibleFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidSubnet)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupQuotaExceededFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterGroupAutomatedBackupNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidVPCNetworkStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBClusterAlreadyExistsFault)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidDBClusterGroupStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: DBSubnetGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: DBClusterQuotaExceededFault)
       end)
 
@@ -6949,6 +7989,17 @@ module Aws::RDS
         o.errors << Shapes::ShapeRef.new(shape: PointInTimeRestoreNotEnabledFault)
         o.errors << Shapes::ShapeRef.new(shape: DBSubnetGroupNotFoundFault)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRestoreFault)
+      end)
+
+      api.add_operation(:resync_integration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ResyncIntegration"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ResyncIntegrationMessage)
+        o.output = Shapes::ShapeRef.new(shape: Integration)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidIntegrationStateFault)
+        o.errors << Shapes::ShapeRef.new(shape: IntegrationNotFoundFault)
+        o.errors << Shapes::ShapeRef.new(shape: IntegrationConflictOperationFault)
       end)
 
       api.add_operation(:revoke_db_security_group_ingress, Seahorse::Model::Operation.new.tap do |o|

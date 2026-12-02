@@ -49,6 +49,37 @@ module Aws
       supported_engine_modes: Array[::String]?
     }
 
+      type member_cluster_provisioning_configuration = {
+      copy_tags_to_snapshot: bool?,
+      db_subnet_group_name: ::String?,
+      deletion_protection: bool?,
+      engine_lifecycle_support: ::String?,
+      kms_key_id: ::String?,
+      tags: Array[
+        {
+          key: ::String?,
+          value: ::String?
+        }
+      ]?,
+      tag_specifications: Array[
+        {
+          resource_type: ::String?,
+          tags: Array[
+            {
+              key: ::String?,
+              value: ::String?
+            }
+          ]?
+        }
+      ]?
+    }
+
+      type member_cluster_override = {
+      source_db_cluster_resource_id: ::String,
+      db_cluster_identifier: ::String?,
+      provisioning_configuration: Params::member_cluster_provisioning_configuration?
+    }
+
     end
   end
 end

@@ -741,6 +741,76 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Associates an AWS account with a network scope as a principal. The
+    # network scope must be in the `AVAILABLE` state, and the account can't
+    # already be a principal of the network scope in any state. To associate
+    # a principal again, disassociate it and wait until
+    # `ListNetworkScopePrincipals` no longer returns it. The principal is
+    # returned in a transitional state. To track it, call
+    # `ListNetworkScopePrincipals`. An association becomes `ASSOCIATED` or
+    # `FAILED`. A disassociated principal is removed and is no longer
+    # returned.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope to associate the principal with.
+    #
+    # @option params [required, String] :principal
+    #   The 12-digit ID of the AWS account to associate with the network
+    #   scope.
+    #
+    # @return [Types::AssociateNetworkScopePrincipalResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::AssociateNetworkScopePrincipalResponse#network_scope_id #network_scope_id} => String
+    #   * {Types::AssociateNetworkScopePrincipalResponse#principal #principal} => String
+    #   * {Types::AssociateNetworkScopePrincipalResponse#principal_regions #principal_regions} => Array&lt;String&gt;
+    #   * {Types::AssociateNetworkScopePrincipalResponse#state #state} => String
+    #   * {Types::AssociateNetworkScopePrincipalResponse#state_reason #state_reason} => Types::NetworkScopePrincipalStateReason
+    #
+    #
+    # @example Example: Example – Associating an account with a network scope
+    #
+    #   resp = client.associate_network_scope_principal({
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #     principal: "444455556666", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #     principal: "444455556666", 
+    #     principal_regions: [
+    #       "us-east-1", 
+    #       "us-west-2", 
+    #     ], 
+    #     state: "ASSOCIATING", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_network_scope_principal({
+    #     network_scope_id: "NetworkScopeId", # required
+    #     principal: "Principal", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope_id #=> String
+    #   resp.principal #=> String
+    #   resp.principal_regions #=> Array
+    #   resp.principal_regions[0] #=> String
+    #   resp.state #=> String, one of "ASSOCIATING", "ASSOCIATED", "FAILED", "DISASSOCIATING", "DISASSOCIATED", "INACTIVE"
+    #   resp.state_reason.code #=> String, one of "ORGANIZATION_ACCESS_LOST", "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NOT_IN_OWNER_ORGANIZATION", "ORGANIZATIONAL_UNIT_DELETED", "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE", "REGION_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED"
+    #   resp.state_reason.message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipal AWS API Documentation
+    #
+    # @overload associate_network_scope_principal(params = {})
+    # @param [Hash] params ({})
+    def associate_network_scope_principal(params = {}, options = {})
+      req = build_request(:associate_network_scope_principal, params)
+      req.send_request(options)
+    end
+
     # Associates a transit gateway Connect peer with a device, and
     # optionally, with a link. If you specify a link, it must be associated
     # with the specified device.
@@ -1634,6 +1704,122 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def create_link(params = {}, options = {})
       req = build_request(:create_link, params)
+      req.send_request(options)
+    end
+
+    # Creates a network scope for AWS Ops Agent for networking. A network
+    # scope defines the AWS accounts and Regions that AWS Ops Agent for
+    # networking analyzes.
+    #
+    # The network scope starts in the `PENDING` state and moves to
+    # `AVAILABLE` when it's ready, or to `FAILED` if a prerequisite is
+    # missing. To associate accounts with it, call
+    # `AssociateNetworkScopePrincipal`.
+    #
+    # @option params [required, String] :name
+    #   The name of the network scope. The name can be up to 128 characters
+    #   long and can contain letters, numbers, and spaces, as well as the
+    #   following characters: . \_ : / + = @ -
+    #
+    # @option params [required, String] :access_mode
+    #   How the network scope admits principals. Each principal must be the ID
+    #   of an AWS account that has the AWS Network Manager service-linked
+    #   role. With `ACCOUNTS`, the account can be any AWS account. With
+    #   `ORGANIZATIONS`, the account that owns the network scope must be the
+    #   management account or a delegated administrator for AWS Network
+    #   Manager in its organization, and each principal must be an active
+    #   member account of that organization. A delegated administrator can't
+    #   add the management account. You choose the access mode when you create
+    #   the network scope, and you can't change it.
+    #
+    # @option params [required, Array<String>] :network_scope_regions
+    #   The AWS Regions that the network scope covers. Each Region must be one
+    #   where AWS Ops Agent for networking is available and can appear only
+    #   once.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to apply to the resource during creation.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If you retry within 8 hours with the same
+    #   client token and the same parameters, the operation returns the
+    #   network scope that the first request created. If that network scope no
+    #   longer exists, the operation returns `ConflictException`, and you need
+    #   a new client token. If you reuse a client token with different
+    #   parameters, the operation returns `ValidationException`. If you don't
+    #   specify a client token, the AWS SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateNetworkScopeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateNetworkScopeResponse#network_scope #network_scope} => Types::NetworkScope
+    #
+    #
+    # @example Example: Example – Creating a network scope
+    #
+    #   resp = client.create_network_scope({
+    #     access_mode: "ACCOUNTS", 
+    #     client_token: "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #     name: "production-network", 
+    #     network_scope_regions: [
+    #       "us-east-1", 
+    #       "us-west-2", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope: {
+    #       access_mode: "ACCOUNTS", 
+    #       created_at: Time.parse("2026-12-02T17:00:00Z"), 
+    #       name: "production-network", 
+    #       network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0", 
+    #       network_scope_id: "network-scope-0123456789abcdef0", 
+    #       network_scope_regions: [
+    #         "us-east-1", 
+    #         "us-west-2", 
+    #       ], 
+    #       state: "PENDING", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_network_scope({
+    #     name: "ResourceName", # required
+    #     access_mode: "ACCOUNTS", # required, accepts ACCOUNTS, ORGANIZATIONS
+    #     network_scope_regions: ["ExternalRegionCode"], # required
+    #     tags: [
+    #       {
+    #         key: "TagKey",
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope.network_scope_id #=> String
+    #   resp.network_scope.network_scope_arn #=> String
+    #   resp.network_scope.name #=> String
+    #   resp.network_scope.access_mode #=> String, one of "ACCOUNTS", "ORGANIZATIONS"
+    #   resp.network_scope.network_scope_regions #=> Array
+    #   resp.network_scope.network_scope_regions[0] #=> String
+    #   resp.network_scope.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "FAILED"
+    #   resp.network_scope.state_reason.code #=> String, one of "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "PRINCIPALS_NOT_FULLY_COVERED"
+    #   resp.network_scope.state_reason.message #=> String
+    #   resp.network_scope.created_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScope AWS API Documentation
+    #
+    # @overload create_network_scope(params = {})
+    # @param [Hash] params ({})
+    def create_network_scope(params = {}, options = {})
+      req = build_request(:create_network_scope, params)
       req.send_request(options)
     end
 
@@ -2753,6 +2939,9 @@ module Aws::NetworkManager
     #   resp.core_network_policy.policy_errors[0].message #=> String
     #   resp.core_network_policy.policy_errors[0].path #=> String
     #   resp.core_network_policy.policy_document #=> String
+    #   resp.core_network_policy.dry_run_state #=> String, one of "PENDING", "AVAILABLE", "STALE", "FAILED"
+    #   resp.core_network_policy.dry_run_updated_at #=> Time
+    #   resp.core_network_policy.dry_run_failure_reason #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteCoreNetworkPolicyVersion AWS API Documentation
     #
@@ -2929,6 +3118,73 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def delete_link(params = {}, options = {})
       req = build_request(:delete_link, params)
+      req.send_request(options)
+    end
+
+    # Deletes a network scope. You can delete a network scope that is in the
+    # `AVAILABLE`, `UPDATING`, or `FAILED` state. The response returns the
+    # network scope in the `DELETING` state. `GetNetworkScope` and
+    # `ListNetworkScopes` return the network scope while it's being deleted
+    # and for 2 hours after it's deleted. This operation is idempotent: if
+    # the network scope is already `DELETING`, or it became `DELETED` less
+    # than 2 hours ago, the operation returns it unchanged. After that, the
+    # operation returns `ResourceNotFoundException`.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope to delete.
+    #
+    # @return [Types::DeleteNetworkScopeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteNetworkScopeResponse#network_scope #network_scope} => Types::NetworkScope
+    #
+    #
+    # @example Example: Example – Deleting a network scope
+    #
+    #   resp = client.delete_network_scope({
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope: {
+    #       access_mode: "ACCOUNTS", 
+    #       created_at: Time.parse("2026-12-02T17:00:00Z"), 
+    #       name: "production-network", 
+    #       network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0", 
+    #       network_scope_id: "network-scope-0123456789abcdef0", 
+    #       network_scope_regions: [
+    #         "us-east-1", 
+    #         "us-west-2", 
+    #       ], 
+    #       state: "DELETING", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_network_scope({
+    #     network_scope_id: "NetworkScopeId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope.network_scope_id #=> String
+    #   resp.network_scope.network_scope_arn #=> String
+    #   resp.network_scope.name #=> String
+    #   resp.network_scope.access_mode #=> String, one of "ACCOUNTS", "ORGANIZATIONS"
+    #   resp.network_scope.network_scope_regions #=> Array
+    #   resp.network_scope.network_scope_regions[0] #=> String
+    #   resp.network_scope.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "FAILED"
+    #   resp.network_scope.state_reason.code #=> String, one of "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "PRINCIPALS_NOT_FULLY_COVERED"
+    #   resp.network_scope.state_reason.message #=> String
+    #   resp.network_scope.created_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScope AWS API Documentation
+    #
+    # @overload delete_network_scope(params = {})
+    # @param [Hash] params ({})
+    def delete_network_scope(params = {}, options = {})
+      req = build_request(:delete_network_scope, params)
       req.send_request(options)
     end
 
@@ -3424,6 +3680,68 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def disassociate_link(params = {}, options = {})
       req = build_request(:disassociate_link, params)
+      req.send_request(options)
+    end
+
+    # Disassociates a principal from a network scope. The network scope must
+    # be in the `AVAILABLE` state. This operation is idempotent: if the
+    # principal is already `DISASSOCIATING`, the operation returns it
+    # unchanged. When the removal is complete, the principal is deleted, and
+    # later requests return `ResourceNotFoundException`. The principal is
+    # returned in a transitional state. To track it, call
+    # `ListNetworkScopePrincipals`. An association becomes `ASSOCIATED` or
+    # `FAILED`. A disassociated principal is removed and is no longer
+    # returned.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope to disassociate the principal from.
+    #
+    # @option params [required, String] :principal
+    #   The principal to disassociate.
+    #
+    # @return [Types::DisassociateNetworkScopePrincipalResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DisassociateNetworkScopePrincipalResponse#network_scope_id #network_scope_id} => String
+    #   * {Types::DisassociateNetworkScopePrincipalResponse#principal #principal} => String
+    #   * {Types::DisassociateNetworkScopePrincipalResponse#state #state} => String
+    #   * {Types::DisassociateNetworkScopePrincipalResponse#state_reason #state_reason} => Types::NetworkScopePrincipalStateReason
+    #
+    #
+    # @example Example: Example – Disassociating an account from a network scope
+    #
+    #   resp = client.disassociate_network_scope_principal({
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #     principal: "444455556666", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #     principal: "444455556666", 
+    #     state: "DISASSOCIATING", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disassociate_network_scope_principal({
+    #     network_scope_id: "NetworkScopeId", # required
+    #     principal: "Principal", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope_id #=> String
+    #   resp.principal #=> String
+    #   resp.state #=> String, one of "ASSOCIATING", "ASSOCIATED", "FAILED", "DISASSOCIATING", "DISASSOCIATED", "INACTIVE"
+    #   resp.state_reason.code #=> String, one of "ORGANIZATION_ACCESS_LOST", "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NOT_IN_OWNER_ORGANIZATION", "ORGANIZATIONAL_UNIT_DELETED", "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE", "REGION_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED"
+    #   resp.state_reason.message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipal AWS API Documentation
+    #
+    # @overload disassociate_network_scope_principal(params = {})
+    # @param [Hash] params ({})
+    def disassociate_network_scope_principal(params = {}, options = {})
+      req = build_request(:disassociate_network_scope_principal, params)
       req.send_request(options)
     end
 
@@ -4100,6 +4418,9 @@ module Aws::NetworkManager
     #   resp.core_network_policy.policy_errors[0].message #=> String
     #   resp.core_network_policy.policy_errors[0].path #=> String
     #   resp.core_network_policy.policy_document #=> String
+    #   resp.core_network_policy.dry_run_state #=> String, one of "PENDING", "AVAILABLE", "STALE", "FAILED"
+    #   resp.core_network_policy.dry_run_updated_at #=> Time
+    #   resp.core_network_policy.dry_run_failure_reason #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetCoreNetworkPolicy AWS API Documentation
     #
@@ -4813,7 +5134,7 @@ module Aws::NetworkManager
     #     subnet_of_matches: ["ConstrainedString"],
     #     supernet_of_matches: ["ConstrainedString"],
     #     prefix_list_ids: ["ConstrainedString"],
-    #     states: ["ACTIVE"], # accepts ACTIVE, BLACKHOLE
+    #     states: ["ACTIVE"], # accepts ACTIVE, BLACKHOLE, PENDING_DEPLOYMENT
     #     types: ["PROPAGATED"], # accepts PROPAGATED, STATIC, SYSTEM
     #     destination_filters: {
     #       "FilterName" => ["FilterValue"],
@@ -4844,8 +5165,10 @@ module Aws::NetworkManager
     #   resp.network_routes[0].destinations[0].resource_type #=> String
     #   resp.network_routes[0].destinations[0].resource_id #=> String
     #   resp.network_routes[0].prefix_list_id #=> String
-    #   resp.network_routes[0].state #=> String, one of "ACTIVE", "BLACKHOLE"
+    #   resp.network_routes[0].state #=> String, one of "ACTIVE", "BLACKHOLE", "PENDING_DEPLOYMENT"
     #   resp.network_routes[0].type #=> String, one of "PROPAGATED", "STATIC", "SYSTEM"
+    #   resp.network_routes[0].is_overlapping_route #=> Boolean
+    #   resp.network_routes[0].dry_run_change_state #=> String, one of "ADDED", "REMOVED", "UPDATED", "NO_CHANGES"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkRoutes AWS API Documentation
@@ -4854,6 +5177,66 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def get_network_routes(params = {}, options = {})
       req = build_request(:get_network_routes, params)
+      req.send_request(options)
+    end
+
+    # Returns information about a network scope.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope to describe.
+    #
+    # @return [Types::GetNetworkScopeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetNetworkScopeResponse#network_scope #network_scope} => Types::NetworkScope
+    #
+    #
+    # @example Example: Example – Getting a network scope
+    #
+    #   resp = client.get_network_scope({
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope: {
+    #       access_mode: "ACCOUNTS", 
+    #       created_at: Time.parse("2026-12-02T17:00:00Z"), 
+    #       name: "production-network", 
+    #       network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0", 
+    #       network_scope_id: "network-scope-0123456789abcdef0", 
+    #       network_scope_regions: [
+    #         "us-east-1", 
+    #         "us-west-2", 
+    #       ], 
+    #       state: "AVAILABLE", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_network_scope({
+    #     network_scope_id: "NetworkScopeId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope.network_scope_id #=> String
+    #   resp.network_scope.network_scope_arn #=> String
+    #   resp.network_scope.name #=> String
+    #   resp.network_scope.access_mode #=> String, one of "ACCOUNTS", "ORGANIZATIONS"
+    #   resp.network_scope.network_scope_regions #=> Array
+    #   resp.network_scope.network_scope_regions[0] #=> String
+    #   resp.network_scope.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "FAILED"
+    #   resp.network_scope.state_reason.code #=> String, one of "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "PRINCIPALS_NOT_FULLY_COVERED"
+    #   resp.network_scope.state_reason.message #=> String
+    #   resp.network_scope.created_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScope AWS API Documentation
+    #
+    # @overload get_network_scope(params = {})
+    # @param [Hash] params ({})
+    def get_network_scope(params = {}, options = {})
+      req = build_request(:get_network_scope, params)
       req.send_request(options)
     end
 
@@ -6277,6 +6660,174 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Returns the routes that a core network policy version produces in a
+    # segment or network function group at an edge location. Each route
+    # shows how it changes compared to the current routes of the core
+    # network.
+    #
+    # Before you call this operation, use `StartCoreNetworkPolicyDryRun` to
+    # start a dry run of the policy version, and wait for the dry run to
+    # reach the `AVAILABLE` state.
+    #
+    # @option params [required, String] :core_network_id
+    #   The ID of the core network.
+    #
+    # @option params [required, String] :edge_location
+    #   The edge location to return routes for.
+    #
+    # @option params [String] :segment_name
+    #   The name of the segment to return routes for. You must specify either
+    #   `SegmentName` or `NetworkFunctionGroupName`, but not both.
+    #
+    # @option params [String] :network_function_group_name
+    #   The name of the network function group to return routes for. You must
+    #   specify either `SegmentName` or `NetworkFunctionGroupName`, but not
+    #   both.
+    #
+    # @option params [required, Integer] :policy_version_id
+    #   The ID of the policy version that the dry run was started for.
+    #
+    # @option params [Array<String>] :exact_cidr_matches
+    #   The Classless Inter-Domain Routing (CIDR) blocks that the routes must
+    #   exactly match. You can specify up to 10 values.
+    #
+    # @option params [Array<String>] :longest_prefix_matches
+    #   The CIDR blocks for which to return the most specific route (longest
+    #   prefix match). You can specify up to 10 values.
+    #
+    # @option params [Array<String>] :subnet_of_matches
+    #   The CIDR blocks that the CIDR blocks of the routes must be subnets of.
+    #   You can specify up to 10 values.
+    #
+    # @option params [Array<String>] :supernet_of_matches
+    #   The CIDR blocks that the CIDR blocks of the routes must encompass. For
+    #   example, if you specify 10.24.34.0/23, the results include
+    #   10.24.34.0/22. You can specify up to 10 values.
+    #
+    # @option params [Array<String>] :prefix_list_ids
+    #   The IDs of the prefix lists that the routes must belong to. You can
+    #   specify up to 10 values.
+    #
+    # @option params [Array<String>] :states
+    #   The states of the routes to return. You can specify up to 10 values.
+    #
+    # @option params [Array<String>] :types
+    #   The types of the routes to return. You can specify up to 10 values.
+    #
+    # @option params [Hash<String,Array>] :destination_filters
+    #   Filters the routes by destination. Possible values:
+    #   `TRANSIT_GATEWAY_ATTACHMENT_ID`, `RESOURCE_ID`, or `RESOURCE_TYPE`.
+    #   You can specify up to 20 filters, with up to 20 values for each
+    #   filter.
+    #
+    # @option params [Array<String>] :dry_run_change_states
+    #   The change states that the routes must have. For a description of each
+    #   change state, see `NetworkRoute$DryRunChangeState`.
+    #
+    # @option params [Boolean] :is_overlapping_route
+    #   Specifies whether to return only overlapping routes.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListCoreNetworkDryRunRoutesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListCoreNetworkDryRunRoutesResponse#network_routes #network_routes} => Array&lt;Types::NetworkRoute&gt;
+    #   * {Types::ListCoreNetworkDryRunRoutesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing the routes that a dry run adds to a segment
+    #
+    #   resp = client.list_core_network_dry_run_routes({
+    #     core_network_id: "core-network-0123456789abcdef0", 
+    #     dry_run_change_states: [
+    #       "ADDED", 
+    #     ], 
+    #     edge_location: "aa-example-1", 
+    #     max_results: 10, 
+    #     policy_version_id: 2, 
+    #     segment_name: "prod", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_routes: [
+    #       {
+    #         destination_cidr_block: "10.24.34.0/24", 
+    #         destinations: [
+    #           {
+    #             core_network_attachment_id: "attachment-0123456789abcdef0", 
+    #             edge_location: "aa-example-1", 
+    #             resource_id: "vpc-0123456789abcdef0", 
+    #             resource_type: "vpc", 
+    #             segment_name: "prod", 
+    #           }, 
+    #         ], 
+    #         dry_run_change_state: "ADDED", 
+    #         is_overlapping_route: false, 
+    #         state: "ACTIVE", 
+    #         type: "PROPAGATED", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_core_network_dry_run_routes({
+    #     core_network_id: "CoreNetworkId", # required
+    #     edge_location: "ExternalRegionCode", # required
+    #     segment_name: "ConstrainedString",
+    #     network_function_group_name: "ConstrainedString",
+    #     policy_version_id: 1, # required
+    #     exact_cidr_matches: ["ConstrainedString"],
+    #     longest_prefix_matches: ["ConstrainedString"],
+    #     subnet_of_matches: ["ConstrainedString"],
+    #     supernet_of_matches: ["ConstrainedString"],
+    #     prefix_list_ids: ["ConstrainedString"],
+    #     states: ["ACTIVE"], # accepts ACTIVE, BLACKHOLE, PENDING_DEPLOYMENT
+    #     types: ["PROPAGATED"], # accepts PROPAGATED, STATIC, SYSTEM
+    #     destination_filters: {
+    #       "FilterName" => ["FilterValue"],
+    #     },
+    #     dry_run_change_states: ["ADDED"], # accepts ADDED, REMOVED, UPDATED, NO_CHANGES
+    #     is_overlapping_route: false,
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_routes #=> Array
+    #   resp.network_routes[0].destination_cidr_block #=> String
+    #   resp.network_routes[0].destinations #=> Array
+    #   resp.network_routes[0].destinations[0].core_network_attachment_id #=> String
+    #   resp.network_routes[0].destinations[0].transit_gateway_attachment_id #=> String
+    #   resp.network_routes[0].destinations[0].segment_name #=> String
+    #   resp.network_routes[0].destinations[0].network_function_group_name #=> String
+    #   resp.network_routes[0].destinations[0].edge_location #=> String
+    #   resp.network_routes[0].destinations[0].resource_type #=> String
+    #   resp.network_routes[0].destinations[0].resource_id #=> String
+    #   resp.network_routes[0].prefix_list_id #=> String
+    #   resp.network_routes[0].state #=> String, one of "ACTIVE", "BLACKHOLE", "PENDING_DEPLOYMENT"
+    #   resp.network_routes[0].type #=> String, one of "PROPAGATED", "STATIC", "SYSTEM"
+    #   resp.network_routes[0].is_overlapping_route #=> Boolean
+    #   resp.network_routes[0].dry_run_change_state #=> String, one of "ADDED", "REMOVED", "UPDATED", "NO_CHANGES"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutes AWS API Documentation
+    #
+    # @overload list_core_network_dry_run_routes(params = {})
+    # @param [Hash] params ({})
+    def list_core_network_dry_run_routes(params = {}, options = {})
+      req = build_request(:list_core_network_dry_run_routes, params)
+      req.send_request(options)
+    end
+
     # Returns a list of core network policy versions.
     #
     # @option params [required, String] :core_network_id
@@ -6544,6 +7095,170 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def list_core_networks(params = {}, options = {})
       req = build_request(:list_core_networks, params)
+      req.send_request(options)
+    end
+
+    # Lists the principals associated with a network scope. Results are
+    # paginated. To get the next page of results, use `NextToken`.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope.
+    #
+    # @option params [Array<String>] :principals
+    #   The principals to return. Only principals that are associated with the
+    #   network scope are returned, so a page can contain fewer than
+    #   `MaxResults` principals and still include a `NextToken`. You can
+    #   specify from 1 to 100 principals.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return. Valid values are from 1 to
+    #   500.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListNetworkScopePrincipalsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListNetworkScopePrincipalsResponse#network_scope_principals #network_scope_principals} => Array&lt;Types::NetworkScopePrincipal&gt;
+    #   * {Types::ListNetworkScopePrincipalsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing the principals of a network scope
+    #
+    #   resp = client.list_network_scope_principals({
+    #     max_results: 10, 
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope_principals: [
+    #       {
+    #         network_scope_id: "network-scope-0123456789abcdef0", 
+    #         principal: "444455556666", 
+    #         principal_regions: [
+    #           "us-east-1", 
+    #           "us-west-2", 
+    #         ], 
+    #         state: "ASSOCIATED", 
+    #       }, 
+    #       {
+    #         network_scope_id: "network-scope-0123456789abcdef0", 
+    #         principal: "777788889999", 
+    #         principal_regions: [
+    #           "us-east-1", 
+    #           "us-west-2", 
+    #         ], 
+    #         state: "ASSOCIATING", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_network_scope_principals({
+    #     network_scope_id: "NetworkScopeId", # required
+    #     principals: ["Principal"],
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope_principals #=> Array
+    #   resp.network_scope_principals[0].network_scope_id #=> String
+    #   resp.network_scope_principals[0].principal #=> String
+    #   resp.network_scope_principals[0].principal_regions #=> Array
+    #   resp.network_scope_principals[0].principal_regions[0] #=> String
+    #   resp.network_scope_principals[0].state #=> String, one of "ASSOCIATING", "ASSOCIATED", "FAILED", "DISASSOCIATING", "DISASSOCIATED", "INACTIVE"
+    #   resp.network_scope_principals[0].state_reason.code #=> String, one of "ORGANIZATION_ACCESS_LOST", "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NOT_IN_OWNER_ORGANIZATION", "ORGANIZATIONAL_UNIT_DELETED", "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE", "REGION_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED"
+    #   resp.network_scope_principals[0].state_reason.message #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipals AWS API Documentation
+    #
+    # @overload list_network_scope_principals(params = {})
+    # @param [Hash] params ({})
+    def list_network_scope_principals(params = {}, options = {})
+      req = build_request(:list_network_scope_principals, params)
+      req.send_request(options)
+    end
+
+    # Lists the network scopes owned by your AWS account in the current
+    # Region. Results are paginated. To get the next page of results, use
+    # `NextToken`.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return. Valid values are from 1 to
+    #   500.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListNetworkScopesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListNetworkScopesResponse#network_scopes #network_scopes} => Array&lt;Types::NetworkScopeSummary&gt;
+    #   * {Types::ListNetworkScopesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing network scopes
+    #
+    #   resp = client.list_network_scopes({
+    #     max_results: 10, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scopes: [
+    #       {
+    #         access_mode: "ACCOUNTS", 
+    #         created_at: Time.parse("2026-12-02T17:00:00Z"), 
+    #         name: "production-network", 
+    #         network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0", 
+    #         network_scope_id: "network-scope-0123456789abcdef0", 
+    #         state: "AVAILABLE", 
+    #       }, 
+    #       {
+    #         access_mode: "ORGANIZATIONS", 
+    #         created_at: Time.parse("2026-11-30T09:15:00Z"), 
+    #         name: "organization-network", 
+    #         network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0abcdef1234567890", 
+    #         network_scope_id: "network-scope-0abcdef1234567890", 
+    #         state: "AVAILABLE", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_network_scopes({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scopes #=> Array
+    #   resp.network_scopes[0].network_scope_id #=> String
+    #   resp.network_scopes[0].network_scope_arn #=> String
+    #   resp.network_scopes[0].name #=> String
+    #   resp.network_scopes[0].access_mode #=> String, one of "ACCOUNTS", "ORGANIZATIONS"
+    #   resp.network_scopes[0].state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "FAILED"
+    #   resp.network_scopes[0].state_reason.code #=> String, one of "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "PRINCIPALS_NOT_FULLY_COVERED"
+    #   resp.network_scopes[0].state_reason.message #=> String
+    #   resp.network_scopes[0].created_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopes AWS API Documentation
+    #
+    # @overload list_network_scopes(params = {})
+    # @param [Hash] params ({})
+    def list_network_scopes(params = {}, options = {})
+      req = build_request(:list_network_scopes, params)
       req.send_request(options)
     end
 
@@ -7008,6 +7723,9 @@ module Aws::NetworkManager
     #   resp.core_network_policy.policy_errors[0].message #=> String
     #   resp.core_network_policy.policy_errors[0].path #=> String
     #   resp.core_network_policy.policy_document #=> String
+    #   resp.core_network_policy.dry_run_state #=> String, one of "PENDING", "AVAILABLE", "STALE", "FAILED"
+    #   resp.core_network_policy.dry_run_updated_at #=> Time
+    #   resp.core_network_policy.dry_run_failure_reason #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/PutCoreNetworkPolicy AWS API Documentation
     #
@@ -7226,6 +7944,9 @@ module Aws::NetworkManager
     #   resp.core_network_policy.policy_errors[0].message #=> String
     #   resp.core_network_policy.policy_errors[0].path #=> String
     #   resp.core_network_policy.policy_document #=> String
+    #   resp.core_network_policy.dry_run_state #=> String, one of "PENDING", "AVAILABLE", "STALE", "FAILED"
+    #   resp.core_network_policy.dry_run_updated_at #=> Time
+    #   resp.core_network_policy.dry_run_failure_reason #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/RestoreCoreNetworkPolicyVersion AWS API Documentation
     #
@@ -7233,6 +7954,77 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def restore_core_network_policy_version(params = {}, options = {})
       req = build_request(:restore_core_network_policy_version, params)
+      req.send_request(options)
+    end
+
+    # Starts a dry run of a core network policy version. A dry run
+    # calculates the routes that the policy version produces, without
+    # applying the policy version to your core network. Use
+    # `ListCoreNetworkDryRunRoutes` to compare these routes to the current
+    # routes of your core network.
+    #
+    # The dry run is in the `PENDING` state when it starts, and changes to
+    # `AVAILABLE` when its results are ready. To check the state of a dry
+    # run, call `GetCoreNetworkPolicy` and check the `DryRunState` of the
+    # policy version.
+    #
+    # @option params [required, String] :core_network_id
+    #   The ID of the core network.
+    #
+    # @option params [required, Integer] :policy_version_id
+    #   The ID of the policy version for which to start the dry run.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If a dry run is already in the `PENDING`
+    #   state for the policy version, the service returns the current
+    #   `DryRunState` of that dry run and doesn't start another dry run.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::StartCoreNetworkPolicyDryRunResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StartCoreNetworkPolicyDryRunResponse#core_network_id #core_network_id} => String
+    #   * {Types::StartCoreNetworkPolicyDryRunResponse#policy_version_id #policy_version_id} => Integer
+    #   * {Types::StartCoreNetworkPolicyDryRunResponse#dry_run_state #dry_run_state} => String
+    #
+    #
+    # @example Example: Example – Starting a dry run of a core network policy version
+    #
+    #   resp = client.start_core_network_policy_dry_run({
+    #     client_token: "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #     core_network_id: "core-network-0123456789abcdef0", 
+    #     policy_version_id: 2, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     core_network_id: "core-network-0123456789abcdef0", 
+    #     dry_run_state: "PENDING", 
+    #     policy_version_id: 2, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.start_core_network_policy_dry_run({
+    #     core_network_id: "CoreNetworkId", # required
+    #     policy_version_id: 1, # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.core_network_id #=> String
+    #   resp.policy_version_id #=> Integer
+    #   resp.dry_run_state #=> String, one of "PENDING", "AVAILABLE", "STALE", "FAILED"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRun AWS API Documentation
+    #
+    # @overload start_core_network_policy_dry_run(params = {})
+    # @param [Hash] params ({})
+    def start_core_network_policy_dry_run(params = {}, options = {})
+      req = build_request(:start_core_network_policy_dry_run, params)
       req.send_request(options)
     end
 
@@ -8000,6 +8792,93 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Updates the name or the Regions of a network scope. You must specify
+    # at least one of `Name` or `NetworkScopeRegions`. The network scope
+    # must be in the `AVAILABLE` state. You can't change the access mode of
+    # a network scope.
+    #
+    # A change to the Regions takes effect asynchronously, and the network
+    # scope is in the `UPDATING` state until the change is complete. A
+    # change to the name only takes effect immediately.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope to update.
+    #
+    # @option params [String] :name
+    #   The new name of the network scope. The name can be up to 128
+    #   characters long and can contain letters, numbers, and spaces, as well
+    #   as the following characters: . \_ : / + = @ -. If you omit this
+    #   parameter, the name is unchanged.
+    #
+    # @option params [Array<String>] :network_scope_regions
+    #   The complete set of AWS Regions for the network scope. The Regions
+    #   that you specify replace the existing Regions of the network scope.
+    #   Each Region must be one where AWS Ops Agent for networking is
+    #   available. If you omit this parameter, the Regions are unchanged.
+    #
+    # @return [Types::UpdateNetworkScopeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateNetworkScopeResponse#network_scope #network_scope} => Types::NetworkScope
+    #
+    #
+    # @example Example: Example – Adding a Region to a network scope
+    #
+    #   resp = client.update_network_scope({
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #     network_scope_regions: [
+    #       "us-east-1", 
+    #       "us-west-2", 
+    #       "eu-west-1", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope: {
+    #       access_mode: "ACCOUNTS", 
+    #       created_at: Time.parse("2026-12-02T17:00:00Z"), 
+    #       name: "production-network", 
+    #       network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0", 
+    #       network_scope_id: "network-scope-0123456789abcdef0", 
+    #       network_scope_regions: [
+    #         "us-east-1", 
+    #         "us-west-2", 
+    #         "eu-west-1", 
+    #       ], 
+    #       state: "UPDATING", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_network_scope({
+    #     network_scope_id: "NetworkScopeId", # required
+    #     name: "ResourceName",
+    #     network_scope_regions: ["ExternalRegionCode"],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope.network_scope_id #=> String
+    #   resp.network_scope.network_scope_arn #=> String
+    #   resp.network_scope.name #=> String
+    #   resp.network_scope.access_mode #=> String, one of "ACCOUNTS", "ORGANIZATIONS"
+    #   resp.network_scope.network_scope_regions #=> Array
+    #   resp.network_scope.network_scope_regions[0] #=> String
+    #   resp.network_scope.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "FAILED"
+    #   resp.network_scope.state_reason.code #=> String, one of "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "PRINCIPALS_NOT_FULLY_COVERED"
+    #   resp.network_scope.state_reason.message #=> String
+    #   resp.network_scope.created_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScope AWS API Documentation
+    #
+    # @overload update_network_scope(params = {})
+    # @param [Hash] params ({})
+    def update_network_scope(params = {}, options = {})
+      req = build_request(:update_network_scope, params)
+      req.send_request(options)
+    end
+
     # Updates the information for an existing site. To remove information
     # for any of the parameters, specify an empty string.
     #
@@ -8271,7 +9150,7 @@ module Aws::NetworkManager
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-networkmanager'
-      context[:gem_version] = '1.99.0'
+      context[:gem_version] = '1.100.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

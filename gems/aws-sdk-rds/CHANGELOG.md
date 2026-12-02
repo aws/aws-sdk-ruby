@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.339.0 (2026-12-02)
+------------------
+
+* Feature - Adding support for AuroraPostgreSQL Integrations with S3Tables, Aurora Branching, Aurora DB Cluster Groups, and Aurora Data groups.
+
 1.338.0 (2026-11-27)
 ------------------
 

@@ -36,6 +36,12 @@ module Aws::RDS
   # * {BackupPolicyNotFoundFault}
   # * {BlueGreenDeploymentAlreadyExistsFault}
   # * {BlueGreenDeploymentNotFoundFault}
+  # * {BranchAlreadyExistsFault}
+  #    * This error class is not used. `BranchAlreadyExists` is used during parsing instead.
+  # * {BranchNotFoundFault}
+  #    * This error class is not used. `BranchNotFound` is used during parsing instead.
+  # * {BranchQuotaExceededFault}
+  #    * This error class is not used. `BranchQuotaExceeded` is used during parsing instead.
   # * {CertificateNotFoundFault}
   #    * This error class is not used. `CertificateNotFound` is used during parsing instead.
   # * {CreateCustomDBEngineVersionFault}
@@ -57,6 +63,22 @@ module Aws::RDS
   # * {DBClusterEndpointAlreadyExistsFault}
   # * {DBClusterEndpointNotFoundFault}
   # * {DBClusterEndpointQuotaExceededFault}
+  # * {DBClusterGroupAlreadyExistsFault}
+  #    * This error class is not used. `DBClusterGroupAlreadyExists` is used during parsing instead.
+  # * {DBClusterGroupAutomatedBackupNotFoundFault}
+  #    * This error class is not used. `DBClusterGroupAutomatedBackupNotFound` is used during parsing instead.
+  # * {DBClusterGroupMemberQuotaExceededFault}
+  #    * This error class is not used. `DBClusterGroupMemberQuotaExceeded` is used during parsing instead.
+  # * {DBClusterGroupNotFoundFault}
+  #    * This error class is not used. `DBClusterGroupNotFound` is used during parsing instead.
+  # * {DBClusterGroupQuotaExceededFault}
+  #    * This error class is not used. `DBClusterGroupQuotaExceeded` is used during parsing instead.
+  # * {DBClusterGroupSnapshotAlreadyExistsFault}
+  #    * This error class is not used. `DBClusterGroupSnapshotAlreadyExists` is used during parsing instead.
+  # * {DBClusterGroupSnapshotNotFoundFault}
+  #    * This error class is not used. `DBClusterGroupSnapshotNotFound` is used during parsing instead.
+  # * {DBClusterGroupSnapshotQuotaExceededFault}
+  #    * This error class is not used. `DBClusterGroupSnapshotQuotaExceeded` is used during parsing instead.
   # * {DBClusterNotFoundFault}
   # * {DBClusterParameterGroupNotFoundFault}
   #    * This error class is not used. `DBClusterParameterGroupNotFound` is used during parsing instead.
@@ -68,6 +90,7 @@ module Aws::RDS
   # * {DBClusterRoleQuotaExceededFault}
   #    * This error class is not used. `DBClusterRoleQuotaExceeded` is used during parsing instead.
   # * {DBClusterSnapshotAlreadyExistsFault}
+  # * {DBClusterSnapshotDataGroupNotFoundFault}
   # * {DBClusterSnapshotNotFoundFault}
   # * {DBInstanceAlreadyExistsFault}
   #    * This error class is not used. `DBInstanceAlreadyExists` is used during parsing instead.
@@ -128,6 +151,13 @@ module Aws::RDS
   # * {DBSubnetQuotaExceededFault}
   # * {DBUpgradeDependencyFailureFault}
   #    * This error class is not used. `DBUpgradeDependencyFailure` is used during parsing instead.
+  # * {DataGroupEndpointAlreadyExistsFault}
+  # * {DataGroupEndpointNameRequiredFault}
+  # * {DataGroupEndpointQuotaExceededFault}
+  # * {DataGroupNameInUseFault}
+  # * {DataGroupNotFoundFault}
+  # * {DataGroupQuotaExceededFault}
+  # * {DataGroupRestoreWindowNotFoundFault}
   # * {DomainNotFoundFault}
   # * {Ec2ImagePropertiesNotSupportedFault}
   # * {EventSubscriptionQuotaExceededFault}
@@ -146,6 +176,8 @@ module Aws::RDS
   # * {InstanceQuotaExceededFault}
   #    * This error class is not used. `InstanceQuotaExceeded` is used during parsing instead.
   # * {InsufficientAvailableIPsInSubnetFault}
+  # * {InsufficientCapacityFault}
+  #    * This error class is not used. `InsufficientCapacity` is used during parsing instead.
   # * {InsufficientDBClusterCapacityFault}
   # * {InsufficientDBInstanceCapacityFault}
   #    * This error class is not used. `InsufficientDBInstanceCapacity` is used during parsing instead.
@@ -156,12 +188,22 @@ module Aws::RDS
   # * {IntegrationNotFoundFault}
   # * {IntegrationQuotaExceededFault}
   # * {InvalidBlueGreenDeploymentStateFault}
+  # * {InvalidBranchSourceFault}
+  #    * This error class is not used. `InvalidBranchSource` is used during parsing instead.
+  # * {InvalidBranchStateFault}
+  #    * This error class is not used. `InvalidBranchState` is used during parsing instead.
   # * {InvalidCustomDBEngineVersionStateFault}
   # * {InvalidDBCapacityReservationStateFault}
   #    * This error class is not used. `InvalidDBCapacityReservationState` is used during parsing instead.
   # * {InvalidDBClusterAutomatedBackupStateFault}
   # * {InvalidDBClusterCapacityFault}
   # * {InvalidDBClusterEndpointStateFault}
+  # * {InvalidDBClusterGroupAutomatedBackupStateFault}
+  #    * This error class is not used. `InvalidDBClusterGroupAutomatedBackupState` is used during parsing instead.
+  # * {InvalidDBClusterGroupSnapshotStateFault}
+  #    * This error class is not used. `InvalidDBClusterGroupSnapshotState` is used during parsing instead.
+  # * {InvalidDBClusterGroupStateFault}
+  #    * This error class is not used. `InvalidDBClusterGroupState` is used during parsing instead.
   # * {InvalidDBClusterSnapshotStateFault}
   # * {InvalidDBClusterStateFault}
   # * {InvalidDBInstanceAutomatedBackupStateFault}
@@ -181,6 +223,7 @@ module Aws::RDS
   # * {InvalidDBSubnetGroupFault}
   # * {InvalidDBSubnetGroupStateFault}
   # * {InvalidDBSubnetStateFault}
+  # * {InvalidDataGroupStateFault}
   # * {InvalidEventSubscriptionStateFault}
   #    * This error class is not used. `InvalidEventSubscriptionState` is used during parsing instead.
   # * {InvalidExportOnlyFault}
@@ -317,6 +360,42 @@ module Aws::RDS
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::RDS::Types::BlueGreenDeploymentNotFoundFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `BranchAlreadyExists` instead.
+    class BranchAlreadyExistsFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::BranchAlreadyExistsFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `BranchNotFound` instead.
+    class BranchNotFoundFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::BranchNotFoundFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `BranchQuotaExceeded` instead.
+    class BranchQuotaExceededFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::BranchQuotaExceededFault] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end
@@ -492,6 +571,102 @@ module Aws::RDS
       end
     end
 
+    # @deprecated This error class is not used during parsing.
+    #   Please use `DBClusterGroupAlreadyExists` instead.
+    class DBClusterGroupAlreadyExistsFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DBClusterGroupAlreadyExistsFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `DBClusterGroupAutomatedBackupNotFound` instead.
+    class DBClusterGroupAutomatedBackupNotFoundFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DBClusterGroupAutomatedBackupNotFoundFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `DBClusterGroupMemberQuotaExceeded` instead.
+    class DBClusterGroupMemberQuotaExceededFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DBClusterGroupMemberQuotaExceededFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `DBClusterGroupNotFound` instead.
+    class DBClusterGroupNotFoundFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DBClusterGroupNotFoundFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `DBClusterGroupQuotaExceeded` instead.
+    class DBClusterGroupQuotaExceededFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DBClusterGroupQuotaExceededFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `DBClusterGroupSnapshotAlreadyExists` instead.
+    class DBClusterGroupSnapshotAlreadyExistsFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DBClusterGroupSnapshotAlreadyExistsFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `DBClusterGroupSnapshotNotFound` instead.
+    class DBClusterGroupSnapshotNotFoundFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DBClusterGroupSnapshotNotFoundFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `DBClusterGroupSnapshotQuotaExceeded` instead.
+    class DBClusterGroupSnapshotQuotaExceededFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DBClusterGroupSnapshotQuotaExceededFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
     class DBClusterNotFoundFault < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
@@ -565,6 +740,16 @@ module Aws::RDS
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::RDS::Types::DBClusterSnapshotAlreadyExistsFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    class DBClusterSnapshotDataGroupNotFoundFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DBClusterSnapshotDataGroupNotFoundFault] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end
@@ -994,6 +1179,76 @@ module Aws::RDS
       end
     end
 
+    class DataGroupEndpointAlreadyExistsFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DataGroupEndpointAlreadyExistsFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    class DataGroupEndpointNameRequiredFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DataGroupEndpointNameRequiredFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    class DataGroupEndpointQuotaExceededFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DataGroupEndpointQuotaExceededFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    class DataGroupNameInUseFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DataGroupNameInUseFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    class DataGroupNotFoundFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DataGroupNotFoundFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    class DataGroupQuotaExceededFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DataGroupQuotaExceededFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    class DataGroupRestoreWindowNotFoundFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::DataGroupRestoreWindowNotFoundFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
     class DomainNotFoundFault < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
@@ -1126,6 +1381,18 @@ module Aws::RDS
       end
     end
 
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InsufficientCapacity` instead.
+    class InsufficientCapacityFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::InsufficientCapacityFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
     class InsufficientDBClusterCapacityFault < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
@@ -1210,6 +1477,30 @@ module Aws::RDS
       end
     end
 
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InvalidBranchSource` instead.
+    class InvalidBranchSourceFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::InvalidBranchSourceFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InvalidBranchState` instead.
+    class InvalidBranchStateFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::InvalidBranchStateFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
     class InvalidCustomDBEngineVersionStateFault < ServiceError
 
       # @param [Seahorse::Client::RequestContext] context
@@ -1257,6 +1548,42 @@ module Aws::RDS
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::RDS::Types::InvalidDBClusterEndpointStateFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InvalidDBClusterGroupAutomatedBackupState` instead.
+    class InvalidDBClusterGroupAutomatedBackupStateFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::InvalidDBClusterGroupAutomatedBackupStateFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InvalidDBClusterGroupSnapshotState` instead.
+    class InvalidDBClusterGroupSnapshotStateFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::InvalidDBClusterGroupSnapshotStateFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    # @deprecated This error class is not used during parsing.
+    #   Please use `InvalidDBClusterGroupState` instead.
+    class InvalidDBClusterGroupStateFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::InvalidDBClusterGroupStateFault] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end
@@ -1399,6 +1726,16 @@ module Aws::RDS
       # @param [Seahorse::Client::RequestContext] context
       # @param [String] message
       # @param [Aws::RDS::Types::InvalidDBSubnetStateFault] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+    end
+
+    class InvalidDataGroupStateFault < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::RDS::Types::InvalidDataGroupStateFault] data
       def initialize(context, message, data = Aws::EmptyStructure.new)
         super(context, message, data)
       end

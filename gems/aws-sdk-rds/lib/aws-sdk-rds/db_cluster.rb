@@ -831,6 +831,41 @@ module Aws::RDS
       data[:internet_access_gateway_enabled]
     end
 
+    # The identifier of the DB cluster group that the DB cluster belongs to.
+    #
+    # This value is returned only for a DB cluster that belongs to a DB
+    # cluster group.
+    # @return [String]
+    def db_cluster_group_identifier
+      data[:db_cluster_group_identifier]
+    end
+
+    # The upgrade wave of the DB cluster in its DB cluster group. When the
+    # DB cluster group is upgraded, Amazon RDS upgrades its member DB
+    # clusters in waves, in ascending order of wave number.
+    #
+    # This value is returned only for a DB cluster that belongs to a DB
+    # cluster group.
+    # @return [Integer]
+    def db_cluster_group_upgrade_wave
+      data[:db_cluster_group_upgrade_wave]
+    end
+
+    # Specifies whether the DB cluster contains data groups that you
+    # created.
+    # @return [Boolean]
+    def custom_data_group_present
+      data[:custom_data_group_present]
+    end
+
+    # The identifier of the data group domain of the DB cluster. You can
+    # move data groups only between DB clusters in the same data group
+    # domain.
+    # @return [String]
+    def data_group_domain_identifier
+      data[:data_group_domain_identifier]
+    end
+
     # @!endgroup
 
     # @return [Client]
@@ -2256,6 +2291,7 @@ module Aws::RDS
     #     enable_internet_access_gateway: false,
     #     enable_vpc_networking: false,
     #     db_subnet_group_name: "String",
+    #     db_cluster_group_upgrade_wave: 1,
     #   })
     # @param [Hash] options ({})
     # @option options [String] :new_db_cluster_identifier
@@ -3098,6 +3134,15 @@ module Aws::RDS
     #   in.
     #
     #   Example: `mydbsubnetgroup`
+    # @option options [Integer] :db_cluster_group_upgrade_wave
+    #   The upgrade wave of the DB cluster in its DB cluster group. When the
+    #   DB cluster group is upgraded, Amazon RDS upgrades its member DB
+    #   clusters in waves, in ascending order of wave number.
+    #
+    #   You can set this only for a DB cluster that belongs to a DB cluster
+    #   group.
+    #
+    #   Constraints: Must be a value from 1 to 10.
     # @return [DBCluster]
     def modify(options = {})
       options = options.merge(db_cluster_identifier: @id)
@@ -3187,6 +3232,15 @@ module Aws::RDS
     #       {
     #         role_arn: "IAMRoleArn", # required
     #         feature_name: "String",
+    #       },
+    #     ],
+    #     data_group_restore_configurations: [
+    #       {
+    #         data_group_identifier: "DataGroupIdentifier", # required
+    #         additional_encryption_context: {
+    #           "String" => "String",
+    #         },
+    #         kms_key_id: "KmsKeyIdOrArn",
     #       },
     #     ],
     #   })
@@ -3718,6 +3772,13 @@ module Aws::RDS
     #   `Lambda`).
     #
     #   Valid for Cluster Type: Aurora DB clusters only
+    # @option options [Array<Types::DataGroupRestoreConfiguration>] :data_group_restore_configurations
+    #   A list of the data groups to restore, with optional encryption
+    #   settings for each one.
+    #
+    #   If you don't specify this parameter, Amazon RDS restores all of the
+    #   data groups. If you specify it, Amazon RDS restores only the data
+    #   groups in the list. Restored data groups get new identifiers.
     # @return [DBCluster]
     def restore(options = {})
       options = options.merge(source_db_cluster_identifier: @id)

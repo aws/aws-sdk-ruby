@@ -60,10 +60,20 @@ module Aws::NetworkManager
     # @!attribute [rw] message
     #   @return [String]
     #
+    # @!attribute [rw] reason_code
+    #   A prerequisite that you must complete before you retry the request.
+    #   Only the network scope operations return this value. Branch on this
+    #   value rather than on `Message`. These are the same codes that a
+    #   network scope and a network scope principal carry in `StateReason`,
+    #   so a prerequisite that is missing when you make the request and one
+    #   that is found to be missing later are reported the same way.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AccessDeniedException AWS API Documentation
     #
     class AccessDeniedException < Struct.new(
-      :message)
+      :message,
+      :reason_code)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -226,6 +236,60 @@ module Aws::NetworkManager
     #
     class AssociateLinkResponse < Struct.new(
       :link_association)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope to associate the principal with.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The 12-digit ID of the AWS account to associate with the network
+    #   scope.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipalRequest AWS API Documentation
+    #
+    class AssociateNetworkScopePrincipalRequest < Struct.new(
+      :network_scope_id,
+      :principal)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The principal.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal_regions
+    #   The AWS Regions of the network scope. A principal always has all of
+    #   the Regions of the network scope. To see whether the account is
+    #   covered in each Region, call `ListNetworkScopePrincipals`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] state
+    #   The state of the principal, which is `ASSOCIATING` while the
+    #   association is being applied.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the principal, if a reason
+    #   applies.
+    #   @return [Types::NetworkScopePrincipalStateReason]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipalResponse AWS API Documentation
+    #
+    class AssociateNetworkScopePrincipalResponse < Struct.new(
+      :network_scope_id,
+      :principal,
+      :principal_regions,
+      :state,
+      :state_reason)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1478,6 +1542,32 @@ module Aws::NetworkManager
     #   Describes a core network policy.
     #   @return [String]
     #
+    # @!attribute [rw] dry_run_state
+    #   The state of the dry run for the policy version.
+    #
+    #   Possible values:
+    #
+    #   `PENDING` - The dry run is in progress.
+    #
+    #   `AVAILABLE` - The dry run results are ready.
+    #
+    #   `STALE` - The dry run no longer reflects the current state of the
+    #   core network. To get current results, start a new dry run.
+    #
+    #   `FAILED` - The dry run failed. For the reason, see
+    #   `DryRunFailureReason`.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run_updated_at
+    #   The timestamp when the dry run state of the policy version was last
+    #   updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] dry_run_failure_reason
+    #   The reason that the dry run failed. The service returns this value
+    #   only when `DryRunState` is `FAILED`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CoreNetworkPolicy AWS API Documentation
     #
     class CoreNetworkPolicy < Struct.new(
@@ -1488,7 +1578,10 @@ module Aws::NetworkManager
       :created_at,
       :change_set_state,
       :policy_errors,
-      :policy_document)
+      :policy_document,
+      :dry_run_state,
+      :dry_run_updated_at,
+      :dry_run_failure_reason)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2301,6 +2394,72 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] name
+    #   The name of the network scope. The name can be up to 128 characters
+    #   long and can contain letters, numbers, and spaces, as well as the
+    #   following characters: . \_ : / + = @ -
+    #   @return [String]
+    #
+    # @!attribute [rw] access_mode
+    #   How the network scope admits principals. Each principal must be the
+    #   ID of an AWS account that has the AWS Network Manager service-linked
+    #   role. With `ACCOUNTS`, the account can be any AWS account. With
+    #   `ORGANIZATIONS`, the account that owns the network scope must be the
+    #   management account or a delegated administrator for AWS Network
+    #   Manager in its organization, and each principal must be an active
+    #   member account of that organization. A delegated administrator
+    #   can't add the management account. You choose the access mode when
+    #   you create the network scope, and you can't change it.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_scope_regions
+    #   The AWS Regions that the network scope covers. Each Region must be
+    #   one where AWS Ops Agent for networking is available and can appear
+    #   only once.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] tags
+    #   The tags to apply to the resource during creation.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If you retry within 8 hours with the
+    #   same client token and the same parameters, the operation returns the
+    #   network scope that the first request created. If that network scope
+    #   no longer exists, the operation returns `ConflictException`, and you
+    #   need a new client token. If you reuse a client token with different
+    #   parameters, the operation returns `ValidationException`. If you
+    #   don't specify a client token, the AWS SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScopeRequest AWS API Documentation
+    #
+    class CreateNetworkScopeRequest < Struct.new(
+      :name,
+      :access_mode,
+      :network_scope_regions,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope
+    #   Information about the network scope.
+    #   @return [Types::NetworkScope]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScopeResponse AWS API Documentation
+    #
+    class CreateNetworkScopeResponse < Struct.new(
+      :network_scope)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] global_network_id
     #   The ID of the global network.
     #   @return [String]
@@ -3068,6 +3227,30 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScopeRequest AWS API Documentation
+    #
+    class DeleteNetworkScopeRequest < Struct.new(
+      :network_scope_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope
+    #   Information about the network scope.
+    #   @return [Types::NetworkScope]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScopeResponse AWS API Documentation
+    #
+    class DeleteNetworkScopeResponse < Struct.new(
+      :network_scope)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] peering_id
     #   The ID of the peering connection to delete.
     #   @return [String]
@@ -3485,6 +3668,53 @@ module Aws::NetworkManager
     #
     class DisassociateLinkResponse < Struct.new(
       :link_association)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope to disassociate the principal from.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The principal to disassociate.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipalRequest AWS API Documentation
+    #
+    class DisassociateNetworkScopePrincipalRequest < Struct.new(
+      :network_scope_id,
+      :principal)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The principal.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the principal, which is `DISASSOCIATING` while the
+    #   principal is being removed.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the principal, if a reason
+    #   applies. A reason is included only when the removal has already
+    #   started and is blocked by a prerequisite that you must complete.
+    #   @return [Types::NetworkScopePrincipalStateReason]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipalResponse AWS API Documentation
+    #
+    class DisassociateNetworkScopePrincipalResponse < Struct.new(
+      :network_scope_id,
+      :principal,
+      :state,
+      :state_reason)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4554,7 +4784,8 @@ module Aws::NetworkManager
     #   @return [String]
     #
     # @!attribute [rw] route_table_timestamp
-    #   The route table creation time.
+    #   The time when Network Manager last collected the routes in the route
+    #   table.
     #   @return [Time]
     #
     # @!attribute [rw] network_routes
@@ -4575,6 +4806,30 @@ module Aws::NetworkManager
       :route_table_timestamp,
       :network_routes,
       :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope to describe.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScopeRequest AWS API Documentation
+    #
+    class GetNetworkScopeRequest < Struct.new(
+      :network_scope_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope
+    #   Information about the network scope.
+    #   @return [Types::NetworkScope]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScopeResponse AWS API Documentation
+    #
+    class GetNetworkScopeResponse < Struct.new(
+      :network_scope)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5636,6 +5891,128 @@ module Aws::NetworkManager
     end
 
     # @!attribute [rw] core_network_id
+    #   The ID of the core network.
+    #   @return [String]
+    #
+    # @!attribute [rw] edge_location
+    #   The edge location to return routes for.
+    #   @return [String]
+    #
+    # @!attribute [rw] segment_name
+    #   The name of the segment to return routes for. You must specify
+    #   either `SegmentName` or `NetworkFunctionGroupName`, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_function_group_name
+    #   The name of the network function group to return routes for. You
+    #   must specify either `SegmentName` or `NetworkFunctionGroupName`, but
+    #   not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_version_id
+    #   The ID of the policy version that the dry run was started for.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] exact_cidr_matches
+    #   The Classless Inter-Domain Routing (CIDR) blocks that the routes
+    #   must exactly match. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] longest_prefix_matches
+    #   The CIDR blocks for which to return the most specific route (longest
+    #   prefix match). You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] subnet_of_matches
+    #   The CIDR blocks that the CIDR blocks of the routes must be subnets
+    #   of. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] supernet_of_matches
+    #   The CIDR blocks that the CIDR blocks of the routes must encompass.
+    #   For example, if you specify 10.24.34.0/23, the results include
+    #   10.24.34.0/22. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] prefix_list_ids
+    #   The IDs of the prefix lists that the routes must belong to. You can
+    #   specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] states
+    #   The states of the routes to return. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] types
+    #   The types of the routes to return. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] destination_filters
+    #   Filters the routes by destination. Possible values:
+    #   `TRANSIT_GATEWAY_ATTACHMENT_ID`, `RESOURCE_ID`, or `RESOURCE_TYPE`.
+    #   You can specify up to 20 filters, with up to 20 values for each
+    #   filter.
+    #   @return [Hash<String,Array<String>>]
+    #
+    # @!attribute [rw] dry_run_change_states
+    #   The change states that the routes must have. For a description of
+    #   each change state, see `NetworkRoute$DryRunChangeState`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] is_overlapping_route
+    #   Specifies whether to return only overlapping routes.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutesRequest AWS API Documentation
+    #
+    class ListCoreNetworkDryRunRoutesRequest < Struct.new(
+      :core_network_id,
+      :edge_location,
+      :segment_name,
+      :network_function_group_name,
+      :policy_version_id,
+      :exact_cidr_matches,
+      :longest_prefix_matches,
+      :subnet_of_matches,
+      :supernet_of_matches,
+      :prefix_list_ids,
+      :states,
+      :types,
+      :destination_filters,
+      :dry_run_change_states,
+      :is_overlapping_route,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_routes
+    #   The routes that the policy version produces.
+    #   @return [Array<Types::NetworkRoute>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutesResponse AWS API Documentation
+    #
+    class ListCoreNetworkDryRunRoutesResponse < Struct.new(
+      :network_routes,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] core_network_id
     #   The ID of a core network.
     #   @return [String]
     #
@@ -5875,6 +6252,89 @@ module Aws::NetworkManager
     #
     class ListCoreNetworksResponse < Struct.new(
       :core_networks,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] principals
+    #   The principals to return. Only principals that are associated with
+    #   the network scope are returned, so a page can contain fewer than
+    #   `MaxResults` principals and still include a `NextToken`. You can
+    #   specify from 1 to 100 principals.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return. Valid values are from 1 to
+    #   500.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipalsRequest AWS API Documentation
+    #
+    class ListNetworkScopePrincipalsRequest < Struct.new(
+      :network_scope_id,
+      :principals,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_principals
+    #   Information about the principals.
+    #   @return [Array<Types::NetworkScopePrincipal>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipalsResponse AWS API Documentation
+    #
+    class ListNetworkScopePrincipalsResponse < Struct.new(
+      :network_scope_principals,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return. Valid values are from 1 to
+    #   500.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopesRequest AWS API Documentation
+    #
+    class ListNetworkScopesRequest < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scopes
+    #   Information about the network scopes.
+    #   @return [Array<Types::NetworkScopeSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopesResponse AWS API Documentation
+    #
+    class ListNetworkScopesResponse < Struct.new(
+      :network_scopes,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
@@ -6433,13 +6893,41 @@ module Aws::NetworkManager
     #   @return [String]
     #
     # @!attribute [rw] state
-    #   The route state. The possible values are `active` and `blackhole`.
+    #   The route state. The possible values are `ACTIVE`, `BLACKHOLE`, and
+    #   `PENDING_DEPLOYMENT`.
+    #
+    #   `PENDING_DEPLOYMENT` - The route might not be installed, because
+    #   routing policies or service insertion act on an overlapping CIDR
+    #   block. The route is resolved only after the policy version is
+    #   deployed. Only `ListCoreNetworkDryRunRoutes` returns this value.
     #   @return [String]
     #
     # @!attribute [rw] type
     #   The route type. The possible values are `PROPAGATED`, `STATIC`, and
     #   `SYSTEM`. A `SYSTEM` route is installed by the core network for the
     #   NAT CIDR block of an attachment's NAT rule.
+    #   @return [String]
+    #
+    # @!attribute [rw] is_overlapping_route
+    #   Indicates whether the route overlaps with another route, so that the
+    #   route used to forward traffic can't be determined. Only
+    #   `ListCoreNetworkDryRunRoutes` returns this value.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] dry_run_change_state
+    #   How the route changes when the policy version is applied, compared
+    #   to the current routes of the core network. Only
+    #   `ListCoreNetworkDryRunRoutes` returns this value.
+    #
+    #   Possible values:
+    #
+    #   `ADDED` - The policy version adds the route.
+    #
+    #   `REMOVED` - The policy version removes the route.
+    #
+    #   `UPDATED` - The policy version changes the route.
+    #
+    #   `NO_CHANGES` - The policy version doesn't change the route.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkRoute AWS API Documentation
@@ -6449,7 +6937,9 @@ module Aws::NetworkManager
       :destinations,
       :prefix_list_id,
       :state,
-      :type)
+      :type,
+      :is_overlapping_route,
+      :dry_run_change_state)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6494,6 +6984,258 @@ module Aws::NetworkManager
       :edge_location,
       :resource_type,
       :resource_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a network scope.
+    #
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_scope_arn
+    #   The Amazon Resource Name (ARN) of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] access_mode
+    #   How the network scope admits principals. Each principal must be the
+    #   ID of an AWS account that has the AWS Network Manager service-linked
+    #   role. With `ACCOUNTS`, the account can be any AWS account. With
+    #   `ORGANIZATIONS`, the account that owns the network scope must be the
+    #   management account or a delegated administrator for AWS Network
+    #   Manager in its organization, and each principal must be an active
+    #   member account of that organization. A delegated administrator
+    #   can't add the management account. You choose the access mode when
+    #   you create the network scope, and you can't change it.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_scope_regions
+    #   The AWS Regions that the network scope covers.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] state
+    #   The state of the network scope. The possible values are the
+    #   following:
+    #
+    #   * `PENDING`: The network scope is being created.
+    #
+    #   * `AVAILABLE`: The network scope is ready to use.
+    #
+    #   * `UPDATING`: A change to the Regions of the network scope is being
+    #     applied.
+    #
+    #   * `DELETING`: The network scope is being deleted.
+    #
+    #   * `DELETED`: The network scope is deleted. `GetNetworkScope` and
+    #     `ListNetworkScopes` return it for 2 hours.
+    #
+    #   * `FAILED`: A prerequisite that you must complete blocked the
+    #     creation or the deletion of the network scope. The network scope
+    #     isn't in use, `StateReason` describes what to complete, and
+    #     deleting the network scope is the only way to leave this state. A
+    #     change that's blocked by a prerequisite that you must complete
+    #     leaves the network scope `AVAILABLE` with a `StateReason`. If a
+    #     change fails for another reason, the network scope stays
+    #     `UPDATING` while the change is retried.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the network scope. A `FAILED`
+    #   network scope always has a reason. An `AVAILABLE` network scope has
+    #   a reason when there's a prerequisite that you must complete. For an
+    #   `AVAILABLE` network scope, the reason clears after you resolve the
+    #   cause and the network scope is next checked. A `FAILED` network
+    #   scope keeps its reason until you delete it.
+    #   @return [Types::NetworkScopeStateReason]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the network scope was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkScope AWS API Documentation
+    #
+    class NetworkScope < Struct.new(
+      :network_scope_id,
+      :network_scope_arn,
+      :name,
+      :access_mode,
+      :network_scope_regions,
+      :state,
+      :state_reason,
+      :created_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a principal associated with a network scope.
+    #
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The principal.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal_regions
+    #   The AWS Regions of the network scope. A principal always has all of
+    #   the Regions of the network scope. If the account isn't covered in a
+    #   Region for a reason that you must fix, `StateReason` says so.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] state
+    #   The state of the principal. The possible values are the following:
+    #
+    #   * `ASSOCIATING`: The principal is being associated with the network
+    #     scope.
+    #
+    #   * `ASSOCIATED`: The principal is associated with the network scope.
+    #
+    #   * `FAILED`: The principal isn't covered in any Region of the
+    #     network scope. If you must fix the cause, `StateReason` describes
+    #     it. The association is retried, and the principal becomes
+    #     `ASSOCIATED` when it's covered in at least one Region.
+    #
+    #   * `DISASSOCIATING`: The principal is being disassociated from the
+    #     network scope.
+    #
+    #   * `DISASSOCIATED`: The principal is disassociated from the network
+    #     scope. The network scope then removes the principal, so
+    #     `ListNetworkScopePrincipals` no longer returns it.
+    #
+    #   * `INACTIVE`: The principal no longer qualifies for the network
+    #     scope, because the account left the organization or the network
+    #     scope's owner lost its standing in the organization. The network
+    #     scope keeps the principal but doesn't cover it, and `StateReason`
+    #     describes the cause. The principal returns to `ASSOCIATING` when
+    #     the cause is resolved. This state applies only to network scopes
+    #     with the `ORGANIZATIONS` access mode.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the principal. A reason is
+    #   always returned for a principal in the `INACTIVE` state. For a
+    #   principal in the `FAILED` state, or in the `ASSOCIATED` state when
+    #   it covers only some of the Regions of the network scope, a reason is
+    #   returned when the cause is one that you must fix. A reason is also
+    #   returned for a principal in the `DISASSOCIATING` state when you must
+    #   complete a prerequisite to finish removing it.
+    #   @return [Types::NetworkScopePrincipalStateReason]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkScopePrincipal AWS API Documentation
+    #
+    class NetworkScopePrincipal < Struct.new(
+      :network_scope_id,
+      :principal,
+      :principal_regions,
+      :state,
+      :state_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains a code and a message that describe why a network scope
+    # principal is in its current state, for example why the account isn't
+    # covered in a Region of the network scope.
+    #
+    # @!attribute [rw] code
+    #   A stable code that identifies why the resource is in its current
+    #   state. Branch on this value rather than on `Message`.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A human-readable description of the reason, including details such
+    #   as the action that was denied, the account, or the Region. Don't
+    #   parse this value to determine state.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkScopePrincipalStateReason AWS API Documentation
+    #
+    class NetworkScopePrincipalStateReason < Struct.new(
+      :code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains a code and a message that describe why a network scope is in
+    # its current state.
+    #
+    # @!attribute [rw] code
+    #   A stable code that identifies why the resource is in its current
+    #   state. Branch on this value rather than on `Message`.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A human-readable description of the reason, including details such
+    #   as the action that was denied, the account, or the Region. Don't
+    #   parse this value to determine state.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkScopeStateReason AWS API Documentation
+    #
+    class NetworkScopeStateReason < Struct.new(
+      :code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a network scope returned by `ListNetworkScopes`.
+    #
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_scope_arn
+    #   The Amazon Resource Name (ARN) of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] access_mode
+    #   How the network scope admits principals. Each principal must be the
+    #   ID of an AWS account that has the AWS Network Manager service-linked
+    #   role. With `ACCOUNTS`, the account can be any AWS account. With
+    #   `ORGANIZATIONS`, the account that owns the network scope must be the
+    #   management account or a delegated administrator for AWS Network
+    #   Manager in its organization, and each principal must be an active
+    #   member account of that organization. A delegated administrator
+    #   can't add the management account. You choose the access mode when
+    #   you create the network scope, and you can't change it.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the network scope. To see the Regions of the network
+    #   scope, call `GetNetworkScope`.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the network scope, if a reason
+    #   applies.
+    #   @return [Types::NetworkScopeStateReason]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the network scope was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkScopeSummary AWS API Documentation
+    #
+    class NetworkScopeSummary < Struct.new(
+      :network_scope_id,
+      :network_scope_arn,
+      :name,
+      :access_mode,
+      :state,
+      :state_reason,
+      :created_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7879,6 +8621,56 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] core_network_id
+    #   The ID of the core network.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_version_id
+    #   The ID of the policy version for which to start the dry run.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If a dry run is already in the `PENDING`
+    #   state for the policy version, the service returns the current
+    #   `DryRunState` of that dry run and doesn't start another dry run.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRunRequest AWS API Documentation
+    #
+    class StartCoreNetworkPolicyDryRunRequest < Struct.new(
+      :core_network_id,
+      :policy_version_id,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] core_network_id
+    #   The ID of the core network.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_version_id
+    #   The ID of the policy version.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] dry_run_state
+    #   The state of the dry run.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRunResponse AWS API Documentation
+    #
+    class StartCoreNetworkPolicyDryRunResponse < Struct.new(
+      :core_network_id,
+      :policy_version_id,
+      :dry_run_state)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] action
     #   The action to take for the update request. This can be either
     #   `ENABLE` or `DISABLE`.
@@ -8589,6 +9381,46 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The new name of the network scope. The name can be up to 128
+    #   characters long and can contain letters, numbers, and spaces, as
+    #   well as the following characters: . \_ : / + = @ -. If you omit this
+    #   parameter, the name is unchanged.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_scope_regions
+    #   The complete set of AWS Regions for the network scope. The Regions
+    #   that you specify replace the existing Regions of the network scope.
+    #   Each Region must be one where AWS Ops Agent for networking is
+    #   available. If you omit this parameter, the Regions are unchanged.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScopeRequest AWS API Documentation
+    #
+    class UpdateNetworkScopeRequest < Struct.new(
+      :network_scope_id,
+      :name,
+      :network_scope_regions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope
+    #   Information about the network scope.
+    #   @return [Types::NetworkScope]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScopeResponse AWS API Documentation
+    #
+    class UpdateNetworkScopeResponse < Struct.new(
+      :network_scope)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] global_network_id
     #   The ID of the global network.
     #   @return [String]
@@ -8735,12 +9567,22 @@ module Aws::NetworkManager
     #   The fields that caused the error, if applicable.
     #   @return [Array<Types::ValidationExceptionField>]
     #
+    # @!attribute [rw] reason_code
+    #   A prerequisite that you must complete before you retry the request.
+    #   Only the network scope operations return this value. Branch on this
+    #   value rather than on `Message`. These are the same codes that a
+    #   network scope and a network scope principal carry in `StateReason`,
+    #   so a prerequisite that is missing when you make the request and one
+    #   that is found to be missing later are reported the same way.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ValidationException AWS API Documentation
     #
     class ValidationException < Struct.new(
       :message,
       :reason,
-      :fields)
+      :fields,
+      :reason_code)
       SENSITIVE = []
       include Aws::Structure
     end

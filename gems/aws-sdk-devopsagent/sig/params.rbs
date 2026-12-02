@@ -195,6 +195,12 @@ module Aws
       remoteagentsigv4: {
       }?,
       msteams: Params::ms_teams_configuration?,
+      agentspace: {
+        target_agent_space_arn: ::String,
+        relationship_type: ("lead" | "member" | "dependency" | "consumer"),
+        target_agent_space_name: ::String?,
+        target_agent_space_description: ::String?
+      }?,
       release_management: Params::release_management_configuration?
     }
 

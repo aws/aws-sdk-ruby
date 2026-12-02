@@ -23,6 +23,12 @@ module Aws
       end
       class BlueGreenDeploymentNotFoundFault < ServiceError
       end
+      class BranchAlreadyExistsFault < ServiceError
+      end
+      class BranchNotFoundFault < ServiceError
+      end
+      class BranchQuotaExceededFault < ServiceError
+      end
       class CertificateNotFoundFault < ServiceError
       end
       class CreateCustomDBEngineVersionFault < ServiceError
@@ -55,6 +61,22 @@ module Aws
       end
       class DBClusterEndpointQuotaExceededFault < ServiceError
       end
+      class DBClusterGroupAlreadyExistsFault < ServiceError
+      end
+      class DBClusterGroupAutomatedBackupNotFoundFault < ServiceError
+      end
+      class DBClusterGroupMemberQuotaExceededFault < ServiceError
+      end
+      class DBClusterGroupNotFoundFault < ServiceError
+      end
+      class DBClusterGroupQuotaExceededFault < ServiceError
+      end
+      class DBClusterGroupSnapshotAlreadyExistsFault < ServiceError
+      end
+      class DBClusterGroupSnapshotNotFoundFault < ServiceError
+      end
+      class DBClusterGroupSnapshotQuotaExceededFault < ServiceError
+      end
       class DBClusterNotFoundFault < ServiceError
       end
       class DBClusterParameterGroupNotFoundFault < ServiceError
@@ -68,6 +90,8 @@ module Aws
       class DBClusterRoleQuotaExceededFault < ServiceError
       end
       class DBClusterSnapshotAlreadyExistsFault < ServiceError
+      end
+      class DBClusterSnapshotDataGroupNotFoundFault < ServiceError
       end
       class DBClusterSnapshotNotFoundFault < ServiceError
       end
@@ -145,6 +169,20 @@ module Aws
       end
       class DBUpgradeDependencyFailureFault < ServiceError
       end
+      class DataGroupEndpointAlreadyExistsFault < ServiceError
+      end
+      class DataGroupEndpointNameRequiredFault < ServiceError
+      end
+      class DataGroupEndpointQuotaExceededFault < ServiceError
+      end
+      class DataGroupNameInUseFault < ServiceError
+      end
+      class DataGroupNotFoundFault < ServiceError
+      end
+      class DataGroupQuotaExceededFault < ServiceError
+      end
+      class DataGroupRestoreWindowNotFoundFault < ServiceError
+      end
       class DomainNotFoundFault < ServiceError
       end
       class Ec2ImagePropertiesNotSupportedFault < ServiceError
@@ -169,6 +207,8 @@ module Aws
       end
       class InsufficientAvailableIPsInSubnetFault < ServiceError
       end
+      class InsufficientCapacityFault < ServiceError
+      end
       class InsufficientDBClusterCapacityFault < ServiceError
       end
       class InsufficientDBInstanceCapacityFault < ServiceError
@@ -185,6 +225,10 @@ module Aws
       end
       class InvalidBlueGreenDeploymentStateFault < ServiceError
       end
+      class InvalidBranchSourceFault < ServiceError
+      end
+      class InvalidBranchStateFault < ServiceError
+      end
       class InvalidCustomDBEngineVersionStateFault < ServiceError
       end
       class InvalidDBCapacityReservationStateFault < ServiceError
@@ -194,6 +238,12 @@ module Aws
       class InvalidDBClusterCapacityFault < ServiceError
       end
       class InvalidDBClusterEndpointStateFault < ServiceError
+      end
+      class InvalidDBClusterGroupAutomatedBackupStateFault < ServiceError
+      end
+      class InvalidDBClusterGroupSnapshotStateFault < ServiceError
+      end
+      class InvalidDBClusterGroupStateFault < ServiceError
       end
       class InvalidDBClusterSnapshotStateFault < ServiceError
       end
@@ -220,6 +270,8 @@ module Aws
       class InvalidDBSubnetGroupStateFault < ServiceError
       end
       class InvalidDBSubnetStateFault < ServiceError
+      end
+      class InvalidDataGroupStateFault < ServiceError
       end
       class InvalidEventSubscriptionStateFault < ServiceError
       end

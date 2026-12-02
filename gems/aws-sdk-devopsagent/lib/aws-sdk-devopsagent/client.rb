@@ -677,6 +677,12 @@ module Aws::DevOpsAgent
     #           enabled: false,
     #         },
     #       },
+    #       agentspace: {
+    #         target_agent_space_arn: "AgentSpaceArn", # required
+    #         relationship_type: "lead", # required, accepts lead, member, dependency, consumer
+    #         target_agent_space_name: "AgentSpaceName",
+    #         target_agent_space_description: "Description",
+    #       },
     #       release_management: {
     #         name: "DisplayName", # required
     #         network_access: { # required
@@ -797,6 +803,10 @@ module Aws::DevOpsAgent
     #   resp.association.configuration.msteams.transmission_target.ops_sre_target.channel_id #=> String
     #   resp.association.configuration.msteams.bidirectional.role_arn #=> String
     #   resp.association.configuration.msteams.bidirectional.enabled #=> Boolean
+    #   resp.association.configuration.agentspace.target_agent_space_arn #=> String
+    #   resp.association.configuration.agentspace.relationship_type #=> String, one of "lead", "member", "dependency", "consumer"
+    #   resp.association.configuration.agentspace.target_agent_space_name #=> String
+    #   resp.association.configuration.agentspace.target_agent_space_description #=> String
     #   resp.association.configuration.release_management.name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.private_connection_name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.runtime_role_arn #=> String
@@ -1994,6 +2004,10 @@ module Aws::DevOpsAgent
     #   resp.association.configuration.msteams.transmission_target.ops_sre_target.channel_id #=> String
     #   resp.association.configuration.msteams.bidirectional.role_arn #=> String
     #   resp.association.configuration.msteams.bidirectional.enabled #=> Boolean
+    #   resp.association.configuration.agentspace.target_agent_space_arn #=> String
+    #   resp.association.configuration.agentspace.relationship_type #=> String, one of "lead", "member", "dependency", "consumer"
+    #   resp.association.configuration.agentspace.target_agent_space_name #=> String
+    #   resp.association.configuration.agentspace.target_agent_space_description #=> String
     #   resp.association.configuration.release_management.name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.private_connection_name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.runtime_role_arn #=> String
@@ -2224,7 +2238,7 @@ module Aws::DevOpsAgent
     # @example Response structure
     #
     #   resp.service.service_id #=> String
-    #   resp.service.service_type #=> String, one of "github", "slack", "azure", "azuredevops", "msteams", "dynatrace", "servicenow", "pagerduty", "gitlab", "eventChannel", "mcpservernewrelic", "mcpservergrafana", "mcpserverdatadog", "mcpserver", "mcpserversplunk", "azureidentity", "mcpserversigv4", "remoteagent", "remoteagentsigv4"
+    #   resp.service.service_type #=> String, one of "github", "slack", "azure", "azuredevops", "msteams", "dynatrace", "servicenow", "pagerduty", "gitlab", "eventChannel", "mcpservernewrelic", "mcpservergrafana", "mcpserverdatadog", "mcpserver", "mcpserversplunk", "azureidentity", "mcpserversigv4", "remoteagent", "remoteagentsigv4", "agentspace"
     #   resp.service.name #=> String
     #   resp.service.accessible_resources #=> Array
     #   resp.service.additional_service_details.github.owner #=> String
@@ -2290,6 +2304,7 @@ module Aws::DevOpsAgent
     #   resp.service.additional_service_details.remoteagentsigv4.region #=> String
     #   resp.service.additional_service_details.remoteagentsigv4.service #=> String
     #   resp.service.additional_service_details.remoteagentsigv4.role_arn #=> String
+    #   resp.service.additional_service_details.agentspace.assumable_role_arn #=> String
     #   resp.service.kms_key_arn #=> String
     #   resp.service.private_connection_name #=> String
     #   resp.service.created_at #=> Time
@@ -2726,6 +2741,10 @@ module Aws::DevOpsAgent
     #   resp.associations[0].configuration.msteams.transmission_target.ops_sre_target.channel_id #=> String
     #   resp.associations[0].configuration.msteams.bidirectional.role_arn #=> String
     #   resp.associations[0].configuration.msteams.bidirectional.enabled #=> Boolean
+    #   resp.associations[0].configuration.agentspace.target_agent_space_arn #=> String
+    #   resp.associations[0].configuration.agentspace.relationship_type #=> String, one of "lead", "member", "dependency", "consumer"
+    #   resp.associations[0].configuration.agentspace.target_agent_space_name #=> String
+    #   resp.associations[0].configuration.agentspace.target_agent_space_description #=> String
     #   resp.associations[0].configuration.release_management.name #=> String
     #   resp.associations[0].configuration.release_management.network_access.private_access.private_connection_name #=> String
     #   resp.associations[0].configuration.release_management.network_access.private_access.runtime_role_arn #=> String
@@ -3232,7 +3251,7 @@ module Aws::DevOpsAgent
     #   resp = client.list_services({
     #     max_results: 1,
     #     next_token: "NextToken",
-    #     filter_service_type: "github", # accepts github, slack, azure, azuredevops, msteams, dynatrace, servicenow, pagerduty, gitlab, eventChannel, mcpservernewrelic, mcpservergrafana, mcpserverdatadog, mcpserver, mcpserversplunk, azureidentity, mcpserversigv4, remoteagent, remoteagentsigv4
+    #     filter_service_type: "github", # accepts github, slack, azure, azuredevops, msteams, dynatrace, servicenow, pagerduty, gitlab, eventChannel, mcpservernewrelic, mcpservergrafana, mcpserverdatadog, mcpserver, mcpserversplunk, azureidentity, mcpserversigv4, remoteagent, remoteagentsigv4, agentspace
     #   })
     #
     # @example Response structure
@@ -3240,7 +3259,7 @@ module Aws::DevOpsAgent
     #   resp.next_token #=> String
     #   resp.services #=> Array
     #   resp.services[0].service_id #=> String
-    #   resp.services[0].service_type #=> String, one of "github", "slack", "azure", "azuredevops", "msteams", "dynatrace", "servicenow", "pagerduty", "gitlab", "eventChannel", "mcpservernewrelic", "mcpservergrafana", "mcpserverdatadog", "mcpserver", "mcpserversplunk", "azureidentity", "mcpserversigv4", "remoteagent", "remoteagentsigv4"
+    #   resp.services[0].service_type #=> String, one of "github", "slack", "azure", "azuredevops", "msteams", "dynatrace", "servicenow", "pagerduty", "gitlab", "eventChannel", "mcpservernewrelic", "mcpservergrafana", "mcpserverdatadog", "mcpserver", "mcpserversplunk", "azureidentity", "mcpserversigv4", "remoteagent", "remoteagentsigv4", "agentspace"
     #   resp.services[0].name #=> String
     #   resp.services[0].accessible_resources #=> Array
     #   resp.services[0].additional_service_details.github.owner #=> String
@@ -3306,6 +3325,7 @@ module Aws::DevOpsAgent
     #   resp.services[0].additional_service_details.remoteagentsigv4.region #=> String
     #   resp.services[0].additional_service_details.remoteagentsigv4.service #=> String
     #   resp.services[0].additional_service_details.remoteagentsigv4.role_arn #=> String
+    #   resp.services[0].additional_service_details.agentspace.assumable_role_arn #=> String
     #   resp.services[0].kms_key_arn #=> String
     #   resp.services[0].private_connection_name #=> String
     #   resp.services[0].created_at #=> Time
@@ -3483,7 +3503,7 @@ module Aws::DevOpsAgent
     # @example Request syntax with placeholder values
     #
     #   resp = client.register_service({
-    #     service: "dynatrace", # required, accepts dynatrace, servicenow, pagerduty, gitlab, eventChannel, mcpservernewrelic, mcpservergrafana, mcpserverdatadog, mcpserver, mcpserversplunk, azureidentity, mcpserversigv4, remoteagent, remoteagentsigv4
+    #     service: "dynatrace", # required, accepts dynatrace, servicenow, pagerduty, gitlab, eventChannel, mcpservernewrelic, mcpservergrafana, mcpserverdatadog, mcpserver, mcpserversplunk, azureidentity, mcpserversigv4, remoteagent, remoteagentsigv4, agentspace
     #     service_details: { # required
     #       dynatrace: {
     #         account_urn: "DynatraceServiceDetailsAccountUrnString", # required
@@ -3755,6 +3775,9 @@ module Aws::DevOpsAgent
     #           service: "RemoteAgentSigV4AuthorizationConfigServiceString", # required
     #           role_arn: "RoleArn",
     #         },
+    #       },
+    #       agentspace: {
+    #         assumable_role_arn: "RoleArn", # required
     #       },
     #     },
     #     kms_key_arn: "KmsKeyArn",
@@ -4605,6 +4628,12 @@ module Aws::DevOpsAgent
     #           enabled: false,
     #         },
     #       },
+    #       agentspace: {
+    #         target_agent_space_arn: "AgentSpaceArn", # required
+    #         relationship_type: "lead", # required, accepts lead, member, dependency, consumer
+    #         target_agent_space_name: "AgentSpaceName",
+    #         target_agent_space_description: "Description",
+    #       },
     #       release_management: {
     #         name: "DisplayName", # required
     #         network_access: { # required
@@ -4725,6 +4754,10 @@ module Aws::DevOpsAgent
     #   resp.association.configuration.msteams.transmission_target.ops_sre_target.channel_id #=> String
     #   resp.association.configuration.msteams.bidirectional.role_arn #=> String
     #   resp.association.configuration.msteams.bidirectional.enabled #=> Boolean
+    #   resp.association.configuration.agentspace.target_agent_space_arn #=> String
+    #   resp.association.configuration.agentspace.relationship_type #=> String, one of "lead", "member", "dependency", "consumer"
+    #   resp.association.configuration.agentspace.target_agent_space_name #=> String
+    #   resp.association.configuration.agentspace.target_agent_space_description #=> String
     #   resp.association.configuration.release_management.name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.private_connection_name #=> String
     #   resp.association.configuration.release_management.network_access.private_access.runtime_role_arn #=> String
@@ -5182,7 +5215,7 @@ module Aws::DevOpsAgent
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-devopsagent'
-      context[:gem_version] = '1.33.0'
+      context[:gem_version] = '1.34.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

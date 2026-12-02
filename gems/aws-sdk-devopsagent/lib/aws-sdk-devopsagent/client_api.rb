@@ -21,12 +21,16 @@ module Aws::DevOpsAgent
     AdditionalServiceDetails = Shapes::UnionShape.new(name: 'AdditionalServiceDetails')
     AdditionalServiceRegistrationStep = Shapes::UnionShape.new(name: 'AdditionalServiceRegistrationStep')
     AgentSpace = Shapes::StructureShape.new(name: 'AgentSpace')
+    AgentSpaceArn = Shapes::StringShape.new(name: 'AgentSpaceArn')
+    AgentSpaceConfiguration = Shapes::StructureShape.new(name: 'AgentSpaceConfiguration')
     AgentSpaceId = Shapes::StringShape.new(name: 'AgentSpaceId')
     AgentSpaceIdentifier = Shapes::StringShape.new(name: 'AgentSpaceIdentifier')
     AgentSpaceList = Shapes::ListShape.new(name: 'AgentSpaceList')
     AgentSpaceName = Shapes::StringShape.new(name: 'AgentSpaceName')
     AgentSpacePreferenceKey = Shapes::StringShape.new(name: 'AgentSpacePreferenceKey')
     AgentSpacePreferences = Shapes::MapShape.new(name: 'AgentSpacePreferences')
+    AgentSpaceRelationshipType = Shapes::StringShape.new(name: 'AgentSpaceRelationshipType')
+    AgentSpaceServiceDetails = Shapes::StructureShape.new(name: 'AgentSpaceServiceDetails')
     ApiKeyValue = Shapes::StringShape.new(name: 'ApiKeyValue')
     ApprovalAction = Shapes::StructureShape.new(name: 'ApprovalAction')
     ApprovalActionType = Shapes::StringShape.new(name: 'ApprovalActionType')
@@ -399,6 +403,7 @@ module Aws::DevOpsAgent
     ReferenceOutput = Shapes::StructureShape.new(name: 'ReferenceOutput')
     RegisterServiceInput = Shapes::StructureShape.new(name: 'RegisterServiceInput')
     RegisterServiceOutput = Shapes::StructureShape.new(name: 'RegisterServiceOutput')
+    RegisteredAgentSpaceServiceDetails = Shapes::StructureShape.new(name: 'RegisteredAgentSpaceServiceDetails')
     RegisteredAzureDevOpsServiceDetails = Shapes::StructureShape.new(name: 'RegisteredAzureDevOpsServiceDetails')
     RegisteredAzureIdentityDetails = Shapes::StructureShape.new(name: 'RegisteredAzureIdentityDetails')
     RegisteredGitLabServiceDetails = Shapes::StructureShape.new(name: 'RegisteredGitLabServiceDetails')
@@ -625,6 +630,7 @@ module Aws::DevOpsAgent
     AdditionalServiceDetails.add_member(:mcpserversigv4, Shapes::ShapeRef.new(shape: RegisteredMCPServerSigV4Details, location_name: "mcpserversigv4"))
     AdditionalServiceDetails.add_member(:remoteagent, Shapes::ShapeRef.new(shape: RegisteredRemoteAgentDetails, location_name: "remoteagent"))
     AdditionalServiceDetails.add_member(:remoteagentsigv4, Shapes::ShapeRef.new(shape: RegisteredRemoteAgentSigV4Details, location_name: "remoteagentsigv4"))
+    AdditionalServiceDetails.add_member(:agentspace, Shapes::ShapeRef.new(shape: RegisteredAgentSpaceServiceDetails, location_name: "agentspace"))
     AdditionalServiceDetails.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     AdditionalServiceDetails.add_member_subclass(:github, Types::AdditionalServiceDetails::Github)
     AdditionalServiceDetails.add_member_subclass(:slack, Types::AdditionalServiceDetails::Slack)
@@ -641,6 +647,7 @@ module Aws::DevOpsAgent
     AdditionalServiceDetails.add_member_subclass(:mcpserversigv4, Types::AdditionalServiceDetails::Mcpserversigv4)
     AdditionalServiceDetails.add_member_subclass(:remoteagent, Types::AdditionalServiceDetails::Remoteagent)
     AdditionalServiceDetails.add_member_subclass(:remoteagentsigv4, Types::AdditionalServiceDetails::Remoteagentsigv4)
+    AdditionalServiceDetails.add_member_subclass(:agentspace, Types::AdditionalServiceDetails::Agentspace)
     AdditionalServiceDetails.add_member_subclass(:unknown, Types::AdditionalServiceDetails::Unknown)
     AdditionalServiceDetails.struct_class = Types::AdditionalServiceDetails
 
@@ -661,10 +668,19 @@ module Aws::DevOpsAgent
     AgentSpace.add_member(:aws_source_mode, Shapes::ShapeRef.new(shape: AwsSourceMode, location_name: "awsSourceMode"))
     AgentSpace.struct_class = Types::AgentSpace
 
+    AgentSpaceConfiguration.add_member(:target_agent_space_arn, Shapes::ShapeRef.new(shape: AgentSpaceArn, required: true, location_name: "targetAgentSpaceArn"))
+    AgentSpaceConfiguration.add_member(:relationship_type, Shapes::ShapeRef.new(shape: AgentSpaceRelationshipType, required: true, location_name: "relationshipType"))
+    AgentSpaceConfiguration.add_member(:target_agent_space_name, Shapes::ShapeRef.new(shape: AgentSpaceName, location_name: "targetAgentSpaceName"))
+    AgentSpaceConfiguration.add_member(:target_agent_space_description, Shapes::ShapeRef.new(shape: Description, location_name: "targetAgentSpaceDescription"))
+    AgentSpaceConfiguration.struct_class = Types::AgentSpaceConfiguration
+
     AgentSpaceList.member = Shapes::ShapeRef.new(shape: AgentSpace)
 
     AgentSpacePreferences.key = Shapes::ShapeRef.new(shape: AgentSpacePreferenceKey)
     AgentSpacePreferences.value = Shapes::ShapeRef.new(shape: Boolean)
+
+    AgentSpaceServiceDetails.add_member(:assumable_role_arn, Shapes::ShapeRef.new(shape: RoleArn, required: true, location_name: "assumableRoleArn"))
+    AgentSpaceServiceDetails.struct_class = Types::AgentSpaceServiceDetails
 
     ApprovalAction.add_member(:tool_use_id, Shapes::ShapeRef.new(shape: ToolUseId, location_name: "toolUseId"))
     ApprovalAction.add_member(:interrupt_id, Shapes::ShapeRef.new(shape: InterruptId, location_name: "interruptId"))
@@ -1734,6 +1750,9 @@ module Aws::DevOpsAgent
     RegisterServiceOutput.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "tags"))
     RegisterServiceOutput.struct_class = Types::RegisterServiceOutput
 
+    RegisteredAgentSpaceServiceDetails.add_member(:assumable_role_arn, Shapes::ShapeRef.new(shape: RoleArn, required: true, location_name: "assumableRoleArn"))
+    RegisteredAgentSpaceServiceDetails.struct_class = Types::RegisteredAgentSpaceServiceDetails
+
     RegisteredAzureDevOpsServiceDetails.add_member(:organization_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "organizationName"))
     RegisteredAzureDevOpsServiceDetails.struct_class = Types::RegisteredAzureDevOpsServiceDetails
 
@@ -2007,6 +2026,7 @@ module Aws::DevOpsAgent
     ServiceConfiguration.add_member(:remoteagent, Shapes::ShapeRef.new(shape: RemoteAgentConfiguration, location_name: "remoteagent"))
     ServiceConfiguration.add_member(:remoteagentsigv4, Shapes::ShapeRef.new(shape: RemoteAgentSigV4Configuration, location_name: "remoteagentsigv4"))
     ServiceConfiguration.add_member(:msteams, Shapes::ShapeRef.new(shape: MSTeamsConfiguration, location_name: "msteams"))
+    ServiceConfiguration.add_member(:agentspace, Shapes::ShapeRef.new(shape: AgentSpaceConfiguration, location_name: "agentspace"))
     ServiceConfiguration.add_member(:release_management, Shapes::ShapeRef.new(shape: ReleaseManagementConfiguration, location_name: "releaseManagement"))
     ServiceConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     ServiceConfiguration.add_member_subclass(:source_aws, Types::ServiceConfiguration::SourceAws)
@@ -2030,6 +2050,7 @@ module Aws::DevOpsAgent
     ServiceConfiguration.add_member_subclass(:remoteagent, Types::ServiceConfiguration::Remoteagent)
     ServiceConfiguration.add_member_subclass(:remoteagentsigv4, Types::ServiceConfiguration::Remoteagentsigv4)
     ServiceConfiguration.add_member_subclass(:msteams, Types::ServiceConfiguration::Msteams)
+    ServiceConfiguration.add_member_subclass(:agentspace, Types::ServiceConfiguration::Agentspace)
     ServiceConfiguration.add_member_subclass(:release_management, Types::ServiceConfiguration::ReleaseManagement)
     ServiceConfiguration.add_member_subclass(:unknown, Types::ServiceConfiguration::Unknown)
     ServiceConfiguration.struct_class = Types::ServiceConfiguration
@@ -2048,6 +2069,7 @@ module Aws::DevOpsAgent
     ServiceDetails.add_member(:mcpserversigv4, Shapes::ShapeRef.new(shape: MCPServerSigV4ServiceDetails, location_name: "mcpserversigv4"))
     ServiceDetails.add_member(:remoteagent, Shapes::ShapeRef.new(shape: RemoteAgentServiceDetails, location_name: "remoteagent"))
     ServiceDetails.add_member(:remoteagentsigv4, Shapes::ShapeRef.new(shape: RemoteAgentSigV4ServiceDetails, location_name: "remoteagentsigv4"))
+    ServiceDetails.add_member(:agentspace, Shapes::ShapeRef.new(shape: AgentSpaceServiceDetails, location_name: "agentspace"))
     ServiceDetails.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     ServiceDetails.add_member_subclass(:dynatrace, Types::ServiceDetails::Dynatrace)
     ServiceDetails.add_member_subclass(:servicenow, Types::ServiceDetails::Servicenow)
@@ -2063,6 +2085,7 @@ module Aws::DevOpsAgent
     ServiceDetails.add_member_subclass(:mcpserversigv4, Types::ServiceDetails::Mcpserversigv4)
     ServiceDetails.add_member_subclass(:remoteagent, Types::ServiceDetails::Remoteagent)
     ServiceDetails.add_member_subclass(:remoteagentsigv4, Types::ServiceDetails::Remoteagentsigv4)
+    ServiceDetails.add_member_subclass(:agentspace, Types::ServiceDetails::Agentspace)
     ServiceDetails.add_member_subclass(:unknown, Types::ServiceDetails::Unknown)
     ServiceDetails.struct_class = Types::ServiceDetails
 

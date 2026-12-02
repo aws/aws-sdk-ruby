@@ -330,6 +330,12 @@ module Aws::RDS
       data[:supports_integrations]
     end
 
+    # Specifies whether the DB engine version supports data groups.
+    # @return [Boolean]
+    def supports_data_groups
+      data[:supports_data_groups]
+    end
+
     # Specifies any Aurora Serverless v2 properties or limits that differ
     # between Aurora engine versions. You can test the values of this
     # attribute when deciding which Aurora version to use in a new or
@@ -339,6 +345,13 @@ module Aws::RDS
     # @return [Types::ServerlessV2FeaturesSupport]
     def serverless_v2_features_support
       data[:serverless_v2_features_support]
+    end
+
+    # Indicates whether you can add DB clusters that run this DB engine
+    # version to a DB cluster group.
+    # @return [Boolean]
+    def supports_db_cluster_group
+      data[:supports_db_cluster_group]
     end
 
     # @!endgroup
