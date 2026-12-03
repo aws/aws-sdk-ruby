@@ -443,7 +443,7 @@ module Aws
         # Marks the credentials that signed this request stale, if the provider supports invalidation
         def invalidate_credentials(context, error_inspector)
           return unless error_inspector.invalidating_auth_error? || error_inspector.refreshing_auth_error?
-          return if error_inspector.modeled_invalidating_error?(context)
+          return if error_inspector.modeled_error?(context)
 
           provider = context.config.credentials
           signed_with = context[:signing_credentials]
@@ -454,7 +454,7 @@ module Aws
 
         def refresh_credentials?(context, error)
           error.refreshing_auth_error? &&
-            !error.modeled_invalidating_error?(context) &&
+            !error.modeled_error?(context) &&
             context.config.credentials.respond_to?(:refresh!) &&
             !context.config.credentials.respond_to?(:invalidate)
         end
@@ -550,7 +550,7 @@ module Aws
         # Marks the credentials that signed this request stale, if the provider supports invalidation
         def invalidate_credentials(context, error_inspector)
           return unless error_inspector.invalidating_auth_error? || error_inspector.refreshing_auth_error?
-          return if error_inspector.modeled_invalidating_error?(context)
+          return if error_inspector.modeled_error?(context)
 
           provider = context.config.credentials
           signed_with = context[:signing_credentials]
@@ -561,7 +561,7 @@ module Aws
 
         def refresh_credentials?(context, error)
           error.refreshing_auth_error? &&
-            !error.modeled_invalidating_error?(context) &&
+            !error.modeled_error?(context) &&
             context.config.credentials.respond_to?(:refresh!) &&
             !context.config.credentials.respond_to?(:invalidate)
         end

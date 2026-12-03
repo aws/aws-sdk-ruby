@@ -42,7 +42,7 @@ module Aws
         end
       end
 
-      describe '#modeled_invalidating_error?' do
+      describe '#modeled_error?' do
         def context_with_errors(*refs)
           operation = Seahorse::Model::Operation.new
           operation.errors = refs
@@ -59,7 +59,7 @@ module Aws
           context = context_with_errors(error_ref('ExpiredTokenError', 'ExpiredTokenException'))
           expect(
             inspector(RetryErrorsSvc::Errors::ExpiredTokenException)
-              .modeled_invalidating_error?(context)
+              .modeled_error?(context)
           ).to be(true)
         end
 
@@ -67,7 +67,7 @@ module Aws
           context = context_with_errors(error_ref('ExpiredToken'))
           expect(
             inspector(RetryErrorsSvc::Errors::ExpiredToken)
-              .modeled_invalidating_error?(context)
+              .modeled_error?(context)
           ).to be(true)
         end
 
@@ -75,16 +75,16 @@ module Aws
           context = context_with_errors(error_ref('ExpiredTokenException', 'ExpiredTokenException'))
           expect(
             inspector(RetryErrorsSvc::Errors::ExpiredToken)
-              .modeled_invalidating_error?(context)
+              .modeled_error?(context)
           ).to be(false)
         end
 
-        it 'returns false for errors that are not invalidating errors' do
+        it 'returns true for a legacy auth error code the operation models' do
           context = context_with_errors(error_ref('InvalidClientTokenId', 'InvalidClientTokenId'))
           expect(
             inspector(RetryErrorsSvc::Errors::InvalidClientTokenId)
-              .modeled_invalidating_error?(context)
-          ).to be(false)
+              .modeled_error?(context)
+          ).to be(true)
         end
       end
 

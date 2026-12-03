@@ -92,9 +92,8 @@ module Aws
           REFRESHING_AUTH_ERRORS.include?(@name) || !!(@name =~ /expired/i)
         end
 
-        def modeled_invalidating_error?(context)
-          return false unless invalidating_auth_error?
-
+        # credentials are not invalidated/refreshed for these modeled errors
+        def modeled_error?(context)
           operation = context.operation
           return false if operation.nil?
 
@@ -161,7 +160,7 @@ module Aws
 
         def auth_error_retryable?(context)
           return false unless invalidating_auth_error? || refreshing_auth_error?
-          return false if modeled_invalidating_error?(context)
+          return false if modeled_error?(context)
           return invalidatable_credentials?(context) if context.config.credentials.respond_to?(:invalidate)
 
           refreshing_auth_error? && refreshable_credentials?(context)

@@ -338,8 +338,9 @@ module Aws
 
     def log_refresh_failure(error)
       seconds = (@next_refresh_allowed_at - Time.now).round
+      message = error.message.to_s.sub(/[.\s]+\z/, '')
       log_warning(
-        "Credential refresh failed: #{error.message}. The SDK will continue " \
+        "Credential refresh failed: #{message}. The SDK will continue " \
         'using cached credentials. A refresh of these credentials will be ' \
         "attempted again after #{seconds} seconds."
       )

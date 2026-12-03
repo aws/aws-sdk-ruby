@@ -243,6 +243,19 @@ module Aws
         expect(resp.context.retries).to eq(0)
       end
 
+      it 'does not invalidate or retry a legacy or expired-looking error the operation models' do
+        provider = double('credential_provider', invalidate: nil)
+        config.credentials = provider
+        resp.context[:signing_credentials] = Credentials.new('akid', 'secret')
+        error_shape = Seahorse::Model::Shapes::StructureShape.new(name: 'ExpiredIteratorException')
+        operation.errors << Seahorse::Model::Shapes::ShapeRef.new(shape: error_shape)
+
+        expect(provider).not_to receive(:invalidate)
+        resp.error = RetryErrorsSvc::Errors.error_class('ExpiredIteratorException').new(nil, nil)
+        handle { |_context| resp }
+        expect(resp.context.retries).to eq(0)
+      end
+
       it 'does not invalidate or retry when the provider does not support it' do
         resp.error = RetryErrorsSvc::Errors::ExpiredToken.new(nil, nil)
         handle { |_context| resp }
