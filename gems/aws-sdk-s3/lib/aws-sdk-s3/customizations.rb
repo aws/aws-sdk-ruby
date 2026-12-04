@@ -10,6 +10,7 @@ module Aws
     autoload :LegacySigner, 'aws-sdk-s3/legacy_signer'
 
     # transfer manager + multipart upload/download utilities
+    autoload :ConfinedFile, 'aws-sdk-s3/confined_file'
     autoload :DefaultExecutor, 'aws-sdk-s3/default_executor'
     autoload :FilePart, 'aws-sdk-s3/file_part'
     autoload :FileUploader, 'aws-sdk-s3/file_uploader'
