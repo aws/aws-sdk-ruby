@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Feature - Validate `:region` when `:endpoint` is explicitly set to `nil`.
+
 3.276.0 (2026-12-14)
 ------------------
 
@@ -17,8 +19,6 @@ Unreleased Changes
 ------------------
 
 * Feature - Filter sensitive parameters from logs when they are passed with String keys.
-
-* Issue - Validate `:region` when `:endpoint` is explicitly set to `nil`.
 
 3.273.0 (2026-12-01)
 ------------------
