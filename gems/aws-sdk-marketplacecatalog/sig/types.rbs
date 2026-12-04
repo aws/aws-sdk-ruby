@@ -999,7 +999,7 @@ module Aws::MarketplaceCatalog
       attr_accessor targeting: ::Array[("BuyerAccounts" | "ParticipatingPrograms" | "CountryCodes" | "None")]
       attr_accessor offer_set_id: ::String
       attr_accessor target_agreement_id: ::String
-      attr_accessor target_agreement_intent: ("Renew")
+      attr_accessor target_agreement_intent: ("Renew" | "Amend")
       attr_accessor created_by_source: ("Seller" | "AwsMarketplace")
       SENSITIVE: []
     end
@@ -1010,7 +1010,7 @@ module Aws::MarketplaceCatalog
     end
 
     class OfferTargetAgreementIntentFilter
-      attr_accessor value_list: ::Array[("Renew")]
+      attr_accessor value_list: ::Array[("Renew" | "Amend")]
       SENSITIVE: []
     end
 

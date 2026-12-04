@@ -1355,6 +1355,75 @@ module Aws::CustomerProfiles
       req.send_request(options)
     end
 
+    # Creates a replica definition for a domain. The replica definition
+    # enables replication of the domain's Customer Profiles configuration
+    # to the specified replica Region.
+    #
+    # This API is available only to Amazon Connect Global Resiliency
+    # customers. To onboard Customer Profiles to Amazon Connect Global
+    # Resiliency, contact AWS Support.
+    #
+    # A domain can have only one replica definition. Replication is
+    # supported between US East (N. Virginia) and US West (Oregon), so the
+    # replica Region is the other Region of this pair. You can create a
+    # replica definition only for a domain that contains no profiles, and
+    # you cannot create one for a domain that was itself created by
+    # replication. After you create a replica definition, you cannot change
+    # its `KmsKey`.
+    #
+    # If the domain is associated with an Amazon Connect instance, it must
+    # be an Amazon Connect Customer instance, and the caller must have
+    # permission to call `connect:DescribeInstanceAttribute` on it.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the domain.
+    #
+    # @option params [required, String] :region
+    #   The Region to replicate the domain to. If you call this API in US East
+    #   (N. Virginia), this must be US West (Oregon), and the other way
+    #   around.
+    #
+    # @option params [required, String] :kms_key
+    #   The customer managed AWS Key Management Service key ARN in the replica
+    #   Region. Customer Profiles uses this key to encrypt the domain's data
+    #   in the replica Region. You cannot change this value after the replica
+    #   definition is created.
+    #
+    # @option params [String] :dead_letter_queue_url
+    #   The URL of the SQS dead letter queue in the replica Region, which is
+    #   used for reporting errors associated with ingesting data from third
+    #   party applications.
+    #
+    # @return [Types::CreateDomainReplicaDefinitionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateDomainReplicaDefinitionResponse#domain_replica_definition #domain_replica_definition} => Types::DomainReplicaDefinition
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_domain_replica_definition({
+    #     domain_name: "name", # required
+    #     region: "awsRegion", # required
+    #     kms_key: "encryptionKey", # required
+    #     dead_letter_queue_url: "sqsQueueUrl",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.domain_replica_definition.region #=> String
+    #   resp.domain_replica_definition.kms_key #=> String
+    #   resp.domain_replica_definition.dead_letter_queue_url #=> String
+    #   resp.domain_replica_definition.created_at #=> Time
+    #   resp.domain_replica_definition.last_updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/CreateDomainReplicaDefinition AWS API Documentation
+    #
+    # @overload create_domain_replica_definition(params = {})
+    # @param [Hash] params ({})
+    def create_domain_replica_definition(params = {}, options = {})
+      req = build_request(:create_domain_replica_definition, params)
+      req.send_request(options)
+    end
+
     # Creates an event stream, which is a subscription to real-time events,
     # such as when profiles are created and updated through Connect Customer
     # Customer Profiles.
@@ -3766,6 +3835,47 @@ module Aws::CustomerProfiles
       req.send_request(options)
     end
 
+    # Returns the replica definition of a domain for the specified replica
+    # Region.
+    #
+    # This API is available only to Amazon Connect Global Resiliency
+    # customers. To onboard Customer Profiles to Amazon Connect Global
+    # Resiliency, contact AWS Support.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the domain.
+    #
+    # @option params [required, String] :region
+    #   The replica Region of the definition to return.
+    #
+    # @return [Types::GetDomainReplicaDefinitionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetDomainReplicaDefinitionResponse#domain_replica_definition #domain_replica_definition} => Types::DomainReplicaDefinition
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_domain_replica_definition({
+    #     domain_name: "name", # required
+    #     region: "awsRegion", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.domain_replica_definition.region #=> String
+    #   resp.domain_replica_definition.kms_key #=> String
+    #   resp.domain_replica_definition.dead_letter_queue_url #=> String
+    #   resp.domain_replica_definition.created_at #=> Time
+    #   resp.domain_replica_definition.last_updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetDomainReplicaDefinition AWS API Documentation
+    #
+    # @overload get_domain_replica_definition(params = {})
+    # @param [Hash] params ({})
+    def get_domain_replica_definition(params = {}, options = {})
+      req = build_request(:get_domain_replica_definition, params)
+      req.send_request(options)
+    end
+
     # Returns information about the specified event stream in a specific
     # domain.
     #
@@ -5720,6 +5830,57 @@ module Aws::CustomerProfiles
     # @param [Hash] params ({})
     def list_domain_object_types(params = {}, options = {})
       req = build_request(:list_domain_object_types, params)
+      req.send_request(options)
+    end
+
+    # Returns the replica definitions of a domain.
+    #
+    # This API is available only to Amazon Connect Global Resiliency
+    # customers. To onboard Customer Profiles to Amazon Connect Global
+    # Resiliency, contact AWS Support.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the domain.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return per page.
+    #
+    # @option params [String] :next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #
+    # @return [Types::ListDomainReplicaDefinitionsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListDomainReplicaDefinitionsResponse#domain_replica_definitions #domain_replica_definitions} => Array&lt;Types::DomainReplicaDefinition&gt;
+    #   * {Types::ListDomainReplicaDefinitionsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_domain_replica_definitions({
+    #     domain_name: "name", # required
+    #     max_results: 1,
+    #     next_token: "token",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.domain_replica_definitions #=> Array
+    #   resp.domain_replica_definitions[0].region #=> String
+    #   resp.domain_replica_definitions[0].kms_key #=> String
+    #   resp.domain_replica_definitions[0].dead_letter_queue_url #=> String
+    #   resp.domain_replica_definitions[0].created_at #=> Time
+    #   resp.domain_replica_definitions[0].last_updated_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListDomainReplicaDefinitions AWS API Documentation
+    #
+    # @overload list_domain_replica_definitions(params = {})
+    # @param [Hash] params ({})
+    def list_domain_replica_definitions(params = {}, options = {})
+      req = build_request(:list_domain_replica_definitions, params)
       req.send_request(options)
     end
 
@@ -8454,6 +8615,59 @@ module Aws::CustomerProfiles
       req.send_request(options)
     end
 
+    # Updates the replica definition of a domain for the specified replica
+    # Region. Only `DeadLetterQueueUrl` can be updated. `Region` and
+    # `KmsKey` cannot be changed.
+    #
+    # If the domain is associated with an Amazon Connect instance, it must
+    # be an Amazon Connect Customer instance, and the caller must have
+    # permission to call `connect:DescribeInstanceAttribute` on it.
+    #
+    # This API is available only to Amazon Connect Global Resiliency
+    # customers. To onboard Customer Profiles to Amazon Connect Global
+    # Resiliency, contact AWS Support.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the domain.
+    #
+    # @option params [required, String] :region
+    #   The replica Region of the definition to update.
+    #
+    # @option params [required, String] :dead_letter_queue_url
+    #   The URL of the SQS dead letter queue in the replica Region, which is
+    #   used for reporting errors associated with ingesting data from third
+    #   party applications. To remove the dead letter queue, specify an empty
+    #   string.
+    #
+    # @return [Types::UpdateDomainReplicaDefinitionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateDomainReplicaDefinitionResponse#domain_replica_definition #domain_replica_definition} => Types::DomainReplicaDefinition
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_domain_replica_definition({
+    #     domain_name: "name", # required
+    #     region: "awsRegion", # required
+    #     dead_letter_queue_url: "sqsQueueUrl", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.domain_replica_definition.region #=> String
+    #   resp.domain_replica_definition.kms_key #=> String
+    #   resp.domain_replica_definition.dead_letter_queue_url #=> String
+    #   resp.domain_replica_definition.created_at #=> Time
+    #   resp.domain_replica_definition.last_updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/UpdateDomainReplicaDefinition AWS API Documentation
+    #
+    # @overload update_domain_replica_definition(params = {})
+    # @param [Hash] params ({})
+    def update_domain_replica_definition(params = {}, options = {})
+      req = build_request(:update_domain_replica_definition, params)
+      req.send_request(options)
+    end
+
     # Update the properties of an Event Trigger.
     #
     # @option params [required, String] :domain_name
@@ -8898,7 +9112,7 @@ module Aws::CustomerProfiles
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-customerprofiles'
-      context[:gem_version] = '1.110.0'
+      context[:gem_version] = '1.111.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

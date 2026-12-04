@@ -32939,8 +32939,10 @@ module Aws::Connect
       req.send_request(options)
     end
 
-    # Updates the visibility setting of a workspace, controlling whether it
-    # is available to all users, assigned users only, or none.
+    # Updates the visibility setting of a workspace. The setting controls
+    # whether the workspace is available to all users, only to assigned
+    # users and routing profiles, to end customers who sign in with a
+    # customer profile, or to no one.
     #
     # @option params [required, String] :instance_id
     #   The identifier of the Amazon Connect instance. You can [find the
@@ -32996,7 +32998,7 @@ module Aws::Connect
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connect'
-      context[:gem_version] = '1.304.0'
+      context[:gem_version] = '1.305.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

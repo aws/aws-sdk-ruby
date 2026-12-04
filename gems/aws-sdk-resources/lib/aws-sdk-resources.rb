@@ -323,6 +323,7 @@ module Aws
   autoload :PCS, 'aws-sdk-pcs'
   autoload :PI, 'aws-sdk-pi'
   autoload :PartnerCentralAccount, 'aws-sdk-partnercentralaccount'
+  autoload :PartnerCentralAnalytics, 'aws-sdk-partnercentralanalytics'
   autoload :PartnerCentralBenefits, 'aws-sdk-partnercentralbenefits'
   autoload :PartnerCentralChannel, 'aws-sdk-partnercentralchannel'
   autoload :PartnerCentralMarketing, 'aws-sdk-partnercentralmarketing'

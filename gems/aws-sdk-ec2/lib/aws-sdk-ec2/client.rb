@@ -85616,7 +85616,7 @@ module Aws::EC2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ec2'
-      context[:gem_version] = '1.676.0'
+      context[:gem_version] = '1.677.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

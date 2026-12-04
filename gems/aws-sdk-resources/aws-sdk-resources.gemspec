@@ -333,6 +333,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency('aws-sdk-pcs', '~> 1')
   spec.add_dependency('aws-sdk-pi', '~> 1')
   spec.add_dependency('aws-sdk-partnercentralaccount', '~> 1')
+  spec.add_dependency('aws-sdk-partnercentralanalytics', '~> 1')
   spec.add_dependency('aws-sdk-partnercentralbenefits', '~> 1')
   spec.add_dependency('aws-sdk-partnercentralchannel', '~> 1')
   spec.add_dependency('aws-sdk-partnercentralmarketing', '~> 1')

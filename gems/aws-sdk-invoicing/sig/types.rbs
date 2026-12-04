@@ -48,7 +48,7 @@ module Aws::Invoicing
     class Contact
       attr_accessor name: ::String
       attr_accessor email: ::String
-      SENSITIVE: []
+      SENSITIVE: [:email]
     end
 
     class CreateInvoiceUnitRequest
@@ -68,9 +68,10 @@ module Aws::Invoicing
     end
 
     class CreateProcurementPortalPreferenceRequest
-      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA")
+      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP")
       attr_accessor buyer_domain: ("NetworkID")
       attr_accessor buyer_identifier: ::String
+      attr_accessor einvoice_delivery_email: ::String
       attr_accessor supplier_domain: ("NetworkID")
       attr_accessor supplier_identifier: ::String
       attr_accessor selector: Types::ProcurementPortalPreferenceSelector
@@ -85,7 +86,7 @@ module Aws::Invoicing
       attr_accessor contacts: ::Array[Types::Contact]
       attr_accessor resource_tags: ::Array[Types::ResourceTag]
       attr_accessor client_token: ::String
-      SENSITIVE: [:procurement_portal_shared_secret, :contacts]
+      SENSITIVE: [:einvoice_delivery_email, :procurement_portal_shared_secret, :contacts]
     end
 
     class CreateProcurementPortalPreferenceResponse
@@ -144,7 +145,7 @@ module Aws::Invoicing
     class EinvoiceDeliveryPreference
       attr_accessor einvoice_delivery_document_types: ::Array[("AWS_CLOUD_INVOICE" | "AWS_CLOUD_CREDIT_MEMO" | "AWS_MARKETPLACE_INVOICE" | "AWS_MARKETPLACE_CREDIT_MEMO" | "AWS_REQUEST_FOR_PAYMENT")]
       attr_accessor einvoice_delivery_attachment_types: ::Array[("INVOICE_PDF" | "RFP_PDF")]
-      attr_accessor protocol: ("CXML")
+      attr_accessor protocol: ("CXML" | "UBL")
       attr_accessor purchase_order_data_sources: ::Array[Types::PurchaseOrderDataSource]
       attr_accessor connection_testing_method: ("PROD_ENV_DOLLAR_TEST" | "TEST_ENV_REPLAY_TEST")
       attr_accessor einvoice_delivery_activation_date: ::Time
@@ -285,7 +286,7 @@ module Aws::Invoicing
       attr_accessor billing_period: Types::BillingPeriod
       attr_accessor invoice_frequency: ("ONE_TIME" | "RECURRING")
       attr_accessor bill_type: ("ANNIVERSARY" | "PURCHASE" | "REFUND")
-      attr_accessor invoice_type: ("INVOICE" | "CREDIT_MEMO" | "PAYMENT_RECEIPT")
+      attr_accessor invoice_type: ("INVOICE" | "CREDIT_MEMO" | "PAYMENT_RECEIPT" | "SETTLEMENT_STATEMENT" | "SETTLEMENT_STATEMENT_CREDIT")
       attr_accessor commercial_invoice_id: ::String
       attr_accessor original_invoice_id: ::String
       attr_accessor purchase_order_number: ::String
@@ -396,7 +397,7 @@ module Aws::Invoicing
 
     class ProcurementPortal
       attr_accessor portal_identifier: ::String
-      attr_accessor portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA")
+      attr_accessor portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP")
       attr_accessor portal_display_name: ::String
       attr_accessor default_feature_configurations: Types::FeatureConfigurations
       SENSITIVE: []
@@ -405,9 +406,10 @@ module Aws::Invoicing
     class ProcurementPortalPreference
       attr_accessor aws_account_id: ::String
       attr_accessor procurement_portal_preference_arn: ::String
-      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA")
+      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP")
       attr_accessor buyer_domain: ("NetworkID")
       attr_accessor buyer_identifier: ::String
+      attr_accessor einvoice_delivery_email: ::String
       attr_accessor supplier_domain: ("NetworkID")
       attr_accessor supplier_identifier: ::String
       attr_accessor selector: Types::ProcurementPortalPreferenceSelector
@@ -428,7 +430,7 @@ module Aws::Invoicing
       attr_accessor version: ::Integer
       attr_accessor create_date: ::Time
       attr_accessor last_update_date: ::Time
-      SENSITIVE: [:contacts]
+      SENSITIVE: [:einvoice_delivery_email, :contacts]
     end
 
     class ProcurementPortalPreferenceSelector
@@ -440,7 +442,7 @@ module Aws::Invoicing
     class ProcurementPortalPreferenceSummary
       attr_accessor aws_account_id: ::String
       attr_accessor procurement_portal_preference_arn: ::String
-      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA")
+      attr_accessor procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP")
       attr_accessor buyer_domain: ("NetworkID")
       attr_accessor buyer_identifier: ::String
       attr_accessor supplier_domain: ("NetworkID")
@@ -573,7 +575,8 @@ module Aws::Invoicing
       attr_accessor procurement_portal_shared_secret: ::String
       attr_accessor procurement_portal_instance_endpoint: ::String
       attr_accessor purchase_order_retrieval_endpoint: ::String
-      SENSITIVE: []
+      attr_accessor einvoice_delivery_email: ::String
+      SENSITIVE: [:einvoice_delivery_email]
     end
 
     class TestEnvPreferenceInput
@@ -583,7 +586,8 @@ module Aws::Invoicing
       attr_accessor supplier_identifier: ::String
       attr_accessor procurement_portal_shared_secret: ::String
       attr_accessor procurement_portal_instance_endpoint: ::String
-      SENSITIVE: []
+      attr_accessor einvoice_delivery_email: ::String
+      SENSITIVE: [:einvoice_delivery_email]
     end
 
     class ThrottlingException

@@ -79,6 +79,30 @@ module Aws
                   | (?Hash[Symbol, untyped]) -> instance
 
 
+      interface _CreateDataSubscriptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDataSubscriptionOutput]
+        def data_subscription_identifier: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceReporting/Client.html#create_data_subscription-instance_method
+      def create_data_subscription: (
+                                      dataset_identifier: ::String,
+                                      delivery_method: ("S3"),
+                                      s3_arn: ::String,
+                                      kms_key_arn: ::String,
+                                      ?client_token: ::String,
+                                      ?tags: Hash[::String, ::String]
+                                    ) -> _CreateDataSubscriptionResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDataSubscriptionResponseSuccess
+
+      interface _DeleteDataSubscriptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteDataSubscriptionOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceReporting/Client.html#delete_data_subscription-instance_method
+      def delete_data_subscription: (
+                                      data_subscription_identifier: ::String
+                                    ) -> _DeleteDataSubscriptionResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteDataSubscriptionResponseSuccess
+
       interface _GetBuyerDashboardResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetBuyerDashboardOutput]
         def embed_url: () -> ::String
@@ -91,6 +115,67 @@ module Aws
                                  embedding_domains: Array[::String]
                                ) -> _GetBuyerDashboardResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetBuyerDashboardResponseSuccess
+
+      interface _GetDataSubscriptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDataSubscriptionOutput]
+        def data_subscription_identifier: () -> ::String
+        def dataset_identifier: () -> ::String
+        def delivery_method: () -> ("S3")
+        def s3_arn: () -> ::String
+        def kms_key_arn: () -> ::String
+        def create_timestamp: () -> ::Time
+        def delivery_completeness: () -> ::Time
+        def delivery_status: () -> ("Initiated" | "Pending" | "Created" | "Create_Failed" | "Deleted" | "Delete_Failed")
+        def delivery_status_message: () -> ::String
+        def delete_timestamp: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceReporting/Client.html#get_data_subscription-instance_method
+      def get_data_subscription: (
+                                   data_subscription_identifier: ::String
+                                 ) -> _GetDataSubscriptionResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDataSubscriptionResponseSuccess
+
+      interface _ListDataSubscriptionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDataSubscriptionsOutput]
+        def data_subscriptions: () -> ::Array[Types::DataSubscriptionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceReporting/Client.html#list_data_subscriptions-instance_method
+      def list_data_subscriptions: (
+                                     ?max_results: ::Integer,
+                                     ?next_token: ::String
+                                   ) -> _ListDataSubscriptionsResponseSuccess
+                                 | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDataSubscriptionsResponseSuccess
+
+      interface _ListTagsForResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceOutput]
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceReporting/Client.html#list_tags_for_resource-instance_method
+      def list_tags_for_resource: (
+                                    resource_arn: ::String
+                                  ) -> _ListTagsForResourceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _TagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceReporting/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          resource_arn: ::String,
+                          tags: Hash[::String, ::String]
+                        ) -> _TagResourceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _UntagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceReporting/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            resource_arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> _UntagResourceResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
     end
   end
 end

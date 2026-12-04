@@ -575,6 +575,17 @@ module Aws
       ts_file_mode: ("SEGMENTED_FILES" | "SINGLE_FILE")?
     }
 
+      type ab_watermarking_vmask_profile = {
+      embedding_frequency: ::Float,
+      frequency_mode: ("FRAMES" | "MILLISECONDS" | "NONE" | "PERIODICAL")?,
+      initial_offset: ::Integer?,
+      preset: ("CUSTOM" | "LIGHT" | "MEDIUM" | "STRONG"),
+      psnr_hf: ::Float?,
+      psnr_lf: ::Float?,
+      scene_cut: ::Float,
+      strength: ::Float?
+    }
+
       type media_package_v2_ab_watermarker_irdeto_settings = {
       additional_destinations_alternate_destinations: Array[
         {
@@ -587,13 +598,16 @@ module Aws
       custom_profile: {
         embedding_frequency: ::Float,
         scene_cut: ::Float,
-        target_psnr: ::Float
+        target_psnr: ::Float,
+        frequency_mode: ("FRAMES" | "MILLISECONDS" | "NONE" | "PERIODICAL")?,
+        initial_offset: ::Integer?
       }?,
       license: ::String?,
       operator_id: ::Integer,
       poly_period: ::Integer?,
-      profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST"),
-      watermark_id_length: ("ID_2048" | "ID_512")?
+      profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST" | "VMASK"),
+      watermark_id_length: ("ID_2048" | "ID_512")?,
+      vmask_profile: Params::ab_watermarking_vmask_profile?
     }
 
       type media_package_v2_watermarking_settings = {
@@ -682,13 +696,16 @@ module Aws
       custom_profile: {
         embedding_frequency: ::Float,
         scene_cut: ::Float,
-        target_psnr: ::Float
+        target_psnr: ::Float,
+        frequency_mode: ("FRAMES" | "MILLISECONDS" | "NONE" | "PERIODICAL")?,
+        initial_offset: ::Integer?
       }?,
       license: ::String?,
       operator_id: ::Integer,
       poly_period: ::Integer?,
-      profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST"),
-      watermark_id_length: ("ID_2048" | "ID_512")?
+      profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST" | "VMASK"),
+      watermark_id_length: ("ID_2048" | "ID_512")?,
+      vmask_profile: Params::ab_watermarking_vmask_profile?
     }
 
       type cmaf_ingest_watermarking_settings = {
@@ -1112,6 +1129,8 @@ module Aws
       rec_709_settings: {
       }?,
       hlg_2020_settings: {
+      }?,
+      dolby_vision_84_settings: {
       }?
     }
 

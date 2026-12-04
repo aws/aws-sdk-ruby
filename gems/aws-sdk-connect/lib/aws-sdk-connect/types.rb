@@ -44360,7 +44360,10 @@ module Aws::Connect
     #   @return [String]
     #
     # @!attribute [rw] visibility
-    #   The visibility setting of the workspace.
+    #   The visibility setting of the workspace. Valid values are: `ALL`
+    #   (all users), `ASSIGNED` (only assigned users and routing profiles),
+    #   `PUBLIC` (end customers who sign in with a customer profile), and
+    #   `NONE` (not visible).
     #   @return [String]
     #
     # @!attribute [rw] description

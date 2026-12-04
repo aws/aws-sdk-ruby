@@ -277,6 +277,19 @@ module Aws
                                 ) -> _CreateDomainLayoutResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDomainLayoutResponseSuccess
 
+      interface _CreateDomainReplicaDefinitionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDomainReplicaDefinitionResponse]
+        def domain_replica_definition: () -> Types::DomainReplicaDefinition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#create_domain_replica_definition-instance_method
+      def create_domain_replica_definition: (
+                                              domain_name: ::String,
+                                              region: ::String,
+                                              kms_key: ::String,
+                                              ?dead_letter_queue_url: ::String
+                                            ) -> _CreateDomainReplicaDefinitionResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDomainReplicaDefinitionResponseSuccess
+
       interface _CreateEventStreamResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateEventStreamResponse]
         def event_stream_arn: () -> ::String
@@ -860,6 +873,17 @@ module Aws
                                   ) -> _GetDomainObjectTypeResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDomainObjectTypeResponseSuccess
 
+      interface _GetDomainReplicaDefinitionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDomainReplicaDefinitionResponse]
+        def domain_replica_definition: () -> Types::DomainReplicaDefinition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#get_domain_replica_definition-instance_method
+      def get_domain_replica_definition: (
+                                           domain_name: ::String,
+                                           region: ::String
+                                         ) -> _GetDomainReplicaDefinitionResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDomainReplicaDefinitionResponseSuccess
+
       interface _GetEventStreamResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetEventStreamResponse]
         def domain_name: () -> ::String
@@ -1393,6 +1417,19 @@ module Aws
                                       ?next_token: ::String
                                     ) -> _ListDomainObjectTypesResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDomainObjectTypesResponseSuccess
+
+      interface _ListDomainReplicaDefinitionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDomainReplicaDefinitionsResponse]
+        def domain_replica_definitions: () -> ::Array[Types::DomainReplicaDefinition]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#list_domain_replica_definitions-instance_method
+      def list_domain_replica_definitions: (
+                                             domain_name: ::String,
+                                             ?max_results: ::Integer,
+                                             ?next_token: ::String
+                                           ) -> _ListDomainReplicaDefinitionsResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDomainReplicaDefinitionsResponseSuccess
 
       interface _ListDomainsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListDomainsResponse]
@@ -2106,6 +2143,18 @@ module Aws
                                   ?layout: ::String
                                 ) -> _UpdateDomainLayoutResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateDomainLayoutResponseSuccess
+
+      interface _UpdateDomainReplicaDefinitionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateDomainReplicaDefinitionResponse]
+        def domain_replica_definition: () -> Types::DomainReplicaDefinition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#update_domain_replica_definition-instance_method
+      def update_domain_replica_definition: (
+                                              domain_name: ::String,
+                                              region: ::String,
+                                              dead_letter_queue_url: ::String
+                                            ) -> _UpdateDomainReplicaDefinitionResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateDomainReplicaDefinitionResponseSuccess
 
       interface _UpdateEventTriggerResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateEventTriggerResponse]

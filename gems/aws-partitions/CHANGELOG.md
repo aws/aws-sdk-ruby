@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.1316.0 (2026-12-04)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::PartnerCentralAnalytics`.
+
 1.1315.0 (2026-12-01)
 ------------------
 

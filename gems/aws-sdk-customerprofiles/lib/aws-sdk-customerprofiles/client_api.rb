@@ -82,6 +82,7 @@ module Aws::CustomerProfiles
     ComparisonOperator = Shapes::StringShape.new(name: 'ComparisonOperator')
     ConditionOverrides = Shapes::StructureShape.new(name: 'ConditionOverrides')
     Conditions = Shapes::StructureShape.new(name: 'Conditions')
+    ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     ConflictResolution = Shapes::StructureShape.new(name: 'ConflictResolution')
     ConflictResolvingModel = Shapes::StringShape.new(name: 'ConflictResolvingModel')
     ConnectorOperator = Shapes::StructureShape.new(name: 'ConnectorOperator')
@@ -95,6 +96,8 @@ module Aws::CustomerProfiles
     CreateCalculatedAttributeDefinitionResponse = Shapes::StructureShape.new(name: 'CreateCalculatedAttributeDefinitionResponse')
     CreateDomainLayoutRequest = Shapes::StructureShape.new(name: 'CreateDomainLayoutRequest')
     CreateDomainLayoutResponse = Shapes::StructureShape.new(name: 'CreateDomainLayoutResponse')
+    CreateDomainReplicaDefinitionRequest = Shapes::StructureShape.new(name: 'CreateDomainReplicaDefinitionRequest')
+    CreateDomainReplicaDefinitionResponse = Shapes::StructureShape.new(name: 'CreateDomainReplicaDefinitionResponse')
     CreateDomainRequest = Shapes::StructureShape.new(name: 'CreateDomainRequest')
     CreateDomainResponse = Shapes::StructureShape.new(name: 'CreateDomainResponse')
     CreateEventStreamRequest = Shapes::StructureShape.new(name: 'CreateEventStreamRequest')
@@ -191,6 +194,8 @@ module Aws::CustomerProfiles
     DomainObjectTypeFields = Shapes::MapShape.new(name: 'DomainObjectTypeFields')
     DomainObjectTypesList = Shapes::ListShape.new(name: 'DomainObjectTypesList')
     DomainObjectTypesListItem = Shapes::StructureShape.new(name: 'DomainObjectTypesListItem')
+    DomainReplicaDefinition = Shapes::StructureShape.new(name: 'DomainReplicaDefinition')
+    DomainReplicaDefinitionList = Shapes::ListShape.new(name: 'DomainReplicaDefinitionList')
     DomainStats = Shapes::StructureShape.new(name: 'DomainStats')
     Double = Shapes::FloatShape.new(name: 'Double')
     Double0To1 = Shapes::FloatShape.new(name: 'Double0To1')
@@ -252,6 +257,8 @@ module Aws::CustomerProfiles
     GetDomainLayoutResponse = Shapes::StructureShape.new(name: 'GetDomainLayoutResponse')
     GetDomainObjectTypeRequest = Shapes::StructureShape.new(name: 'GetDomainObjectTypeRequest')
     GetDomainObjectTypeResponse = Shapes::StructureShape.new(name: 'GetDomainObjectTypeResponse')
+    GetDomainReplicaDefinitionRequest = Shapes::StructureShape.new(name: 'GetDomainReplicaDefinitionRequest')
+    GetDomainReplicaDefinitionResponse = Shapes::StructureShape.new(name: 'GetDomainReplicaDefinitionResponse')
     GetDomainRequest = Shapes::StructureShape.new(name: 'GetDomainRequest')
     GetDomainResponse = Shapes::StructureShape.new(name: 'GetDomainResponse')
     GetEventStreamRequest = Shapes::StructureShape.new(name: 'GetEventStreamRequest')
@@ -373,6 +380,8 @@ module Aws::CustomerProfiles
     ListDomainLayoutsResponse = Shapes::StructureShape.new(name: 'ListDomainLayoutsResponse')
     ListDomainObjectTypesRequest = Shapes::StructureShape.new(name: 'ListDomainObjectTypesRequest')
     ListDomainObjectTypesResponse = Shapes::StructureShape.new(name: 'ListDomainObjectTypesResponse')
+    ListDomainReplicaDefinitionsRequest = Shapes::StructureShape.new(name: 'ListDomainReplicaDefinitionsRequest')
+    ListDomainReplicaDefinitionsResponse = Shapes::StructureShape.new(name: 'ListDomainReplicaDefinitionsResponse')
     ListDomainsRequest = Shapes::StructureShape.new(name: 'ListDomainsRequest')
     ListDomainsResponse = Shapes::StructureShape.new(name: 'ListDomainsResponse')
     ListEventStreamsRequest = Shapes::StructureShape.new(name: 'ListEventStreamsRequest')
@@ -644,6 +653,8 @@ module Aws::CustomerProfiles
     UpdateCalculatedAttributeDefinitionResponse = Shapes::StructureShape.new(name: 'UpdateCalculatedAttributeDefinitionResponse')
     UpdateDomainLayoutRequest = Shapes::StructureShape.new(name: 'UpdateDomainLayoutRequest')
     UpdateDomainLayoutResponse = Shapes::StructureShape.new(name: 'UpdateDomainLayoutResponse')
+    UpdateDomainReplicaDefinitionRequest = Shapes::StructureShape.new(name: 'UpdateDomainReplicaDefinitionRequest')
+    UpdateDomainReplicaDefinitionResponse = Shapes::StructureShape.new(name: 'UpdateDomainReplicaDefinitionResponse')
     UpdateDomainRequest = Shapes::StructureShape.new(name: 'UpdateDomainRequest')
     UpdateDomainResponse = Shapes::StructureShape.new(name: 'UpdateDomainResponse')
     UpdateEventTriggerRequest = Shapes::StructureShape.new(name: 'UpdateEventTriggerRequest')
@@ -673,6 +684,7 @@ module Aws::CustomerProfiles
     ZendeskSourceProperties = Shapes::StructureShape.new(name: 'ZendeskSourceProperties')
     additionalSearchKeysList = Shapes::ListShape.new(name: 'additionalSearchKeysList')
     attributeName = Shapes::StringShape.new(name: 'attributeName')
+    awsRegion = Shapes::StringShape.new(name: 'awsRegion')
     boolean = Shapes::BooleanShape.new(name: 'boolean')
     displayName = Shapes::StringShape.new(name: 'displayName')
     encryptionKey = Shapes::StringShape.new(name: 'encryptionKey')
@@ -969,6 +981,11 @@ module Aws::CustomerProfiles
     Conditions.add_member(:threshold, Shapes::ShapeRef.new(shape: Threshold, location_name: "Threshold"))
     Conditions.struct_class = Types::Conditions
 
+    ConflictException.add_member(:message, Shapes::ShapeRef.new(shape: message, required: true, location_name: "Message"))
+    ConflictException.add_member(:resource_id, Shapes::ShapeRef.new(shape: string1To255, location_name: "ResourceId"))
+    ConflictException.add_member(:resource_type, Shapes::ShapeRef.new(shape: string1To255, location_name: "ResourceType"))
+    ConflictException.struct_class = Types::ConflictException
+
     ConflictResolution.add_member(:conflict_resolving_model, Shapes::ShapeRef.new(shape: ConflictResolvingModel, required: true, location_name: "ConflictResolvingModel"))
     ConflictResolution.add_member(:source_name, Shapes::ShapeRef.new(shape: string1To255, location_name: "SourceName"))
     ConflictResolution.struct_class = Types::ConflictResolution
@@ -1037,6 +1054,15 @@ module Aws::CustomerProfiles
     CreateDomainLayoutResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: timestamp, required: true, location_name: "CreatedAt"))
     CreateDomainLayoutResponse.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: timestamp, location_name: "LastUpdatedAt"))
     CreateDomainLayoutResponse.struct_class = Types::CreateDomainLayoutResponse
+
+    CreateDomainReplicaDefinitionRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
+    CreateDomainReplicaDefinitionRequest.add_member(:region, Shapes::ShapeRef.new(shape: awsRegion, required: true, location_name: "Region"))
+    CreateDomainReplicaDefinitionRequest.add_member(:kms_key, Shapes::ShapeRef.new(shape: encryptionKey, required: true, location_name: "KmsKey"))
+    CreateDomainReplicaDefinitionRequest.add_member(:dead_letter_queue_url, Shapes::ShapeRef.new(shape: sqsQueueUrl, location_name: "DeadLetterQueueUrl"))
+    CreateDomainReplicaDefinitionRequest.struct_class = Types::CreateDomainReplicaDefinitionRequest
+
+    CreateDomainReplicaDefinitionResponse.add_member(:domain_replica_definition, Shapes::ShapeRef.new(shape: DomainReplicaDefinition, required: true, location_name: "DomainReplicaDefinition"))
+    CreateDomainReplicaDefinitionResponse.struct_class = Types::CreateDomainReplicaDefinitionResponse
 
     CreateDomainRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
     CreateDomainRequest.add_member(:default_expiration_days, Shapes::ShapeRef.new(shape: expirationDaysInteger, required: true, location_name: "DefaultExpirationDays"))
@@ -1430,6 +1456,15 @@ module Aws::CustomerProfiles
     DomainObjectTypesListItem.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     DomainObjectTypesListItem.struct_class = Types::DomainObjectTypesListItem
 
+    DomainReplicaDefinition.add_member(:region, Shapes::ShapeRef.new(shape: awsRegion, required: true, location_name: "Region"))
+    DomainReplicaDefinition.add_member(:kms_key, Shapes::ShapeRef.new(shape: encryptionKey, required: true, location_name: "KmsKey"))
+    DomainReplicaDefinition.add_member(:dead_letter_queue_url, Shapes::ShapeRef.new(shape: sqsQueueUrl, location_name: "DeadLetterQueueUrl"))
+    DomainReplicaDefinition.add_member(:created_at, Shapes::ShapeRef.new(shape: timestamp, required: true, location_name: "CreatedAt"))
+    DomainReplicaDefinition.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: timestamp, required: true, location_name: "LastUpdatedAt"))
+    DomainReplicaDefinition.struct_class = Types::DomainReplicaDefinition
+
+    DomainReplicaDefinitionList.member = Shapes::ShapeRef.new(shape: DomainReplicaDefinition)
+
     DomainStats.add_member(:profile_count, Shapes::ShapeRef.new(shape: long, location_name: "ProfileCount"))
     DomainStats.add_member(:metering_profile_count, Shapes::ShapeRef.new(shape: long, location_name: "MeteringProfileCount"))
     DomainStats.add_member(:object_count, Shapes::ShapeRef.new(shape: long, location_name: "ObjectCount"))
@@ -1644,6 +1679,13 @@ module Aws::CustomerProfiles
     GetDomainObjectTypeResponse.add_member(:last_updated_at, Shapes::ShapeRef.new(shape: timestamp, location_name: "LastUpdatedAt"))
     GetDomainObjectTypeResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     GetDomainObjectTypeResponse.struct_class = Types::GetDomainObjectTypeResponse
+
+    GetDomainReplicaDefinitionRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
+    GetDomainReplicaDefinitionRequest.add_member(:region, Shapes::ShapeRef.new(shape: awsRegion, required: true, location: "uri", location_name: "Region"))
+    GetDomainReplicaDefinitionRequest.struct_class = Types::GetDomainReplicaDefinitionRequest
+
+    GetDomainReplicaDefinitionResponse.add_member(:domain_replica_definition, Shapes::ShapeRef.new(shape: DomainReplicaDefinition, required: true, location_name: "DomainReplicaDefinition"))
+    GetDomainReplicaDefinitionResponse.struct_class = Types::GetDomainReplicaDefinitionResponse
 
     GetDomainRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
     GetDomainRequest.struct_class = Types::GetDomainRequest
@@ -2227,6 +2269,15 @@ module Aws::CustomerProfiles
     ListDomainObjectTypesResponse.add_member(:items, Shapes::ShapeRef.new(shape: DomainObjectTypesList, location_name: "Items"))
     ListDomainObjectTypesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: token, location_name: "NextToken"))
     ListDomainObjectTypesResponse.struct_class = Types::ListDomainObjectTypesResponse
+
+    ListDomainReplicaDefinitionsRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
+    ListDomainReplicaDefinitionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: maxSize100, location: "querystring", location_name: "max-results"))
+    ListDomainReplicaDefinitionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: token, location: "querystring", location_name: "next-token"))
+    ListDomainReplicaDefinitionsRequest.struct_class = Types::ListDomainReplicaDefinitionsRequest
+
+    ListDomainReplicaDefinitionsResponse.add_member(:domain_replica_definitions, Shapes::ShapeRef.new(shape: DomainReplicaDefinitionList, required: true, location_name: "DomainReplicaDefinitions"))
+    ListDomainReplicaDefinitionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: token, location_name: "NextToken"))
+    ListDomainReplicaDefinitionsResponse.struct_class = Types::ListDomainReplicaDefinitionsResponse
 
     ListDomainsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: token, location: "querystring", location_name: "next-token"))
     ListDomainsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: maxSize100, location: "querystring", location_name: "max-results"))
@@ -3208,6 +3259,14 @@ module Aws::CustomerProfiles
     UpdateDomainLayoutResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     UpdateDomainLayoutResponse.struct_class = Types::UpdateDomainLayoutResponse
 
+    UpdateDomainReplicaDefinitionRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
+    UpdateDomainReplicaDefinitionRequest.add_member(:region, Shapes::ShapeRef.new(shape: awsRegion, required: true, location: "uri", location_name: "Region"))
+    UpdateDomainReplicaDefinitionRequest.add_member(:dead_letter_queue_url, Shapes::ShapeRef.new(shape: sqsQueueUrl, required: true, location_name: "DeadLetterQueueUrl"))
+    UpdateDomainReplicaDefinitionRequest.struct_class = Types::UpdateDomainReplicaDefinitionRequest
+
+    UpdateDomainReplicaDefinitionResponse.add_member(:domain_replica_definition, Shapes::ShapeRef.new(shape: DomainReplicaDefinition, required: true, location_name: "DomainReplicaDefinition"))
+    UpdateDomainReplicaDefinitionResponse.struct_class = Types::UpdateDomainReplicaDefinitionResponse
+
     UpdateDomainRequest.add_member(:domain_name, Shapes::ShapeRef.new(shape: name, required: true, location: "uri", location_name: "DomainName"))
     UpdateDomainRequest.add_member(:default_expiration_days, Shapes::ShapeRef.new(shape: expirationDaysInteger, location_name: "DefaultExpirationDays"))
     UpdateDomainRequest.add_member(:default_encryption_key, Shapes::ShapeRef.new(shape: encryptionKey, location_name: "DefaultEncryptionKey"))
@@ -3475,6 +3534,20 @@ module Aws::CustomerProfiles
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:create_domain_replica_definition, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateDomainReplicaDefinition"
+        o.http_method = "POST"
+        o.http_request_uri = "/domains/{DomainName}/replica-definitions"
+        o.input = Shapes::ShapeRef.new(shape: CreateDomainReplicaDefinitionRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateDomainReplicaDefinitionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
@@ -3960,6 +4033,19 @@ module Aws::CustomerProfiles
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:get_domain_replica_definition, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetDomainReplicaDefinition"
+        o.http_method = "GET"
+        o.http_request_uri = "/domains/{DomainName}/replica-definitions/{Region}"
+        o.input = Shapes::ShapeRef.new(shape: GetDomainReplicaDefinitionRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetDomainReplicaDefinitionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:get_event_stream, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetEventStream"
         o.http_method = "GET"
@@ -4358,6 +4444,25 @@ module Aws::CustomerProfiles
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_domain_replica_definitions, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListDomainReplicaDefinitions"
+        o.http_method = "GET"
+        o.http_request_uri = "/domains/{DomainName}/replica-definitions"
+        o.input = Shapes::ShapeRef.new(shape: ListDomainReplicaDefinitionsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListDomainReplicaDefinitionsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o[:pager] = Aws::Pager.new(
@@ -4957,6 +5062,19 @@ module Aws::CustomerProfiles
         o.http_request_uri = "/domains/{DomainName}/layouts/{LayoutDefinitionName}"
         o.input = Shapes::ShapeRef.new(shape: UpdateDomainLayoutRequest)
         o.output = Shapes::ShapeRef.new(shape: UpdateDomainLayoutResponse)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:update_domain_replica_definition, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateDomainReplicaDefinition"
+        o.http_method = "POST"
+        o.http_request_uri = "/domains/{DomainName}/replica-definitions/{Region}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateDomainReplicaDefinitionRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateDomainReplicaDefinitionResponse)
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)

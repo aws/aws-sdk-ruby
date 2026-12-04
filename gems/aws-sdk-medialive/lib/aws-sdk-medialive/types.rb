@@ -1948,7 +1948,11 @@ module Aws::MediaLive
     #   @return [Types::DescribeInferenceSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of JPEG XS inputs for this channel
+    #   Specification of the JPEG XS (TR-07) input for this channel. This
+    #   field is present only on a channel that ingests JPEG XS video in an
+    #   MPEG-2 transport stream. Such a channel uses this specification
+    #   instead of inputSpecification, and every input attached to it is a
+    #   MEDIACONNECT or MEDIACONNECT\_ROUTER input.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/Channel AWS API Documentation
@@ -2104,7 +2108,9 @@ module Aws::MediaLive
     #   @return [Types::DescribeInferenceSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of JPEG XS inputs for this channel
+    #   Specification of the JPEG XS (TR-07) input for this channel. This
+    #   field is present only on a channel that ingests JPEG XS video. Such
+    #   a channel uses this specification instead of inputSpecification.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/ChannelSummary AWS API Documentation
@@ -2308,7 +2314,13 @@ module Aws::MediaLive
     #   @return [Types::InferenceSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of JPEG XS inputs for this channel
+    #   Specification of the JPEG XS (TR-07) input for this channel. Set
+    #   this field instead of inputSpecification when the channel ingests
+    #   JPEG XS video in an MPEG-2 transport stream. Every input attached to
+    #   the channel must be a MEDIACONNECT or MEDIACONNECT\_ROUTER input.
+    #   You can't set this field together with inputSpecification or
+    #   cdiInputSpecification, on a MediaLive Anywhere channel, or on a
+    #   channel that has a multiplex output destination.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/CreateChannel AWS API Documentation
@@ -2412,8 +2424,11 @@ module Aws::MediaLive
     #   @return [Types::InferenceSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of the JPEG XS input for this channel. Use instead of
-    #   inputSpecification when the input codec is JPEG XS.
+    #   Specification of the JPEG XS (TR-07) input for a channel. Use this
+    #   specification instead of InputSpecification for a channel that
+    #   ingests JPEG XS video in an MPEG-2 transport stream from
+    #   MEDIACONNECT or MEDIACONNECT\_ROUTER inputs. All three fields are
+    #   required, and each field has one valid value.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/CreateChannelRequest AWS API Documentation
@@ -3055,8 +3070,11 @@ module Aws::MediaLive
     #   @return [Types::DescribeInferenceSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of the JPEG XS input for this channel. Use instead of
-    #   inputSpecification when the input codec is JPEG XS.
+    #   Specification of the JPEG XS (TR-07) input for a channel. Use this
+    #   specification instead of InputSpecification for a channel that
+    #   ingests JPEG XS video in an MPEG-2 transport stream from
+    #   MEDIACONNECT or MEDIACONNECT\_ROUTER inputs. All three fields are
+    #   required, and each field has one valid value.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/DeleteChannelResponse AWS API Documentation
@@ -3472,8 +3490,11 @@ module Aws::MediaLive
     #   @return [Types::DescribeInferenceSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of the JPEG XS input for this channel. Use instead of
-    #   inputSpecification when the input codec is JPEG XS.
+    #   Specification of the JPEG XS (TR-07) input for a channel. Use this
+    #   specification instead of InputSpecification for a channel that
+    #   ingests JPEG XS video in an MPEG-2 transport stream from
+    #   MEDIACONNECT or MEDIACONNECT\_ROUTER inputs. All three fields are
+    #   required, and each field has one valid value.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/DescribeChannelResponse AWS API Documentation
@@ -5754,6 +5775,13 @@ module Aws::MediaLive
     #   Hlg2020 Settings
     #   @return [Types::Hlg2020Settings]
     #
+    # @!attribute [rw] dolby_vision_84_settings
+    #   Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision
+    #   Profile 8. Two signaling forms exist, depending on whether or not to
+    #   support SDR backward compatibility, selected by the
+    #   `alternative\_transfer\_function` field in H265Settings.
+    #   @return [Types::DolbyVision84Settings]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/H265ColorSpaceSettings AWS API Documentation
     #
     class H265ColorSpaceSettings < Struct.new(
@@ -5762,7 +5790,8 @@ module Aws::MediaLive
       :hdr_10_settings,
       :rec_601_settings,
       :rec_709_settings,
-      :hlg_2020_settings)
+      :hlg_2020_settings,
+      :dolby_vision_84_settings)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5833,9 +5862,15 @@ module Aws::MediaLive
     #   @return [String]
     #
     # @!attribute [rw] alternative_transfer_function
-    #   Whether or not EML should insert an Alternative Transfer Function
-    #   SEI message to support backwards compatibility with non-HDR decoders
-    #   and displays.
+    #   When video uses HLG color space, whether to support backward
+    #   compatibility with SDR decoders and displays. - 'insert': support
+    #   SDR backward compatibility. Writes the VUI transferCharacteristics
+    #   to 14 (BT.2020 10-bit) and emits an Alternative Transfer
+    #   Characteristics SEI carrying preferredTransferCharacteristics=18. -
+    #   'omit' (the default): do not support SDR backward compatibility.
+    #   Write the VUI transferCharacteristics to 18 (HLG) and do not insert
+    #   such SEI. For Dolby Vision 8.4 this field also sets Chroma Location
+    #   following H.265 (2018-02)
     #   @return [String]
     #
     # @!attribute [rw] bitrate
@@ -12150,8 +12185,11 @@ module Aws::MediaLive
     #   @return [Types::DescribeInferenceSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of the JPEG XS input for this channel. Use instead of
-    #   inputSpecification when the input codec is JPEG XS.
+    #   Specification of the JPEG XS (TR-07) input for a channel. Use this
+    #   specification instead of InputSpecification for a channel that
+    #   ingests JPEG XS video in an MPEG-2 transport stream from
+    #   MEDIACONNECT or MEDIACONNECT\_ROUTER inputs. All three fields are
+    #   required, and each field has one valid value.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/StartChannelResponse AWS API Documentation
@@ -12617,8 +12655,11 @@ module Aws::MediaLive
     #   @return [Types::DescribeInferenceSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of the JPEG XS input for this channel. Use instead of
-    #   inputSpecification when the input codec is JPEG XS.
+    #   Specification of the JPEG XS (TR-07) input for a channel. Use this
+    #   specification instead of InputSpecification for a channel that
+    #   ingests JPEG XS video in an MPEG-2 transport stream from
+    #   MEDIACONNECT or MEDIACONNECT\_ROUTER inputs. All three fields are
+    #   required, and each field has one valid value.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/StopChannelResponse AWS API Documentation
@@ -13286,7 +13327,15 @@ module Aws::MediaLive
     #   @return [Types::SpecialRouterSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of JPEG XS inputs for this channel
+    #   Specification of the JPEG XS (TR-07) input for this channel. Set
+    #   this field instead of inputSpecification when the channel ingests
+    #   JPEG XS video in an MPEG-2 transport stream. Every input attached to
+    #   the channel must be a MEDIACONNECT or MEDIACONNECT\_ROUTER input.
+    #   You can't set this field together with inputSpecification or
+    #   cdiInputSpecification, on a MediaLive Anywhere channel, or on a
+    #   channel that has a multiplex output destination. To switch an
+    #   existing channel between inputSpecification and
+    #   jpegXsInputSpecification, stop the channel first.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/UpdateChannel AWS API Documentation
@@ -13424,8 +13473,11 @@ module Aws::MediaLive
     #   @return [Types::SpecialRouterSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of the JPEG XS input for this channel. Use instead of
-    #   inputSpecification when the input codec is JPEG XS.
+    #   Specification of the JPEG XS (TR-07) input for a channel. Use this
+    #   specification instead of InputSpecification for a channel that
+    #   ingests JPEG XS video in an MPEG-2 transport stream from
+    #   MEDIACONNECT or MEDIACONNECT\_ROUTER inputs. All three fields are
+    #   required, and each field has one valid value.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/UpdateChannelRequest AWS API Documentation
@@ -14582,8 +14634,11 @@ module Aws::MediaLive
     #   @return [Types::DescribeInferenceSettings]
     #
     # @!attribute [rw] jpeg_xs_input_specification
-    #   Specification of the JPEG XS input for this channel. Use instead of
-    #   inputSpecification when the input codec is JPEG XS.
+    #   Specification of the JPEG XS (TR-07) input for a channel. Use this
+    #   specification instead of InputSpecification for a channel that
+    #   ingests JPEG XS video in an MPEG-2 transport stream from
+    #   MEDIACONNECT or MEDIACONNECT\_ROUTER inputs. All three fields are
+    #   required, and each field has one valid value.
     #   @return [Types::JpegXsInputSpecification]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/RestartChannelPipelinesResponse AWS API Documentation
@@ -23709,27 +23764,61 @@ module Aws::MediaLive
       include Aws::Structure
     end
 
-    # The vendor-specified custom profile options
+    # Choose this profile when watermark robustness and detectability are
+    # your top priority. Provides direct control over embedding strength
+    # (PSNR) and frequency.
     #
     # @!attribute [rw] embedding_frequency
-    #   The frequency with which watermarks will be embedded, in
-    #   milliseconds.
+    #   The frequency at which watermarks will be embedded When
+    #   frequencyMode is milliseconds, this field represents milliseconds
+    #   When frequencyMode is frames or periodical, this field represents a
+    #   frame count When frequencyMode is none, watermarking is disabled and
+    #   this field will have no effect See the documentation for
+    #   frequencyMode for more detail about how these values are used. It is
+    #   recommended that this setting results in at least one watermarked
+    #   frame per GOP.
     #   @return [Float]
     #
     # @!attribute [rw] scene_cut
-    #   The number of frames after scene-cut to embed the watermark
+    #   The number of frames after scene-cut to embed the watermark. Set to
+    #   -1 to disable watermarking by scene-cut detection.
     #   @return [Float]
     #
     # @!attribute [rw] target_psnr
     #   The target PSNR of the watermarked frame
     #   @return [Float]
     #
+    # @!attribute [rw] frequency_mode
+    #   The frequency mode to use with the embeddingFrequency and
+    #   initialOffset parameters. Default is milliseconds. 'none' -
+    #   Periodic watermarking is disabled 'periodical' - The
+    #   embeddingFrequency parameter specifies a regular distance (in
+    #   frames) between embedded watermarks. It guarantees that each Nth
+    #   frame is watermarked 'frames' - The embeddingFrequency parameter
+    #   specifies the maximum interval between embedded watermarks in
+    #   frames. At least one frame will be watermarked during the specified
+    #   period. 'milliseconds' - The embeddingFrequency parameter
+    #   specifies the maximum interval between embedded watermarks in
+    #   milliseconds. At least one frame will be watermarked during the
+    #   specified period.
+    #   @return [String]
+    #
+    # @!attribute [rw] initial_offset
+    #   The initial offset for the first embedded watermark (in frames).
+    #   This parameter is used for periodic watermarking only when
+    #   frequencyMode is either "periodical" or "frames". The offset
+    #   value cannot exceed the value of the embeddingFrequency parameter.
+    #   Set this paramter to -1 if there are no particular preferences.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/AbWatermarkingCustomProfile AWS API Documentation
     #
     class AbWatermarkingCustomProfile < Struct.new(
       :embedding_frequency,
       :scene_cut,
-      :target_psnr)
+      :target_psnr,
+      :frequency_mode,
+      :initial_offset)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -23744,7 +23833,9 @@ module Aws::MediaLive
     #   @return [Types::OutputLocationRef]
     #
     # @!attribute [rw] custom_profile
-    #   The vendor-specified custom profile options
+    #   Choose this profile when watermark robustness and detectability are
+    #   your top priority. Provides direct control over embedding strength
+    #   (PSNR) and frequency.
     #   @return [Types::AbWatermarkingCustomProfile]
     #
     # @!attribute [rw] license
@@ -23764,6 +23855,12 @@ module Aws::MediaLive
     #   Ab Watermarker Id Length
     #   @return [String]
     #
+    # @!attribute [rw] vmask_profile
+    #   Choose this profile when preserving video fidelity is your top
+    #   priority. Offers content-aware watermark placement with fine-grained
+    #   control over visibility.
+    #   @return [Types::AbWatermarkingVmaskProfile]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/CmafIngestAbWatermarkerIrdetoSettings AWS API Documentation
     #
     class CmafIngestAbWatermarkerIrdetoSettings < Struct.new(
@@ -23774,7 +23871,8 @@ module Aws::MediaLive
       :operator_id,
       :poly_period,
       :profile,
-      :watermark_id_length)
+      :watermark_id_length,
+      :vmask_profile)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -23803,7 +23901,9 @@ module Aws::MediaLive
     #   @return [Types::OutputLocationRef]
     #
     # @!attribute [rw] custom_profile
-    #   The vendor-specified custom profile options
+    #   Choose this profile when watermark robustness and detectability are
+    #   your top priority. Provides direct control over embedding strength
+    #   (PSNR) and frequency.
     #   @return [Types::AbWatermarkingCustomProfile]
     #
     # @!attribute [rw] license
@@ -23823,6 +23923,12 @@ module Aws::MediaLive
     #   Ab Watermarker Id Length
     #   @return [String]
     #
+    # @!attribute [rw] vmask_profile
+    #   Choose this profile when preserving video fidelity is your top
+    #   priority. Offers content-aware watermark placement with fine-grained
+    #   control over visibility.
+    #   @return [Types::AbWatermarkingVmaskProfile]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/MediaPackageV2AbWatermarkerIrdetoSettings AWS API Documentation
     #
     class MediaPackageV2AbWatermarkerIrdetoSettings < Struct.new(
@@ -23833,7 +23939,8 @@ module Aws::MediaLive
       :operator_id,
       :poly_period,
       :profile,
-      :watermark_id_length)
+      :watermark_id_length,
+      :vmask_profile)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -23963,19 +24070,22 @@ module Aws::MediaLive
       include Aws::Structure
     end
 
-    # Specification of the JPEG XS input for this channel. Use instead of
-    # inputSpecification when the input codec is JPEG XS.
+    # Specification of the JPEG XS (TR-07) input for a channel. Use this
+    # specification instead of InputSpecification for a channel that ingests
+    # JPEG XS video in an MPEG-2 transport stream from MEDIACONNECT or
+    # MEDIACONNECT\_ROUTER inputs. All three fields are required, and each
+    # field has one valid value.
     #
     # @!attribute [rw] codec
-    #   Input codec. Must be JPEGXS.
+    #   The input codec. The only valid value is JPEGXS.
     #   @return [String]
     #
     # @!attribute [rw] maximum_bitrate
-    #   Maximum JPEG XS input bitrate
+    #   The maximum input bitrate. The only valid value is MAX\_500\_MBPS.
     #   @return [String]
     #
     # @!attribute [rw] resolution
-    #   Maximum JPEG XS input resolution
+    #   The maximum input resolution. The only valid value is HD.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/JpegXsInputSpecification AWS API Documentation
@@ -24020,6 +24130,99 @@ module Aws::MediaLive
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # Choose this profile when preserving video fidelity is your top
+    # priority. Offers content-aware watermark placement with fine-grained
+    # control over visibility.
+    #
+    # @!attribute [rw] embedding_frequency
+    #   The frequency at which watermarks will be embedded When
+    #   frequencyMode is milliseconds, this field represents milliseconds
+    #   When frequencyMode is frames or periodical, this field represents a
+    #   frame count When frequencyMode is none, watermarking is disabled and
+    #   this field will have no effect See the documentation for
+    #   frequencyMode for more detail about how these values are used. It is
+    #   recommended that this setting results in at least one watermarked
+    #   frame per GOP.
+    #   @return [Float]
+    #
+    # @!attribute [rw] frequency_mode
+    #   The frequency mode to use with the embeddingFrequency and
+    #   initialOffset parameters. Default is milliseconds. 'none' -
+    #   Periodic watermarking is disabled 'periodical' - The
+    #   embeddingFrequency parameter specifies a regular distance (in
+    #   frames) between embedded watermarks. It guarantees that each Nth
+    #   frame is watermarked 'frames' - The embeddingFrequency parameter
+    #   specifies the maximum interval between embedded watermarks in
+    #   frames. At least one frame will be watermarked during the specified
+    #   period. 'milliseconds' - The embeddingFrequency parameter
+    #   specifies the maximum interval between embedded watermarks in
+    #   milliseconds. At least one frame will be watermarked during the
+    #   specified period.
+    #   @return [String]
+    #
+    # @!attribute [rw] initial_offset
+    #   The initial offset for the first embedded watermark (in frames).
+    #   This parameter is used for periodic watermarking only when
+    #   frequencyMode is either "periodical" or "frames". The offset
+    #   value cannot exceed the value of the embeddingFrequency parameter.
+    #   Set this paramter to -1 if there are no particular preferences.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] preset
+    #   The visibility mask preset. When set to "custom", the psnrLf,
+    #   psnrHf, and strength values are used directly. Other presets use
+    #   predefined PSNR and strength values.
+    #   @return [String]
+    #
+    # @!attribute [rw] psnr_hf
+    #   The base PSNR value for high-frequency embedding. Controls watermark
+    #   strength in textured/detailed areas of the frame. This value is
+    #   required when preset is set to "custom"
+    #   @return [Float]
+    #
+    # @!attribute [rw] psnr_lf
+    #   The base PSNR value for low-frequency embedding. Controls watermark
+    #   strength in smooth/flat areas of the frame. This value is required
+    #   when preset is set to "custom"
+    #   @return [Float]
+    #
+    # @!attribute [rw] scene_cut
+    #   The number of frames after scene-cut to embed the watermark. Set to
+    #   -1 to disable watermarking by scene-cut detection.
+    #   @return [Float]
+    #
+    # @!attribute [rw] strength
+    #   The visibility mask strength. Higher values provide stronger masking
+    #   of the watermark in visually sensitive regions. This value is
+    #   required when preset is set to "custom"
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/AbWatermarkingVmaskProfile AWS API Documentation
+    #
+    class AbWatermarkingVmaskProfile < Struct.new(
+      :embedding_frequency,
+      :frequency_mode,
+      :initial_offset,
+      :preset,
+      :psnr_hf,
+      :psnr_lf,
+      :scene_cut,
+      :strength)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision
+    # Profile 8. Two signaling forms exist, depending on whether or not to
+    # support SDR backward compatibility, selected by the
+    # `alternative\_transfer\_function` field in H265Settings.
+    #
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/DolbyVision84Settings AWS API Documentation
+    #
+    class DolbyVision84Settings < Aws::EmptyStructure; end
 
   end
 end

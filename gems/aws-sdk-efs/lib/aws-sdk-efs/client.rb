@@ -728,7 +728,7 @@ module Aws::EFS
     #   Default is `generalPurpose`.
     #
     # @option params [Boolean] :encrypted
-    #   Specifies whether the file system is encrypted. As of September 4,
+    #   Specifies whether the file system is encrypted. Starting in December
     #   2026, Amazon EFS encrypts all new file systems. The file system is
     #   encrypted even if you set this value to `false`. When creating a file
     #   system, you can specify an existing Key Management Service key (KMS
@@ -3032,7 +3032,7 @@ module Aws::EFS
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-efs'
-      context[:gem_version] = '1.128.0'
+      context[:gem_version] = '1.129.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -677,11 +677,22 @@ module Aws::Invoicing
     # @option params [required, String] :buyer_identifier
     #   The unique identifier for the buyer in the procurement portal.
     #
+    # @option params [String] :einvoice_delivery_email
+    #   The production email address that receives customer invoices for Zip.
+    #
     # @option params [required, String] :supplier_domain
     #   The domain identifier for the supplier in the procurement portal.
     #
     # @option params [required, String] :supplier_identifier
-    #   The unique identifier for the supplier in the procurement portal.
+    #   Specifies the supplier identifier in the procurement portal. The value
+    #   depends on the portal:
+    #
+    #   * For Coupa, specify a free-form value.
+    #
+    #   * For all other portals, call `ListProcurementPortals` to get the
+    #     portal identifier, and then call `ListProcurementPortalSuppliers`.
+    #     Use the exact `SupplierIdentifier` that the operation returns for
+    #     the appropriate environment.
     #
     # @option params [Types::ProcurementPortalPreferenceSelector] :selector
     #   Specifies criteria for selecting which invoices should be processed
@@ -716,10 +727,13 @@ module Aws::Invoicing
     #   false to disable.
     #
     # @option params [Boolean] :marketplace_punch_out_enabled
-    #   Defaults to false if not provided.
+    #   Specifies whether Amazon Web Services Marketplace PunchOut is enabled
+    #   for this procurement portal connection. The default value is false.
     #
     # @option params [Types::MarketplacePunchOutPreference] :marketplace_punch_out_preference
-    #   Required for Coupa when MarketplacePunchOutEnabled is true.
+    #   The configuration for Amazon Web Services Marketplace PunchOut. This
+    #   member is required for Coupa when `MarketplacePunchOutEnabled` is
+    #   `true`.
     #
     # @option params [required, Array<Types::Contact>] :contacts
     #   List of contact information for portal administrators and technical
@@ -815,9 +829,10 @@ module Aws::Invoicing
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_procurement_portal_preference({
-    #     procurement_portal_name: "SAP_BUSINESS_NETWORK", # required, accepts SAP_BUSINESS_NETWORK, COUPA
+    #     procurement_portal_name: "SAP_BUSINESS_NETWORK", # required, accepts SAP_BUSINESS_NETWORK, COUPA, ZIP
     #     buyer_domain: "NetworkID", # required, accepts NetworkID
     #     buyer_identifier: "BasicStringWithoutSpace", # required
+    #     einvoice_delivery_email: "EmailString",
     #     supplier_domain: "NetworkID", # required, accepts NetworkID
     #     supplier_identifier: "BasicStringWithoutSpace", # required
     #     selector: {
@@ -833,12 +848,13 @@ module Aws::Invoicing
     #       supplier_identifier: "BasicStringWithoutSpace", # required
     #       procurement_portal_shared_secret: "BasicStringWithoutSpace",
     #       procurement_portal_instance_endpoint: "BasicStringWithoutSpace",
+    #       einvoice_delivery_email: "EmailString",
     #     },
     #     einvoice_delivery_enabled: false, # required
     #     einvoice_delivery_preference: {
     #       einvoice_delivery_document_types: ["AWS_CLOUD_INVOICE"], # required, accepts AWS_CLOUD_INVOICE, AWS_CLOUD_CREDIT_MEMO, AWS_MARKETPLACE_INVOICE, AWS_MARKETPLACE_CREDIT_MEMO, AWS_REQUEST_FOR_PAYMENT
     #       einvoice_delivery_attachment_types: ["INVOICE_PDF"], # accepts INVOICE_PDF, RFP_PDF
-    #       protocol: "CXML", # required, accepts CXML
+    #       protocol: "CXML", # required, accepts CXML, UBL
     #       purchase_order_data_sources: [ # required
     #         {
     #           einvoice_delivery_document_type: "AWS_CLOUD_INVOICE", # accepts AWS_CLOUD_INVOICE, AWS_CLOUD_CREDIT_MEMO, AWS_MARKETPLACE_INVOICE, AWS_MARKETPLACE_CREDIT_MEMO, AWS_REQUEST_FOR_PAYMENT
@@ -1268,9 +1284,10 @@ module Aws::Invoicing
     #
     #   resp.procurement_portal_preference.aws_account_id #=> String
     #   resp.procurement_portal_preference.procurement_portal_preference_arn #=> String
-    #   resp.procurement_portal_preference.procurement_portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA"
+    #   resp.procurement_portal_preference.procurement_portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA", "ZIP"
     #   resp.procurement_portal_preference.buyer_domain #=> String, one of "NetworkID"
     #   resp.procurement_portal_preference.buyer_identifier #=> String
+    #   resp.procurement_portal_preference.einvoice_delivery_email #=> String
     #   resp.procurement_portal_preference.supplier_domain #=> String, one of "NetworkID"
     #   resp.procurement_portal_preference.supplier_identifier #=> String
     #   resp.procurement_portal_preference.selector.invoice_unit_arns #=> Array
@@ -1287,12 +1304,13 @@ module Aws::Invoicing
     #   resp.procurement_portal_preference.test_env_preference.procurement_portal_shared_secret #=> String
     #   resp.procurement_portal_preference.test_env_preference.procurement_portal_instance_endpoint #=> String
     #   resp.procurement_portal_preference.test_env_preference.purchase_order_retrieval_endpoint #=> String
+    #   resp.procurement_portal_preference.test_env_preference.einvoice_delivery_email #=> String
     #   resp.procurement_portal_preference.einvoice_delivery_enabled #=> Boolean
     #   resp.procurement_portal_preference.einvoice_delivery_preference.einvoice_delivery_document_types #=> Array
     #   resp.procurement_portal_preference.einvoice_delivery_preference.einvoice_delivery_document_types[0] #=> String, one of "AWS_CLOUD_INVOICE", "AWS_CLOUD_CREDIT_MEMO", "AWS_MARKETPLACE_INVOICE", "AWS_MARKETPLACE_CREDIT_MEMO", "AWS_REQUEST_FOR_PAYMENT"
     #   resp.procurement_portal_preference.einvoice_delivery_preference.einvoice_delivery_attachment_types #=> Array
     #   resp.procurement_portal_preference.einvoice_delivery_preference.einvoice_delivery_attachment_types[0] #=> String, one of "INVOICE_PDF", "RFP_PDF"
-    #   resp.procurement_portal_preference.einvoice_delivery_preference.protocol #=> String, one of "CXML"
+    #   resp.procurement_portal_preference.einvoice_delivery_preference.protocol #=> String, one of "CXML", "UBL"
     #   resp.procurement_portal_preference.einvoice_delivery_preference.purchase_order_data_sources #=> Array
     #   resp.procurement_portal_preference.einvoice_delivery_preference.purchase_order_data_sources[0].einvoice_delivery_document_type #=> String, one of "AWS_CLOUD_INVOICE", "AWS_CLOUD_CREDIT_MEMO", "AWS_MARKETPLACE_INVOICE", "AWS_MARKETPLACE_CREDIT_MEMO", "AWS_REQUEST_FOR_PAYMENT"
     #   resp.procurement_portal_preference.einvoice_delivery_preference.purchase_order_data_sources[0].purchase_order_data_source_type #=> String, one of "ASSOCIATED_PURCHASE_ORDER_REQUIRED", "PURCHASE_ORDER_NOT_REQUIRED"
@@ -2055,7 +2073,7 @@ module Aws::Invoicing
     #   resp.invoice_summaries[0].billing_period.year #=> Integer
     #   resp.invoice_summaries[0].invoice_frequency #=> String, one of "ONE_TIME", "RECURRING"
     #   resp.invoice_summaries[0].bill_type #=> String, one of "ANNIVERSARY", "PURCHASE", "REFUND"
-    #   resp.invoice_summaries[0].invoice_type #=> String, one of "INVOICE", "CREDIT_MEMO", "PAYMENT_RECEIPT"
+    #   resp.invoice_summaries[0].invoice_type #=> String, one of "INVOICE", "CREDIT_MEMO", "PAYMENT_RECEIPT", "SETTLEMENT_STATEMENT", "SETTLEMENT_STATEMENT_CREDIT"
     #   resp.invoice_summaries[0].commercial_invoice_id #=> String
     #   resp.invoice_summaries[0].original_invoice_id #=> String
     #   resp.invoice_summaries[0].purchase_order_number #=> String
@@ -2465,7 +2483,7 @@ module Aws::Invoicing
     #   resp.procurement_portal_preferences #=> Array
     #   resp.procurement_portal_preferences[0].aws_account_id #=> String
     #   resp.procurement_portal_preferences[0].procurement_portal_preference_arn #=> String
-    #   resp.procurement_portal_preferences[0].procurement_portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA"
+    #   resp.procurement_portal_preferences[0].procurement_portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA", "ZIP"
     #   resp.procurement_portal_preferences[0].buyer_domain #=> String, one of "NetworkID"
     #   resp.procurement_portal_preferences[0].buyer_identifier #=> String
     #   resp.procurement_portal_preferences[0].supplier_domain #=> String, one of "NetworkID"
@@ -2495,9 +2513,10 @@ module Aws::Invoicing
       req.send_request(options)
     end
 
-    # Returns the suppliers configured for a specified procurement portal,
-    # including supplier identifiers and associated metadata. For faster,
-    # more reliable responses, use pagination.
+    # Returns the allowlisted suppliers for a specified procurement portal,
+    # including supplier identifiers and associated metadata. Use this
+    # operation to select a supplier identifier for every portal except
+    # Coupa. For faster, more reliable responses, use pagination.
     #
     # @option params [required, String] :portal_identifier
     #   The unique identifier of the procurement portal for which to list
@@ -2660,7 +2679,7 @@ module Aws::Invoicing
     #
     #   resp.procurement_portals #=> Array
     #   resp.procurement_portals[0].portal_identifier #=> String
-    #   resp.procurement_portals[0].portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA"
+    #   resp.procurement_portals[0].portal_name #=> String, one of "SAP_BUSINESS_NETWORK", "COUPA", "ZIP"
     #   resp.procurement_portals[0].portal_display_name #=> String
     #   resp.procurement_portals[0].default_feature_configurations.invoice_configuration.document_types #=> Array
     #   resp.procurement_portals[0].default_feature_configurations.invoice_configuration.document_types[0] #=> String, one of "AWS_CLOUD_INVOICE", "AWS_CLOUD_CREDIT_MEMO", "AWS_MARKETPLACE_INVOICE", "AWS_MARKETPLACE_CREDIT_MEMO", "AWS_REQUEST_FOR_PAYMENT"
@@ -2766,12 +2785,13 @@ module Aws::Invoicing
     #   for this procurement portal preference.
     #
     # @option params [Boolean] :marketplace_punch_out_enabled
-    #   Whether Marketplace PunchOut is enabled for this connection. Defaults
-    #   to false if not provided.
+    #   Specifies whether Amazon Web Services Marketplace PunchOut is enabled
+    #   for this connection. The default value is false.
     #
     # @option params [Types::MarketplacePunchOutPreference] :marketplace_punch_out_preference
-    #   Configuration for Marketplace PunchOut. Required when
-    #   MarketplacePunchOutEnabled is true.
+    #   The configuration for Amazon Web Services Marketplace PunchOut. This
+    #   member is required for Coupa when `MarketplacePunchOutEnabled` is
+    #   `true`.
     #
     # @option params [required, Array<Types::Contact>] :contacts
     #   Updated list of contact information for portal administrators and
@@ -2862,12 +2882,13 @@ module Aws::Invoicing
     #       supplier_identifier: "BasicStringWithoutSpace", # required
     #       procurement_portal_shared_secret: "BasicStringWithoutSpace",
     #       procurement_portal_instance_endpoint: "BasicStringWithoutSpace",
+    #       einvoice_delivery_email: "EmailString",
     #     },
     #     einvoice_delivery_enabled: false, # required
     #     einvoice_delivery_preference: {
     #       einvoice_delivery_document_types: ["AWS_CLOUD_INVOICE"], # required, accepts AWS_CLOUD_INVOICE, AWS_CLOUD_CREDIT_MEMO, AWS_MARKETPLACE_INVOICE, AWS_MARKETPLACE_CREDIT_MEMO, AWS_REQUEST_FOR_PAYMENT
     #       einvoice_delivery_attachment_types: ["INVOICE_PDF"], # accepts INVOICE_PDF, RFP_PDF
-    #       protocol: "CXML", # required, accepts CXML
+    #       protocol: "CXML", # required, accepts CXML, UBL
     #       purchase_order_data_sources: [ # required
     #         {
     #           einvoice_delivery_document_type: "AWS_CLOUD_INVOICE", # accepts AWS_CLOUD_INVOICE, AWS_CLOUD_CREDIT_MEMO, AWS_MARKETPLACE_INVOICE, AWS_MARKETPLACE_CREDIT_MEMO, AWS_REQUEST_FOR_PAYMENT
@@ -3300,7 +3321,7 @@ module Aws::Invoicing
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-invoicing'
-      context[:gem_version] = '1.43.0'
+      context[:gem_version] = '1.44.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

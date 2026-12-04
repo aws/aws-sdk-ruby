@@ -23,7 +23,7 @@ Aws::Plugins::GlobalConfiguration.add_identifier(:marketplacereporting)
 # structure.
 #
 #     marketplace_reporting = Aws::MarketplaceReporting::Client.new
-#     resp = marketplace_reporting.get_buyer_dashboard(params)
+#     resp = marketplace_reporting.create_data_subscription(params)
 #
 # See {Client} for more information.
 #
@@ -55,7 +55,7 @@ module Aws::MarketplaceReporting
   autoload :EndpointProvider, 'aws-sdk-marketplacereporting/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-marketplacereporting/endpoints'
 
-  GEM_VERSION = '1.38.0'
+  GEM_VERSION = '1.39.0'
 
 end
 

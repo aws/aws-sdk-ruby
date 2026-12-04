@@ -1471,6 +1471,7 @@ module Aws::MediaLive
       attr_accessor rec_601_settings: Types::Rec601Settings
       attr_accessor rec_709_settings: Types::Rec709Settings
       attr_accessor hlg_2020_settings: Types::Hlg2020Settings
+      attr_accessor dolby_vision_84_settings: Types::DolbyVision84Settings
       SENSITIVE: []
     end
 
@@ -6101,6 +6102,8 @@ module Aws::MediaLive
       attr_accessor embedding_frequency: ::Float
       attr_accessor scene_cut: ::Float
       attr_accessor target_psnr: ::Float
+      attr_accessor frequency_mode: ("FRAMES" | "MILLISECONDS" | "NONE" | "PERIODICAL")
+      attr_accessor initial_offset: ::Integer
       SENSITIVE: []
     end
 
@@ -6111,8 +6114,9 @@ module Aws::MediaLive
       attr_accessor license: ::String
       attr_accessor operator_id: ::Integer
       attr_accessor poly_period: ::Integer
-      attr_accessor profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST")
+      attr_accessor profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST" | "VMASK")
       attr_accessor watermark_id_length: ("ID_2048" | "ID_512")
+      attr_accessor vmask_profile: Types::AbWatermarkingVmaskProfile
       SENSITIVE: []
     end
 
@@ -6128,8 +6132,9 @@ module Aws::MediaLive
       attr_accessor license: ::String
       attr_accessor operator_id: ::Integer
       attr_accessor poly_period: ::Integer
-      attr_accessor profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST")
+      attr_accessor profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST" | "VMASK")
       attr_accessor watermark_id_length: ("ID_2048" | "ID_512")
+      attr_accessor vmask_profile: Types::AbWatermarkingVmaskProfile
       SENSITIVE: []
     end
 
@@ -6177,6 +6182,21 @@ module Aws::MediaLive
       attr_accessor group_id: ::String
       attr_accessor name: ::String
       SENSITIVE: []
+    end
+
+    class AbWatermarkingVmaskProfile
+      attr_accessor embedding_frequency: ::Float
+      attr_accessor frequency_mode: ("FRAMES" | "MILLISECONDS" | "NONE" | "PERIODICAL")
+      attr_accessor initial_offset: ::Integer
+      attr_accessor preset: ("CUSTOM" | "LIGHT" | "MEDIUM" | "STRONG")
+      attr_accessor psnr_hf: ::Float
+      attr_accessor psnr_lf: ::Float
+      attr_accessor scene_cut: ::Float
+      attr_accessor strength: ::Float
+      SENSITIVE: []
+    end
+
+    class DolbyVision84Settings < Aws::EmptyStructure
     end
   end
 end

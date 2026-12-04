@@ -55,7 +55,7 @@ module Aws::AmplifyGen3
   autoload :EndpointProvider, 'aws-sdk-amplifygen3/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-amplifygen3/endpoints'
 
-  GEM_VERSION = '1.0.0'
+  GEM_VERSION = '1.1.0'
 
 end
 

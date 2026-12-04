@@ -1085,8 +1085,11 @@ module Aws::MediaLive
     #   Configures Elemental Inference features in a channel.
     #
     # @option params [Types::JpegXsInputSpecification] :jpeg_xs_input_specification
-    #   Specification of the JPEG XS input for this channel. Use instead of
-    #   inputSpecification when the input codec is JPEG XS.
+    #   Specification of the JPEG XS (TR-07) input for a channel. Use this
+    #   specification instead of InputSpecification for a channel that ingests
+    #   JPEG XS video in an MPEG-2 transport stream from MEDIACONNECT or
+    #   MEDIACONNECT\_ROUTER inputs. All three fields are required, and each
+    #   field has one valid value.
     #
     # @return [Types::CreateChannelResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -4054,8 +4057,11 @@ module Aws::MediaLive
     #   object can only by used by that service.
     #
     # @option params [Types::JpegXsInputSpecification] :jpeg_xs_input_specification
-    #   Specification of the JPEG XS input for this channel. Use instead of
-    #   inputSpecification when the input codec is JPEG XS.
+    #   Specification of the JPEG XS (TR-07) input for a channel. Use this
+    #   specification instead of InputSpecification for a channel that ingests
+    #   JPEG XS video in an MPEG-2 transport stream from MEDIACONNECT or
+    #   MEDIACONNECT\_ROUTER inputs. All three fields are required, and each
+    #   field has one valid value.
     #
     # @return [Types::UpdateChannelResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -8159,7 +8165,7 @@ module Aws::MediaLive
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-medialive'
-      context[:gem_version] = '1.214.0'
+      context[:gem_version] = '1.215.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

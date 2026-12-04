@@ -567,6 +567,7 @@ module Aws
             'PCS' => 'pcs',
             'PI' => 'pi',
             'PartnerCentralAccount' => 'partnercentral-account',
+            'PartnerCentralAnalytics' => 'partnercentral-analytics',
             'PartnerCentralBenefits' => 'partnercentral-benefits',
             'PartnerCentralChannel' => 'partnercentral-channel',
             'PartnerCentralMarketing' => 'partnercentral-marketing',

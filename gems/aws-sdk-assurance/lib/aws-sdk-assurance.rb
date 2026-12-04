@@ -55,7 +55,7 @@ module Aws::Assurance
   autoload :Endpoints, 'aws-sdk-assurance/endpoints'
   autoload :EventStreams, 'aws-sdk-assurance/event_streams'
 
-  GEM_VERSION = '1.0.0'
+  GEM_VERSION = '1.1.0'
 
 end
 

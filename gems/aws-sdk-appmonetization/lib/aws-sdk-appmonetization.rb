@@ -54,7 +54,7 @@ module Aws::AppMonetization
   autoload :EndpointProvider, 'aws-sdk-appmonetization/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-appmonetization/endpoints'
 
-  GEM_VERSION = '1.0.0'
+  GEM_VERSION = '1.1.0'
 
 end
 

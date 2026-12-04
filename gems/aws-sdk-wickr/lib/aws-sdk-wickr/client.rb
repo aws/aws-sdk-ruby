@@ -1452,9 +1452,22 @@ module Aws::Wickr
     #   is optional and has a default value as false. When set to true, the
     #   network starts with premium features for a limited trial period.
     #
+    # @option params [String] :client_token
+    #   A unique token used to make CreateNetwork idempotent. Requests using
+    #   the same token and identical parameters return the original result for
+    #   eight hours; reusing the token with different parameters returns a
+    #   validation error.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
     # @option params [String] :encryption_key_arn
     #   The ARN of the Amazon Web Services KMS customer managed key to use for
     #   encrypting sensitive data in the network.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   The tag key-value pairs to apply to the network when it is created. If
+    #   you don't specify tags, the network is created without any.
     #
     # @return [Types::CreateNetworkResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1504,7 +1517,11 @@ module Aws::Wickr
     #     network_name: "GenericString", # required
     #     access_level: "STANDARD", # required, accepts STANDARD, PREMIUM
     #     enable_premium_free_trial: false,
+    #     client_token: "ClientToken",
     #     encryption_key_arn: "GenericString",
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
     #   })
     #
     # @example Response structure
@@ -2207,6 +2224,7 @@ module Aws::Wickr
     #   * {Types::GetNetworkResponse#free_trial_expiration #free_trial_expiration} => String
     #   * {Types::GetNetworkResponse#migration_state #migration_state} => Integer
     #   * {Types::GetNetworkResponse#encryption_key_arn #encryption_key_arn} => String
+    #   * {Types::GetNetworkResponse#tags #tags} => Hash&lt;String,String&gt;
     #
     #
     # @example Example: Get network successfully
@@ -2249,6 +2267,8 @@ module Aws::Wickr
     #   resp.free_trial_expiration #=> String
     #   resp.migration_state #=> Integer
     #   resp.encryption_key_arn #=> String
+    #   resp.tags #=> Hash
+    #   resp.tags["TagKey"] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetNetwork AWS API Documentation
     #
@@ -2343,38 +2363,57 @@ module Aws::Wickr
     end
 
     # Retrieves the OpenID Connect (OIDC) configuration for a Wickr network,
-    # including SSO settings and optional token information if access token
-    # parameters are provided.
+    # including SSO settings.
     #
     # @option params [required, String] :network_id
     #   The ID of the Wickr network whose OIDC configuration will be
     #   retrieved.
     #
     # @option params [String] :client_id
-    #   The OAuth client ID for retrieving access tokens (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The OAuth client ID for retrieving access tokens
+    #   (optional).
     #
     # @option params [String] :code
-    #   The authorization code for retrieving access tokens (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The authorization code for retrieving access tokens
+    #   (optional).
     #
     # @option params [String] :grant_type
-    #   The OAuth grant type for retrieving access tokens (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The OAuth grant type for retrieving access tokens
+    #   (optional).
     #
     # @option params [String] :redirect_uri
-    #   The redirect URI for the OAuth flow (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The redirect URI for the OAuth flow (optional).
     #
     # @option params [String] :url
-    #   The URL for the OIDC provider (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The URL for the OIDC provider (optional).
     #
     # @option params [String] :client_secret
-    #   The OAuth client secret for retrieving access tokens (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The OAuth client secret for retrieving access tokens
+    #   (optional).
     #
     # @option params [String] :code_verifier
-    #   The PKCE code verifier for enhanced security in the OAuth flow
-    #   (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The PKCE code verifier for enhanced security in the OAuth
+    #   flow (optional).
     #
     # @option params [String] :certificate
-    #   The CA certificate for secure communication with the OIDC provider
-    #   (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The CA certificate for secure communication with the OIDC
+    #   provider (optional).
     #
     # @return [Types::GetOidcInfoResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2645,6 +2684,55 @@ module Aws::Wickr
     # @param [Hash] params ({})
     def get_security_group(params = {}, options = {})
       req = build_request(:get_security_group, params)
+      req.send_request(options)
+    end
+
+    # Retrieves the serverless data retention resources configured for a
+    # Wickr network, including the Amazon S3 bucket and Amazon Web Services
+    # KMS keys.
+    #
+    # @option params [required, String] :network_id
+    #   The ID of the Wickr network for which to retrieve serverless data
+    #   retention resources.
+    #
+    # @return [Types::GetServerlessDataRetentionResourcesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetServerlessDataRetentionResourcesResponse#s3_bucket_name #s3_bucket_name} => String
+    #   * {Types::GetServerlessDataRetentionResourcesResponse#kms_key_arn #kms_key_arn} => String
+    #   * {Types::GetServerlessDataRetentionResourcesResponse#password_recovery_kms_key_arn #password_recovery_kms_key_arn} => String
+    #
+    #
+    # @example Example: Get serverless data retention resources successfully
+    #
+    #   resp = client.get_serverless_data_retention_resources({
+    #     network_id: "12345678", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     kms_key_arn: "arn:aws:kms:us-west-2:123456789012:key/abcdef01-2345-6789-abcd-ef0123456789", 
+    #     password_recovery_kms_key_arn: "arn:aws:kms:us-west-2:123456789012:key/fedcba98-7654-3210-fedc-ba9876543210", 
+    #     s3_bucket_name: "wickr-dr-bucket-123456789012", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_serverless_data_retention_resources({
+    #     network_id: "NetworkId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.s3_bucket_name #=> String
+    #   resp.kms_key_arn #=> String
+    #   resp.password_recovery_kms_key_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetServerlessDataRetentionResources AWS API Documentation
+    #
+    # @overload get_serverless_data_retention_resources(params = {})
+    # @param [Hash] params ({})
+    def get_serverless_data_retention_resources(params = {}, options = {})
+      req = build_request(:get_serverless_data_retention_resources, params)
       req.send_request(options)
     end
 
@@ -3508,6 +3596,8 @@ module Aws::Wickr
     #   resp.networks[0].free_trial_expiration #=> String
     #   resp.networks[0].migration_state #=> Integer
     #   resp.networks[0].encryption_key_arn #=> String
+    #   resp.networks[0].tags #=> Hash
+    #   resp.networks[0].tags["TagKey"] #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/ListNetworks AWS API Documentation
@@ -3799,6 +3889,37 @@ module Aws::Wickr
       req.send_request(options)
     end
 
+    # Lists the tags associated with a specified Wickr network.
+    #
+    # @option params [required, String] :arn
+    #   The Amazon Resource Name (ARN) of the network whose tags you want to
+    #   list. For example,
+    #   `arn:aws:wickr:us-east-1:123456789012:network/12345678`.
+    #
+    # @return [Types::ListTagsForResourceResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListTagsForResourceResponse#tags #tags} => Hash&lt;String,String&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_tags_for_resource({
+    #     arn: "NetworkResourceArn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.tags #=> Hash
+    #   resp.tags["TagKey"] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/ListTagsForResource AWS API Documentation
+    #
+    # @overload list_tags_for_resource(params = {})
+    # @param [Hash] params ({})
+    def list_tags_for_resource(params = {}, options = {})
+      req = build_request(:list_tags_for_resource, params)
+      req.send_request(options)
+    end
+
     # Retrieves a paginated list of users in a specified Wickr network. You
     # can filter and sort the results based on various criteria such as
     # name, status, or security group membership.
@@ -3977,6 +4098,66 @@ module Aws::Wickr
     # @param [Hash] params ({})
     def list_users(params = {}, options = {})
       req = build_request(:list_users, params)
+      req.send_request(options)
+    end
+
+    # Configures the serverless data retention resources for a Wickr
+    # network, including the Amazon S3 bucket and Amazon Web Services KMS
+    # key used to store retained data.
+    #
+    # @option params [required, String] :network_id
+    #   The ID of the Wickr network for which to configure serverless data
+    #   retention resources.
+    #
+    # @option params [required, String] :s3_bucket_name
+    #   The name of the Amazon S3 bucket where retained data is stored.
+    #
+    # @option params [required, String] :kms_key_arn
+    #   The ARN of the Amazon Web Services KMS key used to encrypt retained
+    #   data.
+    #
+    # @option params [String] :password_recovery_kms_key_arn
+    #   The optional ARN of the Amazon Web Services KMS key used for password
+    #   recovery of serverless data retention resources.
+    #
+    # @return [Types::PutServerlessDataRetentionResourcesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutServerlessDataRetentionResourcesResponse#message #message} => String
+    #
+    #
+    # @example Example: Put serverless resources successfully
+    #
+    #   resp = client.put_serverless_data_retention_resources({
+    #     kms_key_arn: "arn:aws:kms:us-west-2:123456789012:key/abcdef01-2345-6789-abcd-ef0123456789", 
+    #     network_id: "12345678", 
+    #     password_recovery_kms_key_arn: "arn:aws:kms:us-west-2:123456789012:key/fedcba98-7654-3210-fedc-ba9876543210", 
+    #     s3_bucket_name: "wickr-dr-bucket-123456789012", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     message: "Serverless resources updated successfully", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_serverless_data_retention_resources({
+    #     network_id: "NetworkId", # required
+    #     s3_bucket_name: "GenericString", # required
+    #     kms_key_arn: "GenericString", # required
+    #     password_recovery_kms_key_arn: "GenericString",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/PutServerlessDataRetentionResources AWS API Documentation
+    #
+    # @overload put_serverless_data_retention_resources(params = {})
+    # @param [Hash] params ({})
+    def put_serverless_data_retention_resources(params = {}, options = {})
+      req = build_request(:put_serverless_data_retention_resources, params)
       req.send_request(options)
     end
 
@@ -4357,6 +4538,207 @@ module Aws::Wickr
     # @param [Hash] params ({})
     def register_opentdf_config(params = {}, options = {})
       req = build_request(:register_opentdf_config, params)
+      req.send_request(options)
+    end
+
+    # Registers a Wickr network for serverless data retention by associating
+    # the network with a Service Catalog portfolio, and returns the
+    # portfolio identifier.
+    #
+    # @option params [required, String] :network_id
+    #   The ID of the Wickr network to register for serverless data retention.
+    #
+    # @return [Types::RegisterServerlessDataRetentionPortfolioResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::RegisterServerlessDataRetentionPortfolioResponse#portfolio_id #portfolio_id} => String
+    #
+    #
+    # @example Example: Register customer AWS account to Service Catalog portfolio successfully
+    #
+    #   resp = client.register_serverless_data_retention_portfolio({
+    #     network_id: "12345678", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     portfolio_id: "portfolio-example123", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.register_serverless_data_retention_portfolio({
+    #     network_id: "NetworkId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.portfolio_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/RegisterServerlessDataRetentionPortfolio AWS API Documentation
+    #
+    # @overload register_serverless_data_retention_portfolio(params = {})
+    # @param [Hash] params ({})
+    def register_serverless_data_retention_portfolio(params = {}, options = {})
+      req = build_request(:register_serverless_data_retention_portfolio, params)
+      req.send_request(options)
+    end
+
+    # Starts the serverless data retention bot device for a Wickr network.
+    #
+    # @option params [required, String] :network_id
+    #   The ID of the Wickr network for which to start the serverless data
+    #   retention bot device.
+    #
+    # @return [Types::StartServerlessDataRetentionBotDeviceResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StartServerlessDataRetentionBotDeviceResponse#message #message} => String
+    #
+    #
+    # @example Example: Start serverless data retention bot device successfully
+    #
+    #   resp = client.start_serverless_data_retention_bot_device({
+    #     network_id: "12345678", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     message: "Serverless data retention bot started successfully", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.start_serverless_data_retention_bot_device({
+    #     network_id: "NetworkId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StartServerlessDataRetentionBotDevice AWS API Documentation
+    #
+    # @overload start_serverless_data_retention_bot_device(params = {})
+    # @param [Hash] params ({})
+    def start_serverless_data_retention_bot_device(params = {}, options = {})
+      req = build_request(:start_serverless_data_retention_bot_device, params)
+      req.send_request(options)
+    end
+
+    # Stops the data retention bot device for a Wickr network.
+    #
+    # @option params [required, String] :network_id
+    #   The ID of the Wickr network for which to stop the data retention bot
+    #   device.
+    #
+    # @option params [required, String] :data_retention_type
+    #   The type of data retention bot device to stop. Valid values are
+    #   serverless or dockerimage.
+    #
+    # @return [Types::StopDataRetentionBotDeviceResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StopDataRetentionBotDeviceResponse#message #message} => String
+    #
+    #
+    # @example Example: Stop serverless data retention bot device successfully
+    #
+    #   resp = client.stop_data_retention_bot_device({
+    #     data_retention_type: "serverless", 
+    #     network_id: "12345678", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     message: "Serverless data retention bot device destarted successfully", 
+    #   }
+    #
+    # @example Example: Stop docker data retention bot device successfully
+    #
+    #   resp = client.stop_data_retention_bot_device({
+    #     data_retention_type: "dockerimage", 
+    #     network_id: "12345678", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     message: "DockerImage data retention bot device destarted successfully", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.stop_data_retention_bot_device({
+    #     network_id: "NetworkId", # required
+    #     data_retention_type: "GenericString", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StopDataRetentionBotDevice AWS API Documentation
+    #
+    # @overload stop_data_retention_bot_device(params = {})
+    # @param [Hash] params ({})
+    def stop_data_retention_bot_device(params = {}, options = {})
+      req = build_request(:stop_data_retention_bot_device, params)
+      req.send_request(options)
+    end
+
+    # Adds or updates tags for a specified Wickr network. If a tag key is
+    # already associated with the network, this operation replaces its
+    # value.
+    #
+    # @option params [required, String] :arn
+    #   The Amazon Resource Name (ARN) of the network to tag. For example,
+    #   `arn:aws:wickr:us-east-1:123456789012:network/12345678`.
+    #
+    # @option params [required, Hash<String,String>] :tags
+    #   The tag key-value pairs to add or update.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.tag_resource({
+    #     arn: "NetworkResourceArn", # required
+    #     tags: { # required
+    #       "TagKey" => "TagValue",
+    #     },
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/TagResource AWS API Documentation
+    #
+    # @overload tag_resource(params = {})
+    # @param [Hash] params ({})
+    def tag_resource(params = {}, options = {})
+      req = build_request(:tag_resource, params)
+      req.send_request(options)
+    end
+
+    # Removes the specified tag keys from a Wickr network.
+    #
+    # @option params [required, String] :arn
+    #   The Amazon Resource Name (ARN) of the network from which to remove
+    #   tags. For example,
+    #   `arn:aws:wickr:us-east-1:123456789012:network/12345678`.
+    #
+    # @option params [required, Array<String>] :tag_keys
+    #   The tag keys to remove from the network.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.untag_resource({
+    #     arn: "NetworkResourceArn", # required
+    #     tag_keys: ["TagKey"], # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/UntagResource AWS API Documentation
+    #
+    # @overload untag_resource(params = {})
+    # @param [Hash] params ({})
+    def untag_resource(params = {}, options = {})
+      req = build_request(:untag_resource, params)
       req.send_request(options)
     end
 
@@ -5174,7 +5556,7 @@ module Aws::Wickr
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-wickr'
-      context[:gem_version] = '1.25.0'
+      context[:gem_version] = '1.26.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

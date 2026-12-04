@@ -1130,6 +1130,30 @@ module Aws::CustomerProfiles
       include Aws::Structure
     end
 
+    # The request conflicts with the current state of the resource.
+    #
+    # @!attribute [rw] message
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_id
+    #   The identifier of the resource that caused the conflict, if
+    #   available.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_type
+    #   The type of the resource that caused the conflict, if available.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ConflictException AWS API Documentation
+    #
+    class ConflictException < Struct.new(
+      :message,
+      :resource_id,
+      :resource_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # How the auto-merging process should resolve conflicts between
     # different profiles.
     #
@@ -1495,6 +1519,52 @@ module Aws::CustomerProfiles
       :created_at,
       :last_updated_at)
       SENSITIVE = [:description, :layout]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The unique name of the domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] region
+    #   The Region to replicate the domain to. If you call this API in US
+    #   East (N. Virginia), this must be US West (Oregon), and the other way
+    #   around.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key
+    #   The customer managed AWS Key Management Service key ARN in the
+    #   replica Region. Customer Profiles uses this key to encrypt the
+    #   domain's data in the replica Region. You cannot change this value
+    #   after the replica definition is created.
+    #   @return [String]
+    #
+    # @!attribute [rw] dead_letter_queue_url
+    #   The URL of the SQS dead letter queue in the replica Region, which is
+    #   used for reporting errors associated with ingesting data from third
+    #   party applications.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/CreateDomainReplicaDefinitionRequest AWS API Documentation
+    #
+    class CreateDomainReplicaDefinitionRequest < Struct.new(
+      :domain_name,
+      :region,
+      :kms_key,
+      :dead_letter_queue_url)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_replica_definition
+    #   The replica definition that was created.
+    #   @return [Types::DomainReplicaDefinition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/CreateDomainReplicaDefinitionResponse AWS API Documentation
+    #
+    class CreateDomainReplicaDefinitionResponse < Struct.new(
+      :domain_replica_definition)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -3254,6 +3324,45 @@ module Aws::CustomerProfiles
       include Aws::Structure
     end
 
+    # The configuration for replicating a domain to a replica Region.
+    #
+    # @!attribute [rw] region
+    #   The Region that the domain is replicated to.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key
+    #   The customer managed AWS Key Management Service key ARN in the
+    #   replica Region that is used to encrypt the domain's data in the
+    #   replica Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] dead_letter_queue_url
+    #   The URL of the SQS dead letter queue in the replica Region, which is
+    #   used for reporting errors associated with ingesting data from third
+    #   party applications.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The timestamp of when the replica definition was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_updated_at
+    #   The timestamp of when the replica definition was most recently
+    #   updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/DomainReplicaDefinition AWS API Documentation
+    #
+    class DomainReplicaDefinition < Struct.new(
+      :region,
+      :kms_key,
+      :dead_letter_queue_url,
+      :created_at,
+      :last_updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Usage-specific statistics about the domain.
     #
     # @!attribute [rw] profile_count
@@ -4207,6 +4316,35 @@ module Aws::CustomerProfiles
       :last_updated_at,
       :tags)
       SENSITIVE = [:description]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The unique name of the domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] region
+    #   The replica Region of the definition to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetDomainReplicaDefinitionRequest AWS API Documentation
+    #
+    class GetDomainReplicaDefinitionRequest < Struct.new(
+      :domain_name,
+      :region)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_replica_definition
+    #   The replica definition for the specified Region.
+    #   @return [Types::DomainReplicaDefinition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetDomainReplicaDefinitionResponse AWS API Documentation
+    #
+    class GetDomainReplicaDefinitionResponse < Struct.new(
+      :domain_replica_definition)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -7015,6 +7153,48 @@ module Aws::CustomerProfiles
       :items,
       :next_token)
       SENSITIVE = [:items]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The unique name of the domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return per page.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListDomainReplicaDefinitionsRequest AWS API Documentation
+    #
+    class ListDomainReplicaDefinitionsRequest < Struct.new(
+      :domain_name,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_replica_definitions
+    #   The replica definitions of the domain.
+    #   @return [Array<Types::DomainReplicaDefinition>]
+    #
+    # @!attribute [rw] next_token
+    #   If there are additional results, this is the token for the next set
+    #   of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListDomainReplicaDefinitionsResponse AWS API Documentation
+    #
+    class ListDomainReplicaDefinitionsResponse < Struct.new(
+      :domain_replica_definitions,
+      :next_token)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -11580,6 +11760,43 @@ module Aws::CustomerProfiles
       :last_updated_at,
       :tags)
       SENSITIVE = [:description, :layout]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The unique name of the domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] region
+    #   The replica Region of the definition to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] dead_letter_queue_url
+    #   The URL of the SQS dead letter queue in the replica Region, which is
+    #   used for reporting errors associated with ingesting data from third
+    #   party applications. To remove the dead letter queue, specify an
+    #   empty string.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/UpdateDomainReplicaDefinitionRequest AWS API Documentation
+    #
+    class UpdateDomainReplicaDefinitionRequest < Struct.new(
+      :domain_name,
+      :region,
+      :dead_letter_queue_url)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_replica_definition
+    #   The updated replica definition.
+    #   @return [Types::DomainReplicaDefinition]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/UpdateDomainReplicaDefinitionResponse AWS API Documentation
+    #
+    class UpdateDomainReplicaDefinitionResponse < Struct.new(
+      :domain_replica_definition)
+      SENSITIVE = []
       include Aws::Structure
     end
 

@@ -225,7 +225,9 @@ module Aws
                             network_name: ::String,
                             access_level: ("STANDARD" | "PREMIUM"),
                             ?enable_premium_free_trial: bool,
-                            ?encryption_key_arn: ::String
+                            ?client_token: ::String,
+                            ?encryption_key_arn: ::String,
+                            ?tags: Hash[::String, ::String]
                           ) -> _CreateNetworkResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateNetworkResponseSuccess
 
@@ -374,6 +376,7 @@ module Aws
         def free_trial_expiration: () -> ::String
         def migration_state: () -> ::Integer
         def encryption_key_arn: () -> ::String
+        def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Wickr/Client.html#get_network-instance_method
       def get_network: (
@@ -433,6 +436,18 @@ module Aws
                                 group_id: ::String
                               ) -> _GetSecurityGroupResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSecurityGroupResponseSuccess
+
+      interface _GetServerlessDataRetentionResourcesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetServerlessDataRetentionResourcesResponse]
+        def s3_bucket_name: () -> ::String
+        def kms_key_arn: () -> ::String
+        def password_recovery_kms_key_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Wickr/Client.html#get_serverless_data_retention_resources-instance_method
+      def get_serverless_data_retention_resources: (
+                                                     network_id: ::String
+                                                   ) -> _GetServerlessDataRetentionResourcesResponseSuccess
+                                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetServerlessDataRetentionResourcesResponseSuccess
 
       interface _GetUserResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetUserResponse]
@@ -584,6 +599,16 @@ module Aws
                                 ) -> _ListSecurityGroupsResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSecurityGroupsResponseSuccess
 
+      interface _ListTagsForResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceResponse]
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Wickr/Client.html#list_tags_for_resource-instance_method
+      def list_tags_for_resource: (
+                                    arn: ::String
+                                  ) -> _ListTagsForResourceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
       interface _ListUsersResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListUsersResponse]
         def next_token: () -> ::String
@@ -603,6 +628,19 @@ module Aws
                         ?group_id: ::String
                       ) -> _ListUsersResponseSuccess
                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListUsersResponseSuccess
+
+      interface _PutServerlessDataRetentionResourcesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutServerlessDataRetentionResourcesResponse]
+        def message: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Wickr/Client.html#put_serverless_data_retention_resources-instance_method
+      def put_serverless_data_retention_resources: (
+                                                     network_id: ::String,
+                                                     s3_bucket_name: ::String,
+                                                     kms_key_arn: ::String,
+                                                     ?password_recovery_kms_key_arn: ::String
+                                                   ) -> _PutServerlessDataRetentionResourcesResponseSuccess
+                                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutServerlessDataRetentionResourcesResponseSuccess
 
       interface _RegisterOidcConfigResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::RegisterOidcConfigResponse]
@@ -677,6 +715,51 @@ module Aws
                                      ?dry_run: bool
                                    ) -> _RegisterOpentdfConfigResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RegisterOpentdfConfigResponseSuccess
+
+      interface _RegisterServerlessDataRetentionPortfolioResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RegisterServerlessDataRetentionPortfolioResponse]
+        def portfolio_id: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Wickr/Client.html#register_serverless_data_retention_portfolio-instance_method
+      def register_serverless_data_retention_portfolio: (
+                                                          network_id: ::String
+                                                        ) -> _RegisterServerlessDataRetentionPortfolioResponseSuccess
+                                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RegisterServerlessDataRetentionPortfolioResponseSuccess
+
+      interface _StartServerlessDataRetentionBotDeviceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartServerlessDataRetentionBotDeviceResponse]
+        def message: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Wickr/Client.html#start_serverless_data_retention_bot_device-instance_method
+      def start_serverless_data_retention_bot_device: (
+                                                        network_id: ::String
+                                                      ) -> _StartServerlessDataRetentionBotDeviceResponseSuccess
+                                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartServerlessDataRetentionBotDeviceResponseSuccess
+
+      interface _StopDataRetentionBotDeviceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StopDataRetentionBotDeviceResponse]
+        def message: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Wickr/Client.html#stop_data_retention_bot_device-instance_method
+      def stop_data_retention_bot_device: (
+                                            network_id: ::String,
+                                            data_retention_type: ::String
+                                          ) -> _StopDataRetentionBotDeviceResponseSuccess
+                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StopDataRetentionBotDeviceResponseSuccess
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Wickr/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          arn: ::String,
+                          tags: Hash[::String, ::String]
+                        ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Wickr/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
       interface _UpdateBotResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateBotResponse]

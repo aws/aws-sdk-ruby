@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.305.0 (2026-12-04)
+------------------
+
+* Feature - Updating workspace visibility in docs for end customer workspace launch
+
 1.304.0 (2026-11-30)
 ------------------
 

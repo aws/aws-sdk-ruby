@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.217.0 (2026-12-04)
+------------------
+
+* Feature - Adds support for new capability configurations.
+
 1.216.0 (2026-11-30)
 ------------------
 

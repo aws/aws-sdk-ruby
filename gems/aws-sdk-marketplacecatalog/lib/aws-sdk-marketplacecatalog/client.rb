@@ -1732,7 +1732,7 @@ module Aws::MarketplaceCatalog
     #           value_list: ["OfferTargetAgreementIdString"],
     #         },
     #         target_agreement_intent: {
-    #           value_list: ["Renew"], # accepts Renew
+    #           value_list: ["Renew"], # accepts Renew, Amend
     #         },
     #         created_by_source: {
     #           value_list: ["Seller"], # accepts Seller, AwsMarketplace
@@ -1991,7 +1991,7 @@ module Aws::MarketplaceCatalog
     #   resp.entity_summary_list[0].offer_summary.targeting[0] #=> String, one of "BuyerAccounts", "ParticipatingPrograms", "CountryCodes", "None"
     #   resp.entity_summary_list[0].offer_summary.offer_set_id #=> String
     #   resp.entity_summary_list[0].offer_summary.target_agreement_id #=> String
-    #   resp.entity_summary_list[0].offer_summary.target_agreement_intent #=> String, one of "Renew"
+    #   resp.entity_summary_list[0].offer_summary.target_agreement_intent #=> String, one of "Renew", "Amend"
     #   resp.entity_summary_list[0].offer_summary.created_by_source #=> String, one of "Seller", "AwsMarketplace"
     #   resp.entity_summary_list[0].resale_authorization_summary.name #=> String
     #   resp.entity_summary_list[0].resale_authorization_summary.product_id #=> String
@@ -2377,7 +2377,7 @@ module Aws::MarketplaceCatalog
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-marketplacecatalog'
-      context[:gem_version] = '1.101.0'
+      context[:gem_version] = '1.102.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

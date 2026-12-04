@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.247.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 * Issue - Improved security for Amazon S3 HTTP 307 redirects. The SDK now rejects redirects to untrusted destinations while continuing to support redirects between trusted Amazon S3 endpoints. For custom S3-compatible services, configure the final endpoint directly because redirects to a different host, scheme, or port are no longer followed. Rejected redirects raise `Aws::S3::Errors::Http307Error`.
 
 1.246.1 (2026-12-02)

@@ -55,7 +55,7 @@ module Aws::Context
   autoload :Endpoints, 'aws-sdk-context/endpoints'
   autoload :EventStreams, 'aws-sdk-context/event_streams'
 
-  GEM_VERSION = '1.0.0'
+  GEM_VERSION = '1.1.0'
 
 end
 

@@ -99,6 +99,8 @@ module Aws::Wickr
     GetOpentdfConfigResponse = Shapes::StructureShape.new(name: 'GetOpentdfConfigResponse')
     GetSecurityGroupRequest = Shapes::StructureShape.new(name: 'GetSecurityGroupRequest')
     GetSecurityGroupResponse = Shapes::StructureShape.new(name: 'GetSecurityGroupResponse')
+    GetServerlessDataRetentionResourcesRequest = Shapes::StructureShape.new(name: 'GetServerlessDataRetentionResourcesRequest')
+    GetServerlessDataRetentionResourcesResponse = Shapes::StructureShape.new(name: 'GetServerlessDataRetentionResourcesResponse')
     GetUserRequest = Shapes::StructureShape.new(name: 'GetUserRequest')
     GetUserResponse = Shapes::StructureShape.new(name: 'GetUserResponse')
     GetUsersCountRequest = Shapes::StructureShape.new(name: 'GetUsersCountRequest')
@@ -123,13 +125,17 @@ module Aws::Wickr
     ListSecurityGroupUsersResponse = Shapes::StructureShape.new(name: 'ListSecurityGroupUsersResponse')
     ListSecurityGroupsRequest = Shapes::StructureShape.new(name: 'ListSecurityGroupsRequest')
     ListSecurityGroupsResponse = Shapes::StructureShape.new(name: 'ListSecurityGroupsResponse')
+    ListTagsForResourceRequest = Shapes::StructureShape.new(name: 'ListTagsForResourceRequest')
+    ListTagsForResourceResponse = Shapes::StructureShape.new(name: 'ListTagsForResourceResponse')
     ListUsersRequest = Shapes::StructureShape.new(name: 'ListUsersRequest')
     ListUsersResponse = Shapes::StructureShape.new(name: 'ListUsersResponse')
     Long = Shapes::IntegerShape.new(name: 'Long')
     Network = Shapes::StructureShape.new(name: 'Network')
     NetworkId = Shapes::StringShape.new(name: 'NetworkId')
     NetworkList = Shapes::ListShape.new(name: 'NetworkList')
+    NetworkResourceArn = Shapes::StringShape.new(name: 'NetworkResourceArn')
     NetworkSettings = Shapes::StructureShape.new(name: 'NetworkSettings')
+    NetworkTags = Shapes::MapShape.new(name: 'NetworkTags')
     OidcConfigInfo = Shapes::StructureShape.new(name: 'OidcConfigInfo')
     OidcConfigInfoApplicationIdInteger = Shapes::IntegerShape.new(name: 'OidcConfigInfoApplicationIdInteger')
     OidcTokenInfo = Shapes::StructureShape.new(name: 'OidcTokenInfo')
@@ -137,6 +143,8 @@ module Aws::Wickr
     PermittedNetworksList = Shapes::ListShape.new(name: 'PermittedNetworksList')
     PermittedWickrEnterpriseNetwork = Shapes::StructureShape.new(name: 'PermittedWickrEnterpriseNetwork')
     PermittedWickrEnterpriseNetworksList = Shapes::ListShape.new(name: 'PermittedWickrEnterpriseNetworksList')
+    PutServerlessDataRetentionResourcesRequest = Shapes::StructureShape.new(name: 'PutServerlessDataRetentionResourcesRequest')
+    PutServerlessDataRetentionResourcesResponse = Shapes::StructureShape.new(name: 'PutServerlessDataRetentionResourcesResponse')
     RateLimitError = Shapes::StructureShape.new(name: 'RateLimitError')
     ReadReceiptConfig = Shapes::StructureShape.new(name: 'ReadReceiptConfig')
     RegisterOidcConfigRequest = Shapes::StructureShape.new(name: 'RegisterOidcConfigRequest')
@@ -146,6 +154,8 @@ module Aws::Wickr
     RegisterOidcConfigTestResponse = Shapes::StructureShape.new(name: 'RegisterOidcConfigTestResponse')
     RegisterOpentdfConfigRequest = Shapes::StructureShape.new(name: 'RegisterOpentdfConfigRequest')
     RegisterOpentdfConfigResponse = Shapes::StructureShape.new(name: 'RegisterOpentdfConfigResponse')
+    RegisterServerlessDataRetentionPortfolioRequest = Shapes::StructureShape.new(name: 'RegisterServerlessDataRetentionPortfolioRequest')
+    RegisterServerlessDataRetentionPortfolioResponse = Shapes::StructureShape.new(name: 'RegisterServerlessDataRetentionPortfolioResponse')
     ResourceNotFoundError = Shapes::StructureShape.new(name: 'ResourceNotFoundError')
     SecurityGroup = Shapes::StructureShape.new(name: 'SecurityGroup')
     SecurityGroupId = Shapes::StringShape.new(name: 'SecurityGroupId')
@@ -160,12 +170,21 @@ module Aws::Wickr
     SettingsList = Shapes::ListShape.new(name: 'SettingsList')
     ShredderSettings = Shapes::StructureShape.new(name: 'ShredderSettings')
     SortDirection = Shapes::StringShape.new(name: 'SortDirection')
+    StartServerlessDataRetentionBotDeviceRequest = Shapes::StructureShape.new(name: 'StartServerlessDataRetentionBotDeviceRequest')
+    StartServerlessDataRetentionBotDeviceResponse = Shapes::StructureShape.new(name: 'StartServerlessDataRetentionBotDeviceResponse')
     Status = Shapes::StringShape.new(name: 'Status')
+    StopDataRetentionBotDeviceRequest = Shapes::StructureShape.new(name: 'StopDataRetentionBotDeviceRequest')
+    StopDataRetentionBotDeviceResponse = Shapes::StructureShape.new(name: 'StopDataRetentionBotDeviceResponse')
     StringList = Shapes::ListShape.new(name: 'StringList')
     SyntheticTimestamp_epoch_seconds = Shapes::TimestampShape.new(name: 'SyntheticTimestamp_epoch_seconds', timestampFormat: "unixTimestamp")
+    TagKey = Shapes::StringShape.new(name: 'TagKey')
+    TagKeyList = Shapes::ListShape.new(name: 'TagKeyList')
+    TagResourceRequest = Shapes::StructureShape.new(name: 'TagResourceRequest')
+    TagValue = Shapes::StringShape.new(name: 'TagValue')
     Uname = Shapes::StringShape.new(name: 'Uname')
     Unames = Shapes::ListShape.new(name: 'Unames')
     UnauthorizedError = Shapes::StructureShape.new(name: 'UnauthorizedError')
+    UntagResourceRequest = Shapes::StructureShape.new(name: 'UntagResourceRequest')
     UpdateBotRequest = Shapes::StructureShape.new(name: 'UpdateBotRequest')
     UpdateBotResponse = Shapes::StructureShape.new(name: 'UpdateBotResponse')
     UpdateDataRetentionRequest = Shapes::StructureShape.new(name: 'UpdateDataRetentionRequest')
@@ -376,7 +395,9 @@ module Aws::Wickr
     CreateNetworkRequest.add_member(:network_name, Shapes::ShapeRef.new(shape: GenericString, required: true, location_name: "networkName"))
     CreateNetworkRequest.add_member(:access_level, Shapes::ShapeRef.new(shape: AccessLevel, required: true, location_name: "accessLevel"))
     CreateNetworkRequest.add_member(:enable_premium_free_trial, Shapes::ShapeRef.new(shape: Boolean, location_name: "enablePremiumFreeTrial"))
+    CreateNetworkRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location: "header", location_name: "X-Client-Token", metadata: {"idempotencyToken" => true}))
     CreateNetworkRequest.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: GenericString, location_name: "encryptionKeyArn"))
+    CreateNetworkRequest.add_member(:tags, Shapes::ShapeRef.new(shape: NetworkTags, location_name: "tags"))
     CreateNetworkRequest.struct_class = Types::CreateNetworkRequest
 
     CreateNetworkResponse.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, location_name: "networkId"))
@@ -486,6 +507,7 @@ module Aws::Wickr
     GetNetworkResponse.add_member(:free_trial_expiration, Shapes::ShapeRef.new(shape: GenericString, location_name: "freeTrialExpiration"))
     GetNetworkResponse.add_member(:migration_state, Shapes::ShapeRef.new(shape: Integer, location_name: "migrationState"))
     GetNetworkResponse.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: GenericString, location_name: "encryptionKeyArn"))
+    GetNetworkResponse.add_member(:tags, Shapes::ShapeRef.new(shape: NetworkTags, location_name: "tags"))
     GetNetworkResponse.struct_class = Types::GetNetworkResponse
 
     GetNetworkSettingsRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
@@ -495,18 +517,18 @@ module Aws::Wickr
     GetNetworkSettingsResponse.struct_class = Types::GetNetworkSettingsResponse
 
     GetOidcInfoRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
-    GetOidcInfoRequest.add_member(:client_id, Shapes::ShapeRef.new(shape: GenericString, location: "querystring", location_name: "clientId"))
-    GetOidcInfoRequest.add_member(:code, Shapes::ShapeRef.new(shape: GenericString, location: "querystring", location_name: "code"))
-    GetOidcInfoRequest.add_member(:grant_type, Shapes::ShapeRef.new(shape: GenericString, location: "querystring", location_name: "grantType"))
-    GetOidcInfoRequest.add_member(:redirect_uri, Shapes::ShapeRef.new(shape: GenericString, location: "querystring", location_name: "redirectUri"))
-    GetOidcInfoRequest.add_member(:url, Shapes::ShapeRef.new(shape: GenericString, location: "querystring", location_name: "url"))
-    GetOidcInfoRequest.add_member(:client_secret, Shapes::ShapeRef.new(shape: SensitiveString, location: "querystring", location_name: "clientSecret"))
-    GetOidcInfoRequest.add_member(:code_verifier, Shapes::ShapeRef.new(shape: GenericString, location: "querystring", location_name: "codeVerifier"))
-    GetOidcInfoRequest.add_member(:certificate, Shapes::ShapeRef.new(shape: GenericString, location: "querystring", location_name: "certificate"))
+    GetOidcInfoRequest.add_member(:client_id, Shapes::ShapeRef.new(shape: GenericString, deprecated: true, location: "querystring", location_name: "clientId", metadata: {"deprecatedMessage" => "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.", "deprecatedSince" => "2026-10-05"}))
+    GetOidcInfoRequest.add_member(:code, Shapes::ShapeRef.new(shape: GenericString, deprecated: true, location: "querystring", location_name: "code", metadata: {"deprecatedMessage" => "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.", "deprecatedSince" => "2026-10-05"}))
+    GetOidcInfoRequest.add_member(:grant_type, Shapes::ShapeRef.new(shape: GenericString, deprecated: true, location: "querystring", location_name: "grantType", metadata: {"deprecatedMessage" => "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.", "deprecatedSince" => "2026-10-05"}))
+    GetOidcInfoRequest.add_member(:redirect_uri, Shapes::ShapeRef.new(shape: GenericString, deprecated: true, location: "querystring", location_name: "redirectUri", metadata: {"deprecatedMessage" => "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.", "deprecatedSince" => "2026-10-05"}))
+    GetOidcInfoRequest.add_member(:url, Shapes::ShapeRef.new(shape: GenericString, deprecated: true, location: "querystring", location_name: "url", metadata: {"deprecatedMessage" => "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.", "deprecatedSince" => "2026-10-05"}))
+    GetOidcInfoRequest.add_member(:client_secret, Shapes::ShapeRef.new(shape: SensitiveString, deprecated: true, location: "querystring", location_name: "clientSecret", metadata: {"deprecatedMessage" => "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.", "deprecatedSince" => "2026-10-05"}))
+    GetOidcInfoRequest.add_member(:code_verifier, Shapes::ShapeRef.new(shape: GenericString, deprecated: true, location: "querystring", location_name: "codeVerifier", metadata: {"deprecatedMessage" => "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.", "deprecatedSince" => "2026-10-05"}))
+    GetOidcInfoRequest.add_member(:certificate, Shapes::ShapeRef.new(shape: GenericString, deprecated: true, location: "querystring", location_name: "certificate", metadata: {"deprecatedMessage" => "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.", "deprecatedSince" => "2026-10-05"}))
     GetOidcInfoRequest.struct_class = Types::GetOidcInfoRequest
 
     GetOidcInfoResponse.add_member(:openid_connect_info, Shapes::ShapeRef.new(shape: OidcConfigInfo, location_name: "openidConnectInfo"))
-    GetOidcInfoResponse.add_member(:token_info, Shapes::ShapeRef.new(shape: OidcTokenInfo, location_name: "tokenInfo"))
+    GetOidcInfoResponse.add_member(:token_info, Shapes::ShapeRef.new(shape: OidcTokenInfo, deprecated: true, location_name: "tokenInfo", metadata: {"deprecatedMessage" => "Do not use GetOidcInfo for OIDC token exchange. This member is retained only for backward compatibility.", "deprecatedSince" => "2026-10-05"}))
     GetOidcInfoResponse.struct_class = Types::GetOidcInfoResponse
 
     GetOpentdfConfigRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
@@ -524,6 +546,14 @@ module Aws::Wickr
 
     GetSecurityGroupResponse.add_member(:security_group, Shapes::ShapeRef.new(shape: SecurityGroup, required: true, location_name: "securityGroup"))
     GetSecurityGroupResponse.struct_class = Types::GetSecurityGroupResponse
+
+    GetServerlessDataRetentionResourcesRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
+    GetServerlessDataRetentionResourcesRequest.struct_class = Types::GetServerlessDataRetentionResourcesRequest
+
+    GetServerlessDataRetentionResourcesResponse.add_member(:s3_bucket_name, Shapes::ShapeRef.new(shape: GenericString, location_name: "s3BucketName"))
+    GetServerlessDataRetentionResourcesResponse.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: GenericString, location_name: "kmsKeyArn"))
+    GetServerlessDataRetentionResourcesResponse.add_member(:password_recovery_kms_key_arn, Shapes::ShapeRef.new(shape: GenericString, location_name: "passwordRecoveryKmsKeyArn"))
+    GetServerlessDataRetentionResourcesResponse.struct_class = Types::GetServerlessDataRetentionResourcesResponse
 
     GetUserRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
     GetUserRequest.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, required: true, location: "uri", location_name: "userId"))
@@ -655,6 +685,12 @@ module Aws::Wickr
     ListSecurityGroupsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: GenericString, location_name: "nextToken"))
     ListSecurityGroupsResponse.struct_class = Types::ListSecurityGroupsResponse
 
+    ListTagsForResourceRequest.add_member(:arn, Shapes::ShapeRef.new(shape: NetworkResourceArn, required: true, location: "uri", location_name: "arn"))
+    ListTagsForResourceRequest.struct_class = Types::ListTagsForResourceRequest
+
+    ListTagsForResourceResponse.add_member(:tags, Shapes::ShapeRef.new(shape: NetworkTags, location_name: "tags"))
+    ListTagsForResourceResponse.struct_class = Types::ListTagsForResourceResponse
+
     ListUsersRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
     ListUsersRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: GenericString, location: "querystring", location_name: "nextToken"))
     ListUsersRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: Integer, location: "querystring", location_name: "maxResults"))
@@ -680,6 +716,7 @@ module Aws::Wickr
     Network.add_member(:free_trial_expiration, Shapes::ShapeRef.new(shape: GenericString, location_name: "freeTrialExpiration"))
     Network.add_member(:migration_state, Shapes::ShapeRef.new(shape: Integer, location_name: "migrationState"))
     Network.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: GenericString, location_name: "encryptionKeyArn"))
+    Network.add_member(:tags, Shapes::ShapeRef.new(shape: NetworkTags, location_name: "tags"))
     Network.struct_class = Types::Network
 
     NetworkList.member = Shapes::ShapeRef.new(shape: Network)
@@ -690,6 +727,9 @@ module Aws::Wickr
     NetworkSettings.add_member(:enable_trusted_data_format, Shapes::ShapeRef.new(shape: Boolean, location_name: "enableTrustedDataFormat"))
     NetworkSettings.add_member(:consent_popup, Shapes::ShapeRef.new(shape: ConsentPopupConfig, location_name: "consentPopup"))
     NetworkSettings.struct_class = Types::NetworkSettings
+
+    NetworkTags.key = Shapes::ShapeRef.new(shape: TagKey)
+    NetworkTags.value = Shapes::ShapeRef.new(shape: TagValue)
 
     OidcConfigInfo.add_member(:application_name, Shapes::ShapeRef.new(shape: GenericString, location_name: "applicationName"))
     OidcConfigInfo.add_member(:client_id, Shapes::ShapeRef.new(shape: GenericString, location_name: "clientId"))
@@ -730,6 +770,15 @@ module Aws::Wickr
     PermittedWickrEnterpriseNetwork.struct_class = Types::PermittedWickrEnterpriseNetwork
 
     PermittedWickrEnterpriseNetworksList.member = Shapes::ShapeRef.new(shape: PermittedWickrEnterpriseNetwork)
+
+    PutServerlessDataRetentionResourcesRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
+    PutServerlessDataRetentionResourcesRequest.add_member(:s3_bucket_name, Shapes::ShapeRef.new(shape: GenericString, required: true, location_name: "s3BucketName"))
+    PutServerlessDataRetentionResourcesRequest.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: GenericString, required: true, location_name: "kmsKeyArn"))
+    PutServerlessDataRetentionResourcesRequest.add_member(:password_recovery_kms_key_arn, Shapes::ShapeRef.new(shape: GenericString, location_name: "passwordRecoveryKmsKeyArn"))
+    PutServerlessDataRetentionResourcesRequest.struct_class = Types::PutServerlessDataRetentionResourcesRequest
+
+    PutServerlessDataRetentionResourcesResponse.add_member(:message, Shapes::ShapeRef.new(shape: GenericString, location_name: "message"))
+    PutServerlessDataRetentionResourcesResponse.struct_class = Types::PutServerlessDataRetentionResourcesResponse
 
     RateLimitError.add_member(:message, Shapes::ShapeRef.new(shape: GenericString, location_name: "message"))
     RateLimitError.struct_class = Types::RateLimitError
@@ -798,6 +847,12 @@ module Aws::Wickr
     RegisterOpentdfConfigResponse.add_member(:client_secret, Shapes::ShapeRef.new(shape: SensitiveString, required: true, location_name: "clientSecret"))
     RegisterOpentdfConfigResponse.add_member(:provider, Shapes::ShapeRef.new(shape: GenericString, required: true, location_name: "provider"))
     RegisterOpentdfConfigResponse.struct_class = Types::RegisterOpentdfConfigResponse
+
+    RegisterServerlessDataRetentionPortfolioRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
+    RegisterServerlessDataRetentionPortfolioRequest.struct_class = Types::RegisterServerlessDataRetentionPortfolioRequest
+
+    RegisterServerlessDataRetentionPortfolioResponse.add_member(:portfolio_id, Shapes::ShapeRef.new(shape: GenericString, required: true, location_name: "portfolioId"))
+    RegisterServerlessDataRetentionPortfolioResponse.struct_class = Types::RegisterServerlessDataRetentionPortfolioResponse
 
     ResourceNotFoundError.add_member(:message, Shapes::ShapeRef.new(shape: GenericString, location_name: "message"))
     ResourceNotFoundError.struct_class = Types::ResourceNotFoundError
@@ -877,12 +932,35 @@ module Aws::Wickr
     ShredderSettings.add_member(:intensity, Shapes::ShapeRef.new(shape: Integer, location_name: "intensity"))
     ShredderSettings.struct_class = Types::ShredderSettings
 
+    StartServerlessDataRetentionBotDeviceRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
+    StartServerlessDataRetentionBotDeviceRequest.struct_class = Types::StartServerlessDataRetentionBotDeviceRequest
+
+    StartServerlessDataRetentionBotDeviceResponse.add_member(:message, Shapes::ShapeRef.new(shape: GenericString, location_name: "message"))
+    StartServerlessDataRetentionBotDeviceResponse.struct_class = Types::StartServerlessDataRetentionBotDeviceResponse
+
+    StopDataRetentionBotDeviceRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
+    StopDataRetentionBotDeviceRequest.add_member(:data_retention_type, Shapes::ShapeRef.new(shape: GenericString, required: true, location_name: "dataRetentionType"))
+    StopDataRetentionBotDeviceRequest.struct_class = Types::StopDataRetentionBotDeviceRequest
+
+    StopDataRetentionBotDeviceResponse.add_member(:message, Shapes::ShapeRef.new(shape: GenericString, location_name: "message"))
+    StopDataRetentionBotDeviceResponse.struct_class = Types::StopDataRetentionBotDeviceResponse
+
     StringList.member = Shapes::ShapeRef.new(shape: GenericString)
+
+    TagKeyList.member = Shapes::ShapeRef.new(shape: TagKey)
+
+    TagResourceRequest.add_member(:arn, Shapes::ShapeRef.new(shape: NetworkResourceArn, required: true, location: "uri", location_name: "arn"))
+    TagResourceRequest.add_member(:tags, Shapes::ShapeRef.new(shape: NetworkTags, required: true, location_name: "tags"))
+    TagResourceRequest.struct_class = Types::TagResourceRequest
 
     Unames.member = Shapes::ShapeRef.new(shape: GenericString)
 
     UnauthorizedError.add_member(:message, Shapes::ShapeRef.new(shape: GenericString, location_name: "message"))
     UnauthorizedError.struct_class = Types::UnauthorizedError
+
+    UntagResourceRequest.add_member(:arn, Shapes::ShapeRef.new(shape: NetworkResourceArn, required: true, location: "uri", location_name: "arn"))
+    UntagResourceRequest.add_member(:tag_keys, Shapes::ShapeRef.new(shape: TagKeyList, required: true, location: "querystring", location_name: "tagKeys"))
+    UntagResourceRequest.struct_class = Types::UntagResourceRequest
 
     UpdateBotRequest.add_member(:network_id, Shapes::ShapeRef.new(shape: NetworkId, required: true, location: "uri", location_name: "networkId"))
     UpdateBotRequest.add_member(:bot_id, Shapes::ShapeRef.new(shape: BotId, required: true, location: "uri", location_name: "botId"))
@@ -958,9 +1036,9 @@ module Aws::Wickr
     UpdateUserResponse.add_member(:suspended, Shapes::ShapeRef.new(shape: Boolean, required: true, location_name: "suspended"))
     UpdateUserResponse.add_member(:modified, Shapes::ShapeRef.new(shape: Integer, location_name: "modified"))
     UpdateUserResponse.add_member(:status, Shapes::ShapeRef.new(shape: Integer, location_name: "status"))
-    UpdateUserResponse.add_member(:invite_code, Shapes::ShapeRef.new(shape: GenericString, location_name: "inviteCode"))
-    UpdateUserResponse.add_member(:invite_expiration, Shapes::ShapeRef.new(shape: Integer, location_name: "inviteExpiration"))
-    UpdateUserResponse.add_member(:code_validation, Shapes::ShapeRef.new(shape: Boolean, location_name: "codeValidation"))
+    UpdateUserResponse.add_member(:invite_code, Shapes::ShapeRef.new(shape: GenericString, deprecated: true, location_name: "inviteCode", metadata: {"deprecatedMessage" => "Invite code fields are no longer returned in UpdateUser responses. Use BatchCreateUser for invite code functionality.", "deprecatedSince" => "2026-07-30"}))
+    UpdateUserResponse.add_member(:invite_expiration, Shapes::ShapeRef.new(shape: Integer, deprecated: true, location_name: "inviteExpiration", metadata: {"deprecatedMessage" => "Invite code fields are no longer returned in UpdateUser responses.", "deprecatedSince" => "2026-07-30"}))
+    UpdateUserResponse.add_member(:code_validation, Shapes::ShapeRef.new(shape: Boolean, deprecated: true, location_name: "codeValidation", metadata: {"deprecatedMessage" => "Invite code fields are no longer returned in UpdateUser responses.", "deprecatedSince" => "2026-07-30"}))
     UpdateUserResponse.struct_class = Types::UpdateUserResponse
 
     User.add_member(:user_id, Shapes::ShapeRef.new(shape: UserId, location_name: "userId"))
@@ -1377,6 +1455,21 @@ module Aws::Wickr
         o.errors << Shapes::ShapeRef.new(shape: RateLimitError)
       end)
 
+      api.add_operation(:get_serverless_data_retention_resources, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetServerlessDataRetentionResources"
+        o.http_method = "GET"
+        o.http_request_uri = "/networks/{networkId}/data-retention-bots/serverless/resources"
+        o.input = Shapes::ShapeRef.new(shape: GetServerlessDataRetentionResourcesRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetServerlessDataRetentionResourcesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationError)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestError)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundError)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenError)
+        o.errors << Shapes::ShapeRef.new(shape: UnauthorizedError)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
+        o.errors << Shapes::ShapeRef.new(shape: RateLimitError)
+      end)
+
       api.add_operation(:get_user, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetUser"
         o.http_method = "GET"
@@ -1553,6 +1646,21 @@ module Aws::Wickr
         )
       end)
 
+      api.add_operation(:list_tags_for_resource, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListTagsForResource"
+        o.http_method = "GET"
+        o.http_request_uri = "/tags/{arn}"
+        o.input = Shapes::ShapeRef.new(shape: ListTagsForResourceRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListTagsForResourceResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationError)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestError)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundError)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenError)
+        o.errors << Shapes::ShapeRef.new(shape: UnauthorizedError)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
+        o.errors << Shapes::ShapeRef.new(shape: RateLimitError)
+      end)
+
       api.add_operation(:list_users, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListUsers"
         o.http_method = "GET"
@@ -1572,6 +1680,21 @@ module Aws::Wickr
             "next_token" => "next_token"
           }
         )
+      end)
+
+      api.add_operation(:put_serverless_data_retention_resources, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutServerlessDataRetentionResources"
+        o.http_method = "PUT"
+        o.http_request_uri = "/networks/{networkId}/data-retention-bots/serverless/resources"
+        o.input = Shapes::ShapeRef.new(shape: PutServerlessDataRetentionResourcesRequest)
+        o.output = Shapes::ShapeRef.new(shape: PutServerlessDataRetentionResourcesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationError)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestError)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundError)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenError)
+        o.errors << Shapes::ShapeRef.new(shape: UnauthorizedError)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
+        o.errors << Shapes::ShapeRef.new(shape: RateLimitError)
       end)
 
       api.add_operation(:register_oidc_config, Seahorse::Model::Operation.new.tap do |o|
@@ -1610,6 +1733,81 @@ module Aws::Wickr
         o.http_request_uri = "/networks/{networkId}/tdf"
         o.input = Shapes::ShapeRef.new(shape: RegisterOpentdfConfigRequest)
         o.output = Shapes::ShapeRef.new(shape: RegisterOpentdfConfigResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationError)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestError)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundError)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenError)
+        o.errors << Shapes::ShapeRef.new(shape: UnauthorizedError)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
+        o.errors << Shapes::ShapeRef.new(shape: RateLimitError)
+      end)
+
+      api.add_operation(:register_serverless_data_retention_portfolio, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "RegisterServerlessDataRetentionPortfolio"
+        o.http_method = "POST"
+        o.http_request_uri = "/networks/{networkId}/data-retention-bots/serverless/portfolio"
+        o.input = Shapes::ShapeRef.new(shape: RegisterServerlessDataRetentionPortfolioRequest)
+        o.output = Shapes::ShapeRef.new(shape: RegisterServerlessDataRetentionPortfolioResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationError)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestError)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundError)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenError)
+        o.errors << Shapes::ShapeRef.new(shape: UnauthorizedError)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
+        o.errors << Shapes::ShapeRef.new(shape: RateLimitError)
+      end)
+
+      api.add_operation(:start_serverless_data_retention_bot_device, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "StartServerlessDataRetentionBotDevice"
+        o.http_method = "POST"
+        o.http_request_uri = "/networks/{networkId}/data-retention-bots/device/start"
+        o.input = Shapes::ShapeRef.new(shape: StartServerlessDataRetentionBotDeviceRequest)
+        o.output = Shapes::ShapeRef.new(shape: StartServerlessDataRetentionBotDeviceResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationError)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestError)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundError)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenError)
+        o.errors << Shapes::ShapeRef.new(shape: UnauthorizedError)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
+        o.errors << Shapes::ShapeRef.new(shape: RateLimitError)
+      end)
+
+      api.add_operation(:stop_data_retention_bot_device, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "StopDataRetentionBotDevice"
+        o.http_method = "POST"
+        o.http_request_uri = "/networks/{networkId}/data-retention-bots/device/stop"
+        o.input = Shapes::ShapeRef.new(shape: StopDataRetentionBotDeviceRequest)
+        o.output = Shapes::ShapeRef.new(shape: StopDataRetentionBotDeviceResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationError)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestError)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundError)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenError)
+        o.errors << Shapes::ShapeRef.new(shape: UnauthorizedError)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
+        o.errors << Shapes::ShapeRef.new(shape: RateLimitError)
+      end)
+
+      api.add_operation(:tag_resource, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "TagResource"
+        o.http_method = "POST"
+        o.http_request_uri = "/tags/{arn}"
+        o.input = Shapes::ShapeRef.new(shape: TagResourceRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: ValidationError)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestError)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundError)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenError)
+        o.errors << Shapes::ShapeRef.new(shape: UnauthorizedError)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
+        o.errors << Shapes::ShapeRef.new(shape: RateLimitError)
+      end)
+
+      api.add_operation(:untag_resource, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UntagResource"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/tags/{arn}"
+        o.input = Shapes::ShapeRef.new(shape: UntagResourceRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
         o.errors << Shapes::ShapeRef.new(shape: ValidationError)
         o.errors << Shapes::ShapeRef.new(shape: BadRequestError)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundError)

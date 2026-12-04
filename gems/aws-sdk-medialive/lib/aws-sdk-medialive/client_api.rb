@@ -24,7 +24,10 @@ module Aws::MediaLive
     AacVbrQuality = Shapes::StringShape.new(name: 'AacVbrQuality')
     AbWatermarkerIdLength = Shapes::StringShape.new(name: 'AbWatermarkerIdLength')
     AbWatermarkingCustomProfile = Shapes::StructureShape.new(name: 'AbWatermarkingCustomProfile')
+    AbWatermarkingFrequencyMode = Shapes::StringShape.new(name: 'AbWatermarkingFrequencyMode')
     AbWatermarkingProfile = Shapes::StringShape.new(name: 'AbWatermarkingProfile')
+    AbWatermarkingVmaskPreset = Shapes::StringShape.new(name: 'AbWatermarkingVmaskPreset')
+    AbWatermarkingVmaskProfile = Shapes::StructureShape.new(name: 'AbWatermarkingVmaskProfile')
     Ac3AttenuationControl = Shapes::StringShape.new(name: 'Ac3AttenuationControl')
     Ac3BitstreamMode = Shapes::StringShape.new(name: 'Ac3BitstreamMode')
     Ac3CodingMode = Shapes::StringShape.new(name: 'Ac3CodingMode')
@@ -335,6 +338,7 @@ module Aws::MediaLive
     DisabledLockingSettings = Shapes::StructureShape.new(name: 'DisabledLockingSettings')
     DolbyEProgramSelection = Shapes::StringShape.new(name: 'DolbyEProgramSelection')
     DolbyVision81Settings = Shapes::StructureShape.new(name: 'DolbyVision81Settings')
+    DolbyVision84Settings = Shapes::StructureShape.new(name: 'DolbyVision84Settings')
     DvbDashAccessibility = Shapes::StringShape.new(name: 'DvbDashAccessibility')
     DvbNitSettings = Shapes::StructureShape.new(name: 'DvbNitSettings')
     DvbSdtOutputSdt = Shapes::StringShape.new(name: 'DvbSdtOutputSdt')
@@ -1124,8 +1128,11 @@ module Aws::MediaLive
     __doubleMin0Max100 = Shapes::FloatShape.new(name: '__doubleMin0Max100')
     __doubleMin0Max5000 = Shapes::FloatShape.new(name: '__doubleMin0Max5000')
     __doubleMin1 = Shapes::FloatShape.new(name: '__doubleMin1')
+    __doubleMin1Max10 = Shapes::FloatShape.new(name: '__doubleMin1Max10')
     __doubleMin1Max65535 = Shapes::FloatShape.new(name: '__doubleMin1Max65535')
     __doubleMin32Max46 = Shapes::FloatShape.new(name: '__doubleMin32Max46')
+    __doubleMin34Max40 = Shapes::FloatShape.new(name: '__doubleMin34Max40')
+    __doubleMin40Max48 = Shapes::FloatShape.new(name: '__doubleMin40Max48')
     __doubleMinNegative100Max0 = Shapes::FloatShape.new(name: '__doubleMinNegative100Max0')
     __doubleMinNegative1Max5 = Shapes::FloatShape.new(name: '__doubleMinNegative1Max5')
     __doubleMinNegative59Max0 = Shapes::FloatShape.new(name: '__doubleMinNegative59Max0')
@@ -1200,6 +1207,7 @@ module Aws::MediaLive
     __integerMin800Max3000 = Shapes::IntegerShape.new(name: '__integerMin800Max3000')
     __integerMin80Max800 = Shapes::IntegerShape.new(name: '__integerMin80Max800')
     __integerMin96Max600 = Shapes::IntegerShape.new(name: '__integerMin96Max600')
+    __integerMinNegative1 = Shapes::IntegerShape.new(name: '__integerMinNegative1')
     __integerMinNegative1000Max1000 = Shapes::IntegerShape.new(name: '__integerMinNegative1000Max1000')
     __integerMinNegative5Max5 = Shapes::IntegerShape.new(name: '__integerMinNegative5Max5')
     __integerMinNegative60Max6 = Shapes::IntegerShape.new(name: '__integerMinNegative60Max6')
@@ -1365,7 +1373,19 @@ module Aws::MediaLive
     AbWatermarkingCustomProfile.add_member(:embedding_frequency, Shapes::ShapeRef.new(shape: __double, required: true, location_name: "embeddingFrequency"))
     AbWatermarkingCustomProfile.add_member(:scene_cut, Shapes::ShapeRef.new(shape: __doubleMinNegative1Max5, required: true, location_name: "sceneCut"))
     AbWatermarkingCustomProfile.add_member(:target_psnr, Shapes::ShapeRef.new(shape: __doubleMin32Max46, required: true, location_name: "targetPsnr"))
+    AbWatermarkingCustomProfile.add_member(:frequency_mode, Shapes::ShapeRef.new(shape: AbWatermarkingFrequencyMode, location_name: "frequencyMode"))
+    AbWatermarkingCustomProfile.add_member(:initial_offset, Shapes::ShapeRef.new(shape: __integerMinNegative1, location_name: "initialOffset"))
     AbWatermarkingCustomProfile.struct_class = Types::AbWatermarkingCustomProfile
+
+    AbWatermarkingVmaskProfile.add_member(:embedding_frequency, Shapes::ShapeRef.new(shape: __double, required: true, location_name: "embeddingFrequency"))
+    AbWatermarkingVmaskProfile.add_member(:frequency_mode, Shapes::ShapeRef.new(shape: AbWatermarkingFrequencyMode, location_name: "frequencyMode"))
+    AbWatermarkingVmaskProfile.add_member(:initial_offset, Shapes::ShapeRef.new(shape: __integerMinNegative1, location_name: "initialOffset"))
+    AbWatermarkingVmaskProfile.add_member(:preset, Shapes::ShapeRef.new(shape: AbWatermarkingVmaskPreset, required: true, location_name: "preset"))
+    AbWatermarkingVmaskProfile.add_member(:psnr_hf, Shapes::ShapeRef.new(shape: __doubleMin34Max40, location_name: "psnrHf"))
+    AbWatermarkingVmaskProfile.add_member(:psnr_lf, Shapes::ShapeRef.new(shape: __doubleMin40Max48, location_name: "psnrLf"))
+    AbWatermarkingVmaskProfile.add_member(:scene_cut, Shapes::ShapeRef.new(shape: __doubleMinNegative1Max5, required: true, location_name: "sceneCut"))
+    AbWatermarkingVmaskProfile.add_member(:strength, Shapes::ShapeRef.new(shape: __doubleMin1Max10, location_name: "strength"))
+    AbWatermarkingVmaskProfile.struct_class = Types::AbWatermarkingVmaskProfile
 
     Ac3Settings.add_member(:bitrate, Shapes::ShapeRef.new(shape: __double, location_name: "bitrate"))
     Ac3Settings.add_member(:bitstream_mode, Shapes::ShapeRef.new(shape: Ac3BitstreamMode, location_name: "bitstreamMode"))
@@ -1904,6 +1924,7 @@ module Aws::MediaLive
     CmafIngestAbWatermarkerIrdetoSettings.add_member(:poly_period, Shapes::ShapeRef.new(shape: __integerMin1Max1000, location_name: "polyPeriod"))
     CmafIngestAbWatermarkerIrdetoSettings.add_member(:profile, Shapes::ShapeRef.new(shape: AbWatermarkingProfile, required: true, location_name: "profile"))
     CmafIngestAbWatermarkerIrdetoSettings.add_member(:watermark_id_length, Shapes::ShapeRef.new(shape: AbWatermarkerIdLength, location_name: "watermarkIdLength"))
+    CmafIngestAbWatermarkerIrdetoSettings.add_member(:vmask_profile, Shapes::ShapeRef.new(shape: AbWatermarkingVmaskProfile, location_name: "vmaskProfile"))
     CmafIngestAbWatermarkerIrdetoSettings.struct_class = Types::CmafIngestAbWatermarkerIrdetoSettings
 
     CmafIngestCaptionLanguageMapping.add_member(:caption_channel, Shapes::ShapeRef.new(shape: __integerMin1Max4, required: true, location_name: "captionChannel"))
@@ -2979,6 +3000,8 @@ module Aws::MediaLive
 
     DolbyVision81Settings.struct_class = Types::DolbyVision81Settings
 
+    DolbyVision84Settings.struct_class = Types::DolbyVision84Settings
+
     DvbNitSettings.add_member(:network_id, Shapes::ShapeRef.new(shape: __integerMin0Max65536, required: true, location_name: "networkId"))
     DvbNitSettings.add_member(:network_name, Shapes::ShapeRef.new(shape: __stringMin1Max256, required: true, location_name: "networkName"))
     DvbNitSettings.add_member(:rep_interval, Shapes::ShapeRef.new(shape: __integerMin25Max10000, location_name: "repInterval"))
@@ -3420,6 +3443,7 @@ module Aws::MediaLive
     H265ColorSpaceSettings.add_member(:rec_601_settings, Shapes::ShapeRef.new(shape: Rec601Settings, location_name: "rec601Settings"))
     H265ColorSpaceSettings.add_member(:rec_709_settings, Shapes::ShapeRef.new(shape: Rec709Settings, location_name: "rec709Settings"))
     H265ColorSpaceSettings.add_member(:hlg_2020_settings, Shapes::ShapeRef.new(shape: Hlg2020Settings, location_name: "hlg2020Settings"))
+    H265ColorSpaceSettings.add_member(:dolby_vision_84_settings, Shapes::ShapeRef.new(shape: DolbyVision84Settings, location_name: "dolbyVision84Settings"))
     H265ColorSpaceSettings.struct_class = Types::H265ColorSpaceSettings
 
     H265FilterSettings.add_member(:temporal_filter_settings, Shapes::ShapeRef.new(shape: TemporalFilterSettings, location_name: "temporalFilterSettings"))
@@ -4357,6 +4381,7 @@ module Aws::MediaLive
     MediaPackageV2AbWatermarkerIrdetoSettings.add_member(:poly_period, Shapes::ShapeRef.new(shape: __integerMin1Max1000, location_name: "polyPeriod"))
     MediaPackageV2AbWatermarkerIrdetoSettings.add_member(:profile, Shapes::ShapeRef.new(shape: AbWatermarkingProfile, required: true, location_name: "profile"))
     MediaPackageV2AbWatermarkerIrdetoSettings.add_member(:watermark_id_length, Shapes::ShapeRef.new(shape: AbWatermarkerIdLength, location_name: "watermarkIdLength"))
+    MediaPackageV2AbWatermarkerIrdetoSettings.add_member(:vmask_profile, Shapes::ShapeRef.new(shape: AbWatermarkingVmaskProfile, location_name: "vmaskProfile"))
     MediaPackageV2AbWatermarkerIrdetoSettings.struct_class = Types::MediaPackageV2AbWatermarkerIrdetoSettings
 
     MediaPackageV2DestinationSettings.add_member(:audio_group_id, Shapes::ShapeRef.new(shape: __string, location_name: "audioGroupId"))

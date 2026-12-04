@@ -55,7 +55,7 @@ module Aws::ELBProxy
   autoload :EndpointProvider, 'aws-sdk-elbproxy/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-elbproxy/endpoints'
 
-  GEM_VERSION = '1.0.0'
+  GEM_VERSION = '1.1.0'
 
 end
 

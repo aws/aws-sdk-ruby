@@ -17,7 +17,28 @@ module Aws
       class BadRequestException < ServiceError
         def message: () -> ::String
       end
+      class ConflictException < ServiceError
+        def message: () -> ::String
+      end
+      class IdempotentParameterMismatchException < ServiceError
+        def message: () -> ::String
+      end
       class InternalServerException < ServiceError
+        def message: () -> ::String
+      end
+      class KmsKeyAccessException < ServiceError
+        def message: () -> ::String
+      end
+      class ResourceNotFoundException < ServiceError
+        def message: () -> ::String
+      end
+      class S3AccessException < ServiceError
+        def message: () -> ::String
+      end
+      class ServiceQuotaExceededException < ServiceError
+        def message: () -> ::String
+      end
+      class ThrottlingException < ServiceError
         def message: () -> ::String
       end
       class UnauthorizedException < ServiceError

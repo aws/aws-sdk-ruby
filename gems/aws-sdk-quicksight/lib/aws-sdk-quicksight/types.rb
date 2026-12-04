@@ -7568,6 +7568,237 @@ module Aws::QuickSight
     #   The ability to use Gong actions.
     #   @return [String]
     #
+    # @!attribute [rw] amplitude_action
+    #   The ability to perform actions using Amplitude connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_amplitude_action
+    #   The ability to create and update Amplitude actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_amplitude_action
+    #   The ability to share Amplitude actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_amplitude_action
+    #   The ability to use Amplitude actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] amazon_selling_partner_action
+    #   The ability to perform actions using Amazon Selling Partner
+    #   connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_amazon_selling_partner_action
+    #   The ability to create and update Amazon Selling Partner actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_amazon_selling_partner_action
+    #   The ability to share Amazon Selling Partner actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_amazon_selling_partner_action
+    #   The ability to use Amazon Selling Partner actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] docusign_action
+    #   The ability to perform actions using Docusign connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_docusign_action
+    #   The ability to create and update Docusign actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_docusign_action
+    #   The ability to share Docusign actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_docusign_action
+    #   The ability to use Docusign actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] epiq_ai_action
+    #   The ability to perform actions using Epiq AI connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_epiq_ai_action
+    #   The ability to create and update Epiq AI actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_epiq_ai_action
+    #   The ability to share Epiq AI actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_epiq_ai_action
+    #   The ability to use Epiq AI actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] informatica_catalog_discovery_action
+    #   The ability to perform actions using Informatica Catalog Discovery
+    #   connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_informatica_catalog_discovery_action
+    #   The ability to create and update Informatica Catalog Discovery
+    #   actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_informatica_catalog_discovery_action
+    #   The ability to share Informatica Catalog Discovery actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_informatica_catalog_discovery_action
+    #   The ability to use Informatica Catalog Discovery actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] informatica_data_explorer_action
+    #   The ability to perform actions using Informatica Data Exploration
+    #   Agent connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_informatica_data_explorer_action
+    #   The ability to create and update Informatica Data Exploration Agent
+    #   actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_informatica_data_explorer_action
+    #   The ability to share Informatica Data Exploration Agent actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_informatica_data_explorer_action
+    #   The ability to use Informatica Data Exploration Agent actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] net_documents_action
+    #   The ability to perform actions using NetDocuments connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_net_documents_action
+    #   The ability to create and update NetDocuments actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_net_documents_action
+    #   The ability to share NetDocuments actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_net_documents_action
+    #   The ability to use NetDocuments actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] verisk_action
+    #   The ability to perform actions using Verisk Underwriting
+    #   Intelligence connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_verisk_action
+    #   The ability to create and update Verisk Underwriting Intelligence
+    #   actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_verisk_action
+    #   The ability to share Verisk Underwriting Intelligence actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_verisk_action
+    #   The ability to use Verisk Underwriting Intelligence actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] harvey_legal_ai_action
+    #   The ability to perform actions using Harvey Legal AI connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_harvey_legal_ai_action
+    #   The ability to create and update Harvey Legal AI actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_harvey_legal_ai_action
+    #   The ability to share Harvey Legal AI actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_harvey_legal_ai_action
+    #   The ability to use Harvey Legal AI actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] aws_events_central_action
+    #   The ability to perform actions using AWS Events Central connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_aws_events_central_action
+    #   The ability to create and update AWS Events Central actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_aws_events_central_action
+    #   The ability to share AWS Events Central actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_aws_events_central_action
+    #   The ability to use AWS Events Central actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] tableau_action
+    #   The ability to perform actions using Tableau connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_tableau_action
+    #   The ability to create and update Tableau actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_tableau_action
+    #   The ability to share Tableau actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_tableau_action
+    #   The ability to use Tableau actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] clio_action
+    #   The ability to perform actions using Clio connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_clio_action
+    #   The ability to create and update Clio actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_clio_action
+    #   The ability to share Clio actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_clio_action
+    #   The ability to use Clio actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] legora_action
+    #   The ability to perform actions using Legora connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_legora_action
+    #   The ability to create and update Legora actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_legora_action
+    #   The ability to share Legora actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_legora_action
+    #   The ability to use Legora actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] meta_ads_action
+    #   The ability to perform actions using Meta Ads connectors.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_meta_ads_action
+    #   The ability to create and update Meta Ads actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_meta_ads_action
+    #   The ability to share Meta Ads actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_meta_ads_action
+    #   The ability to use Meta Ads actions.
+    #   @return [String]
+    #
     # @!attribute [rw] topic
     #   The ability to perform Topic-related actions.
     #   @return [String]
@@ -8420,6 +8651,109 @@ module Aws::QuickSight
     #   The ability to share Amazon DynamoDB data sources.
     #   @return [String]
     #
+    # @!attribute [rw] remote_managed_browser_automation
+    #   The ability to automate remote managed browser actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] browser_automation
+    #   The ability to automate browser actions.
+    #   @return [String]
+    #
+    # @!attribute [rw] engram_builder
+    #   The ability to build and manage engrams.
+    #   @return [String]
+    #
+    # @!attribute [rw] knowledge_memory
+    #   The ability to create and access knowledge memory.
+    #   @return [String]
+    #
+    # @!attribute [rw] create_and_update_brand_kit
+    #   The ability to create and update brand kits.
+    #   @return [String]
+    #
+    # @!attribute [rw] code_execution
+    #   The ability to execute code locally.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_flows
+    #   The ability to share flows.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_flows_with_namespace
+    #   The ability to share flows with all users in the namespace.
+    #   @return [String]
+    #
+    # @!attribute [rw] image_generation
+    #   The ability to generate images.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_management
+    #   The ability to manage tasks.
+    #   @return [String]
+    #
+    # @!attribute [rw] quick_desktop
+    #   The ability to use desktop features.
+    #   @return [String]
+    #
+    # @!attribute [rw] chat_notifications
+    #   The ability to receive chat notifications.
+    #   @return [String]
+    #
+    # @!attribute [rw] skill
+    #   The ability to use skills.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_skill
+    #   The ability to share skills.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_skill_with_namespace
+    #   The ability to share skills with all users in the namespace.
+    #   @return [String]
+    #
+    # @!attribute [rw] plugin
+    #   The ability to use plugins.
+    #   @return [String]
+    #
+    # @!attribute [rw] share_plugin
+    #   The ability to share plugins.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_smart_approvals
+    #   The ability to use smart approvals.
+    #   @return [String]
+    #
+    # @!attribute [rw] use_voice_mode
+    #   The ability to use voice mode.
+    #   @return [String]
+    #
+    # @!attribute [rw] manage_triggers
+    #   The ability to manage triggers.
+    #   @return [String]
+    #
+    # @!attribute [rw] briefing
+    #   The ability to use briefings.
+    #   @return [String]
+    #
+    # @!attribute [rw] acp_agents
+    #   The ability to use coding agents.
+    #   @return [String]
+    #
+    # @!attribute [rw] set_skill_default_install
+    #   The ability to publish skills that are installed by default for
+    #   other users.
+    #   @return [String]
+    #
+    # @!attribute [rw] set_skill_default_install_for_namespace
+    #   The ability to publish skills that are installed by default for all
+    #   users in the namespace.
+    #   @return [String]
+    #
+    # @!attribute [rw] set_chat_agent_default_install
+    #   The ability to publish chat agents that are installed by default for
+    #   other users.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/quicksight-2018-04-01/Capabilities AWS API Documentation
     #
     class Capabilities < Struct.new(
@@ -8795,6 +9129,62 @@ module Aws::QuickSight
       :create_and_update_gong_action,
       :share_gong_action,
       :use_gong_action,
+      :amplitude_action,
+      :create_and_update_amplitude_action,
+      :share_amplitude_action,
+      :use_amplitude_action,
+      :amazon_selling_partner_action,
+      :create_and_update_amazon_selling_partner_action,
+      :share_amazon_selling_partner_action,
+      :use_amazon_selling_partner_action,
+      :docusign_action,
+      :create_and_update_docusign_action,
+      :share_docusign_action,
+      :use_docusign_action,
+      :epiq_ai_action,
+      :create_and_update_epiq_ai_action,
+      :share_epiq_ai_action,
+      :use_epiq_ai_action,
+      :informatica_catalog_discovery_action,
+      :create_and_update_informatica_catalog_discovery_action,
+      :share_informatica_catalog_discovery_action,
+      :use_informatica_catalog_discovery_action,
+      :informatica_data_explorer_action,
+      :create_and_update_informatica_data_explorer_action,
+      :share_informatica_data_explorer_action,
+      :use_informatica_data_explorer_action,
+      :net_documents_action,
+      :create_and_update_net_documents_action,
+      :share_net_documents_action,
+      :use_net_documents_action,
+      :verisk_action,
+      :create_and_update_verisk_action,
+      :share_verisk_action,
+      :use_verisk_action,
+      :harvey_legal_ai_action,
+      :create_and_update_harvey_legal_ai_action,
+      :share_harvey_legal_ai_action,
+      :use_harvey_legal_ai_action,
+      :aws_events_central_action,
+      :create_and_update_aws_events_central_action,
+      :share_aws_events_central_action,
+      :use_aws_events_central_action,
+      :tableau_action,
+      :create_and_update_tableau_action,
+      :share_tableau_action,
+      :use_tableau_action,
+      :clio_action,
+      :create_and_update_clio_action,
+      :share_clio_action,
+      :use_clio_action,
+      :legora_action,
+      :create_and_update_legora_action,
+      :share_legora_action,
+      :use_legora_action,
+      :meta_ads_action,
+      :create_and_update_meta_ads_action,
+      :share_meta_ads_action,
+      :use_meta_ads_action,
       :topic,
       :edit_visual_with_q,
       :build_calculated_field_with_q,
@@ -9000,7 +9390,32 @@ module Aws::QuickSight
       :dynamo_db_data_source,
       :create_dynamo_db_data_source,
       :update_dynamo_db_data_source,
-      :share_dynamo_db_data_source)
+      :share_dynamo_db_data_source,
+      :remote_managed_browser_automation,
+      :browser_automation,
+      :engram_builder,
+      :knowledge_memory,
+      :create_and_update_brand_kit,
+      :code_execution,
+      :share_flows,
+      :share_flows_with_namespace,
+      :image_generation,
+      :task_management,
+      :quick_desktop,
+      :chat_notifications,
+      :skill,
+      :share_skill,
+      :share_skill_with_namespace,
+      :plugin,
+      :share_plugin,
+      :use_smart_approvals,
+      :use_voice_mode,
+      :manage_triggers,
+      :briefing,
+      :acp_agents,
+      :set_skill_default_install,
+      :set_skill_default_install_for_namespace,
+      :set_chat_agent_default_install)
       SENSITIVE = []
       include Aws::Structure
     end

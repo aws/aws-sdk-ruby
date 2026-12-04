@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.44.0 (2026-12-04)
+------------------
+
+* Feature - Add Zip as an AWS-supported 3rd party procurement portal.
+
 1.43.0 (2026-11-18)
 ------------------
 

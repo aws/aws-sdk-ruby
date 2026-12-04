@@ -55,7 +55,7 @@ module Aws::Wickr
   autoload :EndpointProvider, 'aws-sdk-wickr/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-wickr/endpoints'
 
-  GEM_VERSION = '1.25.0'
+  GEM_VERSION = '1.26.0'
 
 end
 

@@ -3161,6 +3161,62 @@ module Aws::QuickSight
     #       create_and_update_gong_action: "DENY", # accepts DENY, ALLOW
     #       share_gong_action: "DENY", # accepts DENY, ALLOW
     #       use_gong_action: "DENY", # accepts DENY, ALLOW
+    #       amplitude_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_amplitude_action: "DENY", # accepts DENY, ALLOW
+    #       share_amplitude_action: "DENY", # accepts DENY, ALLOW
+    #       use_amplitude_action: "DENY", # accepts DENY, ALLOW
+    #       amazon_selling_partner_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_amazon_selling_partner_action: "DENY", # accepts DENY, ALLOW
+    #       share_amazon_selling_partner_action: "DENY", # accepts DENY, ALLOW
+    #       use_amazon_selling_partner_action: "DENY", # accepts DENY, ALLOW
+    #       docusign_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_docusign_action: "DENY", # accepts DENY, ALLOW
+    #       share_docusign_action: "DENY", # accepts DENY, ALLOW
+    #       use_docusign_action: "DENY", # accepts DENY, ALLOW
+    #       epiq_ai_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_epiq_ai_action: "DENY", # accepts DENY, ALLOW
+    #       share_epiq_ai_action: "DENY", # accepts DENY, ALLOW
+    #       use_epiq_ai_action: "DENY", # accepts DENY, ALLOW
+    #       informatica_catalog_discovery_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_informatica_catalog_discovery_action: "DENY", # accepts DENY, ALLOW
+    #       share_informatica_catalog_discovery_action: "DENY", # accepts DENY, ALLOW
+    #       use_informatica_catalog_discovery_action: "DENY", # accepts DENY, ALLOW
+    #       informatica_data_explorer_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_informatica_data_explorer_action: "DENY", # accepts DENY, ALLOW
+    #       share_informatica_data_explorer_action: "DENY", # accepts DENY, ALLOW
+    #       use_informatica_data_explorer_action: "DENY", # accepts DENY, ALLOW
+    #       net_documents_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_net_documents_action: "DENY", # accepts DENY, ALLOW
+    #       share_net_documents_action: "DENY", # accepts DENY, ALLOW
+    #       use_net_documents_action: "DENY", # accepts DENY, ALLOW
+    #       verisk_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_verisk_action: "DENY", # accepts DENY, ALLOW
+    #       share_verisk_action: "DENY", # accepts DENY, ALLOW
+    #       use_verisk_action: "DENY", # accepts DENY, ALLOW
+    #       harvey_legal_ai_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_harvey_legal_ai_action: "DENY", # accepts DENY, ALLOW
+    #       share_harvey_legal_ai_action: "DENY", # accepts DENY, ALLOW
+    #       use_harvey_legal_ai_action: "DENY", # accepts DENY, ALLOW
+    #       aws_events_central_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_aws_events_central_action: "DENY", # accepts DENY, ALLOW
+    #       share_aws_events_central_action: "DENY", # accepts DENY, ALLOW
+    #       use_aws_events_central_action: "DENY", # accepts DENY, ALLOW
+    #       tableau_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_tableau_action: "DENY", # accepts DENY, ALLOW
+    #       share_tableau_action: "DENY", # accepts DENY, ALLOW
+    #       use_tableau_action: "DENY", # accepts DENY, ALLOW
+    #       clio_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_clio_action: "DENY", # accepts DENY, ALLOW
+    #       share_clio_action: "DENY", # accepts DENY, ALLOW
+    #       use_clio_action: "DENY", # accepts DENY, ALLOW
+    #       legora_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_legora_action: "DENY", # accepts DENY, ALLOW
+    #       share_legora_action: "DENY", # accepts DENY, ALLOW
+    #       use_legora_action: "DENY", # accepts DENY, ALLOW
+    #       meta_ads_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_meta_ads_action: "DENY", # accepts DENY, ALLOW
+    #       share_meta_ads_action: "DENY", # accepts DENY, ALLOW
+    #       use_meta_ads_action: "DENY", # accepts DENY, ALLOW
     #       topic: "DENY", # accepts DENY, ALLOW
     #       edit_visual_with_q: "DENY", # accepts DENY, ALLOW
     #       build_calculated_field_with_q: "DENY", # accepts DENY, ALLOW
@@ -3367,6 +3423,31 @@ module Aws::QuickSight
     #       create_dynamo_db_data_source: "DENY", # accepts DENY, ALLOW
     #       update_dynamo_db_data_source: "DENY", # accepts DENY, ALLOW
     #       share_dynamo_db_data_source: "DENY", # accepts DENY, ALLOW
+    #       remote_managed_browser_automation: "DENY", # accepts DENY, ALLOW
+    #       browser_automation: "DENY", # accepts DENY, ALLOW
+    #       engram_builder: "DENY", # accepts DENY, ALLOW
+    #       knowledge_memory: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_brand_kit: "DENY", # accepts DENY, ALLOW
+    #       code_execution: "DENY", # accepts DENY, ALLOW
+    #       share_flows: "DENY", # accepts DENY, ALLOW
+    #       share_flows_with_namespace: "DENY", # accepts DENY, ALLOW
+    #       image_generation: "DENY", # accepts DENY, ALLOW
+    #       task_management: "DENY", # accepts DENY, ALLOW
+    #       quick_desktop: "DENY", # accepts DENY, ALLOW
+    #       chat_notifications: "DENY", # accepts DENY, ALLOW
+    #       skill: "DENY", # accepts DENY, ALLOW
+    #       share_skill: "DENY", # accepts DENY, ALLOW
+    #       share_skill_with_namespace: "DENY", # accepts DENY, ALLOW
+    #       plugin: "DENY", # accepts DENY, ALLOW
+    #       share_plugin: "DENY", # accepts DENY, ALLOW
+    #       use_smart_approvals: "DENY", # accepts DENY, ALLOW
+    #       use_voice_mode: "DENY", # accepts DENY, ALLOW
+    #       manage_triggers: "DENY", # accepts DENY, ALLOW
+    #       briefing: "DENY", # accepts DENY, ALLOW
+    #       acp_agents: "DENY", # accepts DENY, ALLOW
+    #       set_skill_default_install: "DENY", # accepts DENY, ALLOW
+    #       set_skill_default_install_for_namespace: "DENY", # accepts DENY, ALLOW
+    #       set_chat_agent_default_install: "DENY", # accepts DENY, ALLOW
     #     },
     #     governance: {
     #       default_category_effects: {
@@ -11181,6 +11262,62 @@ module Aws::QuickSight
     #   resp.custom_permissions.capabilities.create_and_update_gong_action #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions.capabilities.share_gong_action #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions.capabilities.use_gong_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.amplitude_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_amplitude_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_amplitude_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_amplitude_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.amazon_selling_partner_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_amazon_selling_partner_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_amazon_selling_partner_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_amazon_selling_partner_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.docusign_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_docusign_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_docusign_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_docusign_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.epiq_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_epiq_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_epiq_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_epiq_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.informatica_catalog_discovery_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_informatica_catalog_discovery_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_informatica_catalog_discovery_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_informatica_catalog_discovery_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.informatica_data_explorer_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_informatica_data_explorer_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_informatica_data_explorer_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_informatica_data_explorer_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.net_documents_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_net_documents_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_net_documents_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_net_documents_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.verisk_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_verisk_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_verisk_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_verisk_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.harvey_legal_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_harvey_legal_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_harvey_legal_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_harvey_legal_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.aws_events_central_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_aws_events_central_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_aws_events_central_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_aws_events_central_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.tableau_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_tableau_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_tableau_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_tableau_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.clio_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_clio_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_clio_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_clio_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.legora_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_legora_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_legora_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_legora_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.meta_ads_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_meta_ads_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_meta_ads_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_meta_ads_action #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions.capabilities.topic #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions.capabilities.edit_visual_with_q #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions.capabilities.build_calculated_field_with_q #=> String, one of "DENY", "ALLOW"
@@ -11387,6 +11524,31 @@ module Aws::QuickSight
     #   resp.custom_permissions.capabilities.create_dynamo_db_data_source #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions.capabilities.update_dynamo_db_data_source #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions.capabilities.share_dynamo_db_data_source #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.remote_managed_browser_automation #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.browser_automation #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.engram_builder #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.knowledge_memory #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.create_and_update_brand_kit #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.code_execution #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_flows #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_flows_with_namespace #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.image_generation #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.task_management #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.quick_desktop #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.chat_notifications #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.skill #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_skill #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_skill_with_namespace #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.plugin #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.share_plugin #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_smart_approvals #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.use_voice_mode #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.manage_triggers #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.briefing #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.acp_agents #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.set_skill_default_install #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.set_skill_default_install_for_namespace #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions.capabilities.set_chat_agent_default_install #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions.governance.default_category_effects #=> Hash
     #   resp.custom_permissions.governance.default_category_effects["GovernanceCategoryName"] #=> String, one of "DENY_BY_DEFAULT"
     #   resp.request_id #=> String
@@ -17013,6 +17175,62 @@ module Aws::QuickSight
     #   resp.custom_permissions_list[0].capabilities.create_and_update_gong_action #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions_list[0].capabilities.share_gong_action #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions_list[0].capabilities.use_gong_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.amplitude_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_amplitude_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_amplitude_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_amplitude_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.amazon_selling_partner_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_amazon_selling_partner_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_amazon_selling_partner_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_amazon_selling_partner_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.docusign_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_docusign_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_docusign_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_docusign_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.epiq_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_epiq_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_epiq_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_epiq_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.informatica_catalog_discovery_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_informatica_catalog_discovery_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_informatica_catalog_discovery_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_informatica_catalog_discovery_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.informatica_data_explorer_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_informatica_data_explorer_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_informatica_data_explorer_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_informatica_data_explorer_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.net_documents_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_net_documents_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_net_documents_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_net_documents_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.verisk_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_verisk_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_verisk_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_verisk_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.harvey_legal_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_harvey_legal_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_harvey_legal_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_harvey_legal_ai_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.aws_events_central_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_aws_events_central_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_aws_events_central_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_aws_events_central_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.tableau_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_tableau_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_tableau_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_tableau_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.clio_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_clio_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_clio_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_clio_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.legora_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_legora_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_legora_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_legora_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.meta_ads_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_meta_ads_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_meta_ads_action #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_meta_ads_action #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions_list[0].capabilities.topic #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions_list[0].capabilities.edit_visual_with_q #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions_list[0].capabilities.build_calculated_field_with_q #=> String, one of "DENY", "ALLOW"
@@ -17219,6 +17437,31 @@ module Aws::QuickSight
     #   resp.custom_permissions_list[0].capabilities.create_dynamo_db_data_source #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions_list[0].capabilities.update_dynamo_db_data_source #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions_list[0].capabilities.share_dynamo_db_data_source #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.remote_managed_browser_automation #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.browser_automation #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.engram_builder #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.knowledge_memory #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.create_and_update_brand_kit #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.code_execution #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_flows #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_flows_with_namespace #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.image_generation #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.task_management #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.quick_desktop #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.chat_notifications #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.skill #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_skill #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_skill_with_namespace #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.plugin #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.share_plugin #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_smart_approvals #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.use_voice_mode #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.manage_triggers #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.briefing #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.acp_agents #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.set_skill_default_install #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.set_skill_default_install_for_namespace #=> String, one of "DENY", "ALLOW"
+    #   resp.custom_permissions_list[0].capabilities.set_chat_agent_default_install #=> String, one of "DENY", "ALLOW"
     #   resp.custom_permissions_list[0].governance.default_category_effects #=> Hash
     #   resp.custom_permissions_list[0].governance.default_category_effects["GovernanceCategoryName"] #=> String, one of "DENY_BY_DEFAULT"
     #   resp.next_token #=> String
@@ -24626,6 +24869,62 @@ module Aws::QuickSight
     #       create_and_update_gong_action: "DENY", # accepts DENY, ALLOW
     #       share_gong_action: "DENY", # accepts DENY, ALLOW
     #       use_gong_action: "DENY", # accepts DENY, ALLOW
+    #       amplitude_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_amplitude_action: "DENY", # accepts DENY, ALLOW
+    #       share_amplitude_action: "DENY", # accepts DENY, ALLOW
+    #       use_amplitude_action: "DENY", # accepts DENY, ALLOW
+    #       amazon_selling_partner_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_amazon_selling_partner_action: "DENY", # accepts DENY, ALLOW
+    #       share_amazon_selling_partner_action: "DENY", # accepts DENY, ALLOW
+    #       use_amazon_selling_partner_action: "DENY", # accepts DENY, ALLOW
+    #       docusign_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_docusign_action: "DENY", # accepts DENY, ALLOW
+    #       share_docusign_action: "DENY", # accepts DENY, ALLOW
+    #       use_docusign_action: "DENY", # accepts DENY, ALLOW
+    #       epiq_ai_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_epiq_ai_action: "DENY", # accepts DENY, ALLOW
+    #       share_epiq_ai_action: "DENY", # accepts DENY, ALLOW
+    #       use_epiq_ai_action: "DENY", # accepts DENY, ALLOW
+    #       informatica_catalog_discovery_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_informatica_catalog_discovery_action: "DENY", # accepts DENY, ALLOW
+    #       share_informatica_catalog_discovery_action: "DENY", # accepts DENY, ALLOW
+    #       use_informatica_catalog_discovery_action: "DENY", # accepts DENY, ALLOW
+    #       informatica_data_explorer_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_informatica_data_explorer_action: "DENY", # accepts DENY, ALLOW
+    #       share_informatica_data_explorer_action: "DENY", # accepts DENY, ALLOW
+    #       use_informatica_data_explorer_action: "DENY", # accepts DENY, ALLOW
+    #       net_documents_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_net_documents_action: "DENY", # accepts DENY, ALLOW
+    #       share_net_documents_action: "DENY", # accepts DENY, ALLOW
+    #       use_net_documents_action: "DENY", # accepts DENY, ALLOW
+    #       verisk_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_verisk_action: "DENY", # accepts DENY, ALLOW
+    #       share_verisk_action: "DENY", # accepts DENY, ALLOW
+    #       use_verisk_action: "DENY", # accepts DENY, ALLOW
+    #       harvey_legal_ai_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_harvey_legal_ai_action: "DENY", # accepts DENY, ALLOW
+    #       share_harvey_legal_ai_action: "DENY", # accepts DENY, ALLOW
+    #       use_harvey_legal_ai_action: "DENY", # accepts DENY, ALLOW
+    #       aws_events_central_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_aws_events_central_action: "DENY", # accepts DENY, ALLOW
+    #       share_aws_events_central_action: "DENY", # accepts DENY, ALLOW
+    #       use_aws_events_central_action: "DENY", # accepts DENY, ALLOW
+    #       tableau_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_tableau_action: "DENY", # accepts DENY, ALLOW
+    #       share_tableau_action: "DENY", # accepts DENY, ALLOW
+    #       use_tableau_action: "DENY", # accepts DENY, ALLOW
+    #       clio_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_clio_action: "DENY", # accepts DENY, ALLOW
+    #       share_clio_action: "DENY", # accepts DENY, ALLOW
+    #       use_clio_action: "DENY", # accepts DENY, ALLOW
+    #       legora_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_legora_action: "DENY", # accepts DENY, ALLOW
+    #       share_legora_action: "DENY", # accepts DENY, ALLOW
+    #       use_legora_action: "DENY", # accepts DENY, ALLOW
+    #       meta_ads_action: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_meta_ads_action: "DENY", # accepts DENY, ALLOW
+    #       share_meta_ads_action: "DENY", # accepts DENY, ALLOW
+    #       use_meta_ads_action: "DENY", # accepts DENY, ALLOW
     #       topic: "DENY", # accepts DENY, ALLOW
     #       edit_visual_with_q: "DENY", # accepts DENY, ALLOW
     #       build_calculated_field_with_q: "DENY", # accepts DENY, ALLOW
@@ -24832,6 +25131,31 @@ module Aws::QuickSight
     #       create_dynamo_db_data_source: "DENY", # accepts DENY, ALLOW
     #       update_dynamo_db_data_source: "DENY", # accepts DENY, ALLOW
     #       share_dynamo_db_data_source: "DENY", # accepts DENY, ALLOW
+    #       remote_managed_browser_automation: "DENY", # accepts DENY, ALLOW
+    #       browser_automation: "DENY", # accepts DENY, ALLOW
+    #       engram_builder: "DENY", # accepts DENY, ALLOW
+    #       knowledge_memory: "DENY", # accepts DENY, ALLOW
+    #       create_and_update_brand_kit: "DENY", # accepts DENY, ALLOW
+    #       code_execution: "DENY", # accepts DENY, ALLOW
+    #       share_flows: "DENY", # accepts DENY, ALLOW
+    #       share_flows_with_namespace: "DENY", # accepts DENY, ALLOW
+    #       image_generation: "DENY", # accepts DENY, ALLOW
+    #       task_management: "DENY", # accepts DENY, ALLOW
+    #       quick_desktop: "DENY", # accepts DENY, ALLOW
+    #       chat_notifications: "DENY", # accepts DENY, ALLOW
+    #       skill: "DENY", # accepts DENY, ALLOW
+    #       share_skill: "DENY", # accepts DENY, ALLOW
+    #       share_skill_with_namespace: "DENY", # accepts DENY, ALLOW
+    #       plugin: "DENY", # accepts DENY, ALLOW
+    #       share_plugin: "DENY", # accepts DENY, ALLOW
+    #       use_smart_approvals: "DENY", # accepts DENY, ALLOW
+    #       use_voice_mode: "DENY", # accepts DENY, ALLOW
+    #       manage_triggers: "DENY", # accepts DENY, ALLOW
+    #       briefing: "DENY", # accepts DENY, ALLOW
+    #       acp_agents: "DENY", # accepts DENY, ALLOW
+    #       set_skill_default_install: "DENY", # accepts DENY, ALLOW
+    #       set_skill_default_install_for_namespace: "DENY", # accepts DENY, ALLOW
+    #       set_chat_agent_default_install: "DENY", # accepts DENY, ALLOW
     #     },
     #     governance: {
     #       default_category_effects: {
@@ -29847,7 +30171,7 @@ module Aws::QuickSight
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-quicksight'
-      context[:gem_version] = '1.216.0'
+      context[:gem_version] = '1.217.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

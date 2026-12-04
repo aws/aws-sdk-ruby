@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.102.0 (2026-12-04)
+------------------
+
+* Feature - This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type.
+
 1.101.0 (2026-11-19)
 ------------------
 

@@ -8,36 +8,48 @@
 Feature: Smoke tests for Wickr
 
   @wickr @smoke
-  Scenario: GetOpentdfConfigUnauthorized
+  Scenario: ListBlockedGuestUsersUnauthorized
     Given I create a 'Aws::Wickr' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'get_opentdf_config' with params:
+    When I call the operation 'list_blocked_guest_users' with params:
+      """
+{"network_id":"00000000","max_results":10}
+      """
+    Then I expect an error was raised
+
+  @wickr @smoke
+  Scenario: GetOidcInfoUnauthorized
+    Given I create a 'Aws::Wickr' client with config:
+      """
+{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
+      """
+    When I call the operation 'get_oidc_info' with params:
       """
 {"network_id":"00000000"}
       """
     Then I expect an error was raised
 
   @wickr @smoke
-  Scenario: ListNetworksSuccess
+  Scenario: GetPagedSecurityUsersUnauthorized
     Given I create a 'Aws::Wickr' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'list_networks' with params:
+    When I call the operation 'list_security_group_users' with params:
       """
-{}
+{"network_id":"00000000","group_id":"00000000","max_results":10}
       """
-    Then I expect an error was not raised
+    Then I expect an error was raised
 
   @wickr @smoke
-  Scenario: GetNetworkSettingsUnauthorized
+  Scenario: GetGuestUserHistoryCountUnauthorized
     Given I create a 'Aws::Wickr' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'get_network_settings' with params:
+    When I call the operation 'get_guest_user_history_count' with params:
       """
 {"network_id":"00000000"}
       """
@@ -56,72 +68,60 @@ Feature: Smoke tests for Wickr
     Then I expect an error was raised
 
   @wickr @smoke
-  Scenario: GetGuestUserHistoryCountUnauthorized
+  Scenario: GetNetworkSettingsUnauthorized
     Given I create a 'Aws::Wickr' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'get_guest_user_history_count' with params:
+    When I call the operation 'get_network_settings' with params:
       """
 {"network_id":"00000000"}
       """
     Then I expect an error was raised
 
   @wickr @smoke
-  Scenario: GetOidcInfoUnauthorized
+  Scenario: GetBotUnauthorized
     Given I create a 'Aws::Wickr' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'get_oidc_info' with params:
+    When I call the operation 'get_bot' with params:
+      """
+{"network_id":"00000000","bot_id":"00000000"}
+      """
+    Then I expect an error was raised
+
+  @wickr @smoke
+  Scenario: GetOpentdfConfigUnauthorized
+    Given I create a 'Aws::Wickr' client with config:
+      """
+{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
+      """
+    When I call the operation 'get_opentdf_config' with params:
       """
 {"network_id":"00000000"}
       """
     Then I expect an error was raised
 
   @wickr @smoke
-  Scenario: ListBlockedGuestUsersUnauthorized
+  Scenario: GetDataRetentionBotUnauthorized
     Given I create a 'Aws::Wickr' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'list_blocked_guest_users' with params:
+    When I call the operation 'get_data_retention_bot' with params:
       """
-{"network_id":"00000000","max_results":10}
+{"network_id":"00000000"}
       """
     Then I expect an error was raised
 
   @wickr @smoke
-  Scenario: ListUsersUnauthorized
+  Scenario: ListBotsUnauthorized
     Given I create a 'Aws::Wickr' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'list_users' with params:
-      """
-{"network_id":"00000000","max_results":10}
-      """
-    Then I expect an error was raised
-
-  @wickr @smoke
-  Scenario: GetPagedSecurityUsersUnauthorized
-    Given I create a 'Aws::Wickr' client with config:
-      """
-{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
-      """
-    When I call the operation 'list_security_group_users' with params:
-      """
-{"network_id":"00000000","group_id":"00000000","max_results":10}
-      """
-    Then I expect an error was raised
-
-  @wickr @smoke
-  Scenario: ListGuestUsersUnauthorized
-    Given I create a 'Aws::Wickr' client with config:
-      """
-{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
-      """
-    When I call the operation 'list_guest_users' with params:
+    When I call the operation 'list_bots' with params:
       """
 {"network_id":"00000000","max_results":10}
       """
@@ -140,26 +140,14 @@ Feature: Smoke tests for Wickr
     Then I expect an error was raised
 
   @wickr @smoke
-  Scenario: ListBotsUnauthorized
+  Scenario: ListUsersUnauthorized
     Given I create a 'Aws::Wickr' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'list_bots' with params:
+    When I call the operation 'list_users' with params:
       """
 {"network_id":"00000000","max_results":10}
-      """
-    Then I expect an error was raised
-
-  @wickr @smoke
-  Scenario: GetDataRetentionBotUnauthorized
-    Given I create a 'Aws::Wickr' client with config:
-      """
-{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
-      """
-    When I call the operation 'get_data_retention_bot' with params:
-      """
-{"network_id":"00000000"}
       """
     Then I expect an error was raised
 
@@ -176,13 +164,25 @@ Feature: Smoke tests for Wickr
     Then I expect an error was raised
 
   @wickr @smoke
-  Scenario: GetBotUnauthorized
+  Scenario: ListGuestUsersUnauthorized
     Given I create a 'Aws::Wickr' client with config:
       """
 {"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
       """
-    When I call the operation 'get_bot' with params:
+    When I call the operation 'list_guest_users' with params:
       """
-{"network_id":"00000000","bot_id":"00000000"}
+{"network_id":"00000000","max_results":10}
       """
     Then I expect an error was raised
+
+  @wickr @smoke
+  Scenario: ListNetworksSuccess
+    Given I create a 'Aws::Wickr' client with config:
+      """
+{"region":"us-east-1","use_fips_endpoint":false,"use_dualstack_endpoint":false}
+      """
+    When I call the operation 'list_networks' with params:
+      """
+{}
+      """
+    Then I expect an error was not raised

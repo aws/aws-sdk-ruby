@@ -1001,6 +1001,9 @@
   "PartnerCentralAccount": {
     "models": "partnercentral-account/2025-04-04"
   },
+  "PartnerCentralAnalytics": {
+    "models": "partnercentral-analytics/2018-05-10"
+  },
   "PartnerCentralBenefits": {
     "models": "partnercentral-benefits/2018-05-10"
   },

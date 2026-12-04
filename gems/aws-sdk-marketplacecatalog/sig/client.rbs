@@ -362,7 +362,7 @@ module Aws
                                  value_list: Array[::String]?
                                }?,
                                target_agreement_intent: {
-                                 value_list: Array[("Renew")]?
+                                 value_list: Array[("Renew" | "Amend")]?
                                }?,
                                created_by_source: {
                                  value_list: Array[("Seller" | "AwsMarketplace")]?

@@ -387,7 +387,7 @@ module Aws::EFS
     #   @return [String]
     #
     # @!attribute [rw] encrypted
-    #   Specifies whether the file system is encrypted. As of September 4,
+    #   Specifies whether the file system is encrypted. Starting in December
     #   2026, Amazon EFS encrypts all new file systems. The file system is
     #   encrypted even if you set this value to `false`. When creating a
     #   file system, you can specify an existing Key Management Service key
@@ -1527,7 +1527,7 @@ module Aws::EFS
     #   @return [String]
     #
     # @!attribute [rw] encrypted
-    #   Specifies whether the file system is encrypted. As of September 4,
+    #   Specifies whether the file system is encrypted. Starting in December
     #   2026, Amazon EFS encrypts all new file systems.
     #   @return [Boolean]
     #

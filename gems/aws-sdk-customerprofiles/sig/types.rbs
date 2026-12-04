@@ -289,6 +289,13 @@ module Aws::CustomerProfiles
       SENSITIVE: []
     end
 
+    class ConflictException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ::String
+      SENSITIVE: []
+    end
+
     class ConflictResolution
       attr_accessor conflict_resolving_model: ("RECENCY" | "SOURCE")
       attr_accessor source_name: ::String
@@ -372,6 +379,19 @@ module Aws::CustomerProfiles
       attr_accessor created_at: ::Time
       attr_accessor last_updated_at: ::Time
       SENSITIVE: [:description, :layout]
+    end
+
+    class CreateDomainReplicaDefinitionRequest
+      attr_accessor domain_name: ::String
+      attr_accessor region: ::String
+      attr_accessor kms_key: ::String
+      attr_accessor dead_letter_queue_url: ::String
+      SENSITIVE: []
+    end
+
+    class CreateDomainReplicaDefinitionResponse
+      attr_accessor domain_replica_definition: Types::DomainReplicaDefinition
+      SENSITIVE: []
     end
 
     class CreateDomainRequest
@@ -890,6 +910,15 @@ module Aws::CustomerProfiles
       SENSITIVE: [:description]
     end
 
+    class DomainReplicaDefinition
+      attr_accessor region: ::String
+      attr_accessor kms_key: ::String
+      attr_accessor dead_letter_queue_url: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor last_updated_at: ::Time
+      SENSITIVE: []
+    end
+
     class DomainStats
       attr_accessor profile_count: ::Integer
       attr_accessor metering_profile_count: ::Integer
@@ -1134,6 +1163,17 @@ module Aws::CustomerProfiles
       attr_accessor last_updated_at: ::Time
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: [:description]
+    end
+
+    class GetDomainReplicaDefinitionRequest
+      attr_accessor domain_name: ::String
+      attr_accessor region: ::String
+      SENSITIVE: []
+    end
+
+    class GetDomainReplicaDefinitionResponse
+      attr_accessor domain_replica_definition: Types::DomainReplicaDefinition
+      SENSITIVE: []
     end
 
     class GetDomainRequest
@@ -1859,6 +1899,19 @@ module Aws::CustomerProfiles
       attr_accessor items: ::Array[Types::DomainObjectTypesListItem]
       attr_accessor next_token: ::String
       SENSITIVE: [:items]
+    end
+
+    class ListDomainReplicaDefinitionsRequest
+      attr_accessor domain_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDomainReplicaDefinitionsResponse
+      attr_accessor domain_replica_definitions: ::Array[Types::DomainReplicaDefinition]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
     end
 
     class ListDomainsRequest
@@ -3023,6 +3076,18 @@ module Aws::CustomerProfiles
       attr_accessor last_updated_at: ::Time
       attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: [:description, :layout]
+    end
+
+    class UpdateDomainReplicaDefinitionRequest
+      attr_accessor domain_name: ::String
+      attr_accessor region: ::String
+      attr_accessor dead_letter_queue_url: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateDomainReplicaDefinitionResponse
+      attr_accessor domain_replica_definition: Types::DomainReplicaDefinition
+      SENSITIVE: []
     end
 
     class UpdateDomainRequest

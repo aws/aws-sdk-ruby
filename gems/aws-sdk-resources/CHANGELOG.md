@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+3.288.0 (2026-12-04)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-partnercentralanalytics` gem.
+
 3.287.0 (2026-12-01)
 ------------------
 

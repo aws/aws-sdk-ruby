@@ -751,6 +751,7 @@ RubyGems.org page under "LINKS" section.
 | Nova Act Service                                      | Aws::NovaAct                             | aws-sdk-novaact                             | 2025-08-22  |
 | OpenSearch Service Serverless                         | Aws::OpenSearchServerless                | aws-sdk-opensearchserverless                | 2021-11-01  |
 | Partner Central Account API                           | Aws::PartnerCentralAccount               | aws-sdk-partnercentralaccount               | 2025-04-04  |
+| Partner Central Analytics API                         | Aws::PartnerCentralAnalytics             | aws-sdk-partnercentralanalytics             | 2018-05-10  |
 | Partner Central Benefits API                          | Aws::PartnerCentralBenefits              | aws-sdk-partnercentralbenefits              | 2018-05-10  |
 | Partner Central Channel API                           | Aws::PartnerCentralChannel               | aws-sdk-partnercentralchannel               | 2024-03-18  |
 | Partner Central Marketing API                         | Aws::PartnerCentralMarketing             | aws-sdk-partnercentralmarketing             | 2026-05-31  |

@@ -2496,7 +2496,7 @@ module Aws::CodeCatalyst
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-codecatalyst'
-      context[:gem_version] = '1.66.0'
+      context[:gem_version] = '1.67.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 
