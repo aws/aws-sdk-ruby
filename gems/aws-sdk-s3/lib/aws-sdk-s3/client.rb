@@ -42,6 +42,7 @@ require 'aws-sdk-s3/plugins/bucket_dns'
 require 'aws-sdk-s3/plugins/bucket_name_restrictions'
 require 'aws-sdk-s3/plugins/checksum_algorithm'
 require 'aws-sdk-s3/plugins/dualstack'
+require 'aws-sdk-s3/plugins/endpoint_config_validation'
 require 'aws-sdk-s3/plugins/expect_100_continue'
 require 'aws-sdk-s3/plugins/express_session_auth'
 require 'aws-sdk-s3/plugins/get_bucket_location_fix'
@@ -113,6 +114,7 @@ module Aws::S3
     add_plugin(Aws::S3::Plugins::BucketNameRestrictions)
     add_plugin(Aws::S3::Plugins::ChecksumAlgorithm)
     add_plugin(Aws::S3::Plugins::Dualstack)
+    add_plugin(Aws::S3::Plugins::EndpointConfigValidation)
     add_plugin(Aws::S3::Plugins::Expect100Continue)
     add_plugin(Aws::S3::Plugins::ExpressSessionAuth)
     add_plugin(Aws::S3::Plugins::GetBucketLocationFix)

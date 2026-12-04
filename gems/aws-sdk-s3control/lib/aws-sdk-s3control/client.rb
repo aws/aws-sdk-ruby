@@ -37,6 +37,7 @@ require 'aws-sdk-core/plugins/sign'
 require 'aws-sdk-core/plugins/protocols/rest_xml'
 require 'aws-sdk-s3control/plugins/arn'
 require 'aws-sdk-s3control/plugins/dualstack'
+require 'aws-sdk-s3control/plugins/endpoint_config_validation'
 require 'aws-sdk-s3control/plugins/s3_host_id'
 
 module Aws::S3Control
@@ -90,6 +91,7 @@ module Aws::S3Control
     add_plugin(Aws::Plugins::Protocols::RestXml)
     add_plugin(Aws::S3Control::Plugins::ARN)
     add_plugin(Aws::S3Control::Plugins::Dualstack)
+    add_plugin(Aws::S3Control::Plugins::EndpointConfigValidation)
     add_plugin(Aws::S3Control::Plugins::S3HostId)
     add_plugin(Aws::S3Control::Plugins::Endpoints)
 
