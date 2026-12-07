@@ -587,6 +587,7 @@ module Aws::IAM
     groupNameType = Shapes::StringShape.new(name: 'groupNameType')
     idType = Shapes::StringShape.new(name: 'idType')
     identityCenterInstanceArnType = Shapes::StringShape.new(name: 'identityCenterInstanceArnType')
+    identityStoreArnType = Shapes::StringShape.new(name: 'identityStoreArnType')
     inlinePolicyTemplateListType = Shapes::ListShape.new(name: 'inlinePolicyTemplateListType')
     instanceProfileListType = Shapes::ListShape.new(name: 'instanceProfileListType')
     instanceProfileNameType = Shapes::StringShape.new(name: 'instanceProfileNameType')
@@ -1455,7 +1456,7 @@ module Aws::IAM
     GetOpenIDConnectProviderResponse.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
     GetOpenIDConnectProviderResponse.add_member(:context_provider, Shapes::ShapeRef.new(shape: ContextProvider, location_name: "ContextProvider"))
     GetOpenIDConnectProviderResponse.add_member(:identity_center_instance_arn, Shapes::ShapeRef.new(shape: identityCenterInstanceArnType, location_name: "IdentityCenterInstanceArn"))
-    GetOpenIDConnectProviderResponse.add_member(:identity_store_arn, Shapes::ShapeRef.new(shape: arnType, location_name: "IdentityStoreArn"))
+    GetOpenIDConnectProviderResponse.add_member(:identity_store_arn, Shapes::ShapeRef.new(shape: identityStoreArnType, location_name: "IdentityStoreArn"))
     GetOpenIDConnectProviderResponse.struct_class = Types::GetOpenIDConnectProviderResponse
 
     GetOrganizationsAccessReportRequest.add_member(:job_id, Shapes::ShapeRef.new(shape: jobIDType, required: true, location_name: "JobId"))
@@ -1527,7 +1528,7 @@ module Aws::IAM
     GetSAMLProviderResponse.add_member(:assertion_encryption_mode, Shapes::ShapeRef.new(shape: assertionEncryptionModeType, location_name: "AssertionEncryptionMode"))
     GetSAMLProviderResponse.add_member(:private_key_list, Shapes::ShapeRef.new(shape: privateKeyList, location_name: "PrivateKeyList"))
     GetSAMLProviderResponse.add_member(:identity_center_instance_arn, Shapes::ShapeRef.new(shape: identityCenterInstanceArnType, location_name: "IdentityCenterInstanceArn"))
-    GetSAMLProviderResponse.add_member(:identity_store_arn, Shapes::ShapeRef.new(shape: arnType, location_name: "IdentityStoreArn"))
+    GetSAMLProviderResponse.add_member(:identity_store_arn, Shapes::ShapeRef.new(shape: identityStoreArnType, location_name: "IdentityStoreArn"))
     GetSAMLProviderResponse.struct_class = Types::GetSAMLProviderResponse
 
     GetSSHPublicKeyRequest.add_member(:user_name, Shapes::ShapeRef.new(shape: userNameType, required: true, location_name: "UserName"))

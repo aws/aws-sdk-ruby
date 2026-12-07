@@ -9770,6 +9770,7 @@ module Aws::Connect
     #   resp.replication_configuration.replication_status_summary_list[0].region #=> String
     #   resp.replication_configuration.replication_status_summary_list[0].replication_status #=> String, one of "INSTANCE_REPLICATION_COMPLETE", "INSTANCE_REPLICATION_IN_PROGRESS", "INSTANCE_REPLICATION_FAILED", "INSTANCE_REPLICA_DELETING", "INSTANCE_REPLICATION_DELETION_FAILED", "RESOURCE_REPLICATION_NOT_STARTED"
     #   resp.replication_configuration.replication_status_summary_list[0].replication_status_reason #=> String
+    #   resp.replication_configuration.replication_status_summary_list[0].regional_access_url #=> String
     #   resp.replication_configuration.source_region #=> String
     #   resp.replication_configuration.global_sign_in_endpoint #=> String
     #
@@ -32998,7 +32999,7 @@ module Aws::Connect
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connect'
-      context[:gem_version] = '1.305.0'
+      context[:gem_version] = '1.306.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

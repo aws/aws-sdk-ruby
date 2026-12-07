@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.76.0 (2026-12-07)
+------------------
+
+* Feature - Amazon Chime SDK Voice Connector write operations now list ConflictException as a possible error when concurrent updates to the same Voice Connector conflict.
+
 1.75.0 (2026-12-04)
 ------------------
 

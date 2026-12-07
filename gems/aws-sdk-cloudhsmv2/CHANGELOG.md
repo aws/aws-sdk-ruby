@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.110.0 (2026-12-07)
+------------------
+
+* Feature - Add PENDING ROLLBACK as a possible CloudHSM Cluster state
+
 1.109.0 (2026-12-04)
 ------------------
 

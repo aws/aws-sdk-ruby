@@ -357,6 +357,7 @@ module Aws
                                                   ?agentic_context_ids: Array[::String],
                                                   ?workspace_enforced_policy_id: ::String,
                                                   ?agent_enforced_policy_id: ::String,
+                                                  ?agentic_management_mode: ("SELF_MANAGED" | "AMAZON_MANAGED"),
                                                   ?tags: Array[
                                                     {
                                                       key: ::String,

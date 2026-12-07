@@ -1591,9 +1591,8 @@ module Aws::PCS
     #
     # @!attribute [rw] name
     #   A unique name for the plugin. The name can be up to 64 characters
-    #   long. Valid characters are letters, numbers, spaces, underscores
-    #   (`_`), and hyphens (`-`). The first character must be a letter or a
-    #   number.
+    #   long. Valid characters are letters, numbers, underscores (`_`), and
+    #   hyphens (`-`). The first character must be a letter or a number.
     #   @return [String]
     #
     # @!attribute [rw] type

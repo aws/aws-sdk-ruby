@@ -5614,6 +5614,7 @@ module Aws::SageMaker
       attr_accessor reserved_capacity_type: ("UltraServer" | "Instance")
       attr_accessor status: ("Pending" | "Active" | "Scheduled" | "Expired" | "Failed")
       attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
       attr_accessor duration_hours: ::Integer
       attr_accessor duration_minutes: ::Integer
       attr_accessor start_time: ::Time
@@ -5784,6 +5785,7 @@ module Aws::SageMaker
       attr_accessor available_spare_instance_count: ::Integer
       attr_accessor total_ultra_server_count: ::Integer
       attr_accessor target_resources: ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+      attr_accessor resource_associations: ::Array[Types::ResourceAssociation]
       attr_accessor reserved_capacity_summaries: ::Array[Types::ReservedCapacitySummary]
       SENSITIVE: []
     end
@@ -11784,6 +11786,7 @@ module Aws::SageMaker
       attr_accessor instance_type: ("ml.p4d.24xlarge" | "ml.p5.48xlarge" | "ml.p5e.48xlarge" | "ml.p5en.48xlarge" | "ml.trn1.32xlarge" | "ml.trn2.48xlarge" | "ml.p6-b200.48xlarge" | "ml.p4de.24xlarge" | "ml.p6e-gb200.36xlarge" | "ml.p5.4xlarge" | "ml.p6-b300.48xlarge")
       attr_accessor instance_count: ::Integer
       attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
       attr_accessor duration_hours: ::Integer
       attr_accessor duration_minutes: ::Integer
       attr_accessor start_time: ::Time
@@ -11819,6 +11822,12 @@ module Aws::SageMaker
 
     class ResourceAlreadyExists
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceAssociation
+      attr_accessor target_resource: ("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")
+      attr_accessor status: ("Pending" | "Active" | "Failed" | "Deleting")
       SENSITIVE: []
     end
 
@@ -12884,6 +12893,7 @@ module Aws::SageMaker
     class TrainingPlanOffering
       attr_accessor training_plan_offering_id: ::String
       attr_accessor target_resources: ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+      attr_accessor eligible_resources: ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
       attr_accessor requested_start_time_after: ::Time
       attr_accessor requested_end_time_before: ::Time
       attr_accessor duration_hours: ::Integer
@@ -13926,6 +13936,20 @@ module Aws::SageMaker
 
     class UpdateTrainingJobResponse
       attr_accessor training_job_arn: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateTrainingPlanRequest
+      attr_accessor training_plan_arn: ::String
+      attr_accessor target_resources: ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+      SENSITIVE: []
+    end
+
+    class UpdateTrainingPlanResponse
+      attr_accessor training_plan_arn: ::String
+      attr_accessor status: ("Pending" | "Active" | "Scheduled" | "Expired" | "Failed")
+      attr_accessor target_resources: ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+      attr_accessor resource_associations: ::Array[Types::ResourceAssociation]
       SENSITIVE: []
     end
 

@@ -222,6 +222,7 @@ module Aws::WorkSpaces
       attr_accessor created_at: ::Time
       attr_accessor workspace_enforced_policy_id: ::String
       attr_accessor agent_enforced_policy_id: ::String
+      attr_accessor agentic_management_mode: ("SELF_MANAGED" | "AMAZON_MANAGED")
       SENSITIVE: []
     end
 
@@ -236,6 +237,7 @@ module Aws::WorkSpaces
       attr_accessor id: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
+      attr_accessor agentic_management_mode: ("SELF_MANAGED" | "AMAZON_MANAGED")
       SENSITIVE: []
     end
 
@@ -254,6 +256,7 @@ module Aws::WorkSpaces
       attr_accessor workspace_enforced_policy: Types::WorkspaceEnforcedPolicyAssociation
       attr_accessor agent_enforced_policy: Types::AgentEnforcedPolicyAssociation
       attr_accessor agentic_runtime_state: Types::AgenticRuntimeState
+      attr_accessor agentic_management_mode: ("SELF_MANAGED" | "AMAZON_MANAGED")
       SENSITIVE: []
     end
 
@@ -611,6 +614,7 @@ module Aws::WorkSpaces
       attr_accessor agentic_context_ids: ::Array[::String]
       attr_accessor workspace_enforced_policy_id: ::String
       attr_accessor agent_enforced_policy_id: ::String
+      attr_accessor agentic_management_mode: ("SELF_MANAGED" | "AMAZON_MANAGED")
       attr_accessor tags: ::Array[Types::Tag]
       SENSITIVE: []
     end

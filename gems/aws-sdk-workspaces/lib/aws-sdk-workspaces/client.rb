@@ -1319,6 +1319,7 @@ module Aws::WorkSpaces
     #   resp.agentic_persona_configurations[0].created_at #=> Time
     #   resp.agentic_persona_configurations[0].workspace_enforced_policy_id #=> String
     #   resp.agentic_persona_configurations[0].agent_enforced_policy_id #=> String
+    #   resp.agentic_persona_configurations[0].agentic_management_mode #=> String, one of "SELF_MANAGED", "AMAZON_MANAGED"
     #   resp.errors #=> Array
     #   resp.errors[0].agentic_persona_configuration_id #=> String
     #   resp.errors[0].error_code #=> String, one of "NOT_FOUND"
@@ -1816,6 +1817,27 @@ module Aws::WorkSpaces
     #   The identifier of the agent-enforced policy to apply to WorkSpaces
     #   created with this configuration.
     #
+    # @option params [String] :agentic_management_mode
+    #   The management mode of WorkSpaces that you create with this persona
+    #   configuration. The management mode specifies who manages the agent.
+    #   Valid values:
+    #
+    #   * `AMAZON_MANAGED` – WorkSpaces applies the configuration's models,
+    #     connectors, contexts, and policies to the WorkSpace, and routes the
+    #     agent's model requests through the WorkSpaces gateway.
+    #
+    #   * `SELF_MANAGED` – You manage how the agent is configured and used,
+    #     and users sign in with the methods that you allow. WorkSpaces stores
+    #     the configuration but doesn't apply any of it or use the WorkSpaces
+    #     gateway. WorkSpaces that you create with this configuration don't
+    #     enforce its WorkSpace-enforced or agent-enforced policies.
+    #
+    #   If you don't specify a management mode, the persona configuration is
+    #   `AMAZON_MANAGED`.
+    #
+    #   You can't change the management mode after you create the
+    #   configuration.
+    #
     # @option params [Array<Types::Tag>] :tags
     #   The tags to add to the persona configuration.
     #
@@ -1869,6 +1891,7 @@ module Aws::WorkSpaces
     #     agentic_context_ids: ["AgenticContextId"],
     #     workspace_enforced_policy_id: "WorkspaceEnforcedPolicyId",
     #     agent_enforced_policy_id: "AgentEnforcedPolicyId",
+    #     agentic_management_mode: "SELF_MANAGED", # accepts SELF_MANAGED, AMAZON_MANAGED
     #     tags: [
     #       {
     #         key: "TagKey", # required
@@ -5042,6 +5065,7 @@ module Aws::WorkSpaces
     #   resp.agentic_workspace_configuration.agentic_runtime_state.status #=> String, one of "AVAILABLE", "PENDING", "IMPAIRED", "ERROR", "UNKNOWN"
     #   resp.agentic_workspace_configuration.agentic_runtime_state.error_code #=> String, one of "BOOT", "INSTALL", "RECONCILE", "SELF_UPDATE", "ROLLBACK", "AGENT_UPDATE_REQUIRED", "CREDENTIAL_REFRESH_FAILING", "PERMISSION_DENIED", "SESSION_CAPACITY_EXHAUSTED", "BOOT_TIMED_OUT", "RECONCILE_TIMED_OUT", "CODING_AGENT_BINARY_MISSING", "CODING_AGENT_BINARY_CORRUPT", "CREDENTIALS_EXPIRED", "CONFIG_APPLY_FAILED", "DCV_CHANNEL_UNAVAILABLE", "WORKSPACE_NOT_RUNNING", "AGENT_UNREACHABLE"
     #   resp.agentic_workspace_configuration.agentic_runtime_state.error_message #=> String
+    #   resp.agentic_workspace_configuration.agentic_management_mode #=> String, one of "SELF_MANAGED", "AMAZON_MANAGED"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticWorkspaceConfiguration AWS API Documentation
     #
@@ -5783,6 +5807,7 @@ module Aws::WorkSpaces
     #   resp.agentic_persona_configuration_summaries[0].id #=> String
     #   resp.agentic_persona_configuration_summaries[0].name #=> String
     #   resp.agentic_persona_configuration_summaries[0].description #=> String
+    #   resp.agentic_persona_configuration_summaries[0].agentic_management_mode #=> String, one of "SELF_MANAGED", "AMAZON_MANAGED"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticPersonaConfigurations AWS API Documentation
@@ -7553,7 +7578,7 @@ module Aws::WorkSpaces
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-workspaces'
-      context[:gem_version] = '1.182.0'
+      context[:gem_version] = '1.183.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

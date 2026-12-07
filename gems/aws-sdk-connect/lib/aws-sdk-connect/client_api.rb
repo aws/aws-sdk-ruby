@@ -8302,6 +8302,7 @@ module Aws::Connect
     ReplicationStatusSummary.add_member(:region, Shapes::ShapeRef.new(shape: AwsRegion, location_name: "Region"))
     ReplicationStatusSummary.add_member(:replication_status, Shapes::ShapeRef.new(shape: InstanceReplicationStatus, location_name: "ReplicationStatus"))
     ReplicationStatusSummary.add_member(:replication_status_reason, Shapes::ShapeRef.new(shape: ReplicationStatusReason, location_name: "ReplicationStatusReason"))
+    ReplicationStatusSummary.add_member(:regional_access_url, Shapes::ShapeRef.new(shape: Url, location_name: "RegionalAccessUrl"))
     ReplicationStatusSummary.struct_class = Types::ReplicationStatusSummary
 
     ReplicationStatusSummaryList.member = Shapes::ShapeRef.new(shape: ReplicationStatusSummary)

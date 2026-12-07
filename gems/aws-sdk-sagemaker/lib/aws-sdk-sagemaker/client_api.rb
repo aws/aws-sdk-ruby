@@ -2794,6 +2794,9 @@ module Aws::SageMaker
     ResolvedAttributes = Shapes::StructureShape.new(name: 'ResolvedAttributes')
     ResourceAlreadyExists = Shapes::StructureShape.new(name: 'ResourceAlreadyExists')
     ResourceArn = Shapes::StringShape.new(name: 'ResourceArn')
+    ResourceAssociation = Shapes::StructureShape.new(name: 'ResourceAssociation')
+    ResourceAssociationStatus = Shapes::StringShape.new(name: 'ResourceAssociationStatus')
+    ResourceAssociations = Shapes::ListShape.new(name: 'ResourceAssociations')
     ResourceCatalog = Shapes::StructureShape.new(name: 'ResourceCatalog')
     ResourceCatalogArn = Shapes::StringShape.new(name: 'ResourceCatalogArn')
     ResourceCatalogDescription = Shapes::StringShape.new(name: 'ResourceCatalogDescription')
@@ -3359,6 +3362,8 @@ module Aws::SageMaker
     UpdateTemplateProviderList = Shapes::ListShape.new(name: 'UpdateTemplateProviderList')
     UpdateTrainingJobRequest = Shapes::StructureShape.new(name: 'UpdateTrainingJobRequest')
     UpdateTrainingJobResponse = Shapes::StructureShape.new(name: 'UpdateTrainingJobResponse')
+    UpdateTrainingPlanRequest = Shapes::StructureShape.new(name: 'UpdateTrainingPlanRequest')
+    UpdateTrainingPlanResponse = Shapes::StructureShape.new(name: 'UpdateTrainingPlanResponse')
     UpdateTrialComponentRequest = Shapes::StructureShape.new(name: 'UpdateTrialComponentRequest')
     UpdateTrialComponentResponse = Shapes::StructureShape.new(name: 'UpdateTrialComponentResponse')
     UpdateTrialRequest = Shapes::StructureShape.new(name: 'UpdateTrialRequest')
@@ -7941,6 +7946,7 @@ module Aws::SageMaker
     DescribeReservedCapacityResponse.add_member(:reserved_capacity_type, Shapes::ShapeRef.new(shape: ReservedCapacityType, location_name: "ReservedCapacityType"))
     DescribeReservedCapacityResponse.add_member(:status, Shapes::ShapeRef.new(shape: ReservedCapacityStatus, location_name: "Status"))
     DescribeReservedCapacityResponse.add_member(:availability_zone, Shapes::ShapeRef.new(shape: AvailabilityZone, location_name: "AvailabilityZone"))
+    DescribeReservedCapacityResponse.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "AvailabilityZoneId"))
     DescribeReservedCapacityResponse.add_member(:duration_hours, Shapes::ShapeRef.new(shape: ReservedCapacityDurationHours, location_name: "DurationHours"))
     DescribeReservedCapacityResponse.add_member(:duration_minutes, Shapes::ShapeRef.new(shape: ReservedCapacityDurationMinutes, location_name: "DurationMinutes"))
     DescribeReservedCapacityResponse.add_member(:start_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartTime"))
@@ -8083,6 +8089,7 @@ module Aws::SageMaker
     DescribeTrainingPlanResponse.add_member(:available_spare_instance_count, Shapes::ShapeRef.new(shape: AvailableSpareInstanceCount, location_name: "AvailableSpareInstanceCount"))
     DescribeTrainingPlanResponse.add_member(:total_ultra_server_count, Shapes::ShapeRef.new(shape: UltraServerCount, location_name: "TotalUltraServerCount"))
     DescribeTrainingPlanResponse.add_member(:target_resources, Shapes::ShapeRef.new(shape: SageMakerResourceNames, location_name: "TargetResources"))
+    DescribeTrainingPlanResponse.add_member(:resource_associations, Shapes::ShapeRef.new(shape: ResourceAssociations, location_name: "ResourceAssociations"))
     DescribeTrainingPlanResponse.add_member(:reserved_capacity_summaries, Shapes::ShapeRef.new(shape: ReservedCapacitySummaries, location_name: "ReservedCapacitySummaries"))
     DescribeTrainingPlanResponse.struct_class = Types::DescribeTrainingPlanResponse
 
@@ -13076,6 +13083,7 @@ module Aws::SageMaker
     ReservedCapacityOffering.add_member(:instance_type, Shapes::ShapeRef.new(shape: ReservedCapacityInstanceType, required: true, location_name: "InstanceType"))
     ReservedCapacityOffering.add_member(:instance_count, Shapes::ShapeRef.new(shape: ReservedCapacityInstanceCount, required: true, location_name: "InstanceCount", metadata: {"box" => true}))
     ReservedCapacityOffering.add_member(:availability_zone, Shapes::ShapeRef.new(shape: AvailabilityZone, location_name: "AvailabilityZone"))
+    ReservedCapacityOffering.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: AvailabilityZoneId, location_name: "AvailabilityZoneId"))
     ReservedCapacityOffering.add_member(:duration_hours, Shapes::ShapeRef.new(shape: ReservedCapacityDurationHours, location_name: "DurationHours"))
     ReservedCapacityOffering.add_member(:duration_minutes, Shapes::ShapeRef.new(shape: ReservedCapacityDurationMinutes, location_name: "DurationMinutes"))
     ReservedCapacityOffering.add_member(:start_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "StartTime"))
@@ -13110,6 +13118,12 @@ module Aws::SageMaker
 
     ResourceAlreadyExists.add_member(:message, Shapes::ShapeRef.new(shape: FailureReason, location_name: "Message"))
     ResourceAlreadyExists.struct_class = Types::ResourceAlreadyExists
+
+    ResourceAssociation.add_member(:target_resource, Shapes::ShapeRef.new(shape: SageMakerResourceName, required: true, location_name: "TargetResource"))
+    ResourceAssociation.add_member(:status, Shapes::ShapeRef.new(shape: ResourceAssociationStatus, required: true, location_name: "Status"))
+    ResourceAssociation.struct_class = Types::ResourceAssociation
+
+    ResourceAssociations.member = Shapes::ShapeRef.new(shape: ResourceAssociation)
 
     ResourceCatalog.add_member(:resource_catalog_arn, Shapes::ShapeRef.new(shape: ResourceCatalogArn, required: true, location_name: "ResourceCatalogArn"))
     ResourceCatalog.add_member(:resource_catalog_name, Shapes::ShapeRef.new(shape: ResourceCatalogName, required: true, location_name: "ResourceCatalogName"))
@@ -13949,6 +13963,7 @@ module Aws::SageMaker
 
     TrainingPlanOffering.add_member(:training_plan_offering_id, Shapes::ShapeRef.new(shape: TrainingPlanOfferingId, required: true, location_name: "TrainingPlanOfferingId"))
     TrainingPlanOffering.add_member(:target_resources, Shapes::ShapeRef.new(shape: SageMakerResourceNames, required: true, location_name: "TargetResources"))
+    TrainingPlanOffering.add_member(:eligible_resources, Shapes::ShapeRef.new(shape: SageMakerResourceNames, location_name: "EligibleResources"))
     TrainingPlanOffering.add_member(:requested_start_time_after, Shapes::ShapeRef.new(shape: Timestamp, location_name: "RequestedStartTimeAfter"))
     TrainingPlanOffering.add_member(:requested_end_time_before, Shapes::ShapeRef.new(shape: Timestamp, location_name: "RequestedEndTimeBefore"))
     TrainingPlanOffering.add_member(:duration_hours, Shapes::ShapeRef.new(shape: TrainingPlanDurationHours, location_name: "DurationHours"))
@@ -14771,6 +14786,16 @@ module Aws::SageMaker
 
     UpdateTrainingJobResponse.add_member(:training_job_arn, Shapes::ShapeRef.new(shape: TrainingJobArn, required: true, location_name: "TrainingJobArn"))
     UpdateTrainingJobResponse.struct_class = Types::UpdateTrainingJobResponse
+
+    UpdateTrainingPlanRequest.add_member(:training_plan_arn, Shapes::ShapeRef.new(shape: TrainingPlanArn, required: true, location_name: "TrainingPlanArn"))
+    UpdateTrainingPlanRequest.add_member(:target_resources, Shapes::ShapeRef.new(shape: SageMakerResourceNames, required: true, location_name: "TargetResources"))
+    UpdateTrainingPlanRequest.struct_class = Types::UpdateTrainingPlanRequest
+
+    UpdateTrainingPlanResponse.add_member(:training_plan_arn, Shapes::ShapeRef.new(shape: TrainingPlanArn, required: true, location_name: "TrainingPlanArn"))
+    UpdateTrainingPlanResponse.add_member(:status, Shapes::ShapeRef.new(shape: TrainingPlanStatus, required: true, location_name: "Status"))
+    UpdateTrainingPlanResponse.add_member(:target_resources, Shapes::ShapeRef.new(shape: SageMakerResourceNames, location_name: "TargetResources"))
+    UpdateTrainingPlanResponse.add_member(:resource_associations, Shapes::ShapeRef.new(shape: ResourceAssociations, location_name: "ResourceAssociations"))
+    UpdateTrainingPlanResponse.struct_class = Types::UpdateTrainingPlanResponse
 
     UpdateTrialComponentRequest.add_member(:trial_component_name, Shapes::ShapeRef.new(shape: ExperimentEntityName, required: true, location_name: "TrialComponentName"))
     UpdateTrialComponentRequest.add_member(:display_name, Shapes::ShapeRef.new(shape: ExperimentEntityName, location_name: "DisplayName"))
@@ -19677,6 +19702,16 @@ module Aws::SageMaker
         o.output = Shapes::ShapeRef.new(shape: UpdateTrainingJobResponse)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
         o.errors << Shapes::ShapeRef.new(shape: ResourceLimitExceeded)
+      end)
+
+      api.add_operation(:update_training_plan, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateTrainingPlan"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UpdateTrainingPlanRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateTrainingPlanResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFound)
       end)
 
       api.add_operation(:update_trial, Seahorse::Model::Operation.new.tap do |o|

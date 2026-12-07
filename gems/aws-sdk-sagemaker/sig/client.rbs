@@ -5363,6 +5363,7 @@ module Aws
         def reserved_capacity_type: () -> ("UltraServer" | "Instance")
         def status: () -> ("Pending" | "Active" | "Scheduled" | "Expired" | "Failed")
         def availability_zone: () -> ::String
+        def availability_zone_id: () -> ::String
         def duration_hours: () -> ::Integer
         def duration_minutes: () -> ::Integer
         def start_time: () -> ::Time
@@ -5520,6 +5521,7 @@ module Aws
         def available_spare_instance_count: () -> ::Integer
         def total_ultra_server_count: () -> ::Integer
         def target_resources: () -> ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+        def resource_associations: () -> ::Array[Types::ResourceAssociation]
         def reserved_capacity_summaries: () -> ::Array[Types::ReservedCapacitySummary]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#describe_training_plan-instance_method
@@ -9073,6 +9075,20 @@ module Aws
                                  }
                                ) -> _UpdateTrainingJobResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateTrainingJobResponseSuccess
+
+      interface _UpdateTrainingPlanResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateTrainingPlanResponse]
+        def training_plan_arn: () -> ::String
+        def status: () -> ("Pending" | "Active" | "Scheduled" | "Expired" | "Failed")
+        def target_resources: () -> ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+        def resource_associations: () -> ::Array[Types::ResourceAssociation]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#update_training_plan-instance_method
+      def update_training_plan: (
+                                  training_plan_arn: ::String,
+                                  target_resources: Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+                                ) -> _UpdateTrainingPlanResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateTrainingPlanResponseSuccess
 
       interface _UpdateTrialResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateTrialResponse]

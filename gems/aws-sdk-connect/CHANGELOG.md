@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.306.0 (2026-12-07)
+------------------
+
+* Feature - Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances.
+
 1.305.0 (2026-12-04)
 ------------------
 

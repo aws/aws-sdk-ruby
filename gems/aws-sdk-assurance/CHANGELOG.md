@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.2.0 (2026-12-07)
+------------------
+
+* Feature - Minor formatting updates - no functional change
+
 1.1.0 (2026-12-04)
 ------------------
 

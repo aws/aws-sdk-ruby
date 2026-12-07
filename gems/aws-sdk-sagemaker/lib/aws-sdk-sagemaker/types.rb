@@ -25841,6 +25841,11 @@ module Aws::SageMaker
     #   The Availability Zone where the reserved capacity is provisioned.
     #   @return [String]
     #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone where the reserved capacity is
+    #   provisioned, for example `usw2-az1`.
+    #   @return [String]
+    #
     # @!attribute [rw] duration_hours
     #   The total duration of the reserved capacity in hours.
     #   @return [Integer]
@@ -25888,6 +25893,7 @@ module Aws::SageMaker
       :reserved_capacity_type,
       :status,
       :availability_zone,
+      :availability_zone_id,
       :duration_hours,
       :duration_minutes,
       :start_time,
@@ -26725,21 +26731,38 @@ module Aws::SageMaker
     #   HyperPod, SageMaker Endpoints, Studio apps) that can use this
     #   training plan.
     #
-    #   Training plans are specific to their target resource.
+    #   You buy a training plan for one target resource. After you buy it,
+    #   you can associate the plan with other target resources by using
+    #   [UpdateTrainingPlan][1].
     #
-    #   * A training plan designed for SageMaker training jobs can only be
-    #     used to schedule and run training jobs.
+    #   * SageMaker training jobs use the capacity to schedule and run
+    #     training jobs.
     #
-    #   * A training plan for HyperPod clusters can be used exclusively to
-    #     provide compute resources to a cluster's instance group.
+    #   * HyperPod clusters use the capacity to provide compute resources to
+    #     a cluster's instance group.
     #
-    #   * A training plan for SageMaker endpoints can be used exclusively to
-    #     provide compute resources to SageMaker endpoints for model
-    #     deployment.
+    #   * SageMaker endpoints use the capacity to provide compute resources
+    #     for model deployment.
     #
-    #   * A training plan for Studio apps can be used to launch JupyterLab
-    #     and Code Editor apps on reserved training plan capacity.
+    #   * Studio apps use the capacity to launch JupyterLab and Code Editor
+    #     apps.
+    #
+    #   The first value is the target resource that the plan was bought for.
+    #   The other values are the other target resources that can use the
+    #   plan's capacity.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
     #   @return [Array<String>]
+    #
+    # @!attribute [rw] resource_associations
+    #   The target resources that the training plan is associated with by
+    #   using ` UpdateTrainingPlan `, and the status of each association.
+    #   The target resource that the plan was bought for isn't included. A
+    #   target resource that can use the plan's capacity without an
+    #   association appears only in `TargetResources`.
+    #   @return [Array<Types::ResourceAssociation>]
     #
     # @!attribute [rw] reserved_capacity_summaries
     #   The list of Reserved Capacity providing the underlying compute
@@ -26766,6 +26789,7 @@ module Aws::SageMaker
       :available_spare_instance_count,
       :total_ultra_server_count,
       :target_resources,
+      :resource_associations,
       :reserved_capacity_summaries)
       SENSITIVE = []
       include Aws::Structure
@@ -54792,6 +54816,11 @@ module Aws::SageMaker
     #   The availability zone for the reserved capacity offering.
     #   @return [String]
     #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone for the reserved capacity offering,
+    #   for example `usw2-az1`.
+    #   @return [String]
+    #
     # @!attribute [rw] duration_hours
     #   The number of whole hours in the total duration for this reserved
     #   capacity offering.
@@ -54827,6 +54856,7 @@ module Aws::SageMaker
       :instance_type,
       :instance_count,
       :availability_zone,
+      :availability_zone_id,
       :duration_hours,
       :duration_minutes,
       :start_time,
@@ -54955,6 +54985,35 @@ module Aws::SageMaker
     #
     class ResourceAlreadyExists < Struct.new(
       :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The association of a training plan with a target resource.
+    #
+    # @!attribute [rw] target_resource
+    #   The target resource that the training plan is associated with.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the association:
+    #
+    #   * `Pending`: SageMaker is associating the plan with the target
+    #     resource. This can take several minutes.
+    #
+    #   * `Active`: The target resource can use the plan's capacity.
+    #
+    #   * `Failed`: The association didn't complete. You can try again.
+    #
+    #   * `Deleting`: SageMaker is removing the target resource from the
+    #     plan.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ResourceAssociation AWS API Documentation
+    #
+    class ResourceAssociation < Struct.new(
+      :target_resource,
+      :status)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -56620,20 +56679,30 @@ module Aws::SageMaker
     #   HyperPod, SageMaker Endpoints, Studio apps) to search for in the
     #   offerings.
     #
-    #   Training plans are specific to their target resource.
+    #   You buy a training plan for one target resource. After you buy it,
+    #   you can associate the plan with other target resources by using
+    #   [UpdateTrainingPlan][1].
     #
-    #   * A training plan designed for SageMaker training jobs can only be
-    #     used to schedule and run training jobs.
+    #   * SageMaker training jobs use the capacity to schedule and run
+    #     training jobs.
     #
-    #   * A training plan for HyperPod clusters can be used exclusively to
-    #     provide compute resources to a cluster's instance group.
+    #   * HyperPod clusters use the capacity to provide compute resources to
+    #     a cluster's instance group.
     #
-    #   * A training plan for SageMaker endpoints can be used exclusively to
-    #     provide compute resources to SageMaker endpoints for model
-    #     deployment.
+    #   * SageMaker endpoints use the capacity to provide compute resources
+    #     for model deployment.
     #
-    #   * A training plan for Studio apps can be used to launch JupyterLab
-    #     and Code Editor apps on reserved training plan capacity.
+    #   * Studio apps use the capacity to launch JupyterLab and Code Editor
+    #     apps.
+    #
+    #   SageMaker searches for offerings for the first target resource in
+    #   the list. Each offering's `EligibleResources` lists the target
+    #   resources that you can associate with a plan bought from that
+    #   offering.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
     #   @return [Array<String>]
     #
     # @!attribute [rw] training_plan_arn
@@ -59428,9 +59497,9 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
-    # The Amazon CloudWatch tracing configuration of a SageMaker endpoint.
-    # Traces include the request and response payloads, and SageMaker sends
-    # them to the Amazon CloudWatch Logs log group
+    # The tracing configuration of a SageMaker endpoint. Traces include the
+    # request and response payloads, and SageMaker sends them to the Amazon
+    # CloudWatch Logs log group
     # `/aws/sagemaker/Endpoints/<endpoint-name>/traces`.
     #
     # You can't enable tracing together with data capture (`EnableCapture`
@@ -60352,20 +60421,35 @@ module Aws::SageMaker
     #   HyperPod, SageMaker Endpoints, Studio apps) for this training plan
     #   offering.
     #
-    #   Training plans are specific to their target resource.
+    #   You buy a training plan for one target resource. After you buy it,
+    #   you can associate the plan with other target resources by using
+    #   [UpdateTrainingPlan][1].
     #
-    #   * A training plan designed for SageMaker training jobs can only be
-    #     used to schedule and run training jobs.
+    #   * SageMaker training jobs use the capacity to schedule and run
+    #     training jobs.
     #
-    #   * A training plan for HyperPod clusters can be used exclusively to
-    #     provide compute resources to a cluster's instance group.
+    #   * HyperPod clusters use the capacity to provide compute resources to
+    #     a cluster's instance group.
     #
-    #   * A training plan for SageMaker endpoints can be used exclusively to
-    #     provide compute resources to SageMaker endpoints for model
-    #     deployment.
+    #   * SageMaker endpoints use the capacity to provide compute resources
+    #     for model deployment.
     #
-    #   * A training plan for Studio apps can be used to launch JupyterLab
-    #     and Code Editor apps on reserved training plan capacity.
+    #   * Studio apps use the capacity to launch JupyterLab and Code Editor
+    #     apps.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] eligible_resources
+    #   The target resources that a training plan bought from this offering
+    #   can be associated with by using [UpdateTrainingPlan][1], in addition
+    #   to the offering's target resource.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
     #   @return [Array<String>]
     #
     # @!attribute [rw] requested_start_time_after
@@ -60406,6 +60490,7 @@ module Aws::SageMaker
     class TrainingPlanOffering < Struct.new(
       :training_plan_offering_id,
       :target_resources,
+      :eligible_resources,
       :requested_start_time_after,
       :requested_end_time_before,
       :duration_hours,
@@ -60490,20 +60575,29 @@ module Aws::SageMaker
     #   The target resources (e.g., training jobs, HyperPod clusters,
     #   Endpoints, Studio apps) that can use this training plan.
     #
-    #   Training plans are specific to their target resource.
+    #   You buy a training plan for one target resource. After you buy it,
+    #   you can associate the plan with other target resources by using
+    #   [UpdateTrainingPlan][1].
     #
-    #   * A training plan designed for SageMaker training jobs can only be
-    #     used to schedule and run training jobs.
+    #   * SageMaker training jobs use the capacity to schedule and run
+    #     training jobs.
     #
-    #   * A training plan for HyperPod clusters can be used exclusively to
-    #     provide compute resources to a cluster's instance group.
+    #   * HyperPod clusters use the capacity to provide compute resources to
+    #     a cluster's instance group.
     #
-    #   * A training plan for SageMaker endpoints can be used exclusively to
-    #     provide compute resources to SageMaker endpoints for model
-    #     deployment.
+    #   * SageMaker endpoints use the capacity to provide compute resources
+    #     for model deployment.
     #
-    #   * A training plan for Studio apps can be used to launch JupyterLab
-    #     and Code Editor apps on reserved training plan capacity.
+    #   * Studio apps use the capacity to launch JupyterLab and Code Editor
+    #     apps.
+    #
+    #   The first value is the target resource that the plan was bought for.
+    #   The other values are the other target resources that can use the
+    #   plan's capacity.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
     #   @return [Array<String>]
     #
     # @!attribute [rw] reserved_capacity_summaries
@@ -65037,6 +65131,56 @@ module Aws::SageMaker
     #
     class UpdateTrainingJobResponse < Struct.new(
       :training_job_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] training_plan_arn
+    #   The Amazon Resource Name (ARN); of the training plan to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_resources
+    #   The complete list of target resources that you want the training
+    #   plan to have. Include the plan's current target resources and add
+    #   or remove exactly one target resource.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateTrainingPlanRequest AWS API Documentation
+    #
+    class UpdateTrainingPlanRequest < Struct.new(
+      :training_plan_arn,
+      :target_resources)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] training_plan_arn
+    #   The Amazon Resource Name (ARN); of the updated training plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The current status of the training plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_resources
+    #   The target resources that can use the training plan now. The first
+    #   value is the target resource that the plan was bought for. A target
+    #   resource that you just added appears here once it can use the
+    #   plan's capacity.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] resource_associations
+    #   The target resources associated with the training plan and the
+    #   status of each association.
+    #   @return [Array<Types::ResourceAssociation>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateTrainingPlanResponse AWS API Documentation
+    #
+    class UpdateTrainingPlanResponse < Struct.new(
+      :training_plan_arn,
+      :status,
+      :target_resources,
+      :resource_associations)
       SENSITIVE = []
       include Aws::Structure
     end

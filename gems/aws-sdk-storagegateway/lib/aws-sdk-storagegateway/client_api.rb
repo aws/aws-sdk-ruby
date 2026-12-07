@@ -239,6 +239,8 @@ module Aws::StorageGateway
     JoinDomainOutput = Shapes::StructureShape.new(name: 'JoinDomainOutput')
     KMSKey = Shapes::StringShape.new(name: 'KMSKey')
     LastSoftwareUpdate = Shapes::StringShape.new(name: 'LastSoftwareUpdate')
+    LdapTransport = Shapes::StringShape.new(name: 'LdapTransport')
+    LdapsCaCertificateBundle = Shapes::StringShape.new(name: 'LdapsCaCertificateBundle')
     ListAutomaticTapeCreationPoliciesInput = Shapes::StructureShape.new(name: 'ListAutomaticTapeCreationPoliciesInput')
     ListAutomaticTapeCreationPoliciesOutput = Shapes::StructureShape.new(name: 'ListAutomaticTapeCreationPoliciesOutput')
     ListCacheReportsInput = Shapes::StructureShape.new(name: 'ListCacheReportsInput')
@@ -313,6 +315,10 @@ module Aws::StorageGateway
     SMBFileShareInfo = Shapes::StructureShape.new(name: 'SMBFileShareInfo')
     SMBFileShareInfoList = Shapes::ListShape.new(name: 'SMBFileShareInfoList')
     SMBGuestPassword = Shapes::StringShape.new(name: 'SMBGuestPassword')
+    SMBLdapsCertificateInfo = Shapes::StructureShape.new(name: 'SMBLdapsCertificateInfo')
+    SMBLdapsCertificateInfoList = Shapes::ListShape.new(name: 'SMBLdapsCertificateInfoList')
+    SMBLdapsCertificateName = Shapes::StringShape.new(name: 'SMBLdapsCertificateName')
+    SMBLdapsSettings = Shapes::StructureShape.new(name: 'SMBLdapsSettings')
     SMBLocalGroups = Shapes::StructureShape.new(name: 'SMBLocalGroups')
     SMBSecurityStrategy = Shapes::StringShape.new(name: 'SMBSecurityStrategy')
     ServiceUnavailableError = Shapes::StructureShape.new(name: 'ServiceUnavailableError')
@@ -365,6 +371,7 @@ module Aws::StorageGateway
     Tapes = Shapes::ListShape.new(name: 'Tapes')
     TargetARN = Shapes::StringShape.new(name: 'TargetARN')
     TargetName = Shapes::StringShape.new(name: 'TargetName')
+    TargetSoftwareVersion = Shapes::StringShape.new(name: 'TargetSoftwareVersion')
     Time = Shapes::TimestampShape.new(name: 'Time')
     TimeoutInSeconds = Shapes::IntegerShape.new(name: 'TimeoutInSeconds')
     UpdateAutomaticTapeCreationPolicyInput = Shapes::StructureShape.new(name: 'UpdateAutomaticTapeCreationPolicyInput')
@@ -389,6 +396,8 @@ module Aws::StorageGateway
     UpdateSMBFileShareOutput = Shapes::StructureShape.new(name: 'UpdateSMBFileShareOutput')
     UpdateSMBFileShareVisibilityInput = Shapes::StructureShape.new(name: 'UpdateSMBFileShareVisibilityInput')
     UpdateSMBFileShareVisibilityOutput = Shapes::StructureShape.new(name: 'UpdateSMBFileShareVisibilityOutput')
+    UpdateSMBLdapsSettingsInput = Shapes::StructureShape.new(name: 'UpdateSMBLdapsSettingsInput')
+    UpdateSMBLdapsSettingsOutput = Shapes::StructureShape.new(name: 'UpdateSMBLdapsSettingsOutput')
     UpdateSMBLocalGroupsInput = Shapes::StructureShape.new(name: 'UpdateSMBLocalGroupsInput')
     UpdateSMBLocalGroupsOutput = Shapes::StructureShape.new(name: 'UpdateSMBLocalGroupsOutput')
     UpdateSMBSecurityStrategyInput = Shapes::StructureShape.new(name: 'UpdateSMBSecurityStrategyInput')
@@ -940,6 +949,7 @@ module Aws::StorageGateway
     DescribeSMBSettingsOutput.add_member(:smb_security_strategy, Shapes::ShapeRef.new(shape: SMBSecurityStrategy, location_name: "SMBSecurityStrategy"))
     DescribeSMBSettingsOutput.add_member(:file_shares_visible, Shapes::ShapeRef.new(shape: Boolean, location_name: "FileSharesVisible"))
     DescribeSMBSettingsOutput.add_member(:smb_local_groups, Shapes::ShapeRef.new(shape: SMBLocalGroups, location_name: "SMBLocalGroups"))
+    DescribeSMBSettingsOutput.add_member(:smb_ldaps_settings, Shapes::ShapeRef.new(shape: SMBLdapsSettings, location_name: "SMBLdapsSettings"))
     DescribeSMBSettingsOutput.struct_class = Types::DescribeSMBSettingsOutput
 
     DescribeSnapshotScheduleInput.add_member(:volume_arn, Shapes::ShapeRef.new(shape: VolumeARN, required: true, location_name: "VolumeARN"))
@@ -1384,6 +1394,18 @@ module Aws::StorageGateway
 
     SMBFileShareInfoList.member = Shapes::ShapeRef.new(shape: SMBFileShareInfo)
 
+    SMBLdapsCertificateInfo.add_member(:common_name, Shapes::ShapeRef.new(shape: SMBLdapsCertificateName, location_name: "CommonName"))
+    SMBLdapsCertificateInfo.add_member(:issuer, Shapes::ShapeRef.new(shape: SMBLdapsCertificateName, location_name: "Issuer"))
+    SMBLdapsCertificateInfo.add_member(:expires_at, Shapes::ShapeRef.new(shape: Time, location_name: "ExpiresAt"))
+    SMBLdapsCertificateInfo.add_member(:imported_at, Shapes::ShapeRef.new(shape: Time, location_name: "ImportedAt"))
+    SMBLdapsCertificateInfo.struct_class = Types::SMBLdapsCertificateInfo
+
+    SMBLdapsCertificateInfoList.member = Shapes::ShapeRef.new(shape: SMBLdapsCertificateInfo)
+
+    SMBLdapsSettings.add_member(:transport, Shapes::ShapeRef.new(shape: LdapTransport, location_name: "Transport"))
+    SMBLdapsSettings.add_member(:certificates, Shapes::ShapeRef.new(shape: SMBLdapsCertificateInfoList, location_name: "Certificates"))
+    SMBLdapsSettings.struct_class = Types::SMBLdapsSettings
+
     SMBLocalGroups.add_member(:gateway_admins, Shapes::ShapeRef.new(shape: UserList, location_name: "GatewayAdmins"))
     SMBLocalGroups.struct_class = Types::SMBLocalGroups
 
@@ -1583,9 +1605,11 @@ module Aws::StorageGateway
     UpdateGatewayInformationOutput.struct_class = Types::UpdateGatewayInformationOutput
 
     UpdateGatewaySoftwareNowInput.add_member(:gateway_arn, Shapes::ShapeRef.new(shape: GatewayARN, required: true, location_name: "GatewayARN"))
+    UpdateGatewaySoftwareNowInput.add_member(:target_software_version, Shapes::ShapeRef.new(shape: TargetSoftwareVersion, location_name: "TargetSoftwareVersion"))
     UpdateGatewaySoftwareNowInput.struct_class = Types::UpdateGatewaySoftwareNowInput
 
     UpdateGatewaySoftwareNowOutput.add_member(:gateway_arn, Shapes::ShapeRef.new(shape: GatewayARN, location_name: "GatewayARN"))
+    UpdateGatewaySoftwareNowOutput.add_member(:target_software_version, Shapes::ShapeRef.new(shape: TargetSoftwareVersion, location_name: "TargetSoftwareVersion"))
     UpdateGatewaySoftwareNowOutput.struct_class = Types::UpdateGatewaySoftwareNowOutput
 
     UpdateMaintenanceStartTimeInput.add_member(:gateway_arn, Shapes::ShapeRef.new(shape: GatewayARN, required: true, location_name: "GatewayARN"))
@@ -1651,6 +1675,14 @@ module Aws::StorageGateway
 
     UpdateSMBFileShareVisibilityOutput.add_member(:gateway_arn, Shapes::ShapeRef.new(shape: GatewayARN, location_name: "GatewayARN"))
     UpdateSMBFileShareVisibilityOutput.struct_class = Types::UpdateSMBFileShareVisibilityOutput
+
+    UpdateSMBLdapsSettingsInput.add_member(:gateway_arn, Shapes::ShapeRef.new(shape: GatewayARN, required: true, location_name: "GatewayARN"))
+    UpdateSMBLdapsSettingsInput.add_member(:transport, Shapes::ShapeRef.new(shape: LdapTransport, required: true, location_name: "Transport"))
+    UpdateSMBLdapsSettingsInput.add_member(:ldaps_ca_certificate_bundle, Shapes::ShapeRef.new(shape: LdapsCaCertificateBundle, location_name: "LdapsCaCertificateBundle"))
+    UpdateSMBLdapsSettingsInput.struct_class = Types::UpdateSMBLdapsSettingsInput
+
+    UpdateSMBLdapsSettingsOutput.add_member(:gateway_arn, Shapes::ShapeRef.new(shape: GatewayARN, location_name: "GatewayARN"))
+    UpdateSMBLdapsSettingsOutput.struct_class = Types::UpdateSMBLdapsSettingsOutput
 
     UpdateSMBLocalGroupsInput.add_member(:gateway_arn, Shapes::ShapeRef.new(shape: GatewayARN, required: true, location_name: "GatewayARN"))
     UpdateSMBLocalGroupsInput.add_member(:smb_local_groups, Shapes::ShapeRef.new(shape: SMBLocalGroups, required: true, location_name: "SMBLocalGroups"))
@@ -2736,6 +2768,16 @@ module Aws::StorageGateway
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: UpdateSMBFileShareVisibilityInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateSMBFileShareVisibilityOutput)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidGatewayRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
+      end)
+
+      api.add_operation(:update_smb_ldaps_settings, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateSMBLdapsSettings"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UpdateSMBLdapsSettingsInput)
+        o.output = Shapes::ShapeRef.new(shape: UpdateSMBLdapsSettingsOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidGatewayRequestException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerError)
       end)

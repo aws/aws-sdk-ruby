@@ -31599,12 +31599,19 @@ module Aws::Connect
     #   your Connect Customer instance to another Region.
     #   @return [String]
     #
+    # @!attribute [rw] regional_access_url
+    #   The URL that you use to access your Connect Customer instance in
+    #   this Region. This value is returned only when `ReplicationStatus` is
+    #   `INSTANCE_REPLICATION_COMPLETE`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-2017-08-08/ReplicationStatusSummary AWS API Documentation
     #
     class ReplicationStatusSummary < Struct.new(
       :region,
       :replication_status,
-      :replication_status_reason)
+      :replication_status_reason,
+      :regional_access_url)
       SENSITIVE = []
       include Aws::Structure
     end

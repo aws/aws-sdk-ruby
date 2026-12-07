@@ -895,9 +895,9 @@ module Aws::StorageGateway
     #   @return [Integer]
     #
     # @!attribute [rw] kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not
+    #   support asymmetric KMS keys. This value must be set if
     #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
     #   `DsseKms`.
     #   @return [String]
@@ -1134,10 +1134,10 @@ module Aws::StorageGateway
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key
-    #   The Amazon Resource Name (ARN) of a symmetric customer master key
-    #   (CMK) used for Amazon S3 server-side encryption. Storage Gateway
-    #   does not support asymmetric CMKs. This value can only be set when
-    #   `KMSEncrypted` is `true`. Optional.
+    #   The Amazon Resource Name (ARN) of a symmetric KMS key used for
+    #   Amazon S3 server-side encryption. Storage Gateway does not support
+    #   asymmetric KMS keys. This value can only be set when `KMSEncrypted`
+    #   is `true`. Optional.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -1243,9 +1243,9 @@ module Aws::StorageGateway
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not
+    #   support asymmetric KMS keys. This value must be set if
     #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
     #   `DsseKms`.
     #   @return [String]
@@ -1530,9 +1530,9 @@ module Aws::StorageGateway
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not
+    #   support asymmetric KMS keys. This value must be set if
     #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
     #   `DsseKms`.
     #   @return [String]
@@ -2026,10 +2026,10 @@ module Aws::StorageGateway
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key
-    #   The Amazon Resource Name (ARN) of a symmetric customer master key
-    #   (CMK) used for Amazon S3 server-side encryption. Storage Gateway
-    #   does not support asymmetric CMKs. This value can only be set when
-    #   `KMSEncrypted` is `true`. Optional.
+    #   The Amazon Resource Name (ARN) of a symmetric KMS key used for
+    #   Amazon S3 server-side encryption. Storage Gateway does not support
+    #   asymmetric KMS keys. This value can only be set when `KMSEncrypted`
+    #   is `true`. Optional.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -2182,10 +2182,10 @@ module Aws::StorageGateway
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key
-    #   The Amazon Resource Name (ARN) of a symmetric customer master key
-    #   (CMK) used for Amazon S3 server-side encryption. Storage Gateway
-    #   does not support asymmetric CMKs. This value can only be set when
-    #   `KMSEncrypted` is `true`. Optional.
+    #   The Amazon Resource Name (ARN) of a symmetric KMS key used for
+    #   Amazon S3 server-side encryption. Storage Gateway does not support
+    #   asymmetric KMS keys. This value can only be set when `KMSEncrypted`
+    #   is `true`. Optional.
     #   @return [String]
     #
     # @!attribute [rw] pool_id
@@ -2293,10 +2293,10 @@ module Aws::StorageGateway
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key
-    #   The Amazon Resource Name (ARN) of a symmetric customer master key
-    #   (CMK) used for Amazon S3 server-side encryption. Storage Gateway
-    #   does not support asymmetric CMKs. This value can only be set when
-    #   `KMSEncrypted` is `true`. Optional.
+    #   The Amazon Resource Name (ARN) of a symmetric KMS key used for
+    #   Amazon S3 server-side encryption. Storage Gateway does not support
+    #   asymmetric KMS keys. This value can only be set when `KMSEncrypted`
+    #   is `true`. Optional.
     #   @return [String]
     #
     # @!attribute [rw] pool_id
@@ -3487,6 +3487,14 @@ module Aws::StorageGateway
     #   permissions for SMB file shares on the gateway.
     #   @return [Types::SMBLocalGroups]
     #
+    # @!attribute [rw] smb_ldaps_settings
+    #   The transport that is set for the gateway's communication with your
+    #   Active Directory domain controllers, and details of the certificates
+    #   in the certificate authority (CA) certificate bundle that the
+    #   gateway stores for LDAPS. Only supported for Amazon S3 File
+    #   Gateways.
+    #   @return [Types::SMBLdapsSettings]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/DescribeSMBSettingsOutput AWS API Documentation
     #
     class DescribeSMBSettingsOutput < Struct.new(
@@ -3496,7 +3504,8 @@ module Aws::StorageGateway
       :smb_guest_password_set,
       :smb_security_strategy,
       :file_shares_visible,
-      :smb_local_groups)
+      :smb_local_groups,
+      :smb_ldaps_settings)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5320,9 +5329,9 @@ module Aws::StorageGateway
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not
+    #   support asymmetric KMS keys. This value must be set if
     #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
     #   `DsseKms`.
     #   @return [String]
@@ -5918,9 +5927,9 @@ module Aws::StorageGateway
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not
+    #   support asymmetric KMS keys. This value must be set if
     #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
     #   `DsseKms`.
     #   @return [String]
@@ -6196,6 +6205,67 @@ module Aws::StorageGateway
       include Aws::Structure
     end
 
+    # Contains the common name, issuer, and expiry of one certificate in the
+    # bundle that the gateway stores for LDAPS, and when the gateway
+    # accepted that bundle.
+    #
+    # @!attribute [rw] common_name
+    #   The common name (CN) of the certificate subject, or the full subject
+    #   distinguished name if the subject has no CN.
+    #   @return [String]
+    #
+    # @!attribute [rw] issuer
+    #   The common name (CN) of the certificate issuer, or the full issuer
+    #   distinguished name if the issuer has no CN.
+    #   @return [String]
+    #
+    # @!attribute [rw] expires_at
+    #   The date and time when the certificate expires.
+    #   @return [Time]
+    #
+    # @!attribute [rw] imported_at
+    #   The date and time when the gateway accepted the bundle that contains
+    #   this certificate. All certificates in one bundle have the same
+    #   value.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/SMBLdapsCertificateInfo AWS API Documentation
+    #
+    class SMBLdapsCertificateInfo < Struct.new(
+      :common_name,
+      :issuer,
+      :expires_at,
+      :imported_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes how an Amazon S3 file gateway communicates with your Active
+    # Directory domain controllers, as configured by
+    # `UpdateSMBLdapsSettings`.
+    #
+    # @!attribute [rw] transport
+    #   The transport set by your last successful `UpdateSMBLdapsSettings`
+    #   call: `LDAP` or `LDAPS`. It's `LDAP` if you have never set the
+    #   transport.
+    #   @return [String]
+    #
+    # @!attribute [rw] certificates
+    #   One entry for each certificate in the bundle that the gateway
+    #   stores. This field is absent if the gateway has no stored bundle, or
+    #   if `DescribeSMBSettings` can't reach the gateway. The certificate
+    #   contents are never returned.
+    #   @return [Array<Types::SMBLdapsCertificateInfo>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/SMBLdapsSettings AWS API Documentation
+    #
+    class SMBLdapsSettings < Struct.new(
+      :transport,
+      :certificates)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A list of Active Directory users and groups that have special
     # permissions for SMB file shares on the gateway.
     #
@@ -6399,6 +6469,18 @@ module Aws::StorageGateway
     # @!attribute [rw] role
     #   The ARN of the IAM role used when saving the cache report to Amazon
     #   S3.
+    #
+    #   <note markdown="1"> The IAM role you specify must have the following permissions to
+    #   write objects and stop multipart uploads to the report bucket:
+    #
+    #    * `s3:PutObject`
+    #
+    #   * `s3:AbortMultipartUpload`
+    #
+    #    The role must also allow the `storagegateway.amazonaws.com` service
+    #   to assume the role using the `sts:AssumeRole` action.
+    #
+    #    </note>
     #   @return [String]
     #
     # @!attribute [rw] location_arn
@@ -6419,8 +6501,16 @@ module Aws::StorageGateway
     #   @return [String]
     #
     # @!attribute [rw] vpc_endpoint_dns_name
-    #   The DNS name of the VPC endpoint associated with the Amazon S3 where
-    #   you want to save the cache report. Optional.
+    #   The DNS name of the VPC endpoint associated with the Amazon S3
+    #   bucket where you want to save the cache report. Optional.
+    #
+    #   <note markdown="1"> If your file share uses a VPC endpoint to connect to Amazon S3 for
+    #   normal operations, we recommend using the same VPC in your
+    #   `StartCacheReport` request. Cache report creation will fail if the
+    #   gateway can't connect to the Amazon S3 bucket for any reason,
+    #   including invalid VPC configuration.
+    #
+    #    </note>
     #   @return [String]
     #
     # @!attribute [rw] inclusion_filters
@@ -6621,9 +6711,9 @@ module Aws::StorageGateway
     #   @return [Integer]
     #
     # @!attribute [rw] kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not
+    #   support asymmetric KMS keys. This value must be set if
     #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
     #   `DsseKms`.
     #   @return [String]
@@ -6725,9 +6815,9 @@ module Aws::StorageGateway
     #   @return [Integer]
     #
     # @!attribute [rw] kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not
+    #   support asymmetric KMS keys. This value must be set if
     #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
     #   `DsseKms`.
     #   @return [String]
@@ -6821,9 +6911,9 @@ module Aws::StorageGateway
     #   @return [Integer]
     #
     # @!attribute [rw] kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not
+    #   support asymmetric KMS keys. This value must be set if
     #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
     #   `DsseKms`.
     #   @return [String]
@@ -7280,10 +7370,16 @@ module Aws::StorageGateway
     #   Web Services Region.
     #   @return [String]
     #
+    # @!attribute [rw] target_software_version
+    #   The available software version that you want to update the gateway
+    #   to.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/UpdateGatewaySoftwareNowInput AWS API Documentation
     #
     class UpdateGatewaySoftwareNowInput < Struct.new(
-      :gateway_arn)
+      :gateway_arn,
+      :target_software_version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7297,10 +7393,16 @@ module Aws::StorageGateway
     #   Web Services Region.
     #   @return [String]
     #
+    # @!attribute [rw] target_software_version
+    #   The available software version that you want to update the gateway
+    #   to.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/UpdateGatewaySoftwareNowOutput AWS API Documentation
     #
     class UpdateGatewaySoftwareNowOutput < Struct.new(
-      :gateway_arn)
+      :gateway_arn,
+      :target_software_version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7439,9 +7541,9 @@ module Aws::StorageGateway
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not
+    #   support asymmetric KMS keys. This value must be set if
     #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
     #   `DsseKms`.
     #   @return [String]
@@ -7648,9 +7750,9 @@ module Aws::StorageGateway
     #   @return [Boolean]
     #
     # @!attribute [rw] kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not
+    #   support asymmetric KMS keys. This value must be set if
     #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
     #   `DsseKms`.
     #   @return [String]
@@ -7886,6 +7988,70 @@ module Aws::StorageGateway
     # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/UpdateSMBFileShareVisibilityOutput AWS API Documentation
     #
     class UpdateSMBFileShareVisibilityOutput < Struct.new(
+      :gateway_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] gateway_arn
+    #   The Amazon Resource Name (ARN) of the gateway. Use the ListGateways
+    #   operation to return a list of gateways for your account and Amazon
+    #   Web Services Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] transport
+    #   The transport that the gateway uses to communicate with your Active
+    #   Directory domain controllers. This parameter has no default, so
+    #   specify it in every call, including a call that only replaces the
+    #   bundle.
+    #
+    #   Valid values:
+    #
+    #   * `LDAP`: The gateway uses LDAP on TCP and UDP port 389.
+    #
+    #   * `LDAPS`: The gateway uses LDAP over TLS on TCP port 636 and
+    #     validates the domain controller certificate against the CA
+    #     certificates in the stored bundle and the domain controller's
+    #     FQDN. A bundle must be included in the request or already stored
+    #     on the gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] ldaps_ca_certificate_bundle
+    #   The CA certificates that the gateway trusts when it connects to your
+    #   domain controllers over LDAPS. If you omit this parameter, the
+    #   gateway keeps the bundle that it stores. Specify 1 to 10 X.509
+    #   certificates in one string of up to 32,768 characters, each as its
+    #   own PEM certificate block starting on a new line. If the certificate
+    #   bundle has more than 10 certificates, the request fails with
+    #   `LdapsCertificateInvalid`.
+    #
+    #   If you specify this parameter, it replaces the stored bundle. If you
+    #   specify it with `LDAP`, the gateway validates and stores it for a
+    #   later switch to `LDAPS`. You can't delete a stored bundle. The
+    #   gateway ignores it while the transport is `LDAP`.
+    #
+    #   Specify CA certificates, not a domain controller's own certificate,
+    #   unless the domain controller uses a self-signed certificate. Don't
+    #   include a private key.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/UpdateSMBLdapsSettingsInput AWS API Documentation
+    #
+    class UpdateSMBLdapsSettingsInput < Struct.new(
+      :gateway_arn,
+      :transport,
+      :ldaps_ca_certificate_bundle)
+      SENSITIVE = [:ldaps_ca_certificate_bundle]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] gateway_arn
+    #   The Amazon Resource Name (ARN) of the gateway that you updated.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/UpdateSMBLdapsSettingsOutput AWS API Documentation
+    #
+    class UpdateSMBLdapsSettingsOutput < Struct.new(
       :gateway_arn)
       SENSITIVE = []
       include Aws::Structure

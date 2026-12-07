@@ -105,6 +105,7 @@ module Aws::WorkSpaces
     AgenticContextSummaryPage = Shapes::ListShape.new(name: 'AgenticContextSummaryPage')
     AgenticContextTargetFilePath = Shapes::StringShape.new(name: 'AgenticContextTargetFilePath')
     AgenticContextType = Shapes::StringShape.new(name: 'AgenticContextType')
+    AgenticManagementMode = Shapes::StringShape.new(name: 'AgenticManagementMode')
     AgenticModelIdList = Shapes::ListShape.new(name: 'AgenticModelIdList')
     AgenticPersonaConfiguration = Shapes::StructureShape.new(name: 'AgenticPersonaConfiguration')
     AgenticPersonaConfigurationDescription = Shapes::StringShape.new(name: 'AgenticPersonaConfigurationDescription')
@@ -984,6 +985,7 @@ module Aws::WorkSpaces
     AgenticPersonaConfiguration.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
     AgenticPersonaConfiguration.add_member(:workspace_enforced_policy_id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, location_name: "WorkspaceEnforcedPolicyId"))
     AgenticPersonaConfiguration.add_member(:agent_enforced_policy_id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, location_name: "AgentEnforcedPolicyId"))
+    AgenticPersonaConfiguration.add_member(:agentic_management_mode, Shapes::ShapeRef.new(shape: AgenticManagementMode, location_name: "AgenticManagementMode"))
     AgenticPersonaConfiguration.struct_class = Types::AgenticPersonaConfiguration
 
     AgenticPersonaConfigurationError.add_member(:agentic_persona_configuration_id, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationId, required: true, location_name: "AgenticPersonaConfigurationId"))
@@ -1000,6 +1002,7 @@ module Aws::WorkSpaces
     AgenticPersonaConfigurationSummary.add_member(:id, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationId, required: true, location_name: "Id"))
     AgenticPersonaConfigurationSummary.add_member(:name, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationName, required: true, location_name: "Name"))
     AgenticPersonaConfigurationSummary.add_member(:description, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationDescription, location_name: "Description"))
+    AgenticPersonaConfigurationSummary.add_member(:agentic_management_mode, Shapes::ShapeRef.new(shape: AgenticManagementMode, location_name: "AgenticManagementMode"))
     AgenticPersonaConfigurationSummary.struct_class = Types::AgenticPersonaConfigurationSummary
 
     AgenticPersonaConfigurationSummaryPage.member = Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationSummary)
@@ -1016,6 +1019,7 @@ module Aws::WorkSpaces
     AgenticWorkspaceConfiguration.add_member(:workspace_enforced_policy, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyAssociation, location_name: "WorkspaceEnforcedPolicy"))
     AgenticWorkspaceConfiguration.add_member(:agent_enforced_policy, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyAssociation, location_name: "AgentEnforcedPolicy"))
     AgenticWorkspaceConfiguration.add_member(:agentic_runtime_state, Shapes::ShapeRef.new(shape: AgenticRuntimeState, location_name: "AgenticRuntimeState"))
+    AgenticWorkspaceConfiguration.add_member(:agentic_management_mode, Shapes::ShapeRef.new(shape: AgenticManagementMode, location_name: "AgenticManagementMode"))
     AgenticWorkspaceConfiguration.struct_class = Types::AgenticWorkspaceConfiguration
 
     ApplicationAssociatedResourceTypeList.member = Shapes::ShapeRef.new(shape: ApplicationAssociatedResourceType)
@@ -1291,6 +1295,7 @@ module Aws::WorkSpaces
     CreateAgenticPersonaConfigurationRequest.add_member(:agentic_context_ids, Shapes::ShapeRef.new(shape: AgenticContextIdList, location_name: "AgenticContextIds"))
     CreateAgenticPersonaConfigurationRequest.add_member(:workspace_enforced_policy_id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, location_name: "WorkspaceEnforcedPolicyId"))
     CreateAgenticPersonaConfigurationRequest.add_member(:agent_enforced_policy_id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, location_name: "AgentEnforcedPolicyId"))
+    CreateAgenticPersonaConfigurationRequest.add_member(:agentic_management_mode, Shapes::ShapeRef.new(shape: AgenticManagementMode, location_name: "AgenticManagementMode"))
     CreateAgenticPersonaConfigurationRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
     CreateAgenticPersonaConfigurationRequest.struct_class = Types::CreateAgenticPersonaConfigurationRequest
 

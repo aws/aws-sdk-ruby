@@ -1338,10 +1338,10 @@ module Aws::StorageGateway
     #   Valid Values: `true` \| `false`
     #
     # @option params [String] :kms_key
-    #   The Amazon Resource Name (ARN) of a symmetric customer master key
-    #   (CMK) used for Amazon S3 server-side encryption. Storage Gateway does
-    #   not support asymmetric CMKs. This value can only be set when
-    #   `KMSEncrypted` is `true`. Optional.
+    #   The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+    #   S3 server-side encryption. Storage Gateway does not support asymmetric
+    #   KMS keys. This value can only be set when `KMSEncrypted` is `true`.
+    #   Optional.
     #
     # @option params [Array<Types::Tag>] :tags
     #   A list of up to 50 tags that you can assign to a cached volume. Each
@@ -1485,11 +1485,10 @@ module Aws::StorageGateway
     #   Valid Values: `true` \| `false`
     #
     # @option params [String] :kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
-    #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
-    #   `DsseKms`.
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not support
+    #   asymmetric KMS keys. This value must be set if `KMSEncrypted` is
+    #   `true`, or if `EncryptionType` is `SseKms` or `DsseKms`.
     #
     # @option params [required, String] :role
     #   The ARN of the Identity and Access Management (IAM) role that an S3
@@ -1782,11 +1781,10 @@ module Aws::StorageGateway
     #   Valid Values: `true` \| `false`
     #
     # @option params [String] :kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
-    #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
-    #   `DsseKms`.
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not support
+    #   asymmetric KMS keys. This value must be set if `KMSEncrypted` is
+    #   `true`, or if `EncryptionType` is `SseKms` or `DsseKms`.
     #
     # @option params [required, String] :role
     #   The ARN of the Identity and Access Management (IAM) role that an S3
@@ -2336,10 +2334,10 @@ module Aws::StorageGateway
     #   Valid Values: `true` \| `false`
     #
     # @option params [String] :kms_key
-    #   The Amazon Resource Name (ARN) of a symmetric customer master key
-    #   (CMK) used for Amazon S3 server-side encryption. Storage Gateway does
-    #   not support asymmetric CMKs. This value can only be set when
-    #   `KMSEncrypted` is `true`. Optional.
+    #   The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+    #   S3 server-side encryption. Storage Gateway does not support asymmetric
+    #   KMS keys. This value can only be set when `KMSEncrypted` is `true`.
+    #   Optional.
     #
     # @option params [Array<Types::Tag>] :tags
     #   A list of up to 50 tags that can be assigned to a stored volume. Each
@@ -2520,10 +2518,10 @@ module Aws::StorageGateway
     #   Valid Values: `true` \| `false`
     #
     # @option params [String] :kms_key
-    #   The Amazon Resource Name (ARN) of a symmetric customer master key
-    #   (CMK) used for Amazon S3 server-side encryption. Storage Gateway does
-    #   not support asymmetric CMKs. This value can only be set when
-    #   `KMSEncrypted` is `true`. Optional.
+    #   The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+    #   S3 server-side encryption. Storage Gateway does not support asymmetric
+    #   KMS keys. This value can only be set when `KMSEncrypted` is `true`.
+    #   Optional.
     #
     # @option params [String] :pool_id
     #   The ID of the pool that you want to add your tape to for archiving.
@@ -2650,10 +2648,10 @@ module Aws::StorageGateway
     #   Valid Values: `true` \| `false`
     #
     # @option params [String] :kms_key
-    #   The Amazon Resource Name (ARN) of a symmetric customer master key
-    #   (CMK) used for Amazon S3 server-side encryption. Storage Gateway does
-    #   not support asymmetric CMKs. This value can only be set when
-    #   `KMSEncrypted` is `true`. Optional.
+    #   The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+    #   S3 server-side encryption. Storage Gateway does not support asymmetric
+    #   KMS keys. This value can only be set when `KMSEncrypted` is `true`.
+    #   Optional.
     #
     # @option params [String] :pool_id
     #   The ID of the pool that you want to add your tape to for archiving.
@@ -4065,6 +4063,7 @@ module Aws::StorageGateway
     #   * {Types::DescribeSMBSettingsOutput#smb_security_strategy #smb_security_strategy} => String
     #   * {Types::DescribeSMBSettingsOutput#file_shares_visible #file_shares_visible} => Boolean
     #   * {Types::DescribeSMBSettingsOutput#smb_local_groups #smb_local_groups} => Types::SMBLocalGroups
+    #   * {Types::DescribeSMBSettingsOutput#smb_ldaps_settings #smb_ldaps_settings} => Types::SMBLdapsSettings
     #
     # @example Request syntax with placeholder values
     #
@@ -4082,6 +4081,12 @@ module Aws::StorageGateway
     #   resp.file_shares_visible #=> Boolean
     #   resp.smb_local_groups.gateway_admins #=> Array
     #   resp.smb_local_groups.gateway_admins[0] #=> String
+    #   resp.smb_ldaps_settings.transport #=> String, one of "LDAP", "LDAPS"
+    #   resp.smb_ldaps_settings.certificates #=> Array
+    #   resp.smb_ldaps_settings.certificates[0].common_name #=> String
+    #   resp.smb_ldaps_settings.certificates[0].issuer #=> String
+    #   resp.smb_ldaps_settings.certificates[0].expires_at #=> Time
+    #   resp.smb_ldaps_settings.certificates[0].imported_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/DescribeSMBSettings AWS API Documentation
     #
@@ -6504,6 +6509,18 @@ module Aws::StorageGateway
     #   The ARN of the IAM role used when saving the cache report to Amazon
     #   S3.
     #
+    #   <note markdown="1"> The IAM role you specify must have the following permissions to write
+    #   objects and stop multipart uploads to the report bucket:
+    #
+    #    * `s3:PutObject`
+    #
+    #   * `s3:AbortMultipartUpload`
+    #
+    #    The role must also allow the `storagegateway.amazonaws.com` service to
+    #   assume the role using the `sts:AssumeRole` action.
+    #
+    #    </note>
+    #
     # @option params [required, String] :location_arn
     #   The ARN of the Amazon S3 bucket where you want to save the cache
     #   report.
@@ -6520,8 +6537,16 @@ module Aws::StorageGateway
     #   to save the cache report.
     #
     # @option params [String] :vpc_endpoint_dns_name
-    #   The DNS name of the VPC endpoint associated with the Amazon S3 where
-    #   you want to save the cache report. Optional.
+    #   The DNS name of the VPC endpoint associated with the Amazon S3 bucket
+    #   where you want to save the cache report. Optional.
+    #
+    #   <note markdown="1"> If your file share uses a VPC endpoint to connect to Amazon S3 for
+    #   normal operations, we recommend using the same VPC in your
+    #   `StartCacheReport` request. Cache report creation will fail if the
+    #   gateway can't connect to the Amazon S3 bucket for any reason,
+    #   including invalid VPC configuration.
+    #
+    #    </note>
     #
     # @option params [Array<Types::CacheReportFilter>] :inclusion_filters
     #   The list of filters and parameters that determine which files are
@@ -7042,7 +7067,15 @@ module Aws::StorageGateway
     end
 
     # Updates the gateway virtual machine (VM) software. The request
-    # immediately triggers the software update.
+    # immediately triggers the software update. By default, the gateway
+    # updates to the latest software version that is available to it. To
+    # update the gateway to a specific software version that was already
+    # made available to it instead, specify `TargetSoftwareVersion`. You
+    # can't specify `TargetSoftwareVersion` for Amazon FSx File Gateway.
+    #
+    # For information about the software versions for each gateway type, see
+    # the release notes in the [Amazon S3 File Gateway User Guide][1], the
+    # [Volume Gateway User Guide][2], or the [Tape Gateway User Guide][3].
     #
     # <note markdown="1"> When you make this request, you get a `200 OK` success response
     # immediately. However, it might take some time for the update to
@@ -7055,22 +7088,29 @@ module Aws::StorageGateway
     # minimize the chance of any disruption to your applications by
     # increasing your iSCSI Initiators' timeouts. For more information
     # about increasing iSCSI Initiator timeouts for Windows and Linux, see
-    # [Customizing your Windows iSCSI settings][1] and [Customizing your
-    # Linux iSCSI settings][2], respectively.
+    # [Customizing your Windows iSCSI settings][4] and [Customizing your
+    # Linux iSCSI settings][5], respectively.
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings
-    # [2]: https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings
+    # [1]: https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html
+    # [2]: https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html
+    # [3]: https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html
+    # [4]: https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings
+    # [5]: https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings
     #
     # @option params [required, String] :gateway_arn
     #   The Amazon Resource Name (ARN) of the gateway. Use the ListGateways
     #   operation to return a list of gateways for your account and Amazon Web
     #   Services Region.
     #
+    # @option params [String] :target_software_version
+    #   The available software version that you want to update the gateway to.
+    #
     # @return [Types::UpdateGatewaySoftwareNowOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateGatewaySoftwareNowOutput#gateway_arn #gateway_arn} => String
+    #   * {Types::UpdateGatewaySoftwareNowOutput#target_software_version #target_software_version} => String
     #
     #
     # @example Example: To update a gateway's VM software
@@ -7090,11 +7130,13 @@ module Aws::StorageGateway
     #
     #   resp = client.update_gateway_software_now({
     #     gateway_arn: "GatewayARN", # required
+    #     target_software_version: "TargetSoftwareVersion",
     #   })
     #
     # @example Response structure
     #
     #   resp.gateway_arn #=> String
+    #   resp.target_software_version #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/UpdateGatewaySoftwareNow AWS API Documentation
     #
@@ -7273,11 +7315,10 @@ module Aws::StorageGateway
     #   Valid Values: `true` \| `false`
     #
     # @option params [String] :kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
-    #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
-    #   `DsseKms`.
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not support
+    #   asymmetric KMS keys. This value must be set if `KMSEncrypted` is
+    #   `true`, or if `EncryptionType` is `SseKms` or `DsseKms`.
     #
     # @option params [Types::NFSFileShareDefaults] :nfs_file_share_defaults
     #   The default values for the file share. Optional.
@@ -7494,11 +7535,10 @@ module Aws::StorageGateway
     #   Valid Values: `true` \| `false`
     #
     # @option params [String] :kms_key
-    #   Optional. The Amazon Resource Name (ARN) of a symmetric customer
-    #   master key (CMK) used for Amazon S3 server-side encryption. Storage
-    #   Gateway does not support asymmetric CMKs. This value must be set if
-    #   `KMSEncrypted` is `true`, or if `EncryptionType` is `SseKms` or
-    #   `DsseKms`.
+    #   Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
+    #   for Amazon S3 server-side encryption. Storage Gateway does not support
+    #   asymmetric KMS keys. This value must be set if `KMSEncrypted` is
+    #   `true`, or if `EncryptionType` is `SseKms` or `DsseKms`.
     #
     # @option params [String] :default_storage_class
     #   The default storage class for objects put into an Amazon S3 bucket by
@@ -7719,6 +7759,185 @@ module Aws::StorageGateway
     # @param [Hash] params ({})
     def update_smb_file_share_visibility(params = {}, options = {})
       req = build_request(:update_smb_file_share_visibility, params)
+      req.send_request(options)
+    end
+
+    # Sets the transport that an Amazon S3 file gateway uses to communicate
+    # with your Active Directory domain controllers, and optionally sets the
+    # certificate authority (CA) certificates that the gateway trusts for
+    # LDAPS. With `LDAPS`, the gateway sends LDAP traffic to the domain
+    # controller over TCP port 636 and no longer needs port 389. It checks
+    # that each domain controller's certificate chains to a CA certificate
+    # in the bundle and contains the domain controller's fully qualified
+    # domain name (FQDN). It doesn't check whether a certificate has been
+    # revoked. To stop trusting a CA, replace the bundle with one that
+    # doesn't contain it. This action is only supported for Amazon S3 file
+    # gateways.
+    #
+    # You can call this operation before or after the gateway joins the
+    # domain. If your network blocks port 389, set `LDAPS` before you join
+    # the gateway to the domain. A join over LDAP needs port 389. Applying a
+    # change doesn't require you to join the gateway to the domain again.
+    #
+    # On a joined gateway, setting `LDAPS` or switching from `LDAPS` to
+    # `LDAP` briefly restarts the gateway service that looks up Active
+    # Directory users and groups. Existing SMB connections stay open.
+    #
+    # `UpdateSMBLdapsSettings` doesn't test the connection to your domain
+    # controllers. If the bundle doesn't contain the CA that issued their
+    # certificates, the call succeeds, but the gateway can't look up Active
+    # Directory users and groups over LDAPS, and a later `JoinDomain` fails.
+    #
+    # The CA certificate bundle is replace-only. If you specify
+    # `LdapsCaCertificateBundle`, it replaces the bundle that the gateway
+    # stores. If you omit it, the gateway keeps the stored bundle. Switching
+    # the transport to `LDAP` keeps the stored bundle, so you can switch
+    # back to `LDAPS` later without supplying it again. The gateway reuses
+    # the stored bundle as it is and doesn't check whether its certificates
+    # have expired. To rotate CA certificates, first specify a bundle that
+    # contains both the old and the new CA certificates. After all your
+    # domain controllers use certificates from the new CA, specify a bundle
+    # that contains only the new CA certificates.
+    #
+    # <note markdown="1"> Supply the certificates of the root CA and of every intermediate CA
+    # that issued your domain controllers' certificates, not a domain
+    # controller's own certificate. If a domain controller uses a
+    # self-signed certificate, supply that certificate. If your domain
+    # controller certificates were issued by AWS Private CA, use the
+    # `Certificate` value and, if it is present, the `CertificateChain`
+    # value that the `GetCertificateAuthorityCertificate` operation returns.
+    # Don't use a domain controller certificate that `GetCertificate`
+    # returns. LDAPS stops working when that certificate is renewed.
+    #
+    #  </note>
+    #
+    # This operation can return the following `errorCode` values in a
+    # StorageGatewayError:
+    #
+    # * `LdapsCertificateInvalid`: The bundle isn't in PEM format, contains
+    #   no certificate or more than 10 certificates, contains a certificate
+    #   that can't be parsed, or contains a private key or another block
+    #   that isn't a certificate. Nothing is changed.
+    #
+    # * `LdapsCertificateExpired`: At least one certificate in the bundle
+    #   has expired. Nothing is changed.
+    #
+    # * `LdapsCertificateNotFound`: You specified `LDAPS`, but the request
+    #   has no bundle and the gateway has none stored. Nothing is changed.
+    #
+    # * `OutdatedGateway` or `NotSupported`: The gateway software version
+    #   doesn't support LDAPS. Update the gateway software. Nothing is
+    #   changed.
+    #
+    # If the call fails with an `InternalServerError`, the change might be
+    # partly applied. Call `UpdateSMBLdapsSettings` again with the same
+    # parameters.
+    #
+    # <note markdown="1"> For information about the network ports that LDAPS requires, see [Use
+    # LDAPS with Active Directory][1] in the *Amazon S3 File Gateway User
+    # Guide*.
+    #
+    #  </note>
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/filegateway/latest/files3/smb-ldaps.html
+    #
+    # @option params [required, String] :gateway_arn
+    #   The Amazon Resource Name (ARN) of the gateway. Use the ListGateways
+    #   operation to return a list of gateways for your account and Amazon Web
+    #   Services Region.
+    #
+    # @option params [required, String] :transport
+    #   The transport that the gateway uses to communicate with your Active
+    #   Directory domain controllers. This parameter has no default, so
+    #   specify it in every call, including a call that only replaces the
+    #   bundle.
+    #
+    #   Valid values:
+    #
+    #   * `LDAP`: The gateway uses LDAP on TCP and UDP port 389.
+    #
+    #   * `LDAPS`: The gateway uses LDAP over TLS on TCP port 636 and
+    #     validates the domain controller certificate against the CA
+    #     certificates in the stored bundle and the domain controller's FQDN.
+    #     A bundle must be included in the request or already stored on the
+    #     gateway.
+    #
+    # @option params [String] :ldaps_ca_certificate_bundle
+    #   The CA certificates that the gateway trusts when it connects to your
+    #   domain controllers over LDAPS. If you omit this parameter, the gateway
+    #   keeps the bundle that it stores. Specify 1 to 10 X.509 certificates in
+    #   one string of up to 32,768 characters, each as its own PEM certificate
+    #   block starting on a new line. If the certificate bundle has more than
+    #   10 certificates, the request fails with `LdapsCertificateInvalid`.
+    #
+    #   If you specify this parameter, it replaces the stored bundle. If you
+    #   specify it with `LDAP`, the gateway validates and stores it for a
+    #   later switch to `LDAPS`. You can't delete a stored bundle. The
+    #   gateway ignores it while the transport is `LDAP`.
+    #
+    #   Specify CA certificates, not a domain controller's own certificate,
+    #   unless the domain controller uses a self-signed certificate. Don't
+    #   include a private key.
+    #
+    # @return [Types::UpdateSMBLdapsSettingsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateSMBLdapsSettingsOutput#gateway_arn #gateway_arn} => String
+    #
+    #
+    # @example Example: To switch a gateway to LDAPS with a CA certificate bundle
+    #
+    #   # Sets an Amazon S3 File Gateway to use LDAPS to communicate with Active Directory. The gateway stores the root CA and
+    #   # intermediate CA certificates as its CA certificate bundle and replaces any stored bundle. Each placeholder in the bundle
+    #   # value stands for one whole PEM-encoded certificate.
+    #
+    #   resp = client.update_smb_ldaps_settings({
+    #     gateway_arn: "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B", 
+    #     ldaps_ca_certificate_bundle: "<PEM-encoded root CA certificate><PEM-encoded intermediate CA certificate>", 
+    #     transport: "LDAPS", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     gateway_arn: "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B", 
+    #   }
+    #
+    # @example Example: To switch a gateway back to LDAP
+    #
+    #   # Sets an Amazon S3 File Gateway to use LDAP to communicate with Active Directory. The request omits
+    #   # LdapsCaCertificateBundle, so the gateway keeps its stored CA certificate bundle. You can switch the gateway back to
+    #   # LDAPS later without supplying the bundle again. When it switches back, the gateway reuses the stored bundle as it is and
+    #   # doesn't check whether its certificates have expired.
+    #
+    #   resp = client.update_smb_ldaps_settings({
+    #     gateway_arn: "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B", 
+    #     transport: "LDAP", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     gateway_arn: "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_smb_ldaps_settings({
+    #     gateway_arn: "GatewayARN", # required
+    #     transport: "LDAP", # required, accepts LDAP, LDAPS
+    #     ldaps_ca_certificate_bundle: "LdapsCaCertificateBundle",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.gateway_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/storagegateway-2013-06-30/UpdateSMBLdapsSettings AWS API Documentation
+    #
+    # @overload update_smb_ldaps_settings(params = {})
+    # @param [Hash] params ({})
+    def update_smb_ldaps_settings(params = {}, options = {})
+      req = build_request(:update_smb_ldaps_settings, params)
       req.send_request(options)
     end
 
@@ -7992,7 +8211,7 @@ module Aws::StorageGateway
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-storagegateway'
-      context[:gem_version] = '1.144.0'
+      context[:gem_version] = '1.145.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

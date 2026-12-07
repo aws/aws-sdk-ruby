@@ -12074,6 +12074,10 @@ module Aws::SageMaker
     # resources, setting up infrastructure, executing workloads, and
     # handling infrastructure failures.
     #
+    # After you create a plan, you can associate it with more target
+    # resources by using [UpdateTrainingPlan][1], so that several types of
+    # workloads can use one plan's capacity.
+    #
     # **Plan creation workflow**
     #
     # * Users search for available plan offerings based on their
@@ -12104,6 +12108,10 @@ module Aws::SageMaker
     # a specific instance type, quantity, Availability Zone, duration, and
     # start and end times. For more information about Reserved Capacity, see
     # ` ReservedCapacitySummary `.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
     #
     # @option params [required, String] :training_plan_name
     #   The name of the training plan to create.
@@ -21727,6 +21735,7 @@ module Aws::SageMaker
     #   * {Types::DescribeReservedCapacityResponse#reserved_capacity_type #reserved_capacity_type} => String
     #   * {Types::DescribeReservedCapacityResponse#status #status} => String
     #   * {Types::DescribeReservedCapacityResponse#availability_zone #availability_zone} => String
+    #   * {Types::DescribeReservedCapacityResponse#availability_zone_id #availability_zone_id} => String
     #   * {Types::DescribeReservedCapacityResponse#duration_hours #duration_hours} => Integer
     #   * {Types::DescribeReservedCapacityResponse#duration_minutes #duration_minutes} => Integer
     #   * {Types::DescribeReservedCapacityResponse#start_time #start_time} => Time
@@ -21749,6 +21758,7 @@ module Aws::SageMaker
     #   resp.reserved_capacity_type #=> String, one of "UltraServer", "Instance"
     #   resp.status #=> String, one of "Pending", "Active", "Scheduled", "Expired", "Failed"
     #   resp.availability_zone #=> String
+    #   resp.availability_zone_id #=> String
     #   resp.duration_hours #=> Integer
     #   resp.duration_minutes #=> Integer
     #   resp.start_time #=> Time
@@ -22296,6 +22306,7 @@ module Aws::SageMaker
     #   * {Types::DescribeTrainingPlanResponse#available_spare_instance_count #available_spare_instance_count} => Integer
     #   * {Types::DescribeTrainingPlanResponse#total_ultra_server_count #total_ultra_server_count} => Integer
     #   * {Types::DescribeTrainingPlanResponse#target_resources #target_resources} => Array&lt;String&gt;
+    #   * {Types::DescribeTrainingPlanResponse#resource_associations #resource_associations} => Array&lt;Types::ResourceAssociation&gt;
     #   * {Types::DescribeTrainingPlanResponse#reserved_capacity_summaries #reserved_capacity_summaries} => Array&lt;Types::ReservedCapacitySummary&gt;
     #
     # @example Request syntax with placeholder values
@@ -22324,6 +22335,9 @@ module Aws::SageMaker
     #   resp.total_ultra_server_count #=> Integer
     #   resp.target_resources #=> Array
     #   resp.target_resources[0] #=> String, one of "training-job", "hyperpod-cluster", "endpoint", "studio-apps"
+    #   resp.resource_associations #=> Array
+    #   resp.resource_associations[0].target_resource #=> String, one of "training-job", "hyperpod-cluster", "endpoint", "studio-apps"
+    #   resp.resource_associations[0].status #=> String, one of "Pending", "Active", "Failed", "Deleting"
     #   resp.reserved_capacity_summaries #=> Array
     #   resp.reserved_capacity_summaries[0].reserved_capacity_arn #=> String
     #   resp.reserved_capacity_summaries[0].reserved_capacity_type #=> String, one of "UltraServer", "Instance"
@@ -32494,20 +32508,29 @@ module Aws::SageMaker
     #   HyperPod, SageMaker Endpoints, Studio apps) to search for in the
     #   offerings.
     #
-    #   Training plans are specific to their target resource.
+    #   You buy a training plan for one target resource. After you buy it, you
+    #   can associate the plan with other target resources by using
+    #   [UpdateTrainingPlan][1].
     #
-    #   * A training plan designed for SageMaker training jobs can only be
-    #     used to schedule and run training jobs.
+    #   * SageMaker training jobs use the capacity to schedule and run
+    #     training jobs.
     #
-    #   * A training plan for HyperPod clusters can be used exclusively to
-    #     provide compute resources to a cluster's instance group.
+    #   * HyperPod clusters use the capacity to provide compute resources to a
+    #     cluster's instance group.
     #
-    #   * A training plan for SageMaker endpoints can be used exclusively to
-    #     provide compute resources to SageMaker endpoints for model
-    #     deployment.
+    #   * SageMaker endpoints use the capacity to provide compute resources
+    #     for model deployment.
     #
-    #   * A training plan for Studio apps can be used to launch JupyterLab and
-    #     Code Editor apps on reserved training plan capacity.
+    #   * Studio apps use the capacity to launch JupyterLab and Code Editor
+    #     apps.
+    #
+    #   SageMaker searches for offerings for the first target resource in the
+    #   list. Each offering's `EligibleResources` lists the target resources
+    #   that you can associate with a plan bought from that offering.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
     #
     # @option params [String] :training_plan_arn
     #   The Amazon Resource Name (ARN); of an existing training plan to search
@@ -32539,6 +32562,8 @@ module Aws::SageMaker
     #   resp.training_plan_offerings[0].training_plan_offering_id #=> String
     #   resp.training_plan_offerings[0].target_resources #=> Array
     #   resp.training_plan_offerings[0].target_resources[0] #=> String, one of "training-job", "hyperpod-cluster", "endpoint", "studio-apps"
+    #   resp.training_plan_offerings[0].eligible_resources #=> Array
+    #   resp.training_plan_offerings[0].eligible_resources[0] #=> String, one of "training-job", "hyperpod-cluster", "endpoint", "studio-apps"
     #   resp.training_plan_offerings[0].requested_start_time_after #=> Time
     #   resp.training_plan_offerings[0].requested_end_time_before #=> Time
     #   resp.training_plan_offerings[0].duration_hours #=> Integer
@@ -32552,6 +32577,7 @@ module Aws::SageMaker
     #   resp.training_plan_offerings[0].reserved_capacity_offerings[0].instance_type #=> String, one of "ml.p4d.24xlarge", "ml.p5.48xlarge", "ml.p5e.48xlarge", "ml.p5en.48xlarge", "ml.trn1.32xlarge", "ml.trn2.48xlarge", "ml.p6-b200.48xlarge", "ml.p4de.24xlarge", "ml.p6e-gb200.36xlarge", "ml.p5.4xlarge", "ml.p6-b300.48xlarge"
     #   resp.training_plan_offerings[0].reserved_capacity_offerings[0].instance_count #=> Integer
     #   resp.training_plan_offerings[0].reserved_capacity_offerings[0].availability_zone #=> String
+    #   resp.training_plan_offerings[0].reserved_capacity_offerings[0].availability_zone_id #=> String
     #   resp.training_plan_offerings[0].reserved_capacity_offerings[0].duration_hours #=> Integer
     #   resp.training_plan_offerings[0].reserved_capacity_offerings[0].duration_minutes #=> Integer
     #   resp.training_plan_offerings[0].reserved_capacity_offerings[0].start_time #=> Time
@@ -37676,6 +37702,79 @@ module Aws::SageMaker
       req.send_request(options)
     end
 
+    # Use this operation to update a training plan. You can update the
+    # target resources that the plan is associated with: add a target
+    # resource so that more than one type of workload can use the plan's
+    # capacity, or remove one. Specify the complete list of target resources
+    # that you want the plan to have. Your list must differ from the plan's
+    # current list by exactly one target resource.
+    #
+    # When you add a target resource, the status of its association is
+    # `Pending` until the target resource can use the plan's capacity, and
+    # then `Active`. If the association fails, its status is `Failed`. To
+    # try again, call UpdateTrainingPlan with the same list. To check the
+    # status, call [DescribeTrainingPlan][1] and look at
+    # `ResourceAssociations`. To find which target resources a training plan
+    # offering supports, see `EligibleResources` in the response of
+    # [SearchTrainingPlanOfferings][2].
+    #
+    # The following rules apply:
+    #
+    # * Only the account that owns the training plan can update it.
+    #
+    # * The plan's status must be `Scheduled` (bought, and waiting for its
+    #   start time) or `Active` (its capacity is available now).
+    #
+    # * You can't remove the target resource that the plan was bought for.
+    #
+    # * You can't change the target resources of an UltraServer plan.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlan.html
+    # [2]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html
+    #
+    # @option params [required, String] :training_plan_arn
+    #   The Amazon Resource Name (ARN); of the training plan to update.
+    #
+    # @option params [required, Array<String>] :target_resources
+    #   The complete list of target resources that you want the training plan
+    #   to have. Include the plan's current target resources and add or
+    #   remove exactly one target resource.
+    #
+    # @return [Types::UpdateTrainingPlanResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateTrainingPlanResponse#training_plan_arn #training_plan_arn} => String
+    #   * {Types::UpdateTrainingPlanResponse#status #status} => String
+    #   * {Types::UpdateTrainingPlanResponse#target_resources #target_resources} => Array&lt;String&gt;
+    #   * {Types::UpdateTrainingPlanResponse#resource_associations #resource_associations} => Array&lt;Types::ResourceAssociation&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_training_plan({
+    #     training_plan_arn: "TrainingPlanArn", # required
+    #     target_resources: ["training-job"], # required, accepts training-job, hyperpod-cluster, endpoint, studio-apps
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.training_plan_arn #=> String
+    #   resp.status #=> String, one of "Pending", "Active", "Scheduled", "Expired", "Failed"
+    #   resp.target_resources #=> Array
+    #   resp.target_resources[0] #=> String, one of "training-job", "hyperpod-cluster", "endpoint", "studio-apps"
+    #   resp.resource_associations #=> Array
+    #   resp.resource_associations[0].target_resource #=> String, one of "training-job", "hyperpod-cluster", "endpoint", "studio-apps"
+    #   resp.resource_associations[0].status #=> String, one of "Pending", "Active", "Failed", "Deleting"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateTrainingPlan AWS API Documentation
+    #
+    # @overload update_training_plan(params = {})
+    # @param [Hash] params ({})
+    def update_training_plan(params = {}, options = {})
+      req = build_request(:update_training_plan, params)
+      req.send_request(options)
+    end
+
     # Updates the display name of a trial.
     #
     # @option params [required, String] :trial_name
@@ -38333,7 +38432,7 @@ module Aws::SageMaker
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sagemaker'
-      context[:gem_version] = '1.421.0'
+      context[:gem_version] = '1.422.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.422.0 (2026-12-07)
+------------------
+
+* Feature - SageMaker Training Plans can now be used with multiple SageMaker resource types
+
 1.421.0 (2026-12-04)
 ------------------
 

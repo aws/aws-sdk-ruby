@@ -523,6 +523,14 @@ module Aws::RedshiftDataAPIService
     #     cluster identifier, the database name, and the database user name.
     #     Also, permission to call the `redshift:GetClusterCredentials`
     #     operation is required.
+    # * Express configuration - to run SQL on Amazon Redshift Serverless
+    #   with express configuration, omit `ClusterIdentifier` and
+    #   `WorkgroupName`, or set `WorkgroupName` to `express-default`. The
+    #   Data API signs in with your IAM identity. Also, permission to call
+    #   the `redshift-serverless:GetCredentials` operation is required.
+    #   `SecretArn` isn't supported. Omit `Database` to use `dev`, or
+    #   specify `dev` or an external database in the format
+    #   `database@catalog`.
     #
     # For more information about the Amazon Redshift Data API and CLI usage
     # examples, see [Using the Amazon Redshift Data API][1] in the *Amazon
@@ -557,6 +565,10 @@ module Aws::RedshiftDataAPIService
     # @option params [String] :database
     #   The name of the database. This parameter is required when
     #   authenticating using either Secrets Manager or temporary credentials.
+    #   When connecting to Amazon Redshift Serverless with express
+    #   configuration, this parameter is optional and defaults to `dev`; you
+    #   can also specify `dev` or an external database in the format
+    #   `database@catalog`.
     #
     # @option params [Boolean] :with_event
     #   A value that indicates whether to send an event to the Amazon
@@ -856,6 +868,13 @@ module Aws::RedshiftDataAPIService
     #     cluster identifier, the database name, and the database user name.
     #     Also, permission to call the `redshift:GetClusterCredentials`
     #     operation is required.
+    # * Express configuration - to look up schemas, tables, or columns in
+    #   Amazon Redshift Serverless with express configuration, set
+    #   `Database` to the database that contains them, and omit
+    #   `ClusterIdentifier` and `WorkgroupName` or set `WorkgroupName` to
+    #   `express-default`. Access uses your IAM identity. Also, permission
+    #   to call the `redshift-serverless:GetCredentials` operation is
+    #   required. `SecretArn` and `ConnectedDatabase` aren't supported.
     #
     # For more information about the Amazon Redshift Data API and CLI usage
     # examples, see [Using the Amazon Redshift Data API][1] in the *Amazon
@@ -886,7 +905,9 @@ module Aws::RedshiftDataAPIService
     #
     # @option params [String] :connected_database
     #   A database name. The connected database is specified when you connect
-    #   with your authentication credentials.
+    #   with your authentication credentials. This parameter isn't supported
+    #   when connecting to Amazon Redshift Serverless with express
+    #   configuration.
     #
     # @option params [String] :schema
     #   The schema that contains the table. If no schema is specified, then
@@ -1000,6 +1021,14 @@ module Aws::RedshiftDataAPIService
     #     cluster identifier, the database name, and the database user name.
     #     Also, permission to call the `redshift:GetClusterCredentials`
     #     operation is required.
+    # * Express configuration - to run SQL on Amazon Redshift Serverless
+    #   with express configuration, omit `ClusterIdentifier` and
+    #   `WorkgroupName`, or set `WorkgroupName` to `express-default`. The
+    #   Data API signs in with your IAM identity. Also, permission to call
+    #   the `redshift-serverless:GetCredentials` operation is required.
+    #   `SecretArn` isn't supported. Omit `Database` to use `dev`, or
+    #   specify `dev` or an external database in the format
+    #   `database@catalog`.
     #
     # For more information about the Amazon Redshift Data API and CLI usage
     # examples, see [Using the Amazon Redshift Data API][1] in the *Amazon
@@ -1029,6 +1058,10 @@ module Aws::RedshiftDataAPIService
     # @option params [String] :database
     #   The name of the database. This parameter is required when
     #   authenticating using either Secrets Manager or temporary credentials.
+    #   When connecting to Amazon Redshift Serverless with express
+    #   configuration, this parameter is optional and defaults to `dev`; you
+    #   can also specify `dev` or an external database in the format
+    #   `database@catalog`.
     #
     # @option params [Boolean] :with_event
     #   A value that indicates whether to send an event to the Amazon
@@ -1341,6 +1374,12 @@ module Aws::RedshiftDataAPIService
     #     cluster identifier, the database name, and the database user name.
     #     Also, permission to call the `redshift:GetClusterCredentials`
     #     operation is required.
+    # * Express configuration - to list the databases in Amazon Redshift
+    #   Serverless with express configuration, omit `ClusterIdentifier`,
+    #   `WorkgroupName`, and `Database`, or set only `WorkgroupName` to
+    #   `express-default`. The Data API uses your IAM identity, and
+    #   `SecretArn` isn't supported. Also, permission to call the
+    #   `redshift-serverless:GetCredentials` operation is required.
     #
     # For more information about the Amazon Redshift Data API and CLI usage
     # examples, see [Using the Amazon Redshift Data API][1] in the *Amazon
@@ -1358,6 +1397,8 @@ module Aws::RedshiftDataAPIService
     # @option params [String] :database
     #   The name of the database. This parameter is required when
     #   authenticating using either Secrets Manager or temporary credentials.
+    #   This parameter isn't supported when connecting to Amazon Redshift
+    #   Serverless with express configuration.
     #
     # @option params [String] :secret_arn
     #   The name or ARN of the secret that enables access to the database.
@@ -1453,6 +1494,13 @@ module Aws::RedshiftDataAPIService
     #     cluster identifier, the database name, and the database user name.
     #     Also, permission to call the `redshift:GetClusterCredentials`
     #     operation is required.
+    # * Express configuration - to look up schemas, tables, or columns in
+    #   Amazon Redshift Serverless with express configuration, set
+    #   `Database` to the database that contains them, and omit
+    #   `ClusterIdentifier` and `WorkgroupName` or set `WorkgroupName` to
+    #   `express-default`. Access uses your IAM identity. Also, permission
+    #   to call the `redshift-serverless:GetCredentials` operation is
+    #   required. `SecretArn` and `ConnectedDatabase` aren't supported.
     #
     # For more information about the Amazon Redshift Data API and CLI usage
     # examples, see [Using the Amazon Redshift Data API][1] in the *Amazon
@@ -1483,7 +1531,9 @@ module Aws::RedshiftDataAPIService
     #
     # @option params [String] :connected_database
     #   A database name. The connected database is specified when you connect
-    #   with your authentication credentials.
+    #   with your authentication credentials. This parameter isn't supported
+    #   when connecting to Amazon Redshift Serverless with express
+    #   configuration.
     #
     # @option params [String] :schema_pattern
     #   A pattern to filter results by schema name. Within a schema pattern,
@@ -1725,7 +1775,10 @@ module Aws::RedshiftDataAPIService
     #
     # @option params [String] :database
     #   The name of the database when listing statements run against a
-    #   `ClusterIdentifier` or `WorkgroupName`.
+    #   `ClusterIdentifier` or `WorkgroupName`. When listing statements run
+    #   against the `express-default` workgroup, omit this parameter to list
+    #   statements for all databases, or specify `dev` or an external database
+    #   in the format `database@catalog`.
     #
     # @option params [String] :cluster_identifier
     #   The cluster identifier. Only statements that ran on this cluster are
@@ -1821,6 +1874,13 @@ module Aws::RedshiftDataAPIService
     #     cluster identifier, the database name, and the database user name.
     #     Also, permission to call the `redshift:GetClusterCredentials`
     #     operation is required.
+    # * Express configuration - to look up schemas, tables, or columns in
+    #   Amazon Redshift Serverless with express configuration, set
+    #   `Database` to the database that contains them, and omit
+    #   `ClusterIdentifier` and `WorkgroupName` or set `WorkgroupName` to
+    #   `express-default`. Access uses your IAM identity. Also, permission
+    #   to call the `redshift-serverless:GetCredentials` operation is
+    #   required. `SecretArn` and `ConnectedDatabase` aren't supported.
     #
     # For more information about the Amazon Redshift Data API and CLI usage
     # examples, see [Using the Amazon Redshift Data API][1] in the *Amazon
@@ -1851,7 +1911,9 @@ module Aws::RedshiftDataAPIService
     #
     # @option params [String] :connected_database
     #   A database name. The connected database is specified when you connect
-    #   with your authentication credentials.
+    #   with your authentication credentials. This parameter isn't supported
+    #   when connecting to Amazon Redshift Serverless with express
+    #   configuration.
     #
     # @option params [String] :schema_pattern
     #   A pattern to filter results by schema name. Within a schema pattern,
@@ -1946,7 +2008,7 @@ module Aws::RedshiftDataAPIService
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-redshiftdataapiservice'
-      context[:gem_version] = '1.94.0'
+      context[:gem_version] = '1.95.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

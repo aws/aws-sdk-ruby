@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.71.0 (2026-12-07)
+------------------
+
+* Feature - Change API Reference Documentation for JobSubmitPlugin name
+
 1.70.0 (2026-12-04)
 ------------------
 

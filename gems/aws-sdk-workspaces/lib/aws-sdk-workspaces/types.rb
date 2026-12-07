@@ -915,6 +915,12 @@ module Aws::WorkSpaces
     #   The identifier of the agent-enforced policy.
     #   @return [String]
     #
+    # @!attribute [rw] agentic_management_mode
+    #   The management mode of the persona configuration: `AMAZON_MANAGED`
+    #   or `SELF_MANAGED`. For what each value means, see
+    #   `CreateAgenticPersonaConfiguration`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticPersonaConfiguration AWS API Documentation
     #
     class AgenticPersonaConfiguration < Struct.new(
@@ -927,7 +933,8 @@ module Aws::WorkSpaces
       :agentic_context_ids,
       :created_at,
       :workspace_enforced_policy_id,
-      :agent_enforced_policy_id)
+      :agent_enforced_policy_id,
+      :agentic_management_mode)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -973,12 +980,17 @@ module Aws::WorkSpaces
     #   The description of the persona configuration.
     #   @return [String]
     #
+    # @!attribute [rw] agentic_management_mode
+    #   The management mode of the persona configuration.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticPersonaConfigurationSummary AWS API Documentation
     #
     class AgenticPersonaConfigurationSummary < Struct.new(
       :id,
       :name,
-      :description)
+      :description,
+      :agentic_management_mode)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1049,6 +1061,11 @@ module Aws::WorkSpaces
     #   if the service can't get the agent's health.
     #   @return [Types::AgenticRuntimeState]
     #
+    # @!attribute [rw] agentic_management_mode
+    #   The management mode of the persona configuration that the WorkSpace
+    #   was created from.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AgenticWorkspaceConfiguration AWS API Documentation
     #
     class AgenticWorkspaceConfiguration < Struct.new(
@@ -1058,7 +1075,8 @@ module Aws::WorkSpaces
       :contexts,
       :workspace_enforced_policy,
       :agent_enforced_policy,
-      :agentic_runtime_state)
+      :agentic_runtime_state,
+      :agentic_management_mode)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2234,6 +2252,29 @@ module Aws::WorkSpaces
     #   created with this configuration.
     #   @return [String]
     #
+    # @!attribute [rw] agentic_management_mode
+    #   The management mode of WorkSpaces that you create with this persona
+    #   configuration. The management mode specifies who manages the agent.
+    #   Valid values:
+    #
+    #   * `AMAZON_MANAGED` – WorkSpaces applies the configuration's models,
+    #     connectors, contexts, and policies to the WorkSpace, and routes
+    #     the agent's model requests through the WorkSpaces gateway.
+    #
+    #   * `SELF_MANAGED` – You manage how the agent is configured and used,
+    #     and users sign in with the methods that you allow. WorkSpaces
+    #     stores the configuration but doesn't apply any of it or use the
+    #     WorkSpaces gateway. WorkSpaces that you create with this
+    #     configuration don't enforce its WorkSpace-enforced or
+    #     agent-enforced policies.
+    #
+    #   If you don't specify a management mode, the persona configuration
+    #   is `AMAZON_MANAGED`.
+    #
+    #   You can't change the management mode after you create the
+    #   configuration.
+    #   @return [String]
+    #
     # @!attribute [rw] tags
     #   The tags to add to the persona configuration.
     #   @return [Array<Types::Tag>]
@@ -2249,6 +2290,7 @@ module Aws::WorkSpaces
       :agentic_context_ids,
       :workspace_enforced_policy_id,
       :agent_enforced_policy_id,
+      :agentic_management_mode,
       :tags)
       SENSITIVE = []
       include Aws::Structure

@@ -1,6 +1,13 @@
 Unreleased Changes
 ------------------
 
+3.275.0 (2026-12-07)
+------------------
+
+* Feature - Updated Aws::STS::Client with the latest API changes.
+
+* Feature - AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
+
 3.274.0 (2026-12-04)
 ------------------
 
