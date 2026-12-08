@@ -14,6 +14,7 @@ module Aws::Athena
 
     include Seahorse::Model
 
+    AcceptRangesString = Shapes::StringShape.new(name: 'AcceptRangesString')
     AclConfiguration = Shapes::StructureShape.new(name: 'AclConfiguration')
     Age = Shapes::IntegerShape.new(name: 'Age')
     AllocatedDpusInteger = Shapes::IntegerShape.new(name: 'AllocatedDpusInteger')
@@ -65,7 +66,15 @@ module Aws::Athena
     ColumnList = Shapes::ListShape.new(name: 'ColumnList')
     ColumnNullable = Shapes::StringShape.new(name: 'ColumnNullable')
     CommentString = Shapes::StringShape.new(name: 'CommentString')
+    CompatibilityConfidence = Shapes::StringShape.new(name: 'CompatibilityConfidence')
+    CompatibilityContext = Shapes::StructureShape.new(name: 'CompatibilityContext')
+    CompatibilityId = Shapes::StringShape.new(name: 'CompatibilityId')
+    CompatibilityResult = Shapes::StructureShape.new(name: 'CompatibilityResult')
+    CompatibilityStatus = Shapes::StringShape.new(name: 'CompatibilityStatus')
+    CompatibilitySummaryString = Shapes::StringShape.new(name: 'CompatibilitySummaryString')
     ConnectionType = Shapes::StringShape.new(name: 'ConnectionType')
+    ContentRangeString = Shapes::StringShape.new(name: 'ContentRangeString')
+    ContentTypeString = Shapes::StringShape.new(name: 'ContentTypeString')
     CoordinatorDpuSize = Shapes::IntegerShape.new(name: 'CoordinatorDpuSize')
     CreateCapacityReservationInput = Shapes::StructureShape.new(name: 'CreateCapacityReservationInput')
     CreateCapacityReservationOutput = Shapes::StructureShape.new(name: 'CreateCapacityReservationOutput')
@@ -90,6 +99,8 @@ module Aws::Athena
     DataCatalogSummaryList = Shapes::ListShape.new(name: 'DataCatalogSummaryList')
     DataCatalogType = Shapes::StringShape.new(name: 'DataCatalogType')
     Database = Shapes::StructureShape.new(name: 'Database')
+    DatabaseAttributes = Shapes::StringShape.new(name: 'DatabaseAttributes')
+    DatabaseAttributesList = Shapes::ListShape.new(name: 'DatabaseAttributesList')
     DatabaseList = Shapes::ListShape.new(name: 'DatabaseList')
     DatabaseString = Shapes::StringShape.new(name: 'DatabaseString')
     Date = Shapes::TimestampShape.new(name: 'Date')
@@ -153,6 +164,8 @@ module Aws::Athena
     GetPreparedStatementOutput = Shapes::StructureShape.new(name: 'GetPreparedStatementOutput')
     GetQueryExecutionInput = Shapes::StructureShape.new(name: 'GetQueryExecutionInput')
     GetQueryExecutionOutput = Shapes::StructureShape.new(name: 'GetQueryExecutionOutput')
+    GetQueryResultStreamInput = Shapes::StructureShape.new(name: 'GetQueryResultStreamInput')
+    GetQueryResultStreamOutput = Shapes::StructureShape.new(name: 'GetQueryResultStreamOutput')
     GetQueryResultsInput = Shapes::StructureShape.new(name: 'GetQueryResultsInput')
     GetQueryResultsOutput = Shapes::StructureShape.new(name: 'GetQueryResultsOutput')
     GetQueryRuntimeStatisticsInput = Shapes::StructureShape.new(name: 'GetQueryRuntimeStatisticsInput')
@@ -250,6 +263,7 @@ module Aws::Athena
     MonitoringConfiguration = Shapes::StructureShape.new(name: 'MonitoringConfiguration')
     NameString = Shapes::StringShape.new(name: 'NameString')
     NamedQuery = Shapes::StructureShape.new(name: 'NamedQuery')
+    NamedQueryCompatibilityResult = Shapes::StructureShape.new(name: 'NamedQueryCompatibilityResult')
     NamedQueryDescriptionString = Shapes::StringShape.new(name: 'NamedQueryDescriptionString')
     NamedQueryId = Shapes::StringShape.new(name: 'NamedQueryId')
     NamedQueryIdList = Shapes::ListShape.new(name: 'NamedQueryIdList')
@@ -289,6 +303,8 @@ module Aws::Athena
     QueryStagePlanNodes = Shapes::ListShape.new(name: 'QueryStagePlanNodes')
     QueryStages = Shapes::ListShape.new(name: 'QueryStages')
     QueryString = Shapes::StringShape.new(name: 'QueryString')
+    RangeHeaderString = Shapes::StringShape.new(name: 'RangeHeaderString')
+    RangeNotSatisfiableException = Shapes::StructureShape.new(name: 'RangeNotSatisfiableException')
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
     ResultConfiguration = Shapes::StructureShape.new(name: 'ResultConfiguration')
     ResultConfigurationUpdates = Shapes::StructureShape.new(name: 'ResultConfigurationUpdates')
@@ -298,6 +314,7 @@ module Aws::Athena
     ResultReuseInformation = Shapes::StructureShape.new(name: 'ResultReuseInformation')
     ResultSet = Shapes::StructureShape.new(name: 'ResultSet')
     ResultSetMetadata = Shapes::StructureShape.new(name: 'ResultSetMetadata')
+    ResultsBlob = Shapes::BlobShape.new(name: 'ResultsBlob', streaming: true)
     RoleArn = Shapes::StringShape.new(name: 'RoleArn')
     Row = Shapes::StructureShape.new(name: 'Row')
     RowList = Shapes::ListShape.new(name: 'RowList')
@@ -334,6 +351,8 @@ module Aws::Athena
     SystemTableStatus = Shapes::StructureShape.new(name: 'SystemTableStatus')
     SystemTableStatusList = Shapes::ListShape.new(name: 'SystemTableStatusList')
     SystemTableType = Shapes::StringShape.new(name: 'SystemTableType')
+    TableAttributes = Shapes::StringShape.new(name: 'TableAttributes')
+    TableAttributesList = Shapes::ListShape.new(name: 'TableAttributesList')
     TableMetadata = Shapes::StructureShape.new(name: 'TableMetadata')
     TableMetadataList = Shapes::ListShape.new(name: 'TableMetadataList')
     TableTypeString = Shapes::StringShape.new(name: 'TableTypeString')
@@ -345,6 +364,7 @@ module Aws::Athena
     TagResourceOutput = Shapes::StructureShape.new(name: 'TagResourceOutput')
     TagValue = Shapes::StringShape.new(name: 'TagValue')
     TargetDpusInteger = Shapes::IntegerShape.new(name: 'TargetDpusInteger')
+    TargetQueryAttemptsList = Shapes::ListShape.new(name: 'TargetQueryAttemptsList')
     TerminateSessionRequest = Shapes::StructureShape.new(name: 'TerminateSessionRequest')
     TerminateSessionResponse = Shapes::StructureShape.new(name: 'TerminateSessionResponse')
     ThrottleReason = Shapes::StringShape.new(name: 'ThrottleReason')
@@ -411,7 +431,7 @@ module Aws::Athena
     BatchGetNamedQueryOutput.struct_class = Types::BatchGetNamedQueryOutput
 
     BatchGetPreparedStatementInput.add_member(:prepared_statement_names, Shapes::ShapeRef.new(shape: PreparedStatementNameList, required: true, location_name: "PreparedStatementNames"))
-    BatchGetPreparedStatementInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    BatchGetPreparedStatementInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     BatchGetPreparedStatementInput.struct_class = Types::BatchGetPreparedStatementInput
 
     BatchGetPreparedStatementOutput.add_member(:prepared_statements, Shapes::ShapeRef.new(shape: PreparedStatementDetailsList, location_name: "PreparedStatements"))
@@ -451,7 +471,7 @@ module Aws::Athena
 
     CalculationsList.member = Shapes::ShapeRef.new(shape: CalculationSummary)
 
-    CancelCapacityReservationInput.add_member(:name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location_name: "Name"))
+    CancelCapacityReservationInput.add_member(:name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location: "uri", location_name: "Name"))
     CancelCapacityReservationInput.struct_class = Types::CancelCapacityReservationInput
 
     CancelCapacityReservationOutput.struct_class = Types::CancelCapacityReservationOutput
@@ -515,6 +535,21 @@ module Aws::Athena
 
     ColumnList.member = Shapes::ShapeRef.new(shape: Column)
 
+    CompatibilityContext.add_member(:id, Shapes::ShapeRef.new(shape: CompatibilityId, location_name: "Id"))
+    CompatibilityContext.add_member(:source_query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, location_name: "SourceQueryExecutionId"))
+    CompatibilityContext.add_member(:source_work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location_name: "SourceWorkGroup"))
+    CompatibilityContext.struct_class = Types::CompatibilityContext
+
+    CompatibilityResult.add_member(:id, Shapes::ShapeRef.new(shape: CompatibilityId, location_name: "Id"))
+    CompatibilityResult.add_member(:target_query, Shapes::ShapeRef.new(shape: QueryString, location_name: "TargetQuery"))
+    CompatibilityResult.add_member(:status, Shapes::ShapeRef.new(shape: CompatibilityStatus, location_name: "Status"))
+    CompatibilityResult.add_member(:confidence, Shapes::ShapeRef.new(shape: CompatibilityConfidence, location_name: "Confidence"))
+    CompatibilityResult.add_member(:source_query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, location_name: "SourceQueryExecutionId"))
+    CompatibilityResult.add_member(:target_query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, location_name: "TargetQueryExecutionId"))
+    CompatibilityResult.add_member(:target_query_execution_attempts, Shapes::ShapeRef.new(shape: TargetQueryAttemptsList, location_name: "TargetQueryExecutionAttempts"))
+    CompatibilityResult.add_member(:result_summary, Shapes::ShapeRef.new(shape: CompatibilitySummaryString, location_name: "ResultSummary"))
+    CompatibilityResult.struct_class = Types::CompatibilityResult
+
     CreateCapacityReservationInput.add_member(:target_dpus, Shapes::ShapeRef.new(shape: TargetDpusInteger, required: true, location_name: "TargetDpus"))
     CreateCapacityReservationInput.add_member(:name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location_name: "Name"))
     CreateCapacityReservationInput.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
@@ -543,7 +578,7 @@ module Aws::Athena
     CreateNamedQueryOutput.add_member(:named_query_id, Shapes::ShapeRef.new(shape: NamedQueryId, location_name: "NamedQueryId"))
     CreateNamedQueryOutput.struct_class = Types::CreateNamedQueryOutput
 
-    CreateNotebookInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    CreateNotebookInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     CreateNotebookInput.add_member(:name, Shapes::ShapeRef.new(shape: NotebookName, required: true, location_name: "Name"))
     CreateNotebookInput.add_member(:client_request_token, Shapes::ShapeRef.new(shape: ClientRequestToken, location_name: "ClientRequestToken"))
     CreateNotebookInput.struct_class = Types::CreateNotebookInput
@@ -552,14 +587,14 @@ module Aws::Athena
     CreateNotebookOutput.struct_class = Types::CreateNotebookOutput
 
     CreatePreparedStatementInput.add_member(:statement_name, Shapes::ShapeRef.new(shape: StatementName, required: true, location_name: "StatementName"))
-    CreatePreparedStatementInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    CreatePreparedStatementInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     CreatePreparedStatementInput.add_member(:query_statement, Shapes::ShapeRef.new(shape: QueryString, required: true, location_name: "QueryStatement"))
     CreatePreparedStatementInput.add_member(:description, Shapes::ShapeRef.new(shape: DescriptionString, location_name: "Description"))
     CreatePreparedStatementInput.struct_class = Types::CreatePreparedStatementInput
 
     CreatePreparedStatementOutput.struct_class = Types::CreatePreparedStatementOutput
 
-    CreatePresignedNotebookUrlRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location_name: "SessionId"))
+    CreatePresignedNotebookUrlRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location: "uri", location_name: "SessionId"))
     CreatePresignedNotebookUrlRequest.struct_class = Types::CreatePresignedNotebookUrlRequest
 
     CreatePresignedNotebookUrlResponse.add_member(:notebook_url, Shapes::ShapeRef.new(shape: String, required: true, location_name: "NotebookUrl"))
@@ -613,46 +648,48 @@ module Aws::Athena
     Database.add_member(:parameters, Shapes::ShapeRef.new(shape: ParametersMap, location_name: "Parameters"))
     Database.struct_class = Types::Database
 
+    DatabaseAttributesList.member = Shapes::ShapeRef.new(shape: DatabaseAttributes)
+
     DatabaseList.member = Shapes::ShapeRef.new(shape: Database)
 
     Datum.add_member(:var_char_value, Shapes::ShapeRef.new(shape: datumString, location_name: "VarCharValue"))
     Datum.struct_class = Types::Datum
 
-    DeleteCapacityReservationInput.add_member(:name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location_name: "Name"))
+    DeleteCapacityReservationInput.add_member(:name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location: "uri", location_name: "Name"))
     DeleteCapacityReservationInput.struct_class = Types::DeleteCapacityReservationInput
 
     DeleteCapacityReservationOutput.struct_class = Types::DeleteCapacityReservationOutput
 
-    DeleteDataCatalogInput.add_member(:name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location_name: "Name"))
-    DeleteDataCatalogInput.add_member(:delete_catalog_only, Shapes::ShapeRef.new(shape: Boolean, location_name: "DeleteCatalogOnly"))
+    DeleteDataCatalogInput.add_member(:name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location: "uri", location_name: "Name"))
+    DeleteDataCatalogInput.add_member(:delete_catalog_only, Shapes::ShapeRef.new(shape: Boolean, location: "querystring", location_name: "DeleteCatalogOnly"))
     DeleteDataCatalogInput.struct_class = Types::DeleteDataCatalogInput
 
     DeleteDataCatalogOutput.add_member(:data_catalog, Shapes::ShapeRef.new(shape: DataCatalog, location_name: "DataCatalog"))
     DeleteDataCatalogOutput.struct_class = Types::DeleteDataCatalogOutput
 
-    DeleteNamedQueryInput.add_member(:named_query_id, Shapes::ShapeRef.new(shape: NamedQueryId, required: true, location_name: "NamedQueryId", metadata: {"idempotencyToken" => true}))
+    DeleteNamedQueryInput.add_member(:named_query_id, Shapes::ShapeRef.new(shape: NamedQueryId, required: true, location: "uri", location_name: "NamedQueryId", metadata: {"idempotencyToken" => true}))
     DeleteNamedQueryInput.struct_class = Types::DeleteNamedQueryInput
 
     DeleteNamedQueryOutput.struct_class = Types::DeleteNamedQueryOutput
 
-    DeleteNotebookInput.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location_name: "NotebookId"))
+    DeleteNotebookInput.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location: "uri", location_name: "NotebookId"))
     DeleteNotebookInput.struct_class = Types::DeleteNotebookInput
 
     DeleteNotebookOutput.struct_class = Types::DeleteNotebookOutput
 
-    DeletePreparedStatementInput.add_member(:statement_name, Shapes::ShapeRef.new(shape: StatementName, required: true, location_name: "StatementName"))
-    DeletePreparedStatementInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    DeletePreparedStatementInput.add_member(:statement_name, Shapes::ShapeRef.new(shape: StatementName, required: true, location: "uri", location_name: "StatementName"))
+    DeletePreparedStatementInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     DeletePreparedStatementInput.struct_class = Types::DeletePreparedStatementInput
 
     DeletePreparedStatementOutput.struct_class = Types::DeletePreparedStatementOutput
 
-    DeleteSystemTableConfigurationInput.add_member(:table_name, Shapes::ShapeRef.new(shape: SystemTableName, required: true, location_name: "TableName"))
+    DeleteSystemTableConfigurationInput.add_member(:table_name, Shapes::ShapeRef.new(shape: SystemTableName, required: true, location: "uri", location_name: "TableName"))
     DeleteSystemTableConfigurationInput.struct_class = Types::DeleteSystemTableConfigurationInput
 
     DeleteSystemTableConfigurationOutput.struct_class = Types::DeleteSystemTableConfigurationOutput
 
-    DeleteWorkGroupInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
-    DeleteWorkGroupInput.add_member(:recursive_delete_option, Shapes::ShapeRef.new(shape: BoxedBoolean, location_name: "RecursiveDeleteOption"))
+    DeleteWorkGroupInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
+    DeleteWorkGroupInput.add_member(:recursive_delete_option, Shapes::ShapeRef.new(shape: BoxedBoolean, location: "querystring", location_name: "RecursiveDeleteOption"))
     DeleteWorkGroupInput.struct_class = Types::DeleteWorkGroupInput
 
     DeleteWorkGroupOutput.struct_class = Types::DeleteWorkGroupOutput
@@ -687,7 +724,7 @@ module Aws::Athena
 
     ExecutorsSummaryList.member = Shapes::ShapeRef.new(shape: ExecutorsSummary)
 
-    ExportNotebookInput.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location_name: "NotebookId"))
+    ExportNotebookInput.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location: "uri", location_name: "NotebookId"))
     ExportNotebookInput.struct_class = Types::ExportNotebookInput
 
     ExportNotebookOutput.add_member(:notebook_metadata, Shapes::ShapeRef.new(shape: NotebookMetadata, location_name: "NotebookMetadata"))
@@ -697,13 +734,13 @@ module Aws::Athena
     FilterDefinition.add_member(:name, Shapes::ShapeRef.new(shape: NotebookName, location_name: "Name"))
     FilterDefinition.struct_class = Types::FilterDefinition
 
-    GetCalculationExecutionCodeRequest.add_member(:calculation_execution_id, Shapes::ShapeRef.new(shape: CalculationExecutionId, required: true, location_name: "CalculationExecutionId"))
+    GetCalculationExecutionCodeRequest.add_member(:calculation_execution_id, Shapes::ShapeRef.new(shape: CalculationExecutionId, required: true, location: "uri", location_name: "CalculationExecutionId"))
     GetCalculationExecutionCodeRequest.struct_class = Types::GetCalculationExecutionCodeRequest
 
     GetCalculationExecutionCodeResponse.add_member(:code_block, Shapes::ShapeRef.new(shape: CodeBlock, location_name: "CodeBlock"))
     GetCalculationExecutionCodeResponse.struct_class = Types::GetCalculationExecutionCodeResponse
 
-    GetCalculationExecutionRequest.add_member(:calculation_execution_id, Shapes::ShapeRef.new(shape: CalculationExecutionId, required: true, location_name: "CalculationExecutionId"))
+    GetCalculationExecutionRequest.add_member(:calculation_execution_id, Shapes::ShapeRef.new(shape: CalculationExecutionId, required: true, location: "uri", location_name: "CalculationExecutionId"))
     GetCalculationExecutionRequest.struct_class = Types::GetCalculationExecutionRequest
 
     GetCalculationExecutionResponse.add_member(:calculation_execution_id, Shapes::ShapeRef.new(shape: CalculationExecutionId, location_name: "CalculationExecutionId"))
@@ -715,69 +752,81 @@ module Aws::Athena
     GetCalculationExecutionResponse.add_member(:result, Shapes::ShapeRef.new(shape: CalculationResult, location_name: "Result"))
     GetCalculationExecutionResponse.struct_class = Types::GetCalculationExecutionResponse
 
-    GetCalculationExecutionStatusRequest.add_member(:calculation_execution_id, Shapes::ShapeRef.new(shape: CalculationExecutionId, required: true, location_name: "CalculationExecutionId"))
+    GetCalculationExecutionStatusRequest.add_member(:calculation_execution_id, Shapes::ShapeRef.new(shape: CalculationExecutionId, required: true, location: "uri", location_name: "CalculationExecutionId"))
     GetCalculationExecutionStatusRequest.struct_class = Types::GetCalculationExecutionStatusRequest
 
     GetCalculationExecutionStatusResponse.add_member(:status, Shapes::ShapeRef.new(shape: CalculationStatus, location_name: "Status"))
     GetCalculationExecutionStatusResponse.add_member(:statistics, Shapes::ShapeRef.new(shape: CalculationStatistics, location_name: "Statistics"))
     GetCalculationExecutionStatusResponse.struct_class = Types::GetCalculationExecutionStatusResponse
 
-    GetCapacityAssignmentConfigurationInput.add_member(:capacity_reservation_name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location_name: "CapacityReservationName"))
+    GetCapacityAssignmentConfigurationInput.add_member(:capacity_reservation_name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location: "uri", location_name: "CapacityReservationName"))
     GetCapacityAssignmentConfigurationInput.struct_class = Types::GetCapacityAssignmentConfigurationInput
 
     GetCapacityAssignmentConfigurationOutput.add_member(:capacity_assignment_configuration, Shapes::ShapeRef.new(shape: CapacityAssignmentConfiguration, required: true, location_name: "CapacityAssignmentConfiguration"))
     GetCapacityAssignmentConfigurationOutput.struct_class = Types::GetCapacityAssignmentConfigurationOutput
 
-    GetCapacityReservationInput.add_member(:name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location_name: "Name"))
+    GetCapacityReservationInput.add_member(:name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location: "uri", location_name: "Name"))
     GetCapacityReservationInput.struct_class = Types::GetCapacityReservationInput
 
     GetCapacityReservationOutput.add_member(:capacity_reservation, Shapes::ShapeRef.new(shape: CapacityReservation, required: true, location_name: "CapacityReservation"))
     GetCapacityReservationOutput.struct_class = Types::GetCapacityReservationOutput
 
-    GetDataCatalogInput.add_member(:name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location_name: "Name"))
-    GetDataCatalogInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location_name: "WorkGroup"))
+    GetDataCatalogInput.add_member(:name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location: "uri", location_name: "Name"))
+    GetDataCatalogInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location: "querystring", location_name: "WorkGroup"))
     GetDataCatalogInput.struct_class = Types::GetDataCatalogInput
 
     GetDataCatalogOutput.add_member(:data_catalog, Shapes::ShapeRef.new(shape: DataCatalog, location_name: "DataCatalog"))
     GetDataCatalogOutput.struct_class = Types::GetDataCatalogOutput
 
-    GetDatabaseInput.add_member(:catalog_name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location_name: "CatalogName"))
-    GetDatabaseInput.add_member(:database_name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "DatabaseName"))
-    GetDatabaseInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location_name: "WorkGroup"))
+    GetDatabaseInput.add_member(:catalog_name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location: "uri", location_name: "CatalogName"))
+    GetDatabaseInput.add_member(:database_name, Shapes::ShapeRef.new(shape: NameString, required: true, location: "uri", location_name: "DatabaseName"))
+    GetDatabaseInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location: "querystring", location_name: "WorkGroup"))
     GetDatabaseInput.struct_class = Types::GetDatabaseInput
 
     GetDatabaseOutput.add_member(:database, Shapes::ShapeRef.new(shape: Database, location_name: "Database"))
     GetDatabaseOutput.struct_class = Types::GetDatabaseOutput
 
-    GetNamedQueryInput.add_member(:named_query_id, Shapes::ShapeRef.new(shape: NamedQueryId, required: true, location_name: "NamedQueryId"))
+    GetNamedQueryInput.add_member(:named_query_id, Shapes::ShapeRef.new(shape: NamedQueryId, required: true, location: "uri", location_name: "NamedQueryId"))
     GetNamedQueryInput.struct_class = Types::GetNamedQueryInput
 
     GetNamedQueryOutput.add_member(:named_query, Shapes::ShapeRef.new(shape: NamedQuery, location_name: "NamedQuery"))
     GetNamedQueryOutput.struct_class = Types::GetNamedQueryOutput
 
-    GetNotebookMetadataInput.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location_name: "NotebookId"))
+    GetNotebookMetadataInput.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location: "uri", location_name: "NotebookId"))
     GetNotebookMetadataInput.struct_class = Types::GetNotebookMetadataInput
 
     GetNotebookMetadataOutput.add_member(:notebook_metadata, Shapes::ShapeRef.new(shape: NotebookMetadata, location_name: "NotebookMetadata"))
     GetNotebookMetadataOutput.struct_class = Types::GetNotebookMetadataOutput
 
-    GetPreparedStatementInput.add_member(:statement_name, Shapes::ShapeRef.new(shape: StatementName, required: true, location_name: "StatementName"))
-    GetPreparedStatementInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    GetPreparedStatementInput.add_member(:statement_name, Shapes::ShapeRef.new(shape: StatementName, required: true, location: "uri", location_name: "StatementName"))
+    GetPreparedStatementInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     GetPreparedStatementInput.struct_class = Types::GetPreparedStatementInput
 
     GetPreparedStatementOutput.add_member(:prepared_statement, Shapes::ShapeRef.new(shape: PreparedStatement, location_name: "PreparedStatement"))
     GetPreparedStatementOutput.struct_class = Types::GetPreparedStatementOutput
 
-    GetQueryExecutionInput.add_member(:query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, required: true, location_name: "QueryExecutionId"))
+    GetQueryExecutionInput.add_member(:query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, required: true, location: "uri", location_name: "QueryExecutionId"))
     GetQueryExecutionInput.struct_class = Types::GetQueryExecutionInput
 
     GetQueryExecutionOutput.add_member(:query_execution, Shapes::ShapeRef.new(shape: QueryExecution, location_name: "QueryExecution"))
     GetQueryExecutionOutput.struct_class = Types::GetQueryExecutionOutput
 
-    GetQueryResultsInput.add_member(:query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, required: true, location_name: "QueryExecutionId"))
-    GetQueryResultsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    GetQueryResultsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxQueryResults, location_name: "MaxResults"))
-    GetQueryResultsInput.add_member(:query_result_type, Shapes::ShapeRef.new(shape: QueryResultType, location_name: "QueryResultType"))
+    GetQueryResultStreamInput.add_member(:query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, required: true, location: "uri", location_name: "QueryExecutionId"))
+    GetQueryResultStreamInput.add_member(:range, Shapes::ShapeRef.new(shape: RangeHeaderString, location: "header", location_name: "Range"))
+    GetQueryResultStreamInput.struct_class = Types::GetQueryResultStreamInput
+
+    GetQueryResultStreamOutput.add_member(:body, Shapes::ShapeRef.new(shape: ResultsBlob, required: true, location_name: "Body"))
+    GetQueryResultStreamOutput.add_member(:content_type, Shapes::ShapeRef.new(shape: ContentTypeString, location: "header", location_name: "Content-Type"))
+    GetQueryResultStreamOutput.add_member(:content_range, Shapes::ShapeRef.new(shape: ContentRangeString, location: "header", location_name: "Content-Range"))
+    GetQueryResultStreamOutput.add_member(:accept_ranges, Shapes::ShapeRef.new(shape: AcceptRangesString, location: "header", location_name: "Accept-Ranges"))
+    GetQueryResultStreamOutput.struct_class = Types::GetQueryResultStreamOutput
+    GetQueryResultStreamOutput[:payload] = :body
+    GetQueryResultStreamOutput[:payload_member] = GetQueryResultStreamOutput.member(:body)
+
+    GetQueryResultsInput.add_member(:query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, required: true, location: "uri", location_name: "QueryExecutionId"))
+    GetQueryResultsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    GetQueryResultsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxQueryResults, location: "querystring", location_name: "MaxResults"))
+    GetQueryResultsInput.add_member(:query_result_type, Shapes::ShapeRef.new(shape: QueryResultType, location: "querystring", location_name: "QueryResultType"))
     GetQueryResultsInput.struct_class = Types::GetQueryResultsInput
 
     GetQueryResultsOutput.add_member(:update_count, Shapes::ShapeRef.new(shape: Long, location_name: "UpdateCount"))
@@ -785,19 +834,19 @@ module Aws::Athena
     GetQueryResultsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     GetQueryResultsOutput.struct_class = Types::GetQueryResultsOutput
 
-    GetQueryRuntimeStatisticsInput.add_member(:query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, required: true, location_name: "QueryExecutionId"))
+    GetQueryRuntimeStatisticsInput.add_member(:query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, required: true, location: "uri", location_name: "QueryExecutionId"))
     GetQueryRuntimeStatisticsInput.struct_class = Types::GetQueryRuntimeStatisticsInput
 
     GetQueryRuntimeStatisticsOutput.add_member(:query_runtime_statistics, Shapes::ShapeRef.new(shape: QueryRuntimeStatistics, location_name: "QueryRuntimeStatistics"))
     GetQueryRuntimeStatisticsOutput.struct_class = Types::GetQueryRuntimeStatisticsOutput
 
-    GetResourceDashboardRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location_name: "ResourceARN"))
+    GetResourceDashboardRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location: "uri", location_name: "ResourceARN"))
     GetResourceDashboardRequest.struct_class = Types::GetResourceDashboardRequest
 
     GetResourceDashboardResponse.add_member(:url, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Url"))
     GetResourceDashboardResponse.struct_class = Types::GetResourceDashboardResponse
 
-    GetSessionEndpointRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location_name: "SessionId"))
+    GetSessionEndpointRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location: "uri", location_name: "SessionId"))
     GetSessionEndpointRequest.struct_class = Types::GetSessionEndpointRequest
 
     GetSessionEndpointResponse.add_member(:endpoint_url, Shapes::ShapeRef.new(shape: String, required: true, location_name: "EndpointUrl"))
@@ -805,7 +854,7 @@ module Aws::Athena
     GetSessionEndpointResponse.add_member(:auth_token_expiration_time, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "AuthTokenExpirationTime"))
     GetSessionEndpointResponse.struct_class = Types::GetSessionEndpointResponse
 
-    GetSessionRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location_name: "SessionId"))
+    GetSessionRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location: "uri", location_name: "SessionId"))
     GetSessionRequest.struct_class = Types::GetSessionRequest
 
     GetSessionResponse.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, location_name: "SessionId"))
@@ -820,14 +869,14 @@ module Aws::Athena
     GetSessionResponse.add_member(:statistics, Shapes::ShapeRef.new(shape: SessionStatistics, location_name: "Statistics"))
     GetSessionResponse.struct_class = Types::GetSessionResponse
 
-    GetSessionStatusRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location_name: "SessionId"))
+    GetSessionStatusRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location: "uri", location_name: "SessionId"))
     GetSessionStatusRequest.struct_class = Types::GetSessionStatusRequest
 
     GetSessionStatusResponse.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, location_name: "SessionId"))
     GetSessionStatusResponse.add_member(:status, Shapes::ShapeRef.new(shape: SessionStatus, location_name: "Status"))
     GetSessionStatusResponse.struct_class = Types::GetSessionStatusResponse
 
-    GetSystemTableConfigurationInput.add_member(:table_name, Shapes::ShapeRef.new(shape: SystemTableName, required: true, location_name: "TableName"))
+    GetSystemTableConfigurationInput.add_member(:table_name, Shapes::ShapeRef.new(shape: SystemTableName, required: true, location: "uri", location_name: "TableName"))
     GetSystemTableConfigurationInput.struct_class = Types::GetSystemTableConfigurationInput
 
     GetSystemTableConfigurationOutput.add_member(:table_name, Shapes::ShapeRef.new(shape: SystemTableName, location_name: "TableName"))
@@ -836,16 +885,16 @@ module Aws::Athena
     GetSystemTableConfigurationOutput.add_member(:last_modified_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedAt"))
     GetSystemTableConfigurationOutput.struct_class = Types::GetSystemTableConfigurationOutput
 
-    GetTableMetadataInput.add_member(:catalog_name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location_name: "CatalogName"))
-    GetTableMetadataInput.add_member(:database_name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "DatabaseName"))
-    GetTableMetadataInput.add_member(:table_name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "TableName"))
-    GetTableMetadataInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location_name: "WorkGroup"))
+    GetTableMetadataInput.add_member(:catalog_name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location: "uri", location_name: "CatalogName"))
+    GetTableMetadataInput.add_member(:database_name, Shapes::ShapeRef.new(shape: NameString, required: true, location: "uri", location_name: "DatabaseName"))
+    GetTableMetadataInput.add_member(:table_name, Shapes::ShapeRef.new(shape: NameString, required: true, location: "uri", location_name: "TableName"))
+    GetTableMetadataInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location: "querystring", location_name: "WorkGroup"))
     GetTableMetadataInput.struct_class = Types::GetTableMetadataInput
 
     GetTableMetadataOutput.add_member(:table_metadata, Shapes::ShapeRef.new(shape: TableMetadata, location_name: "TableMetadata"))
     GetTableMetadataOutput.struct_class = Types::GetTableMetadataOutput
 
-    GetWorkGroupInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    GetWorkGroupInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     GetWorkGroupInput.struct_class = Types::GetWorkGroupInput
 
     GetWorkGroupOutput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroup, location_name: "WorkGroup"))
@@ -855,7 +904,7 @@ module Aws::Athena
     IdentityCenterConfiguration.add_member(:identity_center_instance_arn, Shapes::ShapeRef.new(shape: IdentityCenterInstanceArn, location_name: "IdentityCenterInstanceArn"))
     IdentityCenterConfiguration.struct_class = Types::IdentityCenterConfiguration
 
-    ImportNotebookInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    ImportNotebookInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     ImportNotebookInput.add_member(:name, Shapes::ShapeRef.new(shape: NotebookName, required: true, location_name: "Name"))
     ImportNotebookInput.add_member(:payload, Shapes::ShapeRef.new(shape: Payload, location_name: "Payload"))
     ImportNotebookInput.add_member(:type, Shapes::ShapeRef.new(shape: NotebookType, required: true, location_name: "Type"))
@@ -873,63 +922,64 @@ module Aws::Athena
     InvalidRequestException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
     InvalidRequestException.struct_class = Types::InvalidRequestException
 
-    ListApplicationDPUSizesInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxApplicationDPUSizesCount, location_name: "MaxResults"))
-    ListApplicationDPUSizesInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
+    ListApplicationDPUSizesInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxApplicationDPUSizesCount, location: "querystring", location_name: "MaxResults"))
+    ListApplicationDPUSizesInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
     ListApplicationDPUSizesInput.struct_class = Types::ListApplicationDPUSizesInput
 
     ListApplicationDPUSizesOutput.add_member(:application_dpu_sizes, Shapes::ShapeRef.new(shape: ApplicationDPUSizesList, location_name: "ApplicationDPUSizes"))
     ListApplicationDPUSizesOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListApplicationDPUSizesOutput.struct_class = Types::ListApplicationDPUSizesOutput
 
-    ListCalculationExecutionsRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location_name: "SessionId"))
-    ListCalculationExecutionsRequest.add_member(:state_filter, Shapes::ShapeRef.new(shape: CalculationExecutionState, location_name: "StateFilter"))
-    ListCalculationExecutionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxCalculationsCount, location_name: "MaxResults"))
-    ListCalculationExecutionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: SessionManagerToken, location_name: "NextToken"))
+    ListCalculationExecutionsRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location: "uri", location_name: "SessionId"))
+    ListCalculationExecutionsRequest.add_member(:state_filter, Shapes::ShapeRef.new(shape: CalculationExecutionState, location: "querystring", location_name: "StateFilter"))
+    ListCalculationExecutionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxCalculationsCount, location: "querystring", location_name: "MaxResults"))
+    ListCalculationExecutionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: SessionManagerToken, location: "querystring", location_name: "NextToken"))
     ListCalculationExecutionsRequest.struct_class = Types::ListCalculationExecutionsRequest
 
     ListCalculationExecutionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: SessionManagerToken, location_name: "NextToken"))
     ListCalculationExecutionsResponse.add_member(:calculations, Shapes::ShapeRef.new(shape: CalculationsList, location_name: "Calculations"))
     ListCalculationExecutionsResponse.struct_class = Types::ListCalculationExecutionsResponse
 
-    ListCapacityReservationsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListCapacityReservationsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxCapacityReservationsCount, location_name: "MaxResults"))
+    ListCapacityReservationsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListCapacityReservationsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxCapacityReservationsCount, location: "querystring", location_name: "MaxResults"))
     ListCapacityReservationsInput.struct_class = Types::ListCapacityReservationsInput
 
     ListCapacityReservationsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListCapacityReservationsOutput.add_member(:capacity_reservations, Shapes::ShapeRef.new(shape: CapacityReservationsList, required: true, location_name: "CapacityReservations"))
     ListCapacityReservationsOutput.struct_class = Types::ListCapacityReservationsOutput
 
-    ListDataCatalogsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListDataCatalogsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxDataCatalogsCount, location_name: "MaxResults"))
-    ListDataCatalogsInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location_name: "WorkGroup"))
+    ListDataCatalogsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListDataCatalogsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxDataCatalogsCount, location: "querystring", location_name: "MaxResults"))
+    ListDataCatalogsInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location: "querystring", location_name: "WorkGroup"))
     ListDataCatalogsInput.struct_class = Types::ListDataCatalogsInput
 
     ListDataCatalogsOutput.add_member(:data_catalogs_summary, Shapes::ShapeRef.new(shape: DataCatalogSummaryList, location_name: "DataCatalogsSummary"))
     ListDataCatalogsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListDataCatalogsOutput.struct_class = Types::ListDataCatalogsOutput
 
-    ListDatabasesInput.add_member(:catalog_name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location_name: "CatalogName"))
-    ListDatabasesInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListDatabasesInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxDatabasesCount, location_name: "MaxResults"))
-    ListDatabasesInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location_name: "WorkGroup"))
+    ListDatabasesInput.add_member(:catalog_name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location: "uri", location_name: "CatalogName"))
+    ListDatabasesInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListDatabasesInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxDatabasesCount, location: "querystring", location_name: "MaxResults"))
+    ListDatabasesInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location: "querystring", location_name: "WorkGroup"))
+    ListDatabasesInput.add_member(:attributes_to_get, Shapes::ShapeRef.new(shape: DatabaseAttributesList, location: "querystring", location_name: "AttributesToGet"))
     ListDatabasesInput.struct_class = Types::ListDatabasesInput
 
     ListDatabasesOutput.add_member(:database_list, Shapes::ShapeRef.new(shape: DatabaseList, location_name: "DatabaseList"))
     ListDatabasesOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListDatabasesOutput.struct_class = Types::ListDatabasesOutput
 
-    ListEngineVersionsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListEngineVersionsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxEngineVersionsCount, location_name: "MaxResults"))
+    ListEngineVersionsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListEngineVersionsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxEngineVersionsCount, location: "querystring", location_name: "MaxResults"))
     ListEngineVersionsInput.struct_class = Types::ListEngineVersionsInput
 
     ListEngineVersionsOutput.add_member(:engine_versions, Shapes::ShapeRef.new(shape: EngineVersionsList, location_name: "EngineVersions"))
     ListEngineVersionsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListEngineVersionsOutput.struct_class = Types::ListEngineVersionsOutput
 
-    ListExecutorsRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location_name: "SessionId"))
-    ListExecutorsRequest.add_member(:executor_state_filter, Shapes::ShapeRef.new(shape: ExecutorState, location_name: "ExecutorStateFilter"))
-    ListExecutorsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxListExecutorsCount, location_name: "MaxResults"))
-    ListExecutorsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: SessionManagerToken, location_name: "NextToken"))
+    ListExecutorsRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location: "uri", location_name: "SessionId"))
+    ListExecutorsRequest.add_member(:executor_state_filter, Shapes::ShapeRef.new(shape: ExecutorState, location: "querystring", location_name: "ExecutorStateFilter"))
+    ListExecutorsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxListExecutorsCount, location: "querystring", location_name: "MaxResults"))
+    ListExecutorsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: SessionManagerToken, location: "querystring", location_name: "NextToken"))
     ListExecutorsRequest.struct_class = Types::ListExecutorsRequest
 
     ListExecutorsResponse.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location_name: "SessionId"))
@@ -937,9 +987,9 @@ module Aws::Athena
     ListExecutorsResponse.add_member(:executors_summary, Shapes::ShapeRef.new(shape: ExecutorsSummaryList, location_name: "ExecutorsSummary"))
     ListExecutorsResponse.struct_class = Types::ListExecutorsResponse
 
-    ListNamedQueriesInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListNamedQueriesInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxNamedQueriesCount, location_name: "MaxResults"))
-    ListNamedQueriesInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location_name: "WorkGroup"))
+    ListNamedQueriesInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListNamedQueriesInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxNamedQueriesCount, location: "querystring", location_name: "MaxResults"))
+    ListNamedQueriesInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location: "querystring", location_name: "WorkGroup"))
     ListNamedQueriesInput.struct_class = Types::ListNamedQueriesInput
 
     ListNamedQueriesOutput.add_member(:named_query_ids, Shapes::ShapeRef.new(shape: NamedQueryIdList, location_name: "NamedQueryIds"))
@@ -949,81 +999,82 @@ module Aws::Athena
     ListNotebookMetadataInput.add_member(:filters, Shapes::ShapeRef.new(shape: FilterDefinition, location_name: "Filters"))
     ListNotebookMetadataInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListNotebookMetadataInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxNotebooksCount, location_name: "MaxResults"))
-    ListNotebookMetadataInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    ListNotebookMetadataInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     ListNotebookMetadataInput.struct_class = Types::ListNotebookMetadataInput
 
     ListNotebookMetadataOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListNotebookMetadataOutput.add_member(:notebook_metadata_list, Shapes::ShapeRef.new(shape: NotebookMetadataArray, location_name: "NotebookMetadataList"))
     ListNotebookMetadataOutput.struct_class = Types::ListNotebookMetadataOutput
 
-    ListNotebookSessionsRequest.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location_name: "NotebookId"))
-    ListNotebookSessionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxSessionsCount, location_name: "MaxResults"))
-    ListNotebookSessionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
+    ListNotebookSessionsRequest.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location: "uri", location_name: "NotebookId"))
+    ListNotebookSessionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxSessionsCount, location: "querystring", location_name: "MaxResults"))
+    ListNotebookSessionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
     ListNotebookSessionsRequest.struct_class = Types::ListNotebookSessionsRequest
 
     ListNotebookSessionsResponse.add_member(:notebook_sessions_list, Shapes::ShapeRef.new(shape: NotebookSessionsList, required: true, location_name: "NotebookSessionsList"))
     ListNotebookSessionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListNotebookSessionsResponse.struct_class = Types::ListNotebookSessionsResponse
 
-    ListPreparedStatementsInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
-    ListPreparedStatementsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListPreparedStatementsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxPreparedStatementsCount, location_name: "MaxResults"))
+    ListPreparedStatementsInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
+    ListPreparedStatementsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListPreparedStatementsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxPreparedStatementsCount, location: "querystring", location_name: "MaxResults"))
     ListPreparedStatementsInput.struct_class = Types::ListPreparedStatementsInput
 
     ListPreparedStatementsOutput.add_member(:prepared_statements, Shapes::ShapeRef.new(shape: PreparedStatementsList, location_name: "PreparedStatements"))
     ListPreparedStatementsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListPreparedStatementsOutput.struct_class = Types::ListPreparedStatementsOutput
 
-    ListQueryExecutionsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListQueryExecutionsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxQueryExecutionsCount, location_name: "MaxResults"))
-    ListQueryExecutionsInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location_name: "WorkGroup"))
+    ListQueryExecutionsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListQueryExecutionsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxQueryExecutionsCount, location: "querystring", location_name: "MaxResults"))
+    ListQueryExecutionsInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location: "querystring", location_name: "WorkGroup"))
     ListQueryExecutionsInput.struct_class = Types::ListQueryExecutionsInput
 
     ListQueryExecutionsOutput.add_member(:query_execution_ids, Shapes::ShapeRef.new(shape: QueryExecutionIdList, location_name: "QueryExecutionIds"))
     ListQueryExecutionsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListQueryExecutionsOutput.struct_class = Types::ListQueryExecutionsOutput
 
-    ListSessionsRequest.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
-    ListSessionsRequest.add_member(:state_filter, Shapes::ShapeRef.new(shape: SessionState, location_name: "StateFilter"))
-    ListSessionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxSessionsCount, location_name: "MaxResults"))
-    ListSessionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: SessionManagerToken, location_name: "NextToken"))
+    ListSessionsRequest.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
+    ListSessionsRequest.add_member(:state_filter, Shapes::ShapeRef.new(shape: SessionState, location: "querystring", location_name: "StateFilter"))
+    ListSessionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxSessionsCount, location: "querystring", location_name: "MaxResults"))
+    ListSessionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: SessionManagerToken, location: "querystring", location_name: "NextToken"))
     ListSessionsRequest.struct_class = Types::ListSessionsRequest
 
     ListSessionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: SessionManagerToken, location_name: "NextToken"))
     ListSessionsResponse.add_member(:sessions, Shapes::ShapeRef.new(shape: SessionsList, location_name: "Sessions"))
     ListSessionsResponse.struct_class = Types::ListSessionsResponse
 
-    ListSystemTableStatusesInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListSystemTableStatusesInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxSystemTableStatusesCount, location_name: "MaxResults"))
+    ListSystemTableStatusesInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListSystemTableStatusesInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxSystemTableStatusesCount, location: "querystring", location_name: "MaxResults"))
     ListSystemTableStatusesInput.struct_class = Types::ListSystemTableStatusesInput
 
     ListSystemTableStatusesOutput.add_member(:items, Shapes::ShapeRef.new(shape: SystemTableStatusList, required: true, location_name: "Items"))
     ListSystemTableStatusesOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListSystemTableStatusesOutput.struct_class = Types::ListSystemTableStatusesOutput
 
-    ListTableMetadataInput.add_member(:catalog_name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location_name: "CatalogName"))
-    ListTableMetadataInput.add_member(:database_name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "DatabaseName"))
-    ListTableMetadataInput.add_member(:expression, Shapes::ShapeRef.new(shape: ExpressionString, location_name: "Expression"))
-    ListTableMetadataInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListTableMetadataInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxTableMetadataCount, location_name: "MaxResults"))
-    ListTableMetadataInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location_name: "WorkGroup"))
+    ListTableMetadataInput.add_member(:catalog_name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location: "uri", location_name: "CatalogName"))
+    ListTableMetadataInput.add_member(:database_name, Shapes::ShapeRef.new(shape: NameString, required: true, location: "uri", location_name: "DatabaseName"))
+    ListTableMetadataInput.add_member(:expression, Shapes::ShapeRef.new(shape: ExpressionString, location: "querystring", location_name: "Expression"))
+    ListTableMetadataInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListTableMetadataInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxTableMetadataCount, location: "querystring", location_name: "MaxResults"))
+    ListTableMetadataInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location: "querystring", location_name: "WorkGroup"))
+    ListTableMetadataInput.add_member(:attributes_to_get, Shapes::ShapeRef.new(shape: TableAttributesList, location: "querystring", location_name: "AttributesToGet"))
     ListTableMetadataInput.struct_class = Types::ListTableMetadataInput
 
     ListTableMetadataOutput.add_member(:table_metadata_list, Shapes::ShapeRef.new(shape: TableMetadataList, location_name: "TableMetadataList"))
     ListTableMetadataOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListTableMetadataOutput.struct_class = Types::ListTableMetadataOutput
 
-    ListTagsForResourceInput.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location_name: "ResourceARN"))
-    ListTagsForResourceInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListTagsForResourceInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxTagsCount, location_name: "MaxResults"))
+    ListTagsForResourceInput.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location: "uri", location_name: "ResourceARN"))
+    ListTagsForResourceInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListTagsForResourceInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxTagsCount, location: "querystring", location_name: "MaxResults"))
     ListTagsForResourceInput.struct_class = Types::ListTagsForResourceInput
 
     ListTagsForResourceOutput.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
     ListTagsForResourceOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
     ListTagsForResourceOutput.struct_class = Types::ListTagsForResourceOutput
 
-    ListWorkGroupsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location_name: "NextToken"))
-    ListWorkGroupsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxWorkGroupsCount, location_name: "MaxResults"))
+    ListWorkGroupsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: Token, location: "querystring", location_name: "NextToken"))
+    ListWorkGroupsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxWorkGroupsCount, location: "querystring", location_name: "MaxResults"))
     ListWorkGroupsInput.struct_class = Types::ListWorkGroupsInput
 
     ListWorkGroupsOutput.add_member(:work_groups, Shapes::ShapeRef.new(shape: WorkGroupsList, location_name: "WorkGroups"))
@@ -1065,7 +1116,15 @@ module Aws::Athena
     NamedQuery.add_member(:query_string, Shapes::ShapeRef.new(shape: QueryString, required: true, location_name: "QueryString"))
     NamedQuery.add_member(:named_query_id, Shapes::ShapeRef.new(shape: NamedQueryId, location_name: "NamedQueryId"))
     NamedQuery.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, location_name: "WorkGroup"))
+    NamedQuery.add_member(:compatibility_result, Shapes::ShapeRef.new(shape: NamedQueryCompatibilityResult, location_name: "CompatibilityResult"))
     NamedQuery.struct_class = Types::NamedQuery
+
+    NamedQueryCompatibilityResult.add_member(:id, Shapes::ShapeRef.new(shape: CompatibilityId, location_name: "Id"))
+    NamedQueryCompatibilityResult.add_member(:target_query, Shapes::ShapeRef.new(shape: QueryString, location_name: "TargetQuery"))
+    NamedQueryCompatibilityResult.add_member(:status, Shapes::ShapeRef.new(shape: CompatibilityStatus, location_name: "Status"))
+    NamedQueryCompatibilityResult.add_member(:confidence, Shapes::ShapeRef.new(shape: CompatibilityConfidence, location_name: "Confidence"))
+    NamedQueryCompatibilityResult.add_member(:result_summary, Shapes::ShapeRef.new(shape: CompatibilitySummaryString, location_name: "ResultSummary"))
+    NamedQueryCompatibilityResult.struct_class = Types::NamedQueryCompatibilityResult
 
     NamedQueryIdList.member = Shapes::ShapeRef.new(shape: NamedQueryId)
 
@@ -1107,7 +1166,7 @@ module Aws::Athena
 
     PreparedStatementsList.member = Shapes::ShapeRef.new(shape: PreparedStatementSummary)
 
-    PutCapacityAssignmentConfigurationInput.add_member(:capacity_reservation_name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location_name: "CapacityReservationName"))
+    PutCapacityAssignmentConfigurationInput.add_member(:capacity_reservation_name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location: "uri", location_name: "CapacityReservationName"))
     PutCapacityAssignmentConfigurationInput.add_member(:capacity_assignments, Shapes::ShapeRef.new(shape: CapacityAssignmentsList, required: true, location_name: "CapacityAssignments"))
     PutCapacityAssignmentConfigurationInput.struct_class = Types::PutCapacityAssignmentConfigurationInput
 
@@ -1127,6 +1186,9 @@ module Aws::Athena
     QueryExecution.add_member(:execution_parameters, Shapes::ShapeRef.new(shape: ExecutionParameters, location_name: "ExecutionParameters"))
     QueryExecution.add_member(:substatement_type, Shapes::ShapeRef.new(shape: String, location_name: "SubstatementType"))
     QueryExecution.add_member(:query_results_s3_access_grants_configuration, Shapes::ShapeRef.new(shape: QueryResultsS3AccessGrantsConfiguration, location_name: "QueryResultsS3AccessGrantsConfiguration"))
+    QueryExecution.add_member(:engine_configuration, Shapes::ShapeRef.new(shape: EngineConfiguration, location_name: "EngineConfiguration"))
+    QueryExecution.add_member(:compatibility_result, Shapes::ShapeRef.new(shape: CompatibilityResult, location_name: "CompatibilityResult"))
+    QueryExecution.add_member(:compatibility_context, Shapes::ShapeRef.new(shape: CompatibilityContext, location_name: "CompatibilityContext"))
     QueryExecution.struct_class = Types::QueryExecution
 
     QueryExecutionContext.add_member(:database, Shapes::ShapeRef.new(shape: DatabaseString, location_name: "Database"))
@@ -1147,6 +1209,7 @@ module Aws::Athena
     QueryExecutionStatistics.add_member(:service_processing_time_in_millis, Shapes::ShapeRef.new(shape: Long, location_name: "ServiceProcessingTimeInMillis"))
     QueryExecutionStatistics.add_member(:result_reuse_information, Shapes::ShapeRef.new(shape: ResultReuseInformation, location_name: "ResultReuseInformation"))
     QueryExecutionStatistics.add_member(:dpu_count, Shapes::ShapeRef.new(shape: DpuCount, location_name: "DpuCount"))
+    QueryExecutionStatistics.add_member(:dpu_consumed_in_millis, Shapes::ShapeRef.new(shape: Long, location_name: "DpuConsumedInMillis"))
     QueryExecutionStatistics.struct_class = Types::QueryExecutionStatistics
 
     QueryExecutionStatus.add_member(:state, Shapes::ShapeRef.new(shape: QueryExecutionState, location_name: "State"))
@@ -1200,6 +1263,9 @@ module Aws::Athena
     QueryStagePlanNodes.member = Shapes::ShapeRef.new(shape: QueryStagePlanNode)
 
     QueryStages.member = Shapes::ShapeRef.new(shape: QueryStage)
+
+    RangeNotSatisfiableException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
+    RangeNotSatisfiableException.struct_class = Types::RangeNotSatisfiableException
 
     ResourceNotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
     ResourceNotFoundException.add_member(:resource_name, Shapes::ShapeRef.new(shape: AmazonResourceName, location_name: "ResourceName"))
@@ -1278,7 +1344,7 @@ module Aws::Athena
 
     SessionsList.member = Shapes::ShapeRef.new(shape: SessionSummary)
 
-    StartCalculationExecutionRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location_name: "SessionId"))
+    StartCalculationExecutionRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location: "uri", location_name: "SessionId"))
     StartCalculationExecutionRequest.add_member(:description, Shapes::ShapeRef.new(shape: DescriptionString, location_name: "Description"))
     StartCalculationExecutionRequest.add_member(:calculation_configuration, Shapes::ShapeRef.new(shape: CalculationConfiguration, deprecated: true, location_name: "CalculationConfiguration", metadata: {"deprecatedMessage" => "Structure is deprecated."}))
     StartCalculationExecutionRequest.add_member(:code_block, Shapes::ShapeRef.new(shape: CodeBlock, location_name: "CodeBlock"))
@@ -1297,13 +1363,14 @@ module Aws::Athena
     StartQueryExecutionInput.add_member(:execution_parameters, Shapes::ShapeRef.new(shape: ExecutionParameters, location_name: "ExecutionParameters"))
     StartQueryExecutionInput.add_member(:result_reuse_configuration, Shapes::ShapeRef.new(shape: ResultReuseConfiguration, location_name: "ResultReuseConfiguration"))
     StartQueryExecutionInput.add_member(:engine_configuration, Shapes::ShapeRef.new(shape: EngineConfiguration, location_name: "EngineConfiguration"))
+    StartQueryExecutionInput.add_member(:engine_version, Shapes::ShapeRef.new(shape: NameString, location_name: "EngineVersion"))
     StartQueryExecutionInput.struct_class = Types::StartQueryExecutionInput
 
     StartQueryExecutionOutput.add_member(:query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, location_name: "QueryExecutionId"))
     StartQueryExecutionOutput.struct_class = Types::StartQueryExecutionOutput
 
     StartSessionRequest.add_member(:description, Shapes::ShapeRef.new(shape: DescriptionString, location_name: "Description"))
-    StartSessionRequest.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    StartSessionRequest.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     StartSessionRequest.add_member(:engine_configuration, Shapes::ShapeRef.new(shape: EngineConfiguration, required: true, location_name: "EngineConfiguration"))
     StartSessionRequest.add_member(:execution_role, Shapes::ShapeRef.new(shape: RoleArn, location_name: "ExecutionRole"))
     StartSessionRequest.add_member(:monitoring_configuration, Shapes::ShapeRef.new(shape: MonitoringConfiguration, location_name: "MonitoringConfiguration"))
@@ -1318,13 +1385,13 @@ module Aws::Athena
     StartSessionResponse.add_member(:state, Shapes::ShapeRef.new(shape: SessionState, location_name: "State"))
     StartSessionResponse.struct_class = Types::StartSessionResponse
 
-    StopCalculationExecutionRequest.add_member(:calculation_execution_id, Shapes::ShapeRef.new(shape: CalculationExecutionId, required: true, location_name: "CalculationExecutionId"))
+    StopCalculationExecutionRequest.add_member(:calculation_execution_id, Shapes::ShapeRef.new(shape: CalculationExecutionId, required: true, location: "uri", location_name: "CalculationExecutionId"))
     StopCalculationExecutionRequest.struct_class = Types::StopCalculationExecutionRequest
 
     StopCalculationExecutionResponse.add_member(:state, Shapes::ShapeRef.new(shape: CalculationExecutionState, location_name: "State"))
     StopCalculationExecutionResponse.struct_class = Types::StopCalculationExecutionResponse
 
-    StopQueryExecutionInput.add_member(:query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, required: true, location_name: "QueryExecutionId", metadata: {"idempotencyToken" => true}))
+    StopQueryExecutionInput.add_member(:query_execution_id, Shapes::ShapeRef.new(shape: QueryExecutionId, required: true, location: "uri", location_name: "QueryExecutionId", metadata: {"idempotencyToken" => true}))
     StopQueryExecutionInput.struct_class = Types::StopQueryExecutionInput
 
     StopQueryExecutionOutput.struct_class = Types::StopQueryExecutionOutput
@@ -1338,6 +1405,8 @@ module Aws::Athena
     SystemTableStatus.struct_class = Types::SystemTableStatus
 
     SystemTableStatusList.member = Shapes::ShapeRef.new(shape: SystemTableStatus)
+
+    TableAttributesList.member = Shapes::ShapeRef.new(shape: TableAttributes)
 
     TableMetadata.add_member(:name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "Name"))
     TableMetadata.add_member(:create_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreateTime"))
@@ -1358,13 +1427,15 @@ module Aws::Athena
 
     TagList.member = Shapes::ShapeRef.new(shape: Tag)
 
-    TagResourceInput.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location_name: "ResourceARN"))
+    TagResourceInput.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location: "uri", location_name: "ResourceARN"))
     TagResourceInput.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, required: true, location_name: "Tags"))
     TagResourceInput.struct_class = Types::TagResourceInput
 
     TagResourceOutput.struct_class = Types::TagResourceOutput
 
-    TerminateSessionRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location_name: "SessionId"))
+    TargetQueryAttemptsList.member = Shapes::ShapeRef.new(shape: QueryExecutionId)
+
+    TerminateSessionRequest.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location: "uri", location_name: "SessionId"))
     TerminateSessionRequest.struct_class = Types::TerminateSessionRequest
 
     TerminateSessionResponse.add_member(:state, Shapes::ShapeRef.new(shape: SessionState, location_name: "State"))
@@ -1395,19 +1466,19 @@ module Aws::Athena
 
     UnprocessedQueryExecutionIdList.member = Shapes::ShapeRef.new(shape: UnprocessedQueryExecutionId)
 
-    UntagResourceInput.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location_name: "ResourceARN"))
-    UntagResourceInput.add_member(:tag_keys, Shapes::ShapeRef.new(shape: TagKeyList, required: true, location_name: "TagKeys"))
+    UntagResourceInput.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location: "uri", location_name: "ResourceARN"))
+    UntagResourceInput.add_member(:tag_keys, Shapes::ShapeRef.new(shape: TagKeyList, required: true, location: "querystring", location_name: "TagKeys"))
     UntagResourceInput.struct_class = Types::UntagResourceInput
 
     UntagResourceOutput.struct_class = Types::UntagResourceOutput
 
     UpdateCapacityReservationInput.add_member(:target_dpus, Shapes::ShapeRef.new(shape: TargetDpusInteger, required: true, location_name: "TargetDpus"))
-    UpdateCapacityReservationInput.add_member(:name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location_name: "Name"))
+    UpdateCapacityReservationInput.add_member(:name, Shapes::ShapeRef.new(shape: CapacityReservationName, required: true, location: "uri", location_name: "Name"))
     UpdateCapacityReservationInput.struct_class = Types::UpdateCapacityReservationInput
 
     UpdateCapacityReservationOutput.struct_class = Types::UpdateCapacityReservationOutput
 
-    UpdateDataCatalogInput.add_member(:name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location_name: "Name"))
+    UpdateDataCatalogInput.add_member(:name, Shapes::ShapeRef.new(shape: CatalogNameString, required: true, location: "uri", location_name: "Name"))
     UpdateDataCatalogInput.add_member(:type, Shapes::ShapeRef.new(shape: DataCatalogType, required: true, location_name: "Type"))
     UpdateDataCatalogInput.add_member(:description, Shapes::ShapeRef.new(shape: DescriptionString, location_name: "Description"))
     UpdateDataCatalogInput.add_member(:parameters, Shapes::ShapeRef.new(shape: ParametersMap, location_name: "Parameters"))
@@ -1415,7 +1486,7 @@ module Aws::Athena
 
     UpdateDataCatalogOutput.struct_class = Types::UpdateDataCatalogOutput
 
-    UpdateNamedQueryInput.add_member(:named_query_id, Shapes::ShapeRef.new(shape: NamedQueryId, required: true, location_name: "NamedQueryId"))
+    UpdateNamedQueryInput.add_member(:named_query_id, Shapes::ShapeRef.new(shape: NamedQueryId, required: true, location: "uri", location_name: "NamedQueryId"))
     UpdateNamedQueryInput.add_member(:name, Shapes::ShapeRef.new(shape: NameString, required: true, location_name: "Name"))
     UpdateNamedQueryInput.add_member(:description, Shapes::ShapeRef.new(shape: NamedQueryDescriptionString, location_name: "Description"))
     UpdateNamedQueryInput.add_member(:query_string, Shapes::ShapeRef.new(shape: QueryString, required: true, location_name: "QueryString"))
@@ -1423,14 +1494,14 @@ module Aws::Athena
 
     UpdateNamedQueryOutput.struct_class = Types::UpdateNamedQueryOutput
 
-    UpdateNotebookInput.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location_name: "NotebookId"))
+    UpdateNotebookInput.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location: "uri", location_name: "NotebookId"))
     UpdateNotebookInput.add_member(:payload, Shapes::ShapeRef.new(shape: Payload, required: true, location_name: "Payload"))
     UpdateNotebookInput.add_member(:type, Shapes::ShapeRef.new(shape: NotebookType, required: true, location_name: "Type"))
     UpdateNotebookInput.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, location_name: "SessionId"))
     UpdateNotebookInput.add_member(:client_request_token, Shapes::ShapeRef.new(shape: ClientRequestToken, location_name: "ClientRequestToken"))
     UpdateNotebookInput.struct_class = Types::UpdateNotebookInput
 
-    UpdateNotebookMetadataInput.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location_name: "NotebookId"))
+    UpdateNotebookMetadataInput.add_member(:notebook_id, Shapes::ShapeRef.new(shape: NotebookId, required: true, location: "uri", location_name: "NotebookId"))
     UpdateNotebookMetadataInput.add_member(:client_request_token, Shapes::ShapeRef.new(shape: ClientRequestToken, location_name: "ClientRequestToken"))
     UpdateNotebookMetadataInput.add_member(:name, Shapes::ShapeRef.new(shape: NotebookName, required: true, location_name: "Name"))
     UpdateNotebookMetadataInput.struct_class = Types::UpdateNotebookMetadataInput
@@ -1439,15 +1510,15 @@ module Aws::Athena
 
     UpdateNotebookOutput.struct_class = Types::UpdateNotebookOutput
 
-    UpdatePreparedStatementInput.add_member(:statement_name, Shapes::ShapeRef.new(shape: StatementName, required: true, location_name: "StatementName"))
-    UpdatePreparedStatementInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    UpdatePreparedStatementInput.add_member(:statement_name, Shapes::ShapeRef.new(shape: StatementName, required: true, location: "uri", location_name: "StatementName"))
+    UpdatePreparedStatementInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     UpdatePreparedStatementInput.add_member(:query_statement, Shapes::ShapeRef.new(shape: QueryString, required: true, location_name: "QueryStatement"))
     UpdatePreparedStatementInput.add_member(:description, Shapes::ShapeRef.new(shape: DescriptionString, location_name: "Description"))
     UpdatePreparedStatementInput.struct_class = Types::UpdatePreparedStatementInput
 
     UpdatePreparedStatementOutput.struct_class = Types::UpdatePreparedStatementOutput
 
-    UpdateSystemTableConfigurationInput.add_member(:table_name, Shapes::ShapeRef.new(shape: SystemTableName, required: true, location_name: "TableName"))
+    UpdateSystemTableConfigurationInput.add_member(:table_name, Shapes::ShapeRef.new(shape: SystemTableName, required: true, location: "uri", location_name: "TableName"))
     UpdateSystemTableConfigurationInput.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "KmsKeyArn"))
     UpdateSystemTableConfigurationInput.struct_class = Types::UpdateSystemTableConfigurationInput
 
@@ -1457,7 +1528,7 @@ module Aws::Athena
     UpdateSystemTableConfigurationOutput.add_member(:last_modified_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedAt"))
     UpdateSystemTableConfigurationOutput.struct_class = Types::UpdateSystemTableConfigurationOutput
 
-    UpdateWorkGroupInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location_name: "WorkGroup"))
+    UpdateWorkGroupInput.add_member(:work_group, Shapes::ShapeRef.new(shape: WorkGroupName, required: true, location: "uri", location_name: "WorkGroup"))
     UpdateWorkGroupInput.add_member(:description, Shapes::ShapeRef.new(shape: WorkGroupDescriptionString, location_name: "Description"))
     UpdateWorkGroupInput.add_member(:configuration_updates, Shapes::ShapeRef.new(shape: WorkGroupConfigurationUpdates, location_name: "ConfigurationUpdates"))
     UpdateWorkGroupInput.add_member(:state, Shapes::ShapeRef.new(shape: WorkGroupState, location_name: "State"))
@@ -1533,20 +1604,18 @@ module Aws::Athena
         "apiVersion" => "2017-05-18",
         "auth" => ["aws.auth#sigv4"],
         "endpointPrefix" => "athena",
-        "jsonVersion" => "1.1",
-        "protocol" => "json",
-        "protocols" => ["json"],
+        "protocol" => "rest-json",
+        "protocols" => ["rest-json"],
         "serviceFullName" => "Amazon Athena",
         "serviceId" => "Athena",
         "signatureVersion" => "v4",
-        "targetPrefix" => "AmazonAthena",
         "uid" => "athena-2017-05-18",
       }
 
       api.add_operation(:batch_get_named_query, Seahorse::Model::Operation.new.tap do |o|
         o.name = "BatchGetNamedQuery"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/batch-get-named-queries"
         o.input = Shapes::ShapeRef.new(shape: BatchGetNamedQueryInput)
         o.output = Shapes::ShapeRef.new(shape: BatchGetNamedQueryOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1556,7 +1625,7 @@ module Aws::Athena
       api.add_operation(:batch_get_prepared_statement, Seahorse::Model::Operation.new.tap do |o|
         o.name = "BatchGetPreparedStatement"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/workgroups/{WorkGroup}/batch-get-prepared-statements"
         o.input = Shapes::ShapeRef.new(shape: BatchGetPreparedStatementInput)
         o.output = Shapes::ShapeRef.new(shape: BatchGetPreparedStatementOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1566,7 +1635,7 @@ module Aws::Athena
       api.add_operation(:batch_get_query_execution, Seahorse::Model::Operation.new.tap do |o|
         o.name = "BatchGetQueryExecution"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/batch-get-query-executions"
         o.input = Shapes::ShapeRef.new(shape: BatchGetQueryExecutionInput)
         o.output = Shapes::ShapeRef.new(shape: BatchGetQueryExecutionOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1576,7 +1645,7 @@ module Aws::Athena
       api.add_operation(:cancel_capacity_reservation, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CancelCapacityReservation"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/capacity-reservations/{Name}/cancel"
         o.input = Shapes::ShapeRef.new(shape: CancelCapacityReservationInput)
         o.output = Shapes::ShapeRef.new(shape: CancelCapacityReservationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -1586,7 +1655,7 @@ module Aws::Athena
       api.add_operation(:create_capacity_reservation, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateCapacityReservation"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/capacity-reservations"
         o.input = Shapes::ShapeRef.new(shape: CreateCapacityReservationInput)
         o.output = Shapes::ShapeRef.new(shape: CreateCapacityReservationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1596,7 +1665,7 @@ module Aws::Athena
       api.add_operation(:create_data_catalog, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateDataCatalog"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/data-catalogs"
         o.input = Shapes::ShapeRef.new(shape: CreateDataCatalogInput)
         o.output = Shapes::ShapeRef.new(shape: CreateDataCatalogOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1606,7 +1675,7 @@ module Aws::Athena
       api.add_operation(:create_named_query, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateNamedQuery"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/named-queries"
         o.input = Shapes::ShapeRef.new(shape: CreateNamedQueryInput)
         o.output = Shapes::ShapeRef.new(shape: CreateNamedQueryOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1616,7 +1685,7 @@ module Aws::Athena
       api.add_operation(:create_notebook, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateNotebook"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/workgroups/{WorkGroup}/notebooks"
         o.input = Shapes::ShapeRef.new(shape: CreateNotebookInput)
         o.output = Shapes::ShapeRef.new(shape: CreateNotebookOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1627,7 +1696,7 @@ module Aws::Athena
       api.add_operation(:create_prepared_statement, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreatePreparedStatement"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/workgroups/{WorkGroup}/prepared-statements"
         o.input = Shapes::ShapeRef.new(shape: CreatePreparedStatementInput)
         o.output = Shapes::ShapeRef.new(shape: CreatePreparedStatementOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1637,7 +1706,7 @@ module Aws::Athena
       api.add_operation(:create_presigned_notebook_url, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreatePresignedNotebookUrl"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/sessions/{SessionId}/presigned-notebook-url"
         o.input = Shapes::ShapeRef.new(shape: CreatePresignedNotebookUrlRequest)
         o.output = Shapes::ShapeRef.new(shape: CreatePresignedNotebookUrlResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1648,7 +1717,7 @@ module Aws::Athena
       api.add_operation(:create_system_table_configuration, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateSystemTableConfiguration"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/system-tables/configurations"
         o.input = Shapes::ShapeRef.new(shape: CreateSystemTableConfigurationInput)
         o.output = Shapes::ShapeRef.new(shape: CreateSystemTableConfigurationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -1659,7 +1728,7 @@ module Aws::Athena
       api.add_operation(:create_work_group, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateWorkGroup"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/workgroups"
         o.input = Shapes::ShapeRef.new(shape: CreateWorkGroupInput)
         o.output = Shapes::ShapeRef.new(shape: CreateWorkGroupOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1668,8 +1737,8 @@ module Aws::Athena
 
       api.add_operation(:delete_capacity_reservation, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteCapacityReservation"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/capacity-reservations/{Name}"
         o.input = Shapes::ShapeRef.new(shape: DeleteCapacityReservationInput)
         o.output = Shapes::ShapeRef.new(shape: DeleteCapacityReservationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -1678,8 +1747,8 @@ module Aws::Athena
 
       api.add_operation(:delete_data_catalog, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteDataCatalog"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/data-catalogs/{Name}"
         o.input = Shapes::ShapeRef.new(shape: DeleteDataCatalogInput)
         o.output = Shapes::ShapeRef.new(shape: DeleteDataCatalogOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1688,8 +1757,8 @@ module Aws::Athena
 
       api.add_operation(:delete_named_query, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteNamedQuery"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/named-queries/{NamedQueryId}"
         o.input = Shapes::ShapeRef.new(shape: DeleteNamedQueryInput)
         o.output = Shapes::ShapeRef.new(shape: DeleteNamedQueryOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1698,8 +1767,8 @@ module Aws::Athena
 
       api.add_operation(:delete_notebook, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteNotebook"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/notebooks/{NotebookId}"
         o.input = Shapes::ShapeRef.new(shape: DeleteNotebookInput)
         o.output = Shapes::ShapeRef.new(shape: DeleteNotebookOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1709,8 +1778,8 @@ module Aws::Athena
 
       api.add_operation(:delete_prepared_statement, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeletePreparedStatement"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/workgroups/{WorkGroup}/prepared-statements/{StatementName}"
         o.input = Shapes::ShapeRef.new(shape: DeletePreparedStatementInput)
         o.output = Shapes::ShapeRef.new(shape: DeletePreparedStatementOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1720,8 +1789,8 @@ module Aws::Athena
 
       api.add_operation(:delete_system_table_configuration, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteSystemTableConfiguration"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/system-tables/configurations/{TableName}"
         o.input = Shapes::ShapeRef.new(shape: DeleteSystemTableConfigurationInput)
         o.output = Shapes::ShapeRef.new(shape: DeleteSystemTableConfigurationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -1731,8 +1800,8 @@ module Aws::Athena
 
       api.add_operation(:delete_work_group, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteWorkGroup"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/workgroups/{WorkGroup}"
         o.input = Shapes::ShapeRef.new(shape: DeleteWorkGroupInput)
         o.output = Shapes::ShapeRef.new(shape: DeleteWorkGroupOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1741,8 +1810,8 @@ module Aws::Athena
 
       api.add_operation(:export_notebook, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ExportNotebook"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/notebooks/{NotebookId}/export"
         o.input = Shapes::ShapeRef.new(shape: ExportNotebookInput)
         o.output = Shapes::ShapeRef.new(shape: ExportNotebookOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1752,8 +1821,8 @@ module Aws::Athena
 
       api.add_operation(:get_calculation_execution, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetCalculationExecution"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/calculations/{CalculationExecutionId}"
         o.input = Shapes::ShapeRef.new(shape: GetCalculationExecutionRequest)
         o.output = Shapes::ShapeRef.new(shape: GetCalculationExecutionResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1763,8 +1832,8 @@ module Aws::Athena
 
       api.add_operation(:get_calculation_execution_code, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetCalculationExecutionCode"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/calculations/{CalculationExecutionId}/code"
         o.input = Shapes::ShapeRef.new(shape: GetCalculationExecutionCodeRequest)
         o.output = Shapes::ShapeRef.new(shape: GetCalculationExecutionCodeResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1774,8 +1843,8 @@ module Aws::Athena
 
       api.add_operation(:get_calculation_execution_status, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetCalculationExecutionStatus"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/calculations/{CalculationExecutionId}/status"
         o.input = Shapes::ShapeRef.new(shape: GetCalculationExecutionStatusRequest)
         o.output = Shapes::ShapeRef.new(shape: GetCalculationExecutionStatusResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1785,8 +1854,8 @@ module Aws::Athena
 
       api.add_operation(:get_capacity_assignment_configuration, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetCapacityAssignmentConfiguration"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/capacity-reservations/{CapacityReservationName}/assignment-configuration"
         o.input = Shapes::ShapeRef.new(shape: GetCapacityAssignmentConfigurationInput)
         o.output = Shapes::ShapeRef.new(shape: GetCapacityAssignmentConfigurationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -1795,8 +1864,8 @@ module Aws::Athena
 
       api.add_operation(:get_capacity_reservation, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetCapacityReservation"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/capacity-reservations/{Name}"
         o.input = Shapes::ShapeRef.new(shape: GetCapacityReservationInput)
         o.output = Shapes::ShapeRef.new(shape: GetCapacityReservationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -1805,8 +1874,8 @@ module Aws::Athena
 
       api.add_operation(:get_data_catalog, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetDataCatalog"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/data-catalogs/{Name}"
         o.input = Shapes::ShapeRef.new(shape: GetDataCatalogInput)
         o.output = Shapes::ShapeRef.new(shape: GetDataCatalogOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1815,8 +1884,8 @@ module Aws::Athena
 
       api.add_operation(:get_database, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetDatabase"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/data-catalogs/{CatalogName}/databases/{DatabaseName}"
         o.input = Shapes::ShapeRef.new(shape: GetDatabaseInput)
         o.output = Shapes::ShapeRef.new(shape: GetDatabaseOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1826,8 +1895,8 @@ module Aws::Athena
 
       api.add_operation(:get_named_query, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetNamedQuery"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/named-queries/{NamedQueryId}"
         o.input = Shapes::ShapeRef.new(shape: GetNamedQueryInput)
         o.output = Shapes::ShapeRef.new(shape: GetNamedQueryOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1836,8 +1905,8 @@ module Aws::Athena
 
       api.add_operation(:get_notebook_metadata, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetNotebookMetadata"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/notebooks/{NotebookId}/metadata"
         o.input = Shapes::ShapeRef.new(shape: GetNotebookMetadataInput)
         o.output = Shapes::ShapeRef.new(shape: GetNotebookMetadataOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1847,8 +1916,8 @@ module Aws::Athena
 
       api.add_operation(:get_prepared_statement, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetPreparedStatement"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/workgroups/{WorkGroup}/prepared-statements/{StatementName}"
         o.input = Shapes::ShapeRef.new(shape: GetPreparedStatementInput)
         o.output = Shapes::ShapeRef.new(shape: GetPreparedStatementOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1858,18 +1927,30 @@ module Aws::Athena
 
       api.add_operation(:get_query_execution, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetQueryExecution"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/query-executions/{QueryExecutionId}"
         o.input = Shapes::ShapeRef.new(shape: GetQueryExecutionInput)
         o.output = Shapes::ShapeRef.new(shape: GetQueryExecutionOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
       end)
 
+      api.add_operation(:get_query_result_stream, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetQueryResultStream"
+        o.http_method = "GET"
+        o.http_request_uri = "/query-executions/{QueryExecutionId}/result-stream"
+        o.input = Shapes::ShapeRef.new(shape: GetQueryResultStreamInput)
+        o.output = Shapes::ShapeRef.new(shape: GetQueryResultStreamOutput)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: RangeNotSatisfiableException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+      end)
+
       api.add_operation(:get_query_results, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetQueryResults"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/query-executions/{QueryExecutionId}/results"
         o.input = Shapes::ShapeRef.new(shape: GetQueryResultsInput)
         o.output = Shapes::ShapeRef.new(shape: GetQueryResultsOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1885,8 +1966,8 @@ module Aws::Athena
 
       api.add_operation(:get_query_runtime_statistics, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetQueryRuntimeStatistics"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/query-executions/{QueryExecutionId}/runtime-statistics"
         o.input = Shapes::ShapeRef.new(shape: GetQueryRuntimeStatisticsInput)
         o.output = Shapes::ShapeRef.new(shape: GetQueryRuntimeStatisticsOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1895,8 +1976,8 @@ module Aws::Athena
 
       api.add_operation(:get_resource_dashboard, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetResourceDashboard"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/resource-dashboard/{ResourceARN}"
         o.input = Shapes::ShapeRef.new(shape: GetResourceDashboardRequest)
         o.output = Shapes::ShapeRef.new(shape: GetResourceDashboardResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1906,8 +1987,8 @@ module Aws::Athena
 
       api.add_operation(:get_session, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetSession"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/sessions/{SessionId}"
         o.input = Shapes::ShapeRef.new(shape: GetSessionRequest)
         o.output = Shapes::ShapeRef.new(shape: GetSessionResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1917,8 +1998,8 @@ module Aws::Athena
 
       api.add_operation(:get_session_endpoint, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetSessionEndpoint"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/sessions/{SessionId}/endpoint"
         o.input = Shapes::ShapeRef.new(shape: GetSessionEndpointRequest)
         o.output = Shapes::ShapeRef.new(shape: GetSessionEndpointResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1928,8 +2009,8 @@ module Aws::Athena
 
       api.add_operation(:get_session_status, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetSessionStatus"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/sessions/{SessionId}/status"
         o.input = Shapes::ShapeRef.new(shape: GetSessionStatusRequest)
         o.output = Shapes::ShapeRef.new(shape: GetSessionStatusResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1939,8 +2020,8 @@ module Aws::Athena
 
       api.add_operation(:get_system_table_configuration, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetSystemTableConfiguration"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/system-tables/configurations/{TableName}"
         o.input = Shapes::ShapeRef.new(shape: GetSystemTableConfigurationInput)
         o.output = Shapes::ShapeRef.new(shape: GetSystemTableConfigurationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -1951,8 +2032,8 @@ module Aws::Athena
 
       api.add_operation(:get_table_metadata, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetTableMetadata"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables/{TableName}"
         o.input = Shapes::ShapeRef.new(shape: GetTableMetadataInput)
         o.output = Shapes::ShapeRef.new(shape: GetTableMetadataOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1962,8 +2043,8 @@ module Aws::Athena
 
       api.add_operation(:get_work_group, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetWorkGroup"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/workgroups/{WorkGroup}"
         o.input = Shapes::ShapeRef.new(shape: GetWorkGroupInput)
         o.output = Shapes::ShapeRef.new(shape: GetWorkGroupOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1973,7 +2054,7 @@ module Aws::Athena
       api.add_operation(:import_notebook, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ImportNotebook"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/workgroups/{WorkGroup}/notebooks/import"
         o.input = Shapes::ShapeRef.new(shape: ImportNotebookInput)
         o.output = Shapes::ShapeRef.new(shape: ImportNotebookOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -1983,8 +2064,8 @@ module Aws::Athena
 
       api.add_operation(:list_application_dpu_sizes, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListApplicationDPUSizes"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/application-dpu-sizes"
         o.input = Shapes::ShapeRef.new(shape: ListApplicationDPUSizesInput)
         o.output = Shapes::ShapeRef.new(shape: ListApplicationDPUSizesOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2000,8 +2081,8 @@ module Aws::Athena
 
       api.add_operation(:list_calculation_executions, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListCalculationExecutions"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/sessions/{SessionId}/calculations"
         o.input = Shapes::ShapeRef.new(shape: ListCalculationExecutionsRequest)
         o.output = Shapes::ShapeRef.new(shape: ListCalculationExecutionsResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2017,8 +2098,8 @@ module Aws::Athena
 
       api.add_operation(:list_capacity_reservations, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListCapacityReservations"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/capacity-reservations"
         o.input = Shapes::ShapeRef.new(shape: ListCapacityReservationsInput)
         o.output = Shapes::ShapeRef.new(shape: ListCapacityReservationsOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2033,8 +2114,8 @@ module Aws::Athena
 
       api.add_operation(:list_data_catalogs, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListDataCatalogs"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/data-catalogs"
         o.input = Shapes::ShapeRef.new(shape: ListDataCatalogsInput)
         o.output = Shapes::ShapeRef.new(shape: ListDataCatalogsOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2049,8 +2130,8 @@ module Aws::Athena
 
       api.add_operation(:list_databases, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListDatabases"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/data-catalogs/{CatalogName}/databases"
         o.input = Shapes::ShapeRef.new(shape: ListDatabasesInput)
         o.output = Shapes::ShapeRef.new(shape: ListDatabasesOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2066,8 +2147,8 @@ module Aws::Athena
 
       api.add_operation(:list_engine_versions, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListEngineVersions"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/engine-versions"
         o.input = Shapes::ShapeRef.new(shape: ListEngineVersionsInput)
         o.output = Shapes::ShapeRef.new(shape: ListEngineVersionsOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2082,8 +2163,8 @@ module Aws::Athena
 
       api.add_operation(:list_executors, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListExecutors"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/sessions/{SessionId}/executors"
         o.input = Shapes::ShapeRef.new(shape: ListExecutorsRequest)
         o.output = Shapes::ShapeRef.new(shape: ListExecutorsResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2099,8 +2180,8 @@ module Aws::Athena
 
       api.add_operation(:list_named_queries, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListNamedQueries"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/named-queries"
         o.input = Shapes::ShapeRef.new(shape: ListNamedQueriesInput)
         o.output = Shapes::ShapeRef.new(shape: ListNamedQueriesOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2116,7 +2197,7 @@ module Aws::Athena
       api.add_operation(:list_notebook_metadata, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListNotebookMetadata"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/workgroups/{WorkGroup}/notebooks/list"
         o.input = Shapes::ShapeRef.new(shape: ListNotebookMetadataInput)
         o.output = Shapes::ShapeRef.new(shape: ListNotebookMetadataOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2126,8 +2207,8 @@ module Aws::Athena
 
       api.add_operation(:list_notebook_sessions, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListNotebookSessions"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/notebooks/{NotebookId}/sessions"
         o.input = Shapes::ShapeRef.new(shape: ListNotebookSessionsRequest)
         o.output = Shapes::ShapeRef.new(shape: ListNotebookSessionsResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2137,8 +2218,8 @@ module Aws::Athena
 
       api.add_operation(:list_prepared_statements, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListPreparedStatements"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/workgroups/{WorkGroup}/prepared-statements"
         o.input = Shapes::ShapeRef.new(shape: ListPreparedStatementsInput)
         o.output = Shapes::ShapeRef.new(shape: ListPreparedStatementsOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2153,8 +2234,8 @@ module Aws::Athena
 
       api.add_operation(:list_query_executions, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListQueryExecutions"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/query-executions"
         o.input = Shapes::ShapeRef.new(shape: ListQueryExecutionsInput)
         o.output = Shapes::ShapeRef.new(shape: ListQueryExecutionsOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2169,8 +2250,8 @@ module Aws::Athena
 
       api.add_operation(:list_sessions, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListSessions"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/workgroups/{WorkGroup}/sessions"
         o.input = Shapes::ShapeRef.new(shape: ListSessionsRequest)
         o.output = Shapes::ShapeRef.new(shape: ListSessionsResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2186,8 +2267,8 @@ module Aws::Athena
 
       api.add_operation(:list_system_table_statuses, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListSystemTableStatuses"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/system-tables/statuses"
         o.input = Shapes::ShapeRef.new(shape: ListSystemTableStatusesInput)
         o.output = Shapes::ShapeRef.new(shape: ListSystemTableStatusesOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -2203,8 +2284,8 @@ module Aws::Athena
 
       api.add_operation(:list_table_metadata, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListTableMetadata"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables"
         o.input = Shapes::ShapeRef.new(shape: ListTableMetadataInput)
         o.output = Shapes::ShapeRef.new(shape: ListTableMetadataOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2220,8 +2301,8 @@ module Aws::Athena
 
       api.add_operation(:list_tags_for_resource, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListTagsForResource"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/tags/{ResourceARN}"
         o.input = Shapes::ShapeRef.new(shape: ListTagsForResourceInput)
         o.output = Shapes::ShapeRef.new(shape: ListTagsForResourceOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2237,8 +2318,8 @@ module Aws::Athena
 
       api.add_operation(:list_work_groups, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListWorkGroups"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "GET"
+        o.http_request_uri = "/workgroups"
         o.input = Shapes::ShapeRef.new(shape: ListWorkGroupsInput)
         o.output = Shapes::ShapeRef.new(shape: ListWorkGroupsOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2253,8 +2334,8 @@ module Aws::Athena
 
       api.add_operation(:put_capacity_assignment_configuration, Seahorse::Model::Operation.new.tap do |o|
         o.name = "PutCapacityAssignmentConfiguration"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "PUT"
+        o.http_request_uri = "/capacity-reservations/{CapacityReservationName}/assignment-configuration"
         o.input = Shapes::ShapeRef.new(shape: PutCapacityAssignmentConfigurationInput)
         o.output = Shapes::ShapeRef.new(shape: PutCapacityAssignmentConfigurationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -2264,7 +2345,7 @@ module Aws::Athena
       api.add_operation(:start_calculation_execution, Seahorse::Model::Operation.new.tap do |o|
         o.name = "StartCalculationExecution"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/sessions/{SessionId}/calculations"
         o.input = Shapes::ShapeRef.new(shape: StartCalculationExecutionRequest)
         o.output = Shapes::ShapeRef.new(shape: StartCalculationExecutionResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2275,7 +2356,7 @@ module Aws::Athena
       api.add_operation(:start_query_execution, Seahorse::Model::Operation.new.tap do |o|
         o.name = "StartQueryExecution"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/query-executions"
         o.input = Shapes::ShapeRef.new(shape: StartQueryExecutionInput)
         o.output = Shapes::ShapeRef.new(shape: StartQueryExecutionOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2286,7 +2367,7 @@ module Aws::Athena
       api.add_operation(:start_session, Seahorse::Model::Operation.new.tap do |o|
         o.name = "StartSession"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/workgroups/{WorkGroup}/sessions"
         o.input = Shapes::ShapeRef.new(shape: StartSessionRequest)
         o.output = Shapes::ShapeRef.new(shape: StartSessionResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2299,7 +2380,7 @@ module Aws::Athena
       api.add_operation(:stop_calculation_execution, Seahorse::Model::Operation.new.tap do |o|
         o.name = "StopCalculationExecution"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/calculations/{CalculationExecutionId}/stop"
         o.input = Shapes::ShapeRef.new(shape: StopCalculationExecutionRequest)
         o.output = Shapes::ShapeRef.new(shape: StopCalculationExecutionResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2310,7 +2391,7 @@ module Aws::Athena
       api.add_operation(:stop_query_execution, Seahorse::Model::Operation.new.tap do |o|
         o.name = "StopQueryExecution"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/query-executions/{QueryExecutionId}/stop"
         o.input = Shapes::ShapeRef.new(shape: StopQueryExecutionInput)
         o.output = Shapes::ShapeRef.new(shape: StopQueryExecutionOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2320,7 +2401,7 @@ module Aws::Athena
       api.add_operation(:tag_resource, Seahorse::Model::Operation.new.tap do |o|
         o.name = "TagResource"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/tags/{ResourceARN}"
         o.input = Shapes::ShapeRef.new(shape: TagResourceInput)
         o.output = Shapes::ShapeRef.new(shape: TagResourceOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2331,7 +2412,7 @@ module Aws::Athena
       api.add_operation(:terminate_session, Seahorse::Model::Operation.new.tap do |o|
         o.name = "TerminateSession"
         o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_request_uri = "/sessions/{SessionId}/terminate"
         o.input = Shapes::ShapeRef.new(shape: TerminateSessionRequest)
         o.output = Shapes::ShapeRef.new(shape: TerminateSessionResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2341,8 +2422,8 @@ module Aws::Athena
 
       api.add_operation(:untag_resource, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UntagResource"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/tags/{ResourceARN}"
         o.input = Shapes::ShapeRef.new(shape: UntagResourceInput)
         o.output = Shapes::ShapeRef.new(shape: UntagResourceOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2352,8 +2433,8 @@ module Aws::Athena
 
       api.add_operation(:update_capacity_reservation, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UpdateCapacityReservation"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/capacity-reservations/{Name}"
         o.input = Shapes::ShapeRef.new(shape: UpdateCapacityReservationInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateCapacityReservationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -2362,8 +2443,8 @@ module Aws::Athena
 
       api.add_operation(:update_data_catalog, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UpdateDataCatalog"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/data-catalogs/{Name}"
         o.input = Shapes::ShapeRef.new(shape: UpdateDataCatalogInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateDataCatalogOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2372,8 +2453,8 @@ module Aws::Athena
 
       api.add_operation(:update_named_query, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UpdateNamedQuery"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/named-queries/{NamedQueryId}"
         o.input = Shapes::ShapeRef.new(shape: UpdateNamedQueryInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateNamedQueryOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2382,8 +2463,8 @@ module Aws::Athena
 
       api.add_operation(:update_notebook, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UpdateNotebook"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/notebooks/{NotebookId}"
         o.input = Shapes::ShapeRef.new(shape: UpdateNotebookInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateNotebookOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2393,8 +2474,8 @@ module Aws::Athena
 
       api.add_operation(:update_notebook_metadata, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UpdateNotebookMetadata"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/notebooks/{NotebookId}/metadata"
         o.input = Shapes::ShapeRef.new(shape: UpdateNotebookMetadataInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateNotebookMetadataOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2404,8 +2485,8 @@ module Aws::Athena
 
       api.add_operation(:update_prepared_statement, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UpdatePreparedStatement"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/workgroups/{WorkGroup}/prepared-statements/{StatementName}"
         o.input = Shapes::ShapeRef.new(shape: UpdatePreparedStatementInput)
         o.output = Shapes::ShapeRef.new(shape: UpdatePreparedStatementOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
@@ -2415,8 +2496,8 @@ module Aws::Athena
 
       api.add_operation(:update_system_table_configuration, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UpdateSystemTableConfiguration"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/system-tables/configurations/{TableName}"
         o.input = Shapes::ShapeRef.new(shape: UpdateSystemTableConfigurationInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateSystemTableConfigurationOutput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
@@ -2427,8 +2508,8 @@ module Aws::Athena
 
       api.add_operation(:update_work_group, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UpdateWorkGroup"
-        o.http_method = "POST"
-        o.http_request_uri = "/"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/workgroups/{WorkGroup}"
         o.input = Shapes::ShapeRef.new(shape: UpdateWorkGroupInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateWorkGroupOutput)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)

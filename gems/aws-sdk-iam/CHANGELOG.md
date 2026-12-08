@@ -1,6 +1,36 @@
 Unreleased Changes
 ------------------
 
+1.171.0 (2026-12-07)
+------------------
+
+* Feature - Updates length limits for IdentityCenterInstanceArn and IdentityStoreArn, and AWS service reference information for identity provider deletion, delegation requests, and agent and workload identity.
+
+1.170.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.169.0 (2026-12-01)
+------------------
+
+* Feature - Adds support for agent and workload identity (preview). New APIs let you create and manage workload identity providers, workload identity templates and their attestation policies, outbound signers, and tags, and turn on organization-level resources.
+
+1.168.0 (2026-11-19)
+------------------
+
+* Feature - This release adds API support for configuring trusted identity propagation for IAM SAML and OpenIDConnect providers.
+
+1.167.0 (2026-11-18)
+------------------
+
+* Feature - Adds MaxSignInSessionDuration to IAM Roles and Login Profiles, allowing customers to configure the maximum Console sign-in session duration per principal. Affects CreateRole, UpdateRole, GetRole and LoginProfile APIs.
+
+1.166.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.165.0 (2026-11-13)
 ------------------
 

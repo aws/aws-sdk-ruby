@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.92.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.91.0 (2026-12-01)
+------------------
+
+* Feature - Adds support for the gp3a and io2a EBS volume types in launch configuration templates and launch configuration defaults.
+
+1.90.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.89.0 (2026-11-17)
+------------------
+
+* Feature - AWS Transform adds Express Migration for MAP, remote source actions, per-server default launch settings, F5 BIG-IP to Elastic Load Balancing migration, AWS Outposts support, greenfield network design, and replication of volumes up to 64 TB.
+
+1.88.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.87.0 (2026-11-11)
 ------------------
 

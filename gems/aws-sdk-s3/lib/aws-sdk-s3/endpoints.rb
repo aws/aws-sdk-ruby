@@ -407,6 +407,18 @@ module Aws::S3
       end
     end
 
+    class GetBucketDefaultStorageClass
+      def self.build(context)
+        Aws::S3::EndpointParameters.create(
+          context.config,
+          bucket: context.params[:bucket],
+          use_dual_stack: context[:use_dualstack_endpoint],
+          accelerate: context[:use_accelerate_endpoint],
+          use_s3_express_control_endpoint: true,
+        )
+      end
+    end
+
     class GetBucketEncryption
       def self.build(context)
         Aws::S3::EndpointParameters.create(
@@ -749,6 +761,18 @@ module Aws::S3
       end
     end
 
+    class GetPart
+      def self.build(context)
+        Aws::S3::EndpointParameters.create(
+          context.config,
+          bucket: context.params[:bucket],
+          use_dual_stack: context[:use_dualstack_endpoint],
+          accelerate: context[:use_accelerate_endpoint],
+          key: context.params[:key],
+        )
+      end
+    end
+
     class GetPublicAccessBlock
       def self.build(context)
         Aws::S3::EndpointParameters.create(
@@ -972,6 +996,18 @@ module Aws::S3
     end
 
     class PutBucketCors
+      def self.build(context)
+        Aws::S3::EndpointParameters.create(
+          context.config,
+          bucket: context.params[:bucket],
+          use_dual_stack: context[:use_dualstack_endpoint],
+          accelerate: context[:use_accelerate_endpoint],
+          use_s3_express_control_endpoint: true,
+        )
+      end
+    end
+
+    class PutBucketDefaultStorageClass
       def self.build(context)
         Aws::S3::EndpointParameters.create(
           context.config,
@@ -1452,6 +1488,8 @@ module Aws::S3
         GetBucketAnalyticsConfiguration.build(context)
       when :get_bucket_cors
         GetBucketCors.build(context)
+      when :get_bucket_default_storage_class
+        GetBucketDefaultStorageClass.build(context)
       when :get_bucket_encryption
         GetBucketEncryption.build(context)
       when :get_bucket_intelligent_tiering_configuration
@@ -1510,6 +1548,8 @@ module Aws::S3
         GetObjectTagging.build(context)
       when :get_object_torrent
         GetObjectTorrent.build(context)
+      when :get_part
+        GetPart.build(context)
       when :get_public_access_block
         GetPublicAccessBlock.build(context)
       when :head_bucket
@@ -1550,6 +1590,8 @@ module Aws::S3
         PutBucketAnalyticsConfiguration.build(context)
       when :put_bucket_cors
         PutBucketCors.build(context)
+      when :put_bucket_default_storage_class
+        PutBucketDefaultStorageClass.build(context)
       when :put_bucket_encryption
         PutBucketEncryption.build(context)
       when :put_bucket_intelligent_tiering_configuration

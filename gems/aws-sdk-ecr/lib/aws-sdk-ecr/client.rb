@@ -586,6 +586,9 @@ module Aws::ECR
     #       {
     #         image_tag: "precise", 
     #       }, 
+    #       {
+    #         image_tag: "trusty", 
+    #       }, 
     #     ], 
     #     repository_name: "ubuntu", 
     #   })
@@ -863,6 +866,10 @@ module Aws::ECR
     #
     #   * Amazon ECR Public (`ecr-public`) – `public.ecr.aws`
     #
+    #   * Amazon ECR Public Premium (`ecr-public-premium`) –
+    #     `ecr-premium.aws.com`, the registry endpoint for Amazon ECR Public
+    #     Premium images
+    #
     #   * Docker Hub (`docker-hub`) – `registry-1.docker.io`
     #
     #   * GitHub Container Registry (`github-container-registry`) – `ghcr.io`
@@ -888,12 +895,24 @@ module Aws::ECR
     # @option params [String] :credential_arn
     #   The Amazon Resource Name (ARN) of the Amazon Web Services Secrets
     #   Manager secret that identifies the credentials to authenticate to the
-    #   upstream registry.
+    #   upstream registry. You can't use this parameter with the Amazon ECR
+    #   Public Premium upstream registry.
     #
     # @option params [String] :custom_role_arn
-    #   Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR
-    #   to authenticate to the ECR upstream registry. This role must be in the
+    #   The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes
+    #   to authenticate to the upstream registry. This role must be in the
     #   same account as the registry that you are configuring.
+    #
+    #   For an Amazon ECR Public Premium upstream registry, specify this role
+    #   together with `upstreamRoleArn`. If you specify neither role, Amazon
+    #   ECR uses its service-linked role.
+    #
+    # @option params [String] :upstream_role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role in the `aws` partition
+    #   that Amazon ECR assumes through `customRoleArn` to authenticate to the
+    #   Amazon ECR Public Premium upstream registry. You can use this
+    #   parameter only for the Amazon ECR Public Premium upstream registry,
+    #   and it requires `customRoleArn`.
     #
     # @option params [String] :upstream_repository_prefix
     #   The repository name prefix of the upstream registry to match with the
@@ -909,6 +928,7 @@ module Aws::ECR
     #   * {Types::CreatePullThroughCacheRuleResponse#upstream_registry #upstream_registry} => String
     #   * {Types::CreatePullThroughCacheRuleResponse#credential_arn #credential_arn} => String
     #   * {Types::CreatePullThroughCacheRuleResponse#custom_role_arn #custom_role_arn} => String
+    #   * {Types::CreatePullThroughCacheRuleResponse#upstream_role_arn #upstream_role_arn} => String
     #   * {Types::CreatePullThroughCacheRuleResponse#upstream_repository_prefix #upstream_repository_prefix} => String
     #
     # @example Request syntax with placeholder values
@@ -917,9 +937,10 @@ module Aws::ECR
     #     ecr_repository_prefix: "PullThroughCacheRuleRepositoryPrefix", # required
     #     upstream_registry_url: "Url", # required
     #     registry_id: "RegistryId",
-    #     upstream_registry: "ecr", # accepts ecr, ecr-public, quay, k8s, docker-hub, github-container-registry, azure-container-registry, gitlab-container-registry, chainguard
+    #     upstream_registry: "ecr", # accepts ecr, ecr-public, ecr-public-premium, quay, k8s, docker-hub, github-container-registry, azure-container-registry, gitlab-container-registry, chainguard
     #     credential_arn: "CredentialArn",
     #     custom_role_arn: "CustomRoleArn",
+    #     upstream_role_arn: "CustomRoleArn",
     #     upstream_repository_prefix: "PullThroughCacheRuleRepositoryPrefix",
     #   })
     #
@@ -929,9 +950,10 @@ module Aws::ECR
     #   resp.upstream_registry_url #=> String
     #   resp.created_at #=> Time
     #   resp.registry_id #=> String
-    #   resp.upstream_registry #=> String, one of "ecr", "ecr-public", "quay", "k8s", "docker-hub", "github-container-registry", "azure-container-registry", "gitlab-container-registry", "chainguard"
+    #   resp.upstream_registry #=> String, one of "ecr", "ecr-public", "ecr-public-premium", "quay", "k8s", "docker-hub", "github-container-registry", "azure-container-registry", "gitlab-container-registry", "chainguard"
     #   resp.credential_arn #=> String
     #   resp.custom_role_arn #=> String
+    #   resp.upstream_role_arn #=> String
     #   resp.upstream_repository_prefix #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ecr-2015-09-21/CreatePullThroughCacheRule AWS API Documentation
@@ -1323,6 +1345,7 @@ module Aws::ECR
     #   * {Types::DeletePullThroughCacheRuleResponse#registry_id #registry_id} => String
     #   * {Types::DeletePullThroughCacheRuleResponse#credential_arn #credential_arn} => String
     #   * {Types::DeletePullThroughCacheRuleResponse#custom_role_arn #custom_role_arn} => String
+    #   * {Types::DeletePullThroughCacheRuleResponse#upstream_role_arn #upstream_role_arn} => String
     #   * {Types::DeletePullThroughCacheRuleResponse#upstream_repository_prefix #upstream_repository_prefix} => String
     #
     # @example Request syntax with placeholder values
@@ -1340,6 +1363,7 @@ module Aws::ECR
     #   resp.registry_id #=> String
     #   resp.credential_arn #=> String
     #   resp.custom_role_arn #=> String
+    #   resp.upstream_role_arn #=> String
     #   resp.upstream_repository_prefix #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ecr-2015-09-21/DeletePullThroughCacheRule AWS API Documentation
@@ -1771,7 +1795,7 @@ module Aws::ECR
     #   resp.repository_name #=> String
     #   resp.image_id.image_digest #=> String
     #   resp.image_id.image_tag #=> String
-    #   resp.image_scan_status.status #=> String, one of "IN_PROGRESS", "COMPLETE", "FAILED", "UNSUPPORTED_IMAGE", "ACTIVE", "PENDING", "SCAN_ELIGIBILITY_EXPIRED", "FINDINGS_UNAVAILABLE", "LIMIT_EXCEEDED", "IMAGE_ARCHIVED"
+    #   resp.image_scan_status.status #=> String, one of "IN_PROGRESS", "COMPLETE", "FAILED", "UNSUPPORTED_IMAGE", "ACTIVE", "PENDING", "SCAN_ELIGIBILITY_EXPIRED", "FINDINGS_UNAVAILABLE", "LIMIT_EXCEEDED", "IMAGE_ARCHIVED", "IMAGE_SIZE_EXCEEDED"
     #   resp.image_scan_status.description #=> String
     #   resp.image_scan_findings.image_scan_completed_at #=> Time
     #   resp.image_scan_findings.vulnerability_source_updated_at #=> Time
@@ -2017,7 +2041,7 @@ module Aws::ECR
     #   resp.image_details[0].image_tags[0] #=> String
     #   resp.image_details[0].image_size_in_bytes #=> Integer
     #   resp.image_details[0].image_pushed_at #=> Time
-    #   resp.image_details[0].image_scan_status.status #=> String, one of "IN_PROGRESS", "COMPLETE", "FAILED", "UNSUPPORTED_IMAGE", "ACTIVE", "PENDING", "SCAN_ELIGIBILITY_EXPIRED", "FINDINGS_UNAVAILABLE", "LIMIT_EXCEEDED", "IMAGE_ARCHIVED"
+    #   resp.image_details[0].image_scan_status.status #=> String, one of "IN_PROGRESS", "COMPLETE", "FAILED", "UNSUPPORTED_IMAGE", "ACTIVE", "PENDING", "SCAN_ELIGIBILITY_EXPIRED", "FINDINGS_UNAVAILABLE", "LIMIT_EXCEEDED", "IMAGE_ARCHIVED", "IMAGE_SIZE_EXCEEDED"
     #   resp.image_details[0].image_scan_status.description #=> String
     #   resp.image_details[0].image_scan_findings_summary.image_scan_completed_at #=> Time
     #   resp.image_details[0].image_scan_findings_summary.vulnerability_source_updated_at #=> Time
@@ -2098,8 +2122,9 @@ module Aws::ECR
     #   resp.pull_through_cache_rules[0].registry_id #=> String
     #   resp.pull_through_cache_rules[0].credential_arn #=> String
     #   resp.pull_through_cache_rules[0].custom_role_arn #=> String
+    #   resp.pull_through_cache_rules[0].upstream_role_arn #=> String
     #   resp.pull_through_cache_rules[0].upstream_repository_prefix #=> String
-    #   resp.pull_through_cache_rules[0].upstream_registry #=> String, one of "ecr", "ecr-public", "quay", "k8s", "docker-hub", "github-container-registry", "azure-container-registry", "gitlab-container-registry", "chainguard"
+    #   resp.pull_through_cache_rules[0].upstream_registry #=> String, one of "ecr", "ecr-public", "ecr-public-premium", "quay", "k8s", "docker-hub", "github-container-registry", "azure-container-registry", "gitlab-container-registry", "chainguard"
     #   resp.pull_through_cache_rules[0].updated_at #=> Time
     #   resp.next_token #=> String
     #
@@ -2131,6 +2156,7 @@ module Aws::ECR
     #   resp.replication_configuration.rules[0].repository_filters #=> Array
     #   resp.replication_configuration.rules[0].repository_filters[0].filter #=> String
     #   resp.replication_configuration.rules[0].repository_filters[0].filter_type #=> String, one of "PREFIX_MATCH"
+    #   resp.replication_configuration.rules[0].delete_replication.enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ecr-2015-09-21/DescribeRegistry AWS API Documentation
     #
@@ -3885,6 +3911,9 @@ module Aws::ECR
     #               filter_type: "PREFIX_MATCH", # required, accepts PREFIX_MATCH
     #             },
     #           ],
+    #           delete_replication: {
+    #             enabled: false, # required
+    #           },
     #         },
     #       ],
     #     },
@@ -3899,6 +3928,7 @@ module Aws::ECR
     #   resp.replication_configuration.rules[0].repository_filters #=> Array
     #   resp.replication_configuration.rules[0].repository_filters[0].filter #=> String
     #   resp.replication_configuration.rules[0].repository_filters[0].filter_type #=> String, one of "PREFIX_MATCH"
+    #   resp.replication_configuration.rules[0].delete_replication.enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ecr-2015-09-21/PutReplicationConfiguration AWS API Documentation
     #
@@ -4127,7 +4157,7 @@ module Aws::ECR
     #   resp.repository_name #=> String
     #   resp.image_id.image_digest #=> String
     #   resp.image_id.image_tag #=> String
-    #   resp.image_scan_status.status #=> String, one of "IN_PROGRESS", "COMPLETE", "FAILED", "UNSUPPORTED_IMAGE", "ACTIVE", "PENDING", "SCAN_ELIGIBILITY_EXPIRED", "FINDINGS_UNAVAILABLE", "LIMIT_EXCEEDED", "IMAGE_ARCHIVED"
+    #   resp.image_scan_status.status #=> String, one of "IN_PROGRESS", "COMPLETE", "FAILED", "UNSUPPORTED_IMAGE", "ACTIVE", "PENDING", "SCAN_ELIGIBILITY_EXPIRED", "FINDINGS_UNAVAILABLE", "LIMIT_EXCEEDED", "IMAGE_ARCHIVED", "IMAGE_SIZE_EXCEEDED"
     #   resp.image_scan_status.description #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ecr-2015-09-21/StartImageScan AWS API Documentation
@@ -4486,12 +4516,25 @@ module Aws::ECR
     # @option params [String] :credential_arn
     #   The Amazon Resource Name (ARN) of the Amazon Web Services Secrets
     #   Manager secret that identifies the credentials to authenticate to the
-    #   upstream registry.
+    #   upstream registry. You can't use this parameter with the Amazon ECR
+    #   Public Premium upstream registry.
     #
     # @option params [String] :custom_role_arn
-    #   Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR
-    #   to authenticate to the ECR upstream registry. This role must be in the
+    #   The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes
+    #   to authenticate to the upstream registry. This role must be in the
     #   same account as the registry that you are configuring.
+    #
+    #   For an Amazon ECR Public Premium upstream registry, specify this role
+    #   together with `upstreamRoleArn`. If you specify neither role, Amazon
+    #   ECR uses its service-linked role.
+    #
+    # @option params [String] :upstream_role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role in the `aws` partition
+    #   that Amazon ECR assumes through `customRoleArn` to authenticate to the
+    #   Amazon ECR Public Premium upstream registry. You can use this
+    #   parameter only for the Amazon ECR Public Premium upstream registry,
+    #   and it requires `customRoleArn`. If you omit both `customRoleArn` and
+    #   `upstreamRoleArn`, Amazon ECR uses its service-linked role.
     #
     # @return [Types::UpdatePullThroughCacheRuleResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -4500,6 +4543,7 @@ module Aws::ECR
     #   * {Types::UpdatePullThroughCacheRuleResponse#updated_at #updated_at} => Time
     #   * {Types::UpdatePullThroughCacheRuleResponse#credential_arn #credential_arn} => String
     #   * {Types::UpdatePullThroughCacheRuleResponse#custom_role_arn #custom_role_arn} => String
+    #   * {Types::UpdatePullThroughCacheRuleResponse#upstream_role_arn #upstream_role_arn} => String
     #   * {Types::UpdatePullThroughCacheRuleResponse#upstream_repository_prefix #upstream_repository_prefix} => String
     #
     # @example Request syntax with placeholder values
@@ -4509,6 +4553,7 @@ module Aws::ECR
     #     ecr_repository_prefix: "PullThroughCacheRuleRepositoryPrefix", # required
     #     credential_arn: "CredentialArn",
     #     custom_role_arn: "CustomRoleArn",
+    #     upstream_role_arn: "CustomRoleArn",
     #   })
     #
     # @example Response structure
@@ -4518,6 +4563,7 @@ module Aws::ECR
     #   resp.updated_at #=> Time
     #   resp.credential_arn #=> String
     #   resp.custom_role_arn #=> String
+    #   resp.upstream_role_arn #=> String
     #   resp.upstream_repository_prefix #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ecr-2015-09-21/UpdatePullThroughCacheRule AWS API Documentation
@@ -4789,6 +4835,7 @@ module Aws::ECR
     #   * {Types::ValidatePullThroughCacheRuleResponse#upstream_registry_url #upstream_registry_url} => String
     #   * {Types::ValidatePullThroughCacheRuleResponse#credential_arn #credential_arn} => String
     #   * {Types::ValidatePullThroughCacheRuleResponse#custom_role_arn #custom_role_arn} => String
+    #   * {Types::ValidatePullThroughCacheRuleResponse#upstream_role_arn #upstream_role_arn} => String
     #   * {Types::ValidatePullThroughCacheRuleResponse#upstream_repository_prefix #upstream_repository_prefix} => String
     #   * {Types::ValidatePullThroughCacheRuleResponse#is_valid #is_valid} => Boolean
     #   * {Types::ValidatePullThroughCacheRuleResponse#failure #failure} => String
@@ -4807,6 +4854,7 @@ module Aws::ECR
     #   resp.upstream_registry_url #=> String
     #   resp.credential_arn #=> String
     #   resp.custom_role_arn #=> String
+    #   resp.upstream_role_arn #=> String
     #   resp.upstream_repository_prefix #=> String
     #   resp.is_valid #=> Boolean
     #   resp.failure #=> String
@@ -4838,7 +4886,7 @@ module Aws::ECR
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ecr'
-      context[:gem_version] = '1.145.0'
+      context[:gem_version] = '1.150.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

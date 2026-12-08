@@ -276,6 +276,12 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class AccessControlConfiguration
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor admin_principal_arn: ::String
+      SENSITIVE: []
+    end
+
     class ActionSource
       attr_accessor source_uri: ::String
       attr_accessor source_type: ::String
@@ -307,11 +313,43 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class AddCandidateRequest
+      attr_accessor leaderboard_arn: ::String
+      attr_accessor display_name: ::String
+      attr_accessor labels: ::Hash[::String, ::String]
+      attr_accessor candidate_config: Types::LeaderboardCandidateConfig
+      attr_accessor evaluation_results: ::Array[Types::LeaderboardEvaluationResult]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class AddCandidateResponse
+      attr_accessor candidate_id: ::String
+      SENSITIVE: []
+    end
+
     class AddClusterNodeSpecification
       attr_accessor instance_group_name: ::String
       attr_accessor increment_target_count_by: ::Integer
       attr_accessor availability_zones: ::Array[::String]
       attr_accessor instance_types: ::Array[("ml.p4d.24xlarge" | "ml.p4de.24xlarge" | "ml.p5.48xlarge" | "ml.p5.4xlarge" | "ml.p6e-gb200.36xlarge" | "ml.trn1.32xlarge" | "ml.trn1n.32xlarge" | "ml.g5.xlarge" | "ml.g5.2xlarge" | "ml.g5.4xlarge" | "ml.g5.8xlarge" | "ml.g5.12xlarge" | "ml.g5.16xlarge" | "ml.g5.24xlarge" | "ml.g5.48xlarge" | "ml.c5.large" | "ml.c5.xlarge" | "ml.c5.2xlarge" | "ml.c5.4xlarge" | "ml.c5.9xlarge" | "ml.c5.12xlarge" | "ml.c5.18xlarge" | "ml.c5.24xlarge" | "ml.c5n.large" | "ml.c5n.2xlarge" | "ml.c5n.4xlarge" | "ml.c5n.9xlarge" | "ml.c5n.18xlarge" | "ml.m5.large" | "ml.m5.xlarge" | "ml.m5.2xlarge" | "ml.m5.4xlarge" | "ml.m5.8xlarge" | "ml.m5.12xlarge" | "ml.m5.16xlarge" | "ml.m5.24xlarge" | "ml.t3.medium" | "ml.t3.large" | "ml.t3.xlarge" | "ml.t3.2xlarge" | "ml.g6.xlarge" | "ml.g6.2xlarge" | "ml.g6.4xlarge" | "ml.g6.8xlarge" | "ml.g6.16xlarge" | "ml.g6.12xlarge" | "ml.g6.24xlarge" | "ml.g6.48xlarge" | "ml.gr6.4xlarge" | "ml.gr6.8xlarge" | "ml.g6e.xlarge" | "ml.g6e.2xlarge" | "ml.g6e.4xlarge" | "ml.g6e.8xlarge" | "ml.g6e.16xlarge" | "ml.g6e.12xlarge" | "ml.g6e.24xlarge" | "ml.g6e.48xlarge" | "ml.p5e.48xlarge" | "ml.p5en.48xlarge" | "ml.p6-b200.48xlarge" | "ml.trn2.3xlarge" | "ml.trn2.48xlarge" | "ml.c6i.large" | "ml.c6i.xlarge" | "ml.c6i.2xlarge" | "ml.c6i.4xlarge" | "ml.c6i.8xlarge" | "ml.c6i.12xlarge" | "ml.c6i.16xlarge" | "ml.c6i.24xlarge" | "ml.c6i.32xlarge" | "ml.m6i.large" | "ml.m6i.xlarge" | "ml.m6i.2xlarge" | "ml.m6i.4xlarge" | "ml.m6i.8xlarge" | "ml.m6i.12xlarge" | "ml.m6i.16xlarge" | "ml.m6i.24xlarge" | "ml.m6i.32xlarge" | "ml.r6i.large" | "ml.r6i.xlarge" | "ml.r6i.2xlarge" | "ml.r6i.4xlarge" | "ml.r6i.8xlarge" | "ml.r6i.12xlarge" | "ml.r6i.16xlarge" | "ml.r6i.24xlarge" | "ml.r6i.32xlarge" | "ml.i3en.large" | "ml.i3en.xlarge" | "ml.i3en.2xlarge" | "ml.i3en.3xlarge" | "ml.i3en.6xlarge" | "ml.i3en.12xlarge" | "ml.i3en.24xlarge" | "ml.m7i.large" | "ml.m7i.xlarge" | "ml.m7i.2xlarge" | "ml.m7i.4xlarge" | "ml.m7i.8xlarge" | "ml.m7i.12xlarge" | "ml.m7i.16xlarge" | "ml.m7i.24xlarge" | "ml.m7i.48xlarge" | "ml.r7i.large" | "ml.r7i.xlarge" | "ml.r7i.2xlarge" | "ml.r7i.4xlarge" | "ml.r7i.8xlarge" | "ml.r7i.12xlarge" | "ml.r7i.16xlarge" | "ml.r7i.24xlarge" | "ml.r7i.48xlarge" | "ml.r5d.16xlarge" | "ml.g7e.2xlarge" | "ml.g7e.4xlarge" | "ml.g7e.8xlarge" | "ml.g7e.12xlarge" | "ml.g7e.24xlarge" | "ml.g7e.48xlarge" | "ml.p6-b300.48xlarge" | "ml.g4dn.xlarge" | "ml.g4dn.2xlarge" | "ml.g4dn.4xlarge" | "ml.g4dn.8xlarge" | "ml.g4dn.12xlarge" | "ml.g4dn.16xlarge" | "ml.c6g.medium" | "ml.c6g.large" | "ml.c6g.xlarge" | "ml.c6g.2xlarge" | "ml.c6g.4xlarge" | "ml.c6g.8xlarge" | "ml.c6g.12xlarge" | "ml.c6g.16xlarge" | "ml.c7g.medium" | "ml.c7g.large" | "ml.c7g.xlarge" | "ml.c7g.2xlarge" | "ml.c7g.4xlarge" | "ml.c7g.8xlarge" | "ml.c7g.12xlarge" | "ml.c7g.16xlarge" | "ml.c8g.medium" | "ml.c8g.large" | "ml.c8g.xlarge" | "ml.c8g.2xlarge" | "ml.c8g.4xlarge" | "ml.c8g.8xlarge" | "ml.c8g.12xlarge" | "ml.c8g.16xlarge" | "ml.c8g.24xlarge" | "ml.c8g.48xlarge" | "ml.c6a.large" | "ml.c6a.xlarge" | "ml.c6a.2xlarge" | "ml.c6a.4xlarge" | "ml.c6a.8xlarge" | "ml.c6a.12xlarge" | "ml.c6a.16xlarge" | "ml.c6a.24xlarge" | "ml.c6a.32xlarge" | "ml.c6a.48xlarge" | "ml.m6a.large" | "ml.m6a.xlarge" | "ml.m6a.2xlarge" | "ml.m6a.4xlarge" | "ml.m6a.8xlarge" | "ml.m6a.12xlarge" | "ml.m6a.16xlarge" | "ml.m6a.24xlarge" | "ml.m6a.32xlarge" | "ml.m6a.48xlarge" | "ml.m6g.medium" | "ml.m6g.large" | "ml.m6g.xlarge" | "ml.m6g.2xlarge" | "ml.m6g.4xlarge" | "ml.m6g.8xlarge" | "ml.m6g.12xlarge" | "ml.m6g.16xlarge" | "ml.m7g.medium" | "ml.m7g.large" | "ml.m7g.xlarge" | "ml.m7g.2xlarge" | "ml.m7g.4xlarge" | "ml.m7g.8xlarge" | "ml.m7g.12xlarge" | "ml.m7g.16xlarge" | "ml.m8g.medium" | "ml.m8g.large" | "ml.m8g.xlarge" | "ml.m8g.2xlarge" | "ml.m8g.4xlarge" | "ml.m8g.8xlarge" | "ml.m8g.12xlarge" | "ml.m8g.16xlarge" | "ml.m8g.24xlarge" | "ml.m8g.48xlarge" | "ml.g7.2xlarge" | "ml.g7.4xlarge" | "ml.g7.8xlarge" | "ml.g7.12xlarge" | "ml.g7.24xlarge" | "ml.g7.48xlarge" | "ml.c8a.16xlarge" | "ml.m8a.16xlarge")]
+      SENSITIVE: []
+    end
+
+    class AddInferenceGatewayRequest
+      attr_accessor identifier: ::String
+      attr_accessor cluster_arn: ::String
+      attr_accessor namespace: ::String
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class AddInferenceGatewayResponse
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor gateway: Types::GlobalInferenceGatewayMember
+      attr_accessor status: ("ADDING" | "ACTIVE" | "REMOVING" | "FAILED")
       SENSITIVE: []
     end
 
@@ -1000,6 +1038,12 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class BedrockModelSource
+      attr_accessor model_id: ::String
+      attr_accessor request_metadata: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
     class BedrockProvisionedModelThroughputMetadata
       attr_accessor arn: ::String
       SENSITIVE: []
@@ -1076,6 +1120,87 @@ module Aws::SageMaker
     class CapacityReservation
       attr_accessor arn: ::String
       attr_accessor type: ("ODCR" | "CRG")
+      SENSITIVE: []
+    end
+
+    class CapacityReservationDetail
+      attr_accessor sm_capacity_reservation_arn: ::String
+      attr_accessor sm_capacity_reservation_id: ::String
+      attr_accessor owner: ::String
+      attr_accessor status: ("Scheduled" | "Active" | "Expired")
+      attr_accessor instance_type: ::String
+      attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
+      attr_accessor total_instance_count: ::Integer
+      attr_accessor start_time: ::Time
+      attr_accessor end_time: ::Time
+      attr_accessor creation_time: ::Time
+      SENSITIVE: []
+    end
+
+    class CapacityReservationEndpointsAssociation
+      attr_accessor ml_reservation_id: ::String
+      attr_accessor status: ("Pending" | "Active" | "Inactive")
+      attr_accessor match_criteria: ("Open" | "Targeted")
+      attr_accessor endpoint_sharing: ("SingleEndpoint" | "MultipleEndpoints")
+      attr_accessor ml_reservation_arn: ::String
+      attr_accessor failure_reason: ::String
+      attr_accessor associated_time: ::Time
+      SENSITIVE: []
+    end
+
+    class CapacityReservationFilter
+      attr_accessor name: ("Status")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class CapacityReservationHyperPodClustersAssociation
+      attr_accessor status: ("Pending" | "Active" | "Inactive")
+      attr_accessor failure_reason: ::String
+      attr_accessor associated_time: ::Time
+      SENSITIVE: []
+    end
+
+    class CapacityReservationInstanceUsage
+      attr_accessor account_id: ::String
+      attr_accessor in_use_instance_count: ::Integer
+      attr_accessor resources_usage: ::Array[Types::CapacityReservationResourceUsage]
+      SENSITIVE: []
+    end
+
+    class CapacityReservationResourceAssociation
+      attr_accessor hyper_pod_clusters: Types::CapacityReservationHyperPodClustersAssociation
+      attr_accessor endpoints: Types::CapacityReservationEndpointsAssociation
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class HyperPodClusters < CapacityReservationResourceAssociation
+      end
+      class Endpoints < CapacityReservationResourceAssociation
+      end
+      class Unknown < CapacityReservationResourceAssociation
+      end
+    end
+
+    class CapacityReservationResourceUsage
+      attr_accessor resource_type: ("HyperPodClusters" | "Endpoints")
+      attr_accessor in_use_instance_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class CapacityReservationSummary
+      attr_accessor sm_capacity_reservation_arn: ::String
+      attr_accessor sm_capacity_reservation_id: ::String
+      attr_accessor owner: ::String
+      attr_accessor status: ("Scheduled" | "Active" | "Expired")
+      attr_accessor instance_type: ::String
+      attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
+      attr_accessor total_instance_count: ::Integer
+      attr_accessor start_time: ::Time
+      attr_accessor end_time: ::Time
+      attr_accessor creation_time: ::Time
       SENSITIVE: []
     end
 
@@ -1395,7 +1520,7 @@ module Aws::SageMaker
       attr_accessor kubernetes_config: Types::ClusterKubernetesConfigDetails
       attr_accessor capacity_requirements: Types::ClusterCapacityRequirements
       attr_accessor target_state_count: ::Integer
-      attr_accessor software_update_status: ("Pending" | "InProgress" | "Succeeded" | "Failed" | "RollbackInProgress" | "RollbackComplete")
+      attr_accessor software_update_status: ("Pending" | "InProgress" | "Succeeded" | "Failed" | "RollbackInProgress" | "RollbackComplete" | "PartiallySucceeded")
       attr_accessor active_software_update_config: Types::DeploymentConfiguration
       attr_accessor slurm_config: Types::ClusterSlurmConfigDetails
       attr_accessor network_interface: Types::ClusterNetworkInterfaceDetails
@@ -1444,7 +1569,7 @@ module Aws::SageMaker
     end
 
     class ClusterInstanceStatusDetails
-      attr_accessor status: ("Running" | "Failure" | "Pending" | "ShuttingDown" | "SystemUpdating" | "DeepHealthCheckInProgress" | "NotFound")
+      attr_accessor status: ("Running" | "Failure" | "Pending" | "ShuttingDown" | "SystemUpdating" | "DeepHealthCheckInProgress" | "NotFound" | "DetachInProgress" | "AttachInProgress")
       attr_accessor message: ::String
       SENSITIVE: []
     end
@@ -1720,6 +1845,11 @@ module Aws::SageMaker
     class ClusterTieredStorageConfig
       attr_accessor mode: ("Enable" | "Disable")
       attr_accessor instance_memory_allocation_percentage: ::Integer
+      SENSITIVE: []
+    end
+
+    class CodeCommitConfig
+      attr_accessor repository_name: ::String
       SENSITIVE: []
     end
 
@@ -2287,6 +2417,8 @@ module Aws::SageMaker
       attr_accessor vpc_config: Types::VpcConfig
       attr_accessor enable_network_isolation: bool
       attr_accessor metrics_config: Types::MetricsConfig
+      attr_accessor tracing_config: Types::TracingConfig
+      attr_accessor cross_region_traffic_config: Types::CrossRegionTrafficConfig
       SENSITIVE: []
     end
 
@@ -2353,6 +2485,27 @@ module Aws::SageMaker
 
     class CreateFlowDefinitionResponse
       attr_accessor flow_definition_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CreateGlobalInferenceGatewayRequest
+      attr_accessor name: ::String
+      attr_accessor routing: Types::GlobalInferenceGatewayRouting
+      attr_accessor execution_role_arn: ::String
+      attr_accessor gateways: ::Array[Types::GlobalInferenceGatewayMember]
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateGlobalInferenceGatewayResponse
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor execution_role_arn: ::String
+      attr_accessor routing: Types::GlobalInferenceGatewayRouting
+      attr_accessor gateways: ::Array[Types::GlobalInferenceGatewayMember]
       SENSITIVE: []
     end
 
@@ -2518,10 +2671,23 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class CreateInferenceRouterInput
+      attr_accessor inference_router_name: ::String
+      attr_accessor routing_targets: ::Array[Types::RoutingTarget]
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateInferenceRouterOutput
+      attr_accessor inference_router_arn: ::String
+      SENSITIVE: []
+    end
+
     class CreateJobRequest
       attr_accessor job_name: ::String
       attr_accessor role_arn: ::String
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       attr_accessor job_config_schema_version: ::String
       attr_accessor job_config_document: ::String
       attr_accessor tags: ::Array[Types::Tag]
@@ -2552,11 +2718,27 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class CreateLeaderboardRequest
+      attr_accessor name: ::String
+      attr_accessor type: ("CUSTOMER_MODEL")
+      attr_accessor description: ::String
+      attr_accessor required_metrics: ::Array[Types::LeaderboardRequiredMetric]
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateLeaderboardResponse
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
     class CreateMlflowAppRequest
       attr_accessor name: ::String
       attr_accessor artifact_store_uri: ::String
       attr_accessor role_arn: ::String
       attr_accessor kms_key_id: ::String
+      attr_accessor access_control_configuration: Types::AccessControlConfiguration
       attr_accessor model_registration_mode: ("AutoModelRegistrationEnabled" | "AutoModelRegistrationDisabled")
       attr_accessor weekly_maintenance_window_start: ::String
       attr_accessor account_default_status: ("ENABLED" | "DISABLED")
@@ -2663,6 +2845,22 @@ module Aws::SageMaker
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor vpc_config: Types::VpcConfig
       attr_accessor enable_network_isolation: bool
+      SENSITIVE: []
+    end
+
+    class CreateModelMonitorConfigRequest
+      attr_accessor model_monitor_config_name: ::String
+      attr_accessor monitoring_source: Types::MonitoringSource
+      attr_accessor evaluation_config: Types::EvaluationConfig
+      attr_accessor schedule_config: Types::ModelMonitorScheduleConfig
+      attr_accessor role_arn: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateModelMonitorConfigResponse
+      attr_accessor model_monitor_config_arn: ::String
       SENSITIVE: []
     end
 
@@ -2938,6 +3136,7 @@ module Aws::SageMaker
       attr_accessor service_catalog_provisioning_details: Types::ServiceCatalogProvisioningDetails
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor template_providers: ::Array[Types::CreateTemplateProvider]
+      attr_accessor project_config: Types::ProjectConfig
       SENSITIVE: []
     end
 
@@ -3148,6 +3347,12 @@ module Aws::SageMaker
 
     class CreateWorkteamResponse
       attr_accessor workteam_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CrossRegionTrafficConfig
+      attr_accessor max_invocations_per_second_per_instance: ::Integer
+      attr_accessor max_cross_region_percent_per_endpoint: ::Integer
       SENSITIVE: []
     end
 
@@ -3422,6 +3627,15 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class DeleteCandidateRequest
+      attr_accessor leaderboard_arn: ::String
+      attr_accessor candidate_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteCandidateResponse < Aws::EmptyStructure
+    end
+
     class DeleteClusterExtensionRequest
       attr_accessor cluster_arn: ::String
       attr_accessor extension_arn: ::String
@@ -3510,6 +3724,14 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class DeleteEndpointPolicyRequest
+      attr_accessor endpoint_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteEndpointPolicyResponse < Aws::EmptyStructure
+    end
+
     class DeleteExperimentRequest
       attr_accessor experiment_name: ::String
       SENSITIVE: []
@@ -3531,6 +3753,18 @@ module Aws::SageMaker
     end
 
     class DeleteFlowDefinitionResponse < Aws::EmptyStructure
+    end
+
+    class DeleteGlobalInferenceGatewayRequest
+      attr_accessor identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteGlobalInferenceGatewayResponse
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      SENSITIVE: []
     end
 
     class DeleteHubContentReferenceRequest
@@ -3599,13 +3833,26 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class DeleteInferenceRouterInput
+      attr_accessor inference_router_name: ::String
+      SENSITIVE: []
+    end
+
     class DeleteJobRequest
       attr_accessor job_name: ::String
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       SENSITIVE: []
     end
 
     class DeleteJobResponse < Aws::EmptyStructure
+    end
+
+    class DeleteLeaderboardRequest
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteLeaderboardResponse < Aws::EmptyStructure
     end
 
     class DeleteMlflowAppRequest
@@ -3646,6 +3893,14 @@ module Aws::SageMaker
     class DeleteModelInput
       attr_accessor model_name: ::String
       SENSITIVE: []
+    end
+
+    class DeleteModelMonitorConfigRequest
+      attr_accessor model_monitor_config_name_or_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteModelMonitorConfigResponse < Aws::EmptyStructure
     end
 
     class DeleteModelPackageGroupInput
@@ -4082,6 +4337,16 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class DescribeCapacityReservationRequest
+      attr_accessor sm_capacity_reservation_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeCapacityReservationResponse
+      attr_accessor capacity_reservation: Types::CapacityReservationDetail
+      SENSITIVE: []
+    end
+
     class DescribeClusterEventRequest
       attr_accessor event_id: ::String
       attr_accessor cluster_name: ::String
@@ -4426,6 +4691,8 @@ module Aws::SageMaker
       attr_accessor vpc_config: Types::VpcConfig
       attr_accessor enable_network_isolation: bool
       attr_accessor metrics_config: Types::MetricsConfig
+      attr_accessor tracing_config: Types::TracingConfig
+      attr_accessor cross_region_traffic_config: Types::CrossRegionTrafficConfig
       SENSITIVE: []
     end
 
@@ -4450,6 +4717,8 @@ module Aws::SageMaker
       attr_accessor explainer_config: Types::ExplainerConfig
       attr_accessor shadow_production_variants: ::Array[Types::ProductionVariantSummary]
       attr_accessor metrics_config: Types::MetricsConfig
+      attr_accessor tracing_config: Types::TracingConfig
+      attr_accessor cross_region_traffic_config: Types::CrossRegionTrafficConfig
       SENSITIVE: []
     end
 
@@ -4532,6 +4801,25 @@ module Aws::SageMaker
       attr_accessor human_loop_config: Types::HumanLoopConfig
       attr_accessor output_config: Types::FlowDefinitionOutputConfig
       attr_accessor role_arn: ::String
+      attr_accessor failure_reason: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeGlobalInferenceGatewayRequest
+      attr_accessor identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeGlobalInferenceGatewayResponse
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor execution_role_arn: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor endpoint_url: ::String
+      attr_accessor vpc_endpoint_service_name: ::String
+      attr_accessor routing: Types::GlobalInferenceGatewayRouting
+      attr_accessor creation_time: ::Time
       attr_accessor failure_reason: ::String
       SENSITIVE: []
     end
@@ -4747,9 +5035,25 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class DescribeInferenceRouterInput
+      attr_accessor inference_router_name: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeInferenceRouterOutput
+      attr_accessor inference_router_name: ::String
+      attr_accessor inference_router_arn: ::String
+      attr_accessor routing_targets: ::Array[Types::RoutingTarget]
+      attr_accessor status: ("InService" | "Creating" | "Updating" | "Failed" | "Deleting")
+      attr_accessor status_reason: ::String
+      attr_accessor creation_time: ::Time
+      attr_accessor last_modified_time: ::Time
+      SENSITIVE: []
+    end
+
     class DescribeJobRequest
       attr_accessor job_name: ::String
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       SENSITIVE: []
     end
 
@@ -4757,14 +5061,14 @@ module Aws::SageMaker
       attr_accessor job_name: ::String
       attr_accessor job_arn: ::String
       attr_accessor role_arn: ::String
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       attr_accessor job_config_schema_version: ::String
       attr_accessor job_config_document: ::String
       attr_accessor creation_time: ::Time
       attr_accessor last_modified_time: ::Time
       attr_accessor end_time: ::Time
       attr_accessor job_status: ("InProgress" | "Completed" | "Failed" | "Stopping" | "Stopped" | "Deleting" | "DeleteFailed")
-      attr_accessor secondary_status: ("Starting" | "Downloading" | "Training" | "Uploading" | "Stopping" | "Stopped" | "MaxRuntimeExceeded" | "Interrupted" | "Failed" | "Completed" | "Restarting" | "Pending" | "Evaluating" | "Deleting" | "DeleteFailed")
+      attr_accessor secondary_status: ("Starting" | "Downloading" | "Training" | "Uploading" | "Stopping" | "Stopped" | "MaxRuntimeExceeded" | "Interrupted" | "Failed" | "Completed" | "Restarting" | "Pending" | "Generating" | "PartialGeneration" | "Evaluating" | "Validating" | "Preparing" | "Executing" | "Publishing" | "Finalizing" | "Transforming" | "Deleting" | "DeleteFailed")
       attr_accessor secondary_status_transitions: ::Array[Types::JobSecondaryStatusTransition]
       attr_accessor failure_reason: ::String
       attr_accessor tags: ::Array[Types::Tag]
@@ -4772,13 +5076,13 @@ module Aws::SageMaker
     end
 
     class DescribeJobSchemaVersionRequest
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       attr_accessor job_config_schema_version: ::String
       SENSITIVE: []
     end
 
     class DescribeJobSchemaVersionResponse
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       attr_accessor job_config_schema_version: ::String
       attr_accessor job_config_schema: ::String
       SENSITIVE: []
@@ -4840,6 +5144,7 @@ module Aws::SageMaker
       attr_accessor mlflow_version: ::String
       attr_accessor role_arn: ::String
       attr_accessor kms_key_id: ::String
+      attr_accessor access_control_configuration: Types::AccessControlConfiguration
       attr_accessor status: ("Creating" | "Created" | "CreateFailed" | "Updating" | "Updated" | "UpdateFailed" | "Deleting" | "DeleteFailed" | "Deleted")
       attr_accessor model_registration_mode: ("AutoModelRegistrationEnabled" | "AutoModelRegistrationDisabled")
       attr_accessor account_default_status: ("ENABLED" | "DISABLED")
@@ -5294,6 +5599,8 @@ module Aws::SageMaker
       attr_accessor creation_time: ::Time
       attr_accessor last_modified_time: ::Time
       attr_accessor last_modified_by: Types::UserContext
+      attr_accessor project_type: ("CLASSIC" | "STANDARD")
+      attr_accessor project_config_details: Types::ProjectConfigDetails
       SENSITIVE: []
     end
 
@@ -5307,6 +5614,7 @@ module Aws::SageMaker
       attr_accessor reserved_capacity_type: ("UltraServer" | "Instance")
       attr_accessor status: ("Pending" | "Active" | "Scheduled" | "Expired" | "Failed")
       attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
       attr_accessor duration_hours: ::Integer
       attr_accessor duration_minutes: ::Integer
       attr_accessor start_time: ::Time
@@ -5316,6 +5624,21 @@ module Aws::SageMaker
       attr_accessor available_instance_count: ::Integer
       attr_accessor in_use_instance_count: ::Integer
       attr_accessor ultra_server_summary: Types::UltraServerSummary
+      SENSITIVE: []
+    end
+
+    class DescribeResourceAssociationsRequest
+      attr_accessor sm_capacity_reservation_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeResourceAssociationsResponse
+      attr_accessor sm_capacity_reservation_arn: ::String
+      attr_accessor sm_capacity_reservation_id: ::String
+      attr_accessor resource_associations: ::Array[Types::CapacityReservationResourceAssociation]
+      attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
@@ -5462,6 +5785,7 @@ module Aws::SageMaker
       attr_accessor available_spare_instance_count: ::Integer
       attr_accessor total_ultra_server_count: ::Integer
       attr_accessor target_resources: ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+      attr_accessor resource_associations: ::Array[Types::ResourceAssociation]
       attr_accessor reserved_capacity_summaries: ::Array[Types::ReservedCapacitySummary]
       SENSITIVE: []
     end
@@ -5598,6 +5922,12 @@ module Aws::SageMaker
       attr_accessor desired_weight: ::Float
       attr_accessor desired_instance_count: ::Integer
       attr_accessor serverless_update_config: Types::ProductionVariantServerlessUpdateConfig
+      SENSITIVE: []
+    end
+
+    class Destination
+      attr_accessor resource_arn: ::String
+      attr_accessor routing_status: ("Routable" | "Unroutable" | "Unknown")
       SENSITIVE: []
     end
 
@@ -6059,6 +6389,27 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class EvalCriteriaConfig
+      attr_accessor eval_criteria_arn: ::String
+      attr_accessor eval_criteria_version: ::String
+      attr_accessor sampling: Types::ModelMonitorSampling
+      SENSITIVE: []
+    end
+
+    class EvaluationConfig
+      attr_accessor eval_criteria: Types::EvalCriteriaConfig
+      attr_accessor eval_criteria_list: ::Array[Types::EvalCriteriaConfig]
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class EvalCriteria < EvaluationConfig
+      end
+      class EvalCriteriaList < EvaluationConfig
+      end
+      class Unknown < EvaluationConfig
+      end
+    end
+
     class EventDetails
       attr_accessor event_metadata: Types::EventMetadata
       SENSITIVE: []
@@ -6350,6 +6701,41 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class GetCandidateRequest
+      attr_accessor leaderboard_arn: ::String
+      attr_accessor candidate_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetCandidateResponse
+      attr_accessor candidate_id: ::String
+      attr_accessor leaderboard_arn: ::String
+      attr_accessor display_name: ::String
+      attr_accessor labels: ::Hash[::String, ::String]
+      attr_accessor candidate_config: Types::LeaderboardCandidateConfig
+      attr_accessor evaluation_results: ::Array[Types::LeaderboardEvaluationResult]
+      attr_accessor creation_time: ::Time
+      attr_accessor last_modified_time: ::Time
+      SENSITIVE: []
+    end
+
+    class GetCapacityReservationUsageRequest
+      attr_accessor sm_capacity_reservation_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetCapacityReservationUsageResponse
+      attr_accessor sm_capacity_reservation_id: ::String
+      attr_accessor total_instance_count: ::Integer
+      attr_accessor available_instance_count: ::Integer
+      attr_accessor last_refresh_time: ::Time
+      attr_accessor instance_usage_set: ::Array[Types::CapacityReservationInstanceUsage]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class GetDeviceFleetReportRequest
       attr_accessor device_fleet_name: ::String
       SENSITIVE: []
@@ -6367,6 +6753,34 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class GetEndpointPolicyRequest
+      attr_accessor endpoint_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetEndpointPolicyResponse
+      attr_accessor endpoint_name: ::String
+      attr_accessor endpoint_arn: ::String
+      attr_accessor resource_policy: ::String
+      SENSITIVE: []
+    end
+
+    class GetLeaderboardRequest
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetLeaderboardResponse
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor type: ("CUSTOMER_MODEL")
+      attr_accessor description: ::String
+      attr_accessor required_metrics: ::Array[Types::LeaderboardRequiredMetric]
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor creation_time: ::Time
+      SENSITIVE: []
+    end
+
     class GetLineageGroupPolicyRequest
       attr_accessor lineage_group_name: ::String
       SENSITIVE: []
@@ -6375,6 +6789,53 @@ module Aws::SageMaker
     class GetLineageGroupPolicyResponse
       attr_accessor lineage_group_arn: ::String
       attr_accessor resource_policy: ::String
+      SENSITIVE: []
+    end
+
+    class GetModelMonitorConfigRequest
+      attr_accessor model_monitor_config_name_or_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetModelMonitorConfigResponse
+      attr_accessor model_monitor_config_arn: ::String
+      attr_accessor model_monitor_config_name: ::String
+      attr_accessor monitoring_source: Types::MonitoringSource
+      attr_accessor evaluation_config: Types::EvaluationConfig
+      attr_accessor schedule_config: Types::ModelMonitorScheduleConfig
+      attr_accessor status: ("Creating" | "Active" | "Inactive" | "Updating" | "Deleting" | "Failed" | "DeleteFailed")
+      attr_accessor status_reason: ::String
+      attr_accessor version: ::Integer
+      attr_accessor role_arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetModelMonitorExecutionRequest
+      attr_accessor model_monitor_config_name_or_arn: ::String
+      attr_accessor scheduled_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetModelMonitorExecutionResponse
+      attr_accessor model_monitor_config_arn: ::String
+      attr_accessor model_monitor_config_name: ::String
+      attr_accessor config_version: ::Integer
+      attr_accessor scheduled_at: ::Time
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor status: ("Pending" | "InProgress" | "Completed" | "Failed" | "Stopping" | "Stopped")
+      attr_accessor failure_reason: ::String
+      attr_accessor reason_code: ("NoTraffic" | "MostlyUnparsable" | "SpansMissingTraceId" | "NoUsableSpans" | "TracesIncomplete" | "SamplingExcludedAll" | "AllUnevaluable" | "TraceFormatNotSupported")
+      attr_accessor traces_read: ::Integer
+      attr_accessor traces_sampled: ::Integer
+      attr_accessor scorer_count: ::Integer
+      attr_accessor scorer_invocations_run: ::Integer
+      attr_accessor scorer_invocations_succeeded: ::Integer
+      attr_accessor scorer_invocations_failed: ::Integer
+      attr_accessor per_scorer: ::Array[Types::ModelMonitorScorerStat]
+      attr_accessor eval_criteria_version: ::String
       SENSITIVE: []
     end
 
@@ -6436,6 +6897,56 @@ module Aws::SageMaker
 
     class GitConfigForUpdate
       attr_accessor secret_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GlobalInferenceGatewayFilter
+      attr_accessor name: ("Status")
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class GlobalInferenceGatewayMember
+      attr_accessor name: ::String
+      attr_accessor namespace: ::String
+      attr_accessor cluster_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GlobalInferenceGatewayMemberFilter
+      attr_accessor name: ("Status" | "ClusterArn")
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class GlobalInferenceGatewayMemberSummary
+      attr_accessor name: ::String
+      attr_accessor namespace: ::String
+      attr_accessor cluster_arn: ::String
+      attr_accessor status: ("ADDING" | "ACTIVE" | "REMOVING" | "FAILED")
+      attr_accessor failure_reason: ::String
+      SENSITIVE: []
+    end
+
+    class GlobalInferenceGatewayRouting
+      attr_accessor weights: Types::GlobalInferenceGatewayRoutingWeights
+      SENSITIVE: []
+    end
+
+    class GlobalInferenceGatewayRoutingWeights
+      attr_accessor kv_headroom: ::Float
+      attr_accessor queue_depth: ::Float
+      attr_accessor region_proximity: ::Float
+      attr_accessor error_rate: ::Float
+      SENSITIVE: []
+    end
+
+    class GlobalInferenceGatewaySummary
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor creation_time: ::Time
       SENSITIVE: []
     end
 
@@ -7040,6 +7551,14 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class InferenceRouterSummary
+      attr_accessor inference_router_name: ::String
+      attr_accessor inference_router_arn: ::String
+      attr_accessor creation_time: ::Time
+      attr_accessor last_modified_time: ::Time
+      SENSITIVE: []
+    end
+
     class InferenceSpecification
       attr_accessor containers: ::Array[Types::ModelPackageContainerDefinition]
       attr_accessor supported_transform_instance_types: ::Array[("ml.m4.xlarge" | "ml.m4.2xlarge" | "ml.m4.4xlarge" | "ml.m4.10xlarge" | "ml.m4.16xlarge" | "ml.c4.xlarge" | "ml.c4.2xlarge" | "ml.c4.4xlarge" | "ml.c4.8xlarge" | "ml.p2.xlarge" | "ml.p2.8xlarge" | "ml.p2.16xlarge" | "ml.p3.2xlarge" | "ml.p3.8xlarge" | "ml.p3.16xlarge" | "ml.c5.xlarge" | "ml.c5.2xlarge" | "ml.c5.4xlarge" | "ml.c5.9xlarge" | "ml.c5.18xlarge" | "ml.m5.large" | "ml.m5.xlarge" | "ml.m5.2xlarge" | "ml.m5.4xlarge" | "ml.m5.12xlarge" | "ml.m5.24xlarge" | "ml.m6i.large" | "ml.m6i.xlarge" | "ml.m6i.2xlarge" | "ml.m6i.4xlarge" | "ml.m6i.8xlarge" | "ml.m6i.12xlarge" | "ml.m6i.16xlarge" | "ml.m6i.24xlarge" | "ml.m6i.32xlarge" | "ml.c6i.large" | "ml.c6i.xlarge" | "ml.c6i.2xlarge" | "ml.c6i.4xlarge" | "ml.c6i.8xlarge" | "ml.c6i.12xlarge" | "ml.c6i.16xlarge" | "ml.c6i.24xlarge" | "ml.c6i.32xlarge" | "ml.r6i.large" | "ml.r6i.xlarge" | "ml.r6i.2xlarge" | "ml.r6i.4xlarge" | "ml.r6i.8xlarge" | "ml.r6i.12xlarge" | "ml.r6i.16xlarge" | "ml.r6i.24xlarge" | "ml.r6i.32xlarge" | "ml.m7i.large" | "ml.m7i.xlarge" | "ml.m7i.2xlarge" | "ml.m7i.4xlarge" | "ml.m7i.8xlarge" | "ml.m7i.12xlarge" | "ml.m7i.16xlarge" | "ml.m7i.24xlarge" | "ml.m7i.48xlarge" | "ml.c7i.large" | "ml.c7i.xlarge" | "ml.c7i.2xlarge" | "ml.c7i.4xlarge" | "ml.c7i.8xlarge" | "ml.c7i.12xlarge" | "ml.c7i.16xlarge" | "ml.c7i.24xlarge" | "ml.c7i.48xlarge" | "ml.r7i.large" | "ml.r7i.xlarge" | "ml.r7i.2xlarge" | "ml.r7i.4xlarge" | "ml.r7i.8xlarge" | "ml.r7i.12xlarge" | "ml.r7i.16xlarge" | "ml.r7i.24xlarge" | "ml.r7i.48xlarge" | "ml.g4dn.xlarge" | "ml.g4dn.2xlarge" | "ml.g4dn.4xlarge" | "ml.g4dn.8xlarge" | "ml.g4dn.12xlarge" | "ml.g4dn.16xlarge" | "ml.g5.xlarge" | "ml.g5.2xlarge" | "ml.g5.4xlarge" | "ml.g5.8xlarge" | "ml.g5.12xlarge" | "ml.g5.16xlarge" | "ml.g5.24xlarge" | "ml.g5.48xlarge" | "ml.trn1.2xlarge" | "ml.trn1.32xlarge" | "ml.inf2.xlarge" | "ml.inf2.8xlarge" | "ml.inf2.24xlarge" | "ml.inf2.48xlarge" | "ml.g6.xlarge" | "ml.g6.2xlarge" | "ml.g6.4xlarge" | "ml.g6.8xlarge" | "ml.g6.12xlarge" | "ml.g6.16xlarge" | "ml.g6.24xlarge" | "ml.g6.48xlarge" | "ml.g6e.xlarge" | "ml.g6e.2xlarge" | "ml.g6e.4xlarge" | "ml.g6e.8xlarge" | "ml.g6e.12xlarge" | "ml.g6e.16xlarge" | "ml.g6e.24xlarge" | "ml.g6e.48xlarge")]
@@ -7167,14 +7686,14 @@ module Aws::SageMaker
       attr_accessor job_name: ::String
       attr_accessor job_arn: ::String
       attr_accessor role_arn: ::String
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       attr_accessor job_config_schema_version: ::String
       attr_accessor job_config_document: ::String
       attr_accessor creation_time: ::Time
       attr_accessor last_modified_time: ::Time
       attr_accessor end_time: ::Time
       attr_accessor job_status: ("InProgress" | "Completed" | "Failed" | "Stopping" | "Stopped" | "Deleting" | "DeleteFailed")
-      attr_accessor secondary_status: ("Starting" | "Downloading" | "Training" | "Uploading" | "Stopping" | "Stopped" | "MaxRuntimeExceeded" | "Interrupted" | "Failed" | "Completed" | "Restarting" | "Pending" | "Evaluating" | "Deleting" | "DeleteFailed")
+      attr_accessor secondary_status: ("Starting" | "Downloading" | "Training" | "Uploading" | "Stopping" | "Stopped" | "MaxRuntimeExceeded" | "Interrupted" | "Failed" | "Completed" | "Restarting" | "Pending" | "Generating" | "PartialGeneration" | "Evaluating" | "Validating" | "Preparing" | "Executing" | "Publishing" | "Finalizing" | "Transforming" | "Deleting" | "DeleteFailed")
       attr_accessor secondary_status_transitions: ::Array[Types::JobSecondaryStatusTransition]
       attr_accessor failure_reason: ::String
       attr_accessor tags: ::Array[Types::Tag]
@@ -7187,7 +7706,7 @@ module Aws::SageMaker
     end
 
     class JobSecondaryStatusTransition
-      attr_accessor status: ("Starting" | "Downloading" | "Training" | "Uploading" | "Stopping" | "Stopped" | "MaxRuntimeExceeded" | "Interrupted" | "Failed" | "Completed" | "Restarting" | "Pending" | "Evaluating" | "Deleting" | "DeleteFailed")
+      attr_accessor status: ("Starting" | "Downloading" | "Training" | "Uploading" | "Stopping" | "Stopped" | "MaxRuntimeExceeded" | "Interrupted" | "Failed" | "Completed" | "Restarting" | "Pending" | "Generating" | "PartialGeneration" | "Evaluating" | "Validating" | "Preparing" | "Executing" | "Publishing" | "Finalizing" | "Transforming" | "Deleting" | "DeleteFailed")
       attr_accessor start_time: ::Time
       attr_accessor end_time: ::Time
       attr_accessor status_message: ::String
@@ -7202,9 +7721,9 @@ module Aws::SageMaker
     class JobSummary
       attr_accessor job_arn: ::String
       attr_accessor job_name: ::String
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       attr_accessor job_status: ("InProgress" | "Completed" | "Failed" | "Stopping" | "Stopped" | "Deleting" | "DeleteFailed")
-      attr_accessor job_secondary_status: ("Starting" | "Downloading" | "Training" | "Uploading" | "Stopping" | "Stopped" | "MaxRuntimeExceeded" | "Interrupted" | "Failed" | "Completed" | "Restarting" | "Pending" | "Evaluating" | "Deleting" | "DeleteFailed")
+      attr_accessor job_secondary_status: ("Starting" | "Downloading" | "Training" | "Uploading" | "Stopping" | "Stopped" | "MaxRuntimeExceeded" | "Interrupted" | "Failed" | "Completed" | "Restarting" | "Pending" | "Generating" | "PartialGeneration" | "Evaluating" | "Validating" | "Preparing" | "Executing" | "Publishing" | "Finalizing" | "Transforming" | "Deleting" | "DeleteFailed")
       attr_accessor creation_time: ::Time
       attr_accessor last_modified_time: ::Time
       attr_accessor end_time: ::Time
@@ -7369,6 +7888,81 @@ module Aws::SageMaker
     class LastUpdateStatus
       attr_accessor status: ("Successful" | "Failed" | "InProgress")
       attr_accessor failure_reason: ::String
+      SENSITIVE: []
+    end
+
+    class LeaderboardCandidateConfig
+      attr_accessor customer_model_config: Types::LeaderboardCustomerModelConfig
+      SENSITIVE: []
+    end
+
+    class LeaderboardCandidateDimension
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class LeaderboardCandidateEvaluationResult
+      attr_accessor criterion_name: ::String
+      attr_accessor metrics: ::Hash[::String, ::Float]
+      attr_accessor source_id: ::String
+      attr_accessor recorded_at: ::Time
+      SENSITIVE: []
+    end
+
+    class LeaderboardCandidateFilters
+      attr_accessor dataset_arn: ::String
+      attr_accessor eval_criteria_arn: ::String
+      SENSITIVE: []
+    end
+
+    class LeaderboardCandidateSummary
+      attr_accessor candidate_id: ::String
+      attr_accessor display_name: ::String
+      attr_accessor labels: ::Hash[::String, ::String]
+      attr_accessor candidate_config: Types::LeaderboardCandidateConfig
+      attr_accessor evaluation_results: ::Array[Types::LeaderboardCandidateEvaluationResult]
+      SENSITIVE: []
+    end
+
+    class LeaderboardCustomerModelConfig
+      attr_accessor model_ref: ::String
+      attr_accessor dataset_arn: ::String
+      attr_accessor eval_criteria_arn: ::String
+      attr_accessor prompt_template_arn: ::String
+      attr_accessor dimensions: ::Array[Types::LeaderboardCandidateDimension]
+      SENSITIVE: []
+    end
+
+    class LeaderboardEvaluationResult
+      attr_accessor criterion_name: ::String
+      attr_accessor metrics: ::Hash[::String, ::Float]
+      attr_accessor producer: ("MLFLOW" | "EXTERNAL")
+      attr_accessor source_id: ::String
+      attr_accessor source_url: ::String
+      attr_accessor references: ::Hash[::String, ::String]
+      attr_accessor recorded_at: ::Time
+      attr_accessor ingested_at: ::Time
+      SENSITIVE: []
+    end
+
+    class LeaderboardRequiredMetric
+      attr_accessor criterion_name: ::String
+      attr_accessor metric_names: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class LeaderboardSortMetric
+      attr_accessor criterion_name: ::String
+      attr_accessor metric_name: ::String
+      SENSITIVE: []
+    end
+
+    class LeaderboardSummary
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor creation_time: ::Time
+      attr_accessor last_modified_time: ::Time
       SENSITIVE: []
     end
 
@@ -7600,6 +8194,36 @@ module Aws::SageMaker
 
     class ListCandidatesForAutoMLJobResponse
       attr_accessor candidates: ::Array[Types::AutoMLCandidate]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCandidatesRequest
+      attr_accessor leaderboard_arn: ::String
+      attr_accessor filters: Types::LeaderboardCandidateFilters
+      attr_accessor sort_by: ("CREATION_TIME" | "METRIC")
+      attr_accessor sort_metric: Types::LeaderboardSortMetric
+      attr_accessor sort_order: ("ASCENDING" | "DESCENDING")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCandidatesResponse
+      attr_accessor items: ::Array[Types::LeaderboardCandidateSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCapacityReservationsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor filters: ::Array[Types::CapacityReservationFilter]
+      SENSITIVE: []
+    end
+
+    class ListCapacityReservationsResponse
+      attr_accessor capacity_reservation_summaries: ::Array[Types::CapacityReservationSummary]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -7996,6 +8620,19 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class ListGlobalInferenceGatewaysRequest
+      attr_accessor filters: ::Array[Types::GlobalInferenceGatewayFilter]
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListGlobalInferenceGatewaysResponse
+      attr_accessor global_inference_gateway_summaries: ::Array[Types::GlobalInferenceGatewaySummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListHubContentVersionsRequest
       attr_accessor hub_name: ::String
       attr_accessor hub_content_type: ("Model" | "Notebook" | "ModelReference" | "DataSet" | "JsonDoc")
@@ -8172,6 +8809,20 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class ListInferenceGatewaysRequest
+      attr_accessor identifier: ::String
+      attr_accessor filters: ::Array[Types::GlobalInferenceGatewayMemberFilter]
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListInferenceGatewaysResponse
+      attr_accessor inference_gateway_summaries: ::Array[Types::GlobalInferenceGatewayMemberSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListInferenceRecommendationsJobStepsRequest
       attr_accessor job_name: ::String
       attr_accessor status: ("PENDING" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "STOPPING" | "STOPPED" | "DELETING" | "DELETED")
@@ -8209,8 +8860,20 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class ListInferenceRoutersInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListInferenceRoutersOutput
+      attr_accessor inference_routers: ::Array[Types::InferenceRouterSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListJobSchemaVersionsRequest
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
       SENSITIVE: []
@@ -8223,7 +8886,7 @@ module Aws::SageMaker
     end
 
     class ListJobsRequest
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
       attr_accessor creation_time_after: ::Time
@@ -8277,6 +8940,18 @@ module Aws::SageMaker
 
     class ListLabelingJobsResponse
       attr_accessor labeling_job_summary_list: ::Array[Types::LabelingJobSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListLeaderboardsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListLeaderboardsResponse
+      attr_accessor items: ::Array[Types::LeaderboardSummary]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -8436,6 +9111,36 @@ module Aws::SageMaker
 
     class ListModelMetadataResponse
       attr_accessor model_metadata_summaries: ::Array[Types::ModelMetadataSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListModelMonitorConfigsRequest
+      attr_accessor target_type: ("SageMakerEndpoint" | "BedrockModel")
+      attr_accessor target_name: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListModelMonitorConfigsResponse
+      attr_accessor model_monitor_config_summaries: ::Array[Types::ModelMonitorConfigSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListModelMonitorExecutionsRequest
+      attr_accessor model_monitor_config_name_or_arn: ::String
+      attr_accessor status_equals: ("Pending" | "InProgress" | "Completed" | "Failed" | "Stopping" | "Stopped")
+      attr_accessor scheduled_after: ::Time
+      attr_accessor scheduled_before: ::Time
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListModelMonitorExecutionsResponse
+      attr_accessor model_monitor_execution_summaries: ::Array[Types::ModelMonitorExecutionSummary]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -8775,6 +9480,7 @@ module Aws::SageMaker
       attr_accessor next_token: ::String
       attr_accessor sort_by: ("Name" | "CreationTime")
       attr_accessor sort_order: ("Ascending" | "Descending")
+      attr_accessor project_type: ("CLASSIC" | "STANDARD")
       SENSITIVE: []
     end
 
@@ -9454,6 +10160,51 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class ModelMonitorConfigSummary
+      attr_accessor model_monitor_config_arn: ::String
+      attr_accessor model_monitor_config_name: ::String
+      attr_accessor status: ("Creating" | "Active" | "Inactive" | "Updating" | "Deleting" | "Failed" | "DeleteFailed")
+      attr_accessor target: Types::ModelMonitorTarget
+      attr_accessor created_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ModelMonitorExecutionSummary
+      attr_accessor scheduled_at: ::Time
+      attr_accessor status: ("Pending" | "InProgress" | "Completed" | "Failed" | "Stopping" | "Stopped")
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor traces_sampled: ::Integer
+      attr_accessor reason_code: ("NoTraffic" | "MostlyUnparsable" | "SpansMissingTraceId" | "NoUsableSpans" | "TracesIncomplete" | "SamplingExcludedAll" | "AllUnevaluable" | "TraceFormatNotSupported")
+      SENSITIVE: []
+    end
+
+    class ModelMonitorSampling
+      attr_accessor sampling_percentage: ::Float
+      attr_accessor max_records: ::Integer
+      SENSITIVE: []
+    end
+
+    class ModelMonitorScheduleConfig
+      attr_accessor schedule_expression: ::String
+      SENSITIVE: []
+    end
+
+    class ModelMonitorScorerStat
+      attr_accessor evaluator_arn: ::String
+      attr_accessor scorer_invocations_run: ::Integer
+      attr_accessor scorer_invocations_succeeded: ::Integer
+      attr_accessor scorer_invocations_failed: ::Integer
+      attr_accessor failure_kind: ::String
+      SENSITIVE: []
+    end
+
+    class ModelMonitorTarget
+      attr_accessor target_type: ("SageMakerEndpoint" | "BedrockModel")
+      attr_accessor target_name: ::String
+      SENSITIVE: []
+    end
+
     class ModelPackage
       attr_accessor model_package_name: ::String
       attr_accessor model_package_group_name: ::String
@@ -9858,6 +10609,20 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class MonitoringSource
+      attr_accessor sage_maker_endpoint: Types::SageMakerEndpointSource
+      attr_accessor bedrock_model: Types::BedrockModelSource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class SageMakerEndpoint < MonitoringSource
+      end
+      class BedrockModel < MonitoringSource
+      end
+      class Unknown < MonitoringSource
+      end
+    end
+
     class MonitoringStatisticsResource
       attr_accessor s3_uri: ::String
       SENSITIVE: []
@@ -9865,6 +10630,40 @@ module Aws::SageMaker
 
     class MonitoringStoppingCondition
       attr_accessor max_runtime_in_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class MoveClusterNodeLogicalIdsError
+      attr_accessor code: ("NodeIdNotFound" | "InvalidNodeStatus" | "NodeIdInUse" | "NodeInstanceTypeMismatch")
+      attr_accessor message: ::String
+      attr_accessor node_logical_id: ::String
+      SENSITIVE: []
+    end
+
+    class MoveClusterNodesError
+      attr_accessor code: ("NodeIdNotFound" | "InvalidNodeStatus" | "NodeIdInUse" | "NodeInstanceTypeMismatch")
+      attr_accessor message: ::String
+      attr_accessor node_id: ::String
+      SENSITIVE: []
+    end
+
+    class MoveClusterNodesRequest
+      attr_accessor source_cluster_arn: ::String
+      attr_accessor source_instance_group_name: ::String
+      attr_accessor target_cluster_arn: ::String
+      attr_accessor target_instance_group_name: ::String
+      attr_accessor instance_count: ::Integer
+      attr_accessor node_ids: ::Array[::String]
+      attr_accessor node_logical_ids: ::Array[::String]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class MoveClusterNodesResponse
+      attr_accessor successful: ::Array[::String]
+      attr_accessor failed: ::Array[Types::MoveClusterNodesError]
+      attr_accessor successful_node_logical_ids: ::Array[::String]
+      attr_accessor failed_node_logical_ids: ::Array[Types::MoveClusterNodeLogicalIdsError]
       SENSITIVE: []
     end
 
@@ -9895,7 +10694,7 @@ module Aws::SageMaker
     class NodeAdditionResult
       attr_accessor node_logical_id: ::String
       attr_accessor instance_group_name: ::String
-      attr_accessor status: ("Running" | "Failure" | "Pending" | "ShuttingDown" | "SystemUpdating" | "DeepHealthCheckInProgress" | "NotFound")
+      attr_accessor status: ("Running" | "Failure" | "Pending" | "ShuttingDown" | "SystemUpdating" | "DeepHealthCheckInProgress" | "NotFound" | "DetachInProgress" | "AttachInProgress")
       attr_accessor availability_zones: ::Array[::String]
       attr_accessor instance_types: ::Array[("ml.p4d.24xlarge" | "ml.p4de.24xlarge" | "ml.p5.48xlarge" | "ml.p5.4xlarge" | "ml.p6e-gb200.36xlarge" | "ml.trn1.32xlarge" | "ml.trn1n.32xlarge" | "ml.g5.xlarge" | "ml.g5.2xlarge" | "ml.g5.4xlarge" | "ml.g5.8xlarge" | "ml.g5.12xlarge" | "ml.g5.16xlarge" | "ml.g5.24xlarge" | "ml.g5.48xlarge" | "ml.c5.large" | "ml.c5.xlarge" | "ml.c5.2xlarge" | "ml.c5.4xlarge" | "ml.c5.9xlarge" | "ml.c5.12xlarge" | "ml.c5.18xlarge" | "ml.c5.24xlarge" | "ml.c5n.large" | "ml.c5n.2xlarge" | "ml.c5n.4xlarge" | "ml.c5n.9xlarge" | "ml.c5n.18xlarge" | "ml.m5.large" | "ml.m5.xlarge" | "ml.m5.2xlarge" | "ml.m5.4xlarge" | "ml.m5.8xlarge" | "ml.m5.12xlarge" | "ml.m5.16xlarge" | "ml.m5.24xlarge" | "ml.t3.medium" | "ml.t3.large" | "ml.t3.xlarge" | "ml.t3.2xlarge" | "ml.g6.xlarge" | "ml.g6.2xlarge" | "ml.g6.4xlarge" | "ml.g6.8xlarge" | "ml.g6.16xlarge" | "ml.g6.12xlarge" | "ml.g6.24xlarge" | "ml.g6.48xlarge" | "ml.gr6.4xlarge" | "ml.gr6.8xlarge" | "ml.g6e.xlarge" | "ml.g6e.2xlarge" | "ml.g6e.4xlarge" | "ml.g6e.8xlarge" | "ml.g6e.16xlarge" | "ml.g6e.12xlarge" | "ml.g6e.24xlarge" | "ml.g6e.48xlarge" | "ml.p5e.48xlarge" | "ml.p5en.48xlarge" | "ml.p6-b200.48xlarge" | "ml.trn2.3xlarge" | "ml.trn2.48xlarge" | "ml.c6i.large" | "ml.c6i.xlarge" | "ml.c6i.2xlarge" | "ml.c6i.4xlarge" | "ml.c6i.8xlarge" | "ml.c6i.12xlarge" | "ml.c6i.16xlarge" | "ml.c6i.24xlarge" | "ml.c6i.32xlarge" | "ml.m6i.large" | "ml.m6i.xlarge" | "ml.m6i.2xlarge" | "ml.m6i.4xlarge" | "ml.m6i.8xlarge" | "ml.m6i.12xlarge" | "ml.m6i.16xlarge" | "ml.m6i.24xlarge" | "ml.m6i.32xlarge" | "ml.r6i.large" | "ml.r6i.xlarge" | "ml.r6i.2xlarge" | "ml.r6i.4xlarge" | "ml.r6i.8xlarge" | "ml.r6i.12xlarge" | "ml.r6i.16xlarge" | "ml.r6i.24xlarge" | "ml.r6i.32xlarge" | "ml.i3en.large" | "ml.i3en.xlarge" | "ml.i3en.2xlarge" | "ml.i3en.3xlarge" | "ml.i3en.6xlarge" | "ml.i3en.12xlarge" | "ml.i3en.24xlarge" | "ml.m7i.large" | "ml.m7i.xlarge" | "ml.m7i.2xlarge" | "ml.m7i.4xlarge" | "ml.m7i.8xlarge" | "ml.m7i.12xlarge" | "ml.m7i.16xlarge" | "ml.m7i.24xlarge" | "ml.m7i.48xlarge" | "ml.r7i.large" | "ml.r7i.xlarge" | "ml.r7i.2xlarge" | "ml.r7i.4xlarge" | "ml.r7i.8xlarge" | "ml.r7i.12xlarge" | "ml.r7i.16xlarge" | "ml.r7i.24xlarge" | "ml.r7i.48xlarge" | "ml.r5d.16xlarge" | "ml.g7e.2xlarge" | "ml.g7e.4xlarge" | "ml.g7e.8xlarge" | "ml.g7e.12xlarge" | "ml.g7e.24xlarge" | "ml.g7e.48xlarge" | "ml.p6-b300.48xlarge" | "ml.g4dn.xlarge" | "ml.g4dn.2xlarge" | "ml.g4dn.4xlarge" | "ml.g4dn.8xlarge" | "ml.g4dn.12xlarge" | "ml.g4dn.16xlarge" | "ml.c6g.medium" | "ml.c6g.large" | "ml.c6g.xlarge" | "ml.c6g.2xlarge" | "ml.c6g.4xlarge" | "ml.c6g.8xlarge" | "ml.c6g.12xlarge" | "ml.c6g.16xlarge" | "ml.c7g.medium" | "ml.c7g.large" | "ml.c7g.xlarge" | "ml.c7g.2xlarge" | "ml.c7g.4xlarge" | "ml.c7g.8xlarge" | "ml.c7g.12xlarge" | "ml.c7g.16xlarge" | "ml.c8g.medium" | "ml.c8g.large" | "ml.c8g.xlarge" | "ml.c8g.2xlarge" | "ml.c8g.4xlarge" | "ml.c8g.8xlarge" | "ml.c8g.12xlarge" | "ml.c8g.16xlarge" | "ml.c8g.24xlarge" | "ml.c8g.48xlarge" | "ml.c6a.large" | "ml.c6a.xlarge" | "ml.c6a.2xlarge" | "ml.c6a.4xlarge" | "ml.c6a.8xlarge" | "ml.c6a.12xlarge" | "ml.c6a.16xlarge" | "ml.c6a.24xlarge" | "ml.c6a.32xlarge" | "ml.c6a.48xlarge" | "ml.m6a.large" | "ml.m6a.xlarge" | "ml.m6a.2xlarge" | "ml.m6a.4xlarge" | "ml.m6a.8xlarge" | "ml.m6a.12xlarge" | "ml.m6a.16xlarge" | "ml.m6a.24xlarge" | "ml.m6a.32xlarge" | "ml.m6a.48xlarge" | "ml.m6g.medium" | "ml.m6g.large" | "ml.m6g.xlarge" | "ml.m6g.2xlarge" | "ml.m6g.4xlarge" | "ml.m6g.8xlarge" | "ml.m6g.12xlarge" | "ml.m6g.16xlarge" | "ml.m7g.medium" | "ml.m7g.large" | "ml.m7g.xlarge" | "ml.m7g.2xlarge" | "ml.m7g.4xlarge" | "ml.m7g.8xlarge" | "ml.m7g.12xlarge" | "ml.m7g.16xlarge" | "ml.m8g.medium" | "ml.m8g.large" | "ml.m8g.xlarge" | "ml.m8g.2xlarge" | "ml.m8g.4xlarge" | "ml.m8g.8xlarge" | "ml.m8g.12xlarge" | "ml.m8g.16xlarge" | "ml.m8g.24xlarge" | "ml.m8g.48xlarge" | "ml.g7.2xlarge" | "ml.g7.4xlarge" | "ml.g7.8xlarge" | "ml.g7.12xlarge" | "ml.g7.24xlarge" | "ml.g7.48xlarge" | "ml.c8a.16xlarge" | "ml.m8a.16xlarge")]
       SENSITIVE: []
@@ -10556,7 +11355,7 @@ module Aws::SageMaker
     end
 
     class ProductionVariantRoutingConfig
-      attr_accessor routing_strategy: ("LEAST_OUTSTANDING_REQUESTS" | "RANDOM" | "PREFIX_AWARE")
+      attr_accessor routing_strategy: ("LEAST_OUTSTANDING_REQUESTS" | "RANDOM" | "PREFIX_AWARE" | "KV_AWARE")
       attr_accessor prefix_aware_routing_config: Types::PrefixAwareRoutingConfig
       SENSITIVE: []
     end
@@ -10649,6 +11448,22 @@ module Aws::SageMaker
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor last_modified_time: ::Time
       attr_accessor last_modified_by: Types::UserContext
+      attr_accessor project_type: ("CLASSIC" | "STANDARD")
+      attr_accessor project_config_details: Types::ProjectConfigDetails
+      SENSITIVE: []
+    end
+
+    class ProjectConfig
+      attr_accessor repository_config: Types::RepositoryConfig
+      attr_accessor leaderboard_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ProjectConfigDetails
+      attr_accessor repository_config: Types::RepositoryConfig
+      attr_accessor repository_url: ::String
+      attr_accessor leaderboard_arn: ::String
+      attr_accessor status_message: ::String
       SENSITIVE: []
     end
 
@@ -10659,6 +11474,7 @@ module Aws::SageMaker
       attr_accessor project_id: ::String
       attr_accessor creation_time: ::Time
       attr_accessor project_status: ("Pending" | "CreateInProgress" | "CreateCompleted" | "CreateFailed" | "DeleteInProgress" | "DeleteFailed" | "DeleteCompleted" | "UpdateInProgress" | "UpdateCompleted" | "UpdateFailed")
+      attr_accessor project_type: ("CLASSIC" | "STANDARD")
       SENSITIVE: []
     end
 
@@ -10680,6 +11496,17 @@ module Aws::SageMaker
 
     class PublicWorkforceTaskPrice
       attr_accessor amount_in_usd: Types::USD
+      SENSITIVE: []
+    end
+
+    class PutEndpointPolicyRequest
+      attr_accessor endpoint_name: ::String
+      attr_accessor resource_policy: ::String
+      SENSITIVE: []
+    end
+
+    class PutEndpointPolicyResponse
+      attr_accessor endpoint_arn: ::String
       SENSITIVE: []
     end
 
@@ -10723,6 +11550,7 @@ module Aws::SageMaker
       attr_accessor start_arns: ::Array[::String]
       attr_accessor direction: ("Both" | "Ascendants" | "Descendants")
       attr_accessor include_edges: bool
+      attr_accessor include_source: bool
       attr_accessor filters: Types::QueryFilters
       attr_accessor max_depth: ::Integer
       attr_accessor max_results: ::Integer
@@ -10899,6 +11727,23 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class RemoveInferenceGatewayRequest
+      attr_accessor identifier: ::String
+      attr_accessor cluster_arn: ::String
+      attr_accessor namespace: ::String
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class RemoveInferenceGatewayResponse
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor gateway: Types::GlobalInferenceGatewayMember
+      attr_accessor status: ("ADDING" | "ACTIVE" | "REMOVING" | "FAILED")
+      SENSITIVE: []
+    end
+
     class RenderUiTemplateRequest
       attr_accessor ui_template: Types::UiTemplate
       attr_accessor task: Types::RenderableTask
@@ -10929,6 +11774,11 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class RepositoryConfig
+      attr_accessor code_commit_config: Types::CodeCommitConfig
+      SENSITIVE: []
+    end
+
     class ReservedCapacityOffering
       attr_accessor reserved_capacity_type: ("UltraServer" | "Instance")
       attr_accessor ultra_server_type: ::String
@@ -10936,6 +11786,7 @@ module Aws::SageMaker
       attr_accessor instance_type: ("ml.p4d.24xlarge" | "ml.p5.48xlarge" | "ml.p5e.48xlarge" | "ml.p5en.48xlarge" | "ml.trn1.32xlarge" | "ml.trn2.48xlarge" | "ml.p6-b200.48xlarge" | "ml.p4de.24xlarge" | "ml.p6e-gb200.36xlarge" | "ml.p5.4xlarge" | "ml.p6-b300.48xlarge")
       attr_accessor instance_count: ::Integer
       attr_accessor availability_zone: ::String
+      attr_accessor availability_zone_id: ::String
       attr_accessor duration_hours: ::Integer
       attr_accessor duration_minutes: ::Integer
       attr_accessor start_time: ::Time
@@ -10966,6 +11817,17 @@ module Aws::SageMaker
       attr_accessor auto_ml_job_objective: Types::AutoMLJobObjective
       attr_accessor problem_type: ("BinaryClassification" | "MulticlassClassification" | "Regression")
       attr_accessor completion_criteria: Types::AutoMLJobCompletionCriteria
+      SENSITIVE: []
+    end
+
+    class ResourceAlreadyExists
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceAssociation
+      attr_accessor target_resource: ("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")
+      attr_accessor status: ("Pending" | "Active" | "Failed" | "Deleting")
       SENSITIVE: []
     end
 
@@ -11078,6 +11940,39 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class RoutingTarget
+      attr_accessor name: ::String
+      attr_accessor destinations: ::Array[Types::Destination]
+      attr_accessor async_inference_config: Types::RoutingTargetAsyncInferenceConfig
+      attr_accessor routing_preference: ("LocalRegionFirst" | "InstancePoolOrder")
+      SENSITIVE: []
+    end
+
+    class RoutingTargetAsyncInferenceClientConfig
+      attr_accessor max_time_in_backlog_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class RoutingTargetAsyncInferenceConfig
+      attr_accessor output_config: Types::RoutingTargetAsyncInferenceOutputConfig
+      attr_accessor client_config: Types::RoutingTargetAsyncInferenceClientConfig
+      SENSITIVE: []
+    end
+
+    class RoutingTargetAsyncInferenceNotificationConfig
+      attr_accessor success_topic: ::String
+      attr_accessor error_topic: ::String
+      SENSITIVE: []
+    end
+
+    class RoutingTargetAsyncInferenceOutputConfig
+      attr_accessor s3_output_path: ::String
+      attr_accessor s3_failure_path: ::String
+      attr_accessor kms_key_id: ::String
+      attr_accessor notification_config: Types::RoutingTargetAsyncInferenceNotificationConfig
+      SENSITIVE: []
+    end
+
     class S3DataSource
       attr_accessor s3_data_type: ("ManifestFile" | "S3Prefix" | "AugmentedManifestFile" | "Converse")
       attr_accessor s3_uri: ::String
@@ -11121,6 +12016,12 @@ module Aws::SageMaker
       attr_accessor s3_uri: ::String
       attr_accessor kms_key_id: ::String
       attr_accessor resolved_output_s3_uri: ::String
+      SENSITIVE: []
+    end
+
+    class SageMakerEndpointSource
+      attr_accessor endpoint_name: ::String
+      attr_accessor variant_name: ::String
       SENSITIVE: []
     end
 
@@ -11593,7 +12494,7 @@ module Aws::SageMaker
 
     class StopJobRequest
       attr_accessor job_name: ::String
-      attr_accessor job_category: ("AgentRFT" | "AgentRFTEvaluation")
+      attr_accessor job_category: ("AgentRFT" | "SyntheticDataGeneration" | "DataQualityEvaluation" | "AgentRFTEvaluation" | "GenAIEvaluation" | "GapAnalysis" | "DataTransformation")
       SENSITIVE: []
     end
 
@@ -11681,7 +12582,7 @@ module Aws::SageMaker
     end
 
     class StudioWebPortalSettings
-      attr_accessor hidden_ml_tools: ::Array[("DataWrangler" | "FeatureStore" | "EmrClusters" | "AutoMl" | "Experiments" | "Training" | "ModelEvaluation" | "Pipelines" | "Models" | "JumpStart" | "InferenceRecommender" | "Endpoints" | "Projects" | "InferenceOptimization" | "PerformanceEvaluation" | "LakeraGuard" | "Comet" | "DeepchecksLLMEvaluation" | "Fiddler" | "HyperPodClusters" | "RunningInstances" | "Datasets" | "Evaluators")]
+      attr_accessor hidden_ml_tools: ::Array[("DataWrangler" | "FeatureStore" | "EmrClusters" | "AutoMl" | "Experiments" | "Training" | "ModelEvaluation" | "Pipelines" | "Models" | "JumpStart" | "InferenceRecommender" | "Endpoints" | "Projects" | "InferenceOptimization" | "PerformanceEvaluation" | "LakeraGuard" | "Comet" | "DeepchecksLLMEvaluation" | "Fiddler" | "HyperPodClusters" | "RunningInstances" | "Datasets" | "Evaluators" | "Optimizer")]
       attr_accessor hidden_app_types: ::Array[("JupyterServer" | "KernelGateway" | "DetailedProfiler" | "TensorBoard" | "CodeEditor" | "JupyterLab" | "RStudioServerPro" | "RSessionGateway" | "Canvas")]
       attr_accessor hidden_instance_types: ::Array[("system" | "ml.t3.micro" | "ml.t3.small" | "ml.t3.medium" | "ml.t3.large" | "ml.t3.xlarge" | "ml.t3.2xlarge" | "ml.m5.large" | "ml.m5.xlarge" | "ml.m5.2xlarge" | "ml.m5.4xlarge" | "ml.m5.8xlarge" | "ml.m5.12xlarge" | "ml.m5.16xlarge" | "ml.m5.24xlarge" | "ml.m5d.large" | "ml.m5d.xlarge" | "ml.m5d.2xlarge" | "ml.m5d.4xlarge" | "ml.m5d.8xlarge" | "ml.m5d.12xlarge" | "ml.m5d.16xlarge" | "ml.m5d.24xlarge" | "ml.c5.large" | "ml.c5.xlarge" | "ml.c5.2xlarge" | "ml.c5.4xlarge" | "ml.c5.9xlarge" | "ml.c5.12xlarge" | "ml.c5.18xlarge" | "ml.c5.24xlarge" | "ml.p3.2xlarge" | "ml.p3.8xlarge" | "ml.p3.16xlarge" | "ml.p3dn.24xlarge" | "ml.g4dn.xlarge" | "ml.g4dn.2xlarge" | "ml.g4dn.4xlarge" | "ml.g4dn.8xlarge" | "ml.g4dn.12xlarge" | "ml.g4dn.16xlarge" | "ml.r5.large" | "ml.r5.xlarge" | "ml.r5.2xlarge" | "ml.r5.4xlarge" | "ml.r5.8xlarge" | "ml.r5.12xlarge" | "ml.r5.16xlarge" | "ml.r5.24xlarge" | "ml.g5.xlarge" | "ml.g5.2xlarge" | "ml.g5.4xlarge" | "ml.g5.8xlarge" | "ml.g5.16xlarge" | "ml.g5.12xlarge" | "ml.g5.24xlarge" | "ml.g5.48xlarge" | "ml.g6.xlarge" | "ml.g6.2xlarge" | "ml.g6.4xlarge" | "ml.g6.8xlarge" | "ml.g6.12xlarge" | "ml.g6.16xlarge" | "ml.g6.24xlarge" | "ml.g6.48xlarge" | "ml.g6e.xlarge" | "ml.g6e.2xlarge" | "ml.g6e.4xlarge" | "ml.g6e.8xlarge" | "ml.g6e.12xlarge" | "ml.g6e.16xlarge" | "ml.g6e.24xlarge" | "ml.g6e.48xlarge" | "ml.geospatial.interactive" | "ml.p4d.24xlarge" | "ml.p4de.24xlarge" | "ml.trn1.2xlarge" | "ml.trn1.32xlarge" | "ml.trn1n.32xlarge" | "ml.p5.48xlarge" | "ml.p5en.48xlarge" | "ml.p6-b200.48xlarge" | "ml.m6i.large" | "ml.m6i.xlarge" | "ml.m6i.2xlarge" | "ml.m6i.4xlarge" | "ml.m6i.8xlarge" | "ml.m6i.12xlarge" | "ml.m6i.16xlarge" | "ml.m6i.24xlarge" | "ml.m6i.32xlarge" | "ml.m7i.large" | "ml.m7i.xlarge" | "ml.m7i.2xlarge" | "ml.m7i.4xlarge" | "ml.m7i.8xlarge" | "ml.m7i.12xlarge" | "ml.m7i.16xlarge" | "ml.m7i.24xlarge" | "ml.m7i.48xlarge" | "ml.c6i.large" | "ml.c6i.xlarge" | "ml.c6i.2xlarge" | "ml.c6i.4xlarge" | "ml.c6i.8xlarge" | "ml.c6i.12xlarge" | "ml.c6i.16xlarge" | "ml.c6i.24xlarge" | "ml.c6i.32xlarge" | "ml.c7i.large" | "ml.c7i.xlarge" | "ml.c7i.2xlarge" | "ml.c7i.4xlarge" | "ml.c7i.8xlarge" | "ml.c7i.12xlarge" | "ml.c7i.16xlarge" | "ml.c7i.24xlarge" | "ml.c7i.48xlarge" | "ml.r6i.large" | "ml.r6i.xlarge" | "ml.r6i.2xlarge" | "ml.r6i.4xlarge" | "ml.r6i.8xlarge" | "ml.r6i.12xlarge" | "ml.r6i.16xlarge" | "ml.r6i.24xlarge" | "ml.r6i.32xlarge" | "ml.r7i.large" | "ml.r7i.xlarge" | "ml.r7i.2xlarge" | "ml.r7i.4xlarge" | "ml.r7i.8xlarge" | "ml.r7i.12xlarge" | "ml.r7i.16xlarge" | "ml.r7i.24xlarge" | "ml.r7i.48xlarge" | "ml.m6id.large" | "ml.m6id.xlarge" | "ml.m6id.2xlarge" | "ml.m6id.4xlarge" | "ml.m6id.8xlarge" | "ml.m6id.12xlarge" | "ml.m6id.16xlarge" | "ml.m6id.24xlarge" | "ml.m6id.32xlarge" | "ml.c6id.large" | "ml.c6id.xlarge" | "ml.c6id.2xlarge" | "ml.c6id.4xlarge" | "ml.c6id.8xlarge" | "ml.c6id.12xlarge" | "ml.c6id.16xlarge" | "ml.c6id.24xlarge" | "ml.c6id.32xlarge" | "ml.r6id.large" | "ml.r6id.xlarge" | "ml.r6id.2xlarge" | "ml.r6id.4xlarge" | "ml.r6id.8xlarge" | "ml.r6id.12xlarge" | "ml.r6id.16xlarge" | "ml.r6id.24xlarge" | "ml.r6id.32xlarge" | "ml.p5.4xlarge" | "ml.g7.2xlarge" | "ml.g7.4xlarge" | "ml.g7.8xlarge" | "ml.g7.12xlarge" | "ml.g7.24xlarge" | "ml.g7.48xlarge" | "ml.g7e.2xlarge" | "ml.g7e.4xlarge" | "ml.g7e.8xlarge" | "ml.g7e.12xlarge" | "ml.g7e.24xlarge" | "ml.g7e.48xlarge")]
       attr_accessor hidden_sage_maker_image_version_aliases: ::Array[Types::HiddenSageMakerImage]
@@ -11835,6 +12736,14 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class TracingConfig
+      attr_accessor enable_tracing: bool
+      attr_accessor initial_sampling_percentage: ::Integer
+      attr_accessor large_payload_delivery_s3_uri: ::String
+      attr_accessor kms_key_id: ::String
+      SENSITIVE: []
+    end
+
     class TrackingServerSummary
       attr_accessor tracking_server_arn: ::String
       attr_accessor tracking_server_name: ::String
@@ -11984,6 +12893,7 @@ module Aws::SageMaker
     class TrainingPlanOffering
       attr_accessor training_plan_offering_id: ::String
       attr_accessor target_resources: ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+      attr_accessor eligible_resources: ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
       attr_accessor requested_start_time_after: ::Time
       attr_accessor requested_end_time_before: ::Time
       attr_accessor duration_hours: ::Integer
@@ -12629,6 +13539,21 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class UpdateGlobalInferenceGatewayRequest
+      attr_accessor identifier: ::String
+      attr_accessor routing: Types::GlobalInferenceGatewayRouting
+      SENSITIVE: []
+    end
+
+    class UpdateGlobalInferenceGatewayResponse
+      attr_accessor arn: ::String
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "UPDATING" | "DELETING" | "FAILED")
+      attr_accessor routing: Types::GlobalInferenceGatewayRouting
+      SENSITIVE: []
+    end
+
     class UpdateHubContentReferenceRequest
       attr_accessor hub_name: ::String
       attr_accessor hub_content_name: ::String
@@ -12750,6 +13675,17 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class UpdateInferenceRouterInput
+      attr_accessor inference_router_name: ::String
+      attr_accessor routing_targets: ::Array[Types::RoutingTarget]
+      SENSITIVE: []
+    end
+
+    class UpdateInferenceRouterOutput
+      attr_accessor inference_router_arn: ::String
+      SENSITIVE: []
+    end
+
     class UpdateMlflowAppRequest
       attr_accessor arn: ::String
       attr_accessor name: ::String
@@ -12758,6 +13694,7 @@ module Aws::SageMaker
       attr_accessor weekly_maintenance_window_start: ::String
       attr_accessor default_domain_id_list: ::Array[::String]
       attr_accessor account_default_status: ("ENABLED" | "DISABLED")
+      attr_accessor access_control_configuration: Types::AccessControlConfiguration
       SENSITIVE: []
     end
 
@@ -12791,6 +13728,23 @@ module Aws::SageMaker
 
     class UpdateModelCardResponse
       attr_accessor model_card_arn: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateModelMonitorConfigRequest
+      attr_accessor model_monitor_config_name_or_arn: ::String
+      attr_accessor evaluation_config: Types::EvaluationConfig
+      attr_accessor schedule_config: Types::ModelMonitorScheduleConfig
+      attr_accessor role_arn: ::String
+      attr_accessor enabled: bool
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateModelMonitorConfigResponse
+      attr_accessor model_monitor_config_arn: ::String
+      attr_accessor version: ::Integer
+      attr_accessor status: ("Creating" | "Active" | "Inactive" | "Updating" | "Deleting" | "Failed" | "DeleteFailed")
       SENSITIVE: []
     end
 
@@ -12985,6 +13939,20 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class UpdateTrainingPlanRequest
+      attr_accessor training_plan_arn: ::String
+      attr_accessor target_resources: ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+      SENSITIVE: []
+    end
+
+    class UpdateTrainingPlanResponse
+      attr_accessor training_plan_arn: ::String
+      attr_accessor status: ("Pending" | "Active" | "Scheduled" | "Expired" | "Failed")
+      attr_accessor target_resources: ::Array[("training-job" | "hyperpod-cluster" | "endpoint" | "studio-apps")]
+      attr_accessor resource_associations: ::Array[Types::ResourceAssociation]
+      SENSITIVE: []
+    end
+
     class UpdateTrialComponentRequest
       attr_accessor trial_component_name: ::String
       attr_accessor display_name: ::String
@@ -13109,6 +14077,12 @@ module Aws::SageMaker
       attr_accessor arn: ::String
       attr_accessor type: ::String
       attr_accessor lineage_type: ("TrialComponent" | "Artifact" | "Context" | "Action")
+      attr_accessor source: Types::VertexSource
+      SENSITIVE: []
+    end
+
+    class VertexSource
+      attr_accessor source_uri: ::String
       SENSITIVE: []
     end
 

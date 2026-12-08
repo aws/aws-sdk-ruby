@@ -16,8 +16,14 @@ module Aws::S3Tables
 
     AccessDeniedException = Shapes::StructureShape.new(name: 'AccessDeniedException')
     AccountId = Shapes::StringShape.new(name: 'AccountId')
+    AwsOrgARN = Shapes::StringShape.new(name: 'AwsOrgARN')
     BadRequestException = Shapes::StructureShape.new(name: 'BadRequestException')
+    Blob = Shapes::BlobShape.new(name: 'Blob')
     Boolean = Shapes::BooleanShape.new(name: 'Boolean')
+    ChannelErrorCode = Shapes::StringShape.new(name: 'ChannelErrorCode')
+    ChannelId = Shapes::StringShape.new(name: 'ChannelId')
+    ChannelState = Shapes::StringShape.new(name: 'ChannelState')
+    ChecksumAlgorithm = Shapes::StringShape.new(name: 'ChecksumAlgorithm')
     ChecksumCRC64NVME = Shapes::StringShape.new(name: 'ChecksumCRC64NVME')
     CompleteTableMigrationRequest = Shapes::StructureShape.new(name: 'CompleteTableMigrationRequest')
     CompressionCodec = Shapes::StringShape.new(name: 'CompressionCodec')
@@ -33,6 +39,7 @@ module Aws::S3Tables
     DataMigrationOverview = Shapes::StructureShape.new(name: 'DataMigrationOverview')
     DataMigrationSettings = Shapes::StructureShape.new(name: 'DataMigrationSettings')
     DeleteNamespaceRequest = Shapes::StructureShape.new(name: 'DeleteNamespaceRequest')
+    DeleteStorageLensConfigurationRequest = Shapes::StructureShape.new(name: 'DeleteStorageLensConfigurationRequest')
     DeleteTableBucketEncryptionRequest = Shapes::StructureShape.new(name: 'DeleteTableBucketEncryptionRequest')
     DeleteTableBucketMetricsConfigurationRequest = Shapes::StructureShape.new(name: 'DeleteTableBucketMetricsConfigurationRequest')
     DeleteTableBucketPolicyRequest = Shapes::StructureShape.new(name: 'DeleteTableBucketPolicyRequest')
@@ -42,6 +49,8 @@ module Aws::S3Tables
     DeleteTableReplicationRequest = Shapes::StructureShape.new(name: 'DeleteTableReplicationRequest')
     DeleteTableRequest = Shapes::StructureShape.new(name: 'DeleteTableRequest')
     DestinationTable = Shapes::StructureShape.new(name: 'DestinationTable')
+    DisassociateTableReplicationRequest = Shapes::StructureShape.new(name: 'DisassociateTableReplicationRequest')
+    DisassociateTableReplicationResponse = Shapes::StructureShape.new(name: 'DisassociateTableReplicationResponse')
     Document = Shapes::DocumentShape.new(name: 'Document', document: true)
     EncryptionConfiguration = Shapes::StructureShape.new(name: 'EncryptionConfiguration')
     EncryptionConfigurationKmsKeyArnString = Shapes::StringShape.new(name: 'EncryptionConfigurationKmsKeyArnString')
@@ -49,8 +58,12 @@ module Aws::S3Tables
     FindingCategory = Shapes::StringShape.new(name: 'FindingCategory')
     FindingCategoryCounts = Shapes::MapShape.new(name: 'FindingCategoryCounts')
     ForbiddenException = Shapes::StructureShape.new(name: 'ForbiddenException')
+    GetChannelRequest = Shapes::StructureShape.new(name: 'GetChannelRequest')
+    GetChannelResponse = Shapes::StructureShape.new(name: 'GetChannelResponse')
     GetNamespaceRequest = Shapes::StructureShape.new(name: 'GetNamespaceRequest')
     GetNamespaceResponse = Shapes::StructureShape.new(name: 'GetNamespaceResponse')
+    GetStorageLensConfigurationRequest = Shapes::StructureShape.new(name: 'GetStorageLensConfigurationRequest')
+    GetStorageLensConfigurationResponse = Shapes::StructureShape.new(name: 'GetStorageLensConfigurationResponse')
     GetTableBucketEncryptionRequest = Shapes::StructureShape.new(name: 'GetTableBucketEncryptionRequest')
     GetTableBucketEncryptionResponse = Shapes::StructureShape.new(name: 'GetTableBucketEncryptionResponse')
     GetTableBucketLoggingRequest = Shapes::StructureShape.new(name: 'GetTableBucketLoggingRequest')
@@ -121,6 +134,8 @@ module Aws::S3Tables
     ListNamespacesRequest = Shapes::StructureShape.new(name: 'ListNamespacesRequest')
     ListNamespacesRequestPrefixString = Shapes::StringShape.new(name: 'ListNamespacesRequestPrefixString')
     ListNamespacesResponse = Shapes::StructureShape.new(name: 'ListNamespacesResponse')
+    ListStorageLensConfigurationsRequest = Shapes::StructureShape.new(name: 'ListStorageLensConfigurationsRequest')
+    ListStorageLensConfigurationsResponse = Shapes::StructureShape.new(name: 'ListStorageLensConfigurationsResponse')
     ListTableBucketsLimit = Shapes::IntegerShape.new(name: 'ListTableBucketsLimit')
     ListTableBucketsRequest = Shapes::StructureShape.new(name: 'ListTableBucketsRequest')
     ListTableBucketsRequestPrefixString = Shapes::StringShape.new(name: 'ListTableBucketsRequestPrefixString')
@@ -174,8 +189,14 @@ module Aws::S3Tables
     OpenTableFormat = Shapes::StringShape.new(name: 'OpenTableFormat')
     PartitionDateSource = Shapes::StringShape.new(name: 'PartitionDateSource')
     PartitionedPrefix = Shapes::StructureShape.new(name: 'PartitionedPrefix')
+    PayloadFormat = Shapes::StringShape.new(name: 'PayloadFormat')
     PlanningStats = Shapes::StructureShape.new(name: 'PlanningStats')
     PositiveInteger = Shapes::IntegerShape.new(name: 'PositiveInteger')
+    PutRowsRequest = Shapes::StructureShape.new(name: 'PutRowsRequest')
+    PutRowsResponse = Shapes::StructureShape.new(name: 'PutRowsResponse')
+    PutRowsResponseAcceptedRowsLong = Shapes::IntegerShape.new(name: 'PutRowsResponseAcceptedRowsLong')
+    PutStorageLensConfigurationRequest = Shapes::StructureShape.new(name: 'PutStorageLensConfigurationRequest')
+    PutStorageLensConfigurationResponse = Shapes::StructureShape.new(name: 'PutStorageLensConfigurationResponse')
     PutTableBucketEncryptionRequest = Shapes::StructureShape.new(name: 'PutTableBucketEncryptionRequest')
     PutTableBucketLoggingRequest = Shapes::StructureShape.new(name: 'PutTableBucketLoggingRequest')
     PutTableBucketMaintenanceConfigurationRequest = Shapes::StructureShape.new(name: 'PutTableBucketMaintenanceConfigurationRequest')
@@ -189,6 +210,8 @@ module Aws::S3Tables
     PutTableRecordExpirationConfigurationRequest = Shapes::StructureShape.new(name: 'PutTableRecordExpirationConfigurationRequest')
     PutTableReplicationRequest = Shapes::StructureShape.new(name: 'PutTableReplicationRequest')
     PutTableReplicationResponse = Shapes::StructureShape.new(name: 'PutTableReplicationResponse')
+    Region = Shapes::StringShape.new(name: 'Region')
+    RegionList = Shapes::ListShape.new(name: 'RegionList')
     RenameTableRequest = Shapes::StructureShape.new(name: 'RenameTableRequest')
     ReplicationDestination = Shapes::StructureShape.new(name: 'ReplicationDestination')
     ReplicationDestinationStatusModel = Shapes::StructureShape.new(name: 'ReplicationDestinationStatusModel')
@@ -202,23 +225,41 @@ module Aws::S3Tables
     ResourcePolicy = Shapes::StringShape.new(name: 'ResourcePolicy')
     RoleArn = Shapes::StringShape.new(name: 'RoleArn')
     S3BucketARN = Shapes::StringShape.new(name: 'S3BucketARN')
+    S3BucketDestination = Shapes::StructureShape.new(name: 'S3BucketDestination')
+    S3BucketDestinationPrefixString = Shapes::StringShape.new(name: 'S3BucketDestinationPrefixString')
     SSEAlgorithm = Shapes::StringShape.new(name: 'SSEAlgorithm')
     SchemaField = Shapes::StructureShape.new(name: 'SchemaField')
     SchemaFieldList = Shapes::ListShape.new(name: 'SchemaFieldList')
     SchemaV2Field = Shapes::StructureShape.new(name: 'SchemaV2Field')
     SchemaV2FieldList = Shapes::ListShape.new(name: 'SchemaV2FieldList')
     SchemaV2FieldType = Shapes::StringShape.new(name: 'SchemaV2FieldType')
+    ServiceUnavailableException = Shapes::StructureShape.new(name: 'ServiceUnavailableException')
     SourceConfiguration = Shapes::UnionShape.new(name: 'SourceConfiguration')
     StartTableMigrationRequest = Shapes::StructureShape.new(name: 'StartTableMigrationRequest')
     StartTableMigrationResponse = Shapes::StructureShape.new(name: 'StartTableMigrationResponse')
     StorageClass = Shapes::StringShape.new(name: 'StorageClass')
     StorageClassConfiguration = Shapes::StructureShape.new(name: 'StorageClassConfiguration')
+    StorageLensARN = Shapes::StringShape.new(name: 'StorageLensARN')
+    StorageLensAwsOrg = Shapes::StructureShape.new(name: 'StorageLensAwsOrg')
+    StorageLensConfiguration = Shapes::StructureShape.new(name: 'StorageLensConfiguration')
+    StorageLensConfigurationId = Shapes::StringShape.new(name: 'StorageLensConfigurationId')
+    StorageLensConfigurationItem = Shapes::StructureShape.new(name: 'StorageLensConfigurationItem')
+    StorageLensConfigurationSummary = Shapes::StructureShape.new(name: 'StorageLensConfigurationSummary')
+    StorageLensConfigurationSummaryList = Shapes::ListShape.new(name: 'StorageLensConfigurationSummaryList')
+    StorageLensDataExport = Shapes::StructureShape.new(name: 'StorageLensDataExport')
+    StorageLensMetricsCategoryList = Shapes::ListShape.new(name: 'StorageLensMetricsCategoryList')
+    StorageLensMetricsCategoryType = Shapes::StringShape.new(name: 'StorageLensMetricsCategoryType')
+    StorageLensOutputFormat = Shapes::StringShape.new(name: 'StorageLensOutputFormat')
+    StorageLensOutputSchemaVersion = Shapes::StringShape.new(name: 'StorageLensOutputSchemaVersion')
+    StorageLensScope = Shapes::StructureShape.new(name: 'StorageLensScope')
+    StorageLensTableDestination = Shapes::StructureShape.new(name: 'StorageLensTableDestination')
     String = Shapes::StringShape.new(name: 'String')
     SyncTableMigrationRequest = Shapes::StructureShape.new(name: 'SyncTableMigrationRequest')
     SyncTableMigrationResponse = Shapes::StructureShape.new(name: 'SyncTableMigrationResponse')
     SyntheticTimestamp_date_time = Shapes::TimestampShape.new(name: 'SyntheticTimestamp_date_time', timestampFormat: "iso8601")
     TableARN = Shapes::StringShape.new(name: 'TableARN')
     TableBucketARN = Shapes::StringShape.new(name: 'TableBucketARN')
+    TableBucketARNList = Shapes::ListShape.new(name: 'TableBucketARNList')
     TableBucketId = Shapes::StringShape.new(name: 'TableBucketId')
     TableBucketLoggingStatus = Shapes::StructureShape.new(name: 'TableBucketLoggingStatus')
     TableBucketMaintenanceConfiguration = Shapes::MapShape.new(name: 'TableBucketMaintenanceConfiguration')
@@ -329,6 +370,9 @@ module Aws::S3Tables
     DeleteNamespaceRequest.add_member(:namespace, Shapes::ShapeRef.new(shape: NamespaceName, required: true, location: "uri", location_name: "namespace"))
     DeleteNamespaceRequest.struct_class = Types::DeleteNamespaceRequest
 
+    DeleteStorageLensConfigurationRequest.add_member(:storage_lens_id, Shapes::ShapeRef.new(shape: StorageLensConfigurationId, required: true, location: "uri", location_name: "storageLensId"))
+    DeleteStorageLensConfigurationRequest.struct_class = Types::DeleteStorageLensConfigurationRequest
+
     DeleteTableBucketEncryptionRequest.add_member(:table_bucket_arn, Shapes::ShapeRef.new(shape: TableBucketARN, required: true, location: "uri", location_name: "tableBucketARN"))
     DeleteTableBucketEncryptionRequest.struct_class = Types::DeleteTableBucketEncryptionRequest
 
@@ -371,6 +415,11 @@ module Aws::S3Tables
     DestinationTable.add_member(:iceberg_sort_order, Shapes::ShapeRef.new(shape: IcebergSortOrder, location_name: "icebergSortOrder"))
     DestinationTable.struct_class = Types::DestinationTable
 
+    DisassociateTableReplicationRequest.add_member(:table_arn, Shapes::ShapeRef.new(shape: TableARN, required: true, location: "querystring", location_name: "tableArn"))
+    DisassociateTableReplicationRequest.struct_class = Types::DisassociateTableReplicationRequest
+
+    DisassociateTableReplicationResponse.struct_class = Types::DisassociateTableReplicationResponse
+
     EncryptionConfiguration.add_member(:sse_algorithm, Shapes::ShapeRef.new(shape: SSEAlgorithm, required: true, location_name: "sseAlgorithm"))
     EncryptionConfiguration.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: EncryptionConfigurationKmsKeyArnString, location_name: "kmsKeyArn"))
     EncryptionConfiguration.struct_class = Types::EncryptionConfiguration
@@ -380,6 +429,16 @@ module Aws::S3Tables
 
     ForbiddenException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "message"))
     ForbiddenException.struct_class = Types::ForbiddenException
+
+    GetChannelRequest.add_member(:table_arn, Shapes::ShapeRef.new(shape: TableARN, required: true, location: "querystring", location_name: "tableArn", metadata: {"contextParam" => {"name" => "TableResourceArn"}}))
+    GetChannelRequest.add_member(:channel_id, Shapes::ShapeRef.new(shape: ChannelId, location: "querystring", location_name: "channelId"))
+    GetChannelRequest.struct_class = Types::GetChannelRequest
+
+    GetChannelResponse.add_member(:state, Shapes::ShapeRef.new(shape: ChannelState, required: true, location_name: "state"))
+    GetChannelResponse.add_member(:approximate_number_of_buffered_rows, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "approximateNumberOfBufferedRows"))
+    GetChannelResponse.add_member(:error_code, Shapes::ShapeRef.new(shape: ChannelErrorCode, location_name: "errorCode"))
+    GetChannelResponse.add_member(:error_message, Shapes::ShapeRef.new(shape: String, location_name: "errorMessage"))
+    GetChannelResponse.struct_class = Types::GetChannelResponse
 
     GetNamespaceRequest.add_member(:table_bucket_arn, Shapes::ShapeRef.new(shape: TableBucketARN, required: true, location: "uri", location_name: "tableBucketARN"))
     GetNamespaceRequest.add_member(:namespace, Shapes::ShapeRef.new(shape: NamespaceName, required: true, location: "uri", location_name: "namespace"))
@@ -392,6 +451,12 @@ module Aws::S3Tables
     GetNamespaceResponse.add_member(:namespace_id, Shapes::ShapeRef.new(shape: NamespaceId, location_name: "namespaceId"))
     GetNamespaceResponse.add_member(:table_bucket_id, Shapes::ShapeRef.new(shape: TableBucketId, location_name: "tableBucketId"))
     GetNamespaceResponse.struct_class = Types::GetNamespaceResponse
+
+    GetStorageLensConfigurationRequest.add_member(:storage_lens_id, Shapes::ShapeRef.new(shape: StorageLensConfigurationId, required: true, location: "uri", location_name: "storageLensId"))
+    GetStorageLensConfigurationRequest.struct_class = Types::GetStorageLensConfigurationRequest
+
+    GetStorageLensConfigurationResponse.add_member(:storage_lens_configuration, Shapes::ShapeRef.new(shape: StorageLensConfiguration, required: true, location_name: "storageLensConfiguration"))
+    GetStorageLensConfigurationResponse.struct_class = Types::GetStorageLensConfigurationResponse
 
     GetTableBucketEncryptionRequest.add_member(:table_bucket_arn, Shapes::ShapeRef.new(shape: TableBucketARN, required: true, location: "uri", location_name: "tableBucketARN"))
     GetTableBucketEncryptionRequest.struct_class = Types::GetTableBucketEncryptionRequest
@@ -656,6 +721,13 @@ module Aws::S3Tables
     ListNamespacesResponse.add_member(:continuation_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "continuationToken"))
     ListNamespacesResponse.struct_class = Types::ListNamespacesResponse
 
+    ListStorageLensConfigurationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListStorageLensConfigurationsRequest.struct_class = Types::ListStorageLensConfigurationsRequest
+
+    ListStorageLensConfigurationsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListStorageLensConfigurationsResponse.add_member(:storage_lens_configurations, Shapes::ShapeRef.new(shape: StorageLensConfigurationSummaryList, required: true, location_name: "storageLensConfigurations"))
+    ListStorageLensConfigurationsResponse.struct_class = Types::ListStorageLensConfigurationsResponse
+
     ListTableBucketsRequest.add_member(:prefix, Shapes::ShapeRef.new(shape: ListTableBucketsRequestPrefixString, location: "querystring", location_name: "prefix"))
     ListTableBucketsRequest.add_member(:continuation_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "continuationToken"))
     ListTableBucketsRequest.add_member(:max_buckets, Shapes::ShapeRef.new(shape: ListTableBucketsLimit, location: "querystring", location_name: "maxBuckets"))
@@ -791,6 +863,26 @@ module Aws::S3Tables
     PlanningStats.add_member(:partition_count, Shapes::ShapeRef.new(shape: Long, location_name: "partitionCount"))
     PlanningStats.struct_class = Types::PlanningStats
 
+    PutRowsRequest.add_member(:table_arn, Shapes::ShapeRef.new(shape: TableARN, required: true, location: "querystring", location_name: "tableArn", metadata: {"contextParam" => {"name" => "TableResourceArn"}}))
+    PutRowsRequest.add_member(:channel_id, Shapes::ShapeRef.new(shape: ChannelId, location: "querystring", location_name: "channelId"))
+    PutRowsRequest.add_member(:payload, Shapes::ShapeRef.new(shape: Blob, required: true, location_name: "payload"))
+    PutRowsRequest.add_member(:payload_format, Shapes::ShapeRef.new(shape: PayloadFormat, required: true, location: "header", location_name: "x-amz-payload-format"))
+    PutRowsRequest.add_member(:checksum_algorithm, Shapes::ShapeRef.new(shape: ChecksumAlgorithm, location: "header", location_name: "x-amz-sdk-checksum-algorithm"))
+    PutRowsRequest.struct_class = Types::PutRowsRequest
+    PutRowsRequest[:payload] = :payload
+    PutRowsRequest[:payload_member] = PutRowsRequest.member(:payload)
+
+    PutRowsResponse.add_member(:accepted_rows, Shapes::ShapeRef.new(shape: PutRowsResponseAcceptedRowsLong, required: true, location_name: "acceptedRows"))
+    PutRowsResponse.struct_class = Types::PutRowsResponse
+
+    PutStorageLensConfigurationRequest.add_member(:storage_lens_id, Shapes::ShapeRef.new(shape: StorageLensConfigurationId, required: true, location: "uri", location_name: "storageLensId"))
+    PutStorageLensConfigurationRequest.add_member(:storage_lens_configuration, Shapes::ShapeRef.new(shape: StorageLensConfiguration, required: true, location_name: "storageLensConfiguration"))
+    PutStorageLensConfigurationRequest.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "tags"))
+    PutStorageLensConfigurationRequest.struct_class = Types::PutStorageLensConfigurationRequest
+
+    PutStorageLensConfigurationResponse.add_member(:arn, Shapes::ShapeRef.new(shape: StorageLensARN, required: true, location_name: "arn"))
+    PutStorageLensConfigurationResponse.struct_class = Types::PutStorageLensConfigurationResponse
+
     PutTableBucketEncryptionRequest.add_member(:table_bucket_arn, Shapes::ShapeRef.new(shape: TableBucketARN, required: true, location: "uri", location_name: "tableBucketARN"))
     PutTableBucketEncryptionRequest.add_member(:encryption_configuration, Shapes::ShapeRef.new(shape: EncryptionConfiguration, required: true, location_name: "encryptionConfiguration"))
     PutTableBucketEncryptionRequest.struct_class = Types::PutTableBucketEncryptionRequest
@@ -850,6 +942,8 @@ module Aws::S3Tables
     PutTableReplicationResponse.add_member(:status, Shapes::ShapeRef.new(shape: String, required: true, location_name: "status"))
     PutTableReplicationResponse.struct_class = Types::PutTableReplicationResponse
 
+    RegionList.member = Shapes::ShapeRef.new(shape: Region)
+
     RenameTableRequest.add_member(:table_bucket_arn, Shapes::ShapeRef.new(shape: TableBucketARN, required: true, location: "uri", location_name: "tableBucketARN"))
     RenameTableRequest.add_member(:namespace, Shapes::ShapeRef.new(shape: NamespaceName, required: true, location: "uri", location_name: "namespace"))
     RenameTableRequest.add_member(:name, Shapes::ShapeRef.new(shape: TableName, required: true, location: "uri", location_name: "name"))
@@ -881,6 +975,14 @@ module Aws::S3Tables
     ReportOverview.add_member(:invalid_findings, Shapes::ShapeRef.new(shape: FindingCategoryCounts, location_name: "invalidFindings"))
     ReportOverview.struct_class = Types::ReportOverview
 
+    S3BucketDestination.add_member(:format, Shapes::ShapeRef.new(shape: StorageLensOutputFormat, required: true, location_name: "format"))
+    S3BucketDestination.add_member(:output_schema_version, Shapes::ShapeRef.new(shape: StorageLensOutputSchemaVersion, required: true, location_name: "outputSchemaVersion"))
+    S3BucketDestination.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "accountId"))
+    S3BucketDestination.add_member(:arn, Shapes::ShapeRef.new(shape: S3BucketARN, required: true, location_name: "arn"))
+    S3BucketDestination.add_member(:prefix, Shapes::ShapeRef.new(shape: S3BucketDestinationPrefixString, location_name: "prefix"))
+    S3BucketDestination.add_member(:encryption, Shapes::ShapeRef.new(shape: EncryptionConfiguration, location_name: "encryption"))
+    S3BucketDestination.struct_class = Types::S3BucketDestination
+
     SchemaField.add_member(:id, Shapes::ShapeRef.new(shape: Integer, location_name: "id"))
     SchemaField.add_member(:name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "name"))
     SchemaField.add_member(:type, Shapes::ShapeRef.new(shape: String, required: true, location_name: "type"))
@@ -897,6 +999,9 @@ module Aws::S3Tables
     SchemaV2Field.struct_class = Types::SchemaV2Field
 
     SchemaV2FieldList.member = Shapes::ShapeRef.new(shape: SchemaV2Field)
+
+    ServiceUnavailableException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "message"))
+    ServiceUnavailableException.struct_class = Types::ServiceUnavailableException
 
     SourceConfiguration.add_member(:glue_table, Shapes::ShapeRef.new(shape: GlueTableSource, location_name: "glueTable"))
     SourceConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
@@ -920,6 +1025,45 @@ module Aws::S3Tables
     StorageClassConfiguration.add_member(:storage_class, Shapes::ShapeRef.new(shape: StorageClass, required: true, location_name: "storageClass"))
     StorageClassConfiguration.struct_class = Types::StorageClassConfiguration
 
+    StorageLensAwsOrg.add_member(:arn, Shapes::ShapeRef.new(shape: AwsOrgARN, location_name: "arn"))
+    StorageLensAwsOrg.struct_class = Types::StorageLensAwsOrg
+
+    StorageLensConfiguration.add_member(:id, Shapes::ShapeRef.new(shape: StorageLensConfigurationId, required: true, location_name: "id"))
+    StorageLensConfiguration.add_member(:advanced_metrics_categories, Shapes::ShapeRef.new(shape: StorageLensMetricsCategoryList, required: true, location_name: "advancedMetricsCategories"))
+    StorageLensConfiguration.add_member(:include, Shapes::ShapeRef.new(shape: StorageLensScope, location_name: "include"))
+    StorageLensConfiguration.add_member(:exclude, Shapes::ShapeRef.new(shape: StorageLensScope, location_name: "exclude"))
+    StorageLensConfiguration.add_member(:data_export, Shapes::ShapeRef.new(shape: StorageLensDataExport, location_name: "dataExport"))
+    StorageLensConfiguration.add_member(:is_enabled, Shapes::ShapeRef.new(shape: Boolean, required: true, location_name: "isEnabled"))
+    StorageLensConfiguration.add_member(:aws_org, Shapes::ShapeRef.new(shape: StorageLensAwsOrg, location_name: "awsOrg"))
+    StorageLensConfiguration.add_member(:storage_lens_arn, Shapes::ShapeRef.new(shape: StorageLensARN, location_name: "storageLensArn"))
+    StorageLensConfiguration.struct_class = Types::StorageLensConfiguration
+
+    StorageLensConfigurationItem.add_member(:is_enabled, Shapes::ShapeRef.new(shape: Boolean, required: true, location_name: "isEnabled"))
+    StorageLensConfigurationItem.struct_class = Types::StorageLensConfigurationItem
+
+    StorageLensConfigurationSummary.add_member(:home_region, Shapes::ShapeRef.new(shape: Region, required: true, location_name: "homeRegion"))
+    StorageLensConfigurationSummary.add_member(:id, Shapes::ShapeRef.new(shape: StorageLensConfigurationId, required: true, location_name: "id"))
+    StorageLensConfigurationSummary.add_member(:storage_lens_arn, Shapes::ShapeRef.new(shape: StorageLensARN, required: true, location_name: "storageLensArn"))
+    StorageLensConfigurationSummary.add_member(:is_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "isEnabled"))
+    StorageLensConfigurationSummary.struct_class = Types::StorageLensConfigurationSummary
+
+    StorageLensConfigurationSummaryList.member = Shapes::ShapeRef.new(shape: StorageLensConfigurationSummary)
+
+    StorageLensDataExport.add_member(:cloud_watch_metrics, Shapes::ShapeRef.new(shape: StorageLensConfigurationItem, location_name: "cloudWatchMetrics"))
+    StorageLensDataExport.add_member(:s3_bucket_destination, Shapes::ShapeRef.new(shape: S3BucketDestination, location_name: "s3BucketDestination"))
+    StorageLensDataExport.add_member(:storage_lens_table_destination, Shapes::ShapeRef.new(shape: StorageLensTableDestination, location_name: "storageLensTableDestination"))
+    StorageLensDataExport.struct_class = Types::StorageLensDataExport
+
+    StorageLensMetricsCategoryList.member = Shapes::ShapeRef.new(shape: StorageLensMetricsCategoryType)
+
+    StorageLensScope.add_member(:table_buckets, Shapes::ShapeRef.new(shape: TableBucketARNList, location_name: "tableBuckets"))
+    StorageLensScope.add_member(:regions, Shapes::ShapeRef.new(shape: RegionList, location_name: "regions"))
+    StorageLensScope.struct_class = Types::StorageLensScope
+
+    StorageLensTableDestination.add_member(:is_enabled, Shapes::ShapeRef.new(shape: Boolean, required: true, location_name: "isEnabled"))
+    StorageLensTableDestination.add_member(:encryption, Shapes::ShapeRef.new(shape: EncryptionConfiguration, location_name: "encryption"))
+    StorageLensTableDestination.struct_class = Types::StorageLensTableDestination
+
     SyncTableMigrationRequest.add_member(:role_arn, Shapes::ShapeRef.new(shape: RoleArn, required: true, location_name: "roleARN"))
     SyncTableMigrationRequest.add_member(:table_arn, Shapes::ShapeRef.new(shape: TableARN, required: true, location_name: "tableARN"))
     SyncTableMigrationRequest.add_member(:review_migration_plan, Shapes::ShapeRef.new(shape: Boolean, location_name: "reviewMigrationPlan"))
@@ -929,6 +1073,8 @@ module Aws::S3Tables
     SyncTableMigrationResponse.add_member(:migration_id, Shapes::ShapeRef.new(shape: MigrationId, required: true, location_name: "migrationId"))
     SyncTableMigrationResponse.add_member(:state, Shapes::ShapeRef.new(shape: MigrationState, required: true, location_name: "state"))
     SyncTableMigrationResponse.struct_class = Types::SyncTableMigrationResponse
+
+    TableBucketARNList.member = Shapes::ShapeRef.new(shape: TableBucketARN)
 
     TableBucketLoggingStatus.add_member(:logging_enabled, Shapes::ShapeRef.new(shape: LoggingEnabled, location_name: "loggingEnabled"))
     TableBucketLoggingStatus.struct_class = Types::TableBucketLoggingStatus
@@ -1169,6 +1315,20 @@ module Aws::S3Tables
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
       end)
 
+      api.add_operation(:delete_storage_lens_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteStorageLensConfiguration"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/storagelens/{storageLensId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteStorageLensConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerErrorException)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenException)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+      end)
+
       api.add_operation(:delete_table, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteTable"
         o.http_method = "DELETE"
@@ -1283,6 +1443,35 @@ module Aws::S3Tables
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
       end)
 
+      api.add_operation(:disassociate_table_replication, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisassociateTableReplication"
+        o.http_method = "PUT"
+        o.http_request_uri = "/table-replication/disassociate"
+        o.input = Shapes::ShapeRef.new(shape: DisassociateTableReplicationRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisassociateTableReplicationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerErrorException)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenException)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+      end)
+
+      api.add_operation(:get_channel, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetChannel"
+        o.http_method = "GET"
+        o.http_request_uri = "/tables/channel"
+        o.input = Shapes::ShapeRef.new(shape: GetChannelRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetChannelResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerErrorException)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenException)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+      end)
+
       api.add_operation(:get_namespace, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetNamespace"
         o.http_method = "GET"
@@ -1295,6 +1484,20 @@ module Aws::S3Tables
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+      end)
+
+      api.add_operation(:get_storage_lens_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetStorageLensConfiguration"
+        o.http_method = "GET"
+        o.http_request_uri = "/storagelens/{storageLensId}"
+        o.input = Shapes::ShapeRef.new(shape: GetStorageLensConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetStorageLensConfigurationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerErrorException)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenException)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
       end)
 
@@ -1603,6 +1806,25 @@ module Aws::S3Tables
         )
       end)
 
+      api.add_operation(:list_storage_lens_configurations, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListStorageLensConfigurations"
+        o.http_method = "GET"
+        o.http_request_uri = "/storagelens"
+        o.input = Shapes::ShapeRef.new(shape: ListStorageLensConfigurationsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListStorageLensConfigurationsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerErrorException)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenException)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+        o[:pager] = Aws::Pager.new(
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_table_buckets, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListTableBuckets"
         o.http_method = "GET"
@@ -1673,6 +1895,42 @@ module Aws::S3Tables
         o.errors << Shapes::ShapeRef.new(shape: InternalServerErrorException)
         o.errors << Shapes::ShapeRef.new(shape: ForbiddenException)
         o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+      end)
+
+      api.add_operation(:put_rows, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutRows"
+        o.http_method = "POST"
+        o.http_request_uri = "/tables/rows"
+        o.http_checksum = {
+          "requestAlgorithmMember" => "checksum_algorithm",
+          "requestChecksumRequired" => true,
+        }
+        o.http_checksum = {
+          "requestAlgorithmMember" => "checksum_algorithm",
+          "requestChecksumRequired" => true,
+        }
+        o.input = Shapes::ShapeRef.new(shape: PutRowsRequest)
+        o.output = Shapes::ShapeRef.new(shape: PutRowsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerErrorException)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceUnavailableException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: BadRequestException)
+      end)
+
+      api.add_operation(:put_storage_lens_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutStorageLensConfiguration"
+        o.http_method = "PUT"
+        o.http_request_uri = "/storagelens/{storageLensId}"
+        o.input = Shapes::ShapeRef.new(shape: PutStorageLensConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: PutStorageLensConfigurationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerErrorException)
+        o.errors << Shapes::ShapeRef.new(shape: ForbiddenException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: BadRequestException)

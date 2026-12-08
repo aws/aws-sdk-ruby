@@ -1,6 +1,21 @@
 Unreleased Changes
 ------------------
 
+1.262.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.261.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.260.0 (2026-11-16)
+------------------
+
+* Feature - Amazon ECS gateway connectors now support a configurable deregistration delay (0-3600 seconds, default 300 seconds).
+
 1.259.0 (2026-11-11)
 ------------------
 

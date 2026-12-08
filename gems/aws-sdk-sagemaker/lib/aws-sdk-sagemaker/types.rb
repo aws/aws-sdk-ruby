@@ -909,6 +909,47 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # The fine-grained access control (FGAC) configuration for an MLflow
+    # App. FGAC is an optional authorization layer that uses workspaces,
+    # roles, and permissions to control what an IAM principal can do with
+    # MLflow resources in the app. FGAC supplements IAM: a principal must
+    # still have `sagemaker:CallMlflowAppApi` permission to reach the app.
+    # For more information, see [Manage fine-grained access control for
+    # MLflow Apps][1].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-fine-grained-access-control.html
+    #
+    # @!attribute [rw] status
+    #   Specifies whether the MLflow App uses fine-grained access control
+    #   (FGAC). If you don't specify this parameter, the app doesn't use
+    #   FGAC. Valid values:
+    #
+    #   * `ENABLED` – You must register each principal other than the
+    #     Platform Admin and grant it access before it has permissions in
+    #     the app.
+    #
+    #   * `DISABLED` – The app uses IAM-only access.
+    #   @return [String]
+    #
+    # @!attribute [rw] admin_principal_arn
+    #   The ARN of the IAM role that you designate as the Platform Admin for
+    #   the MLflow App. When you use this role while FGAC is enabled, you
+    #   have unrestricted access inside the app. You can set the Platform
+    #   Admin only with `CreateMlflowApp` or `UpdateMlflowApp`, not from the
+    #   MLflow UI or MLflow APIs.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AccessControlConfiguration AWS API Documentation
+    #
+    class AccessControlConfiguration < Struct.new(
+      :status,
+      :admin_principal_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A structure describing the source of an action.
     #
     # @!attribute [rw] source_uri
@@ -1035,6 +1076,72 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] leaderboard_arn
+    #   The Amazon Resource Name (ARN) of the leaderboard to add the
+    #   candidate to.
+    #   @return [String]
+    #
+    # @!attribute [rw] display_name
+    #   A display name for the candidate. SageMaker uses this value only
+    #   when it creates the candidate. If the candidate already exists,
+    #   SageMaker keeps its existing display name. The display name can't
+    #   contain control characters or format characters.
+    #   @return [String]
+    #
+    # @!attribute [rw] labels
+    #   Key-value pairs that describe the candidate. Labels aren't part of
+    #   the candidate's identity. If the candidate already exists, these
+    #   labels replace its existing labels. To remove all labels, specify an
+    #   empty map. If you don't specify labels, the existing labels are
+    #   kept. Label keys and values can contain only Unicode letters,
+    #   numbers, spaces, and the following characters: `_ . : / = + - @`.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] candidate_config
+    #   The configuration that identifies the candidate. Candidates with the
+    #   same configuration have the same `CandidateId`.
+    #   @return [Types::LeaderboardCandidateConfig]
+    #
+    # @!attribute [rw] evaluation_results
+    #   The evaluation metrics to add to the candidate, grouped by
+    #   evaluation criterion.
+    #   @return [Array<Types::LeaderboardEvaluationResult>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier for the request. If you don't
+    #   specify a client token, the Amazon Web Services SDKs and the Amazon
+    #   Web Services CLI generate one for you.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddCandidateRequest AWS API Documentation
+    #
+    class AddCandidateRequest < Struct.new(
+      :leaderboard_arn,
+      :display_name,
+      :labels,
+      :candidate_config,
+      :evaluation_results,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] candidate_id
+    #   The ID of the candidate. If the candidate already existed, this is
+    #   its existing ID.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddCandidateResponse AWS API Documentation
+    #
+    class AddCandidateResponse < Struct.new(
+      :candidate_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Specifies an instance group and the number of nodes to add to it.
     #
     # @!attribute [rw] instance_group_name
@@ -1065,6 +1172,71 @@ module Aws::SageMaker
       :increment_target_count_by,
       :availability_zones,
       :instance_types)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] identifier
+    #   The name, Amazon Resource Name (ARN), or ID of the global inference
+    #   gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] cluster_arn
+    #   The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster
+    #   that runs the in-cluster inference gateway. The cluster must be in
+    #   the same account and partition as the global inference gateway. It
+    #   can be in a different Region, but not in an opt-in Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace
+    #   The Kubernetes namespace of the in-cluster inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the `InferenceGatewayConfig` resource that defines the
+    #   in-cluster inference gateway.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddInferenceGatewayRequest AWS API Documentation
+    #
+    class AddInferenceGatewayRequest < Struct.new(
+      :identifier,
+      :cluster_arn,
+      :namespace,
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The ID of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] gateway
+    #   The in-cluster inference gateway that you added.
+    #   @return [Types::GlobalInferenceGatewayMember]
+    #
+    # @!attribute [rw] status
+    #   The status of the in-cluster inference gateway in the global
+    #   inference gateway.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/AddInferenceGatewayResponse AWS API Documentation
+    #
+    class AddInferenceGatewayResponse < Struct.new(
+      :arn,
+      :id,
+      :name,
+      :gateway,
+      :status)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5004,6 +5176,31 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # An Amazon Bedrock model that a model monitor configuration monitors.
+    #
+    # @!attribute [rw] model_id
+    #   The ID of the Amazon Bedrock model.
+    #   @return [String]
+    #
+    # @!attribute [rw] request_metadata
+    #   Limits monitoring to the model invocations that carry these Amazon
+    #   Bedrock request metadata entries. For more information, see [request
+    #   metadata][1] in the *Amazon Bedrock User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-request-metadata.html
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/BedrockModelSource AWS API Documentation
+    #
+    class BedrockModelSource < Struct.new(
+      :model_id,
+      :request_metadata)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The metadata of the Amazon Bedrock provisioned model throughput.
     #
     # @!attribute [rw] arn
@@ -5345,6 +5542,438 @@ module Aws::SageMaker
     class CapacityReservation < Struct.new(
       :arn,
       :type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Details about a SageMaker Capacity Reservation. A SageMaker Capacity
+    # Reservation reserves a number of instances of one instance type in one
+    # Availability Zone for a period of time.
+    #
+    # @!attribute [rw] sm_capacity_reservation_arn
+    #   The Amazon Resource Name (ARN) of the SageMaker Capacity
+    #   Reservation.
+    #   @return [String]
+    #
+    # @!attribute [rw] sm_capacity_reservation_id
+    #   The ID of the SageMaker Capacity Reservation. The ID is the last
+    #   part of the ARN and starts with `smcr-`.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   The ID of the Amazon Web Services account that owns the SageMaker
+    #   Capacity Reservation.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the SageMaker Capacity Reservation. SageMaker AI sets
+    #   the status from the start and end times of the reservation. Valid
+    #   values:
+    #
+    #   Scheduled
+    #
+    #   : The current time is before `StartTime`.
+    #
+    #   Active
+    #
+    #   : The current time is between `StartTime` and `EndTime`. You can use
+    #     the reserved instances.
+    #
+    #   Expired
+    #
+    #   : The current time is at or after `EndTime`.
+    #   @return [String]
+    #
+    # @!attribute [rw] instance_type
+    #   The SageMaker AI instance type of the reserved instances, for
+    #   example `ml.p5.48xlarge`.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone
+    #   The name of the Availability Zone of the reserved instances, for
+    #   example `us-east-1a`. Availability Zone names can map to different
+    #   physical zones in different accounts. To identify the same zone
+    #   across accounts, use `AvailabilityZoneId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone of the reserved instances, for
+    #   example `use1-az1`. An Availability Zone ID identifies the same
+    #   physical zone in every account.
+    #   @return [String]
+    #
+    # @!attribute [rw] total_instance_count
+    #   The number of instances in the SageMaker Capacity Reservation.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] start_time
+    #   The time when the reserved instances become available.
+    #   @return [Time]
+    #
+    # @!attribute [rw] end_time
+    #   The time when the SageMaker Capacity Reservation ends. This value is
+    #   not returned if the reservation has no end time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] creation_time
+    #   The time when the SageMaker Capacity Reservation was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CapacityReservationDetail AWS API Documentation
+    #
+    class CapacityReservationDetail < Struct.new(
+      :sm_capacity_reservation_arn,
+      :sm_capacity_reservation_id,
+      :owner,
+      :status,
+      :instance_type,
+      :availability_zone,
+      :availability_zone_id,
+      :total_instance_count,
+      :start_time,
+      :end_time,
+      :creation_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The association between the SageMaker AI endpoints in your account and
+    # a SageMaker Capacity Reservation, through one ML capacity reservation.
+    # To use the reserved instances for an endpoint, specify the ML capacity
+    # reservation ARN in the `MlReservationArn` field of
+    # `ProductionVariantCapacityReservationConfig` when you call
+    # `CreateEndpointConfig`.
+    #
+    # @!attribute [rw] ml_reservation_id
+    #   The name of the ML capacity reservation. The name is the last part
+    #   of the ML capacity reservation ARN.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the association. Valid values:
+    #
+    #   Pending
+    #
+    #   : SageMaker AI is adding or removing the association.
+    #
+    #   Active
+    #
+    #   : The resources are associated with the SageMaker Capacity
+    #     Reservation and can use its instances.
+    #
+    #   Inactive
+    #
+    #   : The resources are not associated with the SageMaker Capacity
+    #     Reservation.
+    #   @return [String]
+    #
+    # @!attribute [rw] match_criteria
+    #   How endpoints in your account match the ML capacity reservation.
+    #   Valid values:
+    #
+    #   Open
+    #
+    #   : Endpoints in your account use the ML capacity reservation
+    #     automatically when their instance type matches. You don't specify
+    #     the ML capacity reservation ARN when you create the endpoint.
+    #
+    #   Targeted
+    #
+    #   : An endpoint uses the ML capacity reservation only when you specify
+    #     its ARN when you create or update the endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoint_sharing
+    #   Whether one endpoint or multiple endpoints can use the ML capacity
+    #   reservation. Valid values:
+    #
+    #   SingleEndpoint
+    #
+    #   : Only one endpoint can use the ML capacity reservation.
+    #
+    #   MultipleEndpoints
+    #
+    #   : Multiple endpoints can use the ML capacity reservation.
+    #   @return [String]
+    #
+    # @!attribute [rw] ml_reservation_arn
+    #   The Amazon Resource Name (ARN) of the ML capacity reservation.
+    #   Specify this ARN in `CreateEndpointConfig` to use the reserved
+    #   instances for an endpoint. For a new ML capacity reservation, this
+    #   value is returned when the status is `Active`.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_reason
+    #   The reason that the most recent attempt to add or remove the
+    #   association failed. This value is returned only when the most recent
+    #   attempt failed. After a failure to add the association, the status
+    #   is `Inactive`. After a failure to remove the association, the status
+    #   is `Active`.
+    #   @return [String]
+    #
+    # @!attribute [rw] associated_time
+    #   The time when SageMaker AI started the current association. This
+    #   time resets when you add the association again after it was removed
+    #   or after it failed.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CapacityReservationEndpointsAssociation AWS API Documentation
+    #
+    class CapacityReservationEndpointsAssociation < Struct.new(
+      :ml_reservation_id,
+      :status,
+      :match_criteria,
+      :endpoint_sharing,
+      :ml_reservation_arn,
+      :failure_reason,
+      :associated_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A filter for the `ListCapacityReservations` operation. A reservation
+    # matches the filter when its value for `Name` equals any of the values
+    # in `Values`.
+    #
+    # @!attribute [rw] name
+    #   The name of the field to filter on. The only supported value is
+    #   `Status`.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   The values to match. For the `Status` filter, valid values are
+    #   `Scheduled`, `Active`, and `Expired`. Values are case sensitive. You
+    #   can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CapacityReservationFilter AWS API Documentation
+    #
+    class CapacityReservationFilter < Struct.new(
+      :name,
+      :values)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The association between the SageMaker AI HyperPod clusters in your
+    # account and a SageMaker Capacity Reservation.
+    #
+    # @!attribute [rw] status
+    #   The status of the association. Valid values:
+    #
+    #   Pending
+    #
+    #   : SageMaker AI is adding or removing the association.
+    #
+    #   Active
+    #
+    #   : The resources are associated with the SageMaker Capacity
+    #     Reservation and can use its instances.
+    #
+    #   Inactive
+    #
+    #   : The resources are not associated with the SageMaker Capacity
+    #     Reservation.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_reason
+    #   The reason that the most recent attempt to add or remove the
+    #   association failed. This value is returned only when the most recent
+    #   attempt failed. After a failure to add the association, the status
+    #   is `Inactive`. After a failure to remove the association, the status
+    #   is `Active`.
+    #   @return [String]
+    #
+    # @!attribute [rw] associated_time
+    #   The time when SageMaker AI started the current association. This
+    #   time resets when you add the association again after it was removed
+    #   or after it failed.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CapacityReservationHyperPodClustersAssociation AWS API Documentation
+    #
+    class CapacityReservationHyperPodClustersAssociation < Struct.new(
+      :status,
+      :failure_reason,
+      :associated_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The instances from a SageMaker Capacity Reservation that one account
+    # uses.
+    #
+    # @!attribute [rw] account_id
+    #   The ID of the Amazon Web Services account that uses the instances.
+    #   @return [String]
+    #
+    # @!attribute [rw] in_use_instance_count
+    #   The number of instances that the account uses, across all resource
+    #   types.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] resources_usage
+    #   The instance usage for each resource type that has instances in use
+    #   in the account.
+    #   @return [Array<Types::CapacityReservationResourceUsage>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CapacityReservationInstanceUsage AWS API Documentation
+    #
+    class CapacityReservationInstanceUsage < Struct.new(
+      :account_id,
+      :in_use_instance_count,
+      :resources_usage)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An association between one type of resource in your account and a
+    # SageMaker Capacity Reservation. Each item contains exactly one member.
+    #
+    # @note CapacityReservationResourceAssociation is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of CapacityReservationResourceAssociation corresponding to the set member.
+    #
+    # @!attribute [rw] hyper_pod_clusters
+    #   The association between the SageMaker AI HyperPod clusters in your
+    #   account and the SageMaker Capacity Reservation. The association
+    #   applies to all HyperPod clusters in your account.
+    #   @return [Types::CapacityReservationHyperPodClustersAssociation]
+    #
+    # @!attribute [rw] endpoints
+    #   The association between the SageMaker AI endpoints in your account
+    #   and the SageMaker Capacity Reservation, through one ML capacity
+    #   reservation. The response includes one item for each ML capacity
+    #   reservation.
+    #   @return [Types::CapacityReservationEndpointsAssociation]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CapacityReservationResourceAssociation AWS API Documentation
+    #
+    class CapacityReservationResourceAssociation < Struct.new(
+      :hyper_pod_clusters,
+      :endpoints,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class HyperPodClusters < CapacityReservationResourceAssociation; end
+      class Endpoints < CapacityReservationResourceAssociation; end
+      class Unknown < CapacityReservationResourceAssociation; end
+    end
+
+    # The instances from a SageMaker Capacity Reservation that one resource
+    # type uses in an account.
+    #
+    # @!attribute [rw] resource_type
+    #   The type of resource that uses the instances. Valid values:
+    #
+    #   HyperPodClusters
+    #
+    #   : SageMaker AI HyperPod clusters.
+    #
+    #   Endpoints
+    #
+    #   : SageMaker AI endpoints.
+    #   @return [String]
+    #
+    # @!attribute [rw] in_use_instance_count
+    #   The number of instances from the SageMaker Capacity Reservation that
+    #   are in use.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CapacityReservationResourceUsage AWS API Documentation
+    #
+    class CapacityReservationResourceUsage < Struct.new(
+      :resource_type,
+      :in_use_instance_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about a SageMaker Capacity Reservation.
+    #
+    # @!attribute [rw] sm_capacity_reservation_arn
+    #   The Amazon Resource Name (ARN) of the SageMaker Capacity
+    #   Reservation.
+    #   @return [String]
+    #
+    # @!attribute [rw] sm_capacity_reservation_id
+    #   The ID of the SageMaker Capacity Reservation. The ID is the last
+    #   part of the ARN and starts with `smcr-`.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   The ID of the Amazon Web Services account that owns the SageMaker
+    #   Capacity Reservation.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the SageMaker Capacity Reservation. SageMaker AI sets
+    #   the status from the start and end times of the reservation. Valid
+    #   values:
+    #
+    #   Scheduled
+    #
+    #   : The current time is before `StartTime`.
+    #
+    #   Active
+    #
+    #   : The current time is between `StartTime` and `EndTime`. You can use
+    #     the reserved instances.
+    #
+    #   Expired
+    #
+    #   : The current time is at or after `EndTime`.
+    #   @return [String]
+    #
+    # @!attribute [rw] instance_type
+    #   The SageMaker AI instance type of the reserved instances, for
+    #   example `ml.p5.48xlarge`.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone
+    #   The name of the Availability Zone of the reserved instances, for
+    #   example `us-east-1a`. Availability Zone names can map to different
+    #   physical zones in different accounts. To identify the same zone
+    #   across accounts, use `AvailabilityZoneId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone of the reserved instances, for
+    #   example `use1-az1`. An Availability Zone ID identifies the same
+    #   physical zone in every account.
+    #   @return [String]
+    #
+    # @!attribute [rw] total_instance_count
+    #   The number of instances in the SageMaker Capacity Reservation.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] start_time
+    #   The time when the reserved instances become available.
+    #   @return [Time]
+    #
+    # @!attribute [rw] end_time
+    #   The time when the SageMaker Capacity Reservation ends. This value is
+    #   not returned if the reservation has no end time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] creation_time
+    #   The time when the SageMaker Capacity Reservation was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CapacityReservationSummary AWS API Documentation
+    #
+    class CapacityReservationSummary < Struct.new(
+      :sm_capacity_reservation_arn,
+      :sm_capacity_reservation_id,
+      :owner,
+      :status,
+      :instance_type,
+      :availability_zone,
+      :availability_zone_id,
+      :total_instance_count,
+      :start_time,
+      :end_time,
+      :creation_time)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -8552,6 +9181,21 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # Contains the name of an existing Amazon Web Services CodeCommit
+    # repository to use for a `STANDARD` project.
+    #
+    # @!attribute [rw] repository_name
+    #   The name of an existing CodeCommit repository in your account.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CodeCommitConfig AWS API Documentation
+    #
+    class CodeCommitConfig < Struct.new(
+      :repository_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The configuration for the file system and kernels in a SageMaker image
     # running as a Code Editor app. The `FileSystemConfig` object is not
     # supported.
@@ -11310,6 +11954,25 @@ module Aws::SageMaker
     #   The configuration parameters for utilization metrics.
     #   @return [Types::MetricsConfig]
     #
+    # @!attribute [rw] tracing_config
+    #   The configuration for tracing the inference requests that the
+    #   endpoint receives.
+    #   @return [Types::TracingConfig]
+    #
+    # @!attribute [rw] cross_region_traffic_config
+    #   The cross-Region traffic cap for the endpoint. The cap limits the
+    #   requests per second that the endpoint accepts from inference routers
+    #   in other Amazon Web Services Regions. If you don't specify it,
+    #   these requests aren't limited. You can't specify it with
+    #   serverless variants or with `AsyncInferenceConfig`. For information
+    #   about the cross-Region traffic cap, see [Limit requests from other
+    #   Regions][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html#inference-router-cross-region-limit
+    #   @return [Types::CrossRegionTrafficConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateEndpointConfigInput AWS API Documentation
     #
     class CreateEndpointConfigInput < Struct.new(
@@ -11324,7 +11987,9 @@ module Aws::SageMaker
       :execution_role_arn,
       :vpc_config,
       :enable_network_isolation,
-      :metrics_config)
+      :metrics_config,
+      :tracing_config,
+      :cross_region_traffic_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -11676,6 +12341,123 @@ module Aws::SageMaker
     #
     class CreateFlowDefinitionResponse < Struct.new(
       :flow_definition_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] name
+    #   The name of the global inference gateway. The name must be unique in
+    #   your account in the current Region, and is case-sensitive. The name
+    #   can't be exactly 12 lowercase letters or digits, because the global
+    #   inference gateway ID uses that format.
+    #   @return [String]
+    #
+    # @!attribute [rw] routing
+    #   The routing configuration of the global inference gateway. If you
+    #   omit it, the global inference gateway uses default routing weights.
+    #   @return [Types::GlobalInferenceGatewayRouting]
+    #
+    # @!attribute [rw] execution_role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that the global
+    #   inference gateway assumes to access your SageMaker HyperPod
+    #   clusters. The role must be in your account and partition, and you
+    #   must have `iam:PassRole` permission for it. You can't change the
+    #   role after you create the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] gateways
+    #   The 1 to 10 in-cluster inference gateways to add to the global
+    #   inference gateway. A global inference gateway must always have at
+    #   least one in-cluster inference gateway, so `RemoveInferenceGateway`
+    #   can't remove the last one.
+    #   @return [Array<Types::GlobalInferenceGatewayMember>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. An idempotent operation completes no
+    #   more than one time. If you don't specify a client token, the Amazon
+    #   Web Services SDKs and the Amazon Web Services CLI generate one for
+    #   you.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   Custom tags for managing the global inference gateway as an Amazon
+    #   Web Services resource. You can add tags to your global inference
+    #   gateway in the same way you add them in other Amazon Web Services
+    #   services that support tagging. For more information about tagging
+    #   Amazon Web Services resources, see [Tagging your Amazon Web Services
+    #   resources][1] in the *Tagging Amazon Web Services Resources User
+    #   Guide*.
+    #
+    #   The global inference gateway doesn't return tags in its responses.
+    #   To read the tags, use `ListTags`.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateGlobalInferenceGatewayRequest AWS API Documentation
+    #
+    class CreateGlobalInferenceGatewayRequest < Struct.new(
+      :name,
+      :routing,
+      :execution_role_arn,
+      :gateways,
+      :client_token,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the identifiers and status of the new global inference
+    # gateway, and the parameters from the request except `Tags`. To read
+    # the tags, use `ListTags`.
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The ID of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the global inference gateway. A new global inference
+    #   gateway starts in the `CREATING` status.
+    #   @return [String]
+    #
+    # @!attribute [rw] execution_role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that the global
+    #   inference gateway assumes to access your SageMaker HyperPod
+    #   clusters.
+    #   @return [String]
+    #
+    # @!attribute [rw] routing
+    #   The routing configuration of the global inference gateway.
+    #   @return [Types::GlobalInferenceGatewayRouting]
+    #
+    # @!attribute [rw] gateways
+    #   The in-cluster inference gateways that you specified in the request.
+    #   @return [Array<Types::GlobalInferenceGatewayMember>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateGlobalInferenceGatewayResponse AWS API Documentation
+    #
+    class CreateGlobalInferenceGatewayResponse < Struct.new(
+      :arn,
+      :id,
+      :name,
+      :status,
+      :execution_role_arn,
+      :routing,
+      :gateways)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -12485,6 +13267,60 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] inference_router_name
+    #   The name of the inference router. The name must be unique within
+    #   your account in the current Amazon Web Services Region. The name is
+    #   case sensitive.
+    #   @return [String]
+    #
+    # @!attribute [rw] routing_targets
+    #   The routing targets of the inference router. Each routing target is
+    #   a model that callers name when they invoke the router, and the
+    #   destinations that serve it.
+    #   @return [Array<Types::RoutingTarget>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If you reuse a client token, use the
+    #   same request parameters. Otherwise, the request fails.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   A list of key-value pairs to apply to the inference router. For
+    #   information about tagging, see [Tagging Amazon Web Services
+    #   resources][1] in the *Amazon Web Services General Reference*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateInferenceRouterInput AWS API Documentation
+    #
+    class CreateInferenceRouterInput < Struct.new(
+      :inference_router_name,
+      :routing_targets,
+      :client_token,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] inference_router_arn
+    #   The Amazon Resource Name (ARN) of the inference router.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateInferenceRouterOutput AWS API Documentation
+    #
+    class CreateInferenceRouterOutput < Struct.new(
+      :inference_router_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] job_name
     #   The name of the job. The name must be unique within your account and
     #   Amazon Web Services Region.
@@ -12759,6 +13595,75 @@ module Aws::SageMaker
     end
 
     # @!attribute [rw] name
+    #   The name of the leaderboard. The name must be unique in your account
+    #   in the current Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the leaderboard. The type determines what kind of
+    #   candidates the leaderboard ranks.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the leaderboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] required_metrics
+    #   The metrics that you expect each candidate on the leaderboard to
+    #   report, grouped by evaluation criterion. SageMaker stores this list
+    #   with the leaderboard and returns it in `GetLeaderboard`.
+    #   `AddCandidate` doesn't check evaluation metrics against this list.
+    #   You can't change the list after you create the leaderboard.
+    #   @return [Array<Types::LeaderboardRequiredMetric>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier for the request. If you don't
+    #   specify a client token, the Amazon Web Services SDKs and the Amazon
+    #   Web Services CLI generate one for you.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   Tags to apply to the leaderboard. You can add tags to your
+    #   leaderboard in the same way you add them in other Amazon Web
+    #   Services services that support tagging. For more information about
+    #   tagging Amazon Web Services resources, see [Tagging your Amazon Web
+    #   Services resources][1] in the *Tagging Amazon Web Services Resources
+    #   User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateLeaderboardRequest AWS API Documentation
+    #
+    class CreateLeaderboardRequest < Struct.new(
+      :name,
+      :type,
+      :description,
+      :required_metrics,
+      :client_token,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the leaderboard.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateLeaderboardResponse AWS API Documentation
+    #
+    class CreateLeaderboardResponse < Struct.new(
+      :arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] name
     #   A string identifying the MLflow app name. This string is not part of
     #   the tracking server ARN.
     #   @return [String]
@@ -12779,6 +13684,14 @@ module Aws::SageMaker
     #   at rest associated with the MLflow App. If you don't specify a
     #   value, the MLflow App is not encrypted with a customer-managed key.
     #   @return [String]
+    #
+    # @!attribute [rw] access_control_configuration
+    #   Specifies the fine-grained access control (FGAC) configuration for
+    #   the MLflow App, including whether FGAC is enabled and the Platform
+    #   Admin. To enable FGAC when you create the app, set `Status` to
+    #   `ENABLED` and specify an `AdminPrincipalArn`. If you don't specify
+    #   this parameter, the app doesn't use FGAC.
+    #   @return [Types::AccessControlConfiguration]
     #
     # @!attribute [rw] model_registration_mode
     #   Whether to enable or disable automatic registration of new MLflow
@@ -12818,6 +13731,7 @@ module Aws::SageMaker
       :artifact_store_uri,
       :role_arn,
       :kms_key_id,
+      :access_control_configuration,
       :model_registration_mode,
       :weekly_maintenance_window_start,
       :account_default_status,
@@ -13283,6 +14197,74 @@ module Aws::SageMaker
       :tags,
       :vpc_config,
       :enable_network_isolation)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_config_name
+    #   The name of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] monitoring_source
+    #   The source that the model monitor configuration monitors.
+    #   @return [Types::MonitoringSource]
+    #
+    # @!attribute [rw] evaluation_config
+    #   The evaluation monitoring settings. Specify `EvaluationConfig`.
+    #   @return [Types::EvaluationConfig]
+    #
+    # @!attribute [rw] schedule_config
+    #   The schedule on which the model monitor configuration runs.
+    #   @return [Types::ModelMonitorScheduleConfig]
+    #
+    # @!attribute [rw] role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that the model
+    #   monitor configuration uses.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   A list of key-value pairs to apply to the model monitor
+    #   configuration. For information about tagging, see [Tagging Amazon
+    #   Web Services resources][1] in the *Amazon Web Services General
+    #   Reference*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same client token, you get the result of the
+    #   original request and no error.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateModelMonitorConfigRequest AWS API Documentation
+    #
+    class CreateModelMonitorConfigRequest < Struct.new(
+      :model_monitor_config_name,
+      :monitoring_source,
+      :evaluation_config,
+      :schedule_config,
+      :role_arn,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_config_arn
+    #   The Amazon Resource Name (ARN) of the model monitor configuration.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateModelMonitorConfigResponse AWS API Documentation
+    #
+    class CreateModelMonitorConfigResponse < Struct.new(
+      :model_monitor_config_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -14645,6 +15627,12 @@ module Aws::SageMaker
     #   infrastructure resources for the project.
     #   @return [Array<Types::CreateTemplateProvider>]
     #
+    # @!attribute [rw] project_config
+    #   The configuration for a `STANDARD` project. Specify this to create a
+    #   `STANDARD` project. You can't specify `ProjectConfig` together with
+    #   `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
+    #   @return [Types::ProjectConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateProjectInput AWS API Documentation
     #
     class CreateProjectInput < Struct.new(
@@ -14652,7 +15640,8 @@ module Aws::SageMaker
       :project_description,
       :service_catalog_provisioning_details,
       :tags,
-      :template_providers)
+      :template_providers,
+      :project_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -15773,6 +16762,36 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # The cross-Region traffic cap for an endpoint. The cap limits the
+    # requests per second that the endpoint accepts from inference routers
+    # in other Amazon Web Services Regions. The cap is
+    # `MaxCrossRegionPercentPerEndpoint` percent of
+    # `MaxInvocationsPerSecondPerInstance` multiplied by the number of
+    # `InService` instances, rounded up. All production variants and
+    # inference components of the endpoint share it. Requests that you send
+    # to the endpoint directly aren't counted. A request over the cap fails
+    # with a `ThrottlingException`.
+    #
+    # @!attribute [rw] max_invocations_per_second_per_instance
+    #   The number of invocations per second that you expect one `InService`
+    #   instance to serve. One value applies to every production variant,
+    #   whatever its instance type.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] max_cross_region_percent_per_endpoint
+    #   The percentage of the endpoint's capacity that requests from
+    #   inference routers in other Amazon Web Services Regions can use.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CrossRegionTrafficConfig AWS API Documentation
+    #
+    class CrossRegionTrafficConfig < Struct.new(
+      :max_invocations_per_second_per_instance,
+      :max_cross_region_percent_per_endpoint)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A file system, created by you, that you assign to a user profile or
     # space for an Amazon SageMaker AI Domain. Permitted users can access
     # this file system in Amazon SageMaker AI Studio.
@@ -16785,6 +17804,28 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] leaderboard_arn
+    #   The Amazon Resource Name (ARN) of the leaderboard that the candidate
+    #   belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] candidate_id
+    #   The ID of the candidate to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteCandidateRequest AWS API Documentation
+    #
+    class DeleteCandidateRequest < Struct.new(
+      :leaderboard_arn,
+      :candidate_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteCandidateResponse AWS API Documentation
+    #
+    class DeleteCandidateResponse < Aws::EmptyStructure; end
+
     # @!attribute [rw] cluster_arn
     #   The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on
     #   which the extension is installed.
@@ -17011,6 +18052,23 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] endpoint_name
+    #   The name of the endpoint. The endpoint must be in your account and
+    #   in the current Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteEndpointPolicyRequest AWS API Documentation
+    #
+    class DeleteEndpointPolicyRequest < Struct.new(
+      :endpoint_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteEndpointPolicyResponse AWS API Documentation
+    #
+    class DeleteEndpointPolicyResponse < Aws::EmptyStructure; end
+
     # @!attribute [rw] experiment_name
     #   The name of the experiment to delete.
     #   @return [String]
@@ -17065,6 +18123,44 @@ module Aws::SageMaker
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteFlowDefinitionResponse AWS API Documentation
     #
     class DeleteFlowDefinitionResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] identifier
+    #   The name, Amazon Resource Name (ARN), or ID of the global inference
+    #   gateway to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteGlobalInferenceGatewayRequest AWS API Documentation
+    #
+    class DeleteGlobalInferenceGatewayRequest < Struct.new(
+      :identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   Set when a global inference gateway was deleted, and for an
+    #   already-gone one when the Identifier was an ARN or Id.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   Set when a global inference gateway was deleted, and for an
+    #   already-gone one when the Identifier was an ARN or Id.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   Set when a global inference gateway was deleted, and for an
+    #   already-gone one when the Identifier was a name.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteGlobalInferenceGatewayResponse AWS API Documentation
+    #
+    class DeleteGlobalInferenceGatewayResponse < Struct.new(
+      :arn,
+      :id,
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # @!attribute [rw] hub_name
     #   The name of the hub to delete the hub content reference from.
@@ -17235,6 +18331,18 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] inference_router_name
+    #   The name of the inference router to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteInferenceRouterInput AWS API Documentation
+    #
+    class DeleteInferenceRouterInput < Struct.new(
+      :inference_router_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] job_name
     #   The name of the job to delete.
     #   @return [String]
@@ -17255,6 +18363,22 @@ module Aws::SageMaker
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteJobResponse AWS API Documentation
     #
     class DeleteJobResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the leaderboard to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteLeaderboardRequest AWS API Documentation
+    #
+    class DeleteLeaderboardRequest < Struct.new(
+      :arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteLeaderboardResponse AWS API Documentation
+    #
+    class DeleteLeaderboardResponse < Aws::EmptyStructure; end
 
     # @!attribute [rw] arn
     #   The ARN of the MLflow App to delete.
@@ -17352,6 +18476,27 @@ module Aws::SageMaker
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # @!attribute [rw] model_monitor_config_name_or_arn
+    #   The name or Amazon Resource Name (ARN) of the model monitor
+    #   configuration. Specify one of the following:
+    #
+    #   * The name of the model monitor configuration.
+    #
+    #   * The Amazon Resource Name (ARN) of the model monitor configuration.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteModelMonitorConfigRequest AWS API Documentation
+    #
+    class DeleteModelMonitorConfigRequest < Struct.new(
+      :model_monitor_config_name_or_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DeleteModelMonitorConfigResponse AWS API Documentation
+    #
+    class DeleteModelMonitorConfigResponse < Aws::EmptyStructure; end
 
     # @!attribute [rw] model_package_group_name
     #   The name of the model group to delete.
@@ -18915,6 +20060,32 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] sm_capacity_reservation_arn
+    #   The Amazon Resource Name (ARN) of the SageMaker Capacity
+    #   Reservation. The ARN has the format
+    #   `arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeCapacityReservationRequest AWS API Documentation
+    #
+    class DescribeCapacityReservationRequest < Struct.new(
+      :sm_capacity_reservation_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] capacity_reservation
+    #   Details about the SageMaker Capacity Reservation.
+    #   @return [Types::CapacityReservationDetail]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeCapacityReservationResponse AWS API Documentation
+    #
+    class DescribeCapacityReservationResponse < Struct.new(
+      :capacity_reservation)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] event_id
     #   The unique identifier (UUID) of the event to describe. This ID can
     #   be obtained from the `ListClusterEvents` operation.
@@ -20337,6 +21508,15 @@ module Aws::SageMaker
     #   The configuration parameters for utilization metrics.
     #   @return [Types::MetricsConfig]
     #
+    # @!attribute [rw] tracing_config
+    #   The tracing configuration, if the endpoint configuration sets one.
+    #   @return [Types::TracingConfig]
+    #
+    # @!attribute [rw] cross_region_traffic_config
+    #   The cross-Region traffic cap, if the endpoint configuration sets
+    #   one.
+    #   @return [Types::CrossRegionTrafficConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeEndpointConfigOutput AWS API Documentation
     #
     class DescribeEndpointConfigOutput < Struct.new(
@@ -20352,7 +21532,9 @@ module Aws::SageMaker
       :execution_role_arn,
       :vpc_config,
       :enable_network_isolation,
-      :metrics_config)
+      :metrics_config,
+      :tracing_config,
+      :cross_region_traffic_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -20498,6 +21680,16 @@ module Aws::SageMaker
     #   The configuration parameters for utilization metrics.
     #   @return [Types::MetricsConfig]
     #
+    # @!attribute [rw] tracing_config
+    #   The tracing configuration of the endpoint, if its endpoint
+    #   configuration sets one.
+    #   @return [Types::TracingConfig]
+    #
+    # @!attribute [rw] cross_region_traffic_config
+    #   The cross-Region traffic cap, if the endpoint configuration sets
+    #   one.
+    #   @return [Types::CrossRegionTrafficConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeEndpointOutput AWS API Documentation
     #
     class DescribeEndpointOutput < Struct.new(
@@ -20515,7 +21707,9 @@ module Aws::SageMaker
       :pending_deployment_summary,
       :explainer_config,
       :shadow_production_variants,
-      :metrics_config)
+      :metrics_config,
+      :tracing_config,
+      :cross_region_traffic_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -20888,6 +22082,84 @@ module Aws::SageMaker
       :human_loop_config,
       :output_config,
       :role_arn,
+      :failure_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] identifier
+    #   The name, Amazon Resource Name (ARN), or ID of the global inference
+    #   gateway.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeGlobalInferenceGatewayRequest AWS API Documentation
+    #
+    class DescribeGlobalInferenceGatewayRequest < Struct.new(
+      :identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The ID of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] execution_role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that the global
+    #   inference gateway assumes to access your SageMaker HyperPod
+    #   clusters. You can't change the role after you create the global
+    #   inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoint_url
+    #   The URL that you use to invoke the global inference gateway. This
+    #   value is set after the global inference gateway becomes `ACTIVE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] vpc_endpoint_service_name
+    #   The name of the VPC endpoint service to create an interface VPC
+    #   endpoint (AWS PrivateLink) from, so that you can call `EndpointUrl`
+    #   without going over the internet. This value is set after the global
+    #   inference gateway becomes `ACTIVE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] routing
+    #   The routing configuration of the global inference gateway.
+    #   @return [Types::GlobalInferenceGatewayRouting]
+    #
+    # @!attribute [rw] creation_time
+    #   The time when the global inference gateway was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] failure_reason
+    #   The reason that the global inference gateway failed. SageMaker
+    #   returns this value only when the status is `FAILED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeGlobalInferenceGatewayResponse AWS API Documentation
+    #
+    class DescribeGlobalInferenceGatewayResponse < Struct.new(
+      :arn,
+      :id,
+      :name,
+      :execution_role_arn,
+      :status,
+      :endpoint_url,
+      :vpc_endpoint_service_name,
+      :routing,
+      :creation_time,
       :failure_reason)
       SENSITIVE = []
       include Aws::Structure
@@ -21868,6 +23140,63 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] inference_router_name
+    #   The name of the inference router to describe.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeInferenceRouterInput AWS API Documentation
+    #
+    class DescribeInferenceRouterInput < Struct.new(
+      :inference_router_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] inference_router_name
+    #   The name of the inference router.
+    #   @return [String]
+    #
+    # @!attribute [rw] inference_router_arn
+    #   The Amazon Resource Name (ARN) of the inference router.
+    #   @return [String]
+    #
+    # @!attribute [rw] routing_targets
+    #   The routing targets of the inference router. Each destination
+    #   includes its `RoutingStatus`. You can send these routing targets
+    #   back in an `UpdateInferenceRouter` request without changes.
+    #   @return [Array<Types::RoutingTarget>]
+    #
+    # @!attribute [rw] status
+    #   The status of the inference router.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_reason
+    #   If the status is `Failed`, the reason that the inference router
+    #   failed.
+    #   @return [String]
+    #
+    # @!attribute [rw] creation_time
+    #   The date and time that the inference router was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_modified_time
+    #   The date and time that the inference router was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeInferenceRouterOutput AWS API Documentation
+    #
+    class DescribeInferenceRouterOutput < Struct.new(
+      :inference_router_name,
+      :inference_router_arn,
+      :routing_targets,
+      :status,
+      :status_reason,
+      :creation_time,
+      :last_modified_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] job_name
     #   The name of the job to describe.
     #   @return [String]
@@ -22271,6 +23600,12 @@ module Aws::SageMaker
     #   MLflow App is not encrypted with a customer-managed key.
     #   @return [String]
     #
+    # @!attribute [rw] access_control_configuration
+    #   Contains the fine-grained access control (FGAC) configuration for
+    #   the MLflow App, including whether FGAC is enabled and the ARN of the
+    #   Platform Admin.
+    #   @return [Types::AccessControlConfiguration]
+    #
     # @!attribute [rw] status
     #   The current creation status of the described MLflow App.
     #   @return [String]
@@ -22325,6 +23660,7 @@ module Aws::SageMaker
       :mlflow_version,
       :role_arn,
       :kms_key_id,
+      :access_control_configuration,
       :status,
       :model_registration_mode,
       :account_default_status,
@@ -24446,6 +25782,16 @@ module Aws::SageMaker
     #   resource.
     #   @return [Types::UserContext]
     #
+    # @!attribute [rw] project_type
+    #   The type of the project. If this value is not returned, the project
+    #   is a `CLASSIC` project.
+    #   @return [String]
+    #
+    # @!attribute [rw] project_config_details
+    #   The configuration of a `STANDARD` project. Returned only for
+    #   `STANDARD` projects.
+    #   @return [Types::ProjectConfigDetails]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeProjectOutput AWS API Documentation
     #
     class DescribeProjectOutput < Struct.new(
@@ -24460,7 +25806,9 @@ module Aws::SageMaker
       :created_by,
       :creation_time,
       :last_modified_time,
-      :last_modified_by)
+      :last_modified_by,
+      :project_type,
+      :project_config_details)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -24491,6 +25839,11 @@ module Aws::SageMaker
     #
     # @!attribute [rw] availability_zone
     #   The Availability Zone where the reserved capacity is provisioned.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone where the reserved capacity is
+    #   provisioned, for example `usw2-az1`.
     #   @return [String]
     #
     # @!attribute [rw] duration_hours
@@ -24540,6 +25893,7 @@ module Aws::SageMaker
       :reserved_capacity_type,
       :status,
       :availability_zone,
+      :availability_zone_id,
       :duration_hours,
       :duration_minutes,
       :start_time,
@@ -24549,6 +25903,66 @@ module Aws::SageMaker
       :available_instance_count,
       :in_use_instance_count,
       :ultra_server_summary)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sm_capacity_reservation_arn
+    #   The Amazon Resource Name (ARN) of the SageMaker Capacity
+    #   Reservation. The ARN has the format
+    #   `arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in the response. If more
+    #   results are available, the response includes a `NextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If the previous response was truncated, the response includes a
+    #   `NextToken` value. To retrieve the next set of results, use that
+    #   token in your next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeResourceAssociationsRequest AWS API Documentation
+    #
+    class DescribeResourceAssociationsRequest < Struct.new(
+      :sm_capacity_reservation_arn,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sm_capacity_reservation_arn
+    #   The Amazon Resource Name (ARN) of the SageMaker Capacity
+    #   Reservation.
+    #   @return [String]
+    #
+    # @!attribute [rw] sm_capacity_reservation_id
+    #   The ID of the SageMaker Capacity Reservation. The ID is the last
+    #   part of the ARN and starts with `smcr-`.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_associations
+    #   The associations between resources in your account and the SageMaker
+    #   Capacity Reservation. The list is empty when your account has no
+    #   associations with the reservation.
+    #   @return [Array<Types::CapacityReservationResourceAssociation>]
+    #
+    # @!attribute [rw] next_token
+    #   If the response is truncated, SageMaker AI returns this token. To
+    #   retrieve the next set of results, use this token in your next
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeResourceAssociationsResponse AWS API Documentation
+    #
+    class DescribeResourceAssociationsResponse < Struct.new(
+      :sm_capacity_reservation_arn,
+      :sm_capacity_reservation_id,
+      :resource_associations,
+      :next_token)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -25317,21 +26731,38 @@ module Aws::SageMaker
     #   HyperPod, SageMaker Endpoints, Studio apps) that can use this
     #   training plan.
     #
-    #   Training plans are specific to their target resource.
+    #   You buy a training plan for one target resource. After you buy it,
+    #   you can associate the plan with other target resources by using
+    #   [UpdateTrainingPlan][1].
     #
-    #   * A training plan designed for SageMaker training jobs can only be
-    #     used to schedule and run training jobs.
+    #   * SageMaker training jobs use the capacity to schedule and run
+    #     training jobs.
     #
-    #   * A training plan for HyperPod clusters can be used exclusively to
-    #     provide compute resources to a cluster's instance group.
+    #   * HyperPod clusters use the capacity to provide compute resources to
+    #     a cluster's instance group.
     #
-    #   * A training plan for SageMaker endpoints can be used exclusively to
-    #     provide compute resources to SageMaker endpoints for model
-    #     deployment.
+    #   * SageMaker endpoints use the capacity to provide compute resources
+    #     for model deployment.
     #
-    #   * A training plan for Studio apps can be used to launch JupyterLab
-    #     and Code Editor apps on reserved training plan capacity.
+    #   * Studio apps use the capacity to launch JupyterLab and Code Editor
+    #     apps.
+    #
+    #   The first value is the target resource that the plan was bought for.
+    #   The other values are the other target resources that can use the
+    #   plan's capacity.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
     #   @return [Array<String>]
+    #
+    # @!attribute [rw] resource_associations
+    #   The target resources that the training plan is associated with by
+    #   using ` UpdateTrainingPlan `, and the status of each association.
+    #   The target resource that the plan was bought for isn't included. A
+    #   target resource that can use the plan's capacity without an
+    #   association appears only in `TargetResources`.
+    #   @return [Array<Types::ResourceAssociation>]
     #
     # @!attribute [rw] reserved_capacity_summaries
     #   The list of Reserved Capacity providing the underlying compute
@@ -25358,6 +26789,7 @@ module Aws::SageMaker
       :available_spare_instance_count,
       :total_ultra_server_count,
       :target_resources,
+      :resource_associations,
       :reserved_capacity_summaries)
       SENSITIVE = []
       include Aws::Structure
@@ -25917,6 +27349,51 @@ module Aws::SageMaker
       :desired_weight,
       :desired_instance_count,
       :serverless_update_config)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An endpoint or inference component that serves a routing target.
+    #
+    # @!attribute [rw] resource_arn
+    #   The Amazon Resource Name (ARN) of the endpoint or inference
+    #   component. The destination can be in any account, and in any Amazon
+    #   Web Services Region in the same partition as the inference router.
+    #   To use a destination in another account, its owner must allow your
+    #   account to invoke it through your router, in an endpoint policy.
+    #   @return [String]
+    #
+    # @!attribute [rw] routing_status
+    #   Whether the inference router can send requests to the destination,
+    #   as checked when you called `DescribeInferenceRouter`. This value
+    #   isn't the destination's own status. SageMaker AI ignores this
+    #   field in `CreateInferenceRouter` and `UpdateInferenceRouter`
+    #   requests.
+    #
+    #   Routable
+    #
+    #   : The destination is serving and the router can send it requests. A
+    #     routable destination can still be overloaded.
+    #
+    #   Unroutable
+    #
+    #   : The destination can't serve requests. For example, it's being
+    #     created or has failed, or it has no capacity and no way to get
+    #     any. A destination in your account that doesn't exist is also
+    #     `Unroutable`.
+    #
+    #   Unknown
+    #
+    #   : SageMaker AI couldn't check the destination, for example because
+    #     you aren't allowed to describe it or the check timed out. The
+    #     destination might still be serving.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/Destination AWS API Documentation
+    #
+    class Destination < Struct.new(
+      :resource_arn,
+      :routing_status)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -27824,6 +29301,66 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # One Eval Criteria and the sampling settings that every evaluator under
+    # it shares.
+    #
+    # @!attribute [rw] eval_criteria_arn
+    #   The Amazon Resource Name (ARN) of the Eval Criteria, a SageMaker AI
+    #   hub content resource. The ARN can end with a version in the form
+    #   `major.minor.patch`.
+    #   @return [String]
+    #
+    # @!attribute [rw] eval_criteria_version
+    #   The version of the Eval Criteria, in the form `major.minor.patch`.
+    #   Each part is 1 to 4 digits.
+    #   @return [String]
+    #
+    # @!attribute [rw] sampling
+    #   The sampling settings that every evaluator under the Eval Criteria
+    #   shares.
+    #   @return [Types::ModelMonitorSampling]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/EvalCriteriaConfig AWS API Documentation
+    #
+    class EvalCriteriaConfig < Struct.new(
+      :eval_criteria_arn,
+      :eval_criteria_version,
+      :sampling)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The evaluation monitoring settings. Specify exactly one member:
+    # `EvalCriteria` for one Eval Criteria, or `EvalCriteriaList` for a list
+    # of Eval Criteria, each with its own sampling.
+    #
+    # @note EvaluationConfig is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note EvaluationConfig is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of EvaluationConfig corresponding to the set member.
+    #
+    # @!attribute [rw] eval_criteria
+    #   One Eval Criteria and its sampling settings.
+    #   @return [Types::EvalCriteriaConfig]
+    #
+    # @!attribute [rw] eval_criteria_list
+    #   A list of Eval Criteria, each with its own sampling settings.
+    #   @return [Array<Types::EvalCriteriaConfig>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/EvaluationConfig AWS API Documentation
+    #
+    class EvaluationConfig < Struct.new(
+      :eval_criteria,
+      :eval_criteria_list,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class EvalCriteria < EvaluationConfig; end
+      class EvalCriteriaList < EvaluationConfig; end
+      class Unknown < EvaluationConfig; end
+    end
+
     # Detailed information about a specific event, including event metadata.
     #
     # @!attribute [rw] event_metadata
@@ -29201,6 +30738,145 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] leaderboard_arn
+    #   The Amazon Resource Name (ARN) of the leaderboard that the candidate
+    #   belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] candidate_id
+    #   The ID of the candidate.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCandidateRequest AWS API Documentation
+    #
+    class GetCandidateRequest < Struct.new(
+      :leaderboard_arn,
+      :candidate_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] candidate_id
+    #   The ID of the candidate.
+    #   @return [String]
+    #
+    # @!attribute [rw] leaderboard_arn
+    #   The Amazon Resource Name (ARN) of the leaderboard that the candidate
+    #   belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] display_name
+    #   The display name of the candidate.
+    #   @return [String]
+    #
+    # @!attribute [rw] labels
+    #   The labels of the candidate.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] candidate_config
+    #   The configuration that identifies the candidate.
+    #   @return [Types::LeaderboardCandidateConfig]
+    #
+    # @!attribute [rw] evaluation_results
+    #   All of the evaluation metrics that were added to the candidate,
+    #   grouped by evaluation criterion.
+    #   @return [Array<Types::LeaderboardEvaluationResult>]
+    #
+    # @!attribute [rw] creation_time
+    #   When the candidate was added to the leaderboard.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_modified_time
+    #   When the candidate was last modified.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCandidateResponse AWS API Documentation
+    #
+    class GetCandidateResponse < Struct.new(
+      :candidate_id,
+      :leaderboard_arn,
+      :display_name,
+      :labels,
+      :candidate_config,
+      :evaluation_results,
+      :creation_time,
+      :last_modified_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sm_capacity_reservation_arn
+    #   The Amazon Resource Name (ARN) of the SageMaker Capacity
+    #   Reservation. The ARN has the format
+    #   `arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in the response. If more
+    #   results are available, the response includes a `NextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If the previous response was truncated, the response includes a
+    #   `NextToken` value. To retrieve the next set of results, use that
+    #   token in your next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCapacityReservationUsageRequest AWS API Documentation
+    #
+    class GetCapacityReservationUsageRequest < Struct.new(
+      :sm_capacity_reservation_arn,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sm_capacity_reservation_id
+    #   The ID of the SageMaker Capacity Reservation. The ID is the last
+    #   part of the ARN and starts with `smcr-`.
+    #   @return [String]
+    #
+    # @!attribute [rw] total_instance_count
+    #   The number of instances in the SageMaker Capacity Reservation.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] available_instance_count
+    #   The number of instances in the SageMaker Capacity Reservation that
+    #   are not in use.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] last_refresh_time
+    #   The time when SageMaker AI last refreshed the usage counts in this
+    #   response.
+    #   @return [Time]
+    #
+    # @!attribute [rw] instance_usage_set
+    #   The instance usage for each account that uses instances from the
+    #   SageMaker Capacity Reservation, sorted by account ID. Each account
+    #   appears at most once across all pages. The list is empty when no
+    #   instances are in use.
+    #   @return [Array<Types::CapacityReservationInstanceUsage>]
+    #
+    # @!attribute [rw] next_token
+    #   If the response is truncated, SageMaker AI returns this token. To
+    #   retrieve the next set of results, use this token in your next
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetCapacityReservationUsageResponse AWS API Documentation
+    #
+    class GetCapacityReservationUsageResponse < Struct.new(
+      :sm_capacity_reservation_id,
+      :total_instance_count,
+      :available_instance_count,
+      :last_refresh_time,
+      :instance_usage_set,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] device_fleet_name
     #   The name of the fleet.
     #   @return [String]
@@ -29261,6 +30937,97 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] endpoint_name
+    #   The name of the endpoint. The endpoint must be in your account and
+    #   in the current Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetEndpointPolicyRequest AWS API Documentation
+    #
+    class GetEndpointPolicyRequest < Struct.new(
+      :endpoint_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] endpoint_name
+    #   The name of the endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] endpoint_arn
+    #   The Amazon Resource Name (ARN) of the endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_policy
+    #   The endpoint policy, as a JSON policy document.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetEndpointPolicyResponse AWS API Documentation
+    #
+    class GetEndpointPolicyResponse < Struct.new(
+      :endpoint_name,
+      :endpoint_arn,
+      :resource_policy)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the leaderboard.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetLeaderboardRequest AWS API Documentation
+    #
+    class GetLeaderboardRequest < Struct.new(
+      :arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the leaderboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the leaderboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the leaderboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the leaderboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] required_metrics
+    #   The metrics that you specified for the leaderboard when you created
+    #   it, grouped by evaluation criterion.
+    #   @return [Array<Types::LeaderboardRequiredMetric>]
+    #
+    # @!attribute [rw] tags
+    #   `GetLeaderboard` doesn't return this field. To get the tags of a
+    #   leaderboard, use `ListTags`.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] creation_time
+    #   When the leaderboard was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetLeaderboardResponse AWS API Documentation
+    #
+    class GetLeaderboardResponse < Struct.new(
+      :arn,
+      :name,
+      :type,
+      :description,
+      :required_metrics,
+      :tags,
+      :creation_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] lineage_group_name
     #   The name or Amazon Resource Name (ARN) of the lineage group.
     #   @return [String]
@@ -29287,6 +31054,207 @@ module Aws::SageMaker
     class GetLineageGroupPolicyResponse < Struct.new(
       :lineage_group_arn,
       :resource_policy)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_config_name_or_arn
+    #   The name or Amazon Resource Name (ARN) of the model monitor
+    #   configuration. Specify one of the following:
+    #
+    #   * The name of the model monitor configuration.
+    #
+    #   * The Amazon Resource Name (ARN) of the model monitor configuration.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorConfigRequest AWS API Documentation
+    #
+    class GetModelMonitorConfigRequest < Struct.new(
+      :model_monitor_config_name_or_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_config_arn
+    #   The Amazon Resource Name (ARN) of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] model_monitor_config_name
+    #   The name of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] monitoring_source
+    #   The source that the model monitor configuration monitors.
+    #   @return [Types::MonitoringSource]
+    #
+    # @!attribute [rw] evaluation_config
+    #   The evaluation monitoring settings. This field is present for an
+    #   evaluation monitor.
+    #   @return [Types::EvaluationConfig]
+    #
+    # @!attribute [rw] schedule_config
+    #   The schedule on which the model monitor configuration runs.
+    #   @return [Types::ModelMonitorScheduleConfig]
+    #
+    # @!attribute [rw] status
+    #   The status of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_reason
+    #   Details about the failure, if the status of the model monitor
+    #   configuration is `Failed` or `DeleteFailed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] version
+    #   The version of the model monitor configuration. The version
+    #   increments each time you update the configuration, so you can trace
+    #   results to the configuration that produced them.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that the model
+    #   monitor configuration uses.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the model monitor configuration was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time that the model monitor configuration was last
+    #   updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorConfigResponse AWS API Documentation
+    #
+    class GetModelMonitorConfigResponse < Struct.new(
+      :model_monitor_config_arn,
+      :model_monitor_config_name,
+      :monitoring_source,
+      :evaluation_config,
+      :schedule_config,
+      :status,
+      :status_reason,
+      :version,
+      :role_arn,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_config_name_or_arn
+    #   The name or Amazon Resource Name (ARN) of the model monitor
+    #   configuration. Specify one of the following:
+    #
+    #   * The name of the model monitor configuration.
+    #
+    #   * The Amazon Resource Name (ARN) of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] scheduled_at
+    #   The date and time that the execution was scheduled to run.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorExecutionRequest AWS API Documentation
+    #
+    class GetModelMonitorExecutionRequest < Struct.new(
+      :model_monitor_config_name_or_arn,
+      :scheduled_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_config_arn
+    #   The Amazon Resource Name (ARN) of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] model_monitor_config_name
+    #   The name of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] config_version
+    #   The version of the model monitor configuration that the execution
+    #   used.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] scheduled_at
+    #   The date and time that the execution was scheduled to run.
+    #   @return [Time]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time that the execution started.
+    #   @return [Time]
+    #
+    # @!attribute [rw] ended_at
+    #   The date and time that the execution ended.
+    #   @return [Time]
+    #
+    # @!attribute [rw] status
+    #   The status of the execution.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_reason
+    #   The reason that the execution failed, if it failed.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason_code
+    #   The reason that the execution produced no scored result. This field
+    #   is absent when the execution produced a scored result.
+    #   @return [String]
+    #
+    # @!attribute [rw] traces_read
+    #   The number of traces that the execution read.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] traces_sampled
+    #   The number of traces that the execution sampled.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] scorer_count
+    #   The number of scorers that the execution used.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] scorer_invocations_run
+    #   The number of scorer invocations that ran.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] scorer_invocations_succeeded
+    #   The number of scorer invocations that succeeded.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] scorer_invocations_failed
+    #   The number of scorer invocations that failed.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] per_scorer
+    #   The invocation counts for each scorer in the execution.
+    #   @return [Array<Types::ModelMonitorScorerStat>]
+    #
+    # @!attribute [rw] eval_criteria_version
+    #   The version of the Eval Criteria that the execution used.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GetModelMonitorExecutionResponse AWS API Documentation
+    #
+    class GetModelMonitorExecutionResponse < Struct.new(
+      :model_monitor_config_arn,
+      :model_monitor_config_name,
+      :config_version,
+      :scheduled_at,
+      :started_at,
+      :ended_at,
+      :status,
+      :failure_reason,
+      :reason_code,
+      :traces_read,
+      :traces_sampled,
+      :scorer_count,
+      :scorer_invocations_run,
+      :scorer_invocations_succeeded,
+      :scorer_invocations_failed,
+      :per_scorer,
+      :eval_criteria_version)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -29502,6 +31470,210 @@ module Aws::SageMaker
     #
     class GitConfigForUpdate < Struct.new(
       :secret_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A filter for `ListGlobalInferenceGateways`. The filter matches the
+    # global inference gateways whose attribute named by `Name` equals
+    # `Value`.
+    #
+    # @!attribute [rw] name
+    #   The attribute to filter global inference gateways on. The only
+    #   supported value is `Status`.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The value to match. For the `Status` filter, specify a global
+    #   inference gateway status.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GlobalInferenceGatewayFilter AWS API Documentation
+    #
+    class GlobalInferenceGatewayFilter < Struct.new(
+      :name,
+      :value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An in-cluster inference gateway, identified by the SageMaker HyperPod
+    # cluster that runs it (`ClusterArn`), its Kubernetes namespace
+    # (`Namespace`), and the name of the `InferenceGatewayConfig` resource
+    # that defines it (`Name`).
+    #
+    # @!attribute [rw] name
+    #   The name of the `InferenceGatewayConfig` resource that defines the
+    #   in-cluster inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace
+    #   The Kubernetes namespace of the in-cluster inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] cluster_arn
+    #   The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster
+    #   that runs the in-cluster inference gateway. The cluster must be in
+    #   the same account and partition as the global inference gateway. It
+    #   can be in a different Region, but not in an opt-in Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GlobalInferenceGatewayMember AWS API Documentation
+    #
+    class GlobalInferenceGatewayMember < Struct.new(
+      :name,
+      :namespace,
+      :cluster_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A filter for `ListInferenceGateways`. The filter matches the
+    # in-cluster inference gateways whose attribute named by `Name` equals
+    # `Value`.
+    #
+    # @!attribute [rw] name
+    #   The attribute to filter in-cluster inference gateways on. Supported
+    #   values are `Status` and `ClusterArn`.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The value to match. For the `Status` filter, specify a status of an
+    #   in-cluster inference gateway. For the `ClusterArn` filter, specify
+    #   the Amazon Resource Name (ARN) of a SageMaker HyperPod cluster.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GlobalInferenceGatewayMemberFilter AWS API Documentation
+    #
+    class GlobalInferenceGatewayMemberFilter < Struct.new(
+      :name,
+      :value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about an in-cluster inference gateway in a global
+    # inference gateway, including its status.
+    #
+    # @!attribute [rw] name
+    #   The name of the `InferenceGatewayConfig` resource that defines the
+    #   in-cluster inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace
+    #   The Kubernetes namespace of the in-cluster inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] cluster_arn
+    #   The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster
+    #   that runs the in-cluster inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the in-cluster inference gateway in the global
+    #   inference gateway. This status describes the membership in the
+    #   global inference gateway, not the health of the in-cluster inference
+    #   gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_reason
+    #   The reason that adding or removing the in-cluster inference gateway
+    #   failed. This value is set only when the status is `FAILED`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GlobalInferenceGatewayMemberSummary AWS API Documentation
+    #
+    class GlobalInferenceGatewayMemberSummary < Struct.new(
+      :name,
+      :namespace,
+      :cluster_arn,
+      :status,
+      :failure_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The routing configuration of a global inference gateway. To add or
+    # remove in-cluster inference gateways, use `AddInferenceGateway` and
+    # `RemoveInferenceGateway`.
+    #
+    # @!attribute [rw] weights
+    #   The weights that the global inference gateway applies to each
+    #   routing signal when it scores the in-cluster inference gateways for
+    #   a request.
+    #   @return [Types::GlobalInferenceGatewayRoutingWeights]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GlobalInferenceGatewayRouting AWS API Documentation
+    #
+    class GlobalInferenceGatewayRouting < Struct.new(
+      :weights)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The relative weights of the four routing signals, each from 0 to 1.
+    # Specify all four weights or none. If you specify them, they must sum
+    # to 1.0, within 0.001. If you specify none, the global inference
+    # gateway uses default weights.
+    #
+    # @!attribute [rw] kv_headroom
+    #   The weight of the free key-value (KV) cache capacity on the cluster.
+    #   @return [Float]
+    #
+    # @!attribute [rw] queue_depth
+    #   The weight of the number of requests that are waiting on the
+    #   cluster.
+    #   @return [Float]
+    #
+    # @!attribute [rw] region_proximity
+    #   The weight of how close the cluster is to the caller.
+    #   @return [Float]
+    #
+    # @!attribute [rw] error_rate
+    #   The weight of the recent error rate of the cluster.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GlobalInferenceGatewayRoutingWeights AWS API Documentation
+    #
+    class GlobalInferenceGatewayRoutingWeights < Struct.new(
+      :kv_headroom,
+      :queue_depth,
+      :region_proximity,
+      :error_rate)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about a global inference gateway.
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The ID of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] creation_time
+    #   The time when the global inference gateway was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/GlobalInferenceGatewaySummary AWS API Documentation
+    #
+    class GlobalInferenceGatewaySummary < Struct.new(
+      :arn,
+      :id,
+      :name,
+      :status,
+      :creation_time)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -33544,6 +35716,35 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # A summary of an inference router.
+    #
+    # @!attribute [rw] inference_router_name
+    #   The name of the inference router.
+    #   @return [String]
+    #
+    # @!attribute [rw] inference_router_arn
+    #   The Amazon Resource Name (ARN) of the inference router.
+    #   @return [String]
+    #
+    # @!attribute [rw] creation_time
+    #   The date and time that the inference router was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_modified_time
+    #   The date and time that the inference router was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/InferenceRouterSummary AWS API Documentation
+    #
+    class InferenceRouterSummary < Struct.new(
+      :inference_router_name,
+      :inference_router_arn,
+      :creation_time,
+      :last_modified_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Defines how to perform inference generation after a training job is
     # run.
     #
@@ -35245,6 +37446,352 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # The configuration that identifies a leaderboard candidate.
+    #
+    # @!attribute [rw] customer_model_config
+    #   The configuration of a candidate that is one of your models.
+    #   @return [Types::LeaderboardCustomerModelConfig]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardCandidateConfig AWS API Documentation
+    #
+    class LeaderboardCandidateConfig < Struct.new(
+      :customer_model_config)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A key-value pair that, together with the other fields of the customer
+    # model configuration, defines a leaderboard candidate.
+    #
+    # @!attribute [rw] key
+    #   The dimension key.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The dimension value. The required format depends on the key.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardCandidateDimension AWS API Documentation
+    #
+    class LeaderboardCandidateDimension < Struct.new(
+      :key,
+      :value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The metrics for one evaluation criterion from a candidate's most
+    # recent evaluation run, as returned by `ListCandidates`.
+    #
+    # @!attribute [rw] criterion_name
+    #   The name of the evaluation criterion.
+    #   @return [String]
+    #
+    # @!attribute [rw] metrics
+    #   The metric values for the criterion, as a map of metric name to
+    #   value.
+    #   @return [Hash<String,Float>]
+    #
+    # @!attribute [rw] source_id
+    #   The identifier of the source run that produced the result, such as
+    #   an MLflow run ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] recorded_at
+    #   When the evaluation result was produced.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardCandidateEvaluationResult AWS API Documentation
+    #
+    class LeaderboardCandidateEvaluationResult < Struct.new(
+      :criterion_name,
+      :metrics,
+      :source_id,
+      :recorded_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Filters for `ListCandidates`. If you specify more than one filter, a
+    # candidate must match all of them.
+    #
+    # @!attribute [rw] dataset_arn
+    #   Returns only the candidates with this dataset. You can specify:
+    #
+    #   * The ARN of a SageMaker hub content document of type `DataSet`.
+    #
+    #   * The S3 URI of the dataset.
+    #   @return [String]
+    #
+    # @!attribute [rw] eval_criteria_arn
+    #   Returns only the candidates with this evaluation criteria ARN, the
+    #   ARN of a SageMaker hub content document of type `JsonDoc`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardCandidateFilters AWS API Documentation
+    #
+    class LeaderboardCandidateFilters < Struct.new(
+      :dataset_arn,
+      :eval_criteria_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A candidate in a `ListCandidates` response.
+    #
+    # @!attribute [rw] candidate_id
+    #   The ID of the candidate.
+    #   @return [String]
+    #
+    # @!attribute [rw] display_name
+    #   The display name of the candidate.
+    #   @return [String]
+    #
+    # @!attribute [rw] labels
+    #   The labels of the candidate.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] candidate_config
+    #   The configuration that identifies the candidate.
+    #   @return [Types::LeaderboardCandidateConfig]
+    #
+    # @!attribute [rw] evaluation_results
+    #   For each evaluation criterion, the metrics from the candidate's
+    #   most recent evaluation run.
+    #   @return [Array<Types::LeaderboardCandidateEvaluationResult>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardCandidateSummary AWS API Documentation
+    #
+    class LeaderboardCandidateSummary < Struct.new(
+      :candidate_id,
+      :display_name,
+      :labels,
+      :candidate_config,
+      :evaluation_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration of a candidate that is one of your models. The
+    # values of `ModelRef`, `DatasetArn`, `EvalCriteriaArn`,
+    # `PromptTemplateArn`, and `Dimensions` together identify the candidate.
+    # If any of these values differ, the configurations are different
+    # candidates.
+    #
+    # `Dimensions` supports the following keys. If you specify another key,
+    # `AddCandidate` returns a `ValidationException` error.
+    #
+    # * `RAG_KNOWLEDGE_BASE_ARN` - The ARN of the Amazon Bedrock knowledge
+    #   base used for retrieval, in the format
+    #   `arn:partition:bedrock:region:account-id:knowledge-base/knowledge-base-id`.
+    #   The partition is `aws`, `aws-cn`, or `aws-us-gov`, the account ID is
+    #   12 digits, and the knowledge base ID is 10 letters or digits. You
+    #   can add a revision suffix, a colon followed by 12 lowercase
+    #   hexadecimal characters.
+    #
+    # * `RAG_NUMBER_OF_RESULTS` - The number of passages retrieved from the
+    #   knowledge base, from 1 to 100, with no leading zeros. Required when
+    #   you specify `RAG_KNOWLEDGE_BASE_ARN`. Specify the value even if
+    #   it's the default.
+    #
+    # * `RAG_PROMPT_TEMPLATE_ARN` - The versioned ARN of the Amazon Bedrock
+    #   prompt used as the retrieval-augmented generation (RAG) prompt
+    #   template, in the format
+    #   `arn:partition:bedrock:region:account-id:prompt/prompt-id:version`.
+    #   The prompt ID is 10 letters or digits, and the version number (1 to
+    #   5 digits) is required. This key is optional. If you don't specify
+    #   it, the default RAG prompt template is used. Requires
+    #   `RAG_KNOWLEDGE_BASE_ARN`.
+    #
+    # * `RAG_KNOWLEDGE_BASE_LAST_MODIFIED_TIME` - When the knowledge base's
+    #   settings or synced content last changed, as an RFC 3339 timestamp in
+    #   UTC that ends in `Z`, such as `2026-11-20T18:30:00Z`. A fractional
+    #   second can have 1 to 9 digits, without trailing zeros. Optional.
+    #   Requires `RAG_KNOWLEDGE_BASE_ARN`.
+    #
+    # * `PROMPT_TEMPLATE_ARN` - The ARN of the candidate's prompt template,
+    #   from 20 to 2048 characters. This is the same as `PromptTemplateArn`.
+    #   If you specify both, they must have the same value.
+    #
+    # You must specify `RAG_KNOWLEDGE_BASE_ARN` and `RAG_NUMBER_OF_RESULTS`
+    # together. Each key can appear only once. Dimension values can't
+    # contain whitespace, control characters, format characters, or the `|`
+    # character.
+    #
+    # @!attribute [rw] model_ref
+    #   A reference to the model that was evaluated, such as the ARN of a
+    #   SageMaker model package or a model identifier.
+    #   @return [String]
+    #
+    # @!attribute [rw] dataset_arn
+    #   The dataset the candidate was evaluated on: the ARN of a SageMaker
+    #   hub content DataSet, or the S3 URI of the dataset. Optional.
+    #   @return [String]
+    #
+    # @!attribute [rw] eval_criteria_arn
+    #   The ARN of the evaluation criteria that the candidate was evaluated
+    #   with. Specify the ARN of a SageMaker hub content document of type
+    #   `JsonDoc`, optionally with its version, for example
+    #   `arn:aws:sagemaker:aa-example-3:111122223333:hub-content/my-hub/JsonDoc/my-criteria/1.0.0`.
+    #   For content in a public hub, the account is `aws`.
+    #   @return [String]
+    #
+    # @!attribute [rw] prompt_template_arn
+    #   The Amazon Resource Name (ARN) of the prompt template that you use
+    #   with the model. Optional. Specify the ARN of a SageMaker hub content
+    #   document or of an Amazon Bedrock prompt, such as a prompt version
+    #   ARN.
+    #   @return [String]
+    #
+    # @!attribute [rw] dimensions
+    #   Additional key-value pairs that define the candidate, such as the
+    #   retrieval-augmented generation (RAG) Knowledge Base, RAG prompt
+    #   template, and RAG number of results. Dimensions are part of the
+    #   candidate's identity: two candidates that differ only in their
+    #   dimensions are distinct candidates. Each key can appear at most
+    #   once.
+    #   @return [Array<Types::LeaderboardCandidateDimension>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardCustomerModelConfig AWS API Documentation
+    #
+    class LeaderboardCustomerModelConfig < Struct.new(
+      :model_ref,
+      :dataset_arn,
+      :eval_criteria_arn,
+      :prompt_template_arn,
+      :dimensions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The result of evaluating a candidate against one evaluation criterion.
+    #
+    # @!attribute [rw] criterion_name
+    #   The name of the evaluation criterion.
+    #   @return [String]
+    #
+    # @!attribute [rw] metrics
+    #   The metric values for the criterion, as a map of metric name to
+    #   value.
+    #   @return [Hash<String,Float>]
+    #
+    # @!attribute [rw] producer
+    #   The source that produced the evaluation result.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_id
+    #   The ID that the producer's system, such as MLflow, assigns to the
+    #   evaluation run that produced the result. The ID must begin with a
+    #   letter or number and can contain only letters, numbers, hyphens (-),
+    #   and underscores (\_).
+    #   @return [String]
+    #
+    # @!attribute [rw] source_url
+    #   A URL where you can view the evaluation run that produced the
+    #   result. The URL must begin with `https://`.
+    #   @return [String]
+    #
+    # @!attribute [rw] references
+    #   Key-value pairs that link the result to related resources. Keys can
+    #   contain only Unicode letters, numbers, spaces, and the following
+    #   characters: `_ . : / = + - @`. Values can't contain control
+    #   characters or format characters.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] recorded_at
+    #   When the evaluation result was produced. `ListCandidates` uses this
+    #   value to find the candidate's most recent evaluation run.
+    #   @return [Time]
+    #
+    # @!attribute [rw] ingested_at
+    #   When SageMaker added the result to the leaderboard. SageMaker sets
+    #   this value. If you specify it in `AddCandidate`, SageMaker ignores
+    #   it.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardEvaluationResult AWS API Documentation
+    #
+    class LeaderboardEvaluationResult < Struct.new(
+      :criterion_name,
+      :metrics,
+      :producer,
+      :source_id,
+      :source_url,
+      :references,
+      :recorded_at,
+      :ingested_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The metrics that candidates are expected to report for one evaluation
+    # criterion.
+    #
+    # @!attribute [rw] criterion_name
+    #   The name of the evaluation criterion.
+    #   @return [String]
+    #
+    # @!attribute [rw] metric_names
+    #   The names of the metrics for the criterion.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardRequiredMetric AWS API Documentation
+    #
+    class LeaderboardRequiredMetric < Struct.new(
+      :criterion_name,
+      :metric_names)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The metric to sort candidates by in `ListCandidates`.
+    #
+    # @!attribute [rw] criterion_name
+    #   The name of the evaluation criterion that reports the metric.
+    #   @return [String]
+    #
+    # @!attribute [rw] metric_name
+    #   The name of the metric.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardSortMetric AWS API Documentation
+    #
+    class LeaderboardSortMetric < Struct.new(
+      :criterion_name,
+      :metric_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A leaderboard in a ListLeaderboards response.
+    #
+    # @!attribute [rw] arn
+    #   The ARN of the leaderboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the leaderboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] creation_time
+    #   When the leaderboard was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] last_modified_time
+    #   When the leaderboard was last modified.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardSummary AWS API Documentation
+    #
+    class LeaderboardSummary < Struct.new(
+      :arn,
+      :name,
+      :creation_time,
+      :last_modified_time)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Lists a summary of the properties of a lineage group. A lineage group
     # provides a group of shareable lineage entity resources.
     #
@@ -36153,6 +38700,123 @@ module Aws::SageMaker
     #
     class ListCandidatesForAutoMLJobResponse < Struct.new(
       :candidates,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] leaderboard_arn
+    #   The Amazon Resource Name (ARN) of the leaderboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] filters
+    #   Filters that return only the candidates that match all of the filter
+    #   values that you specify.
+    #   @return [Types::LeaderboardCandidateFilters]
+    #
+    # @!attribute [rw] sort_by
+    #   The field to sort the candidates by. If you specify `METRIC`, you
+    #   must also specify `SortMetric`. If you don't specify `SortBy`, the
+    #   candidates are sorted by `CandidateId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] sort_metric
+    #   The metric to sort the candidates by. Required when `SortBy` is
+    #   `METRIC`. The response includes only the candidates whose most
+    #   recent evaluation run reports this metric.
+    #   @return [Types::LeaderboardSortMetric]
+    #
+    # @!attribute [rw] sort_order
+    #   The sort order. The default is `DESCENDING`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of candidates to return in the response. The
+    #   default is 20.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If the result of the previous `ListCandidates` request was
+    #   truncated, the response includes a `NextToken`. To retrieve the next
+    #   set of candidates, use the token in the next request. Use the same
+    #   `Filters`, `SortBy`, `SortMetric`, and `SortOrder` as in the
+    #   previous request. Otherwise, `ListCandidates` returns a
+    #   `ValidationException` error.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCandidatesRequest AWS API Documentation
+    #
+    class ListCandidatesRequest < Struct.new(
+      :leaderboard_arn,
+      :filters,
+      :sort_by,
+      :sort_metric,
+      :sort_order,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] items
+    #   The candidates on the leaderboard that match the request.
+    #   @return [Array<Types::LeaderboardCandidateSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If the response is truncated, SageMaker returns this token. To
+    #   retrieve the next set of candidates, use it in the next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCandidatesResponse AWS API Documentation
+    #
+    class ListCandidatesResponse < Struct.new(
+      :items,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in the response. If more
+    #   results are available, the response includes a `NextToken` value.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If the previous response was truncated, the response includes a
+    #   `NextToken` value. To retrieve the next set of results, use that
+    #   token in your next request.
+    #   @return [String]
+    #
+    # @!attribute [rw] filters
+    #   A filter that returns only the reservations that match it. You can
+    #   specify one filter. If you don't specify a filter, the response
+    #   includes all reservations in your account.
+    #   @return [Array<Types::CapacityReservationFilter>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCapacityReservationsRequest AWS API Documentation
+    #
+    class ListCapacityReservationsRequest < Struct.new(
+      :max_results,
+      :next_token,
+      :filters)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] capacity_reservation_summaries
+    #   Summaries of the SageMaker Capacity Reservations in your account.
+    #   @return [Array<Types::CapacityReservationSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If the response is truncated, SageMaker AI returns this token. To
+    #   retrieve the next set of results, use this token in your next
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListCapacityReservationsResponse AWS API Documentation
+    #
+    class ListCapacityReservationsResponse < Struct.new(
+      :capacity_reservation_summaries,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
@@ -37822,6 +40486,53 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] filters
+    #   The filters to apply to the results. You can filter by `Status`.
+    #   Multiple filters are combined with a logical AND.
+    #   @return [Array<Types::GlobalInferenceGatewayFilter>]
+    #
+    # @!attribute [rw] next_token
+    #   If the result of the previous `ListGlobalInferenceGateways` request
+    #   was truncated, the response includes a `NextToken`. To retrieve the
+    #   next set of global inference gateways, use the token in the next
+    #   request.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of global inference gateways to return in the
+    #   response.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListGlobalInferenceGatewaysRequest AWS API Documentation
+    #
+    class ListGlobalInferenceGatewaysRequest < Struct.new(
+      :filters,
+      :next_token,
+      :max_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] global_inference_gateway_summaries
+    #   The summaries of the global inference gateways.
+    #   @return [Array<Types::GlobalInferenceGatewaySummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If the result of the previous `ListGlobalInferenceGateways` request
+    #   was truncated, the response includes a `NextToken`. To retrieve the
+    #   next set of global inference gateways, use the token in the next
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListGlobalInferenceGatewaysResponse AWS API Documentation
+    #
+    class ListGlobalInferenceGatewaysResponse < Struct.new(
+      :global_inference_gateway_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] hub_name
     #   The name of the hub to list the content versions of.
     #   @return [String]
@@ -38550,6 +41261,60 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] identifier
+    #   The name, Amazon Resource Name (ARN), or ID of the global inference
+    #   gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] filters
+    #   The filters to apply to the results. You can filter by `Status` and
+    #   `ClusterArn`. Multiple filters are combined with a logical AND.
+    #   @return [Array<Types::GlobalInferenceGatewayMemberFilter>]
+    #
+    # @!attribute [rw] next_token
+    #   If the result of the previous `ListInferenceGateways` request was
+    #   truncated, the response includes a `NextToken`. To retrieve the next
+    #   set of in-cluster inference gateways, use the token in the next
+    #   request.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of in-cluster inference gateways to return in the
+    #   response.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListInferenceGatewaysRequest AWS API Documentation
+    #
+    class ListInferenceGatewaysRequest < Struct.new(
+      :identifier,
+      :filters,
+      :next_token,
+      :max_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] inference_gateway_summaries
+    #   The summaries of the in-cluster inference gateways, in the order
+    #   that they were added.
+    #   @return [Array<Types::GlobalInferenceGatewayMemberSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If the result of the previous `ListInferenceGateways` request was
+    #   truncated, the response includes a `NextToken`. To retrieve the next
+    #   set of in-cluster inference gateways, use the token in the next
+    #   request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListInferenceGatewaysResponse AWS API Documentation
+    #
+    class ListInferenceGatewaysResponse < Struct.new(
+      :inference_gateway_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] job_name
     #   The name for the Inference Recommender job.
     #   @return [String]
@@ -38697,6 +41462,42 @@ module Aws::SageMaker
     #
     class ListInferenceRecommendationsJobsResponse < Struct.new(
       :inference_recommendations_jobs,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of inference routers to return in the response.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If the previous response was truncated, you receive this token. To
+    #   get the next set of inference routers, use it in your next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListInferenceRoutersInput AWS API Documentation
+    #
+    class ListInferenceRoutersInput < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] inference_routers
+    #   A list of summaries of the inference routers.
+    #   @return [Array<Types::InferenceRouterSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If the response is truncated, SageMaker AI returns this token. To
+    #   get the next set of inference routers, use it in your next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListInferenceRoutersOutput AWS API Documentation
+    #
+    class ListInferenceRoutersOutput < Struct.new(
+      :inference_routers,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
@@ -38984,6 +41785,44 @@ module Aws::SageMaker
     #
     class ListLabelingJobsResponse < Struct.new(
       :labeling_job_summary_list,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of leaderboards to return in the response. The
+    #   default is 20.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If the result of the previous `ListLeaderboards` request was
+    #   truncated, the response includes a `NextToken`. To retrieve the next
+    #   set of leaderboards, use the token in the next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListLeaderboardsRequest AWS API Documentation
+    #
+    class ListLeaderboardsRequest < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] items
+    #   The leaderboards in your account in the current Region.
+    #   @return [Array<Types::LeaderboardSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If the response is truncated, SageMaker returns this token. To
+    #   retrieve the next set of leaderboards, use it in the next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListLeaderboardsResponse AWS API Documentation
+    #
+    class ListLeaderboardsResponse < Struct.new(
+      :items,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
@@ -39632,6 +42471,118 @@ module Aws::SageMaker
     #
     class ListModelMetadataResponse < Struct.new(
       :model_metadata_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] target_type
+    #   The type of the target whose model monitor configurations you want
+    #   to list.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_name
+    #   The name of the target whose model monitor configurations you want
+    #   to list: the endpoint name or the Amazon Bedrock model ID, depending
+    #   on `TargetType`.
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   If the previous response was truncated, you receive this token. To
+    #   get the next set of results, use it in your next request.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in the response.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorConfigsRequest AWS API Documentation
+    #
+    class ListModelMonitorConfigsRequest < Struct.new(
+      :target_type,
+      :target_name,
+      :next_token,
+      :max_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_config_summaries
+    #   A list of summaries of the model monitor configurations.
+    #   @return [Array<Types::ModelMonitorConfigSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If the response is truncated, SageMaker AI returns this token. To
+    #   get the next set of results, use it in your next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorConfigsResponse AWS API Documentation
+    #
+    class ListModelMonitorConfigsResponse < Struct.new(
+      :model_monitor_config_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_config_name_or_arn
+    #   The name or Amazon Resource Name (ARN) of the model monitor
+    #   configuration. Specify one of the following:
+    #
+    #   * The name of the model monitor configuration.
+    #
+    #   * The Amazon Resource Name (ARN) of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_equals
+    #   A filter that returns only executions with the specified status.
+    #   @return [String]
+    #
+    # @!attribute [rw] scheduled_after
+    #   A filter that returns only executions that were scheduled to run
+    #   after the specified time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] scheduled_before
+    #   A filter that returns only executions that were scheduled to run
+    #   before the specified time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] next_token
+    #   If the previous response was truncated, you receive this token. To
+    #   get the next set of results, use it in your next request.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in the response.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorExecutionsRequest AWS API Documentation
+    #
+    class ListModelMonitorExecutionsRequest < Struct.new(
+      :model_monitor_config_name_or_arn,
+      :status_equals,
+      :scheduled_after,
+      :scheduled_before,
+      :next_token,
+      :max_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_execution_summaries
+    #   A list of summaries of the executions.
+    #   @return [Array<Types::ModelMonitorExecutionSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   If the response is truncated, SageMaker AI returns this token. To
+    #   get the next set of results, use it in your next request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListModelMonitorExecutionsResponse AWS API Documentation
+    #
+    class ListModelMonitorExecutionsResponse < Struct.new(
+      :model_monitor_execution_summaries,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
@@ -40881,7 +43832,7 @@ module Aws::SageMaker
     #   Filters the pipelines by who manages them. Specify `AWS` to return
     #   pipelines that Amazon Web Services manages, or `CUSTOMER` to return
     #   pipelines that you created. If you don't specify a value, the
-    #   response includes both.
+    #   response includes only pipelines that you created.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListPipelinesRequest AWS API Documentation
@@ -41038,6 +43989,11 @@ module Aws::SageMaker
     #   The sort order for results. The default is `Ascending`.
     #   @return [String]
     #
+    # @!attribute [rw] project_type
+    #   A filter that returns only projects of the specified type. A
+    #   `CLASSIC` filter also returns projects that have no project type.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ListProjectsInput AWS API Documentation
     #
     class ListProjectsInput < Struct.new(
@@ -41047,7 +44003,8 @@ module Aws::SageMaker
       :name_contains,
       :next_token,
       :sort_by,
-      :sort_order)
+      :sort_order,
+      :project_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -43765,6 +46722,171 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # Summary information about a model monitor configuration.
+    #
+    # @!attribute [rw] model_monitor_config_arn
+    #   The Amazon Resource Name (ARN) of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] model_monitor_config_name
+    #   The name of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] target
+    #   The target that the model monitor configuration is attached to.
+    #   @return [Types::ModelMonitorTarget]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the model monitor configuration was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ModelMonitorConfigSummary AWS API Documentation
+    #
+    class ModelMonitorConfigSummary < Struct.new(
+      :model_monitor_config_arn,
+      :model_monitor_config_name,
+      :status,
+      :target,
+      :created_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about an execution of a model monitor
+    # configuration.
+    #
+    # @!attribute [rw] scheduled_at
+    #   The date and time that the execution was scheduled to run.
+    #   @return [Time]
+    #
+    # @!attribute [rw] status
+    #   The status of the execution.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time that the execution started.
+    #   @return [Time]
+    #
+    # @!attribute [rw] ended_at
+    #   The date and time that the execution ended.
+    #   @return [Time]
+    #
+    # @!attribute [rw] traces_sampled
+    #   The number of traces that the execution sampled.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] reason_code
+    #   The reason that the execution produced no scored result. This field
+    #   is absent when the execution produced a scored result.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ModelMonitorExecutionSummary AWS API Documentation
+    #
+    class ModelMonitorExecutionSummary < Struct.new(
+      :scheduled_at,
+      :status,
+      :started_at,
+      :ended_at,
+      :traces_sampled,
+      :reason_code)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The settings that determine how many traces a model monitor
+    # configuration samples.
+    #
+    # @!attribute [rw] sampling_percentage
+    #   The percentage of traces to sample. Valid values are from 0.01 to
+    #   100.
+    #   @return [Float]
+    #
+    # @!attribute [rw] max_records
+    #   The maximum number of records to sample. Valid values are from 1 to
+    #   5000.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ModelMonitorSampling AWS API Documentation
+    #
+    class ModelMonitorSampling < Struct.new(
+      :sampling_percentage,
+      :max_records)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The schedule on which a model monitor configuration runs.
+    #
+    # @!attribute [rw] schedule_expression
+    #   The schedule expression for the model monitor configuration.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ModelMonitorScheduleConfig AWS API Documentation
+    #
+    class ModelMonitorScheduleConfig < Struct.new(
+      :schedule_expression)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The invocation counts for one scorer in an execution.
+    #
+    # @!attribute [rw] evaluator_arn
+    #   The Amazon Resource Name (ARN) of the evaluator.
+    #   @return [String]
+    #
+    # @!attribute [rw] scorer_invocations_run
+    #   The number of scorer invocations that ran.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] scorer_invocations_succeeded
+    #   The number of scorer invocations that succeeded.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] scorer_invocations_failed
+    #   The number of scorer invocations that failed.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] failure_kind
+    #   The kind of failure, if the scorer's invocations failed.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ModelMonitorScorerStat AWS API Documentation
+    #
+    class ModelMonitorScorerStat < Struct.new(
+      :evaluator_arn,
+      :scorer_invocations_run,
+      :scorer_invocations_succeeded,
+      :scorer_invocations_failed,
+      :failure_kind)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A monitored target: one SageMaker AI endpoint or Amazon Bedrock model.
+    #
+    # @!attribute [rw] target_type
+    #   The type of the target.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_name
+    #   The name of the target: the endpoint name or the Amazon Bedrock
+    #   model ID, depending on `TargetType`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ModelMonitorTarget AWS API Documentation
+    #
+    class ModelMonitorTarget < Struct.new(
+      :target_type,
+      :target_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A container for your trained model that can be deployed for SageMaker
     # inference. This can include inference code, artifacts, and metadata.
     # The model package type can be one of the following.
@@ -45568,6 +48690,36 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # The source that a model monitor configuration monitors. Specify
+    # exactly one member.
+    #
+    # @note MonitoringSource is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note MonitoringSource is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of MonitoringSource corresponding to the set member.
+    #
+    # @!attribute [rw] sage_maker_endpoint
+    #   A SageMaker AI endpoint to monitor.
+    #   @return [Types::SageMakerEndpointSource]
+    #
+    # @!attribute [rw] bedrock_model
+    #   An Amazon Bedrock model to monitor.
+    #   @return [Types::BedrockModelSource]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/MonitoringSource AWS API Documentation
+    #
+    class MonitoringSource < Struct.new(
+      :sage_maker_endpoint,
+      :bedrock_model,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class SageMakerEndpoint < MonitoringSource; end
+      class BedrockModel < MonitoringSource; end
+      class Unknown < MonitoringSource; end
+    end
+
     # The statistics resource for a monitoring job.
     #
     # @!attribute [rw] s3_uri
@@ -45600,6 +48752,203 @@ module Aws::SageMaker
     #
     class MonitoringStoppingCondition < Struct.new(
       :max_runtime_in_seconds)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes why a node, identified by its `NodeLogicalId`, could not be
+    # moved in a `MoveClusterNodes` request. Contains the `NodeLogicalId`,
+    # an error code, and an error message.
+    #
+    # @!attribute [rw] code
+    #   The error code associated with the error encountered when moving the
+    #   node. The error code is one of the following values:
+    #
+    #   * `NodeIdNotFound`: The node does not exist in the source instance
+    #     group.
+    #
+    #   * `InvalidNodeStatus`: The node is not in a state that allows the
+    #     move. For example, the node is not `Running`, is not in a subnet
+    #     of the target instance group, or has an attached Amazon EBS volume
+    #     that you must detach first.
+    #
+    #   * `NodeIdInUse`: Another operation is already in progress for this
+    #     node. Wait for the operation to complete before retrying.
+    #
+    #   * `NodeInstanceTypeMismatch`: The target instance group does not
+    #     support the node's instance type.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A human-readable message describing the error encountered when
+    #   moving the node.
+    #   @return [String]
+    #
+    # @!attribute [rw] node_logical_id
+    #   The `NodeLogicalId` of the node that could not be moved.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/MoveClusterNodeLogicalIdsError AWS API Documentation
+    #
+    class MoveClusterNodeLogicalIdsError < Struct.new(
+      :code,
+      :message,
+      :node_logical_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes why a node, identified by its instance ID, could not be
+    # moved in a `MoveClusterNodes` request. Contains the instance ID, an
+    # error code, and an error message.
+    #
+    # @!attribute [rw] code
+    #   The error code associated with the error encountered when moving the
+    #   node. The error code is one of the following values:
+    #
+    #   * `NodeIdNotFound`: The node does not exist in the source instance
+    #     group.
+    #
+    #   * `InvalidNodeStatus`: The node is not in a state that allows the
+    #     move. For example, the node is not `Running`, is not in a subnet
+    #     of the target instance group, or has an attached Amazon EBS volume
+    #     that you must detach first.
+    #
+    #   * `NodeIdInUse`: Another operation is already in progress for this
+    #     node. Wait for the operation to complete before retrying.
+    #
+    #   * `NodeInstanceTypeMismatch`: The target instance group does not
+    #     support the node's instance type.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A human-readable message describing the error encountered when
+    #   moving the node.
+    #   @return [String]
+    #
+    # @!attribute [rw] node_id
+    #   The instance ID of the node that could not be moved.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/MoveClusterNodesError AWS API Documentation
+    #
+    class MoveClusterNodesError < Struct.new(
+      :code,
+      :message,
+      :node_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] source_cluster_arn
+    #   The Amazon Resource Name (ARN) of the HyperPod cluster that the
+    #   nodes are moved from.
+    #   @return [String]
+    #
+    # @!attribute [rw] source_instance_group_name
+    #   The name of the instance group in the source cluster that the nodes
+    #   are moved from.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_cluster_arn
+    #   The Amazon Resource Name (ARN) of the HyperPod cluster that the
+    #   nodes are moved to. The target cluster must be in the same account
+    #   and Region as the source cluster, and can be the same cluster as the
+    #   source.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_instance_group_name
+    #   The name of the instance group in the target cluster that the nodes
+    #   are moved to. If the target cluster is the same as the source
+    #   cluster, the target instance group must be different from the source
+    #   instance group.
+    #   @return [String]
+    #
+    # @!attribute [rw] instance_count
+    #   The number of nodes to move, from 1 to 50. HyperPod selects the
+    #   nodes from the source instance group. If fewer than this number of
+    #   nodes are eligible to move, the request fails and no nodes are
+    #   moved. Specify exactly one of `NodeIds`, `NodeLogicalIds`, or
+    #   `InstanceCount`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] node_ids
+    #   A list of instance IDs of the nodes to move. You can specify up to
+    #   50 instance IDs. Each node is evaluated separately, so some nodes
+    #   can be moved while others fail. The request fails if moving the
+    #   eligible nodes would reduce the source instance group below its
+    #   minimum instance count. Specify exactly one of `NodeIds`,
+    #   `NodeLogicalIds`, or `InstanceCount`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] node_logical_ids
+    #   A list of `NodeLogicalIds` of the nodes to move. You can specify up
+    #   to 50 `NodeLogicalIds`. Each node is evaluated separately, so some
+    #   nodes can be moved while others fail. The request fails if moving
+    #   the eligible nodes would reduce the source instance group below its
+    #   minimum instance count. Specify exactly one of `NodeIds`,
+    #   `NodeLogicalIds`, or `InstanceCount`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry the
+    #   request with the same client token and the same parameters within 8
+    #   hours, the service returns the original response. It doesn't start
+    #   a new move. If you reuse a client token with different parameters,
+    #   the request fails.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/MoveClusterNodesRequest AWS API Documentation
+    #
+    class MoveClusterNodesRequest < Struct.new(
+      :source_cluster_arn,
+      :source_instance_group_name,
+      :target_cluster_arn,
+      :target_instance_group_name,
+      :instance_count,
+      :node_ids,
+      :node_logical_ids,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] successful
+    #   This list contains the instance IDs of the nodes that were accepted
+    #   for the move. The response includes this list when you specify
+    #   `NodeIds` or `InstanceCount`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] failed
+    #   The instance IDs that could not be moved, each with an error code
+    #   and message. The response includes this list when you specify
+    #   `NodeIds`. If none of the specified nodes can be moved, the request
+    #   fails and no nodes are moved.
+    #   @return [Array<Types::MoveClusterNodesError>]
+    #
+    # @!attribute [rw] successful_node_logical_ids
+    #   The `NodeLogicalIds` of the nodes that were accepted for the move.
+    #   The response includes this list when you specify `NodeLogicalIds`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] failed_node_logical_ids
+    #   The `NodeLogicalIds` that could not be moved, each with an error
+    #   code and message. The response includes this list when you specify
+    #   `NodeLogicalIds`. If none of the specified nodes can be moved, the
+    #   request fails and no nodes are moved.
+    #   @return [Array<Types::MoveClusterNodeLogicalIdsError>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/MoveClusterNodesResponse AWS API Documentation
+    #
+    class MoveClusterNodesResponse < Struct.new(
+      :successful,
+      :failed,
+      :successful_node_logical_ids,
+      :failed_node_logical_ids)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -49274,6 +52623,17 @@ module Aws::SageMaker
     #     endpoint routes the request to another copy on that instance or to
     #     another instance. The endpoint applies prefix-aware routing only
     #     when two or more instances can serve the request.
+    #
+    #   * `KV_AWARE`: The endpoint routes each request to an instance that
+    #     already holds the start of the request's prompt in its key-value
+    #     (KV) cache, and weighs the length of that match against how busy
+    #     each instance is. On an endpoint with inference components, the
+    #     endpoint chooses among the copies of the invoked inference
+    #     component in the same way. When the endpoint can't find an
+    #     instance or copy that holds the start of the prompt and isn't too
+    #     busy, it chooses an instance as it does with
+    #     `LEAST_OUTSTANDING_REQUESTS`. `KV_AWARE` works only with supported
+    #     containers, such as the SageMaker AI vLLM Deep Learning Container.
     #   @return [String]
     #
     # @!attribute [rw] prefix_aware_routing_config
@@ -49736,6 +53096,16 @@ module Aws::SageMaker
     #   resource.
     #   @return [Types::UserContext]
     #
+    # @!attribute [rw] project_type
+    #   The type of the project. If this value is not returned, the project
+    #   is a `CLASSIC` project.
+    #   @return [String]
+    #
+    # @!attribute [rw] project_config_details
+    #   The configuration of a `STANDARD` project. Returned only for
+    #   `STANDARD` projects.
+    #   @return [Types::ProjectConfigDetails]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/Project AWS API Documentation
     #
     class Project < Struct.new(
@@ -49751,7 +53121,64 @@ module Aws::SageMaker
       :template_provider_details,
       :tags,
       :last_modified_time,
-      :last_modified_by)
+      :last_modified_by,
+      :project_type,
+      :project_config_details)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration for a `STANDARD` project.
+    #
+    # `STANDARD` projects are available only in the US East (N. Virginia)
+    # and US West (Oregon) Regions.
+    #
+    # @!attribute [rw] repository_config
+    #   The source code repository for the project. If you don't specify a
+    #   repository, SageMaker creates an Amazon Web Services CodeCommit
+    #   repository named `sagemaker-` followed by the project ID.
+    #   @return [Types::RepositoryConfig]
+    #
+    # @!attribute [rw] leaderboard_arn
+    #   The Amazon Resource Name (ARN) of an existing leaderboard to use for
+    #   the project. If you don't specify a leaderboard, SageMaker creates
+    #   one.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ProjectConfig AWS API Documentation
+    #
+    class ProjectConfig < Struct.new(
+      :repository_config,
+      :leaderboard_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration of a `STANDARD` project.
+    #
+    # @!attribute [rw] repository_config
+    #   The source code repository for the project.
+    #   @return [Types::RepositoryConfig]
+    #
+    # @!attribute [rw] repository_url
+    #   The HTTPS clone URL of the project's source code repository.
+    #   @return [String]
+    #
+    # @!attribute [rw] leaderboard_arn
+    #   The Amazon Resource Name (ARN) of the project's leaderboard.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_message
+    #   Why creating the project failed. Set only when creation fails.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ProjectConfigDetails AWS API Documentation
+    #
+    class ProjectConfigDetails < Struct.new(
+      :repository_config,
+      :repository_url,
+      :leaderboard_arn,
+      :status_message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -49782,6 +53209,10 @@ module Aws::SageMaker
     #   The status of the project.
     #   @return [String]
     #
+    # @!attribute [rw] project_type
+    #   The type of the project.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ProjectSummary AWS API Documentation
     #
     class ProjectSummary < Struct.new(
@@ -49790,7 +53221,8 @@ module Aws::SageMaker
       :project_arn,
       :project_id,
       :creation_time,
-      :project_status)
+      :project_status,
+      :project_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -50070,6 +53502,42 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] endpoint_name
+    #   The name of the endpoint. The endpoint must be in your account and
+    #   in the current Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_policy
+    #   The endpoint policy, as a JSON policy document. The policy can
+    #   contain only ASCII characters. For information about the policy
+    #   rules, see [Use destinations in other accounts][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-cross-account.html
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/PutEndpointPolicyRequest AWS API Documentation
+    #
+    class PutEndpointPolicyRequest < Struct.new(
+      :endpoint_name,
+      :resource_policy)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] endpoint_arn
+    #   The Amazon Resource Name (ARN) of the endpoint.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/PutEndpointPolicyResponse AWS API Documentation
+    #
+    class PutEndpointPolicyResponse < Struct.new(
+      :endpoint_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] model_package_group_name
     #   The name of the model group to add a resource policy to.
     #   @return [String]
@@ -50251,6 +53719,11 @@ module Aws::SageMaker
     #   [1]: https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html
     #   @return [Boolean]
     #
+    # @!attribute [rw] include_source
+    #   Set to `True` to include the `Source` of each lineage entity in the
+    #   response. The default is `False`.
+    #   @return [Boolean]
+    #
     # @!attribute [rw] filters
     #   A set of filtering parameters that allow you to specify which
     #   entities should be returned.
@@ -50290,6 +53763,7 @@ module Aws::SageMaker
       :start_arns,
       :direction,
       :include_edges,
+      :include_source,
       :filters,
       :max_depth,
       :max_results,
@@ -51107,6 +54581,70 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] identifier
+    #   The name, Amazon Resource Name (ARN), or ID of the global inference
+    #   gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] cluster_arn
+    #   The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster
+    #   that runs the in-cluster inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace
+    #   The Kubernetes namespace of the in-cluster inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the `InferenceGatewayConfig` resource that defines the
+    #   in-cluster inference gateway.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RemoveInferenceGatewayRequest AWS API Documentation
+    #
+    class RemoveInferenceGatewayRequest < Struct.new(
+      :identifier,
+      :cluster_arn,
+      :namespace,
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The ID of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] gateway
+    #   The in-cluster inference gateway that you removed.
+    #   @return [Types::GlobalInferenceGatewayMember]
+    #
+    # @!attribute [rw] status
+    #   The status of the in-cluster inference gateway in the global
+    #   inference gateway. This value is absent if the in-cluster inference
+    #   gateway wasn't in the global inference gateway.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RemoveInferenceGatewayResponse AWS API Documentation
+    #
+    class RemoveInferenceGatewayResponse < Struct.new(
+      :arn,
+      :id,
+      :name,
+      :gateway,
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] ui_template
     #   A `Template` object containing the worker UI template to render.
     #   @return [Types::UiTemplate]
@@ -51229,6 +54767,22 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # The source code repository configuration for a project. Specify
+    # exactly one repository type.
+    #
+    # @!attribute [rw] code_commit_config
+    #   An existing Amazon Web Services CodeCommit repository to use for the
+    #   project.
+    #   @return [Types::CodeCommitConfig]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RepositoryConfig AWS API Documentation
+    #
+    class RepositoryConfig < Struct.new(
+      :code_commit_config)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Details about a reserved capacity offering for a training plan
     # offering.
     #
@@ -51260,6 +54814,11 @@ module Aws::SageMaker
     #
     # @!attribute [rw] availability_zone
     #   The availability zone for the reserved capacity offering.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone_id
+    #   The ID of the Availability Zone for the reserved capacity offering,
+    #   for example `usw2-az1`.
     #   @return [String]
     #
     # @!attribute [rw] duration_hours
@@ -51297,6 +54856,7 @@ module Aws::SageMaker
       :instance_type,
       :instance_count,
       :availability_zone,
+      :availability_zone_id,
       :duration_hours,
       :duration_minutes,
       :start_time,
@@ -51410,6 +54970,50 @@ module Aws::SageMaker
       :auto_ml_job_objective,
       :problem_type,
       :completion_criteria)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The resource that you are trying to create already exists. Use a
+    # different resource name, or delete the existing resource before
+    # retrying.
+    #
+    # @!attribute [rw] message
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ResourceAlreadyExists AWS API Documentation
+    #
+    class ResourceAlreadyExists < Struct.new(
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The association of a training plan with a target resource.
+    #
+    # @!attribute [rw] target_resource
+    #   The target resource that the training plan is associated with.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the association:
+    #
+    #   * `Pending`: SageMaker is associating the plan with the target
+    #     resource. This can take several minutes.
+    #
+    #   * `Active`: The target resource can use the plan's capacity.
+    #
+    #   * `Failed`: The association didn't complete. You can try again.
+    #
+    #   * `Deleting`: SageMaker is removing the target resource from the
+    #     plan.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ResourceAssociation AWS API Documentation
+    #
+    class ResourceAssociation < Struct.new(
+      :target_resource,
+      :status)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -51963,6 +55567,194 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # A model that an inference router serves, and the destinations that can
+    # serve it. When you invoke the router, you name the routing target, and
+    # the router sends the request to one of its destinations.
+    #
+    # Every destination in a routing target must serve the same model, with
+    # the same request and response format.
+    #
+    # @!attribute [rw] name
+    #   The name of the routing target. Callers specify this name in the
+    #   `RoutingTargetName` parameter when they invoke the inference router.
+    #   The name must be unique within the router.
+    #   @return [String]
+    #
+    # @!attribute [rw] destinations
+    #   The endpoints and inference components that serve the routing
+    #   target. Each destination can appear only once in a routing target.
+    #
+    #   In an asynchronous routing target, every destination must be an
+    #   asynchronous inference endpoint. In a real-time routing target, no
+    #   destination can be one. SageMaker AI checks an endpoint in another
+    #   account with your credentials, so both your IAM policy and the
+    #   endpoint policy must allow `sagemaker:DescribeEndpoint`. If an
+    #   endpoint can't be checked, for example because it isn't found or
+    #   can't be read in time, it's accepted, and requests to it fail if
+    #   it's the wrong mode.
+    #   @return [Array<Types::Destination>]
+    #
+    # @!attribute [rw] async_inference_config
+    #   The asynchronous inference settings of the routing target. Specify
+    #   this setting to make the routing target asynchronous. If you omit
+    #   it, the routing target serves real-time requests.
+    #
+    #   Asynchronous routing targets aren't available in all Amazon Web
+    #   Services Regions. For information about asynchronous routing targets
+    #   and Region availability, see [Send asynchronous requests through an
+    #   inference router][1].
+    #
+    #   Because `UpdateInferenceRouter` replaces all routing targets,
+    #   include this setting in every update of an asynchronous routing
+    #   target.
+    #
+    #   For information about asynchronous routing targets, see [Send
+    #   asynchronous requests through an inference router][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-async.html
+    #   @return [Types::RoutingTargetAsyncInferenceConfig]
+    #
+    # @!attribute [rw] routing_preference
+    #   How the inference router chooses among the routing target's
+    #   destinations. The default is `LocalRegionFirst`.
+    #
+    #   LocalRegionFirst
+    #
+    #   : The router uses destinations in its own Region first. When the
+    #     request leaves the Region, the router spreads it across healthy
+    #     destinations in other Regions.
+    #
+    #   InstancePoolOrder
+    #
+    #   : The router prefers destinations by instance type first and by
+    #     Region second. Every destination must be an endpoint that lists
+    #     the same two or more instance types, each with a different
+    #     priority, in the same priority order. This value is supported only
+    #     for asynchronous routing targets.
+    #
+    #   With either value, the router uses destinations whose health or
+    #   capacity is reduced after the others, but doesn't exclude them.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RoutingTarget AWS API Documentation
+    #
+    class RoutingTarget < Struct.new(
+      :name,
+      :destinations,
+      :async_inference_config,
+      :routing_preference)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # How the inference router submits asynchronous requests to the
+    # destinations of a routing target.
+    #
+    # @!attribute [rw] max_time_in_backlog_seconds
+    #   The maximum time, in seconds, that a request can wait at a
+    #   destination before the inference router moves it to another
+    #   destination. The default is 900 seconds.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RoutingTargetAsyncInferenceClientConfig AWS API Documentation
+    #
+    class RoutingTargetAsyncInferenceClientConfig < Struct.new(
+      :max_time_in_backlog_seconds)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The asynchronous inference settings of a routing target.
+    #
+    # @!attribute [rw] output_config
+    #   The Amazon S3 locations for the results of asynchronous requests,
+    #   and the notification settings.
+    #   @return [Types::RoutingTargetAsyncInferenceOutputConfig]
+    #
+    # @!attribute [rw] client_config
+    #   How the inference router submits requests to destinations.
+    #   @return [Types::RoutingTargetAsyncInferenceClientConfig]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RoutingTargetAsyncInferenceConfig AWS API Documentation
+    #
+    class RoutingTargetAsyncInferenceConfig < Struct.new(
+      :output_config,
+      :client_config)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The Amazon SNS topics that the inference router publishes to. The
+    # router publishes one notification for each request. The notification
+    # contains the location of the result, not the result itself. The
+    # destination endpoints also send their own notifications, if they're
+    # configured to.
+    #
+    # @!attribute [rw] success_topic
+    #   The ARN of the Amazon SNS topic to publish to when a request
+    #   completes. The topic must be a standard topic, and can be in any
+    #   Amazon Web Services Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_topic
+    #   The ARN of the Amazon SNS topic to publish to when a request fails,
+    #   or when the router can't place it on any destination. The topic
+    #   must be a standard topic, and can be in any Amazon Web Services
+    #   Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RoutingTargetAsyncInferenceNotificationConfig AWS API Documentation
+    #
+    class RoutingTargetAsyncInferenceNotificationConfig < Struct.new(
+      :success_topic,
+      :error_topic)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The output settings for the asynchronous requests of a routing target.
+    # Every destination writes to the same locations.
+    # `CreateInferenceRouter` and `UpdateInferenceRouter` don't check who
+    # owns the buckets. If another account owns the output bucket, requests
+    # fail.
+    #
+    # @!attribute [rw] s3_output_path
+    #   The Amazon S3 location for the results of successful requests. The
+    #   bucket must be in the inference router's Amazon Web Services Region
+    #   and owned by the router's account.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_failure_path
+    #   The Amazon S3 location for the failure details of failed requests.
+    #   The bucket must be in the inference router's Amazon Web Services
+    #   Region and owned by the router's account.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The KMS key that encrypts the results in Amazon S3. You can specify
+    #   a key ID, key ARN, alias name, or alias ARN. If any destination is
+    #   in a different account or Amazon Web Services Region from the
+    #   inference router, specify a key ARN or an alias ARN.
+    #   @return [String]
+    #
+    # @!attribute [rw] notification_config
+    #   The Amazon SNS topics that the inference router publishes to when a
+    #   request completes or fails.
+    #   @return [Types::RoutingTargetAsyncInferenceNotificationConfig]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/RoutingTargetAsyncInferenceOutputConfig AWS API Documentation
+    #
+    class RoutingTargetAsyncInferenceOutputConfig < Struct.new(
+      :s3_output_path,
+      :s3_failure_path,
+      :kms_key_id,
+      :notification_config)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes the S3 data source.
     #
     # Your input bucket must be in the same Amazon Web Services region as
@@ -52331,6 +56123,25 @@ module Aws::SageMaker
       :s3_uri,
       :kms_key_id,
       :resolved_output_s3_uri)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A SageMaker AI endpoint that a model monitor configuration monitors.
+    #
+    # @!attribute [rw] endpoint_name
+    #   The name of the endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] variant_name
+    #   The name of the production variant on the endpoint.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/SageMakerEndpointSource AWS API Documentation
+    #
+    class SageMakerEndpointSource < Struct.new(
+      :endpoint_name,
+      :variant_name)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -52868,20 +56679,30 @@ module Aws::SageMaker
     #   HyperPod, SageMaker Endpoints, Studio apps) to search for in the
     #   offerings.
     #
-    #   Training plans are specific to their target resource.
+    #   You buy a training plan for one target resource. After you buy it,
+    #   you can associate the plan with other target resources by using
+    #   [UpdateTrainingPlan][1].
     #
-    #   * A training plan designed for SageMaker training jobs can only be
-    #     used to schedule and run training jobs.
+    #   * SageMaker training jobs use the capacity to schedule and run
+    #     training jobs.
     #
-    #   * A training plan for HyperPod clusters can be used exclusively to
-    #     provide compute resources to a cluster's instance group.
+    #   * HyperPod clusters use the capacity to provide compute resources to
+    #     a cluster's instance group.
     #
-    #   * A training plan for SageMaker endpoints can be used exclusively to
-    #     provide compute resources to SageMaker endpoints for model
-    #     deployment.
+    #   * SageMaker endpoints use the capacity to provide compute resources
+    #     for model deployment.
     #
-    #   * A training plan for Studio apps can be used to launch JupyterLab
-    #     and Code Editor apps on reserved training plan capacity.
+    #   * Studio apps use the capacity to launch JupyterLab and Code Editor
+    #     apps.
+    #
+    #   SageMaker searches for offerings for the first target resource in
+    #   the list. Each offering's `EligibleResources` lists the target
+    #   resources that you can associate with a plan bought from that
+    #   offering.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
     #   @return [Array<String>]
     #
     # @!attribute [rw] training_plan_arn
@@ -55676,6 +59497,63 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # The tracing configuration of a SageMaker endpoint. Traces include the
+    # request and response payloads, and SageMaker sends them to the Amazon
+    # CloudWatch Logs log group
+    # `/aws/sagemaker/Endpoints/<endpoint-name>/traces`.
+    #
+    # You can't enable tracing together with data capture (`EnableCapture`
+    # set to `True` in `DataCaptureConfig`), with serverless variants, or
+    # with multi-model endpoints.
+    #
+    # @!attribute [rw] enable_tracing
+    #   Specifies whether tracing is enabled. Set to `true` to send traces
+    #   to the log group. If you don't specify `TracingConfig`, tracing is
+    #   disabled.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] initial_sampling_percentage
+    #   The percentage of inference requests to trace. Valid values: `0` to
+    #   `100`. With `0`, SageMaker traces no requests.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] large_payload_delivery_s3_uri
+    #   The Amazon S3 URI that SageMaker delivers large request and response
+    #   payloads of traced requests to. SageMaker truncates payloads larger
+    #   than 512 KiB in the trace and delivers the full payload to the
+    #   specified S3 URI. If you don't specify one, only the truncated
+    #   payload is available.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_id
+    #   The ID or ARN of the Key Management Service key that SageMaker uses
+    #   to encrypt the payloads that it delivers to
+    #   `LargePayloadDeliveryS3Uri`. If you specify a key, you also need to
+    #   specify `LargePayloadDeliveryS3Uri`.
+    #
+    #   The `KmsKeyId` can be any of the following formats, in the
+    #   endpoint's Region:
+    #
+    #   * Key ID – the unique identifier of the key
+    #
+    #   * Key ARN – the Amazon Resource Name (ARN) of the key
+    #
+    #   * Alias name – an alias for the key, starting with `alias/`
+    #
+    #   * Alias ARN – the ARN of the alias
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/TracingConfig AWS API Documentation
+    #
+    class TracingConfig < Struct.new(
+      :enable_tracing,
+      :initial_sampling_percentage,
+      :large_payload_delivery_s3_uri,
+      :kms_key_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The summary of the tracking server to list.
     #
     # @!attribute [rw] tracking_server_arn
@@ -56543,20 +60421,35 @@ module Aws::SageMaker
     #   HyperPod, SageMaker Endpoints, Studio apps) for this training plan
     #   offering.
     #
-    #   Training plans are specific to their target resource.
+    #   You buy a training plan for one target resource. After you buy it,
+    #   you can associate the plan with other target resources by using
+    #   [UpdateTrainingPlan][1].
     #
-    #   * A training plan designed for SageMaker training jobs can only be
-    #     used to schedule and run training jobs.
+    #   * SageMaker training jobs use the capacity to schedule and run
+    #     training jobs.
     #
-    #   * A training plan for HyperPod clusters can be used exclusively to
-    #     provide compute resources to a cluster's instance group.
+    #   * HyperPod clusters use the capacity to provide compute resources to
+    #     a cluster's instance group.
     #
-    #   * A training plan for SageMaker endpoints can be used exclusively to
-    #     provide compute resources to SageMaker endpoints for model
-    #     deployment.
+    #   * SageMaker endpoints use the capacity to provide compute resources
+    #     for model deployment.
     #
-    #   * A training plan for Studio apps can be used to launch JupyterLab
-    #     and Code Editor apps on reserved training plan capacity.
+    #   * Studio apps use the capacity to launch JupyterLab and Code Editor
+    #     apps.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] eligible_resources
+    #   The target resources that a training plan bought from this offering
+    #   can be associated with by using [UpdateTrainingPlan][1], in addition
+    #   to the offering's target resource.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
     #   @return [Array<String>]
     #
     # @!attribute [rw] requested_start_time_after
@@ -56597,6 +60490,7 @@ module Aws::SageMaker
     class TrainingPlanOffering < Struct.new(
       :training_plan_offering_id,
       :target_resources,
+      :eligible_resources,
       :requested_start_time_after,
       :requested_end_time_before,
       :duration_hours,
@@ -56681,20 +60575,29 @@ module Aws::SageMaker
     #   The target resources (e.g., training jobs, HyperPod clusters,
     #   Endpoints, Studio apps) that can use this training plan.
     #
-    #   Training plans are specific to their target resource.
+    #   You buy a training plan for one target resource. After you buy it,
+    #   you can associate the plan with other target resources by using
+    #   [UpdateTrainingPlan][1].
     #
-    #   * A training plan designed for SageMaker training jobs can only be
-    #     used to schedule and run training jobs.
+    #   * SageMaker training jobs use the capacity to schedule and run
+    #     training jobs.
     #
-    #   * A training plan for HyperPod clusters can be used exclusively to
-    #     provide compute resources to a cluster's instance group.
+    #   * HyperPod clusters use the capacity to provide compute resources to
+    #     a cluster's instance group.
     #
-    #   * A training plan for SageMaker endpoints can be used exclusively to
-    #     provide compute resources to SageMaker endpoints for model
-    #     deployment.
+    #   * SageMaker endpoints use the capacity to provide compute resources
+    #     for model deployment.
     #
-    #   * A training plan for Studio apps can be used to launch JupyterLab
-    #     and Code Editor apps on reserved training plan capacity.
+    #   * Studio apps use the capacity to launch JupyterLab and Code Editor
+    #     apps.
+    #
+    #   The first value is the target resource that the plan was bought for.
+    #   The other values are the other target resources that can use the
+    #   plan's capacity.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
     #   @return [Array<String>]
     #
     # @!attribute [rw] reserved_capacity_summaries
@@ -59587,6 +63490,56 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] identifier
+    #   The name, Amazon Resource Name (ARN), or ID of the global inference
+    #   gateway to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] routing
+    #   The new routing configuration of the global inference gateway.
+    #   @return [Types::GlobalInferenceGatewayRouting]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateGlobalInferenceGatewayRequest AWS API Documentation
+    #
+    class UpdateGlobalInferenceGatewayRequest < Struct.new(
+      :identifier,
+      :routing)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The ID of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the global inference gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] routing
+    #   The routing configuration that you specified in the request.
+    #   @return [Types::GlobalInferenceGatewayRouting]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateGlobalInferenceGatewayResponse AWS API Documentation
+    #
+    class UpdateGlobalInferenceGatewayResponse < Struct.new(
+      :arn,
+      :id,
+      :name,
+      :status,
+      :routing)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] hub_name
     #   The name of the SageMaker hub that contains the hub content you want
     #   to update. You can optionally use the hub ARN instead.
@@ -60045,6 +63998,36 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] inference_router_name
+    #   The name of the inference router to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] routing_targets
+    #   The complete list of routing targets for the inference router. To
+    #   remove the last routing target, delete the router.
+    #   @return [Array<Types::RoutingTarget>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateInferenceRouterInput AWS API Documentation
+    #
+    class UpdateInferenceRouterInput < Struct.new(
+      :inference_router_name,
+      :routing_targets)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] inference_router_arn
+    #   The Amazon Resource Name (ARN) of the inference router.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateInferenceRouterOutput AWS API Documentation
+    #
+    class UpdateInferenceRouterOutput < Struct.new(
+      :inference_router_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] arn
     #   The ARN of the MLflow App to update.
     #   @return [String]
@@ -60084,6 +64067,16 @@ module Aws::SageMaker
     #   account.
     #   @return [String]
     #
+    # @!attribute [rw] access_control_configuration
+    #   Specifies the fine-grained access control (FGAC) configuration for
+    #   the MLflow App. Use this parameter to enable or disable FGAC, or to
+    #   change the Platform Admin. Enable FGAC when you need to control
+    #   which IAM principals can access specific MLflow resources in the
+    #   app. If you disable FGAC, the app stops enforcing permissions. If
+    #   you re-enable FGAC, the app enforces the permissions that you
+    #   configured before you disabled it.
+    #   @return [Types::AccessControlConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateMlflowAppRequest AWS API Documentation
     #
     class UpdateMlflowAppRequest < Struct.new(
@@ -60093,7 +64086,8 @@ module Aws::SageMaker
       :model_registration_mode,
       :weekly_maintenance_window_start,
       :default_domain_id_list,
-      :account_default_status)
+      :account_default_status,
+      :access_control_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -60222,6 +64216,97 @@ module Aws::SageMaker
     #
     class UpdateModelCardResponse < Struct.new(
       :model_card_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_config_name_or_arn
+    #   The name or Amazon Resource Name (ARN) of the model monitor
+    #   configuration. Specify one of the following:
+    #
+    #   * The name of the model monitor configuration.
+    #
+    #   * The Amazon Resource Name (ARN) of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] evaluation_config
+    #   The evaluation monitoring settings. The settings that you specify
+    #   replace the current evaluation settings. If you omit this parameter,
+    #   the current value doesn't change.
+    #   @return [Types::EvaluationConfig]
+    #
+    # @!attribute [rw] schedule_config
+    #   The schedule on which the model monitor configuration runs. If you
+    #   omit this parameter, the current value doesn't change.
+    #   @return [Types::ModelMonitorScheduleConfig]
+    #
+    # @!attribute [rw] role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that the model
+    #   monitor configuration uses. If you omit this parameter, the current
+    #   value doesn't change.
+    #   @return [String]
+    #
+    # @!attribute [rw] enabled
+    #   Specifies whether the model monitor configuration is enabled. Use
+    #   this parameter to pause or resume the configuration.
+    #
+    #   * `true` - Resume the configuration. The status becomes `Active`,
+    #     and the configuration runs on its schedule.
+    #
+    #   * `false` - Pause the configuration. The status becomes `Inactive`.
+    #     The configuration keeps its schedule but doesn't run.
+    #
+    #   If you omit this parameter, the configuration stays enabled or
+    #   disabled as it is. You can enable or disable a configuration only
+    #   when its status is `Active` or `Inactive`. Otherwise, you get a
+    #   `ConflictException`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same client token, you get the result of the
+    #   original request and no error.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateModelMonitorConfigRequest AWS API Documentation
+    #
+    class UpdateModelMonitorConfigRequest < Struct.new(
+      :model_monitor_config_name_or_arn,
+      :evaluation_config,
+      :schedule_config,
+      :role_arn,
+      :enabled,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] model_monitor_config_arn
+    #   The Amazon Resource Name (ARN) of the model monitor configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] version
+    #   The version of the model monitor configuration after the update is
+    #   applied.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] status
+    #   The status of the model monitor configuration after the update is
+    #   applied: `Active` if the configuration is enabled, or `Inactive` if
+    #   it's disabled. Use this field to confirm that a pause or resume
+    #   took effect.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateModelMonitorConfigResponse AWS API Documentation
+    #
+    class UpdateModelMonitorConfigResponse < Struct.new(
+      :model_monitor_config_arn,
+      :version,
+      :status)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -61050,6 +65135,56 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # @!attribute [rw] training_plan_arn
+    #   The Amazon Resource Name (ARN); of the training plan to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_resources
+    #   The complete list of target resources that you want the training
+    #   plan to have. Include the plan's current target resources and add
+    #   or remove exactly one target resource.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateTrainingPlanRequest AWS API Documentation
+    #
+    class UpdateTrainingPlanRequest < Struct.new(
+      :training_plan_arn,
+      :target_resources)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] training_plan_arn
+    #   The Amazon Resource Name (ARN); of the updated training plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The current status of the training plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_resources
+    #   The target resources that can use the training plan now. The first
+    #   value is the target resource that the plan was bought for. A target
+    #   resource that you just added appears here once it can use the
+    #   plan's capacity.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] resource_associations
+    #   The target resources associated with the training plan and the
+    #   status of each association.
+    #   @return [Array<Types::ResourceAssociation>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/UpdateTrainingPlanResponse AWS API Documentation
+    #
+    class UpdateTrainingPlanResponse < Struct.new(
+      :training_plan_arn,
+      :status,
+      :target_resources,
+      :resource_associations)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] trial_component_name
     #   The name of the component to update.
     #   @return [String]
@@ -61645,12 +65780,35 @@ module Aws::SageMaker
     #   The type of resource of the lineage entity.
     #   @return [String]
     #
+    # @!attribute [rw] source
+    #   The source of the lineage entity. `QueryLineage` returns this only
+    #   when you set `IncludeSource` to `True`. `QueryLineage` doesn't
+    #   return the source for a deleted entity or for an entity in another
+    #   account.
+    #   @return [Types::VertexSource]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/Vertex AWS API Documentation
     #
     class Vertex < Struct.new(
       :arn,
       :type,
-      :lineage_type)
+      :lineage_type,
+      :source)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Information about the source of a lineage entity, such as its URI.
+    #
+    # @!attribute [rw] source_uri
+    #   The URI of the source of the lineage entity. For a trial component,
+    #   this is the ARN of the job that created it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/VertexSource AWS API Documentation
+    #
+    class VertexSource < Struct.new(
+      :source_uri)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -229,6 +229,27 @@ module Aws::MWAAServerless
     #   The trigger mode for the workflow execution.
     #   @return [String]
     #
+    # @!attribute [rw] on_behalf_of
+    #   Specifies whether scheduled runs of the workflow carry your identity
+    #   context in addition to the execution role. Identity context is
+    #   information about your user identity that Amazon Web Services
+    #   propagates with your credentials, for example when you sign in
+    #   through IAM Identity Center. Specify one of the following values:
+    #
+    #   * `EXECUTION_ROLE` – If you specify this value, scheduled runs use
+    #     only the execution role that you specify in `RoleArn`. This is the
+    #     default value.
+    #
+    #   * `ORIGIN_IDENTITY` – If you specify this value, scheduled runs use
+    #     the execution role that you specify in `RoleArn`, with your
+    #     identity context attached. To use this value, the workflow
+    #     definition must include a schedule. The credentials that you sign
+    #     the request with must also include identity context.
+    #
+    #   If you don't specify this parameter, scheduled runs use
+    #   `EXECUTION_ROLE`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mwaa-serverless-2024-07-26/CreateWorkflowRequest AWS API Documentation
     #
     class CreateWorkflowRequest < Struct.new(
@@ -244,7 +265,8 @@ module Aws::MWAAServerless
       :network_configuration,
       :environment,
       :tags,
-      :trigger_mode)
+      :trigger_mode,
+      :on_behalf_of)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -658,6 +680,20 @@ module Aws::MWAAServerless
     #   The workflow definition content.
     #   @return [String]
     #
+    # @!attribute [rw] on_behalf_of
+    #   Details about the identity context that scheduled runs of the
+    #   workflow carry in addition to the execution role. Amazon Managed
+    #   Workflows for Apache Airflow Serverless returns this field only when
+    #   the workflow has `OnBehalfOf` set to `ORIGIN_IDENTITY`.
+    #   @return [Types::OnBehalfOfDetails]
+    #
+    # @!attribute [rw] identity_context_status
+    #   The status of the identity context that scheduled runs of the
+    #   workflow carry. Amazon Managed Workflows for Apache Airflow
+    #   Serverless returns this field only when the workflow has
+    #   `OnBehalfOf` set to `ORIGIN_IDENTITY`.
+    #   @return [Types::IdentityContextStatus]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mwaa-serverless-2024-07-26/GetWorkflowResponse AWS API Documentation
     #
     class GetWorkflowResponse < Struct.new(
@@ -679,7 +715,9 @@ module Aws::MWAAServerless
       :network_configuration,
       :environment,
       :trigger_mode,
-      :workflow_definition)
+      :workflow_definition,
+      :on_behalf_of,
+      :identity_context_status)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -729,6 +767,16 @@ module Aws::MWAAServerless
     #   timing, status, and task instances.
     #   @return [Types::WorkflowRunDetail]
     #
+    # @!attribute [rw] on_behalf_of
+    #   Details about the identity context that the workflow run carries in
+    #   addition to the execution role. Amazon Managed Workflows for Apache
+    #   Airflow Serverless returns this field only for runs that execute
+    #   with identity context, such as scheduled runs of a workflow that has
+    #   `OnBehalfOf` set to `ORIGIN_IDENTITY`. A run that you start with
+    #   credentials that include identity context can also return this
+    #   field, whatever the `OnBehalfOf` value of the workflow is.
+    #   @return [Types::OnBehalfOfDetails]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mwaa-serverless-2024-07-26/GetWorkflowRunResponse AWS API Documentation
     #
     class GetWorkflowRunResponse < Struct.new(
@@ -737,8 +785,54 @@ module Aws::MWAAServerless
       :run_id,
       :run_type,
       :override_parameters,
-      :run_detail)
+      :run_detail,
+      :on_behalf_of)
       SENSITIVE = [:override_parameters]
+      include Aws::Structure
+    end
+
+    # Describes whether scheduled runs of a workflow version can still carry
+    # the identity context from the request that created that version.
+    # Amazon Managed Workflows for Apache Airflow Serverless returns this
+    # information only for workflows that have `OnBehalfOf` set to
+    # `ORIGIN_IDENTITY`.
+    #
+    # @!attribute [rw] status
+    #   The identity context has one of the following statuses:
+    #
+    #   * `ACTIVE` – Scheduled runs can carry the identity context.
+    #
+    #   * `EXPIRED` – Scheduled runs can't carry the identity context, and
+    #     they fail until you update the workflow with `OnBehalfOf` set to
+    #     `ORIGIN_IDENTITY` again. Sign the update request with credentials
+    #     that include the identity context that you want scheduled runs to
+    #     carry.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   This message explains why `Status` is `EXPIRED`, for example because
+    #   the identity context reached its maximum lifetime or was revoked.
+    #   Amazon Managed Workflows for Apache Airflow Serverless returns this
+    #   field only when `Status` is `EXPIRED`.
+    #   @return [String]
+    #
+    # @!attribute [rw] expires_at
+    #   This value is the latest time that scheduled runs can carry the
+    #   identity context, in ISO 8601 date-time format. Amazon Managed
+    #   Workflows for Apache Airflow Serverless can't renew the identity
+    #   context past this time. For IAM Identity Center users, the
+    #   background session duration that you configure sets this limit. To
+    #   extend it, update the workflow with `OnBehalfOf` set to
+    #   `ORIGIN_IDENTITY` again.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mwaa-serverless-2024-07-26/IdentityContextStatus AWS API Documentation
+    #
+    class IdentityContextStatus < Struct.new(
+      :status,
+      :reason,
+      :expires_at)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -1014,6 +1108,27 @@ module Aws::MWAAServerless
       :security_group_ids,
       :subnet_ids)
       SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the identity context that a workflow or workflow run carries
+    # in addition to the execution role. For a workflow, Amazon Managed
+    # Workflows for Apache Airflow Serverless returns this information only
+    # when the workflow has `OnBehalfOf` set to `ORIGIN_IDENTITY`. For a
+    # workflow run, Amazon Managed Workflows for Apache Airflow Serverless
+    # returns this information only when the run executes with identity
+    # context, whatever the `OnBehalfOf` value of the workflow is.
+    #
+    # @!attribute [rw] subject
+    #   The display identifier from the identity context that the workflow
+    #   or workflow run carries, such as an email address or user ID.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mwaa-serverless-2024-07-26/OnBehalfOfDetails AWS API Documentation
+    #
+    class OnBehalfOfDetails < Struct.new(
+      :subject)
+      SENSITIVE = [:subject]
       include Aws::Structure
     end
 
@@ -1477,6 +1592,30 @@ module Aws::MWAAServerless
     #   The trigger mode for the workflow execution.
     #   @return [String]
     #
+    # @!attribute [rw] on_behalf_of
+    #   Specifies whether scheduled runs of the new workflow version carry
+    #   your identity context in addition to the execution role. Identity
+    #   context is information about your user identity that Amazon Web
+    #   Services propagates with your credentials, for example when you sign
+    #   in through IAM Identity Center. Specify one of the following values:
+    #
+    #   * `EXECUTION_ROLE` – If you specify this value, scheduled runs use
+    #     only the execution role that you specify in `RoleArn`.
+    #
+    #   * `ORIGIN_IDENTITY` – If you specify this value, scheduled runs use
+    #     the execution role that you specify in `RoleArn`, with your
+    #     identity context attached. To use this value, the workflow
+    #     definition must include a schedule. The credentials that you sign
+    #     the request with must also include identity context.
+    #
+    #   If you don't specify this parameter, the new workflow version uses
+    #   `EXECUTION_ROLE`, and its scheduled runs no longer carry your
+    #   identity context. To keep your identity context attached to
+    #   scheduled runs, specify `ORIGIN_IDENTITY` again. Scheduled runs of
+    #   the new version then carry the identity context from your update
+    #   request.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mwaa-serverless-2024-07-26/UpdateWorkflowRequest AWS API Documentation
     #
     class UpdateWorkflowRequest < Struct.new(
@@ -1489,7 +1628,8 @@ module Aws::MWAAServerless
       :engine_version,
       :network_configuration,
       :environment,
-      :trigger_mode)
+      :trigger_mode,
+      :on_behalf_of)
       SENSITIVE = []
       include Aws::Structure
     end

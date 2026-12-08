@@ -23,7 +23,7 @@ Aws::Plugins::GlobalConfiguration.add_identifier(:rds)
 # structure.
 #
 #     rds = Aws::RDS::Client.new
-#     resp = rds.add_role_to_db_cluster(params)
+#     resp = rds.add_db_cluster_to_db_cluster_group(params)
 #
 # See {Client} for more information.
 #
@@ -80,7 +80,7 @@ module Aws::RDS
   autoload :ReservedDBInstancesOffering, 'aws-sdk-rds/reserved_db_instances_offering'
   autoload :ResourcePendingMaintenanceActionList, 'aws-sdk-rds/resource_pending_maintenance_action_list'
 
-  GEM_VERSION = '1.334.0'
+  GEM_VERSION = '1.340.0'
 
 end
 

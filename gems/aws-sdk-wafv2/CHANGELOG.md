@@ -1,6 +1,36 @@
 Unreleased Changes
 ------------------
 
+1.156.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.155.0 (2026-12-01)
+------------------
+
+* Feature - AWS WAFv2 added support for associating AWS WAFv2 web ACLs with AWS Amplify Gen 3 apps. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL to protect your Amplify Gen 3 apps with AWS WAFv2.
+
+1.154.0 (2026-11-25)
+------------------
+
+* Feature - AWS WAF added support for associating AWS WAF web ACLs with Elastic Load Balancing proxies. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL with the ELB PROXY resource type to protect your proxies with AWS WAF
+
+1.153.0 (2026-11-20)
+------------------
+
+* Feature - This release adds AI Security AMR configuration and five read-only APIs for AWS WAF API Security events. Use ListEvents and ListEventsByWebACL to list events, GetEvent to get event details including the timeline, and ListEventActors and GetEventActor to view the clients attributed to events
+
+1.152.0 (2026-11-18)
+------------------
+
+* Feature - Adds the AnalyticsConfig parameter to CreateWebACL and UpdateWebACL to enable or disable cross-Region security analytics for a WebACL. When you enable security analytics, you authorize AWS to transfer and store full request logs outside the AWS Region where the WebACL is hosted.
+
+1.151.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.150.0 (2026-11-11)
 ------------------
 

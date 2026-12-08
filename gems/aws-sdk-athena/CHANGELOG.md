@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.139.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.138.0 (2026-12-01)
+------------------
+
+* Feature - Amazon Athena, powered by DuckDB, is now in preview. Applications can submit DuckDB queries to new or existing workgroups and get results in Apache Arrow format with the new GetQueryResultStream API. The AWS SDKs for Athena now use the REST-JSON format.
+
+1.137.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.136.0 (2026-11-16)
+------------------
+
+* Feature - Adds an optional AttributesToGet parameter to ListDatabases and ListTableMetadata to return only requested database or table names (and table types) from the AWS Glue Data Catalog, reducing response time for large catalogs.
+
 1.135.0 (2026-11-11)
 ------------------
 

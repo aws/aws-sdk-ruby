@@ -20,6 +20,13 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class AddDBClusterToDBClusterGroupMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor db_cluster_identifier: ::String
+      attr_accessor db_cluster_group_upgrade_wave: ::Integer
+      SENSITIVE: []
+    end
+
     class AddRoleToDBClusterMessage
       attr_accessor db_cluster_identifier: ::String
       attr_accessor role_arn: ::String
@@ -181,6 +188,46 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class Branch
+      attr_accessor branch_arn: ::String
+      attr_accessor branch_create_time: ::Time
+      attr_accessor branch_expiry_time: ::Time
+      attr_accessor branch_name: ::String
+      attr_accessor branch_resource_id: ::String
+      attr_accessor db_cluster_parameter_group: ::String
+      attr_accessor db_subnet_group: ::String
+      attr_accessor endpoint: ::String
+      attr_accessor engine: ::String
+      attr_accessor engine_version: ::String
+      attr_accessor http_endpoint_enabled: bool
+      attr_accessor iam_database_authentication_enabled: bool
+      attr_accessor internet_access_gateway_enabled: bool
+      attr_accessor port: ::Integer
+      attr_accessor root_arn: ::String
+      attr_accessor scaling_configuration: Types::BranchScalingConfiguration
+      attr_accessor source_arn: ::String
+      attr_accessor status: ("creating" | "available" | "deleting" | "failed" | "insufficient-capacity" | "incompatible-network")
+      attr_accessor tag_list: ::Array[Types::Tag]
+      attr_accessor ttl_seconds: ::Integer
+      attr_accessor vpc_security_groups: ::Array[Types::VpcSecurityGroupMembership]
+      SENSITIVE: []
+    end
+
+    class BranchAlreadyExistsFault < Aws::EmptyStructure
+    end
+
+    class BranchNotFoundFault < Aws::EmptyStructure
+    end
+
+    class BranchQuotaExceededFault < Aws::EmptyStructure
+    end
+
+    class BranchScalingConfiguration
+      attr_accessor max_capacity: ::Float
+      attr_accessor seconds_until_auto_pause: ::Integer
+      SENSITIVE: []
+    end
+
     class CancelDBCapacityReservationRequest
       attr_accessor db_capacity_reservation_identifier: ::String
       SENSITIVE: []
@@ -248,6 +295,8 @@ module Aws::RDS
       attr_accessor rds_custom_cluster_configuration: Types::RdsCustomClusterConfiguration
       attr_accessor iops: ::Integer
       attr_accessor certificate_details: Types::CertificateDetails
+      attr_accessor vpc_networking_enabled: bool
+      attr_accessor internet_access_gateway_enabled: bool
       SENSITIVE: [:master_user_password]
     end
 
@@ -374,6 +423,21 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class CreateBranchMessage
+      attr_accessor branch_name: ::String
+      attr_accessor scaling_configuration: Types::BranchScalingConfiguration
+      attr_accessor source_branch_name: ::String
+      attr_accessor source_db_cluster_identifier: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor ttl_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class CreateBranchResult
+      attr_accessor branch: Types::Branch
+      SENSITIVE: []
+    end
+
     class CreateCustomDBEngineVersionFault < Aws::EmptyStructure
     end
 
@@ -419,6 +483,40 @@ module Aws::RDS
       attr_accessor static_members: ::Array[::String]
       attr_accessor excluded_members: ::Array[::String]
       attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateDBClusterGroupMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor engine: ::String
+      attr_accessor preferred_maintenance_window: ::String
+      attr_accessor copy_tags_to_snapshot: bool
+      attr_accessor preferred_backup_window: ::String
+      attr_accessor backup_retention_period: ::Integer
+      attr_accessor deletion_protection: bool
+      attr_accessor enable_routing: bool
+      attr_accessor routing_endpoint_configuration: Types::RoutingEndpointConfiguration
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      attr_accessor admin_username: ::String
+      attr_accessor admin_user_password: ::String
+      SENSITIVE: [:admin_user_password]
+    end
+
+    class CreateDBClusterGroupResult
+      attr_accessor db_cluster_group: Types::DBClusterGroup
+      SENSITIVE: []
+    end
+
+    class CreateDBClusterGroupSnapshotMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor db_cluster_group_snapshot_identifier: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateDBClusterGroupSnapshotResult
+      attr_accessor db_cluster_group_snapshot: Types::DBClusterGroupSnapshot
       SENSITIVE: []
     end
 
@@ -481,7 +579,9 @@ module Aws::RDS
       attr_accessor engine_lifecycle_support: ::String
       attr_accessor tag_specifications: ::Array[Types::TagSpecification]
       attr_accessor master_user_authentication_type: ("password" | "iam-db-auth")
+      attr_accessor enable_vpc_networking: bool
       attr_accessor with_express_configuration: bool
+      attr_accessor enable_internet_access_gateway: bool
       attr_accessor associated_roles: ::Array[Types::DBClusterAssociatedRole]
       attr_accessor source_region: ::String
       SENSITIVE: [:master_user_password, :pre_signed_url]
@@ -753,6 +853,22 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class CreateDataGroupMessage
+      attr_accessor db_cluster_identifier: ::String
+      attr_accessor data_group_name: ::String
+      attr_accessor kms_key_id: ::String
+      attr_accessor additional_encryption_context: ::Hash[::String, ::String]
+      attr_accessor enable_endpoint: bool
+      attr_accessor data_group_endpoint_name: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateDataGroupResult
+      attr_accessor data_group: Types::DataGroup
+      SENSITIVE: []
+    end
+
     class CreateEventSubscriptionMessage
       attr_accessor subscription_name: ::String
       attr_accessor sns_topic_arn: ::String
@@ -796,6 +912,7 @@ module Aws::RDS
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor data_filter: ::String
       attr_accessor description: ::String
+      attr_accessor data_rules: ::String
       SENSITIVE: []
     end
 
@@ -971,6 +1088,10 @@ module Aws::RDS
       attr_accessor engine_lifecycle_support: ::String
       attr_accessor vpc_networking_enabled: bool
       attr_accessor internet_access_gateway_enabled: bool
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor db_cluster_group_upgrade_wave: ::Integer
+      attr_accessor custom_data_group_present: bool
+      attr_accessor data_group_domain_identifier: ::String
       SENSITIVE: []
     end
 
@@ -1012,6 +1133,7 @@ module Aws::RDS
       attr_accessor storage_throughput: ::Integer
       attr_accessor aws_backup_recovery_point_arn: ::String
       attr_accessor tag_list: ::Array[Types::Tag]
+      attr_accessor custom_data_group_present: bool
       SENSITIVE: []
     end
 
@@ -1082,6 +1204,119 @@ module Aws::RDS
     end
 
     class DBClusterEndpointQuotaExceededFault < Aws::EmptyStructure
+    end
+
+    class DBClusterGroup
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor db_cluster_group_resource_id: ::String
+      attr_accessor db_cluster_group_arn: ::String
+      attr_accessor status: ("creating" | "available" | "deleting" | "modifying" | "incompatible-restore")
+      attr_accessor engine: ::String
+      attr_accessor min_engine_version: ::String
+      attr_accessor max_engine_version: ::String
+      attr_accessor pending_modified_values: Types::DBClusterGroupPendingModifiedValues
+      attr_accessor preferred_maintenance_window: ::String
+      attr_accessor copy_tags_to_snapshot: bool
+      attr_accessor preferred_backup_window: ::String
+      attr_accessor backup_retention_period: ::Integer
+      attr_accessor earliest_restorable_time: ::Time
+      attr_accessor latest_restorable_time: ::Time
+      attr_accessor db_cluster_group_create_time: ::Time
+      attr_accessor deletion_protection: bool
+      attr_accessor routing_enabled: bool
+      attr_accessor routing_endpoint_configuration_info: Types::RoutingEndpointConfigurationInfo
+      attr_accessor tag_list: ::Array[Types::Tag]
+      attr_accessor db_cluster_group_members: ::Array[Types::DBClusterGroupMember]
+      attr_accessor admin_username: ::String
+      SENSITIVE: []
+    end
+
+    class DBClusterGroupAlreadyExistsFault < Aws::EmptyStructure
+    end
+
+    class DBClusterGroupAutomatedBackup
+      attr_accessor engine: ("aurora-postgresql" | "aurora-mysql")
+      attr_accessor db_cluster_group_automated_backup_arn: ::String
+      attr_accessor db_cluster_group_arn: ::String
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor db_cluster_group_resource_id: ::String
+      attr_accessor restore_window: Types::RestoreWindow
+      attr_accessor region: ::String
+      attr_accessor status: ("active" | "retained" | "deleting" | "creating")
+      attr_accessor backup_retention_period: ::Integer
+      attr_accessor preferred_backup_window: ::String
+      attr_accessor db_cluster_group_create_time: ::Time
+      attr_accessor tag_list: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class DBClusterGroupAutomatedBackupMember
+      attr_accessor db_cluster_identifier: ::String
+      attr_accessor db_cluster_resource_id: ::String
+      attr_accessor kms_key_id: ::String
+      attr_accessor storage_encryption_type: ("none" | "sse-kms" | "sse-rds")
+      attr_accessor enable_iam_database_authentication: bool
+      attr_accessor engine_version: ::String
+      attr_accessor membership_interval: Types::MembershipInterval
+      SENSITIVE: []
+    end
+
+    class DBClusterGroupAutomatedBackupNotFoundFault < Aws::EmptyStructure
+    end
+
+    class DBClusterGroupMember
+      attr_accessor db_cluster_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DBClusterGroupMemberQuotaExceededFault < Aws::EmptyStructure
+    end
+
+    class DBClusterGroupMemberSnapshot
+      attr_accessor db_cluster_identifier: ::String
+      attr_accessor db_cluster_resource_id: ::String
+      attr_accessor kms_key_id: ::String
+      attr_accessor engine_version: ::String
+      attr_accessor storage_encryption_type: ("none" | "sse-kms" | "sse-rds")
+      SENSITIVE: []
+    end
+
+    class DBClusterGroupNotFoundFault < Aws::EmptyStructure
+    end
+
+    class DBClusterGroupPendingModifiedValues
+      attr_accessor engine_version: ::String
+      SENSITIVE: []
+    end
+
+    class DBClusterGroupQuotaExceededFault < Aws::EmptyStructure
+    end
+
+    class DBClusterGroupSnapshot
+      attr_accessor db_cluster_group_snapshot_identifier: ::String
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor db_cluster_group_resource_id: ::String
+      attr_accessor db_cluster_group_snapshot_arn: ::String
+      attr_accessor snapshot_type: ("manual" | "automated" | "awsbackup")
+      attr_accessor snapshot_create_time: ::Time
+      attr_accessor engine: ("aurora-postgresql" | "aurora-mysql")
+      attr_accessor status: ("available" | "creating" | "deleting" | "failed")
+      attr_accessor snapshot_database_time: ::Time
+      attr_accessor db_cluster_group_member_snapshots: ::Array[Types::DBClusterGroupMemberSnapshot]
+      attr_accessor backup_retention_period: ::Integer
+      attr_accessor preferred_backup_window: ::String
+      attr_accessor admin_username: ::String
+      attr_accessor tag_list: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class DBClusterGroupSnapshotAlreadyExistsFault < Aws::EmptyStructure
+    end
+
+    class DBClusterGroupSnapshotNotFoundFault < Aws::EmptyStructure
+    end
+
+    class DBClusterGroupSnapshotQuotaExceededFault < Aws::EmptyStructure
     end
 
     class DBClusterMember
@@ -1184,6 +1419,7 @@ module Aws::RDS
       attr_accessor storage_throughput: ::Integer
       attr_accessor db_cluster_resource_id: ::String
       attr_accessor db_system_id: ::String
+      attr_accessor custom_data_group_present: bool
       SENSITIVE: []
     end
 
@@ -1200,6 +1436,21 @@ module Aws::RDS
       attr_accessor db_cluster_snapshot_identifier: ::String
       attr_accessor db_cluster_snapshot_attributes: ::Array[Types::DBClusterSnapshotAttribute]
       SENSITIVE: []
+    end
+
+    class DBClusterSnapshotDataGroup
+      attr_accessor db_cluster_snapshot_identifier: ::String
+      attr_accessor db_cluster_identifier: ::String
+      attr_accessor data_group_name: ::String
+      attr_accessor data_group_identifier: ::String
+      attr_accessor db_cluster_snapshot_create_time: ::Time
+      attr_accessor kms_key_id: ::String
+      attr_accessor additional_encryption_context: ::Hash[::String, ::String]
+      attr_accessor storage_encryption_type: ("none" | "sse-kms" | "sse-rds")
+      SENSITIVE: []
+    end
+
+    class DBClusterSnapshotDataGroupNotFoundFault < Aws::EmptyStructure
     end
 
     class DBClusterSnapshotMessage
@@ -1256,7 +1507,9 @@ module Aws::RDS
       attr_accessor supported_ca_certificate_identifiers: ::Array[::String]
       attr_accessor supports_local_write_forwarding: bool
       attr_accessor supports_integrations: bool
+      attr_accessor supports_data_groups: bool
       attr_accessor serverless_v2_features_support: Types::ServerlessV2FeaturesSupport
+      attr_accessor supports_db_cluster_group: bool
       SENSITIVE: []
     end
 
@@ -1274,6 +1527,7 @@ module Aws::RDS
       attr_accessor master_username: ::String
       attr_accessor db_name: ::String
       attr_accessor endpoint: Types::Endpoint
+      attr_accessor primary_endpoint: Types::PrimaryEndpoint
       attr_accessor allocated_storage: ::Integer
       attr_accessor instance_create_time: ::Time
       attr_accessor preferred_backup_window: ::String
@@ -1361,6 +1615,7 @@ module Aws::RDS
       attr_accessor storage_operation_status: ::String
       attr_accessor storage_operation_percent_progress: ::Integer
       attr_accessor db_capacity_reservation_identifier: ::String
+      attr_accessor vpc_networking_enabled: bool
       SENSITIVE: []
     end
 
@@ -1823,6 +2078,62 @@ module Aws::RDS
     class DBUpgradeDependencyFailureFault < Aws::EmptyStructure
     end
 
+    class DataGroup
+      attr_accessor db_cluster_identifier: ::String
+      attr_accessor target_db_cluster_identifier: ::String
+      attr_accessor data_group_name: ::String
+      attr_accessor data_group_identifier: ::String
+      attr_accessor data_group_arn: ::String
+      attr_accessor kms_key_id: ::String
+      attr_accessor additional_encryption_context: ::Hash[::String, ::String]
+      attr_accessor status: ("creating" | "create-failed" | "active" | "inaccessible-encryption-credentials" | "preparing-for-move" | "cancelling-move" | "ready-to-move" | "move-in-progress" | "deleting" | "restoring" | "modifying")
+      attr_accessor endpoint: ::String
+      attr_accessor reader_endpoint: ::String
+      attr_accessor hosted_zone_id: ::String
+      attr_accessor tag_list: ::Array[Types::Tag]
+      attr_accessor data_group_create_time: ::Time
+      attr_accessor storage_encryption_type: ("none" | "sse-kms" | "sse-rds")
+      SENSITIVE: []
+    end
+
+    class DataGroupEndpointAlreadyExistsFault < Aws::EmptyStructure
+    end
+
+    class DataGroupEndpointNameRequiredFault < Aws::EmptyStructure
+    end
+
+    class DataGroupEndpointQuotaExceededFault < Aws::EmptyStructure
+    end
+
+    class DataGroupNameInUseFault < Aws::EmptyStructure
+    end
+
+    class DataGroupNotFoundFault < Aws::EmptyStructure
+    end
+
+    class DataGroupQuotaExceededFault < Aws::EmptyStructure
+    end
+
+    class DataGroupRestoreConfiguration
+      attr_accessor data_group_identifier: ::String
+      attr_accessor additional_encryption_context: ::Hash[::String, ::String]
+      attr_accessor kms_key_id: ::String
+      SENSITIVE: []
+    end
+
+    class DataGroupRestoreWindow
+      attr_accessor data_group_identifier: ::String
+      attr_accessor db_cluster_automated_backups_arn: ::String
+      attr_accessor kms_key_id: ::String
+      attr_accessor storage_encryption_type: ("none" | "sse-kms" | "sse-rds")
+      attr_accessor additional_encryption_context: ::Hash[::String, ::String]
+      attr_accessor restore_window: Types::RestoreWindow
+      SENSITIVE: []
+    end
+
+    class DataGroupRestoreWindowNotFoundFault < Aws::EmptyStructure
+    end
+
     class DeleteBlueGreenDeploymentRequest
       attr_accessor blue_green_deployment_identifier: ::String
       attr_accessor delete_target: bool
@@ -1831,6 +2142,17 @@ module Aws::RDS
 
     class DeleteBlueGreenDeploymentResponse
       attr_accessor blue_green_deployment: Types::BlueGreenDeployment
+      SENSITIVE: []
+    end
+
+    class DeleteBranchMessage
+      attr_accessor branch_name: ::String
+      attr_accessor db_cluster_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteBranchResult
+      attr_accessor branch: Types::Branch
       SENSITIVE: []
     end
 
@@ -1855,11 +2177,43 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class DeleteDBClusterGroupAutomatedBackupMessage
+      attr_accessor db_cluster_group_resource_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteDBClusterGroupAutomatedBackupResult
+      attr_accessor db_cluster_group_automated_backup: Types::DBClusterGroupAutomatedBackup
+      SENSITIVE: []
+    end
+
+    class DeleteDBClusterGroupMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor delete_automated_backups: bool
+      SENSITIVE: []
+    end
+
+    class DeleteDBClusterGroupResult
+      attr_accessor db_cluster_group: Types::DBClusterGroup
+      SENSITIVE: []
+    end
+
+    class DeleteDBClusterGroupSnapshotMessage
+      attr_accessor db_cluster_group_snapshot_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteDBClusterGroupSnapshotResult
+      attr_accessor db_cluster_group_snapshot: Types::DBClusterGroupSnapshot
+      SENSITIVE: []
+    end
+
     class DeleteDBClusterMessage
       attr_accessor db_cluster_identifier: ::String
       attr_accessor skip_final_snapshot: bool
       attr_accessor final_db_snapshot_identifier: ::String
       attr_accessor delete_automated_backups: bool
+      attr_accessor delete_db_instances: bool
       SENSITIVE: []
     end
 
@@ -1957,6 +2311,16 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class DeleteDataGroupMessage
+      attr_accessor data_group_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteDataGroupResult
+      attr_accessor data_group: Types::DataGroup
+      SENSITIVE: []
+    end
+
     class DeleteEventSubscriptionMessage
       attr_accessor subscription_name: ::String
       SENSITIVE: []
@@ -2028,6 +2392,21 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class DescribeBranchesMessage
+      attr_accessor branch_name: ::String
+      attr_accessor db_cluster_identifier: ::String
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor marker: ::String
+      attr_accessor max_records: ::Integer
+      SENSITIVE: []
+    end
+
+    class DescribeBranchesResponse
+      attr_accessor branches: ::Array[Types::Branch]
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
     class DescribeCertificatesMessage
       attr_accessor certificate_identifier: ::String
       attr_accessor filters: ::Array[Types::Filter]
@@ -2077,6 +2456,67 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class DescribeDBClusterGroupAutomatedBackupMembersMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor db_cluster_group_resource_id: ::String
+      attr_accessor db_cluster_resource_id: ::String
+      attr_accessor restore_to_time: ::Time
+      attr_accessor max_records: ::Integer
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeDBClusterGroupAutomatedBackupMembersResponse
+      attr_accessor db_cluster_group_automated_backup_members: ::Array[Types::DBClusterGroupAutomatedBackupMember]
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeDBClusterGroupAutomatedBackupsMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor db_cluster_group_resource_id: ::String
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_records: ::Integer
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeDBClusterGroupAutomatedBackupsResponse
+      attr_accessor db_cluster_group_automated_backups: ::Array[Types::DBClusterGroupAutomatedBackup]
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeDBClusterGroupSnapshotsMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor db_cluster_group_snapshot_identifier: ::String
+      attr_accessor snapshot_type: ("manual" | "automated" | "awsbackup")
+      attr_accessor max_records: ::Integer
+      attr_accessor marker: ::String
+      attr_accessor filters: ::Array[Types::Filter]
+      SENSITIVE: []
+    end
+
+    class DescribeDBClusterGroupSnapshotsResponse
+      attr_accessor db_cluster_group_snapshots: ::Array[Types::DBClusterGroupSnapshot]
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeDBClusterGroupsMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_records: ::Integer
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeDBClusterGroupsResponse
+      attr_accessor db_cluster_groups: ::Array[Types::DBClusterGroup]
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
     class DescribeDBClusterParameterGroupsMessage
       attr_accessor db_cluster_parameter_group_name: ::String
       attr_accessor filters: ::Array[Types::Filter]
@@ -2101,6 +2541,20 @@ module Aws::RDS
 
     class DescribeDBClusterSnapshotAttributesResult
       attr_accessor db_cluster_snapshot_attributes_result: Types::DBClusterSnapshotAttributesResult
+      SENSITIVE: []
+    end
+
+    class DescribeDBClusterSnapshotDataGroupsMessage
+      attr_accessor db_cluster_snapshot_identifier: ::String
+      attr_accessor data_group_identifier: ::String
+      attr_accessor max_records: ::Integer
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeDBClusterSnapshotDataGroupsResponse
+      attr_accessor db_cluster_snapshot_data_groups: ::Array[Types::DBClusterSnapshotDataGroup]
+      attr_accessor marker: ::String
       SENSITIVE: []
     end
 
@@ -2346,6 +2800,36 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class DescribeDataGroupRestoreWindowsMessage
+      attr_accessor data_group_identifier: ::String
+      attr_accessor db_cluster_automated_backups_arn: ::String
+      attr_accessor restore_to_time: ::Time
+      attr_accessor max_records: ::Integer
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeDataGroupRestoreWindowsResponse
+      attr_accessor data_group_restore_windows: ::Array[Types::DataGroupRestoreWindow]
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeDataGroupsMessage
+      attr_accessor data_group_identifier: ::String
+      attr_accessor db_cluster_identifier: ::String
+      attr_accessor filters: ::Array[Types::Filter]
+      attr_accessor max_records: ::Integer
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeDataGroupsResponse
+      attr_accessor data_groups: ::Array[Types::DataGroup]
+      attr_accessor marker: ::String
+      SENSITIVE: []
+    end
+
     class DescribeEngineDefaultClusterParametersMessage
       attr_accessor db_parameter_group_family: ::String
       attr_accessor filters: ::Array[Types::Filter]
@@ -2388,7 +2872,7 @@ module Aws::RDS
 
     class DescribeEventsMessage
       attr_accessor source_identifier: ::String
-      attr_accessor source_type: ("db-instance" | "db-parameter-group" | "db-security-group" | "db-snapshot" | "db-cluster" | "db-cluster-snapshot" | "custom-engine-version" | "db-proxy" | "blue-green-deployment" | "db-shard-group" | "zero-etl")
+      attr_accessor source_type: ("db-instance" | "db-parameter-group" | "db-security-group" | "db-snapshot" | "db-cluster" | "db-cluster-snapshot" | "custom-engine-version" | "db-proxy" | "blue-green-deployment" | "db-shard-group" | "zero-etl" | "db-cluster-group" | "integration-s3tables" | "db-cluster-group-snapshot" | "data-group")
       attr_accessor start_time: ::Time
       attr_accessor end_time: ::Time
       attr_accessor duration: ::Integer
@@ -2627,7 +3111,7 @@ module Aws::RDS
 
     class Event
       attr_accessor source_identifier: ::String
-      attr_accessor source_type: ("db-instance" | "db-parameter-group" | "db-security-group" | "db-snapshot" | "db-cluster" | "db-cluster-snapshot" | "custom-engine-version" | "db-proxy" | "blue-green-deployment" | "db-shard-group" | "zero-etl")
+      attr_accessor source_type: ("db-instance" | "db-parameter-group" | "db-security-group" | "db-snapshot" | "db-cluster" | "db-cluster-snapshot" | "custom-engine-version" | "db-proxy" | "blue-green-deployment" | "db-shard-group" | "zero-etl" | "db-cluster-group" | "integration-s3tables" | "db-cluster-group-snapshot" | "data-group")
       attr_accessor message: ::String
       attr_accessor event_categories: ::Array[::String]
       attr_accessor date: ::Time
@@ -2806,6 +3290,9 @@ module Aws::RDS
     class InsufficientAvailableIPsInSubnetFault < Aws::EmptyStructure
     end
 
+    class InsufficientCapacityFault < Aws::EmptyStructure
+    end
+
     class InsufficientDBClusterCapacityFault < Aws::EmptyStructure
     end
 
@@ -2824,10 +3311,14 @@ module Aws::RDS
       attr_accessor additional_encryption_context: ::Hash[::String, ::String]
       attr_accessor status: ("creating" | "active" | "modifying" | "failed" | "deleting" | "syncing" | "needs_attention")
       attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor error_message: ::String
+      attr_accessor integration_create_time: ::Time
       attr_accessor data_filter: ::String
       attr_accessor description: ::String
+      attr_accessor data_rules: ::String
       attr_accessor create_time: ::Time
       attr_accessor errors: ::Array[Types::IntegrationError]
+      attr_accessor statistics: Types::IntegrationStatistics
       SENSITIVE: []
     end
 
@@ -2849,7 +3340,21 @@ module Aws::RDS
     class IntegrationQuotaExceededFault < Aws::EmptyStructure
     end
 
+    class IntegrationStatistics
+      attr_accessor replication_lag_milliseconds: ::Integer
+      attr_accessor tables_replicating: ::Integer
+      attr_accessor tables_errored: ::Integer
+      attr_accessor tables_dropped: ::Integer
+      SENSITIVE: []
+    end
+
     class InvalidBlueGreenDeploymentStateFault < Aws::EmptyStructure
+    end
+
+    class InvalidBranchSourceFault < Aws::EmptyStructure
+    end
+
+    class InvalidBranchStateFault < Aws::EmptyStructure
     end
 
     class InvalidCustomDBEngineVersionStateFault < Aws::EmptyStructure
@@ -2865,6 +3370,15 @@ module Aws::RDS
     end
 
     class InvalidDBClusterEndpointStateFault < Aws::EmptyStructure
+    end
+
+    class InvalidDBClusterGroupAutomatedBackupStateFault < Aws::EmptyStructure
+    end
+
+    class InvalidDBClusterGroupSnapshotStateFault < Aws::EmptyStructure
+    end
+
+    class InvalidDBClusterGroupStateFault < Aws::EmptyStructure
     end
 
     class InvalidDBClusterSnapshotStateFault < Aws::EmptyStructure
@@ -2904,6 +3418,9 @@ module Aws::RDS
     end
 
     class InvalidDBSubnetStateFault < Aws::EmptyStructure
+    end
+
+    class InvalidDataGroupStateFault < Aws::EmptyStructure
     end
 
     class InvalidEventSubscriptionStateFault < Aws::EmptyStructure
@@ -2970,6 +3487,30 @@ module Aws::RDS
     end
 
     class MaxDBShardGroupLimitReached < Aws::EmptyStructure
+    end
+
+    class MemberClusterOverride
+      attr_accessor source_db_cluster_resource_id: ::String
+      attr_accessor db_cluster_identifier: ::String
+      attr_accessor provisioning_configuration: Types::MemberClusterProvisioningConfiguration
+      SENSITIVE: []
+    end
+
+    class MemberClusterProvisioningConfiguration
+      attr_accessor copy_tags_to_snapshot: bool
+      attr_accessor db_subnet_group_name: ::String
+      attr_accessor deletion_protection: bool
+      attr_accessor engine_lifecycle_support: ::String
+      attr_accessor kms_key_id: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      SENSITIVE: []
+    end
+
+    class MembershipInterval
+      attr_accessor start: ::Time
+      attr_accessor end: ::Time
+      SENSITIVE: []
     end
 
     class Metric
@@ -3072,6 +3613,27 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class ModifyDBClusterGroupMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor preferred_maintenance_window: ::String
+      attr_accessor preferred_backup_window: ::String
+      attr_accessor backup_retention_period: ::Integer
+      attr_accessor copy_tags_to_snapshot: bool
+      attr_accessor deletion_protection: bool
+      attr_accessor enable_routing: bool
+      attr_accessor routing_endpoint_configuration: Types::RoutingEndpointConfiguration
+      attr_accessor engine_version: ::String
+      attr_accessor apply_immediately: bool
+      attr_accessor admin_username: ::String
+      attr_accessor admin_user_password: ::String
+      SENSITIVE: [:admin_user_password]
+    end
+
+    class ModifyDBClusterGroupResult
+      attr_accessor db_cluster_group: Types::DBClusterGroup
+      SENSITIVE: []
+    end
+
     class ModifyDBClusterMessage
       attr_accessor db_cluster_identifier: ::String
       attr_accessor new_db_cluster_identifier: ::String
@@ -3121,6 +3683,10 @@ module Aws::RDS
       attr_accessor ca_certificate_identifier: ::String
       attr_accessor master_user_authentication_type: ("password" | "iam-db-auth")
       attr_accessor engine_lifecycle_support: ::String
+      attr_accessor enable_internet_access_gateway: bool
+      attr_accessor enable_vpc_networking: bool
+      attr_accessor db_subnet_group_name: ::String
+      attr_accessor db_cluster_group_upgrade_wave: ::Integer
       SENSITIVE: [:master_user_password]
     end
 
@@ -3325,6 +3891,18 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class ModifyDataGroupMessage
+      attr_accessor data_group_identifier: ::String
+      attr_accessor enable_endpoint: bool
+      attr_accessor data_group_endpoint_name: ::String
+      SENSITIVE: []
+    end
+
+    class ModifyDataGroupResult
+      attr_accessor data_group: Types::DataGroup
+      SENSITIVE: []
+    end
+
     class ModifyEventSubscriptionMessage
       attr_accessor subscription_name: ::String
       attr_accessor sns_topic_arn: ::String
@@ -3358,6 +3936,7 @@ module Aws::RDS
       attr_accessor integration_name: ::String
       attr_accessor data_filter: ::String
       attr_accessor description: ::String
+      attr_accessor data_rules: ::String
       SENSITIVE: []
     end
 
@@ -3387,6 +3966,18 @@ module Aws::RDS
 
     class ModifyTenantDatabaseResult
       attr_accessor tenant_database: Types::TenantDatabase
+      SENSITIVE: []
+    end
+
+    class MoveDataGroupMessage
+      attr_accessor data_group_identifier: ::String
+      attr_accessor move_operation: ("prepare-move" | "execute-move" | "cancel-move")
+      attr_accessor target_db_cluster_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class MoveDataGroupResult
+      attr_accessor data_group: Types::DataGroup
       SENSITIVE: []
     end
 
@@ -3552,6 +4143,7 @@ module Aws::RDS
       attr_accessor supports_additional_storage_volumes: bool
       attr_accessor supports_http_endpoint: bool
       attr_accessor available_additional_storage_volumes_options: ::Array[Types::AvailableAdditionalStorageVolumesOption]
+      attr_accessor supports_db_cluster_group: bool
       SENSITIVE: []
     end
 
@@ -3653,6 +4245,12 @@ module Aws::RDS
     end
 
     class PointInTimeRestoreNotEnabledFault < Aws::EmptyStructure
+    end
+
+    class PrimaryEndpoint
+      attr_accessor address: ::String
+      attr_accessor hosted_zone_id: ::String
+      SENSITIVE: []
     end
 
     class ProcessorFeature
@@ -3786,6 +4384,12 @@ module Aws::RDS
 
     class RegisterDBProxyTargetsResponse
       attr_accessor db_proxy_targets: ::Array[Types::DBProxyTarget]
+      SENSITIVE: []
+    end
+
+    class RemoveDBClusterFromDBClusterGroupMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor db_cluster_identifier: ::String
       SENSITIVE: []
     end
 
@@ -4002,11 +4606,63 @@ module Aws::RDS
       attr_accessor enable_vpc_networking: bool
       attr_accessor enable_internet_access_gateway: bool
       attr_accessor associated_roles: ::Array[Types::DBClusterAssociatedRole]
+      attr_accessor data_group_restore_configurations: ::Array[Types::DataGroupRestoreConfiguration]
       SENSITIVE: []
     end
 
     class RestoreDBClusterFromSnapshotResult
       attr_accessor db_cluster: Types::DBCluster
+      SENSITIVE: []
+    end
+
+    class RestoreDBClusterGroupFromSnapshotMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor member_cluster_provisioning_configuration: Types::MemberClusterProvisioningConfiguration
+      attr_accessor member_cluster_overrides: ::Array[Types::MemberClusterOverride]
+      attr_accessor preferred_maintenance_window: ::String
+      attr_accessor copy_tags_to_snapshot: bool
+      attr_accessor preferred_backup_window: ::String
+      attr_accessor backup_retention_period: ::Integer
+      attr_accessor deletion_protection: bool
+      attr_accessor enable_routing: bool
+      attr_accessor routing_endpoint_configuration: Types::RoutingEndpointConfiguration
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      attr_accessor admin_username: ::String
+      attr_accessor admin_user_password: ::String
+      attr_accessor db_cluster_group_snapshot_identifier: ::String
+      SENSITIVE: [:admin_user_password]
+    end
+
+    class RestoreDBClusterGroupFromSnapshotResult
+      attr_accessor db_cluster_group: Types::DBClusterGroup
+      SENSITIVE: []
+    end
+
+    class RestoreDBClusterGroupToPointInTimeMessage
+      attr_accessor db_cluster_group_identifier: ::String
+      attr_accessor member_cluster_provisioning_configuration: Types::MemberClusterProvisioningConfiguration
+      attr_accessor member_cluster_overrides: ::Array[Types::MemberClusterOverride]
+      attr_accessor preferred_maintenance_window: ::String
+      attr_accessor copy_tags_to_snapshot: bool
+      attr_accessor preferred_backup_window: ::String
+      attr_accessor backup_retention_period: ::Integer
+      attr_accessor deletion_protection: bool
+      attr_accessor enable_routing: bool
+      attr_accessor routing_endpoint_configuration: Types::RoutingEndpointConfiguration
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor tag_specifications: ::Array[Types::TagSpecification]
+      attr_accessor admin_username: ::String
+      attr_accessor admin_user_password: ::String
+      attr_accessor source_db_cluster_group_identifier: ::String
+      attr_accessor source_db_cluster_group_resource_id: ::String
+      attr_accessor restore_to_time: ::Time
+      attr_accessor use_latest_restorable_time: bool
+      SENSITIVE: [:admin_user_password]
+    end
+
+    class RestoreDBClusterGroupToPointInTimeResult
+      attr_accessor db_cluster_group: Types::DBClusterGroup
       SENSITIVE: []
     end
 
@@ -4052,6 +4708,7 @@ module Aws::RDS
       attr_accessor enable_vpc_networking: bool
       attr_accessor enable_internet_access_gateway: bool
       attr_accessor associated_roles: ::Array[Types::DBClusterAssociatedRole]
+      attr_accessor data_group_restore_configurations: ::Array[Types::DataGroupRestoreConfiguration]
       SENSITIVE: []
     end
 
@@ -4250,6 +4907,13 @@ module Aws::RDS
       SENSITIVE: []
     end
 
+    class ResyncIntegrationMessage
+      attr_accessor integration_identifier: ::String
+      attr_accessor tables: ::Array[::String]
+      attr_accessor full_resync: bool
+      SENSITIVE: []
+    end
+
     class RevokeDBSecurityGroupIngressMessage
       attr_accessor db_security_group_name: ::String
       attr_accessor cidrip: ::String
@@ -4261,6 +4925,27 @@ module Aws::RDS
 
     class RevokeDBSecurityGroupIngressResult
       attr_accessor db_security_group: Types::DBSecurityGroup
+      SENSITIVE: []
+    end
+
+    class RoutingEndpointConfiguration
+      attr_accessor vpc_subnet_ids: ::Array[::String]
+      attr_accessor vpc_security_group_ids: ::Array[::String]
+      attr_accessor network_type: ("IPV4" | "IPV6" | "DUAL")
+      attr_accessor parameters: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class RoutingEndpointConfigurationInfo
+      attr_accessor vpc_subnet_ids: ::Array[::String]
+      attr_accessor vpc_security_group_ids: ::Array[::String]
+      attr_accessor network_type: ("IPV4" | "IPV6" | "DUAL")
+      attr_accessor status: ("available" | "modifying" | "incompatible-network" | "insufficient-resource-limits" | "creating" | "deleting")
+      attr_accessor endpoint: ::String
+      attr_accessor reader_endpoint: ::String
+      attr_accessor port: ::Integer
+      attr_accessor vpc_id: ::String
+      attr_accessor parameters: ::Hash[::String, ::String]
       SENSITIVE: []
     end
 
@@ -4639,6 +5324,7 @@ module Aws::RDS
       attr_accessor supports_limitless_database: bool
       attr_accessor supports_local_write_forwarding: bool
       attr_accessor supports_integrations: bool
+      attr_accessor supports_data_groups: bool
       SENSITIVE: []
     end
 

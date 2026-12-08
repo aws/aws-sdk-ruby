@@ -102,6 +102,8 @@ module Aws::Backup
     CreateFrameworkOutput = Shapes::StructureShape.new(name: 'CreateFrameworkOutput')
     CreateLegalHoldInput = Shapes::StructureShape.new(name: 'CreateLegalHoldInput')
     CreateLegalHoldOutput = Shapes::StructureShape.new(name: 'CreateLegalHoldOutput')
+    CreateLocalBackupVaultInput = Shapes::StructureShape.new(name: 'CreateLocalBackupVaultInput')
+    CreateLocalBackupVaultOutput = Shapes::StructureShape.new(name: 'CreateLocalBackupVaultOutput')
     CreateLogicallyAirGappedBackupVaultInput = Shapes::StructureShape.new(name: 'CreateLogicallyAirGappedBackupVaultInput')
     CreateLogicallyAirGappedBackupVaultOutput = Shapes::StructureShape.new(name: 'CreateLogicallyAirGappedBackupVaultOutput')
     CreateReportPlanInput = Shapes::StructureShape.new(name: 'CreateReportPlanInput')
@@ -300,6 +302,7 @@ module Aws::Backup
     ListTagsOutput = Shapes::StructureShape.new(name: 'ListTagsOutput')
     ListTieringConfigurationsInput = Shapes::StructureShape.new(name: 'ListTieringConfigurationsInput')
     ListTieringConfigurationsOutput = Shapes::StructureShape.new(name: 'ListTieringConfigurationsOutput')
+    LocalBackupConfiguration = Shapes::StructureShape.new(name: 'LocalBackupConfiguration')
     Long = Shapes::IntegerShape.new(name: 'Long')
     MalwareScanner = Shapes::StringShape.new(name: 'MalwareScanner')
     MaxFrameworkInputs = Shapes::IntegerShape.new(name: 'MaxFrameworkInputs')
@@ -342,6 +345,7 @@ module Aws::Backup
     ReportPlanList = Shapes::ListShape.new(name: 'ReportPlanList')
     ReportPlanName = Shapes::StringShape.new(name: 'ReportPlanName')
     ReportSetting = Shapes::StructureShape.new(name: 'ReportSetting')
+    ReportsInS3Configuration = Shapes::StructureShape.new(name: 'ReportsInS3Configuration')
     RequesterComment = Shapes::StringShape.new(name: 'RequesterComment')
     ResourceArn = Shapes::StringShape.new(name: 'ResourceArn')
     ResourceArns = Shapes::ListShape.new(name: 'ResourceArns')
@@ -352,6 +356,7 @@ module Aws::Backup
     ResourceType = Shapes::StringShape.new(name: 'ResourceType')
     ResourceTypeList = Shapes::ListShape.new(name: 'ResourceTypeList')
     ResourceTypeManagementPreference = Shapes::MapShape.new(name: 'ResourceTypeManagementPreference')
+    ResourceTypeOptInIncremental = Shapes::MapShape.new(name: 'ResourceTypeOptInIncremental')
     ResourceTypeOptInPreference = Shapes::MapShape.new(name: 'ResourceTypeOptInPreference')
     ResourceTypes = Shapes::ListShape.new(name: 'ResourceTypes')
     RestoreAccessBackupVaultList = Shapes::ListShape.new(name: 'RestoreAccessBackupVaultList')
@@ -382,6 +387,8 @@ module Aws::Backup
     RestoreValidationStatus = Shapes::StringShape.new(name: 'RestoreValidationStatus')
     RevokeRestoreAccessBackupVaultInput = Shapes::StructureShape.new(name: 'RevokeRestoreAccessBackupVaultInput')
     RuleExecutionType = Shapes::StringShape.new(name: 'RuleExecutionType')
+    S3BucketName = Shapes::StringShape.new(name: 'S3BucketName')
+    S3KeyPrefix = Shapes::StringShape.new(name: 'S3KeyPrefix')
     ScanAction = Shapes::StructureShape.new(name: 'ScanAction')
     ScanActions = Shapes::ListShape.new(name: 'ScanActions')
     ScanFinding = Shapes::StringShape.new(name: 'ScanFinding')
@@ -595,6 +602,7 @@ module Aws::Backup
     BackupRule.add_member(:schedule_expression_timezone, Shapes::ShapeRef.new(shape: Timezone, location_name: "ScheduleExpressionTimezone"))
     BackupRule.add_member(:index_actions, Shapes::ShapeRef.new(shape: IndexActions, location_name: "IndexActions"))
     BackupRule.add_member(:scan_actions, Shapes::ShapeRef.new(shape: ScanActions, location_name: "ScanActions"))
+    BackupRule.add_member(:local_backup_configuration, Shapes::ShapeRef.new(shape: LocalBackupConfiguration, location_name: "LocalBackupConfiguration"))
     BackupRule.struct_class = Types::BackupRule
 
     BackupRuleInput.add_member(:rule_name, Shapes::ShapeRef.new(shape: BackupRuleName, required: true, location_name: "RuleName"))
@@ -610,6 +618,7 @@ module Aws::Backup
     BackupRuleInput.add_member(:schedule_expression_timezone, Shapes::ShapeRef.new(shape: Timezone, location_name: "ScheduleExpressionTimezone"))
     BackupRuleInput.add_member(:index_actions, Shapes::ShapeRef.new(shape: IndexActions, location_name: "IndexActions"))
     BackupRuleInput.add_member(:scan_actions, Shapes::ShapeRef.new(shape: ScanActions, location_name: "ScanActions"))
+    BackupRuleInput.add_member(:local_backup_configuration, Shapes::ShapeRef.new(shape: LocalBackupConfiguration, location_name: "LocalBackupConfiguration"))
     BackupRuleInput.struct_class = Types::BackupRuleInput
 
     BackupRules.member = Shapes::ShapeRef.new(shape: BackupRule)
@@ -651,6 +660,7 @@ module Aws::Backup
     BackupVaultListMember.add_member(:max_retention_days, Shapes::ShapeRef.new(shape: Long, location_name: "MaxRetentionDays"))
     BackupVaultListMember.add_member(:lock_date, Shapes::ShapeRef.new(shape: timestamp, location_name: "LockDate"))
     BackupVaultListMember.add_member(:encryption_key_type, Shapes::ShapeRef.new(shape: EncryptionKeyType, location_name: "EncryptionKeyType"))
+    BackupVaultListMember.add_member(:appliance_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "ApplianceArn"))
     BackupVaultListMember.struct_class = Types::BackupVaultListMember
 
     CalculatedLifecycle.add_member(:move_to_cold_storage_at, Shapes::ShapeRef.new(shape: timestamp, location_name: "MoveToColdStorageAt"))
@@ -822,6 +832,18 @@ module Aws::Backup
     CreateLegalHoldOutput.add_member(:creation_date, Shapes::ShapeRef.new(shape: timestamp, location_name: "CreationDate"))
     CreateLegalHoldOutput.add_member(:recovery_point_selection, Shapes::ShapeRef.new(shape: RecoveryPointSelection, location_name: "RecoveryPointSelection"))
     CreateLegalHoldOutput.struct_class = Types::CreateLegalHoldOutput
+
+    CreateLocalBackupVaultInput.add_member(:appliance_arn, Shapes::ShapeRef.new(shape: string, required: true, location_name: "ApplianceArn"))
+    CreateLocalBackupVaultInput.add_member(:backup_vault_name, Shapes::ShapeRef.new(shape: BackupVaultName, required: true, location: "uri", location_name: "backupVaultName"))
+    CreateLocalBackupVaultInput.add_member(:backup_vault_tags, Shapes::ShapeRef.new(shape: Tags, location_name: "BackupVaultTags"))
+    CreateLocalBackupVaultInput.add_member(:encryption_key_arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "EncryptionKeyArn"))
+    CreateLocalBackupVaultInput.add_member(:creator_request_id, Shapes::ShapeRef.new(shape: string, location_name: "CreatorRequestId", metadata: {"idempotencyToken" => true}))
+    CreateLocalBackupVaultInput.struct_class = Types::CreateLocalBackupVaultInput
+
+    CreateLocalBackupVaultOutput.add_member(:backup_vault_name, Shapes::ShapeRef.new(shape: BackupVaultName, location_name: "BackupVaultName"))
+    CreateLocalBackupVaultOutput.add_member(:backup_vault_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "BackupVaultArn"))
+    CreateLocalBackupVaultOutput.add_member(:creation_date, Shapes::ShapeRef.new(shape: timestamp, location_name: "CreationDate"))
+    CreateLocalBackupVaultOutput.struct_class = Types::CreateLocalBackupVaultOutput
 
     CreateLogicallyAirGappedBackupVaultInput.add_member(:backup_vault_name, Shapes::ShapeRef.new(shape: BackupVaultName, required: true, location: "uri", location_name: "backupVaultName"))
     CreateLogicallyAirGappedBackupVaultInput.add_member(:backup_vault_tags, Shapes::ShapeRef.new(shape: Tags, location_name: "BackupVaultTags"))
@@ -1005,6 +1027,7 @@ module Aws::Backup
     DescribeBackupJobOutput.add_member(:resource_name, Shapes::ShapeRef.new(shape: string, location_name: "ResourceName"))
     DescribeBackupJobOutput.add_member(:initiation_date, Shapes::ShapeRef.new(shape: timestamp, location_name: "InitiationDate"))
     DescribeBackupJobOutput.add_member(:message_category, Shapes::ShapeRef.new(shape: string, location_name: "MessageCategory"))
+    DescribeBackupJobOutput.add_member(:job_status_code, Shapes::ShapeRef.new(shape: string, location_name: "JobStatusCode"))
     DescribeBackupJobOutput.struct_class = Types::DescribeBackupJobOutput
 
     DescribeBackupVaultInput.add_member(:backup_vault_name, Shapes::ShapeRef.new(shape: string, required: true, location: "uri", location_name: "backupVaultName"))
@@ -1028,6 +1051,7 @@ module Aws::Backup
     DescribeBackupVaultOutput.add_member(:mpa_session_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "MpaSessionArn"))
     DescribeBackupVaultOutput.add_member(:latest_mpa_approval_team_update, Shapes::ShapeRef.new(shape: LatestMpaApprovalTeamUpdate, location_name: "LatestMpaApprovalTeamUpdate"))
     DescribeBackupVaultOutput.add_member(:encryption_key_type, Shapes::ShapeRef.new(shape: EncryptionKeyType, location_name: "EncryptionKeyType"))
+    DescribeBackupVaultOutput.add_member(:appliance_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "ApplianceArn"))
     DescribeBackupVaultOutput.struct_class = Types::DescribeBackupVaultOutput
 
     DescribeCopyJobInput.add_member(:copy_job_id, Shapes::ShapeRef.new(shape: string, required: true, location: "uri", location_name: "copyJobId"))
@@ -1109,6 +1133,7 @@ module Aws::Backup
 
     DescribeRegionSettingsOutput.add_member(:resource_type_opt_in_preference, Shapes::ShapeRef.new(shape: ResourceTypeOptInPreference, location_name: "ResourceTypeOptInPreference"))
     DescribeRegionSettingsOutput.add_member(:resource_type_management_preference, Shapes::ShapeRef.new(shape: ResourceTypeManagementPreference, location_name: "ResourceTypeManagementPreference"))
+    DescribeRegionSettingsOutput.add_member(:resource_type_opt_in_incremental, Shapes::ShapeRef.new(shape: ResourceTypeOptInIncremental, location_name: "ResourceTypeOptInIncremental"))
     DescribeRegionSettingsOutput.struct_class = Types::DescribeRegionSettingsOutput
 
     DescribeReportJobInput.add_member(:report_job_id, Shapes::ShapeRef.new(shape: ReportJobId, required: true, location: "uri", location_name: "reportJobId"))
@@ -1270,6 +1295,7 @@ module Aws::Backup
     GetBackupVaultNotificationsOutput.add_member(:backup_vault_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "BackupVaultArn"))
     GetBackupVaultNotificationsOutput.add_member(:sns_topic_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "SNSTopicArn"))
     GetBackupVaultNotificationsOutput.add_member(:backup_vault_events, Shapes::ShapeRef.new(shape: BackupVaultEvents, location_name: "BackupVaultEvents"))
+    GetBackupVaultNotificationsOutput.add_member(:reports_in_s3, Shapes::ShapeRef.new(shape: ReportsInS3Configuration, location_name: "ReportsInS3"))
     GetBackupVaultNotificationsOutput.struct_class = Types::GetBackupVaultNotificationsOutput
 
     GetLegalHoldInput.add_member(:legal_hold_id, Shapes::ShapeRef.new(shape: string, required: true, location: "uri", location_name: "legalHoldId"))
@@ -1818,6 +1844,11 @@ module Aws::Backup
     ListTieringConfigurationsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: string, location_name: "NextToken"))
     ListTieringConfigurationsOutput.struct_class = Types::ListTieringConfigurationsOutput
 
+    LocalBackupConfiguration.add_member(:backup_to_local_vault_only, Shapes::ShapeRef.new(shape: Boolean, location_name: "BackupToLocalVaultOnly"))
+    LocalBackupConfiguration.add_member(:delete_after_days, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "DeleteAfterDays"))
+    LocalBackupConfiguration.add_member(:delete_after_next_backup, Shapes::ShapeRef.new(shape: Boolean, location_name: "DeleteAfterNextBackup"))
+    LocalBackupConfiguration.struct_class = Types::LocalBackupConfiguration
+
     Metadata.key = Shapes::ShapeRef.new(shape: MetadataKey)
     Metadata.value = Shapes::ShapeRef.new(shape: MetadataValue)
 
@@ -1854,6 +1885,7 @@ module Aws::Backup
     PutBackupVaultNotificationsInput.add_member(:backup_vault_name, Shapes::ShapeRef.new(shape: BackupVaultName, required: true, location: "uri", location_name: "backupVaultName"))
     PutBackupVaultNotificationsInput.add_member(:sns_topic_arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "SNSTopicArn"))
     PutBackupVaultNotificationsInput.add_member(:backup_vault_events, Shapes::ShapeRef.new(shape: BackupVaultEvents, required: true, location_name: "BackupVaultEvents"))
+    PutBackupVaultNotificationsInput.add_member(:reports_in_s3, Shapes::ShapeRef.new(shape: ReportsInS3Configuration, location_name: "ReportsInS3"))
     PutBackupVaultNotificationsInput.struct_class = Types::PutBackupVaultNotificationsInput
 
     PutRestoreValidationResultInput.add_member(:restore_job_id, Shapes::ShapeRef.new(shape: RestoreJobId, required: true, location: "uri", location_name: "restoreJobId"))
@@ -1977,6 +2009,12 @@ module Aws::Backup
     ReportSetting.add_member(:regions, Shapes::ShapeRef.new(shape: stringList, location_name: "Regions"))
     ReportSetting.struct_class = Types::ReportSetting
 
+    ReportsInS3Configuration.add_member(:bucket_name, Shapes::ShapeRef.new(shape: S3BucketName, required: true, location_name: "BucketName"))
+    ReportsInS3Configuration.add_member(:key_prefix, Shapes::ShapeRef.new(shape: S3KeyPrefix, location_name: "KeyPrefix"))
+    ReportsInS3Configuration.add_member(:expected_bucket_owner, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "ExpectedBucketOwner"))
+    ReportsInS3Configuration.add_member(:resource_types, Shapes::ShapeRef.new(shape: ResourceTypes, required: true, location_name: "ResourceTypes"))
+    ReportsInS3Configuration.struct_class = Types::ReportsInS3Configuration
+
     ResourceArns.member = Shapes::ShapeRef.new(shape: ARN)
 
     ResourceIdentifiers.member = Shapes::ShapeRef.new(shape: string)
@@ -1998,6 +2036,9 @@ module Aws::Backup
 
     ResourceTypeManagementPreference.key = Shapes::ShapeRef.new(shape: ResourceType)
     ResourceTypeManagementPreference.value = Shapes::ShapeRef.new(shape: IsEnabled)
+
+    ResourceTypeOptInIncremental.key = Shapes::ShapeRef.new(shape: ResourceType)
+    ResourceTypeOptInIncremental.value = Shapes::ShapeRef.new(shape: IsEnabled)
 
     ResourceTypeOptInPreference.key = Shapes::ShapeRef.new(shape: ResourceType)
     ResourceTypeOptInPreference.value = Shapes::ShapeRef.new(shape: IsEnabled)
@@ -2392,6 +2433,7 @@ module Aws::Backup
 
     UpdateRegionSettingsInput.add_member(:resource_type_opt_in_preference, Shapes::ShapeRef.new(shape: ResourceTypeOptInPreference, location_name: "ResourceTypeOptInPreference"))
     UpdateRegionSettingsInput.add_member(:resource_type_management_preference, Shapes::ShapeRef.new(shape: ResourceTypeManagementPreference, location_name: "ResourceTypeManagementPreference"))
+    UpdateRegionSettingsInput.add_member(:resource_type_opt_in_incremental, Shapes::ShapeRef.new(shape: ResourceTypeOptInIncremental, location_name: "ResourceTypeOptInIncremental"))
     UpdateRegionSettingsInput.struct_class = Types::UpdateRegionSettingsInput
 
     UpdateReportPlanInput.add_member(:report_plan_name, Shapes::ShapeRef.new(shape: ReportPlanName, required: true, location: "uri", location_name: "reportPlanName"))
@@ -2570,6 +2612,20 @@ module Aws::Backup
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
       end)
 
+      api.add_operation(:create_local_backup_vault, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateLocalBackupVault"
+        o.http_method = "PUT"
+        o.http_request_uri = "/local-backup-vaults/{backupVaultName}"
+        o.input = Shapes::ShapeRef.new(shape: CreateLocalBackupVaultInput)
+        o.output = Shapes::ShapeRef.new(shape: CreateLocalBackupVaultOutput)
+        o.errors << Shapes::ShapeRef.new(shape: AlreadyExistsException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: MissingParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceUnavailableException)
+      end)
+
       api.add_operation(:create_logically_air_gapped_backup_vault, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateLogicallyAirGappedBackupVault"
         o.http_method = "PUT"
@@ -2703,6 +2759,7 @@ module Aws::Backup
         o.errors << Shapes::ShapeRef.new(shape: MissingParameterValueException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceUnavailableException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
       api.add_operation(:delete_backup_vault_access_policy, Seahorse::Model::Operation.new.tap do |o|

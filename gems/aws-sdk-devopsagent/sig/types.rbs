@@ -14,6 +14,7 @@ module Aws::DevOpsAgent
       attr_accessor account_type: ("monitor")
       attr_accessor agent_elevated_role_arn: ::String
       attr_accessor agent_elevated_role_arn_status: ("valid" | "invalid" | "pending-confirmation")
+      attr_accessor service_management_role_arn: ::String
       SENSITIVE: []
     end
 
@@ -38,6 +39,7 @@ module Aws::DevOpsAgent
       attr_accessor mcpserversigv4: Types::RegisteredMCPServerSigV4Details
       attr_accessor remoteagent: Types::RegisteredRemoteAgentDetails
       attr_accessor remoteagentsigv4: Types::RegisteredRemoteAgentSigV4Details
+      attr_accessor agentspace: Types::RegisteredAgentSpaceServiceDetails
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -71,6 +73,8 @@ module Aws::DevOpsAgent
       end
       class Remoteagentsigv4 < AdditionalServiceDetails
       end
+      class Agentspace < AdditionalServiceDetails
+      end
       class Unknown < AdditionalServiceDetails
       end
     end
@@ -95,7 +99,21 @@ module Aws::DevOpsAgent
       attr_accessor kms_key_arn: ::String
       attr_accessor agent_space_id: ::String
       attr_accessor preferences: ::Hash[("elevatedActionsEnabled"), bool]
+      attr_accessor aws_source_mode: ("standalone" | "organization")
       SENSITIVE: [:description]
+    end
+
+    class AgentSpaceConfiguration
+      attr_accessor target_agent_space_arn: ::String
+      attr_accessor relationship_type: ("lead" | "member" | "dependency" | "consumer")
+      attr_accessor target_agent_space_name: ::String
+      attr_accessor target_agent_space_description: ::String
+      SENSITIVE: [:target_agent_space_description]
+    end
+
+    class AgentSpaceServiceDetails
+      attr_accessor assumable_role_arn: ::String
+      SENSITIVE: []
     end
 
     class ApprovalAction
@@ -221,7 +239,7 @@ module Aws::DevOpsAgent
       attr_accessor agent_space_id: ::String
       attr_accessor service_id: ::String
       attr_accessor configuration: Types::ServiceConfiguration
-      attr_accessor capabilities: ::Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING"), Types::CapabilityConfiguration]
+      attr_accessor capabilities: ::Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING" | "CODE_CHANGE_RISK_ANALYSIS" | "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"), Types::CapabilityConfiguration]
       SENSITIVE: []
     end
 
@@ -239,7 +257,7 @@ module Aws::DevOpsAgent
       attr_accessor association_id: ::String
       attr_accessor service_id: ::String
       attr_accessor configuration: Types::ServiceConfiguration
-      attr_accessor capabilities: ::Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING"), Types::CapabilityConfiguration]
+      attr_accessor capabilities: ::Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING" | "CODE_CHANGE_RISK_ANALYSIS" | "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"), Types::CapabilityConfiguration]
       SENSITIVE: []
     end
 
@@ -266,11 +284,13 @@ module Aws::DevOpsAgent
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       attr_accessor summary: ::String
+      attr_accessor archive_status: ("ACTIVE" | "ARCHIVED")
       SENSITIVE: []
     end
 
     class ConflictException
       attr_accessor message: ::String
+      attr_accessor reason: ("CHAT_ARCHIVED")
       SENSITIVE: []
     end
 
@@ -287,6 +307,7 @@ module Aws::DevOpsAgent
       attr_accessor client_token: ::String
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor preferences: ::Hash[("elevatedActionsEnabled"), bool]
+      attr_accessor aws_source_mode: ("standalone" | "organization")
       SENSITIVE: [:description]
     end
 
@@ -328,7 +349,7 @@ module Aws::DevOpsAgent
     class CreateBacklogTaskRequest
       attr_accessor agent_space_id: ::String
       attr_accessor reference: Types::ReferenceInput
-      attr_accessor task_type: ("INVESTIGATION" | "EVALUATION" | "RELEASE_READINESS_REVIEW" | "RELEASE_TESTING")
+      attr_accessor task_type: ("INVESTIGATION" | "EVALUATION" | "RELEASE_READINESS_REVIEW" | "RELEASE_TESTING" | "CODE_CHANGE_RISK_ANALYSIS")
       attr_accessor title: ::String
       attr_accessor description: ::String
       attr_accessor priority: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "MINIMAL")
@@ -676,6 +697,21 @@ module Aws::DevOpsAgent
       SENSITIVE: []
     end
 
+    class GetChatRequest
+      attr_accessor agent_space_id: ::String
+      attr_accessor execution_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetChatResponse
+      attr_accessor execution_id: ::String
+      attr_accessor summary: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor archive_status: ("ACTIVE" | "ARCHIVED")
+      SENSITIVE: []
+    end
+
     class GetOperatorAppInput
       attr_accessor agent_space_id: ::String
       SENSITIVE: []
@@ -951,6 +987,7 @@ module Aws::DevOpsAgent
       attr_accessor user_id: ::String
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
+      attr_accessor archive_status: ("ACTIVE" | "ARCHIVED")
       SENSITIVE: []
     end
 
@@ -1047,7 +1084,7 @@ module Aws::DevOpsAgent
     class ListServicesInput
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
-      attr_accessor filter_service_type: ("github" | "slack" | "azure" | "azuredevops" | "msteams" | "dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4")
+      attr_accessor filter_service_type: ("github" | "slack" | "azure" | "azuredevops" | "msteams" | "dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4" | "agentspace")
       SENSITIVE: []
     end
 
@@ -1317,6 +1354,21 @@ module Aws::DevOpsAgent
       SENSITIVE: []
     end
 
+    class OrgSourceDeploymentState
+      attr_accessor deployed_account_count: ::Integer
+      attr_accessor issues: ::Array[Types::OrgSourceIssue]
+      attr_accessor last_evaluated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class OrgSourceIssue
+      attr_accessor reason_code: ("accountSuspended" | "accountNotInScope" | "managementAccountNotSupported" | "stackInstanceInoperable" | "accessDenied" | "deploymentFailed" | "secondaryAccountLimitExceeded")
+      attr_accessor account_count: ::Integer
+      attr_accessor account_ids: ::Array[::String]
+      attr_accessor message: ::String
+      SENSITIVE: [:message]
+    end
+
     class PagerDutyAuthorizationConfig
       attr_accessor o_auth_client_credentials: Types::PagerDutyOAuthClientCredentialsConfig
       attr_accessor unknown: untyped
@@ -1454,7 +1506,7 @@ module Aws::DevOpsAgent
     end
 
     class RegisterServiceInput
-      attr_accessor service: ("dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4")
+      attr_accessor service: ("dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4" | "agentspace")
       attr_accessor service_details: Types::ServiceDetails
       attr_accessor kms_key_arn: ::String
       attr_accessor private_connection_name: ::String
@@ -1470,6 +1522,11 @@ module Aws::DevOpsAgent
       attr_accessor additional_step: Types::AdditionalServiceRegistrationStep
       attr_accessor kms_key_arn: ::String
       attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class RegisteredAgentSpaceServiceDetails
+      attr_accessor assumable_role_arn: ::String
       SENSITIVE: []
     end
 
@@ -1561,7 +1618,7 @@ module Aws::DevOpsAgent
 
     class RegisteredService
       attr_accessor service_id: ::String
-      attr_accessor service_type: ("github" | "slack" | "azure" | "azuredevops" | "msteams" | "dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4")
+      attr_accessor service_type: ("github" | "slack" | "azure" | "azuredevops" | "msteams" | "dynatrace" | "servicenow" | "pagerduty" | "gitlab" | "eventChannel" | "mcpservernewrelic" | "mcpservergrafana" | "mcpserverdatadog" | "mcpserver" | "mcpserversplunk" | "azureidentity" | "mcpserversigv4" | "remoteagent" | "remoteagentsigv4" | "agentspace")
       attr_accessor name: ::String
       attr_accessor accessible_resources: ::Array[untyped]
       attr_accessor additional_service_details: Types::AdditionalServiceDetails
@@ -1818,6 +1875,7 @@ module Aws::DevOpsAgent
 
     class ServiceConfiguration
       attr_accessor source_aws: Types::SourceAwsConfiguration
+      attr_accessor source_aws_org: Types::SourceAwsOrgConfiguration
       attr_accessor aws: Types::AWSConfiguration
       attr_accessor github: Types::GitHubConfiguration
       attr_accessor slack: Types::SlackConfiguration
@@ -1837,11 +1895,14 @@ module Aws::DevOpsAgent
       attr_accessor remoteagent: Types::RemoteAgentConfiguration
       attr_accessor remoteagentsigv4: Types::RemoteAgentSigV4Configuration
       attr_accessor msteams: Types::MSTeamsConfiguration
+      attr_accessor agentspace: Types::AgentSpaceConfiguration
       attr_accessor release_management: Types::ReleaseManagementConfiguration
       attr_accessor unknown: untyped
       SENSITIVE: []
 
       class SourceAws < ServiceConfiguration
+      end
+      class SourceAwsOrg < ServiceConfiguration
       end
       class Aws < ServiceConfiguration
       end
@@ -1881,6 +1942,8 @@ module Aws::DevOpsAgent
       end
       class Msteams < ServiceConfiguration
       end
+      class Agentspace < ServiceConfiguration
+      end
       class ReleaseManagement < ServiceConfiguration
       end
       class Unknown < ServiceConfiguration
@@ -1902,6 +1965,7 @@ module Aws::DevOpsAgent
       attr_accessor mcpserversigv4: Types::MCPServerSigV4ServiceDetails
       attr_accessor remoteagent: Types::RemoteAgentServiceDetails
       attr_accessor remoteagentsigv4: Types::RemoteAgentSigV4ServiceDetails
+      attr_accessor agentspace: Types::AgentSpaceServiceDetails
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -1932,6 +1996,8 @@ module Aws::DevOpsAgent
       class Remoteagent < ServiceDetails
       end
       class Remoteagentsigv4 < ServiceDetails
+      end
+      class Agentspace < ServiceDetails
       end
       class Unknown < ServiceDetails
       end
@@ -2022,6 +2088,19 @@ module Aws::DevOpsAgent
       SENSITIVE: []
     end
 
+    class SourceAwsOrgConfiguration
+      attr_accessor account_type: ("source")
+      attr_accessor organizational_unit: Types::SourceAwsOrgUnit
+      attr_accessor deployment_state: Types::OrgSourceDeploymentState
+      SENSITIVE: []
+    end
+
+    class SourceAwsOrgUnit
+      attr_accessor organizational_unit_id: ::String
+      attr_accessor account_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
     class TagResourceRequest
       attr_accessor resource_arn: ::String
       attr_accessor tags: ::Hash[::String, ::String]
@@ -2038,7 +2117,7 @@ module Aws::DevOpsAgent
       attr_accessor title: ::String
       attr_accessor description: ::String
       attr_accessor reference: Types::ReferenceOutput
-      attr_accessor task_type: ("INVESTIGATION" | "EVALUATION" | "RELEASE_READINESS_REVIEW" | "RELEASE_TESTING")
+      attr_accessor task_type: ("INVESTIGATION" | "EVALUATION" | "RELEASE_READINESS_REVIEW" | "RELEASE_TESTING" | "CODE_CHANGE_RISK_ANALYSIS")
       attr_accessor priority: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "MINIMAL")
       attr_accessor status: ("PENDING_TRIAGE" | "LINKED" | "PENDING_START" | "IN_PROGRESS" | "PENDING_CUSTOMER_APPROVAL" | "COMPLETED" | "FAILED" | "TIMED_OUT" | "CANCELED" | "SKIPPED" | "WAITING")
       attr_accessor created_at: ::Time
@@ -2057,7 +2136,7 @@ module Aws::DevOpsAgent
       attr_accessor created_before: ::Time
       attr_accessor priority: ::Array[("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "MINIMAL")]
       attr_accessor status: ::Array[("PENDING_TRIAGE" | "LINKED" | "PENDING_START" | "IN_PROGRESS" | "PENDING_CUSTOMER_APPROVAL" | "COMPLETED" | "FAILED" | "TIMED_OUT" | "CANCELED" | "SKIPPED" | "WAITING")]
-      attr_accessor task_type: ::Array[("INVESTIGATION" | "EVALUATION" | "RELEASE_READINESS_REVIEW" | "RELEASE_TESTING")]
+      attr_accessor task_type: ::Array[("INVESTIGATION" | "EVALUATION" | "RELEASE_READINESS_REVIEW" | "RELEASE_TESTING" | "CODE_CHANGE_RISK_ANALYSIS")]
       attr_accessor primary_task_id: ::String
       SENSITIVE: []
     end
@@ -2118,6 +2197,7 @@ module Aws::DevOpsAgent
       attr_accessor description: ::String
       attr_accessor locale: ::String
       attr_accessor preferences: ::Hash[("elevatedActionsEnabled"), bool]
+      attr_accessor aws_source_mode: ("standalone" | "organization")
       SENSITIVE: [:description]
     end
 
@@ -2177,7 +2257,7 @@ module Aws::DevOpsAgent
       attr_accessor agent_space_id: ::String
       attr_accessor association_id: ::String
       attr_accessor configuration: Types::ServiceConfiguration
-      attr_accessor capabilities: ::Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING"), Types::CapabilityConfiguration]
+      attr_accessor capabilities: ::Hash[("RELEASE_READINESS_REVIEW" | "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING" | "CODE_CHANGE_RISK_ANALYSIS" | "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"), Types::CapabilityConfiguration]
       SENSITIVE: []
     end
 
@@ -2197,6 +2277,23 @@ module Aws::DevOpsAgent
 
     class UpdateBacklogTaskResponse
       attr_accessor task: Types::Task
+      SENSITIVE: []
+    end
+
+    class UpdateChatRequest
+      attr_accessor agent_space_id: ::String
+      attr_accessor execution_id: ::String
+      attr_accessor summary: ::String
+      attr_accessor archive_status: ("ACTIVE" | "ARCHIVED")
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateChatResponse
+      attr_accessor execution_id: ::String
+      attr_accessor summary: ::String
+      attr_accessor updated_at: ::Time
+      attr_accessor archive_status: ("ACTIVE" | "ARCHIVED")
       SENSITIVE: []
     end
 

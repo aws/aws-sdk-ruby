@@ -1,6 +1,36 @@
 Unreleased Changes
 ------------------
 
+1.71.0 (2026-12-07)
+------------------
+
+* Feature - Change API Reference Documentation for JobSubmitPlugin name
+
+1.70.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.69.0 (2026-11-20)
+------------------
+
+* Feature - Added support for Instance Health Checks in AWS PCS.
+
+1.68.0 (2026-11-19)
+------------------
+
+* Feature - Added support for Job Submit Plugins in AWS PCS.
+
+1.67.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.66.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.65.0 (2026-11-11)
 ------------------
 

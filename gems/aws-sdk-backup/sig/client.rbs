@@ -240,6 +240,22 @@ module Aws
                              ) -> _CreateLegalHoldResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateLegalHoldResponseSuccess
 
+      interface _CreateLocalBackupVaultResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateLocalBackupVaultOutput]
+        def backup_vault_name: () -> ::String
+        def backup_vault_arn: () -> ::String
+        def creation_date: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Backup/Client.html#create_local_backup_vault-instance_method
+      def create_local_backup_vault: (
+                                       appliance_arn: ::String,
+                                       backup_vault_name: ::String,
+                                       ?backup_vault_tags: Hash[::String, ::String],
+                                       encryption_key_arn: ::String,
+                                       ?creator_request_id: ::String
+                                     ) -> _CreateLocalBackupVaultResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateLocalBackupVaultResponseSuccess
+
       interface _CreateLogicallyAirGappedBackupVaultResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateLogicallyAirGappedBackupVaultOutput]
         def backup_vault_name: () -> ::String
@@ -514,6 +530,7 @@ module Aws
         def resource_name: () -> ::String
         def initiation_date: () -> ::Time
         def message_category: () -> ::String
+        def job_status_code: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Backup/Client.html#describe_backup_job-instance_method
       def describe_backup_job: (
@@ -525,7 +542,7 @@ module Aws
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeBackupVaultOutput]
         def backup_vault_name: () -> ::String
         def backup_vault_arn: () -> ::String
-        def vault_type: () -> ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT")
+        def vault_type: () -> ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT" | "LOCAL_BACKUP_VAULT")
         def vault_state: () -> ("CREATING" | "AVAILABLE" | "FAILED")
         def encryption_key_arn: () -> ::String
         def creation_date: () -> ::Time
@@ -540,6 +557,7 @@ module Aws
         def mpa_session_arn: () -> ::String
         def latest_mpa_approval_team_update: () -> Types::LatestMpaApprovalTeamUpdate
         def encryption_key_type: () -> ("AWS_OWNED_KMS_KEY" | "CUSTOMER_MANAGED_KMS_KEY")
+        def appliance_arn: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Backup/Client.html#describe_backup_vault-instance_method
       def describe_backup_vault: (
@@ -629,7 +647,7 @@ module Aws
         def composite_member_identifier: () -> ::String
         def is_parent: () -> bool
         def resource_name: () -> ::String
-        def vault_type: () -> ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT")
+        def vault_type: () -> ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT" | "LOCAL_BACKUP_VAULT")
         def index_status: () -> ("PENDING" | "ACTIVE" | "FAILED" | "DELETING")
         def index_status_message: () -> ::String
         def encryption_key_type: () -> ("AWS_OWNED_KMS_KEY" | "CUSTOMER_MANAGED_KMS_KEY")
@@ -647,6 +665,7 @@ module Aws
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeRegionSettingsOutput]
         def resource_type_opt_in_preference: () -> ::Hash[::String, bool]
         def resource_type_management_preference: () -> ::Hash[::String, bool]
+        def resource_type_opt_in_incremental: () -> ::Hash[::String, bool]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Backup/Client.html#describe_region_settings-instance_method
       def describe_region_settings: (
@@ -840,7 +859,8 @@ module Aws
         def backup_vault_name: () -> ::String
         def backup_vault_arn: () -> ::String
         def sns_topic_arn: () -> ::String
-        def backup_vault_events: () -> ::Array[("BACKUP_JOB_STARTED" | "BACKUP_JOB_COMPLETED" | "BACKUP_JOB_SUCCESSFUL" | "BACKUP_JOB_FAILED" | "BACKUP_JOB_EXPIRED" | "RESTORE_JOB_STARTED" | "RESTORE_JOB_COMPLETED" | "RESTORE_JOB_SUCCESSFUL" | "RESTORE_JOB_FAILED" | "COPY_JOB_STARTED" | "COPY_JOB_SUCCESSFUL" | "COPY_JOB_FAILED" | "RECOVERY_POINT_MODIFIED" | "BACKUP_PLAN_CREATED" | "BACKUP_PLAN_MODIFIED" | "S3_BACKUP_OBJECT_FAILED" | "S3_RESTORE_OBJECT_FAILED" | "CONTINUOUS_BACKUP_INTERRUPTED" | "RECOVERY_POINT_INDEX_COMPLETED" | "RECOVERY_POINT_INDEX_DELETED" | "RECOVERY_POINT_INDEXING_FAILED" | "EKS_RESTORE_OBJECT_FAILED" | "EKS_RESTORE_OBJECT_SKIPPED" | "EKS_BACKUP_OBJECT_FAILED" | "EKS_RESTORE_MODIFICATION_SUCCESS" | "EKS_RESTORE_MODIFICATION_FAILED" | "ACCESS_POINT_AVAILABLE" | "ACCESS_POINT_CREATION_FAILED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_DELETION_FAILED" | "ACCESS_POINT_EXPIRED" | "ACCESS_POINT_DISASSOCIATED")]
+        def backup_vault_events: () -> ::Array[("BACKUP_JOB_STARTED" | "BACKUP_JOB_COMPLETED" | "BACKUP_JOB_SUCCESSFUL" | "BACKUP_JOB_FAILED" | "BACKUP_JOB_EXPIRED" | "RESTORE_JOB_STARTED" | "RESTORE_JOB_COMPLETED" | "RESTORE_JOB_SUCCESSFUL" | "RESTORE_JOB_FAILED" | "COPY_JOB_STARTED" | "COPY_JOB_SUCCESSFUL" | "COPY_JOB_FAILED" | "RECOVERY_POINT_MODIFIED" | "BACKUP_PLAN_CREATED" | "BACKUP_PLAN_MODIFIED" | "S3_BACKUP_OBJECT_FAILED" | "S3_RESTORE_OBJECT_FAILED" | "CONTINUOUS_BACKUP_INTERRUPTED" | "RECOVERY_POINT_INDEX_COMPLETED" | "RECOVERY_POINT_INDEX_DELETED" | "RECOVERY_POINT_INDEXING_FAILED" | "EKS_RESTORE_OBJECT_FAILED" | "EKS_RESTORE_OBJECT_SKIPPED" | "EKS_BACKUP_OBJECT_FAILED" | "EKS_RESTORE_MODIFICATION_SUCCESS" | "EKS_RESTORE_MODIFICATION_FAILED" | "LOG_BACKUP_PENDING" | "LOG_BACKUP_CAPTURING" | "LOG_BACKUP_NOT_CAPTURING" | "LOG_BACKUP_UNKNOWN" | "LOG_BACKUP_RANGE_BREAK" | "ACCESS_POINT_AVAILABLE" | "ACCESS_POINT_CREATION_FAILED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_DELETION_FAILED" | "ACCESS_POINT_EXPIRED" | "ACCESS_POINT_DISASSOCIATED")]
+        def reports_in_s3: () -> Types::ReportsInS3Configuration
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Backup/Client.html#get_backup_vault_notifications-instance_method
       def get_backup_vault_notifications: (
@@ -1117,7 +1137,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Backup/Client.html#list_backup_vaults-instance_method
       def list_backup_vaults: (
-                                ?by_vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT"),
+                                ?by_vault_type: ("BACKUP_VAULT" | "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" | "RESTORE_ACCESS_BACKUP_VAULT" | "LOCAL_BACKUP_VAULT"),
                                 ?by_shared: bool,
                                 ?next_token: ::String,
                                 ?max_results: ::Integer
@@ -1486,7 +1506,13 @@ module Aws
       def put_backup_vault_notifications: (
                                             backup_vault_name: ::String,
                                             sns_topic_arn: ::String,
-                                            backup_vault_events: Array[("BACKUP_JOB_STARTED" | "BACKUP_JOB_COMPLETED" | "BACKUP_JOB_SUCCESSFUL" | "BACKUP_JOB_FAILED" | "BACKUP_JOB_EXPIRED" | "RESTORE_JOB_STARTED" | "RESTORE_JOB_COMPLETED" | "RESTORE_JOB_SUCCESSFUL" | "RESTORE_JOB_FAILED" | "COPY_JOB_STARTED" | "COPY_JOB_SUCCESSFUL" | "COPY_JOB_FAILED" | "RECOVERY_POINT_MODIFIED" | "BACKUP_PLAN_CREATED" | "BACKUP_PLAN_MODIFIED" | "S3_BACKUP_OBJECT_FAILED" | "S3_RESTORE_OBJECT_FAILED" | "CONTINUOUS_BACKUP_INTERRUPTED" | "RECOVERY_POINT_INDEX_COMPLETED" | "RECOVERY_POINT_INDEX_DELETED" | "RECOVERY_POINT_INDEXING_FAILED" | "EKS_RESTORE_OBJECT_FAILED" | "EKS_RESTORE_OBJECT_SKIPPED" | "EKS_BACKUP_OBJECT_FAILED" | "EKS_RESTORE_MODIFICATION_SUCCESS" | "EKS_RESTORE_MODIFICATION_FAILED" | "ACCESS_POINT_AVAILABLE" | "ACCESS_POINT_CREATION_FAILED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_DELETION_FAILED" | "ACCESS_POINT_EXPIRED" | "ACCESS_POINT_DISASSOCIATED")]
+                                            backup_vault_events: Array[("BACKUP_JOB_STARTED" | "BACKUP_JOB_COMPLETED" | "BACKUP_JOB_SUCCESSFUL" | "BACKUP_JOB_FAILED" | "BACKUP_JOB_EXPIRED" | "RESTORE_JOB_STARTED" | "RESTORE_JOB_COMPLETED" | "RESTORE_JOB_SUCCESSFUL" | "RESTORE_JOB_FAILED" | "COPY_JOB_STARTED" | "COPY_JOB_SUCCESSFUL" | "COPY_JOB_FAILED" | "RECOVERY_POINT_MODIFIED" | "BACKUP_PLAN_CREATED" | "BACKUP_PLAN_MODIFIED" | "S3_BACKUP_OBJECT_FAILED" | "S3_RESTORE_OBJECT_FAILED" | "CONTINUOUS_BACKUP_INTERRUPTED" | "RECOVERY_POINT_INDEX_COMPLETED" | "RECOVERY_POINT_INDEX_DELETED" | "RECOVERY_POINT_INDEXING_FAILED" | "EKS_RESTORE_OBJECT_FAILED" | "EKS_RESTORE_OBJECT_SKIPPED" | "EKS_BACKUP_OBJECT_FAILED" | "EKS_RESTORE_MODIFICATION_SUCCESS" | "EKS_RESTORE_MODIFICATION_FAILED" | "LOG_BACKUP_PENDING" | "LOG_BACKUP_CAPTURING" | "LOG_BACKUP_NOT_CAPTURING" | "LOG_BACKUP_UNKNOWN" | "LOG_BACKUP_RANGE_BREAK" | "ACCESS_POINT_AVAILABLE" | "ACCESS_POINT_CREATION_FAILED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_DELETION_FAILED" | "ACCESS_POINT_EXPIRED" | "ACCESS_POINT_DISASSOCIATED")],
+                                            ?reports_in_s3: {
+                                              bucket_name: ::String,
+                                              key_prefix: ::String?,
+                                              expected_bucket_owner: ::String,
+                                              resource_types: Array[::String]
+                                            }
                                           ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
@@ -1526,7 +1552,7 @@ module Aws
                                 move_to_cold_storage_after_days: ::Integer?,
                                 delete_after_days: ::Integer?,
                                 opt_in_to_archive_for_supported_resources: bool?,
-                                delete_after_event: ("DELETE_AFTER_COPY")?
+                                delete_after_event: ("DELETE_AFTER_COPY" | "DELETE_AFTER_NEXT_BACKUP")?
                               },
                               ?recovery_point_tags: Hash[::String, ::String],
                               ?backup_options: Hash[::String, ::String],
@@ -1551,7 +1577,7 @@ module Aws
                               move_to_cold_storage_after_days: ::Integer?,
                               delete_after_days: ::Integer?,
                               opt_in_to_archive_for_supported_resources: bool?,
-                              delete_after_event: ("DELETE_AFTER_COPY")?
+                              delete_after_event: ("DELETE_AFTER_COPY" | "DELETE_AFTER_NEXT_BACKUP")?
                             }
                           ) -> _StartCopyJobResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartCopyJobResponseSuccess
@@ -1691,7 +1717,7 @@ module Aws
                                                move_to_cold_storage_after_days: ::Integer?,
                                                delete_after_days: ::Integer?,
                                                opt_in_to_archive_for_supported_resources: bool?,
-                                               delete_after_event: ("DELETE_AFTER_COPY")?
+                                               delete_after_event: ("DELETE_AFTER_COPY" | "DELETE_AFTER_NEXT_BACKUP")?
                                              }
                                            ) -> _UpdateRecoveryPointLifecycleResponseSuccess
                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateRecoveryPointLifecycleResponseSuccess
@@ -1699,7 +1725,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Backup/Client.html#update_region_settings-instance_method
       def update_region_settings: (
                                     ?resource_type_opt_in_preference: Hash[::String, bool],
-                                    ?resource_type_management_preference: Hash[::String, bool]
+                                    ?resource_type_management_preference: Hash[::String, bool],
+                                    ?resource_type_opt_in_incremental: Hash[::String, bool]
                                   ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                 | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 

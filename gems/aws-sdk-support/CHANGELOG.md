@@ -1,6 +1,21 @@
 Unreleased Changes
 ------------------
 
+1.110.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.109.0 (2026-11-18)
+------------------
+
+* Feature - Updated endpoint resolution for AWS Support, including FIPS and dual-stack endpoints.
+
+1.108.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.107.0 (2026-11-11)
 ------------------
 

@@ -1,0 +1,760 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::CredentialBrokerControl
+  module Types
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      attr_accessor reason: ("SECRET_ACCESS_DENIED" | "IDENTITY_CENTER_ACCESS_DENIED" | "KMS_KEY_ACCESS_DENIED" | "IDENTITY_CENTER_GRANT_MISSING" | "IDENTITY_CENTER_SESSION_EXPIRED" | "EXTERNAL_IDP_INVALID_REQUEST" | "EXTERNAL_IDP_INVALID_CLIENT" | "EXTERNAL_IDP_UNAUTHORIZED_CLIENT" | "EXTERNAL_IDP_INVALID_GRANT" | "EXTERNAL_IDP_UNSUPPORTED_GRANT_TYPE" | "EXTERNAL_IDP_INVALID_SCOPE" | "EXTERNAL_IDP_INVALID_TARGET" | "EXTERNAL_IDP_REQUEST_DENIED" | "IDENTITY_CENTER_SESSION_ACCESS_DENIED" | "SESSION_BINDING_IDENTITY_MISMATCH" | "SUBJECT_TOKEN_MISSING")
+      SENSITIVE: []
+    end
+
+    class ApiKeyCredentialProviderConfigurationInput
+      attr_accessor api_key_secret_input: Types::ApiKeySecretInput
+      SENSITIVE: []
+    end
+
+    class ApiKeyCredentialProviderConfigurationOutput
+      attr_accessor api_key_secret_output: Types::ApiKeySecretOutput
+      SENSITIVE: []
+    end
+
+    class ApiKeySecretInput
+      attr_accessor api_key: ::String
+      attr_accessor api_key_secret_reference: Types::SecretReference
+      attr_accessor unknown: untyped
+      SENSITIVE: [:api_key]
+
+      class ApiKey < ApiKeySecretInput
+      end
+      class ApiKeySecretReference < ApiKeySecretInput
+      end
+      class Unknown < ApiKeySecretInput
+      end
+    end
+
+    class ApiKeySecretOutput
+      attr_accessor api_key_secret_arn: ::String
+      attr_accessor api_key_secret_source: ("MANAGED" | "EXTERNAL")
+      attr_accessor api_key_secret_json_key: ::String
+      SENSITIVE: []
+    end
+
+    class AtlassianOAuthConfigurationInput
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      SENSITIVE: []
+    end
+
+    class AtlassianOAuthConfigurationOutput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class AuthorizationServerMetadata
+      attr_accessor issuer: ::String
+      attr_accessor token_endpoint: ::String
+      attr_accessor authorization_endpoint: ::String
+      SENSITIVE: []
+    end
+
+    class ClientAuthenticationConfigurationInput
+      attr_accessor client_authentication_method: ("CLIENT_SECRET_BASIC" | "CLIENT_SECRET_POST" | "NONE")
+      attr_accessor client_id: ::String
+      attr_accessor client_secret: Types::ClientSecretInput
+      SENSITIVE: []
+    end
+
+    class ClientAuthenticationConfigurationOutput
+      attr_accessor client_authentication_method: ("CLIENT_SECRET_BASIC" | "CLIENT_SECRET_POST" | "NONE")
+      attr_accessor client_id: ::String
+      attr_accessor client_secret_arn: ::String
+      attr_accessor client_secret_json_key: ::String
+      attr_accessor client_secret_source: ("MANAGED" | "EXTERNAL")
+      SENSITIVE: []
+    end
+
+    class ClientSecretInput
+      attr_accessor client_secret: ::String
+      attr_accessor client_secret_reference: Types::SecretReference
+      attr_accessor unknown: untyped
+      SENSITIVE: [:client_secret]
+
+      class ClientSecret < ClientSecretInput
+      end
+      class ClientSecretReference < ClientSecretInput
+      end
+      class Unknown < ClientSecretInput
+      end
+    end
+
+    class CognitoOAuthConfigurationInput
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      attr_accessor user_pool_id: ::String
+      attr_accessor cognito_region: ::String
+      attr_accessor on_behalf_of_token_exchange_configuration: Types::OnBehalfOfTokenExchangeConfigurationInput
+      SENSITIVE: []
+    end
+
+    class CognitoOAuthConfigurationOutput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      attr_accessor on_behalf_of_token_exchange_configuration: Types::OnBehalfOfTokenExchangeConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ::String
+      attr_accessor reason: ("RESOURCE_ALREADY_EXISTS" | "CONCURRENT_MODIFICATION" | "RESOURCE_STATE_CONFLICT" | "KEY_TRANSITION_IN_PROGRESS" | "SESSION_STATE_CONFLICT")
+      SENSITIVE: []
+    end
+
+    class CreateCredentialProviderPoolRequest
+      attr_accessor name: ::String
+      attr_accessor client_token: ::String
+      attr_accessor encryption_configuration: Types::EncryptionConfiguration
+      attr_accessor identity_center_configuration: Types::IdentityCenterConfiguration
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateCredentialProviderPoolResponse
+      attr_accessor credential_provider_pool_arn: ::String
+      attr_accessor credential_provider_pool_id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "FAILED")
+      attr_accessor encryption_configuration: Types::EncryptionConfiguration
+      attr_accessor identity_center_configuration: Types::IdentityCenterConfiguration
+      attr_accessor identity_center_application_arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CreateCredentialProviderRequest
+      attr_accessor credential_provider_pool_identifier: ::String
+      attr_accessor name: ::String
+      attr_accessor client_token: ::String
+      attr_accessor provider_configuration_input: Types::CredentialProviderConfigurationInput
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateCredentialProviderResponse
+      attr_accessor credential_provider_arn: ::String
+      attr_accessor credential_provider_id: ::String
+      attr_accessor credential_provider_pool_id: ::String
+      attr_accessor name: ::String
+      attr_accessor provider_type: ("OAUTH" | "API_KEY")
+      attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "FAILED")
+      attr_accessor provider_configuration: Types::CredentialProviderConfigurationOutput
+      attr_accessor status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CredentialBrokerSelfSubjectTokenSource < Aws::EmptyStructure
+    end
+
+    class CredentialProviderConfigurationInput
+      attr_accessor oauth_configuration: Types::OAuthCredentialProviderConfigurationInput
+      attr_accessor api_key_configuration: Types::ApiKeyCredentialProviderConfigurationInput
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class OauthConfiguration < CredentialProviderConfigurationInput
+      end
+      class ApiKeyConfiguration < CredentialProviderConfigurationInput
+      end
+      class Unknown < CredentialProviderConfigurationInput
+      end
+    end
+
+    class CredentialProviderConfigurationOutput
+      attr_accessor oauth_configuration: Types::OAuthCredentialProviderConfigurationOutput
+      attr_accessor api_key_configuration: Types::ApiKeyCredentialProviderConfigurationOutput
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class OauthConfiguration < CredentialProviderConfigurationOutput
+      end
+      class ApiKeyConfiguration < CredentialProviderConfigurationOutput
+      end
+      class Unknown < CredentialProviderConfigurationOutput
+      end
+    end
+
+    class CredentialProviderPoolSummary
+      attr_accessor credential_provider_pool_arn: ::String
+      attr_accessor credential_provider_pool_id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CredentialProviderSummary
+      attr_accessor credential_provider_arn: ::String
+      attr_accessor credential_provider_id: ::String
+      attr_accessor credential_provider_pool_id: ::String
+      attr_accessor name: ::String
+      attr_accessor provider_type: ("OAUTH" | "API_KEY")
+      attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "FAILED")
+      attr_accessor status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CustomOAuthConfigurationInput
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor on_behalf_of_token_exchange_configuration: Types::OnBehalfOfTokenExchangeConfigurationInput
+      SENSITIVE: []
+    end
+
+    class CustomOAuthConfigurationOutput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      attr_accessor on_behalf_of_token_exchange_configuration: Types::OnBehalfOfTokenExchangeConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class CustomerManagedEncryption
+      attr_accessor kms_key_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteCredentialProviderPoolRequest
+      attr_accessor credential_provider_pool_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteCredentialProviderPoolResponse
+      attr_accessor credential_provider_pool_arn: ::String
+      attr_accessor credential_provider_pool_id: ::String
+      attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "FAILED")
+      SENSITIVE: []
+    end
+
+    class DeleteCredentialProviderRequest
+      attr_accessor credential_provider_pool_identifier: ::String
+      attr_accessor credential_provider_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteCredentialProviderResponse
+      attr_accessor credential_provider_arn: ::String
+      attr_accessor credential_provider_id: ::String
+      attr_accessor credential_provider_pool_id: ::String
+      attr_accessor provider_type: ("OAUTH" | "API_KEY")
+      attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "FAILED")
+      SENSITIVE: []
+    end
+
+    class EncryptionConfiguration
+      attr_accessor customer_managed: Types::CustomerManagedEncryption
+      attr_accessor service_managed: Types::Unit
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class CustomerManaged < EncryptionConfiguration
+      end
+      class ServiceManaged < EncryptionConfiguration
+      end
+      class Unknown < EncryptionConfiguration
+      end
+    end
+
+    class GetCredentialProviderPoolRequest
+      attr_accessor credential_provider_pool_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class GetCredentialProviderPoolResponse
+      attr_accessor credential_provider_pool_arn: ::String
+      attr_accessor credential_provider_pool_id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "FAILED")
+      attr_accessor encryption_configuration: Types::EncryptionConfiguration
+      attr_accessor identity_center_configuration: Types::IdentityCenterConfiguration
+      attr_accessor identity_center_application_arn: ::String
+      attr_accessor status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetCredentialProviderRequest
+      attr_accessor credential_provider_pool_identifier: ::String
+      attr_accessor credential_provider_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class GetCredentialProviderResponse
+      attr_accessor credential_provider_arn: ::String
+      attr_accessor credential_provider_id: ::String
+      attr_accessor credential_provider_pool_id: ::String
+      attr_accessor name: ::String
+      attr_accessor provider_type: ("OAUTH" | "API_KEY")
+      attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "FAILED")
+      attr_accessor provider_configuration: Types::CredentialProviderConfigurationOutput
+      attr_accessor status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GithubOAuthConfigurationInput
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      SENSITIVE: []
+    end
+
+    class GithubOAuthConfigurationOutput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class GoogleOAuthConfigurationInput
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      SENSITIVE: []
+    end
+
+    class GoogleOAuthConfigurationOutput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class IdentityCenterConfiguration
+      attr_accessor idc_instance_arn: ::String
+      SENSITIVE: []
+    end
+
+    class IdentityCenterUpdate
+      attr_accessor associate: Types::IdentityCenterConfiguration
+      attr_accessor disassociate: Types::Unit
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Associate < IdentityCenterUpdate
+      end
+      class Disassociate < IdentityCenterUpdate
+      end
+      class Unknown < IdentityCenterUpdate
+      end
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      attr_accessor retry_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class LinkedinOAuthConfigurationInput
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      SENSITIVE: []
+    end
+
+    class LinkedinOAuthConfigurationOutput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class ListCredentialProviderPoolsRequest
+      attr_accessor name_contains: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListCredentialProviderPoolsResponse
+      attr_accessor items: ::Array[Types::CredentialProviderPoolSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCredentialProvidersRequest
+      attr_accessor credential_provider_pool_identifier: ::String
+      attr_accessor name_contains: ::String
+      attr_accessor provider_types: ::Array[("OAUTH" | "API_KEY")]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCredentialProvidersResponse
+      attr_accessor items: ::Array[Types::CredentialProviderSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceRequest
+      attr_accessor resource_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceResponse
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class MicrosoftOAuthConfigurationInput
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      attr_accessor tenant_id: ::String
+      attr_accessor on_behalf_of_token_exchange_configuration: Types::OnBehalfOfTokenExchangeConfigurationInput
+      SENSITIVE: []
+    end
+
+    class MicrosoftOAuthConfigurationOutput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      attr_accessor on_behalf_of_token_exchange_configuration: Types::OnBehalfOfTokenExchangeConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class OAuthCredentialProviderConfigurationInput
+      attr_accessor allowed_grant_types: ::Array[("CLIENT_CREDENTIALS" | "TOKEN_EXCHANGE" | "JWT_AUTHORIZATION_GRANT" | "AUTHORIZATION_CODE")]
+      attr_accessor vendor_configuration_input: Types::OAuthVendorConfigurationInput
+      attr_accessor allowed_session_binding_urls: ::Array[::String]
+      attr_accessor provider_encryption_configuration: Types::ProviderEncryptionConfiguration
+      SENSITIVE: []
+    end
+
+    class OAuthCredentialProviderConfigurationOutput
+      attr_accessor allowed_grant_types: ::Array[("CLIENT_CREDENTIALS" | "TOKEN_EXCHANGE" | "JWT_AUTHORIZATION_GRANT" | "AUTHORIZATION_CODE")]
+      attr_accessor vendor_configuration_output: Types::OAuthVendorConfigurationOutput
+      attr_accessor encryption_configuration: Types::EncryptionConfiguration
+      attr_accessor encryption_source: ("INHERITED" | "PROVIDER_OVERRIDE")
+      attr_accessor identity_center_application_arn: ::String
+      attr_accessor idc_instance_arn: ::String
+      attr_accessor allowed_session_binding_urls: ::Array[::String]
+      attr_accessor callback_urls: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class OAuthDiscovery
+      attr_accessor discovery_url: ::String
+      attr_accessor authorization_server_metadata: Types::AuthorizationServerMetadata
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class DiscoveryUrl < OAuthDiscovery
+      end
+      class AuthorizationServerMetadata < OAuthDiscovery
+      end
+      class Unknown < OAuthDiscovery
+      end
+    end
+
+    class OAuthVendorConfigurationInput
+      attr_accessor github_configuration: Types::GithubOAuthConfigurationInput
+      attr_accessor google_configuration: Types::GoogleOAuthConfigurationInput
+      attr_accessor cognito_configuration: Types::CognitoOAuthConfigurationInput
+      attr_accessor microsoft_configuration: Types::MicrosoftOAuthConfigurationInput
+      attr_accessor atlassian_configuration: Types::AtlassianOAuthConfigurationInput
+      attr_accessor okta_configuration: Types::OktaOAuthConfigurationInput
+      attr_accessor slack_configuration: Types::SlackOAuthConfigurationInput
+      attr_accessor salesforce_configuration: Types::SalesforceOAuthConfigurationInput
+      attr_accessor linkedin_configuration: Types::LinkedinOAuthConfigurationInput
+      attr_accessor custom_configuration: Types::CustomOAuthConfigurationInput
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GithubConfiguration < OAuthVendorConfigurationInput
+      end
+      class GoogleConfiguration < OAuthVendorConfigurationInput
+      end
+      class CognitoConfiguration < OAuthVendorConfigurationInput
+      end
+      class MicrosoftConfiguration < OAuthVendorConfigurationInput
+      end
+      class AtlassianConfiguration < OAuthVendorConfigurationInput
+      end
+      class OktaConfiguration < OAuthVendorConfigurationInput
+      end
+      class SlackConfiguration < OAuthVendorConfigurationInput
+      end
+      class SalesforceConfiguration < OAuthVendorConfigurationInput
+      end
+      class LinkedinConfiguration < OAuthVendorConfigurationInput
+      end
+      class CustomConfiguration < OAuthVendorConfigurationInput
+      end
+      class Unknown < OAuthVendorConfigurationInput
+      end
+    end
+
+    class OAuthVendorConfigurationOutput
+      attr_accessor github_configuration: Types::GithubOAuthConfigurationOutput
+      attr_accessor google_configuration: Types::GoogleOAuthConfigurationOutput
+      attr_accessor cognito_configuration: Types::CognitoOAuthConfigurationOutput
+      attr_accessor microsoft_configuration: Types::MicrosoftOAuthConfigurationOutput
+      attr_accessor atlassian_configuration: Types::AtlassianOAuthConfigurationOutput
+      attr_accessor okta_configuration: Types::OktaOAuthConfigurationOutput
+      attr_accessor slack_configuration: Types::SlackOAuthConfigurationOutput
+      attr_accessor salesforce_configuration: Types::SalesforceOAuthConfigurationOutput
+      attr_accessor linkedin_configuration: Types::LinkedinOAuthConfigurationOutput
+      attr_accessor custom_configuration: Types::CustomOAuthConfigurationOutput
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GithubConfiguration < OAuthVendorConfigurationOutput
+      end
+      class GoogleConfiguration < OAuthVendorConfigurationOutput
+      end
+      class CognitoConfiguration < OAuthVendorConfigurationOutput
+      end
+      class MicrosoftConfiguration < OAuthVendorConfigurationOutput
+      end
+      class AtlassianConfiguration < OAuthVendorConfigurationOutput
+      end
+      class OktaConfiguration < OAuthVendorConfigurationOutput
+      end
+      class SlackConfiguration < OAuthVendorConfigurationOutput
+      end
+      class SalesforceConfiguration < OAuthVendorConfigurationOutput
+      end
+      class LinkedinConfiguration < OAuthVendorConfigurationOutput
+      end
+      class CustomConfiguration < OAuthVendorConfigurationOutput
+      end
+      class Unknown < OAuthVendorConfigurationOutput
+      end
+    end
+
+    class OktaOAuthConfigurationInput
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      attr_accessor okta_domain: ::String
+      attr_accessor on_behalf_of_token_exchange_configuration: Types::OnBehalfOfTokenExchangeConfigurationInput
+      SENSITIVE: []
+    end
+
+    class OktaOAuthConfigurationOutput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      attr_accessor on_behalf_of_token_exchange_configuration: Types::OnBehalfOfTokenExchangeConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class OnBehalfOfTokenExchangeConfigurationInput
+      attr_accessor subject_token_source: Types::SubjectTokenSourceConfiguration
+      attr_accessor token_exchange_actor_configuration: Types::TokenExchangeActorConfigurationInput
+      attr_accessor token_exchange_requester_configuration: Types::TokenExchangeRequesterConfigurationInput
+      SENSITIVE: []
+    end
+
+    class OnBehalfOfTokenExchangeConfigurationOutput
+      attr_accessor subject_token_source: Types::SubjectTokenSourceConfiguration
+      attr_accessor token_exchange_actor_configuration: Types::TokenExchangeActorConfigurationOutput
+      attr_accessor token_exchange_requester_configuration: Types::TokenExchangeRequesterConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class ProviderEncryptionConfiguration
+      attr_accessor customer_managed: Types::CustomerManagedEncryption
+      attr_accessor inherit_from_pool: Types::Unit
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class CustomerManaged < ProviderEncryptionConfiguration
+      end
+      class InheritFromPool < ProviderEncryptionConfiguration
+      end
+      class Unknown < ProviderEncryptionConfiguration
+      end
+    end
+
+    class ResourceNotFoundException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ::String
+      SENSITIVE: []
+    end
+
+    class SalesforceOAuthConfigurationInput
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      attr_accessor instance_url: ::String
+      attr_accessor on_behalf_of_token_exchange_configuration: Types::OnBehalfOfTokenExchangeConfigurationInput
+      SENSITIVE: []
+    end
+
+    class SalesforceOAuthConfigurationOutput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      attr_accessor on_behalf_of_token_exchange_configuration: Types::OnBehalfOfTokenExchangeConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class SecretReference
+      attr_accessor secret_id: ::String
+      attr_accessor json_key: ::String
+      SENSITIVE: []
+    end
+
+    class ServiceQuotaExceededException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ::String
+      attr_accessor service_code: ::String
+      attr_accessor quota_code: ::String
+      SENSITIVE: []
+    end
+
+    class SlackOAuthConfigurationInput
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      SENSITIVE: []
+    end
+
+    class SlackOAuthConfigurationOutput
+      attr_accessor oauth_discovery: Types::OAuthDiscovery
+      attr_accessor client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      SENSITIVE: []
+    end
+
+    class SubjectTokenSourceConfiguration
+      attr_accessor iam_identity_center: Types::Unit
+      attr_accessor credential_provider: ::String
+      attr_accessor credential_provider_self: Types::CredentialBrokerSelfSubjectTokenSource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class IamIdentityCenter < SubjectTokenSourceConfiguration
+      end
+      class CredentialProvider < SubjectTokenSourceConfiguration
+      end
+      class CredentialProviderSelf < SubjectTokenSourceConfiguration
+      end
+      class Unknown < SubjectTokenSourceConfiguration
+      end
+    end
+
+    class TagResourceRequest
+      attr_accessor resource_arn: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class TagResourceResponse < Aws::EmptyStructure
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
+      attr_accessor retry_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class TokenExchangeActorConfigurationInput
+      attr_accessor actor_token_content: ("NONE" | "M2M")
+      attr_accessor actor_token_scopes: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class TokenExchangeActorConfigurationOutput
+      attr_accessor actor_token_content: ("NONE" | "M2M")
+      attr_accessor actor_token_scopes: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class TokenExchangeRequesterConfigurationInput
+      attr_accessor requester_client_authentication_configuration: Types::ClientAuthenticationConfigurationInput
+      attr_accessor no_client: Types::Unit
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class RequesterClientAuthenticationConfiguration < TokenExchangeRequesterConfigurationInput
+      end
+      class NoClient < TokenExchangeRequesterConfigurationInput
+      end
+      class Unknown < TokenExchangeRequesterConfigurationInput
+      end
+    end
+
+    class TokenExchangeRequesterConfigurationOutput
+      attr_accessor requester_client_authentication_configuration: Types::ClientAuthenticationConfigurationOutput
+      attr_accessor no_client: Types::Unit
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class RequesterClientAuthenticationConfiguration < TokenExchangeRequesterConfigurationOutput
+      end
+      class NoClient < TokenExchangeRequesterConfigurationOutput
+      end
+      class Unknown < TokenExchangeRequesterConfigurationOutput
+      end
+    end
+
+    class Unit < Aws::EmptyStructure
+    end
+
+    class UntagResourceRequest
+      attr_accessor resource_arn: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UntagResourceResponse < Aws::EmptyStructure
+    end
+
+    class UpdateCredentialProviderPoolRequest
+      attr_accessor credential_provider_pool_identifier: ::String
+      attr_accessor name: ::String
+      attr_accessor encryption_configuration: Types::EncryptionConfiguration
+      attr_accessor identity_center_update: Types::IdentityCenterUpdate
+      SENSITIVE: []
+    end
+
+    class UpdateCredentialProviderPoolResponse
+      attr_accessor credential_provider_pool_arn: ::String
+      attr_accessor credential_provider_pool_id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "FAILED")
+      attr_accessor encryption_configuration: Types::EncryptionConfiguration
+      attr_accessor identity_center_configuration: Types::IdentityCenterConfiguration
+      attr_accessor identity_center_application_arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class UpdateCredentialProviderRequest
+      attr_accessor credential_provider_pool_identifier: ::String
+      attr_accessor credential_provider_identifier: ::String
+      attr_accessor name: ::String
+      attr_accessor provider_configuration_input: Types::CredentialProviderConfigurationInput
+      SENSITIVE: []
+    end
+
+    class UpdateCredentialProviderResponse
+      attr_accessor credential_provider_arn: ::String
+      attr_accessor credential_provider_id: ::String
+      attr_accessor credential_provider_pool_id: ::String
+      attr_accessor name: ::String
+      attr_accessor provider_type: ("OAUTH" | "API_KEY")
+      attr_accessor status: ("CREATING" | "UPDATING" | "DELETING" | "READY" | "FAILED")
+      attr_accessor provider_configuration: Types::CredentialProviderConfigurationOutput
+      attr_accessor status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
+      attr_accessor reason: ("MISSING_REQUIRED_FIELD" | "INVALID_FIELD_VALUE" | "INVALID_SECRET_REFERENCE" | "FIELD_COMBINATION_INVALID" | "UNSUPPORTED_CONFIGURATION" | "IMMUTABLE_FIELD_CHANGE" | "IDEMPOTENT_PARAMETER_MISMATCH" | "INVALID_IDENTITY_CENTER_INSTANCE_REFERENCE" | "KMS_KEY_NOT_FOUND" | "KMS_KEY_DISABLED" | "KMS_KEY_INVALID_STATE" | "KMS_KEY_INVALID_USAGE" | "INVALID_DISCOVERY_METADATA" | "INVALID_IDP_RESPONSE" | "SESSION_BINDING_URL_NOT_ALLOWED" | "GRANT_TYPE_NOT_ALLOWED" | "EXTERNAL_IDP_UNAVAILABLE")
+      SENSITIVE: []
+    end
+  end
+end

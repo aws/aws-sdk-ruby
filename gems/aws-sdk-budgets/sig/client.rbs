@@ -89,13 +89,7 @@ module Aws
                            budget: Params::budget,
                            ?notifications_with_subscribers: Array[
                              {
-                               notification: {
-                                 notification_type: ("ACTUAL" | "FORECASTED"),
-                                 comparison_operator: ("GREATER_THAN" | "LESS_THAN" | "EQUAL_TO"),
-                                 threshold: ::Float,
-                                 threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")?,
-                                 notification_state: ("OK" | "ALARM")?
-                               },
+                               notification: Params::notification,
                                subscribers: Array[
                                  {
                                    subscription_type: ("SNS" | "EMAIL"),
@@ -124,7 +118,7 @@ module Aws
                                   account_id: ::String,
                                   budget_name: ::String,
                                   notification_type: ("ACTUAL" | "FORECASTED"),
-                                  action_type: ("APPLY_IAM_POLICY" | "APPLY_SCP_POLICY" | "RUN_SSM_DOCUMENTS"),
+                                  action_type: ("APPLY_IAM_POLICY" | "APPLY_SCP_POLICY" | "RUN_SSM_DOCUMENTS" | "BLOCK_SERVICE"),
                                   action_threshold: {
                                     action_threshold_value: ::Float,
                                     action_threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")
@@ -154,13 +148,7 @@ module Aws
       def create_notification: (
                                  account_id: ::String,
                                  budget_name: ::String,
-                                 notification: {
-                                   notification_type: ("ACTUAL" | "FORECASTED"),
-                                   comparison_operator: ("GREATER_THAN" | "LESS_THAN" | "EQUAL_TO"),
-                                   threshold: ::Float,
-                                   threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")?,
-                                   notification_state: ("OK" | "ALARM")?
-                                 },
+                                 notification: Params::notification,
                                  subscribers: Array[
                                    {
                                      subscription_type: ("SNS" | "EMAIL"),
@@ -177,13 +165,7 @@ module Aws
       def create_subscriber: (
                                account_id: ::String,
                                budget_name: ::String,
-                               notification: {
-                                 notification_type: ("ACTUAL" | "FORECASTED"),
-                                 comparison_operator: ("GREATER_THAN" | "LESS_THAN" | "EQUAL_TO"),
-                                 threshold: ::Float,
-                                 threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")?,
-                                 notification_state: ("OK" | "ALARM")?
-                               },
+                               notification: Params::notification,
                                subscriber: {
                                  subscription_type: ("SNS" | "EMAIL"),
                                  address: ::String
@@ -222,13 +204,7 @@ module Aws
       def delete_notification: (
                                  account_id: ::String,
                                  budget_name: ::String,
-                                 notification: {
-                                   notification_type: ("ACTUAL" | "FORECASTED"),
-                                   comparison_operator: ("GREATER_THAN" | "LESS_THAN" | "EQUAL_TO"),
-                                   threshold: ::Float,
-                                   threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")?,
-                                   notification_state: ("OK" | "ALARM")?
-                                 }
+                                 notification: Params::notification
                                ) -> _DeleteNotificationResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteNotificationResponseSuccess
 
@@ -239,13 +215,7 @@ module Aws
       def delete_subscriber: (
                                account_id: ::String,
                                budget_name: ::String,
-                               notification: {
-                                 notification_type: ("ACTUAL" | "FORECASTED"),
-                                 comparison_operator: ("GREATER_THAN" | "LESS_THAN" | "EQUAL_TO"),
-                                 threshold: ::Float,
-                                 threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")?,
-                                 notification_state: ("OK" | "ALARM")?
-                               },
+                               notification: Params::notification,
                                subscriber: {
                                  subscription_type: ("SNS" | "EMAIL"),
                                  address: ::String
@@ -307,7 +277,8 @@ module Aws
       def describe_budget_actions_for_account: (
                                                  account_id: ::String,
                                                  ?max_results: ::Integer,
-                                                 ?next_token: ::String
+                                                 ?next_token: ::String,
+                                                 ?metrics: Array[("BlendedCost" | "UnblendedCost" | "AmortizedCost" | "NetUnblendedCost" | "NetAmortizedCost" | "UsageQuantity" | "NormalizedUsageAmount" | "Hours" | "PublicOnDemandCost" | "EstimatedContractedCost")]
                                                ) -> _DescribeBudgetActionsForAccountResponseSuccess
                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeBudgetActionsForAccountResponseSuccess
 
@@ -334,7 +305,8 @@ module Aws
       def describe_budget_notifications_for_account: (
                                                        account_id: ::String,
                                                        ?max_results: ::Integer,
-                                                       ?next_token: ::String
+                                                       ?next_token: ::String,
+                                                       ?metrics: Array[("BlendedCost" | "UnblendedCost" | "AmortizedCost" | "NetUnblendedCost" | "NetAmortizedCost" | "UsageQuantity" | "NormalizedUsageAmount" | "Hours" | "PublicOnDemandCost" | "EstimatedContractedCost")]
                                                      ) -> _DescribeBudgetNotificationsForAccountResponseSuccess
                                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeBudgetNotificationsForAccountResponseSuccess
 
@@ -356,6 +328,49 @@ module Aws
                                                ) -> _DescribeBudgetPerformanceHistoryResponseSuccess
                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeBudgetPerformanceHistoryResponseSuccess
 
+      interface _DescribeBudgetSpendResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeBudgetSpendResponse]
+        def budget_limit: () -> Types::Spend
+        def budget_limit_dimensions: () -> ::Array[Types::BudgetLimitDimension]
+        def group_definitions: () -> ::Array[Types::GroupDefinition]
+        def spend_by_group: () -> ::Array[Types::SpendGroup]
+        def time_period: () -> Types::TimePeriod
+        def last_updated_time: () -> ::Time
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Budgets/Client.html#describe_budget_spend-instance_method
+      def describe_budget_spend: (
+                                   account_id: ::String,
+                                   budget_name: ::String,
+                                   ?group_by: Array[
+                                     {
+                                       type: ("DIMENSION"),
+                                       key: ::String
+                                     }
+                                   ],
+                                   ?filter_expression: Params::expression,
+                                   ?max_results: ::Integer,
+                                   ?next_token: ::String
+                                 ) -> _DescribeBudgetSpendResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeBudgetSpendResponseSuccess
+
+      interface _DescribeBudgetSpendForPrincipalResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeBudgetSpendForPrincipalResponse]
+        def spend_by_budget: () -> ::Array[Types::PerBudgetSpendItem]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Budgets/Client.html#describe_budget_spend_for_principal-instance_method
+      def describe_budget_spend_for_principal: (
+                                                 account_id: ::String,
+                                                 principal: {
+                                                   type: ("IDENTITY_CENTER_USER" | "IAM_PRINCIPAL"),
+                                                   id: ::String
+                                                 },
+                                                 ?max_results: ::Integer,
+                                                 ?next_token: ::String
+                                               ) -> _DescribeBudgetSpendForPrincipalResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeBudgetSpendForPrincipalResponseSuccess
+
       interface _DescribeBudgetsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeBudgetsResponse]
         def budgets: () -> ::Array[Types::Budget]
@@ -366,7 +381,8 @@ module Aws
                               account_id: ::String,
                               ?max_results: ::Integer,
                               ?next_token: ::String,
-                              ?show_filter_expression: bool
+                              ?show_filter_expression: bool,
+                              ?metrics: Array[("BlendedCost" | "UnblendedCost" | "AmortizedCost" | "NetUnblendedCost" | "NetAmortizedCost" | "UsageQuantity" | "NormalizedUsageAmount" | "Hours" | "PublicOnDemandCost" | "EstimatedContractedCost")]
                             ) -> _DescribeBudgetsResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeBudgetsResponseSuccess
 
@@ -393,13 +409,7 @@ module Aws
       def describe_subscribers_for_notification: (
                                                    account_id: ::String,
                                                    budget_name: ::String,
-                                                   notification: {
-                                                     notification_type: ("ACTUAL" | "FORECASTED"),
-                                                     comparison_operator: ("GREATER_THAN" | "LESS_THAN" | "EQUAL_TO"),
-                                                     threshold: ::Float,
-                                                     threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")?,
-                                                     notification_state: ("OK" | "ALARM")?
-                                                   },
+                                                   notification: Params::notification,
                                                    ?max_results: ::Integer,
                                                    ?next_token: ::String
                                                  ) -> _DescribeSubscribersForNotificationResponseSuccess
@@ -502,20 +512,8 @@ module Aws
       def update_notification: (
                                  account_id: ::String,
                                  budget_name: ::String,
-                                 old_notification: {
-                                   notification_type: ("ACTUAL" | "FORECASTED"),
-                                   comparison_operator: ("GREATER_THAN" | "LESS_THAN" | "EQUAL_TO"),
-                                   threshold: ::Float,
-                                   threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")?,
-                                   notification_state: ("OK" | "ALARM")?
-                                 },
-                                 new_notification: {
-                                   notification_type: ("ACTUAL" | "FORECASTED"),
-                                   comparison_operator: ("GREATER_THAN" | "LESS_THAN" | "EQUAL_TO"),
-                                   threshold: ::Float,
-                                   threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")?,
-                                   notification_state: ("OK" | "ALARM")?
-                                 }
+                                 old_notification: Params::notification,
+                                 new_notification: Params::notification
                                ) -> _UpdateNotificationResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateNotificationResponseSuccess
 
@@ -526,13 +524,7 @@ module Aws
       def update_subscriber: (
                                account_id: ::String,
                                budget_name: ::String,
-                               notification: {
-                                 notification_type: ("ACTUAL" | "FORECASTED"),
-                                 comparison_operator: ("GREATER_THAN" | "LESS_THAN" | "EQUAL_TO"),
-                                 threshold: ::Float,
-                                 threshold_type: ("PERCENTAGE" | "ABSOLUTE_VALUE")?,
-                                 notification_state: ("OK" | "ALARM")?
-                               },
+                               notification: Params::notification,
                                old_subscriber: {
                                  subscription_type: ("SNS" | "EMAIL"),
                                  address: ::String

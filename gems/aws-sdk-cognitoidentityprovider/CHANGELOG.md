@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.169.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.168.0 (2026-11-19)
+------------------
+
+* Feature - Adds support for storing user pool app client secrets in AWS Secrets Manager and adds support OAuth Client ID Metadata Document (CIMD) which lets a client use an HTTPS URL as its client ID instead of registering in advance.
+
+1.167.0 (2026-11-18)
+------------------
+
+* Feature - Add support for restoring user pool's user data to point in time.
+
+1.166.0 (2026-11-16)
+------------------
+
+* Feature - Implement OAuth 2.0 Token Exchange (RFC 8693) for Cognito User Pools, enabling services to exchange a user's existing token for a new token that is appropriately scoped and audience-bound for a specific downstream service.
+
 1.165.0 (2026-11-13)
 ------------------
 

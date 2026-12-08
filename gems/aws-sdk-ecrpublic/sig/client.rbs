@@ -80,6 +80,24 @@ module Aws
                   | (?Hash[Symbol, untyped]) -> instance
 
 
+      interface _AssociateRepositoriesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::AssociateRepositoriesResponse]
+        def registry_id: () -> ::String
+        def repository_name: () -> ::String
+        def repository_type: () -> ("FREE" | "PREMIUM")
+        def associated_repository_name: () -> ::String
+        def associated_repository_type: () -> ("FREE" | "PREMIUM")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#associate_repositories-instance_method
+      def associate_repositories: (
+                                    ?registry_id: ::String,
+                                    repository_name: ::String,
+                                    repository_type: ("FREE" | "PREMIUM"),
+                                    associated_repository_name: ::String,
+                                    associated_repository_type: ("FREE" | "PREMIUM")
+                                  ) -> _AssociateRepositoriesResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateRepositoriesResponseSuccess
+
       interface _BatchCheckLayerAvailabilityResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::BatchCheckLayerAvailabilityResponse]
         def layers: () -> ::Array[Types::Layer]
@@ -89,6 +107,7 @@ module Aws
       def batch_check_layer_availability: (
                                             ?registry_id: ::String,
                                             repository_name: ::String,
+                                            ?repository_type: ("FREE" | "PREMIUM"),
                                             layer_digests: Array[::String]
                                           ) -> _BatchCheckLayerAvailabilityResponseSuccess
                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchCheckLayerAvailabilityResponseSuccess
@@ -102,6 +121,7 @@ module Aws
       def batch_delete_image: (
                                 ?registry_id: ::String,
                                 repository_name: ::String,
+                                ?repository_type: ("FREE" | "PREMIUM"),
                                 image_ids: Array[
                                   {
                                     image_digest: ::String?,
@@ -115,6 +135,7 @@ module Aws
         include ::Seahorse::Client::_ResponseSuccess[Types::CompleteLayerUploadResponse]
         def registry_id: () -> ::String
         def repository_name: () -> ::String
+        def repository_type: () -> ("FREE" | "PREMIUM")
         def upload_id: () -> ::String
         def layer_digest: () -> ::String
       end
@@ -122,10 +143,30 @@ module Aws
       def complete_layer_upload: (
                                    ?registry_id: ::String,
                                    repository_name: ::String,
+                                   ?repository_type: ("FREE" | "PREMIUM"),
                                    upload_id: ::String,
                                    layer_digests: Array[::String]
                                  ) -> _CompleteLayerUploadResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CompleteLayerUploadResponseSuccess
+
+      interface _CreatePremiumRepositoryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreatePremiumRepositoryResponse]
+        def premium_repository: () -> Types::PremiumRepository
+        def catalog_data: () -> Types::RepositoryCatalogData
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#create_premium_repository-instance_method
+      def create_premium_repository: (
+                                       repository_name: ::String,
+                                       ?catalog_data: Params::repository_catalog_data_input,
+                                       marketplace_products: Array[::String],
+                                       ?tags: Array[
+                                         {
+                                           key: ::String?,
+                                           value: ::String?
+                                         }
+                                       ]
+                                     ) -> _CreatePremiumRepositoryResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePremiumRepositoryResponseSuccess
 
       interface _CreateRepositoryResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateRepositoryResponse]
@@ -144,6 +185,30 @@ module Aws
                                ]
                              ) -> _CreateRepositoryResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateRepositoryResponseSuccess
+
+      interface _DeletePremiumRepositoryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeletePremiumRepositoryResponse]
+        def premium_repository: () -> Types::PremiumRepository
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#delete_premium_repository-instance_method
+      def delete_premium_repository: (
+                                       ?registry_id: ::String,
+                                       repository_name: ::String
+                                     ) -> _DeletePremiumRepositoryResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeletePremiumRepositoryResponseSuccess
+
+      interface _DeletePremiumRepositoryPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeletePremiumRepositoryPolicyResponse]
+        def registry_id: () -> ::String
+        def repository_name: () -> ::String
+        def policy_text: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#delete_premium_repository_policy-instance_method
+      def delete_premium_repository_policy: (
+                                              ?registry_id: ::String,
+                                              repository_name: ::String
+                                            ) -> _DeletePremiumRepositoryPolicyResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeletePremiumRepositoryPolicyResponseSuccess
 
       interface _DeleteRepositoryResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteRepositoryResponse]
@@ -170,6 +235,79 @@ module Aws
                                     ) -> _DeleteRepositoryPolicyResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteRepositoryPolicyResponseSuccess
 
+      interface _DescribeEntitledImageTagsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeEntitledImageTagsResponse]
+        def repository_name: () -> ::String
+        def registry_alias: () -> ::String
+        def image_tag_details: () -> ::Array[Types::EntitledImageTagDetail]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#describe_entitled_image_tags-instance_method
+      def describe_entitled_image_tags: (
+                                          repository_name: ::String,
+                                          registry_alias: ::String,
+                                          ?next_token: ::String,
+                                          ?max_results: ::Integer
+                                        ) -> _DescribeEntitledImageTagsResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeEntitledImageTagsResponseSuccess
+
+      interface _DescribeEntitledImagesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeEntitledImagesResponse]
+        def repository_name: () -> ::String
+        def registry_alias: () -> ::String
+        def image_details: () -> ::Array[Types::EntitledImageDetail]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#describe_entitled_images-instance_method
+      def describe_entitled_images: (
+                                      repository_name: ::String,
+                                      registry_alias: ::String,
+                                      ?image_ids: Array[
+                                        {
+                                          image_digest: ::String?,
+                                          image_tag: ::String?
+                                        }
+                                      ],
+                                      ?next_token: ::String,
+                                      ?max_results: ::Integer
+                                    ) -> _DescribeEntitledImagesResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeEntitledImagesResponseSuccess
+
+      interface _DescribeEntitledRepositoriesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeEntitledRepositoriesResponse]
+        def repositories: () -> ::Array[Types::EntitledRepository]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#describe_entitled_repositories-instance_method
+      def describe_entitled_repositories: (
+                                            ?next_token: ::String,
+                                            ?max_results: ::Integer
+                                          ) -> _DescribeEntitledRepositoriesResponseSuccess
+                                        | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeEntitledRepositoriesResponseSuccess
+
+      interface _DescribeImageScanFindingsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeImageScanFindingsResponse]
+        def registry_id: () -> ::String
+        def repository_name: () -> ::String
+        def image_id: () -> Types::ImageIdentifier
+        def image_scan_status: () -> Types::ImageScanStatus
+        def image_scan_findings: () -> Types::ImageScanFindings
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#describe_image_scan_findings-instance_method
+      def describe_image_scan_findings: (
+                                          ?registry_id: ::String,
+                                          repository_name: ::String,
+                                          ?repository_type: ("FREE" | "PREMIUM"),
+                                          image_id: {
+                                            image_digest: ::String?,
+                                            image_tag: ::String?
+                                          },
+                                          ?next_token: ::String,
+                                          ?max_results: ::Integer
+                                        ) -> _DescribeImageScanFindingsResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeImageScanFindingsResponseSuccess
+
       interface _DescribeImageTagsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeImageTagsResponse]
         def image_tag_details: () -> ::Array[Types::ImageTagDetail]
@@ -179,6 +317,7 @@ module Aws
       def describe_image_tags: (
                                  ?registry_id: ::String,
                                  repository_name: ::String,
+                                 ?repository_type: ("FREE" | "PREMIUM"),
                                  ?next_token: ::String,
                                  ?max_results: ::Integer
                                ) -> _DescribeImageTagsResponseSuccess
@@ -193,6 +332,7 @@ module Aws
       def describe_images: (
                              ?registry_id: ::String,
                              repository_name: ::String,
+                             ?repository_type: ("FREE" | "PREMIUM"),
                              ?image_ids: Array[
                                {
                                  image_digest: ::String?,
@@ -203,6 +343,20 @@ module Aws
                              ?max_results: ::Integer
                            ) -> _DescribeImagesResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeImagesResponseSuccess
+
+      interface _DescribePremiumRepositoriesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribePremiumRepositoriesResponse]
+        def repositories: () -> ::Array[Types::PremiumRepository]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#describe_premium_repositories-instance_method
+      def describe_premium_repositories: (
+                                           ?registry_id: ::String,
+                                           ?repository_names: Array[::String],
+                                           ?max_results: ::Integer,
+                                           ?next_token: ::String
+                                         ) -> _DescribePremiumRepositoriesResponseSuccess
+                                       | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribePremiumRepositoriesResponseSuccess
 
       interface _DescribeRegistriesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeRegistriesResponse]
@@ -230,6 +384,24 @@ module Aws
                                  ) -> _DescribeRepositoriesResponseSuccess
                                | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeRepositoriesResponseSuccess
 
+      interface _DisassociateRepositoriesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateRepositoriesResponse]
+        def registry_id: () -> ::String
+        def repository_name: () -> ::String
+        def repository_type: () -> ("FREE" | "PREMIUM")
+        def associated_repository_name: () -> ::String
+        def associated_repository_type: () -> ("FREE" | "PREMIUM")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#disassociate_repositories-instance_method
+      def disassociate_repositories: (
+                                       ?registry_id: ::String,
+                                       repository_name: ::String,
+                                       repository_type: ("FREE" | "PREMIUM"),
+                                       associated_repository_name: ::String,
+                                       associated_repository_type: ("FREE" | "PREMIUM")
+                                     ) -> _DisassociateRepositoriesResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisassociateRepositoriesResponseSuccess
+
       interface _GetAuthorizationTokenResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetAuthorizationTokenResponse]
         def authorization_data: () -> Types::AuthorizationData
@@ -238,6 +410,43 @@ module Aws
       def get_authorization_token: (
                                    ) -> _GetAuthorizationTokenResponseSuccess
                                  | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAuthorizationTokenResponseSuccess
+
+      interface _GetDownloadUrlForPublisherReportResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDownloadUrlForPublisherReportResponse]
+        def report_id: () -> ::String
+        def download_url: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#get_download_url_for_publisher_report-instance_method
+      def get_download_url_for_publisher_report: (
+                                                   report_id: ::String
+                                                 ) -> _GetDownloadUrlForPublisherReportResponseSuccess
+                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDownloadUrlForPublisherReportResponseSuccess
+
+      interface _GetPremiumRepositoryCatalogDataResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPremiumRepositoryCatalogDataResponse]
+        def registry_id: () -> ::String
+        def repository_name: () -> ::String
+        def catalog_data: () -> Types::RepositoryCatalogData
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#get_premium_repository_catalog_data-instance_method
+      def get_premium_repository_catalog_data: (
+                                                 ?registry_id: ::String,
+                                                 repository_name: ::String
+                                               ) -> _GetPremiumRepositoryCatalogDataResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPremiumRepositoryCatalogDataResponseSuccess
+
+      interface _GetPremiumRepositoryPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPremiumRepositoryPolicyResponse]
+        def registry_id: () -> ::String
+        def repository_name: () -> ::String
+        def policy_text: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#get_premium_repository_policy-instance_method
+      def get_premium_repository_policy: (
+                                           ?registry_id: ::String,
+                                           repository_name: ::String
+                                         ) -> _GetPremiumRepositoryPolicyResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPremiumRepositoryPolicyResponseSuccess
 
       interface _GetRegistryCatalogDataResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetRegistryCatalogDataResponse]
@@ -280,9 +489,24 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#initiate_layer_upload-instance_method
       def initiate_layer_upload: (
                                    ?registry_id: ::String,
-                                   repository_name: ::String
+                                   repository_name: ::String,
+                                   ?repository_type: ("FREE" | "PREMIUM")
                                  ) -> _InitiateLayerUploadResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _InitiateLayerUploadResponseSuccess
+
+      interface _ListPublisherReportsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPublisherReportsResponse]
+        def reports: () -> ::Array[Types::PublisherReport]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#list_publisher_reports-instance_method
+      def list_publisher_reports: (
+                                    ?report_type: ("SUMMARY" | "TRENDS"),
+                                    ?granularity: ("WEEKLY" | "MONTHLY"),
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListPublisherReportsResponseSuccess
+                                | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPublisherReportsResponseSuccess
 
       interface _ListTagsForResourceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceResponse]
@@ -302,6 +526,7 @@ module Aws
       def put_image: (
                        ?registry_id: ::String,
                        repository_name: ::String,
+                       ?repository_type: ("FREE" | "PREMIUM"),
                        image_manifest: ::String,
                        ?image_manifest_media_type: ::String,
                        ?image_tag: ::String,
@@ -309,13 +534,43 @@ module Aws
                      ) -> _PutImageResponseSuccess
                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutImageResponseSuccess
 
+      interface _PutPremiumRepositoryCatalogDataResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutPremiumRepositoryCatalogDataResponse]
+        def registry_id: () -> ::String
+        def repository_name: () -> ::String
+        def catalog_data: () -> Types::RepositoryCatalogData
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#put_premium_repository_catalog_data-instance_method
+      def put_premium_repository_catalog_data: (
+                                                 ?registry_id: ::String,
+                                                 repository_name: ::String,
+                                                 catalog_data: Params::repository_catalog_data_input
+                                               ) -> _PutPremiumRepositoryCatalogDataResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutPremiumRepositoryCatalogDataResponseSuccess
+
+      interface _PutPremiumRepositoryProductsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutPremiumRepositoryProductsResponse]
+        def registry_id: () -> ::String
+        def repository_name: () -> ::String
+        def marketplace_products: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#put_premium_repository_products-instance_method
+      def put_premium_repository_products: (
+                                             ?registry_id: ::String,
+                                             repository_name: ::String,
+                                             marketplace_products: Array[::String]
+                                           ) -> _PutPremiumRepositoryProductsResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutPremiumRepositoryProductsResponseSuccess
+
       interface _PutRegistryCatalogDataResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutRegistryCatalogDataResponse]
         def registry_catalog_data: () -> Types::RegistryCatalogData
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#put_registry_catalog_data-instance_method
       def put_registry_catalog_data: (
-                                       ?display_name: ::String
+                                       ?display_name: ::String,
+                                       ?description: ::String,
+                                       ?logo_image_blob: ::String
                                      ) -> _PutRegistryCatalogDataResponseSuccess
                                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutRegistryCatalogDataResponseSuccess
 
@@ -331,6 +586,43 @@ module Aws
                                        ) -> _PutRepositoryCatalogDataResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutRepositoryCatalogDataResponseSuccess
 
+      interface _SetImageStatusResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::SetImageStatusResponse]
+        def repository_name: () -> ::String
+        def repository_type: () -> ("FREE" | "PREMIUM")
+        def image_id: () -> Types::ImageIdentifier
+        def status: () -> ("ACTIVE" | "DEPRECATED")
+        def scheduled_deletion_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#set_image_status-instance_method
+      def set_image_status: (
+                              ?registry_id: ::String,
+                              repository_name: ::String,
+                              repository_type: ("FREE" | "PREMIUM"),
+                              image_id: {
+                                image_digest: ::String?,
+                                image_tag: ::String?
+                              },
+                              status: ("ACTIVE" | "DEPRECATED"),
+                              ?deprecation_period_days: ::Integer
+                            ) -> _SetImageStatusResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SetImageStatusResponseSuccess
+
+      interface _SetPremiumRepositoryPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::SetPremiumRepositoryPolicyResponse]
+        def registry_id: () -> ::String
+        def repository_name: () -> ::String
+        def policy_text: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#set_premium_repository_policy-instance_method
+      def set_premium_repository_policy: (
+                                           ?registry_id: ::String,
+                                           repository_name: ::String,
+                                           policy_text: ::String,
+                                           ?force: bool
+                                         ) -> _SetPremiumRepositoryPolicyResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SetPremiumRepositoryPolicyResponseSuccess
+
       interface _SetRepositoryPolicyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::SetRepositoryPolicyResponse]
         def registry_id: () -> ::String
@@ -345,6 +637,22 @@ module Aws
                                    ?force: bool
                                  ) -> _SetRepositoryPolicyResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SetRepositoryPolicyResponseSuccess
+
+      interface _SetRepositoryStateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::SetRepositoryStateResponse]
+        def registry_id: () -> ::String
+        def repository_name: () -> ::String
+        def repository_type: () -> ("FREE" | "PREMIUM")
+        def state: () -> ("DRAFT" | "AVAILABLE" | "HIDDEN")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#set_repository_state-instance_method
+      def set_repository_state: (
+                                  ?registry_id: ::String,
+                                  repository_name: ::String,
+                                  repository_type: ("FREE" | "PREMIUM"),
+                                  state: ("DRAFT" | "AVAILABLE" | "HIDDEN")
+                                ) -> _SetRepositoryStateResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SetRepositoryStateResponseSuccess
 
       interface _TagResourceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceResponse]
@@ -375,6 +683,7 @@ module Aws
         include ::Seahorse::Client::_ResponseSuccess[Types::UploadLayerPartResponse]
         def registry_id: () -> ::String
         def repository_name: () -> ::String
+        def repository_type: () -> ("FREE" | "PREMIUM")
         def upload_id: () -> ::String
         def last_byte_received: () -> ::Integer
       end
@@ -382,12 +691,27 @@ module Aws
       def upload_layer_part: (
                                ?registry_id: ::String,
                                repository_name: ::String,
+                               ?repository_type: ("FREE" | "PREMIUM"),
                                upload_id: ::String,
                                part_first_byte: ::Integer,
                                part_last_byte: ::Integer,
                                layer_part_blob: ::String
                              ) -> _UploadLayerPartResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UploadLayerPartResponseSuccess
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ECRPublic/Client.html#wait_until-instance_method
+      def wait_until: (:image_scan_complete waiter_name, 
+                    ?registry_id: ::String,
+                    repository_name: ::String,
+                    ?repository_type: ("FREE" | "PREMIUM"),
+                    image_id: {
+                      image_digest: ::String?,
+                      image_tag: ::String?
+                    },
+                    ?next_token: ::String,
+                    ?max_results: ::Integer
+                  ) -> Client::_DescribeImageScanFindingsResponseSuccess
+                    | (:image_scan_complete waiter_name, Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_DescribeImageScanFindingsResponseSuccess
     end
   end
 end

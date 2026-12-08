@@ -46,6 +46,8 @@ module Aws::MWAAServerless
     GetWorkflowRunResponse = Shapes::StructureShape.new(name: 'GetWorkflowRunResponse')
     IdString = Shapes::StringShape.new(name: 'IdString')
     IdempotencyTokenString = Shapes::StringShape.new(name: 'IdempotencyTokenString')
+    IdentityContextStatus = Shapes::StructureShape.new(name: 'IdentityContextStatus')
+    IdentityContextStatusValue = Shapes::StringShape.new(name: 'IdentityContextStatusValue')
     Integer = Shapes::IntegerShape.new(name: 'Integer')
     InternalServerException = Shapes::StructureShape.new(name: 'InternalServerException')
     IsLatestVersion = Shapes::BooleanShape.new(name: 'IsLatestVersion')
@@ -67,6 +69,9 @@ module Aws::MWAAServerless
     NameString = Shapes::StringShape.new(name: 'NameString')
     NetworkConfiguration = Shapes::StructureShape.new(name: 'NetworkConfiguration')
     ObjectMap = Shapes::MapShape.new(name: 'ObjectMap')
+    OnBehalfOfDetails = Shapes::StructureShape.new(name: 'OnBehalfOfDetails')
+    OnBehalfOfIdentity = Shapes::StringShape.new(name: 'OnBehalfOfIdentity')
+    OnBehalfOfPrincipalString = Shapes::StringShape.new(name: 'OnBehalfOfPrincipalString')
     OperationTimeoutException = Shapes::StructureShape.new(name: 'OperationTimeoutException')
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
     RoleARN = Shapes::StringShape.new(name: 'RoleARN')
@@ -161,6 +166,7 @@ module Aws::MWAAServerless
     CreateWorkflowRequest.add_member(:environment, Shapes::ShapeRef.new(shape: Environment, location_name: "Environment"))
     CreateWorkflowRequest.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "Tags"))
     CreateWorkflowRequest.add_member(:trigger_mode, Shapes::ShapeRef.new(shape: GenericString, location_name: "TriggerMode"))
+    CreateWorkflowRequest.add_member(:on_behalf_of, Shapes::ShapeRef.new(shape: OnBehalfOfIdentity, location_name: "OnBehalfOf"))
     CreateWorkflowRequest.struct_class = Types::CreateWorkflowRequest
 
     CreateWorkflowResponse.add_member(:workflow_arn, Shapes::ShapeRef.new(shape: WorkflowArn, required: true, location_name: "WorkflowArn"))
@@ -243,6 +249,8 @@ module Aws::MWAAServerless
     GetWorkflowResponse.add_member(:environment, Shapes::ShapeRef.new(shape: Environment, location_name: "Environment"))
     GetWorkflowResponse.add_member(:trigger_mode, Shapes::ShapeRef.new(shape: GenericString, location_name: "TriggerMode"))
     GetWorkflowResponse.add_member(:workflow_definition, Shapes::ShapeRef.new(shape: GenericString, location_name: "WorkflowDefinition"))
+    GetWorkflowResponse.add_member(:on_behalf_of, Shapes::ShapeRef.new(shape: OnBehalfOfDetails, location_name: "OnBehalfOf"))
+    GetWorkflowResponse.add_member(:identity_context_status, Shapes::ShapeRef.new(shape: IdentityContextStatus, location_name: "IdentityContextStatus"))
     GetWorkflowResponse.struct_class = Types::GetWorkflowResponse
 
     GetWorkflowRunRequest.add_member(:workflow_arn, Shapes::ShapeRef.new(shape: WorkflowArn, required: true, location_name: "WorkflowArn"))
@@ -255,7 +263,13 @@ module Aws::MWAAServerless
     GetWorkflowRunResponse.add_member(:run_type, Shapes::ShapeRef.new(shape: RunType, location_name: "RunType"))
     GetWorkflowRunResponse.add_member(:override_parameters, Shapes::ShapeRef.new(shape: ObjectMap, location_name: "OverrideParameters"))
     GetWorkflowRunResponse.add_member(:run_detail, Shapes::ShapeRef.new(shape: WorkflowRunDetail, location_name: "RunDetail"))
+    GetWorkflowRunResponse.add_member(:on_behalf_of, Shapes::ShapeRef.new(shape: OnBehalfOfDetails, location_name: "OnBehalfOf"))
     GetWorkflowRunResponse.struct_class = Types::GetWorkflowRunResponse
+
+    IdentityContextStatus.add_member(:status, Shapes::ShapeRef.new(shape: IdentityContextStatusValue, location_name: "Status"))
+    IdentityContextStatus.add_member(:reason, Shapes::ShapeRef.new(shape: String, location_name: "Reason"))
+    IdentityContextStatus.add_member(:expires_at, Shapes::ShapeRef.new(shape: TimestampValue, location_name: "ExpiresAt"))
+    IdentityContextStatus.struct_class = Types::IdentityContextStatus
 
     InternalServerException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, required: true, location_name: "Message"))
     InternalServerException.add_member(:retry_after_seconds, Shapes::ShapeRef.new(shape: Integer, location_name: "RetryAfterSeconds"))
@@ -313,6 +327,9 @@ module Aws::MWAAServerless
 
     ObjectMap.key = Shapes::ShapeRef.new(shape: String)
     ObjectMap.value = Shapes::ShapeRef.new(shape: Document)
+
+    OnBehalfOfDetails.add_member(:subject, Shapes::ShapeRef.new(shape: OnBehalfOfPrincipalString, location_name: "Subject"))
+    OnBehalfOfDetails.struct_class = Types::OnBehalfOfDetails
 
     OperationTimeoutException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
     OperationTimeoutException.struct_class = Types::OperationTimeoutException
@@ -414,6 +431,7 @@ module Aws::MWAAServerless
     UpdateWorkflowRequest.add_member(:network_configuration, Shapes::ShapeRef.new(shape: NetworkConfiguration, location_name: "NetworkConfiguration"))
     UpdateWorkflowRequest.add_member(:environment, Shapes::ShapeRef.new(shape: Environment, location_name: "Environment"))
     UpdateWorkflowRequest.add_member(:trigger_mode, Shapes::ShapeRef.new(shape: GenericString, location_name: "TriggerMode"))
+    UpdateWorkflowRequest.add_member(:on_behalf_of, Shapes::ShapeRef.new(shape: OnBehalfOfIdentity, location_name: "OnBehalfOf"))
     UpdateWorkflowRequest.struct_class = Types::UpdateWorkflowRequest
 
     UpdateWorkflowResponse.add_member(:workflow_arn, Shapes::ShapeRef.new(shape: WorkflowArn, required: true, location_name: "WorkflowArn"))

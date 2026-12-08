@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.102.0 (2026-12-04)
+------------------
+
+* Feature - This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type.
+
+1.101.0 (2026-11-19)
+------------------
+
+* Feature - AI Listing Experience that provides listing quality, content and feature recommendations through ListAssessments and DescribeAssessment APIs. Adds a new API StartAssessment to trigger Seller testing for Metering and Entitlement integration for products.
+
+1.100.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.99.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.98.0 (2026-11-11)
 ------------------
 

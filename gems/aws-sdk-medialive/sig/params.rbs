@@ -395,18 +395,22 @@ module Aws
       default_line_height: ::Integer?
     }
 
+      type embedded_destination_settings = {
+      position: {
+        y_position_line: ::Integer?
+      }?,
+      style_control: ("MANUAL" | "PASSTHROUGH")?,
+      caption_service_channel: ::Integer?,
+      embedded_mode: ("EMBEDDED_608_AND_708" | "EMBEDDED_608_ONLY" | "EMBEDDED_708_ONLY")?
+    }
+
       type caption_destination_settings = {
       arib_destination_settings: {
       }?,
       burn_in_destination_settings: Params::burn_in_destination_settings?,
       dvb_sub_destination_settings: Params::dvb_sub_destination_settings?,
       ebu_tt_d_destination_settings: Params::ebu_tt_d_destination_settings?,
-      embedded_destination_settings: {
-        position: {
-          y_position_line: ::Integer?
-        }?,
-        style_control: ("MANUAL" | "PASSTHROUGH")?
-      }?,
+      embedded_destination_settings: Params::embedded_destination_settings?,
       embedded_plus_scte_20_destination_settings: {
       }?,
       rtmp_caption_info_destination_settings: {
@@ -571,6 +575,17 @@ module Aws
       ts_file_mode: ("SEGMENTED_FILES" | "SINGLE_FILE")?
     }
 
+      type ab_watermarking_vmask_profile = {
+      embedding_frequency: ::Float,
+      frequency_mode: ("FRAMES" | "MILLISECONDS" | "NONE" | "PERIODICAL")?,
+      initial_offset: ::Integer?,
+      preset: ("CUSTOM" | "LIGHT" | "MEDIUM" | "STRONG"),
+      psnr_hf: ::Float?,
+      psnr_lf: ::Float?,
+      scene_cut: ::Float,
+      strength: ::Float?
+    }
+
       type media_package_v2_ab_watermarker_irdeto_settings = {
       additional_destinations_alternate_destinations: Array[
         {
@@ -583,13 +598,16 @@ module Aws
       custom_profile: {
         embedding_frequency: ::Float,
         scene_cut: ::Float,
-        target_psnr: ::Float
+        target_psnr: ::Float,
+        frequency_mode: ("FRAMES" | "MILLISECONDS" | "NONE" | "PERIODICAL")?,
+        initial_offset: ::Integer?
       }?,
       license: ::String?,
       operator_id: ::Integer,
       poly_period: ::Integer?,
-      profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST"),
-      watermark_id_length: ("ID_2048" | "ID_512")?
+      profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST" | "VMASK"),
+      watermark_id_length: ("ID_2048" | "ID_512")?,
+      vmask_profile: Params::ab_watermarking_vmask_profile?
     }
 
       type media_package_v2_watermarking_settings = {
@@ -678,13 +696,16 @@ module Aws
       custom_profile: {
         embedding_frequency: ::Float,
         scene_cut: ::Float,
-        target_psnr: ::Float
+        target_psnr: ::Float,
+        frequency_mode: ("FRAMES" | "MILLISECONDS" | "NONE" | "PERIODICAL")?,
+        initial_offset: ::Integer?
       }?,
       license: ::String?,
       operator_id: ::Integer,
       poly_period: ::Integer?,
-      profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST"),
-      watermark_id_length: ("ID_2048" | "ID_512")?
+      profile: ("CAMCORDING" | "CUSTOM" | "DEFAULT" | "HQ" | "MEZZANINE" | "ROBUST" | "VMASK"),
+      watermark_id_length: ("ID_2048" | "ID_512")?,
+      vmask_profile: Params::ab_watermarking_vmask_profile?
     }
 
       type cmaf_ingest_watermarking_settings = {
@@ -1108,6 +1129,8 @@ module Aws
       rec_709_settings: {
       }?,
       hlg_2020_settings: {
+      }?,
+      dolby_vision_84_settings: {
       }?
     }
 
@@ -1481,6 +1504,10 @@ module Aws
       smart_subtitle_source_settings: {
         caption_synchronization_mode: ("NO_VIDEO_DELAY" | "VIDEO_ALIGNED_CAPTIONS")?,
         inference_feed_output: ::String?
+      }?,
+      webvtt_source_settings: {
+        group_id: ::String?,
+        name: ::String?
       }?
     }
 

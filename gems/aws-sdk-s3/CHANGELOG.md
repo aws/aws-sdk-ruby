@@ -1,6 +1,50 @@
 Unreleased Changes
 ------------------
 
+1.247.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+* Issue - Improved security for Amazon S3 HTTP 307 redirects. The SDK now rejects redirects to untrusted destinations while continuing to support redirects between trusted Amazon S3 endpoints. For custom S3-compatible services, configure the final endpoint directly because redirects to a different host, scheme, or port are no longer followed. Rejected redirects raise `Aws::S3::Errors::Http307Error`.
+
+1.246.1 (2026-12-02)
+------------------
+
+* Issue - Fix S3 Express requests raising `ArgumentError` for subclasses of `Aws::S3::ExpressCredentialsProvider` that override `#express_credentials_for`.
+
+* Issue - Custom providers that delegate to `Aws::S3::ExpressCredentialsProvider` now create sessions with the requesting client.
+
+1.246.0 (2026-11-29)
+------------------
+
+* Feature - Added S3 API GetPart allowing users to retrieve individual parts of in-progress and complete multipart uploads. Also introduced bucket default storage classes for users to change bucket default to intelligent tiering, and apply to all new objects stored in the bucket.
+
+1.245.2 (2026-11-23)
+------------------
+
+* Issue - Fix `TransferManager#upload_directory` applying `:filter_callback` to subdirectories when `recursive: true`, which skipped every file under a subdirectory the callback did not accept.
+
+1.245.1 (2026-11-20)
+------------------
+
+* Issue - Fix `upload_file` raising `NoMethodError` instead of `MultipartUploadError` on JRuby when several parts fail at the same time.
+
+1.245.0 (2026-11-18)
+------------------
+
+* Feature - Adds exclusions and Multi-Region key resolution to S3 Replication. Rule filters support a Not element to exclude prefixes and object tags. Destination EncryptionConfiguration supports UseSourceMultiRegionKey to encrypt replicas with the related replica KMS multi-Region key in the destination Region.
+
+1.244.0 (2026-11-17)
+------------------
+
+* Feature - For the S3 operations AbortMultipartUpload, CreateMultipartUpload, ListParts, UploadPart, UploadPartCopy, the Object Version ID is returned as a response header, if the bucket has versioning enabled. For ListMultipartUploads, it will be returned in the response body.
+
+1.243.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.242.0 (2026-11-11)
 ------------------
 

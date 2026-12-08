@@ -314,7 +314,11 @@ module Aws::S3
     #
     #   @option options [Boolean] :follow_redirects (true)
     #     When `true`, this client will follow 307 redirects returned
-    #     by Amazon S3.
+    #     by Amazon S3. Redirects to the same scheme, host and port are
+    #     always followed. Redirects elsewhere are only followed to an
+    #     Amazon S3 host in the same partition, never from HTTPS to HTTP, and
+    #     only when the client uses an SDK-resolved endpoint or a configured
+    #     `:endpoint` that is itself an Amazon S3 host.
     #
     #   @option options [Boolean] :force_path_style (false)
     #     When set to `true`, the bucket name is always left in the
@@ -760,6 +764,7 @@ module Aws::S3
     # @return [Types::AbortMultipartUploadOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::AbortMultipartUploadOutput#request_charged #request_charged} => String
+    #   * {Types::AbortMultipartUploadOutput#version_id #version_id} => String
     #
     #
     # @example Example: To abort a multipart upload
@@ -790,6 +795,7 @@ module Aws::S3
     # @example Response structure
     #
     #   resp.request_charged #=> String, one of "requester"
+    #   resp.version_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/AbortMultipartUpload AWS API Documentation
     #
@@ -2114,11 +2120,16 @@ module Aws::S3
     #   [5]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk
     #
     # @option params [String] :storage_class
-    #   If the `x-amz-storage-class` header is not used, the copied object
-    #   will be stored in the `STANDARD` Storage Class by default. The
-    #   `STANDARD` storage class provides high durability and high
-    #   availability. Depending on performance needs, you can specify a
-    #   different Storage Class.
+    #   If you don't specify a storage class, the copied object is stored in
+    #   the destination bucket's default storage class, which is `STANDARD`
+    #   unless you set a different default. The copy uses the destination
+    #   bucket's default storage class and does not inherit the storage class
+    #   of the source object. For more information, see [Setting the default
+    #   storage class for a bucket][1] in the *Amazon S3 User Guide*. A
+    #   storage class that you specify on the request takes precedence over
+    #   the bucket default. The `STANDARD` storage class provides high
+    #   durability and high availability. Depending on performance needs, you
+    #   can specify a different Storage Class.
     #
     #   <note markdown="1"> * <b>Directory buckets </b> - Directory buckets only support
     #     `EXPRESS_ONEZONE` (the S3 Express One Zone storage class) in
@@ -2135,7 +2146,7 @@ module Aws::S3
     #   You can use the `CopyObject` action to change the storage class of an
     #   object that is already stored in Amazon S3 by using the
     #   `x-amz-storage-class` header. For more information, see [Storage
-    #   Classes][1] in the *Amazon S3 User Guide*.
+    #   Classes][2] in the *Amazon S3 User Guide*.
     #
     #   Before using an object as a source object for the copy operation, you
     #   must restore a copy of it if it meets any of the following conditions:
@@ -2144,18 +2155,19 @@ module Aws::S3
     #     `DEEP_ARCHIVE`.
     #
     #   * The storage class of the source object is `INTELLIGENT_TIERING` and
-    #     it's [S3 Intelligent-Tiering access tier][2] is `Archive Access` or
+    #     it's [S3 Intelligent-Tiering access tier][3] is `Archive Access` or
     #     `Deep Archive Access`.
     #
-    #   For more information, see [RestoreObject][3] and [Copying Objects][4]
+    #   For more information, see [RestoreObject][4] and [Copying Objects][5]
     #   in the *Amazon S3 User Guide*.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
-    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition
-    #   [3]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html
-    #   [4]: https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+    #   [3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition
+    #   [4]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html
+    #   [5]: https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html
     #
     # @option params [String] :website_redirect_location
     #   If the destination bucket is configured as a website, redirects
@@ -3233,11 +3245,19 @@ module Aws::S3
     # multipart uploads, see [Multipart Upload Overview][2] in the *Amazon
     # S3 User Guide*.
     #
-    # <note markdown="1"> After you initiate a multipart upload and upload one or more parts, to
-    # stop being charged for storing the uploaded parts, you must either
-    # complete or abort the multipart upload. Amazon S3 frees up the space
-    # used to store the parts and stops charging you for storing them only
-    # after you either complete or abort a multipart upload.
+    # <note markdown="1"> * After you initiate a multipart upload and upload one or more parts,
+    #   to stop being charged for storing the uploaded parts, you must
+    #   either complete or abort the multipart upload. Amazon S3 frees up
+    #   the space used to store the parts and stops charging you for storing
+    #   them only after you either complete or abort a multipart upload.
+    #
+    # * When you initiate a multipart upload, Amazon S3 records the bucket
+    #   configuration in place at that time and uses it for the rest of the
+    #   upload. Changes that you make to the bucket configuration after you
+    #   initiate the upload don't apply to that upload. To apply new bucket
+    #   configuration to uploads in progress, use [ListMultipartUploads][3]
+    #   to find them and [AbortMultipartUpload][4] to stop them. Then start
+    #   the uploads again.
     #
     #  </note>
     #
@@ -3247,7 +3267,7 @@ module Aws::S3
     # Otherwise, the incomplete multipart upload becomes eligible for an
     # abort action and Amazon S3 aborts the multipart upload. For more
     # information, see [Aborting Incomplete Multipart Uploads Using a Bucket
-    # Lifecycle Configuration][3].
+    # Lifecycle Configuration][5].
     #
     # <note markdown="1"> * <b>Directory buckets </b> - S3 Lifecycle is not supported by
     #   directory buckets.
@@ -3258,9 +3278,9 @@ module Aws::S3
     #   `https://amzn-s3-demo-bucket.s3express-zone-id.region-code.amazonaws.com/key-name
     #   `. Path-style requests are not supported. For more information about
     #   endpoints in Availability Zones, see [Regional and Zonal endpoints
-    #   for directory buckets in Availability Zones][4] in the *Amazon S3
+    #   for directory buckets in Availability Zones][6] in the *Amazon S3
     #   User Guide*. For more information about endpoints in Local Zones,
-    #   see [Concepts for directory buckets in Local Zones][5] in the
+    #   see [Concepts for directory buckets in Local Zones][7] in the
     #   *Amazon S3 User Guide*.
     #
     #  </note>
@@ -3273,7 +3293,7 @@ module Aws::S3
     #   sign each request individually. There is nothing special about
     #   signing multipart upload requests. For more information about
     #   signing, see [Authenticating Requests (Amazon Web Services Signature
-    #   Version 4)][6] in the *Amazon S3 User Guide*.
+    #   Version 4)][8] in the *Amazon S3 User Guide*.
     #
     # Permissions
     # : * **General purpose bucket permissions** - To perform a multipart
@@ -3286,13 +3306,13 @@ module Aws::S3
     #     `UploadPartCopy` APIs. These permissions are required because
     #     Amazon S3 must decrypt and read data from the encrypted file parts
     #     before it completes the multipart upload. For more information,
-    #     see [Multipart upload API and permissions][7] and [Protecting data
-    #     using server-side encryption with Amazon Web Services KMS][8] in
+    #     see [Multipart upload API and permissions][9] and [Protecting data
+    #     using server-side encryption with Amazon Web Services KMS][10] in
     #     the *Amazon S3 User Guide*.
     #
     #   * **Directory bucket permissions** - To grant access to this API
     #     operation on a directory bucket, we recommend that you use the [
-    #     `CreateSession` ][9] API operation for session-based
+    #     `CreateSession` ][11] API operation for session-based
     #     authorization. Specifically, you grant the
     #     `s3express:CreateSession` permission to the directory bucket in a
     #     bucket policy or an IAM identity-based policy. Then, you make the
@@ -3303,7 +3323,7 @@ module Aws::S3
     #     token for use. Amazon Web Services CLI or SDKs create session and
     #     refresh the session token automatically to avoid service
     #     interruptions when a session expires. For more information about
-    #     authorization, see [ `CreateSession` ][9].
+    #     authorization, see [ `CreateSession` ][11].
     #
     # Encryption
     # : * **General purpose buckets** - Server-side encryption is for data
@@ -3330,7 +3350,7 @@ module Aws::S3
     #     the destination bucket, the encryption setting in your request
     #     takes precedence. If you choose to provide your own encryption
     #     key, the request headers you provide in [UploadPart][1] and
-    #     [UploadPartCopy][10] requests must match the headers you used in
+    #     [UploadPartCopy][12] requests must match the headers you used in
     #     the `CreateMultipartUpload` request.
     #
     #     * Use KMS keys (SSE-KMS) that include the Amazon Web Services
@@ -3355,9 +3375,9 @@ module Aws::S3
     #         actions on the key. These permissions are required because
     #         Amazon S3 must decrypt and read data from the encrypted file
     #         parts before it completes the multipart upload. For more
-    #         information, see [Multipart upload API and permissions][7] and
+    #         information, see [Multipart upload API and permissions][9] and
     #         [Protecting data using server-side encryption with Amazon Web
-    #         Services KMS][8] in the *Amazon S3 User Guide*.
+    #         Services KMS][10] in the *Amazon S3 User Guide*.
     #
     #       * If your Identity and Access Management (IAM) user or role is
     #         in the same Amazon Web Services account as the KMS key, then
@@ -3372,13 +3392,13 @@ module Aws::S3
     #         For information about configuring any of the officially
     #         supported Amazon Web Services SDKs and Amazon Web Services
     #         CLI, see [Specifying the Signature Version in Request
-    #         Authentication][11] in the *Amazon S3 User Guide*.
+    #         Authentication][13] in the *Amazon S3 User Guide*.
     #
     #        </note>
     #
     #       For more information about server-side encryption with KMS keys
     #       (SSE-KMS), see [Protecting Data Using Server-Side Encryption
-    #       with KMS keys][8] in the *Amazon S3 User Guide*.
+    #       with KMS keys][10] in the *Amazon S3 User Guide*.
     #
     #     * Use customer-provided encryption keys (SSE-C) – If you want to
     #       manage your own encryption keys, provide all the following
@@ -3392,7 +3412,7 @@ module Aws::S3
     #       For more information about server-side encryption with
     #       customer-provided encryption keys (SSE-C), see [ Protecting data
     #       using server-side encryption with customer-provided encryption
-    #       keys (SSE-C)][12] in the *Amazon S3 User Guide*.
+    #       keys (SSE-C)][14] in the *Amazon S3 User Guide*.
     #   * **Directory buckets** - For directory buckets, there are only two
     #     supported options for server-side encryption: server-side
     #     encryption with Amazon S3 managed keys (SSE-S3) (`AES256`) and
@@ -3402,13 +3422,13 @@ module Aws::S3
     #     default encryption in your `CreateSession` requests or `PUT`
     #     object requests. Then, new objects are automatically encrypted
     #     with the desired encryption settings. For more information, see
-    #     [Protecting data with server-side encryption][13] in the *Amazon
+    #     [Protecting data with server-side encryption][15] in the *Amazon
     #     S3 User Guide*. For more information about the encryption
     #     overriding behaviors in directory buckets, see [Specifying
-    #     server-side encryption with KMS for new object uploads][14].
+    #     server-side encryption with KMS for new object uploads][16].
     #
-    #     In the Zonal endpoint API calls (except [CopyObject][15] and
-    #     [UploadPartCopy][10]) using the REST API, the encryption request
+    #     In the Zonal endpoint API calls (except [CopyObject][17] and
+    #     [UploadPartCopy][12]) using the REST API, the encryption request
     #     headers must match the encryption settings that are specified in
     #     the `CreateSession` request. You can't override the values of the
     #     encryption settings (`x-amz-server-side-encryption`,
@@ -3428,7 +3448,7 @@ module Aws::S3
     #     configuration for the `CreateSession` request. It's not supported
     #     to override the encryption settings values in the `CreateSession`
     #     request. So in the Zonal endpoint API calls (except
-    #     [CopyObject][15] and [UploadPartCopy][10]), the encryption request
+    #     [CopyObject][17] and [UploadPartCopy][12]), the encryption request
     #     headers must match the default encryption configuration of the
     #     directory bucket.
     #
@@ -3450,13 +3470,13 @@ module Aws::S3
     #
     # * [UploadPart][1]
     #
-    # * [CompleteMultipartUpload][16]
+    # * [CompleteMultipartUpload][18]
     #
-    # * [AbortMultipartUpload][17]
+    # * [AbortMultipartUpload][4]
     #
-    # * [ListParts][18]
+    # * [ListParts][19]
     #
-    # * [ListMultipartUploads][19]
+    # * [ListMultipartUploads][3]
     #
     # You must URL encode any signed header values that contain spaces. For
     # example, if your header value is `my file.txt`, containing two spaces
@@ -3466,23 +3486,23 @@ module Aws::S3
     #
     # [1]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html
     # [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html
-    # [3]: https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html#mpu-abort-incomplete-mpu-lifecycle-config
-    # [4]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html
-    # [5]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html
-    # [6]: https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html
-    # [7]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions
-    # [8]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html
-    # [9]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html
-    # [10]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html
-    # [11]: https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingAWSSDK.html#specify-signature-version
-    # [12]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html
-    # [13]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html
-    # [14]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html
-    # [15]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html
-    # [16]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html
-    # [17]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html
-    # [18]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html
-    # [19]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html
+    # [3]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html
+    # [4]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html
+    # [5]: https://docs.aws.amazon.com/AmazonS3/latest/dev/mpuoverview.html#mpu-abort-incomplete-mpu-lifecycle-config
+    # [6]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html
+    # [7]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html
+    # [8]: https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html
+    # [9]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html#mpuAndPermissions
+    # [10]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html
+    # [11]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateSession.html
+    # [12]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html
+    # [13]: https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingAWSSDK.html#specify-signature-version
+    # [14]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html
+    # [15]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-serv-side-encryption.html
+    # [16]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-specifying-kms-encryption.html
+    # [17]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html
+    # [18]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html
+    # [19]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html
     #
     # @option params [String] :acl
     #   The canned ACL to apply to the object. Amazon S3 supports a set of
@@ -3902,11 +3922,15 @@ module Aws::S3
     #   [4]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html
     #
     # @option params [String] :storage_class
-    #   By default, Amazon S3 uses the STANDARD Storage Class to store newly
-    #   created objects. The STANDARD storage class provides high durability
-    #   and high availability. Depending on performance needs, you can specify
-    #   a different Storage Class. For more information, see [Storage
-    #   Classes][1] in the *Amazon S3 User Guide*.
+    #   If you don't specify a storage class, Amazon S3 uses the bucket's
+    #   default storage class, which is `STANDARD` unless you set a different
+    #   default. For more information, see [Setting the default storage class
+    #   for a bucket][1] in the *Amazon S3 User Guide*. A storage class that
+    #   you specify on the request takes precedence over the bucket default.
+    #   The STANDARD storage class provides high durability and high
+    #   availability. Depending on performance needs, you can specify a
+    #   different Storage Class. For more information, see [Storage
+    #   Classes][2] in the *Amazon S3 User Guide*.
     #
     #   <note markdown="1"> * Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express One
     #     Zone storage class) in Availability Zones and `ONEZONE_IA` (the S3
@@ -3918,7 +3942,8 @@ module Aws::S3
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
     #
     # @option params [String] :website_redirect_location
     #   If the bucket is configured as a website, redirects requests for this
@@ -4138,6 +4163,7 @@ module Aws::S3
     #   * {Types::CreateMultipartUploadOutput#request_charged #request_charged} => String
     #   * {Types::CreateMultipartUploadOutput#checksum_algorithm #checksum_algorithm} => String
     #   * {Types::CreateMultipartUploadOutput#checksum_type #checksum_type} => String
+    #   * {Types::CreateMultipartUploadOutput#version_id #version_id} => String
     #
     #
     # @example Example: To initiate a multipart upload
@@ -4213,6 +4239,7 @@ module Aws::S3
     #   resp.request_charged #=> String, one of "requester"
     #   resp.checksum_algorithm #=> String, one of "CRC32", "CRC32C", "SHA1", "SHA256", "CRC64NVME", "SHA512", "MD5", "XXHASH64", "XXHASH3", "XXHASH128"
     #   resp.checksum_type #=> String, one of "COMPOSITE", "FULL_OBJECT"
+    #   resp.version_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/CreateMultipartUpload AWS API Documentation
     #
@@ -5287,9 +5314,9 @@ module Aws::S3
     end
 
     # We recommend that you delete your S3 Metadata configurations by using
-    # the V2 [DeleteBucketMetadataTableConfiguration][1] API operation. We
-    # no longer recommend using the V1
-    # `DeleteBucketMetadataTableConfiguration` API operation.
+    # the V2 [DeleteBucketMetadataConfiguration][1] API operation. We no
+    # longer recommend using the V1 `DeleteBucketMetadataTableConfiguration`
+    # API operation.
     #
     #  If you created your S3 Metadata configuration before July 15, 2025,
     # we
@@ -5334,7 +5361,7 @@ module Aws::S3
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataTableConfiguration.html
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketMetadataConfiguration.html
     # [2]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html
     # [3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html
     # [4]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html
@@ -7383,6 +7410,70 @@ module Aws::S3
       req.send_request(options)
     end
 
+    # <note markdown="1"> This operation is not supported for directory buckets.
+    #
+    #  </note>
+    #
+    # Returns the default storage class of the general purpose bucket.
+    # Amazon S3 uses the default storage class for new objects that you
+    # write to the bucket without the `x-amz-storage-class` request header.
+    # If you haven't set a default storage class for the bucket, Amazon S3
+    # returns `STANDARD`. For more information, see [Setting the default
+    # storage class for a bucket][1] in the *Amazon S3 User Guide*.
+    #
+    # To use this operation, you must have the
+    # `s3:GetBucketDefaultStorageClass` permission.
+    #
+    # The following operations are related to
+    # `GetBucketDefaultStorageClass`:
+    #
+    # * [PutBucketDefaultStorageClass][2]
+    #
+    # * [PutObject][3]
+    #
+    # * [CopyObject][4]
+    #
+    # * [CreateMultipartUpload][5]
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    # [2]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html
+    # [3]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
+    # [4]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html
+    # [5]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html
+    #
+    # @option params [required, String] :bucket
+    #   The name of the general purpose bucket.
+    #
+    # @option params [String] :expected_bucket_owner
+    #   The Amazon Web Services account ID of the general purpose bucket's
+    #   owner.
+    #
+    # @return [Types::GetBucketDefaultStorageClassOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetBucketDefaultStorageClassOutput#default_storage_class_configuration #default_storage_class_configuration} => Types::DefaultStorageClassConfiguration
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_bucket_default_storage_class({
+    #     bucket: "BucketName", # required
+    #     expected_bucket_owner: "AccountId",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.default_storage_class_configuration.default_storage_class #=> String, one of "STANDARD", "INTELLIGENT_TIERING"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetBucketDefaultStorageClass AWS API Documentation
+    #
+    # @overload get_bucket_default_storage_class(params = {})
+    # @param [Hash] params ({})
+    def get_bucket_default_storage_class(params = {}, options = {})
+      req = build_request(:get_bucket_default_storage_class, params)
+      req.send_request(options)
+    end
+
     # Returns the default encryption configuration for an Amazon S3 bucket.
     # By default, all buckets have a default encryption configuration that
     # uses server-side encryption with Amazon S3 managed keys (SSE-S3). This
@@ -7772,8 +7863,6 @@ module Aws::S3
     #
     #   * HTTP Status Code: 404 Not Found
     #
-    #   * SOAP Fault Code Prefix: Client
-    #
     # The following operations are related to `GetBucketLifecycle`:
     #
     # * [GetBucketLifecycleConfiguration][1]
@@ -7935,8 +8024,6 @@ module Aws::S3
     #   * Description: The lifecycle configuration does not exist.
     #
     #   * HTTP Status Code: 404 Not Found
-    #
-    #   * SOAP Fault Code Prefix: Client
     #
     # The following operations are related to
     # `GetBucketLifecycleConfiguration`:
@@ -8332,9 +8419,9 @@ module Aws::S3
     end
 
     # We recommend that you retrieve your S3 Metadata configurations by
-    # using the V2 [GetBucketMetadataTableConfiguration][1] API operation.
-    # We no longer recommend using the V1
-    # `GetBucketMetadataTableConfiguration` API operation.
+    # using the V2 [GetBucketMetadataConfiguration][1] API operation. We no
+    # longer recommend using the V1 `GetBucketMetadataTableConfiguration`
+    # API operation.
     #
     #  If you created your S3 Metadata configuration before July 15, 2025,
     # we
@@ -8379,7 +8466,7 @@ module Aws::S3
     #
     #
     #
-    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataTableConfiguration.html
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketMetadataConfiguration.html
     # [2]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucketMetadataConfiguration.html
     # [3]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-overview.html
     # [4]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/metadata-tables-permissions.html
@@ -8678,18 +8765,18 @@ module Aws::S3
     #
     #   resp.topic_configuration.id #=> String
     #   resp.topic_configuration.events #=> Array
-    #   resp.topic_configuration.events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put"
-    #   resp.topic_configuration.event #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put"
+    #   resp.topic_configuration.events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put", "s3:MultipartUpload:*", "s3:MultipartUpload:PartUploaded", "s3:MultipartUpload:PartCopied", "s3:MultipartUpload:Aborted"
+    #   resp.topic_configuration.event #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put", "s3:MultipartUpload:*", "s3:MultipartUpload:PartUploaded", "s3:MultipartUpload:PartCopied", "s3:MultipartUpload:Aborted"
     #   resp.topic_configuration.topic #=> String
     #   resp.queue_configuration.id #=> String
-    #   resp.queue_configuration.event #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put"
+    #   resp.queue_configuration.event #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put", "s3:MultipartUpload:*", "s3:MultipartUpload:PartUploaded", "s3:MultipartUpload:PartCopied", "s3:MultipartUpload:Aborted"
     #   resp.queue_configuration.events #=> Array
-    #   resp.queue_configuration.events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put"
+    #   resp.queue_configuration.events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put", "s3:MultipartUpload:*", "s3:MultipartUpload:PartUploaded", "s3:MultipartUpload:PartCopied", "s3:MultipartUpload:Aborted"
     #   resp.queue_configuration.queue #=> String
     #   resp.cloud_function_configuration.id #=> String
-    #   resp.cloud_function_configuration.event #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put"
+    #   resp.cloud_function_configuration.event #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put", "s3:MultipartUpload:*", "s3:MultipartUpload:PartUploaded", "s3:MultipartUpload:PartCopied", "s3:MultipartUpload:Aborted"
     #   resp.cloud_function_configuration.events #=> Array
-    #   resp.cloud_function_configuration.events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put"
+    #   resp.cloud_function_configuration.events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put", "s3:MultipartUpload:*", "s3:MultipartUpload:PartUploaded", "s3:MultipartUpload:PartCopied", "s3:MultipartUpload:Aborted"
     #   resp.cloud_function_configuration.cloud_function #=> String
     #   resp.cloud_function_configuration.invocation_role #=> String
     #
@@ -8791,7 +8878,7 @@ module Aws::S3
     #   resp.topic_configurations[0].id #=> String
     #   resp.topic_configurations[0].topic_arn #=> String
     #   resp.topic_configurations[0].events #=> Array
-    #   resp.topic_configurations[0].events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put"
+    #   resp.topic_configurations[0].events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put", "s3:MultipartUpload:*", "s3:MultipartUpload:PartUploaded", "s3:MultipartUpload:PartCopied", "s3:MultipartUpload:Aborted"
     #   resp.topic_configurations[0].filter.key.filter_rules #=> Array
     #   resp.topic_configurations[0].filter.key.filter_rules[0].name #=> String, one of "prefix", "suffix"
     #   resp.topic_configurations[0].filter.key.filter_rules[0].value #=> String
@@ -8799,7 +8886,7 @@ module Aws::S3
     #   resp.queue_configurations[0].id #=> String
     #   resp.queue_configurations[0].queue_arn #=> String
     #   resp.queue_configurations[0].events #=> Array
-    #   resp.queue_configurations[0].events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put"
+    #   resp.queue_configurations[0].events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put", "s3:MultipartUpload:*", "s3:MultipartUpload:PartUploaded", "s3:MultipartUpload:PartCopied", "s3:MultipartUpload:Aborted"
     #   resp.queue_configurations[0].filter.key.filter_rules #=> Array
     #   resp.queue_configurations[0].filter.key.filter_rules[0].name #=> String, one of "prefix", "suffix"
     #   resp.queue_configurations[0].filter.key.filter_rules[0].value #=> String
@@ -8807,7 +8894,7 @@ module Aws::S3
     #   resp.lambda_function_configurations[0].id #=> String
     #   resp.lambda_function_configurations[0].lambda_function_arn #=> String
     #   resp.lambda_function_configurations[0].events #=> Array
-    #   resp.lambda_function_configurations[0].events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put"
+    #   resp.lambda_function_configurations[0].events[0] #=> String, one of "s3:ReducedRedundancyLostObject", "s3:ObjectCreated:*", "s3:ObjectCreated:Put", "s3:ObjectCreated:Post", "s3:ObjectCreated:Copy", "s3:ObjectCreated:CompleteMultipartUpload", "s3:ObjectRemoved:*", "s3:ObjectRemoved:Delete", "s3:ObjectRemoved:DeleteMarkerCreated", "s3:ObjectRestore:*", "s3:ObjectRestore:Post", "s3:ObjectRestore:Completed", "s3:Replication:*", "s3:Replication:OperationFailedReplication", "s3:Replication:OperationNotTracked", "s3:Replication:OperationMissedThreshold", "s3:Replication:OperationReplicatedAfterThreshold", "s3:ObjectRestore:Delete", "s3:LifecycleTransition", "s3:IntelligentTiering", "s3:ObjectAcl:Put", "s3:LifecycleExpiration:*", "s3:LifecycleExpiration:Delete", "s3:LifecycleExpiration:DeleteMarkerCreated", "s3:ObjectTagging:*", "s3:ObjectTagging:Put", "s3:ObjectTagging:Delete", "s3:ObjectAnnotation:*", "s3:ObjectAnnotation:Put", "s3:ObjectAnnotation:Delete", "s3:ObjectRetention:Put", "s3:MultipartUpload:*", "s3:MultipartUpload:PartUploaded", "s3:MultipartUpload:PartCopied", "s3:MultipartUpload:Aborted"
     #   resp.lambda_function_configurations[0].filter.key.filter_rules #=> Array
     #   resp.lambda_function_configurations[0].filter.key.filter_rules[0].name #=> String, one of "prefix", "suffix"
     #   resp.lambda_function_configurations[0].filter.key.filter_rules[0].value #=> String
@@ -9238,6 +9325,22 @@ module Aws::S3
     #   resp.replication_configuration.rules[0].filter.and.tags #=> Array
     #   resp.replication_configuration.rules[0].filter.and.tags[0].key #=> String
     #   resp.replication_configuration.rules[0].filter.and.tags[0].value #=> String
+    #   resp.replication_configuration.rules[0].filter.and.not.prefix #=> String
+    #   resp.replication_configuration.rules[0].filter.and.not.tag.key #=> String
+    #   resp.replication_configuration.rules[0].filter.and.not.tag.value #=> String
+    #   resp.replication_configuration.rules[0].filter.and.not.or.prefixes #=> Array
+    #   resp.replication_configuration.rules[0].filter.and.not.or.prefixes[0] #=> String
+    #   resp.replication_configuration.rules[0].filter.and.not.or.tags #=> Array
+    #   resp.replication_configuration.rules[0].filter.and.not.or.tags[0].key #=> String
+    #   resp.replication_configuration.rules[0].filter.and.not.or.tags[0].value #=> String
+    #   resp.replication_configuration.rules[0].filter.not.prefix #=> String
+    #   resp.replication_configuration.rules[0].filter.not.tag.key #=> String
+    #   resp.replication_configuration.rules[0].filter.not.tag.value #=> String
+    #   resp.replication_configuration.rules[0].filter.not.or.prefixes #=> Array
+    #   resp.replication_configuration.rules[0].filter.not.or.prefixes[0] #=> String
+    #   resp.replication_configuration.rules[0].filter.not.or.tags #=> Array
+    #   resp.replication_configuration.rules[0].filter.not.or.tags[0].key #=> String
+    #   resp.replication_configuration.rules[0].filter.not.or.tags[0].value #=> String
     #   resp.replication_configuration.rules[0].status #=> String, one of "Enabled", "Disabled"
     #   resp.replication_configuration.rules[0].source_selection_criteria.sse_kms_encrypted_objects.status #=> String, one of "Enabled", "Disabled"
     #   resp.replication_configuration.rules[0].source_selection_criteria.replica_modifications.status #=> String, one of "Enabled", "Disabled"
@@ -9247,6 +9350,7 @@ module Aws::S3
     #   resp.replication_configuration.rules[0].destination.storage_class #=> String, one of "STANDARD", "REDUCED_REDUNDANCY", "STANDARD_IA", "ONEZONE_IA", "INTELLIGENT_TIERING", "GLACIER", "DEEP_ARCHIVE", "OUTPOSTS", "GLACIER_IR", "SNOW", "EXPRESS_ONEZONE", "FSX_OPENZFS", "FSX_ONTAP", "AWS_BACKUP_WARM", "AWS_BACKUP_LOW_COST_WARM"
     #   resp.replication_configuration.rules[0].destination.access_control_translation.owner #=> String, one of "Destination"
     #   resp.replication_configuration.rules[0].destination.encryption_configuration.replica_kms_key_id #=> String
+    #   resp.replication_configuration.rules[0].destination.encryption_configuration.use_source_multi_region_key.status #=> String, one of "Enabled", "Disabled"
     #   resp.replication_configuration.rules[0].destination.replication_time.status #=> String, one of "Enabled", "Disabled"
     #   resp.replication_configuration.rules[0].destination.replication_time.time.minutes #=> Integer
     #   resp.replication_configuration.rules[0].destination.metrics.status #=> String, one of "Enabled", "Disabled"
@@ -11579,6 +11683,240 @@ module Aws::S3
       req.send_request(options, &block)
     end
 
+    # Retrieves a single part of an in-progress or completed multipart
+    # upload.
+    #
+    # Before retrieving any part corresponding to an upload ID, a multipart
+    # upload must be initiated (see [CreateMultipartUpload][1]). In response
+    # to the initiate request, S3 returns an upload ID, a unique identifier
+    # that must be included in the `GetPart` request.
+    #
+    # Part numbers can be any number from 1 to 10,000, inclusive. A part
+    # number uniquely identifies a part and also defines its position within
+    # the object being created.
+    #
+    # The `GetPart` request must specify the full key name for the object.
+    # To retrieve a specific range of bytes from a part, use the `Range`
+    # header to specify the byte range (for example, `bytes=0-9`).
+    #
+    # Both the virtual-hosted-style requests and the path-style requests are
+    # supported. For a virtual hosted-style request example, the object
+    # `photos/2006/February/sample.jpg` is specified as
+    # `/photos/2006/February/sample.jpg`. For a path-style request example,
+    # the object `photos/2006/February/sample.jpg` in the bucket named
+    # `examplebucket` is specified as
+    # `/examplebucket/photos/2006/February/sample.jpg`. For more information
+    # about request types, see [HTTP Host Header Bucket Specification][2] in
+    # the *Amazon S3 User Guide*.
+    #
+    # Permissions
+    #
+    # : **General purpose bucket permissions** - The `s3:GetObject`
+    #   permission is required to use `GetPart` for unversioned objects or
+    #   uploads. For versioned objects or uploads, the `s3:GetObjectVersion`
+    #   permission is required instead. For all requests to in-progress
+    #   multipart uploads, the `s3:GetIncompleteUpload` permission is also
+    #   required. For more information, see [Specifying permissions in a
+    #   policy][3] in the *Amazon S3 User Guide*.
+    #
+    # Storage classes
+    #
+    # : For completed multipart uploads, `GetPart` does not support
+    #   retrieving a part from an object that is stored in the S3 Glacier
+    #   Flexible Retrieval storage class, the S3 Glacier Deep Archive
+    #   storage class, or the S3 Intelligent-Tiering storage class. Such
+    #   requests will return an `InvalidObjectState` error. Restoring is not
+    #   supported for `GetPart`. For more information about storage classes,
+    #   see [Using Amazon S3 storage classes][4] in the *Amazon S3 User
+    #   Guide*.
+    #
+    # Encryption
+    #
+    # : Encryption request headers, like `x-amz-server-side-encryption`,
+    #   should not be sent for the `GetPart` requests, if your object uses
+    #   server-side encryption with Amazon S3 managed encryption keys
+    #   (SSE-S3), server-side encryption with Key Management Service (KMS)
+    #   keys (SSE-KMS), or dual-layer server-side encryption with Amazon Web
+    #   Services KMS keys (DSSE-KMS). If you include the header in your
+    #   `GetPart` requests for the object that uses these types of keys,
+    #   you’ll get an HTTP `400 Bad Request` error.
+    #
+    #   Server-side encryption with customer-provided keys (SSE-C) is not
+    #   supported for `GetPart`.
+    #
+    # <note markdown="1"> `GetPart` is only supported for Amazon S3 general purpose buckets. It
+    # is not supported for [Amazon S3 on Outposts][5], [S3 directory
+    # buckets][6], and [S3 Access Points][7].
+    #
+    #  `GetPart` is only supported for multipart uploads that were initiated
+    # after November 29, 2026, 00:00 UTC. `GetPart` is also not supported
+    # for multipart uploads completed with non-consecutive part numbers. Use
+    # [GetObject][8] instead.
+    #
+    #  </note>
+    #
+    # The following operations are related to `GetPart`:
+    #
+    # * [CreateMultipartUpload][1]
+    #
+    # * [UploadPart][9]
+    #
+    # * [CompleteMultipartUpload][10]
+    #
+    # * [AbortMultipartUpload][11]
+    #
+    # * [ListParts][12]
+    #
+    # * [ListMultipartUploads][13]
+    #
+    # You must URL encode any signed header values that contain spaces. For
+    # example, if your header value is `my file.txt`, containing two spaces
+    # after `my`, you must URL encode this value to `my%20%20file.txt`.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html
+    # [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingSpecifyBucket
+    # [3]: https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html
+    # [4]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+    # [5]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html
+    # [6]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html
+    # [7]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html
+    # [8]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html
+    # [9]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html
+    # [10]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html
+    # [11]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html
+    # [12]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html
+    # [13]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html
+    #
+    # @option params [String, IO] :response_target
+    #   Where to write response data, file path, or IO object.
+    #
+    # @option params [required, String] :bucket
+    #   The name of the bucket containing the part to retrieve.
+    #
+    # @option params [required, String] :key
+    #   Object key for which the multipart upload was initiated.
+    #
+    # @option params [String] :range
+    #   Downloads the specified byte range of a part. For more information
+    #   about the HTTP Range header, see
+    #   [https://www.rfc-editor.org/rfc/rfc9110.html#name-range][1].
+    #
+    #   <note markdown="1"> Amazon S3 doesn't support retrieving multiple ranges of data per
+    #   `GetPart` request.
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://www.rfc-editor.org/rfc/rfc9110.html#name-range
+    #
+    # @option params [String] :request_payer
+    #   Confirms that the requester knows that they will be charged for the
+    #   request. Bucket owners need not specify this parameter in their
+    #   requests. If either the source or destination S3 bucket has Requester
+    #   Pays enabled, the requester will pay for the corresponding charges.
+    #   For information about downloading objects from Requester Pays buckets,
+    #   see [Downloading Objects in Requester Pays Buckets][1] in the *Amazon
+    #   S3 User Guide*.
+    #
+    #   <note markdown="1"> This functionality is not supported for directory buckets.
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html
+    #
+    # @option params [required, String] :upload_id
+    #   Upload ID identifying the multipart upload to retrieve the specified
+    #   part from.
+    #
+    # @option params [required, Integer] :part_number
+    #   Part number of the part to retrieve. This is a positive integer
+    #   between 1 and 10,000.
+    #
+    # @option params [String] :expected_bucket_owner
+    #   The account ID of the expected bucket owner. If the account ID that
+    #   you provide does not match the actual owner of the bucket, the request
+    #   fails with the HTTP status code `403 Forbidden` (access denied).
+    #
+    # @option params [String] :checksum_mode
+    #   To retrieve the checksum, this mode must be enabled.
+    #
+    # @return [Types::GetPartOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetPartOutput#body #body} => IO
+    #   * {Types::GetPartOutput#accept_ranges #accept_ranges} => String
+    #   * {Types::GetPartOutput#content_length #content_length} => Integer
+    #   * {Types::GetPartOutput#etag #etag} => String
+    #   * {Types::GetPartOutput#multipart_upload_status #multipart_upload_status} => String
+    #   * {Types::GetPartOutput#checksum_crc32 #checksum_crc32} => String
+    #   * {Types::GetPartOutput#checksum_crc32c #checksum_crc32c} => String
+    #   * {Types::GetPartOutput#checksum_crc64nvme #checksum_crc64nvme} => String
+    #   * {Types::GetPartOutput#checksum_sha1 #checksum_sha1} => String
+    #   * {Types::GetPartOutput#checksum_sha256 #checksum_sha256} => String
+    #   * {Types::GetPartOutput#checksum_sha512 #checksum_sha512} => String
+    #   * {Types::GetPartOutput#checksum_md5 #checksum_md5} => String
+    #   * {Types::GetPartOutput#checksum_xxhash64 #checksum_xxhash64} => String
+    #   * {Types::GetPartOutput#checksum_xxhash3 #checksum_xxhash3} => String
+    #   * {Types::GetPartOutput#checksum_xxhash128 #checksum_xxhash128} => String
+    #   * {Types::GetPartOutput#version_id #version_id} => String
+    #   * {Types::GetPartOutput#content_range #content_range} => String
+    #   * {Types::GetPartOutput#server_side_encryption #server_side_encryption} => String
+    #   * {Types::GetPartOutput#ssekms_key_id #ssekms_key_id} => String
+    #   * {Types::GetPartOutput#bucket_key_enabled #bucket_key_enabled} => Boolean
+    #   * {Types::GetPartOutput#storage_class #storage_class} => String
+    #   * {Types::GetPartOutput#request_charged #request_charged} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_part({
+    #     bucket: "BucketName", # required
+    #     key: "ObjectKey", # required
+    #     range: "Range",
+    #     request_payer: "requester", # accepts requester
+    #     upload_id: "MultipartUploadId", # required
+    #     part_number: 1, # required
+    #     expected_bucket_owner: "AccountId",
+    #     checksum_mode: "ENABLED", # accepts ENABLED
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.body #=> IO
+    #   resp.accept_ranges #=> String
+    #   resp.content_length #=> Integer
+    #   resp.etag #=> String
+    #   resp.multipart_upload_status #=> String, one of "IN_PROGRESS", "COMPLETED"
+    #   resp.checksum_crc32 #=> String
+    #   resp.checksum_crc32c #=> String
+    #   resp.checksum_crc64nvme #=> String
+    #   resp.checksum_sha1 #=> String
+    #   resp.checksum_sha256 #=> String
+    #   resp.checksum_sha512 #=> String
+    #   resp.checksum_md5 #=> String
+    #   resp.checksum_xxhash64 #=> String
+    #   resp.checksum_xxhash3 #=> String
+    #   resp.checksum_xxhash128 #=> String
+    #   resp.version_id #=> String
+    #   resp.content_range #=> String
+    #   resp.server_side_encryption #=> String, one of "AES256", "aws:fsx", "aws:backup", "aws:kms", "aws:kms:dsse"
+    #   resp.ssekms_key_id #=> String
+    #   resp.bucket_key_enabled #=> Boolean
+    #   resp.storage_class #=> String, one of "STANDARD", "REDUCED_REDUNDANCY", "STANDARD_IA", "ONEZONE_IA", "INTELLIGENT_TIERING", "GLACIER", "DEEP_ARCHIVE", "OUTPOSTS", "GLACIER_IR", "SNOW", "EXPRESS_ONEZONE", "FSX_OPENZFS", "FSX_ONTAP", "AWS_BACKUP_WARM", "AWS_BACKUP_LOW_COST_WARM"
+    #   resp.request_charged #=> String, one of "requester"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/GetPart AWS API Documentation
+    #
+    # @overload get_part(params = {})
+    # @param [Hash] params ({})
+    def get_part(params = {}, options = {}, &block)
+      req = build_request(:get_part, params)
+      req.send_request(options, &block)
+    end
+
     # <note markdown="1"> This operation is not supported for directory buckets.
     #
     #  </note>
@@ -13620,6 +13958,7 @@ module Aws::S3
     #   resp.uploads[0].initiator.display_name #=> String
     #   resp.uploads[0].checksum_algorithm #=> String, one of "CRC32", "CRC32C", "SHA1", "SHA256", "CRC64NVME", "SHA512", "MD5", "XXHASH64", "XXHASH3", "XXHASH128"
     #   resp.uploads[0].checksum_type #=> String, one of "COMPOSITE", "FULL_OBJECT"
+    #   resp.uploads[0].version_id #=> String
     #   resp.common_prefixes #=> Array
     #   resp.common_prefixes[0].prefix #=> String
     #   resp.encoding_type #=> String, one of "url"
@@ -14841,6 +15180,7 @@ module Aws::S3
     #   * {Types::ListPartsOutput#request_charged #request_charged} => String
     #   * {Types::ListPartsOutput#checksum_algorithm #checksum_algorithm} => String
     #   * {Types::ListPartsOutput#checksum_type #checksum_type} => String
+    #   * {Types::ListPartsOutput#version_id #version_id} => String
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
@@ -14931,6 +15271,7 @@ module Aws::S3
     #   resp.request_charged #=> String, one of "requester"
     #   resp.checksum_algorithm #=> String, one of "CRC32", "CRC32C", "SHA1", "SHA256", "CRC64NVME", "SHA512", "MD5", "XXHASH64", "XXHASH3", "XXHASH128"
     #   resp.checksum_type #=> String, one of "COMPOSITE", "FULL_OBJECT"
+    #   resp.version_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/ListParts AWS API Documentation
     #
@@ -15754,6 +16095,95 @@ module Aws::S3
     # @param [Hash] params ({})
     def put_bucket_cors(params = {}, options = {})
       req = build_request(:put_bucket_cors, params)
+      req.send_request(options)
+    end
+
+    # <note markdown="1"> This operation is not supported for directory buckets.
+    #
+    #  </note>
+    #
+    # Sets the default storage class of the general purpose bucket. Amazon
+    # S3 uses the default storage class for new objects that you write to
+    # the bucket without the `x-amz-storage-class` request header. A storage
+    # class that you specify on the write request takes precedence over the
+    # bucket default. For more information, see [Setting the default storage
+    # class for a bucket][1] in the *Amazon S3 User Guide*.
+    #
+    # Changing the default storage class applies only to objects that you
+    # write after you change it. Amazon S3 doesn't change the storage class
+    # of objects that are already in the bucket. There is no operation to
+    # delete the default storage class. To revert the bucket to its original
+    # default, set the storage class to `STANDARD`.
+    #
+    # To use this operation, you must have the
+    # `s3:PutBucketDefaultStorageClass` permission.
+    #
+    # The following operations are related to
+    # `PutBucketDefaultStorageClass`:
+    #
+    # * [GetBucketDefaultStorageClass][2]
+    #
+    # * [PutObject][3]
+    #
+    # * [CopyObject][4]
+    #
+    # * [CreateMultipartUpload][5]
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    # [2]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html
+    # [3]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
+    # [4]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html
+    # [5]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html
+    #
+    # @option params [required, String] :bucket
+    #   The name of the general purpose bucket.
+    #
+    # @option params [String] :content_md5
+    #   The MD5 hash of the `PutBucketDefaultStorageClass` request body.
+    #
+    #   For requests made using the Amazon Web Services Command Line Interface
+    #   (CLI) or Amazon Web Services SDKs, this field is calculated
+    #   automatically.
+    #
+    # @option params [String] :checksum_algorithm
+    #   Indicates the algorithm that you want Amazon S3 to use to create the
+    #   checksum. For more information, see [ Checking object integrity][1] in
+    #   the *Amazon S3 User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html
+    #
+    # @option params [String] :expected_bucket_owner
+    #   The Amazon Web Services account ID of the general purpose bucket's
+    #   owner.
+    #
+    # @option params [required, Types::DefaultStorageClassConfiguration] :default_storage_class_configuration
+    #   The configuration that specifies the default storage class of the
+    #   general purpose bucket.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_bucket_default_storage_class({
+    #     bucket: "BucketName", # required
+    #     content_md5: "ContentMD5",
+    #     checksum_algorithm: "CRC32", # accepts CRC32, CRC32C, SHA1, SHA256, CRC64NVME, SHA512, MD5, XXHASH64, XXHASH3, XXHASH128
+    #     expected_bucket_owner: "AccountId",
+    #     default_storage_class_configuration: { # required
+    #       default_storage_class: "STANDARD", # required, accepts STANDARD, INTELLIGENT_TIERING
+    #     },
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/PutBucketDefaultStorageClass AWS API Documentation
+    #
+    # @overload put_bucket_default_storage_class(params = {})
+    # @param [Hash] params ({})
+    def put_bucket_default_storage_class(params = {}, options = {})
+      req = build_request(:put_bucket_default_storage_class, params)
       req.send_request(options)
     end
 
@@ -17227,20 +17657,20 @@ module Aws::S3
     #     notification_configuration: { # required
     #       topic_configuration: {
     #         id: "NotificationId",
-    #         events: ["s3:ReducedRedundancyLostObject"], # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put
-    #         event: "s3:ReducedRedundancyLostObject", # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put
+    #         events: ["s3:ReducedRedundancyLostObject"], # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put, s3:MultipartUpload:*, s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, s3:MultipartUpload:Aborted
+    #         event: "s3:ReducedRedundancyLostObject", # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put, s3:MultipartUpload:*, s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, s3:MultipartUpload:Aborted
     #         topic: "TopicArn",
     #       },
     #       queue_configuration: {
     #         id: "NotificationId",
-    #         event: "s3:ReducedRedundancyLostObject", # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put
-    #         events: ["s3:ReducedRedundancyLostObject"], # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put
+    #         event: "s3:ReducedRedundancyLostObject", # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put, s3:MultipartUpload:*, s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, s3:MultipartUpload:Aborted
+    #         events: ["s3:ReducedRedundancyLostObject"], # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put, s3:MultipartUpload:*, s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, s3:MultipartUpload:Aborted
     #         queue: "QueueArn",
     #       },
     #       cloud_function_configuration: {
     #         id: "NotificationId",
-    #         event: "s3:ReducedRedundancyLostObject", # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put
-    #         events: ["s3:ReducedRedundancyLostObject"], # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put
+    #         event: "s3:ReducedRedundancyLostObject", # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put, s3:MultipartUpload:*, s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, s3:MultipartUpload:Aborted
+    #         events: ["s3:ReducedRedundancyLostObject"], # accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put, s3:MultipartUpload:*, s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, s3:MultipartUpload:Aborted
     #         cloud_function: "CloudFunction",
     #         invocation_role: "CloudFunctionInvocationRole",
     #       },
@@ -17382,7 +17812,7 @@ module Aws::S3
     #         {
     #           id: "NotificationId",
     #           topic_arn: "TopicArn", # required
-    #           events: ["s3:ReducedRedundancyLostObject"], # required, accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put
+    #           events: ["s3:ReducedRedundancyLostObject"], # required, accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put, s3:MultipartUpload:*, s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, s3:MultipartUpload:Aborted
     #           filter: {
     #             key: {
     #               filter_rules: [
@@ -17399,7 +17829,7 @@ module Aws::S3
     #         {
     #           id: "NotificationId",
     #           queue_arn: "QueueArn", # required
-    #           events: ["s3:ReducedRedundancyLostObject"], # required, accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put
+    #           events: ["s3:ReducedRedundancyLostObject"], # required, accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put, s3:MultipartUpload:*, s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, s3:MultipartUpload:Aborted
     #           filter: {
     #             key: {
     #               filter_rules: [
@@ -17416,7 +17846,7 @@ module Aws::S3
     #         {
     #           id: "NotificationId",
     #           lambda_function_arn: "LambdaFunctionArn", # required
-    #           events: ["s3:ReducedRedundancyLostObject"], # required, accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put
+    #           events: ["s3:ReducedRedundancyLostObject"], # required, accepts s3:ReducedRedundancyLostObject, s3:ObjectCreated:*, s3:ObjectCreated:Put, s3:ObjectCreated:Post, s3:ObjectCreated:Copy, s3:ObjectCreated:CompleteMultipartUpload, s3:ObjectRemoved:*, s3:ObjectRemoved:Delete, s3:ObjectRemoved:DeleteMarkerCreated, s3:ObjectRestore:*, s3:ObjectRestore:Post, s3:ObjectRestore:Completed, s3:Replication:*, s3:Replication:OperationFailedReplication, s3:Replication:OperationNotTracked, s3:Replication:OperationMissedThreshold, s3:Replication:OperationReplicatedAfterThreshold, s3:ObjectRestore:Delete, s3:LifecycleTransition, s3:IntelligentTiering, s3:ObjectAcl:Put, s3:LifecycleExpiration:*, s3:LifecycleExpiration:Delete, s3:LifecycleExpiration:DeleteMarkerCreated, s3:ObjectTagging:*, s3:ObjectTagging:Put, s3:ObjectTagging:Delete, s3:ObjectAnnotation:*, s3:ObjectAnnotation:Put, s3:ObjectAnnotation:Delete, s3:ObjectRetention:Put, s3:MultipartUpload:*, s3:MultipartUpload:PartUploaded, s3:MultipartUpload:PartCopied, s3:MultipartUpload:Aborted
     #           filter: {
     #             key: {
     #               filter_rules: [
@@ -17942,6 +18372,38 @@ module Aws::S3
     #                   value: "Value", # required
     #                 },
     #               ],
+    #               not: {
+    #                 prefix: "Prefix",
+    #                 tag: {
+    #                   key: "ObjectKey", # required
+    #                   value: "Value", # required
+    #                 },
+    #                 or: {
+    #                   prefixes: ["Prefix"],
+    #                   tags: [
+    #                     {
+    #                       key: "ObjectKey", # required
+    #                       value: "Value", # required
+    #                     },
+    #                   ],
+    #                 },
+    #               },
+    #             },
+    #             not: {
+    #               prefix: "Prefix",
+    #               tag: {
+    #                 key: "ObjectKey", # required
+    #                 value: "Value", # required
+    #               },
+    #               or: {
+    #                 prefixes: ["Prefix"],
+    #                 tags: [
+    #                   {
+    #                     key: "ObjectKey", # required
+    #                     value: "Value", # required
+    #                   },
+    #                 ],
+    #               },
     #             },
     #           },
     #           status: "Enabled", # required, accepts Enabled, Disabled
@@ -17965,6 +18427,9 @@ module Aws::S3
     #             },
     #             encryption_configuration: {
     #               replica_kms_key_id: "ReplicaKmsKeyID",
+    #               use_source_multi_region_key: {
+    #                 status: "Enabled", # required, accepts Enabled, Disabled
+    #               },
     #             },
     #             replication_time: {
     #               status: "Enabled", # required, accepts Enabled, Disabled
@@ -19279,11 +19744,15 @@ module Aws::S3
     #   [5]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPartCopy.html
     #
     # @option params [String] :storage_class
-    #   By default, Amazon S3 uses the STANDARD Storage Class to store newly
-    #   created objects. The STANDARD storage class provides high durability
-    #   and high availability. Depending on performance needs, you can specify
-    #   a different Storage Class. For more information, see [Storage
-    #   Classes][1] in the *Amazon S3 User Guide*.
+    #   If you don't specify a storage class, Amazon S3 uses the bucket's
+    #   default storage class, which is `STANDARD` unless you set a different
+    #   default. For more information, see [Setting the default storage class
+    #   for a bucket][1] in the *Amazon S3 User Guide*. A storage class that
+    #   you specify on the request takes precedence over the bucket default.
+    #   The STANDARD storage class provides high durability and high
+    #   availability. Depending on performance needs, you can specify a
+    #   different Storage Class. For more information, see [Storage
+    #   Classes][2] in the *Amazon S3 User Guide*.
     #
     #   <note markdown="1"> * Directory buckets only support `EXPRESS_ONEZONE` (the S3 Express One
     #     Zone storage class) in Availability Zones and `ONEZONE_IA` (the S3
@@ -19295,7 +19764,8 @@ module Aws::S3
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
+    #   [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html
+    #   [2]: https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html
     #
     # @option params [String] :website_redirect_location
     #   If the bucket is configured as a website, redirects requests for this
@@ -21376,8 +21846,6 @@ module Aws::S3
     #     * *Cause: Object restore is already in progress.*
     #
     #     * *HTTP Status Code: 409 Conflict*
-    #
-    #     * *SOAP Fault Code Prefix: Client*
     #   * * *Code: GlacierExpeditedRetrievalNotAvailable*
     #
     #     * *Cause: expedited retrievals are currently not available. Try
@@ -21387,8 +21855,6 @@ module Aws::S3
     #       retrievals.)*
     #
     #     * *HTTP Status Code: 503*
-    #
-    #     * *SOAP Fault Code Prefix: N/A*
     #
     # The following operations are related to `RestoreObject`:
     #
@@ -22721,8 +23187,6 @@ module Aws::S3
     #
     #     * HTTP Status Code: 404 Not Found
     #
-    #     * SOAP Fault Code Prefix: Client
-    #
     # HTTP Host header syntax
     #
     # : <b>Directory buckets </b> - The HTTP Host header syntax is `
@@ -23036,6 +23500,7 @@ module Aws::S3
     #   * {Types::UploadPartOutput#ssekms_key_id #ssekms_key_id} => String
     #   * {Types::UploadPartOutput#bucket_key_enabled #bucket_key_enabled} => Boolean
     #   * {Types::UploadPartOutput#request_charged #request_charged} => String
+    #   * {Types::UploadPartOutput#version_id #version_id} => String
     #
     #
     # @example Example: To upload a part
@@ -23103,6 +23568,7 @@ module Aws::S3
     #   resp.ssekms_key_id #=> String
     #   resp.bucket_key_enabled #=> Boolean
     #   resp.request_charged #=> String, one of "requester"
+    #   resp.version_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/UploadPart AWS API Documentation
     #
@@ -23617,6 +24083,7 @@ module Aws::S3
     #   * {Types::UploadPartCopyOutput#ssekms_key_id #ssekms_key_id} => String
     #   * {Types::UploadPartCopyOutput#bucket_key_enabled #bucket_key_enabled} => Boolean
     #   * {Types::UploadPartCopyOutput#request_charged #request_charged} => String
+    #   * {Types::UploadPartCopyOutput#version_id #version_id} => String
     #
     #
     # @example Example: To upload a part by copying data from an existing object as data source
@@ -23706,6 +24173,7 @@ module Aws::S3
     #   resp.ssekms_key_id #=> String
     #   resp.bucket_key_enabled #=> Boolean
     #   resp.request_charged #=> String, one of "requester"
+    #   resp.version_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3-2006-03-01/UploadPartCopy AWS API Documentation
     #
@@ -24217,7 +24685,7 @@ module Aws::S3
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-s3'
-      context[:gem_version] = '1.242.0'
+      context[:gem_version] = '1.247.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

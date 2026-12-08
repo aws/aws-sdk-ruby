@@ -137,6 +137,7 @@ module Aws::GroundStation
     ErrorString = Shapes::StringShape.new(name: 'ErrorString')
     Frequency = Shapes::StructureShape.new(name: 'Frequency')
     FrequencyBandwidth = Shapes::StructureShape.new(name: 'FrequencyBandwidth')
+    FrequencyBandwidthValueDouble = Shapes::FloatShape.new(name: 'FrequencyBandwidthValueDouble')
     FrequencyUnits = Shapes::StringShape.new(name: 'FrequencyUnits')
     GetAgentConfigurationRequest = Shapes::StructureShape.new(name: 'GetAgentConfigurationRequest')
     GetAgentConfigurationResponse = Shapes::StructureShape.new(name: 'GetAgentConfigurationResponse')
@@ -248,9 +249,11 @@ module Aws::GroundStation
     TLEData = Shapes::StructureShape.new(name: 'TLEData')
     TLEDataList = Shapes::ListShape.new(name: 'TLEDataList')
     TLEEphemeris = Shapes::StructureShape.new(name: 'TLEEphemeris')
+    TagKey = Shapes::StringShape.new(name: 'TagKey')
     TagKeys = Shapes::ListShape.new(name: 'TagKeys')
     TagResourceRequest = Shapes::StructureShape.new(name: 'TagResourceRequest')
     TagResourceResponse = Shapes::StructureShape.new(name: 'TagResourceResponse')
+    TagValue = Shapes::StringShape.new(name: 'TagValue')
     TagsMap = Shapes::MapShape.new(name: 'TagsMap')
     TelemetrySinkConfig = Shapes::StructureShape.new(name: 'TelemetrySinkConfig')
     TelemetrySinkData = Shapes::UnionShape.new(name: 'TelemetrySinkData')
@@ -530,6 +533,7 @@ module Aws::GroundStation
     DataflowDetail.add_member(:source, Shapes::ShapeRef.new(shape: Source, location_name: "source"))
     DataflowDetail.add_member(:destination, Shapes::ShapeRef.new(shape: Destination, location_name: "destination"))
     DataflowDetail.add_member(:error_message, Shapes::ShapeRef.new(shape: String, location_name: "errorMessage"))
+    DataflowDetail.add_member(:dataflow_id, Shapes::ShapeRef.new(shape: Uuid, location_name: "dataflowId"))
     DataflowDetail.struct_class = Types::DataflowDetail
 
     DataflowEdge.member = Shapes::ShapeRef.new(shape: ConfigArn)
@@ -762,7 +766,7 @@ module Aws::GroundStation
     Frequency.add_member(:units, Shapes::ShapeRef.new(shape: FrequencyUnits, required: true, location_name: "units"))
     Frequency.struct_class = Types::Frequency
 
-    FrequencyBandwidth.add_member(:value, Shapes::ShapeRef.new(shape: Double, required: true, location_name: "value"))
+    FrequencyBandwidth.add_member(:value, Shapes::ShapeRef.new(shape: FrequencyBandwidthValueDouble, required: true, location_name: "value"))
     FrequencyBandwidth.add_member(:units, Shapes::ShapeRef.new(shape: BandwidthUnits, required: true, location_name: "units"))
     FrequencyBandwidth.struct_class = Types::FrequencyBandwidth
 
@@ -1139,7 +1143,7 @@ module Aws::GroundStation
     TLEEphemeris.add_member(:tle_data, Shapes::ShapeRef.new(shape: TLEDataList, location_name: "tleData"))
     TLEEphemeris.struct_class = Types::TLEEphemeris
 
-    TagKeys.member = Shapes::ShapeRef.new(shape: UnboundedString)
+    TagKeys.member = Shapes::ShapeRef.new(shape: TagKey)
 
     TagResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AnyArn, required: true, location: "uri", location_name: "resourceArn"))
     TagResourceRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagsMap, required: true, location_name: "tags"))
@@ -1147,8 +1151,8 @@ module Aws::GroundStation
 
     TagResourceResponse.struct_class = Types::TagResourceResponse
 
-    TagsMap.key = Shapes::ShapeRef.new(shape: String)
-    TagsMap.value = Shapes::ShapeRef.new(shape: String)
+    TagsMap.key = Shapes::ShapeRef.new(shape: TagKey)
+    TagsMap.value = Shapes::ShapeRef.new(shape: TagValue)
 
     TelemetrySinkConfig.add_member(:telemetry_sink_type, Shapes::ShapeRef.new(shape: TelemetrySinkType, required: true, location_name: "telemetrySinkType"))
     TelemetrySinkConfig.add_member(:telemetry_sink_data, Shapes::ShapeRef.new(shape: TelemetrySinkData, required: true, location_name: "telemetrySinkData"))
@@ -1255,6 +1259,7 @@ module Aws::GroundStation
 
     UplinkSpectrumConfig.add_member(:center_frequency, Shapes::ShapeRef.new(shape: Frequency, required: true, location_name: "centerFrequency"))
     UplinkSpectrumConfig.add_member(:polarization, Shapes::ShapeRef.new(shape: Polarization, location_name: "polarization"))
+    UplinkSpectrumConfig.add_member(:bandwidth, Shapes::ShapeRef.new(shape: FrequencyBandwidth, location_name: "bandwidth"))
     UplinkSpectrumConfig.struct_class = Types::UplinkSpectrumConfig
 
     VersionFailureReasonCodes.member = Shapes::ShapeRef.new(shape: VersionFailureReasonCode)

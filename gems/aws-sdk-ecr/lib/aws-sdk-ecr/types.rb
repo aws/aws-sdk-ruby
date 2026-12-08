@@ -381,6 +381,10 @@ module Aws::ECR
     #
     #   * Amazon ECR Public (`ecr-public`) – `public.ecr.aws`
     #
+    #   * Amazon ECR Public Premium (`ecr-public-premium`) –
+    #     `ecr-premium.aws.com`, the registry endpoint for Amazon ECR Public
+    #     Premium images
+    #
     #   * Docker Hub (`docker-hub`) – `registry-1.docker.io`
     #
     #   * GitHub Container Registry (`github-container-registry`) –
@@ -410,13 +414,26 @@ module Aws::ECR
     # @!attribute [rw] credential_arn
     #   The Amazon Resource Name (ARN) of the Amazon Web Services Secrets
     #   Manager secret that identifies the credentials to authenticate to
-    #   the upstream registry.
+    #   the upstream registry. You can't use this parameter with the Amazon
+    #   ECR Public Premium upstream registry.
     #   @return [String]
     #
     # @!attribute [rw] custom_role_arn
-    #   Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon
-    #   ECR to authenticate to the ECR upstream registry. This role must be
+    #   The Amazon Resource Name (ARN) of the IAM role that Amazon ECR
+    #   assumes to authenticate to the upstream registry. This role must be
     #   in the same account as the registry that you are configuring.
+    #
+    #   For an Amazon ECR Public Premium upstream registry, specify this
+    #   role together with `upstreamRoleArn`. If you specify neither role,
+    #   Amazon ECR uses its service-linked role.
+    #   @return [String]
+    #
+    # @!attribute [rw] upstream_role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role in the `aws`
+    #   partition that Amazon ECR assumes through `customRoleArn` to
+    #   authenticate to the Amazon ECR Public Premium upstream registry. You
+    #   can use this parameter only for the Amazon ECR Public Premium
+    #   upstream registry, and it requires `customRoleArn`.
     #   @return [String]
     #
     # @!attribute [rw] upstream_repository_prefix
@@ -434,6 +451,7 @@ module Aws::ECR
       :upstream_registry,
       :credential_arn,
       :custom_role_arn,
+      :upstream_role_arn,
       :upstream_repository_prefix)
       SENSITIVE = []
       include Aws::Structure
@@ -472,6 +490,11 @@ module Aws::ECR
     #   The ARN of the IAM role associated with the pull through cache rule.
     #   @return [String]
     #
+    # @!attribute [rw] upstream_role_arn
+    #   The ARN of the IAM role that Amazon ECR assumes to authenticate to
+    #   the Amazon ECR Public Premium upstream registry.
+    #   @return [String]
+    #
     # @!attribute [rw] upstream_repository_prefix
     #   The upstream repository prefix associated with the pull through
     #   cache rule.
@@ -487,6 +510,7 @@ module Aws::ECR
       :upstream_registry,
       :credential_arn,
       :custom_role_arn,
+      :upstream_role_arn,
       :upstream_repository_prefix)
       SENSITIVE = []
       include Aws::Structure
@@ -858,6 +882,11 @@ module Aws::ECR
     #   The ARN of the IAM role associated with the pull through cache rule.
     #   @return [String]
     #
+    # @!attribute [rw] upstream_role_arn
+    #   The ARN of the IAM role that Amazon ECR assumes to authenticate to
+    #   the Amazon ECR Public Premium upstream registry.
+    #   @return [String]
+    #
     # @!attribute [rw] upstream_repository_prefix
     #   The upstream repository prefix associated with the pull through
     #   cache rule.
@@ -872,6 +901,7 @@ module Aws::ECR
       :registry_id,
       :credential_arn,
       :custom_role_arn,
+      :upstream_role_arn,
       :upstream_repository_prefix)
       SENSITIVE = []
       include Aws::Structure
@@ -896,6 +926,27 @@ module Aws::ECR
     class DeleteRegistryPolicyResponse < Struct.new(
       :registry_id,
       :policy_text)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The delete replication configuration for a replication rule. When
+    # delete replication is enabled, the service replicates image deletions
+    # and image tag removals in the source registry to the replication
+    # destinations.
+    #
+    # @!attribute [rw] enabled
+    #   Specifies whether delete replication is enabled. If set to `true`,
+    #   the service replicates image deletions and image tag removals from
+    #   the source registry to each replication destination. If set to
+    #   `false`, the service does not replicate image deletions or image tag
+    #   removals.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ecr-2015-09-21/DeleteReplication AWS API Documentation
+    #
+    class DeleteReplication < Struct.new(
+      :enabled)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3718,6 +3769,11 @@ module Aws::ECR
     #   The ARN of the IAM role associated with the pull through cache rule.
     #   @return [String]
     #
+    # @!attribute [rw] upstream_role_arn
+    #   The ARN of the IAM role that Amazon ECR assumes to authenticate to
+    #   the Amazon ECR Public Premium upstream registry.
+    #   @return [String]
+    #
     # @!attribute [rw] upstream_repository_prefix
     #   The upstream repository prefix associated with the pull through
     #   cache rule.
@@ -3742,6 +3798,7 @@ module Aws::ECR
       :registry_id,
       :credential_arn,
       :custom_role_arn,
+      :upstream_role_arn,
       :upstream_repository_prefix,
       :upstream_registry,
       :updated_at)
@@ -4520,11 +4577,21 @@ module Aws::ECR
     #   replicated.
     #   @return [Array<Types::RepositoryFilter>]
     #
+    # @!attribute [rw] delete_replication
+    #   The delete replication settings for the replication rule. When
+    #   delete replication is enabled, the service replicates image
+    #   deletions and image tag removals from the source registry to the
+    #   replication destinations. If you do not specify this parameter, the
+    #   service does not replicate image deletions or image tag removals for
+    #   the replication rule.
+    #   @return [Types::DeleteReplication]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ecr-2015-09-21/ReplicationRule AWS API Documentation
     #
     class ReplicationRule < Struct.new(
       :destinations,
-      :repository_filters)
+      :repository_filters,
+      :delete_replication)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5656,13 +5723,28 @@ module Aws::ECR
     # @!attribute [rw] credential_arn
     #   The Amazon Resource Name (ARN) of the Amazon Web Services Secrets
     #   Manager secret that identifies the credentials to authenticate to
-    #   the upstream registry.
+    #   the upstream registry. You can't use this parameter with the Amazon
+    #   ECR Public Premium upstream registry.
     #   @return [String]
     #
     # @!attribute [rw] custom_role_arn
-    #   Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon
-    #   ECR to authenticate to the ECR upstream registry. This role must be
+    #   The Amazon Resource Name (ARN) of the IAM role that Amazon ECR
+    #   assumes to authenticate to the upstream registry. This role must be
     #   in the same account as the registry that you are configuring.
+    #
+    #   For an Amazon ECR Public Premium upstream registry, specify this
+    #   role together with `upstreamRoleArn`. If you specify neither role,
+    #   Amazon ECR uses its service-linked role.
+    #   @return [String]
+    #
+    # @!attribute [rw] upstream_role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role in the `aws`
+    #   partition that Amazon ECR assumes through `customRoleArn` to
+    #   authenticate to the Amazon ECR Public Premium upstream registry. You
+    #   can use this parameter only for the Amazon ECR Public Premium
+    #   upstream registry, and it requires `customRoleArn`. If you omit both
+    #   `customRoleArn` and `upstreamRoleArn`, Amazon ECR uses its
+    #   service-linked role.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ecr-2015-09-21/UpdatePullThroughCacheRuleRequest AWS API Documentation
@@ -5671,7 +5753,8 @@ module Aws::ECR
       :registry_id,
       :ecr_repository_prefix,
       :credential_arn,
-      :custom_role_arn)
+      :custom_role_arn,
+      :upstream_role_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5699,6 +5782,11 @@ module Aws::ECR
     #   The ARN of the IAM role associated with the pull through cache rule.
     #   @return [String]
     #
+    # @!attribute [rw] upstream_role_arn
+    #   The ARN of the IAM role that Amazon ECR assumes to authenticate to
+    #   the Amazon ECR Public Premium upstream registry.
+    #   @return [String]
+    #
     # @!attribute [rw] upstream_repository_prefix
     #   The upstream repository prefix associated with the pull through
     #   cache rule.
@@ -5712,6 +5800,7 @@ module Aws::ECR
       :updated_at,
       :credential_arn,
       :custom_role_arn,
+      :upstream_role_arn,
       :upstream_repository_prefix)
       SENSITIVE = []
       include Aws::Structure
@@ -5948,6 +6037,11 @@ module Aws::ECR
     #   The ARN of the IAM role associated with the pull through cache rule.
     #   @return [String]
     #
+    # @!attribute [rw] upstream_role_arn
+    #   The ARN of the IAM role that Amazon ECR assumes to authenticate to
+    #   the Amazon ECR Public Premium upstream registry.
+    #   @return [String]
+    #
     # @!attribute [rw] upstream_repository_prefix
     #   The upstream repository prefix associated with the pull through
     #   cache rule.
@@ -5978,6 +6072,7 @@ module Aws::ECR
       :upstream_registry_url,
       :credential_arn,
       :custom_role_arn,
+      :upstream_role_arn,
       :upstream_repository_prefix,
       :is_valid,
       :failure)

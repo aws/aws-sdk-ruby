@@ -495,11 +495,17 @@ module Aws::DLM
     #
     # * Default policy for EBS-backed AMIs
     #
+    # * MultiAvailabilityZone policy for EBS snapshots
+    #
     # For more information, see [ Default policies vs custom policies][1].
     #
     # If you create a default policy, you can specify the request parameters
     # either in the request body, or in the PolicyDetails request structure,
     # but not both.
+    #
+    #  If you create a MultiAvailabilityZone policy, specify the request
+    # parameters in the request body. You can't use the PolicyDetails
+    # request structure.
     #
     #
     #
@@ -523,6 +529,10 @@ module Aws::DLM
     #   either in the request body, or in the PolicyDetails request structure,
     #   but not both.
     #
+    #    If you create a MultiAvailabilityZone policy, specify the request
+    #   parameters in the request body. You can't use the PolicyDetails
+    #   request structure.
+    #
     # @option params [Hash<String,String>] :tags
     #   The tags to apply to the lifecycle policy during creation.
     #
@@ -537,6 +547,22 @@ module Aws::DLM
     #   * To create a default policy for EBS-backed AMIs, that creates
     #     EBS-backed AMIs from all instances in the Region that do not have
     #     recent backups, specify `INSTANCE`.
+    #
+    # @option params [String] :policy_class
+    #   Specifies the class of the lifecycle policy. A policy's class defines
+    #   its overall behavior, including target selection, cadence, and
+    #   retention. Currently, the only supported class is:
+    #
+    #   * `MULTI_AVAILABILITY_ZONE_POLICY` - Creates a MultiAvailabilityZone
+    #     policy that takes a snapshot of each Multi-AZ volume every 15
+    #     minutes and retains only the most recent completed snapshot. If a
+    #     snapshot takes longer than 15 minutes, the policy creates the next
+    #     snapshot as soon as the previous one completes.
+    #     MultiAvailabilityZone policies create EBS snapshots only. They do
+    #     not create EBS-backed AMIs. You can create one MultiAvailabilityZone
+    #     policy per Region.
+    #
+    #   ^
     #
     # @option params [Integer] :create_interval
     #   **\[Default policies only\]** Specifies how often the policy should
@@ -555,9 +581,10 @@ module Aws::DLM
     #   Default: 7
     #
     # @option params [Boolean] :copy_tags
-    #   **\[Default policies only\]** Indicates whether the policy should copy
-    #   tags from the source resource to the snapshot or AMI. If you do not
-    #   specify a value, the default is `false`.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Indicates
+    #   whether the policy should copy tags from the source resource to the
+    #   snapshot or AMI. If you do not specify a value, the default is
+    #   `false`.
     #
     #   Default: false
     #
@@ -592,11 +619,21 @@ module Aws::DLM
     #   snapshot or AMI copies. You can specify up to 3 destination Regions.
     #   If you do not want to create cross-Region copies, omit this parameter.
     #
+    #   **\[MultiAvailabilityZone policies only\]** Use
+    #   `CrossRegionCopyConfiguration` instead.
+    #
+    # @option params [Types::CrossRegionCopyConfiguration] :cross_region_copy_configuration
+    #   **\[MultiAvailabilityZone policies only\]** Specifies cross-Region
+    #   copy settings for the policy. You can copy each snapshot to up to 3
+    #   destination Regions, at a minimum copy interval of 1 hour. If you do
+    #   not want to create cross-Region copies, omit this parameter.
+    #
     # @option params [Types::Exclusions] :exclusions
-    #   **\[Default policies only\]** Specifies exclusion parameters for
-    #   volumes or instances for which you do not want to create snapshots or
-    #   AMIs. The policy will not create snapshots or AMIs for target
-    #   resources that match any of the specified exclusion parameters.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Specifies
+    #   exclusion parameters for volumes or instances for which you do not
+    #   want to create snapshots or AMIs. The policy will not create snapshots
+    #   or AMIs for target resources that match any of the specified exclusion
+    #   parameters.
     #
     # @return [Types::CreateLifecyclePolicyResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -749,6 +786,17 @@ module Aws::DLM
     #           target_region: "TargetRegion",
     #         },
     #       ],
+    #       cross_region_copy_configuration: {
+    #         copy_interval: {
+    #           interval: 1, # required
+    #           interval_unit: "HOURS", # required, accepts HOURS, DAYS
+    #         },
+    #         destinations: [
+    #           {
+    #             target_region: "TargetRegion",
+    #           },
+    #         ],
+    #       },
     #       extend_deletion: false,
     #       exclusions: {
     #         exclude_boot_volumes: false,
@@ -765,6 +813,7 @@ module Aws::DLM
     #       "TagKey" => "TagValue",
     #     },
     #     default_policy: "VOLUME", # accepts VOLUME, INSTANCE
+    #     policy_class: "MULTI_AVAILABILITY_ZONE_POLICY", # accepts MULTI_AVAILABILITY_ZONE_POLICY
     #     create_interval: 1,
     #     retain_interval: 1,
     #     copy_tags: false,
@@ -774,6 +823,17 @@ module Aws::DLM
     #         target_region: "TargetRegion",
     #       },
     #     ],
+    #     cross_region_copy_configuration: {
+    #       copy_interval: {
+    #         interval: 1, # required
+    #         interval_unit: "HOURS", # required, accepts HOURS, DAYS
+    #       },
+    #       destinations: [
+    #         {
+    #           target_region: "TargetRegion",
+    #         },
+    #       ],
+    #     },
     #     exclusions: {
     #       exclude_boot_volumes: false,
     #       exclude_volume_types: ["VolumeTypeValues"],
@@ -871,6 +931,16 @@ module Aws::DLM
     #
     #   * `ALL` - To get all default policies
     #
+    # @option params [String] :policy_class
+    #   Specifies the class of policies to get. A policy's class defines its
+    #   overall behavior, including target selection, cadence, and retention.
+    #   Currently, the only supported value is:
+    #
+    #   * `MULTI_AVAILABILITY_ZONE_POLICY` - To get only the
+    #     MultiAvailabilityZone policy.
+    #
+    #   ^
+    #
     # @return [Types::GetLifecyclePoliciesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::GetLifecyclePoliciesResponse#policies #policies} => Array&lt;Types::LifecyclePolicySummary&gt;
@@ -884,6 +954,7 @@ module Aws::DLM
     #     target_tags: ["TagFilter"],
     #     tags_to_add: ["TagFilter"],
     #     default_policy_type: "VOLUME", # accepts VOLUME, INSTANCE, ALL
+    #     policy_class: "MULTI_AVAILABILITY_ZONE_POLICY", # accepts MULTI_AVAILABILITY_ZONE_POLICY
     #   })
     #
     # @example Response structure
@@ -896,6 +967,7 @@ module Aws::DLM
     #   resp.policies[0].tags["TagKey"] #=> String
     #   resp.policies[0].policy_type #=> String, one of "EBS_SNAPSHOT_MANAGEMENT", "IMAGE_MANAGEMENT", "EVENT_BASED_POLICY"
     #   resp.policies[0].default_policy #=> Boolean
+    #   resp.policies[0].policy_class #=> String, one of "MULTI_AVAILABILITY_ZONE_POLICY"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/GetLifecyclePolicies AWS API Documentation
     #
@@ -1017,6 +1089,10 @@ module Aws::DLM
     #   resp.policy.policy_details.copy_tags #=> Boolean
     #   resp.policy.policy_details.cross_region_copy_targets #=> Array
     #   resp.policy.policy_details.cross_region_copy_targets[0].target_region #=> String
+    #   resp.policy.policy_details.cross_region_copy_configuration.copy_interval.interval #=> Integer
+    #   resp.policy.policy_details.cross_region_copy_configuration.copy_interval.interval_unit #=> String, one of "HOURS", "DAYS"
+    #   resp.policy.policy_details.cross_region_copy_configuration.destinations #=> Array
+    #   resp.policy.policy_details.cross_region_copy_configuration.destinations[0].target_region #=> String
     #   resp.policy.policy_details.extend_deletion #=> Boolean
     #   resp.policy.policy_details.exclusions.exclude_boot_volumes #=> Boolean
     #   resp.policy.policy_details.exclusions.exclude_volume_types #=> Array
@@ -1028,6 +1104,7 @@ module Aws::DLM
     #   resp.policy.tags["TagKey"] #=> String
     #   resp.policy.policy_arn #=> String
     #   resp.policy.default_policy #=> Boolean
+    #   resp.policy.policy_class #=> String, one of "MULTI_AVAILABILITY_ZONE_POLICY"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dlm-2018-01-12/GetLifecyclePolicy AWS API Documentation
     #
@@ -1160,8 +1237,9 @@ module Aws::DLM
     #   at any given time.
     #
     # @option params [Boolean] :copy_tags
-    #   **\[Default policies only\]** Indicates whether the policy should copy
-    #   tags from the source resource to the snapshot or AMI.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Indicates
+    #   whether the policy should copy tags from the source resource to the
+    #   snapshot or AMI.
     #
     # @option params [Boolean] :extend_deletion
     #   **\[Default policies only\]** Defines the snapshot or AMI retention
@@ -1192,11 +1270,23 @@ module Aws::DLM
     #   snapshot or AMI copies. You can specify up to 3 destination Regions.
     #   If you do not want to create cross-Region copies, omit this parameter.
     #
+    #   **\[MultiAvailabilityZone policies only\]** Use
+    #   `CrossRegionCopyConfiguration` instead.
+    #
+    # @option params [Types::CrossRegionCopyConfiguration] :cross_region_copy_configuration
+    #   **\[MultiAvailabilityZone policies only\]** Specifies a new
+    #   `CrossRegionCopyConfiguration` for the policy. The value you specify
+    #   replaces the existing `CrossRegionCopyConfiguration` on the policy. To
+    #   stop creating cross-Region copies, specify an empty configuration
+    #   (`{}`). To leave the existing configuration unchanged, omit this
+    #   parameter.
+    #
     # @option params [Types::Exclusions] :exclusions
-    #   **\[Default policies only\]** Specifies exclusion parameters for
-    #   volumes or instances for which you do not want to create snapshots or
-    #   AMIs. The policy will not create snapshots or AMIs for target
-    #   resources that match any of the specified exclusion parameters.
+    #   **\[Default and MultiAvailabilityZone policies only\]** Specifies
+    #   exclusion parameters for volumes or instances for which you do not
+    #   want to create snapshots or AMIs. The policy will not create snapshots
+    #   or AMIs for target resources that match any of the specified exclusion
+    #   parameters.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -1348,6 +1438,17 @@ module Aws::DLM
     #           target_region: "TargetRegion",
     #         },
     #       ],
+    #       cross_region_copy_configuration: {
+    #         copy_interval: {
+    #           interval: 1, # required
+    #           interval_unit: "HOURS", # required, accepts HOURS, DAYS
+    #         },
+    #         destinations: [
+    #           {
+    #             target_region: "TargetRegion",
+    #           },
+    #         ],
+    #       },
     #       extend_deletion: false,
     #       exclusions: {
     #         exclude_boot_volumes: false,
@@ -1369,6 +1470,17 @@ module Aws::DLM
     #         target_region: "TargetRegion",
     #       },
     #     ],
+    #     cross_region_copy_configuration: {
+    #       copy_interval: {
+    #         interval: 1, # required
+    #         interval_unit: "HOURS", # required, accepts HOURS, DAYS
+    #       },
+    #       destinations: [
+    #         {
+    #           target_region: "TargetRegion",
+    #         },
+    #       ],
+    #     },
     #     exclusions: {
     #       exclude_boot_volumes: false,
     #       exclude_volume_types: ["VolumeTypeValues"],
@@ -1408,7 +1520,7 @@ module Aws::DLM
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-dlm'
-      context[:gem_version] = '1.117.0'
+      context[:gem_version] = '1.121.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

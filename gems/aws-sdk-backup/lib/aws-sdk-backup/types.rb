@@ -173,8 +173,10 @@ module Aws::Backup
     #
     # @!attribute [rw] vault_type
     #   The type of backup vault where the recovery point is stored. Valid
-    #   values are `BACKUP_VAULT` for standard backup vaults and
-    #   `LOGICALLY_AIR_GAPPED_BACKUP_VAULT` for logically air-gapped vaults.
+    #   values are `BACKUP_VAULT` for standard backup vaults,
+    #   `LOGICALLY_AIR_GAPPED_BACKUP_VAULT` for logically air-gapped vaults,
+    #   and `LOCAL_BACKUP_VAULT` for local backup vaults on a backup
+    #   appliance.
     #   @return [String]
     #
     # @!attribute [rw] vault_lock_state
@@ -804,6 +806,13 @@ module Aws::Backup
     #   incremental.
     #   @return [Array<Types::ScanAction>]
     #
+    # @!attribute [rw] local_backup_configuration
+    #   Contains the backup settings for resources that you register with a
+    #   backup appliance. These settings apply only to registered resources,
+    #   which always back up to the local backup vault of their appliance.
+    #   For other resources, Backup ignores this setting.
+    #   @return [Types::LocalBackupConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/BackupRule AWS API Documentation
     #
     class BackupRule < Struct.new(
@@ -820,7 +829,8 @@ module Aws::Backup
       :enable_continuous_backup,
       :schedule_expression_timezone,
       :index_actions,
-      :scan_actions)
+      :scan_actions,
+      :local_backup_configuration)
       SENSITIVE = [:recovery_point_tags]
       include Aws::Structure
     end
@@ -941,6 +951,20 @@ module Aws::Backup
     #   incremental.
     #   @return [Array<Types::ScanAction>]
     #
+    # @!attribute [rw] local_backup_configuration
+    #   Contains the backup settings for resources that you register with a
+    #   backup appliance. These settings apply only to registered resources,
+    #   which always back up to the local backup vault of their appliance.
+    #   For other resources, Backup ignores this setting.
+    #
+    #   If you don't specify this setting, local backups are copied to the
+    #   target backup vault of the rule and are retained in the local backup
+    #   vault for the number of days in the rule's `Lifecycle`. For
+    #   snapshot backups, Backup also deletes a local backup earlier if a
+    #   newer backup of the same resource exists in the local backup vault
+    #   and the copy to the target backup vault has completed successfully.
+    #   @return [Types::LocalBackupConfiguration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/BackupRuleInput AWS API Documentation
     #
     class BackupRuleInput < Struct.new(
@@ -956,7 +980,8 @@ module Aws::Backup
       :enable_continuous_backup,
       :schedule_expression_timezone,
       :index_actions,
-      :scan_actions)
+      :scan_actions,
+      :local_backup_configuration)
       SENSITIVE = [:recovery_point_tags]
       include Aws::Structure
     end
@@ -1222,6 +1247,12 @@ module Aws::Backup
     #   Web Services\_OWNED\_KMS\_KEY for Amazon Web Services-owned keys.
     #   @return [String]
     #
+    # @!attribute [rw] appliance_arn
+    #   The Amazon Resource Name (ARN) of the backup appliance that the
+    #   local backup vault is associated with. This value is returned only
+    #   for local backup vaults.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/BackupVaultListMember AWS API Documentation
     #
     class BackupVaultListMember < Struct.new(
@@ -1237,7 +1268,8 @@ module Aws::Backup
       :min_retention_days,
       :max_retention_days,
       :lock_date,
-      :encryption_key_type)
+      :encryption_key_type,
+      :appliance_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2256,6 +2288,91 @@ module Aws::Backup
       include Aws::Structure
     end
 
+    # @!attribute [rw] appliance_arn
+    #   The Amazon Resource Name (ARN) of the backup appliance to associate
+    #   with the local backup vault. The appliance must be activated and
+    #   exist in the same account and Region. You cannot create a local
+    #   backup vault for an appliance that is pending activation or being
+    #   deleted.
+    #   @return [String]
+    #
+    # @!attribute [rw] backup_vault_name
+    #   The name of the local backup vault. The local backup vault
+    #   represents, in the Amazon Web Services Cloud, the backup storage on
+    #   the backup appliance. Recovery points in a local backup vault are
+    #   stored on the appliance, not in the Amazon Web Services Cloud.
+    #   Backup vault names are unique to the account used to create them and
+    #   the Amazon Web Services Region where they are created. They consist
+    #   of letters, numbers, and hyphens.
+    #   @return [String]
+    #
+    # @!attribute [rw] backup_vault_tags
+    #   The tags to assign to the local backup vault.
+    #   @return [Hash<String,String>]
+    #
+    # @!attribute [rw] encryption_key_arn
+    #   The ARN of the customer managed KMS key that is used to encrypt
+    #   backups in the local backup vault; for example,
+    #   `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`.
+    #
+    #   A local backup vault can't use an Amazon Web Services owned key.
+    #   You can't change the key after the vault is created.
+    #   @return [String]
+    #
+    # @!attribute [rw] creator_request_id
+    #   A unique string that identifies the request and allows failed
+    #   requests to be retried without the risk of running the operation
+    #   twice. This parameter is optional.
+    #
+    #   If used, this parameter must contain 1 to 50 alphanumeric or
+    #   '-\_.' characters.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/CreateLocalBackupVaultInput AWS API Documentation
+    #
+    class CreateLocalBackupVaultInput < Struct.new(
+      :appliance_arn,
+      :backup_vault_name,
+      :backup_vault_tags,
+      :encryption_key_arn,
+      :creator_request_id)
+      SENSITIVE = [:backup_vault_tags]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] backup_vault_name
+    #   The name of the local backup vault. Backup vault names are unique to
+    #   the account used to create them and the Region where they are
+    #   created.
+    #   @return [String]
+    #
+    # @!attribute [rw] backup_vault_arn
+    #   An Amazon Resource Name (ARN) that uniquely identifies the local
+    #   backup vault; for example,
+    #   `arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault`.
+    #   @return [String]
+    #
+    # @!attribute [rw] creation_date
+    #   The date and time when the local backup vault was created.
+    #
+    #   This value is in Unix format, Coordinated Universal Time (UTC), and
+    #   accurate to milliseconds. For example, the value 1516925490.087
+    #   represents Friday, January 26, 2018 12:11:30.087 AM.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/CreateLocalBackupVaultOutput AWS API Documentation
+    #
+    class CreateLocalBackupVaultOutput < Struct.new(
+      :backup_vault_name,
+      :backup_vault_arn,
+      :creation_date)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] backup_vault_name
     #   The name of a logical container where backups are stored. Logically
     #   air-gapped backup vaults are identified by names that are unique to
@@ -3125,8 +3242,10 @@ module Aws::Backup
     #
     # @!attribute [rw] vault_type
     #   The type of backup vault where the recovery point is stored. Valid
-    #   values are `BACKUP_VAULT` for standard backup vaults and
-    #   `LOGICALLY_AIR_GAPPED_BACKUP_VAULT` for logically air-gapped vaults.
+    #   values are `BACKUP_VAULT` for standard backup vaults,
+    #   `LOGICALLY_AIR_GAPPED_BACKUP_VAULT` for logically air-gapped vaults,
+    #   and `LOCAL_BACKUP_VAULT` for local backup vaults on a backup
+    #   appliance.
     #   @return [String]
     #
     # @!attribute [rw] vault_lock_state
@@ -3315,6 +3434,13 @@ module Aws::Backup
     #   [1]: https://docs.aws.amazon.com/aws-backup/latest/devguide/monitoring.html
     #   @return [String]
     #
+    # @!attribute [rw] job_status_code
+    #   A code that gives more detail about the progress of a running backup
+    #   job. For example, for log backups of resources that you register
+    #   with a backup appliance, this code shows the log capture status of
+    #   the job.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/DescribeBackupJobOutput AWS API Documentation
     #
     class DescribeBackupJobOutput < Struct.new(
@@ -3349,7 +3475,8 @@ module Aws::Backup
       :child_jobs_in_state,
       :resource_name,
       :initiation_date,
-      :message_category)
+      :message_category,
+      :job_status_code)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3501,6 +3628,12 @@ module Aws::Backup
     #   Web Services\_OWNED\_KMS\_KEY for Amazon Web Services-owned keys.
     #   @return [String]
     #
+    # @!attribute [rw] appliance_arn
+    #   The Amazon Resource Name (ARN) of the backup appliance that the
+    #   local backup vault is associated with. This value is returned only
+    #   for local backup vaults.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/DescribeBackupVaultOutput AWS API Documentation
     #
     class DescribeBackupVaultOutput < Struct.new(
@@ -3520,7 +3653,8 @@ module Aws::Backup
       :mpa_approval_team_arn,
       :mpa_session_arn,
       :latest_mpa_approval_team_update,
-      :encryption_key_type)
+      :encryption_key_type,
+      :appliance_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4073,11 +4207,29 @@ module Aws::Backup
     #   [3]: https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html#advanced-ddb-backup-enable-cli
     #   @return [Hash<String,Boolean>]
     #
+    # @!attribute [rw] resource_type_opt_in_incremental
+    #   Specifies whether you have opted in to incremental backups for each
+    #   resource type in the Region. When you opt in, each backup captures
+    #   only the changes made since your previous backup. Incremental backup
+    #   opt-in is currently available for Amazon DynamoDB.
+    #
+    #   Consider opting in if your resources are large and change
+    #   infrequently, because incremental backups can reduce your backup
+    #   storage and backup time. To opt in, use the `UpdateRegionSettings`
+    #   API. For a list of the Backup features that each resource type
+    #   supports, see [Feature availability by resource][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource
+    #   @return [Hash<String,Boolean>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/DescribeRegionSettingsOutput AWS API Documentation
     #
     class DescribeRegionSettingsOutput < Struct.new(
       :resource_type_opt_in_preference,
-      :resource_type_management_preference)
+      :resource_type_management_preference,
+      :resource_type_opt_in_incremental)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4918,13 +5070,21 @@ module Aws::Backup
     #   resources to the backup vault.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] reports_in_s3
+    #   The configuration that Backup uses to deliver file-level error
+    #   reports for jobs in this local backup vault to an Amazon S3 bucket.
+    #   This value is returned only for local backup vaults that have
+    #   reports configured.
+    #   @return [Types::ReportsInS3Configuration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/GetBackupVaultNotificationsOutput AWS API Documentation
     #
     class GetBackupVaultNotificationsOutput < Struct.new(
       :backup_vault_name,
       :backup_vault_arn,
       :sns_topic_arn,
-      :backup_vault_events)
+      :backup_vault_events,
+      :reports_in_s3)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5796,6 +5956,8 @@ module Aws::Backup
     #   The event after which a recovery point is deleted. A recovery point
     #   with both `DeleteAfterDays` and `DeleteAfterEvent` will delete after
     #   whichever condition is satisfied first. Not valid as an input.
+    #
+    #   Valid values: `DELETE_AFTER_COPY` \| `DELETE_AFTER_NEXT_BACKUP`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/Lifecycle AWS API Documentation
@@ -8242,6 +8404,51 @@ module Aws::Backup
       include Aws::Structure
     end
 
+    # Specifies how Backup handles backups of resources that you register
+    # with a backup appliance. Backups of these resources are stored in the
+    # local backup vault of the appliance. By default, Backup then copies
+    # each backup to the target backup vault of the backup rule.
+    #
+    # Retention that you set here applies only to the backup in the local
+    # backup vault. It doesn't apply to copies in other vaults. Local
+    # backup vaults don't support cold storage.
+    #
+    # @!attribute [rw] backup_to_local_vault_only
+    #   If the value is true, Backup stores backups only in the local backup
+    #   vault of the appliance and doesn't copy them to the target backup
+    #   vault of the backup rule. The default is false.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] delete_after_days
+    #   The number of days after creation that a backup in the local backup
+    #   vault is deleted. This retention period applies only to the local
+    #   backup, not to its copies in other backup vaults.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] delete_after_next_backup
+    #   If the value is true, Backup deletes a backup in the local backup
+    #   vault only when both of the following are true: a newer backup of
+    #   the same resource exists in the same local backup vault, and the
+    #   scheduled copy of the backup to the target backup vault has
+    #   completed successfully. If `BackupToLocalVaultOnly` is true, there
+    #   is no copy, so only the first condition applies. The backup is also
+    #   deleted when the `DeleteAfterDays` retention period ends, whichever
+    #   happens first.
+    #
+    #   This setting applies only to snapshot backups. Log backups follow
+    #   the `DeleteAfterDays` retention period.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/LocalBackupConfiguration AWS API Documentation
+    #
+    class LocalBackupConfiguration < Struct.new(
+      :backup_to_local_vault_only,
+      :delete_after_days,
+      :delete_after_next_backup)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Indicates that a required parameter is missing.
     #
     # @!attribute [rw] code
@@ -8469,12 +8676,21 @@ module Aws::Backup
     #   [1]: https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-notifications.html
     #   @return [Array<String>]
     #
+    # @!attribute [rw] reports_in_s3
+    #   The configuration for delivering file-level error reports to an
+    #   Amazon S3 bucket. A file-level error report lists the individual
+    #   files that Backup could not back up or restore during a job.
+    #
+    #   This parameter is supported only for local backup vaults.
+    #   @return [Types::ReportsInS3Configuration]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/PutBackupVaultNotificationsInput AWS API Documentation
     #
     class PutBackupVaultNotificationsInput < Struct.new(
       :backup_vault_name,
       :sns_topic_arn,
-      :backup_vault_events)
+      :backup_vault_events,
+      :reports_in_s3)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9208,6 +9424,52 @@ module Aws::Backup
       :accounts,
       :organization_units,
       :regions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about where Backup delivers file-level error
+    # reports for jobs in a local backup vault, and which resource types the
+    # reports cover.
+    #
+    # @!attribute [rw] bucket_name
+    #   The name of the Amazon S3 bucket that receives the reports.
+    #
+    #   The name must be between 3 and 63 characters and can contain only
+    #   lowercase letters, numbers, periods (.), and hyphens (-).
+    #   @return [String]
+    #
+    # @!attribute [rw] key_prefix
+    #   The prefix that Backup adds to the object key of each report. If not
+    #   specified, there is no prefix.
+    #
+    #   The prefix can be up to 200 characters and can contain letters,
+    #   numbers, and the characters ! - \_ . * ' ( ) /.
+    #   @return [String]
+    #
+    # @!attribute [rw] expected_bucket_owner
+    #   The 12-digit account ID of the owner of the Amazon S3 bucket. The
+    #   account must be your own account or an account in the same
+    #   organization in Amazon Web Services Organizations. If the bucket is
+    #   owned by a different account, Backup doesn't deliver the report.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_types
+    #   The resource types to deliver file-level error reports for. Specify
+    #   at least one resource type, and specify each resource type only
+    #   once. Each resource type must support file-level error reports.
+    #
+    #   To get the resource types available in your account, use the
+    #   `GetSupportedResourceTypes` API.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/ReportsInS3Configuration AWS API Documentation
+    #
+    class ReportsInS3Configuration < Struct.new(
+      :bucket_name,
+      :key_prefix,
+      :expected_bucket_owner,
+      :resource_types)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -11734,11 +11996,29 @@ module Aws::Backup
     #   [2]: https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html#advanced-ddb-backup-enable-cli
     #   @return [Hash<String,Boolean>]
     #
+    # @!attribute [rw] resource_type_opt_in_incremental
+    #   Specifies whether you opt in to incremental backups for each
+    #   resource type in the Region. Opt in when you want to reduce backup
+    #   storage and backup time for large resources that change
+    #   infrequently. Incremental backup opt-in is currently available for
+    #   Amazon DynamoDB.
+    #
+    #   To view your current incremental backup settings, use the
+    #   `DescribeRegionSettings` API. For the resource types that each
+    #   Backup feature supports, see the [Feature availability by
+    #   resource][1] table.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource
+    #   @return [Hash<String,Boolean>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/backup-2018-11-15/UpdateRegionSettingsInput AWS API Documentation
     #
     class UpdateRegionSettingsInput < Struct.new(
       :resource_type_opt_in_preference,
-      :resource_type_management_preference)
+      :resource_type_management_preference,
+      :resource_type_opt_in_incremental)
       SENSITIVE = []
       include Aws::Structure
     end

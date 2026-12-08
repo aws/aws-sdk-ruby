@@ -54,6 +54,8 @@ module Aws::IAM
     ContextKeyTypeEnum = Shapes::StringShape.new(name: 'ContextKeyTypeEnum')
     ContextKeyValueListType = Shapes::ListShape.new(name: 'ContextKeyValueListType')
     ContextKeyValueType = Shapes::StringShape.new(name: 'ContextKeyValueType')
+    ContextProvider = Shapes::StructureShape.new(name: 'ContextProvider')
+    ContextProviderKeyDefinition = Shapes::StructureShape.new(name: 'ContextProviderKeyDefinition')
     CreateAccessKeyRequest = Shapes::StructureShape.new(name: 'CreateAccessKeyRequest')
     CreateAccessKeyResponse = Shapes::StructureShape.new(name: 'CreateAccessKeyResponse')
     CreateAccountAliasRequest = Shapes::StructureShape.new(name: 'CreateAccountAliasRequest')
@@ -83,6 +85,12 @@ module Aws::IAM
     CreateUserResponse = Shapes::StructureShape.new(name: 'CreateUserResponse')
     CreateVirtualMFADeviceRequest = Shapes::StructureShape.new(name: 'CreateVirtualMFADeviceRequest')
     CreateVirtualMFADeviceResponse = Shapes::StructureShape.new(name: 'CreateVirtualMFADeviceResponse')
+    CreateWorkloadIdentityProviderOutboundSignerRequest = Shapes::StructureShape.new(name: 'CreateWorkloadIdentityProviderOutboundSignerRequest')
+    CreateWorkloadIdentityProviderOutboundSignerResponse = Shapes::StructureShape.new(name: 'CreateWorkloadIdentityProviderOutboundSignerResponse')
+    CreateWorkloadIdentityProviderRequest = Shapes::StructureShape.new(name: 'CreateWorkloadIdentityProviderRequest')
+    CreateWorkloadIdentityProviderResponse = Shapes::StructureShape.new(name: 'CreateWorkloadIdentityProviderResponse')
+    CreateWorkloadIdentityTemplateRequest = Shapes::StructureShape.new(name: 'CreateWorkloadIdentityTemplateRequest')
+    CreateWorkloadIdentityTemplateResponse = Shapes::StructureShape.new(name: 'CreateWorkloadIdentityTemplateResponse')
     CredentialReportExpiredException = Shapes::StructureShape.new(name: 'CredentialReportExpiredException', error: {"code" => "ReportExpired", "httpStatusCode" => 410, "senderFault" => true})
     CredentialReportNotPresentException = Shapes::StructureShape.new(name: 'CredentialReportNotPresentException', error: {"code" => "ReportNotPresent", "httpStatusCode" => 410, "senderFault" => true})
     CredentialReportNotReadyException = Shapes::StructureShape.new(name: 'CredentialReportNotReadyException', error: {"code" => "ReportInProgress", "httpStatusCode" => 404, "senderFault" => true})
@@ -113,24 +121,42 @@ module Aws::IAM
     DeleteUserPolicyRequest = Shapes::StructureShape.new(name: 'DeleteUserPolicyRequest')
     DeleteUserRequest = Shapes::StructureShape.new(name: 'DeleteUserRequest')
     DeleteVirtualMFADeviceRequest = Shapes::StructureShape.new(name: 'DeleteVirtualMFADeviceRequest')
+    DeleteWorkloadIdentityProviderOutboundSignerRequest = Shapes::StructureShape.new(name: 'DeleteWorkloadIdentityProviderOutboundSignerRequest')
+    DeleteWorkloadIdentityProviderOutboundSignerResponse = Shapes::StructureShape.new(name: 'DeleteWorkloadIdentityProviderOutboundSignerResponse')
+    DeleteWorkloadIdentityProviderRequest = Shapes::StructureShape.new(name: 'DeleteWorkloadIdentityProviderRequest')
+    DeleteWorkloadIdentityProviderResourcePolicyRequest = Shapes::StructureShape.new(name: 'DeleteWorkloadIdentityProviderResourcePolicyRequest')
+    DeleteWorkloadIdentityProviderResourcePolicyResponse = Shapes::StructureShape.new(name: 'DeleteWorkloadIdentityProviderResourcePolicyResponse')
+    DeleteWorkloadIdentityProviderResponse = Shapes::StructureShape.new(name: 'DeleteWorkloadIdentityProviderResponse')
+    DeleteWorkloadIdentityTemplateAttestationPolicyRequest = Shapes::StructureShape.new(name: 'DeleteWorkloadIdentityTemplateAttestationPolicyRequest')
+    DeleteWorkloadIdentityTemplateAttestationPolicyResponse = Shapes::StructureShape.new(name: 'DeleteWorkloadIdentityTemplateAttestationPolicyResponse')
+    DeleteWorkloadIdentityTemplateRequest = Shapes::StructureShape.new(name: 'DeleteWorkloadIdentityTemplateRequest')
+    DeleteWorkloadIdentityTemplateResponse = Shapes::StructureShape.new(name: 'DeleteWorkloadIdentityTemplateResponse')
     DeletionTaskFailureReasonType = Shapes::StructureShape.new(name: 'DeletionTaskFailureReasonType')
     DeletionTaskIdType = Shapes::StringShape.new(name: 'DeletionTaskIdType')
     DeletionTaskStatusType = Shapes::StringShape.new(name: 'DeletionTaskStatusType')
     DetachGroupPolicyRequest = Shapes::StructureShape.new(name: 'DetachGroupPolicyRequest')
     DetachRolePolicyRequest = Shapes::StructureShape.new(name: 'DetachRolePolicyRequest')
     DetachUserPolicyRequest = Shapes::StructureShape.new(name: 'DetachUserPolicyRequest')
+    DisableOrganizationLevelResourcesRequest = Shapes::StructureShape.new(name: 'DisableOrganizationLevelResourcesRequest')
+    DisableOrganizationLevelResourcesResponse = Shapes::StructureShape.new(name: 'DisableOrganizationLevelResourcesResponse')
     DisableOrganizationsRootCredentialsManagementRequest = Shapes::StructureShape.new(name: 'DisableOrganizationsRootCredentialsManagementRequest')
     DisableOrganizationsRootCredentialsManagementResponse = Shapes::StructureShape.new(name: 'DisableOrganizationsRootCredentialsManagementResponse')
     DisableOrganizationsRootSessionsRequest = Shapes::StructureShape.new(name: 'DisableOrganizationsRootSessionsRequest')
     DisableOrganizationsRootSessionsResponse = Shapes::StructureShape.new(name: 'DisableOrganizationsRootSessionsResponse')
+    DisableWorkloadIdentityProviderOutboundSignerRequest = Shapes::StructureShape.new(name: 'DisableWorkloadIdentityProviderOutboundSignerRequest')
+    DisableWorkloadIdentityProviderOutboundSignerResponse = Shapes::StructureShape.new(name: 'DisableWorkloadIdentityProviderOutboundSignerResponse')
     DuplicateCertificateException = Shapes::StructureShape.new(name: 'DuplicateCertificateException', error: {"code" => "DuplicateCertificate", "httpStatusCode" => 409, "senderFault" => true})
     DuplicateSSHPublicKeyException = Shapes::StructureShape.new(name: 'DuplicateSSHPublicKeyException', error: {"code" => "DuplicateSSHPublicKey", "httpStatusCode" => 400, "senderFault" => true})
     EnableMFADeviceRequest = Shapes::StructureShape.new(name: 'EnableMFADeviceRequest')
+    EnableOrganizationLevelResourcesRequest = Shapes::StructureShape.new(name: 'EnableOrganizationLevelResourcesRequest')
+    EnableOrganizationLevelResourcesResponse = Shapes::StructureShape.new(name: 'EnableOrganizationLevelResourcesResponse')
     EnableOrganizationsRootCredentialsManagementRequest = Shapes::StructureShape.new(name: 'EnableOrganizationsRootCredentialsManagementRequest')
     EnableOrganizationsRootCredentialsManagementResponse = Shapes::StructureShape.new(name: 'EnableOrganizationsRootCredentialsManagementResponse')
     EnableOrganizationsRootSessionsRequest = Shapes::StructureShape.new(name: 'EnableOrganizationsRootSessionsRequest')
     EnableOrganizationsRootSessionsResponse = Shapes::StructureShape.new(name: 'EnableOrganizationsRootSessionsResponse')
     EnableOutboundWebIdentityFederationResponse = Shapes::StructureShape.new(name: 'EnableOutboundWebIdentityFederationResponse')
+    EnableWorkloadIdentityProviderOutboundSignerRequest = Shapes::StructureShape.new(name: 'EnableWorkloadIdentityProviderOutboundSignerRequest')
+    EnableWorkloadIdentityProviderOutboundSignerResponse = Shapes::StructureShape.new(name: 'EnableWorkloadIdentityProviderOutboundSignerResponse')
     EntityAlreadyExistsException = Shapes::StructureShape.new(name: 'EntityAlreadyExistsException', error: {"code" => "EntityAlreadyExists", "httpStatusCode" => 409, "senderFault" => true})
     EntityDetails = Shapes::StructureShape.new(name: 'EntityDetails')
     EntityInfo = Shapes::StructureShape.new(name: 'EntityInfo')
@@ -209,6 +235,16 @@ module Aws::IAM
     GetUserPolicyResponse = Shapes::StructureShape.new(name: 'GetUserPolicyResponse')
     GetUserRequest = Shapes::StructureShape.new(name: 'GetUserRequest')
     GetUserResponse = Shapes::StructureShape.new(name: 'GetUserResponse')
+    GetWorkloadIdentityProviderDeletionStatusRequest = Shapes::StructureShape.new(name: 'GetWorkloadIdentityProviderDeletionStatusRequest')
+    GetWorkloadIdentityProviderDeletionStatusResponse = Shapes::StructureShape.new(name: 'GetWorkloadIdentityProviderDeletionStatusResponse')
+    GetWorkloadIdentityProviderRequest = Shapes::StructureShape.new(name: 'GetWorkloadIdentityProviderRequest')
+    GetWorkloadIdentityProviderResourcePolicyRequest = Shapes::StructureShape.new(name: 'GetWorkloadIdentityProviderResourcePolicyRequest')
+    GetWorkloadIdentityProviderResourcePolicyResponse = Shapes::StructureShape.new(name: 'GetWorkloadIdentityProviderResourcePolicyResponse')
+    GetWorkloadIdentityProviderResponse = Shapes::StructureShape.new(name: 'GetWorkloadIdentityProviderResponse')
+    GetWorkloadIdentityTemplateAttestationPolicyRequest = Shapes::StructureShape.new(name: 'GetWorkloadIdentityTemplateAttestationPolicyRequest')
+    GetWorkloadIdentityTemplateAttestationPolicyResponse = Shapes::StructureShape.new(name: 'GetWorkloadIdentityTemplateAttestationPolicyResponse')
+    GetWorkloadIdentityTemplateRequest = Shapes::StructureShape.new(name: 'GetWorkloadIdentityTemplateRequest')
+    GetWorkloadIdentityTemplateResponse = Shapes::StructureShape.new(name: 'GetWorkloadIdentityTemplateResponse')
     Group = Shapes::StructureShape.new(name: 'Group')
     GroupDetail = Shapes::StructureShape.new(name: 'GroupDetail')
     InlinePolicy = Shapes::StructureShape.new(name: 'InlinePolicy')
@@ -219,6 +255,7 @@ module Aws::IAM
     InvalidInputException = Shapes::StructureShape.new(name: 'InvalidInputException', error: {"code" => "InvalidInput", "httpStatusCode" => 400, "senderFault" => true})
     InvalidPublicKeyException = Shapes::StructureShape.new(name: 'InvalidPublicKeyException', error: {"code" => "InvalidPublicKey", "httpStatusCode" => 400, "senderFault" => true})
     InvalidUserTypeException = Shapes::StructureShape.new(name: 'InvalidUserTypeException', error: {"code" => "InvalidUserType", "httpStatusCode" => 400, "senderFault" => true})
+    KeyHashListType = Shapes::ListShape.new(name: 'KeyHashListType')
     KeyPairMismatchException = Shapes::StructureShape.new(name: 'KeyPairMismatchException', error: {"code" => "KeyPairMismatch", "httpStatusCode" => 400, "senderFault" => true})
     LimitExceededException = Shapes::StructureShape.new(name: 'LimitExceededException', error: {"code" => "LimitExceeded", "httpStatusCode" => 409, "senderFault" => true})
     LineNumber = Shapes::IntegerShape.new(name: 'LineNumber')
@@ -295,6 +332,16 @@ module Aws::IAM
     ListUsersResponse = Shapes::StructureShape.new(name: 'ListUsersResponse')
     ListVirtualMFADevicesRequest = Shapes::StructureShape.new(name: 'ListVirtualMFADevicesRequest')
     ListVirtualMFADevicesResponse = Shapes::StructureShape.new(name: 'ListVirtualMFADevicesResponse')
+    ListWorkloadIdentityProviderOutboundSignersRequest = Shapes::StructureShape.new(name: 'ListWorkloadIdentityProviderOutboundSignersRequest')
+    ListWorkloadIdentityProviderOutboundSignersResponse = Shapes::StructureShape.new(name: 'ListWorkloadIdentityProviderOutboundSignersResponse')
+    ListWorkloadIdentityProviderTagsRequest = Shapes::StructureShape.new(name: 'ListWorkloadIdentityProviderTagsRequest')
+    ListWorkloadIdentityProviderTagsResponse = Shapes::StructureShape.new(name: 'ListWorkloadIdentityProviderTagsResponse')
+    ListWorkloadIdentityProvidersRequest = Shapes::StructureShape.new(name: 'ListWorkloadIdentityProvidersRequest')
+    ListWorkloadIdentityProvidersResponse = Shapes::StructureShape.new(name: 'ListWorkloadIdentityProvidersResponse')
+    ListWorkloadIdentityTemplateTagsRequest = Shapes::StructureShape.new(name: 'ListWorkloadIdentityTemplateTagsRequest')
+    ListWorkloadIdentityTemplateTagsResponse = Shapes::StructureShape.new(name: 'ListWorkloadIdentityTemplateTagsResponse')
+    ListWorkloadIdentityTemplatesRequest = Shapes::StructureShape.new(name: 'ListWorkloadIdentityTemplatesRequest')
+    ListWorkloadIdentityTemplatesResponse = Shapes::StructureShape.new(name: 'ListWorkloadIdentityTemplatesResponse')
     LoginProfile = Shapes::StructureShape.new(name: 'LoginProfile')
     MFADevice = Shapes::StructureShape.new(name: 'MFADevice')
     MalformedCertificateException = Shapes::StructureShape.new(name: 'MalformedCertificateException', error: {"code" => "MalformedCertificate", "httpStatusCode" => 400, "senderFault" => true})
@@ -309,6 +356,7 @@ module Aws::IAM
     OpenIdIdpCommunicationErrorException = Shapes::StructureShape.new(name: 'OpenIdIdpCommunicationErrorException', error: {"code" => "OpenIdIdpCommunicationError", "httpStatusCode" => 400, "senderFault" => true})
     OrderedOrganizationPolicyType = Shapes::StructureShape.new(name: 'OrderedOrganizationPolicyType')
     OrganizationIdType = Shapes::StringShape.new(name: 'OrganizationIdType')
+    OrganizationLevelResourcesExistException = Shapes::StructureShape.new(name: 'OrganizationLevelResourcesExistException')
     OrganizationNotFoundException = Shapes::StructureShape.new(name: 'OrganizationNotFoundException')
     OrganizationNotInAllFeaturesModeException = Shapes::StructureShape.new(name: 'OrganizationNotInAllFeaturesModeException')
     OrganizationPolicyListType = Shapes::ListShape.new(name: 'OrganizationPolicyListType')
@@ -347,6 +395,10 @@ module Aws::IAM
     PutRolePolicyRequest = Shapes::StructureShape.new(name: 'PutRolePolicyRequest')
     PutUserPermissionsBoundaryRequest = Shapes::StructureShape.new(name: 'PutUserPermissionsBoundaryRequest')
     PutUserPolicyRequest = Shapes::StructureShape.new(name: 'PutUserPolicyRequest')
+    PutWorkloadIdentityProviderResourcePolicyRequest = Shapes::StructureShape.new(name: 'PutWorkloadIdentityProviderResourcePolicyRequest')
+    PutWorkloadIdentityProviderResourcePolicyResponse = Shapes::StructureShape.new(name: 'PutWorkloadIdentityProviderResourcePolicyResponse')
+    PutWorkloadIdentityTemplateAttestationPolicyRequest = Shapes::StructureShape.new(name: 'PutWorkloadIdentityTemplateAttestationPolicyRequest')
+    PutWorkloadIdentityTemplateAttestationPolicyResponse = Shapes::StructureShape.new(name: 'PutWorkloadIdentityTemplateAttestationPolicyResponse')
     ReasonType = Shapes::StringShape.new(name: 'ReasonType')
     RegionNameType = Shapes::StringShape.new(name: 'RegionNameType')
     RejectDelegationRequestRequest = Shapes::StructureShape.new(name: 'RejectDelegationRequestRequest')
@@ -375,6 +427,9 @@ module Aws::IAM
     RoleTemplateVersion = Shapes::StructureShape.new(name: 'RoleTemplateVersion')
     RoleUsageListType = Shapes::ListShape.new(name: 'RoleUsageListType')
     RoleUsageType = Shapes::StructureShape.new(name: 'RoleUsageType')
+    SAMLIssuerURLType = Shapes::StringShape.new(name: 'SAMLIssuerURLType')
+    SAMLKeyHashEntry = Shapes::StructureShape.new(name: 'SAMLKeyHashEntry')
+    SAMLKeyHashListType = Shapes::ListShape.new(name: 'SAMLKeyHashListType')
     SAMLMetadataDocumentType = Shapes::StringShape.new(name: 'SAMLMetadataDocumentType')
     SAMLPrivateKey = Shapes::StructureShape.new(name: 'SAMLPrivateKey')
     SAMLProviderListEntry = Shapes::StructureShape.new(name: 'SAMLProviderListEntry')
@@ -414,6 +469,8 @@ module Aws::IAM
     TagServerCertificateRequest = Shapes::StructureShape.new(name: 'TagServerCertificateRequest')
     TagTemplate = Shapes::StructureShape.new(name: 'TagTemplate')
     TagUserRequest = Shapes::StructureShape.new(name: 'TagUserRequest')
+    TagWorkloadIdentityProviderRequest = Shapes::StructureShape.new(name: 'TagWorkloadIdentityProviderRequest')
+    TagWorkloadIdentityTemplateRequest = Shapes::StructureShape.new(name: 'TagWorkloadIdentityTemplateRequest')
     TrackedActionLastAccessed = Shapes::StructureShape.new(name: 'TrackedActionLastAccessed')
     TrackedActionsLastAccessed = Shapes::ListShape.new(name: 'TrackedActionsLastAccessed')
     UnmodifiableEntityException = Shapes::StructureShape.new(name: 'UnmodifiableEntityException', error: {"code" => "UnmodifiableEntity", "httpStatusCode" => 400, "senderFault" => true})
@@ -426,12 +483,15 @@ module Aws::IAM
     UntagSAMLProviderRequest = Shapes::StructureShape.new(name: 'UntagSAMLProviderRequest')
     UntagServerCertificateRequest = Shapes::StructureShape.new(name: 'UntagServerCertificateRequest')
     UntagUserRequest = Shapes::StructureShape.new(name: 'UntagUserRequest')
+    UntagWorkloadIdentityProviderRequest = Shapes::StructureShape.new(name: 'UntagWorkloadIdentityProviderRequest')
+    UntagWorkloadIdentityTemplateRequest = Shapes::StructureShape.new(name: 'UntagWorkloadIdentityTemplateRequest')
     UpdateAccessKeyRequest = Shapes::StructureShape.new(name: 'UpdateAccessKeyRequest')
     UpdateAccountPasswordPolicyRequest = Shapes::StructureShape.new(name: 'UpdateAccountPasswordPolicyRequest')
     UpdateAssumeRolePolicyRequest = Shapes::StructureShape.new(name: 'UpdateAssumeRolePolicyRequest')
     UpdateDelegationRequestRequest = Shapes::StructureShape.new(name: 'UpdateDelegationRequestRequest')
     UpdateGroupRequest = Shapes::StructureShape.new(name: 'UpdateGroupRequest')
     UpdateLoginProfileRequest = Shapes::StructureShape.new(name: 'UpdateLoginProfileRequest')
+    UpdateOpenIDConnectProviderRequest = Shapes::StructureShape.new(name: 'UpdateOpenIDConnectProviderRequest')
     UpdateOpenIDConnectProviderThumbprintRequest = Shapes::StructureShape.new(name: 'UpdateOpenIDConnectProviderThumbprintRequest')
     UpdateRoleDescriptionRequest = Shapes::StructureShape.new(name: 'UpdateRoleDescriptionRequest')
     UpdateRoleDescriptionResponse = Shapes::StructureShape.new(name: 'UpdateRoleDescriptionResponse')
@@ -444,6 +504,8 @@ module Aws::IAM
     UpdateServiceSpecificCredentialRequest = Shapes::StructureShape.new(name: 'UpdateServiceSpecificCredentialRequest')
     UpdateSigningCertificateRequest = Shapes::StructureShape.new(name: 'UpdateSigningCertificateRequest')
     UpdateUserRequest = Shapes::StructureShape.new(name: 'UpdateUserRequest')
+    UpdateWorkloadIdentityProviderOutboundSignerRequest = Shapes::StructureShape.new(name: 'UpdateWorkloadIdentityProviderOutboundSignerRequest')
+    UpdateWorkloadIdentityProviderOutboundSignerResponse = Shapes::StructureShape.new(name: 'UpdateWorkloadIdentityProviderOutboundSignerResponse')
     UploadSSHPublicKeyRequest = Shapes::StructureShape.new(name: 'UploadSSHPublicKeyRequest')
     UploadSSHPublicKeyResponse = Shapes::StructureShape.new(name: 'UploadSSHPublicKeyResponse')
     UploadServerCertificateRequest = Shapes::StructureShape.new(name: 'UploadServerCertificateRequest')
@@ -453,6 +515,25 @@ module Aws::IAM
     User = Shapes::StructureShape.new(name: 'User')
     UserDetail = Shapes::StructureShape.new(name: 'UserDetail')
     VirtualMFADevice = Shapes::StructureShape.new(name: 'VirtualMFADevice')
+    WorkloadIdentityDescriptionType = Shapes::StringShape.new(name: 'WorkloadIdentityDescriptionType')
+    WorkloadIdentityDomainType = Shapes::StringShape.new(name: 'WorkloadIdentityDomainType')
+    WorkloadIdentityJwtOutboundSignerDetail = Shapes::StructureShape.new(name: 'WorkloadIdentityJwtOutboundSignerDetail')
+    WorkloadIdentityJwtSignerConfiguration = Shapes::StructureShape.new(name: 'WorkloadIdentityJwtSignerConfiguration')
+    WorkloadIdentityOutboundSignerConfiguration = Shapes::UnionShape.new(name: 'WorkloadIdentityOutboundSignerConfiguration')
+    WorkloadIdentityOutboundSignerDetailConfiguration = Shapes::UnionShape.new(name: 'WorkloadIdentityOutboundSignerDetailConfiguration')
+    WorkloadIdentityOutboundSignerSummary = Shapes::StructureShape.new(name: 'WorkloadIdentityOutboundSignerSummary')
+    WorkloadIdentityOutboundSigners = Shapes::StructureShape.new(name: 'WorkloadIdentityOutboundSigners')
+    WorkloadIdentityPathPrefixType = Shapes::StringShape.new(name: 'WorkloadIdentityPathPrefixType')
+    WorkloadIdentityPrivateCa = Shapes::StructureShape.new(name: 'WorkloadIdentityPrivateCa')
+    WorkloadIdentityProviderListEntry = Shapes::StructureShape.new(name: 'WorkloadIdentityProviderListEntry')
+    WorkloadIdentityReplacementValueEntry = Shapes::StructureShape.new(name: 'WorkloadIdentityReplacementValueEntry')
+    WorkloadIdentityResourceScopeType = Shapes::StringShape.new(name: 'WorkloadIdentityResourceScopeType')
+    WorkloadIdentityTemplateDefinitionType = Shapes::StructureShape.new(name: 'WorkloadIdentityTemplateDefinitionType')
+    WorkloadIdentityTemplateDeletionStatusType = Shapes::StringShape.new(name: 'WorkloadIdentityTemplateDeletionStatusType')
+    WorkloadIdentityTemplateNameType = Shapes::StringShape.new(name: 'WorkloadIdentityTemplateNameType')
+    WorkloadIdentityTemplatePathPatternType = Shapes::StringShape.new(name: 'WorkloadIdentityTemplatePathPatternType')
+    WorkloadIdentityTemplateSummary = Shapes::StructureShape.new(name: 'WorkloadIdentityTemplateSummary')
+    WorkloadIdentityX509OutboundSignerDetail = Shapes::StructureShape.new(name: 'WorkloadIdentityX509OutboundSignerDetail')
     accessKeyIdType = Shapes::StringShape.new(name: 'accessKeyIdType')
     accessKeyMetadataListType = Shapes::ListShape.new(name: 'accessKeyMetadataListType')
     accessKeySecretType = Shapes::StringShape.new(name: 'accessKeySecretType')
@@ -478,6 +559,8 @@ module Aws::IAM
     clientIDListType = Shapes::ListShape.new(name: 'clientIDListType')
     clientIDType = Shapes::StringShape.new(name: 'clientIDType')
     consoleDeepLinkType = Shapes::StringShape.new(name: 'consoleDeepLinkType')
+    contextProviderSourceKeyType = Shapes::StringShape.new(name: 'contextProviderSourceKeyType')
+    contextProviderTargetKeyType = Shapes::StringShape.new(name: 'contextProviderTargetKeyType')
     credentialAgeDays = Shapes::IntegerShape.new(name: 'credentialAgeDays')
     credentialReportExpiredExceptionMessage = Shapes::StringShape.new(name: 'credentialReportExpiredExceptionMessage')
     credentialReportNotPresentExceptionMessage = Shapes::StringShape.new(name: 'credentialReportNotPresentExceptionMessage')
@@ -503,6 +586,8 @@ module Aws::IAM
     groupNameListType = Shapes::ListShape.new(name: 'groupNameListType')
     groupNameType = Shapes::StringShape.new(name: 'groupNameType')
     idType = Shapes::StringShape.new(name: 'idType')
+    identityCenterInstanceArnType = Shapes::StringShape.new(name: 'identityCenterInstanceArnType')
+    identityStoreArnType = Shapes::StringShape.new(name: 'identityStoreArnType')
     inlinePolicyTemplateListType = Shapes::ListShape.new(name: 'inlinePolicyTemplateListType')
     instanceProfileListType = Shapes::ListShape.new(name: 'instanceProfileListType')
     instanceProfileNameType = Shapes::StringShape.new(name: 'instanceProfileNameType')
@@ -514,6 +599,7 @@ module Aws::IAM
     invalidUserTypeMessage = Shapes::StringShape.new(name: 'invalidUserTypeMessage')
     jobIDType = Shapes::StringShape.new(name: 'jobIDType')
     jobStatusType = Shapes::StringShape.new(name: 'jobStatusType')
+    keyDefinitionListType = Shapes::ListShape.new(name: 'keyDefinitionListType')
     keyPairMismatchMessage = Shapes::StringShape.new(name: 'keyPairMismatchMessage')
     limitExceededMessage = Shapes::StringShape.new(name: 'limitExceededMessage')
     listPolicyGrantingServiceAccessResponseListType = Shapes::ListShape.new(name: 'listPolicyGrantingServiceAccessResponseListType')
@@ -524,9 +610,11 @@ module Aws::IAM
     managedByValueType = Shapes::StringShape.new(name: 'managedByValueType')
     managedPolicyArnListType = Shapes::ListShape.new(name: 'managedPolicyArnListType')
     mapStringReplacementValueEntry = Shapes::MapShape.new(name: 'mapStringReplacementValueEntry')
+    mapStringWorkloadIdentityReplacementValueEntry = Shapes::MapShape.new(name: 'mapStringWorkloadIdentityReplacementValueEntry')
     markerType = Shapes::StringShape.new(name: 'markerType')
     maxItemsType = Shapes::IntegerShape.new(name: 'maxItemsType')
     maxPasswordAgeType = Shapes::IntegerShape.new(name: 'maxPasswordAgeType')
+    maxSigninSessionDurationType = Shapes::IntegerShape.new(name: 'maxSigninSessionDurationType')
     mfaDeviceListType = Shapes::ListShape.new(name: 'mfaDeviceListType')
     minimumPasswordLengthType = Shapes::IntegerShape.new(name: 'minimumPasswordLengthType')
     minorVersionType = Shapes::IntegerShape.new(name: 'minorVersionType')
@@ -616,6 +704,7 @@ module Aws::IAM
     stateType = Shapes::StringShape.new(name: 'stateType')
     statusType = Shapes::StringShape.new(name: 'statusType')
     stringType = Shapes::StringShape.new(name: 'stringType')
+    subjectTypeValueType = Shapes::StringShape.new(name: 'subjectTypeValueType')
     summaryContentType = Shapes::StringShape.new(name: 'summaryContentType')
     summaryKeyType = Shapes::StringShape.new(name: 'summaryKeyType')
     summaryMapType = Shapes::MapShape.new(name: 'summaryMapType')
@@ -637,6 +726,24 @@ module Aws::IAM
     userNameType = Shapes::StringShape.new(name: 'userNameType')
     virtualMFADeviceListType = Shapes::ListShape.new(name: 'virtualMFADeviceListType')
     virtualMFADeviceName = Shapes::StringShape.new(name: 'virtualMFADeviceName')
+    workloadIdentityCertificateAuthorityIdType = Shapes::StringShape.new(name: 'workloadIdentityCertificateAuthorityIdType')
+    workloadIdentityJwtOutboundSignerListType = Shapes::ListShape.new(name: 'workloadIdentityJwtOutboundSignerListType')
+    workloadIdentityOutboundSignerDeletionStatusType = Shapes::StringShape.new(name: 'workloadIdentityOutboundSignerDeletionStatusType')
+    workloadIdentityOutboundSignerStatusType = Shapes::StringShape.new(name: 'workloadIdentityOutboundSignerStatusType')
+    workloadIdentityOutboundSignerSummaryListType = Shapes::ListShape.new(name: 'workloadIdentityOutboundSignerSummaryListType')
+    workloadIdentityOutboundSignerTypeType = Shapes::StringShape.new(name: 'workloadIdentityOutboundSignerTypeType')
+    workloadIdentityProviderDescriptionType = Shapes::StringShape.new(name: 'workloadIdentityProviderDescriptionType')
+    workloadIdentityProviderListType = Shapes::ListShape.new(name: 'workloadIdentityProviderListType')
+    workloadIdentityProviderNameType = Shapes::StringShape.new(name: 'workloadIdentityProviderNameType')
+    workloadIdentityProviderSchemeType = Shapes::StringShape.new(name: 'workloadIdentityProviderSchemeType')
+    workloadIdentityProviderScopeType = Shapes::StringShape.new(name: 'workloadIdentityProviderScopeType')
+    workloadIdentityReplacementValueListType = Shapes::ListShape.new(name: 'workloadIdentityReplacementValueListType')
+    workloadIdentitySignerAlgorithmType = Shapes::StringShape.new(name: 'workloadIdentitySignerAlgorithmType')
+    workloadIdentitySignerUriType = Shapes::StringShape.new(name: 'workloadIdentitySignerUriType')
+    workloadIdentitySigningDelayInHoursType = Shapes::IntegerShape.new(name: 'workloadIdentitySigningDelayInHoursType')
+    workloadIdentityTemplateFilterType = Shapes::StringShape.new(name: 'workloadIdentityTemplateFilterType')
+    workloadIdentityTemplateSummaryListType = Shapes::ListShape.new(name: 'workloadIdentityTemplateSummaryListType')
+    workloadIdentityX509OutboundSignerListType = Shapes::ListShape.new(name: 'workloadIdentityX509OutboundSignerListType')
 
     AcceptDelegationRequestRequest.add_member(:delegation_request_id, Shapes::ShapeRef.new(shape: delegationRequestIdType, required: true, location_name: "DelegationRequestId"))
     AcceptDelegationRequestRequest.struct_class = Types::AcceptDelegationRequestRequest
@@ -741,6 +848,16 @@ module Aws::IAM
 
     ContextKeyValueListType.member = Shapes::ShapeRef.new(shape: ContextKeyValueType)
 
+    ContextProvider.add_member(:key_definition_list, Shapes::ShapeRef.new(shape: keyDefinitionListType, location_name: "KeyDefinitionList"))
+    ContextProvider.add_member(:subject_source_key, Shapes::ShapeRef.new(shape: contextProviderSourceKeyType, required: true, location_name: "SubjectSourceKey"))
+    ContextProvider.add_member(:subject_type_value, Shapes::ShapeRef.new(shape: subjectTypeValueType, location_name: "SubjectTypeValue"))
+    ContextProvider.add_member(:subject_type_source_key, Shapes::ShapeRef.new(shape: contextProviderSourceKeyType, location_name: "SubjectTypeSourceKey"))
+    ContextProvider.struct_class = Types::ContextProvider
+
+    ContextProviderKeyDefinition.add_member(:source_key, Shapes::ShapeRef.new(shape: contextProviderSourceKeyType, required: true, location_name: "SourceKey"))
+    ContextProviderKeyDefinition.add_member(:target_key, Shapes::ShapeRef.new(shape: contextProviderTargetKeyType, location_name: "TargetKey"))
+    ContextProviderKeyDefinition.struct_class = Types::ContextProviderKeyDefinition
+
     CreateAccessKeyRequest.add_member(:user_name, Shapes::ShapeRef.new(shape: existingUserNameType, location_name: "UserName"))
     CreateAccessKeyRequest.struct_class = Types::CreateAccessKeyRequest
 
@@ -783,6 +900,7 @@ module Aws::IAM
     CreateLoginProfileRequest.add_member(:user_name, Shapes::ShapeRef.new(shape: userNameType, location_name: "UserName"))
     CreateLoginProfileRequest.add_member(:password, Shapes::ShapeRef.new(shape: passwordType, location_name: "Password"))
     CreateLoginProfileRequest.add_member(:password_reset_required, Shapes::ShapeRef.new(shape: booleanType, location_name: "PasswordResetRequired"))
+    CreateLoginProfileRequest.add_member(:max_signin_session_duration, Shapes::ShapeRef.new(shape: maxSigninSessionDurationType, location_name: "MaxSigninSessionDuration"))
     CreateLoginProfileRequest.struct_class = Types::CreateLoginProfileRequest
 
     CreateLoginProfileResponse.add_member(:login_profile, Shapes::ShapeRef.new(shape: LoginProfile, required: true, location_name: "LoginProfile"))
@@ -792,6 +910,8 @@ module Aws::IAM
     CreateOpenIDConnectProviderRequest.add_member(:client_id_list, Shapes::ShapeRef.new(shape: clientIDListType, location_name: "ClientIDList"))
     CreateOpenIDConnectProviderRequest.add_member(:thumbprint_list, Shapes::ShapeRef.new(shape: thumbprintListType, location_name: "ThumbprintList"))
     CreateOpenIDConnectProviderRequest.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
+    CreateOpenIDConnectProviderRequest.add_member(:context_provider, Shapes::ShapeRef.new(shape: ContextProvider, location_name: "ContextProvider"))
+    CreateOpenIDConnectProviderRequest.add_member(:identity_center_instance_arn, Shapes::ShapeRef.new(shape: identityCenterInstanceArnType, location_name: "IdentityCenterInstanceArn"))
     CreateOpenIDConnectProviderRequest.struct_class = Types::CreateOpenIDConnectProviderRequest
 
     CreateOpenIDConnectProviderResponse.add_member(:open_id_connect_provider_arn, Shapes::ShapeRef.new(shape: arnType, location_name: "OpenIDConnectProviderArn"))
@@ -821,6 +941,7 @@ module Aws::IAM
     CreateRoleRequest.add_member(:assume_role_policy_document, Shapes::ShapeRef.new(shape: policyDocumentType, required: true, location_name: "AssumeRolePolicyDocument"))
     CreateRoleRequest.add_member(:description, Shapes::ShapeRef.new(shape: roleDescriptionType, location_name: "Description"))
     CreateRoleRequest.add_member(:max_session_duration, Shapes::ShapeRef.new(shape: roleMaxSessionDurationType, location_name: "MaxSessionDuration"))
+    CreateRoleRequest.add_member(:max_signin_session_duration, Shapes::ShapeRef.new(shape: maxSigninSessionDurationType, location_name: "MaxSigninSessionDuration"))
     CreateRoleRequest.add_member(:permissions_boundary, Shapes::ShapeRef.new(shape: arnType, location_name: "PermissionsBoundary"))
     CreateRoleRequest.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
     CreateRoleRequest.struct_class = Types::CreateRoleRequest
@@ -833,6 +954,8 @@ module Aws::IAM
     CreateSAMLProviderRequest.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
     CreateSAMLProviderRequest.add_member(:assertion_encryption_mode, Shapes::ShapeRef.new(shape: assertionEncryptionModeType, location_name: "AssertionEncryptionMode"))
     CreateSAMLProviderRequest.add_member(:add_private_key, Shapes::ShapeRef.new(shape: privateKeyType, location_name: "AddPrivateKey"))
+    CreateSAMLProviderRequest.add_member(:context_provider, Shapes::ShapeRef.new(shape: ContextProvider, location_name: "ContextProvider"))
+    CreateSAMLProviderRequest.add_member(:identity_center_instance_arn, Shapes::ShapeRef.new(shape: identityCenterInstanceArnType, location_name: "IdentityCenterInstanceArn"))
     CreateSAMLProviderRequest.struct_class = Types::CreateSAMLProviderRequest
 
     CreateSAMLProviderResponse.add_member(:saml_provider_arn, Shapes::ShapeRef.new(shape: arnType, location_name: "SAMLProviderArn"))
@@ -871,6 +994,57 @@ module Aws::IAM
 
     CreateVirtualMFADeviceResponse.add_member(:virtual_mfa_device, Shapes::ShapeRef.new(shape: VirtualMFADevice, required: true, location_name: "VirtualMFADevice"))
     CreateVirtualMFADeviceResponse.struct_class = Types::CreateVirtualMFADeviceResponse
+
+    CreateWorkloadIdentityProviderOutboundSignerRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    CreateWorkloadIdentityProviderOutboundSignerRequest.add_member(:outbound_signer, Shapes::ShapeRef.new(shape: WorkloadIdentityOutboundSignerConfiguration, required: true, location_name: "OutboundSigner"))
+    CreateWorkloadIdentityProviderOutboundSignerRequest.add_member(:signing_delay_in_hours, Shapes::ShapeRef.new(shape: workloadIdentitySigningDelayInHoursType, location_name: "SigningDelayInHours"))
+    CreateWorkloadIdentityProviderOutboundSignerRequest.struct_class = Types::CreateWorkloadIdentityProviderOutboundSignerRequest
+
+    CreateWorkloadIdentityProviderOutboundSignerResponse.struct_class = Types::CreateWorkloadIdentityProviderOutboundSignerResponse
+
+    CreateWorkloadIdentityProviderRequest.add_member(:provider_name, Shapes::ShapeRef.new(shape: workloadIdentityProviderNameType, required: true, location_name: "ProviderName"))
+    CreateWorkloadIdentityProviderRequest.add_member(:description, Shapes::ShapeRef.new(shape: workloadIdentityProviderDescriptionType, location_name: "Description"))
+    CreateWorkloadIdentityProviderRequest.add_member(:scheme, Shapes::ShapeRef.new(shape: workloadIdentityProviderSchemeType, required: true, location_name: "Scheme"))
+    CreateWorkloadIdentityProviderRequest.add_member(:workload_identity_domain, Shapes::ShapeRef.new(shape: WorkloadIdentityDomainType, location_name: "WorkloadIdentityDomain"))
+    CreateWorkloadIdentityProviderRequest.add_member(:resource_scope, Shapes::ShapeRef.new(shape: workloadIdentityProviderScopeType, location_name: "ResourceScope"))
+    CreateWorkloadIdentityProviderRequest.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
+    CreateWorkloadIdentityProviderRequest.struct_class = Types::CreateWorkloadIdentityProviderRequest
+
+    CreateWorkloadIdentityProviderResponse.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "Arn"))
+    CreateWorkloadIdentityProviderResponse.add_member(:resource_scope, Shapes::ShapeRef.new(shape: workloadIdentityProviderScopeType, required: true, location_name: "ResourceScope"))
+    CreateWorkloadIdentityProviderResponse.add_member(:provider_name, Shapes::ShapeRef.new(shape: workloadIdentityProviderNameType, required: true, location_name: "ProviderName"))
+    CreateWorkloadIdentityProviderResponse.add_member(:provider_id, Shapes::ShapeRef.new(shape: idType, required: true, location_name: "ProviderId"))
+    CreateWorkloadIdentityProviderResponse.add_member(:description, Shapes::ShapeRef.new(shape: workloadIdentityProviderDescriptionType, location_name: "Description"))
+    CreateWorkloadIdentityProviderResponse.add_member(:scheme, Shapes::ShapeRef.new(shape: workloadIdentityProviderSchemeType, required: true, location_name: "Scheme"))
+    CreateWorkloadIdentityProviderResponse.add_member(:workload_identity_domain, Shapes::ShapeRef.new(shape: WorkloadIdentityDomainType, location_name: "WorkloadIdentityDomain"))
+    CreateWorkloadIdentityProviderResponse.add_member(:outbound_signers, Shapes::ShapeRef.new(shape: WorkloadIdentityOutboundSigners, location_name: "OutboundSigners"))
+    CreateWorkloadIdentityProviderResponse.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
+    CreateWorkloadIdentityProviderResponse.add_member(:create_date, Shapes::ShapeRef.new(shape: dateType, required: true, location_name: "CreateDate"))
+    CreateWorkloadIdentityProviderResponse.struct_class = Types::CreateWorkloadIdentityProviderResponse
+
+    CreateWorkloadIdentityTemplateRequest.add_member(:name, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateNameType, location_name: "Name"))
+    CreateWorkloadIdentityTemplateRequest.add_member(:description, Shapes::ShapeRef.new(shape: WorkloadIdentityDescriptionType, location_name: "Description"))
+    CreateWorkloadIdentityTemplateRequest.add_member(:resource_scope, Shapes::ShapeRef.new(shape: WorkloadIdentityResourceScopeType, location_name: "ResourceScope"))
+    CreateWorkloadIdentityTemplateRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, location_name: "WorkloadIdentityProviderArn"))
+    CreateWorkloadIdentityTemplateRequest.add_member(:path_prefix, Shapes::ShapeRef.new(shape: WorkloadIdentityPathPrefixType, location_name: "PathPrefix"))
+    CreateWorkloadIdentityTemplateRequest.add_member(:path_pattern, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplatePathPatternType, location_name: "PathPattern"))
+    CreateWorkloadIdentityTemplateRequest.add_member(:attestation_policy, Shapes::ShapeRef.new(shape: policyDocumentType, location_name: "AttestationPolicy"))
+    CreateWorkloadIdentityTemplateRequest.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
+    CreateWorkloadIdentityTemplateRequest.add_member(:template_definition, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateDefinitionType, location_name: "TemplateDefinition"))
+    CreateWorkloadIdentityTemplateRequest.struct_class = Types::CreateWorkloadIdentityTemplateRequest
+
+    CreateWorkloadIdentityTemplateResponse.add_member(:name, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateNameType, required: true, location_name: "Name"))
+    CreateWorkloadIdentityTemplateResponse.add_member(:template_id, Shapes::ShapeRef.new(shape: idType, required: true, location_name: "TemplateId"))
+    CreateWorkloadIdentityTemplateResponse.add_member(:description, Shapes::ShapeRef.new(shape: WorkloadIdentityDescriptionType, location_name: "Description"))
+    CreateWorkloadIdentityTemplateResponse.add_member(:resource_scope, Shapes::ShapeRef.new(shape: WorkloadIdentityResourceScopeType, required: true, location_name: "ResourceScope"))
+    CreateWorkloadIdentityTemplateResponse.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "Arn"))
+    CreateWorkloadIdentityTemplateResponse.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    CreateWorkloadIdentityTemplateResponse.add_member(:path_prefix, Shapes::ShapeRef.new(shape: WorkloadIdentityPathPrefixType, location_name: "PathPrefix"))
+    CreateWorkloadIdentityTemplateResponse.add_member(:path_pattern, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplatePathPatternType, required: true, location_name: "PathPattern"))
+    CreateWorkloadIdentityTemplateResponse.add_member(:attestation_policy, Shapes::ShapeRef.new(shape: policyDocumentType, location_name: "AttestationPolicy"))
+    CreateWorkloadIdentityTemplateResponse.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
+    CreateWorkloadIdentityTemplateResponse.add_member(:create_date, Shapes::ShapeRef.new(shape: dateType, required: true, location_name: "CreateDate"))
+    CreateWorkloadIdentityTemplateResponse.struct_class = Types::CreateWorkloadIdentityTemplateResponse
 
     CredentialReportExpiredException.add_member(:message, Shapes::ShapeRef.new(shape: credentialReportExpiredExceptionMessage, location_name: "message"))
     CredentialReportExpiredException.struct_class = Types::CredentialReportExpiredException
@@ -991,6 +1165,38 @@ module Aws::IAM
     DeleteVirtualMFADeviceRequest.add_member(:serial_number, Shapes::ShapeRef.new(shape: serialNumberType, required: true, location_name: "SerialNumber"))
     DeleteVirtualMFADeviceRequest.struct_class = Types::DeleteVirtualMFADeviceRequest
 
+    DeleteWorkloadIdentityProviderOutboundSignerRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    DeleteWorkloadIdentityProviderOutboundSignerRequest.add_member(:outbound_signer, Shapes::ShapeRef.new(shape: WorkloadIdentityOutboundSignerConfiguration, required: true, location_name: "OutboundSigner"))
+    DeleteWorkloadIdentityProviderOutboundSignerRequest.struct_class = Types::DeleteWorkloadIdentityProviderOutboundSignerRequest
+
+    DeleteWorkloadIdentityProviderOutboundSignerResponse.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    DeleteWorkloadIdentityProviderOutboundSignerResponse.add_member(:outbound_signer, Shapes::ShapeRef.new(shape: WorkloadIdentityOutboundSignerConfiguration, required: true, location_name: "OutboundSigner"))
+    DeleteWorkloadIdentityProviderOutboundSignerResponse.add_member(:status, Shapes::ShapeRef.new(shape: workloadIdentityOutboundSignerDeletionStatusType, required: true, location_name: "Status"))
+    DeleteWorkloadIdentityProviderOutboundSignerResponse.struct_class = Types::DeleteWorkloadIdentityProviderOutboundSignerResponse
+
+    DeleteWorkloadIdentityProviderRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    DeleteWorkloadIdentityProviderRequest.struct_class = Types::DeleteWorkloadIdentityProviderRequest
+
+    DeleteWorkloadIdentityProviderResourcePolicyRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    DeleteWorkloadIdentityProviderResourcePolicyRequest.struct_class = Types::DeleteWorkloadIdentityProviderResourcePolicyRequest
+
+    DeleteWorkloadIdentityProviderResourcePolicyResponse.struct_class = Types::DeleteWorkloadIdentityProviderResourcePolicyResponse
+
+    DeleteWorkloadIdentityProviderResponse.add_member(:deletion_task_id, Shapes::ShapeRef.new(shape: DeletionTaskIdType, location_name: "DeletionTaskId"))
+    DeleteWorkloadIdentityProviderResponse.struct_class = Types::DeleteWorkloadIdentityProviderResponse
+
+    DeleteWorkloadIdentityTemplateAttestationPolicyRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityTemplateArn"))
+    DeleteWorkloadIdentityTemplateAttestationPolicyRequest.struct_class = Types::DeleteWorkloadIdentityTemplateAttestationPolicyRequest
+
+    DeleteWorkloadIdentityTemplateAttestationPolicyResponse.struct_class = Types::DeleteWorkloadIdentityTemplateAttestationPolicyResponse
+
+    DeleteWorkloadIdentityTemplateRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityTemplateArn"))
+    DeleteWorkloadIdentityTemplateRequest.struct_class = Types::DeleteWorkloadIdentityTemplateRequest
+
+    DeleteWorkloadIdentityTemplateResponse.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityTemplateArn"))
+    DeleteWorkloadIdentityTemplateResponse.add_member(:status, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateDeletionStatusType, required: true, location_name: "Status"))
+    DeleteWorkloadIdentityTemplateResponse.struct_class = Types::DeleteWorkloadIdentityTemplateResponse
+
     DeletionTaskFailureReasonType.add_member(:reason, Shapes::ShapeRef.new(shape: ReasonType, location_name: "Reason"))
     DeletionTaskFailureReasonType.add_member(:role_usage_list, Shapes::ShapeRef.new(shape: RoleUsageListType, location_name: "RoleUsageList"))
     DeletionTaskFailureReasonType.struct_class = Types::DeletionTaskFailureReasonType
@@ -1007,6 +1213,12 @@ module Aws::IAM
     DetachUserPolicyRequest.add_member(:policy_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "PolicyArn"))
     DetachUserPolicyRequest.struct_class = Types::DetachUserPolicyRequest
 
+    DisableOrganizationLevelResourcesRequest.struct_class = Types::DisableOrganizationLevelResourcesRequest
+
+    DisableOrganizationLevelResourcesResponse.add_member(:organization_id, Shapes::ShapeRef.new(shape: OrganizationIdType, location_name: "OrganizationId"))
+    DisableOrganizationLevelResourcesResponse.add_member(:enabled_features, Shapes::ShapeRef.new(shape: FeaturesListType, location_name: "EnabledFeatures"))
+    DisableOrganizationLevelResourcesResponse.struct_class = Types::DisableOrganizationLevelResourcesResponse
+
     DisableOrganizationsRootCredentialsManagementRequest.struct_class = Types::DisableOrganizationsRootCredentialsManagementRequest
 
     DisableOrganizationsRootCredentialsManagementResponse.add_member(:organization_id, Shapes::ShapeRef.new(shape: OrganizationIdType, location_name: "OrganizationId"))
@@ -1019,6 +1231,12 @@ module Aws::IAM
     DisableOrganizationsRootSessionsResponse.add_member(:enabled_features, Shapes::ShapeRef.new(shape: FeaturesListType, location_name: "EnabledFeatures"))
     DisableOrganizationsRootSessionsResponse.struct_class = Types::DisableOrganizationsRootSessionsResponse
 
+    DisableWorkloadIdentityProviderOutboundSignerRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    DisableWorkloadIdentityProviderOutboundSignerRequest.add_member(:signer_type, Shapes::ShapeRef.new(shape: workloadIdentityOutboundSignerTypeType, required: true, location_name: "SignerType"))
+    DisableWorkloadIdentityProviderOutboundSignerRequest.struct_class = Types::DisableWorkloadIdentityProviderOutboundSignerRequest
+
+    DisableWorkloadIdentityProviderOutboundSignerResponse.struct_class = Types::DisableWorkloadIdentityProviderOutboundSignerResponse
+
     DuplicateCertificateException.add_member(:message, Shapes::ShapeRef.new(shape: duplicateCertificateMessage, location_name: "message"))
     DuplicateCertificateException.struct_class = Types::DuplicateCertificateException
 
@@ -1030,6 +1248,12 @@ module Aws::IAM
     EnableMFADeviceRequest.add_member(:authentication_code_1, Shapes::ShapeRef.new(shape: authenticationCodeType, required: true, location_name: "AuthenticationCode1"))
     EnableMFADeviceRequest.add_member(:authentication_code_2, Shapes::ShapeRef.new(shape: authenticationCodeType, required: true, location_name: "AuthenticationCode2"))
     EnableMFADeviceRequest.struct_class = Types::EnableMFADeviceRequest
+
+    EnableOrganizationLevelResourcesRequest.struct_class = Types::EnableOrganizationLevelResourcesRequest
+
+    EnableOrganizationLevelResourcesResponse.add_member(:organization_id, Shapes::ShapeRef.new(shape: OrganizationIdType, location_name: "OrganizationId"))
+    EnableOrganizationLevelResourcesResponse.add_member(:enabled_features, Shapes::ShapeRef.new(shape: FeaturesListType, location_name: "EnabledFeatures"))
+    EnableOrganizationLevelResourcesResponse.struct_class = Types::EnableOrganizationLevelResourcesResponse
 
     EnableOrganizationsRootCredentialsManagementRequest.struct_class = Types::EnableOrganizationsRootCredentialsManagementRequest
 
@@ -1045,6 +1269,13 @@ module Aws::IAM
 
     EnableOutboundWebIdentityFederationResponse.add_member(:issuer_identifier, Shapes::ShapeRef.new(shape: stringType, location_name: "IssuerIdentifier"))
     EnableOutboundWebIdentityFederationResponse.struct_class = Types::EnableOutboundWebIdentityFederationResponse
+
+    EnableWorkloadIdentityProviderOutboundSignerRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    EnableWorkloadIdentityProviderOutboundSignerRequest.add_member(:signer_type, Shapes::ShapeRef.new(shape: workloadIdentityOutboundSignerTypeType, required: true, location_name: "SignerType"))
+    EnableWorkloadIdentityProviderOutboundSignerRequest.add_member(:signing_delay_in_hours, Shapes::ShapeRef.new(shape: workloadIdentitySigningDelayInHoursType, location_name: "SigningDelayInHours"))
+    EnableWorkloadIdentityProviderOutboundSignerRequest.struct_class = Types::EnableWorkloadIdentityProviderOutboundSignerRequest
+
+    EnableWorkloadIdentityProviderOutboundSignerResponse.struct_class = Types::EnableWorkloadIdentityProviderOutboundSignerResponse
 
     EntityAlreadyExistsException.add_member(:message, Shapes::ShapeRef.new(shape: entityAlreadyExistsMessage, location_name: "message"))
     EntityAlreadyExistsException.struct_class = Types::EntityAlreadyExistsException
@@ -1223,6 +1454,9 @@ module Aws::IAM
     GetOpenIDConnectProviderResponse.add_member(:thumbprint_list, Shapes::ShapeRef.new(shape: thumbprintListType, location_name: "ThumbprintList"))
     GetOpenIDConnectProviderResponse.add_member(:create_date, Shapes::ShapeRef.new(shape: dateType, location_name: "CreateDate"))
     GetOpenIDConnectProviderResponse.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
+    GetOpenIDConnectProviderResponse.add_member(:context_provider, Shapes::ShapeRef.new(shape: ContextProvider, location_name: "ContextProvider"))
+    GetOpenIDConnectProviderResponse.add_member(:identity_center_instance_arn, Shapes::ShapeRef.new(shape: identityCenterInstanceArnType, location_name: "IdentityCenterInstanceArn"))
+    GetOpenIDConnectProviderResponse.add_member(:identity_store_arn, Shapes::ShapeRef.new(shape: identityStoreArnType, location_name: "IdentityStoreArn"))
     GetOpenIDConnectProviderResponse.struct_class = Types::GetOpenIDConnectProviderResponse
 
     GetOrganizationsAccessReportRequest.add_member(:job_id, Shapes::ShapeRef.new(shape: jobIDType, required: true, location_name: "JobId"))
@@ -1286,11 +1520,15 @@ module Aws::IAM
 
     GetSAMLProviderResponse.add_member(:saml_provider_uuid, Shapes::ShapeRef.new(shape: privateKeyIdType, location_name: "SAMLProviderUUID"))
     GetSAMLProviderResponse.add_member(:saml_metadata_document, Shapes::ShapeRef.new(shape: SAMLMetadataDocumentType, location_name: "SAMLMetadataDocument"))
+    GetSAMLProviderResponse.add_member(:context_provider, Shapes::ShapeRef.new(shape: ContextProvider, location_name: "ContextProvider"))
+    GetSAMLProviderResponse.add_member(:saml_key_hashes, Shapes::ShapeRef.new(shape: SAMLKeyHashListType, location_name: "SAMLKeyHashes"))
     GetSAMLProviderResponse.add_member(:create_date, Shapes::ShapeRef.new(shape: dateType, location_name: "CreateDate"))
     GetSAMLProviderResponse.add_member(:valid_until, Shapes::ShapeRef.new(shape: dateType, location_name: "ValidUntil"))
     GetSAMLProviderResponse.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
     GetSAMLProviderResponse.add_member(:assertion_encryption_mode, Shapes::ShapeRef.new(shape: assertionEncryptionModeType, location_name: "AssertionEncryptionMode"))
     GetSAMLProviderResponse.add_member(:private_key_list, Shapes::ShapeRef.new(shape: privateKeyList, location_name: "PrivateKeyList"))
+    GetSAMLProviderResponse.add_member(:identity_center_instance_arn, Shapes::ShapeRef.new(shape: identityCenterInstanceArnType, location_name: "IdentityCenterInstanceArn"))
+    GetSAMLProviderResponse.add_member(:identity_store_arn, Shapes::ShapeRef.new(shape: identityStoreArnType, location_name: "IdentityStoreArn"))
     GetSAMLProviderResponse.struct_class = Types::GetSAMLProviderResponse
 
     GetSSHPublicKeyRequest.add_member(:user_name, Shapes::ShapeRef.new(shape: userNameType, required: true, location_name: "UserName"))
@@ -1359,6 +1597,57 @@ module Aws::IAM
     GetUserResponse.add_member(:user, Shapes::ShapeRef.new(shape: User, required: true, location_name: "User"))
     GetUserResponse.struct_class = Types::GetUserResponse
 
+    GetWorkloadIdentityProviderDeletionStatusRequest.add_member(:deletion_task_id, Shapes::ShapeRef.new(shape: DeletionTaskIdType, required: true, location_name: "DeletionTaskId"))
+    GetWorkloadIdentityProviderDeletionStatusRequest.struct_class = Types::GetWorkloadIdentityProviderDeletionStatusRequest
+
+    GetWorkloadIdentityProviderDeletionStatusResponse.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    GetWorkloadIdentityProviderDeletionStatusResponse.add_member(:status, Shapes::ShapeRef.new(shape: DeletionTaskStatusType, required: true, location_name: "Status"))
+    GetWorkloadIdentityProviderDeletionStatusResponse.struct_class = Types::GetWorkloadIdentityProviderDeletionStatusResponse
+
+    GetWorkloadIdentityProviderRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    GetWorkloadIdentityProviderRequest.struct_class = Types::GetWorkloadIdentityProviderRequest
+
+    GetWorkloadIdentityProviderResourcePolicyRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    GetWorkloadIdentityProviderResourcePolicyRequest.struct_class = Types::GetWorkloadIdentityProviderResourcePolicyRequest
+
+    GetWorkloadIdentityProviderResourcePolicyResponse.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "Arn"))
+    GetWorkloadIdentityProviderResourcePolicyResponse.add_member(:policy_document, Shapes::ShapeRef.new(shape: policyDocumentType, required: true, location_name: "PolicyDocument"))
+    GetWorkloadIdentityProviderResourcePolicyResponse.struct_class = Types::GetWorkloadIdentityProviderResourcePolicyResponse
+
+    GetWorkloadIdentityProviderResponse.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "Arn"))
+    GetWorkloadIdentityProviderResponse.add_member(:resource_scope, Shapes::ShapeRef.new(shape: workloadIdentityProviderScopeType, required: true, location_name: "ResourceScope"))
+    GetWorkloadIdentityProviderResponse.add_member(:provider_name, Shapes::ShapeRef.new(shape: workloadIdentityProviderNameType, required: true, location_name: "ProviderName"))
+    GetWorkloadIdentityProviderResponse.add_member(:provider_id, Shapes::ShapeRef.new(shape: idType, required: true, location_name: "ProviderId"))
+    GetWorkloadIdentityProviderResponse.add_member(:description, Shapes::ShapeRef.new(shape: workloadIdentityProviderDescriptionType, location_name: "Description"))
+    GetWorkloadIdentityProviderResponse.add_member(:scheme, Shapes::ShapeRef.new(shape: workloadIdentityProviderSchemeType, required: true, location_name: "Scheme"))
+    GetWorkloadIdentityProviderResponse.add_member(:workload_identity_domain, Shapes::ShapeRef.new(shape: WorkloadIdentityDomainType, location_name: "WorkloadIdentityDomain"))
+    GetWorkloadIdentityProviderResponse.add_member(:outbound_signers, Shapes::ShapeRef.new(shape: WorkloadIdentityOutboundSigners, location_name: "OutboundSigners"))
+    GetWorkloadIdentityProviderResponse.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
+    GetWorkloadIdentityProviderResponse.add_member(:create_date, Shapes::ShapeRef.new(shape: dateType, required: true, location_name: "CreateDate"))
+    GetWorkloadIdentityProviderResponse.struct_class = Types::GetWorkloadIdentityProviderResponse
+
+    GetWorkloadIdentityTemplateAttestationPolicyRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityTemplateArn"))
+    GetWorkloadIdentityTemplateAttestationPolicyRequest.struct_class = Types::GetWorkloadIdentityTemplateAttestationPolicyRequest
+
+    GetWorkloadIdentityTemplateAttestationPolicyResponse.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityTemplateArn"))
+    GetWorkloadIdentityTemplateAttestationPolicyResponse.add_member(:attestation_policy, Shapes::ShapeRef.new(shape: policyDocumentType, required: true, location_name: "AttestationPolicy"))
+    GetWorkloadIdentityTemplateAttestationPolicyResponse.struct_class = Types::GetWorkloadIdentityTemplateAttestationPolicyResponse
+
+    GetWorkloadIdentityTemplateRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityTemplateArn"))
+    GetWorkloadIdentityTemplateRequest.struct_class = Types::GetWorkloadIdentityTemplateRequest
+
+    GetWorkloadIdentityTemplateResponse.add_member(:name, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateNameType, required: true, location_name: "Name"))
+    GetWorkloadIdentityTemplateResponse.add_member(:template_id, Shapes::ShapeRef.new(shape: idType, required: true, location_name: "TemplateId"))
+    GetWorkloadIdentityTemplateResponse.add_member(:description, Shapes::ShapeRef.new(shape: WorkloadIdentityDescriptionType, location_name: "Description"))
+    GetWorkloadIdentityTemplateResponse.add_member(:resource_scope, Shapes::ShapeRef.new(shape: WorkloadIdentityResourceScopeType, required: true, location_name: "ResourceScope"))
+    GetWorkloadIdentityTemplateResponse.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "Arn"))
+    GetWorkloadIdentityTemplateResponse.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    GetWorkloadIdentityTemplateResponse.add_member(:path_prefix, Shapes::ShapeRef.new(shape: WorkloadIdentityPathPrefixType, location_name: "PathPrefix"))
+    GetWorkloadIdentityTemplateResponse.add_member(:path_pattern, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplatePathPatternType, required: true, location_name: "PathPattern"))
+    GetWorkloadIdentityTemplateResponse.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
+    GetWorkloadIdentityTemplateResponse.add_member(:create_date, Shapes::ShapeRef.new(shape: dateType, required: true, location_name: "CreateDate"))
+    GetWorkloadIdentityTemplateResponse.struct_class = Types::GetWorkloadIdentityTemplateResponse
+
     Group.add_member(:path, Shapes::ShapeRef.new(shape: pathType, required: true, location_name: "Path"))
     Group.add_member(:group_name, Shapes::ShapeRef.new(shape: groupNameType, required: true, location_name: "GroupName"))
     Group.add_member(:group_id, Shapes::ShapeRef.new(shape: idType, required: true, location_name: "GroupId"))
@@ -1407,6 +1696,8 @@ module Aws::IAM
 
     InvalidUserTypeException.add_member(:message, Shapes::ShapeRef.new(shape: invalidUserTypeMessage, location_name: "message"))
     InvalidUserTypeException.struct_class = Types::InvalidUserTypeException
+
+    KeyHashListType.member = Shapes::ShapeRef.new(shape: stringType)
 
     KeyPairMismatchException.add_member(:message, Shapes::ShapeRef.new(shape: keyPairMismatchMessage, location_name: "message"))
     KeyPairMismatchException.struct_class = Types::KeyPairMismatchException
@@ -1776,9 +2067,62 @@ module Aws::IAM
     ListVirtualMFADevicesResponse.add_member(:marker, Shapes::ShapeRef.new(shape: responseMarkerType, location_name: "Marker"))
     ListVirtualMFADevicesResponse.struct_class = Types::ListVirtualMFADevicesResponse
 
+    ListWorkloadIdentityProviderOutboundSignersRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    ListWorkloadIdentityProviderOutboundSignersRequest.add_member(:marker, Shapes::ShapeRef.new(shape: markerType, location_name: "Marker"))
+    ListWorkloadIdentityProviderOutboundSignersRequest.add_member(:max_items, Shapes::ShapeRef.new(shape: maxItemsType, location_name: "MaxItems"))
+    ListWorkloadIdentityProviderOutboundSignersRequest.struct_class = Types::ListWorkloadIdentityProviderOutboundSignersRequest
+
+    ListWorkloadIdentityProviderOutboundSignersResponse.add_member(:outbound_signers, Shapes::ShapeRef.new(shape: workloadIdentityOutboundSignerSummaryListType, required: true, location_name: "OutboundSigners"))
+    ListWorkloadIdentityProviderOutboundSignersResponse.add_member(:is_truncated, Shapes::ShapeRef.new(shape: booleanType, required: true, location_name: "IsTruncated"))
+    ListWorkloadIdentityProviderOutboundSignersResponse.add_member(:marker, Shapes::ShapeRef.new(shape: responseMarkerType, location_name: "Marker"))
+    ListWorkloadIdentityProviderOutboundSignersResponse.struct_class = Types::ListWorkloadIdentityProviderOutboundSignersResponse
+
+    ListWorkloadIdentityProviderTagsRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    ListWorkloadIdentityProviderTagsRequest.add_member(:marker, Shapes::ShapeRef.new(shape: markerType, location_name: "Marker"))
+    ListWorkloadIdentityProviderTagsRequest.add_member(:max_items, Shapes::ShapeRef.new(shape: maxItemsType, location_name: "MaxItems"))
+    ListWorkloadIdentityProviderTagsRequest.struct_class = Types::ListWorkloadIdentityProviderTagsRequest
+
+    ListWorkloadIdentityProviderTagsResponse.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, required: true, location_name: "Tags"))
+    ListWorkloadIdentityProviderTagsResponse.add_member(:is_truncated, Shapes::ShapeRef.new(shape: booleanType, location_name: "IsTruncated"))
+    ListWorkloadIdentityProviderTagsResponse.add_member(:marker, Shapes::ShapeRef.new(shape: responseMarkerType, location_name: "Marker"))
+    ListWorkloadIdentityProviderTagsResponse.struct_class = Types::ListWorkloadIdentityProviderTagsResponse
+
+    ListWorkloadIdentityProvidersRequest.add_member(:resource_scope, Shapes::ShapeRef.new(shape: workloadIdentityProviderScopeType, location_name: "ResourceScope"))
+    ListWorkloadIdentityProvidersRequest.add_member(:marker, Shapes::ShapeRef.new(shape: markerType, location_name: "Marker"))
+    ListWorkloadIdentityProvidersRequest.add_member(:max_items, Shapes::ShapeRef.new(shape: maxItemsType, location_name: "MaxItems"))
+    ListWorkloadIdentityProvidersRequest.struct_class = Types::ListWorkloadIdentityProvidersRequest
+
+    ListWorkloadIdentityProvidersResponse.add_member(:workload_identity_providers, Shapes::ShapeRef.new(shape: workloadIdentityProviderListType, required: true, location_name: "WorkloadIdentityProviders"))
+    ListWorkloadIdentityProvidersResponse.add_member(:is_truncated, Shapes::ShapeRef.new(shape: booleanType, location_name: "IsTruncated"))
+    ListWorkloadIdentityProvidersResponse.add_member(:marker, Shapes::ShapeRef.new(shape: responseMarkerType, location_name: "Marker"))
+    ListWorkloadIdentityProvidersResponse.struct_class = Types::ListWorkloadIdentityProvidersResponse
+
+    ListWorkloadIdentityTemplateTagsRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityTemplateArn"))
+    ListWorkloadIdentityTemplateTagsRequest.add_member(:marker, Shapes::ShapeRef.new(shape: markerType, location_name: "Marker"))
+    ListWorkloadIdentityTemplateTagsRequest.add_member(:max_items, Shapes::ShapeRef.new(shape: maxItemsType, location_name: "MaxItems"))
+    ListWorkloadIdentityTemplateTagsRequest.struct_class = Types::ListWorkloadIdentityTemplateTagsRequest
+
+    ListWorkloadIdentityTemplateTagsResponse.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, required: true, location_name: "Tags"))
+    ListWorkloadIdentityTemplateTagsResponse.add_member(:is_truncated, Shapes::ShapeRef.new(shape: booleanType, location_name: "IsTruncated"))
+    ListWorkloadIdentityTemplateTagsResponse.add_member(:marker, Shapes::ShapeRef.new(shape: responseMarkerType, location_name: "Marker"))
+    ListWorkloadIdentityTemplateTagsResponse.struct_class = Types::ListWorkloadIdentityTemplateTagsResponse
+
+    ListWorkloadIdentityTemplatesRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    ListWorkloadIdentityTemplatesRequest.add_member(:resource_scope, Shapes::ShapeRef.new(shape: WorkloadIdentityResourceScopeType, location_name: "ResourceScope"))
+    ListWorkloadIdentityTemplatesRequest.add_member(:marker, Shapes::ShapeRef.new(shape: markerType, location_name: "Marker"))
+    ListWorkloadIdentityTemplatesRequest.add_member(:max_items, Shapes::ShapeRef.new(shape: maxItemsType, location_name: "MaxItems"))
+    ListWorkloadIdentityTemplatesRequest.add_member(:filter, Shapes::ShapeRef.new(shape: workloadIdentityTemplateFilterType, location_name: "Filter"))
+    ListWorkloadIdentityTemplatesRequest.struct_class = Types::ListWorkloadIdentityTemplatesRequest
+
+    ListWorkloadIdentityTemplatesResponse.add_member(:workload_identity_templates, Shapes::ShapeRef.new(shape: workloadIdentityTemplateSummaryListType, required: true, location_name: "WorkloadIdentityTemplates"))
+    ListWorkloadIdentityTemplatesResponse.add_member(:is_truncated, Shapes::ShapeRef.new(shape: booleanType, required: true, location_name: "IsTruncated"))
+    ListWorkloadIdentityTemplatesResponse.add_member(:marker, Shapes::ShapeRef.new(shape: responseMarkerType, location_name: "Marker"))
+    ListWorkloadIdentityTemplatesResponse.struct_class = Types::ListWorkloadIdentityTemplatesResponse
+
     LoginProfile.add_member(:user_name, Shapes::ShapeRef.new(shape: userNameType, required: true, location_name: "UserName"))
     LoginProfile.add_member(:create_date, Shapes::ShapeRef.new(shape: dateType, required: true, location_name: "CreateDate"))
     LoginProfile.add_member(:password_reset_required, Shapes::ShapeRef.new(shape: booleanType, location_name: "PasswordResetRequired"))
+    LoginProfile.add_member(:max_signin_session_duration, Shapes::ShapeRef.new(shape: maxSigninSessionDurationType, location_name: "MaxSigninSessionDuration"))
     LoginProfile.struct_class = Types::LoginProfile
 
     MFADevice.add_member(:user_name, Shapes::ShapeRef.new(shape: userNameType, required: true, location_name: "UserName"))
@@ -1815,6 +2159,7 @@ module Aws::IAM
     NoSuchEntityException.struct_class = Types::NoSuchEntityException
 
     OpenIDConnectProviderListEntry.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, location_name: "Arn"))
+    OpenIDConnectProviderListEntry.add_member(:is_trusted_identity_propagation_enabled, Shapes::ShapeRef.new(shape: booleanType, location_name: "IsTrustedIdentityPropagationEnabled"))
     OpenIDConnectProviderListEntry.struct_class = Types::OpenIDConnectProviderListEntry
 
     OpenIDConnectProviderListType.member = Shapes::ShapeRef.new(shape: OpenIDConnectProviderListEntry)
@@ -1824,6 +2169,8 @@ module Aws::IAM
 
     OrderedOrganizationPolicyType.add_member(:service_control_policy_input_list, Shapes::ShapeRef.new(shape: SimulationPolicyListType, location_name: "ServiceControlPolicyInputList"))
     OrderedOrganizationPolicyType.struct_class = Types::OrderedOrganizationPolicyType
+
+    OrganizationLevelResourcesExistException.struct_class = Types::OrganizationLevelResourcesExistException
 
     OrganizationNotFoundException.struct_class = Types::OrganizationNotFoundException
 
@@ -1965,6 +2312,18 @@ module Aws::IAM
     PutUserPolicyRequest.add_member(:policy_document, Shapes::ShapeRef.new(shape: policyDocumentType, required: true, location_name: "PolicyDocument"))
     PutUserPolicyRequest.struct_class = Types::PutUserPolicyRequest
 
+    PutWorkloadIdentityProviderResourcePolicyRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    PutWorkloadIdentityProviderResourcePolicyRequest.add_member(:policy_document, Shapes::ShapeRef.new(shape: policyDocumentType, required: true, location_name: "PolicyDocument"))
+    PutWorkloadIdentityProviderResourcePolicyRequest.struct_class = Types::PutWorkloadIdentityProviderResourcePolicyRequest
+
+    PutWorkloadIdentityProviderResourcePolicyResponse.struct_class = Types::PutWorkloadIdentityProviderResourcePolicyResponse
+
+    PutWorkloadIdentityTemplateAttestationPolicyRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityTemplateArn"))
+    PutWorkloadIdentityTemplateAttestationPolicyRequest.add_member(:attestation_policy, Shapes::ShapeRef.new(shape: policyDocumentType, required: true, location_name: "AttestationPolicy"))
+    PutWorkloadIdentityTemplateAttestationPolicyRequest.struct_class = Types::PutWorkloadIdentityTemplateAttestationPolicyRequest
+
+    PutWorkloadIdentityTemplateAttestationPolicyResponse.struct_class = Types::PutWorkloadIdentityTemplateAttestationPolicyResponse
+
     RejectDelegationRequestRequest.add_member(:delegation_request_id, Shapes::ShapeRef.new(shape: delegationRequestIdType, required: true, location_name: "DelegationRequestId"))
     RejectDelegationRequestRequest.add_member(:notes, Shapes::ShapeRef.new(shape: notesType, location_name: "Notes"))
     RejectDelegationRequestRequest.struct_class = Types::RejectDelegationRequestRequest
@@ -2020,6 +2379,7 @@ module Aws::IAM
     Role.add_member(:assume_role_policy_document, Shapes::ShapeRef.new(shape: policyDocumentType, location_name: "AssumeRolePolicyDocument"))
     Role.add_member(:description, Shapes::ShapeRef.new(shape: roleDescriptionType, location_name: "Description"))
     Role.add_member(:max_session_duration, Shapes::ShapeRef.new(shape: roleMaxSessionDurationType, location_name: "MaxSessionDuration"))
+    Role.add_member(:max_signin_session_duration, Shapes::ShapeRef.new(shape: maxSigninSessionDurationType, location_name: "MaxSigninSessionDuration"))
     Role.add_member(:permissions_boundary, Shapes::ShapeRef.new(shape: AttachedPermissionsBoundary, location_name: "PermissionsBoundary"))
     Role.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
     Role.add_member(:role_last_used, Shapes::ShapeRef.new(shape: RoleLastUsed, location_name: "RoleLastUsed"))
@@ -2081,6 +2441,12 @@ module Aws::IAM
     RoleUsageType.add_member(:resources, Shapes::ShapeRef.new(shape: ArnListType, location_name: "Resources"))
     RoleUsageType.struct_class = Types::RoleUsageType
 
+    SAMLKeyHashEntry.add_member(:issuer_url, Shapes::ShapeRef.new(shape: SAMLIssuerURLType, location_name: "IssuerURL"))
+    SAMLKeyHashEntry.add_member(:key_hashes, Shapes::ShapeRef.new(shape: KeyHashListType, location_name: "KeyHashes"))
+    SAMLKeyHashEntry.struct_class = Types::SAMLKeyHashEntry
+
+    SAMLKeyHashListType.member = Shapes::ShapeRef.new(shape: SAMLKeyHashEntry)
+
     SAMLPrivateKey.add_member(:key_id, Shapes::ShapeRef.new(shape: privateKeyIdType, location_name: "KeyId"))
     SAMLPrivateKey.add_member(:timestamp, Shapes::ShapeRef.new(shape: dateType, location_name: "Timestamp"))
     SAMLPrivateKey.struct_class = Types::SAMLPrivateKey
@@ -2088,6 +2454,7 @@ module Aws::IAM
     SAMLProviderListEntry.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, location_name: "Arn"))
     SAMLProviderListEntry.add_member(:valid_until, Shapes::ShapeRef.new(shape: dateType, location_name: "ValidUntil"))
     SAMLProviderListEntry.add_member(:create_date, Shapes::ShapeRef.new(shape: dateType, location_name: "CreateDate"))
+    SAMLProviderListEntry.add_member(:is_trusted_identity_propagation_enabled, Shapes::ShapeRef.new(shape: booleanType, location_name: "IsTrustedIdentityPropagationEnabled"))
     SAMLProviderListEntry.struct_class = Types::SAMLProviderListEntry
 
     SAMLProviderListType.member = Shapes::ShapeRef.new(shape: SAMLProviderListEntry)
@@ -2270,6 +2637,14 @@ module Aws::IAM
     TagUserRequest.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, required: true, location_name: "Tags"))
     TagUserRequest.struct_class = Types::TagUserRequest
 
+    TagWorkloadIdentityProviderRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    TagWorkloadIdentityProviderRequest.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, required: true, location_name: "Tags"))
+    TagWorkloadIdentityProviderRequest.struct_class = Types::TagWorkloadIdentityProviderRequest
+
+    TagWorkloadIdentityTemplateRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityTemplateArn"))
+    TagWorkloadIdentityTemplateRequest.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, required: true, location_name: "Tags"))
+    TagWorkloadIdentityTemplateRequest.struct_class = Types::TagWorkloadIdentityTemplateRequest
+
     TrackedActionLastAccessed.add_member(:action_name, Shapes::ShapeRef.new(shape: stringType, location_name: "ActionName"))
     TrackedActionLastAccessed.add_member(:last_accessed_entity, Shapes::ShapeRef.new(shape: arnType, location_name: "LastAccessedEntity"))
     TrackedActionLastAccessed.add_member(:last_accessed_time, Shapes::ShapeRef.new(shape: dateType, location_name: "LastAccessedTime"))
@@ -2316,6 +2691,14 @@ module Aws::IAM
     UntagUserRequest.add_member(:tag_keys, Shapes::ShapeRef.new(shape: tagKeyListType, required: true, location_name: "TagKeys"))
     UntagUserRequest.struct_class = Types::UntagUserRequest
 
+    UntagWorkloadIdentityProviderRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    UntagWorkloadIdentityProviderRequest.add_member(:tag_keys, Shapes::ShapeRef.new(shape: tagKeyListType, required: true, location_name: "TagKeys"))
+    UntagWorkloadIdentityProviderRequest.struct_class = Types::UntagWorkloadIdentityProviderRequest
+
+    UntagWorkloadIdentityTemplateRequest.add_member(:workload_identity_template_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityTemplateArn"))
+    UntagWorkloadIdentityTemplateRequest.add_member(:tag_keys, Shapes::ShapeRef.new(shape: tagKeyListType, required: true, location_name: "TagKeys"))
+    UntagWorkloadIdentityTemplateRequest.struct_class = Types::UntagWorkloadIdentityTemplateRequest
+
     UpdateAccessKeyRequest.add_member(:user_name, Shapes::ShapeRef.new(shape: existingUserNameType, location_name: "UserName"))
     UpdateAccessKeyRequest.add_member(:access_key_id, Shapes::ShapeRef.new(shape: accessKeyIdType, required: true, location_name: "AccessKeyId"))
     UpdateAccessKeyRequest.add_member(:status, Shapes::ShapeRef.new(shape: statusType, required: true, location_name: "Status"))
@@ -2348,7 +2731,16 @@ module Aws::IAM
     UpdateLoginProfileRequest.add_member(:user_name, Shapes::ShapeRef.new(shape: userNameType, required: true, location_name: "UserName"))
     UpdateLoginProfileRequest.add_member(:password, Shapes::ShapeRef.new(shape: passwordType, location_name: "Password"))
     UpdateLoginProfileRequest.add_member(:password_reset_required, Shapes::ShapeRef.new(shape: booleanObjectType, location_name: "PasswordResetRequired"))
+    UpdateLoginProfileRequest.add_member(:max_signin_session_duration, Shapes::ShapeRef.new(shape: maxSigninSessionDurationType, location_name: "MaxSigninSessionDuration"))
+    UpdateLoginProfileRequest.add_member(:reset_max_signin_session_duration, Shapes::ShapeRef.new(shape: booleanObjectType, location_name: "ResetMaxSigninSessionDuration"))
     UpdateLoginProfileRequest.struct_class = Types::UpdateLoginProfileRequest
+
+    UpdateOpenIDConnectProviderRequest.add_member(:open_id_connect_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "OpenIDConnectProviderArn"))
+    UpdateOpenIDConnectProviderRequest.add_member(:context_provider, Shapes::ShapeRef.new(shape: ContextProvider, location_name: "ContextProvider"))
+    UpdateOpenIDConnectProviderRequest.add_member(:identity_center_instance_arn, Shapes::ShapeRef.new(shape: identityCenterInstanceArnType, location_name: "IdentityCenterInstanceArn"))
+    UpdateOpenIDConnectProviderRequest.add_member(:remove_context_provider, Shapes::ShapeRef.new(shape: booleanType, location_name: "RemoveContextProvider"))
+    UpdateOpenIDConnectProviderRequest.add_member(:remove_identity_center_instance, Shapes::ShapeRef.new(shape: booleanType, location_name: "RemoveIdentityCenterInstance"))
+    UpdateOpenIDConnectProviderRequest.struct_class = Types::UpdateOpenIDConnectProviderRequest
 
     UpdateOpenIDConnectProviderThumbprintRequest.add_member(:open_id_connect_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "OpenIDConnectProviderArn"))
     UpdateOpenIDConnectProviderThumbprintRequest.add_member(:thumbprint_list, Shapes::ShapeRef.new(shape: thumbprintListType, required: true, location_name: "ThumbprintList"))
@@ -2364,6 +2756,8 @@ module Aws::IAM
     UpdateRoleRequest.add_member(:role_name, Shapes::ShapeRef.new(shape: roleNameType, required: true, location_name: "RoleName"))
     UpdateRoleRequest.add_member(:description, Shapes::ShapeRef.new(shape: roleDescriptionType, location_name: "Description"))
     UpdateRoleRequest.add_member(:max_session_duration, Shapes::ShapeRef.new(shape: roleMaxSessionDurationType, location_name: "MaxSessionDuration"))
+    UpdateRoleRequest.add_member(:max_signin_session_duration, Shapes::ShapeRef.new(shape: maxSigninSessionDurationType, location_name: "MaxSigninSessionDuration"))
+    UpdateRoleRequest.add_member(:reset_max_signin_session_duration, Shapes::ShapeRef.new(shape: booleanObjectType, location_name: "ResetMaxSigninSessionDuration"))
     UpdateRoleRequest.struct_class = Types::UpdateRoleRequest
 
     UpdateRoleResponse.struct_class = Types::UpdateRoleResponse
@@ -2373,6 +2767,10 @@ module Aws::IAM
     UpdateSAMLProviderRequest.add_member(:assertion_encryption_mode, Shapes::ShapeRef.new(shape: assertionEncryptionModeType, location_name: "AssertionEncryptionMode"))
     UpdateSAMLProviderRequest.add_member(:add_private_key, Shapes::ShapeRef.new(shape: privateKeyType, location_name: "AddPrivateKey"))
     UpdateSAMLProviderRequest.add_member(:remove_private_key, Shapes::ShapeRef.new(shape: privateKeyIdType, location_name: "RemovePrivateKey"))
+    UpdateSAMLProviderRequest.add_member(:context_provider, Shapes::ShapeRef.new(shape: ContextProvider, location_name: "ContextProvider"))
+    UpdateSAMLProviderRequest.add_member(:identity_center_instance_arn, Shapes::ShapeRef.new(shape: identityCenterInstanceArnType, location_name: "IdentityCenterInstanceArn"))
+    UpdateSAMLProviderRequest.add_member(:remove_context_provider, Shapes::ShapeRef.new(shape: booleanType, location_name: "RemoveContextProvider"))
+    UpdateSAMLProviderRequest.add_member(:remove_identity_center_instance, Shapes::ShapeRef.new(shape: booleanType, location_name: "RemoveIdentityCenterInstance"))
     UpdateSAMLProviderRequest.struct_class = Types::UpdateSAMLProviderRequest
 
     UpdateSAMLProviderResponse.add_member(:saml_provider_arn, Shapes::ShapeRef.new(shape: arnType, location_name: "SAMLProviderArn"))
@@ -2402,6 +2800,13 @@ module Aws::IAM
     UpdateUserRequest.add_member(:new_path, Shapes::ShapeRef.new(shape: pathType, location_name: "NewPath"))
     UpdateUserRequest.add_member(:new_user_name, Shapes::ShapeRef.new(shape: userNameType, location_name: "NewUserName"))
     UpdateUserRequest.struct_class = Types::UpdateUserRequest
+
+    UpdateWorkloadIdentityProviderOutboundSignerRequest.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    UpdateWorkloadIdentityProviderOutboundSignerRequest.add_member(:outbound_signer, Shapes::ShapeRef.new(shape: WorkloadIdentityOutboundSignerConfiguration, required: true, location_name: "OutboundSigner"))
+    UpdateWorkloadIdentityProviderOutboundSignerRequest.add_member(:signing_delay_in_hours, Shapes::ShapeRef.new(shape: workloadIdentitySigningDelayInHoursType, location_name: "SigningDelayInHours"))
+    UpdateWorkloadIdentityProviderOutboundSignerRequest.struct_class = Types::UpdateWorkloadIdentityProviderOutboundSignerRequest
+
+    UpdateWorkloadIdentityProviderOutboundSignerResponse.struct_class = Types::UpdateWorkloadIdentityProviderOutboundSignerResponse
 
     UploadSSHPublicKeyRequest.add_member(:user_name, Shapes::ShapeRef.new(shape: userNameType, required: true, location_name: "UserName"))
     UploadSSHPublicKeyRequest.add_member(:ssh_public_key_body, Shapes::ShapeRef.new(shape: publicKeyMaterialType, required: true, location_name: "SSHPublicKeyBody"))
@@ -2459,6 +2864,81 @@ module Aws::IAM
     VirtualMFADevice.add_member(:tags, Shapes::ShapeRef.new(shape: tagListType, location_name: "Tags"))
     VirtualMFADevice.struct_class = Types::VirtualMFADevice
 
+    WorkloadIdentityJwtOutboundSignerDetail.add_member(:signing_algorithm, Shapes::ShapeRef.new(shape: workloadIdentitySignerAlgorithmType, location_name: "SigningAlgorithm"))
+    WorkloadIdentityJwtOutboundSignerDetail.add_member(:configuration, Shapes::ShapeRef.new(shape: WorkloadIdentityJwtSignerConfiguration, location_name: "Configuration"))
+    WorkloadIdentityJwtOutboundSignerDetail.add_member(:start_signing_time, Shapes::ShapeRef.new(shape: dateType, location_name: "StartSigningTime"))
+    WorkloadIdentityJwtOutboundSignerDetail.struct_class = Types::WorkloadIdentityJwtOutboundSignerDetail
+
+    WorkloadIdentityJwtSignerConfiguration.add_member(:key_algorithm, Shapes::ShapeRef.new(shape: workloadIdentitySignerAlgorithmType, required: true, location_name: "KeyAlgorithm"))
+    WorkloadIdentityJwtSignerConfiguration.struct_class = Types::WorkloadIdentityJwtSignerConfiguration
+
+    WorkloadIdentityOutboundSignerConfiguration.add_member(:x509, Shapes::ShapeRef.new(shape: WorkloadIdentityPrivateCa, location_name: "X509"))
+    WorkloadIdentityOutboundSignerConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    WorkloadIdentityOutboundSignerConfiguration.add_member_subclass(:x509, Types::WorkloadIdentityOutboundSignerConfiguration::X509)
+    WorkloadIdentityOutboundSignerConfiguration.add_member_subclass(:unknown, Types::WorkloadIdentityOutboundSignerConfiguration::Unknown)
+    WorkloadIdentityOutboundSignerConfiguration.struct_class = Types::WorkloadIdentityOutboundSignerConfiguration
+
+    WorkloadIdentityOutboundSignerDetailConfiguration.add_member(:x509, Shapes::ShapeRef.new(shape: WorkloadIdentityPrivateCa, location_name: "X509"))
+    WorkloadIdentityOutboundSignerDetailConfiguration.add_member(:jwt, Shapes::ShapeRef.new(shape: WorkloadIdentityJwtSignerConfiguration, location_name: "Jwt"))
+    WorkloadIdentityOutboundSignerDetailConfiguration.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    WorkloadIdentityOutboundSignerDetailConfiguration.add_member_subclass(:x509, Types::WorkloadIdentityOutboundSignerDetailConfiguration::X509)
+    WorkloadIdentityOutboundSignerDetailConfiguration.add_member_subclass(:jwt, Types::WorkloadIdentityOutboundSignerDetailConfiguration::Jwt)
+    WorkloadIdentityOutboundSignerDetailConfiguration.add_member_subclass(:unknown, Types::WorkloadIdentityOutboundSignerDetailConfiguration::Unknown)
+    WorkloadIdentityOutboundSignerDetailConfiguration.struct_class = Types::WorkloadIdentityOutboundSignerDetailConfiguration
+
+    WorkloadIdentityOutboundSignerSummary.add_member(:signer_type, Shapes::ShapeRef.new(shape: workloadIdentityOutboundSignerTypeType, required: true, location_name: "SignerType"))
+    WorkloadIdentityOutboundSignerSummary.add_member(:configuration, Shapes::ShapeRef.new(shape: WorkloadIdentityOutboundSignerDetailConfiguration, location_name: "Configuration"))
+    WorkloadIdentityOutboundSignerSummary.add_member(:status, Shapes::ShapeRef.new(shape: workloadIdentityOutboundSignerStatusType, location_name: "Status"))
+    WorkloadIdentityOutboundSignerSummary.add_member(:signing_algorithm, Shapes::ShapeRef.new(shape: workloadIdentitySignerAlgorithmType, location_name: "SigningAlgorithm"))
+    WorkloadIdentityOutboundSignerSummary.add_member(:start_signing_time, Shapes::ShapeRef.new(shape: dateType, required: true, location_name: "StartSigningTime"))
+    WorkloadIdentityOutboundSignerSummary.add_member(:end_signing_time, Shapes::ShapeRef.new(shape: dateType, location_name: "EndSigningTime"))
+    WorkloadIdentityOutboundSignerSummary.add_member(:discovery_expiration_time, Shapes::ShapeRef.new(shape: dateType, location_name: "DiscoveryExpirationTime"))
+    WorkloadIdentityOutboundSignerSummary.struct_class = Types::WorkloadIdentityOutboundSignerSummary
+
+    WorkloadIdentityOutboundSigners.add_member(:x509, Shapes::ShapeRef.new(shape: workloadIdentityX509OutboundSignerListType, location_name: "X509"))
+    WorkloadIdentityOutboundSigners.add_member(:jwt, Shapes::ShapeRef.new(shape: workloadIdentityJwtOutboundSignerListType, location_name: "Jwt"))
+    WorkloadIdentityOutboundSigners.add_member(:oidc_issuer_uri, Shapes::ShapeRef.new(shape: workloadIdentitySignerUriType, location_name: "OidcIssuerUri"))
+    WorkloadIdentityOutboundSigners.add_member(:bundle_endpoint_url, Shapes::ShapeRef.new(shape: workloadIdentitySignerUriType, location_name: "BundleEndpointUrl"))
+    WorkloadIdentityOutboundSigners.struct_class = Types::WorkloadIdentityOutboundSigners
+
+    WorkloadIdentityPrivateCa.add_member(:certificate_authority_id, Shapes::ShapeRef.new(shape: workloadIdentityCertificateAuthorityIdType, required: true, location_name: "CertificateAuthorityId"))
+    WorkloadIdentityPrivateCa.add_member(:account_id, Shapes::ShapeRef.new(shape: accountIdType, required: true, location_name: "AccountId"))
+    WorkloadIdentityPrivateCa.struct_class = Types::WorkloadIdentityPrivateCa
+
+    WorkloadIdentityProviderListEntry.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "Arn"))
+    WorkloadIdentityProviderListEntry.add_member(:provider_name, Shapes::ShapeRef.new(shape: workloadIdentityProviderNameType, required: true, location_name: "ProviderName"))
+    WorkloadIdentityProviderListEntry.add_member(:provider_id, Shapes::ShapeRef.new(shape: idType, required: true, location_name: "ProviderId"))
+    WorkloadIdentityProviderListEntry.add_member(:resource_scope, Shapes::ShapeRef.new(shape: workloadIdentityProviderScopeType, required: true, location_name: "ResourceScope"))
+    WorkloadIdentityProviderListEntry.add_member(:scheme, Shapes::ShapeRef.new(shape: workloadIdentityProviderSchemeType, required: true, location_name: "Scheme"))
+    WorkloadIdentityProviderListEntry.add_member(:description, Shapes::ShapeRef.new(shape: workloadIdentityProviderDescriptionType, location_name: "Description"))
+    WorkloadIdentityProviderListEntry.add_member(:workload_identity_domain, Shapes::ShapeRef.new(shape: WorkloadIdentityDomainType, location_name: "WorkloadIdentityDomain"))
+    WorkloadIdentityProviderListEntry.add_member(:create_date, Shapes::ShapeRef.new(shape: dateType, required: true, location_name: "CreateDate"))
+    WorkloadIdentityProviderListEntry.struct_class = Types::WorkloadIdentityProviderListEntry
+
+    WorkloadIdentityReplacementValueEntry.add_member(:values, Shapes::ShapeRef.new(shape: workloadIdentityReplacementValueListType, required: true, location_name: "Values"))
+    WorkloadIdentityReplacementValueEntry.struct_class = Types::WorkloadIdentityReplacementValueEntry
+
+    WorkloadIdentityTemplateDefinitionType.add_member(:template_definition_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "TemplateDefinitionArn"))
+    WorkloadIdentityTemplateDefinitionType.add_member(:replacement_values, Shapes::ShapeRef.new(shape: mapStringWorkloadIdentityReplacementValueEntry, location_name: "ReplacementValues"))
+    WorkloadIdentityTemplateDefinitionType.struct_class = Types::WorkloadIdentityTemplateDefinitionType
+
+    WorkloadIdentityTemplateSummary.add_member(:name, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateNameType, required: true, location_name: "Name"))
+    WorkloadIdentityTemplateSummary.add_member(:arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "Arn"))
+    WorkloadIdentityTemplateSummary.add_member(:workload_identity_provider_arn, Shapes::ShapeRef.new(shape: arnType, required: true, location_name: "WorkloadIdentityProviderArn"))
+    WorkloadIdentityTemplateSummary.add_member(:resource_scope, Shapes::ShapeRef.new(shape: WorkloadIdentityResourceScopeType, required: true, location_name: "ResourceScope"))
+    WorkloadIdentityTemplateSummary.add_member(:description, Shapes::ShapeRef.new(shape: WorkloadIdentityDescriptionType, location_name: "Description"))
+    WorkloadIdentityTemplateSummary.add_member(:path_prefix, Shapes::ShapeRef.new(shape: WorkloadIdentityPathPrefixType, location_name: "PathPrefix"))
+    WorkloadIdentityTemplateSummary.add_member(:path_pattern, Shapes::ShapeRef.new(shape: WorkloadIdentityTemplatePathPatternType, required: true, location_name: "PathPattern"))
+    WorkloadIdentityTemplateSummary.add_member(:create_date, Shapes::ShapeRef.new(shape: dateType, required: true, location_name: "CreateDate"))
+    WorkloadIdentityTemplateSummary.struct_class = Types::WorkloadIdentityTemplateSummary
+
+    WorkloadIdentityX509OutboundSignerDetail.add_member(:configuration, Shapes::ShapeRef.new(shape: WorkloadIdentityPrivateCa, location_name: "Configuration"))
+    WorkloadIdentityX509OutboundSignerDetail.add_member(:status, Shapes::ShapeRef.new(shape: workloadIdentityOutboundSignerStatusType, location_name: "Status"))
+    WorkloadIdentityX509OutboundSignerDetail.add_member(:start_signing_time, Shapes::ShapeRef.new(shape: dateType, location_name: "StartSigningTime"))
+    WorkloadIdentityX509OutboundSignerDetail.add_member(:end_signing_time, Shapes::ShapeRef.new(shape: dateType, location_name: "EndSigningTime"))
+    WorkloadIdentityX509OutboundSignerDetail.add_member(:discovery_expiration_time, Shapes::ShapeRef.new(shape: dateType, location_name: "DiscoveryExpirationTime"))
+    WorkloadIdentityX509OutboundSignerDetail.struct_class = Types::WorkloadIdentityX509OutboundSignerDetail
+
     accessKeyMetadataListType.member = Shapes::ShapeRef.new(shape: AccessKeyMetadata)
 
     accountAliasListType.member = Shapes::ShapeRef.new(shape: accountAliasType)
@@ -2488,12 +2968,17 @@ module Aws::IAM
 
     instanceProfileListType.member = Shapes::ShapeRef.new(shape: InstanceProfile)
 
+    keyDefinitionListType.member = Shapes::ShapeRef.new(shape: ContextProviderKeyDefinition)
+
     listPolicyGrantingServiceAccessResponseListType.member = Shapes::ShapeRef.new(shape: ListPoliciesGrantingServiceAccessEntry)
 
     managedPolicyArnListType.member = Shapes::ShapeRef.new(shape: arnType)
 
     mapStringReplacementValueEntry.key = Shapes::ShapeRef.new(shape: stringType)
     mapStringReplacementValueEntry.value = Shapes::ShapeRef.new(shape: ReplacementValueEntry)
+
+    mapStringWorkloadIdentityReplacementValueEntry.key = Shapes::ShapeRef.new(shape: stringType)
+    mapStringWorkloadIdentityReplacementValueEntry.value = Shapes::ShapeRef.new(shape: WorkloadIdentityReplacementValueEntry)
 
     mfaDeviceListType.member = Shapes::ShapeRef.new(shape: MFADevice)
 
@@ -2543,6 +3028,18 @@ module Aws::IAM
     userListType.member = Shapes::ShapeRef.new(shape: User)
 
     virtualMFADeviceListType.member = Shapes::ShapeRef.new(shape: VirtualMFADevice)
+
+    workloadIdentityJwtOutboundSignerListType.member = Shapes::ShapeRef.new(shape: WorkloadIdentityJwtOutboundSignerDetail)
+
+    workloadIdentityOutboundSignerSummaryListType.member = Shapes::ShapeRef.new(shape: WorkloadIdentityOutboundSignerSummary)
+
+    workloadIdentityProviderListType.member = Shapes::ShapeRef.new(shape: WorkloadIdentityProviderListEntry)
+
+    workloadIdentityReplacementValueListType.member = Shapes::ShapeRef.new(shape: stringType)
+
+    workloadIdentityTemplateSummaryListType.member = Shapes::ShapeRef.new(shape: WorkloadIdentityTemplateSummary)
+
+    workloadIdentityX509OutboundSignerListType.member = Shapes::ShapeRef.new(shape: WorkloadIdentityX509OutboundSignerDetail)
 
 
     # @api private
@@ -2889,6 +3386,47 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
+      api.add_operation(:create_workload_identity_provider, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateWorkloadIdentityProvider"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateWorkloadIdentityProviderRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateWorkloadIdentityProviderResponse)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: EntityAlreadyExistsException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:create_workload_identity_provider_outbound_signer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateWorkloadIdentityProviderOutboundSigner"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateWorkloadIdentityProviderOutboundSignerRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateWorkloadIdentityProviderOutboundSignerResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: EntityAlreadyExistsException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:create_workload_identity_template, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateWorkloadIdentityTemplate"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateWorkloadIdentityTemplateRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateWorkloadIdentityTemplateResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: MalformedPolicyDocumentException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: EntityAlreadyExistsException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+      end)
+
       api.add_operation(:deactivate_mfa_device, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeactivateMFADevice"
         o.http_method = "POST"
@@ -2991,6 +3529,7 @@ module Aws::IAM
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
         o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
         o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
@@ -3066,6 +3605,7 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
@@ -3169,6 +3709,67 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
       end)
 
+      api.add_operation(:delete_workload_identity_provider, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteWorkloadIdentityProvider"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteWorkloadIdentityProviderRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteWorkloadIdentityProviderResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: DeleteConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:delete_workload_identity_provider_outbound_signer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteWorkloadIdentityProviderOutboundSigner"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteWorkloadIdentityProviderOutboundSignerRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteWorkloadIdentityProviderOutboundSignerResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:delete_workload_identity_provider_resource_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteWorkloadIdentityProviderResourcePolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteWorkloadIdentityProviderResourcePolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteWorkloadIdentityProviderResourcePolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:delete_workload_identity_template, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteWorkloadIdentityTemplate"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteWorkloadIdentityTemplateRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteWorkloadIdentityTemplateResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:delete_workload_identity_template_attestation_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteWorkloadIdentityTemplateAttestationPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteWorkloadIdentityTemplateAttestationPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteWorkloadIdentityTemplateAttestationPolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
       api.add_operation(:detach_group_policy, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DetachGroupPolicy"
         o.http_method = "POST"
@@ -3206,6 +3807,20 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
+      api.add_operation(:disable_organization_level_resources, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisableOrganizationLevelResources"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisableOrganizationLevelResourcesRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisableOrganizationLevelResourcesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceAccessNotEnabledException)
+        o.errors << Shapes::ShapeRef.new(shape: OrganizationNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: OrganizationNotInAllFeaturesModeException)
+        o.errors << Shapes::ShapeRef.new(shape: CallerIsNotManagementAccountException)
+        o.errors << Shapes::ShapeRef.new(shape: OrganizationLevelResourcesExistException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
       api.add_operation(:disable_organizations_root_credentials_management, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DisableOrganizationsRootCredentialsManagement"
         o.http_method = "POST"
@@ -3239,6 +3854,18 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: FeatureDisabledException)
       end)
 
+      api.add_operation(:disable_workload_identity_provider_outbound_signer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisableWorkloadIdentityProviderOutboundSigner"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisableWorkloadIdentityProviderOutboundSignerRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisableWorkloadIdentityProviderOutboundSignerResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
       api.add_operation(:enable_mfa_device, Seahorse::Model::Operation.new.tap do |o|
         o.name = "EnableMFADevice"
         o.http_method = "POST"
@@ -3252,6 +3879,19 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+      end)
+
+      api.add_operation(:enable_organization_level_resources, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "EnableOrganizationLevelResources"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: EnableOrganizationLevelResourcesRequest)
+        o.output = Shapes::ShapeRef.new(shape: EnableOrganizationLevelResourcesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceAccessNotEnabledException)
+        o.errors << Shapes::ShapeRef.new(shape: OrganizationNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: OrganizationNotInAllFeaturesModeException)
+        o.errors << Shapes::ShapeRef.new(shape: CallerIsNotManagementAccountException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
       api.add_operation(:enable_organizations_root_credentials_management, Seahorse::Model::Operation.new.tap do |o|
@@ -3287,6 +3927,18 @@ module Aws::IAM
         o.input = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
         o.output = Shapes::ShapeRef.new(shape: EnableOutboundWebIdentityFederationResponse)
         o.errors << Shapes::ShapeRef.new(shape: FeatureEnabledException)
+      end)
+
+      api.add_operation(:enable_workload_identity_provider_outbound_signer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "EnableWorkloadIdentityProviderOutboundSigner"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: EnableWorkloadIdentityProviderOutboundSignerRequest)
+        o.output = Shapes::ShapeRef.new(shape: EnableWorkloadIdentityProviderOutboundSignerResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
       api.add_operation(:generate_credential_report, Seahorse::Model::Operation.new.tap do |o|
@@ -3640,6 +4292,61 @@ module Aws::IAM
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: GetUserPolicyRequest)
         o.output = Shapes::ShapeRef.new(shape: GetUserPolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:get_workload_identity_provider, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetWorkloadIdentityProvider"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetWorkloadIdentityProviderRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetWorkloadIdentityProviderResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:get_workload_identity_provider_deletion_status, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetWorkloadIdentityProviderDeletionStatus"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetWorkloadIdentityProviderDeletionStatusRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetWorkloadIdentityProviderDeletionStatusResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:get_workload_identity_provider_resource_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetWorkloadIdentityProviderResourcePolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetWorkloadIdentityProviderResourcePolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetWorkloadIdentityProviderResourcePolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:get_workload_identity_template, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetWorkloadIdentityTemplate"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetWorkloadIdentityTemplateRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetWorkloadIdentityTemplateResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:get_workload_identity_template_attestation_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetWorkloadIdentityTemplateAttestationPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetWorkloadIdentityTemplateAttestationPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetWorkloadIdentityTemplateAttestationPolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
         o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
@@ -4214,6 +4921,95 @@ module Aws::IAM
         )
       end)
 
+      api.add_operation(:list_workload_identity_provider_outbound_signers, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListWorkloadIdentityProviderOutboundSigners"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListWorkloadIdentityProviderOutboundSignersRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListWorkloadIdentityProviderOutboundSignersResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+        o[:pager] = Aws::Pager.new(
+          more_results: "is_truncated",
+          limit_key: "max_items",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
+      api.add_operation(:list_workload_identity_provider_tags, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListWorkloadIdentityProviderTags"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListWorkloadIdentityProviderTagsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListWorkloadIdentityProviderTagsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+        o[:pager] = Aws::Pager.new(
+          more_results: "is_truncated",
+          limit_key: "max_items",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
+      api.add_operation(:list_workload_identity_providers, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListWorkloadIdentityProviders"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListWorkloadIdentityProvidersRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListWorkloadIdentityProvidersResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+        o[:pager] = Aws::Pager.new(
+          more_results: "is_truncated",
+          limit_key: "max_items",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
+      api.add_operation(:list_workload_identity_template_tags, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListWorkloadIdentityTemplateTags"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListWorkloadIdentityTemplateTagsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListWorkloadIdentityTemplateTagsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+        o[:pager] = Aws::Pager.new(
+          more_results: "is_truncated",
+          limit_key: "max_items",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
+      api.add_operation(:list_workload_identity_templates, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListWorkloadIdentityTemplates"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListWorkloadIdentityTemplatesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListWorkloadIdentityTemplatesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+        o[:pager] = Aws::Pager.new(
+          more_results: "is_truncated",
+          limit_key: "max_items",
+          tokens: {
+            "marker" => "marker"
+          }
+        )
+      end)
+
       api.add_operation(:put_account_properties, Seahorse::Model::Operation.new.tap do |o|
         o.name = "PutAccountProperties"
         o.http_method = "POST"
@@ -4284,6 +5080,34 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: MalformedPolicyDocumentException)
         o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:put_workload_identity_provider_resource_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutWorkloadIdentityProviderResourcePolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: PutWorkloadIdentityProviderResourcePolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: PutWorkloadIdentityProviderResourcePolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: MalformedPolicyDocumentException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:put_workload_identity_template_attestation_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutWorkloadIdentityTemplateAttestationPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: PutWorkloadIdentityTemplateAttestationPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: PutWorkloadIdentityTemplateAttestationPolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: MalformedPolicyDocumentException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
@@ -4528,6 +5352,32 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
+      api.add_operation(:tag_workload_identity_provider, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "TagWorkloadIdentityProvider"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: TagWorkloadIdentityProviderRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:tag_workload_identity_template, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "TagWorkloadIdentityTemplate"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: TagWorkloadIdentityTemplateRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
       api.add_operation(:untag_instance_profile, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UntagInstanceProfile"
         o.http_method = "POST"
@@ -4622,6 +5472,30 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
+      api.add_operation(:untag_workload_identity_provider, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UntagWorkloadIdentityProvider"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UntagWorkloadIdentityProviderRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:untag_workload_identity_template, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UntagWorkloadIdentityTemplate"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UntagWorkloadIdentityTemplateRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
       api.add_operation(:update_access_key, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UpdateAccessKey"
         o.http_method = "POST"
@@ -4693,6 +5567,19 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
         o.errors << Shapes::ShapeRef.new(shape: PasswordPolicyViolationException)
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:update_open_id_connect_provider, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateOpenIDConnectProvider"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UpdateOpenIDConnectProviderRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
@@ -4716,6 +5603,7 @@ module Aws::IAM
         o.output = Shapes::ShapeRef.new(shape: UpdateRoleResponse)
         o.errors << Shapes::ShapeRef.new(shape: UnmodifiableEntityException)
         o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)
 
@@ -4796,6 +5684,19 @@ module Aws::IAM
         o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: EntityAlreadyExistsException)
         o.errors << Shapes::ShapeRef.new(shape: EntityTemporarilyUnmodifiableException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
+      end)
+
+      api.add_operation(:update_workload_identity_provider_outbound_signer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateWorkloadIdentityProviderOutboundSigner"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UpdateWorkloadIdentityProviderOutboundSignerRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateWorkloadIdentityProviderOutboundSignerResponse)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchEntityException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceFailureException)
       end)

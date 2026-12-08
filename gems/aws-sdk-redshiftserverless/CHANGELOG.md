@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.90.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.89.0 (2026-12-01)
+------------------
+
+* Feature - Added support for Amazon Redshift Serverless with express configuration. Use GetExpressConfiguration and UpdateExpressConfiguration to manage its settings, and CreateRoleAssociation, DeleteRoleAssociation, and ListRoleAssociations to grant system-defined roles.
+
+1.88.0 (2026-11-29)
+------------------
+
+* Feature - Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+
+1.87.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.86.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.85.0 (2026-11-11)
 ------------------
 

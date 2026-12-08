@@ -451,7 +451,12 @@ module Aws
                                              ?tags: Hash[::String, ::String],
                                              ?disable_session_tags: bool,
                                              ?target_role_arn: ::String,
-                                             ?policy: ::String
+                                             ?policy: ::String,
+                                             ?workload_identity_config: {
+                                               enabled: bool?,
+                                               template_arn: ::String?,
+                                               provider_arn: ::String?
+                                             }
                                            ) -> _CreatePodIdentityAssociationResponseSuccess
                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePodIdentityAssociationResponseSuccess
 
@@ -1289,7 +1294,12 @@ module Aws
                                              ?client_request_token: ::String,
                                              ?disable_session_tags: bool,
                                              ?target_role_arn: ::String,
-                                             ?policy: ::String
+                                             ?policy: ::String,
+                                             ?workload_identity_config: {
+                                               enabled: bool?,
+                                               template_arn: ::String?,
+                                               provider_arn: ::String?
+                                             }
                                            ) -> _UpdatePodIdentityAssociationResponseSuccess
                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePodIdentityAssociationResponseSuccess
 

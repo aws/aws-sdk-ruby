@@ -1,6 +1,88 @@
 Unreleased Changes
 ------------------
 
+1.1317.0 (2026-12-07)
+------------------
+
+* Feature - Updated the partitions source data that determines the AWS service regions and endpoints.
+
+1.1316.0 (2026-12-04)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::PartnerCentralAnalytics`.
+
+1.1315.0 (2026-12-01)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::Context`.
+
+* Feature - Added support for enumerating regions for `Aws::Assurance`.
+
+1.1314.0 (2026-12-01)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::AmplifyGen3`.
+
+1.1313.0 (2026-11-29)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::CredentialBrokerControl`.
+
+* Feature - Added support for enumerating regions for `Aws::CredentialBroker`.
+
+* Feature - Added support for enumerating regions for `Aws::CloudExtensions`.
+
+* Feature - Added support for enumerating regions for `Aws::BackupExternal`.
+
+* Feature - Added support for enumerating regions for `Aws::AppMonetization`.
+
+* Feature - Added support for enumerating regions for `Aws::AppConfigCloudExtension`.
+
+1.1312.0 (2026-11-25)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::ELBProxy`.
+
+1.1311.0 (2026-11-23)
+------------------
+
+* Feature - Updated the partitions source data that determines the AWS service regions and endpoints.
+
+1.1310.0 (2026-11-20)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::SageMakerGatewayRuntime`.
+
+* Feature - Added support for enumerating regions for `Aws::Payments`.
+
+* Feature - Added support for enumerating regions for `Aws::AgentDiscovery`.
+
+* Feature - Added support for enumerating regions for `Aws::APIPortal`.
+
+1.1309.0 (2026-11-19)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::PartnerCentralMarketing`.
+
+1.1308.0 (2026-11-18)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::AbuseSignal`.
+
+1.1307.0 (2026-11-17)
+------------------
+
+* Feature - Updated the partitions source data that determines the AWS service regions and endpoints.
+
+1.1306.0 (2026-11-16)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::SageMakerInferenceRouterRuntime`.
+
+* Feature - Added support for enumerating regions for `Aws::OpenSearchMemory`.
+
+* Feature - Added support for enumerating regions for `Aws::ConnectScheduling`.
+
 1.1305.0 (2026-11-11)
 ------------------
 

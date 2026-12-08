@@ -89,6 +89,11 @@ module Aws::S3Tables
       SENSITIVE: []
     end
 
+    class DeleteStorageLensConfigurationRequest
+      attr_accessor storage_lens_id: ::String
+      SENSITIVE: []
+    end
+
     class DeleteTableBucketEncryptionRequest
       attr_accessor table_bucket_arn: ::String
       SENSITIVE: []
@@ -149,6 +154,14 @@ module Aws::S3Tables
       SENSITIVE: []
     end
 
+    class DisassociateTableReplicationRequest
+      attr_accessor table_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DisassociateTableReplicationResponse < Aws::EmptyStructure
+    end
+
     class EncryptionConfiguration
       attr_accessor sse_algorithm: ("AES256" | "aws:kms")
       attr_accessor kms_key_arn: ::String
@@ -157,6 +170,20 @@ module Aws::S3Tables
 
     class ForbiddenException
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class GetChannelRequest
+      attr_accessor table_arn: ::String
+      attr_accessor channel_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetChannelResponse
+      attr_accessor state: ("active" | "failing")
+      attr_accessor approximate_number_of_buffered_rows: ::Integer
+      attr_accessor error_code: ("kms_key_disabled" | "kms_access_denied" | "kms_key_not_found")
+      attr_accessor error_message: ::String
       SENSITIVE: []
     end
 
@@ -173,6 +200,16 @@ module Aws::S3Tables
       attr_accessor owner_account_id: ::String
       attr_accessor namespace_id: ::String
       attr_accessor table_bucket_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetStorageLensConfigurationRequest
+      attr_accessor storage_lens_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetStorageLensConfigurationResponse
+      attr_accessor storage_lens_configuration: Types::StorageLensConfiguration
       SENSITIVE: []
     end
 
@@ -543,6 +580,17 @@ module Aws::S3Tables
       SENSITIVE: []
     end
 
+    class ListStorageLensConfigurationsRequest
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListStorageLensConfigurationsResponse
+      attr_accessor next_token: ::String
+      attr_accessor storage_lens_configurations: ::Array[Types::StorageLensConfigurationSummary]
+      SENSITIVE: []
+    end
+
     class ListTableBucketsRequest
       attr_accessor prefix: ::String
       attr_accessor continuation_token: ::String
@@ -724,6 +772,32 @@ module Aws::S3Tables
       SENSITIVE: []
     end
 
+    class PutRowsRequest
+      attr_accessor table_arn: ::String
+      attr_accessor channel_id: ::String
+      attr_accessor payload: ::String
+      attr_accessor payload_format: ("JSON" | "AVRO")
+      attr_accessor checksum_algorithm: ("CRC32" | "CRC32C" | "CRC64NVME" | "SHA1" | "SHA256")
+      SENSITIVE: []
+    end
+
+    class PutRowsResponse
+      attr_accessor accepted_rows: ::Integer
+      SENSITIVE: []
+    end
+
+    class PutStorageLensConfigurationRequest
+      attr_accessor storage_lens_id: ::String
+      attr_accessor storage_lens_configuration: Types::StorageLensConfiguration
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class PutStorageLensConfigurationResponse
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
     class PutTableBucketEncryptionRequest
       attr_accessor table_bucket_arn: ::String
       attr_accessor encryption_configuration: Types::EncryptionConfiguration
@@ -846,6 +920,16 @@ module Aws::S3Tables
       SENSITIVE: []
     end
 
+    class S3BucketDestination
+      attr_accessor format: ("CSV" | "Parquet")
+      attr_accessor output_schema_version: ("V_1")
+      attr_accessor account_id: ::String
+      attr_accessor arn: ::String
+      attr_accessor prefix: ::String
+      attr_accessor encryption: Types::EncryptionConfiguration
+      SENSITIVE: []
+    end
+
     class SchemaField
       attr_accessor id: ::Integer
       attr_accessor name: ::String
@@ -860,6 +944,11 @@ module Aws::S3Tables
       attr_accessor type: untyped
       attr_accessor required: bool
       attr_accessor doc: ::String
+      SENSITIVE: []
+    end
+
+    class ServiceUnavailableException
+      attr_accessor message: ::String
       SENSITIVE: []
     end
 
@@ -893,6 +982,55 @@ module Aws::S3Tables
 
     class StorageClassConfiguration
       attr_accessor storage_class: ("STANDARD" | "INTELLIGENT_TIERING")
+      SENSITIVE: []
+    end
+
+    class StorageLensAwsOrg
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class StorageLensConfiguration
+      attr_accessor id: ::String
+      attr_accessor advanced_metrics_categories: ::Array[("ActivityMetrics" | "MaintenanceMetrics" | "StorageMetrics")]
+      attr_accessor include: Types::StorageLensScope
+      attr_accessor exclude: Types::StorageLensScope
+      attr_accessor data_export: Types::StorageLensDataExport
+      attr_accessor is_enabled: bool
+      attr_accessor aws_org: Types::StorageLensAwsOrg
+      attr_accessor storage_lens_arn: ::String
+      SENSITIVE: []
+    end
+
+    class StorageLensConfigurationItem
+      attr_accessor is_enabled: bool
+      SENSITIVE: []
+    end
+
+    class StorageLensConfigurationSummary
+      attr_accessor home_region: ::String
+      attr_accessor id: ::String
+      attr_accessor storage_lens_arn: ::String
+      attr_accessor is_enabled: bool
+      SENSITIVE: []
+    end
+
+    class StorageLensDataExport
+      attr_accessor cloud_watch_metrics: Types::StorageLensConfigurationItem
+      attr_accessor s3_bucket_destination: Types::S3BucketDestination
+      attr_accessor storage_lens_table_destination: Types::StorageLensTableDestination
+      SENSITIVE: []
+    end
+
+    class StorageLensScope
+      attr_accessor table_buckets: ::Array[::String]
+      attr_accessor regions: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class StorageLensTableDestination
+      attr_accessor is_enabled: bool
+      attr_accessor encryption: Types::EncryptionConfiguration
       SENSITIVE: []
     end
 

@@ -214,6 +214,115 @@ module Aws::ACMPCA
       include Aws::Structure
     end
 
+    # Represents an association between a service-affiliated private
+    # certificate authority (CA) and an Amazon Web Services resource. The
+    # affiliated Amazon Web Services service uses the private CA to issue
+    # certificates for the associated resource.
+    #
+    # @!attribute [rw] certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the service-affiliated private CA.
+    #   @return [String]
+    #
+    # @!attribute [rw] associated_resource_arn
+    #   The Amazon Resource Name (ARN) of the Amazon Web Services resource
+    #   associated with the private CA.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time at which the association was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/Association AWS API Documentation
+    #
+    class Association < Struct.new(
+      :certificate_authority_arn,
+      :associated_resource_arn,
+      :created_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the primary CA to replicate. This
+    #   must be of the form:
+    #
+    #   `arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+    #   `
+    #   @return [String]
+    #
+    # @!attribute [rw] replicas
+    #   The replicas to create, one entry for each replica Region. You can
+    #   specify up to 20 entries.
+    #   @return [Array<Types::BatchCreateCertificateAuthorityReplicaRequestEntry>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/BatchCreateCertificateAuthorityReplicaRequest AWS API Documentation
+    #
+    class BatchCreateCertificateAuthorityReplicaRequest < Struct.new(
+      :certificate_authority_arn,
+      :replicas)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a replica to create in a
+    # [BatchCreateCertificateAuthorityReplica][1] request.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/privateca/latest/APIReference/API_BatchCreateCertificateAuthorityReplica.html
+    #
+    # @!attribute [rw] replica_region
+    #   The Amazon Web Services Region in which to create the replica.
+    #   Specify a Region other than the Region of the primary CA. If the
+    #   Region is an opt-in Region, you must enable it for your account
+    #   first.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The key-value pairs to attach to the replica. You can attach up to
+    #   50 tags to a private CA. Amazon Web Services Private CA doesn't
+    #   copy the tags of the primary CA to the replica.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] idempotency_token
+    #   A unique, case-sensitive string that ensures the
+    #   `BatchCreateCertificateAuthorityReplica` request for this Region
+    #   completes no more than one time. If this token matches a previous
+    #   request, Amazon Web Services Private CA returns the same replica
+    #   instead of creating another one.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/BatchCreateCertificateAuthorityReplicaRequestEntry AWS API Documentation
+    #
+    class BatchCreateCertificateAuthorityReplicaRequestEntry < Struct.new(
+      :replica_region,
+      :tags,
+      :idempotency_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] successful
+    #   The replicas that Amazon Web Services Private CA started to create.
+    #   A new replica has the status `CREATING`. If you retry an entry with
+    #   the same idempotency token, Amazon Web Services Private CA returns
+    #   the replica from the original request.
+    #   @return [Array<Types::Replica>]
+    #
+    # @!attribute [rw] failed
+    #   The replica Regions where the request failed, with the reason for
+    #   each failure.
+    #   @return [Array<Types::FailedReplica>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/BatchCreateCertificateAuthorityReplicaResponse AWS API Documentation
+    #
+    class BatchCreateCertificateAuthorityReplicaResponse < Struct.new(
+      :successful,
+      :failed)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains information about your private certificate authority (CA).
     # Your private CA can issue and revoke X.509 digital certificates.
     # Digital certificates verify that the entity named in the certificate
@@ -318,12 +427,28 @@ module Aws::ACMPCA
     #
     # @!attribute [rw] usage_mode
     #   Specifies whether the CA issues general-purpose certificates that
-    #   typically require a revocation mechanism, or short-lived
-    #   certificates that may optionally omit revocation because they expire
-    #   quickly. Short-lived certificate validity is limited to seven days.
+    #   typically require a revocation mechanism, short-lived certificates
+    #   that might omit revocation because they expire quickly, or
+    #   certificates that only an affiliated Amazon Web Services service can
+    #   issue. Short-lived certificate validity is limited to seven days.
+    #   For `SERVICE_AFFILIATED`, you must also specify
+    #   `ServiceAffiliation`.
+    #
+    #   You can't change the usage mode after you create the CA.
     #
     #   The default value is GENERAL\_PURPOSE.
     #   @return [String]
+    #
+    # @!attribute [rw] service_affiliation
+    #   Service-affiliation details for the CA. Present only when the CA is
+    #   service-affiliated.
+    #   @return [Types::ServiceAffiliation]
+    #
+    # @!attribute [rw] multi_region_configuration
+    #   The multi-Region configuration of the private CA. This field is
+    #   present only when the private CA is the primary or a replica of a
+    #   multi-Region CA.
+    #   @return [Types::MultiRegionConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CertificateAuthority AWS API Documentation
     #
@@ -342,7 +467,9 @@ module Aws::ACMPCA
       :revocation_configuration,
       :restorable_until,
       :key_storage_security_standard,
-      :usage_mode)
+      :usage_mode,
+      :service_affiliation,
+      :multi_region_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -423,6 +550,44 @@ module Aws::ACMPCA
       include Aws::Structure
     end
 
+    # The request was rejected because it conflicts with the current state
+    # of the specified resource.
+    #
+    # @!attribute [rw] message
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_id
+    #   The identifier of the resource involved in the conflict.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ConflictException AWS API Documentation
+    #
+    class ConflictException < Struct.new(
+      :message,
+      :resource_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the service-affiliated private CA
+    #   to associate the resource with.
+    #   @return [String]
+    #
+    # @!attribute [rw] associated_resource_arn
+    #   The Amazon Resource Name (ARN) of the Amazon Web Services resource
+    #   to associate with the private CA.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityAssociationRequest AWS API Documentation
+    #
+    class CreateCertificateAuthorityAssociationRequest < Struct.new(
+      :certificate_authority_arn,
+      :associated_resource_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] certificate_authority_arn
     #   The Amazon Resource Name (ARN) of the CA to be audited. This is of
     #   the form:
@@ -464,6 +629,66 @@ module Aws::ACMPCA
     class CreateCertificateAuthorityAuditReportResponse < Struct.new(
       :audit_report_id,
       :s3_key)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the primary CA to replicate. This
+    #   must be of the form:
+    #
+    #   `arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+    #   `
+    #   @return [String]
+    #
+    # @!attribute [rw] replica_region
+    #   The Amazon Web Services Region in which to create the replica.
+    #   Specify a Region other than the Region of the primary CA. If the
+    #   Region is an opt-in Region, you must enable it for your account
+    #   first.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The key-value pairs to attach to the replica. You can attach up to
+    #   50 tags to a private CA. Amazon Web Services Private CA doesn't
+    #   copy the tags of the primary CA to the replica.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] idempotency_token
+    #   A unique, case-sensitive string that ensures the request completes
+    #   no more than one time. If this token matches a previous request,
+    #   Amazon Web Services Private CA returns the same replica instead of
+    #   creating another one.
+    #
+    #   If you don't specify an idempotency token, the Amazon Web Services
+    #   SDK generates one for you.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityReplicaRequest AWS API Documentation
+    #
+    class CreateCertificateAuthorityReplicaRequest < Struct.new(
+      :certificate_authority_arn,
+      :replica_region,
+      :tags,
+      :idempotency_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] replica
+    #   The replica that Amazon Web Services Private CA started to create. A
+    #   new replica has the status `CREATING`. If you retry the request with
+    #   the same idempotency token, Amazon Web Services Private CA returns
+    #   the replica from the original request.
+    #   @return [Types::Replica]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityReplicaResponse AWS API Documentation
+    #
+    class CreateCertificateAuthorityReplicaResponse < Struct.new(
+      :replica)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -561,12 +786,24 @@ module Aws::ACMPCA
     #
     # @!attribute [rw] usage_mode
     #   Specifies whether the CA issues general-purpose certificates that
-    #   typically require a revocation mechanism, or short-lived
-    #   certificates that may optionally omit revocation because they expire
-    #   quickly. Short-lived certificate validity is limited to seven days.
+    #   typically require a revocation mechanism, short-lived certificates
+    #   that might omit revocation because they expire quickly, or
+    #   certificates that only an affiliated Amazon Web Services service can
+    #   issue. Short-lived certificate validity is limited to seven days.
+    #   For `SERVICE_AFFILIATED`, you must also specify
+    #   `ServiceAffiliation`.
+    #
+    #   You can't change the usage mode after you create the CA.
     #
     #   The default value is GENERAL\_PURPOSE.
     #   @return [String]
+    #
+    # @!attribute [rw] service_affiliation
+    #   Specifies the Amazon Web Services service that can issue
+    #   certificates from the new private CA. Specify this parameter when
+    #   you set `UsageMode` to `SERVICE_AFFILIATED`. You can't change the
+    #   service affiliation after you create the CA.
+    #   @return [Types::ServiceAffiliation]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityRequest AWS API Documentation
     #
@@ -577,7 +814,8 @@ module Aws::ACMPCA
       :idempotency_token,
       :key_storage_security_standard,
       :tags,
-      :usage_mode)
+      :usage_mode,
+      :service_affiliation)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -975,6 +1213,25 @@ module Aws::ACMPCA
     end
 
     # @!attribute [rw] certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the service-affiliated private CA
+    #   whose association you want to remove.
+    #   @return [String]
+    #
+    # @!attribute [rw] associated_resource_arn
+    #   The Amazon Resource Name (ARN) of the associated Amazon Web Services
+    #   resource to remove.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/DeleteCertificateAuthorityAssociationRequest AWS API Documentation
+    #
+    class DeleteCertificateAuthorityAssociationRequest < Struct.new(
+      :certificate_authority_arn,
+      :associated_resource_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] certificate_authority_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateCertificateAuthority][1]. This must have the following form:
     #
@@ -1253,6 +1510,55 @@ module Aws::ACMPCA
       :key_usage,
       :subject_alternative_names,
       :custom_extensions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a replica Region where a
+    # [BatchCreateCertificateAuthorityReplica][1] request failed.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/privateca/latest/APIReference/API_BatchCreateCertificateAuthorityReplica.html
+    #
+    # @!attribute [rw] region
+    #   The replica Region where the request failed.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_reason
+    #   The reason Amazon Web Services Private CA could not create the
+    #   replica. Valid values:
+    #
+    #   * `CONFLICT` – The Region already has a replica of the CA. You
+    #     don't need to retry this Region.
+    #
+    #   * `INVALID_TAG` – A tag for the replica is not valid. Fix the tag,
+    #     and then retry the Region.
+    #
+    #   * `LIMIT_EXCEEDED` – The Region is at its quota for CAs. Delete a CA
+    #     in the Region or request a quota increase, and then retry the
+    #     Region.
+    #
+    #   * `OTHER` – The request failed for another reason. For details, see
+    #     `Message`.
+    #
+    #   * `REQUEST_IN_PROGRESS` – An earlier request with the same
+    #     idempotency token hasn't finished. Retry the Region later.
+    #
+    #   * `REQUEST_TIMED_OUT` – The request for the Region didn't finish in
+    #     time. Retry the Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A description of the failure.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/FailedReplica AWS API Documentation
+    #
+    class FailedReplica < Struct.new(
+      :region,
+      :failure_reason,
+      :message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1753,6 +2059,14 @@ module Aws::ACMPCA
     #   certificates.
     #   @return [String]
     #
+    # @!attribute [rw] return_values
+    #   Specifies what the response contains. With `ARN`, the default, the
+    #   response contains only the ARN of the issued certificate. With
+    #   `CERTIFICATE`, the response also contains the issued certificate and
+    #   its certificate chain. To use `CERTIFICATE`, you must have the
+    #   `acm-pca:GetCertificate` permission on the private CA.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/IssueCertificateRequest AWS API Documentation
     #
     class IssueCertificateRequest < Struct.new(
@@ -1763,7 +2077,8 @@ module Aws::ACMPCA
       :template_arn,
       :validity,
       :validity_not_before,
-      :idempotency_token)
+      :idempotency_token,
+      :return_values)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1776,10 +2091,23 @@ module Aws::ACMPCA
     #   `
     #   @return [String]
     #
+    # @!attribute [rw] certificate
+    #   The base64 PEM-encoded issued certificate. This field is present
+    #   only when the `ReturnValues` parameter is `CERTIFICATE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] certificate_chain
+    #   The base64 PEM-encoded certificate chain that chains up to the root
+    #   CA certificate. This field is present only when the `ReturnValues`
+    #   parameter is `CERTIFICATE`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/IssueCertificateResponse AWS API Documentation
     #
     class IssueCertificateResponse < Struct.new(
-      :certificate_arn)
+      :certificate_arn,
+      :certificate,
+      :certificate_chain)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1901,6 +2229,111 @@ module Aws::ACMPCA
     class ListCertificateAuthoritiesResponse < Struct.new(
       :next_token,
       :certificate_authorities)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   Use this parameter when paginating results to specify the maximum
+    #   number of associations to return in the response on each page. If
+    #   additional associations exist beyond the number you specify, the
+    #   `NextToken` element is sent in the response. Use this `NextToken`
+    #   value in a subsequent request to retrieve additional associations.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   Use this parameter when paginating results in a subsequent request
+    #   after you receive a response with truncated results. Set it to the
+    #   value of the `NextToken` parameter from the response you just
+    #   received.
+    #   @return [String]
+    #
+    # @!attribute [rw] certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the service-affiliated private CA
+    #   whose associations you want to list.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityAssociationsRequest AWS API Documentation
+    #
+    class ListCertificateAuthorityAssociationsRequest < Struct.new(
+      :max_results,
+      :next_token,
+      :certificate_authority_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] next_token
+    #   When the list is truncated, this value is present and should be used
+    #   for the `NextToken` parameter in a subsequent pagination request.
+    #   @return [String]
+    #
+    # @!attribute [rw] associations
+    #   Summary information about each Amazon Web Services resource
+    #   associated with the private CA.
+    #   @return [Array<Types::Association>]
+    #
+    # @!attribute [rw] service_affiliation
+    #   Service-affiliation details for the CA whose associations are
+    #   listed. Present only when the CA is service-affiliated.
+    #   @return [Types::ServiceAffiliation]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityAssociationsResponse AWS API Documentation
+    #
+    class ListCertificateAuthorityAssociationsResponse < Struct.new(
+      :next_token,
+      :associations,
+      :service_affiliation)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of replicas to return on each page. If more
+    #   replicas exist, the response includes a `NextToken` value that you
+    #   can use in a subsequent request to retrieve them.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   Use this parameter when paginating results in a subsequent request
+    #   after you receive a response with truncated results. Set it to the
+    #   value of the `NextToken` parameter from the response you just
+    #   received.
+    #   @return [String]
+    #
+    # @!attribute [rw] certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the primary CA whose replicas you
+    #   want to list. This must be of the form:
+    #
+    #   `arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+    #   `
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityReplicasRequest AWS API Documentation
+    #
+    class ListCertificateAuthorityReplicasRequest < Struct.new(
+      :max_results,
+      :next_token,
+      :certificate_authority_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] next_token
+    #   When the list is truncated, the response includes this value. To
+    #   retrieve the next page, pass it as the `NextToken` parameter in a
+    #   subsequent request.
+    #   @return [String]
+    #
+    # @!attribute [rw] replicas
+    #   Summary information about each replica of the primary CA.
+    #   @return [Array<Types::Replica>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityReplicasResponse AWS API Documentation
+    #
+    class ListCertificateAuthorityReplicasResponse < Struct.new(
+      :next_token,
+      :replicas)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2054,6 +2487,22 @@ module Aws::ACMPCA
     #
     class MalformedCertificateException < Struct.new(
       :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about the role of a private CA in a multi-Region
+    # CA.
+    #
+    # @!attribute [rw] multi_region_type
+    #   Whether the private CA is the primary (`PRIMARY`) or a replica
+    #   (`REPLICA`) of a multi-Region CA.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/MultiRegionConfiguration AWS API Documentation
+    #
+    class MultiRegionConfiguration < Struct.new(
+      :multi_region_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2299,6 +2748,47 @@ module Aws::ACMPCA
       include Aws::Structure
     end
 
+    # Contains information about a replica of a multi-Region private
+    # certificate authority (CA).
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the replica.
+    #   @return [String]
+    #
+    # @!attribute [rw] region
+    #   The Amazon Web Services Region of the replica.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the replica. Valid values:
+    #
+    #   * `CREATING` – Amazon Web Services Private CA is creating the
+    #     replica.
+    #
+    #   * `ACTIVE` – The replica is active.
+    #
+    #   * `DISABLED` – The replica is disabled.
+    #
+    #   * `FAILED` – Amazon Web Services Private CA could not create the
+    #     replica. For the cause, see `FailureReason`.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_reason
+    #   The reason Amazon Web Services Private CA could not create the
+    #   replica.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/Replica AWS API Documentation
+    #
+    class Replica < Struct.new(
+      :arn,
+      :region,
+      :status,
+      :failure_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Your request has already been completed.
     #
     # @!attribute [rw] message
@@ -2333,6 +2823,20 @@ module Aws::ACMPCA
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/RequestInProgressException AWS API Documentation
     #
     class RequestInProgressException < Struct.new(
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The requested resource can not be deleted or modified because it is
+    # currently in use.
+    #
+    # @!attribute [rw] message
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ResourceInUseException AWS API Documentation
+    #
+    class ResourceInUseException < Struct.new(
       :message)
       SENSITIVE = []
       include Aws::Structure
@@ -2453,6 +2957,25 @@ module Aws::ACMPCA
       :certificate_authority_arn,
       :certificate_serial,
       :revocation_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains service-affiliation details, such as the affiliated Amazon
+    # Web Services service code, for a service-affiliated private
+    # certificate authority (CA). Only the Amazon Web Services service that
+    # the CA is affiliated with can issue certificates from it. This field
+    # is present only for service-affiliated CAs.
+    #
+    # @!attribute [rw] service_affiliation_code
+    #   A code identifying the Amazon Web Services service that the private
+    #   CA is affiliated with.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ServiceAffiliation AWS API Documentation
+    #
+    class ServiceAffiliation < Struct.new(
+      :service_affiliation_code)
       SENSITIVE = []
       include Aws::Structure
     end

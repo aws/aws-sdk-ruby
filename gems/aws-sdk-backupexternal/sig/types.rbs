@@ -1,0 +1,954 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::BackupExternal
+  module Types
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ApplianceListMember
+      attr_accessor appliance_arn: ::String
+      attr_accessor appliance_name: ::String
+      attr_accessor environment_type: ("EC2" | "VMWARE")
+      attr_accessor appliance_management_status: ("PENDING" | "AVAILABLE" | "DELETING" | "DELETED" | "UPDATING" | "DELETE_FAILED" | "DISCONNECTED" | "SUSPENDED")
+      attr_accessor appliance_operation_mode: ("PENDING" | "RUNNING" | "PAUSED")
+      attr_accessor health_status: ("UNKNOWN" | "HEALTHY" | "WARNING" | "CRITICAL")
+      attr_accessor notifications: ::Array[Types::Notification]
+      attr_accessor created_at: ::Time
+      attr_accessor deleted_at: ::Time
+      attr_accessor patched_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ApplianceNetworkConfigurationForCreate
+      attr_accessor subnet_gateway: ::String
+      attr_accessor subnet_mask: ::String
+      attr_accessor dns_servers: ::Array[::String]
+      attr_accessor ntp_servers: ::Array[::String]
+      attr_accessor domain_name: ::String
+      attr_accessor search_domains: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class ApplianceNetworkConfigurationForGetAppliance
+      attr_accessor domain_name: ::String
+      attr_accessor search_domains: ::Array[::String]
+      attr_accessor dns_servers: ::Array[::String]
+      attr_accessor ntp_servers: ::Array[::String]
+      attr_accessor subnet_gateway: ::String
+      attr_accessor subnet_mask: ::String
+      SENSITIVE: []
+    end
+
+    class ApplianceNetworkConfigurationForUpdate
+      attr_accessor domain_name: ::String
+      attr_accessor search_domains: ::Array[::String]
+      attr_accessor dns_servers: ::Array[::String]
+      attr_accessor ntp_servers: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class ApplianceNodeListMember
+      attr_accessor appliance_arn: ::String
+      attr_accessor node_arn: ::String
+      attr_accessor ip_address: ::String
+      attr_accessor environment_type: ("EC2" | "VMWARE")
+      attr_accessor node_management_status: ("PENDING_VERIFICATION" | "PENDING_NODE_ADDITION" | "AVAILABLE" | "FAILED" | "UPDATING" | "DELETING" | "DELETED")
+      attr_accessor health_status: ("UNKNOWN" | "HEALTHY" | "WARNING" | "CRITICAL")
+      attr_accessor notifications: ::Array[Types::Notification]
+      attr_accessor created_at: ::Time
+      attr_accessor deleted_at: ::Time
+      attr_accessor software_version: ::String
+      SENSITIVE: []
+    end
+
+    class AssociateDiskInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor node_arn: ::String
+      attr_accessor disk_identifier: ::String
+      attr_accessor disk_type: ("DATA" | "METADATA")
+      SENSITIVE: []
+    end
+
+    class AssociateDiskOutput < Aws::EmptyStructure
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class CreateApplianceInput
+      attr_accessor appliance_name: ::String
+      attr_accessor environment_type: ("EC2" | "VMWARE")
+      attr_accessor appliance_iam_role_arn: ::String
+      attr_accessor node_fault_tolerance: ::Integer
+      attr_accessor network_configuration: Types::ApplianceNetworkConfigurationForCreate
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateApplianceOutput
+      attr_accessor appliance_arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor image: ::String
+      attr_accessor aws_ova_image_root_certificate_download_url: ::String
+      attr_accessor activation_token: ::String
+      attr_accessor activation_token_expires_at: ::Time
+      SENSITIVE: [:image, :aws_ova_image_root_certificate_download_url, :activation_token]
+    end
+
+    class CreateResourceProviderInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor client_token: ::String
+      attr_accessor name: ::String
+      attr_accessor provider_configuration: Types::ResourceProviderConfiguration
+      attr_accessor provider_type: ("MSSQL_SERVER" | "NAS_SHARE" | "ORACLEDB_SERVER" | "ORACLEDB_CLUSTER" | "SERVER_HOST" | "VMWARE_ESXI" | "VMWARE_VCENTER")
+      attr_accessor secret_configuration_arn: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor target_configuration: Types::ResourceTargetConfigurations
+      attr_accessor target_tags_on_create: ::Hash[::String, ::String]
+      attr_accessor target_tag_keys_to_sync: ::Array[::String]
+      attr_accessor auto_delete_not_found_targets_after_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class CreateResourceProviderOutput
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteApplianceInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor force: bool
+      SENSITIVE: []
+    end
+
+    class DeleteApplianceOutput
+      attr_accessor appliance_arn: ::String
+      attr_accessor appliance_management_status: ("PENDING" | "AVAILABLE" | "DELETING" | "DELETED" | "UPDATING" | "DELETE_FAILED" | "DISCONNECTED" | "SUSPENDED")
+      SENSITIVE: []
+    end
+
+    class DeleteNodeInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor node_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteNodeOutput
+      attr_accessor appliance_arn: ::String
+      attr_accessor node_arn: ::String
+      attr_accessor node_management_status: ("PENDING_VERIFICATION" | "PENDING_NODE_ADDITION" | "AVAILABLE" | "FAILED" | "UPDATING" | "DELETING" | "DELETED")
+      SENSITIVE: []
+    end
+
+    class DeleteResourceProviderInput
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteResourceProviderOutput < Aws::EmptyStructure
+    end
+
+    class DeleteResourceTargetInput
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteResourceTargetOutput < Aws::EmptyStructure
+    end
+
+    class GetActivationCredentialsInput
+      attr_accessor appliance_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetActivationCredentialsOutput
+      attr_accessor image: ::String
+      attr_accessor aws_ova_image_root_certificate_download_url: ::String
+      attr_accessor activation_token_expires_at: ::Time
+      attr_accessor activation_token: ::String
+      SENSITIVE: [:image, :aws_ova_image_root_certificate_download_url, :activation_token]
+    end
+
+    class GetAgentDownloadInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor platform: ("WINDOWS" | "LINUX_RPM" | "LINUX_SUSE_RPM" | "LINUX_DEB" | "LINUX_SCRIPT")
+      SENSITIVE: []
+    end
+
+    class GetAgentDownloadOutput
+      attr_accessor agent_download_url: ::String
+      attr_accessor agent_version: ::String
+      attr_accessor signing_certificate_download_url: ::String
+      attr_accessor agent_certificate_bundle_download_url: ::String
+      SENSITIVE: [:agent_download_url, :signing_certificate_download_url, :agent_certificate_bundle_download_url]
+    end
+
+    class GetAgentUpgradeSettingsInput
+      attr_accessor appliance_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetAgentUpgradeSettingsOutput
+      attr_accessor enable_auto_upgrade: bool
+      attr_accessor start_hour_utc: ::Integer
+      attr_accessor end_hour_utc: ::Integer
+      SENSITIVE: []
+    end
+
+    class GetApplianceInput
+      attr_accessor appliance_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetApplianceOutput
+      attr_accessor appliance_arn: ::String
+      attr_accessor appliance_name: ::String
+      attr_accessor environment_type: ("EC2" | "VMWARE")
+      attr_accessor appliance_iam_role_arn: ::String
+      attr_accessor node_fault_tolerance: ::Integer
+      attr_accessor network_configuration: Types::ApplianceNetworkConfigurationForGetAppliance
+      attr_accessor appliance_management_status: ("PENDING" | "AVAILABLE" | "DELETING" | "DELETED" | "UPDATING" | "DELETE_FAILED" | "DISCONNECTED" | "SUSPENDED")
+      attr_accessor appliance_operation_mode: ("PENDING" | "RUNNING" | "PAUSED")
+      attr_accessor health_status: ("UNKNOWN" | "HEALTHY" | "WARNING" | "CRITICAL")
+      attr_accessor notifications: ::Array[Types::Notification]
+      attr_accessor created_at: ::Time
+      attr_accessor deleted_at: ::Time
+      attr_accessor patched_at: ::Time
+      attr_accessor software_version: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class GetApplianceSizingRecommendationInput
+      attr_accessor workloads: ::Array[Types::SizingWorkload]
+      attr_accessor projection_years: ::Integer
+      attr_accessor node_fault_tolerance: ::Integer
+      attr_accessor node_type: ("EC2" | "VMWARE")
+      SENSITIVE: []
+    end
+
+    class GetApplianceSizingRecommendationOutput
+      attr_accessor projections: ::Array[Types::SizingProjection]
+      SENSITIVE: []
+    end
+
+    class GetNodeInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor node_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetNodeOutput
+      attr_accessor appliance_arn: ::String
+      attr_accessor node_arn: ::String
+      attr_accessor ip_address: ::String
+      attr_accessor environment_type: ("EC2" | "VMWARE")
+      attr_accessor node_management_status: ("PENDING_VERIFICATION" | "PENDING_NODE_ADDITION" | "AVAILABLE" | "FAILED" | "UPDATING" | "DELETING" | "DELETED")
+      attr_accessor health_status: ("UNKNOWN" | "HEALTHY" | "WARNING" | "CRITICAL")
+      attr_accessor notifications: ::Array[Types::Notification]
+      attr_accessor created_at: ::Time
+      attr_accessor deleted_at: ::Time
+      attr_accessor software_version: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class GetResourceProviderInput
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetResourceProviderOutput
+      attr_accessor agent_compliance_status: ("NON_COMPLIANT" | "UP_TO_DATE" | "UPGRADE_AVAILABLE")
+      attr_accessor agent_upgrade_status: ("PENDING" | "RUNNING" | "COMPLETED" | "FAILED")
+      attr_accessor agent_upgrade_status_message: ::String
+      attr_accessor agent_version_current: ::String
+      attr_accessor agent_version_latest: ::String
+      attr_accessor appliance_arn: ::String
+      attr_accessor arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor last_sync_started_at: ::Time
+      attr_accessor last_sync_completed_at: ::Time
+      attr_accessor name: ::String
+      attr_accessor provider_configuration: Types::ResourceProviderConfiguration
+      attr_accessor provider_metadata: Types::ResourceProviderMetadata
+      attr_accessor provider_type: ("MSSQL_SERVER" | "NAS_SHARE" | "ORACLEDB_SERVER" | "ORACLEDB_CLUSTER" | "SERVER_HOST" | "VMWARE_ESXI" | "VMWARE_VCENTER")
+      attr_accessor secret_configuration_arn: ::String
+      attr_accessor status: ("DELETING" | "DELETION_FAILED" | "MIGRATING" | "MIGRATION_FAILED" | "SYNCING" | "SYNC_COMPLETED" | "SYNC_FAILED")
+      attr_accessor status_message: ::String
+      attr_accessor target_configuration: Types::ResourceTargetConfigurations
+      attr_accessor target_tags_on_create: ::Hash[::String, ::String]
+      attr_accessor target_tag_keys_to_sync: ::Array[::String]
+      attr_accessor auto_delete_not_found_targets_after_days: ::Integer
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetResourceTargetInput
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetResourceTargetOutput
+      attr_accessor arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor external_identifier: ::String
+      attr_accessor external_name: ::String
+      attr_accessor last_synced_at: ::Time
+      attr_accessor name: ::String
+      attr_accessor provider_arn: ::String
+      attr_accessor provider_type: ("MSSQL_SERVER" | "NAS_SHARE" | "ORACLEDB_SERVER" | "ORACLEDB_CLUSTER" | "SERVER_HOST" | "VMWARE_ESXI" | "VMWARE_VCENTER")
+      attr_accessor status: ("AVAILABLE" | "UNAVAILABLE" | "NOT_FOUND" | "DELETING" | "MIGRATING")
+      attr_accessor status_message: ::String
+      attr_accessor target_configuration: Types::ResourceTargetConfiguration
+      attr_accessor target_configuration_source: ("PROVIDER" | "TARGET")
+      attr_accessor target_metadata: Types::ResourceTargetMetadata
+      attr_accessor target_type: ("MSSQL_DATABASE" | "NAS_FILESYSTEM" | "ORACLEDB_DATABASE" | "SERVER_FILESYSTEM" | "VMWARE_VM")
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ListAppliancesInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAppliancesOutput
+      attr_accessor appliances: ::Array[Types::ApplianceListMember]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDisksDiskSummary
+      attr_accessor disk_identifier: ::String
+      attr_accessor device_path: ::String
+      attr_accessor size_in_bytes: ::Integer
+      attr_accessor status: ("AVAILABLE" | "ASSOCIATED")
+      attr_accessor associated_at: ::Time
+      attr_accessor disk_type: ("DATA" | "METADATA")
+      SENSITIVE: []
+    end
+
+    class ListDisksInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor node_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDisksOutput
+      attr_accessor disks: ::Array[Types::ListDisksDiskSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNodesInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNodesOutput
+      attr_accessor nodes: ::Array[Types::ApplianceNodeListMember]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListResourceProvidersInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor resource_provider_type: ("MSSQL_SERVER" | "NAS_SHARE" | "ORACLEDB_SERVER" | "ORACLEDB_CLUSTER" | "SERVER_HOST" | "VMWARE_ESXI" | "VMWARE_VCENTER")
+      SENSITIVE: []
+    end
+
+    class ListResourceProvidersOutput
+      attr_accessor next_token: ::String
+      attr_accessor items: ::Array[Types::ResourceProviderListItem]
+      SENSITIVE: []
+    end
+
+    class ListResourceTargetsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor resource_provider_arn: ::String
+      attr_accessor resource_target_type: ("MSSQL_DATABASE" | "NAS_FILESYSTEM" | "ORACLEDB_DATABASE" | "SERVER_FILESYSTEM" | "VMWARE_VM")
+      SENSITIVE: []
+    end
+
+    class ListResourceTargetsOutput
+      attr_accessor items: ::Array[Types::ResourceTargetListItem]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsInput
+      attr_accessor resource_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsOutput
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class Notification
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class PutAgentUpgradeSettingsInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor enable_auto_upgrade: bool
+      attr_accessor start_hour_utc: ::Integer
+      attr_accessor end_hour_utc: ::Integer
+      SENSITIVE: []
+    end
+
+    class PutAgentUpgradeSettingsOutput < Aws::EmptyStructure
+    end
+
+    class ResourceNotFoundException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceProviderConfiguration
+      attr_accessor mssql_server: Types::ResourceProviderConfigurationForMssqlServer
+      attr_accessor nas_share: Types::ResourceProviderConfigurationForNasShare
+      attr_accessor oracledb_server: Types::ResourceProviderConfigurationForOracledbServer
+      attr_accessor oracledb_cluster: Types::ResourceProviderConfigurationForOracledbCluster
+      attr_accessor server_host: Types::ResourceProviderConfigurationForServerHost
+      attr_accessor vmware_esxi: Types::ResourceProviderConfigurationForVmwareEsxi
+      attr_accessor vmware_vcenter: Types::ResourceProviderConfigurationForVmwareVcenter
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class MssqlServer < ResourceProviderConfiguration
+      end
+      class NasShare < ResourceProviderConfiguration
+      end
+      class OracledbServer < ResourceProviderConfiguration
+      end
+      class OracledbCluster < ResourceProviderConfiguration
+      end
+      class ServerHost < ResourceProviderConfiguration
+      end
+      class VmwareEsxi < ResourceProviderConfiguration
+      end
+      class VmwareVcenter < ResourceProviderConfiguration
+      end
+      class Unknown < ResourceProviderConfiguration
+      end
+    end
+
+    class ResourceProviderConfigurationForMssqlServer
+      attr_accessor endpoint: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceProviderConfigurationForNasShare
+      attr_accessor share_path: ::String
+      attr_accessor protocol: ("NFS_3" | "NFS_4_1" | "SMB")
+      SENSITIVE: []
+    end
+
+    class ResourceProviderConfigurationForOracledbCluster
+      attr_accessor alternative_endpoint: ::String
+      attr_accessor endpoint: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceProviderConfigurationForOracledbServer
+      attr_accessor endpoint: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceProviderConfigurationForServerHost
+      attr_accessor endpoint: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceProviderConfigurationForVmwareEsxi
+      attr_accessor endpoint: ::String
+      attr_accessor max_concurrent_streams_per_datastore: ::Integer
+      attr_accessor min_free_datastore_space_for_backup_percentage: ::Float
+      attr_accessor min_free_datastore_space_for_backup_gb: ::Float
+      SENSITIVE: []
+    end
+
+    class ResourceProviderConfigurationForVmwareVcenter
+      attr_accessor endpoint: ::String
+      attr_accessor max_concurrent_streams_per_datastore: ::Integer
+      attr_accessor min_free_datastore_space_for_backup_percentage: ::Float
+      attr_accessor min_free_datastore_space_for_backup_gb: ::Float
+      attr_accessor max_concurrent_vm_backups: ::Integer
+      SENSITIVE: []
+    end
+
+    class ResourceProviderListItem
+      attr_accessor agent_compliance_status: ("NON_COMPLIANT" | "UP_TO_DATE" | "UPGRADE_AVAILABLE")
+      attr_accessor agent_upgrade_status: ("PENDING" | "RUNNING" | "COMPLETED" | "FAILED")
+      attr_accessor agent_upgrade_status_message: ::String
+      attr_accessor agent_version_current: ::String
+      attr_accessor agent_version_latest: ::String
+      attr_accessor appliance_arn: ::String
+      attr_accessor arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor last_sync_started_at: ::Time
+      attr_accessor last_sync_completed_at: ::Time
+      attr_accessor name: ::String
+      attr_accessor provider_type: ("MSSQL_SERVER" | "NAS_SHARE" | "ORACLEDB_SERVER" | "ORACLEDB_CLUSTER" | "SERVER_HOST" | "VMWARE_ESXI" | "VMWARE_VCENTER")
+      attr_accessor secret_configuration_arn: ::String
+      attr_accessor status: ("DELETING" | "DELETION_FAILED" | "MIGRATING" | "MIGRATION_FAILED" | "SYNCING" | "SYNC_COMPLETED" | "SYNC_FAILED")
+      attr_accessor status_message: ::String
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ResourceProviderMetadata
+      attr_accessor mssql_server: Types::ResourceProviderMetadataForMssqlServer
+      attr_accessor nas_share: Types::ResourceProviderMetadataForNasShare
+      attr_accessor oracledb_server: Types::ResourceProviderMetadataForOracledbServer
+      attr_accessor oracledb_cluster: Types::ResourceProviderMetadataForOracledbCluster
+      attr_accessor server_host: Types::ResourceProviderMetadataForServerHost
+      attr_accessor vmware_esxi: Types::ResourceProviderMetadataForVmwareEsxi
+      attr_accessor vmware_vcenter: Types::ResourceProviderMetadataForVmwareVcenter
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class MssqlServer < ResourceProviderMetadata
+      end
+      class NasShare < ResourceProviderMetadata
+      end
+      class OracledbServer < ResourceProviderMetadata
+      end
+      class OracledbCluster < ResourceProviderMetadata
+      end
+      class ServerHost < ResourceProviderMetadata
+      end
+      class VmwareEsxi < ResourceProviderMetadata
+      end
+      class VmwareVcenter < ResourceProviderMetadata
+      end
+      class Unknown < ResourceProviderMetadata
+      end
+    end
+
+    class ResourceProviderMetadataForMssqlServer
+      attr_accessor database_count: ::Integer
+      attr_accessor instance_count: ::Integer
+      attr_accessor os_name: ::String
+      attr_accessor os_type: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceProviderMetadataForNasShare < Aws::EmptyStructure
+    end
+
+    class ResourceProviderMetadataForOracledbCluster
+      attr_accessor cluster_node_count: ::Integer
+      attr_accessor database_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class ResourceProviderMetadataForOracledbServer
+      attr_accessor database_count: ::Integer
+      attr_accessor os_name: ::String
+      attr_accessor software_version: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceProviderMetadataForServerHost
+      attr_accessor logical_size_in_bytes: ::Integer
+      attr_accessor os_name: ::String
+      attr_accessor os_type: ::String
+      SENSITIVE: []
+    end
+
+    class ResourceProviderMetadataForVmwareEsxi < Aws::EmptyStructure
+    end
+
+    class ResourceProviderMetadataForVmwareVcenter < Aws::EmptyStructure
+    end
+
+    class ResourceTargetConfiguration
+      attr_accessor mssql_database: Types::ResourceTargetConfigurationForMssqlDatabase
+      attr_accessor nas_filesystem: Types::ResourceTargetConfigurationForNasFilesystem
+      attr_accessor oracledb_database: Types::ResourceTargetConfigurationForOracledbDatabase
+      attr_accessor server_filesystem: Types::ResourceTargetConfigurationForServerFilesystem
+      attr_accessor vmware_vm: Types::ResourceTargetConfigurationForVmwareVm
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class MssqlDatabase < ResourceTargetConfiguration
+      end
+      class NasFilesystem < ResourceTargetConfiguration
+      end
+      class OracledbDatabase < ResourceTargetConfiguration
+      end
+      class ServerFilesystem < ResourceTargetConfiguration
+      end
+      class VmwareVm < ResourceTargetConfiguration
+      end
+      class Unknown < ResourceTargetConfiguration
+      end
+    end
+
+    class ResourceTargetConfigurationForMssqlDatabase
+      attr_accessor full_backup_after_days: ::Integer
+      attr_accessor full_backup_after_schedule_expression: ::String
+      attr_accessor backup_stream_count: ::Integer
+      attr_accessor is_copy_only_full: bool
+      attr_accessor log_backup_frequency_in_minutes: ::Integer
+      SENSITIVE: []
+    end
+
+    class ResourceTargetConfigurationForNasFilesystem
+      attr_accessor allow_unencrypted_data_transfer: bool
+      SENSITIVE: []
+    end
+
+    class ResourceTargetConfigurationForOracledbDatabase
+      attr_accessor full_backup_after_days: ::Integer
+      attr_accessor full_backup_after_schedule_expression: ::String
+      attr_accessor backup_channel_count: ::Integer
+      attr_accessor backup_node_host_name: ::String
+      attr_accessor log_backup_frequency_in_minutes: ::Integer
+      attr_accessor log_retention_on_host_in_hours: ::Integer
+      SENSITIVE: []
+    end
+
+    class ResourceTargetConfigurationForServerFilesystem
+      attr_accessor backup_consistency: ("NON_CONSISTENT" | "CRASH_CONSISTENT" | "CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT")
+      attr_accessor post_backup_script: Types::ServerFilesystemPostBackupScript
+      attr_accessor pre_backup_script: Types::ServerFilesystemPreBackupScript
+      SENSITIVE: [:post_backup_script, :pre_backup_script]
+    end
+
+    class ResourceTargetConfigurationForVmwareVm
+      attr_accessor backup_consistency: ("APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT" | "APP_CONSISTENT" | "CRASH_CONSISTENT")
+      SENSITIVE: []
+    end
+
+    class ResourceTargetConfigurations
+      attr_accessor mssql_database: Types::ResourceTargetConfigurationForMssqlDatabase
+      attr_accessor nas_filesystem: Types::ResourceTargetConfigurationForNasFilesystem
+      attr_accessor oracledb_database: Types::ResourceTargetConfigurationForOracledbDatabase
+      attr_accessor server_filesystem: Types::ResourceTargetConfigurationForServerFilesystem
+      attr_accessor vmware_vm: Types::ResourceTargetConfigurationForVmwareVm
+      SENSITIVE: []
+    end
+
+    class ResourceTargetListItem
+      attr_accessor arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor external_identifier: ::String
+      attr_accessor external_name: ::String
+      attr_accessor last_synced_at: ::Time
+      attr_accessor name: ::String
+      attr_accessor provider_arn: ::String
+      attr_accessor provider_type: ("MSSQL_SERVER" | "NAS_SHARE" | "ORACLEDB_SERVER" | "ORACLEDB_CLUSTER" | "SERVER_HOST" | "VMWARE_ESXI" | "VMWARE_VCENTER")
+      attr_accessor status: ("AVAILABLE" | "UNAVAILABLE" | "NOT_FOUND" | "DELETING" | "MIGRATING")
+      attr_accessor status_message: ::String
+      attr_accessor target_type: ("MSSQL_DATABASE" | "NAS_FILESYSTEM" | "ORACLEDB_DATABASE" | "SERVER_FILESYSTEM" | "VMWARE_VM")
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ResourceTargetMetadata
+      attr_accessor mssql_database: Types::ResourceTargetMetadataForMssqlDatabase
+      attr_accessor nas_filesystem: Types::ResourceTargetMetadataForNasFilesystem
+      attr_accessor oracledb_database: Types::ResourceTargetMetadataForOracledbDatabase
+      attr_accessor server_filesystem: Types::ResourceTargetMetadataForServerFilesystem
+      attr_accessor vmware_vm: Types::ResourceTargetMetadataForVmwareVm
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class MssqlDatabase < ResourceTargetMetadata
+      end
+      class NasFilesystem < ResourceTargetMetadata
+      end
+      class OracledbDatabase < ResourceTargetMetadata
+      end
+      class ServerFilesystem < ResourceTargetMetadata
+      end
+      class VmwareVm < ResourceTargetMetadata
+      end
+      class Unknown < ResourceTargetMetadata
+      end
+    end
+
+    class ResourceTargetMetadataForMssqlDatabase
+      attr_accessor compatibility_level: ::String
+      attr_accessor database_name: ::String
+      attr_accessor database_identifier: ::String
+      attr_accessor filestream_status: ::String
+      attr_accessor instance_name: ::String
+      attr_accessor is_system_db: bool
+      attr_accessor logical_size_in_bytes: ::Integer
+      attr_accessor recovery_model: ("SIMPLE" | "FULL" | "BULK_LOGGED")
+      attr_accessor software_version: ::String
+      attr_accessor transparent_data_encryption_enabled: bool
+      SENSITIVE: []
+    end
+
+    class ResourceTargetMetadataForNasFilesystem < Aws::EmptyStructure
+    end
+
+    class ResourceTargetMetadataForOracledbDatabase
+      attr_accessor database_name: ::String
+      attr_accessor database_identifier: ::String
+      attr_accessor logical_size_in_bytes: ::Integer
+      attr_accessor software_version: ::String
+      attr_accessor transparent_data_encryption_enabled: bool
+      SENSITIVE: []
+    end
+
+    class ResourceTargetMetadataForServerFilesystem < Aws::EmptyStructure
+    end
+
+    class ResourceTargetMetadataForVmwareVm
+      attr_accessor guest_os_type: ::String
+      attr_accessor ip_address: ::String
+      attr_accessor logical_size_in_bytes: ::Integer
+      attr_accessor resource_pool_path: ::String
+      attr_accessor virtual_hardware_version: ::String
+      attr_accessor vm_folder_path: ::String
+      attr_accessor vm_name: ::String
+      attr_accessor vm_mo_id: ::String
+      attr_accessor vmware_tools_status: ::String
+      SENSITIVE: []
+    end
+
+    class ServerFilesystemPostBackupScript
+      attr_accessor script_params: ::String
+      attr_accessor script_path: ::String
+      attr_accessor timeout_in_minutes: ::Integer
+      SENSITIVE: [:script_path]
+    end
+
+    class ServerFilesystemPreBackupScript
+      attr_accessor continue_backup_on_script_failure: bool
+      attr_accessor script_params: ::String
+      attr_accessor script_path: ::String
+      attr_accessor timeout_in_minutes: ::Integer
+      SENSITIVE: [:script_path]
+    end
+
+    class ServiceQuotaExceededException
+      attr_accessor message: ::String
+      attr_accessor resource_type: ("ACCOUNT")
+      attr_accessor resource_id: ::String
+      attr_accessor service_code: ::String
+      SENSITIVE: []
+    end
+
+    class SizingBackupConfiguration
+      attr_accessor vmware_vm: Types::SizingStandardBackupConfiguration
+      attr_accessor mssql_database: Types::SizingDatabaseBackupConfiguration
+      attr_accessor oracle_database: Types::SizingDatabaseBackupConfiguration
+      attr_accessor nas: Types::SizingNasBackupConfiguration
+      attr_accessor physical_server: Types::SizingStandardBackupConfiguration
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class VmwareVm < SizingBackupConfiguration
+      end
+      class MssqlDatabase < SizingBackupConfiguration
+      end
+      class OracleDatabase < SizingBackupConfiguration
+      end
+      class Nas < SizingBackupConfiguration
+      end
+      class PhysicalServer < SizingBackupConfiguration
+      end
+      class Unknown < SizingBackupConfiguration
+      end
+    end
+
+    class SizingBackupRule
+      attr_accessor frequency: ::Integer
+      attr_accessor frequency_unit: ("HOURS" | "DAYS" | "WEEKS" | "MONTHS" | "YEARS")
+      attr_accessor delete_after_days: ::Integer
+      attr_accessor enable_continuous_backup: bool
+      attr_accessor log_backup_frequency_in_minutes: ::Integer
+      SENSITIVE: []
+    end
+
+    class SizingDatabaseBackupConfiguration
+      attr_accessor backup_rules: ::Array[Types::SizingBackupRule]
+      attr_accessor full_backup_after_days: ::Integer
+      attr_accessor log_change_rate_percent: ::Float
+      SENSITIVE: []
+    end
+
+    class SizingNasBackupConfiguration
+      attr_accessor data_profile: ("STANDARD" | "STRUCTURED" | "NON_DEDUPABLE")
+      attr_accessor initial_file_count_in_millions: ::Float
+      attr_accessor backup_rules: ::Array[Types::SizingBackupRule]
+      SENSITIVE: []
+    end
+
+    class SizingProjection
+      attr_accessor year: ::Integer
+      attr_accessor required_node_count: ::Integer
+      attr_accessor data_storage_size_ti_b_per_node: ::Float
+      attr_accessor metadata_storage_size_ti_b_per_node: ::Float
+      SENSITIVE: []
+    end
+
+    class SizingStandardBackupConfiguration
+      attr_accessor backup_rules: ::Array[Types::SizingBackupRule]
+      SENSITIVE: []
+    end
+
+    class SizingWorkload
+      attr_accessor initial_size_ti_b: ::Float
+      attr_accessor change_rate_percent: ::Float
+      attr_accessor annual_growth_rate_percent: ::Float
+      attr_accessor completion_window_minutes: ::Integer
+      attr_accessor enable_copy_to_cloud: bool
+      attr_accessor backup_configuration: Types::SizingBackupConfiguration
+      SENSITIVE: []
+    end
+
+    class StartResourceProviderAgentUpgradeInput
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class StartResourceProviderAgentUpgradeOutput
+      attr_accessor upgrade_started_at: ::Time
+      SENSITIVE: []
+    end
+
+    class StartResourceProviderMigrationInput
+      attr_accessor arn: ::String
+      attr_accessor destination_appliance_arn: ::String
+      SENSITIVE: []
+    end
+
+    class StartResourceProviderMigrationOutput
+      attr_accessor migration_started_at: ::Time
+      SENSITIVE: []
+    end
+
+    class StartResourceProviderSyncInput
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class StartResourceProviderSyncOutput
+      attr_accessor sync_started_at: ::Time
+      SENSITIVE: []
+    end
+
+    class TagResourceInput
+      attr_accessor resource_arn: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class TagResourceOutput < Aws::EmptyStructure
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class UntagResourceInput
+      attr_accessor resource_arn: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UntagResourceOutput < Aws::EmptyStructure
+    end
+
+    class UpdateApplianceInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor appliance_name: ::String
+      attr_accessor appliance_iam_role_arn: ::String
+      attr_accessor node_fault_tolerance: ::Integer
+      attr_accessor network_configuration: Types::ApplianceNetworkConfigurationForUpdate
+      attr_accessor appliance_operation_mode: ("RUNNING" | "PAUSED")
+      SENSITIVE: []
+    end
+
+    class UpdateApplianceOutput
+      attr_accessor appliance_arn: ::String
+      attr_accessor appliance_name: ::String
+      attr_accessor appliance_operation_mode: ("PENDING" | "RUNNING" | "PAUSED")
+      SENSITIVE: []
+    end
+
+    class UpdateResourceProviderInput
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor provider_configuration: Types::ResourceProviderConfiguration
+      attr_accessor secret_configuration_arn: ::String
+      attr_accessor target_configuration: Types::ResourceTargetConfigurations
+      attr_accessor target_tags_on_create: ::Hash[::String, ::String]
+      attr_accessor target_tag_keys_to_sync: ::Array[::String]
+      attr_accessor auto_delete_not_found_targets_after_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class UpdateResourceProviderOutput < Aws::EmptyStructure
+    end
+
+    class UpdateResourceTargetInput
+      attr_accessor arn: ::String
+      attr_accessor name: ::String
+      attr_accessor target_configuration: Types::ResourceTargetConfiguration
+      attr_accessor target_configuration_source: ("PROVIDER" | "TARGET")
+      SENSITIVE: []
+    end
+
+    class UpdateResourceTargetOutput < Aws::EmptyStructure
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class VerifiedApplianceNodeListMember
+      attr_accessor node_arn: ::String
+      attr_accessor node_management_status: ("PENDING_VERIFICATION" | "PENDING_NODE_ADDITION" | "AVAILABLE" | "FAILED" | "UPDATING" | "DELETING" | "DELETED")
+      SENSITIVE: []
+    end
+
+    class VerifyNodesInput
+      attr_accessor appliance_arn: ::String
+      attr_accessor node_arns: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class VerifyNodesOutput
+      attr_accessor verified_nodes: ::Array[Types::VerifiedApplianceNodeListMember]
+      SENSITIVE: []
+    end
+  end
+end

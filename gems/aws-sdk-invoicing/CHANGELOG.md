@@ -1,6 +1,21 @@
 Unreleased Changes
 ------------------
 
+1.44.0 (2026-12-04)
+------------------
+
+* Feature - Add Zip as an AWS-supported 3rd party procurement portal.
+
+1.43.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.42.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.41.0 (2026-11-11)
 ------------------
 

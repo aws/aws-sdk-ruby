@@ -30,6 +30,7 @@ module Aws::NetworkManager
   # * {AccessDeniedException}
   # * {ConflictException}
   # * {CoreNetworkPolicyException}
+  # * {DryRunOperation}
   # * {InternalServerException}
   # * {ResourceNotFoundException}
   # * {ServiceQuotaExceededException}
@@ -54,6 +55,11 @@ module Aws::NetworkManager
       # @return [String]
       def message
         @message || @data[:message]
+      end
+
+      # @return [String]
+      def reason_code
+        @data[:reason_code]
       end
     end
 
@@ -99,6 +105,21 @@ module Aws::NetworkManager
       # @return [String]
       def errors
         @data[:errors]
+      end
+    end
+
+    class DryRunOperation < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::NetworkManager::Types::DryRunOperation] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
       end
     end
 
@@ -229,6 +250,11 @@ module Aws::NetworkManager
       # @return [String]
       def fields
         @data[:fields]
+      end
+
+      # @return [String]
+      def reason_code
+        @data[:reason_code]
       end
     end
 

@@ -99,7 +99,7 @@ module Aws
         def finding_id: () -> ::String
         def finding_arn: () -> ::String
         def title: () -> ::String
-        def status: () -> ("SUBMITTED" | "VALIDATING" | "CONFIRMED" | "DISCARDED")
+        def status: () -> ("SUBMITTED" | "VALIDATING" | "CONFIRMED" | "DISCARDED" | "NOT_PURSUED")
         def created_at: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_code_finding-instance_method
@@ -154,13 +154,7 @@ module Aws
                                 ?configuration: {
                                   code_configuration: {
                                     source_configuration: Params::environment_source_configuration?,
-                                    environment_configuration: {
-                                      network: {
-                                        allowed_domains: Array[::String]?
-                                      }?,
-                                      scan_frequency: ::String?,
-                                      patch_creation_policy: ("ENABLED" | "DISABLED")?
-                                    }?
+                                    environment_configuration: Params::environment_configuration?
                                   }?
                                 }
                               ) -> _CreateEnvironmentResponseSuccess
@@ -171,6 +165,8 @@ module Aws
         def integration_id: () -> ::String
         def integration_arn: () -> ::String
         def created_at: () -> ::Time
+        def kms_key_id: () -> ::String
+        def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_integration-instance_method
       def create_integration: (
@@ -196,9 +192,62 @@ module Aws
                                     role_arn: ::String,
                                     external_id: ::String
                                   }?
-                                }
+                                },
+                                ?kms_key_id: ::String,
+                                ?tags: Hash[::String, ::String]
                               ) -> _CreateIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateIntegrationResponseSuccess
+
+      interface _CreatePackageDecisionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreatePackageDecisionResponse]
+        def decision_id: () -> ::String
+        def canonical_purl: () -> ::String
+        def evaluated_action: () -> ("ALLOW" | "DENY")
+        def enforcement_action: () -> ("ALLOW" | "DENY")
+        def enforcement_mode: () -> ("NONE" | "AUDIT" | "ENFORCE")
+        def reason: () -> ("NO_DENY_MATCH" | "MALICIOUS_PACKAGE" | "POLICY_RULE_MATCHED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_package_decision-instance_method
+      def create_package_decision: (
+                                     purl: ::String,
+                                     ?client_token: ::String
+                                   ) -> _CreatePackageDecisionResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePackageDecisionResponseSuccess
+
+      interface _CreateSupplyChainPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateSupplyChainPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def policy: () -> Types::SupplyChainPolicy
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_supply_chain_policy-instance_method
+      def create_supply_chain_policy: (
+                                        policy: Params::supply_chain_policy,
+                                        ?tags: Hash[::String, ::String],
+                                        ?client_token: ::String
+                                      ) -> _CreateSupplyChainPolicyResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSupplyChainPolicyResponseSuccess
+
+      interface _CreateSupplyChainPolicyExceptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateSupplyChainPolicyExceptionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def exception: () -> Types::SupplyChainPolicyException
+        def status: () -> ("ACTIVE" | "EXPIRED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#create_supply_chain_policy_exception-instance_method
+      def create_supply_chain_policy_exception: (
+                                                  exception: Params::supply_chain_policy_exception,
+                                                  ?tags: Hash[::String, ::String],
+                                                  ?client_token: ::String
+                                                ) -> _CreateSupplyChainPolicyExceptionResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSupplyChainPolicyExceptionResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#delete_collector-instance_method
       def delete_collector: (
@@ -217,6 +266,18 @@ module Aws
                                 integration_id: ::String
                               ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#delete_supply_chain_policy-instance_method
+      def delete_supply_chain_policy: (
+                                        id: ::String
+                                      ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#delete_supply_chain_policy_exception-instance_method
+      def delete_supply_chain_policy_exception: (
+                                                  id: ::String
+                                                ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#disassociate_collector-instance_method
       def disassociate_collector: (
@@ -267,7 +328,7 @@ module Aws
         def source: () -> ::String
         def source_finding_id: () -> ::String
         def reported_at: () -> ::Time
-        def status: () -> ("SUBMITTED" | "VALIDATING" | "CONFIRMED" | "DISCARDED")
+        def status: () -> ("SUBMITTED" | "VALIDATING" | "CONFIRMED" | "DISCARDED" | "NOT_PURSUED")
         def status_updated_at: () -> ::Time
         def created_at: () -> ::Time
         def scan_run_id: () -> ::String
@@ -277,6 +338,7 @@ module Aws
         def duplicate_of_issue_id: () -> ::String
         def created_issue_id: () -> ::String
         def completed_at: () -> ::Time
+        def not_pursued_reason: () -> ("FOCUS_MODE" | "ISSUE_BUDGET")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_code_finding-instance_method
       def get_code_finding: (
@@ -397,12 +459,31 @@ module Aws
         def provider_details: () -> Types::ProviderDetails
         def created_at: () -> ::Time
         def updated_at: () -> ::Time
+        def kms_key_id: () -> ::String
+        def tags: () -> ::Hash[::String, ::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_integration-instance_method
       def get_integration: (
                              integration_id: ::String
                            ) -> _GetIntegrationResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIntegrationResponseSuccess
+
+      interface _GetPackageDecisionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPackageDecisionResponse]
+        def decision_id: () -> ::String
+        def evaluated_at: () -> ::Time
+        def completed_at: () -> ::Time
+        def canonical_purl: () -> ::String
+        def evaluated_action: () -> ("ALLOW" | "DENY")
+        def enforcement_action: () -> ("ALLOW" | "DENY")
+        def enforcement_mode: () -> ("NONE" | "AUDIT" | "ENFORCE")
+        def reason: () -> ("NO_DENY_MATCH" | "MALICIOUS_PACKAGE" | "POLICY_RULE_MATCHED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_package_decision-instance_method
+      def get_package_decision: (
+                                  decision_id: ::String
+                                ) -> _GetPackageDecisionResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPackageDecisionResponseSuccess
 
       interface _GetResourcePolicyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetResourcePolicyOutput]
@@ -415,6 +496,66 @@ module Aws
                                  arn: ::String
                                ) -> _GetResourcePolicyResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetResourcePolicyResponseSuccess
+
+      interface _GetSupplyChainManagedPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSupplyChainManagedPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def managed_by: () -> ::String
+        def policy: () -> Types::SupplyChainPolicy
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_supply_chain_managed_policy-instance_method
+      def get_supply_chain_managed_policy: (
+                                             id: ::String
+                                           ) -> _GetSupplyChainManagedPolicyResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSupplyChainManagedPolicyResponseSuccess
+
+      interface _GetSupplyChainPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSupplyChainPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def policy: () -> Types::SupplyChainPolicy
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_supply_chain_policy-instance_method
+      def get_supply_chain_policy: (
+                                     id: ::String
+                                   ) -> _GetSupplyChainPolicyResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSupplyChainPolicyResponseSuccess
+
+      interface _GetSupplyChainPolicyExceptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSupplyChainPolicyExceptionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def exception: () -> Types::SupplyChainPolicyException
+        def status: () -> ("ACTIVE" | "EXPIRED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_supply_chain_policy_exception-instance_method
+      def get_supply_chain_policy_exception: (
+                                               id: ::String
+                                             ) -> _GetSupplyChainPolicyExceptionResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSupplyChainPolicyExceptionResponseSuccess
+
+      interface _GetVulnerabilityResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetVulnerabilityResponse]
+        def id: () -> ::String
+        def malicious: () -> bool
+        def severity: () -> ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFO" | "NONE" | "UNKNOWN")
+        def analysis_state: () -> ("RESOLVED" | "RESOLVED_WITH_PEDIGREE" | "EXPLOITABLE" | "IN_TRIAGE" | "FALSE_POSITIVE" | "NOT_AFFECTED")
+        def description: () -> ::String
+        def cwes: () -> ::Array[::Integer]
+        def advisory_urls: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#get_vulnerability-instance_method
+      def get_vulnerability: (
+                               vulnerability_id: ::String
+                             ) -> _GetVulnerabilityResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetVulnerabilityResponseSuccess
 
       interface _ListAssociatedCollectorsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListAssociatedCollectorsOutput]
@@ -505,6 +646,19 @@ module Aws
                            ) -> _ListCollectorsResponseSuccess
                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCollectorsResponseSuccess
 
+      interface _ListDecisionEvidenceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDecisionEvidenceResponse]
+        def evidence: () -> ::Array[Types::DecisionEvidence]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_decision_evidence-instance_method
+      def list_decision_evidence: (
+                                    decision_id: ::String,
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListDecisionEvidenceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDecisionEvidenceResponseSuccess
+
       interface _ListEnvironmentsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListEnvironmentsOutput]
         def items: () -> ::Array[Types::EnvironmentListEntry]
@@ -528,6 +682,55 @@ module Aws
                                ?next_token: ::String
                              ) -> _ListIntegrationsResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIntegrationsResponseSuccess
+
+      interface _ListPackageDecisionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPackageDecisionsResponse]
+        def decisions: () -> ::Array[Types::PackageDecisionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_package_decisions-instance_method
+      def list_package_decisions: (
+                                    ?completed_after: ::Time,
+                                    ?completed_before: ::Time,
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListPackageDecisionsResponseSuccess
+                                | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPackageDecisionsResponseSuccess
+
+      interface _ListSupplyChainPoliciesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListSupplyChainPoliciesResponse]
+        def policies: () -> ::Array[Types::PolicyListEntry]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_supply_chain_policies-instance_method
+      def list_supply_chain_policies: (
+                                        ?policy_type: ("CUSTOMER_MANAGED" | "SERVICE_MANAGED"),
+                                        ?max_results: ::Integer,
+                                        ?next_token: ::String
+                                      ) -> _ListSupplyChainPoliciesResponseSuccess
+                                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSupplyChainPoliciesResponseSuccess
+
+      interface _ListSupplyChainPolicyExceptionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListSupplyChainPolicyExceptionsResponse]
+        def exceptions: () -> ::Array[Types::PolicyExceptionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_supply_chain_policy_exceptions-instance_method
+      def list_supply_chain_policy_exceptions: (
+                                                 ?max_results: ::Integer,
+                                                 ?next_token: ::String
+                                               ) -> _ListSupplyChainPolicyExceptionsResponseSuccess
+                                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListSupplyChainPolicyExceptionsResponseSuccess
+
+      interface _ListTagsForResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceOutput]
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#list_tags_for_resource-instance_method
+      def list_tags_for_resource: (
+                                    resource_arn: ::String
+                                  ) -> _ListTagsForResourceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
 
       interface _PutResourcePolicyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutResourcePolicyOutput]
@@ -556,6 +759,26 @@ module Aws
                                              ?name: ::String
                                            ) -> _StartIntegrationAuthorizationResponseSuccess
                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartIntegrationAuthorizationResponseSuccess
+
+      interface _TagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          resource_arn: ::String,
+                          tags: Hash[::String, ::String]
+                        ) -> _TagResourceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _UntagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            resource_arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> _UntagResourceResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
 
       interface _UpdateCollectorResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateCollectorOutput]
@@ -601,13 +824,7 @@ module Aws
                                 ?configuration: {
                                   code_configuration: {
                                     source_configuration: Params::environment_source_configuration?,
-                                    environment_configuration: {
-                                      network: {
-                                        allowed_domains: Array[::String]?
-                                      }?,
-                                      scan_frequency: ::String?,
-                                      patch_creation_policy: ("ENABLED" | "DISABLED")?
-                                    }?
+                                    environment_configuration: Params::environment_configuration?
                                   }?
                                 }
                               ) -> _UpdateEnvironmentResponseSuccess
@@ -634,6 +851,37 @@ module Aws
                                 }
                               ) -> _UpdateIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateIntegrationResponseSuccess
+
+      interface _UpdateSupplyChainPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSupplyChainPolicyResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def policy: () -> Types::SupplyChainPolicy
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#update_supply_chain_policy-instance_method
+      def update_supply_chain_policy: (
+                                        id: ::String,
+                                        policy: Params::supply_chain_policy
+                                      ) -> _UpdateSupplyChainPolicyResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSupplyChainPolicyResponseSuccess
+
+      interface _UpdateSupplyChainPolicyExceptionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSupplyChainPolicyExceptionResponse]
+        def id: () -> ::String
+        def arn: () -> ::String
+        def exception: () -> Types::SupplyChainPolicyException
+        def status: () -> ("ACTIVE" | "EXPIRED")
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#update_supply_chain_policy_exception-instance_method
+      def update_supply_chain_policy_exception: (
+                                                  id: ::String,
+                                                  exception: Params::supply_chain_policy_exception
+                                                ) -> _UpdateSupplyChainPolicyExceptionResponseSuccess
+                                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSupplyChainPolicyExceptionResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Continuum/Client.html#wait_until-instance_method
       def wait_until: (:code_scan_succeeded waiter_name, 

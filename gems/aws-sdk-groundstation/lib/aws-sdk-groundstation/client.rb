@@ -525,6 +525,9 @@ module Aws::GroundStation
 
     # Creates a `Config` with the specified `configData` parameters.
     #
+    # If you omit `bandwidth` from an `antennaUplinkConfig`, AWS Ground
+    # Station uses an effective bandwidth of 15 MHz for provisioning.
+    #
     # Only one type of `configData` can be specified.
     #
     # @option params [required, String] :name
@@ -594,6 +597,10 @@ module Aws::GroundStation
     #             units: "GHz", # required, accepts GHz, MHz, kHz
     #           },
     #           polarization: "RIGHT_HAND", # accepts RIGHT_HAND, LEFT_HAND, NONE
+    #           bandwidth: {
+    #             value: 1.0, # required
+    #             units: "GHz", # required, accepts GHz, MHz, kHz
+    #           },
     #         },
     #         target_eirp: { # required
     #           value: 1.0, # required
@@ -620,7 +627,7 @@ module Aws::GroundStation
     #       },
     #     },
     #     tags: {
-    #       "String" => "String",
+    #       "TagKey" => "TagValue",
     #     },
     #   })
     #
@@ -789,7 +796,7 @@ module Aws::GroundStation
     #       },
     #     ],
     #     tags: {
-    #       "String" => "String",
+    #       "TagKey" => "TagValue",
     #     },
     #     contact_pre_pass_duration_seconds: 1,
     #     contact_post_pass_duration_seconds: 1,
@@ -908,7 +915,7 @@ module Aws::GroundStation
     #     contact_pre_pass_duration_seconds: 1,
     #     contact_post_pass_duration_seconds: 1,
     #     tags: {
-    #       "String" => "String",
+    #       "TagKey" => "TagValue",
     #     },
     #   })
     #
@@ -1028,7 +1035,7 @@ module Aws::GroundStation
     #       },
     #     },
     #     tags: {
-    #       "String" => "String",
+    #       "TagKey" => "TagValue",
     #     },
     #   })
     #
@@ -1103,7 +1110,7 @@ module Aws::GroundStation
     #     tracking_config_arn: "ConfigArn", # required
     #     telemetry_sink_config_arn: "ConfigArn",
     #     tags: {
-    #       "String" => "String",
+    #       "TagKey" => "TagValue",
     #     },
     #     streams_kms_key: {
     #       kms_key_arn: "KeyArn",
@@ -1294,7 +1301,7 @@ module Aws::GroundStation
     #   resp.maximum_elevation.value #=> Float
     #   resp.maximum_elevation.unit #=> String, one of "DEGREE_ANGLE", "RADIAN"
     #   resp.tags #=> Hash
-    #   resp.tags["String"] #=> String
+    #   resp.tags["TagKey"] #=> String
     #   resp.region #=> String
     #   resp.dataflow_list #=> Array
     #   resp.dataflow_list[0].source.config_type #=> String, one of "antenna-downlink", "antenna-downlink-demod-decode", "tracking", "dataflow-endpoint", "antenna-uplink", "uplink-echo", "s3-recording", "telemetry-sink"
@@ -1396,6 +1403,7 @@ module Aws::GroundStation
     #   resp.dataflow_list[0].destination.config_details.s3_recording_details.key_template #=> String
     #   resp.dataflow_list[0].destination.dataflow_destination_region #=> String
     #   resp.dataflow_list[0].error_message #=> String
+    #   resp.dataflow_list[0].dataflow_id #=> String
     #   resp.visibility_start_time #=> Time
     #   resp.visibility_end_time #=> Time
     #   resp.tracking_overrides.program_track_settings.az_el.ephemeris_id #=> String
@@ -1479,7 +1487,7 @@ module Aws::GroundStation
     #   resp.maximum_elevation.value #=> Float
     #   resp.maximum_elevation.unit #=> String, one of "DEGREE_ANGLE", "RADIAN"
     #   resp.tags #=> Hash
-    #   resp.tags["String"] #=> String
+    #   resp.tags["TagKey"] #=> String
     #   resp.region #=> String
     #   resp.dataflow_list #=> Array
     #   resp.dataflow_list[0].source.config_type #=> String, one of "antenna-downlink", "antenna-downlink-demod-decode", "tracking", "dataflow-endpoint", "antenna-uplink", "uplink-echo", "s3-recording", "telemetry-sink"
@@ -1581,6 +1589,7 @@ module Aws::GroundStation
     #   resp.dataflow_list[0].destination.config_details.s3_recording_details.key_template #=> String
     #   resp.dataflow_list[0].destination.dataflow_destination_region #=> String
     #   resp.dataflow_list[0].error_message #=> String
+    #   resp.dataflow_list[0].dataflow_id #=> String
     #   resp.visibility_start_time #=> Time
     #   resp.visibility_end_time #=> Time
     #   resp.tracking_overrides.program_track_settings.az_el.ephemeris_id #=> String
@@ -1647,7 +1656,7 @@ module Aws::GroundStation
     #   resp.enabled #=> Boolean
     #   resp.name #=> String
     #   resp.tags #=> Hash
-    #   resp.tags["String"] #=> String
+    #   resp.tags["TagKey"] #=> String
     #   resp.supplied_data.tle.source_s3_object.bucket #=> String
     #   resp.supplied_data.tle.source_s3_object.key #=> String
     #   resp.supplied_data.tle.source_s3_object.version #=> String
@@ -1801,6 +1810,8 @@ module Aws::GroundStation
     #   resp.config_data.antenna_uplink_config.spectrum_config.center_frequency.value #=> Float
     #   resp.config_data.antenna_uplink_config.spectrum_config.center_frequency.units #=> String, one of "GHz", "MHz", "kHz"
     #   resp.config_data.antenna_uplink_config.spectrum_config.polarization #=> String, one of "RIGHT_HAND", "LEFT_HAND", "NONE"
+    #   resp.config_data.antenna_uplink_config.spectrum_config.bandwidth.value #=> Float
+    #   resp.config_data.antenna_uplink_config.spectrum_config.bandwidth.units #=> String, one of "GHz", "MHz", "kHz"
     #   resp.config_data.antenna_uplink_config.target_eirp.value #=> Float
     #   resp.config_data.antenna_uplink_config.target_eirp.units #=> String, one of "dBW"
     #   resp.config_data.uplink_echo_config.enabled #=> Boolean
@@ -1812,7 +1823,7 @@ module Aws::GroundStation
     #   resp.config_data.telemetry_sink_config.telemetry_sink_data.kinesis_data_stream_data.kinesis_role_arn #=> String
     #   resp.config_data.telemetry_sink_config.telemetry_sink_data.kinesis_data_stream_data.kinesis_data_stream_arn #=> String
     #   resp.tags #=> Hash
-    #   resp.tags["String"] #=> String
+    #   resp.tags["TagKey"] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/groundstation-2019-05-23/GetConfig AWS API Documentation
     #
@@ -1892,7 +1903,7 @@ module Aws::GroundStation
     #   resp.endpoints_details[0].health_reasons #=> Array
     #   resp.endpoints_details[0].health_reasons[0] #=> String, one of "NO_REGISTERED_AGENT", "INVALID_IP_OWNERSHIP", "NOT_AUTHORIZED_TO_CREATE_SLR", "UNVERIFIED_IP_OWNERSHIP", "INITIALIZING_DATAPLANE", "DATAPLANE_FAILURE", "HEALTHY"
     #   resp.tags #=> Hash
-    #   resp.tags["String"] #=> String
+    #   resp.tags["TagKey"] #=> String
     #   resp.contact_pre_pass_duration_seconds #=> Integer
     #   resp.contact_post_pass_duration_seconds #=> Integer
     #
@@ -1987,7 +1998,7 @@ module Aws::GroundStation
     #   resp.tracking_config_arn #=> String
     #   resp.telemetry_sink_config_arn #=> String
     #   resp.tags #=> Hash
-    #   resp.tags["String"] #=> String
+    #   resp.tags["TagKey"] #=> String
     #   resp.streams_kms_key.kms_key_arn #=> String
     #   resp.streams_kms_key.kms_alias_arn #=> String
     #   resp.streams_kms_key.kms_alias_name #=> String
@@ -2253,7 +2264,7 @@ module Aws::GroundStation
     #   resp.contact_list[0].maximum_elevation.unit #=> String, one of "DEGREE_ANGLE", "RADIAN"
     #   resp.contact_list[0].region #=> String
     #   resp.contact_list[0].tags #=> Hash
-    #   resp.contact_list[0].tags["String"] #=> String
+    #   resp.contact_list[0].tags["TagKey"] #=> String
     #   resp.contact_list[0].visibility_start_time #=> Time
     #   resp.contact_list[0].visibility_end_time #=> Time
     #   resp.contact_list[0].ephemeris.ephemeris_id #=> String
@@ -2596,7 +2607,7 @@ module Aws::GroundStation
     # @example Response structure
     #
     #   resp.tags #=> Hash
-    #   resp.tags["String"] #=> String
+    #   resp.tags["TagKey"] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/groundstation-2019-05-23/ListTagsForResource AWS API Documentation
     #
@@ -2649,7 +2660,7 @@ module Aws::GroundStation
     #       ],
     #     },
     #     tags: {
-    #       "String" => "String",
+    #       "TagKey" => "TagValue",
     #     },
     #   })
     #
@@ -2703,7 +2714,7 @@ module Aws::GroundStation
     #     end_time: Time.now, # required
     #     ground_station: "GroundStationName", # required
     #     tags: {
-    #       "String" => "String",
+    #       "TagKey" => "TagValue",
     #     },
     #     tracking_overrides: {
     #       program_track_settings: {
@@ -2749,7 +2760,7 @@ module Aws::GroundStation
     #   resp = client.tag_resource({
     #     resource_arn: "AnyArn", # required
     #     tags: { # required
-    #       "String" => "String",
+    #       "TagKey" => "TagValue",
     #     },
     #   })
     #
@@ -2776,7 +2787,7 @@ module Aws::GroundStation
     #
     #   resp = client.untag_resource({
     #     resource_arn: "AnyArn", # required
-    #     tag_keys: ["UnboundedString"], # required
+    #     tag_keys: ["TagKey"], # required
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/groundstation-2019-05-23/UntagResource AWS API Documentation
@@ -2925,6 +2936,10 @@ module Aws::GroundStation
     #             units: "GHz", # required, accepts GHz, MHz, kHz
     #           },
     #           polarization: "RIGHT_HAND", # accepts RIGHT_HAND, LEFT_HAND, NONE
+    #           bandwidth: {
+    #             value: 1.0, # required
+    #             units: "GHz", # required, accepts GHz, MHz, kHz
+    #           },
     #         },
     #         target_eirp: { # required
     #           value: 1.0, # required
@@ -3084,9 +3099,8 @@ module Aws::GroundStation
     #   Name of a mission profile.
     #
     # @option params [Integer] :contact_pre_pass_duration_seconds
-    #   Amount of time after a contact ends that you'd like to receive a
-    #   Ground Station Contact State Change event indicating the pass has
-    #   finished.
+    #   Amount of time prior to contact start you'd like to receive a Ground
+    #   Station Contact State Change event indicating an upcoming pass.
     #
     # @option params [Integer] :contact_post_pass_duration_seconds
     #   Amount of time after a contact ends that you'd like to receive a
@@ -3170,7 +3184,7 @@ module Aws::GroundStation
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-groundstation'
-      context[:gem_version] = '1.100.0'
+      context[:gem_version] = '1.104.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

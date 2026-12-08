@@ -28,6 +28,18 @@ module Aws
       }?
     }
 
+      type cross_region_copy_configuration = {
+      copy_interval: {
+        interval: ::Integer,
+        interval_unit: ("HOURS" | "DAYS")
+      }?,
+      destinations: Array[
+        {
+          target_region: ::String?
+        }
+      ]?
+    }
+
       type exclusions = {
       exclude_boot_volumes: bool?,
       exclude_volume_types: Array[::String]?,
@@ -67,6 +79,7 @@ module Aws
           target_region: ::String?
         }
       ]?,
+      cross_region_copy_configuration: Params::cross_region_copy_configuration?,
       extend_deletion: bool?,
       exclusions: Params::exclusions?
     }

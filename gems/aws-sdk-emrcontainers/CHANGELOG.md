@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.93.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.92.0 (2026-11-29)
+------------------
+
+* Feature - This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors
+
+1.91.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.90.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.89.0 (2026-11-12)
 ------------------
 

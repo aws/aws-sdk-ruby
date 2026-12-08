@@ -105,6 +105,10 @@ module Aws
       class MasterCannotLeaveOrganizationException < ServiceError
         def message: () -> ::String
       end
+      class OneTimePasscodeResendCooldownException < ServiceError
+        def message: () -> ::String
+        def next_passcode_available_at: () -> ::String
+      end
       class OrganizationNotEmptyException < ServiceError
         def message: () -> ::String
       end

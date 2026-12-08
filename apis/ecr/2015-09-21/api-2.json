@@ -1206,6 +1206,7 @@
         "upstreamRegistry":{"shape":"UpstreamRegistry"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"}
       }
     },
@@ -1219,6 +1220,7 @@
         "upstreamRegistry":{"shape":"UpstreamRegistry"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"}
       }
     },
@@ -1347,6 +1349,7 @@
         "registryId":{"shape":"RegistryId"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"}
       }
     },
@@ -1361,6 +1364,14 @@
         "policyText":{"shape":"RegistryPolicyText"}
       }
     },
+    "DeleteReplication":{
+      "type":"structure",
+      "required":["enabled"],
+      "members":{
+        "enabled":{"shape":"DeleteReplicationFlag"}
+      }
+    },
+    "DeleteReplicationFlag":{"type":"boolean"},
     "DeleteRepositoryCreationTemplateRequest":{
       "type":"structure",
       "required":["prefix"],
@@ -2576,6 +2587,7 @@
         "registryId":{"shape":"RegistryId"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"},
         "upstreamRegistry":{"shape":"UpstreamRegistry"},
         "updatedAt":{"shape":"UpdatedTimestamp"}
@@ -3011,7 +3023,8 @@
       "required":["destinations"],
       "members":{
         "destinations":{"shape":"ReplicationDestinationList"},
-        "repositoryFilters":{"shape":"RepositoryFilterList"}
+        "repositoryFilters":{"shape":"RepositoryFilterList"},
+        "deleteReplication":{"shape":"DeleteReplication"}
       }
     },
     "ReplicationRuleList":{
@@ -3217,7 +3230,8 @@
         "SCAN_ELIGIBILITY_EXPIRED",
         "FINDINGS_UNAVAILABLE",
         "LIMIT_EXCEEDED",
-        "IMAGE_ARCHIVED"
+        "IMAGE_ARCHIVED",
+        "IMAGE_SIZE_EXCEEDED"
       ]
     },
     "ScanStatusDescription":{"type":"string"},
@@ -3656,7 +3670,8 @@
         "registryId":{"shape":"RegistryId"},
         "ecrRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"},
         "credentialArn":{"shape":"CredentialArn"},
-        "customRoleArn":{"shape":"CustomRoleArn"}
+        "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"}
       }
     },
     "UpdatePullThroughCacheRuleResponse":{
@@ -3667,6 +3682,7 @@
         "updatedAt":{"shape":"UpdatedTimestamp"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"}
       }
     },
@@ -3737,6 +3753,7 @@
       "enum":[
         "ecr",
         "ecr-public",
+        "ecr-public-premium",
         "quay",
         "k8s",
         "docker-hub",
@@ -3763,6 +3780,7 @@
         "upstreamRegistryUrl":{"shape":"Url"},
         "credentialArn":{"shape":"CredentialArn"},
         "customRoleArn":{"shape":"CustomRoleArn"},
+        "upstreamRoleArn":{"shape":"CustomRoleArn"},
         "upstreamRepositoryPrefix":{"shape":"PullThroughCacheRuleRepositoryPrefix"},
         "isValid":{"shape":"IsPTCRuleValid"},
         "failure":{"shape":"PTCValidateFailure"}

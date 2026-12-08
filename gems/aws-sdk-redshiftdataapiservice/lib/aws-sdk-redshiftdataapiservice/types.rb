@@ -99,7 +99,10 @@ module Aws::RedshiftDataAPIService
     # @!attribute [rw] database
     #   The name of the database. This parameter is required when
     #   authenticating using either Secrets Manager or temporary
-    #   credentials.
+    #   credentials. When connecting to Amazon Redshift Serverless with
+    #   express configuration, this parameter is optional and defaults to
+    #   `dev`; you can also specify `dev` or an external database in the
+    #   format `database@catalog`.
     #   @return [String]
     #
     # @!attribute [rw] with_event
@@ -598,7 +601,9 @@ module Aws::RedshiftDataAPIService
     #
     # @!attribute [rw] connected_database
     #   A database name. The connected database is specified when you
-    #   connect with your authentication credentials.
+    #   connect with your authentication credentials. This parameter isn't
+    #   supported when connecting to Amazon Redshift Serverless with express
+    #   configuration.
     #   @return [String]
     #
     # @!attribute [rw] schema
@@ -723,7 +728,10 @@ module Aws::RedshiftDataAPIService
     # @!attribute [rw] database
     #   The name of the database. This parameter is required when
     #   authenticating using either Secrets Manager or temporary
-    #   credentials.
+    #   credentials. When connecting to Amazon Redshift Serverless with
+    #   express configuration, this parameter is optional and defaults to
+    #   `dev`; you can also specify `dev` or an external database in the
+    #   format `database@catalog`.
     #   @return [String]
     #
     # @!attribute [rw] with_event
@@ -1101,7 +1109,8 @@ module Aws::RedshiftDataAPIService
     # @!attribute [rw] database
     #   The name of the database. This parameter is required when
     #   authenticating using either Secrets Manager or temporary
-    #   credentials.
+    #   credentials. This parameter isn't supported when connecting to
+    #   Amazon Redshift Serverless with express configuration.
     #   @return [String]
     #
     # @!attribute [rw] secret_arn
@@ -1200,7 +1209,9 @@ module Aws::RedshiftDataAPIService
     #
     # @!attribute [rw] connected_database
     #   A database name. The connected database is specified when you
-    #   connect with your authentication credentials.
+    #   connect with your authentication credentials. This parameter isn't
+    #   supported when connecting to Amazon Redshift Serverless with express
+    #   configuration.
     #   @return [String]
     #
     # @!attribute [rw] schema_pattern
@@ -1420,7 +1431,10 @@ module Aws::RedshiftDataAPIService
     #
     # @!attribute [rw] database
     #   The name of the database when listing statements run against a
-    #   `ClusterIdentifier` or `WorkgroupName`.
+    #   `ClusterIdentifier` or `WorkgroupName`. When listing statements run
+    #   against the `express-default` workgroup, omit this parameter to list
+    #   statements for all databases, or specify `dev` or an external
+    #   database in the format `database@catalog`.
     #   @return [String]
     #
     # @!attribute [rw] cluster_identifier
@@ -1498,7 +1512,9 @@ module Aws::RedshiftDataAPIService
     #
     # @!attribute [rw] connected_database
     #   A database name. The connected database is specified when you
-    #   connect with your authentication credentials.
+    #   connect with your authentication credentials. This parameter isn't
+    #   supported when connecting to Amazon Redshift Serverless with express
+    #   configuration.
     #   @return [String]
     #
     # @!attribute [rw] schema_pattern

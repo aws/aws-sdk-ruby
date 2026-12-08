@@ -1384,7 +1384,8 @@
         "PRINTING_TO_LOCAL_DEVICE",
         "DOMAIN_PASSWORD_SIGNIN",
         "DOMAIN_SMART_CARD_SIGNIN",
-        "AUTO_TIME_ZONE_REDIRECTION"
+        "AUTO_TIME_ZONE_REDIRECTION",
+        "SMART_CARD_REDIRECTION"
       ]
     },
     "AdminAppLicenseUsageList":{
@@ -1957,7 +1958,7 @@
     "CreateAppBlockBuilderStreamingURLResult":{
       "type":"structure",
       "members":{
-        "StreamingURL":{"shape":"String"},
+        "StreamingURL":{"shape":"StreamingUrl"},
         "Expires":{"shape":"Timestamp"}
       }
     },
@@ -2159,7 +2160,7 @@
     "CreateImageBuilderStreamingURLResult":{
       "type":"structure",
       "members":{
-        "StreamingURL":{"shape":"String"},
+        "StreamingURL":{"shape":"StreamingUrl"},
         "Expires":{"shape":"Timestamp"}
       }
     },
@@ -2203,6 +2204,7 @@
         "EmbedHostDomains":{"shape":"EmbedHostDomains"},
         "StreamingExperienceSettings":{"shape":"StreamingExperienceSettings"},
         "ContentRedirection":{"shape":"ContentRedirection"},
+        "WebAuthnRedirection":{"shape":"WebAuthnRedirection"},
         "AgentAccessConfig":{"shape":"AgentAccessConfig"},
         "StorageConnectorAuthentication":{"shape":"StorageConnectorAuthentication"}
       }
@@ -2232,7 +2234,7 @@
     "CreateStreamingURLResult":{
       "type":"structure",
       "members":{
-        "StreamingURL":{"shape":"String"},
+        "StreamingURL":{"shape":"StreamingUrl"},
         "Expires":{"shape":"Timestamp"}
       }
     },
@@ -3722,6 +3724,18 @@
         "UDP"
       ]
     },
+    "ProcessCompatibilityList":{
+      "type":"list",
+      "member":{"shape":"ProcessImageName"},
+      "max":100,
+      "min":1
+    },
+    "ProcessImageName":{
+      "type":"string",
+      "max":260,
+      "min":1,
+      "pattern":"^[\\p{L}0-9_](?:[\\p{L}0-9._ ()+-]*[\\p{L}0-9._()+-])?(?<!\\.[eE][xX][eE])\\.[eE][xX][eE]$"
+    },
     "RedirectURL":{
       "type":"string",
       "max":1000
@@ -3963,6 +3977,7 @@
         "EmbedHostDomains":{"shape":"EmbedHostDomains"},
         "StreamingExperienceSettings":{"shape":"StreamingExperienceSettings"},
         "ContentRedirection":{"shape":"ContentRedirection"},
+        "WebAuthnRedirection":{"shape":"WebAuthnRedirection"},
         "AgentAccessConfig":{"shape":"AgentAccessConfig"},
         "StorageConnectorAuthentication":{"shape":"StorageConnectorAuthentication"}
       }
@@ -3983,6 +3998,7 @@
         "ACCESS_ENDPOINTS",
         "STREAMING_EXPERIENCE_SETTINGS",
         "CONTENT_REDIRECTION",
+        "WEB_AUTHN_REDIRECTION",
         "AGENT_ACCESS_CONFIG",
         "STORAGE_CONNECTOR_AUTHENTICATION",
         "AGENT_ACCESS_CONFIG_KMS_KEY_ARN"
@@ -4142,6 +4158,10 @@
       "members":{
         "PreferredProtocol":{"shape":"PreferredProtocol"}
       }
+    },
+    "StreamingUrl":{
+      "type":"string",
+      "sensitive":true
     },
     "StreamingUrlUserId":{
       "type":"string",
@@ -4459,6 +4479,7 @@
         "EmbedHostDomains":{"shape":"EmbedHostDomains"},
         "StreamingExperienceSettings":{"shape":"StreamingExperienceSettings"},
         "ContentRedirection":{"shape":"ContentRedirection"},
+        "WebAuthnRedirection":{"shape":"WebAuthnRedirection"},
         "AgentAccessConfig":{"shape":"AgentAccessConfigForUpdate"},
         "StorageConnectorAuthentication":{"shape":"StorageConnectorAuthentication"}
       }
@@ -4493,7 +4514,7 @@
       "type":"string",
       "max":2048,
       "min":1,
-      "pattern":"^(\\*|https?://[^\\s,;]+)$"
+      "pattern":"^((https?|ftp|sftp)://|mailto:)[^\\s,;<>]+$"
     },
     "UrlPatternList":{
       "type":"list",
@@ -4666,6 +4687,14 @@
       "members":{
         "SubnetIds":{"shape":"SubnetIdList"},
         "SecurityGroupIds":{"shape":"SecurityGroupIdList"}
+      }
+    },
+    "WebAuthnRedirection":{
+      "type":"structure",
+      "required":["Enabled"],
+      "members":{
+        "Enabled":{"shape":"BooleanObject"},
+        "ProcessCompatibilityList":{"shape":"ProcessCompatibilityList"}
       }
     },
     "WorkspaceImageId":{

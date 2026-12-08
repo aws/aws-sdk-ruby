@@ -25,10 +25,14 @@ module Aws::NetworkManager
     Action = Shapes::StringShape.new(name: 'Action')
     AssociateConnectPeerRequest = Shapes::StructureShape.new(name: 'AssociateConnectPeerRequest')
     AssociateConnectPeerResponse = Shapes::StructureShape.new(name: 'AssociateConnectPeerResponse')
+    AssociateContextStoreRequest = Shapes::StructureShape.new(name: 'AssociateContextStoreRequest')
+    AssociateContextStoreResponse = Shapes::StructureShape.new(name: 'AssociateContextStoreResponse')
     AssociateCustomerGatewayRequest = Shapes::StructureShape.new(name: 'AssociateCustomerGatewayRequest')
     AssociateCustomerGatewayResponse = Shapes::StructureShape.new(name: 'AssociateCustomerGatewayResponse')
     AssociateLinkRequest = Shapes::StructureShape.new(name: 'AssociateLinkRequest')
     AssociateLinkResponse = Shapes::StructureShape.new(name: 'AssociateLinkResponse')
+    AssociateNetworkScopePrincipalRequest = Shapes::StructureShape.new(name: 'AssociateNetworkScopePrincipalRequest')
+    AssociateNetworkScopePrincipalResponse = Shapes::StructureShape.new(name: 'AssociateNetworkScopePrincipalResponse')
     AssociateTransitGatewayConnectPeerRequest = Shapes::StructureShape.new(name: 'AssociateTransitGatewayConnectPeerRequest')
     AssociateTransitGatewayConnectPeerResponse = Shapes::StructureShape.new(name: 'AssociateTransitGatewayConnectPeerResponse')
     Attachment = Shapes::StructureShape.new(name: 'Attachment')
@@ -81,6 +85,19 @@ module Aws::NetworkManager
     ConnectionType = Shapes::StringShape.new(name: 'ConnectionType')
     ConstrainedString = Shapes::StringShape.new(name: 'ConstrainedString')
     ConstrainedStringList = Shapes::ListShape.new(name: 'ConstrainedStringList')
+    ContextChange = Shapes::StructureShape.new(name: 'ContextChange')
+    ContextChangeList = Shapes::ListShape.new(name: 'ContextChangeList')
+    ContextChangeType = Shapes::StringShape.new(name: 'ContextChangeType')
+    ContextEntry = Shapes::StructureShape.new(name: 'ContextEntry')
+    ContextList = Shapes::ListShape.new(name: 'ContextList')
+    ContextStore = Shapes::StructureShape.new(name: 'ContextStore')
+    ContextStoreArn = Shapes::StringShape.new(name: 'ContextStoreArn')
+    ContextStoreAssociation = Shapes::StructureShape.new(name: 'ContextStoreAssociation')
+    ContextStoreAssociationList = Shapes::ListShape.new(name: 'ContextStoreAssociationList')
+    ContextStoreAssociationState = Shapes::StringShape.new(name: 'ContextStoreAssociationState')
+    ContextStoreId = Shapes::StringShape.new(name: 'ContextStoreId')
+    ContextStoreList = Shapes::ListShape.new(name: 'ContextStoreList')
+    ContextStoreState = Shapes::StringShape.new(name: 'ContextStoreState')
     CoreNetwork = Shapes::StructureShape.new(name: 'CoreNetwork')
     CoreNetworkArn = Shapes::StringShape.new(name: 'CoreNetworkArn')
     CoreNetworkChange = Shapes::StructureShape.new(name: 'CoreNetworkChange')
@@ -117,6 +134,8 @@ module Aws::NetworkManager
     CreateConnectPeerResponse = Shapes::StructureShape.new(name: 'CreateConnectPeerResponse')
     CreateConnectionRequest = Shapes::StructureShape.new(name: 'CreateConnectionRequest')
     CreateConnectionResponse = Shapes::StructureShape.new(name: 'CreateConnectionResponse')
+    CreateContextStoreRequest = Shapes::StructureShape.new(name: 'CreateContextStoreRequest')
+    CreateContextStoreResponse = Shapes::StructureShape.new(name: 'CreateContextStoreResponse')
     CreateCoreNetworkPrefixListAssociationRequest = Shapes::StructureShape.new(name: 'CreateCoreNetworkPrefixListAssociationRequest')
     CreateCoreNetworkPrefixListAssociationResponse = Shapes::StructureShape.new(name: 'CreateCoreNetworkPrefixListAssociationResponse')
     CreateCoreNetworkRequest = Shapes::StructureShape.new(name: 'CreateCoreNetworkRequest')
@@ -129,10 +148,18 @@ module Aws::NetworkManager
     CreateGlobalNetworkResponse = Shapes::StructureShape.new(name: 'CreateGlobalNetworkResponse')
     CreateLinkRequest = Shapes::StructureShape.new(name: 'CreateLinkRequest')
     CreateLinkResponse = Shapes::StructureShape.new(name: 'CreateLinkResponse')
+    CreateNetworkScopeRequest = Shapes::StructureShape.new(name: 'CreateNetworkScopeRequest')
+    CreateNetworkScopeResponse = Shapes::StructureShape.new(name: 'CreateNetworkScopeResponse')
     CreateSiteRequest = Shapes::StructureShape.new(name: 'CreateSiteRequest')
     CreateSiteResponse = Shapes::StructureShape.new(name: 'CreateSiteResponse')
     CreateSiteToSiteVpnAttachmentRequest = Shapes::StructureShape.new(name: 'CreateSiteToSiteVpnAttachmentRequest')
     CreateSiteToSiteVpnAttachmentResponse = Shapes::StructureShape.new(name: 'CreateSiteToSiteVpnAttachmentResponse')
+    CreateSseConnectAttachmentRequest = Shapes::StructureShape.new(name: 'CreateSseConnectAttachmentRequest')
+    CreateSseConnectAttachmentResponse = Shapes::StructureShape.new(name: 'CreateSseConnectAttachmentResponse')
+    CreateSseConnectRequest = Shapes::StructureShape.new(name: 'CreateSseConnectRequest')
+    CreateSseConnectResponse = Shapes::StructureShape.new(name: 'CreateSseConnectResponse')
+    CreateSseConnectTransitGatewayAttachmentRequest = Shapes::StructureShape.new(name: 'CreateSseConnectTransitGatewayAttachmentRequest')
+    CreateSseConnectTransitGatewayAttachmentResponse = Shapes::StructureShape.new(name: 'CreateSseConnectTransitGatewayAttachmentResponse')
     CreateTransitGatewayPeeringRequest = Shapes::StructureShape.new(name: 'CreateTransitGatewayPeeringRequest')
     CreateTransitGatewayPeeringResponse = Shapes::StructureShape.new(name: 'CreateTransitGatewayPeeringResponse')
     CreateTransitGatewayRouteTableAttachmentRequest = Shapes::StructureShape.new(name: 'CreateTransitGatewayRouteTableAttachmentRequest')
@@ -151,6 +178,8 @@ module Aws::NetworkManager
     DeleteConnectPeerResponse = Shapes::StructureShape.new(name: 'DeleteConnectPeerResponse')
     DeleteConnectionRequest = Shapes::StructureShape.new(name: 'DeleteConnectionRequest')
     DeleteConnectionResponse = Shapes::StructureShape.new(name: 'DeleteConnectionResponse')
+    DeleteContextStoreRequest = Shapes::StructureShape.new(name: 'DeleteContextStoreRequest')
+    DeleteContextStoreResponse = Shapes::StructureShape.new(name: 'DeleteContextStoreResponse')
     DeleteCoreNetworkPolicyVersionRequest = Shapes::StructureShape.new(name: 'DeleteCoreNetworkPolicyVersionRequest')
     DeleteCoreNetworkPolicyVersionResponse = Shapes::StructureShape.new(name: 'DeleteCoreNetworkPolicyVersionResponse')
     DeleteCoreNetworkPrefixListAssociationRequest = Shapes::StructureShape.new(name: 'DeleteCoreNetworkPrefixListAssociationRequest')
@@ -163,12 +192,18 @@ module Aws::NetworkManager
     DeleteGlobalNetworkResponse = Shapes::StructureShape.new(name: 'DeleteGlobalNetworkResponse')
     DeleteLinkRequest = Shapes::StructureShape.new(name: 'DeleteLinkRequest')
     DeleteLinkResponse = Shapes::StructureShape.new(name: 'DeleteLinkResponse')
+    DeleteNetworkScopeRequest = Shapes::StructureShape.new(name: 'DeleteNetworkScopeRequest')
+    DeleteNetworkScopeResponse = Shapes::StructureShape.new(name: 'DeleteNetworkScopeResponse')
     DeletePeeringRequest = Shapes::StructureShape.new(name: 'DeletePeeringRequest')
     DeletePeeringResponse = Shapes::StructureShape.new(name: 'DeletePeeringResponse')
     DeleteResourcePolicyRequest = Shapes::StructureShape.new(name: 'DeleteResourcePolicyRequest')
     DeleteResourcePolicyResponse = Shapes::StructureShape.new(name: 'DeleteResourcePolicyResponse')
     DeleteSiteRequest = Shapes::StructureShape.new(name: 'DeleteSiteRequest')
     DeleteSiteResponse = Shapes::StructureShape.new(name: 'DeleteSiteResponse')
+    DeleteSseConnectRequest = Shapes::StructureShape.new(name: 'DeleteSseConnectRequest')
+    DeleteSseConnectResponse = Shapes::StructureShape.new(name: 'DeleteSseConnectResponse')
+    DeleteSseConnectTransitGatewayAttachmentRequest = Shapes::StructureShape.new(name: 'DeleteSseConnectTransitGatewayAttachmentRequest')
+    DeleteSseConnectTransitGatewayAttachmentResponse = Shapes::StructureShape.new(name: 'DeleteSseConnectTransitGatewayAttachmentResponse')
     DeregisterTransitGatewayRequest = Shapes::StructureShape.new(name: 'DeregisterTransitGatewayRequest')
     DeregisterTransitGatewayResponse = Shapes::StructureShape.new(name: 'DeregisterTransitGatewayResponse')
     DescribeGlobalNetworksRequest = Shapes::StructureShape.new(name: 'DescribeGlobalNetworksRequest')
@@ -183,15 +218,29 @@ module Aws::NetworkManager
     DirectConnectGatewayAttachment = Shapes::StructureShape.new(name: 'DirectConnectGatewayAttachment')
     DisassociateConnectPeerRequest = Shapes::StructureShape.new(name: 'DisassociateConnectPeerRequest')
     DisassociateConnectPeerResponse = Shapes::StructureShape.new(name: 'DisassociateConnectPeerResponse')
+    DisassociateContextStoreRequest = Shapes::StructureShape.new(name: 'DisassociateContextStoreRequest')
+    DisassociateContextStoreResponse = Shapes::StructureShape.new(name: 'DisassociateContextStoreResponse')
     DisassociateCustomerGatewayRequest = Shapes::StructureShape.new(name: 'DisassociateCustomerGatewayRequest')
     DisassociateCustomerGatewayResponse = Shapes::StructureShape.new(name: 'DisassociateCustomerGatewayResponse')
     DisassociateLinkRequest = Shapes::StructureShape.new(name: 'DisassociateLinkRequest')
     DisassociateLinkResponse = Shapes::StructureShape.new(name: 'DisassociateLinkResponse')
+    DisassociateNetworkScopePrincipalRequest = Shapes::StructureShape.new(name: 'DisassociateNetworkScopePrincipalRequest')
+    DisassociateNetworkScopePrincipalResponse = Shapes::StructureShape.new(name: 'DisassociateNetworkScopePrincipalResponse')
     DisassociateTransitGatewayConnectPeerRequest = Shapes::StructureShape.new(name: 'DisassociateTransitGatewayConnectPeerRequest')
     DisassociateTransitGatewayConnectPeerResponse = Shapes::StructureShape.new(name: 'DisassociateTransitGatewayConnectPeerResponse')
+    DryRunChangeState = Shapes::StringShape.new(name: 'DryRunChangeState')
+    DryRunFilterMap = Shapes::MapShape.new(name: 'DryRunFilterMap')
+    DryRunFilterValues = Shapes::ListShape.new(name: 'DryRunFilterValues')
+    DryRunOperation = Shapes::StructureShape.new(name: 'DryRunOperation')
+    DryRunRouteChangeStateList = Shapes::ListShape.new(name: 'DryRunRouteChangeStateList')
+    DryRunRouteFilterList = Shapes::ListShape.new(name: 'DryRunRouteFilterList')
+    DryRunRouteStateList = Shapes::ListShape.new(name: 'DryRunRouteStateList')
+    DryRunRouteTypeList = Shapes::ListShape.new(name: 'DryRunRouteTypeList')
+    DryRunState = Shapes::StringShape.new(name: 'DryRunState')
     EdgeOverride = Shapes::StructureShape.new(name: 'EdgeOverride')
     EdgeSet = Shapes::ListShape.new(name: 'EdgeSet')
     EdgeSetList = Shapes::ListShape.new(name: 'EdgeSetList')
+    ErrorReasonCode = Shapes::StringShape.new(name: 'ErrorReasonCode')
     ExceptionContextKey = Shapes::StringShape.new(name: 'ExceptionContextKey')
     ExceptionContextMap = Shapes::MapShape.new(name: 'ExceptionContextMap')
     ExceptionContextValue = Shapes::StringShape.new(name: 'ExceptionContextValue')
@@ -211,6 +260,12 @@ module Aws::NetworkManager
     GetConnectPeerResponse = Shapes::StructureShape.new(name: 'GetConnectPeerResponse')
     GetConnectionsRequest = Shapes::StructureShape.new(name: 'GetConnectionsRequest')
     GetConnectionsResponse = Shapes::StructureShape.new(name: 'GetConnectionsResponse')
+    GetContextStoreAssociationRequest = Shapes::StructureShape.new(name: 'GetContextStoreAssociationRequest')
+    GetContextStoreAssociationResponse = Shapes::StructureShape.new(name: 'GetContextStoreAssociationResponse')
+    GetContextStoreRequest = Shapes::StructureShape.new(name: 'GetContextStoreRequest')
+    GetContextStoreResponse = Shapes::StructureShape.new(name: 'GetContextStoreResponse')
+    GetContextVersionRequest = Shapes::StructureShape.new(name: 'GetContextVersionRequest')
+    GetContextVersionResponse = Shapes::StructureShape.new(name: 'GetContextVersionResponse')
     GetCoreNetworkChangeEventsRequest = Shapes::StructureShape.new(name: 'GetCoreNetworkChangeEventsRequest')
     GetCoreNetworkChangeEventsResponse = Shapes::StructureShape.new(name: 'GetCoreNetworkChangeEventsResponse')
     GetCoreNetworkChangeSetRequest = Shapes::StructureShape.new(name: 'GetCoreNetworkChangeSetRequest')
@@ -237,6 +292,8 @@ module Aws::NetworkManager
     GetNetworkResourcesResponse = Shapes::StructureShape.new(name: 'GetNetworkResourcesResponse')
     GetNetworkRoutesRequest = Shapes::StructureShape.new(name: 'GetNetworkRoutesRequest')
     GetNetworkRoutesResponse = Shapes::StructureShape.new(name: 'GetNetworkRoutesResponse')
+    GetNetworkScopeRequest = Shapes::StructureShape.new(name: 'GetNetworkScopeRequest')
+    GetNetworkScopeResponse = Shapes::StructureShape.new(name: 'GetNetworkScopeResponse')
     GetNetworkTelemetryRequest = Shapes::StructureShape.new(name: 'GetNetworkTelemetryRequest')
     GetNetworkTelemetryResponse = Shapes::StructureShape.new(name: 'GetNetworkTelemetryResponse')
     GetResourcePolicyRequest = Shapes::StructureShape.new(name: 'GetResourcePolicyRequest')
@@ -247,6 +304,14 @@ module Aws::NetworkManager
     GetSiteToSiteVpnAttachmentResponse = Shapes::StructureShape.new(name: 'GetSiteToSiteVpnAttachmentResponse')
     GetSitesRequest = Shapes::StructureShape.new(name: 'GetSitesRequest')
     GetSitesResponse = Shapes::StructureShape.new(name: 'GetSitesResponse')
+    GetSseConnectAttachmentRequest = Shapes::StructureShape.new(name: 'GetSseConnectAttachmentRequest')
+    GetSseConnectAttachmentResponse = Shapes::StructureShape.new(name: 'GetSseConnectAttachmentResponse')
+    GetSseConnectRequest = Shapes::StructureShape.new(name: 'GetSseConnectRequest')
+    GetSseConnectResponse = Shapes::StructureShape.new(name: 'GetSseConnectResponse')
+    GetSseConnectRoutesRequest = Shapes::StructureShape.new(name: 'GetSseConnectRoutesRequest')
+    GetSseConnectRoutesResponse = Shapes::StructureShape.new(name: 'GetSseConnectRoutesResponse')
+    GetSseConnectTransitGatewayAttachmentRequest = Shapes::StructureShape.new(name: 'GetSseConnectTransitGatewayAttachmentRequest')
+    GetSseConnectTransitGatewayAttachmentResponse = Shapes::StructureShape.new(name: 'GetSseConnectTransitGatewayAttachmentResponse')
     GetTransitGatewayConnectPeerAssociationsRequest = Shapes::StructureShape.new(name: 'GetTransitGatewayConnectPeerAssociationsRequest')
     GetTransitGatewayConnectPeerAssociationsResponse = Shapes::StructureShape.new(name: 'GetTransitGatewayConnectPeerAssociationsResponse')
     GetTransitGatewayPeeringRequest = Shapes::StructureShape.new(name: 'GetTransitGatewayPeeringRequest')
@@ -283,6 +348,16 @@ module Aws::NetworkManager
     ListAttachmentsResponse = Shapes::StructureShape.new(name: 'ListAttachmentsResponse')
     ListConnectPeersRequest = Shapes::StructureShape.new(name: 'ListConnectPeersRequest')
     ListConnectPeersResponse = Shapes::StructureShape.new(name: 'ListConnectPeersResponse')
+    ListContextChangesRequest = Shapes::StructureShape.new(name: 'ListContextChangesRequest')
+    ListContextChangesResponse = Shapes::StructureShape.new(name: 'ListContextChangesResponse')
+    ListContextStoreAssociationsRequest = Shapes::StructureShape.new(name: 'ListContextStoreAssociationsRequest')
+    ListContextStoreAssociationsResponse = Shapes::StructureShape.new(name: 'ListContextStoreAssociationsResponse')
+    ListContextStoresRequest = Shapes::StructureShape.new(name: 'ListContextStoresRequest')
+    ListContextStoresResponse = Shapes::StructureShape.new(name: 'ListContextStoresResponse')
+    ListContextsRequest = Shapes::StructureShape.new(name: 'ListContextsRequest')
+    ListContextsResponse = Shapes::StructureShape.new(name: 'ListContextsResponse')
+    ListCoreNetworkDryRunRoutesRequest = Shapes::StructureShape.new(name: 'ListCoreNetworkDryRunRoutesRequest')
+    ListCoreNetworkDryRunRoutesResponse = Shapes::StructureShape.new(name: 'ListCoreNetworkDryRunRoutesResponse')
     ListCoreNetworkPolicyVersionsRequest = Shapes::StructureShape.new(name: 'ListCoreNetworkPolicyVersionsRequest')
     ListCoreNetworkPolicyVersionsResponse = Shapes::StructureShape.new(name: 'ListCoreNetworkPolicyVersionsResponse')
     ListCoreNetworkPrefixListAssociationsRequest = Shapes::StructureShape.new(name: 'ListCoreNetworkPrefixListAssociationsRequest')
@@ -291,15 +366,27 @@ module Aws::NetworkManager
     ListCoreNetworkRoutingInformationResponse = Shapes::StructureShape.new(name: 'ListCoreNetworkRoutingInformationResponse')
     ListCoreNetworksRequest = Shapes::StructureShape.new(name: 'ListCoreNetworksRequest')
     ListCoreNetworksResponse = Shapes::StructureShape.new(name: 'ListCoreNetworksResponse')
+    ListNetworkScopePrincipalsRequest = Shapes::StructureShape.new(name: 'ListNetworkScopePrincipalsRequest')
+    ListNetworkScopePrincipalsResponse = Shapes::StructureShape.new(name: 'ListNetworkScopePrincipalsResponse')
+    ListNetworkScopesRequest = Shapes::StructureShape.new(name: 'ListNetworkScopesRequest')
+    ListNetworkScopesResponse = Shapes::StructureShape.new(name: 'ListNetworkScopesResponse')
     ListOrganizationServiceAccessStatusRequest = Shapes::StructureShape.new(name: 'ListOrganizationServiceAccessStatusRequest')
     ListOrganizationServiceAccessStatusResponse = Shapes::StructureShape.new(name: 'ListOrganizationServiceAccessStatusResponse')
     ListPeeringsRequest = Shapes::StructureShape.new(name: 'ListPeeringsRequest')
     ListPeeringsResponse = Shapes::StructureShape.new(name: 'ListPeeringsResponse')
+    ListSSERegionsRequest = Shapes::StructureShape.new(name: 'ListSSERegionsRequest')
+    ListSSERegionsResponse = Shapes::StructureShape.new(name: 'ListSSERegionsResponse')
+    ListSseConnectTransitGatewayAttachmentsRequest = Shapes::StructureShape.new(name: 'ListSseConnectTransitGatewayAttachmentsRequest')
+    ListSseConnectTransitGatewayAttachmentsResponse = Shapes::StructureShape.new(name: 'ListSseConnectTransitGatewayAttachmentsResponse')
+    ListSseConnectsRequest = Shapes::StructureShape.new(name: 'ListSseConnectsRequest')
+    ListSseConnectsResponse = Shapes::StructureShape.new(name: 'ListSseConnectsResponse')
     ListTagsForResourceRequest = Shapes::StructureShape.new(name: 'ListTagsForResourceRequest')
     ListTagsForResourceResponse = Shapes::StructureShape.new(name: 'ListTagsForResourceResponse')
     Location = Shapes::StructureShape.new(name: 'Location')
     Long = Shapes::IntegerShape.new(name: 'Long')
     MaxResults = Shapes::IntegerShape.new(name: 'MaxResults')
+    MultipathResilienceChangeValues = Shapes::StructureShape.new(name: 'MultipathResilienceChangeValues')
+    MultipathResilienceMode = Shapes::StringShape.new(name: 'MultipathResilienceMode')
     NatGatewaySupportState = Shapes::StringShape.new(name: 'NatGatewaySupportState')
     NatGatewaySupportValue = Shapes::StringShape.new(name: 'NatGatewaySupportValue')
     NatRule = Shapes::StructureShape.new(name: 'NatRule')
@@ -321,6 +408,21 @@ module Aws::NetworkManager
     NetworkRouteDestination = Shapes::StructureShape.new(name: 'NetworkRouteDestination')
     NetworkRouteDestinationList = Shapes::ListShape.new(name: 'NetworkRouteDestinationList')
     NetworkRouteList = Shapes::ListShape.new(name: 'NetworkRouteList')
+    NetworkScope = Shapes::StructureShape.new(name: 'NetworkScope')
+    NetworkScopeAccessMode = Shapes::StringShape.new(name: 'NetworkScopeAccessMode')
+    NetworkScopeArn = Shapes::StringShape.new(name: 'NetworkScopeArn')
+    NetworkScopeId = Shapes::StringShape.new(name: 'NetworkScopeId')
+    NetworkScopePrincipal = Shapes::StructureShape.new(name: 'NetworkScopePrincipal')
+    NetworkScopePrincipalList = Shapes::ListShape.new(name: 'NetworkScopePrincipalList')
+    NetworkScopePrincipalState = Shapes::StringShape.new(name: 'NetworkScopePrincipalState')
+    NetworkScopePrincipalStateReason = Shapes::StructureShape.new(name: 'NetworkScopePrincipalStateReason')
+    NetworkScopePrincipalStateReasonCode = Shapes::StringShape.new(name: 'NetworkScopePrincipalStateReasonCode')
+    NetworkScopeRegionList = Shapes::ListShape.new(name: 'NetworkScopeRegionList')
+    NetworkScopeState = Shapes::StringShape.new(name: 'NetworkScopeState')
+    NetworkScopeStateReason = Shapes::StructureShape.new(name: 'NetworkScopeStateReason')
+    NetworkScopeStateReasonCode = Shapes::StringShape.new(name: 'NetworkScopeStateReasonCode')
+    NetworkScopeSummary = Shapes::StructureShape.new(name: 'NetworkScopeSummary')
+    NetworkScopeSummaryList = Shapes::ListShape.new(name: 'NetworkScopeSummaryList')
     NetworkTelemetry = Shapes::StructureShape.new(name: 'NetworkTelemetry')
     NetworkTelemetryList = Shapes::ListShape.new(name: 'NetworkTelemetryList')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
@@ -341,6 +443,8 @@ module Aws::NetworkManager
     PrefixListArn = Shapes::StringShape.new(name: 'PrefixListArn')
     PrefixListAssociation = Shapes::StructureShape.new(name: 'PrefixListAssociation')
     PrefixListAssociationList = Shapes::ListShape.new(name: 'PrefixListAssociationList')
+    Principal = Shapes::StringShape.new(name: 'Principal')
+    PrincipalList = Shapes::ListShape.new(name: 'PrincipalList')
     ProposedNetworkFunctionGroupChange = Shapes::StructureShape.new(name: 'ProposedNetworkFunctionGroupChange')
     ProposedSegmentChange = Shapes::StructureShape.new(name: 'ProposedSegmentChange')
     PutAttachmentRoutingPolicyLabelRequest = Shapes::StructureShape.new(name: 'PutAttachmentRoutingPolicyLabelRequest')
@@ -361,6 +465,7 @@ module Aws::NetworkManager
     RemoveAttachmentRoutingPolicyLabelRequest = Shapes::StructureShape.new(name: 'RemoveAttachmentRoutingPolicyLabelRequest')
     RemoveAttachmentRoutingPolicyLabelResponse = Shapes::StructureShape.new(name: 'RemoveAttachmentRoutingPolicyLabelResponse')
     ResourceArn = Shapes::StringShape.new(name: 'ResourceArn')
+    ResourceName = Shapes::StringShape.new(name: 'ResourceName')
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
     ResourcePolicyDocument = Shapes::StringShape.new(name: 'ResourcePolicyDocument')
     RestoreCoreNetworkPolicyVersionRequest = Shapes::StructureShape.new(name: 'RestoreCoreNetworkPolicyVersionRequest')
@@ -399,6 +504,42 @@ module Aws::NetworkManager
     SiteList = Shapes::ListShape.new(name: 'SiteList')
     SiteState = Shapes::StringShape.new(name: 'SiteState')
     SiteToSiteVpnAttachment = Shapes::StructureShape.new(name: 'SiteToSiteVpnAttachment')
+    SseConnect = Shapes::StructureShape.new(name: 'SseConnect')
+    SseConnectArn = Shapes::StringShape.new(name: 'SseConnectArn')
+    SseConnectAttachment = Shapes::StructureShape.new(name: 'SseConnectAttachment')
+    SseConnectAttachmentRegion = Shapes::StructureShape.new(name: 'SseConnectAttachmentRegion')
+    SseConnectAttachmentRegionList = Shapes::ListShape.new(name: 'SseConnectAttachmentRegionList')
+    SseConnectId = Shapes::StringShape.new(name: 'SseConnectId')
+    SseConnectList = Shapes::ListShape.new(name: 'SseConnectList')
+    SseConnectPartnerLinkStatus = Shapes::StringShape.new(name: 'SseConnectPartnerLinkStatus')
+    SseConnectPeerHealthStatus = Shapes::StringShape.new(name: 'SseConnectPeerHealthStatus')
+    SseConnectRoute = Shapes::StructureShape.new(name: 'SseConnectRoute')
+    SseConnectRouteCidrMatchList = Shapes::ListShape.new(name: 'SseConnectRouteCidrMatchList')
+    SseConnectRouteDestination = Shapes::StructureShape.new(name: 'SseConnectRouteDestination')
+    SseConnectRouteDestinationFilterMap = Shapes::MapShape.new(name: 'SseConnectRouteDestinationFilterMap')
+    SseConnectRouteDestinationList = Shapes::ListShape.new(name: 'SseConnectRouteDestinationList')
+    SseConnectRouteFilterValues = Shapes::ListShape.new(name: 'SseConnectRouteFilterValues')
+    SseConnectRouteList = Shapes::ListShape.new(name: 'SseConnectRouteList')
+    SseConnectRouteSource = Shapes::StringShape.new(name: 'SseConnectRouteSource')
+    SseConnectSseRegion = Shapes::StructureShape.new(name: 'SseConnectSseRegion')
+    SseConnectState = Shapes::StringShape.new(name: 'SseConnectState')
+    SseConnectTransitGatewayAttachment = Shapes::StructureShape.new(name: 'SseConnectTransitGatewayAttachment')
+    SseConnectTransitGatewayAttachmentArn = Shapes::StringShape.new(name: 'SseConnectTransitGatewayAttachmentArn')
+    SseConnectTransitGatewayAttachmentId = Shapes::StringShape.new(name: 'SseConnectTransitGatewayAttachmentId')
+    SseConnectTransitGatewayAttachmentList = Shapes::ListShape.new(name: 'SseConnectTransitGatewayAttachmentList')
+    SseConnectTransitGatewayAttachmentState = Shapes::StringShape.new(name: 'SseConnectTransitGatewayAttachmentState')
+    SseConnectTransitGatewayAttachmentStateReason = Shapes::StructureShape.new(name: 'SseConnectTransitGatewayAttachmentStateReason')
+    SseConnectTransitGatewayAttachmentStateReasonCode = Shapes::StringShape.new(name: 'SseConnectTransitGatewayAttachmentStateReasonCode')
+    SseLicenseModel = Shapes::StringShape.new(name: 'SseLicenseModel')
+    SseRegionList = Shapes::ListShape.new(name: 'SseRegionList')
+    SseRegionNameList = Shapes::ListShape.new(name: 'SseRegionNameList')
+    SseRouteCoreNetworkDestination = Shapes::StructureShape.new(name: 'SseRouteCoreNetworkDestination')
+    SseRouteSseDestination = Shapes::StructureShape.new(name: 'SseRouteSseDestination')
+    SseRouteTransitGatewayDestination = Shapes::StructureShape.new(name: 'SseRouteTransitGatewayDestination')
+    SseRouteType = Shapes::StringShape.new(name: 'SseRouteType')
+    SseVendor = Shapes::StringShape.new(name: 'SseVendor')
+    StartCoreNetworkPolicyDryRunRequest = Shapes::StructureShape.new(name: 'StartCoreNetworkPolicyDryRunRequest')
+    StartCoreNetworkPolicyDryRunResponse = Shapes::StructureShape.new(name: 'StartCoreNetworkPolicyDryRunResponse')
     StartOrganizationServiceAccessUpdateRequest = Shapes::StructureShape.new(name: 'StartOrganizationServiceAccessUpdateRequest')
     StartOrganizationServiceAccessUpdateResponse = Shapes::StructureShape.new(name: 'StartOrganizationServiceAccessUpdateResponse')
     StartRouteAnalysisRequest = Shapes::StructureShape.new(name: 'StartRouteAnalysisRequest')
@@ -437,6 +578,8 @@ module Aws::NetworkManager
     UpdateAttachmentNatConfigurationResponse = Shapes::StructureShape.new(name: 'UpdateAttachmentNatConfigurationResponse')
     UpdateConnectionRequest = Shapes::StructureShape.new(name: 'UpdateConnectionRequest')
     UpdateConnectionResponse = Shapes::StructureShape.new(name: 'UpdateConnectionResponse')
+    UpdateContextStoreRequest = Shapes::StructureShape.new(name: 'UpdateContextStoreRequest')
+    UpdateContextStoreResponse = Shapes::StructureShape.new(name: 'UpdateContextStoreResponse')
     UpdateCoreNetworkRequest = Shapes::StructureShape.new(name: 'UpdateCoreNetworkRequest')
     UpdateCoreNetworkResponse = Shapes::StructureShape.new(name: 'UpdateCoreNetworkResponse')
     UpdateDeviceRequest = Shapes::StructureShape.new(name: 'UpdateDeviceRequest')
@@ -449,8 +592,12 @@ module Aws::NetworkManager
     UpdateLinkResponse = Shapes::StructureShape.new(name: 'UpdateLinkResponse')
     UpdateNetworkResourceMetadataRequest = Shapes::StructureShape.new(name: 'UpdateNetworkResourceMetadataRequest')
     UpdateNetworkResourceMetadataResponse = Shapes::StructureShape.new(name: 'UpdateNetworkResourceMetadataResponse')
+    UpdateNetworkScopeRequest = Shapes::StructureShape.new(name: 'UpdateNetworkScopeRequest')
+    UpdateNetworkScopeResponse = Shapes::StructureShape.new(name: 'UpdateNetworkScopeResponse')
     UpdateSiteRequest = Shapes::StructureShape.new(name: 'UpdateSiteRequest')
     UpdateSiteResponse = Shapes::StructureShape.new(name: 'UpdateSiteResponse')
+    UpdateSseConnectRequest = Shapes::StructureShape.new(name: 'UpdateSseConnectRequest')
+    UpdateSseConnectResponse = Shapes::StructureShape.new(name: 'UpdateSseConnectResponse')
     UpdateVpcAttachmentRequest = Shapes::StructureShape.new(name: 'UpdateVpcAttachmentRequest')
     UpdateVpcAttachmentResponse = Shapes::StructureShape.new(name: 'UpdateVpcAttachmentResponse')
     ValidationException = Shapes::StructureShape.new(name: 'ValidationException')
@@ -477,6 +624,7 @@ module Aws::NetworkManager
     AcceptAttachmentResponse.struct_class = Types::AcceptAttachmentResponse
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: ServerSideString, required: true, location_name: "Message"))
+    AccessDeniedException.add_member(:reason_code, Shapes::ShapeRef.new(shape: ErrorReasonCode, location_name: "ReasonCode"))
     AccessDeniedException.struct_class = Types::AccessDeniedException
 
     AccountStatus.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, location_name: "AccountId"))
@@ -494,6 +642,13 @@ module Aws::NetworkManager
     AssociateConnectPeerResponse.add_member(:connect_peer_association, Shapes::ShapeRef.new(shape: ConnectPeerAssociation, location_name: "ConnectPeerAssociation"))
     AssociateConnectPeerResponse.struct_class = Types::AssociateConnectPeerResponse
 
+    AssociateContextStoreRequest.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, required: true, location: "uri", location_name: "contextStoreId"))
+    AssociateContextStoreRequest.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, location_name: "TransitGatewayArn"))
+    AssociateContextStoreRequest.struct_class = Types::AssociateContextStoreRequest
+
+    AssociateContextStoreResponse.add_member(:context_store_association, Shapes::ShapeRef.new(shape: ContextStoreAssociation, location_name: "ContextStoreAssociation"))
+    AssociateContextStoreResponse.struct_class = Types::AssociateContextStoreResponse
+
     AssociateCustomerGatewayRequest.add_member(:customer_gateway_arn, Shapes::ShapeRef.new(shape: CustomerGatewayArn, required: true, location_name: "CustomerGatewayArn"))
     AssociateCustomerGatewayRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     AssociateCustomerGatewayRequest.add_member(:device_id, Shapes::ShapeRef.new(shape: DeviceId, required: true, location_name: "DeviceId"))
@@ -510,6 +665,17 @@ module Aws::NetworkManager
 
     AssociateLinkResponse.add_member(:link_association, Shapes::ShapeRef.new(shape: LinkAssociation, location_name: "LinkAssociation"))
     AssociateLinkResponse.struct_class = Types::AssociateLinkResponse
+
+    AssociateNetworkScopePrincipalRequest.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location: "uri", location_name: "networkScopeId"))
+    AssociateNetworkScopePrincipalRequest.add_member(:principal, Shapes::ShapeRef.new(shape: Principal, required: true, location_name: "Principal"))
+    AssociateNetworkScopePrincipalRequest.struct_class = Types::AssociateNetworkScopePrincipalRequest
+
+    AssociateNetworkScopePrincipalResponse.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location_name: "NetworkScopeId"))
+    AssociateNetworkScopePrincipalResponse.add_member(:principal, Shapes::ShapeRef.new(shape: Principal, required: true, location_name: "Principal"))
+    AssociateNetworkScopePrincipalResponse.add_member(:principal_regions, Shapes::ShapeRef.new(shape: NetworkScopeRegionList, required: true, location_name: "PrincipalRegions"))
+    AssociateNetworkScopePrincipalResponse.add_member(:state, Shapes::ShapeRef.new(shape: NetworkScopePrincipalState, required: true, location_name: "State"))
+    AssociateNetworkScopePrincipalResponse.add_member(:state_reason, Shapes::ShapeRef.new(shape: NetworkScopePrincipalStateReason, location_name: "StateReason"))
+    AssociateNetworkScopePrincipalResponse.struct_class = Types::AssociateNetworkScopePrincipalResponse
 
     AssociateTransitGatewayConnectPeerRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     AssociateTransitGatewayConnectPeerRequest.add_member(:transit_gateway_connect_peer_arn, Shapes::ShapeRef.new(shape: TransitGatewayConnectPeerArn, required: true, location_name: "TransitGatewayConnectPeerArn"))
@@ -670,6 +836,42 @@ module Aws::NetworkManager
 
     ConstrainedStringList.member = Shapes::ShapeRef.new(shape: ConstrainedString)
 
+    ContextChange.add_member(:change_type, Shapes::ShapeRef.new(shape: ContextChangeType, location_name: "ChangeType"))
+    ContextChange.add_member(:context, Shapes::ShapeRef.new(shape: ContextEntry, location_name: "Context"))
+    ContextChange.struct_class = Types::ContextChange
+
+    ContextChangeList.member = Shapes::ShapeRef.new(shape: ContextChange)
+
+    ContextEntry.add_member(:context_id, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "ContextId"))
+    ContextEntry.add_member(:context_type, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "ContextType"))
+    ContextEntry.add_member(:segment_type, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "SegmentType"))
+    ContextEntry.add_member(:public_id, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "PublicId"))
+    ContextEntry.add_member(:region, Shapes::ShapeRef.new(shape: ExternalRegionCode, location_name: "Region"))
+    ContextEntry.add_member(:availability_zone, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "AvailabilityZone"))
+    ContextEntry.add_member(:attachment_type, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "AttachmentType"))
+    ContextEntry.struct_class = Types::ContextEntry
+
+    ContextList.member = Shapes::ShapeRef.new(shape: ContextEntry)
+
+    ContextStore.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, location_name: "GlobalNetworkId"))
+    ContextStore.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, location_name: "ContextStoreId"))
+    ContextStore.add_member(:context_store_arn, Shapes::ShapeRef.new(shape: ContextStoreArn, location_name: "ContextStoreArn"))
+    ContextStore.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
+    ContextStore.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "CreatedAt"))
+    ContextStore.add_member(:state, Shapes::ShapeRef.new(shape: ContextStoreState, location_name: "State"))
+    ContextStore.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    ContextStore.struct_class = Types::ContextStore
+
+    ContextStoreAssociation.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, location_name: "ContextStoreId"))
+    ContextStoreAssociation.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, location_name: "TransitGatewayArn"))
+    ContextStoreAssociation.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "CreatedAt"))
+    ContextStoreAssociation.add_member(:state, Shapes::ShapeRef.new(shape: ContextStoreAssociationState, location_name: "State"))
+    ContextStoreAssociation.struct_class = Types::ContextStoreAssociation
+
+    ContextStoreAssociationList.member = Shapes::ShapeRef.new(shape: ContextStoreAssociation)
+
+    ContextStoreList.member = Shapes::ShapeRef.new(shape: ContextStore)
+
     CoreNetwork.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, location_name: "GlobalNetworkId"))
     CoreNetwork.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, location_name: "CoreNetworkId"))
     CoreNetwork.add_member(:core_network_arn, Shapes::ShapeRef.new(shape: CoreNetworkArn, location_name: "CoreNetworkArn"))
@@ -729,6 +931,7 @@ module Aws::NetworkManager
     CoreNetworkChangeValues.add_member(:peer_edge_locations, Shapes::ShapeRef.new(shape: ExternalRegionCodeList, location_name: "PeerEdgeLocations", metadata: {"box" => true}))
     CoreNetworkChangeValues.add_member(:attachment_id, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "AttachmentId", metadata: {"box" => true}))
     CoreNetworkChangeValues.add_member(:routing_policy_association_details, Shapes::ShapeRef.new(shape: RoutingPolicyAssociationDetailsList, location_name: "RoutingPolicyAssociationDetails", metadata: {"box" => true}))
+    CoreNetworkChangeValues.add_member(:multipath_resilience, Shapes::ShapeRef.new(shape: MultipathResilienceChangeValues, location_name: "MultipathResilience", metadata: {"box" => true}))
     CoreNetworkChangeValues.struct_class = Types::CoreNetworkChangeValues
 
     CoreNetworkEdge.add_member(:edge_location, Shapes::ShapeRef.new(shape: ExternalRegionCode, location_name: "EdgeLocation"))
@@ -758,6 +961,9 @@ module Aws::NetworkManager
     CoreNetworkPolicy.add_member(:change_set_state, Shapes::ShapeRef.new(shape: ChangeSetState, location_name: "ChangeSetState"))
     CoreNetworkPolicy.add_member(:policy_errors, Shapes::ShapeRef.new(shape: CoreNetworkPolicyErrorList, location_name: "PolicyErrors"))
     CoreNetworkPolicy.add_member(:policy_document, Shapes::ShapeRef.new(shape: CoreNetworkPolicyDocument, location_name: "PolicyDocument", metadata: {"jsonvalue" => true}))
+    CoreNetworkPolicy.add_member(:dry_run_state, Shapes::ShapeRef.new(shape: DryRunState, location_name: "DryRunState"))
+    CoreNetworkPolicy.add_member(:dry_run_updated_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "DryRunUpdatedAt"))
+    CoreNetworkPolicy.add_member(:dry_run_failure_reason, Shapes::ShapeRef.new(shape: ServerSideString, location_name: "DryRunFailureReason"))
     CoreNetworkPolicy.struct_class = Types::CoreNetworkPolicy
 
     CoreNetworkPolicyError.add_member(:error_code, Shapes::ShapeRef.new(shape: ServerSideString, required: true, location_name: "ErrorCode"))
@@ -853,6 +1059,15 @@ module Aws::NetworkManager
     CreateConnectionResponse.add_member(:connection, Shapes::ShapeRef.new(shape: Connection, location_name: "Connection"))
     CreateConnectionResponse.struct_class = Types::CreateConnectionResponse
 
+    CreateContextStoreRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
+    CreateContextStoreRequest.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
+    CreateContextStoreRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateContextStoreRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateContextStoreRequest.struct_class = Types::CreateContextStoreRequest
+
+    CreateContextStoreResponse.add_member(:context_store, Shapes::ShapeRef.new(shape: ContextStore, location_name: "ContextStore"))
+    CreateContextStoreResponse.struct_class = Types::CreateContextStoreResponse
+
     CreateCoreNetworkPrefixListAssociationRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location_name: "CoreNetworkId"))
     CreateCoreNetworkPrefixListAssociationRequest.add_member(:prefix_list_arn, Shapes::ShapeRef.new(shape: PrefixListArn, required: true, location_name: "PrefixListArn"))
     CreateCoreNetworkPrefixListAssociationRequest.add_member(:prefix_list_alias, Shapes::ShapeRef.new(shape: ConstrainedString, required: true, location_name: "PrefixListAlias"))
@@ -922,6 +1137,16 @@ module Aws::NetworkManager
     CreateLinkResponse.add_member(:link, Shapes::ShapeRef.new(shape: Link, location_name: "Link"))
     CreateLinkResponse.struct_class = Types::CreateLinkResponse
 
+    CreateNetworkScopeRequest.add_member(:name, Shapes::ShapeRef.new(shape: ResourceName, required: true, location_name: "Name"))
+    CreateNetworkScopeRequest.add_member(:access_mode, Shapes::ShapeRef.new(shape: NetworkScopeAccessMode, required: true, location_name: "AccessMode"))
+    CreateNetworkScopeRequest.add_member(:network_scope_regions, Shapes::ShapeRef.new(shape: NetworkScopeRegionList, required: true, location_name: "NetworkScopeRegions"))
+    CreateNetworkScopeRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateNetworkScopeRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateNetworkScopeRequest.struct_class = Types::CreateNetworkScopeRequest
+
+    CreateNetworkScopeResponse.add_member(:network_scope, Shapes::ShapeRef.new(shape: NetworkScope, required: true, location_name: "NetworkScope"))
+    CreateNetworkScopeResponse.struct_class = Types::CreateNetworkScopeResponse
+
     CreateSiteRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     CreateSiteRequest.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
     CreateSiteRequest.add_member(:location, Shapes::ShapeRef.new(shape: Location, location_name: "Location"))
@@ -943,6 +1168,37 @@ module Aws::NetworkManager
 
     CreateSiteToSiteVpnAttachmentResponse.add_member(:site_to_site_vpn_attachment, Shapes::ShapeRef.new(shape: SiteToSiteVpnAttachment, location_name: "SiteToSiteVpnAttachment"))
     CreateSiteToSiteVpnAttachmentResponse.struct_class = Types::CreateSiteToSiteVpnAttachmentResponse
+
+    CreateSseConnectAttachmentRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location_name: "CoreNetworkId"))
+    CreateSseConnectAttachmentRequest.add_member(:sse_connect_arn, Shapes::ShapeRef.new(shape: SseConnectArn, required: true, location_name: "SseConnectArn"))
+    CreateSseConnectAttachmentRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateSseConnectAttachmentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateSseConnectAttachmentRequest.struct_class = Types::CreateSseConnectAttachmentRequest
+
+    CreateSseConnectAttachmentResponse.add_member(:sse_connect_attachment, Shapes::ShapeRef.new(shape: SseConnectAttachment, location_name: "SseConnectAttachment"))
+    CreateSseConnectAttachmentResponse.struct_class = Types::CreateSseConnectAttachmentResponse
+
+    CreateSseConnectRequest.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
+    CreateSseConnectRequest.add_member(:sse_regions, Shapes::ShapeRef.new(shape: SseRegionNameList, required: true, location_name: "SseRegions"))
+    CreateSseConnectRequest.add_member(:sse_vendor, Shapes::ShapeRef.new(shape: SseVendor, required: true, location_name: "SseVendor"))
+    CreateSseConnectRequest.add_member(:sse_license_model, Shapes::ShapeRef.new(shape: SseLicenseModel, location_name: "SseLicenseModel"))
+    CreateSseConnectRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun", metadata: {"box" => true}))
+    CreateSseConnectRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateSseConnectRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateSseConnectRequest.struct_class = Types::CreateSseConnectRequest
+
+    CreateSseConnectResponse.add_member(:sse_connect, Shapes::ShapeRef.new(shape: SseConnect, location_name: "SseConnect"))
+    CreateSseConnectResponse.struct_class = Types::CreateSseConnectResponse
+
+    CreateSseConnectTransitGatewayAttachmentRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, required: true, location_name: "SseConnectId"))
+    CreateSseConnectTransitGatewayAttachmentRequest.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, required: true, location_name: "TransitGatewayArn"))
+    CreateSseConnectTransitGatewayAttachmentRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun", metadata: {"box" => true}))
+    CreateSseConnectTransitGatewayAttachmentRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateSseConnectTransitGatewayAttachmentRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateSseConnectTransitGatewayAttachmentRequest.struct_class = Types::CreateSseConnectTransitGatewayAttachmentRequest
+
+    CreateSseConnectTransitGatewayAttachmentResponse.add_member(:sse_connect_transit_gateway_attachment, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachment, location_name: "SseConnectTransitGatewayAttachment"))
+    CreateSseConnectTransitGatewayAttachmentResponse.struct_class = Types::CreateSseConnectTransitGatewayAttachmentResponse
 
     CreateTransitGatewayPeeringRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location_name: "CoreNetworkId"))
     CreateTransitGatewayPeeringRequest.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, required: true, location_name: "TransitGatewayArn"))
@@ -1007,6 +1263,12 @@ module Aws::NetworkManager
     DeleteConnectionResponse.add_member(:connection, Shapes::ShapeRef.new(shape: Connection, location_name: "Connection"))
     DeleteConnectionResponse.struct_class = Types::DeleteConnectionResponse
 
+    DeleteContextStoreRequest.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, required: true, location: "uri", location_name: "contextStoreId"))
+    DeleteContextStoreRequest.struct_class = Types::DeleteContextStoreRequest
+
+    DeleteContextStoreResponse.add_member(:context_store, Shapes::ShapeRef.new(shape: ContextStore, location_name: "ContextStore"))
+    DeleteContextStoreResponse.struct_class = Types::DeleteContextStoreResponse
+
     DeleteCoreNetworkPolicyVersionRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location: "uri", location_name: "coreNetworkId"))
     DeleteCoreNetworkPolicyVersionRequest.add_member(:policy_version_id, Shapes::ShapeRef.new(shape: Integer, required: true, location: "uri", location_name: "policyVersionId"))
     DeleteCoreNetworkPolicyVersionRequest.struct_class = Types::DeleteCoreNetworkPolicyVersionRequest
@@ -1048,6 +1310,12 @@ module Aws::NetworkManager
     DeleteLinkResponse.add_member(:link, Shapes::ShapeRef.new(shape: Link, location_name: "Link"))
     DeleteLinkResponse.struct_class = Types::DeleteLinkResponse
 
+    DeleteNetworkScopeRequest.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location: "uri", location_name: "networkScopeId"))
+    DeleteNetworkScopeRequest.struct_class = Types::DeleteNetworkScopeRequest
+
+    DeleteNetworkScopeResponse.add_member(:network_scope, Shapes::ShapeRef.new(shape: NetworkScope, required: true, location_name: "NetworkScope"))
+    DeleteNetworkScopeResponse.struct_class = Types::DeleteNetworkScopeResponse
+
     DeletePeeringRequest.add_member(:peering_id, Shapes::ShapeRef.new(shape: PeeringId, required: true, location: "uri", location_name: "peeringId"))
     DeletePeeringRequest.struct_class = Types::DeletePeeringRequest
 
@@ -1065,6 +1333,20 @@ module Aws::NetworkManager
 
     DeleteSiteResponse.add_member(:site, Shapes::ShapeRef.new(shape: Site, location_name: "Site"))
     DeleteSiteResponse.struct_class = Types::DeleteSiteResponse
+
+    DeleteSseConnectRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, required: true, location: "uri", location_name: "SseConnectId"))
+    DeleteSseConnectRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location: "querystring", location_name: "dryRun", metadata: {"box" => true}))
+    DeleteSseConnectRequest.struct_class = Types::DeleteSseConnectRequest
+
+    DeleteSseConnectResponse.add_member(:sse_connect, Shapes::ShapeRef.new(shape: SseConnect, location_name: "SseConnect"))
+    DeleteSseConnectResponse.struct_class = Types::DeleteSseConnectResponse
+
+    DeleteSseConnectTransitGatewayAttachmentRequest.add_member(:sse_connect_transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentId, required: true, location: "uri", location_name: "SseConnectTransitGatewayAttachmentId"))
+    DeleteSseConnectTransitGatewayAttachmentRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location: "querystring", location_name: "dryRun", metadata: {"box" => true}))
+    DeleteSseConnectTransitGatewayAttachmentRequest.struct_class = Types::DeleteSseConnectTransitGatewayAttachmentRequest
+
+    DeleteSseConnectTransitGatewayAttachmentResponse.add_member(:sse_connect_transit_gateway_attachment, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachment, location_name: "SseConnectTransitGatewayAttachment"))
+    DeleteSseConnectTransitGatewayAttachmentResponse.struct_class = Types::DeleteSseConnectTransitGatewayAttachmentResponse
 
     DeregisterTransitGatewayRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     DeregisterTransitGatewayRequest.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, required: true, location: "uri", location_name: "transitGatewayArn"))
@@ -1113,6 +1395,13 @@ module Aws::NetworkManager
     DisassociateConnectPeerResponse.add_member(:connect_peer_association, Shapes::ShapeRef.new(shape: ConnectPeerAssociation, location_name: "ConnectPeerAssociation"))
     DisassociateConnectPeerResponse.struct_class = Types::DisassociateConnectPeerResponse
 
+    DisassociateContextStoreRequest.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, required: true, location: "uri", location_name: "contextStoreId"))
+    DisassociateContextStoreRequest.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, required: true, location: "uri", location_name: "transitGatewayArn"))
+    DisassociateContextStoreRequest.struct_class = Types::DisassociateContextStoreRequest
+
+    DisassociateContextStoreResponse.add_member(:context_store_association, Shapes::ShapeRef.new(shape: ContextStoreAssociation, location_name: "ContextStoreAssociation"))
+    DisassociateContextStoreResponse.struct_class = Types::DisassociateContextStoreResponse
+
     DisassociateCustomerGatewayRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     DisassociateCustomerGatewayRequest.add_member(:customer_gateway_arn, Shapes::ShapeRef.new(shape: CustomerGatewayArn, required: true, location: "uri", location_name: "customerGatewayArn"))
     DisassociateCustomerGatewayRequest.struct_class = Types::DisassociateCustomerGatewayRequest
@@ -1128,12 +1417,38 @@ module Aws::NetworkManager
     DisassociateLinkResponse.add_member(:link_association, Shapes::ShapeRef.new(shape: LinkAssociation, location_name: "LinkAssociation"))
     DisassociateLinkResponse.struct_class = Types::DisassociateLinkResponse
 
+    DisassociateNetworkScopePrincipalRequest.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location: "uri", location_name: "networkScopeId"))
+    DisassociateNetworkScopePrincipalRequest.add_member(:principal, Shapes::ShapeRef.new(shape: Principal, required: true, location: "uri", location_name: "principal"))
+    DisassociateNetworkScopePrincipalRequest.struct_class = Types::DisassociateNetworkScopePrincipalRequest
+
+    DisassociateNetworkScopePrincipalResponse.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location_name: "NetworkScopeId"))
+    DisassociateNetworkScopePrincipalResponse.add_member(:principal, Shapes::ShapeRef.new(shape: Principal, required: true, location_name: "Principal"))
+    DisassociateNetworkScopePrincipalResponse.add_member(:state, Shapes::ShapeRef.new(shape: NetworkScopePrincipalState, required: true, location_name: "State"))
+    DisassociateNetworkScopePrincipalResponse.add_member(:state_reason, Shapes::ShapeRef.new(shape: NetworkScopePrincipalStateReason, location_name: "StateReason"))
+    DisassociateNetworkScopePrincipalResponse.struct_class = Types::DisassociateNetworkScopePrincipalResponse
+
     DisassociateTransitGatewayConnectPeerRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     DisassociateTransitGatewayConnectPeerRequest.add_member(:transit_gateway_connect_peer_arn, Shapes::ShapeRef.new(shape: TransitGatewayConnectPeerArn, required: true, location: "uri", location_name: "transitGatewayConnectPeerArn"))
     DisassociateTransitGatewayConnectPeerRequest.struct_class = Types::DisassociateTransitGatewayConnectPeerRequest
 
     DisassociateTransitGatewayConnectPeerResponse.add_member(:transit_gateway_connect_peer_association, Shapes::ShapeRef.new(shape: TransitGatewayConnectPeerAssociation, location_name: "TransitGatewayConnectPeerAssociation"))
     DisassociateTransitGatewayConnectPeerResponse.struct_class = Types::DisassociateTransitGatewayConnectPeerResponse
+
+    DryRunFilterMap.key = Shapes::ShapeRef.new(shape: FilterName)
+    DryRunFilterMap.value = Shapes::ShapeRef.new(shape: DryRunFilterValues)
+
+    DryRunFilterValues.member = Shapes::ShapeRef.new(shape: FilterValue)
+
+    DryRunOperation.add_member(:message, Shapes::ShapeRef.new(shape: ServerSideString, required: true, location_name: "Message"))
+    DryRunOperation.struct_class = Types::DryRunOperation
+
+    DryRunRouteChangeStateList.member = Shapes::ShapeRef.new(shape: DryRunChangeState)
+
+    DryRunRouteFilterList.member = Shapes::ShapeRef.new(shape: ConstrainedString)
+
+    DryRunRouteStateList.member = Shapes::ShapeRef.new(shape: RouteState)
+
+    DryRunRouteTypeList.member = Shapes::ShapeRef.new(shape: RouteType)
 
     EdgeOverride.add_member(:edge_sets, Shapes::ShapeRef.new(shape: EdgeSetList, location_name: "EdgeSets"))
     EdgeOverride.add_member(:use_edge, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "UseEdge"))
@@ -1191,6 +1506,25 @@ module Aws::NetworkManager
     GetConnectionsResponse.add_member(:connections, Shapes::ShapeRef.new(shape: ConnectionList, location_name: "Connections"))
     GetConnectionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     GetConnectionsResponse.struct_class = Types::GetConnectionsResponse
+
+    GetContextStoreAssociationRequest.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, required: true, location: "uri", location_name: "contextStoreId"))
+    GetContextStoreAssociationRequest.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, required: true, location: "uri", location_name: "transitGatewayArn"))
+    GetContextStoreAssociationRequest.struct_class = Types::GetContextStoreAssociationRequest
+
+    GetContextStoreAssociationResponse.add_member(:context_store_association, Shapes::ShapeRef.new(shape: ContextStoreAssociation, location_name: "ContextStoreAssociation"))
+    GetContextStoreAssociationResponse.struct_class = Types::GetContextStoreAssociationResponse
+
+    GetContextStoreRequest.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, required: true, location: "uri", location_name: "contextStoreId"))
+    GetContextStoreRequest.struct_class = Types::GetContextStoreRequest
+
+    GetContextStoreResponse.add_member(:context_store, Shapes::ShapeRef.new(shape: ContextStore, location_name: "ContextStore"))
+    GetContextStoreResponse.struct_class = Types::GetContextStoreResponse
+
+    GetContextVersionRequest.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, required: true, location: "uri", location_name: "contextStoreId"))
+    GetContextVersionRequest.struct_class = Types::GetContextVersionRequest
+
+    GetContextVersionResponse.add_member(:version_id, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "VersionId"))
+    GetContextVersionResponse.struct_class = Types::GetContextVersionResponse
 
     GetCoreNetworkChangeEventsRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location: "uri", location_name: "coreNetworkId"))
     GetCoreNetworkChangeEventsRequest.add_member(:policy_version_id, Shapes::ShapeRef.new(shape: Integer, required: true, location: "uri", location_name: "policyVersionId"))
@@ -1340,6 +1674,12 @@ module Aws::NetworkManager
     GetNetworkRoutesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     GetNetworkRoutesResponse.struct_class = Types::GetNetworkRoutesResponse
 
+    GetNetworkScopeRequest.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location: "uri", location_name: "networkScopeId"))
+    GetNetworkScopeRequest.struct_class = Types::GetNetworkScopeRequest
+
+    GetNetworkScopeResponse.add_member(:network_scope, Shapes::ShapeRef.new(shape: NetworkScope, required: true, location_name: "NetworkScope"))
+    GetNetworkScopeResponse.struct_class = Types::GetNetworkScopeResponse
+
     GetNetworkTelemetryRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     GetNetworkTelemetryRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, location: "querystring", location_name: "coreNetworkId"))
     GetNetworkTelemetryRequest.add_member(:registered_gateway_arn, Shapes::ShapeRef.new(shape: ResourceArn, location: "querystring", location_name: "registeredGatewayArn"))
@@ -1383,6 +1723,36 @@ module Aws::NetworkManager
     GetSitesResponse.add_member(:sites, Shapes::ShapeRef.new(shape: SiteList, location_name: "Sites"))
     GetSitesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     GetSitesResponse.struct_class = Types::GetSitesResponse
+
+    GetSseConnectAttachmentRequest.add_member(:attachment_id, Shapes::ShapeRef.new(shape: AttachmentId, required: true, location: "uri", location_name: "attachmentId"))
+    GetSseConnectAttachmentRequest.struct_class = Types::GetSseConnectAttachmentRequest
+
+    GetSseConnectAttachmentResponse.add_member(:sse_connect_attachment, Shapes::ShapeRef.new(shape: SseConnectAttachment, location_name: "SseConnectAttachment"))
+    GetSseConnectAttachmentResponse.struct_class = Types::GetSseConnectAttachmentResponse
+
+    GetSseConnectRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, required: true, location: "uri", location_name: "SseConnectId"))
+    GetSseConnectRequest.struct_class = Types::GetSseConnectRequest
+
+    GetSseConnectResponse.add_member(:sse_connect, Shapes::ShapeRef.new(shape: SseConnect, location_name: "SseConnect"))
+    GetSseConnectResponse.struct_class = Types::GetSseConnectResponse
+
+    GetSseConnectRoutesRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, required: true, location: "uri", location_name: "SseConnectId"))
+    GetSseConnectRoutesRequest.add_member(:region_name, Shapes::ShapeRef.new(shape: ExternalRegionCode, required: true, location_name: "RegionName"))
+    GetSseConnectRoutesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "MaxResults"))
+    GetSseConnectRoutesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    GetSseConnectRoutesRequest.add_member(:destination_filters, Shapes::ShapeRef.new(shape: SseConnectRouteDestinationFilterMap, location_name: "DestinationFilters"))
+    GetSseConnectRoutesRequest.add_member(:exact_cidr_matches, Shapes::ShapeRef.new(shape: SseConnectRouteCidrMatchList, location_name: "ExactCidrMatches"))
+    GetSseConnectRoutesRequest.struct_class = Types::GetSseConnectRoutesRequest
+
+    GetSseConnectRoutesResponse.add_member(:routes, Shapes::ShapeRef.new(shape: SseConnectRouteList, required: true, location_name: "Routes"))
+    GetSseConnectRoutesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    GetSseConnectRoutesResponse.struct_class = Types::GetSseConnectRoutesResponse
+
+    GetSseConnectTransitGatewayAttachmentRequest.add_member(:sse_connect_transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentId, required: true, location: "uri", location_name: "SseConnectTransitGatewayAttachmentId"))
+    GetSseConnectTransitGatewayAttachmentRequest.struct_class = Types::GetSseConnectTransitGatewayAttachmentRequest
+
+    GetSseConnectTransitGatewayAttachmentResponse.add_member(:sse_connect_transit_gateway_attachment, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachment, location_name: "SseConnectTransitGatewayAttachment"))
+    GetSseConnectTransitGatewayAttachmentResponse.struct_class = Types::GetSseConnectTransitGatewayAttachmentResponse
 
     GetTransitGatewayConnectPeerAssociationsRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     GetTransitGatewayConnectPeerAssociationsRequest.add_member(:transit_gateway_connect_peer_arns, Shapes::ShapeRef.new(shape: TransitGatewayConnectPeerArnList, location: "querystring", location_name: "transitGatewayConnectPeerArns"))
@@ -1506,6 +1876,69 @@ module Aws::NetworkManager
     ListConnectPeersResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListConnectPeersResponse.struct_class = Types::ListConnectPeersResponse
 
+    ListContextChangesRequest.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, required: true, location: "uri", location_name: "contextStoreId"))
+    ListContextChangesRequest.add_member(:from_version_id, Shapes::ShapeRef.new(shape: ConstrainedString, required: true, location: "querystring", location_name: "fromVersionId"))
+    ListContextChangesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListContextChangesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListContextChangesRequest.struct_class = Types::ListContextChangesRequest
+
+    ListContextChangesResponse.add_member(:context_changes, Shapes::ShapeRef.new(shape: ContextChangeList, location_name: "ContextChanges"))
+    ListContextChangesResponse.add_member(:from_version_id, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "FromVersionId"))
+    ListContextChangesResponse.add_member(:to_version_id, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "ToVersionId"))
+    ListContextChangesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListContextChangesResponse.struct_class = Types::ListContextChangesResponse
+
+    ListContextStoreAssociationsRequest.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, required: true, location: "uri", location_name: "contextStoreId"))
+    ListContextStoreAssociationsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListContextStoreAssociationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListContextStoreAssociationsRequest.struct_class = Types::ListContextStoreAssociationsRequest
+
+    ListContextStoreAssociationsResponse.add_member(:context_store_associations, Shapes::ShapeRef.new(shape: ContextStoreAssociationList, location_name: "ContextStoreAssociations"))
+    ListContextStoreAssociationsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListContextStoreAssociationsResponse.struct_class = Types::ListContextStoreAssociationsResponse
+
+    ListContextStoresRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, location: "querystring", location_name: "globalNetworkId"))
+    ListContextStoresRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListContextStoresRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListContextStoresRequest.struct_class = Types::ListContextStoresRequest
+
+    ListContextStoresResponse.add_member(:context_stores, Shapes::ShapeRef.new(shape: ContextStoreList, location_name: "ContextStores"))
+    ListContextStoresResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListContextStoresResponse.struct_class = Types::ListContextStoresResponse
+
+    ListContextsRequest.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, required: true, location: "uri", location_name: "contextStoreId"))
+    ListContextsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListContextsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListContextsRequest.struct_class = Types::ListContextsRequest
+
+    ListContextsResponse.add_member(:contexts, Shapes::ShapeRef.new(shape: ContextList, location_name: "Contexts"))
+    ListContextsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListContextsResponse.add_member(:version_id, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "VersionId"))
+    ListContextsResponse.struct_class = Types::ListContextsResponse
+
+    ListCoreNetworkDryRunRoutesRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location: "uri", location_name: "coreNetworkId"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:edge_location, Shapes::ShapeRef.new(shape: ExternalRegionCode, required: true, location_name: "EdgeLocation"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:segment_name, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "SegmentName"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:network_function_group_name, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "NetworkFunctionGroupName"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:policy_version_id, Shapes::ShapeRef.new(shape: Integer, required: true, location_name: "PolicyVersionId"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:exact_cidr_matches, Shapes::ShapeRef.new(shape: DryRunRouteFilterList, location_name: "ExactCidrMatches"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:longest_prefix_matches, Shapes::ShapeRef.new(shape: DryRunRouteFilterList, location_name: "LongestPrefixMatches"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:subnet_of_matches, Shapes::ShapeRef.new(shape: DryRunRouteFilterList, location_name: "SubnetOfMatches"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:supernet_of_matches, Shapes::ShapeRef.new(shape: DryRunRouteFilterList, location_name: "SupernetOfMatches"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:prefix_list_ids, Shapes::ShapeRef.new(shape: DryRunRouteFilterList, location_name: "PrefixListIds"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:states, Shapes::ShapeRef.new(shape: DryRunRouteStateList, location_name: "States"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:types, Shapes::ShapeRef.new(shape: DryRunRouteTypeList, location_name: "Types"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:destination_filters, Shapes::ShapeRef.new(shape: DryRunFilterMap, location_name: "DestinationFilters"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:dry_run_change_states, Shapes::ShapeRef.new(shape: DryRunRouteChangeStateList, location_name: "DryRunChangeStates"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:is_overlapping_route, Shapes::ShapeRef.new(shape: Boolean, location_name: "IsOverlappingRoute"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListCoreNetworkDryRunRoutesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListCoreNetworkDryRunRoutesRequest.struct_class = Types::ListCoreNetworkDryRunRoutesRequest
+
+    ListCoreNetworkDryRunRoutesResponse.add_member(:network_routes, Shapes::ShapeRef.new(shape: NetworkRouteList, location_name: "NetworkRoutes"))
+    ListCoreNetworkDryRunRoutesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListCoreNetworkDryRunRoutesResponse.struct_class = Types::ListCoreNetworkDryRunRoutesResponse
+
     ListCoreNetworkPolicyVersionsRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location: "uri", location_name: "coreNetworkId"))
     ListCoreNetworkPolicyVersionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
     ListCoreNetworkPolicyVersionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
@@ -1553,6 +1986,24 @@ module Aws::NetworkManager
     ListCoreNetworksResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListCoreNetworksResponse.struct_class = Types::ListCoreNetworksResponse
 
+    ListNetworkScopePrincipalsRequest.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location: "uri", location_name: "networkScopeId"))
+    ListNetworkScopePrincipalsRequest.add_member(:principals, Shapes::ShapeRef.new(shape: PrincipalList, location: "querystring", location_name: "principals"))
+    ListNetworkScopePrincipalsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListNetworkScopePrincipalsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListNetworkScopePrincipalsRequest.struct_class = Types::ListNetworkScopePrincipalsRequest
+
+    ListNetworkScopePrincipalsResponse.add_member(:network_scope_principals, Shapes::ShapeRef.new(shape: NetworkScopePrincipalList, required: true, location_name: "NetworkScopePrincipals"))
+    ListNetworkScopePrincipalsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListNetworkScopePrincipalsResponse.struct_class = Types::ListNetworkScopePrincipalsResponse
+
+    ListNetworkScopesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListNetworkScopesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListNetworkScopesRequest.struct_class = Types::ListNetworkScopesRequest
+
+    ListNetworkScopesResponse.add_member(:network_scopes, Shapes::ShapeRef.new(shape: NetworkScopeSummaryList, required: true, location_name: "NetworkScopes"))
+    ListNetworkScopesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListNetworkScopesResponse.struct_class = Types::ListNetworkScopesResponse
+
     ListOrganizationServiceAccessStatusRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
     ListOrganizationServiceAccessStatusRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
     ListOrganizationServiceAccessStatusRequest.struct_class = Types::ListOrganizationServiceAccessStatusRequest
@@ -1573,7 +2024,33 @@ module Aws::NetworkManager
     ListPeeringsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListPeeringsResponse.struct_class = Types::ListPeeringsResponse
 
-    ListTagsForResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: ResourceArn, required: true, location: "uri", location_name: "resourceArn"))
+    ListSSERegionsRequest.add_member(:sse_vendor, Shapes::ShapeRef.new(shape: SseVendor, required: true, location: "querystring", location_name: "sseVendor"))
+    ListSSERegionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListSSERegionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListSSERegionsRequest.struct_class = Types::ListSSERegionsRequest
+
+    ListSSERegionsResponse.add_member(:regions, Shapes::ShapeRef.new(shape: ExternalRegionCodeList, required: true, location_name: "Regions"))
+    ListSSERegionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListSSERegionsResponse.struct_class = Types::ListSSERegionsResponse
+
+    ListSseConnectTransitGatewayAttachmentsRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, location: "querystring", location_name: "sseConnectId"))
+    ListSseConnectTransitGatewayAttachmentsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListSseConnectTransitGatewayAttachmentsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListSseConnectTransitGatewayAttachmentsRequest.struct_class = Types::ListSseConnectTransitGatewayAttachmentsRequest
+
+    ListSseConnectTransitGatewayAttachmentsResponse.add_member(:sse_connect_transit_gateway_attachments, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentList, required: true, location_name: "SseConnectTransitGatewayAttachments"))
+    ListSseConnectTransitGatewayAttachmentsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListSseConnectTransitGatewayAttachmentsResponse.struct_class = Types::ListSseConnectTransitGatewayAttachmentsResponse
+
+    ListSseConnectsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListSseConnectsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListSseConnectsRequest.struct_class = Types::ListSseConnectsRequest
+
+    ListSseConnectsResponse.add_member(:sse_connects, Shapes::ShapeRef.new(shape: SseConnectList, required: true, location_name: "SseConnects"))
+    ListSseConnectsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
+    ListSseConnectsResponse.struct_class = Types::ListSseConnectsResponse
+
+    ListTagsForResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: ResourceArn, required: true, location: "uri", location_name: "resourceArn", metadata: {"contextParam" => {"name" => "ResourceARN"}}))
     ListTagsForResourceRequest.struct_class = Types::ListTagsForResourceRequest
 
     ListTagsForResourceResponse.add_member(:tag_list, Shapes::ShapeRef.new(shape: TagList, location_name: "TagList"))
@@ -1583,6 +2060,10 @@ module Aws::NetworkManager
     Location.add_member(:latitude, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Latitude"))
     Location.add_member(:longitude, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Longitude"))
     Location.struct_class = Types::Location
+
+    MultipathResilienceChangeValues.add_member(:mode, Shapes::ShapeRef.new(shape: MultipathResilienceMode, location_name: "Mode"))
+    MultipathResilienceChangeValues.add_member(:edge_sets, Shapes::ShapeRef.new(shape: EdgeSetList, location_name: "EdgeSets", metadata: {"box" => true}))
+    MultipathResilienceChangeValues.struct_class = Types::MultipathResilienceChangeValues
 
     NatRule.add_member(:rule_number, Shapes::ShapeRef.new(shape: NatRuleNumber, location_name: "RuleNumber"))
     NatRule.add_member(:match_source_cidr, Shapes::ShapeRef.new(shape: IPAddress, location_name: "MatchSourceCidr"))
@@ -1641,6 +2122,8 @@ module Aws::NetworkManager
     NetworkRoute.add_member(:prefix_list_id, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "PrefixListId"))
     NetworkRoute.add_member(:state, Shapes::ShapeRef.new(shape: RouteState, location_name: "State"))
     NetworkRoute.add_member(:type, Shapes::ShapeRef.new(shape: RouteType, location_name: "Type"))
+    NetworkRoute.add_member(:is_overlapping_route, Shapes::ShapeRef.new(shape: Boolean, location_name: "IsOverlappingRoute"))
+    NetworkRoute.add_member(:dry_run_change_state, Shapes::ShapeRef.new(shape: DryRunChangeState, location_name: "DryRunChangeState"))
     NetworkRoute.struct_class = Types::NetworkRoute
 
     NetworkRouteDestination.add_member(:core_network_attachment_id, Shapes::ShapeRef.new(shape: AttachmentId, location_name: "CoreNetworkAttachmentId"))
@@ -1655,6 +2138,46 @@ module Aws::NetworkManager
     NetworkRouteDestinationList.member = Shapes::ShapeRef.new(shape: NetworkRouteDestination)
 
     NetworkRouteList.member = Shapes::ShapeRef.new(shape: NetworkRoute)
+
+    NetworkScope.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location_name: "NetworkScopeId"))
+    NetworkScope.add_member(:network_scope_arn, Shapes::ShapeRef.new(shape: NetworkScopeArn, required: true, location_name: "NetworkScopeArn"))
+    NetworkScope.add_member(:name, Shapes::ShapeRef.new(shape: ResourceName, required: true, location_name: "Name"))
+    NetworkScope.add_member(:access_mode, Shapes::ShapeRef.new(shape: NetworkScopeAccessMode, required: true, location_name: "AccessMode"))
+    NetworkScope.add_member(:network_scope_regions, Shapes::ShapeRef.new(shape: NetworkScopeRegionList, required: true, location_name: "NetworkScopeRegions"))
+    NetworkScope.add_member(:state, Shapes::ShapeRef.new(shape: NetworkScopeState, required: true, location_name: "State"))
+    NetworkScope.add_member(:state_reason, Shapes::ShapeRef.new(shape: NetworkScopeStateReason, location_name: "StateReason"))
+    NetworkScope.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    NetworkScope.struct_class = Types::NetworkScope
+
+    NetworkScopePrincipal.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location_name: "NetworkScopeId"))
+    NetworkScopePrincipal.add_member(:principal, Shapes::ShapeRef.new(shape: Principal, required: true, location_name: "Principal"))
+    NetworkScopePrincipal.add_member(:principal_regions, Shapes::ShapeRef.new(shape: NetworkScopeRegionList, required: true, location_name: "PrincipalRegions"))
+    NetworkScopePrincipal.add_member(:state, Shapes::ShapeRef.new(shape: NetworkScopePrincipalState, required: true, location_name: "State"))
+    NetworkScopePrincipal.add_member(:state_reason, Shapes::ShapeRef.new(shape: NetworkScopePrincipalStateReason, location_name: "StateReason"))
+    NetworkScopePrincipal.struct_class = Types::NetworkScopePrincipal
+
+    NetworkScopePrincipalList.member = Shapes::ShapeRef.new(shape: NetworkScopePrincipal)
+
+    NetworkScopePrincipalStateReason.add_member(:code, Shapes::ShapeRef.new(shape: NetworkScopePrincipalStateReasonCode, location_name: "Code"))
+    NetworkScopePrincipalStateReason.add_member(:message, Shapes::ShapeRef.new(shape: ServerSideString, location_name: "Message"))
+    NetworkScopePrincipalStateReason.struct_class = Types::NetworkScopePrincipalStateReason
+
+    NetworkScopeRegionList.member = Shapes::ShapeRef.new(shape: ExternalRegionCode)
+
+    NetworkScopeStateReason.add_member(:code, Shapes::ShapeRef.new(shape: NetworkScopeStateReasonCode, location_name: "Code"))
+    NetworkScopeStateReason.add_member(:message, Shapes::ShapeRef.new(shape: ServerSideString, location_name: "Message"))
+    NetworkScopeStateReason.struct_class = Types::NetworkScopeStateReason
+
+    NetworkScopeSummary.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location_name: "NetworkScopeId"))
+    NetworkScopeSummary.add_member(:network_scope_arn, Shapes::ShapeRef.new(shape: NetworkScopeArn, required: true, location_name: "NetworkScopeArn"))
+    NetworkScopeSummary.add_member(:name, Shapes::ShapeRef.new(shape: ResourceName, required: true, location_name: "Name"))
+    NetworkScopeSummary.add_member(:access_mode, Shapes::ShapeRef.new(shape: NetworkScopeAccessMode, required: true, location_name: "AccessMode"))
+    NetworkScopeSummary.add_member(:state, Shapes::ShapeRef.new(shape: NetworkScopeState, required: true, location_name: "State"))
+    NetworkScopeSummary.add_member(:state_reason, Shapes::ShapeRef.new(shape: NetworkScopeStateReason, location_name: "StateReason"))
+    NetworkScopeSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, required: true, location_name: "CreatedAt"))
+    NetworkScopeSummary.struct_class = Types::NetworkScopeSummary
+
+    NetworkScopeSummaryList.member = Shapes::ShapeRef.new(shape: NetworkScopeSummary)
 
     NetworkTelemetry.add_member(:registered_gateway_arn, Shapes::ShapeRef.new(shape: ResourceArn, location_name: "RegisteredGatewayArn"))
     NetworkTelemetry.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, location_name: "CoreNetworkId"))
@@ -1715,6 +2238,8 @@ module Aws::NetworkManager
     PrefixListAssociation.struct_class = Types::PrefixListAssociation
 
     PrefixListAssociationList.member = Shapes::ShapeRef.new(shape: PrefixListAssociation)
+
+    PrincipalList.member = Shapes::ShapeRef.new(shape: Principal)
 
     ProposedNetworkFunctionGroupChange.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
     ProposedNetworkFunctionGroupChange.add_member(:attachment_policy_rule_number, Shapes::ShapeRef.new(shape: Integer, location_name: "AttachmentPolicyRuleNumber"))
@@ -1888,6 +2413,99 @@ module Aws::NetworkManager
     SiteToSiteVpnAttachment.add_member(:vpn_connection_arn, Shapes::ShapeRef.new(shape: VpnConnectionArn, location_name: "VpnConnectionArn"))
     SiteToSiteVpnAttachment.struct_class = Types::SiteToSiteVpnAttachment
 
+    SseConnect.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, location_name: "SseConnectId"))
+    SseConnect.add_member(:sse_connect_arn, Shapes::ShapeRef.new(shape: SseConnectArn, location_name: "SseConnectArn"))
+    SseConnect.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
+    SseConnect.add_member(:sse_regions, Shapes::ShapeRef.new(shape: SseRegionList, location_name: "SseRegions"))
+    SseConnect.add_member(:attachment_regions, Shapes::ShapeRef.new(shape: SseConnectAttachmentRegionList, location_name: "AttachmentRegions"))
+    SseConnect.add_member(:sse_vendor, Shapes::ShapeRef.new(shape: SseVendor, location_name: "SseVendor"))
+    SseConnect.add_member(:state, Shapes::ShapeRef.new(shape: SseConnectState, location_name: "State"))
+    SseConnect.add_member(:partner_link_status, Shapes::ShapeRef.new(shape: SseConnectPartnerLinkStatus, location_name: "PartnerLinkStatus"))
+    SseConnect.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "CreatedAt"))
+    SseConnect.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "UpdatedAt"))
+    SseConnect.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    SseConnect.struct_class = Types::SseConnect
+
+    SseConnectAttachment.add_member(:attachment, Shapes::ShapeRef.new(shape: Attachment, location_name: "Attachment"))
+    SseConnectAttachment.add_member(:sse_connect_arn, Shapes::ShapeRef.new(shape: SseConnectArn, location_name: "SseConnectArn"))
+    SseConnectAttachment.struct_class = Types::SseConnectAttachment
+
+    SseConnectAttachmentRegion.add_member(:region_name, Shapes::ShapeRef.new(shape: ExternalRegionCode, location_name: "RegionName"))
+    SseConnectAttachmentRegion.struct_class = Types::SseConnectAttachmentRegion
+
+    SseConnectAttachmentRegionList.member = Shapes::ShapeRef.new(shape: SseConnectAttachmentRegion)
+
+    SseConnectList.member = Shapes::ShapeRef.new(shape: SseConnect)
+
+    SseConnectRoute.add_member(:destination_cidr_block, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "DestinationCidrBlock"))
+    SseConnectRoute.add_member(:destinations, Shapes::ShapeRef.new(shape: SseConnectRouteDestinationList, location_name: "Destinations"))
+    SseConnectRoute.add_member(:source, Shapes::ShapeRef.new(shape: SseConnectRouteSource, location_name: "Source"))
+    SseConnectRoute.struct_class = Types::SseConnectRoute
+
+    SseConnectRouteCidrMatchList.member = Shapes::ShapeRef.new(shape: ConstrainedString)
+
+    SseConnectRouteDestination.add_member(:sse_destination, Shapes::ShapeRef.new(shape: SseRouteSseDestination, location_name: "SseDestination"))
+    SseConnectRouteDestination.add_member(:transit_gateway_destination, Shapes::ShapeRef.new(shape: SseRouteTransitGatewayDestination, location_name: "TransitGatewayDestination"))
+    SseConnectRouteDestination.add_member(:core_network_destination, Shapes::ShapeRef.new(shape: SseRouteCoreNetworkDestination, location_name: "CoreNetworkDestination"))
+    SseConnectRouteDestination.struct_class = Types::SseConnectRouteDestination
+
+    SseConnectRouteDestinationFilterMap.key = Shapes::ShapeRef.new(shape: FilterName)
+    SseConnectRouteDestinationFilterMap.value = Shapes::ShapeRef.new(shape: SseConnectRouteFilterValues)
+
+    SseConnectRouteDestinationList.member = Shapes::ShapeRef.new(shape: SseConnectRouteDestination)
+
+    SseConnectRouteFilterValues.member = Shapes::ShapeRef.new(shape: FilterValue)
+
+    SseConnectRouteList.member = Shapes::ShapeRef.new(shape: SseConnectRoute)
+
+    SseConnectSseRegion.add_member(:region_name, Shapes::ShapeRef.new(shape: ExternalRegionCode, location_name: "RegionName"))
+    SseConnectSseRegion.add_member(:peer_health_status, Shapes::ShapeRef.new(shape: SseConnectPeerHealthStatus, location_name: "PeerHealthStatus"))
+    SseConnectSseRegion.struct_class = Types::SseConnectSseRegion
+
+    SseConnectTransitGatewayAttachment.add_member(:sse_connect_transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentId, location_name: "SseConnectTransitGatewayAttachmentId"))
+    SseConnectTransitGatewayAttachment.add_member(:sse_connect_transit_gateway_attachment_arn, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentArn, location_name: "SseConnectTransitGatewayAttachmentArn"))
+    SseConnectTransitGatewayAttachment.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, location_name: "SseConnectId"))
+    SseConnectTransitGatewayAttachment.add_member(:owner_account_id, Shapes::ShapeRef.new(shape: AWSAccountId, location_name: "OwnerAccountId"))
+    SseConnectTransitGatewayAttachment.add_member(:transit_gateway_arn, Shapes::ShapeRef.new(shape: TransitGatewayArn, location_name: "TransitGatewayArn"))
+    SseConnectTransitGatewayAttachment.add_member(:transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: TransitGatewayAttachmentId, location_name: "TransitGatewayAttachmentId"))
+    SseConnectTransitGatewayAttachment.add_member(:state, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentState, location_name: "State"))
+    SseConnectTransitGatewayAttachment.add_member(:state_reason, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentStateReason, location_name: "StateReason"))
+    SseConnectTransitGatewayAttachment.add_member(:created_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "CreatedAt"))
+    SseConnectTransitGatewayAttachment.add_member(:updated_at, Shapes::ShapeRef.new(shape: DateTime, location_name: "UpdatedAt"))
+    SseConnectTransitGatewayAttachment.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    SseConnectTransitGatewayAttachment.struct_class = Types::SseConnectTransitGatewayAttachment
+
+    SseConnectTransitGatewayAttachmentList.member = Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachment)
+
+    SseConnectTransitGatewayAttachmentStateReason.add_member(:code, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentStateReasonCode, location_name: "Code"))
+    SseConnectTransitGatewayAttachmentStateReason.add_member(:message, Shapes::ShapeRef.new(shape: ServerSideString, location_name: "Message"))
+    SseConnectTransitGatewayAttachmentStateReason.struct_class = Types::SseConnectTransitGatewayAttachmentStateReason
+
+    SseRegionList.member = Shapes::ShapeRef.new(shape: SseConnectSseRegion)
+
+    SseRegionNameList.member = Shapes::ShapeRef.new(shape: ExternalRegionCode)
+
+    SseRouteCoreNetworkDestination.add_member(:sse_connect_core_network_attachment_id, Shapes::ShapeRef.new(shape: AttachmentId, location_name: "SseConnectCoreNetworkAttachmentId"))
+    SseRouteCoreNetworkDestination.struct_class = Types::SseRouteCoreNetworkDestination
+
+    SseRouteSseDestination.add_member(:sse_region, Shapes::ShapeRef.new(shape: ExternalRegionCode, location_name: "SseRegion"))
+    SseRouteSseDestination.add_member(:sse_vendor, Shapes::ShapeRef.new(shape: SseVendor, location_name: "SseVendor"))
+    SseRouteSseDestination.add_member(:sse_route_type, Shapes::ShapeRef.new(shape: SseRouteType, location_name: "SseRouteType"))
+    SseRouteSseDestination.struct_class = Types::SseRouteSseDestination
+
+    SseRouteTransitGatewayDestination.add_member(:sse_connect_transit_gateway_attachment_id, Shapes::ShapeRef.new(shape: SseConnectTransitGatewayAttachmentId, location_name: "SseConnectTransitGatewayAttachmentId"))
+    SseRouteTransitGatewayDestination.struct_class = Types::SseRouteTransitGatewayDestination
+
+    StartCoreNetworkPolicyDryRunRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location: "uri", location_name: "coreNetworkId"))
+    StartCoreNetworkPolicyDryRunRequest.add_member(:policy_version_id, Shapes::ShapeRef.new(shape: Integer, required: true, location: "uri", location_name: "policyVersionId"))
+    StartCoreNetworkPolicyDryRunRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    StartCoreNetworkPolicyDryRunRequest.struct_class = Types::StartCoreNetworkPolicyDryRunRequest
+
+    StartCoreNetworkPolicyDryRunResponse.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, location_name: "CoreNetworkId"))
+    StartCoreNetworkPolicyDryRunResponse.add_member(:policy_version_id, Shapes::ShapeRef.new(shape: Integer, location_name: "PolicyVersionId"))
+    StartCoreNetworkPolicyDryRunResponse.add_member(:dry_run_state, Shapes::ShapeRef.new(shape: DryRunState, location_name: "DryRunState"))
+    StartCoreNetworkPolicyDryRunResponse.struct_class = Types::StartCoreNetworkPolicyDryRunResponse
+
     StartOrganizationServiceAccessUpdateRequest.add_member(:action, Shapes::ShapeRef.new(shape: Action, required: true, location_name: "Action"))
     StartOrganizationServiceAccessUpdateRequest.struct_class = Types::StartOrganizationServiceAccessUpdateRequest
 
@@ -1914,7 +2532,7 @@ module Aws::NetworkManager
 
     TagList.member = Shapes::ShapeRef.new(shape: Tag)
 
-    TagResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: ResourceArn, required: true, location: "uri", location_name: "resourceArn"))
+    TagResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: ResourceArn, required: true, location: "uri", location_name: "resourceArn", metadata: {"contextParam" => {"name" => "ResourceARN"}}))
     TagResourceRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, required: true, location_name: "Tags"))
     TagResourceRequest.struct_class = Types::TagResourceRequest
 
@@ -1958,7 +2576,7 @@ module Aws::NetworkManager
     TransitGatewayRouteTableAttachment.add_member(:transit_gateway_route_table_arn, Shapes::ShapeRef.new(shape: TransitGatewayRouteTableArn, location_name: "TransitGatewayRouteTableArn"))
     TransitGatewayRouteTableAttachment.struct_class = Types::TransitGatewayRouteTableAttachment
 
-    UntagResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: ResourceArn, required: true, location: "uri", location_name: "resourceArn"))
+    UntagResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: ResourceArn, required: true, location: "uri", location_name: "resourceArn", metadata: {"contextParam" => {"name" => "ResourceARN"}}))
     UntagResourceRequest.add_member(:tag_keys, Shapes::ShapeRef.new(shape: TagKeyList, required: true, location: "querystring", location_name: "tagKeys"))
     UntagResourceRequest.struct_class = Types::UntagResourceRequest
 
@@ -1986,6 +2604,13 @@ module Aws::NetworkManager
 
     UpdateConnectionResponse.add_member(:connection, Shapes::ShapeRef.new(shape: Connection, location_name: "Connection"))
     UpdateConnectionResponse.struct_class = Types::UpdateConnectionResponse
+
+    UpdateContextStoreRequest.add_member(:context_store_id, Shapes::ShapeRef.new(shape: ContextStoreId, required: true, location: "uri", location_name: "contextStoreId"))
+    UpdateContextStoreRequest.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
+    UpdateContextStoreRequest.struct_class = Types::UpdateContextStoreRequest
+
+    UpdateContextStoreResponse.add_member(:context_store, Shapes::ShapeRef.new(shape: ContextStore, location_name: "ContextStore"))
+    UpdateContextStoreResponse.struct_class = Types::UpdateContextStoreResponse
 
     UpdateCoreNetworkRequest.add_member(:core_network_id, Shapes::ShapeRef.new(shape: CoreNetworkId, required: true, location: "uri", location_name: "coreNetworkId"))
     UpdateCoreNetworkRequest.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
@@ -2043,6 +2668,14 @@ module Aws::NetworkManager
     UpdateNetworkResourceMetadataResponse.add_member(:metadata, Shapes::ShapeRef.new(shape: NetworkResourceMetadataMap, location_name: "Metadata"))
     UpdateNetworkResourceMetadataResponse.struct_class = Types::UpdateNetworkResourceMetadataResponse
 
+    UpdateNetworkScopeRequest.add_member(:network_scope_id, Shapes::ShapeRef.new(shape: NetworkScopeId, required: true, location: "uri", location_name: "networkScopeId"))
+    UpdateNetworkScopeRequest.add_member(:name, Shapes::ShapeRef.new(shape: ResourceName, location_name: "Name"))
+    UpdateNetworkScopeRequest.add_member(:network_scope_regions, Shapes::ShapeRef.new(shape: NetworkScopeRegionList, location_name: "NetworkScopeRegions"))
+    UpdateNetworkScopeRequest.struct_class = Types::UpdateNetworkScopeRequest
+
+    UpdateNetworkScopeResponse.add_member(:network_scope, Shapes::ShapeRef.new(shape: NetworkScope, required: true, location_name: "NetworkScope"))
+    UpdateNetworkScopeResponse.struct_class = Types::UpdateNetworkScopeResponse
+
     UpdateSiteRequest.add_member(:global_network_id, Shapes::ShapeRef.new(shape: GlobalNetworkId, required: true, location: "uri", location_name: "globalNetworkId"))
     UpdateSiteRequest.add_member(:site_id, Shapes::ShapeRef.new(shape: SiteId, required: true, location: "uri", location_name: "siteId"))
     UpdateSiteRequest.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
@@ -2051,6 +2684,15 @@ module Aws::NetworkManager
 
     UpdateSiteResponse.add_member(:site, Shapes::ShapeRef.new(shape: Site, location_name: "Site"))
     UpdateSiteResponse.struct_class = Types::UpdateSiteResponse
+
+    UpdateSseConnectRequest.add_member(:sse_connect_id, Shapes::ShapeRef.new(shape: SseConnectId, required: true, location: "uri", location_name: "SseConnectId"))
+    UpdateSseConnectRequest.add_member(:sse_regions, Shapes::ShapeRef.new(shape: SseRegionNameList, location_name: "SseRegions"))
+    UpdateSseConnectRequest.add_member(:description, Shapes::ShapeRef.new(shape: ConstrainedString, location_name: "Description"))
+    UpdateSseConnectRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun", metadata: {"box" => true}))
+    UpdateSseConnectRequest.struct_class = Types::UpdateSseConnectRequest
+
+    UpdateSseConnectResponse.add_member(:sse_connect, Shapes::ShapeRef.new(shape: SseConnect, location_name: "SseConnect"))
+    UpdateSseConnectResponse.struct_class = Types::UpdateSseConnectResponse
 
     UpdateVpcAttachmentRequest.add_member(:attachment_id, Shapes::ShapeRef.new(shape: AttachmentId, required: true, location: "uri", location_name: "attachmentId"))
     UpdateVpcAttachmentRequest.add_member(:add_subnet_arns, Shapes::ShapeRef.new(shape: SubnetArnList, location_name: "AddSubnetArns"))
@@ -2064,6 +2706,7 @@ module Aws::NetworkManager
     ValidationException.add_member(:message, Shapes::ShapeRef.new(shape: ServerSideString, required: true, location_name: "Message"))
     ValidationException.add_member(:reason, Shapes::ShapeRef.new(shape: ValidationExceptionReason, location_name: "Reason"))
     ValidationException.add_member(:fields, Shapes::ShapeRef.new(shape: ValidationExceptionFieldList, location_name: "Fields"))
+    ValidationException.add_member(:reason_code, Shapes::ShapeRef.new(shape: ErrorReasonCode, location_name: "ReasonCode"))
     ValidationException.struct_class = Types::ValidationException
 
     ValidationExceptionField.add_member(:name, Shapes::ShapeRef.new(shape: ServerSideString, required: true, location_name: "Name"))
@@ -2144,6 +2787,20 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:associate_context_store, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateContextStore"
+        o.http_method = "POST"
+        o.http_request_uri = "/context-stores/{contextStoreId}/associations"
+        o.input = Shapes::ShapeRef.new(shape: AssociateContextStoreRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateContextStoreResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:associate_customer_gateway, Seahorse::Model::Operation.new.tap do |o|
         o.name = "AssociateCustomerGateway"
         o.http_method = "POST"
@@ -2170,6 +2827,21 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:associate_network_scope_principal, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateNetworkScopePrincipal"
+        o.http_method = "POST"
+        o.http_request_uri = "/network-scopes/{networkScopeId}/principals"
+        o.input = Shapes::ShapeRef.new(shape: AssociateNetworkScopePrincipalRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateNetworkScopePrincipalResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
@@ -2227,6 +2899,21 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:create_context_store, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateContextStore"
+        o.http_method = "POST"
+        o.http_request_uri = "/global-networks/{globalNetworkId}/context-stores"
+        o.input = Shapes::ShapeRef.new(shape: CreateContextStoreRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateContextStoreResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
@@ -2319,6 +3006,20 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:create_network_scope, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateNetworkScope"
+        o.http_method = "POST"
+        o.http_request_uri = "/network-scopes"
+        o.input = Shapes::ShapeRef.new(shape: CreateNetworkScopeRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateNetworkScopeResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:create_site, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateSite"
         o.http_method = "POST"
@@ -2346,6 +3047,51 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:create_sse_connect, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSseConnect"
+        o.http_method = "POST"
+        o.http_request_uri = "/sse-connects"
+        o.input = Shapes::ShapeRef.new(shape: CreateSseConnectRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSseConnectResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: DryRunOperation)
+      end)
+
+      api.add_operation(:create_sse_connect_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSseConnectAttachment"
+        o.http_method = "POST"
+        o.http_request_uri = "/sse-connect-attachments"
+        o.input = Shapes::ShapeRef.new(shape: CreateSseConnectAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSseConnectAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:create_sse_connect_transit_gateway_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSseConnectTransitGatewayAttachment"
+        o.http_method = "POST"
+        o.http_request_uri = "/sse-connect-tgw-attachments"
+        o.input = Shapes::ShapeRef.new(shape: CreateSseConnectTransitGatewayAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSseConnectTransitGatewayAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: DryRunOperation)
       end)
 
       api.add_operation(:create_transit_gateway_peering, Seahorse::Model::Operation.new.tap do |o|
@@ -2424,6 +3170,20 @@ module Aws::NetworkManager
         o.http_request_uri = "/global-networks/{globalNetworkId}/connections/{connectionId}"
         o.input = Shapes::ShapeRef.new(shape: DeleteConnectionRequest)
         o.output = Shapes::ShapeRef.new(shape: DeleteConnectionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:delete_context_store, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteContextStore"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/context-stores/{contextStoreId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteContextStoreRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteContextStoreResponse)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
@@ -2517,6 +3277,20 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:delete_network_scope, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteNetworkScope"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/network-scopes/{networkScopeId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteNetworkScopeRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteNetworkScopeResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:delete_peering, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeletePeering"
         o.http_method = "DELETE"
@@ -2556,6 +3330,36 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:delete_sse_connect, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteSseConnect"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/sse-connects/{SseConnectId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteSseConnectRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteSseConnectResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: DryRunOperation)
+      end)
+
+      api.add_operation(:delete_sse_connect_transit_gateway_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteSseConnectTransitGatewayAttachment"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteSseConnectTransitGatewayAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteSseConnectTransitGatewayAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: DryRunOperation)
       end)
 
       api.add_operation(:deregister_transit_gateway, Seahorse::Model::Operation.new.tap do |o|
@@ -2605,6 +3409,20 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:disassociate_context_store, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisassociateContextStore"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/context-stores/{contextStoreId}/associations/{transitGatewayArn}"
+        o.input = Shapes::ShapeRef.new(shape: DisassociateContextStoreRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisassociateContextStoreResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:disassociate_customer_gateway, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DisassociateCustomerGateway"
         o.http_method = "DELETE"
@@ -2625,6 +3443,20 @@ module Aws::NetworkManager
         o.http_request_uri = "/global-networks/{globalNetworkId}/link-associations"
         o.input = Shapes::ShapeRef.new(shape: DisassociateLinkRequest)
         o.output = Shapes::ShapeRef.new(shape: DisassociateLinkResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:disassociate_network_scope_principal, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisassociateNetworkScopePrincipal"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/network-scopes/{networkScopeId}/principals/{principal}"
+        o.input = Shapes::ShapeRef.new(shape: DisassociateNetworkScopePrincipalRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisassociateNetworkScopePrincipalResponse)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
@@ -2724,6 +3556,45 @@ module Aws::NetworkManager
             "next_token" => "next_token"
           }
         )
+      end)
+
+      api.add_operation(:get_context_store, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetContextStore"
+        o.http_method = "GET"
+        o.http_request_uri = "/context-stores/{contextStoreId}"
+        o.input = Shapes::ShapeRef.new(shape: GetContextStoreRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetContextStoreResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_context_store_association, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetContextStoreAssociation"
+        o.http_method = "GET"
+        o.http_request_uri = "/context-stores/{contextStoreId}/associations/{transitGatewayArn}"
+        o.input = Shapes::ShapeRef.new(shape: GetContextStoreAssociationRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetContextStoreAssociationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_context_version, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetContextVersion"
+        o.http_method = "GET"
+        o.http_request_uri = "/context-stores/{contextStoreId}/context-version"
+        o.input = Shapes::ShapeRef.new(shape: GetContextVersionRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetContextVersionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
       api.add_operation(:get_core_network, Seahorse::Model::Operation.new.tap do |o|
@@ -2955,6 +3826,19 @@ module Aws::NetworkManager
         )
       end)
 
+      api.add_operation(:get_network_scope, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetNetworkScope"
+        o.http_method = "GET"
+        o.http_request_uri = "/network-scopes/{networkScopeId}"
+        o.input = Shapes::ShapeRef.new(shape: GetNetworkScopeRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetNetworkScopeResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:get_network_telemetry, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetNetworkTelemetry"
         o.http_method = "GET"
@@ -3029,6 +3913,64 @@ module Aws::NetworkManager
             "next_token" => "next_token"
           }
         )
+      end)
+
+      api.add_operation(:get_sse_connect, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSseConnect"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-connects/{SseConnectId}"
+        o.input = Shapes::ShapeRef.new(shape: GetSseConnectRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSseConnectResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_sse_connect_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSseConnectAttachment"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-connect-attachments/{attachmentId}"
+        o.input = Shapes::ShapeRef.new(shape: GetSseConnectAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSseConnectAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_sse_connect_routes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSseConnectRoutes"
+        o.http_method = "POST"
+        o.http_request_uri = "/sse-connects/{SseConnectId}/routes"
+        o.input = Shapes::ShapeRef.new(shape: GetSseConnectRoutesRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSseConnectRoutesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:get_sse_connect_transit_gateway_attachment, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSseConnectTransitGatewayAttachment"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}"
+        o.input = Shapes::ShapeRef.new(shape: GetSseConnectTransitGatewayAttachmentRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSseConnectTransitGatewayAttachmentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
       api.add_operation(:get_transit_gateway_connect_peer_associations, Seahorse::Model::Operation.new.tap do |o|
@@ -3183,6 +4125,101 @@ module Aws::NetworkManager
         )
       end)
 
+      api.add_operation(:list_context_changes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListContextChanges"
+        o.http_method = "GET"
+        o.http_request_uri = "/context-stores/{contextStoreId}/context-changes"
+        o.input = Shapes::ShapeRef.new(shape: ListContextChangesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListContextChangesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_context_store_associations, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListContextStoreAssociations"
+        o.http_method = "GET"
+        o.http_request_uri = "/context-stores/{contextStoreId}/associations"
+        o.input = Shapes::ShapeRef.new(shape: ListContextStoreAssociationsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListContextStoreAssociationsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_context_stores, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListContextStores"
+        o.http_method = "GET"
+        o.http_request_uri = "/context-stores"
+        o.input = Shapes::ShapeRef.new(shape: ListContextStoresRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListContextStoresResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_contexts, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListContexts"
+        o.http_method = "GET"
+        o.http_request_uri = "/context-stores/{contextStoreId}/contexts"
+        o.input = Shapes::ShapeRef.new(shape: ListContextsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListContextsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_core_network_dry_run_routes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListCoreNetworkDryRunRoutes"
+        o.http_method = "POST"
+        o.http_request_uri = "/core-networks/{coreNetworkId}/core-network-dry-run-routes"
+        o.input = Shapes::ShapeRef.new(shape: ListCoreNetworkDryRunRoutesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListCoreNetworkDryRunRoutesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_core_network_policy_versions, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListCoreNetworkPolicyVersions"
         o.http_method = "GET"
@@ -3258,6 +4295,43 @@ module Aws::NetworkManager
         )
       end)
 
+      api.add_operation(:list_network_scope_principals, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListNetworkScopePrincipals"
+        o.http_method = "GET"
+        o.http_request_uri = "/network-scopes/{networkScopeId}/principals"
+        o.input = Shapes::ShapeRef.new(shape: ListNetworkScopePrincipalsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListNetworkScopePrincipalsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_network_scopes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListNetworkScopes"
+        o.http_method = "GET"
+        o.http_request_uri = "/network-scopes"
+        o.input = Shapes::ShapeRef.new(shape: ListNetworkScopesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListNetworkScopesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_organization_service_access_status, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListOrganizationServiceAccessStatus"
         o.http_method = "GET"
@@ -3272,6 +4346,61 @@ module Aws::NetworkManager
         o.http_request_uri = "/peerings"
         o.input = Shapes::ShapeRef.new(shape: ListPeeringsRequest)
         o.output = Shapes::ShapeRef.new(shape: ListPeeringsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_sse_regions, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListSSERegions"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-regions"
+        o.input = Shapes::ShapeRef.new(shape: ListSSERegionsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListSSERegionsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_sse_connect_transit_gateway_attachments, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListSseConnectTransitGatewayAttachments"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-connect-tgw-attachments"
+        o.input = Shapes::ShapeRef.new(shape: ListSseConnectTransitGatewayAttachmentsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListSseConnectTransitGatewayAttachmentsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_sse_connects, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListSseConnects"
+        o.http_method = "GET"
+        o.http_request_uri = "/sse-connects"
+        o.input = Shapes::ShapeRef.new(shape: ListSseConnectsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListSseConnectsResponse)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
@@ -3398,6 +4527,20 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
+      api.add_operation(:start_core_network_policy_dry_run, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "StartCoreNetworkPolicyDryRun"
+        o.http_method = "POST"
+        o.http_request_uri = "/core-networks/{coreNetworkId}/core-network-policy-versions/{policyVersionId}/dry-run"
+        o.input = Shapes::ShapeRef.new(shape: StartCoreNetworkPolicyDryRunRequest)
+        o.output = Shapes::ShapeRef.new(shape: StartCoreNetworkPolicyDryRunResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:start_organization_service_access_update, Seahorse::Model::Operation.new.tap do |o|
         o.name = "StartOrganizationServiceAccessUpdate"
         o.http_method = "POST"
@@ -3476,6 +4619,20 @@ module Aws::NetworkManager
         o.http_request_uri = "/global-networks/{globalNetworkId}/connections/{connectionId}"
         o.input = Shapes::ShapeRef.new(shape: UpdateConnectionRequest)
         o.output = Shapes::ShapeRef.new(shape: UpdateConnectionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:update_context_store, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateContextStore"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/context-stores/{contextStoreId}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateContextStoreRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateContextStoreResponse)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
@@ -3569,6 +4726,20 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:update_network_scope, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateNetworkScope"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/network-scopes/{networkScopeId}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateNetworkScopeRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateNetworkScopeResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:update_site, Seahorse::Model::Operation.new.tap do |o|
         o.name = "UpdateSite"
         o.http_method = "PATCH"
@@ -3581,6 +4752,21 @@ module Aws::NetworkManager
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:update_sse_connect, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateSseConnect"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/sse-connects/{SseConnectId}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateSseConnectRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateSseConnectResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: DryRunOperation)
       end)
 
       api.add_operation(:update_vpc_attachment, Seahorse::Model::Operation.new.tap do |o|

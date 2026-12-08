@@ -626,7 +626,7 @@ module Aws::CloudHSMV2
     #   resp.cluster.pre_co_password #=> String
     #   resp.cluster.security_group #=> String
     #   resp.cluster.source_backup_id #=> String
-    #   resp.cluster.state #=> String, one of "CREATE_IN_PROGRESS", "UNINITIALIZED", "INITIALIZE_IN_PROGRESS", "INITIALIZED", "ACTIVE", "UPDATE_IN_PROGRESS", "MODIFY_IN_PROGRESS", "ROLLBACK_IN_PROGRESS", "DELETE_IN_PROGRESS", "DELETED", "DEGRADED"
+    #   resp.cluster.state #=> String, one of "CREATE_IN_PROGRESS", "UNINITIALIZED", "INITIALIZE_IN_PROGRESS", "INITIALIZED", "ACTIVE", "UPDATE_IN_PROGRESS", "MODIFY_IN_PROGRESS", "ROLLBACK_IN_PROGRESS", "PENDING_ROLLBACK", "DELETE_IN_PROGRESS", "DELETED", "DEGRADED"
     #   resp.cluster.state_message #=> String
     #   resp.cluster.subnet_mapping #=> Hash
     #   resp.cluster.subnet_mapping["ExternalAz"] #=> String
@@ -799,7 +799,7 @@ module Aws::CloudHSMV2
     #   resp.cluster.pre_co_password #=> String
     #   resp.cluster.security_group #=> String
     #   resp.cluster.source_backup_id #=> String
-    #   resp.cluster.state #=> String, one of "CREATE_IN_PROGRESS", "UNINITIALIZED", "INITIALIZE_IN_PROGRESS", "INITIALIZED", "ACTIVE", "UPDATE_IN_PROGRESS", "MODIFY_IN_PROGRESS", "ROLLBACK_IN_PROGRESS", "DELETE_IN_PROGRESS", "DELETED", "DEGRADED"
+    #   resp.cluster.state #=> String, one of "CREATE_IN_PROGRESS", "UNINITIALIZED", "INITIALIZE_IN_PROGRESS", "INITIALIZED", "ACTIVE", "UPDATE_IN_PROGRESS", "MODIFY_IN_PROGRESS", "ROLLBACK_IN_PROGRESS", "PENDING_ROLLBACK", "DELETE_IN_PROGRESS", "DELETED", "DEGRADED"
     #   resp.cluster.state_message #=> String
     #   resp.cluster.subnet_mapping #=> Hash
     #   resp.cluster.subnet_mapping["ExternalAz"] #=> String
@@ -1101,7 +1101,7 @@ module Aws::CloudHSMV2
     #   resp.clusters[0].pre_co_password #=> String
     #   resp.clusters[0].security_group #=> String
     #   resp.clusters[0].source_backup_id #=> String
-    #   resp.clusters[0].state #=> String, one of "CREATE_IN_PROGRESS", "UNINITIALIZED", "INITIALIZE_IN_PROGRESS", "INITIALIZED", "ACTIVE", "UPDATE_IN_PROGRESS", "MODIFY_IN_PROGRESS", "ROLLBACK_IN_PROGRESS", "DELETE_IN_PROGRESS", "DELETED", "DEGRADED"
+    #   resp.clusters[0].state #=> String, one of "CREATE_IN_PROGRESS", "UNINITIALIZED", "INITIALIZE_IN_PROGRESS", "INITIALIZED", "ACTIVE", "UPDATE_IN_PROGRESS", "MODIFY_IN_PROGRESS", "ROLLBACK_IN_PROGRESS", "PENDING_ROLLBACK", "DELETE_IN_PROGRESS", "DELETED", "DEGRADED"
     #   resp.clusters[0].state_message #=> String
     #   resp.clusters[0].subnet_mapping #=> Hash
     #   resp.clusters[0].subnet_mapping["ExternalAz"] #=> String
@@ -1199,7 +1199,7 @@ module Aws::CloudHSMV2
     #
     # @example Response structure
     #
-    #   resp.state #=> String, one of "CREATE_IN_PROGRESS", "UNINITIALIZED", "INITIALIZE_IN_PROGRESS", "INITIALIZED", "ACTIVE", "UPDATE_IN_PROGRESS", "MODIFY_IN_PROGRESS", "ROLLBACK_IN_PROGRESS", "DELETE_IN_PROGRESS", "DELETED", "DEGRADED"
+    #   resp.state #=> String, one of "CREATE_IN_PROGRESS", "UNINITIALIZED", "INITIALIZE_IN_PROGRESS", "INITIALIZED", "ACTIVE", "UPDATE_IN_PROGRESS", "MODIFY_IN_PROGRESS", "ROLLBACK_IN_PROGRESS", "PENDING_ROLLBACK", "DELETE_IN_PROGRESS", "DELETED", "DEGRADED"
     #   resp.state_message #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudhsmv2-2017-04-28/InitializeCluster AWS API Documentation
@@ -1374,7 +1374,7 @@ module Aws::CloudHSMV2
     #   resp.cluster.pre_co_password #=> String
     #   resp.cluster.security_group #=> String
     #   resp.cluster.source_backup_id #=> String
-    #   resp.cluster.state #=> String, one of "CREATE_IN_PROGRESS", "UNINITIALIZED", "INITIALIZE_IN_PROGRESS", "INITIALIZED", "ACTIVE", "UPDATE_IN_PROGRESS", "MODIFY_IN_PROGRESS", "ROLLBACK_IN_PROGRESS", "DELETE_IN_PROGRESS", "DELETED", "DEGRADED"
+    #   resp.cluster.state #=> String, one of "CREATE_IN_PROGRESS", "UNINITIALIZED", "INITIALIZE_IN_PROGRESS", "INITIALIZED", "ACTIVE", "UPDATE_IN_PROGRESS", "MODIFY_IN_PROGRESS", "ROLLBACK_IN_PROGRESS", "PENDING_ROLLBACK", "DELETE_IN_PROGRESS", "DELETED", "DEGRADED"
     #   resp.cluster.state_message #=> String
     #   resp.cluster.subnet_mapping #=> Hash
     #   resp.cluster.subnet_mapping["ExternalAz"] #=> String
@@ -1604,7 +1604,7 @@ module Aws::CloudHSMV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-cloudhsmv2'
-      context[:gem_version] = '1.106.0'
+      context[:gem_version] = '1.110.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

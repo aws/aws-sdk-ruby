@@ -13,6 +13,43 @@
     "uid":"agent-registry-control-2025-12-01"
   },
   "operations":{
+    "AssociatePublisher":{
+      "name":"AssociatePublisher",
+      "http":{
+        "method":"POST",
+        "requestUri":"/associations",
+        "responseCode":201
+      },
+      "input":{"shape":"AssociatePublisherRequest"},
+      "output":{"shape":"AssociatePublisherResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"DependencyException"},
+        {"shape":"ValidationException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"}
+      ]
+    },
+    "CreatePublisher":{
+      "name":"CreatePublisher",
+      "http":{
+        "method":"POST",
+        "requestUri":"/publishers",
+        "responseCode":201
+      },
+      "input":{"shape":"CreatePublisherRequest"},
+      "output":{"shape":"CreatePublisherResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"}
+      ]
+    },
     "CreateRegistry":{
       "name":"CreateRegistry",
       "http":{
@@ -48,6 +85,24 @@
         {"shape":"ThrottlingException"},
         {"shape":"ValidationException"},
         {"shape":"ServiceQuotaExceededException"},
+        {"shape":"ConflictException"}
+      ],
+      "idempotent":true
+    },
+    "DeletePublisher":{
+      "name":"DeletePublisher",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/publishers/{publisherArn}",
+        "responseCode":204
+      },
+      "input":{"shape":"DeletePublisherRequest"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ],
       "idempotent":true
@@ -90,6 +145,40 @@
       ],
       "idempotent":true
     },
+    "DisassociatePublisher":{
+      "name":"DisassociatePublisher",
+      "http":{
+        "method":"DELETE",
+        "requestUri":"/associations/{recordArn+}",
+        "responseCode":204
+      },
+      "input":{"shape":"DisassociatePublisherRequest"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "idempotent":true
+    },
+    "GetPublisher":{
+      "name":"GetPublisher",
+      "http":{
+        "method":"GET",
+        "requestUri":"/publishers/{publisherArn}",
+        "responseCode":200
+      },
+      "input":{"shape":"GetPublisherRequest"},
+      "output":{"shape":"Publisher"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "readonly":true
+    },
     "GetRegistry":{
       "name":"GetRegistry",
       "http":{
@@ -124,6 +213,40 @@
         {"shape":"ThrottlingException"},
         {"shape":"ValidationException"},
         {"shape":"ConflictException"}
+      ],
+      "readonly":true
+    },
+    "ListPublisherAssociations":{
+      "name":"ListPublisherAssociations",
+      "http":{
+        "method":"GET",
+        "requestUri":"/associations",
+        "responseCode":200
+      },
+      "input":{"shape":"ListPublisherAssociationsRequest"},
+      "output":{"shape":"ListPublisherAssociationsResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
+      ],
+      "readonly":true
+    },
+    "ListPublishers":{
+      "name":"ListPublishers",
+      "http":{
+        "method":"GET",
+        "requestUri":"/publishers",
+        "responseCode":200
+      },
+      "input":{"shape":"ListPublishersRequest"},
+      "output":{"shape":"ListPublishersResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"}
       ],
       "readonly":true
     },
@@ -181,6 +304,24 @@
       ],
       "readonly":true
     },
+    "QuarantineRegisteredWorkload":{
+      "name":"QuarantineRegisteredWorkload",
+      "http":{
+        "method":"POST",
+        "requestUri":"/registries/{registryId}/records/{recordId}/quarantine",
+        "responseCode":202
+      },
+      "input":{"shape":"QuarantineRegisteredWorkloadRequest"},
+      "output":{"shape":"QuarantineRegisteredWorkloadResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
+      ]
+    },
     "SubmitRegistryRecordForApproval":{
       "name":"SubmitRegistryRecordForApproval",
       "http":{
@@ -218,6 +359,24 @@
       ],
       "idempotent":true
     },
+    "UnquarantineRegisteredWorkload":{
+      "name":"UnquarantineRegisteredWorkload",
+      "http":{
+        "method":"POST",
+        "requestUri":"/registries/{registryId}/records/{recordId}/unquarantine",
+        "responseCode":202
+      },
+      "input":{"shape":"UnquarantineRegisteredWorkloadRequest"},
+      "output":{"shape":"UnquarantineRegisteredWorkloadResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
+      ]
+    },
     "UntagResource":{
       "name":"UntagResource",
       "http":{
@@ -233,6 +392,24 @@
         {"shape":"ThrottlingException"},
         {"shape":"ResourceNotFoundException"},
         {"shape":"ValidationException"}
+      ],
+      "idempotent":true
+    },
+    "UpdatePublisherAssociationApprovalStatus":{
+      "name":"UpdatePublisherAssociationApprovalStatus",
+      "http":{
+        "method":"PATCH",
+        "requestUri":"/associations/{recordArn+}",
+        "responseCode":200
+      },
+      "input":{"shape":"UpdatePublisherAssociationApprovalStatusRequest"},
+      "output":{"shape":"UpdatePublisherAssociationApprovalStatusResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
       ],
       "idempotent":true
     },
@@ -290,6 +467,23 @@
         {"shape":"ValidationException"},
         {"shape":"ConflictException"}
       ]
+    },
+    "ValidatePublisher":{
+      "name":"ValidatePublisher",
+      "http":{
+        "method":"POST",
+        "requestUri":"/publishers/{publisherArn}/verification",
+        "responseCode":200
+      },
+      "input":{"shape":"ValidatePublisherRequest"},
+      "output":{"shape":"ValidatePublisherResponse"},
+      "errors":[
+        {"shape":"InternalServerException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"ValidationException"},
+        {"shape":"ConflictException"}
+      ]
     }
   },
   "shapes":{
@@ -328,7 +522,8 @@
         "protocolType":{"shape":"AgentCoreGatewayProtocolType"},
         "authorizerType":{"shape":"String"},
         "authorizerConfiguration":{"shape":"AuthorizerConfiguration"},
-        "workloadIdentityDetails":{"shape":"WorkloadIdentityDetails"}
+        "workloadIdentityDetails":{"shape":"WorkloadIdentityDetails"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
       }
     },
     "AgentCoreRuntimeProtocolConfiguration":{
@@ -351,13 +546,17 @@
       "members":{
         "protocolConfiguration":{"shape":"AgentCoreRuntimeProtocolConfiguration"},
         "authorizerConfiguration":{"shape":"AuthorizerConfiguration"},
-        "workloadIdentityDetails":{"shape":"WorkloadIdentityDetails"}
+        "workloadIdentityDetails":{"shape":"WorkloadIdentityDetails"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
       }
     },
     "AgentSkillsAdditionalData":{
       "type":"structure",
       "members":{
-        "skillMd":{"shape":"AgentSkillsMdDescriptor"}
+        "skillMd":{"shape":"AgentSkillsMdDescriptor"},
+        "skillPackage":{"shape":"AgentSkillsPackageDescriptor"},
+        "repositoryProvider":{"shape":"AgentSkillsRepositoryProvider"},
+        "sourceConfiguration":{"shape":"AgentSkillsSourceConfiguration"}
       }
     },
     "AgentSkillsDefinitionDescriptor":{
@@ -375,6 +574,23 @@
         "dataSchemaVersion":{"shape":"DataSchemaVersion"},
         "source":{"shape":"DescriptorSource"}
       }
+    },
+    "AgentSkillsPackageDescriptor":{
+      "type":"structure",
+      "members":{
+        "source":{"shape":"DescriptorSource"}
+      }
+    },
+    "AgentSkillsRepositoryProvider":{
+      "type":"string",
+      "enum":["GITHUB"]
+    },
+    "AgentSkillsSourceConfiguration":{
+      "type":"structure",
+      "members":{
+        "s3":{"shape":"S3SourceConfiguration"}
+      },
+      "union":true
     },
     "AllowedAudience":{
       "type":"string",
@@ -412,6 +628,90 @@
       "members":{
         "autoApprovalRules":{"shape":"AutoApprovalRuleList"}
       }
+    },
+    "ArtifactContent":{
+      "type":"blob",
+      "sensitive":true
+    },
+    "AssociatePublisherRequest":{
+      "type":"structure",
+      "required":[
+        "recordArn",
+        "publisherArn"
+      ],
+      "members":{
+        "recordArn":{"shape":"RegistryRecordArn"},
+        "publisherArn":{"shape":"PublisherIdentifierArn"},
+        "subdomain":{"shape":"Subdomain"},
+        "categories":{"shape":"CategoryList"},
+        "clientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "AssociatePublisherResponse":{
+      "type":"structure",
+      "required":[
+        "recordArn",
+        "publicIdentifier",
+        "publisher",
+        "status"
+      ],
+      "members":{
+        "recordArn":{"shape":"RegistryRecordArn"},
+        "publicIdentifier":{"shape":"PublicIdentifier"},
+        "publisher":{"shape":"PublisherIdentifierArn"},
+        "status":{"shape":"AssociationStatus"},
+        "statusReason":{"shape":"StatusReason"}
+      }
+    },
+    "AssociationApprovalStatus":{
+      "type":"string",
+      "enum":[
+        "APPROVED",
+        "REJECTED"
+      ]
+    },
+    "AssociationPublicIdentifier":{
+      "type":"string",
+      "max":512,
+      "min":1,
+      "pattern":"[uU][rR][nN]:[aA][iI][rR]:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}:([a-zA-Z0-9._~!$&'()*+,;=:@/-]|%[0-9a-fA-F]{2})+(\\?\\+([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(\\?=([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(#([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?"
+    },
+    "AssociationPublisherArn":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"arn:aws(-[^:]+)?:[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+"
+    },
+    "AssociationStatus":{
+      "type":"string",
+      "enum":[
+        "PENDING_APPROVAL",
+        "APPROVED",
+        "REJECTED",
+        "SUSPENDED"
+      ]
+    },
+    "AssociationStatusReason":{
+      "type":"string",
+      "max":255,
+      "min":0,
+      "sensitive":true
+    },
+    "AuthorizationAttemptId":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[A-Za-z0-9_-]+"
+    },
+    "AuthorizationData":{
+      "type":"structure",
+      "members":{
+        "oauth2":{"shape":"OAuth2AuthorizationData"}
+      },
+      "union":true
     },
     "AuthorizerConfiguration":{
       "type":"structure",
@@ -466,7 +766,10 @@
     },
     "AutoDetectionScope":{
       "type":"string",
-      "enum":["ORGANIZATION"]
+      "enum":[
+        "ORGANIZATION",
+        "ACCOUNT"
+      ]
     },
     "AutoDetectionStatus":{
       "type":"string",
@@ -478,6 +781,51 @@
     "Boolean":{
       "type":"boolean",
       "box":true
+    },
+    "BotCategory":{
+      "type":"string",
+      "enum":[
+        "advertising",
+        "archiver",
+        "content_fetcher",
+        "email_client",
+        "http_library",
+        "link_checker",
+        "miscellaneous",
+        "monitoring",
+        "page_preview",
+        "scraping_framework",
+        "search_engine",
+        "security",
+        "seo",
+        "social_media",
+        "ai_training",
+        "ai_search",
+        "ai_assistant",
+        "ai_content_optimization"
+      ]
+    },
+    "Category":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[a-z0-9._-]+"
+    },
+    "CategoryList":{
+      "type":"list",
+      "member":{"shape":"Category"},
+      "max":8,
+      "min":0
+    },
+    "ChallengeRecordName":{
+      "type":"string",
+      "max":512,
+      "min":1
+    },
+    "ChallengeRecordValue":{
+      "type":"string",
+      "max":1024,
+      "min":1
     },
     "ClaimMatchOperatorType":{
       "type":"string",
@@ -512,13 +860,45 @@
       },
       "exception":true
     },
+    "CreatePublisherRequest":{
+      "type":"structure",
+      "required":["value"],
+      "members":{
+        "value":{"shape":"Identifier"},
+        "tags":{"shape":"TagMap"},
+        "clientToken":{
+          "shape":"ClientToken",
+          "idempotencyToken":true
+        }
+      }
+    },
+    "CreatePublisherResponse":{
+      "type":"structure",
+      "required":[
+        "value",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "publisherArn"
+      ],
+      "members":{
+        "value":{"shape":"Identifier"},
+        "identifierType":{"shape":"IdentifierType"},
+        "status":{"shape":"VerificationStatus"},
+        "statusReason":{"shape":"StatusReason"},
+        "domainChallenge":{"shape":"DomainChallenge"},
+        "tags":{"shape":"TagMap"},
+        "createdAt":{"shape":"Timestamp"},
+        "updatedAt":{"shape":"Timestamp"},
+        "publisherArn":{"shape":"PublisherIdentifierArn"}
+      }
+    },
     "CreateRegistryRecordRequest":{
       "type":"structure",
       "required":[
         "registryId",
         "name",
-        "recordType",
-        "descriptors"
+        "recordType"
       ],
       "members":{
         "registryId":{
@@ -531,6 +911,7 @@
         "description":{"shape":"Description"},
         "recordType":{"shape":"RecordType"},
         "descriptors":{"shape":"Descriptors"},
+        "artifact":{"shape":"RegistryRecordArtifactUpload"},
         "recordVersion":{"shape":"RegistryRecordVersion"},
         "clientToken":{
           "shape":"ClientToken",
@@ -549,7 +930,8 @@
       ],
       "members":{
         "recordArn":{"shape":"RegistryRecordArn"},
-        "status":{"shape":"RegistryRecordStatus"}
+        "status":{"shape":"RegistryRecordStatus"},
+        "authorizationData":{"shape":"AuthorizationData"}
       }
     },
     "CreateRegistryRequest":{
@@ -567,7 +949,8 @@
         "tags":{"shape":"TagsMap"},
         "approvalConfiguration":{"shape":"ApprovalConfiguration"},
         "customMetadataSchemaConfiguration":{"shape":"CustomMetadataSchemaConfiguration"},
-        "autoDetectionConfiguration":{"shape":"AutoDetectionConfiguration"}
+        "autoDetectionConfiguration":{"shape":"AutoDetectionConfiguration"},
+        "recordVisibilityConfiguration":{"shape":"RecordVisibilityConfigurationDocument"}
       }
     },
     "CreateRegistryResponse":{
@@ -588,6 +971,17 @@
       "max":2048,
       "min":1,
       "pattern":"arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:.*"
+    },
+    "CurrentRecordVisibilityConfiguration":{
+      "type":"structure",
+      "required":[
+        "document",
+        "revision"
+      ],
+      "members":{
+        "document":{"shape":"RecordVisibilityConfigurationDocument"},
+        "revision":{"shape":"RecordVisibilityConfigurationRevision"}
+      }
     },
     "CustomClaimValidationType":{
       "type":"structure",
@@ -656,7 +1050,8 @@
     "CustomParameterMap":{
       "type":"map",
       "key":{"shape":"String"},
-      "value":{"shape":"String"}
+      "value":{"shape":"String"},
+      "sensitive":true
     },
     "DataSchemaVersion":{
       "type":"string",
@@ -666,6 +1061,17 @@
     "DateTimestamp":{
       "type":"timestamp",
       "timestampFormat":"iso8601"
+    },
+    "DeletePublisherRequest":{
+      "type":"structure",
+      "required":["publisherArn"],
+      "members":{
+        "publisherArn":{
+          "shape":"PublisherIdentifierArn",
+          "location":"uri",
+          "locationName":"publisherArn"
+        }
+      }
     },
     "DeleteRegistryRecordRequest":{
       "type":"structure",
@@ -708,6 +1114,16 @@
         "status":{"shape":"RegistryStatus"}
       }
     },
+    "DependencyException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"errorMessage"}
+      },
+      "error":{"httpStatusCode":503},
+      "exception":true,
+      "fault":true,
+      "retryable":{"throttling":false}
+    },
     "Description":{
       "type":"string",
       "max":4096,
@@ -738,7 +1154,7 @@
       "type":"string",
       "max":2048,
       "min":1,
-      "pattern":"https://.*"
+      "pattern":"(https|s3)://.*"
     },
     "Descriptors":{
       "type":"structure",
@@ -748,7 +1164,26 @@
         "agentSkillsDefinition":{"shape":"AgentSkillsDefinitionDescriptor"},
         "custom":{"shape":"CustomDescriptor"},
         "http":{"shape":"HttpDescriptor"},
-        "agui":{"shape":"AgUiDescriptor"}
+        "agui":{"shape":"AgUiDescriptor"},
+        "signatureAgentCard":{"shape":"SignatureAgentCardDescriptor"}
+      }
+    },
+    "DevOpsAgentAgentSpaceSourceDetails":{
+      "type":"structure",
+      "members":{
+        "createdAt":{"shape":"DateTimestamp"},
+        "updatedAt":{"shape":"DateTimestamp"}
+      }
+    },
+    "DisassociatePublisherRequest":{
+      "type":"structure",
+      "required":["recordArn"],
+      "members":{
+        "recordArn":{
+          "shape":"RegistryRecordArn",
+          "location":"uri",
+          "locationName":"recordArn"
+        }
       }
     },
     "DiscoveryConfiguration":{
@@ -763,6 +1198,46 @@
       "max":2048,
       "min":1,
       "pattern":"[^\\s?#]+/\\.well-known/(openid-configuration|oauth-authorization-server)(/[^\\s?#]+)?"
+    },
+    "DomainChallenge":{
+      "type":"structure",
+      "required":[
+        "recordName",
+        "recordValue"
+      ],
+      "members":{
+        "recordName":{"shape":"ChallengeRecordName"},
+        "recordValue":{"shape":"ChallengeRecordValue"}
+      }
+    },
+    "DomainName":{
+      "type":"string",
+      "max":253,
+      "min":1,
+      "pattern":"(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}"
+    },
+    "EksClusterArn":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"arn:aws(-[^:]+)?:eks:[a-z0-9-]+:[0-9]{12}:cluster/[0-9A-Za-z][A-Za-z0-9_-]{0,99}"
+    },
+    "EksDeploymentSourceDetails":{
+      "type":"structure",
+      "required":[
+        "clusterArn",
+        "namespace",
+        "deploymentName",
+        "workloadType"
+      ],
+      "members":{
+        "clusterArn":{"shape":"EksClusterArn"},
+        "namespace":{"shape":"KubernetesNamespace"},
+        "deploymentName":{"shape":"KubernetesObjectName"},
+        "serviceAccountName":{"shape":"KubernetesObjectName"},
+        "workloadType":{"shape":"KubernetesLabelValue"},
+        "workloadIdentityTemplateArn":{"shape":"WorkloadIdentityTemplateArn"}
+      }
     },
     "EncryptionConfiguration":{
       "type":"structure",
@@ -788,6 +1263,17 @@
       "member":{"shape":"FilterValue"},
       "max":1,
       "min":1
+    },
+    "GetPublisherRequest":{
+      "type":"structure",
+      "required":["publisherArn"],
+      "members":{
+        "publisherArn":{
+          "shape":"PublisherIdentifierArn",
+          "location":"uri",
+          "locationName":"publisherArn"
+        }
+      }
     },
     "GetRegistryRecordRequest":{
       "type":"structure",
@@ -838,7 +1324,14 @@
         "createdByAutoDetection":{"shape":"Boolean"},
         "createdBy":{"shape":"CreatorAccountId"},
         "customMetadata":{"shape":"CustomMetadataDocument"},
-        "customMetadataSchemaComplianceStatus":{"shape":"CustomMetadataSchemaComplianceStatus"}
+        "customMetadataSchemaComplianceStatus":{"shape":"CustomMetadataSchemaComplianceStatus"},
+        "quarantineStatus":{"shape":"QuarantineStatus"},
+        "quarantinedBy":{"shape":"QuarantineActorAccountId"},
+        "quarantinedAt":{"shape":"DateTimestamp"},
+        "quarantineReason":{"shape":"QuarantineActionReason"},
+        "publisherAssociation":{"shape":"RegistryRecordPublisherAssociation"},
+        "artifact":{"shape":"RegistryRecordArtifactDownload"},
+        "synchronizedSource":{"shape":"RegistryRecordSynchronizedSource"}
       }
     },
     "GetRegistryRequest":{
@@ -874,8 +1367,28 @@
         "status":{"shape":"RegistryStatus"},
         "statusReason":{"shape":"String"},
         "autoDetection":{"shape":"AutoDetection"},
+        "recordVisibilityConfigurationState":{"shape":"RecordVisibilityConfigurationState"},
         "createdAt":{"shape":"DateTimestamp"},
         "updatedAt":{"shape":"DateTimestamp"}
+      }
+    },
+    "GitCommitId":{
+      "type":"string",
+      "max":64,
+      "min":40,
+      "pattern":"([0-9a-f]{40}|[0-9a-f]{64})"
+    },
+    "GitHubSynchronizedSource":{
+      "type":"structure",
+      "required":[
+        "url",
+        "synchronizedAt",
+        "commitId"
+      ],
+      "members":{
+        "url":{"shape":"SynchronizedSourceUrl"},
+        "synchronizedAt":{"shape":"DateTimestamp"},
+        "commitId":{"shape":"GitCommitId"}
       }
     },
     "HttpDescriptor":{
@@ -901,6 +1414,17 @@
       "max":128,
       "min":1,
       "pattern":"[a-zA-Z0-9_-]+"
+    },
+    "Identifier":{
+      "type":"structure",
+      "members":{
+        "domain":{"shape":"DomainName"}
+      },
+      "union":true
+    },
+    "IdentifierType":{
+      "type":"string",
+      "enum":["DOMAIN"]
     },
     "InboundTokenClaimNameType":{
       "type":"string",
@@ -929,6 +1453,72 @@
       "max":2048,
       "min":1,
       "pattern":"arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}"
+    },
+    "KubernetesLabelValue":{
+      "type":"string",
+      "max":63,
+      "min":1
+    },
+    "KubernetesNamespace":{
+      "type":"string",
+      "max":63,
+      "min":1
+    },
+    "KubernetesObjectName":{
+      "type":"string",
+      "max":253,
+      "min":1
+    },
+    "ListPublisherAssociationsRequest":{
+      "type":"structure",
+      "members":{
+        "publisherArn":{
+          "shape":"PublisherIdentifierArn",
+          "location":"querystring",
+          "locationName":"publisherArn"
+        },
+        "maxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "nextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListPublisherAssociationsResponse":{
+      "type":"structure",
+      "required":["items"],
+      "members":{
+        "items":{"shape":"PublisherAssociationList"},
+        "nextToken":{"shape":"NextToken"}
+      }
+    },
+    "ListPublishersRequest":{
+      "type":"structure",
+      "members":{
+        "maxResults":{
+          "shape":"MaxResults",
+          "location":"querystring",
+          "locationName":"maxResults"
+        },
+        "nextToken":{
+          "shape":"NextToken",
+          "location":"querystring",
+          "locationName":"nextToken"
+        }
+      }
+    },
+    "ListPublishersResponse":{
+      "type":"structure",
+      "required":["items"],
+      "members":{
+        "items":{"shape":"PublisherSummaryList"},
+        "nextToken":{"shape":"NextToken"}
+      }
     },
     "ListRegistriesRequest":{
       "type":"structure",
@@ -1052,6 +1642,46 @@
       "min":1,
       "pattern":"[\\s\\S]+"
     },
+    "OAuth2AuthorizationData":{
+      "type":"structure",
+      "required":["authorizationUrl"],
+      "members":{
+        "authorizationUrl":{"shape":"OAuthAuthorizationUrl"},
+        "userId":{"shape":"OAuthUserId"},
+        "authorizationAttemptId":{"shape":"AuthorizationAttemptId"},
+        "expiresAt":{"shape":"DateTimestamp"}
+      }
+    },
+    "OAuthAuthorizationUrl":{
+      "type":"string",
+      "sensitive":true
+    },
+    "OAuthReturnUrl":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"\\w+:(\\/?\\/?)[^\\s]+"
+    },
+    "OAuthUserId":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "sensitive":true
+    },
+    "PendingRecordVisibilityConfiguration":{
+      "type":"structure",
+      "required":["change"],
+      "members":{
+        "change":{"shape":"RecordVisibilityConfigurationChange"},
+        "document":{"shape":"RecordVisibilityConfigurationDocument"}
+      }
+    },
+    "PresignedDownloadUrl":{
+      "type":"string",
+      "max":4096,
+      "min":1,
+      "sensitive":true
+    },
     "PrivateEndpoint":{
       "type":"structure",
       "members":{
@@ -1123,6 +1753,158 @@
       "max":1,
       "min":0
     },
+    "PublicIdentifier":{
+      "type":"string",
+      "max":512,
+      "min":1,
+      "pattern":"[uU][rR][nN]:[aA][iI][rR]:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}:([a-zA-Z0-9._~!$&'()*+,;=:@/-]|%[0-9a-fA-F]{2})+(\\?\\+([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(\\?=([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(#([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?"
+    },
+    "Publisher":{
+      "type":"structure",
+      "required":[
+        "value",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "publisherArn"
+      ],
+      "members":{
+        "value":{"shape":"Identifier"},
+        "identifierType":{"shape":"IdentifierType"},
+        "status":{"shape":"VerificationStatus"},
+        "statusReason":{"shape":"StatusReason"},
+        "domainChallenge":{"shape":"DomainChallenge"},
+        "tags":{"shape":"TagMap"},
+        "createdAt":{"shape":"Timestamp"},
+        "updatedAt":{"shape":"Timestamp"},
+        "publisherArn":{"shape":"PublisherIdentifierArn"}
+      }
+    },
+    "PublisherAssociation":{
+      "type":"structure",
+      "required":[
+        "recordArn",
+        "publicIdentifier",
+        "publisher",
+        "status"
+      ],
+      "members":{
+        "recordArn":{"shape":"RegistryRecordArn"},
+        "publicIdentifier":{"shape":"PublicIdentifier"},
+        "publisher":{"shape":"PublisherIdentifierArn"},
+        "status":{"shape":"AssociationStatus"},
+        "statusReason":{"shape":"StatusReason"}
+      }
+    },
+    "PublisherAssociationList":{
+      "type":"list",
+      "member":{"shape":"PublisherAssociation"}
+    },
+    "PublisherIdentifierArn":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "pattern":"arn:(aws|aws-cn|aws-us-gov):[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+"
+    },
+    "PublisherSummary":{
+      "type":"structure",
+      "required":[
+        "value",
+        "status",
+        "createdAt",
+        "publisherArn"
+      ],
+      "members":{
+        "value":{"shape":"Identifier"},
+        "identifierType":{"shape":"IdentifierType"},
+        "status":{"shape":"VerificationStatus"},
+        "createdAt":{"shape":"Timestamp"},
+        "publisherArn":{"shape":"PublisherIdentifierArn"},
+        "associationCount":{"shape":"PublisherSummaryAssociationCountInteger"},
+        "pendingAssociationApprovalCount":{"shape":"PublisherSummaryPendingAssociationApprovalCountInteger"}
+      }
+    },
+    "PublisherSummaryAssociationCountInteger":{
+      "type":"integer",
+      "box":true,
+      "min":0
+    },
+    "PublisherSummaryList":{
+      "type":"list",
+      "member":{"shape":"PublisherSummary"}
+    },
+    "PublisherSummaryPendingAssociationApprovalCountInteger":{
+      "type":"integer",
+      "box":true,
+      "min":0
+    },
+    "QuarantineActionReason":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "sensitive":true
+    },
+    "QuarantineActorAccountId":{
+      "type":"string",
+      "max":12,
+      "min":12,
+      "pattern":"[0-9]{12}"
+    },
+    "QuarantineRegisteredWorkloadRequest":{
+      "type":"structure",
+      "required":[
+        "registryId",
+        "recordId",
+        "reason"
+      ],
+      "members":{
+        "registryId":{
+          "shape":"RegistryIdentifier",
+          "location":"uri",
+          "locationName":"registryId"
+        },
+        "recordId":{
+          "shape":"RecordIdentifier",
+          "location":"uri",
+          "locationName":"recordId"
+        },
+        "reason":{"shape":"QuarantineActionReason"}
+      }
+    },
+    "QuarantineRegisteredWorkloadResponse":{
+      "type":"structure",
+      "required":[
+        "registryArn",
+        "recordArn",
+        "recordId",
+        "quarantineStatus",
+        "reason",
+        "quarantineRequestedAt"
+      ],
+      "members":{
+        "registryArn":{"shape":"RegistryArn"},
+        "recordArn":{"shape":"RegistryRecordArn"},
+        "recordId":{"shape":"RegistryRecordId"},
+        "quarantineStatus":{"shape":"QuarantineStatus"},
+        "reason":{"shape":"QuarantineActionReason"},
+        "quarantineRequestedAt":{"shape":"DateTimestamp"}
+      }
+    },
+    "QuarantineStatus":{
+      "type":"string",
+      "enum":[
+        "QUARANTINING",
+        "QUARANTINED",
+        "UNQUARANTINING"
+      ]
+    },
+    "QuickAgentSourceDetails":{
+      "type":"structure",
+      "members":{
+        "createdAt":{"shape":"DateTimestamp"},
+        "updatedAt":{"shape":"DateTimestamp"}
+      }
+    },
     "RecordIdentifier":{
       "type":"string",
       "max":2048,
@@ -1136,7 +1918,8 @@
         "AGENT",
         "CUSTOM",
         "SKILL",
-        "GATEWAY"
+        "GATEWAY",
+        "WEB_BOT"
       ]
     },
     "RecordTypeSchemaOverride":{
@@ -1155,6 +1938,54 @@
       "member":{"shape":"RecordTypeSchemaOverride"},
       "max":10,
       "min":0
+    },
+    "RecordVisibilityConfigurationChange":{
+      "type":"string",
+      "enum":[
+        "PUT",
+        "DELETE"
+      ]
+    },
+    "RecordVisibilityConfigurationDelete":{
+      "type":"structure",
+      "members":{
+        "revision":{"shape":"RecordVisibilityConfigurationRevision"}
+      }
+    },
+    "RecordVisibilityConfigurationDocument":{
+      "type":"string",
+      "max":20480,
+      "min":1,
+      "sensitive":true
+    },
+    "RecordVisibilityConfigurationPut":{
+      "type":"structure",
+      "required":["document"],
+      "members":{
+        "document":{"shape":"RecordVisibilityConfigurationDocument"},
+        "revision":{"shape":"RecordVisibilityConfigurationRevision"}
+      }
+    },
+    "RecordVisibilityConfigurationRevision":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"([0-9]+|NO_CONFIG)"
+    },
+    "RecordVisibilityConfigurationState":{
+      "type":"structure",
+      "members":{
+        "current":{"shape":"CurrentRecordVisibilityConfiguration"},
+        "pending":{"shape":"PendingRecordVisibilityConfiguration"}
+      }
+    },
+    "RecordVisibilityConfigurationUpdate":{
+      "type":"structure",
+      "members":{
+        "put":{"shape":"RecordVisibilityConfigurationPut"},
+        "delete":{"shape":"RecordVisibilityConfigurationDelete"}
+      },
+      "union":true
     },
     "RegistryArn":{
       "type":"string",
@@ -1216,6 +2047,21 @@
       "max":2048,
       "min":1,
       "pattern":"arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry/[a-zA-Z0-9]{12,16}/record/[a-zA-Z0-9]{12}"
+    },
+    "RegistryRecordArtifactDownload":{
+      "type":"structure",
+      "members":{
+        "sha256":{"shape":"Sha256Hash"},
+        "downloadUrl":{"shape":"PresignedDownloadUrl"}
+      }
+    },
+    "RegistryRecordArtifactUpload":{
+      "type":"structure",
+      "required":["content"],
+      "members":{
+        "content":{"shape":"ArtifactContent"},
+        "sha256":{"shape":"Sha256Hash"}
+      }
     },
     "RegistryRecordCredentialProviderConfiguration":{
       "type":"structure",
@@ -1306,12 +2152,30 @@
         "providerArn":{"shape":"CredentialProviderArn"},
         "grantType":{"shape":"RegistryRecordOAuthGrantType"},
         "scopes":{"shape":"ScopeList"},
-        "customParameters":{"shape":"CustomParameterMap"}
+        "customParameters":{"shape":"CustomParameterMap"},
+        "returnUrl":{"shape":"OAuthReturnUrl"}
       }
     },
     "RegistryRecordOAuthGrantType":{
       "type":"string",
-      "enum":["CLIENT_CREDENTIALS"]
+      "enum":[
+        "CLIENT_CREDENTIALS",
+        "AUTHORIZATION_CODE"
+      ]
+    },
+    "RegistryRecordPublisherAssociation":{
+      "type":"structure",
+      "required":[
+        "publicIdentifier",
+        "publisherArn",
+        "status"
+      ],
+      "members":{
+        "publicIdentifier":{"shape":"AssociationPublicIdentifier"},
+        "publisherArn":{"shape":"AssociationPublisherArn"},
+        "status":{"shape":"AssociationStatus"},
+        "statusReason":{"shape":"AssociationStatusReason"}
+      }
     },
     "RegistryRecordStatus":{
       "type":"string",
@@ -1324,7 +2188,9 @@
         "CREATING",
         "UPDATING",
         "CREATE_FAILED",
-        "UPDATE_FAILED"
+        "UPDATE_FAILED",
+        "CREATE_PENDING_AUTH",
+        "UPDATE_PENDING_AUTH"
       ]
     },
     "RegistryRecordSummary":{
@@ -1355,12 +2221,22 @@
         "createdByAutoDetection":{"shape":"Boolean"},
         "createdBy":{"shape":"CreatorAccountId"},
         "provenanceSummaryList":{"shape":"ProvenanceSummaryList"},
-        "customMetadataSchemaComplianceStatus":{"shape":"CustomMetadataSchemaComplianceStatus"}
+        "publisherAssociation":{"shape":"RegistryRecordPublisherAssociation"},
+        "customMetadataSchemaComplianceStatus":{"shape":"CustomMetadataSchemaComplianceStatus"},
+        "quarantineStatus":{"shape":"QuarantineStatus"}
       }
     },
     "RegistryRecordSummaryList":{
       "type":"list",
       "member":{"shape":"RegistryRecordSummary"}
+    },
+    "RegistryRecordSynchronizedSource":{
+      "type":"structure",
+      "members":{
+        "s3":{"shape":"S3SynchronizedSource"},
+        "gitHub":{"shape":"GitHubSynchronizedSource"}
+      },
+      "union":true
     },
     "RegistryRecordVersion":{
       "type":"string",
@@ -1441,6 +2317,41 @@
       "max":255,
       "min":3
     },
+    "S3BucketOwnerAccountId":{
+      "type":"string",
+      "max":12,
+      "min":12,
+      "pattern":"[0-9]{12}"
+    },
+    "S3ObjectETag":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "S3ObjectVersionId":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "S3SourceConfiguration":{
+      "type":"structure",
+      "members":{
+        "bucketOwnerAccountId":{"shape":"S3BucketOwnerAccountId"}
+      }
+    },
+    "S3SynchronizedSource":{
+      "type":"structure",
+      "required":[
+        "url",
+        "synchronizedAt"
+      ],
+      "members":{
+        "url":{"shape":"SynchronizedSourceUrl"},
+        "synchronizedAt":{"shape":"DateTimestamp"},
+        "versionId":{"shape":"S3ObjectVersionId"},
+        "eTag":{"shape":"S3ObjectETag"}
+      }
+    },
     "ScopeList":{
       "type":"list",
       "member":{"shape":"String"}
@@ -1475,11 +2386,35 @@
       },
       "exception":true
     },
+    "Sha256Hash":{
+      "type":"string",
+      "max":64,
+      "min":64,
+      "pattern":"[0-9a-f]{64}"
+    },
+    "SignatureAgentCardAdditionalData":{
+      "type":"structure",
+      "members":{
+        "category":{"shape":"BotCategory"}
+      }
+    },
+    "SignatureAgentCardDescriptor":{
+      "type":"structure",
+      "members":{
+        "data":{"shape":"DescriptorData"},
+        "dataSchemaVersion":{"shape":"DataSchemaVersion"},
+        "source":{"shape":"DescriptorSource"},
+        "additionalData":{"shape":"SignatureAgentCardAdditionalData"}
+      }
+    },
     "SourceDetails":{
       "type":"structure",
       "members":{
         "agentcoreRuntime":{"shape":"AgentCoreRuntimeSourceDetails"},
-        "agentcoreGateway":{"shape":"AgentCoreGatewaySourceDetails"}
+        "agentcoreGateway":{"shape":"AgentCoreGatewaySourceDetails"},
+        "quickAgent":{"shape":"QuickAgentSourceDetails"},
+        "devopsAgentAgentSpace":{"shape":"DevOpsAgentAgentSpaceSourceDetails"},
+        "eksDeployment":{"shape":"EksDeploymentSourceDetails"}
       },
       "union":true
     },
@@ -1493,10 +2428,26 @@
       "type":"string",
       "enum":[
         "AWS::BedrockAgentCore::Runtime",
-        "AWS::BedrockAgentCore::Gateway"
+        "AWS::BedrockAgentCore::Gateway",
+        "AWS::QuickSight::Agent",
+        "AWS::DevOpsAgent::AgentSpace",
+        "AWS::EKS::Deployment"
       ]
     },
+    "StatusReason":{
+      "type":"string",
+      "max":255,
+      "min":0,
+      "pattern":"[\\P{C}\\t\\r\\n]*",
+      "sensitive":true
+    },
     "String":{"type":"string"},
+    "Subdomain":{
+      "type":"string",
+      "max":63,
+      "min":1,
+      "pattern":"[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
+    },
     "SubmitRegistryRecordForApprovalRequest":{
       "type":"structure",
       "required":[
@@ -1543,6 +2494,12 @@
       "type":"list",
       "member":{"shape":"SubnetId"}
     },
+    "SynchronizedSourceUrl":{
+      "type":"string",
+      "max":2048,
+      "min":1,
+      "sensitive":true
+    },
     "TagKey":{
       "type":"string",
       "max":128,
@@ -1554,6 +2511,13 @@
       "member":{"shape":"TagKey"},
       "max":50,
       "min":1
+    },
+    "TagMap":{
+      "type":"map",
+      "key":{"shape":"TagKey"},
+      "value":{"shape":"TagValue"},
+      "max":50,
+      "min":0
     },
     "TagResourceRequest":{
       "type":"structure",
@@ -1598,6 +2562,41 @@
       },
       "exception":true
     },
+    "Timestamp":{"type":"timestamp"},
+    "UnquarantineRegisteredWorkloadRequest":{
+      "type":"structure",
+      "required":[
+        "registryId",
+        "recordId"
+      ],
+      "members":{
+        "registryId":{
+          "shape":"RegistryIdentifier",
+          "location":"uri",
+          "locationName":"registryId"
+        },
+        "recordId":{
+          "shape":"RecordIdentifier",
+          "location":"uri",
+          "locationName":"recordId"
+        }
+      }
+    },
+    "UnquarantineRegisteredWorkloadResponse":{
+      "type":"structure",
+      "required":[
+        "registryArn",
+        "recordArn",
+        "recordId",
+        "quarantineStatus"
+      ],
+      "members":{
+        "registryArn":{"shape":"RegistryArn"},
+        "recordArn":{"shape":"RegistryRecordArn"},
+        "recordId":{"shape":"RegistryRecordId"},
+        "quarantineStatus":{"shape":"QuarantineStatus"}
+      }
+    },
     "UntagResourceRequest":{
       "type":"structure",
       "required":[
@@ -1618,6 +2617,27 @@
       }
     },
     "UntagResourceResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "UpdatePublisherAssociationApprovalStatusRequest":{
+      "type":"structure",
+      "required":[
+        "recordArn",
+        "approvalStatus",
+        "approvalStatusReason"
+      ],
+      "members":{
+        "recordArn":{
+          "shape":"RegistryRecordArn",
+          "location":"uri",
+          "locationName":"recordArn"
+        },
+        "approvalStatus":{"shape":"AssociationApprovalStatus"},
+        "approvalStatusReason":{"shape":"StatusReason"}
+      }
+    },
+    "UpdatePublisherAssociationApprovalStatusResponse":{
       "type":"structure",
       "members":{}
     },
@@ -1643,9 +2663,11 @@
         "description":{"shape":"UpdatedDescription"},
         "recordType":{"shape":"RecordType"},
         "descriptors":{"shape":"UpdatedDescriptors"},
+        "artifact":{"shape":"UpdatedRegistryRecordArtifact"},
         "recordVersion":{"shape":"RegistryRecordVersion"},
         "customMetadata":{"shape":"UpdatedCustomMetadataMap"},
         "triggerSynchronization":{"shape":"Boolean"},
+        "forceAuthentication":{"shape":"Boolean"},
         "provenance":{"shape":"ProvenanceList"}
       }
     },
@@ -1679,7 +2701,12 @@
         "createdByAutoDetection":{"shape":"Boolean"},
         "createdBy":{"shape":"CreatorAccountId"},
         "customMetadata":{"shape":"CustomMetadataDocument"},
-        "customMetadataSchemaComplianceStatus":{"shape":"CustomMetadataSchemaComplianceStatus"}
+        "customMetadataSchemaComplianceStatus":{"shape":"CustomMetadataSchemaComplianceStatus"},
+        "quarantineStatus":{"shape":"QuarantineStatus"},
+        "quarantinedBy":{"shape":"QuarantineActorAccountId"},
+        "quarantinedAt":{"shape":"DateTimestamp"},
+        "quarantineReason":{"shape":"QuarantineActionReason"},
+        "authorizationData":{"shape":"AuthorizationData"}
       }
     },
     "UpdateRegistryRecordStatusRequest":{
@@ -1743,7 +2770,8 @@
         "discoveryConfiguration":{"shape":"UpdatedDiscoveryConfiguration"},
         "approvalConfiguration":{"shape":"UpdatedApprovalConfiguration"},
         "customMetadataSchemaConfiguration":{"shape":"UpdatedCustomMetadataSchemaConfiguration"},
-        "autoDetectionConfiguration":{"shape":"UpdatedAutoDetectionConfiguration"}
+        "autoDetectionConfiguration":{"shape":"UpdatedAutoDetectionConfiguration"},
+        "recordVisibilityConfiguration":{"shape":"RecordVisibilityConfigurationUpdate"}
       }
     },
     "UpdateRegistryResponse":{
@@ -1768,6 +2796,7 @@
         "status":{"shape":"RegistryStatus"},
         "statusReason":{"shape":"String"},
         "autoDetection":{"shape":"AutoDetection"},
+        "recordVisibilityConfigurationState":{"shape":"RecordVisibilityConfigurationState"},
         "createdAt":{"shape":"DateTimestamp"},
         "updatedAt":{"shape":"DateTimestamp"}
       }
@@ -1807,7 +2836,10 @@
     "UpdatedAgentSkillsAdditionalDataFields":{
       "type":"structure",
       "members":{
-        "skillMd":{"shape":"UpdatedAgentSkillsMdDescriptor"}
+        "skillMd":{"shape":"UpdatedAgentSkillsMdDescriptor"},
+        "skillPackage":{"shape":"UpdatedAgentSkillsPackageDescriptor"},
+        "repositoryProvider":{"shape":"UpdatedAgentSkillsRepositoryProvider"},
+        "sourceConfiguration":{"shape":"UpdatedAgentSkillsSourceConfiguration"}
       }
     },
     "UpdatedAgentSkillsDefinitionDescriptor":{
@@ -1838,6 +2870,24 @@
         "source":{"shape":"UpdatedDescriptorSource"}
       }
     },
+    "UpdatedAgentSkillsPackageDescriptor":{
+      "type":"structure",
+      "members":{
+        "optionalValue":{"shape":"AgentSkillsPackageDescriptor"}
+      }
+    },
+    "UpdatedAgentSkillsRepositoryProvider":{
+      "type":"structure",
+      "members":{
+        "optionalValue":{"shape":"AgentSkillsRepositoryProvider"}
+      }
+    },
+    "UpdatedAgentSkillsSourceConfiguration":{
+      "type":"structure",
+      "members":{
+        "optionalValue":{"shape":"AgentSkillsSourceConfiguration"}
+      }
+    },
     "UpdatedApprovalConfiguration":{
       "type":"structure",
       "members":{
@@ -1854,6 +2904,12 @@
       "type":"structure",
       "members":{
         "optionalValue":{"shape":"AutoDetectionConfiguration"}
+      }
+    },
+    "UpdatedBotCategory":{
+      "type":"structure",
+      "members":{
+        "optionalValue":{"shape":"BotCategory"}
       }
     },
     "UpdatedCustomDescriptor":{
@@ -1918,7 +2974,8 @@
         "agentSkillsDefinition":{"shape":"UpdatedAgentSkillsDefinitionDescriptor"},
         "custom":{"shape":"UpdatedCustomDescriptor"},
         "http":{"shape":"UpdatedHttpDescriptor"},
-        "agui":{"shape":"UpdatedAgUiDescriptor"}
+        "agui":{"shape":"UpdatedAgUiDescriptor"},
+        "signatureAgentCard":{"shape":"UpdatedSignatureAgentCardDescriptor"}
       }
     },
     "UpdatedDiscoveryConfiguration":{
@@ -1985,6 +3042,71 @@
         "dataSchemaVersion":{"shape":"UpdatedDataSchemaVersion"}
       }
     },
+    "UpdatedRegistryRecordArtifact":{
+      "type":"structure",
+      "members":{
+        "optionalValue":{"shape":"RegistryRecordArtifactUpload"}
+      }
+    },
+    "UpdatedSignatureAgentCardAdditionalData":{
+      "type":"structure",
+      "members":{
+        "optionalValue":{"shape":"UpdatedSignatureAgentCardAdditionalDataFields"}
+      }
+    },
+    "UpdatedSignatureAgentCardAdditionalDataFields":{
+      "type":"structure",
+      "members":{
+        "category":{"shape":"UpdatedBotCategory"}
+      }
+    },
+    "UpdatedSignatureAgentCardDescriptor":{
+      "type":"structure",
+      "members":{
+        "optionalValue":{"shape":"UpdatedSignatureAgentCardDescriptorFields"}
+      }
+    },
+    "UpdatedSignatureAgentCardDescriptorFields":{
+      "type":"structure",
+      "members":{
+        "data":{"shape":"UpdatedDescriptorData"},
+        "dataSchemaVersion":{"shape":"UpdatedDataSchemaVersion"},
+        "source":{"shape":"UpdatedDescriptorSource"},
+        "additionalData":{"shape":"UpdatedSignatureAgentCardAdditionalData"}
+      }
+    },
+    "ValidatePublisherRequest":{
+      "type":"structure",
+      "required":["publisherArn"],
+      "members":{
+        "publisherArn":{
+          "shape":"PublisherIdentifierArn",
+          "location":"uri",
+          "locationName":"publisherArn"
+        }
+      }
+    },
+    "ValidatePublisherResponse":{
+      "type":"structure",
+      "required":[
+        "value",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "publisherArn"
+      ],
+      "members":{
+        "value":{"shape":"Identifier"},
+        "identifierType":{"shape":"IdentifierType"},
+        "status":{"shape":"VerificationStatus"},
+        "statusReason":{"shape":"StatusReason"},
+        "domainChallenge":{"shape":"DomainChallenge"},
+        "tags":{"shape":"TagMap"},
+        "createdAt":{"shape":"Timestamp"},
+        "updatedAt":{"shape":"Timestamp"},
+        "publisherArn":{"shape":"PublisherIdentifierArn"}
+      }
+    },
     "ValidationException":{
       "type":"structure",
       "required":[
@@ -2024,7 +3146,18 @@
         "FieldValidationFailed",
         "IdempotentParameterMismatchException",
         "EventInOtherSession",
-        "ResourceConflict"
+        "ResourceConflict",
+        "UnsupportedInRegion"
+      ]
+    },
+    "VerificationStatus":{
+      "type":"string",
+      "enum":[
+        "ACTION_REQUIRED",
+        "ACTIVE",
+        "FAILED",
+        "SUSPENDED",
+        "DELETING"
       ]
     },
     "VpcIdentifier":{
@@ -2044,6 +3177,12 @@
       "type":"string",
       "max":1024,
       "min":1
-    }
+    },
+    "WorkloadIdentityTemplateArn":{
+      "type":"string",
+      "max":1011,
+      "min":1
+    },
+    "errorMessage":{"type":"string"}
   }
 }

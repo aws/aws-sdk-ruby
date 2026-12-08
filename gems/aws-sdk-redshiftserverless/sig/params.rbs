@@ -8,10 +8,21 @@
 module Aws
   module RedshiftServerless
     module Params
+      type identity_configuration = {
+      identity_federation: {
+        mode: ("DEFAULT" | "FEDERATED" | "FEDERATED_WITH_GROUPS")?,
+        inherited: bool?
+      }?,
+      system_roles_federation: {
+        roles: Array[::String]?,
+        inherited: bool?
+      }?
+    }
+
       type create_snapshot_schedule_action_parameters = {
       namespace_name: ::String,
-      retention_period: ::Integer?,
       snapshot_name_prefix: ::String,
+      retention_period: ::Integer?,
       tags: Array[
         {
           key: ::String,

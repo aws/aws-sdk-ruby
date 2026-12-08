@@ -33,7 +33,7 @@ module Aws
       type resource = {
       any_resource: {
         catalog_id: ::String?,
-        resource_type: ("TABLE")
+        resource_type: ("TABLE" | "ALL")
       }?,
       catalog: {
         id: ::String?

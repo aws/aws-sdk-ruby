@@ -1452,6 +1452,9 @@ module Aws::ConnectCases
     # There's a quota for the number of fields allowed in a Custom type
     # related item. See [Connect Customer Cases quotas][1].
     #
+    # There's a quota for the number of SLAs that can be attached to a
+    # case. See [Connect Customer Cases quotas][1].
+    #
     # **Use cases**
     #
     # Following are examples of related items that you may want to associate
@@ -2147,6 +2150,7 @@ module Aws::ConnectCases
     #   resp.event_bridge.enabled #=> Boolean
     #   resp.event_bridge.included_data.case_data.fields #=> Array
     #   resp.event_bridge.included_data.case_data.fields[0].id #=> String
+    #   resp.event_bridge.included_data.case_data.auto_include_fields #=> String, one of "All", "System", "Custom"
     #   resp.event_bridge.included_data.related_item_data.include_content #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connectcases-2022-10-03/GetCaseEventConfiguration AWS API Documentation
@@ -2810,6 +2814,7 @@ module Aws::ConnectCases
     #               id: "FieldId", # required
     #             },
     #           ],
+    #           auto_include_fields: "All", # accepts All, System, Custom
     #         },
     #         related_item_data: {
     #           include_content: false, # required
@@ -3976,6 +3981,11 @@ module Aws::ConnectCases
     #   a quota for the number of fields allowed in a Custom type related
     #   item. See [Connect Customer Cases quotas][1].
     #
+    # * **Sla** - Update the target duration (`targetSlaMinutes`) of an SLA.
+    #   The new deadline is counted from when the SLA was created. The SLA
+    #   status is recalculated against the new deadline: an open SLA becomes
+    #   Active or Overdue, and a completed SLA becomes Met or NotMet.
+    #
     # **Important things to know**
     #
     # * When updating a Custom related item, all existing and new fields,
@@ -4053,6 +4063,11 @@ module Aws::ConnectCases
     #             },
     #           },
     #         ],
+    #       },
+    #       sla: {
+    #         sla_update_configuration: {
+    #           target_sla_minutes: 1, # required
+    #         },
     #       },
     #     },
     #     performed_by: {
@@ -4232,7 +4247,7 @@ module Aws::ConnectCases
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connectcases'
-      context[:gem_version] = '1.83.0'
+      context[:gem_version] = '1.88.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

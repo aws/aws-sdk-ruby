@@ -1263,7 +1263,7 @@ module Aws::AppStream
     class CreateAppBlockBuilderStreamingURLResult < Struct.new(
       :streaming_url,
       :expires)
-      SENSITIVE = []
+      SENSITIVE = [:streaming_url]
       include Aws::Structure
     end
 
@@ -1667,6 +1667,18 @@ module Aws::AppStream
     #
     #   * stream.graphics.gr6f.4xlarge
     #
+    #   * stream.graphics.g7.2xlarge
+    #
+    #   * stream.graphics.g7.4xlarge
+    #
+    #   * stream.graphics.g7.8xlarge
+    #
+    #   * stream.graphics.g7.12xlarge
+    #
+    #   * stream.graphics.g7.24xlarge
+    #
+    #   * stream.graphics.g7.48xlarge
+    #
     #   The following instance types are available for Elastic fleets:
     #
     #   * stream.standard.small
@@ -2020,6 +2032,18 @@ module Aws::AppStream
     #   * stream.graphics.g6f.4xlarge
     #
     #   * stream.graphics.gr6f.4xlarge
+    #
+    #   * stream.graphics.g7.2xlarge
+    #
+    #   * stream.graphics.g7.4xlarge
+    #
+    #   * stream.graphics.g7.8xlarge
+    #
+    #   * stream.graphics.g7.12xlarge
+    #
+    #   * stream.graphics.g7.24xlarge
+    #
+    #   * stream.graphics.g7.48xlarge
     #   @return [String]
     #
     # @!attribute [rw] description
@@ -2296,7 +2320,7 @@ module Aws::AppStream
     class CreateImageBuilderStreamingURLResult < Struct.new(
       :streaming_url,
       :expires)
-      SENSITIVE = []
+      SENSITIVE = [:streaming_url]
       include Aws::Structure
     end
 
@@ -2476,6 +2500,13 @@ module Aws::AppStream
     #   URLs from the remote desktop to the local browser.
     #   @return [Types::ContentRedirection]
     #
+    # @!attribute [rw] web_authn_redirection
+    #   Configuration for WebAuthn redirection between the streaming session
+    #   and the user's local device. Use ProcessCompatibilityList to
+    #   specify which processes can use WebAuthn redirection on Windows
+    #   fleets.
+    #   @return [Types::WebAuthnRedirection]
+    #
     # @!attribute [rw] agent_access_config
     #   The configuration for agent access on the stack. If specified, agent
     #   access is enabled for the stack.
@@ -2506,6 +2537,7 @@ module Aws::AppStream
       :embed_host_domains,
       :streaming_experience_settings,
       :content_redirection,
+      :web_authn_redirection,
       :agent_access_config,
       :storage_connector_authentication)
       SENSITIVE = []
@@ -2585,7 +2617,7 @@ module Aws::AppStream
     class CreateStreamingURLResult < Struct.new(
       :streaming_url,
       :expires)
-      SENSITIVE = []
+      SENSITIVE = [:streaming_url]
       include Aws::Structure
     end
 
@@ -4577,6 +4609,18 @@ module Aws::AppStream
     #   * stream.graphics.g6f.4xlarge
     #
     #   * stream.graphics.gr6f.4xlarge
+    #
+    #   * stream.graphics.g7.2xlarge
+    #
+    #   * stream.graphics.g7.4xlarge
+    #
+    #   * stream.graphics.g7.8xlarge
+    #
+    #   * stream.graphics.g7.12xlarge
+    #
+    #   * stream.graphics.g7.24xlarge
+    #
+    #   * stream.graphics.g7.48xlarge
     #   @return [String]
     #
     # @!attribute [rw] fleet_type
@@ -5095,6 +5139,18 @@ module Aws::AppStream
     #   * stream.graphics.g6f.4xlarge
     #
     #   * stream.graphics.gr6f.4xlarge
+    #
+    #   * stream.graphics.g7.2xlarge
+    #
+    #   * stream.graphics.g7.4xlarge
+    #
+    #   * stream.graphics.g7.8xlarge
+    #
+    #   * stream.graphics.g7.12xlarge
+    #
+    #   * stream.graphics.g7.24xlarge
+    #
+    #   * stream.graphics.g7.48xlarge
     #   @return [String]
     #
     # @!attribute [rw] platform
@@ -6185,6 +6241,13 @@ module Aws::AppStream
     #   URLs from the remote desktop to the local browser.
     #   @return [Types::ContentRedirection]
     #
+    # @!attribute [rw] web_authn_redirection
+    #   Configuration for WebAuthn redirection between the streaming session
+    #   and the user's local device. Use ProcessCompatibilityList to
+    #   specify which processes can use WebAuthn redirection on Windows
+    #   fleets.
+    #   @return [Types::WebAuthnRedirection]
+    #
     # @!attribute [rw] agent_access_config
     #   The agent access configuration of the stack, if agent access is
     #   enabled.
@@ -6217,6 +6280,7 @@ module Aws::AppStream
       :embed_host_domains,
       :streaming_experience_settings,
       :content_redirection,
+      :web_authn_redirection,
       :agent_access_config,
       :storage_connector_authentication)
       SENSITIVE = []
@@ -6950,6 +7014,18 @@ module Aws::AppStream
     #
     #   * stream.graphics.gr6f.4xlarge
     #
+    #   * stream.graphics.g7.2xlarge
+    #
+    #   * stream.graphics.g7.4xlarge
+    #
+    #   * stream.graphics.g7.8xlarge
+    #
+    #   * stream.graphics.g7.12xlarge
+    #
+    #   * stream.graphics.g7.24xlarge
+    #
+    #   * stream.graphics.g7.48xlarge
+    #
     #   The following instance types are available for Elastic fleets:
     #
     #   * stream.standard.small
@@ -7309,6 +7385,14 @@ module Aws::AppStream
     #   URLs from the remote desktop to the local browser.
     #   @return [Types::ContentRedirection]
     #
+    # @!attribute [rw] web_authn_redirection
+    #   Configuration for WebAuthn redirection between the streaming session
+    #   and the user's local device. Use ProcessCompatibilityList to
+    #   specify which processes can use WebAuthn redirection on Windows
+    #   fleets. To remove WebAuthn redirection, use AttributesToDelete with
+    #   the WEB\_AUTHN\_REDIRECTION value.
+    #   @return [Types::WebAuthnRedirection]
+    #
     # @!attribute [rw] agent_access_config
     #   The configuration for agent access on the stack. Specify this to
     #   update agent access settings. To remove agent access, use
@@ -7342,6 +7426,7 @@ module Aws::AppStream
       :embed_host_domains,
       :streaming_experience_settings,
       :content_redirection,
+      :web_authn_redirection,
       :agent_access_config,
       :storage_connector_authentication)
       SENSITIVE = []
@@ -7568,11 +7653,68 @@ module Aws::AppStream
     # users during their streaming sessions.
     #
     # @!attribute [rw] action
-    #   The action that is enabled or disabled.
+    #   The action you want to enable or disable. Choose from the following:
+    #
+    #   AUTO\_TIME\_ZONE\_REDIRECTION
+    #
+    #   : Controls whether the streaming session's time zone matches the
+    #     time zone of your local device.
+    #
+    #   CLIPBOARD\_COPY\_FROM\_LOCAL\_DEVICE
+    #
+    #   : Controls whether you can copy data from your local device and
+    #     paste it into the streaming session.
+    #
+    #   CLIPBOARD\_COPY\_TO\_LOCAL\_DEVICE
+    #
+    #   : Controls whether you can copy data from the streaming session and
+    #     paste it to your local device.
+    #
+    #   DOMAIN\_PASSWORD\_SIGNIN
+    #
+    #   : Controls whether you can sign in to a domain-joined streaming
+    #     session by using your password.
+    #
+    #   DOMAIN\_SMART\_CARD\_SIGNIN
+    #
+    #   : Controls whether you can sign in to a domain-joined streaming
+    #     session by using a smart card.
+    #
+    #   FILE\_DOWNLOAD
+    #
+    #   : Controls whether you can download files from the streaming session
+    #     to your local device.
+    #
+    #   FILE\_UPLOAD
+    #
+    #   : Controls whether you can upload files from your local device to
+    #     the streaming session.
+    #
+    #   PRINTING\_TO\_LOCAL\_DEVICE
+    #
+    #   : Controls whether you can print from the streaming session to a
+    #     printer on your local device.
+    #
+    #   SMART\_CARD\_REDIRECTION
+    #
+    #   : Controls whether smart cards connected to your local device are
+    #     redirected into the streaming session. Applications in the session
+    #     can access the local smart card for use cases such as
+    #     authentication, digital signing, and email encryption.
+    #
+    #   <note markdown="1"> Smart card redirection was on by default for existing streaming
+    #   sessions that use a Windows single-session fleet. To preserve that
+    #   behavior, `SMART_CARD_REDIRECTION` is `ENABLED` by default on
+    #   existing stacks associated with Windows single-session fleets. To
+    #   turn it off, call `UpdateStack` with `SMART_CARD_REDIRECTION` set to
+    #   `DISABLED`, and use an image that includes the latest WorkSpaces
+    #   Applications agent version.
+    #
+    #    </note>
     #   @return [String]
     #
     # @!attribute [rw] permission
-    #   Indicates whether the action is enabled or disabled.
+    #   Specifies whether to turn the action on or off.
     #   @return [String]
     #
     # @!attribute [rw] maximum_length
@@ -7700,6 +7842,29 @@ module Aws::AppStream
     class VpcConfig < Struct.new(
       :subnet_ids,
       :security_group_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the WebAuthn redirection configuration for a stack. With
+    # WebAuthn redirection, your users can complete passkey and security-key
+    # authentication from a streaming session by using an authenticator
+    # attached to their local device.
+    #
+    # @!attribute [rw] enabled
+    #   Specifies whether WebAuthn redirection is enabled for the stack.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] process_compatibility_list
+    #   The list of process executable names for which you enable WebAuthn
+    #   redirection. For example, chrome.exe.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/appstream-2016-12-01/WebAuthnRedirection AWS API Documentation
+    #
+    class WebAuthnRedirection < Struct.new(
+      :enabled,
+      :process_compatibility_list)
       SENSITIVE = []
       include Aws::Structure
     end

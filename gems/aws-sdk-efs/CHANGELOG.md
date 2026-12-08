@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.129.0 (2026-12-04)
+------------------
+
+* Feature - We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted.
+
+1.128.0 (2026-11-29)
+------------------
+
+* Feature - Amazon EFS file systems supports mounting from outside your virtual private cloud (VPC).
+
+1.127.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.126.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.125.0 (2026-11-11)
 ------------------
 

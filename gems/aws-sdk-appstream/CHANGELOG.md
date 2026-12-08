@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.161.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.160.0 (2026-11-19)
+------------------
+
+* Feature - Enable stack-level WebAuthn redirection to relay passkey and security-key authentication from a WorkSpaces Applications streaming session to the user's local device.
+
+1.159.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.158.0 (2026-11-17)
+------------------
+
+* Feature - Adds support for In-Session SmartCard Redirection for Windows Multi-Session fleets
+
+1.157.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.156.0 (2026-11-13)
 ------------------
 

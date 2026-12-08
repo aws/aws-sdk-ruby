@@ -82,9 +82,9 @@ module Aws
 
       interface _AssociateGlossaryTermsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::AssociateGlossaryTermsResponse]
-        def asset_identifier: () -> ::String
+        def asset_id: () -> ::String
         def iterable_form_name: () -> ::String
-        def item_identifier: () -> ::String
+        def item_id: () -> ::String
         def glossary_terms: () -> ::Array[::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#associate_glossary_terms-instance_method
@@ -643,7 +643,7 @@ module Aws
         def yarn_endpoint_address: () -> ::String
         def zeppelin_remote_spark_interpreter_port: () -> ::Integer
         def number_of_nodes: () -> ::Integer
-        def worker_type: () -> ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+        def worker_type: () -> ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
         def glue_version: () -> ::String
         def number_of_workers: () -> ::Integer
         def availability_zone: () -> ::String
@@ -664,7 +664,7 @@ module Aws
                                  ?public_key: ::String,
                                  ?public_keys: Array[::String],
                                  ?number_of_nodes: ::Integer,
-                                 ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X"),
+                                 ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON"),
                                  ?glue_version: ::String,
                                  ?number_of_workers: ::Integer,
                                  ?extra_python_libs_s3_path: ::String,
@@ -841,7 +841,7 @@ module Aws
                         },
                         ?glue_version: ::String,
                         ?number_of_workers: ::Integer,
-                        ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X"),
+                        ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON"),
                         ?code_gen_configuration_nodes: Hash[::String, Params::code_gen_configuration_node],
                         ?execution_class: ("FLEX" | "STANDARD"),
                         ?source_control_details: Params::source_control_details,
@@ -870,7 +870,7 @@ module Aws
                                  role: ::String,
                                  ?glue_version: ::String,
                                  ?max_capacity: ::Float,
-                                 ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X"),
+                                 ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON"),
                                  ?number_of_workers: ::Integer,
                                  ?timeout: ::Integer,
                                  ?max_retries: ::Integer,
@@ -1043,7 +1043,7 @@ module Aws
                             },
                             ?max_capacity: ::Float,
                             ?number_of_workers: ::Integer,
-                            ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X"),
+                            ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON"),
                             ?security_configuration: ::String,
                             ?glue_version: ::String,
                             ?tags: Hash[::String, ::String],
@@ -1168,20 +1168,12 @@ module Aws
                         ) -> _DeleteAssetResponseSuccess
                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAssetResponseSuccess
 
-      interface _DeleteAssetTypeResponseSuccess
-        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAssetTypeResponse]
-      end
-      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#delete_asset_type-instance_method
-      def delete_asset_type: (
-                               identifier: ::String
-                             ) -> _DeleteAssetTypeResponseSuccess
-                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteAssetTypeResponseSuccess
-
       interface _DeleteAttachmentResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteAttachmentResponse]
-        def asset_identifier: () -> ::String
+        def asset_id: () -> ::String
         def iterable_form_name: () -> ::String
-        def item_identifier: () -> ::String
+        def item_id: () -> ::String
+        def attachment_name: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#delete_attachment-instance_method
       def delete_attachment: (
@@ -1673,9 +1665,9 @@ module Aws
 
       interface _DisassociateGlossaryTermsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DisassociateGlossaryTermsResponse]
-        def asset_identifier: () -> ::String
+        def asset_id: () -> ::String
         def iterable_form_name: () -> ::String
-        def item_identifier: () -> ::String
+        def item_id: () -> ::String
         def glossary_terms: () -> ::Array[::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#disassociate_glossary_terms-instance_method
@@ -1711,7 +1703,7 @@ module Aws
         include ::Seahorse::Client::_ResponseSuccess[Types::GetAssetTypeResponse]
         def id: () -> ::String
         def name: () -> ::String
-        def forms: () -> ::Hash[::String, Types::AssetTypeFormReference]
+        def forms: () -> ::Hash[::String, Types::AssetTypeFormOutput]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#get_asset_type-instance_method
       def get_asset_type: (
@@ -1764,6 +1756,16 @@ module Aws
                          catalog_id: ::String
                        ) -> _GetCatalogResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCatalogResponseSuccess
+
+      interface _GetCatalogDiscoveryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetCatalogDiscoveryOutput]
+        def mode: () -> ("OPTED_IN" | "OPTED_OUT")
+        def errors: () -> ::Array[Types::CatalogDiscoveryError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#get_catalog_discovery-instance_method
+      def get_catalog_discovery: (
+                                 ) -> _GetCatalogDiscoveryResponseSuccess
+                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetCatalogDiscoveryResponseSuccess
 
       interface _GetCatalogImportStatusResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetCatalogImportStatusResponse]
@@ -1982,12 +1984,12 @@ module Aws
 
       interface _GetDataCatalogExportConfigurationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetDataCatalogExportConfigurationOutput]
-        def export_setting: () -> ("ENABLED" | "DISABLED")
-        def status: () -> ("ENABLING" | "ENABLED" | "DISABLING" | "DISABLED" | "FAILED")
-        def encryption_configuration: () -> Types::ExportEncryptionConfiguration
-        def s3_table_bucket_arn: () -> ::String
         def created_at: () -> ::Time
         def updated_at: () -> ::Time
+        def s3_tables_configuration: () -> Types::S3TablesConfigurationResult
+        def assets: () -> Types::AssetsExportResult
+        def lineage: () -> Types::LineageExportResult
+        def data_quality: () -> Types::DataQualityExportResult
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#get_data_catalog_export_configuration-instance_method
       def get_data_catalog_export_configuration: (
@@ -2250,6 +2252,7 @@ module Aws
         def id: () -> ::String
         def name: () -> ::String
         def schema: () -> ::String
+        def updated_at: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#get_form_type-instance_method
       def get_form_type: (
@@ -2262,6 +2265,8 @@ module Aws
         def id: () -> ::String
         def name: () -> ::String
         def description: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#get_glossary-instance_method
       def get_glossary: (
@@ -2276,6 +2281,8 @@ module Aws
         def name: () -> ::String
         def short_description: () -> ::String
         def long_description: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#get_glossary_term-instance_method
       def get_glossary_term: (
@@ -2399,6 +2406,24 @@ module Aws
                     ) -> _GetJobsResponseSuccess
                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetJobsResponseSuccess
 
+      interface _GetLineageNodeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetLineageNodeResponse]
+        def id: () -> ::String
+        def type_name: () -> ::String
+        def source_identifier: () -> ::String
+        def event_timestamp: () -> ::Time
+        def name: () -> ::String
+        def description: () -> ::String
+        def upstream_nodes: () -> ::Array[Types::LineageNodeReference]
+        def downstream_nodes: () -> ::Array[Types::LineageNodeReference]
+        def forms_output: () -> ::Array[Types::LineageForm]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#get_lineage_node-instance_method
+      def get_lineage_node: (
+                              identifier: ::String
+                            ) -> _GetLineageNodeResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetLineageNodeResponseSuccess
+
       interface _GetMLTaskRunResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetMLTaskRunResponse]
         def transform_id: () -> ::String
@@ -2458,7 +2483,7 @@ module Aws
         def role: () -> ::String
         def glue_version: () -> ::String
         def max_capacity: () -> ::Float
-        def worker_type: () -> ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")
+        def worker_type: () -> ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")
         def number_of_workers: () -> ::Integer
         def timeout: () -> ::Integer
         def max_retries: () -> ::Integer
@@ -2822,6 +2847,21 @@ module Aws
                                          id: ::String
                                        ) -> _GetSystemLogsForSessionResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSystemLogsForSessionResponseSuccess
+
+      interface _GetSystemTableResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetSystemTableResponse]
+        def system_table_type: () -> ::String
+        def status: () -> ::String
+        def table_arn: () -> ::String
+        def status_details: () -> ::String
+        def encryption_configuration: () -> Types::SystemTableEncryptionConfiguration
+        def additional_configuration: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#get_system_table-instance_method
+      def get_system_table: (
+                              system_table_type: ::String
+                            ) -> _GetSystemTableResponseSuccess
+                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetSystemTableResponseSuccess
 
       interface _GetTableResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetTableResponse]
@@ -3731,6 +3771,15 @@ module Aws
                               ) -> _ModifyIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyIntegrationResponseSuccess
 
+      interface _PostLineageEventResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PostLineageEventResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#post_lineage_event-instance_method
+      def post_lineage_event: (
+                                event: ::String
+                              ) -> _PostLineageEventResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PostLineageEventResponseSuccess
+
       interface _PublishDataQualityResultV2ResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PublishDataQualityResultV2Response]
         def result_id: () -> ::String
@@ -3842,45 +3891,31 @@ module Aws
         def id: () -> ::String
         def name: () -> ::String
         def description: () -> ::String
+        def asset_type_id: () -> ::String
         def created_at: () -> ::Time
         def forms: () -> ::Hash[::String, Types::AssetFormEntry]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#put_asset-instance_method
       def put_asset: (
-                       asset_type_id: ::String,
+                       ?asset_type_identifier: ::String,
                        identifier: ::String,
                        name: ::String,
                        ?description: ::String,
                        forms: Hash[::String, {
-                           form_type_id: ::String?,
+                           form_type_identifier: ::String?,
                            content: ::String?
                          }],
                        ?client_token: ::String
                      ) -> _PutAssetResponseSuccess
                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutAssetResponseSuccess
 
-      interface _PutAssetTypeResponseSuccess
-        include ::Seahorse::Client::_ResponseSuccess[Types::PutAssetTypeResponse]
-        def id: () -> ::String
-        def name: () -> ::String
-        def forms: () -> ::Hash[::String, Types::AssetTypeFormReference]
-      end
-      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#put_asset_type-instance_method
-      def put_asset_type: (
-                            name: ::String,
-                            forms: Hash[::String, {
-                                form_type_identifier: ::String
-                              }],
-                            ?client_token: ::String
-                          ) -> _PutAssetTypeResponseSuccess
-                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutAssetTypeResponseSuccess
-
       interface _PutAttachmentResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutAttachmentResponse]
-        def asset_identifier: () -> ::String
+        def asset_id: () -> ::String
         def iterable_form_name: () -> ::String
-        def item_identifier: () -> ::String
+        def item_id: () -> ::String
         def attachment_name: () -> ::String
+        def content: () -> ::String
         def form_type_id: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#put_attachment-instance_method
@@ -3890,10 +3925,21 @@ module Aws
                             ?item_identifier: ::String,
                             attachment_name: ::String,
                             content: ::String,
-                            form_type_id: ::String,
+                            ?form_type_identifier: ::String,
                             ?client_token: ::String
                           ) -> _PutAttachmentResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutAttachmentResponseSuccess
+
+      interface _PutCatalogDiscoveryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutCatalogDiscoveryOutput]
+        def mode: () -> ("OPTED_IN" | "OPTED_OUT")
+        def errors: () -> ::Array[Types::CatalogDiscoveryError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#put_catalog_discovery-instance_method
+      def put_catalog_discovery: (
+                                   ?mode: ("OPTED_IN" | "OPTED_OUT")
+                                 ) -> _PutCatalogDiscoveryResponseSuccess
+                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutCatalogDiscoveryResponseSuccess
 
       interface _PutDataCatalogEncryptionSettingsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutDataCatalogEncryptionSettingsResponse]
@@ -3917,19 +3963,31 @@ module Aws
 
       interface _PutDataCatalogExportConfigurationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutDataCatalogExportConfigurationOutput]
-        def export_setting: () -> ("ENABLED" | "DISABLED")
-        def encryption_configuration: () -> Types::ExportEncryptionConfiguration
+        def s3_tables_configuration: () -> Types::S3TablesConfiguration
+        def assets: () -> Types::AssetsExport
+        def lineage: () -> Types::LineageExport
+        def data_quality: () -> Types::DataQualityExport
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#put_data_catalog_export_configuration-instance_method
       def put_data_catalog_export_configuration: (
-                                                   export_setting: ("ENABLED" | "DISABLED"),
-                                                   ?encryption_configuration: {
-                                                     sse_algorithm: ::String?,
-                                                     kms_key_arn: ::String?
+                                                   ?client_token: ::String,
+                                                   ?s3_tables_configuration: {
+                                                     encryption_configuration: {
+                                                       sse_algorithm: ::String?,
+                                                       kms_key_arn: ::String?
+                                                     }?
                                                    },
-                                                   ?client_token: ::String
+                                                   ?assets: {
+                                                     s3_tables_export: ("ENABLED" | "DISABLED")?
+                                                   },
+                                                   ?lineage: {
+                                                     s3_tables_export: ("ENABLED" | "DISABLED")?
+                                                   },
+                                                   ?data_quality: {
+                                                     s3_tables_export: ("ENABLED" | "DISABLED")?
+                                                   }
                                                  ) -> _PutDataCatalogExportConfigurationResponseSuccess
-                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutDataCatalogExportConfigurationResponseSuccess
+                                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutDataCatalogExportConfigurationResponseSuccess
 
       interface _PutDataQualityProfileAnnotationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutDataQualityProfileAnnotationResponse]
@@ -4409,7 +4467,7 @@ module Aws
                            ?notification_property: {
                              notify_delay_after: ::Integer?
                            },
-                           ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X"),
+                           ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON"),
                            ?number_of_workers: ::Integer,
                            ?execution_class: ("FLEX" | "STANDARD"),
                            ?execution_role_session_policy: ::String
@@ -4982,7 +5040,7 @@ module Aws
                           allocated_capacity: ::Integer?,
                           timeout: ::Integer?,
                           max_capacity: ::Float?,
-                          worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X")?,
+                          worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON")?,
                           number_of_workers: ::Integer?,
                           security_configuration: ::String?,
                           notification_property: {
@@ -5028,7 +5086,7 @@ module Aws
                                  ?role: ::String,
                                  ?glue_version: ::String,
                                  ?max_capacity: ::Float,
-                                 ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X"),
+                                 ?worker_type: ("Standard" | "G.1X" | "G.2X" | "G.4X" | "G.8X" | "G.025X" | "Z.2X" | "G.12X" | "G.16X" | "R.1X" | "R.2X" | "R.4X" | "R.8X" | "G.1X.GRAVITON" | "G.2X.GRAVITON" | "G.4X.GRAVITON" | "G.8X.GRAVITON" | "G.12X.GRAVITON" | "G.16X.GRAVITON" | "R.1X.GRAVITON" | "R.2X.GRAVITON" | "R.4X.GRAVITON" | "R.8X.GRAVITON"),
                                  ?number_of_workers: ::Integer,
                                  ?timeout: ::Integer,
                                  ?max_retries: ::Integer
@@ -5102,6 +5160,21 @@ module Aws
                                             ?auth_token: ::String
                                           ) -> _UpdateSourceControlFromJobResponseSuccess
                                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSourceControlFromJobResponseSuccess
+
+      interface _UpdateSystemTableResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateSystemTableResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Glue/Client.html#update_system_table-instance_method
+      def update_system_table: (
+                                 system_table_type: ::String,
+                                 action: ::String,
+                                 ?encryption_configuration: {
+                                   encryption_type: ::String,
+                                   kms_key_arn: ::String?
+                                 },
+                                 ?additional_configuration: Hash[::String, ::String]
+                               ) -> _UpdateSystemTableResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateSystemTableResponseSuccess
 
       interface _UpdateTableResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateTableResponse]

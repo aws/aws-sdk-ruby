@@ -596,6 +596,48 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Associates a transit gateway with a context store. The transit gateway
+    # must be registered with the global network of the context store, and
+    # can't be associated with more than one context store. The context
+    # store must be in the `AVAILABLE` state.
+    #
+    # The association is in the `ASSOCIATING` state when it's created, and
+    # changes to `ASSOCIATED` when it's complete.
+    #
+    # @option params [required, String] :context_store_id
+    #   The ID of the context store.
+    #
+    # @option params [String] :transit_gateway_arn
+    #   The Amazon Resource Name (ARN) of the transit gateway to associate
+    #   with the context store.
+    #
+    # @return [Types::AssociateContextStoreResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::AssociateContextStoreResponse#context_store_association #context_store_association} => Types::ContextStoreAssociation
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_context_store({
+    #     context_store_id: "ContextStoreId", # required
+    #     transit_gateway_arn: "TransitGatewayArn",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.context_store_association.context_store_id #=> String
+    #   resp.context_store_association.transit_gateway_arn #=> String
+    #   resp.context_store_association.created_at #=> Time
+    #   resp.context_store_association.state #=> String, one of "ASSOCIATING", "ASSOCIATED", "DISASSOCIATING", "FAILED"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateContextStore AWS API Documentation
+    #
+    # @overload associate_context_store(params = {})
+    # @param [Hash] params ({})
+    def associate_context_store(params = {}, options = {})
+      req = build_request(:associate_context_store, params)
+      req.send_request(options)
+    end
+
     # Associates a customer gateway with a device and optionally, with a
     # link. If you specify a link, it must be associated with the specified
     # device.
@@ -696,6 +738,76 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def associate_link(params = {}, options = {})
       req = build_request(:associate_link, params)
+      req.send_request(options)
+    end
+
+    # Associates an AWS account with a network scope as a principal. The
+    # network scope must be in the `AVAILABLE` state, and the account can't
+    # already be a principal of the network scope in any state. To associate
+    # a principal again, disassociate it and wait until
+    # `ListNetworkScopePrincipals` no longer returns it. The principal is
+    # returned in a transitional state. To track it, call
+    # `ListNetworkScopePrincipals`. An association becomes `ASSOCIATED` or
+    # `FAILED`. A disassociated principal is removed and is no longer
+    # returned.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope to associate the principal with.
+    #
+    # @option params [required, String] :principal
+    #   The 12-digit ID of the AWS account to associate with the network
+    #   scope.
+    #
+    # @return [Types::AssociateNetworkScopePrincipalResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::AssociateNetworkScopePrincipalResponse#network_scope_id #network_scope_id} => String
+    #   * {Types::AssociateNetworkScopePrincipalResponse#principal #principal} => String
+    #   * {Types::AssociateNetworkScopePrincipalResponse#principal_regions #principal_regions} => Array&lt;String&gt;
+    #   * {Types::AssociateNetworkScopePrincipalResponse#state #state} => String
+    #   * {Types::AssociateNetworkScopePrincipalResponse#state_reason #state_reason} => Types::NetworkScopePrincipalStateReason
+    #
+    #
+    # @example Example: Example – Associating an account with a network scope
+    #
+    #   resp = client.associate_network_scope_principal({
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #     principal: "444455556666", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #     principal: "444455556666", 
+    #     principal_regions: [
+    #       "us-east-1", 
+    #       "us-west-2", 
+    #     ], 
+    #     state: "ASSOCIATING", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_network_scope_principal({
+    #     network_scope_id: "NetworkScopeId", # required
+    #     principal: "Principal", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope_id #=> String
+    #   resp.principal #=> String
+    #   resp.principal_regions #=> Array
+    #   resp.principal_regions[0] #=> String
+    #   resp.state #=> String, one of "ASSOCIATING", "ASSOCIATED", "FAILED", "DISASSOCIATING", "DISASSOCIATED", "INACTIVE"
+    #   resp.state_reason.code #=> String, one of "ORGANIZATION_ACCESS_LOST", "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NOT_IN_OWNER_ORGANIZATION", "ORGANIZATIONAL_UNIT_DELETED", "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE", "REGION_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED"
+    #   resp.state_reason.message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipal AWS API Documentation
+    #
+    # @overload associate_network_scope_principal(params = {})
+    # @param [Hash] params ({})
+    def associate_network_scope_principal(params = {}, options = {})
+      req = build_request(:associate_network_scope_principal, params)
       req.send_request(options)
     end
 
@@ -1044,6 +1156,72 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def create_connection(params = {}, options = {})
       req = build_request(:create_connection, params)
+      req.send_request(options)
+    end
+
+    # Creates a context store in a global network. A context store maintains
+    # context entries, such as security groups, subnets, and attachments,
+    # for the resources connected to the transit gateways that you associate
+    # with it.
+    #
+    # The context store is in the `PENDING` state when it's created, and
+    # changes to `AVAILABLE` when it's ready to use.
+    #
+    # @option params [required, String] :global_network_id
+    #   The ID of the global network to create the context store in.
+    #
+    # @option params [String] :description
+    #   A description of the context store.
+    #
+    #   Constraints: Maximum length of 256 characters. Only printable ASCII
+    #   characters are allowed.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to apply to the context store during creation.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateContextStoreResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateContextStoreResponse#context_store #context_store} => Types::ContextStore
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_context_store({
+    #     global_network_id: "GlobalNetworkId", # required
+    #     description: "ConstrainedString",
+    #     tags: [
+    #       {
+    #         key: "TagKey",
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.context_store.global_network_id #=> String
+    #   resp.context_store.context_store_id #=> String
+    #   resp.context_store.context_store_arn #=> String
+    #   resp.context_store.description #=> String
+    #   resp.context_store.created_at #=> Time
+    #   resp.context_store.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED"
+    #   resp.context_store.tags #=> Array
+    #   resp.context_store.tags[0].key #=> String
+    #   resp.context_store.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateContextStore AWS API Documentation
+    #
+    # @overload create_context_store(params = {})
+    # @param [Hash] params ({})
+    def create_context_store(params = {}, options = {})
+      req = build_request(:create_context_store, params)
       req.send_request(options)
     end
 
@@ -1529,6 +1707,122 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Creates a network scope for AWS Ops Agent for networking. A network
+    # scope defines the AWS accounts and Regions that AWS Ops Agent for
+    # networking analyzes.
+    #
+    # The network scope starts in the `PENDING` state and moves to
+    # `AVAILABLE` when it's ready, or to `FAILED` if a prerequisite is
+    # missing. To associate accounts with it, call
+    # `AssociateNetworkScopePrincipal`.
+    #
+    # @option params [required, String] :name
+    #   The name of the network scope. The name can be up to 128 characters
+    #   long and can contain letters, numbers, and spaces, as well as the
+    #   following characters: . \_ : / + = @ -
+    #
+    # @option params [required, String] :access_mode
+    #   How the network scope admits principals. Each principal must be the ID
+    #   of an AWS account that has the AWS Network Manager service-linked
+    #   role. With `ACCOUNTS`, the account can be any AWS account. With
+    #   `ORGANIZATIONS`, the account that owns the network scope must be the
+    #   management account or a delegated administrator for AWS Network
+    #   Manager in its organization, and each principal must be an active
+    #   member account of that organization. A delegated administrator can't
+    #   add the management account. You choose the access mode when you create
+    #   the network scope, and you can't change it.
+    #
+    # @option params [required, Array<String>] :network_scope_regions
+    #   The AWS Regions that the network scope covers. Each Region must be one
+    #   where AWS Ops Agent for networking is available and can appear only
+    #   once.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to apply to the resource during creation.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If you retry within 8 hours with the same
+    #   client token and the same parameters, the operation returns the
+    #   network scope that the first request created. If that network scope no
+    #   longer exists, the operation returns `ConflictException`, and you need
+    #   a new client token. If you reuse a client token with different
+    #   parameters, the operation returns `ValidationException`. If you don't
+    #   specify a client token, the AWS SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateNetworkScopeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateNetworkScopeResponse#network_scope #network_scope} => Types::NetworkScope
+    #
+    #
+    # @example Example: Example – Creating a network scope
+    #
+    #   resp = client.create_network_scope({
+    #     access_mode: "ACCOUNTS", 
+    #     client_token: "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #     name: "production-network", 
+    #     network_scope_regions: [
+    #       "us-east-1", 
+    #       "us-west-2", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope: {
+    #       access_mode: "ACCOUNTS", 
+    #       created_at: Time.parse("2026-12-02T17:00:00Z"), 
+    #       name: "production-network", 
+    #       network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0", 
+    #       network_scope_id: "network-scope-0123456789abcdef0", 
+    #       network_scope_regions: [
+    #         "us-east-1", 
+    #         "us-west-2", 
+    #       ], 
+    #       state: "PENDING", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_network_scope({
+    #     name: "ResourceName", # required
+    #     access_mode: "ACCOUNTS", # required, accepts ACCOUNTS, ORGANIZATIONS
+    #     network_scope_regions: ["ExternalRegionCode"], # required
+    #     tags: [
+    #       {
+    #         key: "TagKey",
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope.network_scope_id #=> String
+    #   resp.network_scope.network_scope_arn #=> String
+    #   resp.network_scope.name #=> String
+    #   resp.network_scope.access_mode #=> String, one of "ACCOUNTS", "ORGANIZATIONS"
+    #   resp.network_scope.network_scope_regions #=> Array
+    #   resp.network_scope.network_scope_regions[0] #=> String
+    #   resp.network_scope.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "FAILED"
+    #   resp.network_scope.state_reason.code #=> String, one of "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "PRINCIPALS_NOT_FULLY_COVERED"
+    #   resp.network_scope.state_reason.message #=> String
+    #   resp.network_scope.created_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScope AWS API Documentation
+    #
+    # @overload create_network_scope(params = {})
+    # @param [Hash] params ({})
+    def create_network_scope(params = {}, options = {})
+      req = build_request(:create_network_scope, params)
+      req.send_request(options)
+    end
+
     # Creates a new site in a global network.
     #
     # @option params [required, String] :global_network_id
@@ -1714,6 +2008,368 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def create_site_to_site_vpn_attachment(params = {}, options = {})
       req = build_request(:create_site_to_site_vpn_attachment, params)
+      req.send_request(options)
+    end
+
+    # Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends
+    # traffic from your Amazon Web Services Transit Gateway or Amazon Web
+    # Services Cloud WAN network through a third-party Security Service Edge
+    # (SSE) provider for inspection, policy enforcement, and internet
+    # egress.
+    #
+    # You can create one SSE connect for each SSE provider in your account.
+    # The SSE provider must be available in each Amazon Web Services Region
+    # that you specify. To find these Regions, use ListSSERegions.
+    #
+    # @option params [String] :description
+    #   A description of the SSE connect.
+    #
+    # @option params [required, Array<String>] :sse_regions
+    #   The Regions where the SSE connect peers with the SSE provider. You
+    #   must specify at least two Regions, and the SSE provider must be
+    #   available in each Region.
+    #
+    # @option params [required, String] :sse_vendor
+    #   The SSE provider to connect to. You can't change the SSE provider
+    #   after you create the SSE connect.
+    #
+    # @option params [String] :sse_license_model
+    #   How you subscribe to the SSE provider. Valid values:
+    #
+    #   * `BRING_YOUR_OWN_LICENSE` – You have an agreement directly with the
+    #     SSE provider. This is the default.
+    #
+    #   * `AWS_MARKETPLACE` – You subscribed to the SSE provider through
+    #     Amazon Web Services Marketplace.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to apply to the SSE connect.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, the operation returns the result of the
+    #   original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateSseConnectResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateSseConnectResponse#sse_connect #sse_connect} => Types::SseConnect
+    #
+    #
+    # @example Example: To create an SSE connect
+    #
+    #   # The following example creates an SSE connect to an SSE provider in aa-example-1 and aa-example-2.
+    #
+    #   resp = client.create_sse_connect({
+    #     description: "Branch internet egress", 
+    #     sse_license_model: "BRING_YOUR_OWN_LICENSE", 
+    #     sse_regions: [
+    #       "aa-example-1", 
+    #       "aa-example-2", 
+    #     ], 
+    #     sse_vendor: "PALO_ALTO", 
+    #     tags: [
+    #       {
+    #         key: "Name", 
+    #         value: "branch-egress", 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect: {
+    #       description: "Branch internet egress", 
+    #       partner_link_status: "PENDING", 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_regions: [
+    #         {
+    #           region_name: "aa-example-1", 
+    #         }, 
+    #         {
+    #           region_name: "aa-example-2", 
+    #         }, 
+    #       ], 
+    #       sse_vendor: "PALO_ALTO", 
+    #       state: "CREATING", 
+    #       tags: [
+    #         {
+    #           key: "Name", 
+    #           value: "branch-egress", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_sse_connect({
+    #     description: "ConstrainedString",
+    #     sse_regions: ["ExternalRegionCode"], # required
+    #     sse_vendor: "SseVendor", # required
+    #     sse_license_model: "BRING_YOUR_OWN_LICENSE", # accepts BRING_YOUR_OWN_LICENSE, AWS_MARKETPLACE
+    #     dry_run: false,
+    #     tags: [
+    #       {
+    #         key: "TagKey",
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect.sse_connect_id #=> String
+    #   resp.sse_connect.sse_connect_arn #=> String
+    #   resp.sse_connect.description #=> String
+    #   resp.sse_connect.sse_regions #=> Array
+    #   resp.sse_connect.sse_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_regions[0].peer_health_status #=> String, one of "HEALTHY", "UNHEALTHY"
+    #   resp.sse_connect.attachment_regions #=> Array
+    #   resp.sse_connect.attachment_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_vendor #=> String
+    #   resp.sse_connect.state #=> String, one of "CREATING", "AVAILABLE", "UPDATING", "FAILED", "DELETING", "DELETED"
+    #   resp.sse_connect.partner_link_status #=> String, one of "PENDING", "LINKED", "NOT_LINKED"
+    #   resp.sse_connect.created_at #=> Time
+    #   resp.sse_connect.updated_at #=> Time
+    #   resp.sse_connect.tags #=> Array
+    #   resp.sse_connect.tags[0].key #=> String
+    #   resp.sse_connect.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnect AWS API Documentation
+    #
+    # @overload create_sse_connect(params = {})
+    # @param [Hash] params ({})
+    def create_sse_connect(params = {}, options = {})
+      req = build_request(:create_sse_connect, params)
+      req.send_request(options)
+    end
+
+    # Creates an attachment between an SSE connect and a Cloud WAN core
+    # network. A core network uses a single attachment to an SSE connect for
+    # all Regions, so you don't specify an edge location. The SSE connect
+    # must be in the `AVAILABLE` state.
+    #
+    # The attachment propagates default routes (`0.0.0.0/0` and `::/0`)
+    # toward your core network. To send traffic to the SSE provider, place
+    # the attachment in a network function group and use a `send-to` segment
+    # action in your core network policy.
+    #
+    # @option params [required, String] :core_network_id
+    #   The ID of the core network to attach to the SSE connect.
+    #
+    # @option params [required, String] :sse_connect_arn
+    #   The ARN of the SSE connect.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to apply to the attachment.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, the operation returns the result of the
+    #   original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateSseConnectAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateSseConnectAttachmentResponse#sse_connect_attachment #sse_connect_attachment} => Types::SseConnectAttachment
+    #
+    #
+    # @example Example: To attach a core network to an SSE connect
+    #
+    #   # The following example creates an attachment between an SSE connect and a Cloud WAN core network.
+    #
+    #   resp = client.create_sse_connect_attachment({
+    #     core_network_id: "core-network-1234567890abcdef0", 
+    #     sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_attachment: {
+    #       attachment: {
+    #         attachment_id: "attachment-1234567890abcdef0", 
+    #         core_network_id: "core-network-1234567890abcdef0", 
+    #         owner_account_id: "111122223333", 
+    #         state: "CREATING", 
+    #       }, 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_sse_connect_attachment({
+    #     core_network_id: "CoreNetworkId", # required
+    #     sse_connect_arn: "SseConnectArn", # required
+    #     tags: [
+    #       {
+    #         key: "TagKey",
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_attachment.attachment.core_network_id #=> String
+    #   resp.sse_connect_attachment.attachment.core_network_arn #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_id #=> String
+    #   resp.sse_connect_attachment.attachment.owner_account_id #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_type #=> String, one of "CONNECT", "SITE_TO_SITE_VPN", "VPC", "DIRECT_CONNECT_GATEWAY", "TRANSIT_GATEWAY_ROUTE_TABLE"
+    #   resp.sse_connect_attachment.attachment.state #=> String, one of "REJECTED", "PENDING_ATTACHMENT_ACCEPTANCE", "CREATING", "FAILED", "AVAILABLE", "UPDATING", "PENDING_NETWORK_UPDATE", "PENDING_TAG_ACCEPTANCE", "DELETING"
+    #   resp.sse_connect_attachment.attachment.edge_location #=> String
+    #   resp.sse_connect_attachment.attachment.edge_locations #=> Array
+    #   resp.sse_connect_attachment.attachment.edge_locations[0] #=> String
+    #   resp.sse_connect_attachment.attachment.resource_arn #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.segment_name #=> String
+    #   resp.sse_connect_attachment.attachment.network_function_group_name #=> String
+    #   resp.sse_connect_attachment.attachment.nat_gateway_support #=> String, one of "ENABLED", "ENABLING", "DISABLED", "DISABLING", "PENDING_ATTACHMENT_ACCEPTANCE"
+    #   resp.sse_connect_attachment.attachment.nat_system_route_support #=> Boolean
+    #   resp.sse_connect_attachment.attachment.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.segment_name #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.network_function_group_name #=> String
+    #   resp.sse_connect_attachment.attachment.created_at #=> Time
+    #   resp.sse_connect_attachment.attachment.updated_at #=> Time
+    #   resp.sse_connect_attachment.attachment.last_modification_errors #=> Array
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].code #=> String, one of "VPC_NOT_FOUND", "SUBNET_NOT_FOUND", "SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE", "SUBNET_NO_FREE_ADDRESSES", "SUBNET_UNSUPPORTED_AVAILABILITY_ZONE", "SUBNET_NO_IPV6_CIDRS", "SECURITY_GROUP_REFERENCING_UNSUPPORTED_AVAILABILITY_ZONE", "VPN_CONNECTION_NOT_FOUND", "MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED", "DIRECT_CONNECT_GATEWAY_NOT_FOUND", "DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS", "DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF", "VPN_EXISTING_ASSOCIATIONS", "VPN_STATIC_ROUTES_NAT_UNSUPPORTED", "VPC_UNSUPPORTED_FEATURES", "DIRECT_CONNECT_GATEWAY_TOPOLOGY_RESTRICTIONS", "CREATION_FAILED", "UPDATE_FAILED", "DELETION_FAILED"
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].message #=> String
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].resource_arn #=> String
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].request_id #=> String
+    #   resp.sse_connect_attachment.sse_connect_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachment AWS API Documentation
+    #
+    # @overload create_sse_connect_attachment(params = {})
+    # @param [Hash] params ({})
+    def create_sse_connect_attachment(params = {}, options = {})
+      req = build_request(:create_sse_connect_attachment, params)
+      req.send_request(options)
+    end
+
+    # Creates an attachment between an SSE connect and a transit gateway.
+    # The attachment is in the Region of the transit gateway, which doesn't
+    # need to be one of the Regions of the SSE connect. The SSE connect must
+    # be in the `AVAILABLE` state.
+    #
+    # If another account owns the transit gateway, the attachment is in the
+    # `PENDING_ATTACHMENT_ACCEPTANCE` state until the transit gateway owner
+    # accepts it. You can't change the transit gateway of an attachment.
+    #
+    # @option params [required, String] :sse_connect_id
+    #   The ID of the SSE connect.
+    #
+    # @option params [required, String] :transit_gateway_arn
+    #   The ARN of the transit gateway to attach.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to apply to the attachment.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, the operation returns the result of the
+    #   original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateSseConnectTransitGatewayAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateSseConnectTransitGatewayAttachmentResponse#sse_connect_transit_gateway_attachment #sse_connect_transit_gateway_attachment} => Types::SseConnectTransitGatewayAttachment
+    #
+    #
+    # @example Example: To attach a transit gateway to an SSE connect
+    #
+    #   # The following example creates an attachment between an SSE connect and a transit gateway in aa-example-1.
+    #
+    #   resp = client.create_sse_connect_transit_gateway_attachment({
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #     transit_gateway_arn: "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_transit_gateway_attachment: {
+    #       owner_account_id: "111122223333", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_arn: "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #       state: "CREATING", 
+    #       transit_gateway_arn: "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_sse_connect_transit_gateway_attachment({
+    #     sse_connect_id: "SseConnectId", # required
+    #     transit_gateway_arn: "TransitGatewayArn", # required
+    #     dry_run: false,
+    #     tags: [
+    #       {
+    #         key: "TagKey",
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.owner_account_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.state #=> String, one of "CREATING", "PENDING_ATTACHMENT_ACCEPTANCE", "AVAILABLE", "UPDATING", "FAILED", "REJECTED", "DELETING", "DELETED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.code #=> String, one of "TRANSIT_GATEWAY_OWNER_REJECTED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.message #=> String
+    #   resp.sse_connect_transit_gateway_attachment.created_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.updated_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.tags #=> Array
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].key #=> String
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachment AWS API Documentation
+    #
+    # @overload create_sse_connect_transit_gateway_attachment(params = {})
+    # @param [Hash] params ({})
+    def create_sse_connect_transit_gateway_attachment(params = {}, options = {})
+      req = build_request(:create_sse_connect_transit_gateway_attachment, params)
       req.send_request(options)
     end
 
@@ -2156,6 +2812,44 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Deletes a context store. The context store must be in the `AVAILABLE`
+    # state. You must disassociate all transit gateways from the context
+    # store before you can delete it.
+    #
+    # @option params [required, String] :context_store_id
+    #   The ID of the context store to delete.
+    #
+    # @return [Types::DeleteContextStoreResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteContextStoreResponse#context_store #context_store} => Types::ContextStore
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_context_store({
+    #     context_store_id: "ContextStoreId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.context_store.global_network_id #=> String
+    #   resp.context_store.context_store_id #=> String
+    #   resp.context_store.context_store_arn #=> String
+    #   resp.context_store.description #=> String
+    #   resp.context_store.created_at #=> Time
+    #   resp.context_store.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED"
+    #   resp.context_store.tags #=> Array
+    #   resp.context_store.tags[0].key #=> String
+    #   resp.context_store.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteContextStore AWS API Documentation
+    #
+    # @overload delete_context_store(params = {})
+    # @param [Hash] params ({})
+    def delete_context_store(params = {}, options = {})
+      req = build_request(:delete_context_store, params)
+      req.send_request(options)
+    end
+
     # Deletes a core network along with all core network policies. This can
     # only be done if there are no attachments on a core network.
     #
@@ -2245,6 +2939,9 @@ module Aws::NetworkManager
     #   resp.core_network_policy.policy_errors[0].message #=> String
     #   resp.core_network_policy.policy_errors[0].path #=> String
     #   resp.core_network_policy.policy_document #=> String
+    #   resp.core_network_policy.dry_run_state #=> String, one of "PENDING", "AVAILABLE", "STALE", "FAILED"
+    #   resp.core_network_policy.dry_run_updated_at #=> Time
+    #   resp.core_network_policy.dry_run_failure_reason #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteCoreNetworkPolicyVersion AWS API Documentation
     #
@@ -2424,6 +3121,73 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Deletes a network scope. You can delete a network scope that is in the
+    # `AVAILABLE`, `UPDATING`, or `FAILED` state. The response returns the
+    # network scope in the `DELETING` state. `GetNetworkScope` and
+    # `ListNetworkScopes` return the network scope while it's being deleted
+    # and for 2 hours after it's deleted. This operation is idempotent: if
+    # the network scope is already `DELETING`, or it became `DELETED` less
+    # than 2 hours ago, the operation returns it unchanged. After that, the
+    # operation returns `ResourceNotFoundException`.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope to delete.
+    #
+    # @return [Types::DeleteNetworkScopeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteNetworkScopeResponse#network_scope #network_scope} => Types::NetworkScope
+    #
+    #
+    # @example Example: Example – Deleting a network scope
+    #
+    #   resp = client.delete_network_scope({
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope: {
+    #       access_mode: "ACCOUNTS", 
+    #       created_at: Time.parse("2026-12-02T17:00:00Z"), 
+    #       name: "production-network", 
+    #       network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0", 
+    #       network_scope_id: "network-scope-0123456789abcdef0", 
+    #       network_scope_regions: [
+    #         "us-east-1", 
+    #         "us-west-2", 
+    #       ], 
+    #       state: "DELETING", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_network_scope({
+    #     network_scope_id: "NetworkScopeId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope.network_scope_id #=> String
+    #   resp.network_scope.network_scope_arn #=> String
+    #   resp.network_scope.name #=> String
+    #   resp.network_scope.access_mode #=> String, one of "ACCOUNTS", "ORGANIZATIONS"
+    #   resp.network_scope.network_scope_regions #=> Array
+    #   resp.network_scope.network_scope_regions[0] #=> String
+    #   resp.network_scope.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "FAILED"
+    #   resp.network_scope.state_reason.code #=> String, one of "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "PRINCIPALS_NOT_FULLY_COVERED"
+    #   resp.network_scope.state_reason.message #=> String
+    #   resp.network_scope.created_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScope AWS API Documentation
+    #
+    # @overload delete_network_scope(params = {})
+    # @param [Hash] params ({})
+    def delete_network_scope(params = {}, options = {})
+      req = build_request(:delete_network_scope, params)
+      req.send_request(options)
+    end
+
     # Deletes an existing peering connection.
     #
     # @option params [required, String] :peering_id
@@ -2533,6 +3297,150 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def delete_site(params = {}, options = {})
       req = build_request(:delete_site, params)
+      req.send_request(options)
+    end
+
+    # Deletes an SSE connect. You must delete all attachments of the SSE
+    # connect before you delete it. Deleting an SSE connect doesn't cancel
+    # your subscription with the SSE provider.
+    #
+    # @option params [required, String] :sse_connect_id
+    #   The ID of the SSE connect to delete.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #
+    # @return [Types::DeleteSseConnectResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteSseConnectResponse#sse_connect #sse_connect} => Types::SseConnect
+    #
+    #
+    # @example Example: To delete an SSE connect
+    #
+    #   # The following example deletes an SSE connect that has no attachments.
+    #
+    #   resp = client.delete_sse_connect({
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect: {
+    #       partner_link_status: "LINKED", 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_vendor: "PALO_ALTO", 
+    #       state: "DELETING", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_sse_connect({
+    #     sse_connect_id: "SseConnectId", # required
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect.sse_connect_id #=> String
+    #   resp.sse_connect.sse_connect_arn #=> String
+    #   resp.sse_connect.description #=> String
+    #   resp.sse_connect.sse_regions #=> Array
+    #   resp.sse_connect.sse_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_regions[0].peer_health_status #=> String, one of "HEALTHY", "UNHEALTHY"
+    #   resp.sse_connect.attachment_regions #=> Array
+    #   resp.sse_connect.attachment_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_vendor #=> String
+    #   resp.sse_connect.state #=> String, one of "CREATING", "AVAILABLE", "UPDATING", "FAILED", "DELETING", "DELETED"
+    #   resp.sse_connect.partner_link_status #=> String, one of "PENDING", "LINKED", "NOT_LINKED"
+    #   resp.sse_connect.created_at #=> Time
+    #   resp.sse_connect.updated_at #=> Time
+    #   resp.sse_connect.tags #=> Array
+    #   resp.sse_connect.tags[0].key #=> String
+    #   resp.sse_connect.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnect AWS API Documentation
+    #
+    # @overload delete_sse_connect(params = {})
+    # @param [Hash] params ({})
+    def delete_sse_connect(params = {}, options = {})
+      req = build_request(:delete_sse_connect, params)
+      req.send_request(options)
+    end
+
+    # Deletes an SSE connect transit gateway attachment. Before you delete
+    # the attachment, update the transit gateway route tables that direct
+    # traffic to it.
+    #
+    # @option params [required, String] :sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment to delete.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #
+    # @return [Types::DeleteSseConnectTransitGatewayAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteSseConnectTransitGatewayAttachmentResponse#sse_connect_transit_gateway_attachment #sse_connect_transit_gateway_attachment} => Types::SseConnectTransitGatewayAttachment
+    #
+    #
+    # @example Example: To delete an SSE connect transit gateway attachment
+    #
+    #   # The following example deletes an SSE connect transit gateway attachment.
+    #
+    #   resp = client.delete_sse_connect_transit_gateway_attachment({
+    #     sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_transit_gateway_attachment: {
+    #       owner_account_id: "111122223333", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_arn: "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #       state: "DELETING", 
+    #       transit_gateway_arn: "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0", 
+    #       transit_gateway_attachment_id: "tgw-attach-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_sse_connect_transit_gateway_attachment({
+    #     sse_connect_transit_gateway_attachment_id: "SseConnectTransitGatewayAttachmentId", # required
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.owner_account_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.state #=> String, one of "CREATING", "PENDING_ATTACHMENT_ACCEPTANCE", "AVAILABLE", "UPDATING", "FAILED", "REJECTED", "DELETING", "DELETED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.code #=> String, one of "TRANSIT_GATEWAY_OWNER_REJECTED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.message #=> String
+    #   resp.sse_connect_transit_gateway_attachment.created_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.updated_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.tags #=> Array
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].key #=> String
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachment AWS API Documentation
+    #
+    # @overload delete_sse_connect_transit_gateway_attachment(params = {})
+    # @param [Hash] params ({})
+    def delete_sse_connect_transit_gateway_attachment(params = {}, options = {})
+      req = build_request(:delete_sse_connect_transit_gateway_attachment, params)
       req.send_request(options)
     end
 
@@ -2661,6 +3569,44 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Disassociates a transit gateway from a context store. The association
+    # must be in the `ASSOCIATED` or `FAILED` state. The association stays
+    # in the `DISASSOCIATING` state until the disassociation completes.
+    #
+    # @option params [required, String] :context_store_id
+    #   The ID of the context store.
+    #
+    # @option params [required, String] :transit_gateway_arn
+    #   The Amazon Resource Name (ARN) of the transit gateway to disassociate
+    #   from the context store.
+    #
+    # @return [Types::DisassociateContextStoreResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DisassociateContextStoreResponse#context_store_association #context_store_association} => Types::ContextStoreAssociation
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disassociate_context_store({
+    #     context_store_id: "ContextStoreId", # required
+    #     transit_gateway_arn: "TransitGatewayArn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.context_store_association.context_store_id #=> String
+    #   resp.context_store_association.transit_gateway_arn #=> String
+    #   resp.context_store_association.created_at #=> Time
+    #   resp.context_store_association.state #=> String, one of "ASSOCIATING", "ASSOCIATED", "DISASSOCIATING", "FAILED"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateContextStore AWS API Documentation
+    #
+    # @overload disassociate_context_store(params = {})
+    # @param [Hash] params ({})
+    def disassociate_context_store(params = {}, options = {})
+      req = build_request(:disassociate_context_store, params)
+      req.send_request(options)
+    end
+
     # Disassociates a customer gateway from a device and a link.
     #
     # @option params [required, String] :global_network_id
@@ -2734,6 +3680,68 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def disassociate_link(params = {}, options = {})
       req = build_request(:disassociate_link, params)
+      req.send_request(options)
+    end
+
+    # Disassociates a principal from a network scope. The network scope must
+    # be in the `AVAILABLE` state. This operation is idempotent: if the
+    # principal is already `DISASSOCIATING`, the operation returns it
+    # unchanged. When the removal is complete, the principal is deleted, and
+    # later requests return `ResourceNotFoundException`. The principal is
+    # returned in a transitional state. To track it, call
+    # `ListNetworkScopePrincipals`. An association becomes `ASSOCIATED` or
+    # `FAILED`. A disassociated principal is removed and is no longer
+    # returned.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope to disassociate the principal from.
+    #
+    # @option params [required, String] :principal
+    #   The principal to disassociate.
+    #
+    # @return [Types::DisassociateNetworkScopePrincipalResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DisassociateNetworkScopePrincipalResponse#network_scope_id #network_scope_id} => String
+    #   * {Types::DisassociateNetworkScopePrincipalResponse#principal #principal} => String
+    #   * {Types::DisassociateNetworkScopePrincipalResponse#state #state} => String
+    #   * {Types::DisassociateNetworkScopePrincipalResponse#state_reason #state_reason} => Types::NetworkScopePrincipalStateReason
+    #
+    #
+    # @example Example: Example – Disassociating an account from a network scope
+    #
+    #   resp = client.disassociate_network_scope_principal({
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #     principal: "444455556666", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #     principal: "444455556666", 
+    #     state: "DISASSOCIATING", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disassociate_network_scope_principal({
+    #     network_scope_id: "NetworkScopeId", # required
+    #     principal: "Principal", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope_id #=> String
+    #   resp.principal #=> String
+    #   resp.state #=> String, one of "ASSOCIATING", "ASSOCIATED", "FAILED", "DISASSOCIATING", "DISASSOCIATED", "INACTIVE"
+    #   resp.state_reason.code #=> String, one of "ORGANIZATION_ACCESS_LOST", "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NOT_IN_OWNER_ORGANIZATION", "ORGANIZATIONAL_UNIT_DELETED", "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE", "REGION_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED"
+    #   resp.state_reason.message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipal AWS API Documentation
+    #
+    # @overload disassociate_network_scope_principal(params = {})
+    # @param [Hash] params ({})
+    def disassociate_network_scope_principal(params = {}, options = {})
+      req = build_request(:disassociate_network_scope_principal, params)
       req.send_request(options)
     end
 
@@ -3027,6 +4035,107 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Returns information about a context store.
+    #
+    # @option params [required, String] :context_store_id
+    #   The ID of the context store.
+    #
+    # @return [Types::GetContextStoreResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetContextStoreResponse#context_store #context_store} => Types::ContextStore
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_context_store({
+    #     context_store_id: "ContextStoreId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.context_store.global_network_id #=> String
+    #   resp.context_store.context_store_id #=> String
+    #   resp.context_store.context_store_arn #=> String
+    #   resp.context_store.description #=> String
+    #   resp.context_store.created_at #=> Time
+    #   resp.context_store.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED"
+    #   resp.context_store.tags #=> Array
+    #   resp.context_store.tags[0].key #=> String
+    #   resp.context_store.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextStore AWS API Documentation
+    #
+    # @overload get_context_store(params = {})
+    # @param [Hash] params ({})
+    def get_context_store(params = {}, options = {})
+      req = build_request(:get_context_store, params)
+      req.send_request(options)
+    end
+
+    # Returns information about the association between a context store and
+    # a transit gateway.
+    #
+    # @option params [required, String] :context_store_id
+    #   The ID of the context store.
+    #
+    # @option params [required, String] :transit_gateway_arn
+    #   The Amazon Resource Name (ARN) of the transit gateway.
+    #
+    # @return [Types::GetContextStoreAssociationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetContextStoreAssociationResponse#context_store_association #context_store_association} => Types::ContextStoreAssociation
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_context_store_association({
+    #     context_store_id: "ContextStoreId", # required
+    #     transit_gateway_arn: "TransitGatewayArn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.context_store_association.context_store_id #=> String
+    #   resp.context_store_association.transit_gateway_arn #=> String
+    #   resp.context_store_association.created_at #=> Time
+    #   resp.context_store_association.state #=> String, one of "ASSOCIATING", "ASSOCIATED", "DISASSOCIATING", "FAILED"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextStoreAssociation AWS API Documentation
+    #
+    # @overload get_context_store_association(params = {})
+    # @param [Hash] params ({})
+    def get_context_store_association(params = {}, options = {})
+      req = build_request(:get_context_store_association, params)
+      req.send_request(options)
+    end
+
+    # Returns the current version of the context entries of a context store.
+    # The context store must be in the `AVAILABLE` state.
+    #
+    # @option params [required, String] :context_store_id
+    #   The ID of the context store.
+    #
+    # @return [Types::GetContextVersionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetContextVersionResponse#version_id #version_id} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_context_version({
+    #     context_store_id: "ContextStoreId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.version_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextVersion AWS API Documentation
+    #
+    # @overload get_context_version(params = {})
+    # @param [Hash] params ({})
+    def get_context_version(params = {}, options = {})
+      req = build_request(:get_context_version, params)
+      req.send_request(options)
+    end
+
     # Returns information about the LIVE policy for a core network.
     #
     # @option params [required, String] :core_network_id
@@ -3216,6 +4325,10 @@ module Aws::NetworkManager
     #   resp.core_network_changes[0].previous_values.routing_policy_association_details[0].routing_policy_names[0] #=> String
     #   resp.core_network_changes[0].previous_values.routing_policy_association_details[0].shared_segments #=> Array
     #   resp.core_network_changes[0].previous_values.routing_policy_association_details[0].shared_segments[0] #=> String
+    #   resp.core_network_changes[0].previous_values.multipath_resilience.mode #=> String, one of "best-effort", "disabled"
+    #   resp.core_network_changes[0].previous_values.multipath_resilience.edge_sets #=> Array
+    #   resp.core_network_changes[0].previous_values.multipath_resilience.edge_sets[0] #=> Array
+    #   resp.core_network_changes[0].previous_values.multipath_resilience.edge_sets[0][0] #=> String
     #   resp.core_network_changes[0].new_values.segment_name #=> String
     #   resp.core_network_changes[0].new_values.network_function_group_name #=> String
     #   resp.core_network_changes[0].new_values.edge_locations #=> Array
@@ -3252,6 +4365,10 @@ module Aws::NetworkManager
     #   resp.core_network_changes[0].new_values.routing_policy_association_details[0].routing_policy_names[0] #=> String
     #   resp.core_network_changes[0].new_values.routing_policy_association_details[0].shared_segments #=> Array
     #   resp.core_network_changes[0].new_values.routing_policy_association_details[0].shared_segments[0] #=> String
+    #   resp.core_network_changes[0].new_values.multipath_resilience.mode #=> String, one of "best-effort", "disabled"
+    #   resp.core_network_changes[0].new_values.multipath_resilience.edge_sets #=> Array
+    #   resp.core_network_changes[0].new_values.multipath_resilience.edge_sets[0] #=> Array
+    #   resp.core_network_changes[0].new_values.multipath_resilience.edge_sets[0][0] #=> String
     #   resp.core_network_changes[0].identifier_path #=> String
     #   resp.next_token #=> String
     #
@@ -3301,6 +4418,9 @@ module Aws::NetworkManager
     #   resp.core_network_policy.policy_errors[0].message #=> String
     #   resp.core_network_policy.policy_errors[0].path #=> String
     #   resp.core_network_policy.policy_document #=> String
+    #   resp.core_network_policy.dry_run_state #=> String, one of "PENDING", "AVAILABLE", "STALE", "FAILED"
+    #   resp.core_network_policy.dry_run_updated_at #=> Time
+    #   resp.core_network_policy.dry_run_failure_reason #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetCoreNetworkPolicy AWS API Documentation
     #
@@ -4014,7 +5134,7 @@ module Aws::NetworkManager
     #     subnet_of_matches: ["ConstrainedString"],
     #     supernet_of_matches: ["ConstrainedString"],
     #     prefix_list_ids: ["ConstrainedString"],
-    #     states: ["ACTIVE"], # accepts ACTIVE, BLACKHOLE
+    #     states: ["ACTIVE"], # accepts ACTIVE, BLACKHOLE, PENDING_DEPLOYMENT
     #     types: ["PROPAGATED"], # accepts PROPAGATED, STATIC, SYSTEM
     #     destination_filters: {
     #       "FilterName" => ["FilterValue"],
@@ -4045,8 +5165,10 @@ module Aws::NetworkManager
     #   resp.network_routes[0].destinations[0].resource_type #=> String
     #   resp.network_routes[0].destinations[0].resource_id #=> String
     #   resp.network_routes[0].prefix_list_id #=> String
-    #   resp.network_routes[0].state #=> String, one of "ACTIVE", "BLACKHOLE"
+    #   resp.network_routes[0].state #=> String, one of "ACTIVE", "BLACKHOLE", "PENDING_DEPLOYMENT"
     #   resp.network_routes[0].type #=> String, one of "PROPAGATED", "STATIC", "SYSTEM"
+    #   resp.network_routes[0].is_overlapping_route #=> Boolean
+    #   resp.network_routes[0].dry_run_change_state #=> String, one of "ADDED", "REMOVED", "UPDATED", "NO_CHANGES"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkRoutes AWS API Documentation
@@ -4055,6 +5177,66 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def get_network_routes(params = {}, options = {})
       req = build_request(:get_network_routes, params)
+      req.send_request(options)
+    end
+
+    # Returns information about a network scope.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope to describe.
+    #
+    # @return [Types::GetNetworkScopeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetNetworkScopeResponse#network_scope #network_scope} => Types::NetworkScope
+    #
+    #
+    # @example Example: Example – Getting a network scope
+    #
+    #   resp = client.get_network_scope({
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope: {
+    #       access_mode: "ACCOUNTS", 
+    #       created_at: Time.parse("2026-12-02T17:00:00Z"), 
+    #       name: "production-network", 
+    #       network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0", 
+    #       network_scope_id: "network-scope-0123456789abcdef0", 
+    #       network_scope_regions: [
+    #         "us-east-1", 
+    #         "us-west-2", 
+    #       ], 
+    #       state: "AVAILABLE", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_network_scope({
+    #     network_scope_id: "NetworkScopeId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope.network_scope_id #=> String
+    #   resp.network_scope.network_scope_arn #=> String
+    #   resp.network_scope.name #=> String
+    #   resp.network_scope.access_mode #=> String, one of "ACCOUNTS", "ORGANIZATIONS"
+    #   resp.network_scope.network_scope_regions #=> Array
+    #   resp.network_scope.network_scope_regions[0] #=> String
+    #   resp.network_scope.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "FAILED"
+    #   resp.network_scope.state_reason.code #=> String, one of "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "PRINCIPALS_NOT_FULLY_COVERED"
+    #   resp.network_scope.state_reason.message #=> String
+    #   resp.network_scope.created_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScope AWS API Documentation
+    #
+    # @overload get_network_scope(params = {})
+    # @param [Hash] params ({})
+    def get_network_scope(params = {}, options = {})
+      req = build_request(:get_network_scope, params)
       req.send_request(options)
     end
 
@@ -4353,6 +5535,363 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def get_sites(params = {}, options = {})
       req = build_request(:get_sites, params)
+      req.send_request(options)
+    end
+
+    # Returns information about an SSE connect, including its state, link
+    # status, Regions, and peer health.
+    #
+    # @option params [required, String] :sse_connect_id
+    #   The ID of the SSE connect.
+    #
+    # @return [Types::GetSseConnectResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetSseConnectResponse#sse_connect #sse_connect} => Types::SseConnect
+    #
+    #
+    # @example Example: To get an SSE connect
+    #
+    #   # The following example returns an SSE connect that is linked to the SSE provider and has an attachment in aa-example-1.
+    #
+    #   resp = client.get_sse_connect({
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect: {
+    #       attachment_regions: [
+    #         {
+    #           region_name: "aa-example-1", 
+    #         }, 
+    #       ], 
+    #       description: "Branch internet egress", 
+    #       partner_link_status: "LINKED", 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_regions: [
+    #         {
+    #           peer_health_status: "HEALTHY", 
+    #           region_name: "aa-example-1", 
+    #         }, 
+    #         {
+    #           peer_health_status: "HEALTHY", 
+    #           region_name: "aa-example-2", 
+    #         }, 
+    #       ], 
+    #       sse_vendor: "PALO_ALTO", 
+    #       state: "AVAILABLE", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_sse_connect({
+    #     sse_connect_id: "SseConnectId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect.sse_connect_id #=> String
+    #   resp.sse_connect.sse_connect_arn #=> String
+    #   resp.sse_connect.description #=> String
+    #   resp.sse_connect.sse_regions #=> Array
+    #   resp.sse_connect.sse_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_regions[0].peer_health_status #=> String, one of "HEALTHY", "UNHEALTHY"
+    #   resp.sse_connect.attachment_regions #=> Array
+    #   resp.sse_connect.attachment_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_vendor #=> String
+    #   resp.sse_connect.state #=> String, one of "CREATING", "AVAILABLE", "UPDATING", "FAILED", "DELETING", "DELETED"
+    #   resp.sse_connect.partner_link_status #=> String, one of "PENDING", "LINKED", "NOT_LINKED"
+    #   resp.sse_connect.created_at #=> Time
+    #   resp.sse_connect.updated_at #=> Time
+    #   resp.sse_connect.tags #=> Array
+    #   resp.sse_connect.tags[0].key #=> String
+    #   resp.sse_connect.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnect AWS API Documentation
+    #
+    # @overload get_sse_connect(params = {})
+    # @param [Hash] params ({})
+    def get_sse_connect(params = {}, options = {})
+      req = build_request(:get_sse_connect, params)
+      req.send_request(options)
+    end
+
+    # Returns information about an attachment between an SSE connect and a
+    # Cloud WAN core network.
+    #
+    # @option params [required, String] :attachment_id
+    #   The ID of the attachment.
+    #
+    # @return [Types::GetSseConnectAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetSseConnectAttachmentResponse#sse_connect_attachment #sse_connect_attachment} => Types::SseConnectAttachment
+    #
+    #
+    # @example Example: To get an SSE connect core network attachment
+    #
+    #   # The following example returns an attachment between an SSE connect and a Cloud WAN core network.
+    #
+    #   resp = client.get_sse_connect_attachment({
+    #     attachment_id: "attachment-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_attachment: {
+    #       attachment: {
+    #         attachment_id: "attachment-1234567890abcdef0", 
+    #         core_network_id: "core-network-1234567890abcdef0", 
+    #         owner_account_id: "111122223333", 
+    #         state: "AVAILABLE", 
+    #       }, 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_sse_connect_attachment({
+    #     attachment_id: "AttachmentId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_attachment.attachment.core_network_id #=> String
+    #   resp.sse_connect_attachment.attachment.core_network_arn #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_id #=> String
+    #   resp.sse_connect_attachment.attachment.owner_account_id #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_type #=> String, one of "CONNECT", "SITE_TO_SITE_VPN", "VPC", "DIRECT_CONNECT_GATEWAY", "TRANSIT_GATEWAY_ROUTE_TABLE"
+    #   resp.sse_connect_attachment.attachment.state #=> String, one of "REJECTED", "PENDING_ATTACHMENT_ACCEPTANCE", "CREATING", "FAILED", "AVAILABLE", "UPDATING", "PENDING_NETWORK_UPDATE", "PENDING_TAG_ACCEPTANCE", "DELETING"
+    #   resp.sse_connect_attachment.attachment.edge_location #=> String
+    #   resp.sse_connect_attachment.attachment.edge_locations #=> Array
+    #   resp.sse_connect_attachment.attachment.edge_locations[0] #=> String
+    #   resp.sse_connect_attachment.attachment.resource_arn #=> String
+    #   resp.sse_connect_attachment.attachment.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.segment_name #=> String
+    #   resp.sse_connect_attachment.attachment.network_function_group_name #=> String
+    #   resp.sse_connect_attachment.attachment.nat_gateway_support #=> String, one of "ENABLED", "ENABLING", "DISABLED", "DISABLING", "PENDING_ATTACHMENT_ACCEPTANCE"
+    #   resp.sse_connect_attachment.attachment.nat_system_route_support #=> Boolean
+    #   resp.sse_connect_attachment.attachment.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.proposed_segment_change.segment_name #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags #=> Array
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags[0].key #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.tags[0].value #=> String
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.attachment_policy_rule_number #=> Integer
+    #   resp.sse_connect_attachment.attachment.proposed_network_function_group_change.network_function_group_name #=> String
+    #   resp.sse_connect_attachment.attachment.created_at #=> Time
+    #   resp.sse_connect_attachment.attachment.updated_at #=> Time
+    #   resp.sse_connect_attachment.attachment.last_modification_errors #=> Array
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].code #=> String, one of "VPC_NOT_FOUND", "SUBNET_NOT_FOUND", "SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE", "SUBNET_NO_FREE_ADDRESSES", "SUBNET_UNSUPPORTED_AVAILABILITY_ZONE", "SUBNET_NO_IPV6_CIDRS", "SECURITY_GROUP_REFERENCING_UNSUPPORTED_AVAILABILITY_ZONE", "VPN_CONNECTION_NOT_FOUND", "MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED", "DIRECT_CONNECT_GATEWAY_NOT_FOUND", "DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS", "DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF", "VPN_EXISTING_ASSOCIATIONS", "VPN_STATIC_ROUTES_NAT_UNSUPPORTED", "VPC_UNSUPPORTED_FEATURES", "DIRECT_CONNECT_GATEWAY_TOPOLOGY_RESTRICTIONS", "CREATION_FAILED", "UPDATE_FAILED", "DELETION_FAILED"
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].message #=> String
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].resource_arn #=> String
+    #   resp.sse_connect_attachment.attachment.last_modification_errors[0].request_id #=> String
+    #   resp.sse_connect_attachment.sse_connect_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachment AWS API Documentation
+    #
+    # @overload get_sse_connect_attachment(params = {})
+    # @param [Hash] params ({})
+    def get_sse_connect_attachment(params = {}, options = {})
+      req = build_request(:get_sse_connect_attachment, params)
+      req.send_request(options)
+    end
+
+    # Lists the routes of an SSE connect in a Region. You can filter the
+    # routes by destination CIDR block or by route destination. Results are
+    # paginated. Use the `NextToken` parameter to retrieve additional
+    # results.
+    #
+    # @option params [required, String] :sse_connect_id
+    #   The ID of the SSE connect.
+    #
+    # @option params [required, String] :region_name
+    #   The Region to return routes for. The Region must be one of the Regions
+    #   of the SSE connect or a Region where the SSE connect has an
+    #   attachment.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @option params [Hash<String,Array>] :destination_filters
+    #   Filters the routes by route destination. A route matches a filter if
+    #   any of its destinations has one of the filter values. If you specify
+    #   more than one filter, a route must match all of them. The following
+    #   filters are supported:
+    #
+    #   * `sse-connect-transit-gateway-attachment-id` – The ID of an SSE
+    #     connect transit gateway attachment.
+    #
+    #   * `sse-connect-core-network-attachment-id` – The ID of an SSE connect
+    #     core network attachment.
+    #
+    #   * `sse-region` – The Region of the SSE provider destination.
+    #
+    #   * `sse-vendor` – The SSE provider of the destination.
+    #
+    #   * `sse-route-type` – The type of SSE provider route, `DEFAULT` or
+    #     `SNAT`.
+    #
+    # @option params [Array<String>] :exact_cidr_matches
+    #   Returns only the routes whose destination CIDR block exactly matches
+    #   one of these CIDR blocks.
+    #
+    # @return [Types::GetSseConnectRoutesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetSseConnectRoutesResponse#routes #routes} => Array&lt;Types::SseConnectRoute&gt;
+    #   * {Types::GetSseConnectRoutesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To get the routes of an SSE connect
+    #
+    #   # The following example returns the routes of an SSE connect in aa-example-1. Traffic from the attached network uses the
+    #   # default route to reach the SSE provider. Traffic from the SSE provider uses the 10.0.0.0/16 route to reach the attached
+    #   # transit gateway.
+    #
+    #   resp = client.get_sse_connect_routes({
+    #     region_name: "aa-example-1", 
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     routes: [
+    #       {
+    #         destination_cidr_block: "0.0.0.0/0", 
+    #         destinations: [
+    #           {
+    #             sse_destination: {
+    #               sse_region: "aa-example-1", 
+    #               sse_route_type: "DEFAULT", 
+    #               sse_vendor: "PALO_ALTO", 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         source: "ATTACHED_NETWORK", 
+    #       }, 
+    #       {
+    #         destination_cidr_block: "10.0.0.0/16", 
+    #         destinations: [
+    #           {
+    #             transit_gateway_destination: {
+    #               sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         source: "SSE", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_sse_connect_routes({
+    #     sse_connect_id: "SseConnectId", # required
+    #     region_name: "ExternalRegionCode", # required
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #     destination_filters: {
+    #       "FilterName" => ["FilterValue"],
+    #     },
+    #     exact_cidr_matches: ["ConstrainedString"],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.routes #=> Array
+    #   resp.routes[0].destination_cidr_block #=> String
+    #   resp.routes[0].destinations #=> Array
+    #   resp.routes[0].destinations[0].sse_destination.sse_region #=> String
+    #   resp.routes[0].destinations[0].sse_destination.sse_vendor #=> String
+    #   resp.routes[0].destinations[0].sse_destination.sse_route_type #=> String, one of "SNAT", "DEFAULT"
+    #   resp.routes[0].destinations[0].transit_gateway_destination.sse_connect_transit_gateway_attachment_id #=> String
+    #   resp.routes[0].destinations[0].core_network_destination.sse_connect_core_network_attachment_id #=> String
+    #   resp.routes[0].source #=> String, one of "SSE", "ATTACHED_NETWORK"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutes AWS API Documentation
+    #
+    # @overload get_sse_connect_routes(params = {})
+    # @param [Hash] params ({})
+    def get_sse_connect_routes(params = {}, options = {})
+      req = build_request(:get_sse_connect_routes, params)
+      req.send_request(options)
+    end
+
+    # Returns information about an SSE connect transit gateway attachment,
+    # including the ID of the underlying transit gateway attachment.
+    #
+    # @option params [required, String] :sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment.
+    #
+    # @return [Types::GetSseConnectTransitGatewayAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetSseConnectTransitGatewayAttachmentResponse#sse_connect_transit_gateway_attachment #sse_connect_transit_gateway_attachment} => Types::SseConnectTransitGatewayAttachment
+    #
+    #
+    # @example Example: To get an SSE connect transit gateway attachment
+    #
+    #   # The following example returns an SSE connect transit gateway attachment that is waiting for the transit gateway owner to
+    #   # accept it.
+    #
+    #   resp = client.get_sse_connect_transit_gateway_attachment({
+    #     sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_transit_gateway_attachment: {
+    #       owner_account_id: "111122223333", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_arn: "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0", 
+    #       sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #       state: "PENDING_ATTACHMENT_ACCEPTANCE", 
+    #       transit_gateway_arn: "arn:aws:ec2:aa-example-1:444455556666:transit-gateway/tgw-1234567890abcdef0", 
+    #       transit_gateway_attachment_id: "tgw-attach-1234567890abcdef0", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_sse_connect_transit_gateway_attachment({
+    #     sse_connect_transit_gateway_attachment_id: "SseConnectTransitGatewayAttachmentId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_transit_gateway_attachment_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.sse_connect_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.owner_account_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachment.transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachment.state #=> String, one of "CREATING", "PENDING_ATTACHMENT_ACCEPTANCE", "AVAILABLE", "UPDATING", "FAILED", "REJECTED", "DELETING", "DELETED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.code #=> String, one of "TRANSIT_GATEWAY_OWNER_REJECTED"
+    #   resp.sse_connect_transit_gateway_attachment.state_reason.message #=> String
+    #   resp.sse_connect_transit_gateway_attachment.created_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.updated_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachment.tags #=> Array
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].key #=> String
+    #   resp.sse_connect_transit_gateway_attachment.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachment AWS API Documentation
+    #
+    # @overload get_sse_connect_transit_gateway_attachment(params = {})
+    # @param [Hash] params ({})
+    def get_sse_connect_transit_gateway_attachment(params = {}, options = {})
+      req = build_request(:get_sse_connect_transit_gateway_attachment, params)
       req.send_request(options)
     end
 
@@ -4911,6 +6450,384 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Returns the context entries that were added to or removed from a
+    # context store after the specified version. The context store must be
+    # in the `AVAILABLE` state.
+    #
+    # @option params [required, String] :context_store_id
+    #   The ID of the context store.
+    #
+    # @option params [required, String] :from_version_id
+    #   The version to return changes from. Specify a version returned by
+    #   `ListContexts`, `GetContextVersion`, or the `ToVersionId` of a
+    #   previous `ListContextChanges` request. If the version is no longer
+    #   available, the request fails, and you must call `ListContexts` to get
+    #   the current context entries.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListContextChangesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListContextChangesResponse#context_changes #context_changes} => Array&lt;Types::ContextChange&gt;
+    #   * {Types::ListContextChangesResponse#from_version_id #from_version_id} => String
+    #   * {Types::ListContextChangesResponse#to_version_id #to_version_id} => String
+    #   * {Types::ListContextChangesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_context_changes({
+    #     context_store_id: "ContextStoreId", # required
+    #     from_version_id: "ConstrainedString", # required
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.context_changes #=> Array
+    #   resp.context_changes[0].change_type #=> String, one of "ADDED", "REMOVED"
+    #   resp.context_changes[0].context.context_id #=> String
+    #   resp.context_changes[0].context.context_type #=> String
+    #   resp.context_changes[0].context.segment_type #=> String
+    #   resp.context_changes[0].context.public_id #=> String
+    #   resp.context_changes[0].context.region #=> String
+    #   resp.context_changes[0].context.availability_zone #=> String
+    #   resp.context_changes[0].context.attachment_type #=> String
+    #   resp.from_version_id #=> String
+    #   resp.to_version_id #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextChanges AWS API Documentation
+    #
+    # @overload list_context_changes(params = {})
+    # @param [Hash] params ({})
+    def list_context_changes(params = {}, options = {})
+      req = build_request(:list_context_changes, params)
+      req.send_request(options)
+    end
+
+    # Returns the transit gateway associations of a context store.
+    #
+    # @option params [required, String] :context_store_id
+    #   The ID of the context store.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListContextStoreAssociationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListContextStoreAssociationsResponse#context_store_associations #context_store_associations} => Array&lt;Types::ContextStoreAssociation&gt;
+    #   * {Types::ListContextStoreAssociationsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_context_store_associations({
+    #     context_store_id: "ContextStoreId", # required
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.context_store_associations #=> Array
+    #   resp.context_store_associations[0].context_store_id #=> String
+    #   resp.context_store_associations[0].transit_gateway_arn #=> String
+    #   resp.context_store_associations[0].created_at #=> Time
+    #   resp.context_store_associations[0].state #=> String, one of "ASSOCIATING", "ASSOCIATED", "DISASSOCIATING", "FAILED"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextStoreAssociations AWS API Documentation
+    #
+    # @overload list_context_store_associations(params = {})
+    # @param [Hash] params ({})
+    def list_context_store_associations(params = {}, options = {})
+      req = build_request(:list_context_store_associations, params)
+      req.send_request(options)
+    end
+
+    # Returns the context stores in your account. You can optionally return
+    # only the context stores in a specific global network.
+    #
+    # @option params [String] :global_network_id
+    #   The ID of a global network. If you specify this parameter, only the
+    #   context stores in the global network are returned.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListContextStoresResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListContextStoresResponse#context_stores #context_stores} => Array&lt;Types::ContextStore&gt;
+    #   * {Types::ListContextStoresResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_context_stores({
+    #     global_network_id: "GlobalNetworkId",
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.context_stores #=> Array
+    #   resp.context_stores[0].global_network_id #=> String
+    #   resp.context_stores[0].context_store_id #=> String
+    #   resp.context_stores[0].context_store_arn #=> String
+    #   resp.context_stores[0].description #=> String
+    #   resp.context_stores[0].created_at #=> Time
+    #   resp.context_stores[0].state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED"
+    #   resp.context_stores[0].tags #=> Array
+    #   resp.context_stores[0].tags[0].key #=> String
+    #   resp.context_stores[0].tags[0].value #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextStores AWS API Documentation
+    #
+    # @overload list_context_stores(params = {})
+    # @param [Hash] params ({})
+    def list_context_stores(params = {}, options = {})
+      req = build_request(:list_context_stores, params)
+      req.send_request(options)
+    end
+
+    # Returns the context entries of a context store, and the version of the
+    # context entries. To get the context entries that were added or removed
+    # after this version, specify the returned `VersionId` in a
+    # `ListContextChanges` request. The context store must be in the
+    # `AVAILABLE` state.
+    #
+    # @option params [required, String] :context_store_id
+    #   The ID of the context store.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListContextsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListContextsResponse#contexts #contexts} => Array&lt;Types::ContextEntry&gt;
+    #   * {Types::ListContextsResponse#next_token #next_token} => String
+    #   * {Types::ListContextsResponse#version_id #version_id} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_contexts({
+    #     context_store_id: "ContextStoreId", # required
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.contexts #=> Array
+    #   resp.contexts[0].context_id #=> String
+    #   resp.contexts[0].context_type #=> String
+    #   resp.contexts[0].segment_type #=> String
+    #   resp.contexts[0].public_id #=> String
+    #   resp.contexts[0].region #=> String
+    #   resp.contexts[0].availability_zone #=> String
+    #   resp.contexts[0].attachment_type #=> String
+    #   resp.next_token #=> String
+    #   resp.version_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContexts AWS API Documentation
+    #
+    # @overload list_contexts(params = {})
+    # @param [Hash] params ({})
+    def list_contexts(params = {}, options = {})
+      req = build_request(:list_contexts, params)
+      req.send_request(options)
+    end
+
+    # Returns the routes that a core network policy version produces in a
+    # segment or network function group at an edge location. Each route
+    # shows how it changes compared to the current routes of the core
+    # network.
+    #
+    # Before you call this operation, use `StartCoreNetworkPolicyDryRun` to
+    # start a dry run of the policy version, and wait for the dry run to
+    # reach the `AVAILABLE` state.
+    #
+    # @option params [required, String] :core_network_id
+    #   The ID of the core network.
+    #
+    # @option params [required, String] :edge_location
+    #   The edge location to return routes for.
+    #
+    # @option params [String] :segment_name
+    #   The name of the segment to return routes for. You must specify either
+    #   `SegmentName` or `NetworkFunctionGroupName`, but not both.
+    #
+    # @option params [String] :network_function_group_name
+    #   The name of the network function group to return routes for. You must
+    #   specify either `SegmentName` or `NetworkFunctionGroupName`, but not
+    #   both.
+    #
+    # @option params [required, Integer] :policy_version_id
+    #   The ID of the policy version that the dry run was started for.
+    #
+    # @option params [Array<String>] :exact_cidr_matches
+    #   The Classless Inter-Domain Routing (CIDR) blocks that the routes must
+    #   exactly match. You can specify up to 10 values.
+    #
+    # @option params [Array<String>] :longest_prefix_matches
+    #   The CIDR blocks for which to return the most specific route (longest
+    #   prefix match). You can specify up to 10 values.
+    #
+    # @option params [Array<String>] :subnet_of_matches
+    #   The CIDR blocks that the CIDR blocks of the routes must be subnets of.
+    #   You can specify up to 10 values.
+    #
+    # @option params [Array<String>] :supernet_of_matches
+    #   The CIDR blocks that the CIDR blocks of the routes must encompass. For
+    #   example, if you specify 10.24.34.0/23, the results include
+    #   10.24.34.0/22. You can specify up to 10 values.
+    #
+    # @option params [Array<String>] :prefix_list_ids
+    #   The IDs of the prefix lists that the routes must belong to. You can
+    #   specify up to 10 values.
+    #
+    # @option params [Array<String>] :states
+    #   The states of the routes to return. You can specify up to 10 values.
+    #
+    # @option params [Array<String>] :types
+    #   The types of the routes to return. You can specify up to 10 values.
+    #
+    # @option params [Hash<String,Array>] :destination_filters
+    #   Filters the routes by destination. Possible values:
+    #   `TRANSIT_GATEWAY_ATTACHMENT_ID`, `RESOURCE_ID`, or `RESOURCE_TYPE`.
+    #   You can specify up to 20 filters, with up to 20 values for each
+    #   filter.
+    #
+    # @option params [Array<String>] :dry_run_change_states
+    #   The change states that the routes must have. For a description of each
+    #   change state, see `NetworkRoute$DryRunChangeState`.
+    #
+    # @option params [Boolean] :is_overlapping_route
+    #   Specifies whether to return only overlapping routes.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListCoreNetworkDryRunRoutesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListCoreNetworkDryRunRoutesResponse#network_routes #network_routes} => Array&lt;Types::NetworkRoute&gt;
+    #   * {Types::ListCoreNetworkDryRunRoutesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing the routes that a dry run adds to a segment
+    #
+    #   resp = client.list_core_network_dry_run_routes({
+    #     core_network_id: "core-network-0123456789abcdef0", 
+    #     dry_run_change_states: [
+    #       "ADDED", 
+    #     ], 
+    #     edge_location: "aa-example-1", 
+    #     max_results: 10, 
+    #     policy_version_id: 2, 
+    #     segment_name: "prod", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_routes: [
+    #       {
+    #         destination_cidr_block: "10.24.34.0/24", 
+    #         destinations: [
+    #           {
+    #             core_network_attachment_id: "attachment-0123456789abcdef0", 
+    #             edge_location: "aa-example-1", 
+    #             resource_id: "vpc-0123456789abcdef0", 
+    #             resource_type: "vpc", 
+    #             segment_name: "prod", 
+    #           }, 
+    #         ], 
+    #         dry_run_change_state: "ADDED", 
+    #         is_overlapping_route: false, 
+    #         state: "ACTIVE", 
+    #         type: "PROPAGATED", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_core_network_dry_run_routes({
+    #     core_network_id: "CoreNetworkId", # required
+    #     edge_location: "ExternalRegionCode", # required
+    #     segment_name: "ConstrainedString",
+    #     network_function_group_name: "ConstrainedString",
+    #     policy_version_id: 1, # required
+    #     exact_cidr_matches: ["ConstrainedString"],
+    #     longest_prefix_matches: ["ConstrainedString"],
+    #     subnet_of_matches: ["ConstrainedString"],
+    #     supernet_of_matches: ["ConstrainedString"],
+    #     prefix_list_ids: ["ConstrainedString"],
+    #     states: ["ACTIVE"], # accepts ACTIVE, BLACKHOLE, PENDING_DEPLOYMENT
+    #     types: ["PROPAGATED"], # accepts PROPAGATED, STATIC, SYSTEM
+    #     destination_filters: {
+    #       "FilterName" => ["FilterValue"],
+    #     },
+    #     dry_run_change_states: ["ADDED"], # accepts ADDED, REMOVED, UPDATED, NO_CHANGES
+    #     is_overlapping_route: false,
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_routes #=> Array
+    #   resp.network_routes[0].destination_cidr_block #=> String
+    #   resp.network_routes[0].destinations #=> Array
+    #   resp.network_routes[0].destinations[0].core_network_attachment_id #=> String
+    #   resp.network_routes[0].destinations[0].transit_gateway_attachment_id #=> String
+    #   resp.network_routes[0].destinations[0].segment_name #=> String
+    #   resp.network_routes[0].destinations[0].network_function_group_name #=> String
+    #   resp.network_routes[0].destinations[0].edge_location #=> String
+    #   resp.network_routes[0].destinations[0].resource_type #=> String
+    #   resp.network_routes[0].destinations[0].resource_id #=> String
+    #   resp.network_routes[0].prefix_list_id #=> String
+    #   resp.network_routes[0].state #=> String, one of "ACTIVE", "BLACKHOLE", "PENDING_DEPLOYMENT"
+    #   resp.network_routes[0].type #=> String, one of "PROPAGATED", "STATIC", "SYSTEM"
+    #   resp.network_routes[0].is_overlapping_route #=> Boolean
+    #   resp.network_routes[0].dry_run_change_state #=> String, one of "ADDED", "REMOVED", "UPDATED", "NO_CHANGES"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutes AWS API Documentation
+    #
+    # @overload list_core_network_dry_run_routes(params = {})
+    # @param [Hash] params ({})
+    def list_core_network_dry_run_routes(params = {}, options = {})
+      req = build_request(:list_core_network_dry_run_routes, params)
+      req.send_request(options)
+    end
+
     # Returns a list of core network policy versions.
     #
     # @option params [required, String] :core_network_id
@@ -5181,6 +7098,170 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Lists the principals associated with a network scope. Results are
+    # paginated. To get the next page of results, use `NextToken`.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope.
+    #
+    # @option params [Array<String>] :principals
+    #   The principals to return. Only principals that are associated with the
+    #   network scope are returned, so a page can contain fewer than
+    #   `MaxResults` principals and still include a `NextToken`. You can
+    #   specify from 1 to 100 principals.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return. Valid values are from 1 to
+    #   500.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListNetworkScopePrincipalsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListNetworkScopePrincipalsResponse#network_scope_principals #network_scope_principals} => Array&lt;Types::NetworkScopePrincipal&gt;
+    #   * {Types::ListNetworkScopePrincipalsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing the principals of a network scope
+    #
+    #   resp = client.list_network_scope_principals({
+    #     max_results: 10, 
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope_principals: [
+    #       {
+    #         network_scope_id: "network-scope-0123456789abcdef0", 
+    #         principal: "444455556666", 
+    #         principal_regions: [
+    #           "us-east-1", 
+    #           "us-west-2", 
+    #         ], 
+    #         state: "ASSOCIATED", 
+    #       }, 
+    #       {
+    #         network_scope_id: "network-scope-0123456789abcdef0", 
+    #         principal: "777788889999", 
+    #         principal_regions: [
+    #           "us-east-1", 
+    #           "us-west-2", 
+    #         ], 
+    #         state: "ASSOCIATING", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_network_scope_principals({
+    #     network_scope_id: "NetworkScopeId", # required
+    #     principals: ["Principal"],
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope_principals #=> Array
+    #   resp.network_scope_principals[0].network_scope_id #=> String
+    #   resp.network_scope_principals[0].principal #=> String
+    #   resp.network_scope_principals[0].principal_regions #=> Array
+    #   resp.network_scope_principals[0].principal_regions[0] #=> String
+    #   resp.network_scope_principals[0].state #=> String, one of "ASSOCIATING", "ASSOCIATED", "FAILED", "DISASSOCIATING", "DISASSOCIATED", "INACTIVE"
+    #   resp.network_scope_principals[0].state_reason.code #=> String, one of "ORGANIZATION_ACCESS_LOST", "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NOT_IN_OWNER_ORGANIZATION", "ORGANIZATIONAL_UNIT_DELETED", "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE", "REGION_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED"
+    #   resp.network_scope_principals[0].state_reason.message #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipals AWS API Documentation
+    #
+    # @overload list_network_scope_principals(params = {})
+    # @param [Hash] params ({})
+    def list_network_scope_principals(params = {}, options = {})
+      req = build_request(:list_network_scope_principals, params)
+      req.send_request(options)
+    end
+
+    # Lists the network scopes owned by your AWS account in the current
+    # Region. Results are paginated. To get the next page of results, use
+    # `NextToken`.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return. Valid values are from 1 to
+    #   500.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListNetworkScopesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListNetworkScopesResponse#network_scopes #network_scopes} => Array&lt;Types::NetworkScopeSummary&gt;
+    #   * {Types::ListNetworkScopesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing network scopes
+    #
+    #   resp = client.list_network_scopes({
+    #     max_results: 10, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scopes: [
+    #       {
+    #         access_mode: "ACCOUNTS", 
+    #         created_at: Time.parse("2026-12-02T17:00:00Z"), 
+    #         name: "production-network", 
+    #         network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0", 
+    #         network_scope_id: "network-scope-0123456789abcdef0", 
+    #         state: "AVAILABLE", 
+    #       }, 
+    #       {
+    #         access_mode: "ORGANIZATIONS", 
+    #         created_at: Time.parse("2026-11-30T09:15:00Z"), 
+    #         name: "organization-network", 
+    #         network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0abcdef1234567890", 
+    #         network_scope_id: "network-scope-0abcdef1234567890", 
+    #         state: "AVAILABLE", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_network_scopes({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scopes #=> Array
+    #   resp.network_scopes[0].network_scope_id #=> String
+    #   resp.network_scopes[0].network_scope_arn #=> String
+    #   resp.network_scopes[0].name #=> String
+    #   resp.network_scopes[0].access_mode #=> String, one of "ACCOUNTS", "ORGANIZATIONS"
+    #   resp.network_scopes[0].state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "FAILED"
+    #   resp.network_scopes[0].state_reason.code #=> String, one of "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "PRINCIPALS_NOT_FULLY_COVERED"
+    #   resp.network_scopes[0].state_reason.message #=> String
+    #   resp.network_scopes[0].created_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopes AWS API Documentation
+    #
+    # @overload list_network_scopes(params = {})
+    # @param [Hash] params ({})
+    def list_network_scopes(params = {}, options = {})
+      req = build_request(:list_network_scopes, params)
+      req.send_request(options)
+    end
+
     # Gets the status of the Service Linked Role (SLR) deployment for the
     # accounts in a given Amazon Web Services Organization.
     #
@@ -5288,6 +7369,225 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def list_peerings(params = {}, options = {})
       req = build_request(:list_peerings, params)
+      req.send_request(options)
+    end
+
+    # Lists the Regions where an SSE provider is available. You can specify
+    # these Regions when you create or update an SSE connect. Results are
+    # paginated. Use the `NextToken` parameter to retrieve additional
+    # results.
+    #
+    # @option params [required, String] :sse_vendor
+    #   The SSE provider.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListSSERegionsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListSSERegionsResponse#regions #regions} => Array&lt;String&gt;
+    #   * {Types::ListSSERegionsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To list the Regions where an SSE provider is available
+    #
+    #   # The following example lists where an SSE provider is available.
+    #
+    #   resp = client.list_sse_regions({
+    #     sse_vendor: "PALO_ALTO", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     regions: [
+    #       "aa-example-3", 
+    #       "aa-example-1", 
+    #       "aa-example-2", 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_sse_regions({
+    #     sse_vendor: "SseVendor", # required
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.regions #=> Array
+    #   resp.regions[0] #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegions AWS API Documentation
+    #
+    # @overload list_sse_regions(params = {})
+    # @param [Hash] params ({})
+    def list_sse_regions(params = {}, options = {})
+      req = build_request(:list_sse_regions, params)
+      req.send_request(options)
+    end
+
+    # Lists the SSE connect transit gateway attachments in your account. You
+    # can return only the attachments of a specific SSE connect. Results are
+    # paginated. Use the `NextToken` parameter to retrieve additional
+    # results.
+    #
+    # @option params [String] :sse_connect_id
+    #   The ID of an SSE connect. If you specify this parameter, only the
+    #   attachments of this SSE connect are returned.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListSseConnectTransitGatewayAttachmentsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListSseConnectTransitGatewayAttachmentsResponse#sse_connect_transit_gateway_attachments #sse_connect_transit_gateway_attachments} => Array&lt;Types::SseConnectTransitGatewayAttachment&gt;
+    #   * {Types::ListSseConnectTransitGatewayAttachmentsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To list the transit gateway attachments of an SSE connect
+    #
+    #   # The following example lists the transit gateway attachments of an SSE connect.
+    #
+    #   resp = client.list_sse_connect_transit_gateway_attachments({
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect_transit_gateway_attachments: [
+    #       {
+    #         owner_account_id: "111122223333", 
+    #         sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #         sse_connect_transit_gateway_attachment_arn: "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0", 
+    #         sse_connect_transit_gateway_attachment_id: "sse-connect-tgw-attach-1234567890abcdef0", 
+    #         state: "AVAILABLE", 
+    #         transit_gateway_arn: "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0", 
+    #         transit_gateway_attachment_id: "tgw-attach-1234567890abcdef0", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_sse_connect_transit_gateway_attachments({
+    #     sse_connect_id: "SseConnectId",
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect_transit_gateway_attachments #=> Array
+    #   resp.sse_connect_transit_gateway_attachments[0].sse_connect_transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].sse_connect_transit_gateway_attachment_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].sse_connect_id #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].owner_account_id #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].transit_gateway_arn #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].transit_gateway_attachment_id #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].state #=> String, one of "CREATING", "PENDING_ATTACHMENT_ACCEPTANCE", "AVAILABLE", "UPDATING", "FAILED", "REJECTED", "DELETING", "DELETED"
+    #   resp.sse_connect_transit_gateway_attachments[0].state_reason.code #=> String, one of "TRANSIT_GATEWAY_OWNER_REJECTED"
+    #   resp.sse_connect_transit_gateway_attachments[0].state_reason.message #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].created_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachments[0].updated_at #=> Time
+    #   resp.sse_connect_transit_gateway_attachments[0].tags #=> Array
+    #   resp.sse_connect_transit_gateway_attachments[0].tags[0].key #=> String
+    #   resp.sse_connect_transit_gateway_attachments[0].tags[0].value #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachments AWS API Documentation
+    #
+    # @overload list_sse_connect_transit_gateway_attachments(params = {})
+    # @param [Hash] params ({})
+    def list_sse_connect_transit_gateway_attachments(params = {}, options = {})
+      req = build_request(:list_sse_connect_transit_gateway_attachments, params)
+      req.send_request(options)
+    end
+
+    # Lists the SSE connects in your account. Results are paginated. Use the
+    # `NextToken` parameter to retrieve additional results.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListSseConnectsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListSseConnectsResponse#sse_connects #sse_connects} => Array&lt;Types::SseConnect&gt;
+    #   * {Types::ListSseConnectsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To list SSE connects
+    #
+    #   # The following example lists the SSE connects in your account.
+    #
+    #   resp = client.list_sse_connects({
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connects: [
+    #       {
+    #         description: "Branch internet egress", 
+    #         partner_link_status: "LINKED", 
+    #         sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #         sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #         sse_vendor: "PALO_ALTO", 
+    #         state: "AVAILABLE", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_sse_connects({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connects #=> Array
+    #   resp.sse_connects[0].sse_connect_id #=> String
+    #   resp.sse_connects[0].sse_connect_arn #=> String
+    #   resp.sse_connects[0].description #=> String
+    #   resp.sse_connects[0].sse_regions #=> Array
+    #   resp.sse_connects[0].sse_regions[0].region_name #=> String
+    #   resp.sse_connects[0].sse_regions[0].peer_health_status #=> String, one of "HEALTHY", "UNHEALTHY"
+    #   resp.sse_connects[0].attachment_regions #=> Array
+    #   resp.sse_connects[0].attachment_regions[0].region_name #=> String
+    #   resp.sse_connects[0].sse_vendor #=> String
+    #   resp.sse_connects[0].state #=> String, one of "CREATING", "AVAILABLE", "UPDATING", "FAILED", "DELETING", "DELETED"
+    #   resp.sse_connects[0].partner_link_status #=> String, one of "PENDING", "LINKED", "NOT_LINKED"
+    #   resp.sse_connects[0].created_at #=> Time
+    #   resp.sse_connects[0].updated_at #=> Time
+    #   resp.sse_connects[0].tags #=> Array
+    #   resp.sse_connects[0].tags[0].key #=> String
+    #   resp.sse_connects[0].tags[0].value #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnects AWS API Documentation
+    #
+    # @overload list_sse_connects(params = {})
+    # @param [Hash] params ({})
+    def list_sse_connects(params = {}, options = {})
+      req = build_request(:list_sse_connects, params)
       req.send_request(options)
     end
 
@@ -5423,6 +7723,9 @@ module Aws::NetworkManager
     #   resp.core_network_policy.policy_errors[0].message #=> String
     #   resp.core_network_policy.policy_errors[0].path #=> String
     #   resp.core_network_policy.policy_document #=> String
+    #   resp.core_network_policy.dry_run_state #=> String, one of "PENDING", "AVAILABLE", "STALE", "FAILED"
+    #   resp.core_network_policy.dry_run_updated_at #=> Time
+    #   resp.core_network_policy.dry_run_failure_reason #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/PutCoreNetworkPolicy AWS API Documentation
     #
@@ -5641,6 +7944,9 @@ module Aws::NetworkManager
     #   resp.core_network_policy.policy_errors[0].message #=> String
     #   resp.core_network_policy.policy_errors[0].path #=> String
     #   resp.core_network_policy.policy_document #=> String
+    #   resp.core_network_policy.dry_run_state #=> String, one of "PENDING", "AVAILABLE", "STALE", "FAILED"
+    #   resp.core_network_policy.dry_run_updated_at #=> Time
+    #   resp.core_network_policy.dry_run_failure_reason #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/RestoreCoreNetworkPolicyVersion AWS API Documentation
     #
@@ -5648,6 +7954,77 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def restore_core_network_policy_version(params = {}, options = {})
       req = build_request(:restore_core_network_policy_version, params)
+      req.send_request(options)
+    end
+
+    # Starts a dry run of a core network policy version. A dry run
+    # calculates the routes that the policy version produces, without
+    # applying the policy version to your core network. Use
+    # `ListCoreNetworkDryRunRoutes` to compare these routes to the current
+    # routes of your core network.
+    #
+    # The dry run is in the `PENDING` state when it starts, and changes to
+    # `AVAILABLE` when its results are ready. To check the state of a dry
+    # run, call `GetCoreNetworkPolicy` and check the `DryRunState` of the
+    # policy version.
+    #
+    # @option params [required, String] :core_network_id
+    #   The ID of the core network.
+    #
+    # @option params [required, Integer] :policy_version_id
+    #   The ID of the policy version for which to start the dry run.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If a dry run is already in the `PENDING`
+    #   state for the policy version, the service returns the current
+    #   `DryRunState` of that dry run and doesn't start another dry run.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::StartCoreNetworkPolicyDryRunResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StartCoreNetworkPolicyDryRunResponse#core_network_id #core_network_id} => String
+    #   * {Types::StartCoreNetworkPolicyDryRunResponse#policy_version_id #policy_version_id} => Integer
+    #   * {Types::StartCoreNetworkPolicyDryRunResponse#dry_run_state #dry_run_state} => String
+    #
+    #
+    # @example Example: Example – Starting a dry run of a core network policy version
+    #
+    #   resp = client.start_core_network_policy_dry_run({
+    #     client_token: "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #     core_network_id: "core-network-0123456789abcdef0", 
+    #     policy_version_id: 2, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     core_network_id: "core-network-0123456789abcdef0", 
+    #     dry_run_state: "PENDING", 
+    #     policy_version_id: 2, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.start_core_network_policy_dry_run({
+    #     core_network_id: "CoreNetworkId", # required
+    #     policy_version_id: 1, # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.core_network_id #=> String
+    #   resp.policy_version_id #=> Integer
+    #   resp.dry_run_state #=> String, one of "PENDING", "AVAILABLE", "STALE", "FAILED"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRun AWS API Documentation
+    #
+    # @overload start_core_network_policy_dry_run(params = {})
+    # @param [Hash] params ({})
+    def start_core_network_policy_dry_run(params = {}, options = {})
+      req = build_request(:start_core_network_policy_dry_run, params)
       req.send_request(options)
     end
 
@@ -5984,6 +8361,50 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def update_connection(params = {}, options = {})
       req = build_request(:update_connection, params)
+      req.send_request(options)
+    end
+
+    # Updates the description of a context store. The context store must be
+    # in the `AVAILABLE` state.
+    #
+    # @option params [required, String] :context_store_id
+    #   The ID of the context store.
+    #
+    # @option params [String] :description
+    #   The new description of the context store.
+    #
+    #   Constraints: Maximum length of 256 characters. Only printable ASCII
+    #   characters are allowed.
+    #
+    # @return [Types::UpdateContextStoreResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateContextStoreResponse#context_store #context_store} => Types::ContextStore
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_context_store({
+    #     context_store_id: "ContextStoreId", # required
+    #     description: "ConstrainedString",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.context_store.global_network_id #=> String
+    #   resp.context_store.context_store_id #=> String
+    #   resp.context_store.context_store_arn #=> String
+    #   resp.context_store.description #=> String
+    #   resp.context_store.created_at #=> Time
+    #   resp.context_store.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED"
+    #   resp.context_store.tags #=> Array
+    #   resp.context_store.tags[0].key #=> String
+    #   resp.context_store.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateContextStore AWS API Documentation
+    #
+    # @overload update_context_store(params = {})
+    # @param [Hash] params ({})
+    def update_context_store(params = {}, options = {})
+      req = build_request(:update_context_store, params)
       req.send_request(options)
     end
 
@@ -6371,6 +8792,93 @@ module Aws::NetworkManager
       req.send_request(options)
     end
 
+    # Updates the name or the Regions of a network scope. You must specify
+    # at least one of `Name` or `NetworkScopeRegions`. The network scope
+    # must be in the `AVAILABLE` state. You can't change the access mode of
+    # a network scope.
+    #
+    # A change to the Regions takes effect asynchronously, and the network
+    # scope is in the `UPDATING` state until the change is complete. A
+    # change to the name only takes effect immediately.
+    #
+    # @option params [required, String] :network_scope_id
+    #   The ID of the network scope to update.
+    #
+    # @option params [String] :name
+    #   The new name of the network scope. The name can be up to 128
+    #   characters long and can contain letters, numbers, and spaces, as well
+    #   as the following characters: . \_ : / + = @ -. If you omit this
+    #   parameter, the name is unchanged.
+    #
+    # @option params [Array<String>] :network_scope_regions
+    #   The complete set of AWS Regions for the network scope. The Regions
+    #   that you specify replace the existing Regions of the network scope.
+    #   Each Region must be one where AWS Ops Agent for networking is
+    #   available. If you omit this parameter, the Regions are unchanged.
+    #
+    # @return [Types::UpdateNetworkScopeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateNetworkScopeResponse#network_scope #network_scope} => Types::NetworkScope
+    #
+    #
+    # @example Example: Example – Adding a Region to a network scope
+    #
+    #   resp = client.update_network_scope({
+    #     network_scope_id: "network-scope-0123456789abcdef0", 
+    #     network_scope_regions: [
+    #       "us-east-1", 
+    #       "us-west-2", 
+    #       "eu-west-1", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     network_scope: {
+    #       access_mode: "ACCOUNTS", 
+    #       created_at: Time.parse("2026-12-02T17:00:00Z"), 
+    #       name: "production-network", 
+    #       network_scope_arn: "arn:aws:networkmanager:us-east-1:111122223333:network-scope/network-scope-0123456789abcdef0", 
+    #       network_scope_id: "network-scope-0123456789abcdef0", 
+    #       network_scope_regions: [
+    #         "us-east-1", 
+    #         "us-west-2", 
+    #         "eu-west-1", 
+    #       ], 
+    #       state: "UPDATING", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_network_scope({
+    #     network_scope_id: "NetworkScopeId", # required
+    #     name: "ResourceName",
+    #     network_scope_regions: ["ExternalRegionCode"],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.network_scope.network_scope_id #=> String
+    #   resp.network_scope.network_scope_arn #=> String
+    #   resp.network_scope.name #=> String
+    #   resp.network_scope.access_mode #=> String, one of "ACCOUNTS", "ORGANIZATIONS"
+    #   resp.network_scope.network_scope_regions #=> Array
+    #   resp.network_scope.network_scope_regions[0] #=> String
+    #   resp.network_scope.state #=> String, one of "PENDING", "AVAILABLE", "UPDATING", "DELETING", "DELETED", "FAILED"
+    #   resp.network_scope.state_reason.code #=> String, one of "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", "PRINCIPALS_NOT_FULLY_COVERED"
+    #   resp.network_scope.state_reason.message #=> String
+    #   resp.network_scope.created_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScope AWS API Documentation
+    #
+    # @overload update_network_scope(params = {})
+    # @param [Hash] params ({})
+    def update_network_scope(params = {}, options = {})
+      req = build_request(:update_network_scope, params)
+      req.send_request(options)
+    end
+
     # Updates the information for an existing site. To remove information
     # for any of the parameters, specify an empty string.
     #
@@ -6432,6 +8940,110 @@ module Aws::NetworkManager
     # @param [Hash] params ({})
     def update_site(params = {}, options = {})
       req = build_request(:update_site, params)
+      req.send_request(options)
+    end
+
+    # Updates the description or the Regions of an SSE connect. Specify at
+    # least one of `Description` or `SseRegions`. You can't change the SSE
+    # provider. The SSE connect must be in the `AVAILABLE` state.
+    #
+    # You can't remove a Region while a core network is attached to the SSE
+    # connect in that Region. Update the core network attachment first.
+    #
+    # @option params [required, String] :sse_connect_id
+    #   The ID of the SSE connect to update.
+    #
+    # @option params [Array<String>] :sse_regions
+    #   The complete list of Regions where the SSE connect peers with the SSE
+    #   provider. This list replaces the current Regions. You must specify at
+    #   least two Regions, and the SSE provider must be available in each
+    #   Region. If you omit this parameter, the Regions are unchanged.
+    #
+    # @option params [String] :description
+    #   The new description of the SSE connect. If you omit this parameter,
+    #   the description is unchanged.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #
+    # @return [Types::UpdateSseConnectResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateSseConnectResponse#sse_connect #sse_connect} => Types::SseConnect
+    #
+    #
+    # @example Example: To update the Regions of an SSE connect
+    #
+    #   # The following example replaces the Regions of an SSE connect with aa-example-1, aa-example-2, and aa-example-3.
+    #
+    #   resp = client.update_sse_connect({
+    #     sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #     sse_regions: [
+    #       "aa-example-1", 
+    #       "aa-example-2", 
+    #       "aa-example-3", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     sse_connect: {
+    #       description: "Branch internet egress", 
+    #       partner_link_status: "LINKED", 
+    #       sse_connect_arn: "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0", 
+    #       sse_connect_id: "sse-connect-1234567890abcdef0", 
+    #       sse_regions: [
+    #         {
+    #           region_name: "aa-example-1", 
+    #         }, 
+    #         {
+    #           region_name: "aa-example-2", 
+    #         }, 
+    #         {
+    #           region_name: "aa-example-3", 
+    #         }, 
+    #       ], 
+    #       sse_vendor: "PALO_ALTO", 
+    #       state: "UPDATING", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_sse_connect({
+    #     sse_connect_id: "SseConnectId", # required
+    #     sse_regions: ["ExternalRegionCode"],
+    #     description: "ConstrainedString",
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.sse_connect.sse_connect_id #=> String
+    #   resp.sse_connect.sse_connect_arn #=> String
+    #   resp.sse_connect.description #=> String
+    #   resp.sse_connect.sse_regions #=> Array
+    #   resp.sse_connect.sse_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_regions[0].peer_health_status #=> String, one of "HEALTHY", "UNHEALTHY"
+    #   resp.sse_connect.attachment_regions #=> Array
+    #   resp.sse_connect.attachment_regions[0].region_name #=> String
+    #   resp.sse_connect.sse_vendor #=> String
+    #   resp.sse_connect.state #=> String, one of "CREATING", "AVAILABLE", "UPDATING", "FAILED", "DELETING", "DELETED"
+    #   resp.sse_connect.partner_link_status #=> String, one of "PENDING", "LINKED", "NOT_LINKED"
+    #   resp.sse_connect.created_at #=> Time
+    #   resp.sse_connect.updated_at #=> Time
+    #   resp.sse_connect.tags #=> Array
+    #   resp.sse_connect.tags[0].key #=> String
+    #   resp.sse_connect.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnect AWS API Documentation
+    #
+    # @overload update_sse_connect(params = {})
+    # @param [Hash] params ({})
+    def update_sse_connect(params = {}, options = {})
+      req = build_request(:update_sse_connect, params)
       req.send_request(options)
     end
 
@@ -6538,7 +9150,7 @@ module Aws::NetworkManager
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-networkmanager'
-      context[:gem_version] = '1.95.0'
+      context[:gem_version] = '1.101.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

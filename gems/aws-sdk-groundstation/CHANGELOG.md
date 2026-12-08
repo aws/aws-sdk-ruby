@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.104.0 (2026-12-07)
+------------------
+
+* Feature - Provides ability for customers to specify signal bandwidth in their UplinkSpectrumConfig for their AntennaUplinkConfig. Added dataflowId to DescribeContact, and DescribeContactVersion API calls.
+
+1.103.0 (2026-12-04)
+------------------
+
+* Feature - Documentation update release for AWS service
+
+1.102.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.101.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.100.0 (2026-11-11)
 ------------------
 

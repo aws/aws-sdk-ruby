@@ -484,6 +484,59 @@ module Aws::RDS
 
     # @!group API Operations
 
+    # Adds an Aurora DB cluster to a DB cluster group.
+    #
+    # The DB cluster must use the same database engine as the DB cluster
+    # group. The DB cluster's maintenance window can't overlap the backup
+    # window of the DB cluster group, and its backup retention period must
+    # be at least the backup retention period of the DB cluster group.
+    #
+    # @option params [required, String] :db_cluster_group_identifier
+    #   The identifier of the DB cluster group to add the DB cluster to.
+    #
+    # @option params [required, String] :db_cluster_identifier
+    #   The identifier of the DB cluster to add to the DB cluster group.
+    #
+    # @option params [Integer] :db_cluster_group_upgrade_wave
+    #   The upgrade wave to assign to the DB cluster in the DB cluster group.
+    #   When the DB cluster group is upgraded, Amazon RDS upgrades its member
+    #   DB clusters in waves, in ascending order of wave number. To change the
+    #   wave later, use `ModifyDBCluster`.
+    #
+    #   Default: `1`
+    #
+    #   Constraints: Must be a value from 1 to 10.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: To add a DB cluster to a DB cluster group
+    #
+    #   # The following example adds a DB cluster to a DB cluster group and assigns it to upgrade wave 2.
+    #
+    #   resp = client.add_db_cluster_to_db_cluster_group({
+    #     db_cluster_group_identifier: "mydbclustergroup", 
+    #     db_cluster_group_upgrade_wave: 2, 
+    #     db_cluster_identifier: "mydbcluster3", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.add_db_cluster_to_db_cluster_group({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier", # required
+    #     db_cluster_identifier: "String", # required
+    #     db_cluster_group_upgrade_wave: 1,
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/AddDBClusterToDBClusterGroup AWS API Documentation
+    #
+    # @overload add_db_cluster_to_db_cluster_group(params = {})
+    # @param [Hash] params ({})
+    def add_db_cluster_to_db_cluster_group(params = {}, options = {})
+      req = build_request(:add_db_cluster_to_db_cluster_group, params)
+      req.send_request(options)
+    end
+
     # Associates an Identity and Access Management (IAM) role with a DB
     # cluster.
     #
@@ -769,6 +822,8 @@ module Aws::RDS
     #   * `hardware-maintenance`
     #
     #   * `os-upgrade`
+    #
+    #   * `serverless-platform-version-update`
     #
     #   * `system-update`
     #
@@ -1646,6 +1701,7 @@ module Aws::RDS
     #   resp.db_cluster_snapshot.storage_throughput #=> Integer
     #   resp.db_cluster_snapshot.db_cluster_resource_id #=> String
     #   resp.db_cluster_snapshot.db_system_id #=> String
+    #   resp.db_cluster_snapshot.custom_data_group_present #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CopyDBClusterSnapshot AWS API Documentation
     #
@@ -2593,6 +2649,224 @@ module Aws::RDS
       req.send_request(options)
     end
 
+    # Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the
+    # root DB cluster of the branch. Amazon Relational Database Service
+    # (Amazon RDS) creates the branch as an isolated, writable copy of the
+    # DB cluster with its own endpoint, for development and testing.
+    #
+    # Every branch has a time to live (TTL). When the TTL ends, Amazon RDS
+    # deletes the branch.
+    #
+    # A DB cluster can have up to 50 branches, or up to 10 branches for a
+    # free plan account. Branches that are being deleted count toward this
+    # quota. For the quota on branches per account, see [Quotas for Amazon
+    # Aurora][1] in the *Amazon Aurora User Guide*.
+    #
+    # CreateBranch returns the branch with the status `creating`.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html
+    #
+    # @option params [required, String] :branch_name
+    #   The name of the branch. The name must be unique among the branches of
+    #   the root DB cluster.
+    #
+    #   Branch names aren't case-sensitive. Amazon RDS keeps the name in the
+    #   case that you specify, but a DB cluster can't have two branches whose
+    #   names differ only in case.
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * Must contain from 1 to 63 alphanumeric characters or hyphens.
+    #
+    #   * First character must be a letter.
+    #
+    #   Example: `my-feature-branch`
+    #
+    # @option params [Types::BranchScalingConfiguration] :scaling_configuration
+    #   The capacity settings of the branch.
+    #
+    # @option params [String] :source_branch_name
+    #   The name or Amazon Resource Name (ARN) of the branch to create the
+    #   branch from. The source branch must belong to the DB cluster that you
+    #   specify in `SourceDBClusterIdentifier`.
+    #
+    #   If you don't specify this parameter, Amazon RDS creates the branch
+    #   from the DB cluster.
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * A branch name must contain from 1 to 63 alphanumeric characters or
+    #     hyphens, and start with a letter.
+    #
+    #   * A branch ARN must be the ARN of a branch in your Amazon Web Services
+    #     account and Amazon Web Services Region.
+    #
+    #   * The source branch must be available.
+    #
+    #   * The source branch can't itself have been created from a branch.
+    #
+    #   * The source branch must expire in at least 3600 seconds (1 hour).
+    #
+    #   * Can't be specified with `TtlSeconds`.
+    #
+    # @option params [required, String] :source_db_cluster_identifier
+    #   The identifier of the DB cluster to create the branch from. If you
+    #   specify `SourceBranchName`, this is the root DB cluster of the source
+    #   branch.
+    #
+    #   You can specify either of the following:
+    #
+    #   * The name of the DB cluster.
+    #
+    #   * The Amazon Resource Name (ARN) of the DB cluster.
+    #
+    #   You can't specify the DB cluster of a branch.
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * Must match the identifier of an existing DB cluster.
+    #
+    #   * The DB cluster and its writer DB instance must be available.
+    #
+    #   * A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web
+    #     Services account and Amazon Web Services Region.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   Tags to assign to the branch.
+    #
+    # @option params [Integer] :ttl_seconds
+    #   The number of seconds after the branch is created that Amazon RDS
+    #   deletes it.
+    #
+    #   Default: 86400 (24 hours)
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * Must be a value from 3600 (1 hour) to 7776000 (90 days).
+    #
+    #   * Can't be specified with `SourceBranchName`. A branch created from a
+    #     branch expires when its source branch expires.
+    #
+    # @return [Types::CreateBranchResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateBranchResult#branch #branch} => Types::Branch
+    #
+    #
+    # @example Example: Example&ndash;To create a branch of a DB cluster
+    #
+    #   # The following AWS CLI example creates a branch named my-branch of the Aurora PostgreSQL DB cluster my-cluster. Amazon
+    #   # RDS deletes the branch after 24 hours (86400 seconds).
+    #
+    #   resp = client.create_branch({
+    #     branch_name: "my-branch", 
+    #     source_db_cluster_identifier: "my-cluster", 
+    #     tags: [
+    #       {
+    #         key: "team", 
+    #         value: "dev", 
+    #       }, 
+    #     ], 
+    #     ttl_seconds: 86400, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     branch: {
+    #       branch_arn: "arn:aws:rds:aa-example-1:111122223333:branch:br-0a1b2c3d4eEXAMPLE", 
+    #       branch_create_time: Time.parse("2026-12-02T17:20:20.629Z"), 
+    #       branch_expiry_time: Time.parse("2026-12-03T17:20:20.629Z"), 
+    #       branch_name: "my-branch", 
+    #       branch_resource_id: "br-0a1b2c3d4eEXAMPLE", 
+    #       db_cluster_parameter_group: "default.aurora-postgresql17", 
+    #       db_subnet_group: "default", 
+    #       endpoint: "0a1b2c3d4eEXAMPLE.branch.aa-example-1.rds.amazonaws.com", 
+    #       engine: "aurora-postgresql", 
+    #       engine_version: "17.9", 
+    #       iam_database_authentication_enabled: false, 
+    #       internet_access_gateway_enabled: false, 
+    #       port: 5432, 
+    #       root_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster", 
+    #       scaling_configuration: {
+    #         max_capacity: 16.0, 
+    #         seconds_until_auto_pause: 300, 
+    #       }, 
+    #       source_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster", 
+    #       status: "creating", 
+    #       tag_list: [
+    #         {
+    #           key: "team", 
+    #           value: "dev", 
+    #         }, 
+    #       ], 
+    #       ttl_seconds: 86400, 
+    #       vpc_security_groups: [
+    #         {
+    #           status: "active", 
+    #           vpc_security_group_id: "sg-0a1b2c3d4eEXAMPLE", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_branch({
+    #     branch_name: "BranchName", # required
+    #     scaling_configuration: {
+    #       max_capacity: 1.0,
+    #       seconds_until_auto_pause: 1,
+    #     },
+    #     source_branch_name: "BranchSourceIdentifier",
+    #     source_db_cluster_identifier: "BranchSourceIdentifier", # required
+    #     tags: [
+    #       {
+    #         key: "String",
+    #         value: "String",
+    #       },
+    #     ],
+    #     ttl_seconds: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.branch.branch_arn #=> String
+    #   resp.branch.branch_create_time #=> Time
+    #   resp.branch.branch_expiry_time #=> Time
+    #   resp.branch.branch_name #=> String
+    #   resp.branch.branch_resource_id #=> String
+    #   resp.branch.db_cluster_parameter_group #=> String
+    #   resp.branch.db_subnet_group #=> String
+    #   resp.branch.endpoint #=> String
+    #   resp.branch.engine #=> String
+    #   resp.branch.engine_version #=> String
+    #   resp.branch.http_endpoint_enabled #=> Boolean
+    #   resp.branch.iam_database_authentication_enabled #=> Boolean
+    #   resp.branch.internet_access_gateway_enabled #=> Boolean
+    #   resp.branch.port #=> Integer
+    #   resp.branch.root_arn #=> String
+    #   resp.branch.scaling_configuration.max_capacity #=> Float
+    #   resp.branch.scaling_configuration.seconds_until_auto_pause #=> Integer
+    #   resp.branch.source_arn #=> String
+    #   resp.branch.status #=> String, one of "creating", "available", "deleting", "failed", "insufficient-capacity", "incompatible-network"
+    #   resp.branch.tag_list #=> Array
+    #   resp.branch.tag_list[0].key #=> String
+    #   resp.branch.tag_list[0].value #=> String
+    #   resp.branch.ttl_seconds #=> Integer
+    #   resp.branch.vpc_security_groups #=> Array
+    #   resp.branch.vpc_security_groups[0].vpc_security_group_id #=> String
+    #   resp.branch.vpc_security_groups[0].status #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateBranch AWS API Documentation
+    #
+    # @overload create_branch(params = {})
+    # @param [Hash] params ({})
+    def create_branch(params = {}, options = {})
+      req = build_request(:create_branch, params)
+      req.send_request(options)
+    end
+
     # Creates a custom DB engine version (CEV).
     #
     # @option params [required, String] :engine
@@ -2794,7 +3068,9 @@ module Aws::RDS
     #   * {Types::DBEngineVersion#supported_ca_certificate_identifiers #supported_ca_certificate_identifiers} => Array&lt;String&gt;
     #   * {Types::DBEngineVersion#supports_local_write_forwarding #supports_local_write_forwarding} => Boolean
     #   * {Types::DBEngineVersion#supports_integrations #supports_integrations} => Boolean
+    #   * {Types::DBEngineVersion#supports_data_groups #supports_data_groups} => Boolean
     #   * {Types::DBEngineVersion#serverless_v2_features_support #serverless_v2_features_support} => Types::ServerlessV2FeaturesSupport
+    #   * {Types::DBEngineVersion#supports_db_cluster_group #supports_db_cluster_group} => Boolean
     #
     # @example Request syntax with placeholder values
     #
@@ -2860,6 +3136,7 @@ module Aws::RDS
     #   resp.valid_upgrade_target[0].supports_limitless_database #=> Boolean
     #   resp.valid_upgrade_target[0].supports_local_write_forwarding #=> Boolean
     #   resp.valid_upgrade_target[0].supports_integrations #=> Boolean
+    #   resp.valid_upgrade_target[0].supports_data_groups #=> Boolean
     #   resp.supported_timezones #=> Array
     #   resp.supported_timezones[0].timezone_name #=> String
     #   resp.exportable_log_types #=> Array
@@ -2883,8 +3160,10 @@ module Aws::RDS
     #   resp.supported_ca_certificate_identifiers[0] #=> String
     #   resp.supports_local_write_forwarding #=> Boolean
     #   resp.supports_integrations #=> Boolean
+    #   resp.supports_data_groups #=> Boolean
     #   resp.serverless_v2_features_support.min_capacity #=> Float
     #   resp.serverless_v2_features_support.max_capacity #=> Float
+    #   resp.supports_db_cluster_group #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateCustomDBEngineVersion AWS API Documentation
     #
@@ -3320,6 +3599,9 @@ module Aws::RDS
     # instance and feature specific values set to all other input parameters
     # of this API.
     #
+    # To create an Aurora PostgreSQL DB cluster without VPC networking, see
+    # `EnableVPCNetworking`.
+    #
     # You can use the `AssociatedRoles` parameter to associate one or more
     # Amazon Web Services Identity and Access Management (IAM) roles with an
     # Aurora DB cluster. Each associated role lets the DB cluster access
@@ -3423,12 +3705,18 @@ module Aws::RDS
     # @option params [Array<String>] :vpc_security_group_ids
     #   A list of EC2 VPC security groups to associate with this DB cluster.
     #
+    #   Valid only for DB clusters inside a VPC. Don't specify it when you
+    #   set `EnableVPCNetworking` to `false`.
+    #
     #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     #
     # @option params [String] :db_subnet_group_name
     #   A DB subnet group to associate with this DB cluster.
     #
     #   This setting is required to create a Multi-AZ DB cluster.
+    #
+    #   Valid only for DB clusters inside a VPC. Don't specify it when you
+    #   set `EnableVPCNetworking` to `false`.
     #
     #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     #
@@ -4019,6 +4307,8 @@ module Aws::RDS
     #   For more information, see [ Working with a DB instance in a VPC][1] in
     #   the *Amazon Aurora User Guide.*
     #
+    #   Don't specify it when you set `EnableVPCNetworking` to `false`.
+    #
     #   Valid for Cluster Type: Aurora DB clusters only
     #
     #   Valid Values: `IPV4 | DUAL`
@@ -4278,13 +4568,56 @@ module Aws::RDS
     #   This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL
     #   engines.
     #
+    # @option params [Boolean] :enable_vpc_networking
+    #   Specifies whether VPC networking is enabled for the DB cluster. Set to
+    #   `false` to create a DB cluster without VPC networking.
+    #
+    #   A DB cluster without VPC networking needs an internet access gateway
+    #   and IAM database authentication. Set `EnableInternetAccessGateway` and
+    #   `EnableIAMDatabaseAuthentication` to `true`, and set
+    #   `MasterUserAuthenticationType` to `iam-db-auth`.
+    #
+    #   Default: `true`. With `WithExpressConfiguration`, the default is
+    #   `false`.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    #
     # @option params [Boolean] :with_express_configuration
     #   Specifies to create an Aurora DB Cluster with express configuration in
     #   seconds. Express configuration provides a cluster with a writer
     #   instance and feature specific values set to all other input parameters
     #   of this API.
     #
+    #   By default, a DB cluster with express configuration doesn't use VPC
+    #   networking. You connect to it over the internet through an internet
+    #   access gateway.
+    #
+    #   To create the DB cluster in a VPC instead, set `EnableVPCNetworking`
+    #   to `true` and `EnableInternetAccessGateway` to `false`. You can also
+    #   specify `DBSubnetGroupName`, `VpcSecurityGroupIds`, and `NetworkType`.
+    #   If you don't specify `DBSubnetGroupName`, the DB cluster uses the
+    #   default DB subnet group for your Amazon Web Services account, in your
+    #   default VPC.
+    #
+    #   A DB cluster with express configuration in a VPC takes longer to
+    #   become available than one without VPC networking.
+    #
     #   Valid for Cluster Type: Aurora DB clusters
+    #
+    # @option params [Boolean] :enable_internet_access_gateway
+    #   Specifies whether the DB cluster uses an internet access gateway. With
+    #   an internet access gateway, you connect to the DB cluster over the
+    #   internet without a VPC.
+    #
+    #   Set to `true` only when you set `EnableVPCNetworking` to `false`. A DB
+    #   cluster can't use VPC networking and an internet access gateway at
+    #   the same time.
+    #
+    #   Default: `false`. With `WithExpressConfiguration`, the default is
+    #   `true`. To create a DB cluster with express configuration in a VPC,
+    #   set this parameter to `false`.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
     #
     # @option params [Array<Types::DBClusterAssociatedRole>] :associated_roles
     #   A list of Amazon Web Services Identity and Access Management (IAM)
@@ -4503,6 +4836,239 @@ module Aws::RDS
     #     }, 
     #   }
     #
+    # @example Example: To create an Aurora PostgreSQL cluster without VPC networking
+    #
+    #   # The following example creates an Aurora PostgreSQL DB cluster without VPC networking. The cluster uses internet-based
+    #   # connectivity through an internet access gateway. IAM database authentication is required for this configuration.
+    #
+    #   resp = client.create_db_cluster({
+    #     db_cluster_identifier: "sample-cluster", 
+    #     enable_iam_database_authentication: true, 
+    #     enable_internet_access_gateway: true, 
+    #     enable_vpc_networking: false, 
+    #     engine: "aurora-postgresql", 
+    #     engine_version: "17.7", 
+    #     master_user_authentication_type: "iam-db-auth", 
+    #     master_username: "postgres", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster: {
+    #       allocated_storage: 1, 
+    #       associated_roles: [
+    #       ], 
+    #       auto_minor_version_upgrade: true, 
+    #       availability_zones: [
+    #         "us-east-1c", 
+    #         "us-east-1d", 
+    #         "us-east-1b", 
+    #       ], 
+    #       backup_retention_period: 1, 
+    #       cluster_create_time: Time.parse("2026-06-29T16:11:56.556Z"), 
+    #       copy_tags_to_snapshot: false, 
+    #       cross_account_clone: false, 
+    #       db_cluster_arn: "arn:aws:rds:us-east-1:123456789012:cluster:sample-cluster", 
+    #       db_cluster_identifier: "sample-cluster", 
+    #       db_cluster_members: [
+    #       ], 
+    #       db_cluster_parameter_group: "default.aurora-postgresql17", 
+    #       database_insights_mode: "standard", 
+    #       db_cluster_resource_id: "cluster-EXAMPLE123456789", 
+    #       deletion_protection: false, 
+    #       domain_memberships: [
+    #       ], 
+    #       engine: "aurora-postgresql", 
+    #       engine_lifecycle_support: "open-source-rds-extended-support", 
+    #       engine_mode: "provisioned", 
+    #       engine_version: "17.7", 
+    #       http_endpoint_enabled: false, 
+    #       iam_database_authentication_enabled: true, 
+    #       internet_access_gateway_enabled: true, 
+    #       local_write_forwarding_status: "disabled", 
+    #       master_username: "postgres", 
+    #       multi_az: false, 
+    #       port: 5432, 
+    #       preferred_backup_window: "10:20-10:50", 
+    #       preferred_maintenance_window: "fri:03:49-fri:04:19", 
+    #       read_replica_identifiers: [
+    #       ], 
+    #       status: "creating", 
+    #       storage_encrypted: false, 
+    #       tag_list: [
+    #       ], 
+    #       vpc_networking_enabled: false, 
+    #       vpc_security_groups: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Example: To create an Aurora DB cluster with express configuration without VPC networking
+    #
+    #   # The following example creates an Aurora PostgreSQL DB cluster with express configuration and without VPC networking.
+    #   # Express configuration automatically sets default values and creates a writer instance. Express configuration creates the
+    #   # cluster without VPC networking by default, so you don't need to specify EnableVPCNetworking or
+    #   # EnableInternetAccessGateway. The cluster uses internet-based connectivity through an internet access gateway.
+    #
+    #   resp = client.create_db_cluster({
+    #     db_cluster_identifier: "sample-express-cluster", 
+    #     engine: "aurora-postgresql", 
+    #     with_express_configuration: true, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster: {
+    #       allocated_storage: 1, 
+    #       associated_roles: [
+    #       ], 
+    #       auto_minor_version_upgrade: true, 
+    #       availability_zones: [
+    #         "us-east-1c", 
+    #         "us-east-1a", 
+    #         "us-east-1b", 
+    #       ], 
+    #       backup_retention_period: 7, 
+    #       cluster_create_time: Time.parse("2026-06-29T16:15:02Z"), 
+    #       copy_tags_to_snapshot: false, 
+    #       cross_account_clone: false, 
+    #       db_cluster_arn: "arn:aws:rds:us-east-1:123456789012:cluster:sample-express-cluster", 
+    #       db_cluster_identifier: "sample-express-cluster", 
+    #       db_cluster_members: [
+    #         {
+    #           db_cluster_parameter_group_status: "in-sync", 
+    #           db_instance_identifier: "sample-express-cluster-instance-1", 
+    #           is_cluster_writer: true, 
+    #           promotion_tier: 1, 
+    #         }, 
+    #       ], 
+    #       db_cluster_parameter_group: "default.aurora-postgresql17", 
+    #       database_insights_mode: "standard", 
+    #       db_cluster_resource_id: "cluster-EXAMPLE987654321", 
+    #       deletion_protection: false, 
+    #       domain_memberships: [
+    #       ], 
+    #       engine: "aurora-postgresql", 
+    #       engine_lifecycle_support: "open-source-rds-extended-support", 
+    #       engine_mode: "provisioned", 
+    #       engine_version: "17.7", 
+    #       http_endpoint_enabled: false, 
+    #       iam_database_authentication_enabled: true, 
+    #       internet_access_gateway_enabled: true, 
+    #       local_write_forwarding_status: "disabled", 
+    #       master_username: "postgres", 
+    #       multi_az: false, 
+    #       performance_insights_enabled: false, 
+    #       port: 5432, 
+    #       preferred_backup_window: "06:15-06:45", 
+    #       preferred_maintenance_window: "sat:03:44-sat:04:14", 
+    #       read_replica_identifiers: [
+    #       ], 
+    #       serverless_v2_platform_version: "4", 
+    #       serverless_v2_scaling_configuration: {
+    #         max_capacity: 16.0, 
+    #         min_capacity: 0.0, 
+    #         seconds_until_auto_pause: 300, 
+    #       }, 
+    #       status: "creating", 
+    #       storage_encrypted: false, 
+    #       tag_list: [
+    #       ], 
+    #       vpc_networking_enabled: false, 
+    #       vpc_security_groups: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Example: To create an Aurora DB cluster with express configuration with VPC networking
+    #
+    #   # The following example creates an Aurora PostgreSQL DB cluster with express configuration in the VPC of the DB subnet
+    #   # group named mysubnetgroup. Express configuration uses an internet access gateway by default, so the example turns on VPC
+    #   # networking and turns off the internet access gateway. Aurora creates the DB cluster with an internet access gateway and
+    #   # then moves it into the VPC, so the response shows the VPC networking change under PendingModifiedValues. Call
+    #   # DescribeDBClusters to check when VPCNetworkingEnabled is true.
+    #
+    #   resp = client.create_db_cluster({
+    #     db_cluster_identifier: "sample-express-cluster", 
+    #     db_subnet_group_name: "mysubnetgroup", 
+    #     enable_internet_access_gateway: false, 
+    #     enable_vpc_networking: true, 
+    #     engine: "aurora-postgresql", 
+    #     network_type: "IPV4", 
+    #     vpc_security_group_ids: [
+    #       "sg-0b91305example", 
+    #     ], 
+    #     with_express_configuration: true, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster: {
+    #       allocated_storage: 1, 
+    #       associated_roles: [
+    #       ], 
+    #       auto_minor_version_upgrade: true, 
+    #       availability_zones: [
+    #         "us-east-1c", 
+    #         "us-east-1a", 
+    #         "us-east-1b", 
+    #       ], 
+    #       backup_retention_period: 7, 
+    #       cluster_create_time: Time.parse("2026-06-29T16:25:40Z"), 
+    #       copy_tags_to_snapshot: false, 
+    #       cross_account_clone: false, 
+    #       db_cluster_arn: "arn:aws:rds:us-east-1:123456789012:cluster:sample-express-cluster", 
+    #       db_cluster_identifier: "sample-express-cluster", 
+    #       db_cluster_members: [
+    #         {
+    #           db_cluster_parameter_group_status: "in-sync", 
+    #           db_instance_identifier: "sample-express-cluster-instance-1", 
+    #           is_cluster_writer: true, 
+    #           promotion_tier: 1, 
+    #         }, 
+    #       ], 
+    #       db_cluster_parameter_group: "default.aurora-postgresql17", 
+    #       database_insights_mode: "standard", 
+    #       db_cluster_resource_id: "cluster-EXAMPLE887654321", 
+    #       deletion_protection: false, 
+    #       domain_memberships: [
+    #       ], 
+    #       engine: "aurora-postgresql", 
+    #       engine_lifecycle_support: "open-source-rds-extended-support", 
+    #       engine_mode: "provisioned", 
+    #       engine_version: "17.7", 
+    #       http_endpoint_enabled: false, 
+    #       iam_database_authentication_enabled: true, 
+    #       internet_access_gateway_enabled: true, 
+    #       local_write_forwarding_status: "disabled", 
+    #       master_username: "postgres", 
+    #       multi_az: false, 
+    #       pending_modified_values: {
+    #         internet_access_gateway_enabled: false, 
+    #         vpc_networking_enabled: true, 
+    #       }, 
+    #       performance_insights_enabled: false, 
+    #       port: 5432, 
+    #       preferred_backup_window: "06:15-06:45", 
+    #       preferred_maintenance_window: "sat:03:44-sat:04:14", 
+    #       read_replica_identifiers: [
+    #       ], 
+    #       serverless_v2_platform_version: "4", 
+    #       serverless_v2_scaling_configuration: {
+    #         max_capacity: 16.0, 
+    #         min_capacity: 0.0, 
+    #         seconds_until_auto_pause: 300, 
+    #       }, 
+    #       status: "creating", 
+    #       storage_encrypted: false, 
+    #       tag_list: [
+    #       ], 
+    #       vpc_networking_enabled: false, 
+    #       vpc_security_groups: [
+    #       ], 
+    #     }, 
+    #   }
+    #
     # @example Example: To create an Aurora DB cluster with an associated IAM role for Amazon S3 import
     #
     #   # The following example creates an Aurora PostgreSQL-compatible DB cluster and associates an IAM role for Amazon S3 import
@@ -4661,7 +5227,9 @@ module Aws::RDS
     #       },
     #     ],
     #     master_user_authentication_type: "password", # accepts password, iam-db-auth
+    #     enable_vpc_networking: false,
     #     with_express_configuration: false,
+    #     enable_internet_access_gateway: false,
     #     associated_roles: [
     #       {
     #         role_arn: "IAMRoleArn", # required
@@ -4753,6 +5321,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -4819,6 +5389,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBCluster AWS API Documentation
     #
@@ -4943,6 +5517,372 @@ module Aws::RDS
     # @param [Hash] params ({})
     def create_db_cluster_endpoint(params = {}, options = {})
       req = build_request(:create_db_cluster_endpoint, params)
+      req.send_request(options)
+    end
+
+    # Creates a DB cluster group. A DB cluster group is a set of Aurora DB
+    # clusters that Amazon RDS backs up, restores, and upgrades together.
+    # After you create a DB cluster group, use
+    # `AddDBClusterToDBClusterGroup` to add DB clusters to it.
+    #
+    # @option params [required, String] :db_cluster_group_identifier
+    #   The identifier for the new DB cluster group. This parameter is stored
+    #   as a lowercase string.
+    #
+    #   Constraints:
+    #
+    #   * Must contain from 1 to 63 letters, numbers, or hyphens.
+    #
+    #   * First character must be a letter.
+    #
+    #   * Can't end with a hyphen or contain two consecutive hyphens.
+    #
+    #   * Must be unique for all DB cluster groups owned by your Amazon Web
+    #     Services account in the current Amazon Web Services Region.
+    #
+    # @option params [required, String] :engine
+    #   The database engine to use for the DB cluster group. All member DB
+    #   clusters must use this engine.
+    #
+    #   Valid Values:
+    #
+    #   * `aurora-mysql` - Aurora MySQL-Compatible Edition
+    #
+    #   * `aurora-postgresql` - Aurora PostgreSQL-Compatible Edition
+    #
+    # @option params [String] :preferred_maintenance_window
+    #   The weekly time range during which system maintenance can occur for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `ddd:hh24:mi-ddd:hh24:mi`
+    #
+    #   Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
+    #
+    #   Default: A 30-minute window selected at random from an 8-hour block of
+    #   time for each Amazon Web Services Region, occurring on a random day of
+    #   the week, which doesn't overlap the preferred backup window.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred backup window.
+    #
+    #   The maintenance window of the DB cluster group can overlap the
+    #   maintenance windows of its member DB clusters.
+    #
+    # @option params [Boolean] :copy_tags_to_snapshot
+    #   Specifies whether to copy all tags from the DB cluster group to
+    #   snapshots of the DB cluster group. The default is not to copy them.
+    #
+    # @option params [String] :preferred_backup_window
+    #   The daily time range during which automated backups are created for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `hh24:mi-hh24:mi`
+    #
+    #   Default: A 30-minute window selected at random from an 8-hour block of
+    #   time for each Amazon Web Services Region, which doesn't overlap the
+    #   preferred maintenance window.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred maintenance window of the DB cluster group.
+    #
+    # @option params [Integer] :backup_retention_period
+    #   The number of days for which automated backups of the DB cluster group
+    #   are retained.
+    #
+    #   Default: 1
+    #
+    #   Constraints: Must be a value from 1 to 35.
+    #
+    # @option params [Boolean] :deletion_protection
+    #   Specifies whether the DB cluster group has deletion protection
+    #   enabled. You can't delete the DB cluster group when deletion
+    #   protection is enabled. By default, deletion protection isn't enabled.
+    #
+    # @option params [Boolean] :enable_routing
+    #   Specifies whether to enable routing for the DB cluster group. When
+    #   routing is enabled, Amazon RDS creates a routing endpoint that
+    #   applications connect to instead of connecting to each member DB
+    #   cluster.
+    #
+    #   When you enable routing, you must specify `VpcSubnetIds` in
+    #   `RoutingEndpointConfiguration`, and you must specify `AdminUsername`
+    #   and `AdminUserPassword`.
+    #
+    #   Default: `false`
+    #
+    # @option params [Types::RoutingEndpointConfiguration] :routing_endpoint_configuration
+    #   The settings of the routing endpoint. Specify this parameter only when
+    #   `EnableRouting` is `true`, and include `VpcSubnetIds`.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   Tags to assign to the DB cluster group.
+    #
+    # @option params [Array<Types::TagSpecification>] :tag_specifications
+    #   Tags to assign to resources associated with the DB cluster group.
+    #
+    # @option params [String] :admin_username
+    #   The name of the admin user that the routing endpoint uses to connect
+    #   to the member DB clusters.
+    #
+    #   If you specify `AdminUsername`, you must also specify
+    #   `AdminUserPassword`.
+    #
+    #   Default: None. An admin user is required when you enable routing.
+    #
+    # @option params [String] :admin_user_password
+    #   The password for the admin user that the routing endpoint uses to
+    #   connect to the member DB clusters.
+    #
+    #   If you specify `AdminUserPassword`, you must also specify
+    #   `AdminUsername`.
+    #
+    #   Default: None. An admin user is required when you enable routing.
+    #
+    # @return [Types::CreateDBClusterGroupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateDBClusterGroupResult#db_cluster_group #db_cluster_group} => Types::DBClusterGroup
+    #
+    #
+    # @example Example: To create a DB cluster group with routing enabled
+    #
+    #   # The following example creates an Aurora MySQL DB cluster group with routing enabled. Amazon RDS creates a routing
+    #   # endpoint in the specified subnets that applications connect to instead of connecting to each member DB cluster.
+    #
+    #   resp = client.create_db_cluster_group({
+    #     admin_user_password: "choose-a-strong-password", 
+    #     admin_username: "admin", 
+    #     backup_retention_period: 7, 
+    #     db_cluster_group_identifier: "mydbclustergroup", 
+    #     enable_routing: true, 
+    #     engine: "aurora-mysql", 
+    #     routing_endpoint_configuration: {
+    #       vpc_security_group_ids: [
+    #         "sg-0123456789abcdef0", 
+    #       ], 
+    #       vpc_subnet_ids: [
+    #         "subnet-0123456789abcdef0", 
+    #         "subnet-0123456789abcdef1", 
+    #         "subnet-0123456789abcdef2", 
+    #       ], 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group: {
+    #       admin_username: "admin", 
+    #       backup_retention_period: 7, 
+    #       copy_tags_to_snapshot: false, 
+    #       db_cluster_group_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_create_time: Time.parse("2026-11-30T18:11:06.854Z"), 
+    #       db_cluster_group_identifier: "mydbclustergroup", 
+    #       db_cluster_group_members: [
+    #       ], 
+    #       db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #       deletion_protection: false, 
+    #       engine: "aurora-mysql", 
+    #       preferred_backup_window: "03:00-03:30", 
+    #       preferred_maintenance_window: "Sun:05:00-Sun:05:30", 
+    #       routing_enabled: true, 
+    #       routing_endpoint_configuration_info: {
+    #         endpoint: "mydbclustergroup.rw-abcdefghijkl.db-cluster-group.aa-example-1.rds.amazonaws.com", 
+    #         network_type: "IPV4", 
+    #         port: 3306, 
+    #         reader_endpoint: "mydbclustergroup.ro-abcdefghijkl.db-cluster-group.aa-example-1.rds.amazonaws.com", 
+    #         status: "creating", 
+    #         vpc_id: "vpc-0123456789abcdef0", 
+    #         vpc_security_group_ids: [
+    #           "sg-0123456789abcdef0", 
+    #         ], 
+    #         vpc_subnet_ids: [
+    #           "subnet-0123456789abcdef0", 
+    #           "subnet-0123456789abcdef1", 
+    #           "subnet-0123456789abcdef2", 
+    #         ], 
+    #       }, 
+    #       status: "creating", 
+    #       tag_list: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_db_cluster_group({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier", # required
+    #     engine: "String", # required
+    #     preferred_maintenance_window: "String",
+    #     copy_tags_to_snapshot: false,
+    #     preferred_backup_window: "String",
+    #     backup_retention_period: 1,
+    #     deletion_protection: false,
+    #     enable_routing: false,
+    #     routing_endpoint_configuration: {
+    #       vpc_subnet_ids: ["String"],
+    #       vpc_security_group_ids: ["String"],
+    #       network_type: "IPV4", # accepts IPV4, IPV6, DUAL
+    #       parameters: {
+    #         "String" => "String",
+    #       },
+    #     },
+    #     tags: [
+    #       {
+    #         key: "String",
+    #         value: "String",
+    #       },
+    #     ],
+    #     tag_specifications: [
+    #       {
+    #         resource_type: "String",
+    #         tags: [
+    #           {
+    #             key: "String",
+    #             value: "String",
+    #           },
+    #         ],
+    #       },
+    #     ],
+    #     admin_username: "String",
+    #     admin_user_password: "SensitiveString",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group.db_cluster_group_identifier #=> String
+    #   resp.db_cluster_group.db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_group.db_cluster_group_arn #=> String
+    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_group.engine #=> String
+    #   resp.db_cluster_group.min_engine_version #=> String
+    #   resp.db_cluster_group.max_engine_version #=> String
+    #   resp.db_cluster_group.pending_modified_values.engine_version #=> String
+    #   resp.db_cluster_group.preferred_maintenance_window #=> String
+    #   resp.db_cluster_group.copy_tags_to_snapshot #=> Boolean
+    #   resp.db_cluster_group.preferred_backup_window #=> String
+    #   resp.db_cluster_group.backup_retention_period #=> Integer
+    #   resp.db_cluster_group.earliest_restorable_time #=> Time
+    #   resp.db_cluster_group.latest_restorable_time #=> Time
+    #   resp.db_cluster_group.db_cluster_group_create_time #=> Time
+    #   resp.db_cluster_group.deletion_protection #=> Boolean
+    #   resp.db_cluster_group.routing_enabled #=> Boolean
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_subnet_ids #=> Array
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_subnet_ids[0] #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_security_group_ids #=> Array
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_security_group_ids[0] #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.network_type #=> String, one of "IPV4", "IPV6", "DUAL"
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.status #=> String, one of "available", "modifying", "incompatible-network", "insufficient-resource-limits", "creating", "deleting"
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.endpoint #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.reader_endpoint #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.port #=> Integer
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_id #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.parameters #=> Hash
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.parameters["String"] #=> String
+    #   resp.db_cluster_group.tag_list #=> Array
+    #   resp.db_cluster_group.tag_list[0].key #=> String
+    #   resp.db_cluster_group.tag_list[0].value #=> String
+    #   resp.db_cluster_group.db_cluster_group_members #=> Array
+    #   resp.db_cluster_group.db_cluster_group_members[0].db_cluster_arn #=> String
+    #   resp.db_cluster_group.admin_username #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroup AWS API Documentation
+    #
+    # @overload create_db_cluster_group(params = {})
+    # @param [Hash] params ({})
+    def create_db_cluster_group(params = {}, options = {})
+      req = build_request(:create_db_cluster_group, params)
+      req.send_request(options)
+    end
+
+    # Creates a snapshot of a DB cluster group. The snapshot contains a
+    # consistent snapshot of each member DB cluster.
+    #
+    # @option params [required, String] :db_cluster_group_identifier
+    #   The identifier of the DB cluster group to create a snapshot of.
+    #
+    # @option params [required, String] :db_cluster_group_snapshot_identifier
+    #   The identifier of the DB cluster group snapshot. This parameter is
+    #   stored as a lowercase string.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   Tags to assign to the DB cluster group snapshot.
+    #
+    # @return [Types::CreateDBClusterGroupSnapshotResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateDBClusterGroupSnapshotResult#db_cluster_group_snapshot #db_cluster_group_snapshot} => Types::DBClusterGroupSnapshot
+    #
+    #
+    # @example Example: To create a DB cluster group snapshot
+    #
+    #   # The following example creates a manual snapshot of a DB cluster group and its member DB clusters. The response doesn't
+    #   # list the member DB cluster snapshots yet. To see them, use DescribeDBClusterGroupSnapshots.
+    #
+    #   resp = client.create_db_cluster_group_snapshot({
+    #     db_cluster_group_identifier: "mydbclustergroup", 
+    #     db_cluster_group_snapshot_identifier: "mydbclustergroup-snapshot", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group_snapshot: {
+    #       db_cluster_group_identifier: "mydbclustergroup", 
+    #       db_cluster_group_member_snapshots: [
+    #       ], 
+    #       db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_snapshot_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group-snapshot:clustergroupsnapshot-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_snapshot_identifier: "mydbclustergroup-snapshot", 
+    #       engine: "aurora-mysql", 
+    #       preferred_backup_window: "03:00-03:30", 
+    #       snapshot_create_time: Time.parse("2026-11-30T20:54:14.648Z"), 
+    #       snapshot_type: "manual", 
+    #       status: "creating", 
+    #       tag_list: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_db_cluster_group_snapshot({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier", # required
+    #     db_cluster_group_snapshot_identifier: "DBClusterGroupSnapshotIdentifier", # required
+    #     tags: [
+    #       {
+    #         key: "String",
+    #         value: "String",
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group_snapshot.db_cluster_group_snapshot_identifier #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_identifier #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_snapshot_arn #=> String
+    #   resp.db_cluster_group_snapshot.snapshot_type #=> String, one of "manual", "automated", "awsbackup"
+    #   resp.db_cluster_group_snapshot.snapshot_create_time #=> Time
+    #   resp.db_cluster_group_snapshot.engine #=> String, one of "aurora-postgresql", "aurora-mysql"
+    #   resp.db_cluster_group_snapshot.status #=> String, one of "available", "creating", "deleting", "failed"
+    #   resp.db_cluster_group_snapshot.snapshot_database_time #=> Time
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots #=> Array
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots[0].db_cluster_identifier #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots[0].db_cluster_resource_id #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots[0].kms_key_id #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots[0].engine_version #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots[0].storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #   resp.db_cluster_group_snapshot.backup_retention_period #=> Integer
+    #   resp.db_cluster_group_snapshot.preferred_backup_window #=> String
+    #   resp.db_cluster_group_snapshot.admin_username #=> String
+    #   resp.db_cluster_group_snapshot.tag_list #=> Array
+    #   resp.db_cluster_group_snapshot.tag_list[0].key #=> String
+    #   resp.db_cluster_group_snapshot.tag_list[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterGroupSnapshot AWS API Documentation
+    #
+    # @overload create_db_cluster_group_snapshot(params = {})
+    # @param [Hash] params ({})
+    def create_db_cluster_group_snapshot(params = {}, options = {})
+      req = build_request(:create_db_cluster_group_snapshot, params)
       req.send_request(options)
     end
 
@@ -5249,6 +6189,7 @@ module Aws::RDS
     #   resp.db_cluster_snapshot.storage_throughput #=> Integer
     #   resp.db_cluster_snapshot.db_cluster_resource_id #=> String
     #   resp.db_cluster_snapshot.db_system_id #=> String
+    #   resp.db_cluster_snapshot.custom_data_group_present #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBClusterSnapshot AWS API Documentation
     #
@@ -6882,6 +7823,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -7059,6 +8002,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBInstance AWS API Documentation
     #
@@ -8001,6 +8945,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -8178,6 +9124,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDBInstanceReadReplica AWS API Documentation
     #
@@ -9134,6 +10081,118 @@ module Aws::RDS
       req.send_request(options)
     end
 
+    # Creates a data group in an Aurora DB cluster. A data group is a
+    # container for one or more databases in an Aurora DB cluster that you
+    # manage as a single unit.
+    #
+    # Creating a data group is asynchronous. The data group has the status
+    # `creating` until it becomes `active`.
+    #
+    # @option params [required, String] :db_cluster_identifier
+    #   The identifier of the DB cluster to create the data group in.
+    #
+    # @option params [required, String] :data_group_name
+    #   The name of the data group. The name must be unique within the DB
+    #   cluster.
+    #
+    #   Constraints:
+    #
+    #   * For Aurora PostgreSQL, must contain from 1 to 36 letters or numbers.
+    #
+    #   * First character must be a letter.
+    #
+    #   * The name isn't case-sensitive. Amazon RDS stores it in lowercase.
+    #
+    # @option params [String] :kms_key_id
+    #   The Amazon Web Services KMS key identifier for the key to use to
+    #   encrypt the data group. The Amazon Web Services KMS key identifier is
+    #   the key ARN, key ID, alias ARN, or alias name for the KMS key.
+    #
+    #   If you don't specify a KMS key, the data group uses the same
+    #   encryption as the DB cluster.
+    #
+    # @option params [Hash<String,String>] :additional_encryption_context
+    #   An optional set of non-secret key-value pairs that contains additional
+    #   contextual information about the data. For more information, see
+    #   [Encryption context][1] in the *Amazon Web Services Key Management
+    #   Service Developer Guide*.
+    #
+    #   You can only include this parameter if you specify the `KmsKeyId`
+    #   parameter.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context
+    #
+    # @option params [Boolean] :enable_endpoint
+    #   Specifies whether to create an endpoint for the data group. The data
+    #   group endpoint stays the same when the data group moves to another DB
+    #   cluster.
+    #
+    #   If you enable the endpoint, you must also specify
+    #   `DataGroupEndpointName`.
+    #
+    # @option params [String] :data_group_endpoint_name
+    #   The name of the data group endpoint. The name must be unique in your
+    #   Amazon Web Services account in the current Amazon Web Services Region.
+    #
+    #   Specify this parameter only when `EnableEndpoint` is `true`.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   Tags to assign to the data group.
+    #
+    # @return [Types::CreateDataGroupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateDataGroupResult#data_group #data_group} => Types::DataGroup
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_data_group({
+    #     db_cluster_identifier: "DBClusterIdentifier", # required
+    #     data_group_name: "DataGroupName", # required
+    #     kms_key_id: "KmsKeyIdOrArn",
+    #     additional_encryption_context: {
+    #       "String" => "String",
+    #     },
+    #     enable_endpoint: false,
+    #     data_group_endpoint_name: "DataGroupEndpointName",
+    #     tags: [
+    #       {
+    #         key: "String",
+    #         value: "String",
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.data_group.db_cluster_identifier #=> String
+    #   resp.data_group.target_db_cluster_identifier #=> String
+    #   resp.data_group.data_group_name #=> String
+    #   resp.data_group.data_group_identifier #=> String
+    #   resp.data_group.data_group_arn #=> String
+    #   resp.data_group.kms_key_id #=> String
+    #   resp.data_group.additional_encryption_context #=> Hash
+    #   resp.data_group.additional_encryption_context["String"] #=> String
+    #   resp.data_group.status #=> String, one of "creating", "create-failed", "active", "inaccessible-encryption-credentials", "preparing-for-move", "cancelling-move", "ready-to-move", "move-in-progress", "deleting", "restoring", "modifying"
+    #   resp.data_group.endpoint #=> String
+    #   resp.data_group.reader_endpoint #=> String
+    #   resp.data_group.hosted_zone_id #=> String
+    #   resp.data_group.tag_list #=> Array
+    #   resp.data_group.tag_list[0].key #=> String
+    #   resp.data_group.tag_list[0].value #=> String
+    #   resp.data_group.data_group_create_time #=> Time
+    #   resp.data_group.storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateDataGroup AWS API Documentation
+    #
+    # @overload create_data_group(params = {})
+    # @param [Hash] params ({})
+    def create_data_group(params = {}, options = {})
+      req = build_request(:create_data_group, params)
+      req.send_request(options)
+    end
+
     # Creates an RDS event notification subscription. This operation
     # requires a topic Amazon Resource Name (ARN) created by either the RDS
     # console, the SNS console, or the SNS API. To obtain an ARN with SNS,
@@ -9609,6 +10668,10 @@ module Aws::RDS
     # @option params [String] :description
     #   A description of the integration.
     #
+    # @option params [String] :data_rules
+    #   Data rules for the integration, provided as a JSON string. Data rules
+    #   define how data is processed for the integration.
+    #
     # @return [Types::Integration] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::Integration#source_arn #source_arn} => String
@@ -9619,10 +10682,14 @@ module Aws::RDS
     #   * {Types::Integration#additional_encryption_context #additional_encryption_context} => Hash&lt;String,String&gt;
     #   * {Types::Integration#status #status} => String
     #   * {Types::Integration#tags #tags} => Array&lt;Types::Tag&gt;
+    #   * {Types::Integration#error_message #error_message} => String
+    #   * {Types::Integration#integration_create_time #integration_create_time} => Time
     #   * {Types::Integration#data_filter #data_filter} => String
     #   * {Types::Integration#description #description} => String
+    #   * {Types::Integration#data_rules #data_rules} => String
     #   * {Types::Integration#create_time #create_time} => Time
     #   * {Types::Integration#errors #errors} => Array&lt;Types::IntegrationError&gt;
+    #   * {Types::Integration#statistics #statistics} => Types::IntegrationStatistics
     #
     #
     # @example Example: To create a zero-ETL integration
@@ -9666,6 +10733,7 @@ module Aws::RDS
     #     ],
     #     data_filter: "DataFilter",
     #     description: "IntegrationDescription",
+    #     data_rules: "DataRules",
     #   })
     #
     # @example Response structure
@@ -9681,12 +10749,19 @@ module Aws::RDS
     #   resp.tags #=> Array
     #   resp.tags[0].key #=> String
     #   resp.tags[0].value #=> String
+    #   resp.error_message #=> String
+    #   resp.integration_create_time #=> Time
     #   resp.data_filter #=> String
     #   resp.description #=> String
+    #   resp.data_rules #=> String
     #   resp.create_time #=> Time
     #   resp.errors #=> Array
     #   resp.errors[0].error_code #=> String
     #   resp.errors[0].error_message #=> String
+    #   resp.statistics.replication_lag_milliseconds #=> Integer
+    #   resp.statistics.tables_replicating #=> Integer
+    #   resp.statistics.tables_errored #=> Integer
+    #   resp.statistics.tables_dropped #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/CreateIntegration AWS API Documentation
     #
@@ -10208,6 +11283,128 @@ module Aws::RDS
       req.send_request(options)
     end
 
+    # Deletes a branch. Amazon RDS sets the status of the branch to
+    # `deleting` and deletes it asynchronously.
+    #
+    # You can't delete a branch that other branches were created from.
+    # Delete those branches first.
+    #
+    # @option params [required, String] :branch_name
+    #   The name or Amazon Resource Name (ARN) of the branch to delete. The
+    #   branch must belong to the DB cluster that you specify in
+    #   `DBClusterIdentifier`.
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * A branch name must contain from 1 to 63 alphanumeric characters or
+    #     hyphens, and start with a letter.
+    #
+    #   * A branch ARN must be the ARN of a branch in your Amazon Web Services
+    #     account and Amazon Web Services Region.
+    #
+    # @option params [required, String] :db_cluster_identifier
+    #   The name of the root DB cluster of the branch.
+    #
+    #   Constraints: Must match the name of an existing DB cluster.
+    #
+    # @return [Types::DeleteBranchResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteBranchResult#branch #branch} => Types::Branch
+    #
+    #
+    # @example Example: Example&ndash;To delete a branch of a DB cluster
+    #
+    #   # The following AWS CLI example deletes the branch my-branch of the DB cluster my-cluster.
+    #
+    #   resp = client.delete_branch({
+    #     branch_name: "my-branch", 
+    #     db_cluster_identifier: "my-cluster", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     branch: {
+    #       branch_arn: "arn:aws:rds:aa-example-1:111122223333:branch:br-0a1b2c3d4eEXAMPLE", 
+    #       branch_create_time: Time.parse("2026-12-02T17:20:20.629Z"), 
+    #       branch_expiry_time: Time.parse("2026-12-03T17:20:20.629Z"), 
+    #       branch_name: "my-branch", 
+    #       branch_resource_id: "br-0a1b2c3d4eEXAMPLE", 
+    #       db_cluster_parameter_group: "default.aurora-postgresql17", 
+    #       db_subnet_group: "default", 
+    #       endpoint: "0a1b2c3d4eEXAMPLE.branch.aa-example-1.rds.amazonaws.com", 
+    #       engine: "aurora-postgresql", 
+    #       engine_version: "17.9", 
+    #       iam_database_authentication_enabled: false, 
+    #       internet_access_gateway_enabled: false, 
+    #       port: 5432, 
+    #       root_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster", 
+    #       scaling_configuration: {
+    #         max_capacity: 16.0, 
+    #         seconds_until_auto_pause: 300, 
+    #       }, 
+    #       source_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster", 
+    #       status: "deleting", 
+    #       tag_list: [
+    #         {
+    #           key: "team", 
+    #           value: "dev", 
+    #         }, 
+    #       ], 
+    #       ttl_seconds: 86400, 
+    #       vpc_security_groups: [
+    #         {
+    #           status: "active", 
+    #           vpc_security_group_id: "sg-0a1b2c3d4eEXAMPLE", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_branch({
+    #     branch_name: "BranchSourceIdentifier", # required
+    #     db_cluster_identifier: "BranchSourceIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.branch.branch_arn #=> String
+    #   resp.branch.branch_create_time #=> Time
+    #   resp.branch.branch_expiry_time #=> Time
+    #   resp.branch.branch_name #=> String
+    #   resp.branch.branch_resource_id #=> String
+    #   resp.branch.db_cluster_parameter_group #=> String
+    #   resp.branch.db_subnet_group #=> String
+    #   resp.branch.endpoint #=> String
+    #   resp.branch.engine #=> String
+    #   resp.branch.engine_version #=> String
+    #   resp.branch.http_endpoint_enabled #=> Boolean
+    #   resp.branch.iam_database_authentication_enabled #=> Boolean
+    #   resp.branch.internet_access_gateway_enabled #=> Boolean
+    #   resp.branch.port #=> Integer
+    #   resp.branch.root_arn #=> String
+    #   resp.branch.scaling_configuration.max_capacity #=> Float
+    #   resp.branch.scaling_configuration.seconds_until_auto_pause #=> Integer
+    #   resp.branch.source_arn #=> String
+    #   resp.branch.status #=> String, one of "creating", "available", "deleting", "failed", "insufficient-capacity", "incompatible-network"
+    #   resp.branch.tag_list #=> Array
+    #   resp.branch.tag_list[0].key #=> String
+    #   resp.branch.tag_list[0].value #=> String
+    #   resp.branch.ttl_seconds #=> Integer
+    #   resp.branch.vpc_security_groups #=> Array
+    #   resp.branch.vpc_security_groups[0].vpc_security_group_id #=> String
+    #   resp.branch.vpc_security_groups[0].status #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteBranch AWS API Documentation
+    #
+    # @overload delete_branch(params = {})
+    # @param [Hash] params ({})
+    def delete_branch(params = {}, options = {})
+      req = build_request(:delete_branch, params)
+      req.send_request(options)
+    end
+
     # Deletes a custom engine version. To run this command, make sure you
     # meet the following prerequisites:
     #
@@ -10312,7 +11509,9 @@ module Aws::RDS
     #   * {Types::DBEngineVersion#supported_ca_certificate_identifiers #supported_ca_certificate_identifiers} => Array&lt;String&gt;
     #   * {Types::DBEngineVersion#supports_local_write_forwarding #supports_local_write_forwarding} => Boolean
     #   * {Types::DBEngineVersion#supports_integrations #supports_integrations} => Boolean
+    #   * {Types::DBEngineVersion#supports_data_groups #supports_data_groups} => Boolean
     #   * {Types::DBEngineVersion#serverless_v2_features_support #serverless_v2_features_support} => Types::ServerlessV2FeaturesSupport
+    #   * {Types::DBEngineVersion#supports_db_cluster_group #supports_db_cluster_group} => Boolean
     #
     # @example Request syntax with placeholder values
     #
@@ -10363,6 +11562,7 @@ module Aws::RDS
     #   resp.valid_upgrade_target[0].supports_limitless_database #=> Boolean
     #   resp.valid_upgrade_target[0].supports_local_write_forwarding #=> Boolean
     #   resp.valid_upgrade_target[0].supports_integrations #=> Boolean
+    #   resp.valid_upgrade_target[0].supports_data_groups #=> Boolean
     #   resp.supported_timezones #=> Array
     #   resp.supported_timezones[0].timezone_name #=> String
     #   resp.exportable_log_types #=> Array
@@ -10386,8 +11586,10 @@ module Aws::RDS
     #   resp.supported_ca_certificate_identifiers[0] #=> String
     #   resp.supports_local_write_forwarding #=> Boolean
     #   resp.supports_integrations #=> Boolean
+    #   resp.supports_data_groups #=> Boolean
     #   resp.serverless_v2_features_support.min_capacity #=> Float
     #   resp.serverless_v2_features_support.max_capacity #=> Float
+    #   resp.supports_db_cluster_group #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteCustomDBEngineVersion AWS API Documentation
     #
@@ -10406,6 +11608,10 @@ module Aws::RDS
     # If you're deleting a Multi-AZ DB cluster with read replicas, all
     # cluster members are terminated and read replicas are promoted to
     # standalone instances.
+    #
+    # To delete an Amazon Aurora DB cluster and all of its DB instances in a
+    # single call, set `DeleteDBInstances` to `true`. Otherwise, delete each
+    # DB instance in the DB cluster before you delete the DB cluster.
     #
     # For more information on Amazon Aurora, see [ What is Amazon
     # Aurora?][1] in the *Amazon Aurora User Guide*.
@@ -10466,6 +11672,49 @@ module Aws::RDS
     #   deleted, unless the Amazon Web Services Backup policy specifies a
     #   point-in-time restore rule.
     #
+    # @option params [Boolean] :delete_db_instances
+    #   Specifies whether to delete all DB instances in the DB cluster
+    #   together with the DB cluster. If you set this value to `true`, RDS
+    #   deletes every DB instance in the DB cluster and then deletes the DB
+    #   cluster. You don't need to call `DeleteDBInstance` for each DB
+    #   instance first. If you set this value to `false` or don't specify it,
+    #   RDS deletes the DB cluster only after you delete each of its DB
+    #   instances.
+    #
+    #   You must have permission to call `DeleteDBInstance` on every DB
+    #   instance in the DB cluster. If RDS can't delete a DB instance in the
+    #   DB cluster, the request fails and RDS doesn't delete the DB cluster
+    #   or any of its DB instances.
+    #
+    #   Constraints:
+    #
+    #   * You can't specify this parameter for a DB cluster that is a member
+    #     of an Aurora global database. Remove the DB cluster from the global
+    #     database first.
+    #
+    #   * You can't specify this parameter for an Aurora Limitless Database
+    #     DB cluster.
+    #
+    #   * Deletion protection must be turned off for the DB cluster.
+    #
+    #   * No DB instance in the DB cluster can be in the `deleting` state or
+    #     be switching over, be the blue DB instance of an active blue/green
+    #     deployment, or have an active zero-ETL integration.
+    #
+    #   * No DB instance in the DB cluster can be the source of an Aurora read
+    #     replica DB cluster, or have a read replica that is being created or
+    #     a cross-Region read replica that is being restored.
+    #
+    #   * The DB cluster can't be in the `stopping` state.
+    #
+    #   If the DB cluster doesn't contain any DB instances, RDS deletes the
+    #   DB cluster the same way as when you don't specify this parameter.
+    #
+    #   Default: `false`
+    #
+    #   Valid for Cluster Type: Aurora MySQL and Aurora PostgreSQL DB clusters
+    #   only
+    #
     # @return [Types::DeleteDBClusterResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::DeleteDBClusterResult#db_cluster #db_cluster} => Types::DBCluster
@@ -10499,6 +11748,88 @@ module Aws::RDS
     #     }, 
     #   }
     #
+    # @example Example: To delete a DB cluster and all of its DB instances
+    #
+    #   # The following example deletes the Aurora DB cluster named sample-cluster and all of the DB instances in it in a single
+    #   # call.
+    #
+    #   resp = client.delete_db_cluster({
+    #     db_cluster_identifier: "sample-cluster", 
+    #     delete_db_instances: true, 
+    #     skip_final_snapshot: true, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster: {
+    #       allocated_storage: 1, 
+    #       associated_roles: [
+    #       ], 
+    #       auto_minor_version_upgrade: true, 
+    #       availability_zones: [
+    #         "us-east-1a", 
+    #         "us-east-1d", 
+    #         "us-east-1c", 
+    #       ], 
+    #       backup_retention_period: 7, 
+    #       cluster_create_time: Time.parse("2026-10-24T05:19:14.105Z"), 
+    #       copy_tags_to_snapshot: false, 
+    #       cross_account_clone: false, 
+    #       db_cluster_arn: "arn:aws:rds:us-east-1:123456789012:cluster:sample-cluster", 
+    #       db_cluster_identifier: "sample-cluster", 
+    #       db_cluster_members: [
+    #         {
+    #           db_cluster_parameter_group_status: "in-sync", 
+    #           db_instance_identifier: "sample-cluster-instance-1", 
+    #           is_cluster_writer: true, 
+    #           promotion_tier: 1, 
+    #         }, 
+    #       ], 
+    #       db_cluster_parameter_group: "default.aurora-postgresql17", 
+    #       database_insights_mode: "standard", 
+    #       db_cluster_resource_id: "cluster-EXAMPLE123456789", 
+    #       deletion_protection: false, 
+    #       domain_memberships: [
+    #       ], 
+    #       earliest_restorable_time: Time.parse("2026-10-24T05:19:19.661Z"), 
+    #       endpoint: "sample-cluster.cluster-############.us-east-1.rds.amazonaws.com", 
+    #       engine: "aurora-postgresql", 
+    #       engine_lifecycle_support: "open-source-rds-extended-support", 
+    #       engine_mode: "provisioned", 
+    #       engine_version: "17.9", 
+    #       hosted_zone_id: "Z1RLNU0EXAMPLE", 
+    #       http_endpoint_enabled: false, 
+    #       iam_database_authentication_enabled: true, 
+    #       internet_access_gateway_enabled: true, 
+    #       latest_restorable_time: Time.parse("2026-10-24T05:19:19.661Z"), 
+    #       local_write_forwarding_status: "disabled", 
+    #       master_username: "postgres", 
+    #       multi_az: false, 
+    #       performance_insights_enabled: false, 
+    #       port: 5432, 
+    #       preferred_backup_window: "05:05-05:35", 
+    #       preferred_maintenance_window: "wed:09:32-wed:10:02", 
+    #       read_replica_identifiers: [
+    #       ], 
+    #       reader_endpoint: "sample-cluster.cluster-ro-############.us-east-1.rds.amazonaws.com", 
+    #       serverless_v2_platform_version: "4", 
+    #       serverless_v2_scaling_configuration: {
+    #         max_capacity: 16.0, 
+    #         min_capacity: 0.0, 
+    #         seconds_until_auto_pause: 300, 
+    #       }, 
+    #       status: "deleting", 
+    #       storage_encrypted: false, 
+    #       storage_encryption_type: "sse-rds", 
+    #       tag_list: [
+    #       ], 
+    #       upgrade_rollout_order: "second", 
+    #       vpc_networking_enabled: false, 
+    #       vpc_security_groups: [
+    #       ], 
+    #     }, 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.delete_db_cluster({
@@ -10506,6 +11837,7 @@ module Aws::RDS
     #     skip_final_snapshot: false,
     #     final_db_snapshot_identifier: "String",
     #     delete_automated_backups: false,
+    #     delete_db_instances: false,
     #   })
     #
     # @example Response structure
@@ -10590,6 +11922,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -10656,6 +11990,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBCluster AWS API Documentation
     #
@@ -10718,6 +12056,7 @@ module Aws::RDS
     #   resp.db_cluster_automated_backup.tag_list #=> Array
     #   resp.db_cluster_automated_backup.tag_list[0].key #=> String
     #   resp.db_cluster_automated_backup.tag_list[0].value #=> String
+    #   resp.db_cluster_automated_backup.custom_data_group_present #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterAutomatedBackup AWS API Documentation
     #
@@ -10807,6 +12146,279 @@ module Aws::RDS
     # @param [Hash] params ({})
     def delete_db_cluster_endpoint(params = {}, options = {})
       req = build_request(:delete_db_cluster_endpoint, params)
+      req.send_request(options)
+    end
+
+    # Deletes a DB cluster group. You can't delete a DB cluster group that
+    # has deletion protection enabled.
+    #
+    # Remove all DB clusters from the DB cluster group with
+    # `RemoveDBClusterFromDBClusterGroup` before you delete it.
+    #
+    # @option params [required, String] :db_cluster_group_identifier
+    #   The identifier of the DB cluster group to delete.
+    #
+    # @option params [Boolean] :delete_automated_backups
+    #   Specifies whether to remove the automated backups of the DB cluster
+    #   group immediately after you delete the DB cluster group. If you keep
+    #   them, Amazon RDS retains them and you can restore from them with
+    #   `RestoreDBClusterGroupToPointInTime`.
+    #
+    #   The default is to remove the automated backups immediately after the
+    #   DB cluster group is deleted.
+    #
+    # @return [Types::DeleteDBClusterGroupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteDBClusterGroupResult#db_cluster_group #db_cluster_group} => Types::DBClusterGroup
+    #
+    #
+    # @example Example: To delete a DB cluster group
+    #
+    #   # The following example deletes a DB cluster group that has no member DB clusters and keeps its automated backups.
+    #
+    #   resp = client.delete_db_cluster_group({
+    #     db_cluster_group_identifier: "mydbclustergroup", 
+    #     delete_automated_backups: false, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group: {
+    #       backup_retention_period: 7, 
+    #       copy_tags_to_snapshot: false, 
+    #       db_cluster_group_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_create_time: Time.parse("2026-11-30T18:11:06.854Z"), 
+    #       db_cluster_group_identifier: "mydbclustergroup", 
+    #       db_cluster_group_members: [
+    #       ], 
+    #       db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #       deletion_protection: false, 
+    #       earliest_restorable_time: Time.parse("2026-11-30T18:19:40.926Z"), 
+    #       engine: "aurora-mysql", 
+    #       latest_restorable_time: Time.parse("2026-12-01T09:05:12.000Z"), 
+    #       preferred_backup_window: "03:00-03:30", 
+    #       preferred_maintenance_window: "Sun:05:00-Sun:05:30", 
+    #       routing_enabled: false, 
+    #       status: "deleting", 
+    #       tag_list: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_db_cluster_group({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier", # required
+    #     delete_automated_backups: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group.db_cluster_group_identifier #=> String
+    #   resp.db_cluster_group.db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_group.db_cluster_group_arn #=> String
+    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_group.engine #=> String
+    #   resp.db_cluster_group.min_engine_version #=> String
+    #   resp.db_cluster_group.max_engine_version #=> String
+    #   resp.db_cluster_group.pending_modified_values.engine_version #=> String
+    #   resp.db_cluster_group.preferred_maintenance_window #=> String
+    #   resp.db_cluster_group.copy_tags_to_snapshot #=> Boolean
+    #   resp.db_cluster_group.preferred_backup_window #=> String
+    #   resp.db_cluster_group.backup_retention_period #=> Integer
+    #   resp.db_cluster_group.earliest_restorable_time #=> Time
+    #   resp.db_cluster_group.latest_restorable_time #=> Time
+    #   resp.db_cluster_group.db_cluster_group_create_time #=> Time
+    #   resp.db_cluster_group.deletion_protection #=> Boolean
+    #   resp.db_cluster_group.routing_enabled #=> Boolean
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_subnet_ids #=> Array
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_subnet_ids[0] #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_security_group_ids #=> Array
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_security_group_ids[0] #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.network_type #=> String, one of "IPV4", "IPV6", "DUAL"
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.status #=> String, one of "available", "modifying", "incompatible-network", "insufficient-resource-limits", "creating", "deleting"
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.endpoint #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.reader_endpoint #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.port #=> Integer
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_id #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.parameters #=> Hash
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.parameters["String"] #=> String
+    #   resp.db_cluster_group.tag_list #=> Array
+    #   resp.db_cluster_group.tag_list[0].key #=> String
+    #   resp.db_cluster_group.tag_list[0].value #=> String
+    #   resp.db_cluster_group.db_cluster_group_members #=> Array
+    #   resp.db_cluster_group.db_cluster_group_members[0].db_cluster_arn #=> String
+    #   resp.db_cluster_group.admin_username #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroup AWS API Documentation
+    #
+    # @overload delete_db_cluster_group(params = {})
+    # @param [Hash] params ({})
+    def delete_db_cluster_group(params = {}, options = {})
+      req = build_request(:delete_db_cluster_group, params)
+      req.send_request(options)
+    end
+
+    # Deletes the automated backups of a DB cluster group.
+    #
+    # @option params [required, String] :db_cluster_group_resource_id
+    #   The resource ID of the DB cluster group whose automated backups you
+    #   want to delete. The resource ID identifies the backups even after the
+    #   DB cluster group is deleted.
+    #
+    # @return [Types::DeleteDBClusterGroupAutomatedBackupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteDBClusterGroupAutomatedBackupResult#db_cluster_group_automated_backup #db_cluster_group_automated_backup} => Types::DBClusterGroupAutomatedBackup
+    #
+    #
+    # @example Example: To delete the retained automated backups of a deleted DB cluster group
+    #
+    #   # The following example deletes the automated backups that Amazon RDS kept after you deleted their DB cluster group.
+    #
+    #   resp = client.delete_db_cluster_group_automated_backup({
+    #     db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group_automated_backup: {
+    #       db_cluster_group_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_automated_backup_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group-auto-backup:cgab-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_identifier: "mydbclustergroup", 
+    #       db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #       engine: "aurora-mysql", 
+    #       region: "aa-example-1", 
+    #       restore_window: {
+    #         earliest_time: Time.parse("2026-11-30T18:19:40.926Z"), 
+    #         latest_time: Time.parse("2026-12-01T09:05:12.000Z"), 
+    #       }, 
+    #       status: "deleting", 
+    #       tag_list: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_db_cluster_group_automated_backup({
+    #     db_cluster_group_resource_id: "DBClusterGroupResourceId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group_automated_backup.engine #=> String, one of "aurora-postgresql", "aurora-mysql"
+    #   resp.db_cluster_group_automated_backup.db_cluster_group_automated_backup_arn #=> String
+    #   resp.db_cluster_group_automated_backup.db_cluster_group_arn #=> String
+    #   resp.db_cluster_group_automated_backup.db_cluster_group_identifier #=> String
+    #   resp.db_cluster_group_automated_backup.db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_group_automated_backup.restore_window.earliest_time #=> Time
+    #   resp.db_cluster_group_automated_backup.restore_window.latest_time #=> Time
+    #   resp.db_cluster_group_automated_backup.region #=> String
+    #   resp.db_cluster_group_automated_backup.status #=> String, one of "active", "retained", "deleting", "creating"
+    #   resp.db_cluster_group_automated_backup.backup_retention_period #=> Integer
+    #   resp.db_cluster_group_automated_backup.preferred_backup_window #=> String
+    #   resp.db_cluster_group_automated_backup.db_cluster_group_create_time #=> Time
+    #   resp.db_cluster_group_automated_backup.tag_list #=> Array
+    #   resp.db_cluster_group_automated_backup.tag_list[0].key #=> String
+    #   resp.db_cluster_group_automated_backup.tag_list[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupAutomatedBackup AWS API Documentation
+    #
+    # @overload delete_db_cluster_group_automated_backup(params = {})
+    # @param [Hash] params ({})
+    def delete_db_cluster_group_automated_backup(params = {}, options = {})
+      req = build_request(:delete_db_cluster_group_automated_backup, params)
+      req.send_request(options)
+    end
+
+    # Deletes a DB cluster group snapshot.
+    #
+    # @option params [required, String] :db_cluster_group_snapshot_identifier
+    #   The identifier of the DB cluster group snapshot to delete.
+    #
+    # @return [Types::DeleteDBClusterGroupSnapshotResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteDBClusterGroupSnapshotResult#db_cluster_group_snapshot #db_cluster_group_snapshot} => Types::DBClusterGroupSnapshot
+    #
+    #
+    # @example Example: To delete a DB cluster group snapshot
+    #
+    #   # The following example deletes a manual DB cluster group snapshot.
+    #
+    #   resp = client.delete_db_cluster_group_snapshot({
+    #     db_cluster_group_snapshot_identifier: "mydbclustergroup-snapshot", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group_snapshot: {
+    #       db_cluster_group_identifier: "mydbclustergroup", 
+    #       db_cluster_group_member_snapshots: [
+    #         {
+    #           db_cluster_identifier: "mydbcluster1", 
+    #           db_cluster_resource_id: "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY1", 
+    #           engine_version: "8.4.mysql_aurora.8.4.900", 
+    #           kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #           storage_encryption_type: "sse-kms", 
+    #         }, 
+    #         {
+    #           db_cluster_identifier: "mydbcluster2", 
+    #           db_cluster_resource_id: "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY2", 
+    #           engine_version: "8.4.mysql_aurora.8.4.900", 
+    #           kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #           storage_encryption_type: "sse-kms", 
+    #         }, 
+    #       ], 
+    #       db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_snapshot_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group-snapshot:clustergroupsnapshot-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_snapshot_identifier: "mydbclustergroup-snapshot", 
+    #       engine: "aurora-mysql", 
+    #       preferred_backup_window: "03:00-03:30", 
+    #       snapshot_create_time: Time.parse("2026-11-30T20:54:14.648Z"), 
+    #       snapshot_database_time: Time.parse("2026-11-30T20:50:00.000Z"), 
+    #       snapshot_type: "manual", 
+    #       status: "deleting", 
+    #       tag_list: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_db_cluster_group_snapshot({
+    #     db_cluster_group_snapshot_identifier: "DBClusterGroupSnapshotIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group_snapshot.db_cluster_group_snapshot_identifier #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_identifier #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_snapshot_arn #=> String
+    #   resp.db_cluster_group_snapshot.snapshot_type #=> String, one of "manual", "automated", "awsbackup"
+    #   resp.db_cluster_group_snapshot.snapshot_create_time #=> Time
+    #   resp.db_cluster_group_snapshot.engine #=> String, one of "aurora-postgresql", "aurora-mysql"
+    #   resp.db_cluster_group_snapshot.status #=> String, one of "available", "creating", "deleting", "failed"
+    #   resp.db_cluster_group_snapshot.snapshot_database_time #=> Time
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots #=> Array
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots[0].db_cluster_identifier #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots[0].db_cluster_resource_id #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots[0].kms_key_id #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots[0].engine_version #=> String
+    #   resp.db_cluster_group_snapshot.db_cluster_group_member_snapshots[0].storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #   resp.db_cluster_group_snapshot.backup_retention_period #=> Integer
+    #   resp.db_cluster_group_snapshot.preferred_backup_window #=> String
+    #   resp.db_cluster_group_snapshot.admin_username #=> String
+    #   resp.db_cluster_group_snapshot.tag_list #=> Array
+    #   resp.db_cluster_group_snapshot.tag_list[0].key #=> String
+    #   resp.db_cluster_group_snapshot.tag_list[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterGroupSnapshot AWS API Documentation
+    #
+    # @overload delete_db_cluster_group_snapshot(params = {})
+    # @param [Hash] params ({})
+    def delete_db_cluster_group_snapshot(params = {}, options = {})
+      req = build_request(:delete_db_cluster_group_snapshot, params)
       req.send_request(options)
     end
 
@@ -10967,6 +12579,7 @@ module Aws::RDS
     #   resp.db_cluster_snapshot.storage_throughput #=> Integer
     #   resp.db_cluster_snapshot.db_cluster_resource_id #=> String
     #   resp.db_cluster_snapshot.db_system_id #=> String
+    #   resp.db_cluster_snapshot.custom_data_group_present #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBClusterSnapshot AWS API Documentation
     #
@@ -11115,6 +12728,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -11292,6 +12907,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDBInstance AWS API Documentation
     #
@@ -11845,6 +13461,58 @@ module Aws::RDS
       req.send_request(options)
     end
 
+    # Deletes a data group. Before you delete a data group, drop the
+    # databases in it.
+    #
+    # You can delete a data group only when its status is `active`,
+    # `create-failed`, or `inaccessible-encryption-credentials`.
+    #
+    # @option params [required, String] :data_group_identifier
+    #   The data group to delete. You can specify:
+    #
+    #   * The data group identifier.
+    #
+    #   * The data group ARN.
+    #
+    # @return [Types::DeleteDataGroupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteDataGroupResult#data_group #data_group} => Types::DataGroup
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_data_group({
+    #     data_group_identifier: "DataGroupIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.data_group.db_cluster_identifier #=> String
+    #   resp.data_group.target_db_cluster_identifier #=> String
+    #   resp.data_group.data_group_name #=> String
+    #   resp.data_group.data_group_identifier #=> String
+    #   resp.data_group.data_group_arn #=> String
+    #   resp.data_group.kms_key_id #=> String
+    #   resp.data_group.additional_encryption_context #=> Hash
+    #   resp.data_group.additional_encryption_context["String"] #=> String
+    #   resp.data_group.status #=> String, one of "creating", "create-failed", "active", "inaccessible-encryption-credentials", "preparing-for-move", "cancelling-move", "ready-to-move", "move-in-progress", "deleting", "restoring", "modifying"
+    #   resp.data_group.endpoint #=> String
+    #   resp.data_group.reader_endpoint #=> String
+    #   resp.data_group.hosted_zone_id #=> String
+    #   resp.data_group.tag_list #=> Array
+    #   resp.data_group.tag_list[0].key #=> String
+    #   resp.data_group.tag_list[0].value #=> String
+    #   resp.data_group.data_group_create_time #=> Time
+    #   resp.data_group.storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteDataGroup AWS API Documentation
+    #
+    # @overload delete_data_group(params = {})
+    # @param [Hash] params ({})
+    def delete_data_group(params = {}, options = {})
+      req = build_request(:delete_data_group, params)
+      req.send_request(options)
+    end
+
     # Deletes an RDS event notification subscription.
     #
     # @option params [required, String] :subscription_name
@@ -12013,10 +13681,14 @@ module Aws::RDS
     #   * {Types::Integration#additional_encryption_context #additional_encryption_context} => Hash&lt;String,String&gt;
     #   * {Types::Integration#status #status} => String
     #   * {Types::Integration#tags #tags} => Array&lt;Types::Tag&gt;
+    #   * {Types::Integration#error_message #error_message} => String
+    #   * {Types::Integration#integration_create_time #integration_create_time} => Time
     #   * {Types::Integration#data_filter #data_filter} => String
     #   * {Types::Integration#description #description} => String
+    #   * {Types::Integration#data_rules #data_rules} => String
     #   * {Types::Integration#create_time #create_time} => Time
     #   * {Types::Integration#errors #errors} => Array&lt;Types::IntegrationError&gt;
+    #   * {Types::Integration#statistics #statistics} => Types::IntegrationStatistics
     #
     #
     # @example Example: To delete a zero-ETL integration
@@ -12059,12 +13731,19 @@ module Aws::RDS
     #   resp.tags #=> Array
     #   resp.tags[0].key #=> String
     #   resp.tags[0].value #=> String
+    #   resp.error_message #=> String
+    #   resp.integration_create_time #=> Time
     #   resp.data_filter #=> String
     #   resp.description #=> String
+    #   resp.data_rules #=> String
     #   resp.create_time #=> Time
     #   resp.errors #=> Array
     #   resp.errors[0].error_code #=> String
     #   resp.errors[0].error_message #=> String
+    #   resp.statistics.replication_lag_milliseconds #=> Integer
+    #   resp.statistics.tables_replicating #=> Integer
+    #   resp.statistics.tables_errored #=> Integer
+    #   resp.statistics.tables_dropped #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DeleteIntegration AWS API Documentation
     #
@@ -12666,6 +14345,181 @@ module Aws::RDS
       req.send_request(options)
     end
 
+    # Describes branches. You can describe one branch, the branches of a DB
+    # cluster, or all of your branches in the Amazon Web Services Region.
+    #
+    # Results are paginated. If more results are available, the response
+    # includes a `Marker`. To get the next page, call `DescribeBranches`
+    # again with that `Marker`.
+    #
+    # @option params [String] :branch_name
+    #   The branch to describe. If you specify it, the response includes only
+    #   that branch.
+    #
+    #   Specify either the Amazon Resource Name (ARN) of the branch, or the
+    #   name of the branch together with `DBClusterIdentifier`.
+    #
+    #   The following constraints apply to this parameter:
+    #
+    #   * A branch name must contain from 1 to 63 alphanumeric characters or
+    #     hyphens, and start with a letter.
+    #
+    #   * A branch ARN must be the ARN of a branch in your Amazon Web Services
+    #     account and Amazon Web Services Region.
+    #
+    # @option params [String] :db_cluster_identifier
+    #   The name or Amazon Resource Name (ARN) of a root DB cluster. If you
+    #   specify it, the response includes only branches of that DB cluster.
+    #
+    #   Constraints: A DB cluster ARN must be the ARN of a DB cluster in your
+    #   Amazon Web Services account and Amazon Web Services Region.
+    #
+    # @option params [Array<Types::Filter>] :filters
+    #   A filter that specifies one or more branches to describe.
+    #
+    #   Supported Filters:
+    #
+    #   * `root-db-cluster-identifier` – Accepts DB cluster names and DB
+    #     cluster Amazon Resource Names (ARNs). The results list only includes
+    #     branches of these DB clusters.
+    #
+    #   * `source-branch` – Accepts branch names and branch ARNs. The results
+    #     list only includes branches created from these branches.
+    #
+    #   * `status` – Accepts branch statuses. The results list only includes
+    #     branches with these statuses. For the valid values, see `Status` in
+    #     `Branch`.
+    #
+    #   Each filter accepts up to 100 values.
+    #
+    # @option params [String] :marker
+    #   An optional pagination token from a previous `DescribeBranches`
+    #   response. If you specify it, the response includes only records beyond
+    #   the marker, up to the value that you specify in `MaxRecords`.
+    #
+    # @option params [Integer] :max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the `MaxRecords` value that you specify, the
+    #   response includes a pagination token called a marker that you can use
+    #   to retrieve the remaining results.
+    #
+    #   Default: 100
+    #
+    #   Constraints: Minimum 20, maximum 100
+    #
+    # @return [Types::DescribeBranchesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeBranchesResponse#branches #branches} => Array&lt;Types::Branch&gt;
+    #   * {Types::DescribeBranchesResponse#marker #marker} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example&ndash;To describe a branch of a DB cluster
+    #
+    #   # The following AWS CLI example describes the branch my-branch of the DB cluster my-cluster.
+    #
+    #   resp = client.describe_branches({
+    #     branch_name: "my-branch", 
+    #     db_cluster_identifier: "my-cluster", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     branches: [
+    #       {
+    #         branch_arn: "arn:aws:rds:aa-example-1:111122223333:branch:br-0a1b2c3d4eEXAMPLE", 
+    #         branch_create_time: Time.parse("2026-12-02T17:20:20.629Z"), 
+    #         branch_expiry_time: Time.parse("2026-12-03T17:20:20.629Z"), 
+    #         branch_name: "my-branch", 
+    #         branch_resource_id: "br-0a1b2c3d4eEXAMPLE", 
+    #         db_cluster_parameter_group: "default.aurora-postgresql17", 
+    #         db_subnet_group: "default", 
+    #         endpoint: "0a1b2c3d4eEXAMPLE.branch.aa-example-1.rds.amazonaws.com", 
+    #         engine: "aurora-postgresql", 
+    #         engine_version: "17.9", 
+    #         iam_database_authentication_enabled: false, 
+    #         internet_access_gateway_enabled: false, 
+    #         port: 5432, 
+    #         root_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster", 
+    #         scaling_configuration: {
+    #           max_capacity: 16.0, 
+    #           seconds_until_auto_pause: 300, 
+    #         }, 
+    #         source_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster", 
+    #         status: "available", 
+    #         tag_list: [
+    #           {
+    #             key: "team", 
+    #             value: "dev", 
+    #           }, 
+    #         ], 
+    #         ttl_seconds: 86400, 
+    #         vpc_security_groups: [
+    #           {
+    #             status: "active", 
+    #             vpc_security_group_id: "sg-0a1b2c3d4eEXAMPLE", 
+    #           }, 
+    #         ], 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_branches({
+    #     branch_name: "BranchSourceIdentifier",
+    #     db_cluster_identifier: "BranchSourceIdentifier",
+    #     filters: [
+    #       {
+    #         name: "String", # required
+    #         values: ["String"], # required
+    #       },
+    #     ],
+    #     marker: "Marker",
+    #     max_records: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.branches #=> Array
+    #   resp.branches[0].branch_arn #=> String
+    #   resp.branches[0].branch_create_time #=> Time
+    #   resp.branches[0].branch_expiry_time #=> Time
+    #   resp.branches[0].branch_name #=> String
+    #   resp.branches[0].branch_resource_id #=> String
+    #   resp.branches[0].db_cluster_parameter_group #=> String
+    #   resp.branches[0].db_subnet_group #=> String
+    #   resp.branches[0].endpoint #=> String
+    #   resp.branches[0].engine #=> String
+    #   resp.branches[0].engine_version #=> String
+    #   resp.branches[0].http_endpoint_enabled #=> Boolean
+    #   resp.branches[0].iam_database_authentication_enabled #=> Boolean
+    #   resp.branches[0].internet_access_gateway_enabled #=> Boolean
+    #   resp.branches[0].port #=> Integer
+    #   resp.branches[0].root_arn #=> String
+    #   resp.branches[0].scaling_configuration.max_capacity #=> Float
+    #   resp.branches[0].scaling_configuration.seconds_until_auto_pause #=> Integer
+    #   resp.branches[0].source_arn #=> String
+    #   resp.branches[0].status #=> String, one of "creating", "available", "deleting", "failed", "insufficient-capacity", "incompatible-network"
+    #   resp.branches[0].tag_list #=> Array
+    #   resp.branches[0].tag_list[0].key #=> String
+    #   resp.branches[0].tag_list[0].value #=> String
+    #   resp.branches[0].ttl_seconds #=> Integer
+    #   resp.branches[0].vpc_security_groups #=> Array
+    #   resp.branches[0].vpc_security_groups[0].vpc_security_group_id #=> String
+    #   resp.branches[0].vpc_security_groups[0].status #=> String
+    #   resp.marker #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeBranches AWS API Documentation
+    #
+    # @overload describe_branches(params = {})
+    # @param [Hash] params ({})
+    def describe_branches(params = {}, options = {})
+      req = build_request(:describe_branches, params)
+      req.send_request(options)
+    end
+
     # Lists the set of certificate authority (CA) certificates provided by
     # Amazon RDS for this Amazon Web Services account.
     #
@@ -13126,6 +14980,7 @@ module Aws::RDS
     #   resp.db_cluster_automated_backups[0].tag_list #=> Array
     #   resp.db_cluster_automated_backups[0].tag_list[0].key #=> String
     #   resp.db_cluster_automated_backups[0].tag_list[0].value #=> String
+    #   resp.db_cluster_automated_backups[0].custom_data_group_present #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterAutomatedBackups AWS API Documentation
     #
@@ -13439,6 +15294,554 @@ module Aws::RDS
     # @param [Hash] params ({})
     def describe_db_cluster_endpoints(params = {}, options = {})
       req = build_request(:describe_db_cluster_endpoints, params)
+      req.send_request(options)
+    end
+
+    # Returns the DB clusters that were members of a DB cluster group at a
+    # specified point in time, from the automated backups of the DB cluster
+    # group, and the time interval during which each DB cluster was a
+    # member. Use this operation to find the DB clusters that you can
+    # restore to that point in time.
+    #
+    # You must specify `RestoreToTime`, and either
+    # `DBClusterGroupIdentifier` or `DBClusterGroupResourceId`.
+    #
+    # @option params [String] :db_cluster_group_identifier
+    #   The identifier of the DB cluster group.
+    #
+    # @option params [String] :db_cluster_group_resource_id
+    #   The resource ID of the DB cluster group. Use the resource ID for a DB
+    #   cluster group that was deleted.
+    #
+    # @option params [String] :db_cluster_resource_id
+    #   The resource ID of a DB cluster. If you specify it, Amazon RDS returns
+    #   only the backup members for that DB cluster.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :restore_to_time
+    #   The point in time for which to list the member DB clusters, in
+    #   Universal Coordinated Time (UTC). Amazon RDS returns the DB clusters
+    #   that were members of the DB cluster group at that time.
+    #
+    #   This parameter is required.
+    #
+    #   Constraints: Must be within the restore window of the automated
+    #   backups of the DB cluster group.
+    #
+    # @option params [Integer] :max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: If you don't specify this parameter, the response includes
+    #   up to 100 records.
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #
+    # @option params [String] :marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDBClusterGroupAutomatedBackupMembers` request. If this
+    #   parameter is specified, the response includes only records beyond the
+    #   marker, up to the value specified by `MaxRecords`.
+    #
+    # @return [Types::DescribeDBClusterGroupAutomatedBackupMembersResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeDBClusterGroupAutomatedBackupMembersResponse#db_cluster_group_automated_backup_members #db_cluster_group_automated_backup_members} => Array&lt;Types::DBClusterGroupAutomatedBackupMember&gt;
+    #   * {Types::DescribeDBClusterGroupAutomatedBackupMembersResponse#marker #marker} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To list the member DB clusters of a DB cluster group at a point in time
+    #
+    #   # The following example lists the DB clusters that were members of a DB cluster group at the specified time, from its
+    #   # automated backups.
+    #
+    #   resp = client.describe_db_cluster_group_automated_backup_members({
+    #     db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #     restore_to_time: Time.parse("2026-12-01T09:00:00.000Z"), 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group_automated_backup_members: [
+    #       {
+    #         db_cluster_identifier: "mydbcluster1", 
+    #         db_cluster_resource_id: "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY1", 
+    #         enable_iam_database_authentication: false, 
+    #         engine_version: "8.4.mysql_aurora.8.4.900", 
+    #         kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #       }, 
+    #       {
+    #         db_cluster_identifier: "mydbcluster2", 
+    #         db_cluster_resource_id: "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY2", 
+    #         enable_iam_database_authentication: false, 
+    #         engine_version: "8.4.mysql_aurora.8.4.900", 
+    #         kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_db_cluster_group_automated_backup_members({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier",
+    #     db_cluster_group_resource_id: "DBClusterGroupResourceId",
+    #     db_cluster_resource_id: "DBClusterResourceId",
+    #     restore_to_time: Time.now,
+    #     max_records: 1,
+    #     marker: "DBClusterGroupMarker",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group_automated_backup_members #=> Array
+    #   resp.db_cluster_group_automated_backup_members[0].db_cluster_identifier #=> String
+    #   resp.db_cluster_group_automated_backup_members[0].db_cluster_resource_id #=> String
+    #   resp.db_cluster_group_automated_backup_members[0].kms_key_id #=> String
+    #   resp.db_cluster_group_automated_backup_members[0].storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #   resp.db_cluster_group_automated_backup_members[0].enable_iam_database_authentication #=> Boolean
+    #   resp.db_cluster_group_automated_backup_members[0].engine_version #=> String
+    #   resp.db_cluster_group_automated_backup_members[0].membership_interval.start #=> Time
+    #   resp.db_cluster_group_automated_backup_members[0].membership_interval.end #=> Time
+    #   resp.marker #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackupMembers AWS API Documentation
+    #
+    # @overload describe_db_cluster_group_automated_backup_members(params = {})
+    # @param [Hash] params ({})
+    def describe_db_cluster_group_automated_backup_members(params = {}, options = {})
+      req = build_request(:describe_db_cluster_group_automated_backup_members, params)
+      req.send_request(options)
+    end
+
+    # Returns the automated backups of DB cluster groups, including retained
+    # automated backups of deleted DB cluster groups.
+    #
+    # @option params [String] :db_cluster_group_identifier
+    #   The user-supplied identifier of the DB cluster group. If you specify
+    #   it, Amazon RDS returns the automated backups of DB cluster groups with
+    #   this identifier, including retained automated backups of deleted DB
+    #   cluster groups.
+    #
+    #   You can't specify both `DBClusterGroupIdentifier` and
+    #   `DBClusterGroupResourceId`.
+    #
+    # @option params [String] :db_cluster_group_resource_id
+    #   The resource ID of the DB cluster group. Use the resource ID for a DB
+    #   cluster group that was deleted.
+    #
+    # @option params [Array<Types::Filter>] :filters
+    #   A filter that specifies one or more automated backups to describe.
+    #
+    # @option params [Integer] :max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: If you don't specify this parameter, the response includes
+    #   up to 100 records.
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #
+    # @option params [String] :marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDBClusterGroupAutomatedBackups` request. If this parameter is
+    #   specified, the response includes only records beyond the marker, up to
+    #   the value specified by `MaxRecords`.
+    #
+    # @return [Types::DescribeDBClusterGroupAutomatedBackupsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeDBClusterGroupAutomatedBackupsResponse#db_cluster_group_automated_backups #db_cluster_group_automated_backups} => Array&lt;Types::DBClusterGroupAutomatedBackup&gt;
+    #   * {Types::DescribeDBClusterGroupAutomatedBackupsResponse#marker #marker} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To describe the automated backups of a DB cluster group
+    #
+    #   # The following example retrieves the automated backups of a DB cluster group, including the time range you can restore
+    #   # to.
+    #
+    #   resp = client.describe_db_cluster_group_automated_backups({
+    #     db_cluster_group_identifier: "mydbclustergroup", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group_automated_backups: [
+    #       {
+    #         db_cluster_group_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef", 
+    #         db_cluster_group_automated_backup_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group-auto-backup:cgab-0123456789abcdef0123456789abcdef", 
+    #         db_cluster_group_identifier: "mydbclustergroup", 
+    #         db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #         engine: "aurora-mysql", 
+    #         region: "aa-example-1", 
+    #         restore_window: {
+    #           earliest_time: Time.parse("2026-11-30T18:19:40.926Z"), 
+    #           latest_time: Time.parse("2026-12-01T09:05:12.000Z"), 
+    #         }, 
+    #         status: "active", 
+    #         tag_list: [
+    #         ], 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_db_cluster_group_automated_backups({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier",
+    #     db_cluster_group_resource_id: "DBClusterGroupResourceId",
+    #     filters: [
+    #       {
+    #         name: "String", # required
+    #         values: ["String"], # required
+    #       },
+    #     ],
+    #     max_records: 1,
+    #     marker: "DBClusterGroupMarker",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group_automated_backups #=> Array
+    #   resp.db_cluster_group_automated_backups[0].engine #=> String, one of "aurora-postgresql", "aurora-mysql"
+    #   resp.db_cluster_group_automated_backups[0].db_cluster_group_automated_backup_arn #=> String
+    #   resp.db_cluster_group_automated_backups[0].db_cluster_group_arn #=> String
+    #   resp.db_cluster_group_automated_backups[0].db_cluster_group_identifier #=> String
+    #   resp.db_cluster_group_automated_backups[0].db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_group_automated_backups[0].restore_window.earliest_time #=> Time
+    #   resp.db_cluster_group_automated_backups[0].restore_window.latest_time #=> Time
+    #   resp.db_cluster_group_automated_backups[0].region #=> String
+    #   resp.db_cluster_group_automated_backups[0].status #=> String, one of "active", "retained", "deleting", "creating"
+    #   resp.db_cluster_group_automated_backups[0].backup_retention_period #=> Integer
+    #   resp.db_cluster_group_automated_backups[0].preferred_backup_window #=> String
+    #   resp.db_cluster_group_automated_backups[0].db_cluster_group_create_time #=> Time
+    #   resp.db_cluster_group_automated_backups[0].tag_list #=> Array
+    #   resp.db_cluster_group_automated_backups[0].tag_list[0].key #=> String
+    #   resp.db_cluster_group_automated_backups[0].tag_list[0].value #=> String
+    #   resp.marker #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupAutomatedBackups AWS API Documentation
+    #
+    # @overload describe_db_cluster_group_automated_backups(params = {})
+    # @param [Hash] params ({})
+    def describe_db_cluster_group_automated_backups(params = {}, options = {})
+      req = build_request(:describe_db_cluster_group_automated_backups, params)
+      req.send_request(options)
+    end
+
+    # Returns information about DB cluster group snapshots.
+    #
+    # @option params [String] :db_cluster_group_identifier
+    #   The identifier of a DB cluster group. If you specify it, Amazon RDS
+    #   returns only snapshots of that DB cluster group.
+    #
+    # @option params [String] :db_cluster_group_snapshot_identifier
+    #   The identifier of a DB cluster group snapshot. If you specify it,
+    #   Amazon RDS returns only information about that snapshot.
+    #
+    # @option params [String] :snapshot_type
+    #   The type of DB cluster group snapshots to return.
+    #
+    #   Valid Values:
+    #
+    #   * `manual` - Snapshots that you created.
+    #
+    #   * `automated` - Snapshots that Amazon RDS created as automated
+    #     backups.
+    #
+    #   * `awsbackup` - Snapshots that Amazon Web Services Backup created.
+    #
+    # @option params [Integer] :max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: If you don't specify this parameter, the response includes
+    #   up to 100 records.
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #
+    # @option params [String] :marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDBClusterGroupSnapshots` request. If this parameter is
+    #   specified, the response includes only records beyond the marker, up to
+    #   the value specified by `MaxRecords`.
+    #
+    # @option params [Array<Types::Filter>] :filters
+    #   A filter that specifies one or more DB cluster group snapshots to
+    #   describe.
+    #
+    # @return [Types::DescribeDBClusterGroupSnapshotsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeDBClusterGroupSnapshotsResponse#db_cluster_group_snapshots #db_cluster_group_snapshots} => Array&lt;Types::DBClusterGroupSnapshot&gt;
+    #   * {Types::DescribeDBClusterGroupSnapshotsResponse#marker #marker} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To describe the manual snapshots of a DB cluster group
+    #
+    #   # The following example retrieves the manual snapshots of a DB cluster group.
+    #
+    #   resp = client.describe_db_cluster_group_snapshots({
+    #     db_cluster_group_identifier: "mydbclustergroup", 
+    #     snapshot_type: "manual", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group_snapshots: [
+    #       {
+    #         db_cluster_group_identifier: "mydbclustergroup", 
+    #         db_cluster_group_member_snapshots: [
+    #           {
+    #             db_cluster_identifier: "mydbcluster1", 
+    #             db_cluster_resource_id: "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY1", 
+    #             engine_version: "8.4.mysql_aurora.8.4.900", 
+    #             kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #             storage_encryption_type: "sse-kms", 
+    #           }, 
+    #           {
+    #             db_cluster_identifier: "mydbcluster2", 
+    #             db_cluster_resource_id: "cluster-ABCDEFGHIJKLMNOPQRSTUVWXY2", 
+    #             engine_version: "8.4.mysql_aurora.8.4.900", 
+    #             kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #             storage_encryption_type: "sse-kms", 
+    #           }, 
+    #         ], 
+    #         db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #         db_cluster_group_snapshot_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group-snapshot:clustergroupsnapshot-0123456789abcdef0123456789abcdef", 
+    #         db_cluster_group_snapshot_identifier: "mydbclustergroup-snapshot", 
+    #         engine: "aurora-mysql", 
+    #         preferred_backup_window: "03:00-03:30", 
+    #         snapshot_create_time: Time.parse("2026-11-30T20:54:14.648Z"), 
+    #         snapshot_database_time: Time.parse("2026-11-30T20:50:00.000Z"), 
+    #         snapshot_type: "manual", 
+    #         status: "available", 
+    #         tag_list: [
+    #         ], 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_db_cluster_group_snapshots({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier",
+    #     db_cluster_group_snapshot_identifier: "DBClusterGroupSnapshotIdentifier",
+    #     snapshot_type: "manual", # accepts manual, automated, awsbackup
+    #     max_records: 1,
+    #     marker: "String",
+    #     filters: [
+    #       {
+    #         name: "String", # required
+    #         values: ["String"], # required
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group_snapshots #=> Array
+    #   resp.db_cluster_group_snapshots[0].db_cluster_group_snapshot_identifier #=> String
+    #   resp.db_cluster_group_snapshots[0].db_cluster_group_identifier #=> String
+    #   resp.db_cluster_group_snapshots[0].db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_group_snapshots[0].db_cluster_group_snapshot_arn #=> String
+    #   resp.db_cluster_group_snapshots[0].snapshot_type #=> String, one of "manual", "automated", "awsbackup"
+    #   resp.db_cluster_group_snapshots[0].snapshot_create_time #=> Time
+    #   resp.db_cluster_group_snapshots[0].engine #=> String, one of "aurora-postgresql", "aurora-mysql"
+    #   resp.db_cluster_group_snapshots[0].status #=> String, one of "available", "creating", "deleting", "failed"
+    #   resp.db_cluster_group_snapshots[0].snapshot_database_time #=> Time
+    #   resp.db_cluster_group_snapshots[0].db_cluster_group_member_snapshots #=> Array
+    #   resp.db_cluster_group_snapshots[0].db_cluster_group_member_snapshots[0].db_cluster_identifier #=> String
+    #   resp.db_cluster_group_snapshots[0].db_cluster_group_member_snapshots[0].db_cluster_resource_id #=> String
+    #   resp.db_cluster_group_snapshots[0].db_cluster_group_member_snapshots[0].kms_key_id #=> String
+    #   resp.db_cluster_group_snapshots[0].db_cluster_group_member_snapshots[0].engine_version #=> String
+    #   resp.db_cluster_group_snapshots[0].db_cluster_group_member_snapshots[0].storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #   resp.db_cluster_group_snapshots[0].backup_retention_period #=> Integer
+    #   resp.db_cluster_group_snapshots[0].preferred_backup_window #=> String
+    #   resp.db_cluster_group_snapshots[0].admin_username #=> String
+    #   resp.db_cluster_group_snapshots[0].tag_list #=> Array
+    #   resp.db_cluster_group_snapshots[0].tag_list[0].key #=> String
+    #   resp.db_cluster_group_snapshots[0].tag_list[0].value #=> String
+    #   resp.marker #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroupSnapshots AWS API Documentation
+    #
+    # @overload describe_db_cluster_group_snapshots(params = {})
+    # @param [Hash] params ({})
+    def describe_db_cluster_group_snapshots(params = {}, options = {})
+      req = build_request(:describe_db_cluster_group_snapshots, params)
+      req.send_request(options)
+    end
+
+    # Returns information about DB cluster groups.
+    #
+    # @option params [String] :db_cluster_group_identifier
+    #   The identifier of a DB cluster group. If you specify it, Amazon RDS
+    #   returns only information about that DB cluster group.
+    #
+    # @option params [Array<Types::Filter>] :filters
+    #   A filter that specifies one or more DB cluster groups to describe.
+    #
+    # @option params [Integer] :max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: If you don't specify this parameter, the response includes
+    #   up to 100 records.
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #
+    # @option params [String] :marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDBClusterGroups` request. If this parameter is specified, the
+    #   response includes only records beyond the marker, up to the value
+    #   specified by `MaxRecords`.
+    #
+    # @return [Types::DescribeDBClusterGroupsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeDBClusterGroupsResponse#db_cluster_groups #db_cluster_groups} => Array&lt;Types::DBClusterGroup&gt;
+    #   * {Types::DescribeDBClusterGroupsResponse#marker #marker} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: To describe a DB cluster group
+    #
+    #   # The following example retrieves the details of a DB cluster group.
+    #
+    #   resp = client.describe_db_cluster_groups({
+    #     db_cluster_group_identifier: "mydbclustergroup", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_groups: [
+    #       {
+    #         admin_username: "admin", 
+    #         backup_retention_period: 7, 
+    #         copy_tags_to_snapshot: false, 
+    #         db_cluster_group_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef", 
+    #         db_cluster_group_create_time: Time.parse("2026-11-30T18:11:06.854Z"), 
+    #         db_cluster_group_identifier: "mydbclustergroup", 
+    #         db_cluster_group_members: [
+    #           {
+    #             db_cluster_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:mydbcluster1", 
+    #           }, 
+    #           {
+    #             db_cluster_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:mydbcluster2", 
+    #           }, 
+    #         ], 
+    #         db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #         deletion_protection: false, 
+    #         earliest_restorable_time: Time.parse("2026-11-30T18:19:40.926Z"), 
+    #         engine: "aurora-mysql", 
+    #         latest_restorable_time: Time.parse("2026-12-01T09:05:12.000Z"), 
+    #         preferred_backup_window: "03:00-03:30", 
+    #         preferred_maintenance_window: "Sun:05:00-Sun:05:30", 
+    #         routing_enabled: true, 
+    #         routing_endpoint_configuration_info: {
+    #           endpoint: "mydbclustergroup.rw-abcdefghijkl.db-cluster-group.aa-example-1.rds.amazonaws.com", 
+    #           network_type: "IPV4", 
+    #           parameters: {
+    #             "autocommit" => "1", 
+    #             "enable_cloudwatch_logs_exports" => "", 
+    #             "long_query_time" => "10", 
+    #             "server_audit_events" => "CONNECT,QUERY", 
+    #             "server_audit_excl_users" => "", 
+    #             "server_audit_incl_users" => "", 
+    #             "sql_mode" => "", 
+    #             "time_zone" => "+00:00", 
+    #             "transaction_isolation" => "REPEATABLE-READ", 
+    #           }, 
+    #           port: 3306, 
+    #           reader_endpoint: "mydbclustergroup.ro-abcdefghijkl.db-cluster-group.aa-example-1.rds.amazonaws.com", 
+    #           status: "available", 
+    #           vpc_id: "vpc-0123456789abcdef0", 
+    #           vpc_security_group_ids: [
+    #             "sg-0123456789abcdef0", 
+    #           ], 
+    #           vpc_subnet_ids: [
+    #             "subnet-0123456789abcdef0", 
+    #             "subnet-0123456789abcdef1", 
+    #             "subnet-0123456789abcdef2", 
+    #           ], 
+    #         }, 
+    #         status: "available", 
+    #         tag_list: [
+    #         ], 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_db_cluster_groups({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier",
+    #     filters: [
+    #       {
+    #         name: "String", # required
+    #         values: ["String"], # required
+    #       },
+    #     ],
+    #     max_records: 1,
+    #     marker: "String",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_groups #=> Array
+    #   resp.db_cluster_groups[0].db_cluster_group_identifier #=> String
+    #   resp.db_cluster_groups[0].db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_groups[0].db_cluster_group_arn #=> String
+    #   resp.db_cluster_groups[0].status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_groups[0].engine #=> String
+    #   resp.db_cluster_groups[0].min_engine_version #=> String
+    #   resp.db_cluster_groups[0].max_engine_version #=> String
+    #   resp.db_cluster_groups[0].pending_modified_values.engine_version #=> String
+    #   resp.db_cluster_groups[0].preferred_maintenance_window #=> String
+    #   resp.db_cluster_groups[0].copy_tags_to_snapshot #=> Boolean
+    #   resp.db_cluster_groups[0].preferred_backup_window #=> String
+    #   resp.db_cluster_groups[0].backup_retention_period #=> Integer
+    #   resp.db_cluster_groups[0].earliest_restorable_time #=> Time
+    #   resp.db_cluster_groups[0].latest_restorable_time #=> Time
+    #   resp.db_cluster_groups[0].db_cluster_group_create_time #=> Time
+    #   resp.db_cluster_groups[0].deletion_protection #=> Boolean
+    #   resp.db_cluster_groups[0].routing_enabled #=> Boolean
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.vpc_subnet_ids #=> Array
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.vpc_subnet_ids[0] #=> String
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.vpc_security_group_ids #=> Array
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.vpc_security_group_ids[0] #=> String
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.network_type #=> String, one of "IPV4", "IPV6", "DUAL"
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.status #=> String, one of "available", "modifying", "incompatible-network", "insufficient-resource-limits", "creating", "deleting"
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.endpoint #=> String
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.reader_endpoint #=> String
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.port #=> Integer
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.vpc_id #=> String
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.parameters #=> Hash
+    #   resp.db_cluster_groups[0].routing_endpoint_configuration_info.parameters["String"] #=> String
+    #   resp.db_cluster_groups[0].tag_list #=> Array
+    #   resp.db_cluster_groups[0].tag_list[0].key #=> String
+    #   resp.db_cluster_groups[0].tag_list[0].value #=> String
+    #   resp.db_cluster_groups[0].db_cluster_group_members #=> Array
+    #   resp.db_cluster_groups[0].db_cluster_group_members[0].db_cluster_arn #=> String
+    #   resp.db_cluster_groups[0].admin_username #=> String
+    #   resp.marker #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterGroups AWS API Documentation
+    #
+    # @overload describe_db_cluster_groups(params = {})
+    # @param [Hash] params ({})
+    def describe_db_cluster_groups(params = {}, options = {})
+      req = build_request(:describe_db_cluster_groups, params)
       req.send_request(options)
     end
 
@@ -13790,6 +16193,73 @@ module Aws::RDS
       req.send_request(options)
     end
 
+    # Returns information about the data groups in DB cluster snapshots.
+    #
+    # @option params [String] :db_cluster_snapshot_identifier
+    #   The identifier of a DB cluster snapshot. If you specify this
+    #   parameter, Amazon RDS returns only the data groups in that DB cluster
+    #   snapshot.
+    #
+    # @option params [String] :data_group_identifier
+    #   The identifier of a data group. If you specify this parameter, Amazon
+    #   RDS returns only the DB cluster snapshots that contain that data
+    #   group.
+    #
+    # @option params [Integer] :max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: 100
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #
+    # @option params [String] :marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDBClusterSnapshotDataGroups` request. If this parameter is
+    #   specified, the response includes only records beyond the marker, up to
+    #   the value specified by `MaxRecords`.
+    #
+    # @return [Types::DescribeDBClusterSnapshotDataGroupsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeDBClusterSnapshotDataGroupsResponse#db_cluster_snapshot_data_groups #db_cluster_snapshot_data_groups} => Array&lt;Types::DBClusterSnapshotDataGroup&gt;
+    #   * {Types::DescribeDBClusterSnapshotDataGroupsResponse#marker #marker} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_db_cluster_snapshot_data_groups({
+    #     db_cluster_snapshot_identifier: "String",
+    #     data_group_identifier: "DataGroupIdentifier",
+    #     max_records: 1,
+    #     marker: "Marker",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_snapshot_data_groups #=> Array
+    #   resp.db_cluster_snapshot_data_groups[0].db_cluster_snapshot_identifier #=> String
+    #   resp.db_cluster_snapshot_data_groups[0].db_cluster_identifier #=> String
+    #   resp.db_cluster_snapshot_data_groups[0].data_group_name #=> String
+    #   resp.db_cluster_snapshot_data_groups[0].data_group_identifier #=> String
+    #   resp.db_cluster_snapshot_data_groups[0].db_cluster_snapshot_create_time #=> Time
+    #   resp.db_cluster_snapshot_data_groups[0].kms_key_id #=> String
+    #   resp.db_cluster_snapshot_data_groups[0].additional_encryption_context #=> Hash
+    #   resp.db_cluster_snapshot_data_groups[0].additional_encryption_context["String"] #=> String
+    #   resp.db_cluster_snapshot_data_groups[0].storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #   resp.marker #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBClusterSnapshotDataGroups AWS API Documentation
+    #
+    # @overload describe_db_cluster_snapshot_data_groups(params = {})
+    # @param [Hash] params ({})
+    def describe_db_cluster_snapshot_data_groups(params = {}, options = {})
+      req = build_request(:describe_db_cluster_snapshot_data_groups, params)
+      req.send_request(options)
+    end
+
     # Returns information about DB cluster snapshots. This API action
     # supports pagination.
     #
@@ -14036,6 +16506,7 @@ module Aws::RDS
     #   resp.db_cluster_snapshots[0].storage_throughput #=> Integer
     #   resp.db_cluster_snapshots[0].db_cluster_resource_id #=> String
     #   resp.db_cluster_snapshots[0].db_system_id #=> String
+    #   resp.db_cluster_snapshots[0].custom_data_group_present #=> Boolean
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -14402,6 +16873,8 @@ module Aws::RDS
     #   resp.db_clusters[0].pending_modified_values.iops #=> Integer
     #   resp.db_clusters[0].pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_clusters[0].pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_clusters[0].pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_clusters[0].pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_clusters[0].engine_mode #=> String
     #   resp.db_clusters[0].scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_clusters[0].scaling_configuration_info.max_capacity #=> Integer
@@ -14468,6 +16941,10 @@ module Aws::RDS
     #   resp.db_clusters[0].engine_lifecycle_support #=> String
     #   resp.db_clusters[0].vpc_networking_enabled #=> Boolean
     #   resp.db_clusters[0].internet_access_gateway_enabled #=> Boolean
+    #   resp.db_clusters[0].db_cluster_group_identifier #=> String
+    #   resp.db_clusters[0].db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_clusters[0].custom_data_group_present #=> Boolean
+    #   resp.db_clusters[0].data_group_domain_identifier #=> String
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -14739,6 +17216,7 @@ module Aws::RDS
     #   resp.db_engine_versions[0].valid_upgrade_target[0].supports_limitless_database #=> Boolean
     #   resp.db_engine_versions[0].valid_upgrade_target[0].supports_local_write_forwarding #=> Boolean
     #   resp.db_engine_versions[0].valid_upgrade_target[0].supports_integrations #=> Boolean
+    #   resp.db_engine_versions[0].valid_upgrade_target[0].supports_data_groups #=> Boolean
     #   resp.db_engine_versions[0].supported_timezones #=> Array
     #   resp.db_engine_versions[0].supported_timezones[0].timezone_name #=> String
     #   resp.db_engine_versions[0].exportable_log_types #=> Array
@@ -14762,8 +17240,10 @@ module Aws::RDS
     #   resp.db_engine_versions[0].supported_ca_certificate_identifiers[0] #=> String
     #   resp.db_engine_versions[0].supports_local_write_forwarding #=> Boolean
     #   resp.db_engine_versions[0].supports_integrations #=> Boolean
+    #   resp.db_engine_versions[0].supports_data_groups #=> Boolean
     #   resp.db_engine_versions[0].serverless_v2_features_support.min_capacity #=> Float
     #   resp.db_engine_versions[0].serverless_v2_features_support.max_capacity #=> Float
+    #   resp.db_engine_versions[0].supports_db_cluster_group #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDBEngineVersions AWS API Documentation
     #
@@ -15079,6 +17559,8 @@ module Aws::RDS
     #   resp.db_instances[0].endpoint.address #=> String
     #   resp.db_instances[0].endpoint.port #=> Integer
     #   resp.db_instances[0].endpoint.hosted_zone_id #=> String
+    #   resp.db_instances[0].primary_endpoint.address #=> String
+    #   resp.db_instances[0].primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instances[0].allocated_storage #=> Integer
     #   resp.db_instances[0].instance_create_time #=> Time
     #   resp.db_instances[0].preferred_backup_window #=> String
@@ -15256,6 +17738,7 @@ module Aws::RDS
     #   resp.db_instances[0].storage_operation_status #=> String
     #   resp.db_instances[0].storage_operation_percent_progress #=> Integer
     #   resp.db_instances[0].db_capacity_reservation_identifier #=> String
+    #   resp.db_instances[0].vpc_networking_enabled #=> Boolean
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -17036,6 +19519,201 @@ module Aws::RDS
       req.send_request(options)
     end
 
+    # Returns the times to which you can restore a data group.
+    #
+    # Specify `DataGroupIdentifier` to return the restore windows of a data
+    # group. To return only the restore window that contains a specific
+    # time, also specify `RestoreToTime`. Or specify
+    # `DBClusterAutomatedBackupsArn` and `RestoreToTime` to return the data
+    # groups that an automated backup contains at that time.
+    #
+    # @option params [String] :data_group_identifier
+    #   The data group to return restore windows for. You can specify:
+    #
+    #   * The data group identifier.
+    #
+    #   * The data group ARN.
+    #
+    # @option params [String] :db_cluster_automated_backups_arn
+    #   The Amazon Resource Name (ARN) of the automated backup of the DB
+    #   cluster to return data group restore windows for.
+    #
+    #   If you specify this parameter, you must also specify `RestoreToTime`.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :restore_to_time
+    #   The time to return restore windows for, in Universal Coordinated Time
+    #   (UTC).
+    #
+    #   If you specify `DataGroupIdentifier`, Amazon RDS returns the restore
+    #   window of the data group that contains this time. If you specify
+    #   `DBClusterAutomatedBackupsArn`, Amazon RDS returns the data groups
+    #   that the automated backup contains at this time.
+    #
+    #   Required if you specify `DBClusterAutomatedBackupsArn`.
+    #
+    # @option params [Integer] :max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: 100
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #
+    # @option params [String] :marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDataGroupRestoreWindows` request. If this parameter is
+    #   specified, the response includes only records beyond the marker, up to
+    #   the value specified by `MaxRecords`.
+    #
+    # @return [Types::DescribeDataGroupRestoreWindowsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeDataGroupRestoreWindowsResponse#data_group_restore_windows #data_group_restore_windows} => Array&lt;Types::DataGroupRestoreWindow&gt;
+    #   * {Types::DescribeDataGroupRestoreWindowsResponse#marker #marker} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_data_group_restore_windows({
+    #     data_group_identifier: "DataGroupIdentifier",
+    #     db_cluster_automated_backups_arn: "DBClusterAutomatedBackupsArn",
+    #     restore_to_time: Time.now,
+    #     max_records: 1,
+    #     marker: "Marker",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.data_group_restore_windows #=> Array
+    #   resp.data_group_restore_windows[0].data_group_identifier #=> String
+    #   resp.data_group_restore_windows[0].db_cluster_automated_backups_arn #=> String
+    #   resp.data_group_restore_windows[0].kms_key_id #=> String
+    #   resp.data_group_restore_windows[0].storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #   resp.data_group_restore_windows[0].additional_encryption_context #=> Hash
+    #   resp.data_group_restore_windows[0].additional_encryption_context["String"] #=> String
+    #   resp.data_group_restore_windows[0].restore_window.earliest_time #=> Time
+    #   resp.data_group_restore_windows[0].restore_window.latest_time #=> Time
+    #   resp.marker #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroupRestoreWindows AWS API Documentation
+    #
+    # @overload describe_data_group_restore_windows(params = {})
+    # @param [Hash] params ({})
+    def describe_data_group_restore_windows(params = {}, options = {})
+      req = build_request(:describe_data_group_restore_windows, params)
+      req.send_request(options)
+    end
+
+    # Returns information about data groups.
+    #
+    # @option params [String] :data_group_identifier
+    #   The data group to describe. If you specify this parameter, Amazon RDS
+    #   returns only information about that data group. You can specify:
+    #
+    #   * The data group identifier.
+    #
+    #   * The data group ARN.
+    #
+    # @option params [String] :db_cluster_identifier
+    #   The identifier of a DB cluster. If you specify this parameter, Amazon
+    #   RDS returns only the data groups in that DB cluster.
+    #
+    # @option params [Array<Types::Filter>] :filters
+    #   A filter that specifies one or more data groups to describe.
+    #
+    #   Supported Filters:
+    #
+    #   * `datagroup-id` – Accepts data group identifiers. The results list
+    #     only includes information about the data groups identified by these
+    #     identifiers.
+    #
+    #   * `datagroup-name` – Accepts data group names. The results list only
+    #     includes information about the data groups with these names.
+    #
+    #   * `db-cluster-id` – Accepts DB cluster identifiers and DB cluster
+    #     Amazon Resource Names (ARNs). The results list only includes
+    #     information about the data groups in the DB clusters identified by
+    #     these ARNs or identifiers.
+    #
+    #   * `target-db-cluster-id` – Accepts DB cluster identifiers and DB
+    #     cluster ARNs. The results list only includes information about the
+    #     data groups that are being moved to the DB clusters identified by
+    #     these ARNs or identifiers.
+    #
+    #   * `datagroup-status` – Accepts data group statuses. The results list
+    #     only includes information about the data groups with these statuses.
+    #
+    # @option params [Integer] :max_records
+    #   The maximum number of records to include in the response. If more
+    #   records exist than the specified `MaxRecords` value, the response
+    #   includes a pagination token called a marker that you can use to
+    #   retrieve the remaining results.
+    #
+    #   Default: 100
+    #
+    #   Constraints: Minimum 20, maximum 100.
+    #
+    # @option params [String] :marker
+    #   An optional pagination token provided by a previous
+    #   `DescribeDataGroups` request. If this parameter is specified, the
+    #   response includes only records beyond the marker, up to the value
+    #   specified by `MaxRecords`.
+    #
+    # @return [Types::DescribeDataGroupsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DescribeDataGroupsResponse#data_groups #data_groups} => Array&lt;Types::DataGroup&gt;
+    #   * {Types::DescribeDataGroupsResponse#marker #marker} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.describe_data_groups({
+    #     data_group_identifier: "DataGroupIdentifier",
+    #     db_cluster_identifier: "DBClusterIdentifier",
+    #     filters: [
+    #       {
+    #         name: "String", # required
+    #         values: ["String"], # required
+    #       },
+    #     ],
+    #     max_records: 1,
+    #     marker: "Marker",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.data_groups #=> Array
+    #   resp.data_groups[0].db_cluster_identifier #=> String
+    #   resp.data_groups[0].target_db_cluster_identifier #=> String
+    #   resp.data_groups[0].data_group_name #=> String
+    #   resp.data_groups[0].data_group_identifier #=> String
+    #   resp.data_groups[0].data_group_arn #=> String
+    #   resp.data_groups[0].kms_key_id #=> String
+    #   resp.data_groups[0].additional_encryption_context #=> Hash
+    #   resp.data_groups[0].additional_encryption_context["String"] #=> String
+    #   resp.data_groups[0].status #=> String, one of "creating", "create-failed", "active", "inaccessible-encryption-credentials", "preparing-for-move", "cancelling-move", "ready-to-move", "move-in-progress", "deleting", "restoring", "modifying"
+    #   resp.data_groups[0].endpoint #=> String
+    #   resp.data_groups[0].reader_endpoint #=> String
+    #   resp.data_groups[0].hosted_zone_id #=> String
+    #   resp.data_groups[0].tag_list #=> Array
+    #   resp.data_groups[0].tag_list[0].key #=> String
+    #   resp.data_groups[0].tag_list[0].value #=> String
+    #   resp.data_groups[0].data_group_create_time #=> Time
+    #   resp.data_groups[0].storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #   resp.marker #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeDataGroups AWS API Documentation
+    #
+    # @overload describe_data_groups(params = {})
+    # @param [Hash] params ({})
+    def describe_data_groups(params = {}, options = {})
+      req = build_request(:describe_data_groups, params)
+      req.send_request(options)
+    end
+
     # Returns the default engine and system parameter information for the
     # cluster database engine.
     #
@@ -17733,7 +20411,7 @@ module Aws::RDS
     #
     #   resp = client.describe_events({
     #     source_identifier: "String",
-    #     source_type: "db-instance", # accepts db-instance, db-parameter-group, db-security-group, db-snapshot, db-cluster, db-cluster-snapshot, custom-engine-version, db-proxy, blue-green-deployment, db-shard-group, zero-etl
+    #     source_type: "db-instance", # accepts db-instance, db-parameter-group, db-security-group, db-snapshot, db-cluster, db-cluster-snapshot, custom-engine-version, db-proxy, blue-green-deployment, db-shard-group, zero-etl, db-cluster-group, integration-s3tables, db-cluster-group-snapshot, data-group
     #     start_time: Time.now,
     #     end_time: Time.now,
     #     duration: 1,
@@ -17753,7 +20431,7 @@ module Aws::RDS
     #   resp.marker #=> String
     #   resp.events #=> Array
     #   resp.events[0].source_identifier #=> String
-    #   resp.events[0].source_type #=> String, one of "db-instance", "db-parameter-group", "db-security-group", "db-snapshot", "db-cluster", "db-cluster-snapshot", "custom-engine-version", "db-proxy", "blue-green-deployment", "db-shard-group", "zero-etl"
+    #   resp.events[0].source_type #=> String, one of "db-instance", "db-parameter-group", "db-security-group", "db-snapshot", "db-cluster", "db-cluster-snapshot", "custom-engine-version", "db-proxy", "blue-green-deployment", "db-shard-group", "zero-etl", "db-cluster-group", "integration-s3tables", "db-cluster-group-snapshot", "data-group"
     #   resp.events[0].message #=> String
     #   resp.events[0].event_categories #=> Array
     #   resp.events[0].event_categories[0] #=> String
@@ -18146,12 +20824,19 @@ module Aws::RDS
     #   resp.integrations[0].tags #=> Array
     #   resp.integrations[0].tags[0].key #=> String
     #   resp.integrations[0].tags[0].value #=> String
+    #   resp.integrations[0].error_message #=> String
+    #   resp.integrations[0].integration_create_time #=> Time
     #   resp.integrations[0].data_filter #=> String
     #   resp.integrations[0].description #=> String
+    #   resp.integrations[0].data_rules #=> String
     #   resp.integrations[0].create_time #=> Time
     #   resp.integrations[0].errors #=> Array
     #   resp.integrations[0].errors[0].error_code #=> String
     #   resp.integrations[0].errors[0].error_message #=> String
+    #   resp.integrations[0].statistics.replication_lag_milliseconds #=> Integer
+    #   resp.integrations[0].statistics.tables_replicating #=> Integer
+    #   resp.integrations[0].statistics.tables_errored #=> Integer
+    #   resp.integrations[0].statistics.tables_dropped #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeIntegrations AWS API Documentation
     #
@@ -18730,6 +21415,7 @@ module Aws::RDS
     #   resp.orderable_db_instance_options[0].available_additional_storage_volumes_options[0].max_iops_per_gib #=> Float
     #   resp.orderable_db_instance_options[0].available_additional_storage_volumes_options[0].min_storage_throughput #=> Integer
     #   resp.orderable_db_instance_options[0].available_additional_storage_volumes_options[0].max_storage_throughput #=> Integer
+    #   resp.orderable_db_instance_options[0].supports_db_cluster_group #=> Boolean
     #   resp.marker #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/DescribeOrderableDBInstanceOptions AWS API Documentation
@@ -20104,6 +22790,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -20170,6 +22858,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/FailoverDBCluster AWS API Documentation
     #
@@ -20809,7 +23501,9 @@ module Aws::RDS
     #   * {Types::DBEngineVersion#supported_ca_certificate_identifiers #supported_ca_certificate_identifiers} => Array&lt;String&gt;
     #   * {Types::DBEngineVersion#supports_local_write_forwarding #supports_local_write_forwarding} => Boolean
     #   * {Types::DBEngineVersion#supports_integrations #supports_integrations} => Boolean
+    #   * {Types::DBEngineVersion#supports_data_groups #supports_data_groups} => Boolean
     #   * {Types::DBEngineVersion#serverless_v2_features_support #serverless_v2_features_support} => Types::ServerlessV2FeaturesSupport
+    #   * {Types::DBEngineVersion#supports_db_cluster_group #supports_db_cluster_group} => Boolean
     #
     # @example Request syntax with placeholder values
     #
@@ -20862,6 +23556,7 @@ module Aws::RDS
     #   resp.valid_upgrade_target[0].supports_limitless_database #=> Boolean
     #   resp.valid_upgrade_target[0].supports_local_write_forwarding #=> Boolean
     #   resp.valid_upgrade_target[0].supports_integrations #=> Boolean
+    #   resp.valid_upgrade_target[0].supports_data_groups #=> Boolean
     #   resp.supported_timezones #=> Array
     #   resp.supported_timezones[0].timezone_name #=> String
     #   resp.exportable_log_types #=> Array
@@ -20885,8 +23580,10 @@ module Aws::RDS
     #   resp.supported_ca_certificate_identifiers[0] #=> String
     #   resp.supports_local_write_forwarding #=> Boolean
     #   resp.supports_integrations #=> Boolean
+    #   resp.supports_data_groups #=> Boolean
     #   resp.serverless_v2_features_support.min_capacity #=> Float
     #   resp.serverless_v2_features_support.max_capacity #=> Float
+    #   resp.supports_db_cluster_group #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyCustomDBEngineVersion AWS API Documentation
     #
@@ -21032,6 +23729,11 @@ module Aws::RDS
     # cluster. You can change one or more settings by specifying these
     # parameters and the new values in the request.
     #
+    # To change the VPC networking configuration of an Aurora PostgreSQL DB
+    # cluster, see `EnableVPCNetworking`. To move an Aurora MySQL or Aurora
+    # PostgreSQL DB cluster to a different DB subnet group, in the same VPC
+    # or a different VPC, see `DBSubnetGroupName`.
+    #
     # For more information on Amazon Aurora DB clusters, see [ What is
     # Amazon Aurora?][1] in the *Amazon Aurora User Guide*.
     #
@@ -21108,6 +23810,19 @@ module Aws::RDS
     #
     # @option params [Array<String>] :vpc_security_group_ids
     #   A list of EC2 VPC security groups to associate with this DB cluster.
+    #
+    #   Valid only for DB clusters inside a VPC. For a DB cluster that uses an
+    #   internet access gateway, specify this parameter only when you
+    #   re-enable VPC networking. Set `EnableVPCNetworking` to `true` and
+    #   `EnableInternetAccessGateway` to `false`.
+    #
+    #   When you move the DB cluster to a different DB subnet group with
+    #   `DBSubnetGroupName`, or re-enable VPC networking, the security groups
+    #   must belong to the VPC of the DB subnet group. If you leave out this
+    #   parameter in those requests, the DB cluster uses the default security
+    #   group of that VPC, even for a move within the same VPC. To keep the
+    #   current security groups, specify their IDs. If the VPC is a shared
+    #   VPC, you must specify this parameter.
     #
     #   Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
     #
@@ -21499,6 +24214,17 @@ module Aws::RDS
     #   the DB cluster. A `DBSubnetGroup` can support only the IPv4 protocol
     #   or the IPv4 and the IPv6 protocols (`DUAL`).
     #
+    #   If the subnets in the DB subnet group support only the IPv4 protocol,
+    #   you can't set this parameter to `DUAL`.
+    #
+    #   If you don't specify this parameter when you move the DB cluster to a
+    #   different DB subnet group with `DBSubnetGroupName`, the DB cluster
+    #   uses `IPV4`, even if it currently uses `DUAL`. To keep dual-stack
+    #   mode, specify `DUAL`. The new DB subnet group must support the network
+    #   type.
+    #
+    #   Don't specify it when you set `EnableVPCNetworking` to `false`.
+    #
     #   For more information, see [ Working with a DB instance in a VPC][1] in
     #   the *Amazon Aurora User Guide.*
     #
@@ -21808,6 +24534,129 @@ module Aws::RDS
     #   [1]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html
     #   [2]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html
     #
+    # @option params [Boolean] :enable_internet_access_gateway
+    #   Specifies whether the DB cluster uses an internet access gateway. With
+    #   an internet access gateway, you connect to the DB cluster over the
+    #   internet without a VPC.
+    #
+    #   Set to `true` together with `EnableVPCNetworking` set to `false` to
+    #   move the DB cluster out of its VPC. Set to `false` together with
+    #   `EnableVPCNetworking` set to `true` to move the DB cluster into a VPC.
+    #   A DB cluster can't use VPC networking and an internet access gateway
+    #   at the same time.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    #
+    # @option params [Boolean] :enable_vpc_networking
+    #   Specifies whether VPC networking is enabled for the DB cluster. Set to
+    #   `false` to disable VPC networking for the DB cluster.
+    #
+    #   A DB cluster without VPC networking needs an internet access gateway
+    #   and IAM database authentication. Set `EnableInternetAccessGateway` and
+    #   `EnableIAMDatabaseAuthentication` to `true`, and set
+    #   `MasterUserAuthenticationType` to `iam-db-auth`.
+    #
+    #   Set to `true` to re-enable VPC networking for a DB cluster that uses
+    #   an internet access gateway. You can also specify `DBSubnetGroupName`,
+    #   `VpcSecurityGroupIds`, and `NetworkType`.
+    #
+    #   The change is applied during the next maintenance window unless
+    #   `ApplyImmediately` is enabled.
+    #
+    #   To move a DB cluster that already uses VPC networking to a different
+    #   DB subnet group, you don't need to set this parameter. Specify
+    #   `DBSubnetGroupName` instead.
+    #
+    #   Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+    #
+    # @option params [String] :db_subnet_group_name
+    #   The DB subnet group for the DB cluster.
+    #
+    #   Specify this parameter for one of these purposes:
+    #
+    #   * To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses
+    #     VPC networking to a different DB subnet group. The new DB subnet
+    #     group can be in the same VPC or in a different VPC.
+    #
+    #   * To enable VPC networking for an Aurora PostgreSQL DB cluster that
+    #     uses an internet access gateway. Set `EnableVPCNetworking` to `true`
+    #     and `EnableInternetAccessGateway` to `false`.
+    #
+    #   When you move a DB cluster to a different DB subnet group, you don't
+    #   need to set `EnableVPCNetworking`. If you set it to `false`, Aurora
+    #   rejects the request. Security groups in `VpcSecurityGroupIds` must
+    #   belong to the VPC of the new DB subnet group. If you don't specify
+    #   `VpcSecurityGroupIds`, the DB cluster uses the default security group
+    #   of that VPC. If you don't specify `NetworkType`, the DB cluster uses
+    #   `IPV4`. Both defaults apply even if the DB cluster stays in the same
+    #   VPC.
+    #
+    #   An outage occurs during the move. The DB cluster uses VPC networking
+    #   before, during, and after the move, and the move doesn't turn on an
+    #   internet access gateway. If you specify the DB subnet group that the
+    #   DB cluster already uses, the DB cluster isn't moved. The change is
+    #   applied during the next maintenance window unless `ApplyImmediately`
+    #   is enabled.
+    #
+    #   Aurora rejects the move if the DB cluster:
+    #
+    #   * Is a member of an Aurora global database.
+    #
+    #   * Uses Aurora Limitless Database.
+    #
+    #   * Is a cross-Region or in-Region read replica, or is the source of
+    #     one. Aurora Replicas in the DB cluster don't block the move.
+    #
+    #   * Has enhanced binlog (Aurora MySQL), enhanced logical replication
+    #     (Aurora PostgreSQL), or Babelfish turned on.
+    #
+    #   * Is a target of an RDS Proxy.
+    #
+    #   * Is part of a blue/green deployment.
+    #
+    #   * Is the source of a zero-ETL integration.
+    #
+    #   * Has a database activity stream that isn't stopped.
+    #
+    #   The move also fails if the DB cluster is switching to a different DB
+    #   cluster parameter group, or if a change to enhanced binlog, enhanced
+    #   logical replication, or Babelfish is pending in its DB cluster
+    #   parameter group. Apply the change, and reboot if required, before you
+    #   move the DB cluster.
+    #
+    #   If the move fails, Aurora returns the DB cluster to its original DB
+    #   subnet group and cancels the change. To try again, call
+    #   `ModifyDBCluster` again.
+    #
+    #   Aurora can't always return the DB cluster. If the move fails after
+    #   Aurora starts to update the DB cluster endpoints, or if the rollback
+    #   fails, the change doesn't complete. If Aurora can't restore the
+    #   original network configuration, the DB instances in the DB cluster
+    #   enter the `incompatible-network` state. In these cases, contact Amazon
+    #   Web Services Support.
+    #
+    #   Valid for Cluster Type: Aurora DB clusters only
+    #
+    #   Default: If you don't specify this parameter when you enable VPC
+    #   networking, the DB cluster uses the default DB subnet group for your
+    #   Amazon Web Services account.
+    #
+    #   Constraints: The DB subnet group must contain a subnet in each
+    #   Availability Zone that the DB instances in the DB cluster are located
+    #   in.
+    #
+    #   Example: `mydbsubnetgroup`
+    #
+    # @option params [Integer] :db_cluster_group_upgrade_wave
+    #   The upgrade wave of the DB cluster in its DB cluster group. When the
+    #   DB cluster group is upgraded, Amazon RDS upgrades its member DB
+    #   clusters in waves, in ascending order of wave number.
+    #
+    #   You can set this only for a DB cluster that belongs to a DB cluster
+    #   group.
+    #
+    #   Constraints: Must be a value from 1 to 10.
+    #
     # @return [Types::ModifyDBClusterResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::ModifyDBClusterResult#db_cluster #db_cluster} => Types::DBCluster
@@ -21887,6 +24736,269 @@ module Aws::RDS
     #     }, 
     #   }
     #
+    # @example Example: To modify a DB cluster to disable VPC networking
+    #
+    #   # The following example modifies an Aurora PostgreSQL DB cluster to disable VPC networking and connect through an internet
+    #   # access gateway instead. The example also turns on IAM database authentication, which a cluster without VPC networking
+    #   # requires. Because Aurora applies the change asynchronously, the response still shows the current networking settings,
+    #   # and PendingModifiedValues shows the new ones. Call DescribeDBClusters to check when VPCNetworkingEnabled is false.
+    #
+    #   resp = client.modify_db_cluster({
+    #     apply_immediately: true, 
+    #     db_cluster_identifier: "sample-cluster", 
+    #     enable_iam_database_authentication: true, 
+    #     enable_internet_access_gateway: true, 
+    #     enable_vpc_networking: false, 
+    #     master_user_authentication_type: "iam-db-auth", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster: {
+    #       allocated_storage: 1, 
+    #       associated_roles: [
+    #       ], 
+    #       auto_minor_version_upgrade: true, 
+    #       availability_zones: [
+    #         "us-east-1c", 
+    #         "us-east-1d", 
+    #         "us-east-1b", 
+    #       ], 
+    #       backup_retention_period: 7, 
+    #       cluster_create_time: Time.parse("2026-06-24T18:56:02.248Z"), 
+    #       copy_tags_to_snapshot: false, 
+    #       cross_account_clone: false, 
+    #       db_cluster_arn: "arn:aws:rds:us-east-1:123456789012:cluster:sample-cluster", 
+    #       db_cluster_identifier: "sample-cluster", 
+    #       db_cluster_members: [
+    #         {
+    #           db_cluster_parameter_group_status: "in-sync", 
+    #           db_instance_identifier: "sample-cluster-instance-1", 
+    #           is_cluster_writer: true, 
+    #           promotion_tier: 1, 
+    #         }, 
+    #       ], 
+    #       db_cluster_parameter_group: "default.aurora-postgresql17", 
+    #       db_subnet_group: "default", 
+    #       database_insights_mode: "standard", 
+    #       db_cluster_resource_id: "cluster-EXAMPLE123456789", 
+    #       deletion_protection: false, 
+    #       domain_memberships: [
+    #       ], 
+    #       earliest_restorable_time: Time.parse("2026-06-24T18:57:17.573Z"), 
+    #       endpoint: "sample-cluster.cluster-############.us-east-1.rds.amazonaws.com", 
+    #       engine: "aurora-postgresql", 
+    #       engine_lifecycle_support: "open-source-rds-extended-support", 
+    #       engine_mode: "provisioned", 
+    #       engine_version: "17.7", 
+    #       hosted_zone_id: "Z1RLNU0EXAMPLE", 
+    #       http_endpoint_enabled: false, 
+    #       iam_database_authentication_enabled: false, 
+    #       internet_access_gateway_enabled: false, 
+    #       latest_restorable_time: Time.parse("2026-06-29T22:22:17.460Z"), 
+    #       local_write_forwarding_status: "disabled", 
+    #       master_username: "postgres", 
+    #       multi_az: false, 
+    #       network_type: "IPV4", 
+    #       pending_modified_values: {
+    #         iam_database_authentication_enabled: true, 
+    #         internet_access_gateway_enabled: true, 
+    #         vpc_networking_enabled: false, 
+    #       }, 
+    #       port: 5432, 
+    #       preferred_backup_window: "03:05-03:35", 
+    #       preferred_maintenance_window: "wed:03:36-wed:04:06", 
+    #       read_replica_identifiers: [
+    #       ], 
+    #       reader_endpoint: "sample-cluster.cluster-ro-############.us-east-1.rds.amazonaws.com", 
+    #       status: "available", 
+    #       storage_encrypted: false, 
+    #       tag_list: [
+    #       ], 
+    #       vpc_networking_enabled: true, 
+    #       vpc_security_groups: [
+    #         {
+    #           status: "active", 
+    #           vpc_security_group_id: "sg-0b91305example", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Example: To modify a DB cluster to re-enable VPC networking
+    #
+    #   # The following example modifies an Aurora PostgreSQL DB cluster that uses an internet access gateway so that it uses VPC
+    #   # networking instead. Aurora moves the DB cluster into the DB subnet group named default, with one security group and the
+    #   # IPV4 network type. Because Aurora applies the change asynchronously, the response still shows the current networking
+    #   # settings, and PendingModifiedValues shows the new ones. Call DescribeDBClusters to check when VPCNetworkingEnabled is
+    #   # true.
+    #
+    #   resp = client.modify_db_cluster({
+    #     apply_immediately: true, 
+    #     db_cluster_identifier: "sample-cluster", 
+    #     db_subnet_group_name: "default", 
+    #     enable_internet_access_gateway: false, 
+    #     enable_vpc_networking: true, 
+    #     network_type: "IPV4", 
+    #     vpc_security_group_ids: [
+    #       "sg-0b91305example", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster: {
+    #       allocated_storage: 1, 
+    #       associated_roles: [
+    #       ], 
+    #       auto_minor_version_upgrade: true, 
+    #       availability_zones: [
+    #         "us-east-1c", 
+    #         "us-east-1d", 
+    #         "us-east-1b", 
+    #       ], 
+    #       backup_retention_period: 7, 
+    #       cluster_create_time: Time.parse("2026-06-24T18:56:02.248Z"), 
+    #       copy_tags_to_snapshot: false, 
+    #       cross_account_clone: false, 
+    #       db_cluster_arn: "arn:aws:rds:us-east-1:123456789012:cluster:sample-cluster", 
+    #       db_cluster_identifier: "sample-cluster", 
+    #       db_cluster_members: [
+    #         {
+    #           db_cluster_parameter_group_status: "in-sync", 
+    #           db_instance_identifier: "sample-cluster-instance-1", 
+    #           is_cluster_writer: true, 
+    #           promotion_tier: 1, 
+    #         }, 
+    #       ], 
+    #       db_cluster_parameter_group: "default.aurora-postgresql17", 
+    #       database_insights_mode: "standard", 
+    #       db_cluster_resource_id: "cluster-EXAMPLE123456789", 
+    #       deletion_protection: false, 
+    #       domain_memberships: [
+    #       ], 
+    #       earliest_restorable_time: Time.parse("2026-06-24T18:57:17.573Z"), 
+    #       endpoint: "sample-cluster.cluster-############.us-east-1.rds.amazonaws.com", 
+    #       engine: "aurora-postgresql", 
+    #       engine_lifecycle_support: "open-source-rds-extended-support", 
+    #       engine_mode: "provisioned", 
+    #       engine_version: "17.7", 
+    #       hosted_zone_id: "Z1RLNU0EXAMPLE", 
+    #       http_endpoint_enabled: false, 
+    #       iam_database_authentication_enabled: true, 
+    #       internet_access_gateway_enabled: true, 
+    #       latest_restorable_time: Time.parse("2026-06-29T22:22:17.460Z"), 
+    #       local_write_forwarding_status: "disabled", 
+    #       master_username: "postgres", 
+    #       multi_az: false, 
+    #       pending_modified_values: {
+    #         internet_access_gateway_enabled: false, 
+    #         vpc_networking_enabled: true, 
+    #       }, 
+    #       port: 5432, 
+    #       preferred_backup_window: "03:05-03:35", 
+    #       preferred_maintenance_window: "wed:03:36-wed:04:06", 
+    #       read_replica_identifiers: [
+    #       ], 
+    #       reader_endpoint: "sample-cluster.cluster-ro-############.us-east-1.rds.amazonaws.com", 
+    #       status: "available", 
+    #       storage_encrypted: false, 
+    #       tag_list: [
+    #       ], 
+    #       vpc_networking_enabled: false, 
+    #       vpc_security_groups: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Example: To move a DB cluster to a different VPC
+    #
+    #   # The following example moves an Aurora PostgreSQL DB cluster that uses VPC networking to a different VPC. The DB subnet
+    #   # group and the security group belong to the new VPC. EnableVPCNetworking isn't set because the DB cluster already uses
+    #   # VPC networking. Because Aurora applies the move asynchronously, the response still shows the current DB subnet group and
+    #   # security group, and PendingModifiedValues shows the pending networking change. Call DescribeDBClusters to check whether
+    #   # the move has completed.
+    #
+    #   resp = client.modify_db_cluster({
+    #     apply_immediately: true, 
+    #     db_cluster_identifier: "sample-cluster", 
+    #     db_subnet_group_name: "mysubnetgroup-vpc2", 
+    #     vpc_security_group_ids: [
+    #       "sg-0d7e4a2example", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster: {
+    #       allocated_storage: 1, 
+    #       associated_roles: [
+    #       ], 
+    #       auto_minor_version_upgrade: true, 
+    #       availability_zones: [
+    #         "us-east-1c", 
+    #         "us-east-1d", 
+    #         "us-east-1b", 
+    #       ], 
+    #       backup_retention_period: 7, 
+    #       cluster_create_time: Time.parse("2026-06-24T18:56:02.248Z"), 
+    #       copy_tags_to_snapshot: false, 
+    #       cross_account_clone: false, 
+    #       db_cluster_arn: "arn:aws:rds:us-east-1:123456789012:cluster:sample-cluster", 
+    #       db_cluster_identifier: "sample-cluster", 
+    #       db_cluster_members: [
+    #         {
+    #           db_cluster_parameter_group_status: "in-sync", 
+    #           db_instance_identifier: "sample-cluster-instance-1", 
+    #           is_cluster_writer: true, 
+    #           promotion_tier: 1, 
+    #         }, 
+    #       ], 
+    #       db_cluster_parameter_group: "default.aurora-postgresql17", 
+    #       db_subnet_group: "mysubnetgroup", 
+    #       database_insights_mode: "standard", 
+    #       db_cluster_resource_id: "cluster-EXAMPLE123456789", 
+    #       deletion_protection: false, 
+    #       domain_memberships: [
+    #       ], 
+    #       earliest_restorable_time: Time.parse("2026-06-24T18:57:17.573Z"), 
+    #       endpoint: "sample-cluster.cluster-############.us-east-1.rds.amazonaws.com", 
+    #       engine: "aurora-postgresql", 
+    #       engine_lifecycle_support: "open-source-rds-extended-support", 
+    #       engine_mode: "provisioned", 
+    #       engine_version: "17.7", 
+    #       hosted_zone_id: "Z1RLNU0EXAMPLE", 
+    #       http_endpoint_enabled: false, 
+    #       iam_database_authentication_enabled: false, 
+    #       internet_access_gateway_enabled: false, 
+    #       latest_restorable_time: Time.parse("2026-06-29T22:22:17.460Z"), 
+    #       local_write_forwarding_status: "disabled", 
+    #       master_username: "postgres", 
+    #       multi_az: false, 
+    #       network_type: "IPV4", 
+    #       pending_modified_values: {
+    #         vpc_networking_enabled: true, 
+    #       }, 
+    #       port: 5432, 
+    #       preferred_backup_window: "03:05-03:35", 
+    #       preferred_maintenance_window: "wed:03:36-wed:04:06", 
+    #       read_replica_identifiers: [
+    #       ], 
+    #       reader_endpoint: "sample-cluster.cluster-ro-############.us-east-1.rds.amazonaws.com", 
+    #       status: "available", 
+    #       storage_encrypted: false, 
+    #       tag_list: [
+    #       ], 
+    #       vpc_networking_enabled: true, 
+    #       vpc_security_groups: [
+    #         {
+    #           status: "active", 
+    #           vpc_security_group_id: "sg-0b91305example", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.modify_db_cluster({
@@ -21952,6 +25064,10 @@ module Aws::RDS
     #     ca_certificate_identifier: "String",
     #     master_user_authentication_type: "password", # accepts password, iam-db-auth
     #     engine_lifecycle_support: "String",
+    #     enable_internet_access_gateway: false,
+    #     enable_vpc_networking: false,
+    #     db_subnet_group_name: "String",
+    #     db_cluster_group_upgrade_wave: 1,
     #   })
     #
     # @example Response structure
@@ -22036,6 +25152,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -22102,6 +25220,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDBCluster AWS API Documentation
     #
@@ -22210,6 +25332,210 @@ module Aws::RDS
     # @param [Hash] params ({})
     def modify_db_cluster_endpoint(params = {}, options = {})
       req = build_request(:modify_db_cluster_endpoint, params)
+      req.send_request(options)
+    end
+
+    # Modifies the settings of a DB cluster group.
+    #
+    # @option params [required, String] :db_cluster_group_identifier
+    #   The identifier of the DB cluster group to modify.
+    #
+    # @option params [String] :preferred_maintenance_window
+    #   The weekly time range during which system maintenance can occur for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `ddd:hh24:mi-ddd:hh24:mi`
+    #
+    #   Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred backup window.
+    #
+    #   The maintenance window of the DB cluster group can overlap the
+    #   maintenance windows of its member DB clusters.
+    #
+    # @option params [String] :preferred_backup_window
+    #   The daily time range during which automated backups are created for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `hh24:mi-hh24:mi`
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred maintenance window of the DB cluster group or the preferred
+    #   maintenance window of any member DB cluster.
+    #
+    # @option params [Integer] :backup_retention_period
+    #   The number of days for which automated backups of the DB cluster group
+    #   are retained.
+    #
+    #   Constraints: Must be a value from 1 to 35. Can't be greater than the
+    #   backup retention period of any member DB cluster.
+    #
+    # @option params [Boolean] :copy_tags_to_snapshot
+    #   Specifies whether to copy all tags from the DB cluster group to
+    #   snapshots of the DB cluster group. The default is not to copy them.
+    #
+    # @option params [Boolean] :deletion_protection
+    #   Specifies whether the DB cluster group has deletion protection
+    #   enabled. You can't delete the DB cluster group when deletion
+    #   protection is enabled. By default, deletion protection isn't enabled.
+    #
+    # @option params [Boolean] :enable_routing
+    #   Specifies whether to enable or disable routing for the DB cluster
+    #   group.
+    #
+    #   When you enable routing, you must specify `VpcSubnetIds` in
+    #   `RoutingEndpointConfiguration`.
+    #
+    # @option params [Types::RoutingEndpointConfiguration] :routing_endpoint_configuration
+    #   The settings of the routing endpoint. Specify this parameter with
+    #   `EnableRouting` set to `true`, including `VpcSubnetIds`, or to change
+    #   `Parameters` while routing is enabled.
+    #
+    # @option params [String] :engine_version
+    #   The engine version to upgrade the member DB clusters of the DB cluster
+    #   group to. Until the upgrade is applied, the version is shown in the
+    #   `PendingModifiedValues` of the DB cluster group.
+    #
+    # @option params [Boolean] :apply_immediately
+    #   Specifies whether to apply the engine version upgrade as soon as
+    #   possible, regardless of the `PreferredMaintenanceWindow` setting for
+    #   the DB cluster group. If this parameter is disabled, the upgrade is
+    #   applied during the next maintenance window.
+    #
+    #   Default: `false`
+    #
+    # @option params [String] :admin_username
+    #   The name of the admin user that the routing endpoint uses to connect
+    #   to the member DB clusters.
+    #
+    #   If you specify `AdminUsername`, you must also specify
+    #   `AdminUserPassword`.
+    #
+    #   Default: None. An admin user is required when you enable routing.
+    #
+    # @option params [String] :admin_user_password
+    #   The password for the admin user that the routing endpoint uses to
+    #   connect to the member DB clusters.
+    #
+    #   If you specify `AdminUserPassword`, you must also specify
+    #   `AdminUsername`.
+    #
+    #   Default: None. An admin user is required when you enable routing.
+    #
+    # @return [Types::ModifyDBClusterGroupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ModifyDBClusterGroupResult#db_cluster_group #db_cluster_group} => Types::DBClusterGroup
+    #
+    #
+    # @example Example: To change the backup settings of a DB cluster group
+    #
+    #   # The following example changes the backup retention period and the preferred backup window of a DB cluster group.
+    #
+    #   resp = client.modify_db_cluster_group({
+    #     backup_retention_period: 14, 
+    #     db_cluster_group_identifier: "mydbclustergroup", 
+    #     preferred_backup_window: "04:00-04:30", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group: {
+    #       backup_retention_period: 14, 
+    #       copy_tags_to_snapshot: false, 
+    #       db_cluster_group_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_create_time: Time.parse("2026-11-30T18:11:06.854Z"), 
+    #       db_cluster_group_identifier: "mydbclustergroup", 
+    #       db_cluster_group_members: [
+    #         {
+    #           db_cluster_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:mydbcluster1", 
+    #         }, 
+    #         {
+    #           db_cluster_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:mydbcluster2", 
+    #         }, 
+    #       ], 
+    #       db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #       deletion_protection: false, 
+    #       earliest_restorable_time: Time.parse("2026-11-30T18:19:40.926Z"), 
+    #       engine: "aurora-mysql", 
+    #       latest_restorable_time: Time.parse("2026-12-01T09:05:12.000Z"), 
+    #       preferred_backup_window: "04:00-04:30", 
+    #       preferred_maintenance_window: "Sun:05:00-Sun:05:30", 
+    #       routing_enabled: false, 
+    #       status: "available", 
+    #       tag_list: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.modify_db_cluster_group({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier", # required
+    #     preferred_maintenance_window: "String",
+    #     preferred_backup_window: "String",
+    #     backup_retention_period: 1,
+    #     copy_tags_to_snapshot: false,
+    #     deletion_protection: false,
+    #     enable_routing: false,
+    #     routing_endpoint_configuration: {
+    #       vpc_subnet_ids: ["String"],
+    #       vpc_security_group_ids: ["String"],
+    #       network_type: "IPV4", # accepts IPV4, IPV6, DUAL
+    #       parameters: {
+    #         "String" => "String",
+    #       },
+    #     },
+    #     engine_version: "String",
+    #     apply_immediately: false,
+    #     admin_username: "String",
+    #     admin_user_password: "SensitiveString",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group.db_cluster_group_identifier #=> String
+    #   resp.db_cluster_group.db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_group.db_cluster_group_arn #=> String
+    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_group.engine #=> String
+    #   resp.db_cluster_group.min_engine_version #=> String
+    #   resp.db_cluster_group.max_engine_version #=> String
+    #   resp.db_cluster_group.pending_modified_values.engine_version #=> String
+    #   resp.db_cluster_group.preferred_maintenance_window #=> String
+    #   resp.db_cluster_group.copy_tags_to_snapshot #=> Boolean
+    #   resp.db_cluster_group.preferred_backup_window #=> String
+    #   resp.db_cluster_group.backup_retention_period #=> Integer
+    #   resp.db_cluster_group.earliest_restorable_time #=> Time
+    #   resp.db_cluster_group.latest_restorable_time #=> Time
+    #   resp.db_cluster_group.db_cluster_group_create_time #=> Time
+    #   resp.db_cluster_group.deletion_protection #=> Boolean
+    #   resp.db_cluster_group.routing_enabled #=> Boolean
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_subnet_ids #=> Array
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_subnet_ids[0] #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_security_group_ids #=> Array
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_security_group_ids[0] #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.network_type #=> String, one of "IPV4", "IPV6", "DUAL"
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.status #=> String, one of "available", "modifying", "incompatible-network", "insufficient-resource-limits", "creating", "deleting"
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.endpoint #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.reader_endpoint #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.port #=> Integer
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_id #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.parameters #=> Hash
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.parameters["String"] #=> String
+    #   resp.db_cluster_group.tag_list #=> Array
+    #   resp.db_cluster_group.tag_list[0].key #=> String
+    #   resp.db_cluster_group.tag_list[0].value #=> String
+    #   resp.db_cluster_group.db_cluster_group_members #=> Array
+    #   resp.db_cluster_group.db_cluster_group_members[0].db_cluster_arn #=> String
+    #   resp.db_cluster_group.admin_username #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDBClusterGroup AWS API Documentation
+    #
+    # @overload modify_db_cluster_group(params = {})
+    # @param [Hash] params ({})
+    def modify_db_cluster_group(params = {}, options = {})
+      req = build_request(:modify_db_cluster_group, params)
       req.send_request(options)
     end
 
@@ -23959,6 +27285,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -24136,6 +27464,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDBInstance AWS API Documentation
     #
@@ -25152,6 +28481,72 @@ module Aws::RDS
       req.send_request(options)
     end
 
+    # Modifies the settings of a data group. You can enable the data group
+    # endpoint, rename it, or disable it.
+    #
+    # You can modify a data group only when its status is `active`. To move
+    # a data group to another DB cluster, use `MoveDataGroup`.
+    #
+    # @option params [required, String] :data_group_identifier
+    #   The data group to modify. You can specify:
+    #
+    #   * The data group identifier.
+    #
+    #   * The data group ARN.
+    #
+    # @option params [Boolean] :enable_endpoint
+    #   Specifies whether to enable the data group endpoint. To enable the
+    #   endpoint, specify `true` and `DataGroupEndpointName`. To disable it,
+    #   specify `false`.
+    #
+    # @option params [String] :data_group_endpoint_name
+    #   The name of the data group endpoint. The name must be unique in your
+    #   Amazon Web Services account in the current Amazon Web Services Region.
+    #
+    #   To rename an existing endpoint, specify the new name without
+    #   `EnableEndpoint`.
+    #
+    # @return [Types::ModifyDataGroupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ModifyDataGroupResult#data_group #data_group} => Types::DataGroup
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.modify_data_group({
+    #     data_group_identifier: "DataGroupIdentifier", # required
+    #     enable_endpoint: false,
+    #     data_group_endpoint_name: "DataGroupEndpointName",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.data_group.db_cluster_identifier #=> String
+    #   resp.data_group.target_db_cluster_identifier #=> String
+    #   resp.data_group.data_group_name #=> String
+    #   resp.data_group.data_group_identifier #=> String
+    #   resp.data_group.data_group_arn #=> String
+    #   resp.data_group.kms_key_id #=> String
+    #   resp.data_group.additional_encryption_context #=> Hash
+    #   resp.data_group.additional_encryption_context["String"] #=> String
+    #   resp.data_group.status #=> String, one of "creating", "create-failed", "active", "inaccessible-encryption-credentials", "preparing-for-move", "cancelling-move", "ready-to-move", "move-in-progress", "deleting", "restoring", "modifying"
+    #   resp.data_group.endpoint #=> String
+    #   resp.data_group.reader_endpoint #=> String
+    #   resp.data_group.hosted_zone_id #=> String
+    #   resp.data_group.tag_list #=> Array
+    #   resp.data_group.tag_list[0].key #=> String
+    #   resp.data_group.tag_list[0].value #=> String
+    #   resp.data_group.data_group_create_time #=> Time
+    #   resp.data_group.storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyDataGroup AWS API Documentation
+    #
+    # @overload modify_data_group(params = {})
+    # @param [Hash] params ({})
+    def modify_data_group(params = {}, options = {})
+      req = build_request(:modify_data_group, params)
+      req.send_request(options)
+    end
+
     # Modifies an existing RDS event notification subscription. You can't
     # modify the source identifiers using this call. To change source
     # identifiers for a subscription, use the
@@ -25436,6 +28831,10 @@ module Aws::RDS
     # @option params [String] :description
     #   A new description for the integration.
     #
+    # @option params [String] :data_rules
+    #   New data rules for the integration, provided as a JSON string. Data
+    #   rules define how data is processed for the integration.
+    #
     # @return [Types::Integration] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::Integration#source_arn #source_arn} => String
@@ -25446,10 +28845,14 @@ module Aws::RDS
     #   * {Types::Integration#additional_encryption_context #additional_encryption_context} => Hash&lt;String,String&gt;
     #   * {Types::Integration#status #status} => String
     #   * {Types::Integration#tags #tags} => Array&lt;Types::Tag&gt;
+    #   * {Types::Integration#error_message #error_message} => String
+    #   * {Types::Integration#integration_create_time #integration_create_time} => Time
     #   * {Types::Integration#data_filter #data_filter} => String
     #   * {Types::Integration#description #description} => String
+    #   * {Types::Integration#data_rules #data_rules} => String
     #   * {Types::Integration#create_time #create_time} => Time
     #   * {Types::Integration#errors #errors} => Array&lt;Types::IntegrationError&gt;
+    #   * {Types::Integration#statistics #statistics} => Types::IntegrationStatistics
     #
     #
     # @example Example: To modify a zero-ETL integration
@@ -25482,6 +28885,7 @@ module Aws::RDS
     #     integration_name: "IntegrationName",
     #     data_filter: "DataFilter",
     #     description: "IntegrationDescription",
+    #     data_rules: "DataRules",
     #   })
     #
     # @example Response structure
@@ -25497,12 +28901,19 @@ module Aws::RDS
     #   resp.tags #=> Array
     #   resp.tags[0].key #=> String
     #   resp.tags[0].value #=> String
+    #   resp.error_message #=> String
+    #   resp.integration_create_time #=> Time
     #   resp.data_filter #=> String
     #   resp.description #=> String
+    #   resp.data_rules #=> String
     #   resp.create_time #=> Time
     #   resp.errors #=> Array
     #   resp.errors[0].error_code #=> String
     #   resp.errors[0].error_message #=> String
+    #   resp.statistics.replication_lag_milliseconds #=> Integer
+    #   resp.statistics.tables_replicating #=> Integer
+    #   resp.statistics.tables_errored #=> Integer
+    #   resp.statistics.tables_dropped #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ModifyIntegration AWS API Documentation
     #
@@ -25838,6 +29249,87 @@ module Aws::RDS
       req.send_request(options)
     end
 
+    # Runs one step of moving a data group from its DB cluster to another
+    # Aurora DB cluster in the same Amazon Web Services account and Amazon
+    # Web Services Region.
+    #
+    # A move has two steps. First, run `prepare-move`. When the data group
+    # status is `ready-to-move`, run `execute-move` with the same target DB
+    # cluster to complete the move. To cancel a move before you execute it,
+    # run `cancel-move`.
+    #
+    # @option params [required, String] :data_group_identifier
+    #   The data group to move. You can specify:
+    #
+    #   * The data group identifier.
+    #
+    #   * The data group ARN.
+    #
+    # @option params [required, String] :move_operation
+    #   The move step to run.
+    #
+    #   Valid Values:
+    #
+    #   * `prepare-move` – Prepares the target DB cluster for the data group.
+    #     The data group status changes to `preparing-for-move`, and then to
+    #     `ready-to-move`.
+    #
+    #   * `execute-move` – Moves the data group to the target DB cluster.
+    #     Specify the same `TargetDBClusterIdentifier` that you specified for
+    #     `prepare-move`.
+    #
+    #   * `cancel-move` – Cancels a move before you execute it, when the data
+    #     group status is `preparing-for-move` or `ready-to-move`. The data
+    #     group returns to `active` on its current DB cluster. You can't
+    #     cancel a move after the status is `move-in-progress`.
+    #
+    # @option params [String] :target_db_cluster_identifier
+    #   The identifier of the DB cluster to move the data group to.
+    #
+    #   Required for `prepare-move` and `execute-move`. For `execute-move`,
+    #   specify the same DB cluster that you specified for `prepare-move`.
+    #
+    # @return [Types::MoveDataGroupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::MoveDataGroupResult#data_group #data_group} => Types::DataGroup
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.move_data_group({
+    #     data_group_identifier: "DataGroupIdentifier", # required
+    #     move_operation: "prepare-move", # required, accepts prepare-move, execute-move, cancel-move
+    #     target_db_cluster_identifier: "DBClusterIdentifier",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.data_group.db_cluster_identifier #=> String
+    #   resp.data_group.target_db_cluster_identifier #=> String
+    #   resp.data_group.data_group_name #=> String
+    #   resp.data_group.data_group_identifier #=> String
+    #   resp.data_group.data_group_arn #=> String
+    #   resp.data_group.kms_key_id #=> String
+    #   resp.data_group.additional_encryption_context #=> Hash
+    #   resp.data_group.additional_encryption_context["String"] #=> String
+    #   resp.data_group.status #=> String, one of "creating", "create-failed", "active", "inaccessible-encryption-credentials", "preparing-for-move", "cancelling-move", "ready-to-move", "move-in-progress", "deleting", "restoring", "modifying"
+    #   resp.data_group.endpoint #=> String
+    #   resp.data_group.reader_endpoint #=> String
+    #   resp.data_group.hosted_zone_id #=> String
+    #   resp.data_group.tag_list #=> Array
+    #   resp.data_group.tag_list[0].key #=> String
+    #   resp.data_group.tag_list[0].value #=> String
+    #   resp.data_group.data_group_create_time #=> Time
+    #   resp.data_group.storage_encryption_type #=> String, one of "none", "sse-kms", "sse-rds"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/MoveDataGroup AWS API Documentation
+    #
+    # @overload move_data_group(params = {})
+    # @param [Hash] params ({})
+    def move_data_group(params = {}, options = {})
+      req = build_request(:move_data_group, params)
+      req.send_request(options)
+    end
+
     # Promotes a read replica DB instance to a standalone DB instance.
     #
     # <note markdown="1"> * Backup duration is a function of the amount of changes to the
@@ -25965,6 +29457,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -26142,6 +29636,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/PromoteReadReplica AWS API Documentation
     #
@@ -26258,6 +29753,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -26324,6 +29821,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/PromoteReadReplicaDBCluster AWS API Documentation
     #
@@ -26567,6 +30068,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -26633,6 +30136,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RebootDBCluster AWS API Documentation
     #
@@ -26727,6 +30234,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -26904,6 +30413,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RebootDBInstance AWS API Documentation
     #
@@ -27018,6 +30528,43 @@ module Aws::RDS
     # @param [Hash] params ({})
     def register_db_proxy_targets(params = {}, options = {})
       req = build_request(:register_db_proxy_targets, params)
+      req.send_request(options)
+    end
+
+    # Removes a DB cluster from a DB cluster group. The DB cluster continues
+    # to run as a standalone DB cluster.
+    #
+    # @option params [required, String] :db_cluster_group_identifier
+    #   The identifier of the DB cluster group to remove the DB cluster from.
+    #
+    # @option params [required, String] :db_cluster_identifier
+    #   The identifier of the DB cluster to remove from the DB cluster group.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: To remove a DB cluster from a DB cluster group
+    #
+    #   # The following example removes a DB cluster from a DB cluster group.
+    #
+    #   resp = client.remove_db_cluster_from_db_cluster_group({
+    #     db_cluster_group_identifier: "mydbclustergroup", 
+    #     db_cluster_identifier: "mydbcluster3", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.remove_db_cluster_from_db_cluster_group({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier", # required
+    #     db_cluster_identifier: "String", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RemoveDBClusterFromDBClusterGroup AWS API Documentation
+    #
+    # @overload remove_db_cluster_from_db_cluster_group(params = {})
+    # @param [Hash] params ({})
+    def remove_db_cluster_from_db_cluster_group(params = {}, options = {})
+      req = build_request(:remove_db_cluster_from_db_cluster_group, params)
       req.send_request(options)
     end
 
@@ -28238,6 +31785,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -28304,6 +31853,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterFromS3 AWS API Documentation
     #
@@ -28955,6 +32508,14 @@ module Aws::RDS
     #
     #   Valid for Cluster Type: Aurora DB clusters only
     #
+    # @option params [Array<Types::DataGroupRestoreConfiguration>] :data_group_restore_configurations
+    #   A list of the data groups to restore, with optional encryption
+    #   settings for each one.
+    #
+    #   If you don't specify this parameter, Amazon RDS restores all of the
+    #   data groups. If you specify it, Amazon RDS restores only the data
+    #   groups in the list. Restored data groups get new identifiers.
+    #
     # @return [Types::RestoreDBClusterFromSnapshotResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::RestoreDBClusterFromSnapshotResult#db_cluster #db_cluster} => Types::DBCluster
@@ -29223,6 +32784,15 @@ module Aws::RDS
     #         feature_name: "String",
     #       },
     #     ],
+    #     data_group_restore_configurations: [
+    #       {
+    #         data_group_identifier: "DataGroupIdentifier", # required
+    #         additional_encryption_context: {
+    #           "String" => "String",
+    #         },
+    #         kms_key_id: "KmsKeyIdOrArn",
+    #       },
+    #     ],
     #   })
     #
     # @example Response structure
@@ -29307,6 +32877,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -29373,6 +32945,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterFromSnapshot AWS API Documentation
     #
@@ -29380,6 +32956,625 @@ module Aws::RDS
     # @param [Hash] params ({})
     def restore_db_cluster_from_snapshot(params = {}, options = {})
       req = build_request(:restore_db_cluster_from_snapshot, params)
+      req.send_request(options)
+    end
+
+    # Creates a new DB cluster group from a DB cluster group snapshot.
+    # Amazon RDS creates a DB cluster for each member DB cluster in the
+    # snapshot. The restored DB clusters have no DB instances. Add DB
+    # instances to them with `CreateDBInstance`.
+    #
+    # @option params [required, String] :db_cluster_group_identifier
+    #   The identifier for the new DB cluster group. This parameter is stored
+    #   as a lowercase string.
+    #
+    #   Constraints:
+    #
+    #   * Must contain from 1 to 63 letters, numbers, or hyphens.
+    #
+    #   * First character must be a letter.
+    #
+    #   * Can't end with a hyphen or contain two consecutive hyphens.
+    #
+    #   * Must be unique for all DB cluster groups owned by your Amazon Web
+    #     Services account in the current Amazon Web Services Region.
+    #
+    # @option params [Types::MemberClusterProvisioningConfiguration] :member_cluster_provisioning_configuration
+    #   The settings to use for every DB cluster that Amazon RDS creates in
+    #   the restored DB cluster group. To use different settings for specific
+    #   DB clusters, use `MemberClusterOverrides`.
+    #
+    # @option params [Array<Types::MemberClusterOverride>] :member_cluster_overrides
+    #   A list of per-DB cluster settings that override
+    #   `MemberClusterProvisioningConfiguration` for specific source DB
+    #   clusters.
+    #
+    # @option params [String] :preferred_maintenance_window
+    #   The weekly time range during which system maintenance can occur for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `ddd:hh24:mi-ddd:hh24:mi`
+    #
+    #   Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
+    #
+    #   Default: A 30-minute window selected at random from an 8-hour block of
+    #   time for each Amazon Web Services Region, occurring on a random day of
+    #   the week, which doesn't overlap the preferred backup window.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred backup window.
+    #
+    #   The maintenance window of the DB cluster group can overlap the
+    #   maintenance windows of its member DB clusters.
+    #
+    # @option params [Boolean] :copy_tags_to_snapshot
+    #   Specifies whether to copy all tags from the DB cluster group to
+    #   snapshots of the DB cluster group. The default is not to copy them.
+    #
+    # @option params [String] :preferred_backup_window
+    #   The daily time range during which automated backups are created for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `hh24:mi-hh24:mi`
+    #
+    #   Default: The preferred backup window stored in the DB cluster group
+    #   snapshot.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred maintenance window of the DB cluster group.
+    #
+    # @option params [Integer] :backup_retention_period
+    #   The number of days for which automated backups of the restored DB
+    #   cluster group are retained.
+    #
+    #   Default: The backup retention period stored in the DB cluster group
+    #   snapshot.
+    #
+    #   Constraints: Must be a value from 1 to 35. Can't be greater than the
+    #   backup retention period of any member DB cluster.
+    #
+    # @option params [Boolean] :deletion_protection
+    #   Specifies whether the DB cluster group has deletion protection
+    #   enabled. You can't delete the DB cluster group when deletion
+    #   protection is enabled. By default, deletion protection isn't enabled.
+    #
+    # @option params [Boolean] :enable_routing
+    #   Specifies whether to enable routing for the DB cluster group. When
+    #   routing is enabled, Amazon RDS creates a routing endpoint that
+    #   applications connect to instead of connecting to each member DB
+    #   cluster.
+    #
+    #   When you enable routing, you must specify `VpcSubnetIds` in
+    #   `RoutingEndpointConfiguration`, and you must specify `AdminUsername`
+    #   and `AdminUserPassword`.
+    #
+    #   Default: `false`, even when routing is enabled on the source DB
+    #   cluster group.
+    #
+    # @option params [Types::RoutingEndpointConfiguration] :routing_endpoint_configuration
+    #   The settings of the routing endpoint. Specify this parameter only when
+    #   `EnableRouting` is `true`, and include `VpcSubnetIds`.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   Tags to assign to the restored DB cluster group.
+    #
+    # @option params [Array<Types::TagSpecification>] :tag_specifications
+    #   Tags to assign to resources associated with the DB cluster group.
+    #
+    # @option params [String] :admin_username
+    #   The name of the admin user that the routing endpoint uses to connect
+    #   to the member DB clusters.
+    #
+    #   You can specify this parameter only when the source has no admin user.
+    #   Otherwise, the restored DB cluster group uses the admin user of the
+    #   source.
+    #
+    # @option params [String] :admin_user_password
+    #   The password for the admin user. If you specify this parameter without
+    #   `AdminUsername`, it changes the password of the admin user that the
+    #   restored DB cluster group inherits from the source.
+    #
+    # @option params [required, String] :db_cluster_group_snapshot_identifier
+    #   The identifier of the DB cluster group snapshot to restore from.
+    #
+    # @return [Types::RestoreDBClusterGroupFromSnapshotResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::RestoreDBClusterGroupFromSnapshotResult#db_cluster_group #db_cluster_group} => Types::DBClusterGroup
+    #
+    #
+    # @example Example: To restore a DB cluster group from a snapshot
+    #
+    #   # The following example restores a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates one DB
+    #   # cluster for each member DB cluster snapshot.
+    #
+    #   resp = client.restore_db_cluster_group_from_snapshot({
+    #     db_cluster_group_identifier: "mydbclustergroup-restored", 
+    #     db_cluster_group_snapshot_identifier: "mydbclustergroup-snapshot", 
+    #     member_cluster_provisioning_configuration: {
+    #       db_subnet_group_name: "mydbsubnetgroup", 
+    #       deletion_protection: true, 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group: {
+    #       backup_retention_period: 7, 
+    #       copy_tags_to_snapshot: false, 
+    #       db_cluster_group_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_create_time: Time.parse("2026-11-30T18:11:06.854Z"), 
+    #       db_cluster_group_identifier: "mydbclustergroup-restored", 
+    #       db_cluster_group_members: [
+    #       ], 
+    #       db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #       deletion_protection: false, 
+    #       engine: "aurora-mysql", 
+    #       preferred_backup_window: "03:00-03:30", 
+    #       preferred_maintenance_window: "Sun:05:00-Sun:05:30", 
+    #       routing_enabled: false, 
+    #       status: "creating", 
+    #       tag_list: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.restore_db_cluster_group_from_snapshot({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier", # required
+    #     member_cluster_provisioning_configuration: {
+    #       copy_tags_to_snapshot: false,
+    #       db_subnet_group_name: "SubnetGroupName",
+    #       deletion_protection: false,
+    #       engine_lifecycle_support: "String",
+    #       kms_key_id: "KmsKeyIdOrArn",
+    #       tags: [
+    #         {
+    #           key: "String",
+    #           value: "String",
+    #         },
+    #       ],
+    #       tag_specifications: [
+    #         {
+    #           resource_type: "String",
+    #           tags: [
+    #             {
+    #               key: "String",
+    #               value: "String",
+    #             },
+    #           ],
+    #         },
+    #       ],
+    #     },
+    #     member_cluster_overrides: [
+    #       {
+    #         source_db_cluster_resource_id: "DBClusterResourceId", # required
+    #         db_cluster_identifier: "DBClusterIdentifier",
+    #         provisioning_configuration: {
+    #           copy_tags_to_snapshot: false,
+    #           db_subnet_group_name: "SubnetGroupName",
+    #           deletion_protection: false,
+    #           engine_lifecycle_support: "String",
+    #           kms_key_id: "KmsKeyIdOrArn",
+    #           tags: [
+    #             {
+    #               key: "String",
+    #               value: "String",
+    #             },
+    #           ],
+    #           tag_specifications: [
+    #             {
+    #               resource_type: "String",
+    #               tags: [
+    #                 {
+    #                   key: "String",
+    #                   value: "String",
+    #                 },
+    #               ],
+    #             },
+    #           ],
+    #         },
+    #       },
+    #     ],
+    #     preferred_maintenance_window: "MaintenanceWindow",
+    #     copy_tags_to_snapshot: false,
+    #     preferred_backup_window: "BackupWindow",
+    #     backup_retention_period: 1,
+    #     deletion_protection: false,
+    #     enable_routing: false,
+    #     routing_endpoint_configuration: {
+    #       vpc_subnet_ids: ["String"],
+    #       vpc_security_group_ids: ["String"],
+    #       network_type: "IPV4", # accepts IPV4, IPV6, DUAL
+    #       parameters: {
+    #         "String" => "String",
+    #       },
+    #     },
+    #     tags: [
+    #       {
+    #         key: "String",
+    #         value: "String",
+    #       },
+    #     ],
+    #     tag_specifications: [
+    #       {
+    #         resource_type: "String",
+    #         tags: [
+    #           {
+    #             key: "String",
+    #             value: "String",
+    #           },
+    #         ],
+    #       },
+    #     ],
+    #     admin_username: "String",
+    #     admin_user_password: "SensitiveString",
+    #     db_cluster_group_snapshot_identifier: "DBClusterGroupSnapshotIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group.db_cluster_group_identifier #=> String
+    #   resp.db_cluster_group.db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_group.db_cluster_group_arn #=> String
+    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_group.engine #=> String
+    #   resp.db_cluster_group.min_engine_version #=> String
+    #   resp.db_cluster_group.max_engine_version #=> String
+    #   resp.db_cluster_group.pending_modified_values.engine_version #=> String
+    #   resp.db_cluster_group.preferred_maintenance_window #=> String
+    #   resp.db_cluster_group.copy_tags_to_snapshot #=> Boolean
+    #   resp.db_cluster_group.preferred_backup_window #=> String
+    #   resp.db_cluster_group.backup_retention_period #=> Integer
+    #   resp.db_cluster_group.earliest_restorable_time #=> Time
+    #   resp.db_cluster_group.latest_restorable_time #=> Time
+    #   resp.db_cluster_group.db_cluster_group_create_time #=> Time
+    #   resp.db_cluster_group.deletion_protection #=> Boolean
+    #   resp.db_cluster_group.routing_enabled #=> Boolean
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_subnet_ids #=> Array
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_subnet_ids[0] #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_security_group_ids #=> Array
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_security_group_ids[0] #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.network_type #=> String, one of "IPV4", "IPV6", "DUAL"
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.status #=> String, one of "available", "modifying", "incompatible-network", "insufficient-resource-limits", "creating", "deleting"
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.endpoint #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.reader_endpoint #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.port #=> Integer
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_id #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.parameters #=> Hash
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.parameters["String"] #=> String
+    #   resp.db_cluster_group.tag_list #=> Array
+    #   resp.db_cluster_group.tag_list[0].key #=> String
+    #   resp.db_cluster_group.tag_list[0].value #=> String
+    #   resp.db_cluster_group.db_cluster_group_members #=> Array
+    #   resp.db_cluster_group.db_cluster_group_members[0].db_cluster_arn #=> String
+    #   resp.db_cluster_group.admin_username #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupFromSnapshot AWS API Documentation
+    #
+    # @overload restore_db_cluster_group_from_snapshot(params = {})
+    # @param [Hash] params ({})
+    def restore_db_cluster_group_from_snapshot(params = {}, options = {})
+      req = build_request(:restore_db_cluster_group_from_snapshot, params)
+      req.send_request(options)
+    end
+
+    # Restores a DB cluster group to a specified point in time. Amazon RDS
+    # creates a new DB cluster group and a new DB cluster for each DB
+    # cluster that was a member of the source DB cluster group at that time.
+    # The source DB cluster group is not affected. The restored DB clusters
+    # have no DB instances. Add DB instances to them with
+    # `CreateDBInstance`.
+    #
+    # @option params [required, String] :db_cluster_group_identifier
+    #   The identifier for the new DB cluster group. This parameter is stored
+    #   as a lowercase string.
+    #
+    #   Constraints:
+    #
+    #   * Must contain from 1 to 63 letters, numbers, or hyphens.
+    #
+    #   * First character must be a letter.
+    #
+    #   * Can't end with a hyphen or contain two consecutive hyphens.
+    #
+    #   * Must be unique for all DB cluster groups owned by your Amazon Web
+    #     Services account in the current Amazon Web Services Region.
+    #
+    # @option params [Types::MemberClusterProvisioningConfiguration] :member_cluster_provisioning_configuration
+    #   The settings to use for every DB cluster that Amazon RDS creates in
+    #   the restored DB cluster group. To use different settings for specific
+    #   DB clusters, use `MemberClusterOverrides`.
+    #
+    # @option params [Array<Types::MemberClusterOverride>] :member_cluster_overrides
+    #   A list of per-DB cluster settings that override
+    #   `MemberClusterProvisioningConfiguration` for specific source DB
+    #   clusters.
+    #
+    # @option params [String] :preferred_maintenance_window
+    #   The weekly time range during which system maintenance can occur for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `ddd:hh24:mi-ddd:hh24:mi`
+    #
+    #   Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.
+    #
+    #   Default: The preferred maintenance window of the source DB cluster
+    #   group.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred backup window.
+    #
+    #   The maintenance window of the DB cluster group can overlap the
+    #   maintenance windows of its member DB clusters.
+    #
+    # @option params [Boolean] :copy_tags_to_snapshot
+    #   Specifies whether to copy all tags from the DB cluster group to
+    #   snapshots of the DB cluster group. The default is not to copy them.
+    #
+    # @option params [String] :preferred_backup_window
+    #   The daily time range during which automated backups are created for
+    #   the DB cluster group, in Universal Coordinated Time (UTC).
+    #
+    #   Format: `hh24:mi-hh24:mi`
+    #
+    #   Default: The preferred backup window of the source DB cluster group.
+    #
+    #   Constraints: Must be at least 30 minutes. Must not overlap the
+    #   preferred maintenance window of the DB cluster group.
+    #
+    # @option params [Integer] :backup_retention_period
+    #   The number of days for which automated backups of the restored DB
+    #   cluster group are retained.
+    #
+    #   Default: The backup retention period of the source DB cluster group.
+    #
+    #   Constraints: Must be a value from 1 to 35. Can't be greater than the
+    #   backup retention period of any member DB cluster.
+    #
+    # @option params [Boolean] :deletion_protection
+    #   Specifies whether the DB cluster group has deletion protection
+    #   enabled. You can't delete the DB cluster group when deletion
+    #   protection is enabled. By default, deletion protection isn't enabled.
+    #
+    # @option params [Boolean] :enable_routing
+    #   Specifies whether to enable routing for the DB cluster group. When
+    #   routing is enabled, Amazon RDS creates a routing endpoint that
+    #   applications connect to instead of connecting to each member DB
+    #   cluster.
+    #
+    #   When you enable routing, you must specify `VpcSubnetIds` in
+    #   `RoutingEndpointConfiguration`, and you must specify `AdminUsername`
+    #   and `AdminUserPassword`.
+    #
+    #   Default: `false`, even when routing is enabled on the source DB
+    #   cluster group.
+    #
+    # @option params [Types::RoutingEndpointConfiguration] :routing_endpoint_configuration
+    #   The settings of the routing endpoint. Specify this parameter only when
+    #   `EnableRouting` is `true`, and include `VpcSubnetIds`.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   Tags to assign to the restored DB cluster group.
+    #
+    # @option params [Array<Types::TagSpecification>] :tag_specifications
+    #   Tags to assign to resources associated with the DB cluster group.
+    #
+    # @option params [String] :admin_username
+    #   The name of the admin user that the routing endpoint uses to connect
+    #   to the member DB clusters.
+    #
+    #   You can specify this parameter only when the source has no admin user.
+    #   Otherwise, the restored DB cluster group uses the admin user of the
+    #   source.
+    #
+    # @option params [String] :admin_user_password
+    #   The password for the admin user. If you specify this parameter without
+    #   `AdminUsername`, it changes the password of the admin user that the
+    #   restored DB cluster group inherits from the source.
+    #
+    # @option params [String] :source_db_cluster_group_identifier
+    #   The identifier of the source DB cluster group. Specify either
+    #   `SourceDBClusterGroupIdentifier` or `SourceDBClusterGroupResourceId`.
+    #
+    # @option params [String] :source_db_cluster_group_resource_id
+    #   The resource ID of the source DB cluster group. Use the resource ID to
+    #   restore from the retained automated backups of a deleted DB cluster
+    #   group. Specify either `SourceDBClusterGroupIdentifier` or
+    #   `SourceDBClusterGroupResourceId`.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :restore_to_time
+    #   The date and time to restore the DB cluster group to, in Universal
+    #   Coordinated Time (UTC).
+    #
+    #   Constraints: Must be within the restore window of the source DB
+    #   cluster group. Can't be specified if `UseLatestRestorableTime` is
+    #   enabled.
+    #
+    # @option params [Boolean] :use_latest_restorable_time
+    #   Specifies whether to restore the DB cluster group to the latest
+    #   restorable backup time. Can't be specified if `RestoreToTime` is
+    #   specified.
+    #
+    # @return [Types::RestoreDBClusterGroupToPointInTimeResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::RestoreDBClusterGroupToPointInTimeResult#db_cluster_group #db_cluster_group} => Types::DBClusterGroup
+    #
+    #
+    # @example Example: To restore a DB cluster group to a point in time
+    #
+    #   # The following example restores a new DB cluster group from the automated backups of a source DB cluster group, to the
+    #   # latest restorable time.
+    #
+    #   resp = client.restore_db_cluster_group_to_point_in_time({
+    #     db_cluster_group_identifier: "mydbclustergroup-pitr", 
+    #     source_db_cluster_group_identifier: "mydbclustergroup", 
+    #     use_latest_restorable_time: true, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     db_cluster_group: {
+    #       backup_retention_period: 7, 
+    #       copy_tags_to_snapshot: false, 
+    #       db_cluster_group_arn: "arn:aws:rds:aa-example-1:111122223333:cluster-group:clustergroup-0123456789abcdef0123456789abcdef", 
+    #       db_cluster_group_create_time: Time.parse("2026-11-30T18:11:06.854Z"), 
+    #       db_cluster_group_identifier: "mydbclustergroup-pitr", 
+    #       db_cluster_group_members: [
+    #       ], 
+    #       db_cluster_group_resource_id: "clustergroup-0123456789abcdef0123456789abcdef", 
+    #       deletion_protection: false, 
+    #       engine: "aurora-mysql", 
+    #       preferred_backup_window: "03:00-03:30", 
+    #       preferred_maintenance_window: "Sun:05:00-Sun:05:30", 
+    #       routing_enabled: false, 
+    #       status: "creating", 
+    #       tag_list: [
+    #       ], 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.restore_db_cluster_group_to_point_in_time({
+    #     db_cluster_group_identifier: "DBClusterGroupIdentifier", # required
+    #     member_cluster_provisioning_configuration: {
+    #       copy_tags_to_snapshot: false,
+    #       db_subnet_group_name: "SubnetGroupName",
+    #       deletion_protection: false,
+    #       engine_lifecycle_support: "String",
+    #       kms_key_id: "KmsKeyIdOrArn",
+    #       tags: [
+    #         {
+    #           key: "String",
+    #           value: "String",
+    #         },
+    #       ],
+    #       tag_specifications: [
+    #         {
+    #           resource_type: "String",
+    #           tags: [
+    #             {
+    #               key: "String",
+    #               value: "String",
+    #             },
+    #           ],
+    #         },
+    #       ],
+    #     },
+    #     member_cluster_overrides: [
+    #       {
+    #         source_db_cluster_resource_id: "DBClusterResourceId", # required
+    #         db_cluster_identifier: "DBClusterIdentifier",
+    #         provisioning_configuration: {
+    #           copy_tags_to_snapshot: false,
+    #           db_subnet_group_name: "SubnetGroupName",
+    #           deletion_protection: false,
+    #           engine_lifecycle_support: "String",
+    #           kms_key_id: "KmsKeyIdOrArn",
+    #           tags: [
+    #             {
+    #               key: "String",
+    #               value: "String",
+    #             },
+    #           ],
+    #           tag_specifications: [
+    #             {
+    #               resource_type: "String",
+    #               tags: [
+    #                 {
+    #                   key: "String",
+    #                   value: "String",
+    #                 },
+    #               ],
+    #             },
+    #           ],
+    #         },
+    #       },
+    #     ],
+    #     preferred_maintenance_window: "MaintenanceWindow",
+    #     copy_tags_to_snapshot: false,
+    #     preferred_backup_window: "BackupWindow",
+    #     backup_retention_period: 1,
+    #     deletion_protection: false,
+    #     enable_routing: false,
+    #     routing_endpoint_configuration: {
+    #       vpc_subnet_ids: ["String"],
+    #       vpc_security_group_ids: ["String"],
+    #       network_type: "IPV4", # accepts IPV4, IPV6, DUAL
+    #       parameters: {
+    #         "String" => "String",
+    #       },
+    #     },
+    #     tags: [
+    #       {
+    #         key: "String",
+    #         value: "String",
+    #       },
+    #     ],
+    #     tag_specifications: [
+    #       {
+    #         resource_type: "String",
+    #         tags: [
+    #           {
+    #             key: "String",
+    #             value: "String",
+    #           },
+    #         ],
+    #       },
+    #     ],
+    #     admin_username: "String",
+    #     admin_user_password: "SensitiveString",
+    #     source_db_cluster_group_identifier: "DBClusterGroupIdentifier",
+    #     source_db_cluster_group_resource_id: "DBClusterGroupResourceId",
+    #     restore_to_time: Time.now,
+    #     use_latest_restorable_time: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.db_cluster_group.db_cluster_group_identifier #=> String
+    #   resp.db_cluster_group.db_cluster_group_resource_id #=> String
+    #   resp.db_cluster_group.db_cluster_group_arn #=> String
+    #   resp.db_cluster_group.status #=> String, one of "creating", "available", "deleting", "modifying", "incompatible-restore"
+    #   resp.db_cluster_group.engine #=> String
+    #   resp.db_cluster_group.min_engine_version #=> String
+    #   resp.db_cluster_group.max_engine_version #=> String
+    #   resp.db_cluster_group.pending_modified_values.engine_version #=> String
+    #   resp.db_cluster_group.preferred_maintenance_window #=> String
+    #   resp.db_cluster_group.copy_tags_to_snapshot #=> Boolean
+    #   resp.db_cluster_group.preferred_backup_window #=> String
+    #   resp.db_cluster_group.backup_retention_period #=> Integer
+    #   resp.db_cluster_group.earliest_restorable_time #=> Time
+    #   resp.db_cluster_group.latest_restorable_time #=> Time
+    #   resp.db_cluster_group.db_cluster_group_create_time #=> Time
+    #   resp.db_cluster_group.deletion_protection #=> Boolean
+    #   resp.db_cluster_group.routing_enabled #=> Boolean
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_subnet_ids #=> Array
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_subnet_ids[0] #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_security_group_ids #=> Array
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_security_group_ids[0] #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.network_type #=> String, one of "IPV4", "IPV6", "DUAL"
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.status #=> String, one of "available", "modifying", "incompatible-network", "insufficient-resource-limits", "creating", "deleting"
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.endpoint #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.reader_endpoint #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.port #=> Integer
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.vpc_id #=> String
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.parameters #=> Hash
+    #   resp.db_cluster_group.routing_endpoint_configuration_info.parameters["String"] #=> String
+    #   resp.db_cluster_group.tag_list #=> Array
+    #   resp.db_cluster_group.tag_list[0].key #=> String
+    #   resp.db_cluster_group.tag_list[0].value #=> String
+    #   resp.db_cluster_group.db_cluster_group_members #=> Array
+    #   resp.db_cluster_group.db_cluster_group_members[0].db_cluster_arn #=> String
+    #   resp.db_cluster_group.admin_username #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterGroupToPointInTime AWS API Documentation
+    #
+    # @overload restore_db_cluster_group_to_point_in_time(params = {})
+    # @param [Hash] params ({})
+    def restore_db_cluster_group_to_point_in_time(params = {}, options = {})
+      req = build_request(:restore_db_cluster_group_to_point_in_time, params)
       req.send_request(options)
     end
 
@@ -30008,6 +34203,14 @@ module Aws::RDS
     #
     #   Valid for Cluster Type: Aurora DB clusters only
     #
+    # @option params [Array<Types::DataGroupRestoreConfiguration>] :data_group_restore_configurations
+    #   A list of the data groups to restore, with optional encryption
+    #   settings for each one.
+    #
+    #   If you don't specify this parameter, Amazon RDS restores all of the
+    #   data groups. If you specify it, Amazon RDS restores only the data
+    #   groups in the list. Restored data groups get new identifiers.
+    #
     # @return [Types::RestoreDBClusterToPointInTimeResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::RestoreDBClusterToPointInTimeResult#db_cluster #db_cluster} => Types::DBCluster
@@ -30215,6 +34418,15 @@ module Aws::RDS
     #         feature_name: "String",
     #       },
     #     ],
+    #     data_group_restore_configurations: [
+    #       {
+    #         data_group_identifier: "DataGroupIdentifier", # required
+    #         additional_encryption_context: {
+    #           "String" => "String",
+    #         },
+    #         kms_key_id: "KmsKeyIdOrArn",
+    #       },
+    #     ],
     #   })
     #
     # @example Response structure
@@ -30299,6 +34511,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -30365,6 +34579,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBClusterToPointInTime AWS API Documentation
     #
@@ -31289,6 +35507,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -31466,6 +35686,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBInstanceFromDBSnapshot AWS API Documentation
     #
@@ -32207,6 +36428,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -32384,6 +36607,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBInstanceFromS3 AWS API Documentation
     #
@@ -33375,6 +37599,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -33552,6 +37778,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/RestoreDBInstanceToPointInTime AWS API Documentation
     #
@@ -33559,6 +37786,110 @@ module Aws::RDS
     # @param [Hash] params ({})
     def restore_db_instance_to_point_in_time(params = {}, options = {})
       req = build_request(:restore_db_instance_to_point_in_time, params)
+      req.send_request(options)
+    end
+
+    # Resynchronizes the data in an integration with an Amazon S3 Tables
+    # target. You can resynchronize all tables in the integration, or
+    # specify individual tables to resynchronize.
+    #
+    # @option params [required, String] :integration_identifier
+    #   The unique identifier of the integration to resynchronize.
+    #
+    # @option params [Array<String>] :tables
+    #   The tables to resynchronize. Each entry is `database.schema.table`,
+    #   `database.schema.*`, or `database.*.*`. You can specify up to 99
+    #   entries. Specify either `Tables` or `FullResync`, but not both.
+    #
+    # @option params [Boolean] :full_resync
+    #   Specifies whether to resynchronize all tables in the integration.
+    #   Specify either `FullResync` or `Tables`, but not both.
+    #
+    # @return [Types::Integration] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::Integration#source_arn #source_arn} => String
+    #   * {Types::Integration#target_arn #target_arn} => String
+    #   * {Types::Integration#integration_name #integration_name} => String
+    #   * {Types::Integration#integration_arn #integration_arn} => String
+    #   * {Types::Integration#kms_key_id #kms_key_id} => String
+    #   * {Types::Integration#additional_encryption_context #additional_encryption_context} => Hash&lt;String,String&gt;
+    #   * {Types::Integration#status #status} => String
+    #   * {Types::Integration#tags #tags} => Array&lt;Types::Tag&gt;
+    #   * {Types::Integration#error_message #error_message} => String
+    #   * {Types::Integration#integration_create_time #integration_create_time} => Time
+    #   * {Types::Integration#data_filter #data_filter} => String
+    #   * {Types::Integration#description #description} => String
+    #   * {Types::Integration#data_rules #data_rules} => String
+    #   * {Types::Integration#create_time #create_time} => Time
+    #   * {Types::Integration#errors #errors} => Array&lt;Types::IntegrationError&gt;
+    #   * {Types::Integration#statistics #statistics} => Types::IntegrationStatistics
+    #
+    #
+    # @example Example: Example – To resync tables in an integration
+    #
+    #   # The following AWS CLI example resyncs two tables in an integration with Amazon S3 Tables:
+    #
+    #   resp = client.resync_integration({
+    #     integration_identifier: "5b9f3d79-7392-4a3e-EXAMPLE-58eaa1b53231", 
+    #     tables: [
+    #       "mydb.public.orders", 
+    #       "mydb.public.customers", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     create_time: Time.parse("2023-12-28T17:20:20.629Z"), 
+    #     integration_arn: "arn:aws:rds:aa-example-1:111122223333:integration:5b9f3d79-7392-4a3e-896c-58eaa1b53231", 
+    #     integration_create_time: Time.parse("2023-12-28T17:20:20.629Z"), 
+    #     integration_name: "my-integration", 
+    #     kms_key_id: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #     source_arn: "arn:aws:rds:aa-example-1:111122223333:cluster:my-cluster", 
+    #     status: "syncing", 
+    #     target_arn: "arn:aws:s3tables:aa-example-1:111122223333:bucket/amzn-s3-demo-table-bucket", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.resync_integration({
+    #     integration_identifier: "IntegrationIdentifier", # required
+    #     tables: ["TableIdentifier"],
+    #     full_resync: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.source_arn #=> String
+    #   resp.target_arn #=> String
+    #   resp.integration_name #=> String
+    #   resp.integration_arn #=> String
+    #   resp.kms_key_id #=> String
+    #   resp.additional_encryption_context #=> Hash
+    #   resp.additional_encryption_context["String"] #=> String
+    #   resp.status #=> String, one of "creating", "active", "modifying", "failed", "deleting", "syncing", "needs_attention"
+    #   resp.tags #=> Array
+    #   resp.tags[0].key #=> String
+    #   resp.tags[0].value #=> String
+    #   resp.error_message #=> String
+    #   resp.integration_create_time #=> Time
+    #   resp.data_filter #=> String
+    #   resp.description #=> String
+    #   resp.data_rules #=> String
+    #   resp.create_time #=> Time
+    #   resp.errors #=> Array
+    #   resp.errors[0].error_code #=> String
+    #   resp.errors[0].error_message #=> String
+    #   resp.statistics.replication_lag_milliseconds #=> Integer
+    #   resp.statistics.tables_replicating #=> Integer
+    #   resp.statistics.tables_errored #=> Integer
+    #   resp.statistics.tables_dropped #=> Integer
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/ResyncIntegration AWS API Documentation
+    #
+    # @overload resync_integration(params = {})
+    # @param [Hash] params ({})
+    def resync_integration(params = {}, options = {})
+      req = build_request(:resync_integration, params)
       req.send_request(options)
     end
 
@@ -33896,6 +38227,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -33962,6 +38295,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/StartDBCluster AWS API Documentation
     #
@@ -34064,6 +38401,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -34241,6 +38580,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/StartDBInstance AWS API Documentation
     #
@@ -34817,6 +39157,8 @@ module Aws::RDS
     #   resp.db_cluster.pending_modified_values.iops #=> Integer
     #   resp.db_cluster.pending_modified_values.certificate_details.ca_identifier #=> String
     #   resp.db_cluster.pending_modified_values.certificate_details.valid_till #=> Time
+    #   resp.db_cluster.pending_modified_values.vpc_networking_enabled #=> Boolean
+    #   resp.db_cluster.pending_modified_values.internet_access_gateway_enabled #=> Boolean
     #   resp.db_cluster.engine_mode #=> String
     #   resp.db_cluster.scaling_configuration_info.min_capacity #=> Integer
     #   resp.db_cluster.scaling_configuration_info.max_capacity #=> Integer
@@ -34883,6 +39225,10 @@ module Aws::RDS
     #   resp.db_cluster.engine_lifecycle_support #=> String
     #   resp.db_cluster.vpc_networking_enabled #=> Boolean
     #   resp.db_cluster.internet_access_gateway_enabled #=> Boolean
+    #   resp.db_cluster.db_cluster_group_identifier #=> String
+    #   resp.db_cluster.db_cluster_group_upgrade_wave #=> Integer
+    #   resp.db_cluster.custom_data_group_present #=> Boolean
+    #   resp.db_cluster.data_group_domain_identifier #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/StopDBCluster AWS API Documentation
     #
@@ -34983,6 +39329,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -35160,6 +39508,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/StopDBInstance AWS API Documentation
     #
@@ -35627,6 +39976,8 @@ module Aws::RDS
     #   resp.db_instance.endpoint.address #=> String
     #   resp.db_instance.endpoint.port #=> Integer
     #   resp.db_instance.endpoint.hosted_zone_id #=> String
+    #   resp.db_instance.primary_endpoint.address #=> String
+    #   resp.db_instance.primary_endpoint.hosted_zone_id #=> String
     #   resp.db_instance.allocated_storage #=> Integer
     #   resp.db_instance.instance_create_time #=> Time
     #   resp.db_instance.preferred_backup_window #=> String
@@ -35804,6 +40155,7 @@ module Aws::RDS
     #   resp.db_instance.storage_operation_status #=> String
     #   resp.db_instance.storage_operation_percent_progress #=> Integer
     #   resp.db_instance.db_capacity_reservation_identifier #=> String
+    #   resp.db_instance.vpc_networking_enabled #=> Boolean
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/rds-2014-10-31/SwitchoverReadReplica AWS API Documentation
     #
@@ -35832,7 +40184,7 @@ module Aws::RDS
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-rds'
-      context[:gem_version] = '1.334.0'
+      context[:gem_version] = '1.340.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

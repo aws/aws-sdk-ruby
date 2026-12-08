@@ -111,9 +111,10 @@ module Aws::ECR
       attr_accessor ecr_repository_prefix: ::String
       attr_accessor upstream_registry_url: ::String
       attr_accessor registry_id: ::String
-      attr_accessor upstream_registry: ("ecr" | "ecr-public" | "quay" | "k8s" | "docker-hub" | "github-container-registry" | "azure-container-registry" | "gitlab-container-registry" | "chainguard")
+      attr_accessor upstream_registry: ("ecr" | "ecr-public" | "ecr-public-premium" | "quay" | "k8s" | "docker-hub" | "github-container-registry" | "azure-container-registry" | "gitlab-container-registry" | "chainguard")
       attr_accessor credential_arn: ::String
       attr_accessor custom_role_arn: ::String
+      attr_accessor upstream_role_arn: ::String
       attr_accessor upstream_repository_prefix: ::String
       SENSITIVE: []
     end
@@ -123,9 +124,10 @@ module Aws::ECR
       attr_accessor upstream_registry_url: ::String
       attr_accessor created_at: ::Time
       attr_accessor registry_id: ::String
-      attr_accessor upstream_registry: ("ecr" | "ecr-public" | "quay" | "k8s" | "docker-hub" | "github-container-registry" | "azure-container-registry" | "gitlab-container-registry" | "chainguard")
+      attr_accessor upstream_registry: ("ecr" | "ecr-public" | "ecr-public-premium" | "quay" | "k8s" | "docker-hub" | "github-container-registry" | "azure-container-registry" | "gitlab-container-registry" | "chainguard")
       attr_accessor credential_arn: ::String
       attr_accessor custom_role_arn: ::String
+      attr_accessor upstream_role_arn: ::String
       attr_accessor upstream_repository_prefix: ::String
       SENSITIVE: []
     end
@@ -216,6 +218,7 @@ module Aws::ECR
       attr_accessor registry_id: ::String
       attr_accessor credential_arn: ::String
       attr_accessor custom_role_arn: ::String
+      attr_accessor upstream_role_arn: ::String
       attr_accessor upstream_repository_prefix: ::String
       SENSITIVE: []
     end
@@ -226,6 +229,11 @@ module Aws::ECR
     class DeleteRegistryPolicyResponse
       attr_accessor registry_id: ::String
       attr_accessor policy_text: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteReplication
+      attr_accessor enabled: bool
       SENSITIVE: []
     end
 
@@ -690,7 +698,7 @@ module Aws::ECR
     end
 
     class ImageScanStatus
-      attr_accessor status: ("IN_PROGRESS" | "COMPLETE" | "FAILED" | "UNSUPPORTED_IMAGE" | "ACTIVE" | "PENDING" | "SCAN_ELIGIBILITY_EXPIRED" | "FINDINGS_UNAVAILABLE" | "LIMIT_EXCEEDED" | "IMAGE_ARCHIVED")
+      attr_accessor status: ("IN_PROGRESS" | "COMPLETE" | "FAILED" | "UNSUPPORTED_IMAGE" | "ACTIVE" | "PENDING" | "SCAN_ELIGIBILITY_EXPIRED" | "FINDINGS_UNAVAILABLE" | "LIMIT_EXCEEDED" | "IMAGE_ARCHIVED" | "IMAGE_SIZE_EXCEEDED")
       attr_accessor description: ::String
       SENSITIVE: []
     end
@@ -948,8 +956,9 @@ module Aws::ECR
       attr_accessor registry_id: ::String
       attr_accessor credential_arn: ::String
       attr_accessor custom_role_arn: ::String
+      attr_accessor upstream_role_arn: ::String
       attr_accessor upstream_repository_prefix: ::String
-      attr_accessor upstream_registry: ("ecr" | "ecr-public" | "quay" | "k8s" | "docker-hub" | "github-container-registry" | "azure-container-registry" | "gitlab-container-registry" | "chainguard")
+      attr_accessor upstream_registry: ("ecr" | "ecr-public" | "ecr-public-premium" | "quay" | "k8s" | "docker-hub" | "github-container-registry" | "azure-container-registry" | "gitlab-container-registry" | "chainguard")
       attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
@@ -1178,6 +1187,7 @@ module Aws::ECR
     class ReplicationRule
       attr_accessor destinations: ::Array[Types::ReplicationDestination]
       attr_accessor repository_filters: ::Array[Types::RepositoryFilter]
+      attr_accessor delete_replication: Types::DeleteReplication
       SENSITIVE: []
     end
 
@@ -1494,6 +1504,7 @@ module Aws::ECR
       attr_accessor ecr_repository_prefix: ::String
       attr_accessor credential_arn: ::String
       attr_accessor custom_role_arn: ::String
+      attr_accessor upstream_role_arn: ::String
       SENSITIVE: []
     end
 
@@ -1503,6 +1514,7 @@ module Aws::ECR
       attr_accessor updated_at: ::Time
       attr_accessor credential_arn: ::String
       attr_accessor custom_role_arn: ::String
+      attr_accessor upstream_role_arn: ::String
       attr_accessor upstream_repository_prefix: ::String
       SENSITIVE: []
     end
@@ -1562,6 +1574,7 @@ module Aws::ECR
       attr_accessor upstream_registry_url: ::String
       attr_accessor credential_arn: ::String
       attr_accessor custom_role_arn: ::String
+      attr_accessor upstream_role_arn: ::String
       attr_accessor upstream_repository_prefix: ::String
       attr_accessor is_valid: bool
       attr_accessor failure: ::String

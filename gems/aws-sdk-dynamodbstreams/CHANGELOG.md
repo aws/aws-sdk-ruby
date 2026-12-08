@@ -1,6 +1,21 @@
 Unreleased Changes
 ------------------
 
+1.110.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.109.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.108.0 (2026-11-16)
+------------------
+
+* Feature - Generate account-based endpoints for DynamoDB Streams requests when the account ID is available
+
 1.107.0 (2026-11-11)
 ------------------
 

@@ -1,6 +1,41 @@
 Unreleased Changes
 ------------------
 
+1.677.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.676.0 (2026-12-01)
+------------------
+
+* Feature - Amazon EBS now supports multi-AZ volumes that synchronously replicate writes across two AZs, with RPO 0 and sub-10-second failover. New Adaptive Volumes (gp3a, io2a) charge only for data stored, not provisioned size, so you can size for growth. Adds TRIM support for all volume types.
+
+1.675.0 (2026-11-29)
+------------------
+
+* Feature - This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration
+
+1.674.0 (2026-11-20)
+------------------
+
+* Feature - This release adds documentation for the T9g instance family to the EC2 ModifyDefaultCreditSpecification and GetDefaultCreditSpecification APIs, adds the disable-complete state for IPAM routing policy registrations, and adds Network Firewall automated Internet firewall API changes.
+
+1.673.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.672.0 (2026-11-17)
+------------------
+
+* Feature - Adds multipath resilience for inter-Region VPC peering connections and Transit Gateway peering attachments. Adds support for quantum-resistant key exchanges to Site-to-Site VPN. Allows querying multiple instance types in a single DescribeCapacityBlockOfferings request.
+
+1.671.0 (2026-11-16)
+------------------
+
+* Feature - Adds a new Transit Gateway Attachment type called Network Function. Launches associated KMS Keys for EBS Snapshots - associated KMS keys enable customers to share and copy snapshots encrypted with AWS Managed Keys across AWS accounts.
+
 1.670.0 (2026-11-13)
 ------------------
 

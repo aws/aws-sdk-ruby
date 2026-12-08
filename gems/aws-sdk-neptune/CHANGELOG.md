@@ -1,6 +1,21 @@
 Unreleased Changes
 ------------------
 
+1.123.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.122.0 (2026-11-18)
+------------------
+
+* Feature - Neptune Database Serverless support for graviton3 based r8g instances.
+
+1.121.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.120.0 (2026-11-11)
 ------------------
 

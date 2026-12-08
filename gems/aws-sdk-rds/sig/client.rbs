@@ -79,6 +79,14 @@ module Aws
                   | (?Hash[Symbol, untyped]) -> instance
 
 
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#add_db_cluster_to_db_cluster_group-instance_method
+      def add_db_cluster_to_db_cluster_group: (
+                                                db_cluster_group_identifier: ::String,
+                                                db_cluster_identifier: ::String,
+                                                ?db_cluster_group_upgrade_wave: ::Integer
+                                              ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#add_role_to_db_cluster-instance_method
       def add_role_to_db_cluster: (
                                     db_cluster_identifier: ::String,
@@ -341,6 +349,29 @@ module Aws
                                         ) -> _CreateBlueGreenDeploymentResponseSuccess
                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateBlueGreenDeploymentResponseSuccess
 
+      interface _CreateBranchResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateBranchResult]
+        def branch: () -> Types::Branch
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#create_branch-instance_method
+      def create_branch: (
+                           branch_name: ::String,
+                           ?scaling_configuration: {
+                             max_capacity: ::Float?,
+                             seconds_until_auto_pause: ::Integer?
+                           },
+                           ?source_branch_name: ::String,
+                           source_db_cluster_identifier: ::String,
+                           ?tags: Array[
+                             {
+                               key: ::String?,
+                               value: ::String?
+                             }
+                           ],
+                           ?ttl_seconds: ::Integer
+                         ) -> _CreateBranchResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateBranchResponseSuccess
+
       interface _CreateCustomDBEngineVersionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DBEngineVersion]
         def engine: () -> ::String
@@ -379,7 +410,9 @@ module Aws
         def supported_ca_certificate_identifiers: () -> ::Array[::String]
         def supports_local_write_forwarding: () -> bool
         def supports_integrations: () -> bool
+        def supports_data_groups: () -> bool
         def serverless_v2_features_support: () -> Types::ServerlessV2FeaturesSupport
+        def supports_db_cluster_group: () -> bool
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#create_custom_db_engine_version-instance_method
       def create_custom_db_engine_version: (
@@ -514,7 +547,9 @@ module Aws
                                  }
                                ],
                                ?master_user_authentication_type: ("password" | "iam-db-auth"),
+                               ?enable_vpc_networking: bool,
                                ?with_express_configuration: bool,
+                               ?enable_internet_access_gateway: bool,
                                ?associated_roles: Array[
                                  {
                                    role_arn: ::String,
@@ -553,6 +588,65 @@ module Aws
                                         ]
                                       ) -> _CreateDBClusterEndpointResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDBClusterEndpointResponseSuccess
+
+      interface _CreateDBClusterGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDBClusterGroupResult]
+        def db_cluster_group: () -> Types::DBClusterGroup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#create_db_cluster_group-instance_method
+      def create_db_cluster_group: (
+                                     db_cluster_group_identifier: ::String,
+                                     engine: ::String,
+                                     ?preferred_maintenance_window: ::String,
+                                     ?copy_tags_to_snapshot: bool,
+                                     ?preferred_backup_window: ::String,
+                                     ?backup_retention_period: ::Integer,
+                                     ?deletion_protection: bool,
+                                     ?enable_routing: bool,
+                                     ?routing_endpoint_configuration: {
+                                       vpc_subnet_ids: Array[::String]?,
+                                       vpc_security_group_ids: Array[::String]?,
+                                       network_type: ("IPV4" | "IPV6" | "DUAL")?,
+                                       parameters: Hash[::String, ::String]?
+                                     },
+                                     ?tags: Array[
+                                       {
+                                         key: ::String?,
+                                         value: ::String?
+                                       }
+                                     ],
+                                     ?tag_specifications: Array[
+                                       {
+                                         resource_type: ::String?,
+                                         tags: Array[
+                                           {
+                                             key: ::String?,
+                                             value: ::String?
+                                           }
+                                         ]?
+                                       }
+                                     ],
+                                     ?admin_username: ::String,
+                                     ?admin_user_password: ::String
+                                   ) -> _CreateDBClusterGroupResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDBClusterGroupResponseSuccess
+
+      interface _CreateDBClusterGroupSnapshotResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDBClusterGroupSnapshotResult]
+        def db_cluster_group_snapshot: () -> Types::DBClusterGroupSnapshot
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#create_db_cluster_group_snapshot-instance_method
+      def create_db_cluster_group_snapshot: (
+                                              db_cluster_group_identifier: ::String,
+                                              db_cluster_group_snapshot_identifier: ::String,
+                                              ?tags: Array[
+                                                {
+                                                  key: ::String?,
+                                                  value: ::String?
+                                                }
+                                              ]
+                                            ) -> _CreateDBClusterGroupSnapshotResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDBClusterGroupSnapshotResponseSuccess
 
       interface _CreateDBClusterParameterGroupResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateDBClusterParameterGroupResult]
@@ -921,6 +1015,27 @@ module Aws
                                   ) -> _CreateDBSubnetGroupResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDBSubnetGroupResponseSuccess
 
+      interface _CreateDataGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDataGroupResult]
+        def data_group: () -> Types::DataGroup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#create_data_group-instance_method
+      def create_data_group: (
+                               db_cluster_identifier: ::String,
+                               data_group_name: ::String,
+                               ?kms_key_id: ::String,
+                               ?additional_encryption_context: Hash[::String, ::String],
+                               ?enable_endpoint: bool,
+                               ?data_group_endpoint_name: ::String,
+                               ?tags: Array[
+                                 {
+                                   key: ::String?,
+                                   value: ::String?
+                                 }
+                               ]
+                             ) -> _CreateDataGroupResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDataGroupResponseSuccess
+
       interface _CreateEventSubscriptionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateEventSubscriptionResult]
         def event_subscription: () -> Types::EventSubscription
@@ -975,10 +1090,14 @@ module Aws
         def additional_encryption_context: () -> ::Hash[::String, ::String]
         def status: () -> ("creating" | "active" | "modifying" | "failed" | "deleting" | "syncing" | "needs_attention")
         def tags: () -> ::Array[Types::Tag]
+        def error_message: () -> ::String
+        def integration_create_time: () -> ::Time
         def data_filter: () -> ::String
         def description: () -> ::String
+        def data_rules: () -> ::String
         def create_time: () -> ::Time
         def errors: () -> ::Array[Types::IntegrationError]
+        def statistics: () -> Types::IntegrationStatistics
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#create_integration-instance_method
       def create_integration: (
@@ -994,7 +1113,8 @@ module Aws
                                   }
                                 ],
                                 ?data_filter: ::String,
-                                ?description: ::String
+                                ?description: ::String,
+                                ?data_rules: ::String
                               ) -> _CreateIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateIntegrationResponseSuccess
 
@@ -1051,6 +1171,17 @@ module Aws
                                         ) -> _DeleteBlueGreenDeploymentResponseSuccess
                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteBlueGreenDeploymentResponseSuccess
 
+      interface _DeleteBranchResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteBranchResult]
+        def branch: () -> Types::Branch
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#delete_branch-instance_method
+      def delete_branch: (
+                           branch_name: ::String,
+                           db_cluster_identifier: ::String
+                         ) -> _DeleteBranchResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteBranchResponseSuccess
+
       interface _DeleteCustomDBEngineVersionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DBEngineVersion]
         def engine: () -> ::String
@@ -1089,7 +1220,9 @@ module Aws
         def supported_ca_certificate_identifiers: () -> ::Array[::String]
         def supports_local_write_forwarding: () -> bool
         def supports_integrations: () -> bool
+        def supports_data_groups: () -> bool
         def serverless_v2_features_support: () -> Types::ServerlessV2FeaturesSupport
+        def supports_db_cluster_group: () -> bool
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#delete_custom_db_engine_version-instance_method
       def delete_custom_db_engine_version: (
@@ -1107,7 +1240,8 @@ module Aws
                                db_cluster_identifier: ::String,
                                ?skip_final_snapshot: bool,
                                ?final_db_snapshot_identifier: ::String,
-                               ?delete_automated_backups: bool
+                               ?delete_automated_backups: bool,
+                               ?delete_db_instances: bool
                              ) -> _DeleteDBClusterResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteDBClusterResponseSuccess
 
@@ -1139,6 +1273,37 @@ module Aws
                                         db_cluster_endpoint_identifier: ::String
                                       ) -> _DeleteDBClusterEndpointResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteDBClusterEndpointResponseSuccess
+
+      interface _DeleteDBClusterGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteDBClusterGroupResult]
+        def db_cluster_group: () -> Types::DBClusterGroup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#delete_db_cluster_group-instance_method
+      def delete_db_cluster_group: (
+                                     db_cluster_group_identifier: ::String,
+                                     ?delete_automated_backups: bool
+                                   ) -> _DeleteDBClusterGroupResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteDBClusterGroupResponseSuccess
+
+      interface _DeleteDBClusterGroupAutomatedBackupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteDBClusterGroupAutomatedBackupResult]
+        def db_cluster_group_automated_backup: () -> Types::DBClusterGroupAutomatedBackup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#delete_db_cluster_group_automated_backup-instance_method
+      def delete_db_cluster_group_automated_backup: (
+                                                      db_cluster_group_resource_id: ::String
+                                                    ) -> _DeleteDBClusterGroupAutomatedBackupResponseSuccess
+                                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteDBClusterGroupAutomatedBackupResponseSuccess
+
+      interface _DeleteDBClusterGroupSnapshotResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteDBClusterGroupSnapshotResult]
+        def db_cluster_group_snapshot: () -> Types::DBClusterGroupSnapshot
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#delete_db_cluster_group_snapshot-instance_method
+      def delete_db_cluster_group_snapshot: (
+                                              db_cluster_group_snapshot_identifier: ::String
+                                            ) -> _DeleteDBClusterGroupSnapshotResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteDBClusterGroupSnapshotResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#delete_db_cluster_parameter_group-instance_method
       def delete_db_cluster_parameter_group: (
@@ -1248,6 +1413,16 @@ module Aws
                                   ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
+      interface _DeleteDataGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteDataGroupResult]
+        def data_group: () -> Types::DataGroup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#delete_data_group-instance_method
+      def delete_data_group: (
+                               data_group_identifier: ::String
+                             ) -> _DeleteDataGroupResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteDataGroupResponseSuccess
+
       interface _DeleteEventSubscriptionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteEventSubscriptionResult]
         def event_subscription: () -> Types::EventSubscription
@@ -1278,10 +1453,14 @@ module Aws
         def additional_encryption_context: () -> ::Hash[::String, ::String]
         def status: () -> ("creating" | "active" | "modifying" | "failed" | "deleting" | "syncing" | "needs_attention")
         def tags: () -> ::Array[Types::Tag]
+        def error_message: () -> ::String
+        def integration_create_time: () -> ::Time
         def data_filter: () -> ::String
         def description: () -> ::String
+        def data_rules: () -> ::String
         def create_time: () -> ::Time
         def errors: () -> ::Array[Types::IntegrationError]
+        def statistics: () -> Types::IntegrationStatistics
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#delete_integration-instance_method
       def delete_integration: (
@@ -1347,6 +1526,26 @@ module Aws
                                              ?max_records: ::Integer
                                            ) -> _DescribeBlueGreenDeploymentsResponseSuccess
                                          | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeBlueGreenDeploymentsResponseSuccess
+
+      interface _DescribeBranchesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeBranchesResponse]
+        def branches: () -> ::Array[Types::Branch]
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#describe_branches-instance_method
+      def describe_branches: (
+                               ?branch_name: ::String,
+                               ?db_cluster_identifier: ::String,
+                               ?filters: Array[
+                                 {
+                                   name: ::String,
+                                   values: Array[::String]
+                                 }
+                               ],
+                               ?marker: ::String,
+                               ?max_records: ::Integer
+                             ) -> _DescribeBranchesResponseSuccess
+                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeBranchesResponseSuccess
 
       interface _DescribeCertificatesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CertificateMessage]
@@ -1447,6 +1646,82 @@ module Aws
                                          ) -> _DescribeDBClusterEndpointsResponseSuccess
                                        | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeDBClusterEndpointsResponseSuccess
 
+      interface _DescribeDBClusterGroupAutomatedBackupMembersResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeDBClusterGroupAutomatedBackupMembersResponse]
+        def db_cluster_group_automated_backup_members: () -> ::Array[Types::DBClusterGroupAutomatedBackupMember]
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#describe_db_cluster_group_automated_backup_members-instance_method
+      def describe_db_cluster_group_automated_backup_members: (
+                                                                ?db_cluster_group_identifier: ::String,
+                                                                ?db_cluster_group_resource_id: ::String,
+                                                                ?db_cluster_resource_id: ::String,
+                                                                ?restore_to_time: ::Time,
+                                                                ?max_records: ::Integer,
+                                                                ?marker: ::String
+                                                              ) -> _DescribeDBClusterGroupAutomatedBackupMembersResponseSuccess
+                                                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeDBClusterGroupAutomatedBackupMembersResponseSuccess
+
+      interface _DescribeDBClusterGroupAutomatedBackupsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeDBClusterGroupAutomatedBackupsResponse]
+        def db_cluster_group_automated_backups: () -> ::Array[Types::DBClusterGroupAutomatedBackup]
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#describe_db_cluster_group_automated_backups-instance_method
+      def describe_db_cluster_group_automated_backups: (
+                                                         ?db_cluster_group_identifier: ::String,
+                                                         ?db_cluster_group_resource_id: ::String,
+                                                         ?filters: Array[
+                                                           {
+                                                             name: ::String,
+                                                             values: Array[::String]
+                                                           }
+                                                         ],
+                                                         ?max_records: ::Integer,
+                                                         ?marker: ::String
+                                                       ) -> _DescribeDBClusterGroupAutomatedBackupsResponseSuccess
+                                                     | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeDBClusterGroupAutomatedBackupsResponseSuccess
+
+      interface _DescribeDBClusterGroupSnapshotsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeDBClusterGroupSnapshotsResponse]
+        def db_cluster_group_snapshots: () -> ::Array[Types::DBClusterGroupSnapshot]
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#describe_db_cluster_group_snapshots-instance_method
+      def describe_db_cluster_group_snapshots: (
+                                                 ?db_cluster_group_identifier: ::String,
+                                                 ?db_cluster_group_snapshot_identifier: ::String,
+                                                 ?snapshot_type: ("manual" | "automated" | "awsbackup"),
+                                                 ?max_records: ::Integer,
+                                                 ?marker: ::String,
+                                                 ?filters: Array[
+                                                   {
+                                                     name: ::String,
+                                                     values: Array[::String]
+                                                   }
+                                                 ]
+                                               ) -> _DescribeDBClusterGroupSnapshotsResponseSuccess
+                                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeDBClusterGroupSnapshotsResponseSuccess
+
+      interface _DescribeDBClusterGroupsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeDBClusterGroupsResponse]
+        def db_cluster_groups: () -> ::Array[Types::DBClusterGroup]
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#describe_db_cluster_groups-instance_method
+      def describe_db_cluster_groups: (
+                                        ?db_cluster_group_identifier: ::String,
+                                        ?filters: Array[
+                                          {
+                                            name: ::String,
+                                            values: Array[::String]
+                                          }
+                                        ],
+                                        ?max_records: ::Integer,
+                                        ?marker: ::String
+                                      ) -> _DescribeDBClusterGroupsResponseSuccess
+                                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeDBClusterGroupsResponseSuccess
+
       interface _DescribeDBClusterParameterGroupsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DBClusterParameterGroupsMessage]
         def marker: () -> ::String
@@ -1495,6 +1770,20 @@ module Aws
                                                      db_cluster_snapshot_identifier: ::String
                                                    ) -> _DescribeDBClusterSnapshotAttributesResponseSuccess
                                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeDBClusterSnapshotAttributesResponseSuccess
+
+      interface _DescribeDBClusterSnapshotDataGroupsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeDBClusterSnapshotDataGroupsResponse]
+        def db_cluster_snapshot_data_groups: () -> ::Array[Types::DBClusterSnapshotDataGroup]
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#describe_db_cluster_snapshot_data_groups-instance_method
+      def describe_db_cluster_snapshot_data_groups: (
+                                                      ?db_cluster_snapshot_identifier: ::String,
+                                                      ?data_group_identifier: ::String,
+                                                      ?max_records: ::Integer,
+                                                      ?marker: ::String
+                                                    ) -> _DescribeDBClusterSnapshotDataGroupsResponseSuccess
+                                                  | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeDBClusterSnapshotDataGroupsResponseSuccess
 
       interface _DescribeDBClusterSnapshotsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DBClusterSnapshotMessage]
@@ -1893,6 +2182,41 @@ module Aws
                                      ) -> _DescribeDBSubnetGroupsResponseSuccess
                                    | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeDBSubnetGroupsResponseSuccess
 
+      interface _DescribeDataGroupRestoreWindowsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeDataGroupRestoreWindowsResponse]
+        def data_group_restore_windows: () -> ::Array[Types::DataGroupRestoreWindow]
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#describe_data_group_restore_windows-instance_method
+      def describe_data_group_restore_windows: (
+                                                 ?data_group_identifier: ::String,
+                                                 ?db_cluster_automated_backups_arn: ::String,
+                                                 ?restore_to_time: ::Time,
+                                                 ?max_records: ::Integer,
+                                                 ?marker: ::String
+                                               ) -> _DescribeDataGroupRestoreWindowsResponseSuccess
+                                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeDataGroupRestoreWindowsResponseSuccess
+
+      interface _DescribeDataGroupsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeDataGroupsResponse]
+        def data_groups: () -> ::Array[Types::DataGroup]
+        def marker: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#describe_data_groups-instance_method
+      def describe_data_groups: (
+                                  ?data_group_identifier: ::String,
+                                  ?db_cluster_identifier: ::String,
+                                  ?filters: Array[
+                                    {
+                                      name: ::String,
+                                      values: Array[::String]
+                                    }
+                                  ],
+                                  ?max_records: ::Integer,
+                                  ?marker: ::String
+                                ) -> _DescribeDataGroupsResponseSuccess
+                              | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeDataGroupsResponseSuccess
+
       interface _DescribeEngineDefaultClusterParametersResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeEngineDefaultClusterParametersResult]
         def engine_defaults: () -> Types::EngineDefaults
@@ -1972,7 +2296,7 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#describe_events-instance_method
       def describe_events: (
                              ?source_identifier: ::String,
-                             ?source_type: ("db-instance" | "db-parameter-group" | "db-security-group" | "db-snapshot" | "db-cluster" | "db-cluster-snapshot" | "custom-engine-version" | "db-proxy" | "blue-green-deployment" | "db-shard-group" | "zero-etl"),
+                             ?source_type: ("db-instance" | "db-parameter-group" | "db-security-group" | "db-snapshot" | "db-cluster" | "db-cluster-snapshot" | "custom-engine-version" | "db-proxy" | "blue-green-deployment" | "db-shard-group" | "zero-etl" | "db-cluster-group" | "integration-s3tables" | "db-cluster-group-snapshot" | "data-group"),
                              ?start_time: ::Time,
                              ?end_time: ::Time,
                              ?duration: ::Integer,
@@ -2411,7 +2735,9 @@ module Aws
         def supported_ca_certificate_identifiers: () -> ::Array[::String]
         def supports_local_write_forwarding: () -> bool
         def supports_integrations: () -> bool
+        def supports_data_groups: () -> bool
         def serverless_v2_features_support: () -> Types::ServerlessV2FeaturesSupport
+        def supports_db_cluster_group: () -> bool
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#modify_custom_db_engine_version-instance_method
       def modify_custom_db_engine_version: (
@@ -2495,7 +2821,11 @@ module Aws
                                ?enable_limitless_database: bool,
                                ?ca_certificate_identifier: ::String,
                                ?master_user_authentication_type: ("password" | "iam-db-auth"),
-                               ?engine_lifecycle_support: ::String
+                               ?engine_lifecycle_support: ::String,
+                               ?enable_internet_access_gateway: bool,
+                               ?enable_vpc_networking: bool,
+                               ?db_subnet_group_name: ::String,
+                               ?db_cluster_group_upgrade_wave: ::Integer
                              ) -> _ModifyDBClusterResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyDBClusterResponseSuccess
 
@@ -2520,6 +2850,32 @@ module Aws
                                         ?excluded_members: Array[::String]
                                       ) -> _ModifyDBClusterEndpointResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyDBClusterEndpointResponseSuccess
+
+      interface _ModifyDBClusterGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ModifyDBClusterGroupResult]
+        def db_cluster_group: () -> Types::DBClusterGroup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#modify_db_cluster_group-instance_method
+      def modify_db_cluster_group: (
+                                     db_cluster_group_identifier: ::String,
+                                     ?preferred_maintenance_window: ::String,
+                                     ?preferred_backup_window: ::String,
+                                     ?backup_retention_period: ::Integer,
+                                     ?copy_tags_to_snapshot: bool,
+                                     ?deletion_protection: bool,
+                                     ?enable_routing: bool,
+                                     ?routing_endpoint_configuration: {
+                                       vpc_subnet_ids: Array[::String]?,
+                                       vpc_security_group_ids: Array[::String]?,
+                                       network_type: ("IPV4" | "IPV6" | "DUAL")?,
+                                       parameters: Hash[::String, ::String]?
+                                     },
+                                     ?engine_version: ::String,
+                                     ?apply_immediately: bool,
+                                     ?admin_username: ::String,
+                                     ?admin_user_password: ::String
+                                   ) -> _ModifyDBClusterGroupResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyDBClusterGroupResponseSuccess
 
       interface _ModifyDBClusterParameterGroupResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DBClusterParameterGroupNameMessage]
@@ -2792,6 +3148,18 @@ module Aws
                                   ) -> _ModifyDBSubnetGroupResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyDBSubnetGroupResponseSuccess
 
+      interface _ModifyDataGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ModifyDataGroupResult]
+        def data_group: () -> Types::DataGroup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#modify_data_group-instance_method
+      def modify_data_group: (
+                               data_group_identifier: ::String,
+                               ?enable_endpoint: bool,
+                               ?data_group_endpoint_name: ::String
+                             ) -> _ModifyDataGroupResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyDataGroupResponseSuccess
+
       interface _ModifyEventSubscriptionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ModifyEventSubscriptionResult]
         def event_subscription: () -> Types::EventSubscription
@@ -2830,17 +3198,22 @@ module Aws
         def additional_encryption_context: () -> ::Hash[::String, ::String]
         def status: () -> ("creating" | "active" | "modifying" | "failed" | "deleting" | "syncing" | "needs_attention")
         def tags: () -> ::Array[Types::Tag]
+        def error_message: () -> ::String
+        def integration_create_time: () -> ::Time
         def data_filter: () -> ::String
         def description: () -> ::String
+        def data_rules: () -> ::String
         def create_time: () -> ::Time
         def errors: () -> ::Array[Types::IntegrationError]
+        def statistics: () -> Types::IntegrationStatistics
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#modify_integration-instance_method
       def modify_integration: (
                                 integration_identifier: ::String,
                                 ?integration_name: ::String,
                                 ?data_filter: ::String,
-                                ?description: ::String
+                                ?description: ::String,
+                                ?data_rules: ::String
                               ) -> _ModifyIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyIntegrationResponseSuccess
 
@@ -2893,6 +3266,18 @@ module Aws
                                     ?master_user_secret_kms_key_id: ::String
                                   ) -> _ModifyTenantDatabaseResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyTenantDatabaseResponseSuccess
+
+      interface _MoveDataGroupResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::MoveDataGroupResult]
+        def data_group: () -> Types::DataGroup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#move_data_group-instance_method
+      def move_data_group: (
+                             data_group_identifier: ::String,
+                             move_operation: ("prepare-move" | "execute-move" | "cancel-move"),
+                             ?target_db_cluster_identifier: ::String
+                           ) -> _MoveDataGroupResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _MoveDataGroupResponseSuccess
 
       interface _PromoteReadReplicaResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PromoteReadReplicaResult]
@@ -2998,6 +3383,13 @@ module Aws
                                        ?db_cluster_identifiers: Array[::String]
                                      ) -> _RegisterDBProxyTargetsResponseSuccess
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RegisterDBProxyTargetsResponseSuccess
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#remove_db_cluster_from_db_cluster_group-instance_method
+      def remove_db_cluster_from_db_cluster_group: (
+                                                     db_cluster_group_identifier: ::String,
+                                                     db_cluster_identifier: ::String
+                                                   ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
 
       interface _RemoveFromGlobalClusterResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::RemoveFromGlobalClusterResult]
@@ -3218,9 +3610,111 @@ module Aws
                                                   role_arn: ::String,
                                                   feature_name: ::String?
                                                 }
+                                              ],
+                                              ?data_group_restore_configurations: Array[
+                                                {
+                                                  data_group_identifier: ::String,
+                                                  additional_encryption_context: Hash[::String, ::String]?,
+                                                  kms_key_id: ::String?
+                                                }
                                               ]
                                             ) -> _RestoreDBClusterFromSnapshotResponseSuccess
                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreDBClusterFromSnapshotResponseSuccess
+
+      interface _RestoreDBClusterGroupFromSnapshotResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RestoreDBClusterGroupFromSnapshotResult]
+        def db_cluster_group: () -> Types::DBClusterGroup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#restore_db_cluster_group_from_snapshot-instance_method
+      def restore_db_cluster_group_from_snapshot: (
+                                                    db_cluster_group_identifier: ::String,
+                                                    ?member_cluster_provisioning_configuration: Params::member_cluster_provisioning_configuration,
+                                                    ?member_cluster_overrides: Array[
+                                                      Params::member_cluster_override
+                                                    ],
+                                                    ?preferred_maintenance_window: ::String,
+                                                    ?copy_tags_to_snapshot: bool,
+                                                    ?preferred_backup_window: ::String,
+                                                    ?backup_retention_period: ::Integer,
+                                                    ?deletion_protection: bool,
+                                                    ?enable_routing: bool,
+                                                    ?routing_endpoint_configuration: {
+                                                      vpc_subnet_ids: Array[::String]?,
+                                                      vpc_security_group_ids: Array[::String]?,
+                                                      network_type: ("IPV4" | "IPV6" | "DUAL")?,
+                                                      parameters: Hash[::String, ::String]?
+                                                    },
+                                                    ?tags: Array[
+                                                      {
+                                                        key: ::String?,
+                                                        value: ::String?
+                                                      }
+                                                    ],
+                                                    ?tag_specifications: Array[
+                                                      {
+                                                        resource_type: ::String?,
+                                                        tags: Array[
+                                                          {
+                                                            key: ::String?,
+                                                            value: ::String?
+                                                          }
+                                                        ]?
+                                                      }
+                                                    ],
+                                                    ?admin_username: ::String,
+                                                    ?admin_user_password: ::String,
+                                                    db_cluster_group_snapshot_identifier: ::String
+                                                  ) -> _RestoreDBClusterGroupFromSnapshotResponseSuccess
+                                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreDBClusterGroupFromSnapshotResponseSuccess
+
+      interface _RestoreDBClusterGroupToPointInTimeResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RestoreDBClusterGroupToPointInTimeResult]
+        def db_cluster_group: () -> Types::DBClusterGroup
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#restore_db_cluster_group_to_point_in_time-instance_method
+      def restore_db_cluster_group_to_point_in_time: (
+                                                       db_cluster_group_identifier: ::String,
+                                                       ?member_cluster_provisioning_configuration: Params::member_cluster_provisioning_configuration,
+                                                       ?member_cluster_overrides: Array[
+                                                         Params::member_cluster_override
+                                                       ],
+                                                       ?preferred_maintenance_window: ::String,
+                                                       ?copy_tags_to_snapshot: bool,
+                                                       ?preferred_backup_window: ::String,
+                                                       ?backup_retention_period: ::Integer,
+                                                       ?deletion_protection: bool,
+                                                       ?enable_routing: bool,
+                                                       ?routing_endpoint_configuration: {
+                                                         vpc_subnet_ids: Array[::String]?,
+                                                         vpc_security_group_ids: Array[::String]?,
+                                                         network_type: ("IPV4" | "IPV6" | "DUAL")?,
+                                                         parameters: Hash[::String, ::String]?
+                                                       },
+                                                       ?tags: Array[
+                                                         {
+                                                           key: ::String?,
+                                                           value: ::String?
+                                                         }
+                                                       ],
+                                                       ?tag_specifications: Array[
+                                                         {
+                                                           resource_type: ::String?,
+                                                           tags: Array[
+                                                             {
+                                                               key: ::String?,
+                                                               value: ::String?
+                                                             }
+                                                           ]?
+                                                         }
+                                                       ],
+                                                       ?admin_username: ::String,
+                                                       ?admin_user_password: ::String,
+                                                       ?source_db_cluster_group_identifier: ::String,
+                                                       ?source_db_cluster_group_resource_id: ::String,
+                                                       ?restore_to_time: ::Time,
+                                                       ?use_latest_restorable_time: bool
+                                                     ) -> _RestoreDBClusterGroupToPointInTimeResponseSuccess
+                                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreDBClusterGroupToPointInTimeResponseSuccess
 
       interface _RestoreDBClusterToPointInTimeResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::RestoreDBClusterToPointInTimeResult]
@@ -3295,6 +3789,13 @@ module Aws
                                                    {
                                                      role_arn: ::String,
                                                      feature_name: ::String?
+                                                   }
+                                                 ],
+                                                 ?data_group_restore_configurations: Array[
+                                                   {
+                                                     data_group_identifier: ::String,
+                                                     additional_encryption_context: Hash[::String, ::String]?,
+                                                     kms_key_id: ::String?
                                                    }
                                                  ]
                                                ) -> _RestoreDBClusterToPointInTimeResponseSuccess
@@ -3549,6 +4050,33 @@ module Aws
                                                   ?master_user_secret_kms_key_id: ::String
                                                 ) -> _RestoreDBInstanceToPointInTimeResponseSuccess
                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreDBInstanceToPointInTimeResponseSuccess
+
+      interface _ResyncIntegrationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::Integration]
+        def source_arn: () -> ::String
+        def target_arn: () -> ::String
+        def integration_name: () -> ::String
+        def integration_arn: () -> ::String
+        def kms_key_id: () -> ::String
+        def additional_encryption_context: () -> ::Hash[::String, ::String]
+        def status: () -> ("creating" | "active" | "modifying" | "failed" | "deleting" | "syncing" | "needs_attention")
+        def tags: () -> ::Array[Types::Tag]
+        def error_message: () -> ::String
+        def integration_create_time: () -> ::Time
+        def data_filter: () -> ::String
+        def description: () -> ::String
+        def data_rules: () -> ::String
+        def create_time: () -> ::Time
+        def errors: () -> ::Array[Types::IntegrationError]
+        def statistics: () -> Types::IntegrationStatistics
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/RDS/Client.html#resync_integration-instance_method
+      def resync_integration: (
+                                integration_identifier: ::String,
+                                ?tables: Array[::String],
+                                ?full_resync: bool
+                              ) -> _ResyncIntegrationResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ResyncIntegrationResponseSuccess
 
       interface _RevokeDBSecurityGroupIngressResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::RevokeDBSecurityGroupIngressResult]

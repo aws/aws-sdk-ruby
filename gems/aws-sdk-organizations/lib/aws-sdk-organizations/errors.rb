@@ -57,6 +57,7 @@ module Aws::Organizations
   # * {InvalidResponsibilityTransferTransitionException}
   # * {MalformedPolicyDocumentException}
   # * {MasterCannotLeaveOrganizationException}
+  # * {OneTimePasscodeResendCooldownException}
   # * {OrganizationNotEmptyException}
   # * {OrganizationalUnitNotEmptyException}
   # * {OrganizationalUnitNotFoundException}
@@ -551,6 +552,26 @@ module Aws::Organizations
       # @return [String]
       def message
         @message || @data[:message]
+      end
+    end
+
+    class OneTimePasscodeResendCooldownException < ServiceError
+
+      # @param [Seahorse::Client::RequestContext] context
+      # @param [String] message
+      # @param [Aws::Organizations::Types::OneTimePasscodeResendCooldownException] data
+      def initialize(context, message, data = Aws::EmptyStructure.new)
+        super(context, message, data)
+      end
+
+      # @return [String]
+      def message
+        @message || @data[:message]
+      end
+
+      # @return [String]
+      def next_passcode_available_at
+        @data[:next_passcode_available_at]
       end
     end
 

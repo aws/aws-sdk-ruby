@@ -77,6 +77,7 @@
     "CreateWorkspace": "<p>Creates a workspace that defines the user experience by mapping views to pages. Workspaces can be assigned to users or routing profiles.</p>",
     "CreateWorkspacePage": "<p>Associates a view with a page in a workspace, defining what users see when they navigate to that page.</p>",
     "DeactivateEvaluationForm": "<p>Deactivates an evaluation form in the specified Connect Customer instance. After a form is deactivated, it is no longer available for users to start new evaluations based on the form. </p>",
+    "DeleteAllEntitySessions": "<p>Deletes all active sessions for the specified entity in the specified Connect Customer instance. The operation supports only the <code>USER</code> entity type, so you can use it to sign out all of a user's active sessions. Use it when you need to end a user's access right away, for example when they leave your organization or you suspect that their credentials are compromised.</p>",
     "DeleteAttachedFile": "<p>Deletes an attached file along with the underlying S3 Object.</p> <important> <p>The attached file is <b>permanently deleted</b> if S3 bucket versioning is not enabled.</p> </important>",
     "DeleteContactData": "<p>Deletes the specified fields containing personally identifiable information (PII) from a contact in the specified Connect Customer instance. We redact PII (such as customer endpoints, additional email recipients, and the email subject) from the contact and its associated contact trace record (CTR). The contact must be in a terminated state.</p> <important> <p> <b>This deletion is permanent and cannot be undone.</b> Performing this operation permanently deletes the specified PII. There is no retention period; you cannot recover the data after deletion. We remove only the fields that Connect Customer identifies and stores as PII. Any PII that you place in fields outside the scope of this operation remains your responsibility to remove.</p> </important>",
     "DeleteContactEvaluation": "<p>Deletes a contact evaluation in the specified Connect Customer instance.</p>",
@@ -405,7 +406,7 @@
     "UpdateWorkspaceMetadata": "<p>Updates the metadata of a workspace, such as its name and description.</p>",
     "UpdateWorkspacePage": "<p>Updates the configuration of a page in a workspace, including the associated view and input data.</p>",
     "UpdateWorkspaceTheme": "<p>Updates the theme configuration for a workspace, including colors and styling.</p>",
-    "UpdateWorkspaceVisibility": "<p>Updates the visibility setting of a workspace, controlling whether it is available to all users, assigned users only, or none.</p>"
+    "UpdateWorkspaceVisibility": "<p>Updates the visibility setting of a workspace. The setting controls whether the workspace is available to all users, only to assigned users and routing profiles, to end customers who sign in with a customer profile, or to no one.</p>"
   },
   "shapes": {
     "ACGRInstanceArn": {
@@ -676,6 +677,8 @@
         "ViewVersionSummary$Arn": "<p>The Amazon Resource Name (ARN) of the view version.</p>",
         "Vocabulary$Arn": "<p>The Amazon Resource Name (ARN) of the custom vocabulary.</p>",
         "VocabularySummary$Arn": "<p>The Amazon Resource Name (ARN) of the custom vocabulary.</p>",
+        "VoicemailAnalysisReference$Arn": "<p>The Amazon Resource Name (ARN) of the voicemail analysis reference.</p>",
+        "VoicemailRecordingReference$Arn": "<p>The Amazon Resource Name (ARN) of the voicemail recording reference.</p>",
         "WisdomInfo$SessionArn": "<p>The Amazon Resource Name (ARN) of the Wisdom session.</p>",
         "Workspace$Arn": "<p>The Amazon Resource Name (ARN) of the workspace.</p>",
         "WorkspaceAssociationSearchSummary$WorkspaceArn": "<p>The Amazon Resource Name (ARN) of the workspace.</p>",
@@ -1799,6 +1802,36 @@
       "base": "<p>Details about automated evaluations.</p>",
       "refs": {
         "EvaluationMetadata$AutoEvaluation": "<p>Information related to automated evaluation.</p>"
+      }
+    },
+    "AutoEvaluationParticipantIdentifier": {
+      "base": null,
+      "refs": {
+        "AutoEvaluationParticipantIdentifierList$member": null
+      }
+    },
+    "AutoEvaluationParticipantIdentifierList": {
+      "base": null,
+      "refs": {
+        "AutoEvaluationParticipantSelection$ParticipantIdentifiers": "<p>The identifiers of the participants to evaluate. Each entry can be a resource ID or an ARN of an AI agent or an Amazon Lex bot alias; version qualifiers are ignored. This field is required when <code>SelectionMode</code> is <code>SPECIFIC</code>, and is not supported when <code>SelectionMode</code> is <code>ALL</code>.</p>"
+      }
+    },
+    "AutoEvaluationParticipantSelection": {
+      "base": "<p>Specifies which automated participants in a contact to evaluate with an automated evaluation.</p>",
+      "refs": {
+        "SubmitAutoEvaluationActionDefinition$ParticipantSelection": "<p>The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field is required when <code>TriggerEventSource</code> is <code>OnAIAgentLogAvailable</code>, and is not supported for any other event source.</p>"
+      }
+    },
+    "AutoEvaluationParticipantSelectionMode": {
+      "base": null,
+      "refs": {
+        "AutoEvaluationParticipantSelection$SelectionMode": "<p>Whether to evaluate all participants of the specified type in the contact (<code>ALL</code>) or only the participants listed in <code>ParticipantIdentifiers</code> (<code>SPECIFIC</code>).</p>"
+      }
+    },
+    "AutoEvaluationParticipantType": {
+      "base": null,
+      "refs": {
+        "AutoEvaluationParticipantSelection$ParticipantType": "<p>The type of automated participant to evaluate. If the evaluation form specifies an automated participant role, this value must match it.</p>"
       }
     },
     "AutoEvaluationStatus": {
@@ -4350,6 +4383,14 @@
         "RoutingProfileQueueConfigSummary$Delay": "<p>The delay, in seconds, that a contact should be in the queue before they are routed to an available agent. For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/concepts-routing-profiles-priority.html\">Queues: priority and delay</a> in the <i>Connect Customer Administrator Guide</i>.</p>"
       }
     },
+    "DeleteAllEntitySessionsRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "DeleteAllEntitySessionsResponse": {
+      "base": null,
+      "refs": {}
+    },
     "DeleteAttachedFileRequest": {
       "base": "Request to DeleteAttachedFile API",
       "refs": {}
@@ -5540,7 +5581,8 @@
       "base": null,
       "refs": {
         "AuthScope$EntityId": "<p>The identifier of the entity to scope the session to.</p>",
-        "CreateAuthCodeResponse$EntityId": "<p>The identifier of the entity associated with the authorization code.</p>"
+        "CreateAuthCodeResponse$EntityId": "<p>The identifier of the entity associated with the authorization code.</p>",
+        "DeleteAllEntitySessionsRequest$EntityId": "<p>The identifier of the entity whose sessions you want to delete. For <code>USER</code>, use the user ID or the user ARN.</p>"
       }
     },
     "EntityType": {
@@ -5698,7 +5740,20 @@
       "base": "<p>Information about a contact participant in the evaluation.</p>",
       "refs": {
         "EvaluationMetadata$ContactParticipant": "<p>Information about a contact participant in this evaluation.</p>",
-        "EvaluationSummary$ContactParticipant": "<p>Information about a contact participant in the evaluation.</p>"
+        "EvaluationSummary$ContactParticipant": "<p>Information about a contact participant in the evaluation.</p>",
+        "StartContactEvaluationRequest$ContactParticipant": "<p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>"
+      }
+    },
+    "EvaluationEnablementStatus": {
+      "base": null,
+      "refs": {
+        "EvaluationEnablementStatusMap$value": null
+      }
+    },
+    "EvaluationEnablementStatusMap": {
+      "base": null,
+      "refs": {
+        "Evaluation$ItemEnablementStatus": "<p>A map of item (section or question) identifiers to their enablement status, computed by the service from each item's conditional enablement configuration. Disabled items are excluded from scoring. Valid values: <code>ENABLED</code> | <code>DISABLED</code>.</p>"
       }
     },
     "EvaluationForm": {
@@ -5742,6 +5797,12 @@
         "ListEvaluationFormAIVersionsResponse$AIVersionSummaries": "<p>The list of AI version summaries.</p>"
       }
     },
+    "EvaluationFormAiMetricsField": {
+      "base": null,
+      "refs": {
+        "EvaluationFormItemEnablementSource$AiMetricsField": "<p>The AI metrics field to use as the source. Use when <code>Type</code> is <code>AI_METRICS</code>.</p>"
+      }
+    },
     "EvaluationFormAutoEvaluationConfiguration": {
       "base": "<p>The automatic evaluation configuration of an evaluation form.</p>",
       "refs": {
@@ -5749,6 +5810,25 @@
         "EvaluationForm$AutoEvaluationConfiguration": "<p>The automatic evaluation configuration of an evaluation form.</p>",
         "EvaluationFormContent$AutoEvaluationConfiguration": "<p>The configuration of the automated evaluation.</p>",
         "UpdateEvaluationFormRequest$AutoEvaluationConfiguration": "<p>Whether automated evaluations are enabled.</p>"
+      }
+    },
+    "EvaluationFormAutomatedParticipantRole": {
+      "base": null,
+      "refs": {
+        "EvaluationFormSearchSummary$AutomatedParticipantRole": "<p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>",
+        "EvaluationFormTargetConfiguration$AutomatedParticipantRole": "<p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>"
+      }
+    },
+    "EvaluationFormContactAttributeKey": {
+      "base": null,
+      "refs": {
+        "EvaluationFormItemEnablementSource$ContactAttributeKey": "<p>The key of the contact attribute to use as the source. Use when <code>Type</code> is <code>CONTACT</code>.</p>"
+      }
+    },
+    "EvaluationFormContactField": {
+      "base": null,
+      "refs": {
+        "EvaluationFormItemEnablementSource$ContactField": "<p>The contact field to use as the source, such as <code>CHANNEL</code>, <code>QUEUE_ARN</code>, <code>OVERALL_CUSTOMER_SENTIMENT_SCORE</code>, or <code>RECORDING_MEDIA_STREAM_TYPES</code>. Use when <code>Type</code> is <code>CONTACT</code>.</p>"
       }
     },
     "EvaluationFormContent": {
@@ -5767,6 +5847,30 @@
         "UpdateEvaluationFormRequest$Description": "<p>The description of the evaluation form.</p>"
       }
     },
+    "EvaluationFormEnablementBooleanValue": {
+      "base": null,
+      "refs": {
+        "EvaluationFormItemEnablementSourceValue$BooleanValue": "<p>A Boolean value to compare against the source. Use when <code>Type</code> is <code>BOOLEAN_VALUE</code>.</p>"
+      }
+    },
+    "EvaluationFormEnablementNumericValue": {
+      "base": null,
+      "refs": {
+        "EvaluationFormItemEnablementSourceValue$NumericValue": "<p>A numeric value to compare against the source. Use when <code>Type</code> is <code>NUMERIC_VALUE</code>.</p>"
+      }
+    },
+    "EvaluationFormEnablementStringValue": {
+      "base": null,
+      "refs": {
+        "EvaluationFormItemEnablementSourceValue$StringValue": "<p>A string value to compare against the source. Use when <code>Type</code> is <code>STRING_VALUE</code>.</p>"
+      }
+    },
+    "EvaluationFormEvaluationMetadataField": {
+      "base": null,
+      "refs": {
+        "EvaluationFormItemEnablementSource$EvaluationMetadataField": "<p>The evaluation metadata field to use as the source. Use when <code>Type</code> is <code>EVALUATION_METADATA</code>.</p>"
+      }
+    },
     "EvaluationFormId": {
       "base": null,
       "refs": {
@@ -5782,15 +5886,16 @@
     "EvaluationFormItemEnablementAction": {
       "base": null,
       "refs": {
-        "EvaluationFormItemEnablementConfiguration$Action": "<p>An enablement action that if condition is satisfied. </p>",
-        "EvaluationFormItemEnablementConfiguration$DefaultAction": "<p>An enablement action that if condition is not satisfied. </p>"
+        "EvaluationFormItemEnablementConfiguration$Action": "<p>The enablement action to apply if the condition is satisfied.</p>",
+        "EvaluationFormItemEnablementConfiguration$DefaultAction": "<p>The enablement action to apply if the condition is not satisfied. This action is also applied when the condition depends on an external source that is still pending or could not be resolved.</p>"
       }
     },
     "EvaluationFormItemEnablementCondition": {
       "base": "<p>A condition for item enablement.</p>",
       "refs": {
         "EvaluationFormItemEnablementConditionOperand$Condition": "<p>A condition for item enablement.</p>",
-        "EvaluationFormItemEnablementConfiguration$Condition": "<p>A condition for item enablement configuration.</p>"
+        "EvaluationFormItemEnablementConfiguration$Condition": "<p>A condition for item enablement configuration.</p>",
+        "SingleSelectQuestionAutomationRule$Condition": "<p>The condition that must be satisfied for the answer option to be selected. The condition uses the same sources, comparators, and operators as item enablement conditions.</p>"
       }
     },
     "EvaluationFormItemEnablementConditionOperand": {
@@ -5808,7 +5913,8 @@
     "EvaluationFormItemEnablementConfiguration": {
       "base": "<p>An item enablement configuration.</p>",
       "refs": {
-        "EvaluationFormQuestion$Enablement": "<p>A question conditional enablement.</p>"
+        "EvaluationFormQuestion$Enablement": "<p>A question conditional enablement.</p>",
+        "EvaluationFormSection$Enablement": "<p>The conditional enablement configuration of the section. Sections use the same enablement model as questions.</p>"
       }
     },
     "EvaluationFormItemEnablementExpression": {
@@ -5820,25 +5926,27 @@
     "EvaluationFormItemEnablementOperator": {
       "base": null,
       "refs": {
-        "EvaluationFormItemEnablementCondition$Operator": "<p>The operator to be used to be applied to operands if more than one provided. </p>"
+        "EvaluationFormItemEnablementCondition$Operator": "<p>The operator to apply to the operands when more than one operand is provided.</p>"
       }
     },
     "EvaluationFormItemEnablementSource": {
       "base": "<p>An enablement expression source item.</p>",
       "refs": {
-        "EvaluationFormItemEnablementExpression$Source": "<p>A source item of enablement expression.</p>"
+        "EvaluationFormItemEnablementExpression$Source": "<p>A source item of enablement expression.</p>",
+        "EvaluationResolvedSource$Source": "<p>The external source, such as contact data, evaluation metadata, form metadata, or AI metrics.</p>"
       }
     },
     "EvaluationFormItemEnablementSourceType": {
       "base": null,
       "refs": {
-        "EvaluationFormItemEnablementSource$Type": "<p>A type of source item. </p>"
+        "EvaluationFormItemEnablementSource$Type": "<p>A type of source item. Valid values:</p> <ul> <li> <p> <code>QUESTION_REF_ID</code> - The answer to another question in the evaluation form.</p> </li> <li> <p> <code>CONTACT</code> - Data from the evaluated contact.</p> </li> <li> <p> <code>EVALUATION_METADATA</code> - Metadata of the evaluation, such as the evaluation type.</p> </li> <li> <p> <code>AI_METRICS</code> - Metrics about AI agents, AI sessions, and AI tools on the contact.</p> </li> </ul>"
       }
     },
     "EvaluationFormItemEnablementSourceValue": {
-      "base": "<p>An enablement expression source value.</p>",
+      "base": "<p>An enablement expression source value. Provide only the value member that matches the specified <code>Type</code>.</p>",
       "refs": {
-        "EvaluationFormItemEnablementSourceValueList$member": null
+        "EvaluationFormItemEnablementSourceValueList$member": null,
+        "EvaluationResolvedSourceValueList$member": null
       }
     },
     "EvaluationFormItemEnablementSourceValueList": {
@@ -5850,13 +5958,13 @@
     "EvaluationFormItemEnablementSourceValueType": {
       "base": null,
       "refs": {
-        "EvaluationFormItemEnablementSourceValue$Type": "<p>A type of source item value. </p>"
+        "EvaluationFormItemEnablementSourceValue$Type": "<p>A type of source item value. Valid values: <code>OPTION_REF_ID</code> | <code>STRING_VALUE</code> | <code>NUMERIC_VALUE</code> | <code>BOOLEAN_VALUE</code> | <code>DATETIME_VALUE</code>.</p>"
       }
     },
     "EvaluationFormItemSourceValuesComparator": {
       "base": null,
       "refs": {
-        "EvaluationFormItemEnablementExpression$Comparator": "<p>A comparator to be used against list of values. </p>"
+        "EvaluationFormItemEnablementExpression$Comparator": "<p>A comparator to be used against a list of values. <code>IN</code>, <code>NOT_IN</code>, <code>ALL_IN</code>, and <code>EXACT</code> compare sets of values. <code>GREATER_THAN</code>, <code>LESS_THAN</code>, <code>GREATER_THAN_OR_EQUAL_TO</code>, and <code>LESS_THAN_OR_EQUAL_TO</code> compare a single numeric or date and time value. <code>EQUAL_TO</code> and <code>NOT_EQUAL_TO</code> compare a single value.</p>"
       }
     },
     "EvaluationFormItemWeight": {
@@ -5999,7 +6107,7 @@
     "EvaluationFormQuestionAutomationAnswerSource": {
       "base": "<p>A question automation answer.</p>",
       "refs": {
-        "EvaluationFormMultiSelectQuestionAutomation$AnswerSource": null,
+        "EvaluationFormMultiSelectQuestionAutomation$AnswerSource": "<p>Automation answer source.</p>",
         "EvaluationFormNumericQuestionAutomation$AnswerSource": "<p>A source of automation answer for numeric question.</p>",
         "EvaluationFormSingleSelectQuestionAutomation$AnswerSource": "<p>Automation answer source.</p>",
         "EvaluationFormTextQuestionAutomation$AnswerSource": "<p>Automation answer source.</p>"
@@ -6008,7 +6116,7 @@
     "EvaluationFormQuestionAutomationAnswerSourceType": {
       "base": null,
       "refs": {
-        "EvaluationFormQuestionAutomationAnswerSource$SourceType": "<p>The automation answer source type.</p>"
+        "EvaluationFormQuestionAutomationAnswerSource$SourceType": "<p>The automation answer source type. Valid values:</p> <ul> <li> <p> <code>CONTACT_LENS_DATA</code> - The answer is based on Contact Lens data, such as rule categories and metrics.</p> </li> <li> <p> <code>GEN_AI</code> - The answer is generated by generative AI.</p> </li> <li> <p> <code>CONDITION</code> - The answer is determined by evaluating the conditions defined in the automation rules of the question.</p> </li> </ul>"
       }
     },
     "EvaluationFormQuestionInstructions": {
@@ -6119,6 +6227,12 @@
       "base": null,
       "refs": {
         "EvaluationFormSection$Title": "<p>The title of the section.</p>"
+      }
+    },
+    "EvaluationFormSegmentAttributeKey": {
+      "base": null,
+      "refs": {
+        "EvaluationFormItemEnablementSource$SegmentAttributeKey": "<p>The key of the contact segment attribute to use as the source. Use when <code>Type</code> is <code>CONTACT</code>.</p>"
       }
     },
     "EvaluationFormSingleSelectQuestionAutomation": {
@@ -6321,6 +6435,13 @@
         "ContactEvaluations$key": null
       }
     },
+    "EvaluationItemResolutionStatus": {
+      "base": null,
+      "refs": {
+        "Evaluation$SourceResolutionStatus": "<p>The aggregate status of resolving the external source data (such as Contact Lens analysis and AI metrics) that is used by conditional enablement in the evaluation. Source data is resolved asynchronously after the evaluation is started. While a source is pending or after it fails to resolve, conditions that depend on it evaluate to the item's <code>DefaultAction</code>. Valid values:</p> <ul> <li> <p> <code>PENDING</code> - One or more sources have not been resolved yet. Call <code>DescribeContactEvaluation</code> again to get updated <code>ItemEnablementStatus</code> values.</p> </li> <li> <p> <code>RESOLVED</code> - All sources have been resolved.</p> </li> <li> <p> <code>FAILED</code> - One or more sources could not be resolved. Dependent conditions use the item's <code>DefaultAction</code>.</p> </li> </ul>",
+        "EvaluationResolvedSource$Status": "<p>The status of resolving the source. Valid values:</p> <ul> <li> <p> <code>PENDING</code> - The source has not been resolved yet.</p> </li> <li> <p> <code>RESOLVED</code> - The source has been resolved.</p> </li> <li> <p> <code>FAILED</code> - The source could not be resolved.</p> </li> </ul>"
+      }
+    },
     "EvaluationMetadata": {
       "base": "<p>Metadata information about a contact evaluation.</p>",
       "refs": {
@@ -6356,13 +6477,31 @@
     "EvaluationQuestionAnswerAnalysisType": {
       "base": null,
       "refs": {
-        "EvaluationSuggestedAnswer$AnalysisType": "<p>Type of analysis used to provide suggested answer.</p>"
+        "EvaluationSuggestedAnswer$AnalysisType": "<p>Type of analysis used to provide suggested answer. Valid values: <code>CONTACT_LENS_DATA</code> | <code>GEN_AI</code> | <code>CONDITION</code>.</p>"
       }
     },
     "EvaluationQuestionInputDetails": {
       "base": "<p>Details of the input data used for automated question processing.</p>",
       "refs": {
         "EvaluationSuggestedAnswer$Input": "<p>Details about the input used to question automation.</p>"
+      }
+    },
+    "EvaluationResolvedSource": {
+      "base": "<p>The resolved value of an external source that is used by the conditions in an evaluation form.</p>",
+      "refs": {
+        "EvaluationResolvedSourceList$member": null
+      }
+    },
+    "EvaluationResolvedSourceList": {
+      "base": null,
+      "refs": {
+        "Evaluation$SourceValues": "<p>The resolved values of the external sources (such as contact data, evaluation metadata, form metadata, and AI metrics) that are used by the conditions in the evaluation form. You can use these values to evaluate the conditions against the current answers without calling <code>DescribeContactEvaluation</code> again.</p>"
+      }
+    },
+    "EvaluationResolvedSourceValueList": {
+      "base": null,
+      "refs": {
+        "EvaluationResolvedSource$Values": "<p>The resolved values of the source. Present when <code>Status</code> is <code>RESOLVED</code>. Contains one value for a single-valued source, any number of values for a multi-valued source, and no values when the source is not present on the contact.</p>"
       }
     },
     "EvaluationReviewConfiguration": {
@@ -7844,6 +7983,7 @@
         "CreateWorkspaceRequest$InstanceId": "<p>The identifier of the Amazon Connect instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DeactivateEvaluationFormRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DefaultVocabulary$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "DeleteAllEntitySessionsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DeleteAttachedFileRequest$InstanceId": "<p>The unique identifier of the Connect instance.</p>",
         "DeleteContactDataRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "DeleteContactEvaluationRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
@@ -10192,7 +10332,8 @@
       "refs": {
         "ChatContactMetrics$MultiParty": "<p>A boolean flag indicating whether multiparty chat or supervisor barge were enabled on this contact.</p>",
         "ContactAnalysisReference$IsRedacted": "<p>Indicates whether sensitive data has been redacted from the contact analysis.</p>",
-        "ParticipantMetrics$ConversationAbandon": "<p>A boolean flag indicating whether the chat conversation was abandoned by a Participant.</p>"
+        "ParticipantMetrics$ConversationAbandon": "<p>A boolean flag indicating whether the chat conversation was abandoned by a Participant.</p>",
+        "SyntheticCustomerConfiguration$Enabled": "<p>Specifies whether the test case runs with the AI-driven synthetic customer. If you set this to <code>true</code>, the synthetic customer interacts with your flow, and you must include a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>, before you publish the test case. If you set this to <code>false</code>, the test case runs from its observations. Your <code>Persona</code> and <code>Scenario</code> remain part of the test case, so you can turn the synthetic customer back on later, but they aren't used in the test.</p>"
       }
     },
     "NullableDouble": {
@@ -10231,6 +10372,12 @@
         "EvaluationSearchCriteria$NumberCondition": null
       }
     },
+    "NumberOfVoicemails": {
+      "base": null,
+      "refs": {
+        "VoicemailInfo$NumberOfVoicemails": "<p>The number of voicemails recorded for the contact. Valid range is 1-3.</p>"
+      }
+    },
     "NumberReference": {
       "base": "<p>Information about a reference when the <code>referenceType</code> is <code>NUMBER</code>. Otherwise, null.</p>",
       "refs": {
@@ -10250,7 +10397,7 @@
       }
     },
     "NumericQuestionPropertyValueAutomation": {
-      "base": "<p>Information about the property value used in automation of a numeric questions. Label values are associated with minimum and maximum values for the numeric question.</p> <ul> <li> <p>Sentiment scores have a minimum value of -5 and maximum value of 5.</p> </li> <li> <p> Duration labels, such as <code>NON_TALK_TIME</code>, <code>CONTACT_DURATION</code>, <code>AGENT_INTERACTION_DURATION</code>, <code>CUSTOMER_HOLD_TIME</code> have a minimum value of 0 and maximum value of 63072000.</p> </li> <li> <p>Percentages have a minimum value of 0 and maximum value of 100. </p> </li> <li> <p> <code>NUMBER_OF_INTERRUPTIONS</code> has a minimum value of 0 and maximum value of 1000.</p> </li> </ul>",
+      "base": "<p>Information about the property value used in automation of a numeric question. Label values are associated with minimum and maximum values for the numeric question.</p> <ul> <li> <p>Sentiment scores have a minimum value of -5 and maximum value of 5.</p> </li> <li> <p> Duration labels, such as <code>NON_TALK_TIME</code>, <code>CONTACT_DURATION</code>, <code>AGENT_INTERACTION_DURATION</code>, <code>CUSTOMER_HOLD_TIME</code> have a minimum value of 0 and maximum value of 63072000.</p> </li> <li> <p>Percentages have a minimum value of 0 and maximum value of 100. </p> </li> <li> <p> <code>NUMBER_OF_INTERRUPTIONS</code> has a minimum value of 0 and maximum value of 1000.</p> </li> </ul>",
       "refs": {
         "EvaluationFormNumericQuestionAutomation$PropertyValue": "<p>The property value of the automation.</p>"
       }
@@ -10708,6 +10855,54 @@
         "UpdateUserConfigRequest$PersistentConnectionConfigs": "<p>The list of persistent connection configuration settings for each channel.</p>",
         "User$PersistentConnectionConfigs": "<p>The list of persistent connection configuration settings for each channel.</p>",
         "UserSearchSummary$PersistentConnectionConfigs": "<p>The list of persistent connection configuration settings for each channel.</p>"
+      }
+    },
+    "PersonaCommunicationStyle": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$CommunicationStyle": "<p>How the synthetic customer communicates.</p>"
+      }
+    },
+    "PersonaCooperativeness": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$Cooperativeness": "<p>How cooperative the synthetic customer is.</p>"
+      }
+    },
+    "PersonaDomainKnowledge": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$DomainKnowledge": "<p>The background knowledge that the synthetic customer brings to the conversation.</p>"
+      }
+    },
+    "PersonaEmotionalState": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$EmotionalState": "<p>How the synthetic customer feels during the conversation.</p>"
+      }
+    },
+    "PersonaLanguage": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$Language": "<p>The language that the synthetic customer uses, for example <code>en-US</code>.</p>"
+      }
+    },
+    "PersonaName": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$Name": "<p>The name of the persona.</p>"
+      }
+    },
+    "PersonaVoice": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$Voice": "<p>The Amazon Polly voice for the synthetic customer, for example <code>Joanna</code>.</p>"
+      }
+    },
+    "PersonaVoiceEngine": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerPersona$VoiceEngine": "<p>The Amazon Polly engine that synthesizes the speech of the synthetic customer. Choose an engine that the selected <code>Voice</code> supports. If you don't specify an engine, Amazon Polly uses the standard engine.</p>"
       }
     },
     "PersonalizeDomainName": {
@@ -12022,6 +12217,12 @@
         "PrimaryValuesList$member": null
       }
     },
+    "RecordType": {
+      "base": null,
+      "refs": {
+        "ExecutionRecord$RecordType": "<p>The type of the execution record. Valid values:</p> <ul> <li> <p> <code>INITIATION</code> - The test case execution was requested. If the execution couldn't start, the record includes an error message.</p> </li> <li> <p> <code>EXECUTION_START</code> - The test case execution started.</p> </li> <li> <p> <code>OBSERVATION</code> - An observation in the test case was evaluated.</p> </li> <li> <p> <code>MESSAGE</code> - A message was exchanged during the test, such as a turn between the synthetic customer and your flow.</p> </li> <li> <p> <code>COMPLETION</code> - The test case execution ended. This includes executions that passed, failed, timed out, or were stopped. The record includes the final status.</p> </li> </ul>"
+      }
+    },
     "RecordingDeletionReason": {
       "base": null,
       "refs": {
@@ -12096,8 +12297,9 @@
       "base": null,
       "refs": {
         "AutomaticFailConfiguration$TargetSection": "<p>The referenceId of the target section for auto failure.</p>",
-        "EvaluationFormItemEnablementSource$RefId": "<p>A referenceId of the source item.</p>",
-        "EvaluationFormItemEnablementSourceValue$RefId": "<p>A referenceId of the source value.</p>",
+        "EvaluationEnablementStatusMap$key": null,
+        "EvaluationFormItemEnablementSource$RefId": "<p>A referenceId of the source item. Use when <code>Type</code> is <code>QUESTION_REF_ID</code>.</p>",
+        "EvaluationFormItemEnablementSourceValue$RefId": "<p>A referenceId of the source value. Use when <code>Type</code> is <code>OPTION_REF_ID</code>.</p>",
         "EvaluationFormMultiSelectQuestionOption$RefId": "<p>Reference identifier for this option.</p>",
         "EvaluationFormQuestion$RefId": "<p>The identifier of the question. An identifier must be unique within the evaluation form.</p>",
         "EvaluationFormSection$RefId": "<p>The identifier of the section. An identifier must be unique within the evaluation form.</p>",
@@ -12105,6 +12307,7 @@
         "EvaluationFormSingleSelectQuestionOption$RefId": "<p>The identifier of the answer option. An identifier must be unique within the question.</p>",
         "EvaluationFormValidationFindingItem$RefId": "<p>The identifier of the evaluation form item (question or section) affected by the finding.</p>",
         "ReferenceIdList$member": null,
+        "SingleSelectQuestionAutomationRule$OptionRefId": "<p>The identifier of the answer option to select when the condition is satisfied.</p>",
         "SingleSelectQuestionRuleCategoryAutomation$OptionRefId": "<p>The identifier of the answer option.</p>"
       }
     },
@@ -12126,7 +12329,9 @@
         "EmailReference$Name": "<p>Identifier of the email reference.</p>",
         "NumberReference$Name": "<p>Identifier of the number reference.</p>",
         "StringReference$Name": "<p>Identifier of the string reference.</p>",
-        "UrlReference$Name": "<p>Identifier of the URL reference.</p>"
+        "UrlReference$Name": "<p>Identifier of the URL reference.</p>",
+        "VoicemailAnalysisReference$Name": "<p>Identifier of the voicemail analysis reference.</p>",
+        "VoicemailRecordingReference$Name": "<p>Identifier of the voicemail recording reference.</p>"
       }
     },
     "ReferenceStatus": {
@@ -12134,7 +12339,9 @@
       "refs": {
         "AttachmentReference$Status": "<p>Status of the attachment reference type.</p>",
         "ContactAnalysisReference$Status": "<p>Status of the contact analysis reference type.</p>",
-        "Reference$Status": "<p>Status of the attachment reference type.</p>"
+        "Reference$Status": "<p>Status of the attachment reference type.</p>",
+        "VoicemailAnalysisReference$Status": "<p>Status of the voicemail analysis reference type.</p>",
+        "VoicemailRecordingReference$Status": "<p>Status of the voicemail recording reference type.</p>"
       }
     },
     "ReferenceStatusReason": {
@@ -12178,7 +12385,9 @@
         "NumberReference$Value": "<p>A valid number.</p>",
         "Reference$Value": "<p>A valid value for the reference. For example, for a URL reference, a formatted URL that is displayed to an agent in the Contact Control Panel (CCP).</p>",
         "StringReference$Value": "<p>A valid string.</p>",
-        "UrlReference$Value": "<p>A valid URL.</p>"
+        "UrlReference$Value": "<p>A valid URL.</p>",
+        "VoicemailAnalysisReference$Value": "<p>The location path of the voicemail analysis reference.</p>",
+        "VoicemailRecordingReference$Value": "<p>The location path of the voicemail recording reference.</p>"
       }
     },
     "RefreshRate": {
@@ -12956,6 +13165,66 @@
         "UpdatePromptRequest$S3Uri": "<p>The URI for the S3 bucket where the prompt is stored. You can provide S3 pre-signed URLs returned by the <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_GetPromptFile.html\">GetPromptFile</a> API instead of providing S3 URIs.</p>"
       }
     },
+    "ScenarioExpectedOutcome": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerScenario$ExpectedOutcome": "<p>The result that counts as a successful test.</p>"
+      }
+    },
+    "ScenarioGoal": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerScenario$Goal": "<p>What the synthetic customer is trying to accomplish.</p>"
+      }
+    },
+    "ScenarioInitialQuery": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerScenario$InitialQuery": "<p>The opening message of the synthetic customer.</p>"
+      }
+    },
+    "ScenarioKnownInput": {
+      "base": "<p>Contains a named value that the synthetic customer provides when asked.</p>",
+      "refs": {
+        "ScenarioKnownInputsList$member": null
+      }
+    },
+    "ScenarioKnownInputName": {
+      "base": null,
+      "refs": {
+        "ScenarioKnownInput$InputName": "<p>The name of the input, for example <code>ReservationId</code>.</p>"
+      }
+    },
+    "ScenarioKnownInputValue": {
+      "base": null,
+      "refs": {
+        "ScenarioKnownInput$InputValue": "<p>The value of the input.</p>"
+      }
+    },
+    "ScenarioKnownInputsList": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerScenario$KnownInputs": "<p>The information that the synthetic customer knows and provides when asked, such as a reservation number. You can specify up to 20 inputs.</p>"
+      }
+    },
+    "ScenarioMaxTurns": {
+      "base": null,
+      "refs": {
+        "ScenarioStopConditions$MaxTurns": "<p>The maximum number of exchanges between the synthetic customer and your flow. If you don't specify a value, the default is 50.</p>"
+      }
+    },
+    "ScenarioName": {
+      "base": null,
+      "refs": {
+        "SyntheticCustomerScenario$Name": "<p>The name of the scenario.</p>"
+      }
+    },
+    "ScenarioStopConditions": {
+      "base": "<p>Contains the limits that end a synthetic customer simulation.</p>",
+      "refs": {
+        "SyntheticCustomerScenario$StopConditions": "<p>The limits that end the simulation if the expected outcome isn't reached.</p>"
+      }
+    },
     "ScreenShareCapability": {
       "base": null,
       "refs": {
@@ -13638,6 +13907,12 @@
         "ServiceQuotaExceededException$Reason": null
       }
     },
+    "SessionEntityType": {
+      "base": "<p>Specifies the type of entity whose sessions you delete when you call <code>DeleteAllEntitySessions</code>. The only valid value is <code>USER</code>, which targets a user in your Connect Customer instance.</p>",
+      "refs": {
+        "DeleteAllEntitySessionsRequest$EntityType": "<p>The type of entity whose sessions you want to delete.</p> <note> <p>The only valid value is <code>USER</code>, which signs out a user in your Connect Customer instance.</p> </note>"
+      }
+    },
     "SessionId": {
       "base": null,
       "refs": {
@@ -13674,6 +13949,12 @@
       "base": null,
       "refs": {
         "TaskTemplateField$SingleSelectOptions": "<p>A list of options for a single select field.</p>"
+      }
+    },
+    "SingleSelectQuestionAutomationRule": {
+      "base": "<p>Information about a condition-based automation rule for a single select question. When the condition is satisfied, the specified answer option is selected.</p>",
+      "refs": {
+        "EvaluationFormSingleSelectQuestionAutomationOption$AutomationRule": "<p>The automation option based on a condition for the single select question. Use with the <code>CONDITION</code> answer source type.</p>"
       }
     },
     "SingleSelectQuestionRuleCategoryAutomation": {
@@ -14234,6 +14515,26 @@
     "SuspendContactRecordingResponse": {
       "base": null,
       "refs": {}
+    },
+    "SyntheticCustomerConfiguration": {
+      "base": "<p>Contains the configuration of an AI-driven synthetic customer that you use to simulate the customer side of a test case.</p>",
+      "refs": {
+        "CreateTestCaseRequest$SyntheticCustomerConfiguration": "<p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>",
+        "TestCase$SyntheticCustomerConfiguration": "<p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the test.</p>",
+        "UpdateTestCaseRequest$SyntheticCustomerConfiguration": "<p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>"
+      }
+    },
+    "SyntheticCustomerPersona": {
+      "base": "<p>Defines who the synthetic customer is, including how they communicate, what they know, and how they behave.</p>",
+      "refs": {
+        "SyntheticCustomerConfiguration$Persona": "<p>Who the synthetic customer is.</p>"
+      }
+    },
+    "SyntheticCustomerScenario": {
+      "base": "<p>Defines the situation of the synthetic customer, what they're trying to accomplish, and the result that counts as success.</p>",
+      "refs": {
+        "SyntheticCustomerConfiguration$Scenario": "<p>The situation and goal of the synthetic customer.</p>"
+      }
     },
     "TagAndConditionList": {
       "base": null,
@@ -14937,6 +15238,7 @@
         "EvaluationForm$LastValidationTime": "<p>The timestamp when the most recent validation was started for this evaluation form.</p>",
         "EvaluationFormAIVersionLifecycle$StartOfLifeTime": "<p>The timestamp for when this AI version became available.</p>",
         "EvaluationFormAIVersionLifecycle$EndOfLifeTime": "<p>The timestamp when this AI version reaches or reached end of life.</p>",
+        "EvaluationFormItemEnablementSourceValue$DateTimeValue": "<p>A date and time value to compare against the source. Use when <code>Type</code> is <code>DATETIME_VALUE</code>.</p>",
         "EvaluationFormSearchSummary$CreatedTime": "<p>When the evaluation form was created.</p>",
         "EvaluationFormSearchSummary$LastModifiedTime": "<p>When the evaluation form was last changed.</p>",
         "EvaluationFormSearchSummary$LastActivatedTime": "<p>When the evaluation format was last activated.</p>",
@@ -15137,6 +15439,18 @@
       "base": null,
       "refs": {
         "Transcript$Criteria": "<p>The list of search criteria based on Contact Lens conversational analytics transcript.</p>"
+      }
+    },
+    "TranscriptionLanguageCode": {
+      "base": null,
+      "refs": {
+        "TranscriptionLanguageCodeList$member": null
+      }
+    },
+    "TranscriptionLanguageCodeList": {
+      "base": null,
+      "refs": {
+        "VoiceCallEntryPointParameters$TranscriptionLanguageCodes": "<p>The language codes that Amazon Connect uses to transcribe the voice call during the test, for example <code>en-US</code>. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect identifies the language automatically from those codes.</p>"
       }
     },
     "TransferContactRequest": {
@@ -15698,7 +16012,8 @@
       "refs": {
         "GetFederationTokenResponse$SignInUrl": "<p>The URL to sign into the user's instance. </p>",
         "Instance$InstanceAccessUrl": "<p>This URL allows contact center users to access the Connect Customer admin website.</p>",
-        "InstanceSummary$InstanceAccessUrl": "<p>This URL allows contact center users to access the Connect Customer admin website.</p>"
+        "InstanceSummary$InstanceAccessUrl": "<p>This URL allows contact center users to access the Connect Customer admin website.</p>",
+        "ReplicationStatusSummary$RegionalAccessUrl": "<p>The URL that you use to access your Connect Customer instance in this Region. This value is returned only when <code>ReplicationStatus</code> is <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>"
       }
     },
     "UrlMetadataSignedHeaders": {
@@ -16275,9 +16590,9 @@
     "Visibility": {
       "base": null,
       "refs": {
-        "UpdateWorkspaceVisibilityRequest$Visibility": "<p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), and <code>NONE</code> (not visible to any users).</p>",
-        "Workspace$Visibility": "<p>Controls who can access the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), and <code>NONE</code> (not visible).</p>",
-        "WorkspaceSearchSummary$Visibility": "<p>The visibility setting of the workspace.</p>"
+        "UpdateWorkspaceVisibilityRequest$Visibility": "<p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), <code>PUBLIC</code> (available to end customers who sign in with a customer profile), and <code>NONE</code> (not visible to any users).</p>",
+        "Workspace$Visibility": "<p>Controls who can access the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer profile), and <code>NONE</code> (not visible).</p>",
+        "WorkspaceSearchSummary$Visibility": "<p>The visibility setting of the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer profile), and <code>NONE</code> (not visible).</p>"
       }
     },
     "Vocabulary": {
@@ -16411,6 +16726,26 @@
       "base": null,
       "refs": {
         "VoiceRecordingConfiguration$VoiceRecordingTrack": "<p>Identifies which track is being recorded.</p>"
+      }
+    },
+    "VoicemailAnalysisReference": {
+      "base": "<p>Information about a reference when the <code>referenceType</code> is <code>VOICEMAIL_ANALYSIS</code> or <code>VOICEMAIL_ANALYSIS_REDACTED</code>. Otherwise, null.</p>",
+      "refs": {
+        "ReferenceSummary$VoicemailAnalysis": "<p>Information about the reference when the <code>referenceType</code> is <code>VOICEMAIL_ANALYSIS</code>. Otherwise, null.</p>",
+        "ReferenceSummary$VoicemailAnalysisRedacted": "<p>Information about the reference when the <code>referenceType</code> is <code>VOICEMAIL_ANALYSIS_REDACTED</code>. Otherwise, null.</p>"
+      }
+    },
+    "VoicemailInfo": {
+      "base": "<p>Information about the voicemails recorded for a voice contact.</p>",
+      "refs": {
+        "Contact$VoicemailInfo": "<p>If one or more voicemails were recorded for the contact, this contains information about the voicemails.</p>"
+      }
+    },
+    "VoicemailRecordingReference": {
+      "base": "<p>Information about a reference when the <code>referenceType</code> is <code>VOICEMAIL_RECORDING</code> or <code>VOICEMAIL_RECORDING_REDACTED</code>. Otherwise, null.</p>",
+      "refs": {
+        "ReferenceSummary$VoicemailRecording": "<p>Information about the reference when the <code>referenceType</code> is <code>VOICEMAIL_RECORDING</code>. Otherwise, null.</p>",
+        "ReferenceSummary$VoicemailRecordingRedacted": "<p>Information about the reference when the <code>referenceType</code> is <code>VOICEMAIL_RECORDING_REDACTED</code>. Otherwise, null.</p>"
       }
     },
     "WebBrowserId": {

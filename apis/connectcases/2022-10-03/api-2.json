@@ -1014,6 +1014,14 @@
       "max":500,
       "min":1
     },
+    "AutoIncludeFields":{
+      "type":"string",
+      "enum":[
+        "All",
+        "System",
+        "Custom"
+      ]
+    },
     "BasicLayout":{
       "type":"structure",
       "members":{
@@ -1356,7 +1364,8 @@
       "type":"structure",
       "required":["fields"],
       "members":{
-        "fields":{"shape":"CaseEventIncludedDataFieldsList"}
+        "fields":{"shape":"CaseEventIncludedDataFieldsList"},
+        "autoIncludeFields":{"shape":"AutoIncludeFields"}
       }
     },
     "CaseEventIncludedDataFieldsList":{
@@ -3247,7 +3256,8 @@
       "type":"structure",
       "members":{
         "comment":{"shape":"CommentUpdateContent"},
-        "custom":{"shape":"CustomUpdateContent"}
+        "custom":{"shape":"CustomUpdateContent"},
+        "sla":{"shape":"SlaUpdateContent"}
       },
       "union":true
     },
@@ -3655,6 +3665,20 @@
     "SlaType":{
       "type":"string",
       "enum":["CaseField"]
+    },
+    "SlaUpdateConfiguration":{
+      "type":"structure",
+      "required":["targetSlaMinutes"],
+      "members":{
+        "targetSlaMinutes":{"shape":"TargetSlaMinutes"}
+      }
+    },
+    "SlaUpdateContent":{
+      "type":"structure",
+      "members":{
+        "slaUpdateConfiguration":{"shape":"SlaUpdateConfiguration"}
+      },
+      "union":true
     },
     "Sort":{
       "type":"structure",

@@ -25,6 +25,8 @@ module Aws::DLM
     AvailabilityZoneList = Shapes::ListShape.new(name: 'AvailabilityZoneList')
     AwsAccountId = Shapes::StringShape.new(name: 'AwsAccountId')
     CmkArn = Shapes::StringShape.new(name: 'CmkArn')
+    CopyInterval = Shapes::StructureShape.new(name: 'CopyInterval')
+    CopyIntervalUnitValues = Shapes::StringShape.new(name: 'CopyIntervalUnitValues')
     CopyTags = Shapes::BooleanShape.new(name: 'CopyTags')
     CopyTagsNullable = Shapes::BooleanShape.new(name: 'CopyTagsNullable')
     Count = Shapes::IntegerShape.new(name: 'Count')
@@ -35,7 +37,9 @@ module Aws::DLM
     CronExpression = Shapes::StringShape.new(name: 'CronExpression')
     CrossRegionCopyAction = Shapes::StructureShape.new(name: 'CrossRegionCopyAction')
     CrossRegionCopyActionList = Shapes::ListShape.new(name: 'CrossRegionCopyActionList')
+    CrossRegionCopyConfiguration = Shapes::StructureShape.new(name: 'CrossRegionCopyConfiguration')
     CrossRegionCopyDeprecateRule = Shapes::StructureShape.new(name: 'CrossRegionCopyDeprecateRule')
+    CrossRegionCopyDestinationList = Shapes::ListShape.new(name: 'CrossRegionCopyDestinationList')
     CrossRegionCopyRetainRule = Shapes::StructureShape.new(name: 'CrossRegionCopyRetainRule')
     CrossRegionCopyRule = Shapes::StructureShape.new(name: 'CrossRegionCopyRule')
     CrossRegionCopyRules = Shapes::ListShape.new(name: 'CrossRegionCopyRules')
@@ -89,6 +93,7 @@ module Aws::DLM
     ParameterList = Shapes::ListShape.new(name: 'ParameterList')
     Parameters = Shapes::StructureShape.new(name: 'Parameters')
     PolicyArn = Shapes::StringShape.new(name: 'PolicyArn')
+    PolicyClassValues = Shapes::StringShape.new(name: 'PolicyClassValues')
     PolicyDescription = Shapes::StringShape.new(name: 'PolicyDescription')
     PolicyDetails = Shapes::StructureShape.new(name: 'PolicyDetails')
     PolicyId = Shapes::StringShape.new(name: 'PolicyId')
@@ -162,17 +167,23 @@ module Aws::DLM
 
     AvailabilityZoneList.member = Shapes::ShapeRef.new(shape: AvailabilityZone)
 
+    CopyInterval.add_member(:interval, Shapes::ShapeRef.new(shape: Interval, required: true, location_name: "Interval"))
+    CopyInterval.add_member(:interval_unit, Shapes::ShapeRef.new(shape: CopyIntervalUnitValues, required: true, location_name: "IntervalUnit"))
+    CopyInterval.struct_class = Types::CopyInterval
+
     CreateLifecyclePolicyRequest.add_member(:execution_role_arn, Shapes::ShapeRef.new(shape: ExecutionRoleArn, required: true, location_name: "ExecutionRoleArn"))
     CreateLifecyclePolicyRequest.add_member(:description, Shapes::ShapeRef.new(shape: PolicyDescription, required: true, location_name: "Description"))
     CreateLifecyclePolicyRequest.add_member(:state, Shapes::ShapeRef.new(shape: SettablePolicyStateValues, required: true, location_name: "State"))
     CreateLifecyclePolicyRequest.add_member(:policy_details, Shapes::ShapeRef.new(shape: PolicyDetails, location_name: "PolicyDetails"))
     CreateLifecyclePolicyRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     CreateLifecyclePolicyRequest.add_member(:default_policy, Shapes::ShapeRef.new(shape: DefaultPolicyTypeValues, location_name: "DefaultPolicy"))
+    CreateLifecyclePolicyRequest.add_member(:policy_class, Shapes::ShapeRef.new(shape: PolicyClassValues, location_name: "PolicyClass"))
     CreateLifecyclePolicyRequest.add_member(:create_interval, Shapes::ShapeRef.new(shape: CreateInterval, location_name: "CreateInterval"))
     CreateLifecyclePolicyRequest.add_member(:retain_interval, Shapes::ShapeRef.new(shape: RetainInterval, location_name: "RetainInterval"))
     CreateLifecyclePolicyRequest.add_member(:copy_tags, Shapes::ShapeRef.new(shape: CopyTagsNullable, location_name: "CopyTags"))
     CreateLifecyclePolicyRequest.add_member(:extend_deletion, Shapes::ShapeRef.new(shape: ExtendDeletion, location_name: "ExtendDeletion"))
     CreateLifecyclePolicyRequest.add_member(:cross_region_copy_targets, Shapes::ShapeRef.new(shape: CrossRegionCopyTargetList, location_name: "CrossRegionCopyTargets"))
+    CreateLifecyclePolicyRequest.add_member(:cross_region_copy_configuration, Shapes::ShapeRef.new(shape: CrossRegionCopyConfiguration, location_name: "CrossRegionCopyConfiguration"))
     CreateLifecyclePolicyRequest.add_member(:exclusions, Shapes::ShapeRef.new(shape: Exclusions, location_name: "Exclusions"))
     CreateLifecyclePolicyRequest.struct_class = Types::CreateLifecyclePolicyRequest
 
@@ -194,9 +205,15 @@ module Aws::DLM
 
     CrossRegionCopyActionList.member = Shapes::ShapeRef.new(shape: CrossRegionCopyAction)
 
+    CrossRegionCopyConfiguration.add_member(:copy_interval, Shapes::ShapeRef.new(shape: CopyInterval, location_name: "CopyInterval"))
+    CrossRegionCopyConfiguration.add_member(:destinations, Shapes::ShapeRef.new(shape: CrossRegionCopyDestinationList, location_name: "Destinations"))
+    CrossRegionCopyConfiguration.struct_class = Types::CrossRegionCopyConfiguration
+
     CrossRegionCopyDeprecateRule.add_member(:interval, Shapes::ShapeRef.new(shape: Interval, location_name: "Interval"))
     CrossRegionCopyDeprecateRule.add_member(:interval_unit, Shapes::ShapeRef.new(shape: RetentionIntervalUnitValues, location_name: "IntervalUnit"))
     CrossRegionCopyDeprecateRule.struct_class = Types::CrossRegionCopyDeprecateRule
+
+    CrossRegionCopyDestinationList.member = Shapes::ShapeRef.new(shape: CrossRegionCopyTarget)
 
     CrossRegionCopyRetainRule.add_member(:interval, Shapes::ShapeRef.new(shape: Interval, location_name: "Interval"))
     CrossRegionCopyRetainRule.add_member(:interval_unit, Shapes::ShapeRef.new(shape: RetentionIntervalUnitValues, location_name: "IntervalUnit"))
@@ -265,6 +282,7 @@ module Aws::DLM
     GetLifecyclePoliciesRequest.add_member(:target_tags, Shapes::ShapeRef.new(shape: TargetTagsFilterList, location: "querystring", location_name: "targetTags"))
     GetLifecyclePoliciesRequest.add_member(:tags_to_add, Shapes::ShapeRef.new(shape: TagsToAddFilterList, location: "querystring", location_name: "tagsToAdd"))
     GetLifecyclePoliciesRequest.add_member(:default_policy_type, Shapes::ShapeRef.new(shape: DefaultPoliciesTypeValues, location: "querystring", location_name: "defaultPolicyType"))
+    GetLifecyclePoliciesRequest.add_member(:policy_class, Shapes::ShapeRef.new(shape: PolicyClassValues, location: "querystring", location_name: "policyClass"))
     GetLifecyclePoliciesRequest.struct_class = Types::GetLifecyclePoliciesRequest
 
     GetLifecyclePoliciesResponse.add_member(:policies, Shapes::ShapeRef.new(shape: LifecyclePolicySummaryList, location_name: "Policies"))
@@ -297,6 +315,7 @@ module Aws::DLM
     LifecyclePolicy.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     LifecyclePolicy.add_member(:policy_arn, Shapes::ShapeRef.new(shape: PolicyArn, location_name: "PolicyArn"))
     LifecyclePolicy.add_member(:default_policy, Shapes::ShapeRef.new(shape: DefaultPolicy, location_name: "DefaultPolicy"))
+    LifecyclePolicy.add_member(:policy_class, Shapes::ShapeRef.new(shape: PolicyClassValues, location_name: "PolicyClass"))
     LifecyclePolicy.struct_class = Types::LifecyclePolicy
 
     LifecyclePolicySummary.add_member(:policy_id, Shapes::ShapeRef.new(shape: PolicyId, location_name: "PolicyId"))
@@ -305,6 +324,7 @@ module Aws::DLM
     LifecyclePolicySummary.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     LifecyclePolicySummary.add_member(:policy_type, Shapes::ShapeRef.new(shape: PolicyTypeValues, location_name: "PolicyType"))
     LifecyclePolicySummary.add_member(:default_policy, Shapes::ShapeRef.new(shape: DefaultPolicy, location_name: "DefaultPolicy"))
+    LifecyclePolicySummary.add_member(:policy_class, Shapes::ShapeRef.new(shape: PolicyClassValues, location_name: "PolicyClass"))
     LifecyclePolicySummary.struct_class = Types::LifecyclePolicySummary
 
     LifecyclePolicySummaryList.member = Shapes::ShapeRef.new(shape: LifecyclePolicySummary)
@@ -341,6 +361,7 @@ module Aws::DLM
     PolicyDetails.add_member(:retain_interval, Shapes::ShapeRef.new(shape: RetainInterval, location_name: "RetainInterval"))
     PolicyDetails.add_member(:copy_tags, Shapes::ShapeRef.new(shape: CopyTagsNullable, location_name: "CopyTags"))
     PolicyDetails.add_member(:cross_region_copy_targets, Shapes::ShapeRef.new(shape: CrossRegionCopyTargetList, location_name: "CrossRegionCopyTargets"))
+    PolicyDetails.add_member(:cross_region_copy_configuration, Shapes::ShapeRef.new(shape: CrossRegionCopyConfiguration, location_name: "CrossRegionCopyConfiguration"))
     PolicyDetails.add_member(:extend_deletion, Shapes::ShapeRef.new(shape: ExtendDeletion, location_name: "ExtendDeletion"))
     PolicyDetails.add_member(:exclusions, Shapes::ShapeRef.new(shape: Exclusions, location_name: "Exclusions"))
     PolicyDetails.struct_class = Types::PolicyDetails
@@ -446,6 +467,7 @@ module Aws::DLM
     UpdateLifecyclePolicyRequest.add_member(:copy_tags, Shapes::ShapeRef.new(shape: CopyTagsNullable, location_name: "CopyTags"))
     UpdateLifecyclePolicyRequest.add_member(:extend_deletion, Shapes::ShapeRef.new(shape: ExtendDeletion, location_name: "ExtendDeletion"))
     UpdateLifecyclePolicyRequest.add_member(:cross_region_copy_targets, Shapes::ShapeRef.new(shape: CrossRegionCopyTargetList, location_name: "CrossRegionCopyTargets"))
+    UpdateLifecyclePolicyRequest.add_member(:cross_region_copy_configuration, Shapes::ShapeRef.new(shape: CrossRegionCopyConfiguration, location_name: "CrossRegionCopyConfiguration"))
     UpdateLifecyclePolicyRequest.add_member(:exclusions, Shapes::ShapeRef.new(shape: Exclusions, location_name: "Exclusions"))
     UpdateLifecyclePolicyRequest.struct_class = Types::UpdateLifecyclePolicyRequest
 
@@ -528,6 +550,7 @@ module Aws::DLM
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
       end)
 
       api.add_operation(:tag_resource, Seahorse::Model::Operation.new.tap do |o|
@@ -539,6 +562,7 @@ module Aws::DLM
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
       end)
 
       api.add_operation(:untag_resource, Seahorse::Model::Operation.new.tap do |o|
@@ -550,6 +574,7 @@ module Aws::DLM
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
       end)
 
       api.add_operation(:update_lifecycle_policy, Seahorse::Model::Operation.new.tap do |o|

@@ -643,6 +643,82 @@ module Aws::CustomerProfiles
       req.send_request(options)
     end
 
+    # Returns intents for a profile. Predictive Intent analyzes the recent
+    # web clickstream activity of the profile to generate the requested
+    # intents. The profile is identified using a search key, which consists
+    # of a `KeyName` and a `KeyValues` list.
+    #
+    # The search key must match exactly one profile. If no profile matches
+    # the search key, the operation returns a `ResourceNotFoundException`.
+    # If more than one profile matches the search key, the operation returns
+    # a `BadRequestException`.
+    #
+    # The operation supports partial success. Intents that can't be
+    # generated, for example because the intent type isn't enabled in the
+    # intent definition or the profile doesn't have enough recent activity,
+    # are returned in `Errors`.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the Customer Profiles domain.
+    #
+    # @option params [required, String] :intent_domain
+    #   The intent domain of the intent definition. The only supported value
+    #   is `DEFAULT`.
+    #
+    # @option params [required, Array<String>] :intents
+    #   A list of intent types to generate. Intent types that aren't enabled
+    #   in the intent definition are returned in `Errors` with the
+    #   `INTENT_NOT_ENABLED` error code.
+    #
+    # @option params [required, String] :key_name
+    #   A searchable identifier of a customer profile. You can use a
+    #   predefined key, such as `_profileId`, `_phone`, or `_email`, or a
+    #   custom-defined key. For more information, see [Key definitions in
+    #   Customer Profiles object type mappings][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/adminguide/mapping-key-definitions.html#object-type-mapping-default-search-keys
+    #
+    # @option params [required, Array<String>] :key_values
+    #   A list of key values. Provide one value for each field of the search
+    #   key.
+    #
+    # @return [Types::BatchGetIntentForProfileResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetIntentForProfileResponse#intents #intents} => Array&lt;Types::IntentResult&gt;
+    #   * {Types::BatchGetIntentForProfileResponse#errors #errors} => Array&lt;Types::IntentError&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_intent_for_profile({
+    #     domain_name: "name", # required
+    #     intent_domain: "DEFAULT", # required, accepts DEFAULT
+    #     intents: ["PRICE_SENSITIVITY"], # required, accepts PRICE_SENSITIVITY, WEB_SESSION_SUMMARY, UPGRADE_UPSELL_PROPENSITY, LAST_SEARCH_INTENT
+    #     key_name: "BatchGetIntentForProfileRequestKeyNameString", # required
+    #     key_values: ["KeyValueMember"], # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.intents #=> Array
+    #   resp.intents[0].intent_type #=> String, one of "PRICE_SENSITIVITY", "WEB_SESSION_SUMMARY", "UPGRADE_UPSELL_PROPENSITY", "LAST_SEARCH_INTENT"
+    #   resp.intents[0].summary #=> String
+    #   resp.intents[0].value #=> String
+    #   resp.errors #=> Array
+    #   resp.errors[0].intent_type #=> String, one of "PRICE_SENSITIVITY", "WEB_SESSION_SUMMARY", "UPGRADE_UPSELL_PROPENSITY", "LAST_SEARCH_INTENT"
+    #   resp.errors[0].code #=> String, one of "INSUFFICIENT_DATA", "INTENT_NOT_ENABLED", "INTERNAL_SERVER_ERROR"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/BatchGetIntentForProfile AWS API Documentation
+    #
+    # @overload batch_get_intent_for_profile(params = {})
+    # @param [Hash] params ({})
+    def batch_get_intent_for_profile(params = {}, options = {})
+      req = build_request(:batch_get_intent_for_profile, params)
+      req.send_request(options)
+    end
+
     # Get a batch of profiles.
     #
     # @option params [required, String] :domain_name
@@ -1279,6 +1355,75 @@ module Aws::CustomerProfiles
       req.send_request(options)
     end
 
+    # Creates a replica definition for a domain. The replica definition
+    # enables replication of the domain's Customer Profiles configuration
+    # to the specified replica Region.
+    #
+    # This API is available only to Amazon Connect Global Resiliency
+    # customers. To onboard Customer Profiles to Amazon Connect Global
+    # Resiliency, contact AWS Support.
+    #
+    # A domain can have only one replica definition. Replication is
+    # supported between US East (N. Virginia) and US West (Oregon), so the
+    # replica Region is the other Region of this pair. You can create a
+    # replica definition only for a domain that contains no profiles, and
+    # you cannot create one for a domain that was itself created by
+    # replication. After you create a replica definition, you cannot change
+    # its `KmsKey`.
+    #
+    # If the domain is associated with an Amazon Connect instance, it must
+    # be an Amazon Connect Customer instance, and the caller must have
+    # permission to call `connect:DescribeInstanceAttribute` on it.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the domain.
+    #
+    # @option params [required, String] :region
+    #   The Region to replicate the domain to. If you call this API in US East
+    #   (N. Virginia), this must be US West (Oregon), and the other way
+    #   around.
+    #
+    # @option params [required, String] :kms_key
+    #   The customer managed AWS Key Management Service key ARN in the replica
+    #   Region. Customer Profiles uses this key to encrypt the domain's data
+    #   in the replica Region. You cannot change this value after the replica
+    #   definition is created.
+    #
+    # @option params [String] :dead_letter_queue_url
+    #   The URL of the SQS dead letter queue in the replica Region, which is
+    #   used for reporting errors associated with ingesting data from third
+    #   party applications.
+    #
+    # @return [Types::CreateDomainReplicaDefinitionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateDomainReplicaDefinitionResponse#domain_replica_definition #domain_replica_definition} => Types::DomainReplicaDefinition
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_domain_replica_definition({
+    #     domain_name: "name", # required
+    #     region: "awsRegion", # required
+    #     kms_key: "encryptionKey", # required
+    #     dead_letter_queue_url: "sqsQueueUrl",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.domain_replica_definition.region #=> String
+    #   resp.domain_replica_definition.kms_key #=> String
+    #   resp.domain_replica_definition.dead_letter_queue_url #=> String
+    #   resp.domain_replica_definition.created_at #=> Time
+    #   resp.domain_replica_definition.last_updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/CreateDomainReplicaDefinition AWS API Documentation
+    #
+    # @overload create_domain_replica_definition(params = {})
+    # @param [Hash] params ({})
+    def create_domain_replica_definition(params = {}, options = {})
+      req = build_request(:create_domain_replica_definition, params)
+      req.send_request(options)
+    end
+
     # Creates an event stream, which is a subscription to real-time events,
     # such as when profiles are created and updated through Connect Customer
     # Customer Profiles.
@@ -1357,6 +1502,13 @@ module Aws::CustomerProfiles
     #   The destination is triggered only for profiles that meet the criteria
     #   of a segment definition.
     #
+    # @option params [Types::IntentFilterDefinition] :intent_filter_definition
+    #   Defines a filter on the intents of a profile. When set, the
+    #   destination is triggered only if the event trigger conditions are met
+    #   and the profile's intents also meet this filter. The intent types
+    #   used in the filter must be enabled in the intent definition of the
+    #   domain.
+    #
     # @option params [Types::EventTriggerLimits] :event_trigger_limits
     #   Defines limits controlling whether an event triggers the destination,
     #   based on ingestion latency and the number of invocations per profile
@@ -1372,6 +1524,7 @@ module Aws::CustomerProfiles
     #   * {Types::CreateEventTriggerResponse#description #description} => String
     #   * {Types::CreateEventTriggerResponse#event_trigger_conditions #event_trigger_conditions} => Array&lt;Types::EventTriggerCondition&gt;
     #   * {Types::CreateEventTriggerResponse#segment_filter #segment_filter} => String
+    #   * {Types::CreateEventTriggerResponse#intent_filter_definition #intent_filter_definition} => Types::IntentFilterDefinition
     #   * {Types::CreateEventTriggerResponse#event_trigger_limits #event_trigger_limits} => Types::EventTriggerLimits
     #   * {Types::CreateEventTriggerResponse#created_at #created_at} => Time
     #   * {Types::CreateEventTriggerResponse#last_updated_at #last_updated_at} => Time
@@ -1402,6 +1555,24 @@ module Aws::CustomerProfiles
     #       },
     #     ],
     #     segment_filter: "name",
+    #     intent_filter_definition: {
+    #       groups: [ # required
+    #         {
+    #           conditions: [ # required
+    #             {
+    #               intent: { # required
+    #                 intent_domain: "DEFAULT", # required, accepts DEFAULT
+    #                 type: "PRICE_SENSITIVITY", # required, accepts PRICE_SENSITIVITY, WEB_SESSION_SUMMARY, UPGRADE_UPSELL_PROPENSITY, LAST_SEARCH_INTENT
+    #               },
+    #               comparison_operator: "INCLUSIVE", # required, accepts INCLUSIVE, EXCLUSIVE, CONTAINS, GREATER_THAN, LESS_THAN, GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL, EQUAL
+    #               values: ["string1To255"], # required
+    #             },
+    #           ],
+    #           logical_operator: "ANY", # required, accepts ANY, ALL, NONE
+    #         },
+    #       ],
+    #       logical_operator: "ANY", # required, accepts ANY, ALL, NONE
+    #     },
     #     event_trigger_limits: {
     #       event_expiration: 1,
     #       periods: [
@@ -1433,6 +1604,15 @@ module Aws::CustomerProfiles
     #   resp.event_trigger_conditions[0].event_trigger_dimensions[0].object_attributes[0].values[0] #=> String
     #   resp.event_trigger_conditions[0].logical_operator #=> String, one of "ANY", "ALL", "NONE"
     #   resp.segment_filter #=> String
+    #   resp.intent_filter_definition.groups #=> Array
+    #   resp.intent_filter_definition.groups[0].conditions #=> Array
+    #   resp.intent_filter_definition.groups[0].conditions[0].intent.intent_domain #=> String, one of "DEFAULT"
+    #   resp.intent_filter_definition.groups[0].conditions[0].intent.type #=> String, one of "PRICE_SENSITIVITY", "WEB_SESSION_SUMMARY", "UPGRADE_UPSELL_PROPENSITY", "LAST_SEARCH_INTENT"
+    #   resp.intent_filter_definition.groups[0].conditions[0].comparison_operator #=> String, one of "INCLUSIVE", "EXCLUSIVE", "CONTAINS", "GREATER_THAN", "LESS_THAN", "GREATER_THAN_OR_EQUAL", "LESS_THAN_OR_EQUAL", "EQUAL"
+    #   resp.intent_filter_definition.groups[0].conditions[0].values #=> Array
+    #   resp.intent_filter_definition.groups[0].conditions[0].values[0] #=> String
+    #   resp.intent_filter_definition.groups[0].logical_operator #=> String, one of "ANY", "ALL", "NONE"
+    #   resp.intent_filter_definition.logical_operator #=> String, one of "ANY", "ALL", "NONE"
     #   resp.event_trigger_limits.event_expiration #=> Integer
     #   resp.event_trigger_limits.periods #=> Array
     #   resp.event_trigger_limits.periods[0].unit #=> String, one of "MINUTES", "HOURS", "DAYS", "WEEKS", "MONTHS"
@@ -2855,6 +3035,33 @@ module Aws::CustomerProfiles
       req.send_request(options)
     end
 
+    # Deletes the intent definition for an intent domain in a domain.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the Customer Profiles domain.
+    #
+    # @option params [required, String] :intent_domain
+    #   The intent domain of the intent definition. The only supported value
+    #   is `DEFAULT`.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_intent_definition({
+    #     domain_name: "name", # required
+    #     intent_domain: "DEFAULT", # required, accepts DEFAULT
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/DeleteIntentDefinition AWS API Documentation
+    #
+    # @overload delete_intent_definition(params = {})
+    # @param [Hash] params ({})
+    def delete_intent_definition(params = {}, options = {})
+      req = build_request(:delete_intent_definition, params)
+      req.send_request(options)
+    end
+
     # Deletes the standard customer profile and all data pertaining to the
     # profile.
     #
@@ -3628,6 +3835,47 @@ module Aws::CustomerProfiles
       req.send_request(options)
     end
 
+    # Returns the replica definition of a domain for the specified replica
+    # Region.
+    #
+    # This API is available only to Amazon Connect Global Resiliency
+    # customers. To onboard Customer Profiles to Amazon Connect Global
+    # Resiliency, contact AWS Support.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the domain.
+    #
+    # @option params [required, String] :region
+    #   The replica Region of the definition to return.
+    #
+    # @return [Types::GetDomainReplicaDefinitionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetDomainReplicaDefinitionResponse#domain_replica_definition #domain_replica_definition} => Types::DomainReplicaDefinition
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_domain_replica_definition({
+    #     domain_name: "name", # required
+    #     region: "awsRegion", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.domain_replica_definition.region #=> String
+    #   resp.domain_replica_definition.kms_key #=> String
+    #   resp.domain_replica_definition.dead_letter_queue_url #=> String
+    #   resp.domain_replica_definition.created_at #=> Time
+    #   resp.domain_replica_definition.last_updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetDomainReplicaDefinition AWS API Documentation
+    #
+    # @overload get_domain_replica_definition(params = {})
+    # @param [Hash] params ({})
+    def get_domain_replica_definition(params = {}, options = {})
+      req = build_request(:get_domain_replica_definition, params)
+      req.send_request(options)
+    end
+
     # Returns information about the specified event stream in a specific
     # domain.
     #
@@ -3692,6 +3940,7 @@ module Aws::CustomerProfiles
     #   * {Types::GetEventTriggerResponse#description #description} => String
     #   * {Types::GetEventTriggerResponse#event_trigger_conditions #event_trigger_conditions} => Array&lt;Types::EventTriggerCondition&gt;
     #   * {Types::GetEventTriggerResponse#segment_filter #segment_filter} => String
+    #   * {Types::GetEventTriggerResponse#intent_filter_definition #intent_filter_definition} => Types::IntentFilterDefinition
     #   * {Types::GetEventTriggerResponse#event_trigger_limits #event_trigger_limits} => Types::EventTriggerLimits
     #   * {Types::GetEventTriggerResponse#created_at #created_at} => Time
     #   * {Types::GetEventTriggerResponse#last_updated_at #last_updated_at} => Time
@@ -3719,6 +3968,15 @@ module Aws::CustomerProfiles
     #   resp.event_trigger_conditions[0].event_trigger_dimensions[0].object_attributes[0].values[0] #=> String
     #   resp.event_trigger_conditions[0].logical_operator #=> String, one of "ANY", "ALL", "NONE"
     #   resp.segment_filter #=> String
+    #   resp.intent_filter_definition.groups #=> Array
+    #   resp.intent_filter_definition.groups[0].conditions #=> Array
+    #   resp.intent_filter_definition.groups[0].conditions[0].intent.intent_domain #=> String, one of "DEFAULT"
+    #   resp.intent_filter_definition.groups[0].conditions[0].intent.type #=> String, one of "PRICE_SENSITIVITY", "WEB_SESSION_SUMMARY", "UPGRADE_UPSELL_PROPENSITY", "LAST_SEARCH_INTENT"
+    #   resp.intent_filter_definition.groups[0].conditions[0].comparison_operator #=> String, one of "INCLUSIVE", "EXCLUSIVE", "CONTAINS", "GREATER_THAN", "LESS_THAN", "GREATER_THAN_OR_EQUAL", "LESS_THAN_OR_EQUAL", "EQUAL"
+    #   resp.intent_filter_definition.groups[0].conditions[0].values #=> Array
+    #   resp.intent_filter_definition.groups[0].conditions[0].values[0] #=> String
+    #   resp.intent_filter_definition.groups[0].logical_operator #=> String, one of "ANY", "ALL", "NONE"
+    #   resp.intent_filter_definition.logical_operator #=> String, one of "ANY", "ALL", "NONE"
     #   resp.event_trigger_limits.event_expiration #=> Integer
     #   resp.event_trigger_limits.periods #=> Array
     #   resp.event_trigger_limits.periods[0].unit #=> String, one of "MINUTES", "HOURS", "DAYS", "WEEKS", "MONTHS"
@@ -3863,6 +4121,51 @@ module Aws::CustomerProfiles
     # @param [Hash] params ({})
     def get_integration(params = {}, options = {})
       req = build_request(:get_integration, params)
+      req.send_request(options)
+    end
+
+    # Returns the intent definition for an intent domain in a domain.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the Customer Profiles domain.
+    #
+    # @option params [required, String] :intent_domain
+    #   The intent domain of the intent definition. The only supported value
+    #   is `DEFAULT`.
+    #
+    # @return [Types::GetIntentDefinitionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetIntentDefinitionResponse#domain_name #domain_name} => String
+    #   * {Types::GetIntentDefinitionResponse#intent_domain #intent_domain} => String
+    #   * {Types::GetIntentDefinitionResponse#intents #intents} => Array&lt;Types::IntentConfig&gt;
+    #   * {Types::GetIntentDefinitionResponse#created_at #created_at} => Time
+    #   * {Types::GetIntentDefinitionResponse#last_updated_at #last_updated_at} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_intent_definition({
+    #     domain_name: "name", # required
+    #     intent_domain: "DEFAULT", # required, accepts DEFAULT
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.domain_name #=> String
+    #   resp.intent_domain #=> String, one of "DEFAULT"
+    #   resp.intents #=> Array
+    #   resp.intents[0].price_sensitivity_config.enabled #=> Boolean
+    #   resp.intents[0].web_session_summary_config.enabled #=> Boolean
+    #   resp.intents[0].upgrade_upsell_propensity_config.enabled #=> Boolean
+    #   resp.intents[0].last_search_intent_config.enabled #=> Boolean
+    #   resp.created_at #=> Time
+    #   resp.last_updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/GetIntentDefinition AWS API Documentation
+    #
+    # @overload get_intent_definition(params = {})
+    # @param [Hash] params ({})
+    def get_intent_definition(params = {}, options = {})
+      req = build_request(:get_intent_definition, params)
       req.send_request(options)
     end
 
@@ -5530,6 +5833,57 @@ module Aws::CustomerProfiles
       req.send_request(options)
     end
 
+    # Returns the replica definitions of a domain.
+    #
+    # This API is available only to Amazon Connect Global Resiliency
+    # customers. To onboard Customer Profiles to Amazon Connect Global
+    # Resiliency, contact AWS Support.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the domain.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return per page.
+    #
+    # @option params [String] :next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #
+    # @return [Types::ListDomainReplicaDefinitionsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListDomainReplicaDefinitionsResponse#domain_replica_definitions #domain_replica_definitions} => Array&lt;Types::DomainReplicaDefinition&gt;
+    #   * {Types::ListDomainReplicaDefinitionsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_domain_replica_definitions({
+    #     domain_name: "name", # required
+    #     max_results: 1,
+    #     next_token: "token",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.domain_replica_definitions #=> Array
+    #   resp.domain_replica_definitions[0].region #=> String
+    #   resp.domain_replica_definitions[0].kms_key #=> String
+    #   resp.domain_replica_definitions[0].dead_letter_queue_url #=> String
+    #   resp.domain_replica_definitions[0].created_at #=> Time
+    #   resp.domain_replica_definitions[0].last_updated_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListDomainReplicaDefinitions AWS API Documentation
+    #
+    # @overload list_domain_replica_definitions(params = {})
+    # @param [Hash] params ({})
+    def list_domain_replica_definitions(params = {}, options = {})
+      req = build_request(:list_domain_replica_definitions, params)
+      req.send_request(options)
+    end
+
     # Returns a list of all the domains for an AWS account that have been
     # created.
     #
@@ -5774,6 +6128,55 @@ module Aws::CustomerProfiles
     # @param [Hash] params ({})
     def list_integrations(params = {}, options = {})
       req = build_request(:list_integrations, params)
+      req.send_request(options)
+    end
+
+    # Returns the Predictive Intent types that you can enable in an intent
+    # definition, grouped by intent domain.
+    #
+    # @option params [String] :intent_domain
+    #   The intent domain to return intent types for. If you don't specify a
+    #   value, intent types for all intent domains are returned.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return per page. The value must be
+    #   between 10 and 100. The default value is 10.
+    #
+    # @option params [String] :next_token
+    #   The token for the next set of results. Use the value returned in the
+    #   previous response in the next request to retrieve the next set of
+    #   results.
+    #
+    # @return [Types::ListIntentTypesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListIntentTypesResponse#items #items} => Array&lt;Types::IntentTypeGroup&gt;
+    #   * {Types::ListIntentTypesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_intent_types({
+    #     intent_domain: "DEFAULT", # accepts DEFAULT
+    #     max_results: 1,
+    #     next_token: "token",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].intent_domain #=> String, one of "DEFAULT"
+    #   resp.items[0].types #=> Array
+    #   resp.items[0].types[0].intent_type #=> String, one of "PRICE_SENSITIVITY", "WEB_SESSION_SUMMARY", "UPGRADE_UPSELL_PROPENSITY", "LAST_SEARCH_INTENT"
+    #   resp.items[0].types[0].description #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/ListIntentTypes AWS API Documentation
+    #
+    # @overload list_intent_types(params = {})
+    # @param [Hash] params ({})
+    def list_intent_types(params = {}, options = {})
+      req = build_request(:list_intent_types, params)
       req.send_request(options)
     end
 
@@ -6998,6 +7401,97 @@ module Aws::CustomerProfiles
       req.send_request(options)
     end
 
+    # Creates or updates the intent definition for an intent domain in a
+    # domain. The intent definition specifies which Predictive Intent types
+    # are enabled. Each request replaces the full set of intent
+    # configurations, so include every intent type that you want to keep.
+    #
+    # To add or remove tags on an existing intent definition, see
+    # [TagResource][1]/[UntagResource][2].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html
+    # [2]: https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the Customer Profiles domain.
+    #
+    # @option params [required, String] :intent_domain
+    #   The intent domain of the intent definition. The only supported value
+    #   is `DEFAULT`.
+    #
+    # @option params [required, Array<Types::IntentConfig>] :intents
+    #   A list of intent configurations. Each entry configures one intent
+    #   type, and each intent type can appear at most once. At least one
+    #   intent type must be enabled.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   The tags used to organize, track, or control access for this resource.
+    #   You can specify tags only when you create the intent definition. If
+    #   you specify tags when you update an existing intent definition, the
+    #   operation returns a `BadRequestException`.
+    #
+    # @return [Types::PutIntentDefinitionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutIntentDefinitionResponse#domain_name #domain_name} => String
+    #   * {Types::PutIntentDefinitionResponse#intent_domain #intent_domain} => String
+    #   * {Types::PutIntentDefinitionResponse#intent_definition_arn #intent_definition_arn} => String
+    #   * {Types::PutIntentDefinitionResponse#intents #intents} => Array&lt;Types::IntentConfig&gt;
+    #   * {Types::PutIntentDefinitionResponse#created_at #created_at} => Time
+    #   * {Types::PutIntentDefinitionResponse#last_updated_at #last_updated_at} => Time
+    #   * {Types::PutIntentDefinitionResponse#tags #tags} => Hash&lt;String,String&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_intent_definition({
+    #     domain_name: "name", # required
+    #     intent_domain: "DEFAULT", # required, accepts DEFAULT
+    #     intents: [ # required
+    #       {
+    #         price_sensitivity_config: {
+    #           enabled: false, # required
+    #         },
+    #         web_session_summary_config: {
+    #           enabled: false, # required
+    #         },
+    #         upgrade_upsell_propensity_config: {
+    #           enabled: false, # required
+    #         },
+    #         last_search_intent_config: {
+    #           enabled: false, # required
+    #         },
+    #       },
+    #     ],
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.domain_name #=> String
+    #   resp.intent_domain #=> String, one of "DEFAULT"
+    #   resp.intent_definition_arn #=> String
+    #   resp.intents #=> Array
+    #   resp.intents[0].price_sensitivity_config.enabled #=> Boolean
+    #   resp.intents[0].web_session_summary_config.enabled #=> Boolean
+    #   resp.intents[0].upgrade_upsell_propensity_config.enabled #=> Boolean
+    #   resp.intents[0].last_search_intent_config.enabled #=> Boolean
+    #   resp.created_at #=> Time
+    #   resp.last_updated_at #=> Time
+    #   resp.tags #=> Hash
+    #   resp.tags["TagKey"] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/PutIntentDefinition AWS API Documentation
+    #
+    # @overload put_intent_definition(params = {})
+    # @param [Hash] params ({})
+    def put_intent_definition(params = {}, options = {})
+      req = build_request(:put_intent_definition, params)
+      req.send_request(options)
+    end
+
     # Adds additional objects to customer profiles of a given ObjectType.
     #
     # When adding a specific profile object, like a Contact Record, an
@@ -8121,6 +8615,59 @@ module Aws::CustomerProfiles
       req.send_request(options)
     end
 
+    # Updates the replica definition of a domain for the specified replica
+    # Region. Only `DeadLetterQueueUrl` can be updated. `Region` and
+    # `KmsKey` cannot be changed.
+    #
+    # If the domain is associated with an Amazon Connect instance, it must
+    # be an Amazon Connect Customer instance, and the caller must have
+    # permission to call `connect:DescribeInstanceAttribute` on it.
+    #
+    # This API is available only to Amazon Connect Global Resiliency
+    # customers. To onboard Customer Profiles to Amazon Connect Global
+    # Resiliency, contact AWS Support.
+    #
+    # @option params [required, String] :domain_name
+    #   The unique name of the domain.
+    #
+    # @option params [required, String] :region
+    #   The replica Region of the definition to update.
+    #
+    # @option params [required, String] :dead_letter_queue_url
+    #   The URL of the SQS dead letter queue in the replica Region, which is
+    #   used for reporting errors associated with ingesting data from third
+    #   party applications. To remove the dead letter queue, specify an empty
+    #   string.
+    #
+    # @return [Types::UpdateDomainReplicaDefinitionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateDomainReplicaDefinitionResponse#domain_replica_definition #domain_replica_definition} => Types::DomainReplicaDefinition
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_domain_replica_definition({
+    #     domain_name: "name", # required
+    #     region: "awsRegion", # required
+    #     dead_letter_queue_url: "sqsQueueUrl", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.domain_replica_definition.region #=> String
+    #   resp.domain_replica_definition.kms_key #=> String
+    #   resp.domain_replica_definition.dead_letter_queue_url #=> String
+    #   resp.domain_replica_definition.created_at #=> Time
+    #   resp.domain_replica_definition.last_updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/customer-profiles-2020-08-15/UpdateDomainReplicaDefinition AWS API Documentation
+    #
+    # @overload update_domain_replica_definition(params = {})
+    # @param [Hash] params ({})
+    def update_domain_replica_definition(params = {}, options = {})
+      req = build_request(:update_domain_replica_definition, params)
+      req.send_request(options)
+    end
+
     # Update the properties of an Event Trigger.
     #
     # @option params [required, String] :domain_name
@@ -8143,6 +8690,13 @@ module Aws::CustomerProfiles
     #   The destination is triggered only for profiles that meet the criteria
     #   of a segment definition.
     #
+    # @option params [Types::IntentFilterDefinition] :intent_filter_definition
+    #   Defines a filter on the intents of a profile. When set, the
+    #   destination is triggered only if the event trigger conditions are met
+    #   and the profile's intents also meet this filter. The intent types
+    #   used in the filter must be enabled in the intent definition of the
+    #   domain.
+    #
     # @option params [Types::EventTriggerLimits] :event_trigger_limits
     #   Defines limits controlling whether an event triggers the destination,
     #   based on ingestion latency and the number of invocations per profile
@@ -8155,6 +8709,7 @@ module Aws::CustomerProfiles
     #   * {Types::UpdateEventTriggerResponse#description #description} => String
     #   * {Types::UpdateEventTriggerResponse#event_trigger_conditions #event_trigger_conditions} => Array&lt;Types::EventTriggerCondition&gt;
     #   * {Types::UpdateEventTriggerResponse#segment_filter #segment_filter} => String
+    #   * {Types::UpdateEventTriggerResponse#intent_filter_definition #intent_filter_definition} => Types::IntentFilterDefinition
     #   * {Types::UpdateEventTriggerResponse#event_trigger_limits #event_trigger_limits} => Types::EventTriggerLimits
     #   * {Types::UpdateEventTriggerResponse#created_at #created_at} => Time
     #   * {Types::UpdateEventTriggerResponse#last_updated_at #last_updated_at} => Time
@@ -8185,6 +8740,24 @@ module Aws::CustomerProfiles
     #       },
     #     ],
     #     segment_filter: "name",
+    #     intent_filter_definition: {
+    #       groups: [ # required
+    #         {
+    #           conditions: [ # required
+    #             {
+    #               intent: { # required
+    #                 intent_domain: "DEFAULT", # required, accepts DEFAULT
+    #                 type: "PRICE_SENSITIVITY", # required, accepts PRICE_SENSITIVITY, WEB_SESSION_SUMMARY, UPGRADE_UPSELL_PROPENSITY, LAST_SEARCH_INTENT
+    #               },
+    #               comparison_operator: "INCLUSIVE", # required, accepts INCLUSIVE, EXCLUSIVE, CONTAINS, GREATER_THAN, LESS_THAN, GREATER_THAN_OR_EQUAL, LESS_THAN_OR_EQUAL, EQUAL
+    #               values: ["string1To255"], # required
+    #             },
+    #           ],
+    #           logical_operator: "ANY", # required, accepts ANY, ALL, NONE
+    #         },
+    #       ],
+    #       logical_operator: "ANY", # required, accepts ANY, ALL, NONE
+    #     },
     #     event_trigger_limits: {
     #       event_expiration: 1,
     #       periods: [
@@ -8213,6 +8786,15 @@ module Aws::CustomerProfiles
     #   resp.event_trigger_conditions[0].event_trigger_dimensions[0].object_attributes[0].values[0] #=> String
     #   resp.event_trigger_conditions[0].logical_operator #=> String, one of "ANY", "ALL", "NONE"
     #   resp.segment_filter #=> String
+    #   resp.intent_filter_definition.groups #=> Array
+    #   resp.intent_filter_definition.groups[0].conditions #=> Array
+    #   resp.intent_filter_definition.groups[0].conditions[0].intent.intent_domain #=> String, one of "DEFAULT"
+    #   resp.intent_filter_definition.groups[0].conditions[0].intent.type #=> String, one of "PRICE_SENSITIVITY", "WEB_SESSION_SUMMARY", "UPGRADE_UPSELL_PROPENSITY", "LAST_SEARCH_INTENT"
+    #   resp.intent_filter_definition.groups[0].conditions[0].comparison_operator #=> String, one of "INCLUSIVE", "EXCLUSIVE", "CONTAINS", "GREATER_THAN", "LESS_THAN", "GREATER_THAN_OR_EQUAL", "LESS_THAN_OR_EQUAL", "EQUAL"
+    #   resp.intent_filter_definition.groups[0].conditions[0].values #=> Array
+    #   resp.intent_filter_definition.groups[0].conditions[0].values[0] #=> String
+    #   resp.intent_filter_definition.groups[0].logical_operator #=> String, one of "ANY", "ALL", "NONE"
+    #   resp.intent_filter_definition.logical_operator #=> String, one of "ANY", "ALL", "NONE"
     #   resp.event_trigger_limits.event_expiration #=> Integer
     #   resp.event_trigger_limits.periods #=> Array
     #   resp.event_trigger_limits.periods[0].unit #=> String, one of "MINUTES", "HOURS", "DAYS", "WEEKS", "MONTHS"
@@ -8530,7 +9112,7 @@ module Aws::CustomerProfiles
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-customerprofiles'
-      context[:gem_version] = '1.107.0'
+      context[:gem_version] = '1.111.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

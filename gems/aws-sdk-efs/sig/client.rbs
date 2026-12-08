@@ -158,6 +158,20 @@ module Aws
                               ) -> _CreateFileSystemResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateFileSystemResponseSuccess
 
+      interface _CreateMountSessionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateMountSessionResponse]
+        def file_system_id: () -> ::String
+        def preferred_availability_zone_id: () -> ::String
+        def endpoints: () -> ::Array[Types::MountSessionEndpoint]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EFS/Client.html#create_mount_session-instance_method
+      def create_mount_session: (
+                                  file_system_id: ::String,
+                                  ?preferred_availability_zone_id: ::String,
+                                  ?network_origin: ("AWS_NETWORK" | "EXTERNAL_NETWORK")
+                                ) -> _CreateMountSessionResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateMountSessionResponseSuccess
+
       interface _CreateMountTargetResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::MountTargetDescription]
         def owner_id: () -> ::String
@@ -171,6 +185,7 @@ module Aws
         def availability_zone_id: () -> ::String
         def availability_zone_name: () -> ::String
         def vpc_id: () -> ::String
+        def status_message: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EFS/Client.html#create_mount_target-instance_method
       def create_mount_target: (

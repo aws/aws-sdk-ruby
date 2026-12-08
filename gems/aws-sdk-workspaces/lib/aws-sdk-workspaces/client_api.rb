@@ -30,6 +30,10 @@ module Aws::WorkSpaces
     AccountLink = Shapes::StructureShape.new(name: 'AccountLink')
     AccountLinkList = Shapes::ListShape.new(name: 'AccountLinkList')
     AccountLinkStatusEnum = Shapes::StringShape.new(name: 'AccountLinkStatusEnum')
+    AccountModel = Shapes::StructureShape.new(name: 'AccountModel')
+    AccountModelIdList = Shapes::ListShape.new(name: 'AccountModelIdList')
+    AccountModelList = Shapes::ListShape.new(name: 'AccountModelList')
+    AccountModelStatus = Shapes::StringShape.new(name: 'AccountModelStatus')
     AccountModification = Shapes::StructureShape.new(name: 'AccountModification')
     AccountModificationList = Shapes::ListShape.new(name: 'AccountModificationList')
     ActiveDirectoryConfig = Shapes::StructureShape.new(name: 'ActiveDirectoryConfig')
@@ -37,6 +41,88 @@ module Aws::WorkSpaces
     ActualUserSessions = Shapes::IntegerShape.new(name: 'ActualUserSessions')
     AddInName = Shapes::StringShape.new(name: 'AddInName')
     AddInUrl = Shapes::StringShape.new(name: 'AddInUrl')
+    AgentEnforcedPolicy = Shapes::StructureShape.new(name: 'AgentEnforcedPolicy')
+    AgentEnforcedPolicyAssociation = Shapes::StructureShape.new(name: 'AgentEnforcedPolicyAssociation')
+    AgentEnforcedPolicyError = Shapes::StructureShape.new(name: 'AgentEnforcedPolicyError')
+    AgentEnforcedPolicyErrorCode = Shapes::StringShape.new(name: 'AgentEnforcedPolicyErrorCode')
+    AgentEnforcedPolicyErrorList = Shapes::ListShape.new(name: 'AgentEnforcedPolicyErrorList')
+    AgentEnforcedPolicyId = Shapes::StringShape.new(name: 'AgentEnforcedPolicyId')
+    AgentEnforcedPolicyList = Shapes::ListShape.new(name: 'AgentEnforcedPolicyList')
+    AgentEnforcedPolicyListSummary = Shapes::StructureShape.new(name: 'AgentEnforcedPolicyListSummary')
+    AgentEnforcedPolicyListSummaryPage = Shapes::ListShape.new(name: 'AgentEnforcedPolicyListSummaryPage')
+    AgentEnforcedPolicyLookupIdList = Shapes::ListShape.new(name: 'AgentEnforcedPolicyLookupIdList')
+    AgentEnforcedPolicySummary = Shapes::StructureShape.new(name: 'AgentEnforcedPolicySummary')
+    AgentRuntime = Shapes::StructureShape.new(name: 'AgentRuntime')
+    AgentRuntimeError = Shapes::StructureShape.new(name: 'AgentRuntimeError')
+    AgentRuntimeErrorCode = Shapes::StringShape.new(name: 'AgentRuntimeErrorCode')
+    AgentRuntimeErrorList = Shapes::ListShape.new(name: 'AgentRuntimeErrorList')
+    AgentRuntimeId = Shapes::StringShape.new(name: 'AgentRuntimeId')
+    AgentRuntimeList = Shapes::ListShape.new(name: 'AgentRuntimeList')
+    AgentRuntimeLookupIdList = Shapes::ListShape.new(name: 'AgentRuntimeLookupIdList')
+    AgentRuntimeName = Shapes::StringShape.new(name: 'AgentRuntimeName')
+    AgenticAccountSetup = Shapes::StructureShape.new(name: 'AgenticAccountSetup')
+    AgenticAccountSetupErrorCode = Shapes::StringShape.new(name: 'AgenticAccountSetupErrorCode')
+    AgenticAccountSetupErrorMessage = Shapes::StringShape.new(name: 'AgenticAccountSetupErrorMessage')
+    AgenticAccountSetupStatus = Shapes::StringShape.new(name: 'AgenticAccountSetupStatus')
+    AgenticBatchErrorMessage = Shapes::StringShape.new(name: 'AgenticBatchErrorMessage')
+    AgenticConnector = Shapes::StructureShape.new(name: 'AgenticConnector')
+    AgenticConnectorActivationStatus = Shapes::StringShape.new(name: 'AgenticConnectorActivationStatus')
+    AgenticConnectorArgument = Shapes::StringShape.new(name: 'AgenticConnectorArgument')
+    AgenticConnectorArguments = Shapes::ListShape.new(name: 'AgenticConnectorArguments')
+    AgenticConnectorAuthType = Shapes::StringShape.new(name: 'AgenticConnectorAuthType')
+    AgenticConnectorCommand = Shapes::StringShape.new(name: 'AgenticConnectorCommand')
+    AgenticConnectorDescription = Shapes::StringShape.new(name: 'AgenticConnectorDescription')
+    AgenticConnectorDetailList = Shapes::ListShape.new(name: 'AgenticConnectorDetailList')
+    AgenticConnectorError = Shapes::StructureShape.new(name: 'AgenticConnectorError')
+    AgenticConnectorErrorCode = Shapes::StringShape.new(name: 'AgenticConnectorErrorCode')
+    AgenticConnectorErrorList = Shapes::ListShape.new(name: 'AgenticConnectorErrorList')
+    AgenticConnectorId = Shapes::StringShape.new(name: 'AgenticConnectorId')
+    AgenticConnectorIdList = Shapes::ListShape.new(name: 'AgenticConnectorIdList')
+    AgenticConnectorLookupIdList = Shapes::ListShape.new(name: 'AgenticConnectorLookupIdList')
+    AgenticConnectorName = Shapes::StringShape.new(name: 'AgenticConnectorName')
+    AgenticConnectorOAuthConfig = Shapes::StructureShape.new(name: 'AgenticConnectorOAuthConfig')
+    AgenticConnectorServerType = Shapes::StringShape.new(name: 'AgenticConnectorServerType')
+    AgenticConnectorSummary = Shapes::StructureShape.new(name: 'AgenticConnectorSummary')
+    AgenticConnectorSummaryPage = Shapes::ListShape.new(name: 'AgenticConnectorSummaryPage')
+    AgenticConnectorTargetActivationStatus = Shapes::StringShape.new(name: 'AgenticConnectorTargetActivationStatus')
+    AgenticConnectorToolName = Shapes::StringShape.new(name: 'AgenticConnectorToolName')
+    AgenticConnectorToolNames = Shapes::ListShape.new(name: 'AgenticConnectorToolNames')
+    AgenticConnectorUrl = Shapes::StringShape.new(name: 'AgenticConnectorUrl')
+    AgenticContext = Shapes::StructureShape.new(name: 'AgenticContext')
+    AgenticContextBody = Shapes::StringShape.new(name: 'AgenticContextBody')
+    AgenticContextBodySizeBytes = Shapes::IntegerShape.new(name: 'AgenticContextBodySizeBytes')
+    AgenticContextDescription = Shapes::StringShape.new(name: 'AgenticContextDescription')
+    AgenticContextError = Shapes::StructureShape.new(name: 'AgenticContextError')
+    AgenticContextErrorCode = Shapes::StringShape.new(name: 'AgenticContextErrorCode')
+    AgenticContextErrorList = Shapes::ListShape.new(name: 'AgenticContextErrorList')
+    AgenticContextId = Shapes::StringShape.new(name: 'AgenticContextId')
+    AgenticContextIdList = Shapes::ListShape.new(name: 'AgenticContextIdList')
+    AgenticContextLookupIdList = Shapes::ListShape.new(name: 'AgenticContextLookupIdList')
+    AgenticContextMetadata = Shapes::StructureShape.new(name: 'AgenticContextMetadata')
+    AgenticContextMetadataList = Shapes::ListShape.new(name: 'AgenticContextMetadataList')
+    AgenticContextName = Shapes::StringShape.new(name: 'AgenticContextName')
+    AgenticContextSummary = Shapes::StructureShape.new(name: 'AgenticContextSummary')
+    AgenticContextSummaryPage = Shapes::ListShape.new(name: 'AgenticContextSummaryPage')
+    AgenticContextTargetFilePath = Shapes::StringShape.new(name: 'AgenticContextTargetFilePath')
+    AgenticContextType = Shapes::StringShape.new(name: 'AgenticContextType')
+    AgenticManagementMode = Shapes::StringShape.new(name: 'AgenticManagementMode')
+    AgenticModelIdList = Shapes::ListShape.new(name: 'AgenticModelIdList')
+    AgenticPersonaConfiguration = Shapes::StructureShape.new(name: 'AgenticPersonaConfiguration')
+    AgenticPersonaConfigurationDescription = Shapes::StringShape.new(name: 'AgenticPersonaConfigurationDescription')
+    AgenticPersonaConfigurationError = Shapes::StructureShape.new(name: 'AgenticPersonaConfigurationError')
+    AgenticPersonaConfigurationErrorCode = Shapes::StringShape.new(name: 'AgenticPersonaConfigurationErrorCode')
+    AgenticPersonaConfigurationErrorList = Shapes::ListShape.new(name: 'AgenticPersonaConfigurationErrorList')
+    AgenticPersonaConfigurationId = Shapes::StringShape.new(name: 'AgenticPersonaConfigurationId')
+    AgenticPersonaConfigurationList = Shapes::ListShape.new(name: 'AgenticPersonaConfigurationList')
+    AgenticPersonaConfigurationLookupIdList = Shapes::ListShape.new(name: 'AgenticPersonaConfigurationLookupIdList')
+    AgenticPersonaConfigurationName = Shapes::StringShape.new(name: 'AgenticPersonaConfigurationName')
+    AgenticPersonaConfigurationSummary = Shapes::StructureShape.new(name: 'AgenticPersonaConfigurationSummary')
+    AgenticPersonaConfigurationSummaryPage = Shapes::ListShape.new(name: 'AgenticPersonaConfigurationSummaryPage')
+    AgenticRuntimeErrorCode = Shapes::StringShape.new(name: 'AgenticRuntimeErrorCode')
+    AgenticRuntimeErrorMessage = Shapes::StringShape.new(name: 'AgenticRuntimeErrorMessage')
+    AgenticRuntimeState = Shapes::StructureShape.new(name: 'AgenticRuntimeState')
+    AgenticRuntimeStatus = Shapes::StringShape.new(name: 'AgenticRuntimeStatus')
+    AgenticWorkspaceConfiguration = Shapes::StructureShape.new(name: 'AgenticWorkspaceConfiguration')
     Alias = Shapes::StringShape.new(name: 'Alias')
     AlphanumericDashUnderscoreNonEmptyString = Shapes::StringShape.new(name: 'AlphanumericDashUnderscoreNonEmptyString')
     AmazonUuid = Shapes::StringShape.new(name: 'AmazonUuid')
@@ -50,12 +136,24 @@ module Aws::WorkSpaces
     ApplicationSettingsRequest = Shapes::StructureShape.new(name: 'ApplicationSettingsRequest')
     ApplicationSettingsResponse = Shapes::StructureShape.new(name: 'ApplicationSettingsResponse')
     ApplicationSettingsStatusEnum = Shapes::StringShape.new(name: 'ApplicationSettingsStatusEnum')
+    AssociateAccountModelsRequest = Shapes::StructureShape.new(name: 'AssociateAccountModelsRequest')
+    AssociateAccountModelsResult = Shapes::StructureShape.new(name: 'AssociateAccountModelsResult')
+    AssociateAgentEnforcedPolicyRequest = Shapes::StructureShape.new(name: 'AssociateAgentEnforcedPolicyRequest')
+    AssociateAgentEnforcedPolicyResult = Shapes::StructureShape.new(name: 'AssociateAgentEnforcedPolicyResult')
     AssociateConnectionAliasRequest = Shapes::StructureShape.new(name: 'AssociateConnectionAliasRequest')
     AssociateConnectionAliasResult = Shapes::StructureShape.new(name: 'AssociateConnectionAliasResult')
     AssociateIpGroupsRequest = Shapes::StructureShape.new(name: 'AssociateIpGroupsRequest')
     AssociateIpGroupsResult = Shapes::StructureShape.new(name: 'AssociateIpGroupsResult')
+    AssociateWorkspaceAgenticConnectorsRequest = Shapes::StructureShape.new(name: 'AssociateWorkspaceAgenticConnectorsRequest')
+    AssociateWorkspaceAgenticConnectorsResult = Shapes::StructureShape.new(name: 'AssociateWorkspaceAgenticConnectorsResult')
+    AssociateWorkspaceAgenticContextsRequest = Shapes::StructureShape.new(name: 'AssociateWorkspaceAgenticContextsRequest')
+    AssociateWorkspaceAgenticContextsResult = Shapes::StructureShape.new(name: 'AssociateWorkspaceAgenticContextsResult')
     AssociateWorkspaceApplicationRequest = Shapes::StructureShape.new(name: 'AssociateWorkspaceApplicationRequest')
     AssociateWorkspaceApplicationResult = Shapes::StructureShape.new(name: 'AssociateWorkspaceApplicationResult')
+    AssociateWorkspaceEnforcedPolicyRequest = Shapes::StructureShape.new(name: 'AssociateWorkspaceEnforcedPolicyRequest')
+    AssociateWorkspaceEnforcedPolicyResult = Shapes::StructureShape.new(name: 'AssociateWorkspaceEnforcedPolicyResult')
+    AssociateWorkspaceModelsRequest = Shapes::StructureShape.new(name: 'AssociateWorkspaceModelsRequest')
+    AssociateWorkspaceModelsResult = Shapes::StructureShape.new(name: 'AssociateWorkspaceModelsResult')
     AssociationErrorCode = Shapes::StringShape.new(name: 'AssociationErrorCode')
     AssociationState = Shapes::StringShape.new(name: 'AssociationState')
     AssociationStateReason = Shapes::StructureShape.new(name: 'AssociationStateReason')
@@ -65,6 +163,20 @@ module Aws::WorkSpaces
     AuthorizeIpRulesResult = Shapes::StructureShape.new(name: 'AuthorizeIpRulesResult')
     AvailableUserSessions = Shapes::IntegerShape.new(name: 'AvailableUserSessions')
     AwsAccount = Shapes::StringShape.new(name: 'AwsAccount')
+    BatchGetAgentEnforcedPolicyRequest = Shapes::StructureShape.new(name: 'BatchGetAgentEnforcedPolicyRequest')
+    BatchGetAgentEnforcedPolicyResult = Shapes::StructureShape.new(name: 'BatchGetAgentEnforcedPolicyResult')
+    BatchGetAgentRuntimeRequest = Shapes::StructureShape.new(name: 'BatchGetAgentRuntimeRequest')
+    BatchGetAgentRuntimeResult = Shapes::StructureShape.new(name: 'BatchGetAgentRuntimeResult')
+    BatchGetAgenticConnectorRequest = Shapes::StructureShape.new(name: 'BatchGetAgenticConnectorRequest')
+    BatchGetAgenticConnectorResult = Shapes::StructureShape.new(name: 'BatchGetAgenticConnectorResult')
+    BatchGetAgenticContextMetadataRequest = Shapes::StructureShape.new(name: 'BatchGetAgenticContextMetadataRequest')
+    BatchGetAgenticContextMetadataResult = Shapes::StructureShape.new(name: 'BatchGetAgenticContextMetadataResult')
+    BatchGetAgenticPersonaConfigurationRequest = Shapes::StructureShape.new(name: 'BatchGetAgenticPersonaConfigurationRequest')
+    BatchGetAgenticPersonaConfigurationResult = Shapes::StructureShape.new(name: 'BatchGetAgenticPersonaConfigurationResult')
+    BatchGetModelRequest = Shapes::StructureShape.new(name: 'BatchGetModelRequest')
+    BatchGetModelResult = Shapes::StructureShape.new(name: 'BatchGetModelResult')
+    BatchGetWorkspaceEnforcedPolicyRequest = Shapes::StructureShape.new(name: 'BatchGetWorkspaceEnforcedPolicyRequest')
+    BatchGetWorkspaceEnforcedPolicyResult = Shapes::StructureShape.new(name: 'BatchGetWorkspaceEnforcedPolicyResult')
     BooleanObject = Shapes::BooleanShape.new(name: 'BooleanObject')
     BundleAssociatedResourceType = Shapes::StringShape.new(name: 'BundleAssociatedResourceType')
     BundleAssociatedResourceTypeList = Shapes::ListShape.new(name: 'BundleAssociatedResourceTypeList')
@@ -111,10 +223,17 @@ module Aws::WorkSpaces
     ConnectionIdentifier = Shapes::StringShape.new(name: 'ConnectionIdentifier')
     ConnectionState = Shapes::StringShape.new(name: 'ConnectionState')
     ConnectionString = Shapes::StringShape.new(name: 'ConnectionString')
+    ContextFileName = Shapes::StringShape.new(name: 'ContextFileName')
     CopyWorkspaceImageRequest = Shapes::StructureShape.new(name: 'CopyWorkspaceImageRequest')
     CopyWorkspaceImageResult = Shapes::StructureShape.new(name: 'CopyWorkspaceImageResult')
     CreateAccountLinkInvitationRequest = Shapes::StructureShape.new(name: 'CreateAccountLinkInvitationRequest')
     CreateAccountLinkInvitationResult = Shapes::StructureShape.new(name: 'CreateAccountLinkInvitationResult')
+    CreateAgentEnforcedPolicyRequest = Shapes::StructureShape.new(name: 'CreateAgentEnforcedPolicyRequest')
+    CreateAgentEnforcedPolicyResult = Shapes::StructureShape.new(name: 'CreateAgentEnforcedPolicyResult')
+    CreateAgenticContextRequest = Shapes::StructureShape.new(name: 'CreateAgenticContextRequest')
+    CreateAgenticContextResult = Shapes::StructureShape.new(name: 'CreateAgenticContextResult')
+    CreateAgenticPersonaConfigurationRequest = Shapes::StructureShape.new(name: 'CreateAgenticPersonaConfigurationRequest')
+    CreateAgenticPersonaConfigurationResult = Shapes::StructureShape.new(name: 'CreateAgenticPersonaConfigurationResult')
     CreateConnectClientAddInRequest = Shapes::StructureShape.new(name: 'CreateConnectClientAddInRequest')
     CreateConnectClientAddInResult = Shapes::StructureShape.new(name: 'CreateConnectClientAddInResult')
     CreateConnectionAliasRequest = Shapes::StructureShape.new(name: 'CreateConnectionAliasRequest')
@@ -129,6 +248,8 @@ module Aws::WorkSpaces
     CreateUpdatedWorkspaceImageResult = Shapes::StructureShape.new(name: 'CreateUpdatedWorkspaceImageResult')
     CreateWorkspaceBundleRequest = Shapes::StructureShape.new(name: 'CreateWorkspaceBundleRequest')
     CreateWorkspaceBundleResult = Shapes::StructureShape.new(name: 'CreateWorkspaceBundleResult')
+    CreateWorkspaceEnforcedPolicyRequest = Shapes::StructureShape.new(name: 'CreateWorkspaceEnforcedPolicyRequest')
+    CreateWorkspaceEnforcedPolicyResult = Shapes::StructureShape.new(name: 'CreateWorkspaceEnforcedPolicyResult')
     CreateWorkspaceImageRequest = Shapes::StructureShape.new(name: 'CreateWorkspaceImageRequest')
     CreateWorkspaceImageResult = Shapes::StructureShape.new(name: 'CreateWorkspaceImageResult')
     CreateWorkspacesPoolRequest = Shapes::StructureShape.new(name: 'CreateWorkspacesPoolRequest')
@@ -158,6 +279,12 @@ module Aws::WorkSpaces
     DeletableSamlProperty = Shapes::StringShape.new(name: 'DeletableSamlProperty')
     DeleteAccountLinkInvitationRequest = Shapes::StructureShape.new(name: 'DeleteAccountLinkInvitationRequest')
     DeleteAccountLinkInvitationResult = Shapes::StructureShape.new(name: 'DeleteAccountLinkInvitationResult')
+    DeleteAgentEnforcedPolicyRequest = Shapes::StructureShape.new(name: 'DeleteAgentEnforcedPolicyRequest')
+    DeleteAgentEnforcedPolicyResult = Shapes::StructureShape.new(name: 'DeleteAgentEnforcedPolicyResult')
+    DeleteAgenticContextRequest = Shapes::StructureShape.new(name: 'DeleteAgenticContextRequest')
+    DeleteAgenticContextResult = Shapes::StructureShape.new(name: 'DeleteAgenticContextResult')
+    DeleteAgenticPersonaConfigurationRequest = Shapes::StructureShape.new(name: 'DeleteAgenticPersonaConfigurationRequest')
+    DeleteAgenticPersonaConfigurationResult = Shapes::StructureShape.new(name: 'DeleteAgenticPersonaConfigurationResult')
     DeleteClientBrandingRequest = Shapes::StructureShape.new(name: 'DeleteClientBrandingRequest')
     DeleteClientBrandingResult = Shapes::StructureShape.new(name: 'DeleteClientBrandingResult')
     DeleteConnectClientAddInRequest = Shapes::StructureShape.new(name: 'DeleteConnectClientAddInRequest')
@@ -170,6 +297,8 @@ module Aws::WorkSpaces
     DeleteTagsResult = Shapes::StructureShape.new(name: 'DeleteTagsResult')
     DeleteWorkspaceBundleRequest = Shapes::StructureShape.new(name: 'DeleteWorkspaceBundleRequest')
     DeleteWorkspaceBundleResult = Shapes::StructureShape.new(name: 'DeleteWorkspaceBundleResult')
+    DeleteWorkspaceEnforcedPolicyRequest = Shapes::StructureShape.new(name: 'DeleteWorkspaceEnforcedPolicyRequest')
+    DeleteWorkspaceEnforcedPolicyResult = Shapes::StructureShape.new(name: 'DeleteWorkspaceEnforcedPolicyResult')
     DeleteWorkspaceImageRequest = Shapes::StructureShape.new(name: 'DeleteWorkspaceImageRequest')
     DeleteWorkspaceImageResult = Shapes::StructureShape.new(name: 'DeleteWorkspaceImageResult')
     DeployWorkspaceApplicationsRequest = Shapes::StructureShape.new(name: 'DeployWorkspaceApplicationsRequest')
@@ -241,12 +370,20 @@ module Aws::WorkSpaces
     DirectoryIdList = Shapes::ListShape.new(name: 'DirectoryIdList')
     DirectoryList = Shapes::ListShape.new(name: 'DirectoryList')
     DirectoryName = Shapes::StringShape.new(name: 'DirectoryName')
+    DisassociateAccountModelsRequest = Shapes::StructureShape.new(name: 'DisassociateAccountModelsRequest')
+    DisassociateAccountModelsResult = Shapes::StructureShape.new(name: 'DisassociateAccountModelsResult')
     DisassociateConnectionAliasRequest = Shapes::StructureShape.new(name: 'DisassociateConnectionAliasRequest')
     DisassociateConnectionAliasResult = Shapes::StructureShape.new(name: 'DisassociateConnectionAliasResult')
     DisassociateIpGroupsRequest = Shapes::StructureShape.new(name: 'DisassociateIpGroupsRequest')
     DisassociateIpGroupsResult = Shapes::StructureShape.new(name: 'DisassociateIpGroupsResult')
+    DisassociateWorkspaceAgenticConnectorsRequest = Shapes::StructureShape.new(name: 'DisassociateWorkspaceAgenticConnectorsRequest')
+    DisassociateWorkspaceAgenticConnectorsResult = Shapes::StructureShape.new(name: 'DisassociateWorkspaceAgenticConnectorsResult')
+    DisassociateWorkspaceAgenticContextsRequest = Shapes::StructureShape.new(name: 'DisassociateWorkspaceAgenticContextsRequest')
+    DisassociateWorkspaceAgenticContextsResult = Shapes::StructureShape.new(name: 'DisassociateWorkspaceAgenticContextsResult')
     DisassociateWorkspaceApplicationRequest = Shapes::StructureShape.new(name: 'DisassociateWorkspaceApplicationRequest')
     DisassociateWorkspaceApplicationResult = Shapes::StructureShape.new(name: 'DisassociateWorkspaceApplicationResult')
+    DisassociateWorkspaceModelsRequest = Shapes::StructureShape.new(name: 'DisassociateWorkspaceModelsRequest')
+    DisassociateWorkspaceModelsResult = Shapes::StructureShape.new(name: 'DisassociateWorkspaceModelsResult')
     DisconnectTimeoutInSeconds = Shapes::IntegerShape.new(name: 'DisconnectTimeoutInSeconds')
     DnsIpAddresses = Shapes::ListShape.new(name: 'DnsIpAddresses')
     DnsIpv6Addresses = Shapes::ListShape.new(name: 'DnsIpv6Addresses')
@@ -254,6 +391,10 @@ module Aws::WorkSpaces
     Ec2ImageId = Shapes::StringShape.new(name: 'Ec2ImageId')
     Ec2ImportTaskId = Shapes::StringShape.new(name: 'Ec2ImportTaskId')
     EndpointEncryptionMode = Shapes::StringShape.new(name: 'EndpointEncryptionMode')
+    EnforcedPolicyBody = Shapes::StringShape.new(name: 'EnforcedPolicyBody')
+    EnforcedPolicyErrorCode = Shapes::StringShape.new(name: 'EnforcedPolicyErrorCode')
+    EnforcedPolicyName = Shapes::StringShape.new(name: 'EnforcedPolicyName')
+    EnforcedPolicySyncStatus = Shapes::StringShape.new(name: 'EnforcedPolicySyncStatus')
     ErrorCode = Shapes::StringShape.new(name: 'ErrorCode')
     ErrorDetails = Shapes::StructureShape.new(name: 'ErrorDetails')
     ErrorDetailsList = Shapes::ListShape.new(name: 'ErrorDetailsList')
@@ -261,6 +402,10 @@ module Aws::WorkSpaces
     ErrorType = Shapes::StringShape.new(name: 'ErrorType')
     ExceptionErrorCode = Shapes::StringShape.new(name: 'ExceptionErrorCode')
     ExceptionMessage = Shapes::StringShape.new(name: 'ExceptionMessage')
+    ExceptionQuotaCode = Shapes::StringShape.new(name: 'ExceptionQuotaCode')
+    ExceptionResourceId = Shapes::StringShape.new(name: 'ExceptionResourceId')
+    ExceptionResourceType = Shapes::StringShape.new(name: 'ExceptionResourceType')
+    ExceptionServiceCode = Shapes::StringShape.new(name: 'ExceptionServiceCode')
     FailedCreateStandbyWorkspacesRequest = Shapes::StructureShape.new(name: 'FailedCreateStandbyWorkspacesRequest')
     FailedCreateStandbyWorkspacesRequestList = Shapes::ListShape.new(name: 'FailedCreateStandbyWorkspacesRequestList')
     FailedCreateWorkspaceRequest = Shapes::StructureShape.new(name: 'FailedCreateWorkspaceRequest')
@@ -273,9 +418,16 @@ module Aws::WorkSpaces
     FailedWorkspaceChangeRequest = Shapes::StructureShape.new(name: 'FailedWorkspaceChangeRequest')
     GetAccountLinkRequest = Shapes::StructureShape.new(name: 'GetAccountLinkRequest')
     GetAccountLinkResult = Shapes::StructureShape.new(name: 'GetAccountLinkResult')
+    GetAgenticAccountSetupRequest = Shapes::StructureShape.new(name: 'GetAgenticAccountSetupRequest')
+    GetAgenticAccountSetupResult = Shapes::StructureShape.new(name: 'GetAgenticAccountSetupResult')
+    GetAgenticContextRequest = Shapes::StructureShape.new(name: 'GetAgenticContextRequest')
+    GetAgenticContextResult = Shapes::StructureShape.new(name: 'GetAgenticContextResult')
+    GetAgenticWorkspaceConfigurationRequest = Shapes::StructureShape.new(name: 'GetAgenticWorkspaceConfigurationRequest')
+    GetAgenticWorkspaceConfigurationResult = Shapes::StructureShape.new(name: 'GetAgenticWorkspaceConfigurationResult')
     GlobalAcceleratorForDirectory = Shapes::StructureShape.new(name: 'GlobalAcceleratorForDirectory')
     GlobalAcceleratorForWorkSpace = Shapes::StructureShape.new(name: 'GlobalAcceleratorForWorkSpace')
     IDCConfig = Shapes::StructureShape.new(name: 'IDCConfig')
+    IdempotencyToken = Shapes::StringShape.new(name: 'IdempotencyToken')
     IdleDisconnectTimeoutInSeconds = Shapes::IntegerShape.new(name: 'IdleDisconnectTimeoutInSeconds')
     ImageAssociatedResourceType = Shapes::StringShape.new(name: 'ImageAssociatedResourceType')
     ImageAssociatedResourceTypeList = Shapes::ListShape.new(name: 'ImageAssociatedResourceTypeList')
@@ -320,13 +472,28 @@ module Aws::WorkSpaces
     IpRuleList = Shapes::ListShape.new(name: 'IpRuleList')
     Ipv6Address = Shapes::StringShape.new(name: 'Ipv6Address')
     Limit = Shapes::IntegerShape.new(name: 'Limit')
+    Limit100 = Shapes::IntegerShape.new(name: 'Limit100')
     Limit50 = Shapes::IntegerShape.new(name: 'Limit50')
     LinkId = Shapes::StringShape.new(name: 'LinkId')
     LinkStatusFilterList = Shapes::ListShape.new(name: 'LinkStatusFilterList')
     ListAccountLinksRequest = Shapes::StructureShape.new(name: 'ListAccountLinksRequest')
     ListAccountLinksResult = Shapes::StructureShape.new(name: 'ListAccountLinksResult')
+    ListAccountModelsRequest = Shapes::StructureShape.new(name: 'ListAccountModelsRequest')
+    ListAccountModelsResult = Shapes::StructureShape.new(name: 'ListAccountModelsResult')
+    ListAgentEnforcedPoliciesRequest = Shapes::StructureShape.new(name: 'ListAgentEnforcedPoliciesRequest')
+    ListAgentEnforcedPoliciesResult = Shapes::StructureShape.new(name: 'ListAgentEnforcedPoliciesResult')
+    ListAgenticConnectorsRequest = Shapes::StructureShape.new(name: 'ListAgenticConnectorsRequest')
+    ListAgenticConnectorsResult = Shapes::StructureShape.new(name: 'ListAgenticConnectorsResult')
+    ListAgenticContextsRequest = Shapes::StructureShape.new(name: 'ListAgenticContextsRequest')
+    ListAgenticContextsResult = Shapes::StructureShape.new(name: 'ListAgenticContextsResult')
+    ListAgenticPersonaConfigurationsRequest = Shapes::StructureShape.new(name: 'ListAgenticPersonaConfigurationsRequest')
+    ListAgenticPersonaConfigurationsResult = Shapes::StructureShape.new(name: 'ListAgenticPersonaConfigurationsResult')
     ListAvailableManagementCidrRangesRequest = Shapes::StructureShape.new(name: 'ListAvailableManagementCidrRangesRequest')
     ListAvailableManagementCidrRangesResult = Shapes::StructureShape.new(name: 'ListAvailableManagementCidrRangesResult')
+    ListSupportedModelsRequest = Shapes::StructureShape.new(name: 'ListSupportedModelsRequest')
+    ListSupportedModelsResult = Shapes::StructureShape.new(name: 'ListSupportedModelsResult')
+    ListWorkspaceEnforcedPoliciesRequest = Shapes::StructureShape.new(name: 'ListWorkspaceEnforcedPoliciesRequest')
+    ListWorkspaceEnforcedPoliciesResult = Shapes::StructureShape.new(name: 'ListWorkspaceEnforcedPoliciesResult')
     LogUploadEnum = Shapes::StringShape.new(name: 'LogUploadEnum')
     LoginMessage = Shapes::MapShape.new(name: 'LoginMessage')
     ManagementCidrRangeConstraint = Shapes::StringShape.new(name: 'ManagementCidrRangeConstraint')
@@ -338,6 +505,16 @@ module Aws::WorkSpaces
     MicrosoftEntraConfigTenantId = Shapes::StringShape.new(name: 'MicrosoftEntraConfigTenantId')
     MigrateWorkspaceRequest = Shapes::StructureShape.new(name: 'MigrateWorkspaceRequest')
     MigrateWorkspaceResult = Shapes::StructureShape.new(name: 'MigrateWorkspaceResult')
+    Model = Shapes::StructureShape.new(name: 'Model')
+    ModelError = Shapes::StructureShape.new(name: 'ModelError')
+    ModelErrorCode = Shapes::StringShape.new(name: 'ModelErrorCode')
+    ModelErrorList = Shapes::ListShape.new(name: 'ModelErrorList')
+    ModelId = Shapes::StringShape.new(name: 'ModelId')
+    ModelList = Shapes::ListShape.new(name: 'ModelList')
+    ModelLookupIdList = Shapes::ListShape.new(name: 'ModelLookupIdList')
+    ModelName = Shapes::StringShape.new(name: 'ModelName')
+    ModelSummary = Shapes::StructureShape.new(name: 'ModelSummary')
+    ModelSummaryList = Shapes::ListShape.new(name: 'ModelSummaryList')
     ModificationResourceEnum = Shapes::StringShape.new(name: 'ModificationResourceEnum')
     ModificationState = Shapes::StructureShape.new(name: 'ModificationState')
     ModificationStateEnum = Shapes::StringShape.new(name: 'ModificationStateEnum')
@@ -366,6 +543,9 @@ module Aws::WorkSpaces
     ModifyWorkspaceStateResult = Shapes::StructureShape.new(name: 'ModifyWorkspaceStateResult')
     NetworkAccessConfiguration = Shapes::StructureShape.new(name: 'NetworkAccessConfiguration')
     NonEmptyString = Shapes::StringShape.new(name: 'NonEmptyString')
+    OAuthClientId = Shapes::StringShape.new(name: 'OAuthClientId')
+    OAuthScope = Shapes::StringShape.new(name: 'OAuthScope')
+    OAuthScopes = Shapes::ListShape.new(name: 'OAuthScopes')
     OSVersion = Shapes::StringShape.new(name: 'OSVersion')
     OperatingSystem = Shapes::StructureShape.new(name: 'OperatingSystem')
     OperatingSystemName = Shapes::StringShape.new(name: 'OperatingSystemName')
@@ -379,6 +559,7 @@ module Aws::WorkSpaces
     PendingCreateStandbyWorkspacesRequestList = Shapes::ListShape.new(name: 'PendingCreateStandbyWorkspacesRequestList')
     Percentage = Shapes::IntegerShape.new(name: 'Percentage')
     Platform = Shapes::StringShape.new(name: 'Platform')
+    PolicyApplyFailedException = Shapes::StructureShape.new(name: 'PolicyApplyFailedException')
     PoolsRunningMode = Shapes::StringShape.new(name: 'PoolsRunningMode')
     Protocol = Shapes::StringShape.new(name: 'Protocol')
     ProtocolList = Shapes::ListShape.new(name: 'ProtocolList')
@@ -406,6 +587,7 @@ module Aws::WorkSpaces
     ResourceInUseException = Shapes::StructureShape.new(name: 'ResourceInUseException')
     ResourceLimitExceededException = Shapes::StructureShape.new(name: 'ResourceLimitExceededException')
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
+    ResourceOwnerType = Shapes::StringShape.new(name: 'ResourceOwnerType')
     ResourceUnavailableException = Shapes::StructureShape.new(name: 'ResourceUnavailableException')
     RestoreWorkspaceRequest = Shapes::StructureShape.new(name: 'RestoreWorkspaceRequest')
     RestoreWorkspaceResult = Shapes::StructureShape.new(name: 'RestoreWorkspaceResult')
@@ -422,6 +604,7 @@ module Aws::WorkSpaces
     SecretsManagerArn = Shapes::StringShape.new(name: 'SecretsManagerArn')
     SecurityGroupId = Shapes::StringShape.new(name: 'SecurityGroupId')
     SelfservicePermissions = Shapes::StructureShape.new(name: 'SelfservicePermissions')
+    ServiceQuotaExceededException = Shapes::StructureShape.new(name: 'ServiceQuotaExceededException')
     SessionConnectionState = Shapes::StringShape.new(name: 'SessionConnectionState')
     SessionInstanceId = Shapes::StringShape.new(name: 'SessionInstanceId')
     SettingsGroup = Shapes::StringShape.new(name: 'SettingsGroup')
@@ -432,6 +615,8 @@ module Aws::WorkSpaces
     StandbyWorkspacesList = Shapes::ListShape.new(name: 'StandbyWorkspacesList')
     StandbyWorkspacesProperties = Shapes::StructureShape.new(name: 'StandbyWorkspacesProperties')
     StandbyWorkspacesPropertiesList = Shapes::ListShape.new(name: 'StandbyWorkspacesPropertiesList')
+    StartAgenticAccountSetupRequest = Shapes::StructureShape.new(name: 'StartAgenticAccountSetupRequest')
+    StartAgenticAccountSetupResult = Shapes::StructureShape.new(name: 'StartAgenticAccountSetupResult')
     StartRequest = Shapes::StructureShape.new(name: 'StartRequest')
     StartWorkspaceRequests = Shapes::ListShape.new(name: 'StartWorkspaceRequests')
     StartWorkspacesPoolRequest = Shapes::StructureShape.new(name: 'StartWorkspacesPoolRequest')
@@ -468,10 +653,13 @@ module Aws::WorkSpaces
     TerminateWorkspacesPoolSessionResult = Shapes::StructureShape.new(name: 'TerminateWorkspacesPoolSessionResult')
     TerminateWorkspacesRequest = Shapes::StructureShape.new(name: 'TerminateWorkspacesRequest')
     TerminateWorkspacesResult = Shapes::StructureShape.new(name: 'TerminateWorkspacesResult')
+    ThrottlingException = Shapes::StructureShape.new(name: 'ThrottlingException')
     TimeoutSettings = Shapes::StructureShape.new(name: 'TimeoutSettings')
     Timestamp = Shapes::TimestampShape.new(name: 'Timestamp')
     UnsupportedNetworkConfigurationException = Shapes::StructureShape.new(name: 'UnsupportedNetworkConfigurationException')
     UnsupportedWorkspaceConfigurationException = Shapes::StructureShape.new(name: 'UnsupportedWorkspaceConfigurationException')
+    UpdateAgenticConnectorActivationStatusRequest = Shapes::StructureShape.new(name: 'UpdateAgenticConnectorActivationStatusRequest')
+    UpdateAgenticConnectorActivationStatusResult = Shapes::StructureShape.new(name: 'UpdateAgenticConnectorActivationStatusResult')
     UpdateConnectClientAddInRequest = Shapes::StructureShape.new(name: 'UpdateConnectClientAddInRequest')
     UpdateConnectClientAddInResult = Shapes::StructureShape.new(name: 'UpdateConnectClientAddInResult')
     UpdateConnectionAliasPermissionRequest = Shapes::StructureShape.new(name: 'UpdateConnectionAliasPermissionRequest')
@@ -509,10 +697,18 @@ module Aws::WorkSpaces
     WorkflowStateMessage = Shapes::StringShape.new(name: 'WorkflowStateMessage')
     Workspace = Shapes::StructureShape.new(name: 'Workspace')
     WorkspaceAccessProperties = Shapes::StructureShape.new(name: 'WorkspaceAccessProperties')
+    WorkspaceAgentRuntime = Shapes::StructureShape.new(name: 'WorkspaceAgentRuntime')
+    WorkspaceAgenticConnector = Shapes::StructureShape.new(name: 'WorkspaceAgenticConnector')
+    WorkspaceAgenticConnectorIdList = Shapes::ListShape.new(name: 'WorkspaceAgenticConnectorIdList')
+    WorkspaceAgenticConnectorList = Shapes::ListShape.new(name: 'WorkspaceAgenticConnectorList')
+    WorkspaceAgenticContext = Shapes::StructureShape.new(name: 'WorkspaceAgenticContext')
+    WorkspaceAgenticContextIdList = Shapes::ListShape.new(name: 'WorkspaceAgenticContextIdList')
+    WorkspaceAgenticContextList = Shapes::ListShape.new(name: 'WorkspaceAgenticContextList')
     WorkspaceBundle = Shapes::StructureShape.new(name: 'WorkspaceBundle')
     WorkspaceBundleDescription = Shapes::StringShape.new(name: 'WorkspaceBundleDescription')
     WorkspaceBundleName = Shapes::StringShape.new(name: 'WorkspaceBundleName')
     WorkspaceBundleState = Shapes::StringShape.new(name: 'WorkspaceBundleState')
+    WorkspaceCategory = Shapes::StringShape.new(name: 'WorkspaceCategory')
     WorkspaceConnectionStatus = Shapes::StructureShape.new(name: 'WorkspaceConnectionStatus')
     WorkspaceConnectionStatusList = Shapes::ListShape.new(name: 'WorkspaceConnectionStatusList')
     WorkspaceCreationProperties = Shapes::StructureShape.new(name: 'WorkspaceCreationProperties')
@@ -522,6 +718,17 @@ module Aws::WorkSpaces
     WorkspaceDirectoryNameList = Shapes::ListShape.new(name: 'WorkspaceDirectoryNameList')
     WorkspaceDirectoryState = Shapes::StringShape.new(name: 'WorkspaceDirectoryState')
     WorkspaceDirectoryType = Shapes::StringShape.new(name: 'WorkspaceDirectoryType')
+    WorkspaceEnforcedPolicy = Shapes::StructureShape.new(name: 'WorkspaceEnforcedPolicy')
+    WorkspaceEnforcedPolicyAssociation = Shapes::StructureShape.new(name: 'WorkspaceEnforcedPolicyAssociation')
+    WorkspaceEnforcedPolicyError = Shapes::StructureShape.new(name: 'WorkspaceEnforcedPolicyError')
+    WorkspaceEnforcedPolicyErrorCode = Shapes::StringShape.new(name: 'WorkspaceEnforcedPolicyErrorCode')
+    WorkspaceEnforcedPolicyErrorList = Shapes::ListShape.new(name: 'WorkspaceEnforcedPolicyErrorList')
+    WorkspaceEnforcedPolicyId = Shapes::StringShape.new(name: 'WorkspaceEnforcedPolicyId')
+    WorkspaceEnforcedPolicyList = Shapes::ListShape.new(name: 'WorkspaceEnforcedPolicyList')
+    WorkspaceEnforcedPolicyListSummary = Shapes::StructureShape.new(name: 'WorkspaceEnforcedPolicyListSummary')
+    WorkspaceEnforcedPolicyListSummaryPage = Shapes::ListShape.new(name: 'WorkspaceEnforcedPolicyListSummaryPage')
+    WorkspaceEnforcedPolicyLookupIdList = Shapes::ListShape.new(name: 'WorkspaceEnforcedPolicyLookupIdList')
+    WorkspaceEnforcedPolicySummary = Shapes::StructureShape.new(name: 'WorkspaceEnforcedPolicySummary')
     WorkspaceErrorCode = Shapes::StringShape.new(name: 'WorkspaceErrorCode')
     WorkspaceId = Shapes::StringShape.new(name: 'WorkspaceId')
     WorkspaceIdList = Shapes::ListShape.new(name: 'WorkspaceIdList')
@@ -537,7 +744,11 @@ module Aws::WorkSpaces
     WorkspaceImageRequiredTenancy = Shapes::StringShape.new(name: 'WorkspaceImageRequiredTenancy')
     WorkspaceImageState = Shapes::StringShape.new(name: 'WorkspaceImageState')
     WorkspaceList = Shapes::ListShape.new(name: 'WorkspaceList')
+    WorkspaceModel = Shapes::StructureShape.new(name: 'WorkspaceModel')
+    WorkspaceModelIdList = Shapes::ListShape.new(name: 'WorkspaceModelIdList')
+    WorkspaceModelList = Shapes::ListShape.new(name: 'WorkspaceModelList')
     WorkspaceName = Shapes::StringShape.new(name: 'WorkspaceName')
+    WorkspaceOSUserMode = Shapes::StringShape.new(name: 'WorkspaceOSUserMode')
     WorkspaceProperties = Shapes::StructureShape.new(name: 'WorkspaceProperties')
     WorkspaceRequest = Shapes::StructureShape.new(name: 'WorkspaceRequest')
     WorkspaceRequestList = Shapes::ListShape.new(name: 'WorkspaceRequestList')
@@ -589,6 +800,15 @@ module Aws::WorkSpaces
 
     AccountLinkList.member = Shapes::ShapeRef.new(shape: AccountLink)
 
+    AccountModel.add_member(:model_id, Shapes::ShapeRef.new(shape: ModelId, required: true, location_name: "ModelId"))
+    AccountModel.add_member(:name, Shapes::ShapeRef.new(shape: ModelName, location_name: "Name"))
+    AccountModel.add_member(:status, Shapes::ShapeRef.new(shape: AccountModelStatus, required: true, location_name: "Status"))
+    AccountModel.struct_class = Types::AccountModel
+
+    AccountModelIdList.member = Shapes::ShapeRef.new(shape: ModelId)
+
+    AccountModelList.member = Shapes::ShapeRef.new(shape: AccountModel)
+
     AccountModification.add_member(:modification_state, Shapes::ShapeRef.new(shape: DedicatedTenancyModificationStateEnum, location_name: "ModificationState"))
     AccountModification.add_member(:dedicated_tenancy_support, Shapes::ShapeRef.new(shape: DedicatedTenancySupportResultEnum, location_name: "DedicatedTenancySupport"))
     AccountModification.add_member(:dedicated_tenancy_management_cidr_range, Shapes::ShapeRef.new(shape: DedicatedTenancyManagementCidrRange, location_name: "DedicatedTenancyManagementCidrRange"))
@@ -602,6 +822,205 @@ module Aws::WorkSpaces
     ActiveDirectoryConfig.add_member(:domain_name, Shapes::ShapeRef.new(shape: DomainName, required: true, location_name: "DomainName"))
     ActiveDirectoryConfig.add_member(:service_account_secret_arn, Shapes::ShapeRef.new(shape: SecretsManagerArn, required: true, location_name: "ServiceAccountSecretArn"))
     ActiveDirectoryConfig.struct_class = Types::ActiveDirectoryConfig
+
+    AgentEnforcedPolicy.add_member(:id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, required: true, location_name: "Id"))
+    AgentEnforcedPolicy.add_member(:name, Shapes::ShapeRef.new(shape: EnforcedPolicyName, required: true, location_name: "Name"))
+    AgentEnforcedPolicy.add_member(:policy_body, Shapes::ShapeRef.new(shape: EnforcedPolicyBody, required: true, location_name: "PolicyBody"))
+    AgentEnforcedPolicy.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    AgentEnforcedPolicy.add_member(:owner, Shapes::ShapeRef.new(shape: ResourceOwnerType, required: true, location_name: "Owner"))
+    AgentEnforcedPolicy.struct_class = Types::AgentEnforcedPolicy
+
+    AgentEnforcedPolicyAssociation.add_member(:policy_id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, required: true, location_name: "PolicyId"))
+    AgentEnforcedPolicyAssociation.add_member(:sync_status, Shapes::ShapeRef.new(shape: EnforcedPolicySyncStatus, location_name: "SyncStatus"))
+    AgentEnforcedPolicyAssociation.add_member(:error_code, Shapes::ShapeRef.new(shape: EnforcedPolicyErrorCode, location_name: "ErrorCode"))
+    AgentEnforcedPolicyAssociation.add_member(:error_message, Shapes::ShapeRef.new(shape: AgenticRuntimeErrorMessage, location_name: "ErrorMessage"))
+    AgentEnforcedPolicyAssociation.struct_class = Types::AgentEnforcedPolicyAssociation
+
+    AgentEnforcedPolicyError.add_member(:policy_id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, required: true, location_name: "PolicyId"))
+    AgentEnforcedPolicyError.add_member(:error_code, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyErrorCode, required: true, location_name: "ErrorCode"))
+    AgentEnforcedPolicyError.add_member(:message, Shapes::ShapeRef.new(shape: AgenticBatchErrorMessage, required: true, location_name: "Message"))
+    AgentEnforcedPolicyError.struct_class = Types::AgentEnforcedPolicyError
+
+    AgentEnforcedPolicyErrorList.member = Shapes::ShapeRef.new(shape: AgentEnforcedPolicyError)
+
+    AgentEnforcedPolicyList.member = Shapes::ShapeRef.new(shape: AgentEnforcedPolicy)
+
+    AgentEnforcedPolicyListSummary.add_member(:id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, required: true, location_name: "Id"))
+    AgentEnforcedPolicyListSummary.add_member(:name, Shapes::ShapeRef.new(shape: EnforcedPolicyName, required: true, location_name: "Name"))
+    AgentEnforcedPolicyListSummary.add_member(:owner, Shapes::ShapeRef.new(shape: ResourceOwnerType, required: true, location_name: "Owner"))
+    AgentEnforcedPolicyListSummary.struct_class = Types::AgentEnforcedPolicyListSummary
+
+    AgentEnforcedPolicyListSummaryPage.member = Shapes::ShapeRef.new(shape: AgentEnforcedPolicyListSummary)
+
+    AgentEnforcedPolicyLookupIdList.member = Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId)
+
+    AgentEnforcedPolicySummary.add_member(:id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, required: true, location_name: "Id"))
+    AgentEnforcedPolicySummary.add_member(:name, Shapes::ShapeRef.new(shape: EnforcedPolicyName, required: true, location_name: "Name"))
+    AgentEnforcedPolicySummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    AgentEnforcedPolicySummary.add_member(:owner, Shapes::ShapeRef.new(shape: ResourceOwnerType, required: true, location_name: "Owner"))
+    AgentEnforcedPolicySummary.struct_class = Types::AgentEnforcedPolicySummary
+
+    AgentRuntime.add_member(:id, Shapes::ShapeRef.new(shape: AgentRuntimeId, required: true, location_name: "Id"))
+    AgentRuntime.add_member(:name, Shapes::ShapeRef.new(shape: AgentRuntimeName, required: true, location_name: "Name"))
+    AgentRuntime.struct_class = Types::AgentRuntime
+
+    AgentRuntimeError.add_member(:agent_runtime_id, Shapes::ShapeRef.new(shape: AgentRuntimeId, required: true, location_name: "AgentRuntimeId"))
+    AgentRuntimeError.add_member(:error_code, Shapes::ShapeRef.new(shape: AgentRuntimeErrorCode, required: true, location_name: "ErrorCode"))
+    AgentRuntimeError.add_member(:message, Shapes::ShapeRef.new(shape: AgenticBatchErrorMessage, required: true, location_name: "Message"))
+    AgentRuntimeError.struct_class = Types::AgentRuntimeError
+
+    AgentRuntimeErrorList.member = Shapes::ShapeRef.new(shape: AgentRuntimeError)
+
+    AgentRuntimeList.member = Shapes::ShapeRef.new(shape: AgentRuntime)
+
+    AgentRuntimeLookupIdList.member = Shapes::ShapeRef.new(shape: AgentRuntimeId)
+
+    AgenticAccountSetup.add_member(:status, Shapes::ShapeRef.new(shape: AgenticAccountSetupStatus, required: true, location_name: "Status"))
+    AgenticAccountSetup.add_member(:error_code, Shapes::ShapeRef.new(shape: AgenticAccountSetupErrorCode, location_name: "ErrorCode"))
+    AgenticAccountSetup.add_member(:error_message, Shapes::ShapeRef.new(shape: AgenticAccountSetupErrorMessage, location_name: "ErrorMessage"))
+    AgenticAccountSetup.struct_class = Types::AgenticAccountSetup
+
+    AgenticConnector.add_member(:id, Shapes::ShapeRef.new(shape: AgenticConnectorId, required: true, location_name: "Id"))
+    AgenticConnector.add_member(:name, Shapes::ShapeRef.new(shape: AgenticConnectorName, required: true, location_name: "Name"))
+    AgenticConnector.add_member(:description, Shapes::ShapeRef.new(shape: AgenticConnectorDescription, location_name: "Description"))
+    AgenticConnector.add_member(:server_type, Shapes::ShapeRef.new(shape: AgenticConnectorServerType, required: true, location_name: "ServerType"))
+    AgenticConnector.add_member(:url, Shapes::ShapeRef.new(shape: AgenticConnectorUrl, location_name: "Url"))
+    AgenticConnector.add_member(:command, Shapes::ShapeRef.new(shape: AgenticConnectorCommand, location_name: "Command"))
+    AgenticConnector.add_member(:args, Shapes::ShapeRef.new(shape: AgenticConnectorArguments, location_name: "Args"))
+    AgenticConnector.add_member(:auth_type, Shapes::ShapeRef.new(shape: AgenticConnectorAuthType, required: true, location_name: "AuthType"))
+    AgenticConnector.add_member(:o_auth_config, Shapes::ShapeRef.new(shape: AgenticConnectorOAuthConfig, location_name: "OAuthConfig"))
+    AgenticConnector.add_member(:api_key_secret_arn, Shapes::ShapeRef.new(shape: SecretsManagerArn, location_name: "ApiKeySecretArn"))
+    AgenticConnector.add_member(:allowed_tools, Shapes::ShapeRef.new(shape: AgenticConnectorToolNames, location_name: "AllowedTools"))
+    AgenticConnector.add_member(:blocked_tools, Shapes::ShapeRef.new(shape: AgenticConnectorToolNames, location_name: "BlockedTools"))
+    AgenticConnector.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
+    AgenticConnector.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
+    AgenticConnector.add_member(:activation_status, Shapes::ShapeRef.new(shape: AgenticConnectorActivationStatus, required: true, location_name: "ActivationStatus"))
+    AgenticConnector.struct_class = Types::AgenticConnector
+
+    AgenticConnectorArguments.member = Shapes::ShapeRef.new(shape: AgenticConnectorArgument)
+
+    AgenticConnectorDetailList.member = Shapes::ShapeRef.new(shape: AgenticConnector)
+
+    AgenticConnectorError.add_member(:agentic_connector_id, Shapes::ShapeRef.new(shape: AgenticConnectorId, required: true, location_name: "AgenticConnectorId"))
+    AgenticConnectorError.add_member(:error_code, Shapes::ShapeRef.new(shape: AgenticConnectorErrorCode, required: true, location_name: "ErrorCode"))
+    AgenticConnectorError.add_member(:message, Shapes::ShapeRef.new(shape: AgenticBatchErrorMessage, required: true, location_name: "Message"))
+    AgenticConnectorError.struct_class = Types::AgenticConnectorError
+
+    AgenticConnectorErrorList.member = Shapes::ShapeRef.new(shape: AgenticConnectorError)
+
+    AgenticConnectorIdList.member = Shapes::ShapeRef.new(shape: AgenticConnectorId)
+
+    AgenticConnectorLookupIdList.member = Shapes::ShapeRef.new(shape: AgenticConnectorId)
+
+    AgenticConnectorOAuthConfig.add_member(:client_id, Shapes::ShapeRef.new(shape: OAuthClientId, location_name: "ClientId"))
+    AgenticConnectorOAuthConfig.add_member(:client_secret_arn, Shapes::ShapeRef.new(shape: SecretsManagerArn, location_name: "ClientSecretArn"))
+    AgenticConnectorOAuthConfig.add_member(:scopes, Shapes::ShapeRef.new(shape: OAuthScopes, location_name: "Scopes"))
+    AgenticConnectorOAuthConfig.add_member(:authorization_url, Shapes::ShapeRef.new(shape: AgenticConnectorUrl, location_name: "AuthorizationUrl"))
+    AgenticConnectorOAuthConfig.add_member(:token_url, Shapes::ShapeRef.new(shape: AgenticConnectorUrl, location_name: "TokenUrl"))
+    AgenticConnectorOAuthConfig.struct_class = Types::AgenticConnectorOAuthConfig
+
+    AgenticConnectorSummary.add_member(:id, Shapes::ShapeRef.new(shape: AgenticConnectorId, required: true, location_name: "Id"))
+    AgenticConnectorSummary.add_member(:name, Shapes::ShapeRef.new(shape: AgenticConnectorName, required: true, location_name: "Name"))
+    AgenticConnectorSummary.add_member(:description, Shapes::ShapeRef.new(shape: AgenticConnectorDescription, location_name: "Description"))
+    AgenticConnectorSummary.add_member(:server_type, Shapes::ShapeRef.new(shape: AgenticConnectorServerType, required: true, location_name: "ServerType"))
+    AgenticConnectorSummary.add_member(:auth_type, Shapes::ShapeRef.new(shape: AgenticConnectorAuthType, required: true, location_name: "AuthType"))
+    AgenticConnectorSummary.add_member(:activation_status, Shapes::ShapeRef.new(shape: AgenticConnectorActivationStatus, required: true, location_name: "ActivationStatus"))
+    AgenticConnectorSummary.struct_class = Types::AgenticConnectorSummary
+
+    AgenticConnectorSummaryPage.member = Shapes::ShapeRef.new(shape: AgenticConnectorSummary)
+
+    AgenticConnectorToolNames.member = Shapes::ShapeRef.new(shape: AgenticConnectorToolName)
+
+    AgenticContext.add_member(:id, Shapes::ShapeRef.new(shape: AgenticContextId, required: true, location_name: "Id"))
+    AgenticContext.add_member(:name, Shapes::ShapeRef.new(shape: AgenticContextName, required: true, location_name: "Name"))
+    AgenticContext.add_member(:description, Shapes::ShapeRef.new(shape: AgenticContextDescription, location_name: "Description"))
+    AgenticContext.add_member(:context_type, Shapes::ShapeRef.new(shape: AgenticContextType, required: true, location_name: "ContextType"))
+    AgenticContext.add_member(:target_file_path, Shapes::ShapeRef.new(shape: AgenticContextTargetFilePath, required: true, location_name: "TargetFilePath"))
+    AgenticContext.add_member(:context_body, Shapes::ShapeRef.new(shape: AgenticContextBody, location_name: "ContextBody"))
+    AgenticContext.add_member(:context_body_size_bytes, Shapes::ShapeRef.new(shape: AgenticContextBodySizeBytes, location_name: "ContextBodySizeBytes"))
+    AgenticContext.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    AgenticContext.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    AgenticContext.struct_class = Types::AgenticContext
+
+    AgenticContextError.add_member(:agentic_context_id, Shapes::ShapeRef.new(shape: AgenticContextId, required: true, location_name: "AgenticContextId"))
+    AgenticContextError.add_member(:error_code, Shapes::ShapeRef.new(shape: AgenticContextErrorCode, required: true, location_name: "ErrorCode"))
+    AgenticContextError.add_member(:message, Shapes::ShapeRef.new(shape: AgenticBatchErrorMessage, required: true, location_name: "Message"))
+    AgenticContextError.struct_class = Types::AgenticContextError
+
+    AgenticContextErrorList.member = Shapes::ShapeRef.new(shape: AgenticContextError)
+
+    AgenticContextIdList.member = Shapes::ShapeRef.new(shape: AgenticContextId)
+
+    AgenticContextLookupIdList.member = Shapes::ShapeRef.new(shape: AgenticContextId)
+
+    AgenticContextMetadata.add_member(:id, Shapes::ShapeRef.new(shape: AgenticContextId, required: true, location_name: "Id"))
+    AgenticContextMetadata.add_member(:name, Shapes::ShapeRef.new(shape: AgenticContextName, required: true, location_name: "Name"))
+    AgenticContextMetadata.add_member(:description, Shapes::ShapeRef.new(shape: AgenticContextDescription, location_name: "Description"))
+    AgenticContextMetadata.add_member(:context_type, Shapes::ShapeRef.new(shape: AgenticContextType, required: true, location_name: "ContextType"))
+    AgenticContextMetadata.add_member(:target_file_path, Shapes::ShapeRef.new(shape: AgenticContextTargetFilePath, required: true, location_name: "TargetFilePath"))
+    AgenticContextMetadata.add_member(:context_body_size_bytes, Shapes::ShapeRef.new(shape: AgenticContextBodySizeBytes, location_name: "ContextBodySizeBytes"))
+    AgenticContextMetadata.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    AgenticContextMetadata.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "UpdatedAt"))
+    AgenticContextMetadata.struct_class = Types::AgenticContextMetadata
+
+    AgenticContextMetadataList.member = Shapes::ShapeRef.new(shape: AgenticContextMetadata)
+
+    AgenticContextSummary.add_member(:id, Shapes::ShapeRef.new(shape: AgenticContextId, required: true, location_name: "Id"))
+    AgenticContextSummary.add_member(:name, Shapes::ShapeRef.new(shape: AgenticContextName, required: true, location_name: "Name"))
+    AgenticContextSummary.add_member(:description, Shapes::ShapeRef.new(shape: AgenticContextDescription, location_name: "Description"))
+    AgenticContextSummary.add_member(:context_type, Shapes::ShapeRef.new(shape: AgenticContextType, required: true, location_name: "ContextType"))
+    AgenticContextSummary.struct_class = Types::AgenticContextSummary
+
+    AgenticContextSummaryPage.member = Shapes::ShapeRef.new(shape: AgenticContextSummary)
+
+    AgenticModelIdList.member = Shapes::ShapeRef.new(shape: ModelId)
+
+    AgenticPersonaConfiguration.add_member(:id, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationId, required: true, location_name: "Id"))
+    AgenticPersonaConfiguration.add_member(:name, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationName, required: true, location_name: "Name"))
+    AgenticPersonaConfiguration.add_member(:description, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationDescription, location_name: "Description"))
+    AgenticPersonaConfiguration.add_member(:agent_runtime_id, Shapes::ShapeRef.new(shape: AgentRuntimeId, required: true, location_name: "AgentRuntimeId"))
+    AgenticPersonaConfiguration.add_member(:model_ids, Shapes::ShapeRef.new(shape: AgenticModelIdList, required: true, location_name: "ModelIds"))
+    AgenticPersonaConfiguration.add_member(:agentic_connector_ids, Shapes::ShapeRef.new(shape: AgenticConnectorIdList, location_name: "AgenticConnectorIds"))
+    AgenticPersonaConfiguration.add_member(:agentic_context_ids, Shapes::ShapeRef.new(shape: AgenticContextIdList, location_name: "AgenticContextIds"))
+    AgenticPersonaConfiguration.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    AgenticPersonaConfiguration.add_member(:workspace_enforced_policy_id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, location_name: "WorkspaceEnforcedPolicyId"))
+    AgenticPersonaConfiguration.add_member(:agent_enforced_policy_id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, location_name: "AgentEnforcedPolicyId"))
+    AgenticPersonaConfiguration.add_member(:agentic_management_mode, Shapes::ShapeRef.new(shape: AgenticManagementMode, location_name: "AgenticManagementMode"))
+    AgenticPersonaConfiguration.struct_class = Types::AgenticPersonaConfiguration
+
+    AgenticPersonaConfigurationError.add_member(:agentic_persona_configuration_id, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationId, required: true, location_name: "AgenticPersonaConfigurationId"))
+    AgenticPersonaConfigurationError.add_member(:error_code, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationErrorCode, required: true, location_name: "ErrorCode"))
+    AgenticPersonaConfigurationError.add_member(:message, Shapes::ShapeRef.new(shape: AgenticBatchErrorMessage, required: true, location_name: "Message"))
+    AgenticPersonaConfigurationError.struct_class = Types::AgenticPersonaConfigurationError
+
+    AgenticPersonaConfigurationErrorList.member = Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationError)
+
+    AgenticPersonaConfigurationList.member = Shapes::ShapeRef.new(shape: AgenticPersonaConfiguration)
+
+    AgenticPersonaConfigurationLookupIdList.member = Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationId)
+
+    AgenticPersonaConfigurationSummary.add_member(:id, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationId, required: true, location_name: "Id"))
+    AgenticPersonaConfigurationSummary.add_member(:name, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationName, required: true, location_name: "Name"))
+    AgenticPersonaConfigurationSummary.add_member(:description, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationDescription, location_name: "Description"))
+    AgenticPersonaConfigurationSummary.add_member(:agentic_management_mode, Shapes::ShapeRef.new(shape: AgenticManagementMode, location_name: "AgenticManagementMode"))
+    AgenticPersonaConfigurationSummary.struct_class = Types::AgenticPersonaConfigurationSummary
+
+    AgenticPersonaConfigurationSummaryPage.member = Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationSummary)
+
+    AgenticRuntimeState.add_member(:status, Shapes::ShapeRef.new(shape: AgenticRuntimeStatus, required: true, location_name: "Status"))
+    AgenticRuntimeState.add_member(:error_code, Shapes::ShapeRef.new(shape: AgenticRuntimeErrorCode, location_name: "ErrorCode"))
+    AgenticRuntimeState.add_member(:error_message, Shapes::ShapeRef.new(shape: AgenticRuntimeErrorMessage, location_name: "ErrorMessage"))
+    AgenticRuntimeState.struct_class = Types::AgenticRuntimeState
+
+    AgenticWorkspaceConfiguration.add_member(:models, Shapes::ShapeRef.new(shape: WorkspaceModelList, required: true, location_name: "Models"))
+    AgenticWorkspaceConfiguration.add_member(:agent_runtime, Shapes::ShapeRef.new(shape: WorkspaceAgentRuntime, required: true, location_name: "AgentRuntime"))
+    AgenticWorkspaceConfiguration.add_member(:connectors, Shapes::ShapeRef.new(shape: WorkspaceAgenticConnectorList, location_name: "Connectors"))
+    AgenticWorkspaceConfiguration.add_member(:contexts, Shapes::ShapeRef.new(shape: WorkspaceAgenticContextList, location_name: "Contexts"))
+    AgenticWorkspaceConfiguration.add_member(:workspace_enforced_policy, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyAssociation, location_name: "WorkspaceEnforcedPolicy"))
+    AgenticWorkspaceConfiguration.add_member(:agent_enforced_policy, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyAssociation, location_name: "AgentEnforcedPolicy"))
+    AgenticWorkspaceConfiguration.add_member(:agentic_runtime_state, Shapes::ShapeRef.new(shape: AgenticRuntimeState, location_name: "AgenticRuntimeState"))
+    AgenticWorkspaceConfiguration.add_member(:agentic_management_mode, Shapes::ShapeRef.new(shape: AgenticManagementMode, location_name: "AgenticManagementMode"))
+    AgenticWorkspaceConfiguration.struct_class = Types::AgenticWorkspaceConfiguration
 
     ApplicationAssociatedResourceTypeList.member = Shapes::ShapeRef.new(shape: ApplicationAssociatedResourceType)
 
@@ -629,6 +1048,17 @@ module Aws::WorkSpaces
     ApplicationSettingsResponse.add_member(:s3_bucket_name, Shapes::ShapeRef.new(shape: S3BucketName, location_name: "S3BucketName"))
     ApplicationSettingsResponse.struct_class = Types::ApplicationSettingsResponse
 
+    AssociateAccountModelsRequest.add_member(:model_ids, Shapes::ShapeRef.new(shape: AccountModelIdList, required: true, location_name: "ModelIds"))
+    AssociateAccountModelsRequest.struct_class = Types::AssociateAccountModelsRequest
+
+    AssociateAccountModelsResult.struct_class = Types::AssociateAccountModelsResult
+
+    AssociateAgentEnforcedPolicyRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    AssociateAgentEnforcedPolicyRequest.add_member(:policy_id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, required: true, location_name: "PolicyId"))
+    AssociateAgentEnforcedPolicyRequest.struct_class = Types::AssociateAgentEnforcedPolicyRequest
+
+    AssociateAgentEnforcedPolicyResult.struct_class = Types::AssociateAgentEnforcedPolicyResult
+
     AssociateConnectionAliasRequest.add_member(:alias_id, Shapes::ShapeRef.new(shape: ConnectionAliasId, required: true, location_name: "AliasId"))
     AssociateConnectionAliasRequest.add_member(:resource_id, Shapes::ShapeRef.new(shape: NonEmptyString, required: true, location_name: "ResourceId"))
     AssociateConnectionAliasRequest.struct_class = Types::AssociateConnectionAliasRequest
@@ -642,12 +1072,36 @@ module Aws::WorkSpaces
 
     AssociateIpGroupsResult.struct_class = Types::AssociateIpGroupsResult
 
+    AssociateWorkspaceAgenticConnectorsRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    AssociateWorkspaceAgenticConnectorsRequest.add_member(:agentic_connector_ids, Shapes::ShapeRef.new(shape: WorkspaceAgenticConnectorIdList, required: true, location_name: "AgenticConnectorIds"))
+    AssociateWorkspaceAgenticConnectorsRequest.struct_class = Types::AssociateWorkspaceAgenticConnectorsRequest
+
+    AssociateWorkspaceAgenticConnectorsResult.struct_class = Types::AssociateWorkspaceAgenticConnectorsResult
+
+    AssociateWorkspaceAgenticContextsRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    AssociateWorkspaceAgenticContextsRequest.add_member(:agentic_context_ids, Shapes::ShapeRef.new(shape: WorkspaceAgenticContextIdList, required: true, location_name: "AgenticContextIds"))
+    AssociateWorkspaceAgenticContextsRequest.struct_class = Types::AssociateWorkspaceAgenticContextsRequest
+
+    AssociateWorkspaceAgenticContextsResult.struct_class = Types::AssociateWorkspaceAgenticContextsResult
+
     AssociateWorkspaceApplicationRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
     AssociateWorkspaceApplicationRequest.add_member(:application_id, Shapes::ShapeRef.new(shape: WorkSpaceApplicationId, required: true, location_name: "ApplicationId"))
     AssociateWorkspaceApplicationRequest.struct_class = Types::AssociateWorkspaceApplicationRequest
 
     AssociateWorkspaceApplicationResult.add_member(:association, Shapes::ShapeRef.new(shape: WorkspaceResourceAssociation, location_name: "Association"))
     AssociateWorkspaceApplicationResult.struct_class = Types::AssociateWorkspaceApplicationResult
+
+    AssociateWorkspaceEnforcedPolicyRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    AssociateWorkspaceEnforcedPolicyRequest.add_member(:policy_id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, required: true, location_name: "PolicyId"))
+    AssociateWorkspaceEnforcedPolicyRequest.struct_class = Types::AssociateWorkspaceEnforcedPolicyRequest
+
+    AssociateWorkspaceEnforcedPolicyResult.struct_class = Types::AssociateWorkspaceEnforcedPolicyResult
+
+    AssociateWorkspaceModelsRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    AssociateWorkspaceModelsRequest.add_member(:model_ids, Shapes::ShapeRef.new(shape: WorkspaceModelIdList, required: true, location_name: "ModelIds"))
+    AssociateWorkspaceModelsRequest.struct_class = Types::AssociateWorkspaceModelsRequest
+
+    AssociateWorkspaceModelsResult.struct_class = Types::AssociateWorkspaceModelsResult
 
     AssociationStateReason.add_member(:error_code, Shapes::ShapeRef.new(shape: AssociationErrorCode, location_name: "ErrorCode"))
     AssociationStateReason.add_member(:error_message, Shapes::ShapeRef.new(shape: String2048, location_name: "ErrorMessage"))
@@ -658,6 +1112,55 @@ module Aws::WorkSpaces
     AuthorizeIpRulesRequest.struct_class = Types::AuthorizeIpRulesRequest
 
     AuthorizeIpRulesResult.struct_class = Types::AuthorizeIpRulesResult
+
+    BatchGetAgentEnforcedPolicyRequest.add_member(:policy_ids, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyLookupIdList, required: true, location_name: "PolicyIds"))
+    BatchGetAgentEnforcedPolicyRequest.struct_class = Types::BatchGetAgentEnforcedPolicyRequest
+
+    BatchGetAgentEnforcedPolicyResult.add_member(:policies, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyList, required: true, location_name: "Policies"))
+    BatchGetAgentEnforcedPolicyResult.add_member(:errors, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyErrorList, required: true, location_name: "Errors"))
+    BatchGetAgentEnforcedPolicyResult.struct_class = Types::BatchGetAgentEnforcedPolicyResult
+
+    BatchGetAgentRuntimeRequest.add_member(:agent_runtime_ids, Shapes::ShapeRef.new(shape: AgentRuntimeLookupIdList, required: true, location_name: "AgentRuntimeIds"))
+    BatchGetAgentRuntimeRequest.struct_class = Types::BatchGetAgentRuntimeRequest
+
+    BatchGetAgentRuntimeResult.add_member(:agent_runtimes, Shapes::ShapeRef.new(shape: AgentRuntimeList, required: true, location_name: "AgentRuntimes"))
+    BatchGetAgentRuntimeResult.add_member(:errors, Shapes::ShapeRef.new(shape: AgentRuntimeErrorList, required: true, location_name: "Errors"))
+    BatchGetAgentRuntimeResult.struct_class = Types::BatchGetAgentRuntimeResult
+
+    BatchGetAgenticConnectorRequest.add_member(:agentic_connector_ids, Shapes::ShapeRef.new(shape: AgenticConnectorLookupIdList, required: true, location_name: "AgenticConnectorIds"))
+    BatchGetAgenticConnectorRequest.struct_class = Types::BatchGetAgenticConnectorRequest
+
+    BatchGetAgenticConnectorResult.add_member(:connectors, Shapes::ShapeRef.new(shape: AgenticConnectorDetailList, required: true, location_name: "Connectors"))
+    BatchGetAgenticConnectorResult.add_member(:errors, Shapes::ShapeRef.new(shape: AgenticConnectorErrorList, required: true, location_name: "Errors"))
+    BatchGetAgenticConnectorResult.struct_class = Types::BatchGetAgenticConnectorResult
+
+    BatchGetAgenticContextMetadataRequest.add_member(:agentic_context_ids, Shapes::ShapeRef.new(shape: AgenticContextLookupIdList, required: true, location_name: "AgenticContextIds"))
+    BatchGetAgenticContextMetadataRequest.struct_class = Types::BatchGetAgenticContextMetadataRequest
+
+    BatchGetAgenticContextMetadataResult.add_member(:agentic_context_metadata, Shapes::ShapeRef.new(shape: AgenticContextMetadataList, required: true, location_name: "AgenticContextMetadata"))
+    BatchGetAgenticContextMetadataResult.add_member(:errors, Shapes::ShapeRef.new(shape: AgenticContextErrorList, required: true, location_name: "Errors"))
+    BatchGetAgenticContextMetadataResult.struct_class = Types::BatchGetAgenticContextMetadataResult
+
+    BatchGetAgenticPersonaConfigurationRequest.add_member(:agentic_persona_configuration_ids, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationLookupIdList, required: true, location_name: "AgenticPersonaConfigurationIds"))
+    BatchGetAgenticPersonaConfigurationRequest.struct_class = Types::BatchGetAgenticPersonaConfigurationRequest
+
+    BatchGetAgenticPersonaConfigurationResult.add_member(:agentic_persona_configurations, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationList, required: true, location_name: "AgenticPersonaConfigurations"))
+    BatchGetAgenticPersonaConfigurationResult.add_member(:errors, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationErrorList, required: true, location_name: "Errors"))
+    BatchGetAgenticPersonaConfigurationResult.struct_class = Types::BatchGetAgenticPersonaConfigurationResult
+
+    BatchGetModelRequest.add_member(:model_ids, Shapes::ShapeRef.new(shape: ModelLookupIdList, required: true, location_name: "ModelIds"))
+    BatchGetModelRequest.struct_class = Types::BatchGetModelRequest
+
+    BatchGetModelResult.add_member(:models, Shapes::ShapeRef.new(shape: ModelList, required: true, location_name: "Models"))
+    BatchGetModelResult.add_member(:errors, Shapes::ShapeRef.new(shape: ModelErrorList, required: true, location_name: "Errors"))
+    BatchGetModelResult.struct_class = Types::BatchGetModelResult
+
+    BatchGetWorkspaceEnforcedPolicyRequest.add_member(:policy_ids, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyLookupIdList, required: true, location_name: "PolicyIds"))
+    BatchGetWorkspaceEnforcedPolicyRequest.struct_class = Types::BatchGetWorkspaceEnforcedPolicyRequest
+
+    BatchGetWorkspaceEnforcedPolicyResult.add_member(:policies, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyList, required: true, location_name: "Policies"))
+    BatchGetWorkspaceEnforcedPolicyResult.add_member(:errors, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyErrorList, required: true, location_name: "Errors"))
+    BatchGetWorkspaceEnforcedPolicyResult.struct_class = Types::BatchGetWorkspaceEnforcedPolicyResult
 
     BundleAssociatedResourceTypeList.member = Shapes::ShapeRef.new(shape: BundleAssociatedResourceType)
 
@@ -710,6 +1213,7 @@ module Aws::WorkSpaces
     ComputeType.struct_class = Types::ComputeType
 
     ConflictException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, location_name: "message"))
+    ConflictException.add_member(:resource_id, Shapes::ShapeRef.new(shape: ExceptionResourceId, location_name: "ResourceId"))
     ConflictException.struct_class = Types::ConflictException
 
     ConnectClientAddIn.add_member(:add_in_id, Shapes::ShapeRef.new(shape: AmazonUuid, location_name: "AddInId"))
@@ -761,6 +1265,42 @@ module Aws::WorkSpaces
 
     CreateAccountLinkInvitationResult.add_member(:account_link, Shapes::ShapeRef.new(shape: AccountLink, location_name: "AccountLink"))
     CreateAccountLinkInvitationResult.struct_class = Types::CreateAccountLinkInvitationResult
+
+    CreateAgentEnforcedPolicyRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: IdempotencyToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateAgentEnforcedPolicyRequest.add_member(:name, Shapes::ShapeRef.new(shape: EnforcedPolicyName, required: true, location_name: "Name"))
+    CreateAgentEnforcedPolicyRequest.add_member(:policy_body, Shapes::ShapeRef.new(shape: EnforcedPolicyBody, required: true, location_name: "PolicyBody"))
+    CreateAgentEnforcedPolicyRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateAgentEnforcedPolicyRequest.struct_class = Types::CreateAgentEnforcedPolicyRequest
+
+    CreateAgentEnforcedPolicyResult.add_member(:policy_summary, Shapes::ShapeRef.new(shape: AgentEnforcedPolicySummary, required: true, location_name: "PolicySummary"))
+    CreateAgentEnforcedPolicyResult.struct_class = Types::CreateAgentEnforcedPolicyResult
+
+    CreateAgenticContextRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: IdempotencyToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateAgenticContextRequest.add_member(:name, Shapes::ShapeRef.new(shape: AgenticContextName, required: true, location_name: "Name"))
+    CreateAgenticContextRequest.add_member(:description, Shapes::ShapeRef.new(shape: AgenticContextDescription, location_name: "Description"))
+    CreateAgenticContextRequest.add_member(:context_type, Shapes::ShapeRef.new(shape: AgenticContextType, required: true, location_name: "ContextType"))
+    CreateAgenticContextRequest.add_member(:target_file_path, Shapes::ShapeRef.new(shape: AgenticContextTargetFilePath, required: true, location_name: "TargetFilePath"))
+    CreateAgenticContextRequest.add_member(:context_body, Shapes::ShapeRef.new(shape: AgenticContextBody, location_name: "ContextBody"))
+    CreateAgenticContextRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateAgenticContextRequest.struct_class = Types::CreateAgenticContextRequest
+
+    CreateAgenticContextResult.add_member(:agentic_context_id, Shapes::ShapeRef.new(shape: AgenticContextId, required: true, location_name: "AgenticContextId"))
+    CreateAgenticContextResult.struct_class = Types::CreateAgenticContextResult
+
+    CreateAgenticPersonaConfigurationRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: IdempotencyToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateAgenticPersonaConfigurationRequest.add_member(:name, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationName, required: true, location_name: "Name"))
+    CreateAgenticPersonaConfigurationRequest.add_member(:description, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationDescription, location_name: "Description"))
+    CreateAgenticPersonaConfigurationRequest.add_member(:model_ids, Shapes::ShapeRef.new(shape: AgenticModelIdList, required: true, location_name: "ModelIds"))
+    CreateAgenticPersonaConfigurationRequest.add_member(:agentic_connector_ids, Shapes::ShapeRef.new(shape: AgenticConnectorIdList, location_name: "AgenticConnectorIds"))
+    CreateAgenticPersonaConfigurationRequest.add_member(:agentic_context_ids, Shapes::ShapeRef.new(shape: AgenticContextIdList, location_name: "AgenticContextIds"))
+    CreateAgenticPersonaConfigurationRequest.add_member(:workspace_enforced_policy_id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, location_name: "WorkspaceEnforcedPolicyId"))
+    CreateAgenticPersonaConfigurationRequest.add_member(:agent_enforced_policy_id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, location_name: "AgentEnforcedPolicyId"))
+    CreateAgenticPersonaConfigurationRequest.add_member(:agentic_management_mode, Shapes::ShapeRef.new(shape: AgenticManagementMode, location_name: "AgenticManagementMode"))
+    CreateAgenticPersonaConfigurationRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateAgenticPersonaConfigurationRequest.struct_class = Types::CreateAgenticPersonaConfigurationRequest
+
+    CreateAgenticPersonaConfigurationResult.add_member(:agentic_persona_configuration_id, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationId, required: true, location_name: "AgenticPersonaConfigurationId"))
+    CreateAgenticPersonaConfigurationResult.struct_class = Types::CreateAgenticPersonaConfigurationResult
 
     CreateConnectClientAddInRequest.add_member(:resource_id, Shapes::ShapeRef.new(shape: DirectoryId, required: true, location_name: "ResourceId"))
     CreateConnectClientAddInRequest.add_member(:name, Shapes::ShapeRef.new(shape: AddInName, required: true, location_name: "Name"))
@@ -820,6 +1360,15 @@ module Aws::WorkSpaces
 
     CreateWorkspaceBundleResult.add_member(:workspace_bundle, Shapes::ShapeRef.new(shape: WorkspaceBundle, location_name: "WorkspaceBundle"))
     CreateWorkspaceBundleResult.struct_class = Types::CreateWorkspaceBundleResult
+
+    CreateWorkspaceEnforcedPolicyRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: IdempotencyToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateWorkspaceEnforcedPolicyRequest.add_member(:name, Shapes::ShapeRef.new(shape: EnforcedPolicyName, required: true, location_name: "Name"))
+    CreateWorkspaceEnforcedPolicyRequest.add_member(:policy_body, Shapes::ShapeRef.new(shape: EnforcedPolicyBody, required: true, location_name: "PolicyBody"))
+    CreateWorkspaceEnforcedPolicyRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
+    CreateWorkspaceEnforcedPolicyRequest.struct_class = Types::CreateWorkspaceEnforcedPolicyRequest
+
+    CreateWorkspaceEnforcedPolicyResult.add_member(:policy_summary, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicySummary, required: true, location_name: "PolicySummary"))
+    CreateWorkspaceEnforcedPolicyResult.struct_class = Types::CreateWorkspaceEnforcedPolicyResult
 
     CreateWorkspaceImageRequest.add_member(:name, Shapes::ShapeRef.new(shape: WorkspaceImageName, required: true, location_name: "Name"))
     CreateWorkspaceImageRequest.add_member(:description, Shapes::ShapeRef.new(shape: WorkspaceImageDescription, required: true, location_name: "Description"))
@@ -903,6 +1452,21 @@ module Aws::WorkSpaces
     DeleteAccountLinkInvitationResult.add_member(:account_link, Shapes::ShapeRef.new(shape: AccountLink, location_name: "AccountLink"))
     DeleteAccountLinkInvitationResult.struct_class = Types::DeleteAccountLinkInvitationResult
 
+    DeleteAgentEnforcedPolicyRequest.add_member(:policy_id, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyId, required: true, location_name: "PolicyId"))
+    DeleteAgentEnforcedPolicyRequest.struct_class = Types::DeleteAgentEnforcedPolicyRequest
+
+    DeleteAgentEnforcedPolicyResult.struct_class = Types::DeleteAgentEnforcedPolicyResult
+
+    DeleteAgenticContextRequest.add_member(:agentic_context_id, Shapes::ShapeRef.new(shape: AgenticContextId, required: true, location_name: "AgenticContextId"))
+    DeleteAgenticContextRequest.struct_class = Types::DeleteAgenticContextRequest
+
+    DeleteAgenticContextResult.struct_class = Types::DeleteAgenticContextResult
+
+    DeleteAgenticPersonaConfigurationRequest.add_member(:agentic_persona_configuration_id, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationId, required: true, location_name: "AgenticPersonaConfigurationId"))
+    DeleteAgenticPersonaConfigurationRequest.struct_class = Types::DeleteAgenticPersonaConfigurationRequest
+
+    DeleteAgenticPersonaConfigurationResult.struct_class = Types::DeleteAgenticPersonaConfigurationResult
+
     DeleteClientBrandingRequest.add_member(:resource_id, Shapes::ShapeRef.new(shape: DirectoryId, required: true, location_name: "ResourceId"))
     DeleteClientBrandingRequest.add_member(:platforms, Shapes::ShapeRef.new(shape: ClientDeviceTypeList, required: true, location_name: "Platforms"))
     DeleteClientBrandingRequest.struct_class = Types::DeleteClientBrandingRequest
@@ -935,6 +1499,11 @@ module Aws::WorkSpaces
     DeleteWorkspaceBundleRequest.struct_class = Types::DeleteWorkspaceBundleRequest
 
     DeleteWorkspaceBundleResult.struct_class = Types::DeleteWorkspaceBundleResult
+
+    DeleteWorkspaceEnforcedPolicyRequest.add_member(:policy_id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, required: true, location_name: "PolicyId"))
+    DeleteWorkspaceEnforcedPolicyRequest.struct_class = Types::DeleteWorkspaceEnforcedPolicyRequest
+
+    DeleteWorkspaceEnforcedPolicyResult.struct_class = Types::DeleteWorkspaceEnforcedPolicyResult
 
     DeleteWorkspaceImageRequest.add_member(:image_id, Shapes::ShapeRef.new(shape: WorkspaceImageId, required: true, location_name: "ImageId"))
     DeleteWorkspaceImageRequest.struct_class = Types::DeleteWorkspaceImageRequest
@@ -1197,6 +1766,11 @@ module Aws::WorkSpaces
 
     DirectoryList.member = Shapes::ShapeRef.new(shape: WorkspaceDirectory)
 
+    DisassociateAccountModelsRequest.add_member(:model_ids, Shapes::ShapeRef.new(shape: AccountModelIdList, required: true, location_name: "ModelIds"))
+    DisassociateAccountModelsRequest.struct_class = Types::DisassociateAccountModelsRequest
+
+    DisassociateAccountModelsResult.struct_class = Types::DisassociateAccountModelsResult
+
     DisassociateConnectionAliasRequest.add_member(:alias_id, Shapes::ShapeRef.new(shape: ConnectionAliasId, required: true, location_name: "AliasId"))
     DisassociateConnectionAliasRequest.struct_class = Types::DisassociateConnectionAliasRequest
 
@@ -1208,12 +1782,30 @@ module Aws::WorkSpaces
 
     DisassociateIpGroupsResult.struct_class = Types::DisassociateIpGroupsResult
 
+    DisassociateWorkspaceAgenticConnectorsRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    DisassociateWorkspaceAgenticConnectorsRequest.add_member(:agentic_connector_ids, Shapes::ShapeRef.new(shape: WorkspaceAgenticConnectorIdList, required: true, location_name: "AgenticConnectorIds"))
+    DisassociateWorkspaceAgenticConnectorsRequest.struct_class = Types::DisassociateWorkspaceAgenticConnectorsRequest
+
+    DisassociateWorkspaceAgenticConnectorsResult.struct_class = Types::DisassociateWorkspaceAgenticConnectorsResult
+
+    DisassociateWorkspaceAgenticContextsRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    DisassociateWorkspaceAgenticContextsRequest.add_member(:agentic_context_ids, Shapes::ShapeRef.new(shape: WorkspaceAgenticContextIdList, required: true, location_name: "AgenticContextIds"))
+    DisassociateWorkspaceAgenticContextsRequest.struct_class = Types::DisassociateWorkspaceAgenticContextsRequest
+
+    DisassociateWorkspaceAgenticContextsResult.struct_class = Types::DisassociateWorkspaceAgenticContextsResult
+
     DisassociateWorkspaceApplicationRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
     DisassociateWorkspaceApplicationRequest.add_member(:application_id, Shapes::ShapeRef.new(shape: WorkSpaceApplicationId, required: true, location_name: "ApplicationId"))
     DisassociateWorkspaceApplicationRequest.struct_class = Types::DisassociateWorkspaceApplicationRequest
 
     DisassociateWorkspaceApplicationResult.add_member(:association, Shapes::ShapeRef.new(shape: WorkspaceResourceAssociation, location_name: "Association"))
     DisassociateWorkspaceApplicationResult.struct_class = Types::DisassociateWorkspaceApplicationResult
+
+    DisassociateWorkspaceModelsRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    DisassociateWorkspaceModelsRequest.add_member(:model_ids, Shapes::ShapeRef.new(shape: WorkspaceModelIdList, required: true, location_name: "ModelIds"))
+    DisassociateWorkspaceModelsRequest.struct_class = Types::DisassociateWorkspaceModelsRequest
+
+    DisassociateWorkspaceModelsResult.struct_class = Types::DisassociateWorkspaceModelsResult
 
     DnsIpAddresses.member = Shapes::ShapeRef.new(shape: IpAddress)
 
@@ -1260,6 +1852,23 @@ module Aws::WorkSpaces
 
     GetAccountLinkResult.add_member(:account_link, Shapes::ShapeRef.new(shape: AccountLink, location_name: "AccountLink"))
     GetAccountLinkResult.struct_class = Types::GetAccountLinkResult
+
+    GetAgenticAccountSetupRequest.struct_class = Types::GetAgenticAccountSetupRequest
+
+    GetAgenticAccountSetupResult.add_member(:agentic_account_setup, Shapes::ShapeRef.new(shape: AgenticAccountSetup, required: true, location_name: "AgenticAccountSetup"))
+    GetAgenticAccountSetupResult.struct_class = Types::GetAgenticAccountSetupResult
+
+    GetAgenticContextRequest.add_member(:agentic_context_id, Shapes::ShapeRef.new(shape: AgenticContextId, required: true, location_name: "AgenticContextId"))
+    GetAgenticContextRequest.struct_class = Types::GetAgenticContextRequest
+
+    GetAgenticContextResult.add_member(:agentic_context, Shapes::ShapeRef.new(shape: AgenticContext, required: true, location_name: "AgenticContext"))
+    GetAgenticContextResult.struct_class = Types::GetAgenticContextResult
+
+    GetAgenticWorkspaceConfigurationRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, required: true, location_name: "WorkspaceId"))
+    GetAgenticWorkspaceConfigurationRequest.struct_class = Types::GetAgenticWorkspaceConfigurationRequest
+
+    GetAgenticWorkspaceConfigurationResult.add_member(:agentic_workspace_configuration, Shapes::ShapeRef.new(shape: AgenticWorkspaceConfiguration, required: true, location_name: "AgenticWorkspaceConfiguration"))
+    GetAgenticWorkspaceConfigurationResult.struct_class = Types::GetAgenticWorkspaceConfigurationResult
 
     GlobalAcceleratorForDirectory.add_member(:mode, Shapes::ShapeRef.new(shape: AGAModeForDirectoryEnum, required: true, location_name: "Mode"))
     GlobalAcceleratorForDirectory.add_member(:preferred_protocol, Shapes::ShapeRef.new(shape: AGAPreferredProtocolForDirectory, location_name: "PreferredProtocol"))
@@ -1400,6 +2009,49 @@ module Aws::WorkSpaces
     ListAccountLinksResult.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
     ListAccountLinksResult.struct_class = Types::ListAccountLinksResult
 
+    ListAccountModelsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: Limit100, location_name: "MaxResults"))
+    ListAccountModelsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListAccountModelsRequest.struct_class = Types::ListAccountModelsRequest
+
+    ListAccountModelsResult.add_member(:models, Shapes::ShapeRef.new(shape: AccountModelList, required: true, location_name: "Models"))
+    ListAccountModelsResult.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListAccountModelsResult.struct_class = Types::ListAccountModelsResult
+
+    ListAgentEnforcedPoliciesRequest.add_member(:owner, Shapes::ShapeRef.new(shape: ResourceOwnerType, location_name: "Owner"))
+    ListAgentEnforcedPoliciesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: Limit100, location_name: "MaxResults"))
+    ListAgentEnforcedPoliciesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListAgentEnforcedPoliciesRequest.struct_class = Types::ListAgentEnforcedPoliciesRequest
+
+    ListAgentEnforcedPoliciesResult.add_member(:policy_summaries, Shapes::ShapeRef.new(shape: AgentEnforcedPolicyListSummaryPage, required: true, location_name: "PolicySummaries"))
+    ListAgentEnforcedPoliciesResult.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListAgentEnforcedPoliciesResult.struct_class = Types::ListAgentEnforcedPoliciesResult
+
+    ListAgenticConnectorsRequest.add_member(:activation_status, Shapes::ShapeRef.new(shape: AgenticConnectorActivationStatus, location_name: "ActivationStatus"))
+    ListAgenticConnectorsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: Limit, location_name: "MaxResults"))
+    ListAgenticConnectorsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListAgenticConnectorsRequest.struct_class = Types::ListAgenticConnectorsRequest
+
+    ListAgenticConnectorsResult.add_member(:agentic_connector_summaries, Shapes::ShapeRef.new(shape: AgenticConnectorSummaryPage, required: true, location_name: "AgenticConnectorSummaries"))
+    ListAgenticConnectorsResult.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListAgenticConnectorsResult.struct_class = Types::ListAgenticConnectorsResult
+
+    ListAgenticContextsRequest.add_member(:context_type, Shapes::ShapeRef.new(shape: AgenticContextType, location_name: "ContextType"))
+    ListAgenticContextsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: Limit100, location_name: "MaxResults"))
+    ListAgenticContextsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListAgenticContextsRequest.struct_class = Types::ListAgenticContextsRequest
+
+    ListAgenticContextsResult.add_member(:agentic_context_summaries, Shapes::ShapeRef.new(shape: AgenticContextSummaryPage, required: true, location_name: "AgenticContextSummaries"))
+    ListAgenticContextsResult.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListAgenticContextsResult.struct_class = Types::ListAgenticContextsResult
+
+    ListAgenticPersonaConfigurationsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: Limit100, location_name: "MaxResults"))
+    ListAgenticPersonaConfigurationsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListAgenticPersonaConfigurationsRequest.struct_class = Types::ListAgenticPersonaConfigurationsRequest
+
+    ListAgenticPersonaConfigurationsResult.add_member(:agentic_persona_configuration_summaries, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationSummaryPage, required: true, location_name: "AgenticPersonaConfigurationSummaries"))
+    ListAgenticPersonaConfigurationsResult.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListAgenticPersonaConfigurationsResult.struct_class = Types::ListAgenticPersonaConfigurationsResult
+
     ListAvailableManagementCidrRangesRequest.add_member(:management_cidr_range_constraint, Shapes::ShapeRef.new(shape: ManagementCidrRangeConstraint, required: true, location_name: "ManagementCidrRangeConstraint"))
     ListAvailableManagementCidrRangesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ManagementCidrRangeMaxResults, location_name: "MaxResults"))
     ListAvailableManagementCidrRangesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
@@ -1408,6 +2060,23 @@ module Aws::WorkSpaces
     ListAvailableManagementCidrRangesResult.add_member(:management_cidr_ranges, Shapes::ShapeRef.new(shape: DedicatedTenancyCidrRangeList, location_name: "ManagementCidrRanges"))
     ListAvailableManagementCidrRangesResult.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
     ListAvailableManagementCidrRangesResult.struct_class = Types::ListAvailableManagementCidrRangesResult
+
+    ListSupportedModelsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: Limit100, location_name: "MaxResults"))
+    ListSupportedModelsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListSupportedModelsRequest.struct_class = Types::ListSupportedModelsRequest
+
+    ListSupportedModelsResult.add_member(:model_summaries, Shapes::ShapeRef.new(shape: ModelSummaryList, required: true, location_name: "ModelSummaries"))
+    ListSupportedModelsResult.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListSupportedModelsResult.struct_class = Types::ListSupportedModelsResult
+
+    ListWorkspaceEnforcedPoliciesRequest.add_member(:owner, Shapes::ShapeRef.new(shape: ResourceOwnerType, location_name: "Owner"))
+    ListWorkspaceEnforcedPoliciesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: Limit100, location_name: "MaxResults"))
+    ListWorkspaceEnforcedPoliciesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListWorkspaceEnforcedPoliciesRequest.struct_class = Types::ListWorkspaceEnforcedPoliciesRequest
+
+    ListWorkspaceEnforcedPoliciesResult.add_member(:policy_summaries, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyListSummaryPage, required: true, location_name: "PolicySummaries"))
+    ListWorkspaceEnforcedPoliciesResult.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "NextToken"))
+    ListWorkspaceEnforcedPoliciesResult.struct_class = Types::ListWorkspaceEnforcedPoliciesResult
 
     LoginMessage.key = Shapes::ShapeRef.new(shape: ClientLocale)
     LoginMessage.value = Shapes::ShapeRef.new(shape: ClientLoginMessage)
@@ -1423,6 +2092,27 @@ module Aws::WorkSpaces
     MigrateWorkspaceResult.add_member(:source_workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, location_name: "SourceWorkspaceId"))
     MigrateWorkspaceResult.add_member(:target_workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, location_name: "TargetWorkspaceId"))
     MigrateWorkspaceResult.struct_class = Types::MigrateWorkspaceResult
+
+    Model.add_member(:model_id, Shapes::ShapeRef.new(shape: ModelId, required: true, location_name: "ModelId"))
+    Model.add_member(:name, Shapes::ShapeRef.new(shape: ModelName, required: true, location_name: "Name"))
+    Model.struct_class = Types::Model
+
+    ModelError.add_member(:model_id, Shapes::ShapeRef.new(shape: ModelId, required: true, location_name: "ModelId"))
+    ModelError.add_member(:error_code, Shapes::ShapeRef.new(shape: ModelErrorCode, required: true, location_name: "ErrorCode"))
+    ModelError.add_member(:message, Shapes::ShapeRef.new(shape: AgenticBatchErrorMessage, required: true, location_name: "Message"))
+    ModelError.struct_class = Types::ModelError
+
+    ModelErrorList.member = Shapes::ShapeRef.new(shape: ModelError)
+
+    ModelList.member = Shapes::ShapeRef.new(shape: Model)
+
+    ModelLookupIdList.member = Shapes::ShapeRef.new(shape: ModelId)
+
+    ModelSummary.add_member(:model_id, Shapes::ShapeRef.new(shape: ModelId, required: true, location_name: "ModelId"))
+    ModelSummary.add_member(:name, Shapes::ShapeRef.new(shape: ModelName, required: true, location_name: "Name"))
+    ModelSummary.struct_class = Types::ModelSummary
+
+    ModelSummaryList.member = Shapes::ShapeRef.new(shape: ModelSummary)
 
     ModificationState.add_member(:resource, Shapes::ShapeRef.new(shape: ModificationResourceEnum, location_name: "Resource"))
     ModificationState.add_member(:state, Shapes::ShapeRef.new(shape: ModificationStateEnum, location_name: "State"))
@@ -1504,6 +2194,8 @@ module Aws::WorkSpaces
     NetworkAccessConfiguration.add_member(:eni_id, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "EniId"))
     NetworkAccessConfiguration.struct_class = Types::NetworkAccessConfiguration
 
+    OAuthScopes.member = Shapes::ShapeRef.new(shape: OAuthScope)
+
     OperatingSystem.add_member(:type, Shapes::ShapeRef.new(shape: OperatingSystemType, location_name: "Type"))
     OperatingSystem.struct_class = Types::OperatingSystem
 
@@ -1525,6 +2217,9 @@ module Aws::WorkSpaces
     PendingCreateStandbyWorkspacesRequest.struct_class = Types::PendingCreateStandbyWorkspacesRequest
 
     PendingCreateStandbyWorkspacesRequestList.member = Shapes::ShapeRef.new(shape: PendingCreateStandbyWorkspacesRequest)
+
+    PolicyApplyFailedException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, location_name: "message"))
+    PolicyApplyFailedException.struct_class = Types::PolicyApplyFailedException
 
     ProtocolList.member = Shapes::ShapeRef.new(shape: Protocol)
 
@@ -1558,6 +2253,7 @@ module Aws::WorkSpaces
     RegisterWorkspaceDirectoryRequest.add_member(:workspace_directory_name, Shapes::ShapeRef.new(shape: WorkspaceDirectoryName, location_name: "WorkspaceDirectoryName"))
     RegisterWorkspaceDirectoryRequest.add_member(:workspace_directory_description, Shapes::ShapeRef.new(shape: WorkspaceDirectoryDescription, location_name: "WorkspaceDirectoryDescription"))
     RegisterWorkspaceDirectoryRequest.add_member(:user_identity_type, Shapes::ShapeRef.new(shape: UserIdentityType, location_name: "UserIdentityType"))
+    RegisterWorkspaceDirectoryRequest.add_member(:workspace_os_user_mode, Shapes::ShapeRef.new(shape: WorkspaceOSUserMode, location_name: "WorkspaceOsUserMode"))
     RegisterWorkspaceDirectoryRequest.add_member(:idc_instance_arn, Shapes::ShapeRef.new(shape: ARN, location_name: "IdcInstanceArn"))
     RegisterWorkspaceDirectoryRequest.add_member(:microsoft_entra_config, Shapes::ShapeRef.new(shape: MicrosoftEntraConfig, location_name: "MicrosoftEntraConfig"))
     RegisterWorkspaceDirectoryRequest.add_member(:workspace_type, Shapes::ShapeRef.new(shape: WorkspaceType, location_name: "WorkspaceType"))
@@ -1603,6 +2299,7 @@ module Aws::WorkSpaces
 
     ResourceNotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, location_name: "message"))
     ResourceNotFoundException.add_member(:resource_id, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "ResourceId"))
+    ResourceNotFoundException.add_member(:resource_type, Shapes::ShapeRef.new(shape: ExceptionResourceType, location_name: "ResourceType"))
     ResourceNotFoundException.struct_class = Types::ResourceNotFoundException
 
     ResourceUnavailableException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, location_name: "message"))
@@ -1633,7 +2330,16 @@ module Aws::WorkSpaces
     SelfservicePermissions.add_member(:change_compute_type, Shapes::ShapeRef.new(shape: ReconnectEnum, location_name: "ChangeComputeType"))
     SelfservicePermissions.add_member(:switch_running_mode, Shapes::ShapeRef.new(shape: ReconnectEnum, location_name: "SwitchRunningMode"))
     SelfservicePermissions.add_member(:rebuild_workspace, Shapes::ShapeRef.new(shape: ReconnectEnum, location_name: "RebuildWorkspace"))
+    SelfservicePermissions.add_member(:nested_virtualization, Shapes::ShapeRef.new(shape: ReconnectEnum, location_name: "NestedVirtualization"))
+    SelfservicePermissions.add_member(:enable_end_user_advisor, Shapes::ShapeRef.new(shape: ReconnectEnum, location_name: "EnableEndUserAdvisor"))
     SelfservicePermissions.struct_class = Types::SelfservicePermissions
+
+    ServiceQuotaExceededException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, required: true, location_name: "message"))
+    ServiceQuotaExceededException.add_member(:resource_id, Shapes::ShapeRef.new(shape: ExceptionResourceId, location_name: "ResourceId"))
+    ServiceQuotaExceededException.add_member(:resource_type, Shapes::ShapeRef.new(shape: ExceptionResourceType, location_name: "ResourceType"))
+    ServiceQuotaExceededException.add_member(:service_code, Shapes::ShapeRef.new(shape: ExceptionServiceCode, location_name: "ServiceCode"))
+    ServiceQuotaExceededException.add_member(:quota_code, Shapes::ShapeRef.new(shape: ExceptionQuotaCode, location_name: "QuotaCode"))
+    ServiceQuotaExceededException.struct_class = Types::ServiceQuotaExceededException
 
     Snapshot.add_member(:snapshot_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "SnapshotTime"))
     Snapshot.struct_class = Types::Snapshot
@@ -1655,6 +2361,12 @@ module Aws::WorkSpaces
     StandbyWorkspacesProperties.struct_class = Types::StandbyWorkspacesProperties
 
     StandbyWorkspacesPropertiesList.member = Shapes::ShapeRef.new(shape: StandbyWorkspacesProperties)
+
+    StartAgenticAccountSetupRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: IdempotencyToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    StartAgenticAccountSetupRequest.struct_class = Types::StartAgenticAccountSetupRequest
+
+    StartAgenticAccountSetupResult.add_member(:agentic_account_setup, Shapes::ShapeRef.new(shape: AgenticAccountSetup, required: true, location_name: "AgenticAccountSetup"))
+    StartAgenticAccountSetupResult.struct_class = Types::StartAgenticAccountSetupResult
 
     StartRequest.add_member(:workspace_id, Shapes::ShapeRef.new(shape: WorkspaceId, location_name: "WorkspaceId"))
     StartRequest.struct_class = Types::StartRequest
@@ -1731,6 +2443,9 @@ module Aws::WorkSpaces
     TerminateWorkspacesResult.add_member(:failed_requests, Shapes::ShapeRef.new(shape: FailedTerminateWorkspaceRequests, location_name: "FailedRequests"))
     TerminateWorkspacesResult.struct_class = Types::TerminateWorkspacesResult
 
+    ThrottlingException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, location_name: "message"))
+    ThrottlingException.struct_class = Types::ThrottlingException
+
     TimeoutSettings.add_member(:disconnect_timeout_in_seconds, Shapes::ShapeRef.new(shape: DisconnectTimeoutInSeconds, location_name: "DisconnectTimeoutInSeconds"))
     TimeoutSettings.add_member(:idle_disconnect_timeout_in_seconds, Shapes::ShapeRef.new(shape: IdleDisconnectTimeoutInSeconds, location_name: "IdleDisconnectTimeoutInSeconds"))
     TimeoutSettings.add_member(:max_user_duration_in_seconds, Shapes::ShapeRef.new(shape: MaxUserDurationInSeconds, location_name: "MaxUserDurationInSeconds"))
@@ -1741,6 +2456,13 @@ module Aws::WorkSpaces
 
     UnsupportedWorkspaceConfigurationException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, location_name: "message"))
     UnsupportedWorkspaceConfigurationException.struct_class = Types::UnsupportedWorkspaceConfigurationException
+
+    UpdateAgenticConnectorActivationStatusRequest.add_member(:agentic_connector_id, Shapes::ShapeRef.new(shape: AgenticConnectorId, required: true, location_name: "AgenticConnectorId"))
+    UpdateAgenticConnectorActivationStatusRequest.add_member(:activation_status, Shapes::ShapeRef.new(shape: AgenticConnectorTargetActivationStatus, required: true, location_name: "ActivationStatus"))
+    UpdateAgenticConnectorActivationStatusRequest.struct_class = Types::UpdateAgenticConnectorActivationStatusRequest
+
+    UpdateAgenticConnectorActivationStatusResult.add_member(:agentic_connector, Shapes::ShapeRef.new(shape: AgenticConnector, required: true, location_name: "AgenticConnector"))
+    UpdateAgenticConnectorActivationStatusResult.struct_class = Types::UpdateAgenticConnectorActivationStatusResult
 
     UpdateConnectClientAddInRequest.add_member(:add_in_id, Shapes::ShapeRef.new(shape: AmazonUuid, required: true, location_name: "AddInId"))
     UpdateConnectClientAddInRequest.add_member(:resource_id, Shapes::ShapeRef.new(shape: DirectoryId, required: true, location_name: "ResourceId"))
@@ -1845,6 +2567,7 @@ module Aws::WorkSpaces
     Workspace.add_member(:related_workspaces, Shapes::ShapeRef.new(shape: RelatedWorkspaces, location_name: "RelatedWorkspaces"))
     Workspace.add_member(:data_replication_settings, Shapes::ShapeRef.new(shape: DataReplicationSettings, location_name: "DataReplicationSettings"))
     Workspace.add_member(:standby_workspaces_properties, Shapes::ShapeRef.new(shape: StandbyWorkspacesPropertiesList, location_name: "StandbyWorkspacesProperties"))
+    Workspace.add_member(:workspace_category, Shapes::ShapeRef.new(shape: WorkspaceCategory, location_name: "WorkspaceCategory"))
     Workspace.struct_class = Types::Workspace
 
     WorkspaceAccessProperties.add_member(:device_type_windows, Shapes::ShapeRef.new(shape: AccessPropertyValue, location_name: "DeviceTypeWindows"))
@@ -1858,6 +2581,28 @@ module Aws::WorkSpaces
     WorkspaceAccessProperties.add_member(:device_type_work_spaces_thin_client, Shapes::ShapeRef.new(shape: AccessPropertyValue, location_name: "DeviceTypeWorkSpacesThinClient"))
     WorkspaceAccessProperties.add_member(:access_endpoint_config, Shapes::ShapeRef.new(shape: AccessEndpointConfig, location_name: "AccessEndpointConfig"))
     WorkspaceAccessProperties.struct_class = Types::WorkspaceAccessProperties
+
+    WorkspaceAgentRuntime.add_member(:id, Shapes::ShapeRef.new(shape: AgentRuntimeId, required: true, location_name: "Id"))
+    WorkspaceAgentRuntime.add_member(:name, Shapes::ShapeRef.new(shape: AgentRuntimeName, required: true, location_name: "Name"))
+    WorkspaceAgentRuntime.struct_class = Types::WorkspaceAgentRuntime
+
+    WorkspaceAgenticConnector.add_member(:id, Shapes::ShapeRef.new(shape: AgenticConnectorId, required: true, location_name: "Id"))
+    WorkspaceAgenticConnector.add_member(:name, Shapes::ShapeRef.new(shape: AgenticConnectorName, required: true, location_name: "Name"))
+    WorkspaceAgenticConnector.struct_class = Types::WorkspaceAgenticConnector
+
+    WorkspaceAgenticConnectorIdList.member = Shapes::ShapeRef.new(shape: AgenticConnectorId)
+
+    WorkspaceAgenticConnectorList.member = Shapes::ShapeRef.new(shape: WorkspaceAgenticConnector)
+
+    WorkspaceAgenticContext.add_member(:id, Shapes::ShapeRef.new(shape: AgenticContextId, required: true, location_name: "Id"))
+    WorkspaceAgenticContext.add_member(:name, Shapes::ShapeRef.new(shape: AgenticContextName, required: true, location_name: "Name"))
+    WorkspaceAgenticContext.add_member(:context_type, Shapes::ShapeRef.new(shape: AgenticContextType, required: true, location_name: "ContextType"))
+    WorkspaceAgenticContext.add_member(:file_name, Shapes::ShapeRef.new(shape: ContextFileName, required: true, location_name: "FileName"))
+    WorkspaceAgenticContext.struct_class = Types::WorkspaceAgenticContext
+
+    WorkspaceAgenticContextIdList.member = Shapes::ShapeRef.new(shape: AgenticContextId)
+
+    WorkspaceAgenticContextList.member = Shapes::ShapeRef.new(shape: WorkspaceAgenticContext)
 
     WorkspaceBundle.add_member(:bundle_id, Shapes::ShapeRef.new(shape: BundleId, location_name: "BundleId"))
     WorkspaceBundle.add_member(:name, Shapes::ShapeRef.new(shape: NonEmptyString, location_name: "Name"))
@@ -1917,10 +2662,48 @@ module Aws::WorkSpaces
     WorkspaceDirectory.add_member(:idc_config, Shapes::ShapeRef.new(shape: IDCConfig, location_name: "IDCConfig"))
     WorkspaceDirectory.add_member(:active_directory_config, Shapes::ShapeRef.new(shape: ActiveDirectoryConfig, location_name: "ActiveDirectoryConfig"))
     WorkspaceDirectory.add_member(:streaming_properties, Shapes::ShapeRef.new(shape: StreamingProperties, location_name: "StreamingProperties"))
+    WorkspaceDirectory.add_member(:workspace_os_user_mode, Shapes::ShapeRef.new(shape: WorkspaceOSUserMode, location_name: "WorkspaceOsUserMode"))
     WorkspaceDirectory.add_member(:error_message, Shapes::ShapeRef.new(shape: Description, location_name: "ErrorMessage"))
     WorkspaceDirectory.struct_class = Types::WorkspaceDirectory
 
     WorkspaceDirectoryNameList.member = Shapes::ShapeRef.new(shape: WorkspaceDirectoryName)
+
+    WorkspaceEnforcedPolicy.add_member(:id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, required: true, location_name: "Id"))
+    WorkspaceEnforcedPolicy.add_member(:name, Shapes::ShapeRef.new(shape: EnforcedPolicyName, required: true, location_name: "Name"))
+    WorkspaceEnforcedPolicy.add_member(:policy_body, Shapes::ShapeRef.new(shape: EnforcedPolicyBody, required: true, location_name: "PolicyBody"))
+    WorkspaceEnforcedPolicy.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    WorkspaceEnforcedPolicy.add_member(:owner, Shapes::ShapeRef.new(shape: ResourceOwnerType, required: true, location_name: "Owner"))
+    WorkspaceEnforcedPolicy.struct_class = Types::WorkspaceEnforcedPolicy
+
+    WorkspaceEnforcedPolicyAssociation.add_member(:policy_id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, required: true, location_name: "PolicyId"))
+    WorkspaceEnforcedPolicyAssociation.add_member(:sync_status, Shapes::ShapeRef.new(shape: EnforcedPolicySyncStatus, location_name: "SyncStatus"))
+    WorkspaceEnforcedPolicyAssociation.add_member(:error_code, Shapes::ShapeRef.new(shape: EnforcedPolicyErrorCode, location_name: "ErrorCode"))
+    WorkspaceEnforcedPolicyAssociation.add_member(:error_message, Shapes::ShapeRef.new(shape: AgenticRuntimeErrorMessage, location_name: "ErrorMessage"))
+    WorkspaceEnforcedPolicyAssociation.struct_class = Types::WorkspaceEnforcedPolicyAssociation
+
+    WorkspaceEnforcedPolicyError.add_member(:policy_id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, required: true, location_name: "PolicyId"))
+    WorkspaceEnforcedPolicyError.add_member(:error_code, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyErrorCode, required: true, location_name: "ErrorCode"))
+    WorkspaceEnforcedPolicyError.add_member(:message, Shapes::ShapeRef.new(shape: AgenticBatchErrorMessage, required: true, location_name: "Message"))
+    WorkspaceEnforcedPolicyError.struct_class = Types::WorkspaceEnforcedPolicyError
+
+    WorkspaceEnforcedPolicyErrorList.member = Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyError)
+
+    WorkspaceEnforcedPolicyList.member = Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicy)
+
+    WorkspaceEnforcedPolicyListSummary.add_member(:id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, required: true, location_name: "Id"))
+    WorkspaceEnforcedPolicyListSummary.add_member(:name, Shapes::ShapeRef.new(shape: EnforcedPolicyName, required: true, location_name: "Name"))
+    WorkspaceEnforcedPolicyListSummary.add_member(:owner, Shapes::ShapeRef.new(shape: ResourceOwnerType, required: true, location_name: "Owner"))
+    WorkspaceEnforcedPolicyListSummary.struct_class = Types::WorkspaceEnforcedPolicyListSummary
+
+    WorkspaceEnforcedPolicyListSummaryPage.member = Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyListSummary)
+
+    WorkspaceEnforcedPolicyLookupIdList.member = Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId)
+
+    WorkspaceEnforcedPolicySummary.add_member(:id, Shapes::ShapeRef.new(shape: WorkspaceEnforcedPolicyId, required: true, location_name: "Id"))
+    WorkspaceEnforcedPolicySummary.add_member(:name, Shapes::ShapeRef.new(shape: EnforcedPolicyName, required: true, location_name: "Name"))
+    WorkspaceEnforcedPolicySummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "CreatedAt"))
+    WorkspaceEnforcedPolicySummary.add_member(:owner, Shapes::ShapeRef.new(shape: ResourceOwnerType, required: true, location_name: "Owner"))
+    WorkspaceEnforcedPolicySummary.struct_class = Types::WorkspaceEnforcedPolicySummary
 
     WorkspaceIdList.member = Shapes::ShapeRef.new(shape: WorkspaceId)
 
@@ -1944,6 +2727,14 @@ module Aws::WorkSpaces
 
     WorkspaceList.member = Shapes::ShapeRef.new(shape: Workspace)
 
+    WorkspaceModel.add_member(:id, Shapes::ShapeRef.new(shape: ModelId, required: true, location_name: "Id"))
+    WorkspaceModel.add_member(:name, Shapes::ShapeRef.new(shape: ModelName, required: true, location_name: "Name"))
+    WorkspaceModel.struct_class = Types::WorkspaceModel
+
+    WorkspaceModelIdList.member = Shapes::ShapeRef.new(shape: ModelId)
+
+    WorkspaceModelList.member = Shapes::ShapeRef.new(shape: WorkspaceModel)
+
     WorkspaceProperties.add_member(:running_mode, Shapes::ShapeRef.new(shape: RunningMode, location_name: "RunningMode"))
     WorkspaceProperties.add_member(:running_mode_auto_stop_timeout_in_minutes, Shapes::ShapeRef.new(shape: RunningModeAutoStopTimeoutInMinutes, location_name: "RunningModeAutoStopTimeoutInMinutes"))
     WorkspaceProperties.add_member(:root_volume_size_gib, Shapes::ShapeRef.new(shape: RootVolumeSizeGib, location_name: "RootVolumeSizeGib"))
@@ -1965,6 +2756,7 @@ module Aws::WorkSpaces
     WorkspaceRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
     WorkspaceRequest.add_member(:workspace_name, Shapes::ShapeRef.new(shape: WorkspaceName, location_name: "WorkspaceName"))
     WorkspaceRequest.add_member(:ipv_6_address, Shapes::ShapeRef.new(shape: Ipv6Address, location_name: "Ipv6Address"))
+    WorkspaceRequest.add_member(:agentic_persona_configuration_id, Shapes::ShapeRef.new(shape: AgenticPersonaConfigurationId, location_name: "AgenticPersonaConfigurationId"))
     WorkspaceRequest.struct_class = Types::WorkspaceRequest
 
     WorkspaceRequestList.member = Shapes::ShapeRef.new(shape: WorkspaceRequest)
@@ -2063,6 +2855,34 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
+      api.add_operation(:associate_account_models, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateAccountModels"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AssociateAccountModelsRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateAccountModelsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:associate_agent_enforced_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateAgentEnforcedPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AssociateAgentEnforcedPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateAgentEnforcedPolicyResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: PolicyApplyFailedException)
+      end)
+
       api.add_operation(:associate_connection_alias, Seahorse::Model::Operation.new.tap do |o|
         o.name = "AssociateConnectionAlias"
         o.http_method = "POST"
@@ -2091,6 +2911,34 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: OperationNotSupportedException)
       end)
 
+      api.add_operation(:associate_workspace_agentic_connectors, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateWorkspaceAgenticConnectors"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AssociateWorkspaceAgenticConnectorsRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateWorkspaceAgenticConnectorsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:associate_workspace_agentic_contexts, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateWorkspaceAgenticContexts"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AssociateWorkspaceAgenticContextsRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateWorkspaceAgenticContextsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:associate_workspace_application, Seahorse::Model::Operation.new.tap do |o|
         o.name = "AssociateWorkspaceApplication"
         o.http_method = "POST"
@@ -2109,6 +2957,34 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: IncompatibleApplicationsException)
       end)
 
+      api.add_operation(:associate_workspace_enforced_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateWorkspaceEnforcedPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AssociateWorkspaceEnforcedPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateWorkspaceEnforcedPolicyResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: PolicyApplyFailedException)
+      end)
+
+      api.add_operation(:associate_workspace_models, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "AssociateWorkspaceModels"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: AssociateWorkspaceModelsRequest)
+        o.output = Shapes::ShapeRef.new(shape: AssociateWorkspaceModelsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:authorize_ip_rules, Seahorse::Model::Operation.new.tap do |o|
         o.name = "AuthorizeIpRules"
         o.http_method = "POST"
@@ -2120,6 +2996,83 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: ResourceLimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidResourceStateException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:batch_get_agent_enforced_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "BatchGetAgentEnforcedPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: BatchGetAgentEnforcedPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: BatchGetAgentEnforcedPolicyResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:batch_get_agent_runtime, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "BatchGetAgentRuntime"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: BatchGetAgentRuntimeRequest)
+        o.output = Shapes::ShapeRef.new(shape: BatchGetAgentRuntimeResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:batch_get_agentic_connector, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "BatchGetAgenticConnector"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: BatchGetAgenticConnectorRequest)
+        o.output = Shapes::ShapeRef.new(shape: BatchGetAgenticConnectorResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:batch_get_agentic_context_metadata, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "BatchGetAgenticContextMetadata"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: BatchGetAgenticContextMetadataRequest)
+        o.output = Shapes::ShapeRef.new(shape: BatchGetAgenticContextMetadataResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:batch_get_agentic_persona_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "BatchGetAgenticPersonaConfiguration"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: BatchGetAgenticPersonaConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: BatchGetAgenticPersonaConfigurationResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:batch_get_model, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "BatchGetModel"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: BatchGetModelRequest)
+        o.output = Shapes::ShapeRef.new(shape: BatchGetModelResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:batch_get_workspace_enforced_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "BatchGetWorkspaceEnforcedPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: BatchGetWorkspaceEnforcedPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: BatchGetWorkspaceEnforcedPolicyResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:copy_workspace_image, Seahorse::Model::Operation.new.tap do |o|
@@ -2147,6 +3100,47 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:create_agent_enforced_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateAgentEnforcedPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateAgentEnforcedPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateAgentEnforcedPolicyResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:create_agentic_context, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateAgenticContext"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateAgenticContextRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateAgenticContextResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:create_agentic_persona_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateAgenticPersonaConfiguration"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateAgenticPersonaConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateAgenticPersonaConfigurationResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:create_connect_client_add_in, Seahorse::Model::Operation.new.tap do |o|
@@ -2242,6 +3236,19 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
+      api.add_operation(:create_workspace_enforced_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateWorkspaceEnforcedPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: CreateWorkspaceEnforcedPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateWorkspaceEnforcedPolicyResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:create_workspace_image, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateWorkspaceImage"
         o.http_method = "POST"
@@ -2292,6 +3299,45 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:delete_agent_enforced_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteAgentEnforcedPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteAgentEnforcedPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteAgentEnforcedPolicyResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:delete_agentic_context, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteAgenticContext"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteAgenticContextRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteAgenticContextResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:delete_agentic_persona_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteAgenticPersonaConfiguration"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteAgenticPersonaConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteAgenticPersonaConfigurationResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:delete_client_branding, Seahorse::Model::Operation.new.tap do |o|
@@ -2362,6 +3408,19 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceAssociatedException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:delete_workspace_enforced_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteWorkspaceEnforcedPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteWorkspaceEnforcedPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteWorkspaceEnforcedPolicyResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:delete_workspace_image, Seahorse::Model::Operation.new.tap do |o|
@@ -2683,6 +3742,18 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
+      api.add_operation(:disassociate_account_models, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisassociateAccountModels"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisassociateAccountModelsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisassociateAccountModelsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:disassociate_connection_alias, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DisassociateConnectionAlias"
         o.http_method = "POST"
@@ -2709,6 +3780,32 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: OperationNotSupportedException)
       end)
 
+      api.add_operation(:disassociate_workspace_agentic_connectors, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisassociateWorkspaceAgenticConnectors"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisassociateWorkspaceAgenticConnectorsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisassociateWorkspaceAgenticConnectorsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:disassociate_workspace_agentic_contexts, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisassociateWorkspaceAgenticContexts"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisassociateWorkspaceAgenticContextsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisassociateWorkspaceAgenticContextsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:disassociate_workspace_application, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DisassociateWorkspaceApplication"
         o.http_method = "POST"
@@ -2722,6 +3819,19 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
       end)
 
+      api.add_operation(:disassociate_workspace_models, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisassociateWorkspaceModels"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisassociateWorkspaceModelsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisassociateWorkspaceModelsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:get_account_link, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetAccountLink"
         o.http_method = "POST"
@@ -2732,6 +3842,40 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_agentic_account_setup, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetAgenticAccountSetup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetAgenticAccountSetupRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetAgenticAccountSetupResult)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:get_agentic_context, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetAgenticContext"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetAgenticContextRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetAgenticContextResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
+      api.add_operation(:get_agentic_workspace_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetAgenticWorkspaceConfiguration"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetAgenticWorkspaceConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetAgenticWorkspaceConfigurationResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:import_client_branding, Seahorse::Model::Operation.new.tap do |o|
@@ -2791,6 +3935,91 @@ module Aws::WorkSpaces
         )
       end)
 
+      api.add_operation(:list_account_models, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListAccountModels"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListAccountModelsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListAccountModelsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_agent_enforced_policies, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListAgentEnforcedPolicies"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListAgentEnforcedPoliciesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListAgentEnforcedPoliciesResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_agentic_connectors, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListAgenticConnectors"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListAgenticConnectorsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListAgenticConnectorsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_agentic_contexts, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListAgenticContexts"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListAgenticContextsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListAgenticContextsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_agentic_persona_configurations, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListAgenticPersonaConfigurations"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListAgenticPersonaConfigurationsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListAgenticPersonaConfigurationsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_available_management_cidr_ranges, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListAvailableManagementCidrRanges"
         o.http_method = "POST"
@@ -2799,6 +4028,40 @@ module Aws::WorkSpaces
         o.output = Shapes::ShapeRef.new(shape: ListAvailableManagementCidrRangesResult)
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValuesException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:list_supported_models, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListSupportedModels"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListSupportedModelsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListSupportedModelsResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_workspace_enforced_policies, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListWorkspaceEnforcedPolicies"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ListWorkspaceEnforcedPoliciesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListWorkspaceEnforcedPoliciesResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
       end)
 
       api.add_operation(:migrate_workspace, Seahorse::Model::Operation.new.tap do |o|
@@ -3023,6 +4286,17 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
+      api.add_operation(:start_agentic_account_setup, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "StartAgenticAccountSetup"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: StartAgenticAccountSetupRequest)
+        o.output = Shapes::ShapeRef.new(shape: StartAgenticAccountSetupResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:start_workspaces, Seahorse::Model::Operation.new.tap do |o|
         o.name = "StartWorkspaces"
         o.http_method = "POST"
@@ -3099,6 +4373,20 @@ module Aws::WorkSpaces
         o.errors << Shapes::ShapeRef.new(shape: OperationNotSupportedException)
         o.errors << Shapes::ShapeRef.new(shape: OperationInProgressException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:update_agentic_connector_activation_status, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateAgenticConnectorActivationStatus"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: UpdateAgenticConnectorActivationStatusRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateAgenticConnectorActivationStatusResult)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:update_connect_client_add_in, Seahorse::Model::Operation.new.tap do |o|

@@ -482,6 +482,424 @@ module Aws::CloudWatchOmni
 
     # @!group API Operations
 
+    # Returns the current measurements of up to 50 SLOs in one space: state,
+    # attainment, error budget consumed, burn rate over one recent window,
+    # and the estimated time the budget runs out.
+    #
+    # GetOmniSlo and ListOmniSlos report the measurement taken when the
+    # state last changed; this operation reports it as of now. Each
+    # requested SLO appears exactly once, in reports or in errors. An SLO
+    # that does not exist in the space is a NOT\_FOUND entry in errors, not
+    # a failure of the call.
+    #
+    # @option params [required, String] :space_id
+    #   The unique ID of the space that owns the SLOs.
+    #
+    # @option params [required, Array<String>] :slo_ids
+    #   The SLOs to report on: 1 to 50 identifiers, each at most once.
+    #
+    # @option params [Types::SloReportBurnRateInput] :burn_rate
+    #   The burn-rate window. Omitted means a 60-minute window.
+    #
+    # @return [Types::BatchGetOmniSloReportOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetOmniSloReportOutput#reports #reports} => Array&lt;Types::SloReport&gt;
+    #   * {Types::BatchGetOmniSloReportOutput#errors #errors} => Array&lt;Types::SloReportError&gt;
+    #
+    #
+    # @example Example: Report on several SLOs
+    #
+    #   # The following example reports on three SLOs with a 60-minute burn-rate window. Every report carries the same measuredAt.
+    #   # The first SLO is spending its error budget 2.4 times faster than the pace that would use it up over its 30-day window,
+    #   # and estimatedExhaustionTime is when the remaining budget runs out at that rate. The second is in the NODATA state, so
+    #   # its report has the state and measuredAt but no figures. The third does not exist in the space, so it appears in errors
+    #   # instead of failing the request. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.batch_get_omni_slo_report({
+    #     burn_rate: {
+    #       window_minutes: 60, 
+    #     }, 
+    #     slo_ids: [
+    #       "9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #       "5e4d3c2b1a0f49e8d7c6b5a4f3e2d1c0", 
+    #       "0123456789abcdef0123456789abcdef", 
+    #     ], 
+    #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     errors: [
+    #       {
+    #         error_code: "NOT_FOUND", 
+    #         message: "The SLO does not exist in this space.", 
+    #         slo_id: "0123456789abcdef0123456789abcdef", 
+    #       }, 
+    #     ], 
+    #     reports: [
+    #       {
+    #         attainment: 99.922, 
+    #         burn_rate: {
+    #           value: 2.4, 
+    #           estimated_exhaustion_time: Time.parse("2026-11-19T04:00:00Z"), 
+    #           window_minutes: 60, 
+    #         }, 
+    #         error_budget_consumed_ratio: 0.78, 
+    #         measured_at: Time.parse("2026-11-16T10:00:00Z"), 
+    #         slo_id: "9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #         state: {
+    #           value: "WARNING", 
+    #           transitioned_at: Time.parse("2026-11-15T21:04:00Z"), 
+    #         }, 
+    #       }, 
+    #       {
+    #         measured_at: Time.parse("2026-11-16T10:00:00Z"), 
+    #         slo_id: "5e4d3c2b1a0f49e8d7c6b5a4f3e2d1c0", 
+    #         state: {
+    #           value: "NODATA", 
+    #           no_data_reason: "NO_SLI_DATA", 
+    #           transitioned_at: Time.parse("2026-11-16T00:12:00Z"), 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_omni_slo_report({
+    #     space_id: "SpaceId", # required
+    #     slo_ids: ["SloId"], # required
+    #     burn_rate: {
+    #       window_minutes: 1,
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.reports #=> Array
+    #   resp.reports[0].slo_id #=> String
+    #   resp.reports[0].state.value #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
+    #   resp.reports[0].state.no_data_reason #=> String
+    #   resp.reports[0].state.transitioned_at #=> Time
+    #   resp.reports[0].measured_at #=> Time
+    #   resp.reports[0].attainment #=> Float
+    #   resp.reports[0].error_budget_consumed_ratio #=> Float
+    #   resp.reports[0].burn_rate.window_minutes #=> Integer
+    #   resp.reports[0].burn_rate.value #=> Float
+    #   resp.reports[0].burn_rate.estimated_exhaustion_time #=> Time
+    #   resp.errors #=> Array
+    #   resp.errors[0].slo_id #=> String
+    #   resp.errors[0].error_code #=> String, one of "NOT_FOUND"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/BatchGetOmniSloReport AWS API Documentation
+    #
+    # @overload batch_get_omni_slo_report(params = {})
+    # @param [Hash] params ({})
+    def batch_get_omni_slo_report(params = {}, options = {})
+      req = build_request(:batch_get_omni_slo_report, params)
+      req.send_request(options)
+    end
+
+    # Completes a run that is reported from the caller's code.
+    #
+    # Call this after reporting the run's cases with
+    # PutExperimentRunResults. The run's status becomes COMPLETED, and the
+    # service computes its summary and, when it has a rule, its verdict.
+    # Cases that were never reported count as not run. The run record is
+    # written to the run's log stream in the experiment's results log
+    # group.
+    #
+    # After the run ends, PutExperimentRunResults calls for it fail with a
+    # ConflictException (RUN\_TERMINAL).
+    #
+    # @option params [required, String] :experiment_id
+    #   The ID of the experiment the run belongs to.
+    #
+    # @option params [required, String] :run_id
+    #   The ID of the run to complete.
+    #
+    # @return [Types::CompleteExperimentRunOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CompleteExperimentRunOutput#run #run} => Types::ExperimentRunDetails
+    #
+    #
+    # @example Example: Complete a reported run
+    #
+    #   # The following example completes a run reported from the caller's code whose 50 cases were all reported. The run has a
+    #   # rule, so it gets a verdict. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.complete_experiment_run({
+    #     experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #     run_id: "ci-build-4821", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     run: {
+    #       case_records_written: 50, 
+    #       checks: [
+    #         {
+    #           bound: {
+    #             min: 0.9, 
+    #           }, 
+    #           decisive: false, 
+    #           metric: {
+    #             pass_rate: {
+    #             }, 
+    #           }, 
+    #           observed: 0.94, 
+    #           passed: true, 
+    #         }, 
+    #         {
+    #           bound: {
+    #             max: 0.05, 
+    #           }, 
+    #           decisive: false, 
+    #           metric: {
+    #             not_scored_rate: {
+    #             }, 
+    #           }, 
+    #           observed: 0.0, 
+    #           passed: true, 
+    #         }, 
+    #       ], 
+    #       completed_at: Time.parse("2026-11-10T15:18:37Z"), 
+    #       created_at: Time.parse("2026-11-10T15:02:10Z"), 
+    #       dataset: {
+    #         name: "support-faq.jsonl", 
+    #         case_count: 50, 
+    #         source: "FILE", 
+    #       }, 
+    #       evaluators: [
+    #         {
+    #           evaluator_id: "Builtin.Helpfulness", 
+    #           rating_scale: "NUMERIC", 
+    #         }, 
+    #       ], 
+    #       experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #       metrics: [
+    #         {
+    #           average: 0.86, 
+    #           evaluator_id: "Builtin.Helpfulness", 
+    #           max: 1.0, 
+    #           min: 0.52, 
+    #           passed_count: 47, 
+    #           scored_count: 50, 
+    #         }, 
+    #       ], 
+    #       producer: {
+    #         version: "1.4.0", 
+    #         name: "release-eval-harness", 
+    #         external_id: "4821", 
+    #         kind: "CUSTOM", 
+    #       }, 
+    #       producer_principal: "arn:aws:iam::123456789012:role/ReleaseAutomation", 
+    #       role: "TARGET", 
+    #       rule: {
+    #         name: "release-gate", 
+    #         case_criteria: [
+    #           {
+    #             evaluator: {
+    #               evaluator_id: "Builtin.Helpfulness", 
+    #               threshold: {
+    #                 min_score: 0.7, 
+    #               }, 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         content_hash: "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9", 
+    #         gates: [
+    #           {
+    #             bound: {
+    #               min: 0.9, 
+    #             }, 
+    #             metric: {
+    #               pass_rate: {
+    #               }, 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         source: "FILE", 
+    #       }, 
+    #       run_id: "ci-build-4821", 
+    #       source: "REPORTED", 
+    #       started_at: Time.parse("2026-11-10T15:02:10Z"), 
+    #       status: "COMPLETED", 
+    #       summary: {
+    #         cases_done: 50, 
+    #         cases_reported: 50, 
+    #         cases_total: 50, 
+    #         completed: 0, 
+    #         failed: 3, 
+    #         not_run: 0, 
+    #         not_scored: 0, 
+    #         not_scored_rate: 0.0, 
+    #         pass_rate: 0.94, 
+    #         passed: 47, 
+    #         target_error: 0, 
+    #         timed_out: 0, 
+    #       }, 
+    #       target: {
+    #         agent_core_runtime: {
+    #           version: "7", 
+    #           endpoint_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production", 
+    #         }, 
+    #       }, 
+    #       updated_at: Time.parse("2026-11-10T15:18:37Z"), 
+    #       verdict: "PASSED", 
+    #       verdict_reason: "pass rate 94% (required 90%)", 
+    #       verdict_reason_code: "PASSED", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.complete_experiment_run({
+    #     experiment_id: "ExperimentId", # required
+    #     run_id: "ExperimentRunId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.run.experiment_id #=> String
+    #   resp.run.run_id #=> String
+    #   resp.run.source #=> String, one of "REPORTED", "HOSTED"
+    #   resp.run.status #=> String, one of "RUNNING", "STOPPING", "COMPLETED", "DID_NOT_FINISH"
+    #   resp.run.status_reason #=> String, one of "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "RESULTS_WRITE_FAILED"
+    #   resp.run.status_detail #=> String
+    #   resp.run.producer.kind #=> String, one of "SDK", "CUSTOM"
+    #   resp.run.producer.name #=> String
+    #   resp.run.producer.version #=> String
+    #   resp.run.producer.external_id #=> String
+    #   resp.run.producer_principal #=> String
+    #   resp.run.target.agent_core_runtime.endpoint_arn #=> String
+    #   resp.run.target.agent_core_runtime.request_template #=> String
+    #   resp.run.target.agent_core_runtime.version #=> String
+    #   resp.run.target.https_endpoint.url #=> String
+    #   resp.run.target.https_endpoint.version #=> String
+    #   resp.run.target.custom.version #=> String
+    #   resp.run.target.custom.endpoint #=> String
+    #   resp.run.control.target.agent_core_runtime.endpoint_arn #=> String
+    #   resp.run.control.target.agent_core_runtime.request_template #=> String
+    #   resp.run.control.target.agent_core_runtime.version #=> String
+    #   resp.run.control.target.https_endpoint.url #=> String
+    #   resp.run.control.target.https_endpoint.version #=> String
+    #   resp.run.control.target.custom.version #=> String
+    #   resp.run.control.target.custom.endpoint #=> String
+    #   resp.run.control.run_id #=> String
+    #   resp.run.control.latest_passed.endpoint_arn #=> String
+    #   resp.run.control_run_id #=> String
+    #   resp.run.role #=> String, one of "TARGET", "CONTROL"
+    #   resp.run.target_run_id #=> String
+    #   resp.run.dataset.source #=> String, one of "AGENTCORE", "FILE", "OTHER"
+    #   resp.run.dataset.id #=> String
+    #   resp.run.dataset.name #=> String
+    #   resp.run.dataset.version #=> String
+    #   resp.run.dataset.case_count #=> Integer
+    #   resp.run.dataset.content_hash #=> String
+    #   resp.run.evaluators #=> Array
+    #   resp.run.evaluators[0].evaluator_id #=> String
+    #   resp.run.evaluators[0].rating_scale #=> String, one of "NUMERIC", "CATEGORICAL"
+    #   resp.run.evaluators[0].score_direction #=> String, one of "HIGHER_IS_BETTER", "LOWER_IS_BETTER"
+    #   resp.run.rule.source #=> String, one of "FILE", "INLINE"
+    #   resp.run.rule.name #=> String
+    #   resp.run.rule.case_criteria #=> Array
+    #   resp.run.rule.case_criteria[0].evaluator.evaluator_id #=> String
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.min_score #=> Float
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.max_score #=> Float
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.pass_labels #=> Array
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.pass_labels[0] #=> String
+    #   resp.run.rule.gates #=> Array
+    #   resp.run.rule.gates[0].metric.evaluator_average.evaluator_id #=> String
+    #   resp.run.rule.gates[0].bound.min #=> Float
+    #   resp.run.rule.gates[0].bound.max #=> Float
+    #   resp.run.rule.gates[0].bound.vs_control.min_delta #=> Float
+    #   resp.run.rule.gates[0].bound.vs_control.mode #=> String, one of "ABSOLUTE", "RATIO"
+    #   resp.run.rule.content_hash #=> String
+    #   resp.run.metadata #=> Hash
+    #   resp.run.metadata["RunMetadataMapKeyString"] #=> String
+    #   resp.run.description #=> String
+    #   resp.run.trace_stats.status #=> String, one of "PENDING", "AVAILABLE", "UNAVAILABLE"
+    #   resp.run.trace_stats.status_reason #=> String, one of "NO_TRACES", "SPANS_NOT_FOUND", "ACCESS_DENIED", "SCAN_LIMIT", "QUERY_FAILED", "INTERNAL_ERROR"
+    #   resp.run.trace_stats.cases_read #=> Integer
+    #   resp.run.trace_stats.sampled #=> Boolean
+    #   resp.run.trace_stats.cases_with_spans #=> Integer
+    #   resp.run.trace_stats.attributes #=> Array
+    #   resp.run.trace_stats.attributes[0].name #=> String, one of "MODEL", "TOOL_NAME", "SYSTEM_INSTRUCTIONS"
+    #   resp.run.trace_stats.attributes[0].version #=> Integer
+    #   resp.run.trace_stats.attributes[0].distinct #=> Integer
+    #   resp.run.trace_stats.attributes[0].values_hash #=> String
+    #   resp.run.trace_stats.attributes[0].values #=> Array
+    #   resp.run.trace_stats.attributes[0].values[0].value #=> String
+    #   resp.run.trace_stats.attributes[0].values[0].cases #=> Integer
+    #   resp.run.trace_stats.metrics #=> Array
+    #   resp.run.trace_stats.metrics[0].name #=> String, one of "MODEL_CALLS", "TOOL_CALLS", "INPUT_TOKENS", "OUTPUT_TOKENS", "TURN_LATENCY_MS", "FAILED"
+    #   resp.run.trace_stats.metrics[0].version #=> Integer
+    #   resp.run.trace_stats.metrics[0].count #=> Integer
+    #   resp.run.trace_stats.metrics[0].mean #=> Float
+    #   resp.run.trace_stats.metrics[0].p50 #=> Float
+    #   resp.run.trace_stats.metrics[0].p90 #=> Float
+    #   resp.run.trace_stats.computed_at #=> Time
+    #   resp.run.batch_evaluation.batch_evaluation_arn #=> String
+    #   resp.run.batch_evaluation.total_sessions #=> Integer
+    #   resp.run.batch_evaluation.sessions_completed #=> Integer
+    #   resp.run.batch_evaluation.sessions_in_progress #=> Integer
+    #   resp.run.batch_evaluation.sessions_failed #=> Integer
+    #   resp.run.batch_evaluation.sessions_ignored #=> Integer
+    #   resp.run.summary.cases_total #=> Integer
+    #   resp.run.summary.cases_reported #=> Integer
+    #   resp.run.summary.cases_done #=> Integer
+    #   resp.run.summary.passed #=> Integer
+    #   resp.run.summary.failed #=> Integer
+    #   resp.run.summary.completed #=> Integer
+    #   resp.run.summary.target_error #=> Integer
+    #   resp.run.summary.timed_out #=> Integer
+    #   resp.run.summary.not_scored #=> Integer
+    #   resp.run.summary.not_run #=> Integer
+    #   resp.run.summary.pass_rate #=> Float
+    #   resp.run.summary.not_scored_rate #=> Float
+    #   resp.run.metrics #=> Array
+    #   resp.run.metrics[0].evaluator_id #=> String
+    #   resp.run.metrics[0].average #=> Float
+    #   resp.run.metrics[0].min #=> Float
+    #   resp.run.metrics[0].max #=> Float
+    #   resp.run.metrics[0].label_counts #=> Hash
+    #   resp.run.metrics[0].label_counts["LabelCountMapKeyString"] #=> Integer
+    #   resp.run.metrics[0].scored_count #=> Integer
+    #   resp.run.metrics[0].passed_count #=> Integer
+    #   resp.run.case_records_written #=> Integer
+    #   resp.run.verdict #=> String, one of "PASSED", "FAILED", "DID_NOT_FINISH"
+    #   resp.run.verdict_reason_code #=> String, one of "PASSED", "NOT_SCORED_RATE_ABOVE_MAX", "PASS_RATE_BELOW_MIN", "AVERAGE_BELOW_MIN", "AVERAGE_ABOVE_MAX", "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "BELOW_CONTROL", "REGRESSED_CASES_ABOVE_MAX", "FIXED_CASES_BELOW_MIN", "UNPAIRED_CASE_RATE_ABOVE_MAX", "SCORE_REGRESSED", "CONTROL_DID_NOT_FINISH", "RESULTS_WRITE_FAILED"
+    #   resp.run.verdict_reason #=> String
+    #   resp.run.checks #=> Array
+    #   resp.run.checks[0].metric.evaluator_average.evaluator_id #=> String
+    #   resp.run.checks[0].bound.min #=> Float
+    #   resp.run.checks[0].bound.max #=> Float
+    #   resp.run.checks[0].bound.vs_control.min_delta #=> Float
+    #   resp.run.checks[0].bound.vs_control.mode #=> String, one of "ABSOLUTE", "RATIO"
+    #   resp.run.checks[0].observed #=> Float
+    #   resp.run.checks[0].control_observed #=> Float
+    #   resp.run.checks[0].delta #=> Float
+    #   resp.run.checks[0].passed #=> Boolean
+    #   resp.run.checks[0].decisive #=> Boolean
+    #   resp.run.checks[0].observed_by_evaluator #=> Array
+    #   resp.run.checks[0].observed_by_evaluator[0].evaluator_id #=> String
+    #   resp.run.checks[0].observed_by_evaluator[0].count #=> Integer
+    #   resp.run.created_at #=> Time
+    #   resp.run.started_at #=> Time
+    #   resp.run.completed_at #=> Time
+    #   resp.run.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CompleteExperimentRun AWS API Documentation
+    #
+    # @overload complete_experiment_run(params = {})
+    # @param [Hash] params ({})
+    def complete_experiment_run(params = {}, options = {})
+      req = build_request(:complete_experiment_run, params)
+      req.send_request(options)
+    end
+
     # Creates an AccessGrant that authorizes a principal to perform a set of
     # actions on resources in a space.
     #
@@ -604,7 +1022,7 @@ module Aws::CloudWatchOmni
     #     space_id: "SpaceId", # required
     #     name: "CreateAccessGrantInputNameString", # required
     #     principal: { # required
-    #       principal_type: "IDC_USER", # required, accepts IDC_USER, IDC_GROUP, IAM_USER, IAM_ROLE, IAM_ROOT, ACCESS_PROFILE, ALERT, AGENT
+    #       principal_type: "IDC_USER", # required, accepts IDC_USER, IDC_GROUP, IAM_USER, IAM_ROLE, IAM_ROOT, ACCESS_PROFILE, ALERT, AGENT, SLO
     #       principal_id: "PrincipalId",
     #       principal_attributes: [
     #         {
@@ -654,7 +1072,7 @@ module Aws::CloudWatchOmni
     #   resp.access_grant.name #=> String
     #   resp.access_grant.account_id #=> String
     #   resp.access_grant.domain_id #=> String
-    #   resp.access_grant.principal.principal_type #=> String, one of "IDC_USER", "IDC_GROUP", "IAM_USER", "IAM_ROLE", "IAM_ROOT", "ACCESS_PROFILE", "ALERT", "AGENT"
+    #   resp.access_grant.principal.principal_type #=> String, one of "IDC_USER", "IDC_GROUP", "IAM_USER", "IAM_ROLE", "IAM_ROOT", "ACCESS_PROFILE", "ALERT", "AGENT", "SLO"
     #   resp.access_grant.principal.principal_id #=> String
     #   resp.access_grant.principal.principal_attributes #=> Array
     #   resp.access_grant.principal.principal_attributes[0].key #=> String
@@ -1155,6 +1573,29 @@ module Aws::CloudWatchOmni
     #           treat_as: "OK", # required, accepts OK, WARNING, CRITICAL, NODATA
     #         },
     #       },
+    #       slo_rule: {
+    #         slo_id: "SloId",
+    #         condition: {
+    #           burn_rate: {
+    #             window_minutes: 1, # required
+    #             short_window_minutes: 1,
+    #             warning_threshold: 1.0,
+    #             critical_threshold: 1.0,
+    #           },
+    #           error_budget: {
+    #             warning_threshold: 1.0,
+    #             critical_threshold: 1.0,
+    #           },
+    #         },
+    #         evaluation: {
+    #           interval_seconds: 1, # required
+    #           pending_duration_seconds: 1,
+    #           recovery_duration_seconds: 1,
+    #         },
+    #         no_data: {
+    #           treat_as: "OK", # required, accepts OK, WARNING, CRITICAL, NODATA
+    #         },
+    #       },
     #     },
     #     notifications_enabled: false,
     #     tags: {
@@ -1166,7 +1607,7 @@ module Aws::CloudWatchOmni
     #           state_values: ["OK"], # accepts OK, WARNING, CRITICAL, NODATA
     #         },
     #         target: { # required
-    #           type: "sns", # required, accepts sns, slack, pagerduty
+    #           type: "sns", # required, accepts sns, slack, pagerduty, investigation
     #           arn: "NotificationTargetArnString", # required
     #           metadata: {
     #             "NotificationTargetMetadataMapKeyString" => "NotificationTargetMetadataMapValueString",
@@ -1197,6 +1638,17 @@ module Aws::CloudWatchOmni
     #   resp.alert.rule.telemetry_rule.evaluation.pending_duration_seconds #=> Integer
     #   resp.alert.rule.telemetry_rule.evaluation.recovery_duration_seconds #=> Integer
     #   resp.alert.rule.telemetry_rule.no_data.treat_as #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
+    #   resp.alert.rule.slo_rule.slo_id #=> String
+    #   resp.alert.rule.slo_rule.condition.burn_rate.window_minutes #=> Integer
+    #   resp.alert.rule.slo_rule.condition.burn_rate.short_window_minutes #=> Integer
+    #   resp.alert.rule.slo_rule.condition.burn_rate.warning_threshold #=> Float
+    #   resp.alert.rule.slo_rule.condition.burn_rate.critical_threshold #=> Float
+    #   resp.alert.rule.slo_rule.condition.error_budget.warning_threshold #=> Float
+    #   resp.alert.rule.slo_rule.condition.error_budget.critical_threshold #=> Float
+    #   resp.alert.rule.slo_rule.evaluation.interval_seconds #=> Integer
+    #   resp.alert.rule.slo_rule.evaluation.pending_duration_seconds #=> Integer
+    #   resp.alert.rule.slo_rule.evaluation.recovery_duration_seconds #=> Integer
+    #   resp.alert.rule.slo_rule.no_data.treat_as #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
     #   resp.alert.notification_status #=> String, one of "ENABLED", "DISABLED"
     #   resp.alert.state.value #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
     #   resp.alert.state.transitioned_at #=> Time
@@ -1206,7 +1658,7 @@ module Aws::CloudWatchOmni
     #   resp.alert.notification_rules #=> Array
     #   resp.alert.notification_rules[0].trigger.state_values #=> Array
     #   resp.alert.notification_rules[0].trigger.state_values[0] #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
-    #   resp.alert.notification_rules[0].target.type #=> String, one of "sns", "slack", "pagerduty"
+    #   resp.alert.notification_rules[0].target.type #=> String, one of "sns", "slack", "pagerduty", "investigation"
     #   resp.alert.notification_rules[0].target.arn #=> String
     #   resp.alert.notification_rules[0].target.metadata #=> Hash
     #   resp.alert.notification_rules[0].target.metadata["NotificationTargetMetadataMapKeyString"] #=> String
@@ -1310,6 +1762,9 @@ module Aws::CloudWatchOmni
     #     identity_provider_configuration: {
     #       identity_center_configuration: {
     #         identity_center_instance_arn: "IdentityCenterInstanceArn",
+    #         cross_region_configuration: {
+    #           enabled: false, # required
+    #         },
     #       },
     #     },
     #     tags: {
@@ -1326,6 +1781,7 @@ module Aws::CloudWatchOmni
     #   resp.domain.identity_providers #=> Array
     #   resp.domain.identity_providers[0] #=> String, one of "IAM", "IDC"
     #   resp.domain.identity_provider_configuration.identity_center_configuration.identity_center_instance_arn #=> String
+    #   resp.domain.identity_provider_configuration.identity_center_configuration.cross_region_configuration.enabled #=> Boolean
     #   resp.domain.domain_endpoint_url #=> String
     #   resp.domain.custom_endpoint_urls #=> Array
     #   resp.domain.custom_endpoint_urls[0] #=> String
@@ -1555,6 +2011,9 @@ module Aws::CloudWatchOmni
     #     identity_provider_configuration: {
     #       identity_center_configuration: {
     #         identity_center_instance_arn: "IdentityCenterInstanceArn",
+    #         cross_region_configuration: {
+    #           enabled: false, # required
+    #         },
     #       },
     #     },
     #     domain_access_role_arn: "IamRoleArn", # required
@@ -1577,6 +2036,7 @@ module Aws::CloudWatchOmni
     #   resp.organization_domain.identity_providers #=> Array
     #   resp.organization_domain.identity_providers[0] #=> String, one of "IAM", "IDC"
     #   resp.organization_domain.identity_provider_configuration.identity_center_configuration.identity_center_instance_arn #=> String
+    #   resp.organization_domain.identity_provider_configuration.identity_center_configuration.cross_region_configuration.enabled #=> Boolean
     #   resp.organization_domain.identity_center_application_arn #=> String
     #   resp.organization_domain.region #=> String
     #   resp.organization_domain.status #=> String, one of "ACTIVE"
@@ -1590,6 +2050,233 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def create_domain_for_organization(params = {}, options = {})
       req = build_request(:create_domain_for_organization, params)
+      req.send_request(options)
+    end
+
+    # Creates an experiment.
+    #
+    # An experiment defines the target its runs are tested against and the
+    # configuration for its type; each run specifies the dataset it tests
+    # and the evaluators it is scored with. The name, description, and
+    # configuration can be changed later, but the target and type cannot.
+    #
+    # Use GetExperiment to retrieve the experiment, ListExperiments to
+    # enumerate experiments, UpdateExperiment to modify it, and
+    # DeleteExperiment to remove it.
+    #
+    # @option params [String] :client_token
+    #   Idempotency token for safe retries. Repeated requests with the same
+    #   token return the original result instead of creating a second
+    #   experiment.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [String] :name
+    #   The name of the experiment.
+    #
+    # @option params [String] :description
+    #   An optional description of the experiment. Up to 1,024 characters,
+    #   with no control characters.
+    #
+    # @option params [required, Types::ExperimentTarget] :target
+    #   The target that the experiment tests, including its service name,
+    #   environment, and definition. Cannot be changed after the experiment is
+    #   created.
+    #
+    # @option params [required, String] :experiment_type
+    #   The type of the experiment. Cannot be changed after the experiment is
+    #   created.
+    #
+    # @option params [required, Types::ExperimentConfig] :experiment_config
+    #   The configuration for the experiment's type. Its member must match
+    #   experimentType: a DATASET experiment takes experimentConfig.dataset.
+    #   The caller must have iam:PassRole on the execution role, the role must
+    #   be assumable, and the results log group must exist and use the
+    #   Standard log class.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   The tags to associate with the experiment. Tag keys that begin with
+    #   the reserved `aws:` prefix are rejected with a ValidationException.
+    #
+    # @return [Types::CreateExperimentOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateExperimentOutput#experiment #experiment} => Types::ExperimentDetails
+    #
+    #
+    # @example Example: Create a DATASET experiment for an AgentCore Runtime agent
+    #
+    #   # The following example creates a DATASET experiment that tests an AgentCore Runtime agent. Its runs write their records
+    #   # to the results log group using the execution role. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.create_experiment({
+    #     name: "Travel agent regression suite", 
+    #     client_token: "3f1b2c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d", 
+    #     description: "Checks booking accuracy before each release.", 
+    #     experiment_config: {
+    #       dataset: {
+    #         execution_role_arn: "arn:aws:iam::123456789012:role/ExperimentExecutionRole", 
+    #         results_log_group: "/experiments/travel-agent/results", 
+    #       }, 
+    #     }, 
+    #     experiment_type: "DATASET", 
+    #     tags: {
+    #       "team" => "travel", 
+    #     }, 
+    #     target: {
+    #       name: "Travel agent", 
+    #       definition: {
+    #         agent_core_runtime: {
+    #           runtime_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5", 
+    #         }, 
+    #       }, 
+    #       environment: "staging", 
+    #       service_name: "travel-agent", 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     experiment: {
+    #       name: "Travel agent regression suite", 
+    #       created_at: Time.parse("2026-11-10T14:22:31Z"), 
+    #       description: "Checks booking accuracy before each release.", 
+    #       experiment_arn: "arn:aws:cloudwatch:us-east-1:123456789012:experiment/exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #       experiment_config: {
+    #         dataset: {
+    #           execution_role_arn: "arn:aws:iam::123456789012:role/ExperimentExecutionRole", 
+    #           results_log_group: "/experiments/travel-agent/results", 
+    #         }, 
+    #       }, 
+    #       experiment_id: "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #       experiment_type: "DATASET", 
+    #       run_count: 0, 
+    #       target: {
+    #         name: "Travel agent", 
+    #         definition: {
+    #           agent_core_runtime: {
+    #             runtime_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5", 
+    #           }, 
+    #         }, 
+    #         environment: "staging", 
+    #         service_name: "travel-agent", 
+    #       }, 
+    #       target_run_count: 0, 
+    #       updated_at: Time.parse("2026-11-10T14:22:31Z"), 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_experiment({
+    #     client_token: "ClientToken",
+    #     name: "ExperimentName",
+    #     description: "Description",
+    #     target: { # required
+    #       name: "ExperimentTargetNameString",
+    #       service_name: "ExperimentTargetServiceNameString", # required
+    #       environment: "ExperimentTargetEnvironmentString", # required
+    #       definition: { # required
+    #         agent_core_runtime: {
+    #           runtime_arn: "AgentCoreRuntimeDefinitionRuntimeArnString", # required
+    #         },
+    #         https_endpoint: {
+    #           base_url: "HttpsEndpointDefinitionBaseUrlString", # required
+    #         },
+    #         custom: {
+    #         },
+    #       },
+    #     },
+    #     experiment_type: "DATASET", # required, accepts DATASET
+    #     experiment_config: { # required
+    #       dataset: {
+    #         execution_role_arn: "ExecutionRoleArn", # required
+    #         results_log_group: "LogGroupName", # required
+    #         trace_log_groups: ["LogGroupName"],
+    #         collect_trace_stats: false,
+    #       },
+    #     },
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.experiment.experiment_id #=> String
+    #   resp.experiment.experiment_arn #=> String
+    #   resp.experiment.name #=> String
+    #   resp.experiment.description #=> String
+    #   resp.experiment.target.name #=> String
+    #   resp.experiment.target.service_name #=> String
+    #   resp.experiment.target.environment #=> String
+    #   resp.experiment.target.definition.agent_core_runtime.runtime_arn #=> String
+    #   resp.experiment.target.definition.https_endpoint.base_url #=> String
+    #   resp.experiment.experiment_type #=> String, one of "DATASET"
+    #   resp.experiment.experiment_config.dataset.execution_role_arn #=> String
+    #   resp.experiment.experiment_config.dataset.results_log_group #=> String
+    #   resp.experiment.experiment_config.dataset.trace_log_groups #=> Array
+    #   resp.experiment.experiment_config.dataset.trace_log_groups[0] #=> String
+    #   resp.experiment.experiment_config.dataset.collect_trace_stats #=> Boolean
+    #   resp.experiment.run_count #=> Integer
+    #   resp.experiment.target_run_count #=> Integer
+    #   resp.experiment.latest_run.run_id #=> String
+    #   resp.experiment.latest_run.source #=> String, one of "REPORTED", "HOSTED"
+    #   resp.experiment.latest_run.status #=> String, one of "RUNNING", "STOPPING", "COMPLETED", "DID_NOT_FINISH"
+    #   resp.experiment.latest_run.status_reason #=> String, one of "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "RESULTS_WRITE_FAILED"
+    #   resp.experiment.latest_run.producer_kind #=> String, one of "SDK", "CUSTOM"
+    #   resp.experiment.latest_run.target_version #=> String
+    #   resp.experiment.latest_run.dataset_source #=> String, one of "AGENTCORE", "FILE", "OTHER"
+    #   resp.experiment.latest_run.dataset_id #=> String
+    #   resp.experiment.latest_run.dataset_name #=> String
+    #   resp.experiment.latest_run.dataset_version #=> String
+    #   resp.experiment.latest_run.rule_name #=> String
+    #   resp.experiment.latest_run.rule_content_hash #=> String
+    #   resp.experiment.latest_run.metadata #=> Hash
+    #   resp.experiment.latest_run.metadata["RunMetadataMapKeyString"] #=> String
+    #   resp.experiment.latest_run.description #=> String
+    #   resp.experiment.latest_run.trace_stats.status #=> String, one of "PENDING", "AVAILABLE", "UNAVAILABLE"
+    #   resp.experiment.latest_run.trace_stats.status_reason #=> String, one of "NO_TRACES", "SPANS_NOT_FOUND", "ACCESS_DENIED", "SCAN_LIMIT", "QUERY_FAILED", "INTERNAL_ERROR"
+    #   resp.experiment.latest_run.trace_stats.cases_read #=> Integer
+    #   resp.experiment.latest_run.trace_stats.sampled #=> Boolean
+    #   resp.experiment.latest_run.trace_stats.cases_with_spans #=> Integer
+    #   resp.experiment.latest_run.trace_stats.attributes #=> Array
+    #   resp.experiment.latest_run.trace_stats.attributes[0].name #=> String, one of "MODEL", "TOOL_NAME", "SYSTEM_INSTRUCTIONS"
+    #   resp.experiment.latest_run.trace_stats.attributes[0].version #=> Integer
+    #   resp.experiment.latest_run.trace_stats.attributes[0].distinct #=> Integer
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values_hash #=> String
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values #=> Array
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values[0].value #=> String
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values[0].cases #=> Integer
+    #   resp.experiment.latest_run.trace_stats.metrics #=> Array
+    #   resp.experiment.latest_run.trace_stats.metrics[0].name #=> String, one of "MODEL_CALLS", "TOOL_CALLS", "INPUT_TOKENS", "OUTPUT_TOKENS", "TURN_LATENCY_MS", "FAILED"
+    #   resp.experiment.latest_run.trace_stats.metrics[0].version #=> Integer
+    #   resp.experiment.latest_run.trace_stats.metrics[0].count #=> Integer
+    #   resp.experiment.latest_run.trace_stats.metrics[0].mean #=> Float
+    #   resp.experiment.latest_run.trace_stats.metrics[0].p50 #=> Float
+    #   resp.experiment.latest_run.trace_stats.metrics[0].p90 #=> Float
+    #   resp.experiment.latest_run.trace_stats.computed_at #=> Time
+    #   resp.experiment.latest_run.verdict #=> String, one of "PASSED", "FAILED", "DID_NOT_FINISH"
+    #   resp.experiment.latest_run.verdict_reason_code #=> String, one of "PASSED", "NOT_SCORED_RATE_ABOVE_MAX", "PASS_RATE_BELOW_MIN", "AVERAGE_BELOW_MIN", "AVERAGE_ABOVE_MAX", "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "BELOW_CONTROL", "REGRESSED_CASES_ABOVE_MAX", "FIXED_CASES_BELOW_MIN", "UNPAIRED_CASE_RATE_ABOVE_MAX", "SCORE_REGRESSED", "CONTROL_DID_NOT_FINISH", "RESULTS_WRITE_FAILED"
+    #   resp.experiment.latest_run.verdict_reason #=> String
+    #   resp.experiment.latest_run.pass_rate #=> Float
+    #   resp.experiment.latest_run.control_pass_rate #=> Float
+    #   resp.experiment.latest_run.role #=> String, one of "TARGET", "CONTROL"
+    #   resp.experiment.latest_run.control_run_id #=> String
+    #   resp.experiment.latest_run.cases_total #=> Integer
+    #   resp.experiment.latest_run.passed #=> Integer
+    #   resp.experiment.latest_run.created_at #=> Time
+    #   resp.experiment.latest_run.completed_at #=> Time
+    #   resp.experiment.baseline_run_id #=> String
+    #   resp.experiment.created_at #=> Time
+    #   resp.experiment.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateExperiment AWS API Documentation
+    #
+    # @overload create_experiment(params = {})
+    # @param [Hash] params ({})
+    def create_experiment(params = {}, options = {})
+      req = build_request(:create_experiment, params)
       req.send_request(options)
     end
 
@@ -1659,7 +2346,7 @@ module Aws::CloudWatchOmni
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_integration({
-    #     integration_type: "AWS_CONFIG_SLREC", # required, accepts AWS_CONFIG_SLREC, SLACK, EXTERNAL_AGENT, AWS_INTEGRATION
+    #     integration_type: "AWS_CONFIG_SLREC", # required, accepts AWS_CONFIG_SLREC, AWS_CONFIG_AZURE_SLREC, GITHUB, SLACK, EXTERNAL_AGENT, AWS_INTEGRATION, PAGERDUTY, GITHUB_ENTERPRISE
     #     name: "CreateIntegrationInputNameString", # required
     #     credential: {
     #       oauth_code_credential: {
@@ -1688,7 +2375,7 @@ module Aws::CloudWatchOmni
     #
     #   resp.integration.integration_id #=> String
     #   resp.integration.integration_arn #=> String
-    #   resp.integration.integration_type #=> String, one of "AWS_CONFIG_SLREC", "SLACK", "EXTERNAL_AGENT", "AWS_INTEGRATION"
+    #   resp.integration.integration_type #=> String, one of "AWS_CONFIG_SLREC", "AWS_CONFIG_AZURE_SLREC", "GITHUB", "SLACK", "EXTERNAL_AGENT", "AWS_INTEGRATION", "PAGERDUTY", "GITHUB_ENTERPRISE"
     #   resp.integration.name #=> String
     #   resp.integration.status #=> String, one of "ACTIVE", "DELETED", "PENDING", "PENDING_OAUTH", "ERROR", "FAILED"
     #   resp.integration.auth_type #=> String, one of "NONE", "OAUTH2", "API_KEY"
@@ -1708,6 +2395,97 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def create_integration(params = {}, options = {})
       req = build_request(:create_integration, params)
+      req.send_request(options)
+    end
+
+    # Creates a lookup table from CSV content.
+    #
+    # A lookup table is a named set of rows that telemetry queries can join
+    # against. Every column is stored as a string. Lookup table names must
+    # be unique within the account and Region.
+    #
+    # @option params [required, String] :name
+    #   The name of the lookup table. Lookup table names must be unique within
+    #   the account and Region.
+    #
+    # @option params [String] :description
+    #   A description of the lookup table. An empty string is equivalent to
+    #   omitting this field: the table is created with no description.
+    #
+    # @option params [String] :body
+    #   The CSV content of the lookup table. Exactly one of body and queryId
+    #   must be specified.
+    #
+    # @option params [String] :query_id
+    #   The identifier of a query whose results become the lookup table's
+    #   content.
+    #
+    # @option params [String] :kms_key_arn
+    #   The ARN of a customer managed KMS key used to encrypt the lookup
+    #   table's content.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   Resource tags.
+    #
+    # @option params [String] :client_token
+    #   Idempotency token for safe retries. Retrying with the same token
+    #   returns the original lookup table instead of creating a duplicate.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateLookupResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateLookupResponse#arn #arn} => String
+    #   * {Types::CreateLookupResponse#created_at #created_at} => Time
+    #
+    #
+    # @example Example: Create a lookup table
+    #
+    #   # The following example creates a lookup table from CSV content. The first CSV record is the header and supplies the
+    #   # column names. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.create_lookup({
+    #     name: "service_owners", 
+    #     body: "service,team\ncheckout,payments\nsearch,discovery\n", 
+    #     client_token: "3f2a9c1e-7b04-4d8a-9e15-6c2b8d0f4a73", 
+    #     description: "Owning team per service", 
+    #     tags: {
+    #       "Team" => "observability", 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     arn: "arn:aws:cloudwatch:us-east-1:123456789012:lookup/service_owners/3k7f2m9qx4pd8w1n6v0b5j2tz", 
+    #     created_at: Time.parse("2026-10-20T14:22:31Z"), 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_lookup({
+    #     name: "LookupName", # required
+    #     description: "LookupDescription",
+    #     body: "LookupBody",
+    #     query_id: "LookupQueryId",
+    #     kms_key_arn: "KmsKeyArn",
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.arn #=> String
+    #   resp.created_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateLookup AWS API Documentation
+    #
+    # @overload create_lookup(params = {})
+    # @param [Hash] params ({})
+    def create_lookup(params = {}, options = {})
+      req = build_request(:create_lookup, params)
       req.send_request(options)
     end
 
@@ -1751,7 +2529,7 @@ module Aws::CloudWatchOmni
     #
     #   resp = client.create_omni_dashboard({
     #     name: "service-health-overview", 
-    #     body: "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"OrderProcessor\"]],\"region\":\"us-east-1\",\"title\":\"Lambda Errors\"}}]}", 
+    #     body: "{\"panels\":[{\"type\":\"markdown\",\"title\":\"Overview\",\"layout\":{\"x\":0,\"y\":0,\"w\":60,\"h\":120},\"config\":{\"content\":\"Service health for OrderProcessor.\"}},{\"type\":\"explore\",\"title\":\"Lambda errors\",\"layout\":{\"x\":0,\"y\":120,\"w\":60,\"h\":400},\"config\":{\"queries\":[{\"queryId\":\"A\",\"queryLanguage\":\"promql\",\"queryString\":\"sum(rate(aws_lambda_errors_sum{function_name=\\\"OrderProcessor\\\"}[5m]))\"}],\"visualization\":\"line\"}}]}", 
     #     client_token: "3f2a9c1e-7b04-4d8a-9e15-6c2b8d0f4a73", 
     #     description: "Overview of service health metrics.", 
     #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
@@ -1765,7 +2543,7 @@ module Aws::CloudWatchOmni
     #     omni_dashboard: {
     #       name: "service-health-overview", 
     #       arn: "arn:aws:cloudwatch:us-east-1:123456789012:omni-dashboard/c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f", 
-    #       body: "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"OrderProcessor\"]],\"region\":\"us-east-1\",\"title\":\"Lambda Errors\"}}]}", 
+    #       body: "{\"panels\":[{\"type\":\"markdown\",\"title\":\"Overview\",\"layout\":{\"x\":0,\"y\":0,\"w\":60,\"h\":120},\"config\":{\"content\":\"Service health for OrderProcessor.\"}},{\"type\":\"explore\",\"title\":\"Lambda errors\",\"layout\":{\"x\":0,\"y\":120,\"w\":60,\"h\":400},\"config\":{\"queries\":[{\"queryId\":\"A\",\"queryLanguage\":\"promql\",\"queryString\":\"sum(rate(aws_lambda_errors_sum{function_name=\\\"OrderProcessor\\\"}[5m]))\"}],\"visualization\":\"line\"}}]}", 
     #       created_at: Time.parse("2026-09-16T14:22:31Z"), 
     #       created_by: "arn:aws:iam::123456789012:role/ObservabilityAdmin", 
     #       dashboard_id: "c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f", 
@@ -1809,6 +2587,335 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def create_omni_dashboard(params = {}, options = {})
       req = build_request(:create_omni_dashboard, params)
+      req.send_request(options)
+    end
+
+    # Creates a service level objective (SLO) within a space.
+    #
+    # The SLO measures a service against a reliability target over a time
+    # window.
+    #
+    # @option params [required, String] :space_id
+    #   The unique ID of the space to create the SLO in.
+    #
+    # @option params [required, String] :name
+    #   The display name of the SLO. Not unique within a space; the sloId
+    #   returned in the response identifies the SLO.
+    #
+    # @option params [String] :description
+    #   An optional description of the SLO.
+    #
+    # @option params [required, Types::SloServiceAttributes] :service_attributes
+    #   The service the SLO is about. Descriptive only: it is not checked
+    #   against the SLI and never used for authorization.
+    #
+    # @option params [required, Types::Sli] :sli
+    #   What the SLO measures.
+    #
+    # @option params [required, Types::SloObjective] :objective
+    #   The reliability target, the warning threshold and the window the
+    #   target is measured over.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   The tags to associate with the SLO.
+    #
+    # @option params [String] :client_token
+    #   Idempotency token for safe retries. Retrying with the same token
+    #   returns the original SLO instead of creating a duplicate.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateOmniSloOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateOmniSloOutput#slo #slo} => Types::OmniSlo
+    #
+    #
+    # @example Example: Create a request-based SLO
+    #
+    #   # The following example creates an SLO that 99.9 percent of checkout API requests succeed over a rolling 30 days, and
+    #   # enters the WARNING state once 75 percent of the error budget is consumed. The good and total queries count events over
+    #   # the range the service substitutes for $__interval. The client token makes a retry return this SLO instead of creating a
+    #   # second one. A new SLO has not been evaluated yet, so the response has no state. Payloads are shown as JSON; on the wire
+    #   # they are CBOR-encoded.
+    #
+    #   resp = client.create_omni_slo({
+    #     name: "checkout-api-availability", 
+    #     client_token: "3f1c9a2e-7b4d-4e8a-9c6f-1d2e3f4a5b6c", 
+    #     description: "99.9 percent of checkout API requests succeed over a rolling 30 days.", 
+    #     objective: {
+    #       target: 99.9, 
+    #       time_window: {
+    #         rolling: {
+    #           days: 30, 
+    #         }, 
+    #       }, 
+    #       warning_budget_consumed_ratio: 0.75, 
+    #     }, 
+    #     service_attributes: {
+    #       cloud_account_id: "123456789012", 
+    #       cloud_provider: "aws", 
+    #       cloud_region: "us-east-1", 
+    #       deployment_environment_name: "prod", 
+    #       service_name: "checkout-api", 
+    #       service_namespace: "retail", 
+    #     }, 
+    #     sli: {
+    #       events: {
+    #         good: {
+    #           expression: "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\", \"http.response.status_code\"!~\"5..\"}[$__interval]))", 
+    #           language: "PROMQL", 
+    #         }, 
+    #         total: {
+    #           expression: "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\"}[$__interval]))", 
+    #           language: "PROMQL", 
+    #         }, 
+    #       }, 
+    #     }, 
+    #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #     tags: {
+    #       "team" => "payments", 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     slo: {
+    #       name: "checkout-api-availability", 
+    #       account_id: "123456789012", 
+    #       description: "99.9 percent of checkout API requests succeed over a rolling 30 days.", 
+    #       objective: {
+    #         target: 99.9, 
+    #         time_window: {
+    #           rolling: {
+    #             days: 30, 
+    #           }, 
+    #         }, 
+    #         warning_budget_consumed_ratio: 0.75, 
+    #       }, 
+    #       revision: 1, 
+    #       service_attributes: {
+    #         cloud_account_id: "123456789012", 
+    #         cloud_provider: "aws", 
+    #         cloud_region: "us-east-1", 
+    #         deployment_environment_name: "prod", 
+    #         service_name: "checkout-api", 
+    #         service_namespace: "retail", 
+    #       }, 
+    #       sli: {
+    #         events: {
+    #           good: {
+    #             expression: "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\", \"http.response.status_code\"!~\"5..\"}[$__interval]))", 
+    #             language: "PROMQL", 
+    #           }, 
+    #           total: {
+    #             expression: "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\"}[$__interval]))", 
+    #             language: "PROMQL", 
+    #           }, 
+    #         }, 
+    #       }, 
+    #       slo_arn: "arn:aws:cloudwatch:us-east-1:123456789012:omni-slo/9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #       slo_id: "9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #       space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #       updated_at: Time.parse("2026-11-02T09:15:42Z"), 
+    #     }, 
+    #   }
+    #
+    # @example Example: Create a time-slice SLO over a calendar week
+    #
+    #   # The following example creates an SLO that judges each 1-minute period good when its p99 latency is at most 300
+    #   # milliseconds, with a target of 99.9 percent of periods in each calendar week, starting on Monday in the America/New_York
+    #   # time zone. The error budget is counted in periods and restarts at each week boundary. No warning ratio is set, so the
+    #   # SLO is never in the WARNING state. A new SLO has not been evaluated yet, so the response has no state. Payloads are
+    #   # shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.create_omni_slo({
+    #     name: "checkout-api-latency-p99", 
+    #     objective: {
+    #       target: 99.9, 
+    #       time_window: {
+    #         calendar: {
+    #           time_zone: "America/New_York", 
+    #           unit: "WEEK", 
+    #           week_start_day: "MONDAY", 
+    #         }, 
+    #       }, 
+    #     }, 
+    #     service_attributes: {
+    #       deployment_environment_name: "prod", 
+    #       service_name: "checkout-api", 
+    #     }, 
+    #     sli: {
+    #       periods: {
+    #         good: {
+    #           comparator: "LTE", 
+    #           threshold: 0.3, 
+    #         }, 
+    #         period_minutes: 1, 
+    #         query: {
+    #           expression: "histogram_quantile(0.99, sum by (le) (rate({\"http.server.request.duration_bucket\", \"service.name\"=\"checkout-api\"}[$__interval])))", 
+    #           language: "PROMQL", 
+    #         }, 
+    #       }, 
+    #     }, 
+    #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     slo: {
+    #       name: "checkout-api-latency-p99", 
+    #       account_id: "123456789012", 
+    #       objective: {
+    #         target: 99.9, 
+    #         time_window: {
+    #           calendar: {
+    #             time_zone: "America/New_York", 
+    #             unit: "WEEK", 
+    #             week_start_day: "MONDAY", 
+    #           }, 
+    #         }, 
+    #       }, 
+    #       revision: 1, 
+    #       service_attributes: {
+    #         deployment_environment_name: "prod", 
+    #         service_name: "checkout-api", 
+    #       }, 
+    #       sli: {
+    #         periods: {
+    #           good: {
+    #             comparator: "LTE", 
+    #             threshold: 0.3, 
+    #           }, 
+    #           period_minutes: 1, 
+    #           query: {
+    #             expression: "histogram_quantile(0.99, sum by (le) (rate({\"http.server.request.duration_bucket\", \"service.name\"=\"checkout-api\"}[$__interval])))", 
+    #             language: "PROMQL", 
+    #           }, 
+    #         }, 
+    #       }, 
+    #       slo_arn: "arn:aws:cloudwatch:us-east-1:123456789012:omni-slo/7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2", 
+    #       slo_id: "7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2", 
+    #       space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #       updated_at: Time.parse("2026-11-02T09:20:05Z"), 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_omni_slo({
+    #     space_id: "SpaceId", # required
+    #     name: "SloName", # required
+    #     description: "SloDescription",
+    #     service_attributes: { # required
+    #       service_name: "SloServiceAttributeValue", # required
+    #       service_namespace: "SloServiceAttributeValue",
+    #       cloud_provider: "SloServiceAttributeValue",
+    #       cloud_account_id: "SloServiceAttributeValue",
+    #       cloud_region: "SloServiceAttributeValue",
+    #       deployment_environment_name: "SloServiceAttributeValue",
+    #     },
+    #     sli: { # required
+    #       events: {
+    #         bad: {
+    #           language: "SQL", # required, accepts SQL, PROMQL
+    #           expression: "AlertRuleQueryExpressionString", # required
+    #         },
+    #         good: {
+    #           language: "SQL", # required, accepts SQL, PROMQL
+    #           expression: "AlertRuleQueryExpressionString", # required
+    #         },
+    #         total: { # required
+    #           language: "SQL", # required, accepts SQL, PROMQL
+    #           expression: "AlertRuleQueryExpressionString", # required
+    #         },
+    #       },
+    #       periods: {
+    #         period_minutes: 1,
+    #         query: { # required
+    #           language: "SQL", # required, accepts SQL, PROMQL
+    #           expression: "AlertRuleQueryExpressionString", # required
+    #         },
+    #         good: {
+    #           comparator: "GT", # required, accepts GT, LT, GTE, LTE
+    #           threshold: 1.0, # required
+    #         },
+    #         bad: {
+    #           comparator: "GT", # required, accepts GT, LT, GTE, LTE
+    #           threshold: 1.0, # required
+    #         },
+    #       },
+    #     },
+    #     objective: { # required
+    #       target: 1.0, # required
+    #       warning_budget_consumed_ratio: 1.0,
+    #       time_window: { # required
+    #         rolling: {
+    #           days: 1, # required
+    #         },
+    #         calendar: {
+    #           unit: "WEEK", # required, accepts WEEK, MONTH
+    #           week_start_day: "MONDAY", # accepts MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+    #           time_zone: "String",
+    #         },
+    #       },
+    #     },
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.slo.name #=> String
+    #   resp.slo.slo_id #=> String
+    #   resp.slo.description #=> String
+    #   resp.slo.account_id #=> String
+    #   resp.slo.space_id #=> String
+    #   resp.slo.service_attributes.service_name #=> String
+    #   resp.slo.service_attributes.service_namespace #=> String
+    #   resp.slo.service_attributes.cloud_provider #=> String
+    #   resp.slo.service_attributes.cloud_account_id #=> String
+    #   resp.slo.service_attributes.cloud_region #=> String
+    #   resp.slo.service_attributes.deployment_environment_name #=> String
+    #   resp.slo.sli.events.bad.language #=> String, one of "SQL", "PROMQL"
+    #   resp.slo.sli.events.bad.expression #=> String
+    #   resp.slo.sli.events.good.language #=> String, one of "SQL", "PROMQL"
+    #   resp.slo.sli.events.good.expression #=> String
+    #   resp.slo.sli.events.total.language #=> String, one of "SQL", "PROMQL"
+    #   resp.slo.sli.events.total.expression #=> String
+    #   resp.slo.sli.periods.period_minutes #=> Integer
+    #   resp.slo.sli.periods.query.language #=> String, one of "SQL", "PROMQL"
+    #   resp.slo.sli.periods.query.expression #=> String
+    #   resp.slo.sli.periods.good.comparator #=> String, one of "GT", "LT", "GTE", "LTE"
+    #   resp.slo.sli.periods.good.threshold #=> Float
+    #   resp.slo.sli.periods.bad.comparator #=> String, one of "GT", "LT", "GTE", "LTE"
+    #   resp.slo.sli.periods.bad.threshold #=> Float
+    #   resp.slo.objective.target #=> Float
+    #   resp.slo.objective.warning_budget_consumed_ratio #=> Float
+    #   resp.slo.objective.time_window.rolling.days #=> Integer
+    #   resp.slo.objective.time_window.calendar.unit #=> String, one of "WEEK", "MONTH"
+    #   resp.slo.objective.time_window.calendar.week_start_day #=> String, one of "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"
+    #   resp.slo.objective.time_window.calendar.time_zone #=> String
+    #   resp.slo.revision #=> Integer
+    #   resp.slo.state.value #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
+    #   resp.slo.state.no_data_reason #=> String
+    #   resp.slo.state.transitioned_at #=> Time
+    #   resp.slo.state.state_transition_measurement.attainment #=> Float
+    #   resp.slo.state.state_transition_measurement.error_budget_consumed_ratio #=> Float
+    #   resp.slo.state.state_transition_measurement.error_budget.unit #=> String, one of "EVENTS", "PERIODS"
+    #   resp.slo.state.state_transition_measurement.error_budget.total #=> Float
+    #   resp.slo.state.state_transition_measurement.error_budget.consumed #=> Float
+    #   resp.slo.updated_at #=> Time
+    #   resp.slo.slo_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateOmniSlo AWS API Documentation
+    #
+    # @overload create_omni_slo(params = {})
+    # @param [Hash] params ({})
+    def create_omni_slo(params = {}, options = {})
+      req = build_request(:create_omni_slo, params)
       req.send_request(options)
     end
 
@@ -1879,6 +2986,118 @@ module Aws::CloudWatchOmni
       req.send_request(options)
     end
 
+    # Creates the IAM roles that an organization member account needs before
+    # a space can be set up in it: the provisioning role, the space data
+    # access role, and the dataset integration role. It also creates an
+    # AgentCore evaluation role when `agentCoreEvaluationRoleConfiguration`
+    # is set. The provisioning role is reused when it already exists in the
+    # target account. The other roles are created once per `clientToken`:
+    # retrying with the same token and input returns the same roles.
+    #
+    # The caller must be the organization's management account or a
+    # delegated administrator with an access grant on the organization
+    # domain. The target account must be an active member of the same
+    # organization as the domain, and must not be the management account.
+    #
+    # Fails with ServiceQuotaExceededException when the target member
+    # account already has the maximum number of roles of a type the call
+    # creates, or has reached an IAM quota.
+    #
+    # @option params [required, String] :domain_id
+    #   The ID of the organization domain.
+    #
+    # @option params [required, String] :target_account_id
+    #   The ID of the member account to create the roles in.
+    #
+    # @option params [Types::SpaceDataAccessRoleConfiguration] :space_data_access_role_configuration
+    #   Settings for the space data access role, which is always created. Omit
+    #   for the default: only CloudWatchOmniSpaceAccessPolicy is attached.
+    #
+    # @option params [Types::AgentCoreEvaluationRoleConfiguration] :agent_core_evaluation_role_configuration
+    #   Settings for the AgentCore evaluation role. Omit this to create none.
+    #
+    # @option params [String] :client_token
+    #   A unique token that makes retries create a single set of roles.
+    #   Reusing a token with different input is an error. A concurrent request
+    #   with the same token returns a ConflictException and can be retried.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateProvisioningRolesForOrganizationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateProvisioningRolesForOrganizationOutput#provisioning_role #provisioning_role} => Types::ProvisioningRole
+    #   * {Types::CreateProvisioningRolesForOrganizationOutput#space_data_access_role #space_data_access_role} => Types::SpaceDataAccessRole
+    #   * {Types::CreateProvisioningRolesForOrganizationOutput#dataset_integration_role #dataset_integration_role} => Types::DatasetIntegrationRole
+    #   * {Types::CreateProvisioningRolesForOrganizationOutput#agent_core_evaluation_role #agent_core_evaluation_role} => Types::AgentCoreEvaluationRole
+    #
+    #
+    # @example Example: Create the default provisioning role and other roles required to set up an Omni space and enable dataset forwarding in a member account
+    #
+    #   # The following example creates the provisioning role, the space data access role, the dataset integration role, and an
+    #   # AgentCore evaluation role in an organization member account. CloudWatchOmniSpaceAccessPolicy is always attached to the
+    #   # space data access role and is not configurable; the example also attaches the optional model inference, DevOps agent,
+    #   # and AWS integration policies to it. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.create_provisioning_roles_for_organization({
+    #     agent_core_evaluation_role_configuration: {
+    #     }, 
+    #     domain_id: "d-1a2b3c4d5e", 
+    #     space_data_access_role_configuration: {
+    #       include_policies: [
+    #         "MODEL_INFERENCE", 
+    #         "DEVOPS_AGENT", 
+    #         "AWS_INTEGRATION", 
+    #       ], 
+    #     }, 
+    #     target_account_id: "123456789012", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agent_core_evaluation_role: {
+    #       arn: "arn:aws:iam::123456789012:role/service-role/AgentCoreEvaluationRole-Org-us-east-1-1767225600123", 
+    #     }, 
+    #     dataset_integration_role: {
+    #       arn: "arn:aws:iam::123456789012:role/service-role/CloudWatchOmniDatasetIntegrationRole-Org-1767225600123", 
+    #     }, 
+    #     provisioning_role: {
+    #       arn: "arn:aws:iam::123456789012:role/service-role/CloudWatchOmniProvisioningRole", 
+    #     }, 
+    #     space_data_access_role: {
+    #       arn: "arn:aws:iam::123456789012:role/service-role/CloudWatchOmniSpaceDataAccessRole-Org-1767225600123", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_provisioning_roles_for_organization({
+    #     domain_id: "DomainId", # required
+    #     target_account_id: "AccountId", # required
+    #     space_data_access_role_configuration: {
+    #       include_policies: ["MODEL_INFERENCE"], # accepts MODEL_INFERENCE, DEVOPS_AGENT, AWS_INTEGRATION
+    #     },
+    #     agent_core_evaluation_role_configuration: {
+    #     },
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.provisioning_role.arn #=> String
+    #   resp.space_data_access_role.arn #=> String
+    #   resp.dataset_integration_role.arn #=> String
+    #   resp.agent_core_evaluation_role.arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/CreateProvisioningRolesForOrganization AWS API Documentation
+    #
+    # @overload create_provisioning_roles_for_organization(params = {})
+    # @param [Hash] params ({})
+    def create_provisioning_roles_for_organization(params = {}, options = {})
+      req = build_request(:create_provisioning_roles_for_organization, params)
+      req.send_request(options)
+    end
+
     # Creates a space in a domain.
     #
     # Use GetSpace to retrieve the space, ListSpaces to enumerate spaces,
@@ -1891,6 +3110,10 @@ module Aws::CloudWatchOmni
     #
     # @option params [required, String] :domain_id
     #   The ID of the domain to create the space in.
+    #
+    # @option params [Types::SpaceIdentityCenterConfiguration] :identity_center_configuration
+    #   Identity Center settings for this space. Omit to use the space's
+    #   Region.
     #
     # @option params [required, String] :data_access_role_arn
     #   The ARN of the IAM role used for data access. The role must be in the
@@ -1968,6 +3191,9 @@ module Aws::CloudWatchOmni
     #   resp = client.create_space({
     #     name: "CreateSpaceInputNameString", # required
     #     domain_id: "DomainId", # required
+    #     identity_center_configuration: {
+    #       region: "RegionName", # required
+    #     },
     #     data_access_role_arn: "Arn", # required
     #     agent_core_evaluation_role_arn: "Arn",
     #     encryption_configuration: {
@@ -1987,6 +3213,7 @@ module Aws::CloudWatchOmni
     #   resp.space.space_arn #=> String
     #   resp.space.domain_arn #=> String
     #   resp.space.region #=> String
+    #   resp.space.identity_center_configuration.region #=> String
     #   resp.space.owner_account_id #=> String
     #   resp.space.data_access_role_arn #=> String
     #   resp.space.created_at #=> Time
@@ -2343,6 +3570,107 @@ module Aws::CloudWatchOmni
       req.send_request(options)
     end
 
+    # Deletes an experiment and its runs.
+    #
+    # The runs' stored results and cases are also deleted; records in the
+    # caller's log group are kept. Fails with a ConflictException while a
+    # run is RUNNING or STOPPING; stop the runs first. Deleting an
+    # experiment that does not exist or was already deleted succeeds.
+    #
+    # A large experiment can take more than one call: while the delete is
+    # still in progress, the call fails with a ConflictException
+    # (DELETE\_IN\_PROGRESS), and repeating the call continues it.
+    #
+    # @option params [required, String] :experiment_id
+    #   The ID of the experiment to delete.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Delete an experiment
+    #
+    #   # The following example deletes an experiment that has no RUNNING or STOPPING runs. The response is empty. Payloads are
+    #   # shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.delete_experiment({
+    #     experiment_id: "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_experiment({
+    #     experiment_id: "ExperimentId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteExperiment AWS API Documentation
+    #
+    # @overload delete_experiment(params = {})
+    # @param [Hash] params ({})
+    def delete_experiment(params = {}, options = {})
+      req = build_request(:delete_experiment, params)
+      req.send_request(options)
+    end
+
+    # Deletes a run that has ended.
+    #
+    # Also deletes the run's stored results and cases, and the live control
+    # run of a target run. Records in the experiment's results log group,
+    # in the log stream \{experimentId}/\{runId}, are kept, so a deleted
+    # run's ID cannot be reused: PutExperimentRunResults fails with a
+    # ConflictException (RUN\_ID\_DELETED). Deleting a run that does not
+    # exist or was already deleted succeeds, but the experiment must exist.
+    #
+    # Fails with a ConflictException (RUN\_ACTIVE) while the run is RUNNING
+    # or STOPPING; stop or complete it first. Also fails with
+    # RUN\_REFERENCED for a live control run while its target run exists,
+    # and for the control of a RUNNING or STOPPING run. A run with many
+    # cases can need more than one call: DELETE\_IN\_PROGRESS means the
+    # delete is still in progress, and repeating the call continues it.
+    #
+    # @option params [required, String] :experiment_id
+    #   The ID of the experiment the run belongs to. The experiment must
+    #   exist.
+    #
+    # @option params [required, String] :run_id
+    #   The ID of the run to delete.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Delete a run
+    #
+    #   # The following example deletes a reported run that has ended. Payloads are shown as JSON; on the wire they are
+    #   # CBOR-encoded.
+    #
+    #   resp = client.delete_experiment_run({
+    #     experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #     run_id: "ci-build-4821", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_experiment_run({
+    #     experiment_id: "ExperimentId", # required
+    #     run_id: "ExperimentRunId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteExperimentRun AWS API Documentation
+    #
+    # @overload delete_experiment_run(params = {})
+    # @param [Hash] params ({})
+    def delete_experiment_run(params = {}, options = {})
+      req = build_request(:delete_experiment_run, params)
+      req.send_request(options)
+    end
+
     # Deletes an integration. Returns the resulting status.
     #
     # @option params [required, Types::IntegrationIdentifier] :identifier
@@ -2386,6 +3714,44 @@ module Aws::CloudWatchOmni
       req.send_request(options)
     end
 
+    # Deletes the specified lookup table.
+    #
+    # Queries that join against the lookup table fail after it is deleted.
+    #
+    # @option params [required, String] :identifier
+    #   The id of the lookup table to delete.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Delete a lookup table
+    #
+    #   # The following example deletes one specific lookup table by its id. The response body is empty. Queries that join against
+    #   # it fail after it is deleted. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.delete_lookup({
+    #     identifier: "3k7f2m9qx4pd8w1n6v0b5j2tz", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_lookup({
+    #     identifier: "LookupIdentifier", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteLookup AWS API Documentation
+    #
+    # @overload delete_lookup(params = {})
+    # @param [Hash] params ({})
+    def delete_lookup(params = {}, options = {})
+      req = build_request(:delete_lookup, params)
+      req.send_request(options)
+    end
+
     # Removes a dashboard from a space.
     #
     # @option params [required, String] :space_id
@@ -2423,6 +3789,78 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def delete_omni_dashboard(params = {}, options = {})
       req = build_request(:delete_omni_dashboard, params)
+      req.send_request(options)
+    end
+
+    # Deletes an SLO by its identifier and stops its evaluation.
+    #
+    # Idempotent: deleting an SLO that has already been removed succeeds
+    # without error.
+    #
+    # An SLO that alerts reference is refused with a ConflictException
+    # (conflictType RESOURCE\_IN\_USE) unless force is true. The error does
+    # not name the alerts; ListAlerts with filterCriteria.sloIds lists them.
+    # With force, the alerts are not changed: the SLO's metrics stop being
+    # published, so they report their noData state (NODATA by default) until
+    # they are deleted or pointed at another SLO.
+    #
+    # @option params [required, String] :space_id
+    #   The unique ID of the space that owns the SLO.
+    #
+    # @option params [required, String] :slo_id
+    #   The SLO to delete.
+    #
+    # @option params [Boolean] :force
+    #   Delete the SLO even when alerts reference it. Those alerts go to their
+    #   noData state. Defaults to false.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Delete an SLO
+    #
+    #   # The following example deletes an SLO that no alert references. Deleting an SLO that has already been removed succeeds
+    #   # without error. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.delete_omni_slo({
+    #     slo_id: "9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Example: Delete an SLO that alerts reference
+    #
+    #   # The following example deletes an SLO even though alerts reference it. Because force is true, the delete succeeds;
+    #   # without force, it would fail with a ConflictException. The referencing alerts are not changed: they report their noData
+    #   # state until they are deleted or pointed at another SLO. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.delete_omni_slo({
+    #     force: true, 
+    #     slo_id: "7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2", 
+    #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_omni_slo({
+    #     space_id: "SpaceId", # required
+    #     slo_id: "SloId", # required
+    #     force: false,
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/DeleteOmniSlo AWS API Documentation
+    #
+    # @overload delete_omni_slo(params = {})
+    # @param [Hash] params ({})
+    def delete_omni_slo(params = {}, options = {})
+      req = build_request(:delete_omni_slo, params)
       req.send_request(options)
     end
 
@@ -2570,7 +4008,7 @@ module Aws::CloudWatchOmni
     #   resp.access_grant.name #=> String
     #   resp.access_grant.account_id #=> String
     #   resp.access_grant.domain_id #=> String
-    #   resp.access_grant.principal.principal_type #=> String, one of "IDC_USER", "IDC_GROUP", "IAM_USER", "IAM_ROLE", "IAM_ROOT", "ACCESS_PROFILE", "ALERT", "AGENT"
+    #   resp.access_grant.principal.principal_type #=> String, one of "IDC_USER", "IDC_GROUP", "IAM_USER", "IAM_ROLE", "IAM_ROOT", "ACCESS_PROFILE", "ALERT", "AGENT", "SLO"
     #   resp.access_grant.principal.principal_id #=> String
     #   resp.access_grant.principal.principal_attributes #=> Array
     #   resp.access_grant.principal.principal_attributes[0].key #=> String
@@ -2794,6 +4232,17 @@ module Aws::CloudWatchOmni
     #   resp.alert.rule.telemetry_rule.evaluation.pending_duration_seconds #=> Integer
     #   resp.alert.rule.telemetry_rule.evaluation.recovery_duration_seconds #=> Integer
     #   resp.alert.rule.telemetry_rule.no_data.treat_as #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
+    #   resp.alert.rule.slo_rule.slo_id #=> String
+    #   resp.alert.rule.slo_rule.condition.burn_rate.window_minutes #=> Integer
+    #   resp.alert.rule.slo_rule.condition.burn_rate.short_window_minutes #=> Integer
+    #   resp.alert.rule.slo_rule.condition.burn_rate.warning_threshold #=> Float
+    #   resp.alert.rule.slo_rule.condition.burn_rate.critical_threshold #=> Float
+    #   resp.alert.rule.slo_rule.condition.error_budget.warning_threshold #=> Float
+    #   resp.alert.rule.slo_rule.condition.error_budget.critical_threshold #=> Float
+    #   resp.alert.rule.slo_rule.evaluation.interval_seconds #=> Integer
+    #   resp.alert.rule.slo_rule.evaluation.pending_duration_seconds #=> Integer
+    #   resp.alert.rule.slo_rule.evaluation.recovery_duration_seconds #=> Integer
+    #   resp.alert.rule.slo_rule.no_data.treat_as #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
     #   resp.alert.notification_status #=> String, one of "ENABLED", "DISABLED"
     #   resp.alert.state.value #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
     #   resp.alert.state.transitioned_at #=> Time
@@ -2803,7 +4252,7 @@ module Aws::CloudWatchOmni
     #   resp.alert.notification_rules #=> Array
     #   resp.alert.notification_rules[0].trigger.state_values #=> Array
     #   resp.alert.notification_rules[0].trigger.state_values[0] #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
-    #   resp.alert.notification_rules[0].target.type #=> String, one of "sns", "slack", "pagerduty"
+    #   resp.alert.notification_rules[0].target.type #=> String, one of "sns", "slack", "pagerduty", "investigation"
     #   resp.alert.notification_rules[0].target.arn #=> String
     #   resp.alert.notification_rules[0].target.metadata #=> Hash
     #   resp.alert.notification_rules[0].target.metadata["NotificationTargetMetadataMapKeyString"] #=> String
@@ -2955,7 +4404,8 @@ module Aws::CloudWatchOmni
     #
     #   # The following example returns aggregation metadata for a metric stream observed on a service over a one-hour window. The
     #   # metric attributes identify its producing service and instrumentation scope; additional data point dimensions can
-    #   # identify multiple time series. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #   # identify multiple time series. The metric lists the operations it measures, and the node's operationDetails gives the
+    #   # dimension sets that select each one. Payloads are shown as JSON; on the wire they are CBOR-encoded.
     #
     #   resp = client.get_context_graph({
     #     depth: 0, 
@@ -2975,17 +4425,19 @@ module Aws::CloudWatchOmni
     #         metadata: {
     #           metrics: [
     #             {
-    #               name: "traces.span.metrics.calls", 
+    #               operations: [
+    #                 "POST /checkout", 
+    #               ], 
+    #               name: "http.server.request.duration", 
     #               aggregation_temporality: "cumulative", 
     #               attributes: {
-    #                 "@instrumentation.@name" => "otel.cloudwatch.spanmetrics", 
+    #                 "@instrumentation.@name" => "io.opentelemetry.tomcat-10.0", 
     #                 "@resource.service.name" => "checkout-service", 
     #                 "@resource.service.namespace" => "ecommerce", 
     #               }, 
-    #               metric_type: "sum", 
-    #               monotonicity: "monotonic", 
+    #               metric_type: "histogram", 
     #               semantics: {
-    #                 unit: "{request}", 
+    #                 unit: "s", 
     #               }, 
     #             }, 
     #           ], 
@@ -3001,8 +4453,17 @@ module Aws::CloudWatchOmni
     #           source_account_id: "123456789012", 
     #         }, 
     #         node_type: "SERVICE", 
+    #         operation_details: {
+    #           "POST /checkout" => [
+    #             {
+    #               "http.request.method" => "POST", 
+    #               "http.route" => "/checkout", 
+    #             }, 
+    #           ], 
+    #         }, 
     #         signal_types: [
     #           "METRICS", 
+    #           "TRACES", 
     #         ], 
     #         sources: [
     #           "TELEMETRY", 
@@ -3084,7 +4545,7 @@ module Aws::CloudWatchOmni
     #   resp.nodes[0].operation_details["OperationName"][0] #=> Hash
     #   resp.nodes[0].operation_details["OperationName"][0]["OperationIdentifierKey"] #=> String
     #   resp.nodes[0].signal_types #=> Array
-    #   resp.nodes[0].signal_types[0] #=> String, one of "LOGS", "METRICS", "TRACES", "CONFIG", "UNKNOWN"
+    #   resp.nodes[0].signal_types[0] #=> String, one of "LOGS", "METRICS", "TRACES", "CONFIG", "UNKNOWN", "PROFILES"
     #   resp.nodes[0].sources #=> Array
     #   resp.nodes[0].sources[0] #=> String, one of "VPC_FLOW_LOG", "CLOUDTRAIL", "IAM_POLICY", "CODE_SEMANTICS", "TELEMETRY", "AZURE_VNET_FLOW_LOG", "ELB_ACCESS_LOG", "CLOUDFRONT_ACCESS_LOG", "S3_ACCESS_LOG", "WAF_ACCESS_LOG", "AWS_INTEGRATION", "CONFIG"
     #   resp.nodes[0].metadata.metrics #=> Array
@@ -3097,6 +4558,8 @@ module Aws::CloudWatchOmni
     #   resp.nodes[0].metadata.metrics[0].semantics.unit #=> String
     #   resp.nodes[0].metadata.metrics[0].aggregation_temporality #=> String, one of "delta", "cumulative"
     #   resp.nodes[0].metadata.metrics[0].monotonicity #=> String, one of "monotonic", "non_monotonic"
+    #   resp.nodes[0].metadata.metrics[0].operations #=> Array
+    #   resp.nodes[0].metadata.metrics[0].operations[0] #=> String
     #   resp.nodes[0].metadata.semantics.purpose #=> String
     #   resp.nodes[0].metadata.semantics.language #=> String
     #   resp.nodes[0].metadata.semantics.framework #=> String
@@ -3108,6 +4571,9 @@ module Aws::CloudWatchOmni
     #   resp.nodes[0].metadata.traces #=> Array
     #   resp.nodes[0].metadata.traces[0].attributes #=> Hash
     #   resp.nodes[0].metadata.traces[0].attributes["String"] #=> String
+    #   resp.nodes[0].metadata.profiles #=> Array
+    #   resp.nodes[0].metadata.profiles[0].attributes #=> Hash
+    #   resp.nodes[0].metadata.profiles[0].attributes["ProfileMetadataAttributeName"] #=> String
     #   resp.nodes[0].first_observed_at #=> Time
     #   resp.nodes[0].last_observed_at #=> Time
     #   resp.nodes[0].edges #=> Array
@@ -3133,7 +4599,7 @@ module Aws::CloudWatchOmni
     #   resp.nodes[0].edges[0].telemetry_attributes #=> Hash
     #   resp.nodes[0].edges[0].telemetry_attributes["String"] #=> String
     #   resp.nodes[0].edges[0].signal_types #=> Array
-    #   resp.nodes[0].edges[0].signal_types[0] #=> String, one of "LOGS", "METRICS", "TRACES", "CONFIG", "UNKNOWN"
+    #   resp.nodes[0].edges[0].signal_types[0] #=> String, one of "LOGS", "METRICS", "TRACES", "CONFIG", "UNKNOWN", "PROFILES"
     #   resp.nodes[0].edges[0].sources #=> Array
     #   resp.nodes[0].edges[0].sources[0] #=> String, one of "VPC_FLOW_LOG", "CLOUDTRAIL", "IAM_POLICY", "CODE_SEMANTICS", "TELEMETRY", "AZURE_VNET_FLOW_LOG", "ELB_ACCESS_LOG", "CLOUDFRONT_ACCESS_LOG", "S3_ACCESS_LOG", "WAF_ACCESS_LOG", "AWS_INTEGRATION", "CONFIG"
     #   resp.nodes[0].edges[0].metadata.metrics #=> Array
@@ -3146,6 +4612,8 @@ module Aws::CloudWatchOmni
     #   resp.nodes[0].edges[0].metadata.metrics[0].semantics.unit #=> String
     #   resp.nodes[0].edges[0].metadata.metrics[0].aggregation_temporality #=> String, one of "delta", "cumulative"
     #   resp.nodes[0].edges[0].metadata.metrics[0].monotonicity #=> String, one of "monotonic", "non_monotonic"
+    #   resp.nodes[0].edges[0].metadata.metrics[0].operations #=> Array
+    #   resp.nodes[0].edges[0].metadata.metrics[0].operations[0] #=> String
     #   resp.nodes[0].edges[0].metadata.semantics.purpose #=> String
     #   resp.nodes[0].edges[0].metadata.semantics.language #=> String
     #   resp.nodes[0].edges[0].metadata.semantics.framework #=> String
@@ -3157,6 +4625,9 @@ module Aws::CloudWatchOmni
     #   resp.nodes[0].edges[0].metadata.traces #=> Array
     #   resp.nodes[0].edges[0].metadata.traces[0].attributes #=> Hash
     #   resp.nodes[0].edges[0].metadata.traces[0].attributes["String"] #=> String
+    #   resp.nodes[0].edges[0].metadata.profiles #=> Array
+    #   resp.nodes[0].edges[0].metadata.profiles[0].attributes #=> Hash
+    #   resp.nodes[0].edges[0].metadata.profiles[0].attributes["ProfileMetadataAttributeName"] #=> String
     #   resp.nodes[0].edges[0].first_observed_at #=> Time
     #   resp.nodes[0].edges[0].last_observed_at #=> Time
     #   resp.next_token #=> String
@@ -3229,6 +4700,7 @@ module Aws::CloudWatchOmni
     #   resp.domain.identity_providers #=> Array
     #   resp.domain.identity_providers[0] #=> String, one of "IAM", "IDC"
     #   resp.domain.identity_provider_configuration.identity_center_configuration.identity_center_instance_arn #=> String
+    #   resp.domain.identity_provider_configuration.identity_center_configuration.cross_region_configuration.enabled #=> Boolean
     #   resp.domain.domain_endpoint_url #=> String
     #   resp.domain.custom_endpoint_urls #=> Array
     #   resp.domain.custom_endpoint_urls[0] #=> String
@@ -3384,6 +4856,7 @@ module Aws::CloudWatchOmni
     #   resp.organization_domain.identity_providers #=> Array
     #   resp.organization_domain.identity_providers[0] #=> String, one of "IAM", "IDC"
     #   resp.organization_domain.identity_provider_configuration.identity_center_configuration.identity_center_instance_arn #=> String
+    #   resp.organization_domain.identity_provider_configuration.identity_center_configuration.cross_region_configuration.enabled #=> Boolean
     #   resp.organization_domain.identity_center_application_arn #=> String
     #   resp.organization_domain.region #=> String
     #   resp.organization_domain.status #=> String, one of "ACTIVE"
@@ -3397,6 +4870,459 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def get_domain_for_organization(params = {}, options = {})
       req = build_request(:get_domain_for_organization, params)
+      req.send_request(options)
+    end
+
+    # Retrieves the details of an experiment by ID.
+    #
+    # The response includes the experiment's target, type, configuration,
+    # run count, latest run, and baseline run. To read the experiment's
+    # tags, call ListTagsForResource with its ARN. Use ListExperiments to
+    # enumerate experiments.
+    #
+    # @option params [required, String] :experiment_id
+    #   The ID of the experiment.
+    #
+    # @return [Types::GetExperimentOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetExperimentOutput#experiment #experiment} => Types::ExperimentDetails
+    #
+    #
+    # @example Example: Get an experiment
+    #
+    #   # The following example retrieves an experiment that has three runs. The latest run was reported from a CI build and
+    #   # passed its rule. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.get_experiment({
+    #     experiment_id: "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     experiment: {
+    #       name: "Travel agent regression suite", 
+    #       baseline_run_id: "ci-build-4790", 
+    #       created_at: Time.parse("2026-11-10T14:22:31Z"), 
+    #       description: "Checks booking accuracy before each release.", 
+    #       experiment_arn: "arn:aws:cloudwatch:us-east-1:123456789012:experiment/exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #       experiment_config: {
+    #         dataset: {
+    #           execution_role_arn: "arn:aws:iam::123456789012:role/ExperimentExecutionRole", 
+    #           results_log_group: "/experiments/travel-agent/results", 
+    #         }, 
+    #       }, 
+    #       experiment_id: "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #       experiment_type: "DATASET", 
+    #       latest_run: {
+    #         cases_total: 50, 
+    #         completed_at: Time.parse("2026-11-11T09:18:40Z"), 
+    #         created_at: Time.parse("2026-11-11T09:05:12Z"), 
+    #         dataset_id: "travel-bookings-v2", 
+    #         dataset_source: "AGENTCORE", 
+    #         passed: 47, 
+    #         producer_kind: "SDK", 
+    #         role: "TARGET", 
+    #         rule_name: "release-gate", 
+    #         run_id: "ci-build-4821", 
+    #         source: "REPORTED", 
+    #         status: "COMPLETED", 
+    #         target_version: "7", 
+    #         verdict: "PASSED", 
+    #         verdict_reason_code: "PASSED", 
+    #       }, 
+    #       run_count: 3, 
+    #       target: {
+    #         name: "Travel agent", 
+    #         definition: {
+    #           agent_core_runtime: {
+    #             runtime_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5", 
+    #           }, 
+    #         }, 
+    #         environment: "staging", 
+    #         service_name: "travel-agent", 
+    #       }, 
+    #       target_run_count: 3, 
+    #       updated_at: Time.parse("2026-11-10T16:03:08Z"), 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_experiment({
+    #     experiment_id: "ExperimentId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.experiment.experiment_id #=> String
+    #   resp.experiment.experiment_arn #=> String
+    #   resp.experiment.name #=> String
+    #   resp.experiment.description #=> String
+    #   resp.experiment.target.name #=> String
+    #   resp.experiment.target.service_name #=> String
+    #   resp.experiment.target.environment #=> String
+    #   resp.experiment.target.definition.agent_core_runtime.runtime_arn #=> String
+    #   resp.experiment.target.definition.https_endpoint.base_url #=> String
+    #   resp.experiment.experiment_type #=> String, one of "DATASET"
+    #   resp.experiment.experiment_config.dataset.execution_role_arn #=> String
+    #   resp.experiment.experiment_config.dataset.results_log_group #=> String
+    #   resp.experiment.experiment_config.dataset.trace_log_groups #=> Array
+    #   resp.experiment.experiment_config.dataset.trace_log_groups[0] #=> String
+    #   resp.experiment.experiment_config.dataset.collect_trace_stats #=> Boolean
+    #   resp.experiment.run_count #=> Integer
+    #   resp.experiment.target_run_count #=> Integer
+    #   resp.experiment.latest_run.run_id #=> String
+    #   resp.experiment.latest_run.source #=> String, one of "REPORTED", "HOSTED"
+    #   resp.experiment.latest_run.status #=> String, one of "RUNNING", "STOPPING", "COMPLETED", "DID_NOT_FINISH"
+    #   resp.experiment.latest_run.status_reason #=> String, one of "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "RESULTS_WRITE_FAILED"
+    #   resp.experiment.latest_run.producer_kind #=> String, one of "SDK", "CUSTOM"
+    #   resp.experiment.latest_run.target_version #=> String
+    #   resp.experiment.latest_run.dataset_source #=> String, one of "AGENTCORE", "FILE", "OTHER"
+    #   resp.experiment.latest_run.dataset_id #=> String
+    #   resp.experiment.latest_run.dataset_name #=> String
+    #   resp.experiment.latest_run.dataset_version #=> String
+    #   resp.experiment.latest_run.rule_name #=> String
+    #   resp.experiment.latest_run.rule_content_hash #=> String
+    #   resp.experiment.latest_run.metadata #=> Hash
+    #   resp.experiment.latest_run.metadata["RunMetadataMapKeyString"] #=> String
+    #   resp.experiment.latest_run.description #=> String
+    #   resp.experiment.latest_run.trace_stats.status #=> String, one of "PENDING", "AVAILABLE", "UNAVAILABLE"
+    #   resp.experiment.latest_run.trace_stats.status_reason #=> String, one of "NO_TRACES", "SPANS_NOT_FOUND", "ACCESS_DENIED", "SCAN_LIMIT", "QUERY_FAILED", "INTERNAL_ERROR"
+    #   resp.experiment.latest_run.trace_stats.cases_read #=> Integer
+    #   resp.experiment.latest_run.trace_stats.sampled #=> Boolean
+    #   resp.experiment.latest_run.trace_stats.cases_with_spans #=> Integer
+    #   resp.experiment.latest_run.trace_stats.attributes #=> Array
+    #   resp.experiment.latest_run.trace_stats.attributes[0].name #=> String, one of "MODEL", "TOOL_NAME", "SYSTEM_INSTRUCTIONS"
+    #   resp.experiment.latest_run.trace_stats.attributes[0].version #=> Integer
+    #   resp.experiment.latest_run.trace_stats.attributes[0].distinct #=> Integer
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values_hash #=> String
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values #=> Array
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values[0].value #=> String
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values[0].cases #=> Integer
+    #   resp.experiment.latest_run.trace_stats.metrics #=> Array
+    #   resp.experiment.latest_run.trace_stats.metrics[0].name #=> String, one of "MODEL_CALLS", "TOOL_CALLS", "INPUT_TOKENS", "OUTPUT_TOKENS", "TURN_LATENCY_MS", "FAILED"
+    #   resp.experiment.latest_run.trace_stats.metrics[0].version #=> Integer
+    #   resp.experiment.latest_run.trace_stats.metrics[0].count #=> Integer
+    #   resp.experiment.latest_run.trace_stats.metrics[0].mean #=> Float
+    #   resp.experiment.latest_run.trace_stats.metrics[0].p50 #=> Float
+    #   resp.experiment.latest_run.trace_stats.metrics[0].p90 #=> Float
+    #   resp.experiment.latest_run.trace_stats.computed_at #=> Time
+    #   resp.experiment.latest_run.verdict #=> String, one of "PASSED", "FAILED", "DID_NOT_FINISH"
+    #   resp.experiment.latest_run.verdict_reason_code #=> String, one of "PASSED", "NOT_SCORED_RATE_ABOVE_MAX", "PASS_RATE_BELOW_MIN", "AVERAGE_BELOW_MIN", "AVERAGE_ABOVE_MAX", "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "BELOW_CONTROL", "REGRESSED_CASES_ABOVE_MAX", "FIXED_CASES_BELOW_MIN", "UNPAIRED_CASE_RATE_ABOVE_MAX", "SCORE_REGRESSED", "CONTROL_DID_NOT_FINISH", "RESULTS_WRITE_FAILED"
+    #   resp.experiment.latest_run.verdict_reason #=> String
+    #   resp.experiment.latest_run.pass_rate #=> Float
+    #   resp.experiment.latest_run.control_pass_rate #=> Float
+    #   resp.experiment.latest_run.role #=> String, one of "TARGET", "CONTROL"
+    #   resp.experiment.latest_run.control_run_id #=> String
+    #   resp.experiment.latest_run.cases_total #=> Integer
+    #   resp.experiment.latest_run.passed #=> Integer
+    #   resp.experiment.latest_run.created_at #=> Time
+    #   resp.experiment.latest_run.completed_at #=> Time
+    #   resp.experiment.baseline_run_id #=> String
+    #   resp.experiment.created_at #=> Time
+    #   resp.experiment.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetExperiment AWS API Documentation
+    #
+    # @overload get_experiment(params = {})
+    # @param [Hash] params ({})
+    def get_experiment(params = {}, options = {})
+      req = build_request(:get_experiment, params)
+      req.send_request(options)
+    end
+
+    # Retrieves the details of a run.
+    #
+    # The response includes the run's status, progress, case summary,
+    # evaluator metrics and, when it has a rule, its verdict and the checks
+    # behind it. For a hosted run, it also includes the batch evaluation's
+    # progress.
+    #
+    # @option params [required, String] :experiment_id
+    #   The ID of the experiment the run belongs to.
+    #
+    # @option params [required, String] :run_id
+    #   The ID of the run to retrieve.
+    #
+    # @return [Types::GetExperimentRunOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetExperimentRunOutput#run #run} => Types::ExperimentRunDetails
+    #
+    #
+    # @example Example: Get a completed hosted run
+    #
+    #   # The following example returns a hosted run that has completed and passed its rule. Payloads are shown as JSON; on the
+    #   # wire they are CBOR-encoded.
+    #
+    #   resp = client.get_experiment_run({
+    #     experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #     run_id: "run-01JD8M2A4C6E8G0J2K4M6P8R0T", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     run: {
+    #       metadata: {
+    #         "modelId" => "anthropic.claude-sonnet", 
+    #         "promptVersion" => "v3", 
+    #       }, 
+    #       case_records_written: 120, 
+    #       checks: [
+    #         {
+    #           bound: {
+    #             min: 0.9, 
+    #           }, 
+    #           decisive: false, 
+    #           metric: {
+    #             pass_rate: {
+    #             }, 
+    #           }, 
+    #           observed: 0.95, 
+    #           passed: true, 
+    #         }, 
+    #         {
+    #           bound: {
+    #             max: 0.05, 
+    #           }, 
+    #           decisive: false, 
+    #           metric: {
+    #             not_scored_rate: {
+    #             }, 
+    #           }, 
+    #           observed: 0.0, 
+    #           passed: true, 
+    #         }, 
+    #       ], 
+    #       completed_at: Time.parse("2026-11-10T14:41:05Z"), 
+    #       created_at: Time.parse("2026-11-10T14:22:31Z"), 
+    #       dataset: {
+    #         version: "3", 
+    #         case_count: 120, 
+    #         content_hash: "sha256:3b7e9f2a1c4d6e8f0a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f", 
+    #         id: "support-faq-dataset", 
+    #         source: "AGENTCORE", 
+    #       }, 
+    #       description: "Release candidate with the v3 support prompt", 
+    #       evaluators: [
+    #         {
+    #           evaluator_id: "Builtin.Helpfulness", 
+    #           rating_scale: "NUMERIC", 
+    #         }, 
+    #       ], 
+    #       experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #       metrics: [
+    #         {
+    #           average: 0.84, 
+    #           evaluator_id: "Builtin.Helpfulness", 
+    #           max: 1.0, 
+    #           min: 0.41, 
+    #           passed_count: 114, 
+    #           scored_count: 120, 
+    #         }, 
+    #       ], 
+    #       producer_principal: "arn:aws:iam::123456789012:role/ReleaseAutomation", 
+    #       role: "TARGET", 
+    #       rule: {
+    #         name: "release-gate", 
+    #         case_criteria: [
+    #           {
+    #             evaluator: {
+    #               evaluator_id: "Builtin.Helpfulness", 
+    #               threshold: {
+    #                 min_score: 0.7, 
+    #               }, 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         content_hash: "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9", 
+    #         gates: [
+    #           {
+    #             bound: {
+    #               min: 0.9, 
+    #             }, 
+    #             metric: {
+    #               pass_rate: {
+    #               }, 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         source: "INLINE", 
+    #       }, 
+    #       run_id: "run-01JD8M2A4C6E8G0J2K4M6P8R0T", 
+    #       source: "HOSTED", 
+    #       started_at: Time.parse("2026-11-10T14:22:34Z"), 
+    #       status: "COMPLETED", 
+    #       summary: {
+    #         cases_done: 120, 
+    #         cases_reported: 120, 
+    #         cases_total: 120, 
+    #         completed: 0, 
+    #         failed: 6, 
+    #         not_run: 0, 
+    #         not_scored: 0, 
+    #         not_scored_rate: 0.0, 
+    #         pass_rate: 0.95, 
+    #         passed: 114, 
+    #         target_error: 0, 
+    #         timed_out: 0, 
+    #       }, 
+    #       target: {
+    #         agent_core_runtime: {
+    #           version: "7", 
+    #           endpoint_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production", 
+    #         }, 
+    #       }, 
+    #       updated_at: Time.parse("2026-11-10T14:41:05Z"), 
+    #       verdict: "PASSED", 
+    #       verdict_reason: "pass rate 95% (required 90%)", 
+    #       verdict_reason_code: "PASSED", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_experiment_run({
+    #     experiment_id: "ExperimentId", # required
+    #     run_id: "ExperimentRunId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.run.experiment_id #=> String
+    #   resp.run.run_id #=> String
+    #   resp.run.source #=> String, one of "REPORTED", "HOSTED"
+    #   resp.run.status #=> String, one of "RUNNING", "STOPPING", "COMPLETED", "DID_NOT_FINISH"
+    #   resp.run.status_reason #=> String, one of "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "RESULTS_WRITE_FAILED"
+    #   resp.run.status_detail #=> String
+    #   resp.run.producer.kind #=> String, one of "SDK", "CUSTOM"
+    #   resp.run.producer.name #=> String
+    #   resp.run.producer.version #=> String
+    #   resp.run.producer.external_id #=> String
+    #   resp.run.producer_principal #=> String
+    #   resp.run.target.agent_core_runtime.endpoint_arn #=> String
+    #   resp.run.target.agent_core_runtime.request_template #=> String
+    #   resp.run.target.agent_core_runtime.version #=> String
+    #   resp.run.target.https_endpoint.url #=> String
+    #   resp.run.target.https_endpoint.version #=> String
+    #   resp.run.target.custom.version #=> String
+    #   resp.run.target.custom.endpoint #=> String
+    #   resp.run.control.target.agent_core_runtime.endpoint_arn #=> String
+    #   resp.run.control.target.agent_core_runtime.request_template #=> String
+    #   resp.run.control.target.agent_core_runtime.version #=> String
+    #   resp.run.control.target.https_endpoint.url #=> String
+    #   resp.run.control.target.https_endpoint.version #=> String
+    #   resp.run.control.target.custom.version #=> String
+    #   resp.run.control.target.custom.endpoint #=> String
+    #   resp.run.control.run_id #=> String
+    #   resp.run.control.latest_passed.endpoint_arn #=> String
+    #   resp.run.control_run_id #=> String
+    #   resp.run.role #=> String, one of "TARGET", "CONTROL"
+    #   resp.run.target_run_id #=> String
+    #   resp.run.dataset.source #=> String, one of "AGENTCORE", "FILE", "OTHER"
+    #   resp.run.dataset.id #=> String
+    #   resp.run.dataset.name #=> String
+    #   resp.run.dataset.version #=> String
+    #   resp.run.dataset.case_count #=> Integer
+    #   resp.run.dataset.content_hash #=> String
+    #   resp.run.evaluators #=> Array
+    #   resp.run.evaluators[0].evaluator_id #=> String
+    #   resp.run.evaluators[0].rating_scale #=> String, one of "NUMERIC", "CATEGORICAL"
+    #   resp.run.evaluators[0].score_direction #=> String, one of "HIGHER_IS_BETTER", "LOWER_IS_BETTER"
+    #   resp.run.rule.source #=> String, one of "FILE", "INLINE"
+    #   resp.run.rule.name #=> String
+    #   resp.run.rule.case_criteria #=> Array
+    #   resp.run.rule.case_criteria[0].evaluator.evaluator_id #=> String
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.min_score #=> Float
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.max_score #=> Float
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.pass_labels #=> Array
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.pass_labels[0] #=> String
+    #   resp.run.rule.gates #=> Array
+    #   resp.run.rule.gates[0].metric.evaluator_average.evaluator_id #=> String
+    #   resp.run.rule.gates[0].bound.min #=> Float
+    #   resp.run.rule.gates[0].bound.max #=> Float
+    #   resp.run.rule.gates[0].bound.vs_control.min_delta #=> Float
+    #   resp.run.rule.gates[0].bound.vs_control.mode #=> String, one of "ABSOLUTE", "RATIO"
+    #   resp.run.rule.content_hash #=> String
+    #   resp.run.metadata #=> Hash
+    #   resp.run.metadata["RunMetadataMapKeyString"] #=> String
+    #   resp.run.description #=> String
+    #   resp.run.trace_stats.status #=> String, one of "PENDING", "AVAILABLE", "UNAVAILABLE"
+    #   resp.run.trace_stats.status_reason #=> String, one of "NO_TRACES", "SPANS_NOT_FOUND", "ACCESS_DENIED", "SCAN_LIMIT", "QUERY_FAILED", "INTERNAL_ERROR"
+    #   resp.run.trace_stats.cases_read #=> Integer
+    #   resp.run.trace_stats.sampled #=> Boolean
+    #   resp.run.trace_stats.cases_with_spans #=> Integer
+    #   resp.run.trace_stats.attributes #=> Array
+    #   resp.run.trace_stats.attributes[0].name #=> String, one of "MODEL", "TOOL_NAME", "SYSTEM_INSTRUCTIONS"
+    #   resp.run.trace_stats.attributes[0].version #=> Integer
+    #   resp.run.trace_stats.attributes[0].distinct #=> Integer
+    #   resp.run.trace_stats.attributes[0].values_hash #=> String
+    #   resp.run.trace_stats.attributes[0].values #=> Array
+    #   resp.run.trace_stats.attributes[0].values[0].value #=> String
+    #   resp.run.trace_stats.attributes[0].values[0].cases #=> Integer
+    #   resp.run.trace_stats.metrics #=> Array
+    #   resp.run.trace_stats.metrics[0].name #=> String, one of "MODEL_CALLS", "TOOL_CALLS", "INPUT_TOKENS", "OUTPUT_TOKENS", "TURN_LATENCY_MS", "FAILED"
+    #   resp.run.trace_stats.metrics[0].version #=> Integer
+    #   resp.run.trace_stats.metrics[0].count #=> Integer
+    #   resp.run.trace_stats.metrics[0].mean #=> Float
+    #   resp.run.trace_stats.metrics[0].p50 #=> Float
+    #   resp.run.trace_stats.metrics[0].p90 #=> Float
+    #   resp.run.trace_stats.computed_at #=> Time
+    #   resp.run.batch_evaluation.batch_evaluation_arn #=> String
+    #   resp.run.batch_evaluation.total_sessions #=> Integer
+    #   resp.run.batch_evaluation.sessions_completed #=> Integer
+    #   resp.run.batch_evaluation.sessions_in_progress #=> Integer
+    #   resp.run.batch_evaluation.sessions_failed #=> Integer
+    #   resp.run.batch_evaluation.sessions_ignored #=> Integer
+    #   resp.run.summary.cases_total #=> Integer
+    #   resp.run.summary.cases_reported #=> Integer
+    #   resp.run.summary.cases_done #=> Integer
+    #   resp.run.summary.passed #=> Integer
+    #   resp.run.summary.failed #=> Integer
+    #   resp.run.summary.completed #=> Integer
+    #   resp.run.summary.target_error #=> Integer
+    #   resp.run.summary.timed_out #=> Integer
+    #   resp.run.summary.not_scored #=> Integer
+    #   resp.run.summary.not_run #=> Integer
+    #   resp.run.summary.pass_rate #=> Float
+    #   resp.run.summary.not_scored_rate #=> Float
+    #   resp.run.metrics #=> Array
+    #   resp.run.metrics[0].evaluator_id #=> String
+    #   resp.run.metrics[0].average #=> Float
+    #   resp.run.metrics[0].min #=> Float
+    #   resp.run.metrics[0].max #=> Float
+    #   resp.run.metrics[0].label_counts #=> Hash
+    #   resp.run.metrics[0].label_counts["LabelCountMapKeyString"] #=> Integer
+    #   resp.run.metrics[0].scored_count #=> Integer
+    #   resp.run.metrics[0].passed_count #=> Integer
+    #   resp.run.case_records_written #=> Integer
+    #   resp.run.verdict #=> String, one of "PASSED", "FAILED", "DID_NOT_FINISH"
+    #   resp.run.verdict_reason_code #=> String, one of "PASSED", "NOT_SCORED_RATE_ABOVE_MAX", "PASS_RATE_BELOW_MIN", "AVERAGE_BELOW_MIN", "AVERAGE_ABOVE_MAX", "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "BELOW_CONTROL", "REGRESSED_CASES_ABOVE_MAX", "FIXED_CASES_BELOW_MIN", "UNPAIRED_CASE_RATE_ABOVE_MAX", "SCORE_REGRESSED", "CONTROL_DID_NOT_FINISH", "RESULTS_WRITE_FAILED"
+    #   resp.run.verdict_reason #=> String
+    #   resp.run.checks #=> Array
+    #   resp.run.checks[0].metric.evaluator_average.evaluator_id #=> String
+    #   resp.run.checks[0].bound.min #=> Float
+    #   resp.run.checks[0].bound.max #=> Float
+    #   resp.run.checks[0].bound.vs_control.min_delta #=> Float
+    #   resp.run.checks[0].bound.vs_control.mode #=> String, one of "ABSOLUTE", "RATIO"
+    #   resp.run.checks[0].observed #=> Float
+    #   resp.run.checks[0].control_observed #=> Float
+    #   resp.run.checks[0].delta #=> Float
+    #   resp.run.checks[0].passed #=> Boolean
+    #   resp.run.checks[0].decisive #=> Boolean
+    #   resp.run.checks[0].observed_by_evaluator #=> Array
+    #   resp.run.checks[0].observed_by_evaluator[0].evaluator_id #=> String
+    #   resp.run.checks[0].observed_by_evaluator[0].count #=> Integer
+    #   resp.run.created_at #=> Time
+    #   resp.run.started_at #=> Time
+    #   resp.run.completed_at #=> Time
+    #   resp.run.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetExperimentRun AWS API Documentation
+    #
+    # @overload get_experiment_run(params = {})
+    # @param [Hash] params ({})
+    def get_experiment_run(params = {}, options = {})
+      req = build_request(:get_experiment_run, params)
       req.send_request(options)
     end
 
@@ -3451,7 +5377,7 @@ module Aws::CloudWatchOmni
     #
     #   resp.integration.integration_id #=> String
     #   resp.integration.integration_arn #=> String
-    #   resp.integration.integration_type #=> String, one of "AWS_CONFIG_SLREC", "SLACK", "EXTERNAL_AGENT", "AWS_INTEGRATION"
+    #   resp.integration.integration_type #=> String, one of "AWS_CONFIG_SLREC", "AWS_CONFIG_AZURE_SLREC", "GITHUB", "SLACK", "EXTERNAL_AGENT", "AWS_INTEGRATION", "PAGERDUTY", "GITHUB_ENTERPRISE"
     #   resp.integration.name #=> String
     #   resp.integration.status #=> String, one of "ACTIVE", "DELETED", "PENDING", "PENDING_OAUTH", "ERROR", "FAILED"
     #   resp.integration.auth_type #=> String, one of "NONE", "OAUTH2", "API_KEY"
@@ -3474,16 +5400,21 @@ module Aws::CloudWatchOmni
       req.send_request(options)
     end
 
-    # Retrieves the intelligence configuration for the calling account.
-    # Account is identified via FAS (caller identity). Returns the default
-    # configuration if none exists yet.
+    # Retrieves the intelligence configuration for the calling account in
+    # the current Region. The account is the account of the caller's
+    # credentials; the request does not name it. If the account has no
+    # configuration yet, the response is the default configuration, with
+    # intelligenceEnabled set to false.
     #
     # @return [Types::GetIntelligenceConfigurationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::GetIntelligenceConfigurationOutput#account_id #account_id} => String
+    #   * {Types::GetIntelligenceConfigurationOutput#intelligence_enabled #intelligence_enabled} => Boolean
     #   * {Types::GetIntelligenceConfigurationOutput#kms_key_arn #kms_key_arn} => String
     #   * {Types::GetIntelligenceConfigurationOutput#updated_at #updated_at} => Time
     #   * {Types::GetIntelligenceConfigurationOutput#created_at #created_at} => Time
+    #   * {Types::GetIntelligenceConfigurationOutput#notification_targets #notification_targets} => Array&lt;Types::IntelligenceNotificationTargetEntry&gt;
+    #   * {Types::GetIntelligenceConfigurationOutput#auto_investigations #auto_investigations} => Array&lt;Types::AutoInvestigationEntry&gt;
     #
     #
     # @example Example: Retrieve the intelligence configuration
@@ -3498,17 +5429,63 @@ module Aws::CloudWatchOmni
     #   resp.to_h outputs the following:
     #   {
     #     account_id: "123456789012", 
+    #     auto_investigations: [
+    #       {
+    #         integration_arn: "arn:aws:cloudwatch:us-east-1:123456789012:integration/f0e1d2c3-b4a5-4968-8776-655443322110", 
+    #         minimum_severity: "HIGH", 
+    #       }, 
+    #     ], 
     #     created_at: Time.parse("2026-01-15T08:30:00Z"), 
+    #     intelligence_enabled: true, 
     #     kms_key_arn: "arn:aws:kms:us-east-1:123456789012:key/1a2b3c4d-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
-    #     updated_at: Time.parse("2026-09-16T12:00:00Z"), 
+    #     notification_targets: [
+    #       {
+    #         filter: {
+    #           minimum_severity: "HIGH", 
+    #           services: [
+    #             "checkout-service", 
+    #           ], 
+    #         }, 
+    #         target: {
+    #           metadata: {
+    #             "channel" => "checkout-oncall", 
+    #             "channelId" => "C0123456789", 
+    #           }, 
+    #           type: "slack", 
+    #           arn: "arn:aws:cloudwatch:us-east-1:123456789012:integration/a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #         }, 
+    #         target_id: "k3m9q2x7v1", 
+    #       }, 
+    #       {
+    #         target: {
+    #           type: "sns", 
+    #           arn: "arn:aws:sns:us-east-1:123456789012:checkout-oncall", 
+    #         }, 
+    #         target_id: "p8w4t6z0n5", 
+    #       }, 
+    #     ], 
+    #     updated_at: Time.parse("2026-09-16T12:05:00Z"), 
     #   }
     #
     # @example Response structure
     #
     #   resp.account_id #=> String
+    #   resp.intelligence_enabled #=> Boolean
     #   resp.kms_key_arn #=> String
     #   resp.updated_at #=> Time
     #   resp.created_at #=> Time
+    #   resp.notification_targets #=> Array
+    #   resp.notification_targets[0].target_id #=> String
+    #   resp.notification_targets[0].target.type #=> String, one of "sns", "slack", "pagerduty"
+    #   resp.notification_targets[0].target.arn #=> String
+    #   resp.notification_targets[0].target.metadata #=> Hash
+    #   resp.notification_targets[0].target.metadata["IntelligenceNotificationTargetMetadataMapKeyString"] #=> String
+    #   resp.notification_targets[0].filter.services #=> Array
+    #   resp.notification_targets[0].filter.services[0] #=> String
+    #   resp.notification_targets[0].filter.minimum_severity #=> String, one of "LOW", "MEDIUM", "HIGH"
+    #   resp.auto_investigations #=> Array
+    #   resp.auto_investigations[0].integration_arn #=> String
+    #   resp.auto_investigations[0].minimum_severity #=> String, one of "LOW", "MEDIUM", "HIGH"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetIntelligenceConfiguration AWS API Documentation
     #
@@ -3516,6 +5493,118 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def get_intelligence_configuration(params = {}, options = {})
       req = build_request(:get_intelligence_configuration, params)
+      req.send_request(options)
+    end
+
+    # Returns the metadata of the specified lookup table.
+    #
+    # @option params [required, String] :identifier
+    #   The id of the lookup table to return.
+    #
+    # @return [Types::GetLookupResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetLookupResponse#name #name} => String
+    #   * {Types::GetLookupResponse#arn #arn} => String
+    #   * {Types::GetLookupResponse#description #description} => String
+    #   * {Types::GetLookupResponse#columns #columns} => Array&lt;String&gt;
+    #   * {Types::GetLookupResponse#row_count #row_count} => Integer
+    #   * {Types::GetLookupResponse#size_bytes #size_bytes} => Integer
+    #   * {Types::GetLookupResponse#kms_key_arn #kms_key_arn} => String
+    #   * {Types::GetLookupResponse#created_at #created_at} => Time
+    #   * {Types::GetLookupResponse#updated_at #updated_at} => Time
+    #
+    #
+    # @example Example: Get a lookup table
+    #
+    #   # The following example returns a lookup table's metadata. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.get_lookup({
+    #     identifier: "3k7f2m9qx4pd8w1n6v0b5j2tz", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     name: "service_owners", 
+    #     arn: "arn:aws:cloudwatch:us-east-1:123456789012:lookup/service_owners/3k7f2m9qx4pd8w1n6v0b5j2tz", 
+    #     columns: [
+    #       "service", 
+    #       "team", 
+    #     ], 
+    #     created_at: Time.parse("2026-10-18T09:05:12Z"), 
+    #     description: "Owning team per service", 
+    #     row_count: 2, 
+    #     size_bytes: 48, 
+    #     updated_at: Time.parse("2026-10-20T14:22:31Z"), 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_lookup({
+    #     identifier: "LookupIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.name #=> String
+    #   resp.arn #=> String
+    #   resp.description #=> String
+    #   resp.columns #=> Array
+    #   resp.columns[0] #=> String
+    #   resp.row_count #=> Integer
+    #   resp.size_bytes #=> Integer
+    #   resp.kms_key_arn #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetLookup AWS API Documentation
+    #
+    # @overload get_lookup(params = {})
+    # @param [Hash] params ({})
+    def get_lookup(params = {}, options = {})
+      req = build_request(:get_lookup, params)
+      req.send_request(options)
+    end
+
+    # Returns the content of the specified lookup table as CSV.
+    #
+    # @option params [required, String] :identifier
+    #   The id of the lookup table whose content to return.
+    #
+    # @return [Types::GetLookupDataResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetLookupDataResponse#rows #rows} => String
+    #
+    #
+    # @example Example: Read a lookup table's content
+    #
+    #   # The following example returns every row of a lookup table as CSV, led by a header record of the column names. Payloads
+    #   # are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.get_lookup_data({
+    #     identifier: "3k7f2m9qx4pd8w1n6v0b5j2tz", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     rows: "service,team\ncheckout,payments\nsearch,discovery\n", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_lookup_data({
+    #     identifier: "LookupIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.rows #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetLookupData AWS API Documentation
+    #
+    # @overload get_lookup_data(params = {})
+    # @param [Hash] params ({})
+    def get_lookup_data(params = {}, options = {})
+      req = build_request(:get_lookup_data, params)
       req.send_request(options)
     end
 
@@ -3547,7 +5636,7 @@ module Aws::CloudWatchOmni
     #     omni_dashboard: {
     #       name: "service-health-overview", 
     #       arn: "arn:aws:cloudwatch:us-east-1:123456789012:omni-dashboard/c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f", 
-    #       body: "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":12,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"OrderProcessor\"]],\"region\":\"us-east-1\",\"title\":\"Lambda Errors\"}}]}", 
+    #       body: "{\"panels\":[{\"type\":\"markdown\",\"title\":\"Overview\",\"layout\":{\"x\":0,\"y\":0,\"w\":60,\"h\":120},\"config\":{\"content\":\"Service health for OrderProcessor.\"}},{\"type\":\"explore\",\"title\":\"Lambda errors\",\"layout\":{\"x\":0,\"y\":120,\"w\":60,\"h\":400},\"config\":{\"queries\":[{\"queryId\":\"A\",\"queryLanguage\":\"promql\",\"queryString\":\"sum(rate(aws_lambda_errors_sum{function_name=\\\"OrderProcessor\\\"}[5m]))\"}],\"visualization\":\"line\"}}]}", 
     #       created_at: Time.parse("2026-09-16T14:22:31Z"), 
     #       created_by: "arn:aws:iam::123456789012:role/ObservabilityAdmin", 
     #       dashboard_id: "c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f", 
@@ -3585,6 +5674,150 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def get_omni_dashboard(params = {}, options = {})
       req = build_request(:get_omni_dashboard, params)
+      req.send_request(options)
+    end
+
+    # Retrieves a single service level objective (SLO) by its identifier,
+    # including its definition and its current state.
+    #
+    # The state reports the measurement taken when the state last changed,
+    # not a live figure. Use ListOmniSlos to enumerate the SLOs in a space.
+    #
+    # @option params [required, String] :space_id
+    #   The unique ID of the space that owns the SLO.
+    #
+    # @option params [required, String] :slo_id
+    #   The identifier of the SLO to retrieve.
+    #
+    # @return [Types::GetOmniSloOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetOmniSloOutput#slo #slo} => Types::OmniSlo
+    #
+    #
+    # @example Example: Retrieve an SLO
+    #
+    #   # The following example retrieves a request-based SLO by its identifier. The state reports the measurement taken when the
+    #   # state last changed: 75.1 percent of the error budget, counted in events, had been consumed, which reached the warning
+    #   # ratio of 0.75, so the SLO entered the WARNING state. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.get_omni_slo({
+    #     slo_id: "9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     slo: {
+    #       name: "checkout-api-availability", 
+    #       account_id: "123456789012", 
+    #       description: "99.9 percent of checkout API requests succeed over a rolling 30 days.", 
+    #       objective: {
+    #         target: 99.9, 
+    #         time_window: {
+    #           rolling: {
+    #             days: 30, 
+    #           }, 
+    #         }, 
+    #         warning_budget_consumed_ratio: 0.75, 
+    #       }, 
+    #       revision: 1, 
+    #       service_attributes: {
+    #         cloud_account_id: "123456789012", 
+    #         cloud_provider: "aws", 
+    #         cloud_region: "us-east-1", 
+    #         deployment_environment_name: "prod", 
+    #         service_name: "checkout-api", 
+    #         service_namespace: "retail", 
+    #       }, 
+    #       sli: {
+    #         events: {
+    #           good: {
+    #             expression: "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\", \"http.response.status_code\"!~\"5..\"}[$__interval]))", 
+    #             language: "PROMQL", 
+    #           }, 
+    #           total: {
+    #             expression: "sum(increase({\"http.server.request.duration_count\", \"service.name\"=\"checkout-api\"}[$__interval]))", 
+    #             language: "PROMQL", 
+    #           }, 
+    #         }, 
+    #       }, 
+    #       slo_arn: "arn:aws:cloudwatch:us-east-1:123456789012:omni-slo/9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #       slo_id: "9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #       space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #       state: {
+    #         value: "WARNING", 
+    #         state_transition_measurement: {
+    #           attainment: 99.925, 
+    #           error_budget: {
+    #             consumed: 931.0, 
+    #             total: 1240.0, 
+    #             unit: "EVENTS", 
+    #           }, 
+    #           error_budget_consumed_ratio: 0.751, 
+    #         }, 
+    #         transitioned_at: Time.parse("2026-11-15T21:04:00Z"), 
+    #       }, 
+    #       updated_at: Time.parse("2026-11-02T09:15:42Z"), 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_omni_slo({
+    #     space_id: "SpaceId", # required
+    #     slo_id: "SloId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.slo.name #=> String
+    #   resp.slo.slo_id #=> String
+    #   resp.slo.description #=> String
+    #   resp.slo.account_id #=> String
+    #   resp.slo.space_id #=> String
+    #   resp.slo.service_attributes.service_name #=> String
+    #   resp.slo.service_attributes.service_namespace #=> String
+    #   resp.slo.service_attributes.cloud_provider #=> String
+    #   resp.slo.service_attributes.cloud_account_id #=> String
+    #   resp.slo.service_attributes.cloud_region #=> String
+    #   resp.slo.service_attributes.deployment_environment_name #=> String
+    #   resp.slo.sli.events.bad.language #=> String, one of "SQL", "PROMQL"
+    #   resp.slo.sli.events.bad.expression #=> String
+    #   resp.slo.sli.events.good.language #=> String, one of "SQL", "PROMQL"
+    #   resp.slo.sli.events.good.expression #=> String
+    #   resp.slo.sli.events.total.language #=> String, one of "SQL", "PROMQL"
+    #   resp.slo.sli.events.total.expression #=> String
+    #   resp.slo.sli.periods.period_minutes #=> Integer
+    #   resp.slo.sli.periods.query.language #=> String, one of "SQL", "PROMQL"
+    #   resp.slo.sli.periods.query.expression #=> String
+    #   resp.slo.sli.periods.good.comparator #=> String, one of "GT", "LT", "GTE", "LTE"
+    #   resp.slo.sli.periods.good.threshold #=> Float
+    #   resp.slo.sli.periods.bad.comparator #=> String, one of "GT", "LT", "GTE", "LTE"
+    #   resp.slo.sli.periods.bad.threshold #=> Float
+    #   resp.slo.objective.target #=> Float
+    #   resp.slo.objective.warning_budget_consumed_ratio #=> Float
+    #   resp.slo.objective.time_window.rolling.days #=> Integer
+    #   resp.slo.objective.time_window.calendar.unit #=> String, one of "WEEK", "MONTH"
+    #   resp.slo.objective.time_window.calendar.week_start_day #=> String, one of "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"
+    #   resp.slo.objective.time_window.calendar.time_zone #=> String
+    #   resp.slo.revision #=> Integer
+    #   resp.slo.state.value #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
+    #   resp.slo.state.no_data_reason #=> String
+    #   resp.slo.state.transitioned_at #=> Time
+    #   resp.slo.state.state_transition_measurement.attainment #=> Float
+    #   resp.slo.state.state_transition_measurement.error_budget_consumed_ratio #=> Float
+    #   resp.slo.state.state_transition_measurement.error_budget.unit #=> String, one of "EVENTS", "PERIODS"
+    #   resp.slo.state.state_transition_measurement.error_budget.total #=> Float
+    #   resp.slo.state.state_transition_measurement.error_budget.consumed #=> Float
+    #   resp.slo.updated_at #=> Time
+    #   resp.slo.slo_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/GetOmniSlo AWS API Documentation
+    #
+    # @overload get_omni_slo(params = {})
+    # @param [Hash] params ({})
+    def get_omni_slo(params = {}, options = {})
+      req = build_request(:get_omni_slo, params)
       req.send_request(options)
     end
 
@@ -3641,6 +5874,7 @@ module Aws::CloudWatchOmni
     #   resp.space.space_arn #=> String
     #   resp.space.domain_arn #=> String
     #   resp.space.region #=> String
+    #   resp.space.identity_center_configuration.region #=> String
     #   resp.space.owner_account_id #=> String
     #   resp.space.data_access_role_arn #=> String
     #   resp.space.created_at #=> Time
@@ -3672,8 +5906,7 @@ module Aws::CloudWatchOmni
     #   Context for credential resolution.
     #
     # @option params [required, String] :credential_type
-    #   Selects which member-account credential to return. Set this to
-    #   SPACE\_OPERATION.
+    #   Selects which member-account credential to return.
     #
     # @return [Types::GetSpaceCredentialsForOrganizationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -3711,7 +5944,7 @@ module Aws::CloudWatchOmni
     #       domain_id: "DomainId",
     #       target_account_id: "AccountId",
     #     },
-    #     credential_type: "SPACE_OPERATION", # required, accepts SPACE_OPERATION
+    #     credential_type: "SPACE_OPERATION", # required, accepts SPACE_OPERATION, PROVISIONING
     #   })
     #
     # @example Response structure
@@ -4055,7 +6288,7 @@ module Aws::CloudWatchOmni
     #     domain_id: "DomainId",
     #     space_id: "SpaceId",
     #     principal_id: "PrincipalId",
-    #     principal_type: "IDC_USER", # accepts IDC_USER, IDC_GROUP, IAM_USER, IAM_ROLE, IAM_ROOT, ACCESS_PROFILE, ALERT, AGENT
+    #     principal_type: "IDC_USER", # accepts IDC_USER, IDC_GROUP, IAM_USER, IAM_ROLE, IAM_ROOT, ACCESS_PROFILE, ALERT, AGENT, SLO
     #     permission: "SPACE_ADMIN", # accepts SPACE_ADMIN, READ, READ_WRITE_DELETE, CUSTOM
     #     next_token: "NextToken",
     #     max_results: 1,
@@ -4068,7 +6301,7 @@ module Aws::CloudWatchOmni
     #   resp.items[0].grant_arn #=> String
     #   resp.items[0].name #=> String
     #   resp.items[0].domain_id #=> String
-    #   resp.items[0].principal.principal_type #=> String, one of "IDC_USER", "IDC_GROUP", "IAM_USER", "IAM_ROLE", "IAM_ROOT", "ACCESS_PROFILE", "ALERT", "AGENT"
+    #   resp.items[0].principal.principal_type #=> String, one of "IDC_USER", "IDC_GROUP", "IAM_USER", "IAM_ROLE", "IAM_ROOT", "ACCESS_PROFILE", "ALERT", "AGENT", "SLO"
     #   resp.items[0].principal.principal_id #=> String
     #   resp.items[0].principal.principal_attributes #=> Array
     #   resp.items[0].principal.principal_attributes[0].key #=> String
@@ -4268,6 +6501,7 @@ module Aws::CloudWatchOmni
     #       ids: ["AlertId"],
     #       state_value: ["OK"], # accepts OK, WARNING, CRITICAL, NODATA
     #       notifications_enabled: false,
+    #       slo_ids: ["SloId"],
     #     },
     #     sort_by: "NAME", # accepts NAME, STATE
     #     sort_order: "ASC", # accepts ASC, DESC
@@ -4281,6 +6515,7 @@ module Aws::CloudWatchOmni
     #   resp.items[0].name #=> String
     #   resp.items[0].alert_id #=> String
     #   resp.items[0].space_id #=> String
+    #   resp.items[0].slo_id #=> String
     #   resp.items[0].profile_id #=> String
     #   resp.items[0].notification_status #=> String, one of "ENABLED", "DISABLED"
     #   resp.items[0].state.value #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
@@ -4299,6 +6534,394 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def list_alerts(params = {}, options = {})
       req = build_request(:list_alerts, params)
+      req.send_request(options)
+    end
+
+    # This operation is part of Observations, which is in preview release
+    # for Amazon CloudWatch Omni and is subject to change.
+    #
+    # Retrieves the anomalies matching the given filters.
+    #
+    # @option params [Types::IntelligenceTimeRange] :time_range
+    #   Time window to scope the anomaly search.
+    #
+    # @option params [Array<String>] :services
+    #   Filter by service names.
+    #
+    # @option params [Array<String>] :signal_types
+    #   Filter by signal types (e.g. logs, metrics, traces).
+    #
+    # @option params [Integer] :max_results
+    #   Maximum number of anomalies to return per page.
+    #
+    # @option params [String] :next_token
+    #   Pagination token from a previous response.
+    #
+    # @option params [String] :severity
+    #   Filter by severity level. Anomaly severities are lowercase, so send
+    #   "high", not "HIGH". One level only; there is no severity list and no
+    #   minimum-severity filter.
+    #
+    # @option params [Array<String>] :source_account_id
+    #   Filter by the accounts that produced the signal.
+    #
+    # @option params [Array<String>] :anomaly_ids
+    #   Optional batch-get filter. When set, anomalies are fetched by ID under
+    #   the caller's account. Pagination still applies: maxResults bounds the
+    #   returned anomalies per page; nextToken cursors through the input ID
+    #   list. An ID that does not exist, or that the caller is not permitted
+    #   to read, is omitted from items; compare the IDs you requested against
+    #   the IDs returned across all pages to find them.
+    #
+    #   anomalyIds is mutually exclusive with the other filters (timeRange,
+    #   services, signalTypes, severity, sourceAccountId) — passing any of
+    #   them alongside anomalyIds returns a ValidationException. Use a
+    #   follow-up ListAnomalies call without anomalyIds for filtered queries.
+    #
+    # @return [Types::ListAnomaliesOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAnomaliesOutput#items #items} => Array&lt;Types::Anomaly&gt;
+    #   * {Types::ListAnomaliesOutput#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: List high-severity log anomalies for a service
+    #
+    #   # The following example lists the high-severity anomalies detected in the logs of one service over a one-hour window.
+    #   # Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.list_anomalies({
+    #     max_results: 25, 
+    #     services: [
+    #       "checkout-service", 
+    #     ], 
+    #     severity: "high", 
+    #     signal_types: [
+    #       "logs", 
+    #     ], 
+    #     time_range: {
+    #       end: Time.parse("2026-09-16T01:00:00Z"), 
+    #       start: Time.parse("2026-09-16T00:00:00Z"), 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     items: [
+    #       {
+    #         anomaly_id: "3f6c1a4b8e0d2f5a7c9e1b3d5f7a9c0e2b4d6f8a0c2e4a6b8d0f2a4c6e8b0d2f", 
+    #         cloud_provider: "aws", 
+    #         description: "The rate of payment authorization errors in the checkout-service logs rose well above its usual level.", 
+    #         evidence_samples: [
+    #           {
+    #             ended_at: Time.parse("2026-09-16T00:10:00Z"), 
+    #             measurement: {
+    #               current_value: 142, 
+    #               expected_value: 4, 
+    #               period_minutes: 5, 
+    #               quantity: "logEventCount", 
+    #               statistic: "Sum", 
+    #               unit: "Count", 
+    #             }, 
+    #             started_at: Time.parse("2026-09-16T00:05:00Z"), 
+    #             telemetry_samples: [
+    #               {
+    #                 message: "Payment authorization failed: upstream timeout", 
+    #               }, 
+    #             ], 
+    #           }, 
+    #         ], 
+    #         first_seen_at: Time.parse("2026-09-16T00:05:00Z"), 
+    #         last_seen_at: Time.parse("2026-09-16T00:41:00Z"), 
+    #         occurrence_count: 14, 
+    #         service: "checkout-service", 
+    #         severity: "high", 
+    #         signal_type: "logs", 
+    #         source_account_id: "123456789012", 
+    #         source_region: "us-east-1", 
+    #         title: "Payment authorization errors increased", 
+    #       }, 
+    #     ], 
+    #     next_token: "eyJvZmZzZXQiOjI1fQ==", 
+    #   }
+    #
+    # @example Example: Retrieve anomalies by ID
+    #
+    #   # The following example retrieves two anomalies by their IDs, for example the anomalies an observation correlates. An ID
+    #   # that does not exist or that the caller cannot read is left out of the response. Payloads are shown as JSON; on the wire
+    #   # they are CBOR-encoded.
+    #
+    #   resp = client.list_anomalies({
+    #     anomaly_ids: [
+    #       "3f6c1a4b8e0d2f5a7c9e1b3d5f7a9c0e2b4d6f8a0c2e4a6b8d0f2a4c6e8b0d2f", 
+    #       "7b2e4d6f8a0c1e3a5c7e9b1d3f5a7c9e0b2d4f6a8c0e2a4c6e8b0d2f4a6c8e0b", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     items: [
+    #       {
+    #         anomaly_id: "3f6c1a4b8e0d2f5a7c9e1b3d5f7a9c0e2b4d6f8a0c2e4a6b8d0f2a4c6e8b0d2f", 
+    #         first_seen_at: Time.parse("2026-09-16T00:05:00Z"), 
+    #         last_seen_at: Time.parse("2026-09-16T00:41:00Z"), 
+    #         service: "checkout-service", 
+    #         severity: "high", 
+    #         signal_type: "logs", 
+    #       }, 
+    #       {
+    #         anomaly_id: "7b2e4d6f8a0c1e3a5c7e9b1d3f5a7c9e0b2d4f6a8c0e2a4c6e8b0d2f4a6c8e0b", 
+    #         first_seen_at: Time.parse("2026-09-16T00:03:00Z"), 
+    #         last_seen_at: Time.parse("2026-09-16T00:39:00Z"), 
+    #         service: "payments-service", 
+    #         severity: "medium", 
+    #         signal_type: "metrics", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Example: Read what accounted for a trace anomaly
+    #
+    #   # The following example lists trace anomalies for a service. Each occurrence states what it measured and what accounted
+    #   # for the anomalous excess. The error rate carries no statistic because nothing aggregated it in CloudWatch's sense — it
+    #   # is a ratio the detector derived from counts. The shares have different bases and must not be summed across dimensions: a
+    #   # tool share is a share of the anomalous excess, while an error-class share is a share of the total failures. Payloads are
+    #   # shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.list_anomalies({
+    #     max_results: 25, 
+    #     services: [
+    #       "payments-service", 
+    #     ], 
+    #     signal_types: [
+    #       "traces", 
+    #     ], 
+    #     time_range: {
+    #       end: Time.parse("2026-09-16T01:00:00Z"), 
+    #       start: Time.parse("2026-09-16T00:00:00Z"), 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     items: [
+    #       {
+    #         anomaly_id: "9d4f2b6a8c0e1f3a5b7d9f1c3e5a7b9d0f2c4e6a8b0d2f4c6e8a0b2d4f6c8e0a", 
+    #         description: "The error rate of the Authorize operation rose well above its usual level, concentrated in one tool.", 
+    #         evidence_samples: [
+    #           {
+    #             detector: "sequential", 
+    #             ended_at: Time.parse("2026-09-16T00:47:00Z"), 
+    #             measurement: {
+    #               current_value: 0.42, 
+    #               expected_value: 0.01, 
+    #               period_minutes: 5, 
+    #               quantity: "errorRate", 
+    #               sample_count: 200, 
+    #               threshold: 0.25, 
+    #               unit: "Ratio", 
+    #             }, 
+    #             omitted_contributors: 2, 
+    #             sampled_fraction: 0.05, 
+    #             signal_details: {
+    #               trace: {
+    #                 alarmed_tools: [
+    #                   "chargeCard", 
+    #                   "lookupPolicy", 
+    #                 ], 
+    #                 alarmed_tools_omitted: 1, 
+    #                 error_count: 84, 
+    #               }, 
+    #             }, 
+    #             source: "span_metrics_xray", 
+    #             started_at: Time.parse("2026-09-16T00:42:00Z"), 
+    #             top_contributors: [
+    #               {
+    #                 name: "chargeCard", 
+    #                 dimension: "tool", 
+    #                 share: 0.68, 
+    #               }, 
+    #               {
+    #                 name: "PaymentTimeoutException", 
+    #                 dimension: "errorClass", 
+    #                 share: 0.42, 
+    #               }, 
+    #             ], 
+    #           }, 
+    #         ], 
+    #         first_seen_at: Time.parse("2026-09-16T00:12:00Z"), 
+    #         last_seen_at: Time.parse("2026-09-16T00:47:00Z"), 
+    #         occurrence_count: 8, 
+    #         service: "payments-service", 
+    #         severity: "high", 
+    #         signal_type: "traces", 
+    #         title: "Authorize: error rate increased", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Example: Read a metric anomaly, including one that measures no figure
+    #
+    #   # The following example lists metric anomalies. The first states the figure it compared, in the unit CloudWatch published
+    #   # the metric as; a metric occurrence carries no quantity, because the anomaly already names the metric. The second is a
+    #   # presence anomaly: it measures nothing, so it carries no measurement at all, and what it found is in signalDetails
+    #   # instead. Both still state the window their findings cover. Payloads are shown as JSON; on the wire they are
+    #   # CBOR-encoded.
+    #
+    #   resp = client.list_anomalies({
+    #     max_results: 25, 
+    #     signal_types: [
+    #       "metrics", 
+    #     ], 
+    #     time_range: {
+    #       end: Time.parse("2026-09-16T01:00:00Z"), 
+    #       start: Time.parse("2026-09-16T00:00:00Z"), 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     items: [
+    #       {
+    #         anomaly_id: "2c8e0a4f6b8d1e3a5c7f9b1d3e5a7c9f0b2d4e6a8c0f2b4d6e8a0c2f4b6d8e0a", 
+    #         evidence_samples: [
+    #           {
+    #             detector: "mas_conformal_ks", 
+    #             ended_at: Time.parse("2026-09-16T00:31:00Z"), 
+    #             measurement: {
+    #               baseline_is_new: true, 
+    #               current_value: 1.44, 
+    #               expected_lower: 1.45, 
+    #               expected_upper: 1.46, 
+    #               period_minutes: 5, 
+    #               statistic: "Average", 
+    #               transform: "stddev_30m", 
+    #               unit: "Percent", 
+    #             }, 
+    #             started_at: Time.parse("2026-09-16T00:26:00Z"), 
+    #           }, 
+    #         ], 
+    #         first_seen_at: Time.parse("2026-09-16T00:09:00Z"), 
+    #         last_seen_at: Time.parse("2026-09-16T00:31:00Z"), 
+    #         occurrence_count: 5, 
+    #         service: "checkout-service", 
+    #         severity: "medium", 
+    #         signal_type: "metrics", 
+    #         title: "AllocatorFragmentationRatio moved outside its expected range", 
+    #       }, 
+    #       {
+    #         anomaly_id: "4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a4c6e8b0d2f4a6c", 
+    #         evidence_samples: [
+    #           {
+    #             detector: "presence", 
+    #             ended_at: Time.parse("2026-09-16T00:24:00Z"), 
+    #             signal_details: {
+    #               metric: {
+    #                 signal_loss: {
+    #                   last_reported_at: Time.parse("2026-09-16T00:17:00Z"), 
+    #                   last_value: 5021, 
+    #                   missing_minutes: 7, 
+    #                 }, 
+    #               }, 
+    #             }, 
+    #             started_at: Time.parse("2026-09-16T00:23:00Z"), 
+    #           }, 
+    #         ], 
+    #         first_seen_at: Time.parse("2026-09-16T00:24:00Z"), 
+    #         last_seen_at: Time.parse("2026-09-16T00:24:00Z"), 
+    #         occurrence_count: 1, 
+    #         service: "payments-service", 
+    #         severity: "high", 
+    #         signal_type: "metrics", 
+    #         title: "SystemErrors stopped reporting", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_anomalies({
+    #     time_range: {
+    #       start: Time.now,
+    #       end: Time.now,
+    #     },
+    #     services: ["ServiceName"],
+    #     signal_types: ["logs"], # accepts logs, metrics, traces
+    #     max_results: 1,
+    #     next_token: "PaginationToken",
+    #     severity: "info", # accepts info, low, medium, high, critical
+    #     source_account_id: ["String"],
+    #     anomaly_ids: ["AnomalyId"],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].anomaly_id #=> String
+    #   resp.items[0].service #=> String
+    #   resp.items[0].signal_type #=> String, one of "logs", "metrics", "traces"
+    #   resp.items[0].anomaly_type #=> String
+    #   resp.items[0].severity #=> String, one of "info", "low", "medium", "high", "critical"
+    #   resp.items[0].description #=> String
+    #   resp.items[0].last_seen_at #=> Time
+    #   resp.items[0].first_seen_at #=> Time
+    #   resp.items[0].details #=> Hash
+    #   resp.items[0].details["String"] #=> String
+    #   resp.items[0].title #=> String
+    #   resp.items[0].occurrence_count #=> Integer
+    #   resp.items[0].source_account_id #=> String
+    #   resp.items[0].source_region #=> String
+    #   resp.items[0].node_id #=> String
+    #   resp.items[0].node_type #=> String, one of "SERVICE", "RESOURCE", "REMOTE_SERVICE"
+    #   resp.items[0].cloud_provider #=> String
+    #   resp.items[0].evidence_samples #=> Array
+    #   resp.items[0].evidence_samples[0].started_at #=> Time
+    #   resp.items[0].evidence_samples[0].ended_at #=> Time
+    #   resp.items[0].evidence_samples[0].measurement.quantity #=> String
+    #   resp.items[0].evidence_samples[0].measurement.statistic #=> String
+    #   resp.items[0].evidence_samples[0].measurement.unit #=> String
+    #   resp.items[0].evidence_samples[0].measurement.transform #=> String
+    #   resp.items[0].evidence_samples[0].measurement.current_value #=> Float
+    #   resp.items[0].evidence_samples[0].measurement.expected_value #=> Float
+    #   resp.items[0].evidence_samples[0].measurement.expected_lower #=> Float
+    #   resp.items[0].evidence_samples[0].measurement.expected_upper #=> Float
+    #   resp.items[0].evidence_samples[0].measurement.threshold #=> Float
+    #   resp.items[0].evidence_samples[0].measurement.sample_count #=> Integer
+    #   resp.items[0].evidence_samples[0].measurement.period_minutes #=> Integer
+    #   resp.items[0].evidence_samples[0].measurement.baseline_is_new #=> Boolean
+    #   resp.items[0].evidence_samples[0].detector #=> String
+    #   resp.items[0].evidence_samples[0].source #=> String
+    #   resp.items[0].evidence_samples[0].sampled_fraction #=> Float
+    #   resp.items[0].evidence_samples[0].top_contributors #=> Array
+    #   resp.items[0].evidence_samples[0].top_contributors[0].dimension #=> String
+    #   resp.items[0].evidence_samples[0].top_contributors[0].name #=> String
+    #   resp.items[0].evidence_samples[0].top_contributors[0].share #=> Float
+    #   resp.items[0].evidence_samples[0].omitted_contributors #=> Integer
+    #   resp.items[0].evidence_samples[0].telemetry_samples #=> Array
+    #   resp.items[0].evidence_samples[0].telemetry_samples[0].recorded_at #=> Time
+    #   resp.items[0].evidence_samples[0].telemetry_samples[0].message #=> String
+    #   resp.items[0].evidence_samples[0].signal_details.log.status_class #=> String
+    #   resp.items[0].evidence_samples[0].signal_details.log.status_code_field #=> String
+    #   resp.items[0].evidence_samples[0].signal_details.metric.signal_loss.last_reported_at #=> Time
+    #   resp.items[0].evidence_samples[0].signal_details.metric.signal_loss.missing_minutes #=> Integer
+    #   resp.items[0].evidence_samples[0].signal_details.metric.signal_loss.last_value #=> Float
+    #   resp.items[0].evidence_samples[0].signal_details.metric.signal_onset.first_value #=> Float
+    #   resp.items[0].evidence_samples[0].signal_details.metric.signal_onset.absent_minutes #=> Integer
+    #   resp.items[0].evidence_samples[0].signal_details.metric.count_drop.zero_count #=> Integer
+    #   resp.items[0].evidence_samples[0].signal_details.metric.count_drop.tail_probability #=> Float
+    #   resp.items[0].evidence_samples[0].signal_details.trace.error_count #=> Integer
+    #   resp.items[0].evidence_samples[0].signal_details.trace.alarmed_tools #=> Array
+    #   resp.items[0].evidence_samples[0].signal_details.trace.alarmed_tools[0] #=> String
+    #   resp.items[0].evidence_samples[0].signal_details.trace.alarmed_tools_omitted #=> Integer
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListAnomalies AWS API Documentation
+    #
+    # @overload list_anomalies(params = {})
+    # @param [Hash] params ({})
+    def list_anomalies(params = {}, options = {})
+      req = build_request(:list_anomalies, params)
       req.send_request(options)
     end
 
@@ -4501,6 +7124,326 @@ module Aws::CloudWatchOmni
       req.send_request(options)
     end
 
+    # Lists the runs of an experiment.
+    #
+    # Returns a summary for each run, newest first. Use GetExperimentRun to
+    # retrieve a single run's full details.
+    #
+    # @option params [required, String] :experiment_id
+    #   The ID of the experiment to list runs for.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of runs to return in one page, from 1 to 100.
+    #   Defaults to 50.
+    #
+    # @option params [String] :next_token
+    #   A token to retrieve the next page of results.
+    #
+    # @return [Types::ListExperimentRunsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListExperimentRunsOutput#items #items} => Array&lt;Types::ExperimentRunSummary&gt;
+    #   * {Types::ListExperimentRunsOutput#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: List an experiment's runs
+    #
+    #   # The following example lists the runs of an experiment: a run reported from the caller's code and a hosted run, newest
+    #   # first. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.list_experiment_runs({
+    #     experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #     max_results: 10, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     items: [
+    #       {
+    #         cases_total: 50, 
+    #         completed_at: Time.parse("2026-11-10T15:18:37Z"), 
+    #         created_at: Time.parse("2026-11-10T15:02:10Z"), 
+    #         dataset_name: "support-faq.jsonl", 
+    #         dataset_source: "FILE", 
+    #         pass_rate: 0.94, 
+    #         passed: 47, 
+    #         producer_kind: "CUSTOM", 
+    #         role: "TARGET", 
+    #         rule_content_hash: "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9", 
+    #         rule_name: "release-gate", 
+    #         run_id: "ci-build-4821", 
+    #         source: "REPORTED", 
+    #         status: "COMPLETED", 
+    #         target_version: "7", 
+    #         verdict: "PASSED", 
+    #         verdict_reason: "pass rate 94% (required 90%)", 
+    #         verdict_reason_code: "PASSED", 
+    #       }, 
+    #       {
+    #         metadata: {
+    #           "modelId" => "anthropic.claude-sonnet", 
+    #           "promptVersion" => "v3", 
+    #         }, 
+    #         cases_total: 120, 
+    #         completed_at: Time.parse("2026-11-10T14:41:05Z"), 
+    #         created_at: Time.parse("2026-11-10T14:22:31Z"), 
+    #         dataset_id: "support-faq-dataset", 
+    #         dataset_source: "AGENTCORE", 
+    #         dataset_version: "3", 
+    #         description: "Release candidate with the v3 support prompt", 
+    #         pass_rate: 0.95, 
+    #         passed: 114, 
+    #         role: "TARGET", 
+    #         rule_content_hash: "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9", 
+    #         rule_name: "release-gate", 
+    #         run_id: "run-01JD8M2A4C6E8G0J2K4M6P8R0T", 
+    #         source: "HOSTED", 
+    #         status: "COMPLETED", 
+    #         target_version: "7", 
+    #         verdict: "PASSED", 
+    #         verdict_reason: "pass rate 95% (required 90%)", 
+    #         verdict_reason_code: "PASSED", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_experiment_runs({
+    #     experiment_id: "ExperimentId", # required
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].run_id #=> String
+    #   resp.items[0].source #=> String, one of "REPORTED", "HOSTED"
+    #   resp.items[0].status #=> String, one of "RUNNING", "STOPPING", "COMPLETED", "DID_NOT_FINISH"
+    #   resp.items[0].status_reason #=> String, one of "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "RESULTS_WRITE_FAILED"
+    #   resp.items[0].producer_kind #=> String, one of "SDK", "CUSTOM"
+    #   resp.items[0].target_version #=> String
+    #   resp.items[0].dataset_source #=> String, one of "AGENTCORE", "FILE", "OTHER"
+    #   resp.items[0].dataset_id #=> String
+    #   resp.items[0].dataset_name #=> String
+    #   resp.items[0].dataset_version #=> String
+    #   resp.items[0].rule_name #=> String
+    #   resp.items[0].rule_content_hash #=> String
+    #   resp.items[0].metadata #=> Hash
+    #   resp.items[0].metadata["RunMetadataMapKeyString"] #=> String
+    #   resp.items[0].description #=> String
+    #   resp.items[0].trace_stats.status #=> String, one of "PENDING", "AVAILABLE", "UNAVAILABLE"
+    #   resp.items[0].trace_stats.status_reason #=> String, one of "NO_TRACES", "SPANS_NOT_FOUND", "ACCESS_DENIED", "SCAN_LIMIT", "QUERY_FAILED", "INTERNAL_ERROR"
+    #   resp.items[0].trace_stats.cases_read #=> Integer
+    #   resp.items[0].trace_stats.sampled #=> Boolean
+    #   resp.items[0].trace_stats.cases_with_spans #=> Integer
+    #   resp.items[0].trace_stats.attributes #=> Array
+    #   resp.items[0].trace_stats.attributes[0].name #=> String, one of "MODEL", "TOOL_NAME", "SYSTEM_INSTRUCTIONS"
+    #   resp.items[0].trace_stats.attributes[0].version #=> Integer
+    #   resp.items[0].trace_stats.attributes[0].distinct #=> Integer
+    #   resp.items[0].trace_stats.attributes[0].values_hash #=> String
+    #   resp.items[0].trace_stats.attributes[0].values #=> Array
+    #   resp.items[0].trace_stats.attributes[0].values[0].value #=> String
+    #   resp.items[0].trace_stats.attributes[0].values[0].cases #=> Integer
+    #   resp.items[0].trace_stats.metrics #=> Array
+    #   resp.items[0].trace_stats.metrics[0].name #=> String, one of "MODEL_CALLS", "TOOL_CALLS", "INPUT_TOKENS", "OUTPUT_TOKENS", "TURN_LATENCY_MS", "FAILED"
+    #   resp.items[0].trace_stats.metrics[0].version #=> Integer
+    #   resp.items[0].trace_stats.metrics[0].count #=> Integer
+    #   resp.items[0].trace_stats.metrics[0].mean #=> Float
+    #   resp.items[0].trace_stats.metrics[0].p50 #=> Float
+    #   resp.items[0].trace_stats.metrics[0].p90 #=> Float
+    #   resp.items[0].trace_stats.computed_at #=> Time
+    #   resp.items[0].verdict #=> String, one of "PASSED", "FAILED", "DID_NOT_FINISH"
+    #   resp.items[0].verdict_reason_code #=> String, one of "PASSED", "NOT_SCORED_RATE_ABOVE_MAX", "PASS_RATE_BELOW_MIN", "AVERAGE_BELOW_MIN", "AVERAGE_ABOVE_MAX", "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "BELOW_CONTROL", "REGRESSED_CASES_ABOVE_MAX", "FIXED_CASES_BELOW_MIN", "UNPAIRED_CASE_RATE_ABOVE_MAX", "SCORE_REGRESSED", "CONTROL_DID_NOT_FINISH", "RESULTS_WRITE_FAILED"
+    #   resp.items[0].verdict_reason #=> String
+    #   resp.items[0].pass_rate #=> Float
+    #   resp.items[0].control_pass_rate #=> Float
+    #   resp.items[0].role #=> String, one of "TARGET", "CONTROL"
+    #   resp.items[0].control_run_id #=> String
+    #   resp.items[0].cases_total #=> Integer
+    #   resp.items[0].passed #=> Integer
+    #   resp.items[0].created_at #=> Time
+    #   resp.items[0].completed_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListExperimentRuns AWS API Documentation
+    #
+    # @overload list_experiment_runs(params = {})
+    # @param [Hash] params ({})
+    def list_experiment_runs(params = {}, options = {})
+      req = build_request(:list_experiment_runs, params)
+      req.send_request(options)
+    end
+
+    # Lists the experiments in the caller's account.
+    #
+    # Returns a summary for each experiment, newest first. Results can be
+    # filtered by experiment type, target service name, and creation time.
+    # An experiment is returned only when it matches every specified filter.
+    # Use GetExperiment to retrieve a single experiment's full detail. To
+    # find experiments by tag, use the Resource Groups Tagging API.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of experiments to return in one page, from 1 to
+    #   100. Defaults to 50.
+    #
+    # @option params [String] :next_token
+    #   A token to retrieve the next page of results.
+    #
+    # @option params [String] :experiment_type
+    #   Filter by experiment type.
+    #
+    # @option params [String] :target_service_name
+    #   Filter by target service name.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :created_after
+    #   Returns only experiments created after this time.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :created_before
+    #   Returns only experiments created before this time.
+    #
+    # @return [Types::ListExperimentsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListExperimentsOutput#items #items} => Array&lt;Types::ExperimentSummary&gt;
+    #   * {Types::ListExperimentsOutput#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: List DATASET experiments
+    #
+    #   # The following example lists the DATASET experiments. One experiment matches, and there are no more pages. Payloads are
+    #   # shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.list_experiments({
+    #     experiment_type: "DATASET", 
+    #     max_results: 10, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     items: [
+    #       {
+    #         name: "Travel agent regression suite", 
+    #         baseline_run_id: "ci-build-4790", 
+    #         created_at: Time.parse("2026-11-10T14:22:31Z"), 
+    #         experiment_arn: "arn:aws:cloudwatch:us-east-1:123456789012:experiment/exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #         experiment_config: {
+    #           dataset: {
+    #             execution_role_arn: "arn:aws:iam::123456789012:role/ExperimentExecutionRole", 
+    #             results_log_group: "/experiments/travel-agent/results", 
+    #           }, 
+    #         }, 
+    #         experiment_id: "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #         experiment_type: "DATASET", 
+    #         run_count: 3, 
+    #         target: {
+    #           name: "Travel agent", 
+    #           definition: {
+    #             agent_core_runtime: {
+    #               runtime_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5", 
+    #             }, 
+    #           }, 
+    #           environment: "staging", 
+    #           service_name: "travel-agent", 
+    #         }, 
+    #         target_run_count: 3, 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_experiments({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #     experiment_type: "DATASET", # accepts DATASET
+    #     target_service_name: "ListExperimentsInputTargetServiceNameString",
+    #     created_after: Time.now,
+    #     created_before: Time.now,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].experiment_id #=> String
+    #   resp.items[0].experiment_arn #=> String
+    #   resp.items[0].name #=> String
+    #   resp.items[0].target.name #=> String
+    #   resp.items[0].target.service_name #=> String
+    #   resp.items[0].target.environment #=> String
+    #   resp.items[0].target.definition.agent_core_runtime.runtime_arn #=> String
+    #   resp.items[0].target.definition.https_endpoint.base_url #=> String
+    #   resp.items[0].experiment_type #=> String, one of "DATASET"
+    #   resp.items[0].experiment_config.dataset.execution_role_arn #=> String
+    #   resp.items[0].experiment_config.dataset.results_log_group #=> String
+    #   resp.items[0].experiment_config.dataset.trace_log_groups #=> Array
+    #   resp.items[0].experiment_config.dataset.trace_log_groups[0] #=> String
+    #   resp.items[0].experiment_config.dataset.collect_trace_stats #=> Boolean
+    #   resp.items[0].run_count #=> Integer
+    #   resp.items[0].target_run_count #=> Integer
+    #   resp.items[0].latest_run.run_id #=> String
+    #   resp.items[0].latest_run.source #=> String, one of "REPORTED", "HOSTED"
+    #   resp.items[0].latest_run.status #=> String, one of "RUNNING", "STOPPING", "COMPLETED", "DID_NOT_FINISH"
+    #   resp.items[0].latest_run.status_reason #=> String, one of "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "RESULTS_WRITE_FAILED"
+    #   resp.items[0].latest_run.producer_kind #=> String, one of "SDK", "CUSTOM"
+    #   resp.items[0].latest_run.target_version #=> String
+    #   resp.items[0].latest_run.dataset_source #=> String, one of "AGENTCORE", "FILE", "OTHER"
+    #   resp.items[0].latest_run.dataset_id #=> String
+    #   resp.items[0].latest_run.dataset_name #=> String
+    #   resp.items[0].latest_run.dataset_version #=> String
+    #   resp.items[0].latest_run.rule_name #=> String
+    #   resp.items[0].latest_run.rule_content_hash #=> String
+    #   resp.items[0].latest_run.metadata #=> Hash
+    #   resp.items[0].latest_run.metadata["RunMetadataMapKeyString"] #=> String
+    #   resp.items[0].latest_run.description #=> String
+    #   resp.items[0].latest_run.trace_stats.status #=> String, one of "PENDING", "AVAILABLE", "UNAVAILABLE"
+    #   resp.items[0].latest_run.trace_stats.status_reason #=> String, one of "NO_TRACES", "SPANS_NOT_FOUND", "ACCESS_DENIED", "SCAN_LIMIT", "QUERY_FAILED", "INTERNAL_ERROR"
+    #   resp.items[0].latest_run.trace_stats.cases_read #=> Integer
+    #   resp.items[0].latest_run.trace_stats.sampled #=> Boolean
+    #   resp.items[0].latest_run.trace_stats.cases_with_spans #=> Integer
+    #   resp.items[0].latest_run.trace_stats.attributes #=> Array
+    #   resp.items[0].latest_run.trace_stats.attributes[0].name #=> String, one of "MODEL", "TOOL_NAME", "SYSTEM_INSTRUCTIONS"
+    #   resp.items[0].latest_run.trace_stats.attributes[0].version #=> Integer
+    #   resp.items[0].latest_run.trace_stats.attributes[0].distinct #=> Integer
+    #   resp.items[0].latest_run.trace_stats.attributes[0].values_hash #=> String
+    #   resp.items[0].latest_run.trace_stats.attributes[0].values #=> Array
+    #   resp.items[0].latest_run.trace_stats.attributes[0].values[0].value #=> String
+    #   resp.items[0].latest_run.trace_stats.attributes[0].values[0].cases #=> Integer
+    #   resp.items[0].latest_run.trace_stats.metrics #=> Array
+    #   resp.items[0].latest_run.trace_stats.metrics[0].name #=> String, one of "MODEL_CALLS", "TOOL_CALLS", "INPUT_TOKENS", "OUTPUT_TOKENS", "TURN_LATENCY_MS", "FAILED"
+    #   resp.items[0].latest_run.trace_stats.metrics[0].version #=> Integer
+    #   resp.items[0].latest_run.trace_stats.metrics[0].count #=> Integer
+    #   resp.items[0].latest_run.trace_stats.metrics[0].mean #=> Float
+    #   resp.items[0].latest_run.trace_stats.metrics[0].p50 #=> Float
+    #   resp.items[0].latest_run.trace_stats.metrics[0].p90 #=> Float
+    #   resp.items[0].latest_run.trace_stats.computed_at #=> Time
+    #   resp.items[0].latest_run.verdict #=> String, one of "PASSED", "FAILED", "DID_NOT_FINISH"
+    #   resp.items[0].latest_run.verdict_reason_code #=> String, one of "PASSED", "NOT_SCORED_RATE_ABOVE_MAX", "PASS_RATE_BELOW_MIN", "AVERAGE_BELOW_MIN", "AVERAGE_ABOVE_MAX", "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "BELOW_CONTROL", "REGRESSED_CASES_ABOVE_MAX", "FIXED_CASES_BELOW_MIN", "UNPAIRED_CASE_RATE_ABOVE_MAX", "SCORE_REGRESSED", "CONTROL_DID_NOT_FINISH", "RESULTS_WRITE_FAILED"
+    #   resp.items[0].latest_run.verdict_reason #=> String
+    #   resp.items[0].latest_run.pass_rate #=> Float
+    #   resp.items[0].latest_run.control_pass_rate #=> Float
+    #   resp.items[0].latest_run.role #=> String, one of "TARGET", "CONTROL"
+    #   resp.items[0].latest_run.control_run_id #=> String
+    #   resp.items[0].latest_run.cases_total #=> Integer
+    #   resp.items[0].latest_run.passed #=> Integer
+    #   resp.items[0].latest_run.created_at #=> Time
+    #   resp.items[0].latest_run.completed_at #=> Time
+    #   resp.items[0].baseline_run_id #=> String
+    #   resp.items[0].created_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListExperiments AWS API Documentation
+    #
+    # @overload list_experiments(params = {})
+    # @param [Hash] params ({})
+    def list_experiments(params = {}, options = {})
+      req = build_request(:list_experiments, params)
+      req.send_request(options)
+    end
+
     # Lists the integrations in the account, optionally filtered by type,
     # status, or name. Results are paginated.
     #
@@ -4556,7 +7499,7 @@ module Aws::CloudWatchOmni
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_integrations({
-    #     integration_type: "AWS_CONFIG_SLREC", # accepts AWS_CONFIG_SLREC, SLACK, EXTERNAL_AGENT, AWS_INTEGRATION
+    #     integration_type: "AWS_CONFIG_SLREC", # accepts AWS_CONFIG_SLREC, AWS_CONFIG_AZURE_SLREC, GITHUB, SLACK, EXTERNAL_AGENT, AWS_INTEGRATION, PAGERDUTY, GITHUB_ENTERPRISE
     #     status: "ACTIVE", # accepts ACTIVE, DELETED, PENDING, PENDING_OAUTH, ERROR, FAILED
     #     name: "String",
     #     next_token: "String",
@@ -4568,7 +7511,7 @@ module Aws::CloudWatchOmni
     #   resp.items #=> Array
     #   resp.items[0].integration_id #=> String
     #   resp.items[0].integration_arn #=> String
-    #   resp.items[0].integration_type #=> String, one of "AWS_CONFIG_SLREC", "SLACK", "EXTERNAL_AGENT", "AWS_INTEGRATION"
+    #   resp.items[0].integration_type #=> String, one of "AWS_CONFIG_SLREC", "AWS_CONFIG_AZURE_SLREC", "GITHUB", "SLACK", "EXTERNAL_AGENT", "AWS_INTEGRATION", "PAGERDUTY", "GITHUB_ENTERPRISE"
     #   resp.items[0].name #=> String
     #   resp.items[0].status #=> String, one of "ACTIVE", "DELETED", "PENDING", "PENDING_OAUTH", "ERROR", "FAILED"
     #   resp.items[0].auth_type #=> String, one of "NONE", "OAUTH2", "API_KEY"
@@ -4589,6 +7532,238 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def list_integrations(params = {}, options = {})
       req = build_request(:list_integrations, params)
+      req.send_request(options)
+    end
+
+    # Lists the lookup tables in the caller's account and Region.
+    #
+    # Returns a summary for each table. Content is not included.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of lookup tables to return per page.
+    #
+    # @option params [String] :next_token
+    #   A token to retrieve the next page of results.
+    #
+    # @return [Types::ListLookupsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListLookupsResponse#items #items} => Array&lt;Types::LookupSummary&gt;
+    #   * {Types::ListLookupsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: List the lookup tables in an account and Region
+    #
+    #   # The following example returns a page of lookup table summaries. Content is not included. A nextToken is returned when
+    #   # more results are available. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.list_lookups({
+    #     max_results: 10, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     items: [
+    #       {
+    #         name: "service_owners", 
+    #         arn: "arn:aws:cloudwatch:us-east-1:123456789012:lookup/service_owners/3k7f2m9qx4pd8w1n6v0b5j2tz", 
+    #         columns: [
+    #           "service", 
+    #           "team", 
+    #           "oncall", 
+    #         ], 
+    #         created_at: Time.parse("2026-09-16T14:22:31Z"), 
+    #         description: "Owning team per service", 
+    #         row_count: 42, 
+    #         size_bytes: 2048, 
+    #         updated_at: Time.parse("2026-10-20T14:22:31Z"), 
+    #       }, 
+    #     ], 
+    #     next_token: "eyJvZmZzZXQiOjEwfQ==", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_lookups({
+    #     max_results: 1,
+    #     next_token: "String",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].name #=> String
+    #   resp.items[0].arn #=> String
+    #   resp.items[0].description #=> String
+    #   resp.items[0].columns #=> Array
+    #   resp.items[0].columns[0] #=> String
+    #   resp.items[0].row_count #=> Integer
+    #   resp.items[0].size_bytes #=> Integer
+    #   resp.items[0].created_at #=> Time
+    #   resp.items[0].updated_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListLookups AWS API Documentation
+    #
+    # @overload list_lookups(params = {})
+    # @param [Hash] params ({})
+    def list_lookups(params = {}, options = {})
+      req = build_request(:list_lookups, params)
+      req.send_request(options)
+    end
+
+    # This operation is part of Observations, which is in preview release
+    # for Amazon CloudWatch Omni and is subject to change.
+    #
+    # Lists observations matching the given filters.
+    #
+    # @option params [Types::ObservationFilters] :filters
+    #   Criteria restricting which observations are returned.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of observations to return in a single page. Valid
+    #   range is 1 to 100. When omitted, the service defaults to 50.
+    #
+    # @option params [String] :next_token
+    #   Pagination token from a previous response, to retrieve the next page.
+    #
+    # @option params [Array<String>] :observation_ids
+    #   Optional batch-get filter. When set, observations are fetched by ID
+    #   under the caller's account. Pagination still applies: maxResults
+    #   bounds the returned observations per page; nextToken cursors through
+    #   the input ID list. An ID that does not exist, or that the caller is
+    #   not permitted to read, is omitted from items; compare the IDs you
+    #   requested against the IDs returned across all pages to find them.
+    #
+    #   observationIds is mutually exclusive with filters: passing filters
+    #   alongside observationIds returns a ValidationException. Use a
+    #   follow-up ListObservations call without observationIds for filtered
+    #   queries.
+    #
+    # @return [Types::ListObservationsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListObservationsOutput#items #items} => Array&lt;Types::Observation&gt;
+    #   * {Types::ListObservationsOutput#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: List the most severe open observations
+    #
+    #   # The following example lists observations, filtered to the HIGH severity in the ACTIVE status, most recently updated
+    #   # first. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.list_observations({
+    #     filters: {
+    #       severity: [
+    #         "HIGH", 
+    #       ], 
+    #       status: [
+    #         "ACTIVE", 
+    #       ], 
+    #     }, 
+    #     max_results: 50, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     items: [
+    #       {
+    #         account_id: "123456789012", 
+    #         affected_nodes: [
+    #           {
+    #             name: "checkout-service", 
+    #             account_id: "123456789012", 
+    #             cloud_provider: "aws", 
+    #             node_type: "SERVICE", 
+    #             region: "us-east-1", 
+    #           }, 
+    #           {
+    #             name: "payments-service", 
+    #             account_id: "123456789012", 
+    #             cloud_provider: "aws", 
+    #             node_type: "SERVICE", 
+    #             region: "us-east-1", 
+    #           }, 
+    #         ], 
+    #         anomalies: [
+    #           "3f6c1a4b8e0d2f5a7c9e1b3d5f7a9c0e2b4d6f8a0c2e4a6b8d0f2a4c6e8b0d2f", 
+    #           "7b2e4d6f8a0c1e3a5c7e9b1d3f5a7c9e0b2d4f6a8c0e2a4c6e8b0d2f4a6c8e0b", 
+    #         ], 
+    #         created_at: Time.parse("2026-09-16T00:05:00Z"), 
+    #         observation_id: "6f2c1a4b8e0d3f5a7c91", 
+    #         reasoning: "1. Checkout p99 latency increased sharply. 2. The rise aligns with slower responses from the payments dependency. 3. Both signals localize to the same Region.", 
+    #         severity: "HIGH", 
+    #         status: "ACTIVE", 
+    #         summary: "Checkout latency rose after its payments dependency began responding slowly. The slowdown is concentrated in one Region.", 
+    #         title: "Elevated checkout latency from a payments dependency", 
+    #         updated_at: Time.parse("2026-09-16T00:42:00Z"), 
+    #       }, 
+    #     ], 
+    #     next_token: "eyJvZmZzZXQiOjUwfQ==", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_observations({
+    #     filters: {
+    #       status: ["ACTIVE"], # accepts ACTIVE, INACTIVE
+    #       severity: ["LOW"], # accepts LOW, MEDIUM, HIGH
+    #       services: ["ServiceName"],
+    #       time_range: {
+    #         start: Time.now,
+    #         end: Time.now,
+    #       },
+    #     },
+    #     max_results: 1,
+    #     next_token: "PaginationToken",
+    #     observation_ids: ["ObservationId"],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].observation_id #=> String
+    #   resp.items[0].account_id #=> String
+    #   resp.items[0].title #=> String
+    #   resp.items[0].summary #=> String
+    #   resp.items[0].severity #=> String, one of "LOW", "MEDIUM", "HIGH"
+    #   resp.items[0].status #=> String, one of "ACTIVE", "INACTIVE"
+    #   resp.items[0].reasoning #=> String
+    #   resp.items[0].anomalies #=> Array
+    #   resp.items[0].anomalies[0] #=> String
+    #   resp.items[0].affected_nodes #=> Array
+    #   resp.items[0].affected_nodes[0].name #=> String
+    #   resp.items[0].affected_nodes[0].node_type #=> String, one of "SERVICE", "RESOURCE", "REMOTE_SERVICE"
+    #   resp.items[0].affected_nodes[0].account_id #=> String
+    #   resp.items[0].affected_nodes[0].source_account_id #=> String
+    #   resp.items[0].affected_nodes[0].region #=> String
+    #   resp.items[0].affected_nodes[0].cloud_provider #=> String
+    #   resp.items[0].affected_nodes[0].node_id #=> String
+    #   resp.items[0].related_changes #=> Array
+    #   resp.items[0].related_changes[0].change_id #=> String
+    #   resp.items[0].related_changes[0].changed_at #=> Time
+    #   resp.items[0].related_changes[0].type #=> String, one of "DEPLOY", "CONFIG_CHANGE"
+    #   resp.items[0].related_changes[0].source #=> String
+    #   resp.items[0].related_changes[0].summary #=> String
+    #   resp.items[0].related_changes[0].node.name #=> String
+    #   resp.items[0].related_changes[0].node.node_type #=> String, one of "SERVICE", "RESOURCE", "REMOTE_SERVICE"
+    #   resp.items[0].related_changes[0].node.account_id #=> String
+    #   resp.items[0].related_changes[0].node.source_account_id #=> String
+    #   resp.items[0].related_changes[0].node.region #=> String
+    #   resp.items[0].related_changes[0].node.cloud_provider #=> String
+    #   resp.items[0].related_changes[0].node.node_id #=> String
+    #   resp.items[0].created_at #=> Time
+    #   resp.items[0].updated_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListObservations AWS API Documentation
+    #
+    # @overload list_observations(params = {})
+    # @param [Hash] params ({})
+    def list_observations(params = {}, options = {})
+      req = build_request(:list_observations, params)
       req.send_request(options)
     end
 
@@ -4680,6 +7855,190 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def list_omni_dashboards(params = {}, options = {})
       req = build_request(:list_omni_dashboards, params)
+      req.send_request(options)
+    end
+
+    # Lists the SLOs in a space, with their current state, optionally
+    # filtered and sorted, with pagination.
+    #
+    # Each item reports the measurement taken when its state last changed.
+    #
+    # @option params [required, String] :space_id
+    #   The unique ID of the space.
+    #
+    # @option params [Types::SloFilterCriteria] :filter_criteria
+    #   Filters that narrow which SLOs are returned. All members are optional;
+    #   the names, namePrefix and ids filters are mutually exclusive.
+    #
+    # @option params [String] :sort_by
+    #   The field to sort results by. Defaults to NAME.
+    #
+    # @option params [String] :sort_order
+    #   The order in which to sort results.
+    #
+    # @option params [String] :next_token
+    #   A token to retrieve the next page of results.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of SLOs to return per page. Defaults to 50.
+    #
+    # @return [Types::ListOmniSlosOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListOmniSlosOutput#items #items} => Array&lt;Types::OmniSloSummary&gt;
+    #   * {Types::ListOmniSlosOutput#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: List the SLOs that need attention
+    #
+    #   # The following example lists the SLOs in a space whose state is WARNING or CRITICAL, sorted by state with CRITICAL first,
+    #   # two to a page. The response holds a nextToken, so more SLOs match. Each item reports the measurement taken when its
+    #   # state last changed. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.list_omni_slos({
+    #     filter_criteria: {
+    #       state_value: [
+    #         "WARNING", 
+    #         "CRITICAL", 
+    #       ], 
+    #     }, 
+    #     max_results: 2, 
+    #     sort_by: "STATE", 
+    #     sort_order: "DESC", 
+    #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     items: [
+    #       {
+    #         name: "checkout-api-latency-p99", 
+    #         objective: {
+    #           target: 99.9, 
+    #           time_window: {
+    #             calendar: {
+    #               time_zone: "America/New_York", 
+    #               unit: "WEEK", 
+    #               week_start_day: "MONDAY", 
+    #             }, 
+    #           }, 
+    #         }, 
+    #         service_attributes: {
+    #           deployment_environment_name: "prod", 
+    #           service_name: "checkout-api", 
+    #         }, 
+    #         slo_arn: "arn:aws:cloudwatch:us-east-1:123456789012:omni-slo/7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2", 
+    #         slo_id: "7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2", 
+    #         space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #         state: {
+    #           value: "CRITICAL", 
+    #           state_transition_measurement: {
+    #             attainment: 99.89, 
+    #             error_budget: {
+    #               consumed: 11.0, 
+    #               total: 10.001, 
+    #               unit: "PERIODS", 
+    #             }, 
+    #             error_budget_consumed_ratio: 1.1, 
+    #           }, 
+    #           transitioned_at: Time.parse("2026-11-16T03:41:00Z"), 
+    #         }, 
+    #         updated_at: Time.parse("2026-11-02T09:20:05Z"), 
+    #       }, 
+    #       {
+    #         name: "checkout-api-availability", 
+    #         objective: {
+    #           target: 99.9, 
+    #           time_window: {
+    #             rolling: {
+    #               days: 30, 
+    #             }, 
+    #           }, 
+    #           warning_budget_consumed_ratio: 0.75, 
+    #         }, 
+    #         service_attributes: {
+    #           cloud_account_id: "123456789012", 
+    #           cloud_provider: "aws", 
+    #           cloud_region: "us-east-1", 
+    #           deployment_environment_name: "prod", 
+    #           service_name: "checkout-api", 
+    #           service_namespace: "retail", 
+    #         }, 
+    #         slo_arn: "arn:aws:cloudwatch:us-east-1:123456789012:omni-slo/9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #         slo_id: "9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #         space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #         state: {
+    #           value: "WARNING", 
+    #           state_transition_measurement: {
+    #             attainment: 99.925, 
+    #             error_budget: {
+    #               consumed: 931.0, 
+    #               total: 1240.0, 
+    #               unit: "EVENTS", 
+    #             }, 
+    #             error_budget_consumed_ratio: 0.751, 
+    #           }, 
+    #           transitioned_at: Time.parse("2026-11-15T21:04:00Z"), 
+    #         }, 
+    #         updated_at: Time.parse("2026-11-02T09:15:42Z"), 
+    #       }, 
+    #     ], 
+    #     next_token: "eyJwYWdlIjoyLCJzb3J0IjoiU1RBVEUifQ==", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_omni_slos({
+    #     space_id: "SpaceId", # required
+    #     filter_criteria: {
+    #       name_prefix: "SloName",
+    #       names: ["SloName"],
+    #       ids: ["SloId"],
+    #       state_value: ["OK"], # accepts OK, WARNING, CRITICAL, NODATA
+    #     },
+    #     sort_by: "NAME", # accepts NAME, STATE
+    #     sort_order: "ASC", # accepts ASC, DESC
+    #     next_token: "NextToken",
+    #     max_results: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].name #=> String
+    #   resp.items[0].slo_id #=> String
+    #   resp.items[0].space_id #=> String
+    #   resp.items[0].service_attributes.service_name #=> String
+    #   resp.items[0].service_attributes.service_namespace #=> String
+    #   resp.items[0].service_attributes.cloud_provider #=> String
+    #   resp.items[0].service_attributes.cloud_account_id #=> String
+    #   resp.items[0].service_attributes.cloud_region #=> String
+    #   resp.items[0].service_attributes.deployment_environment_name #=> String
+    #   resp.items[0].objective.target #=> Float
+    #   resp.items[0].objective.warning_budget_consumed_ratio #=> Float
+    #   resp.items[0].objective.time_window.rolling.days #=> Integer
+    #   resp.items[0].objective.time_window.calendar.unit #=> String, one of "WEEK", "MONTH"
+    #   resp.items[0].objective.time_window.calendar.week_start_day #=> String, one of "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"
+    #   resp.items[0].objective.time_window.calendar.time_zone #=> String
+    #   resp.items[0].state.value #=> String, one of "OK", "WARNING", "CRITICAL", "NODATA"
+    #   resp.items[0].state.no_data_reason #=> String
+    #   resp.items[0].state.transitioned_at #=> Time
+    #   resp.items[0].state.state_transition_measurement.attainment #=> Float
+    #   resp.items[0].state.state_transition_measurement.error_budget_consumed_ratio #=> Float
+    #   resp.items[0].state.state_transition_measurement.error_budget.unit #=> String, one of "EVENTS", "PERIODS"
+    #   resp.items[0].state.state_transition_measurement.error_budget.total #=> Float
+    #   resp.items[0].state.state_transition_measurement.error_budget.consumed #=> Float
+    #   resp.items[0].updated_at #=> Time
+    #   resp.items[0].slo_arn #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/ListOmniSlos AWS API Documentation
+    #
+    # @overload list_omni_slos(params = {})
+    # @param [Hash] params ({})
+    def list_omni_slos(params = {}, options = {})
+      req = build_request(:list_omni_slos, params)
       req.send_request(options)
     end
 
@@ -5094,12 +8453,381 @@ module Aws::CloudWatchOmni
       req.send_request(options)
     end
 
+    # Reports a batch of scored cases for a run.
+    #
+    # Applies to runs reported from the caller's code (REPORTED runs). Each
+    # call reports up to 25 cases. The first call with a new runId creates
+    # the run and must include the run block. Repeat the call to report more
+    # cases, then call CompleteExperimentRun to end the run. Fails with a
+    # ConflictException (RUN\_TERMINAL) for a run that has ended, and
+    # (RUN\_ID\_DELETED) for the runId of a deleted run.
+    #
+    # The batch is atomic: an invalid item fails the whole request with a
+    # ValidationException that names the item and field (for example,
+    # results\[3\].caseId), and nothing is written. A request is at most 1
+    # MB, and each results item at most 256 KB as canonical JSON. A larger
+    # item fails with a ValidationException, and a larger request is
+    # rejected before it reaches the API.
+    #
+    # @option params [required, String] :experiment_id
+    #   The ID of the experiment the run belongs to.
+    #
+    # @option params [required, String] :run_id
+    #   The ID of the run, chosen by the caller. A runId that is new to the
+    #   experiment creates a run. A call that fails validation does not create
+    #   the run.
+    #
+    # @option params [String] :client_token
+    #   Idempotency token for safe retries. Repeated requests with the same
+    #   token and identical input return the recorded response. A call that
+    #   fails validation frees the token, so the corrected batch can be resent
+    #   with the same token.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [Types::ReportedRunInfo] :run
+    #   The details of the run. Required on the call that creates the run;
+    #   optional afterwards, and must match the run when present.
+    #
+    # @option params [required, Array<Types::ExperimentCaseResult>] :results
+    #   The cases to report: up to 25 distinct cases, written atomically so
+    #   that all are accepted or none are. Each item is at most 256 KB as
+    #   canonical JSON.
+    #
+    # @return [Types::PutExperimentRunResultsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutExperimentRunResultsOutput#experiment_id #experiment_id} => String
+    #   * {Types::PutExperimentRunResultsOutput#run_id #run_id} => String
+    #   * {Types::PutExperimentRunResultsOutput#case_writes #case_writes} => Array&lt;Types::CaseWriteResult&gt;
+    #   * {Types::PutExperimentRunResultsOutput#run_created #run_created} => Boolean
+    #
+    #
+    # @example Example: Create a reported run and report its first cases
+    #
+    #   # The following example creates a run reported from the caller's code and reports two cases: one the agent answered, and
+    #   # one where the agent could not be invoked. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.put_experiment_run_results({
+    #     client_token: "ci-build-4821-batch-1", 
+    #     experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #     results: [
+    #       {
+    #         case_id: "faq-001", 
+    #         evaluators: [
+    #           {
+    #             evaluator_id: "Builtin.Helpfulness", 
+    #             score: 0.86, 
+    #           }, 
+    #         ], 
+    #         execution_status: "COMPLETED", 
+    #         session_id: "ci-build-4821-faq-001", 
+    #         turns: [
+    #           {
+    #             input: "How do I reset my password?", 
+    #             output: "Choose Forgot password on the sign-in page and follow the link that we email you.", 
+    #             trace_id: "6f1c2a9e4b7d3f08a5c1e9b2d4f6a8c0", 
+    #           }, 
+    #         ], 
+    #       }, 
+    #       {
+    #         case_id: "faq-002", 
+    #         execution_status: "TARGET_ERROR", 
+    #         status_reason: "TARGET_INVOKE_ERROR", 
+    #         turns: [
+    #           {
+    #             input: "Can I change the email on my account?", 
+    #           }, 
+    #         ], 
+    #       }, 
+    #     ], 
+    #     run: {
+    #       metadata: {
+    #         "gitCommit" => "4f9c2e1", 
+    #       }, 
+    #       dataset: {
+    #         name: "support-faq.jsonl", 
+    #         case_count: 50, 
+    #         source: "FILE", 
+    #       }, 
+    #       evaluators: [
+    #         {
+    #           evaluator_id: "Builtin.Helpfulness", 
+    #           rating_scale: "NUMERIC", 
+    #         }, 
+    #       ], 
+    #       producer: {
+    #         version: "1.4.0", 
+    #         name: "release-eval-harness", 
+    #         external_id: "4821", 
+    #         kind: "CUSTOM", 
+    #       }, 
+    #       rule: {
+    #         name: "release-gate", 
+    #         case_criteria: [
+    #           {
+    #             evaluator: {
+    #               evaluator_id: "Builtin.Helpfulness", 
+    #               threshold: {
+    #                 min_score: 0.7, 
+    #               }, 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         gates: [
+    #           {
+    #             bound: {
+    #               min: 0.9, 
+    #             }, 
+    #             metric: {
+    #               pass_rate: {
+    #               }, 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         source: "FILE", 
+    #       }, 
+    #       started_at: Time.parse("2026-11-10T15:01:58Z"), 
+    #       target: {
+    #         agent_core_runtime: {
+    #           version: "7", 
+    #           endpoint_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production", 
+    #         }, 
+    #       }, 
+    #     }, 
+    #     run_id: "ci-build-4821", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     case_writes: [
+    #       {
+    #         case_id: "faq-001", 
+    #         status: "PASSED", 
+    #       }, 
+    #       {
+    #         case_id: "faq-002", 
+    #         status: "TARGET_ERROR", 
+    #         status_reason: "TARGET_INVOKE_ERROR", 
+    #       }, 
+    #     ], 
+    #     experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #     run_created: true, 
+    #     run_id: "ci-build-4821", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_experiment_run_results({
+    #     experiment_id: "ExperimentId", # required
+    #     run_id: "ExperimentRunId", # required
+    #     client_token: "ClientToken",
+    #     run: {
+    #       producer: { # required
+    #         kind: "SDK", # required, accepts SDK, CUSTOM
+    #         name: "ExperimentProducerNameString", # required
+    #         version: "ExperimentProducerVersionString",
+    #         external_id: "ExperimentProducerExternalIdString",
+    #       },
+    #       rule: {
+    #         source: "FILE", # required, accepts FILE, INLINE
+    #         name: "ExperimentRuleNameString",
+    #         case_criteria: [
+    #           {
+    #             evaluator: {
+    #               evaluator_id: "EvaluatorIdentifier", # required
+    #               threshold: { # required
+    #                 min_score: 1.0,
+    #                 max_score: 1.0,
+    #                 pass_labels: ["EvaluatorLabel"],
+    #               },
+    #             },
+    #           },
+    #         ],
+    #         gates: [ # required
+    #           {
+    #             metric: { # required
+    #               pass_rate: {
+    #               },
+    #               not_scored_rate: {
+    #               },
+    #               evaluator_average: {
+    #                 evaluator_id: "EvaluatorIdentifier", # required
+    #               },
+    #               regressed_cases: {
+    #               },
+    #               fixed_cases: {
+    #               },
+    #               regressed_scores: {
+    #               },
+    #               unpaired_case_rate: {
+    #               },
+    #             },
+    #             bound: {
+    #               min: 1.0,
+    #               max: 1.0,
+    #               vs_control: {
+    #                 min_delta: 1.0, # required
+    #                 mode: "ABSOLUTE", # required, accepts ABSOLUTE, RATIO
+    #               },
+    #             },
+    #           },
+    #         ],
+    #         content_hash: "ExperimentRuleContentHashString",
+    #       },
+    #       control: {
+    #         target: {
+    #           agent_core_runtime: {
+    #             endpoint_arn: "AgentCoreRuntimeTargetEndpointArnString", # required
+    #             request_template: "RequestTemplate",
+    #             version: "AgentCoreRuntimeTargetVersionString",
+    #           },
+    #           https_endpoint: {
+    #             url: "HttpsEndpointTargetUrlString",
+    #             version: "HttpsEndpointTargetVersionString",
+    #           },
+    #           custom: {
+    #             version: "CustomTargetVersionString",
+    #             endpoint: "CustomTargetEndpointString",
+    #           },
+    #         },
+    #         run_id: "ExperimentRunId",
+    #         latest_passed: {
+    #           endpoint_arn: "LatestPassedFilterEndpointArnString",
+    #         },
+    #       },
+    #       evaluators: [
+    #         {
+    #           evaluator_id: "EvaluatorIdentifier", # required
+    #           rating_scale: "NUMERIC", # accepts NUMERIC, CATEGORICAL
+    #           score_direction: "HIGHER_IS_BETTER", # accepts HIGHER_IS_BETTER, LOWER_IS_BETTER
+    #         },
+    #       ],
+    #       target: {
+    #         agent_core_runtime: {
+    #           endpoint_arn: "AgentCoreRuntimeTargetEndpointArnString", # required
+    #           request_template: "RequestTemplate",
+    #           version: "AgentCoreRuntimeTargetVersionString",
+    #         },
+    #         https_endpoint: {
+    #           url: "HttpsEndpointTargetUrlString",
+    #           version: "HttpsEndpointTargetVersionString",
+    #         },
+    #         custom: {
+    #           version: "CustomTargetVersionString",
+    #           endpoint: "CustomTargetEndpointString",
+    #         },
+    #       },
+    #       dataset: { # required
+    #         source: "AGENTCORE", # required, accepts AGENTCORE, FILE, OTHER
+    #         id: "ExperimentRunDatasetIdString",
+    #         name: "ExperimentRunDatasetNameString",
+    #         version: "ExperimentRunDatasetVersionString",
+    #         case_count: 1,
+    #         content_hash: "ExperimentRunDatasetContentHashString",
+    #       },
+    #       metadata: {
+    #         "RunMetadataMapKeyString" => "RunMetadataValue",
+    #       },
+    #       description: "Description",
+    #       started_at: Time.now,
+    #     },
+    #     results: [ # required
+    #       {
+    #         case_id: "CaseId", # required
+    #         session_id: "ExperimentCaseResultSessionIdString",
+    #         execution_status: "COMPLETED", # required, accepts COMPLETED, TARGET_ERROR, TIMED_OUT, NOT_RUN
+    #         status_reason: "TARGET_INVOKE_ERROR", # accepts TARGET_INVOKE_ERROR, TARGET_RESPONSE_INVALID, TURN_TIME_LIMIT, RUN_STOPPED, SCORING_THROTTLED, SCORING_ERROR, EVALUATOR_ERROR, SPANS_MISSING
+    #         turns: [
+    #           {
+    #             trace_id: "ExperimentTraceId",
+    #             input: "CaseText",
+    #             output: "CaseText",
+    #             truncated: ["input"], # accepts input, output
+    #           },
+    #         ],
+    #         evaluators: [
+    #           {
+    #             evaluator_id: "EvaluatorIdentifier", # required
+    #             score: 1.0,
+    #             label: "EvaluatorLabel",
+    #             explanation: "CaseText",
+    #             explanation_truncated: false,
+    #             error: {
+    #               code: "SCORING_THROTTLED", # required, accepts SCORING_THROTTLED, SCORING_ERROR, EVALUATOR_ERROR, SPANS_MISSING
+    #             },
+    #           },
+    #         ],
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.experiment_id #=> String
+    #   resp.run_id #=> String
+    #   resp.case_writes #=> Array
+    #   resp.case_writes[0].case_id #=> String
+    #   resp.case_writes[0].status #=> String, one of "PASSED", "FAILED", "COMPLETED", "TARGET_ERROR", "TIMED_OUT", "NOT_SCORED", "NOT_RUN"
+    #   resp.case_writes[0].status_reason #=> String, one of "TARGET_INVOKE_ERROR", "TARGET_RESPONSE_INVALID", "TURN_TIME_LIMIT", "RUN_STOPPED", "SCORING_THROTTLED", "SCORING_ERROR", "EVALUATOR_ERROR", "SPANS_MISSING"
+    #   resp.run_created #=> Boolean
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/PutExperimentRunResults AWS API Documentation
+    #
+    # @overload put_experiment_run_results(params = {})
+    # @param [Hash] params ({})
+    def put_experiment_run_results(params = {}, options = {})
+      req = build_request(:put_experiment_run_results, params)
+      req.send_request(options)
+    end
+
     # Creates or updates the intelligence configuration for the calling
-    # account. Account is identified via FAS (caller identity).
+    # account in the current Region. The account is the account of the
+    # caller's credentials; the request does not name it. Set
+    # intelligenceEnabled to true to enable Observations, or to false to
+    # disable it. A request that sets no setting fails with
+    # ValidationException. Each setting that the request sends replaces the
+    # stored value, and each setting that it omits stays unchanged. An
+    # automatic-investigation entry for the stored integration sent without
+    # minimumSeverity keeps the stored minimumSeverity.
+    #
+    # The service does not check whether the configuration changed after the
+    # caller last read it. The request carries no version, so a request
+    # based on an earlier GetIntelligenceConfiguration response replaces any
+    # change saved after that read, and no error is returned. One exception
+    # is a notification target sent with a targetId that is no longer
+    # stored, for example because another save removed it, which fails with
+    # ValidationException. ConflictException means only that another update
+    # was saved while this request was being processed, after the service
+    # read the configuration for this request and before it saved the
+    # result. The service checks for such a change to the notification
+    # targets when the request carries notificationTargets, to the
+    # automatic-investigation entries when it carries autoInvestigations,
+    # and to the KMS key when it sets a new key or removes the key. A
+    # request that adds a notification target or changes its filter also
+    # fails with ConflictException if Observations is turned off while the
+    # request is being processed. Other updates saved while the request is
+    # being processed can also cause ConflictException. When the request
+    # fails with ConflictException, nothing is saved. To lower the chance of
+    # replacing another caller's change, call GetIntelligenceConfiguration
+    # right before saving, and omit each setting that you do not mean to
+    # change.
+    #
+    # The service does not use clientToken to recognize a retry, so a
+    # retried request is processed again like a new one (see clientToken).
+    #
+    # @option params [Boolean] :intelligence_enabled
+    #   Whether to enable Observations, which detects anomalies and correlates
+    #   them into observations, for the calling account. Set it to true to
+    #   enable and to false to disable.
+    #
+    #   Observations is in preview release and is subject to change.
     #
     # @option params [String] :kms_key_arn
     #   Optional KMS key ARN to configure customer-managed encryption for
-    #   anomaly data.
+    #   anomaly data. The key must be in the calling account and in the
+    #   current Region. A key in another account or another Region fails with
+    #   ValidationException and nothing is saved.
     #
     # @option params [Boolean] :remove_kms_key
     #   Set to true to disassociate the configured KMS key. Mutually exclusive
@@ -5107,18 +8835,83 @@ module Aws::CloudWatchOmni
     #   provided.
     #
     # @option params [String] :client_token
-    #   Idempotency token for safe retries. Repeating a request with the same
-    #   token applies the update at most once instead of reprocessing it.
+    #   A token that identifies the request: 1 to 64 printable ASCII
+    #   characters, with no spaces. For this operation, the token does not
+    #   make a retry safe: the service checks only its format, and does not
+    #   store the token or compare it with earlier requests, so a request sent
+    #   again with the same token is processed again as a new request, not
+    #   answered with the first result. Sending the same settings again saves
+    #   them again, and a notification target sent without a targetId is added
+    #   again with a new targetId. A retry fails with ConflictException only
+    #   if another update of the configuration is saved while the retry is
+    #   being processed. To find out whether an earlier attempt was saved,
+    #   call GetIntelligenceConfiguration.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
     #
+    # @option params [Array<Types::IntelligenceNotificationTargetEntry>] :notification_targets
+    #   The destinations Intelligence notifications are sent to. Omit it to
+    #   leave the stored targets unchanged, send an empty list to remove all
+    #   targets, and send any other list to replace the stored list in full.
+    #
+    #   Send a new entry without a targetId; the service assigns one. For an
+    #   existing entry, echo its targetId and its target, including metadata,
+    #   unchanged; its filter may change. Every write that changes the list
+    #   re-validates all of its targets, and if any target fails, the request
+    #   fails with ValidationException and nothing is stored.
+    #
+    #   A save that adds a target, or changes the filter of a stored target,
+    #   needs Intelligence already enabled on the account and not turned off
+    #   by the same request, permission to view observations
+    #   (cloudwatch:ListObservations), and kms:Decrypt on the configuration's
+    #   customer managed key when one is set. A save that adds a slack or
+    #   pagerduty target, or changes its filter, also needs
+    #   cloudwatch:InvokeIntegration on its integration. A save that adds an
+    #   sns target also needs sns:GetTopicAttributes on its topic. Removing
+    #   targets and sending an empty list need none of these.
+    #
+    #   The list replaces the targets stored when the service reads the
+    #   configuration for this request, so of two requests that change the
+    #   targets one after the other, the later one replaces the list the
+    #   earlier one saved. If the stored targets change while the request is
+    #   being saved, the request fails with ConflictException and nothing is
+    #   stored, so the caller reads the configuration again and retries. There
+    #   is no version member to send for the targets: the service compares
+    #   against the targets it read for this request.
+    #
+    #   Observations is in preview release and is subject to change.
+    #
+    # @option params [Array<Types::AutoInvestigationEntry>] :auto_investigations
+    #   The automatic-investigation entries for the account in this Region.
+    #   Omit it to leave the stored entries unchanged, send an empty list to
+    #   turn automatic investigations off, and send any other list to replace
+    #   the stored entries in full. An entry for the stored integration sent
+    #   without minimumSeverity keeps the stored minimumSeverity.
+    #
+    #   Each entry names the ARN of an active AWS DevOps Agent integration in
+    #   the account and Region. For each entry that the request adds, or whose
+    #   integration or effective minimumSeverity it changes, the caller needs
+    #   permission to view and to invoke that integration. At most one entry
+    #   is accepted, and it covers the entire account. If any check fails, the
+    #   request fails and nothing is stored. If the stored entries change
+    #   while the request is being saved, the request fails with
+    #   ConflictException and nothing is stored, so the caller reads the
+    #   configuration again and retries. There is no version member to send
+    #   for these entries: the service compares against the entries it read
+    #   for this request.
+    #
+    #   Observations is in preview release and is subject to change.
+    #
     # @return [Types::PutIntelligenceConfigurationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::PutIntelligenceConfigurationOutput#account_id #account_id} => String
+    #   * {Types::PutIntelligenceConfigurationOutput#intelligence_enabled #intelligence_enabled} => Boolean
     #   * {Types::PutIntelligenceConfigurationOutput#kms_key_arn #kms_key_arn} => String
     #   * {Types::PutIntelligenceConfigurationOutput#updated_at #updated_at} => Time
     #   * {Types::PutIntelligenceConfigurationOutput#created_at #created_at} => Time
+    #   * {Types::PutIntelligenceConfigurationOutput#notification_targets #notification_targets} => Array&lt;Types::IntelligenceNotificationTargetEntry&gt;
+    #   * {Types::PutIntelligenceConfigurationOutput#auto_investigations #auto_investigations} => Array&lt;Types::AutoInvestigationEntry&gt;
     #
     #
     # @example Example: Configure a customer-managed KMS key
@@ -5135,24 +8928,142 @@ module Aws::CloudWatchOmni
     #   {
     #     account_id: "123456789012", 
     #     created_at: Time.parse("2026-01-15T08:30:00Z"), 
+    #     intelligence_enabled: true, 
     #     kms_key_arn: "arn:aws:kms:us-east-1:123456789012:key/1a2b3c4d-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
     #     updated_at: Time.parse("2026-09-16T12:00:00Z"), 
+    #   }
+    #
+    # @example Example: Add notification targets and turn on automatic investigations
+    #
+    #   # The following example, for an account that already has Observations enabled, adds a Slack target for HIGH observations
+    #   # of one service and an Amazon SNS target for every observation, and starts automatic investigations for HIGH
+    #   # observations. The service assigns each new target its targetId. Payloads are shown as JSON; on the wire they are
+    #   # CBOR-encoded.
+    #
+    #   resp = client.put_intelligence_configuration({
+    #     auto_investigations: [
+    #       {
+    #         integration_arn: "arn:aws:cloudwatch:us-east-1:123456789012:integration/f0e1d2c3-b4a5-4968-8776-655443322110", 
+    #         minimum_severity: "HIGH", 
+    #       }, 
+    #     ], 
+    #     client_token: "c4a9d8e7-6c5b-4d4e-8f3a-2b1c0d9e8f7a", 
+    #     notification_targets: [
+    #       {
+    #         filter: {
+    #           minimum_severity: "HIGH", 
+    #           services: [
+    #             "checkout-service", 
+    #           ], 
+    #         }, 
+    #         target: {
+    #           metadata: {
+    #             "channel" => "checkout-oncall", 
+    #           }, 
+    #           type: "slack", 
+    #           arn: "arn:aws:cloudwatch:us-east-1:123456789012:integration/a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #         }, 
+    #       }, 
+    #       {
+    #         target: {
+    #           type: "sns", 
+    #           arn: "arn:aws:sns:us-east-1:123456789012:checkout-oncall", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     account_id: "123456789012", 
+    #     auto_investigations: [
+    #       {
+    #         integration_arn: "arn:aws:cloudwatch:us-east-1:123456789012:integration/f0e1d2c3-b4a5-4968-8776-655443322110", 
+    #         minimum_severity: "HIGH", 
+    #       }, 
+    #     ], 
+    #     created_at: Time.parse("2026-01-15T08:30:00Z"), 
+    #     intelligence_enabled: true, 
+    #     kms_key_arn: "arn:aws:kms:us-east-1:123456789012:key/1a2b3c4d-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #     notification_targets: [
+    #       {
+    #         filter: {
+    #           minimum_severity: "HIGH", 
+    #           services: [
+    #             "checkout-service", 
+    #           ], 
+    #         }, 
+    #         target: {
+    #           metadata: {
+    #             "channel" => "checkout-oncall", 
+    #             "channelId" => "C0123456789", 
+    #           }, 
+    #           type: "slack", 
+    #           arn: "arn:aws:cloudwatch:us-east-1:123456789012:integration/a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #         }, 
+    #         target_id: "k3m9q2x7v1", 
+    #       }, 
+    #       {
+    #         target: {
+    #           type: "sns", 
+    #           arn: "arn:aws:sns:us-east-1:123456789012:checkout-oncall", 
+    #         }, 
+    #         target_id: "p8w4t6z0n5", 
+    #       }, 
+    #     ], 
+    #     updated_at: Time.parse("2026-09-16T12:05:00Z"), 
     #   }
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.put_intelligence_configuration({
+    #     intelligence_enabled: false,
     #     kms_key_arn: "IntelligenceKmsKeyArn",
     #     remove_kms_key: false,
     #     client_token: "ClientToken",
+    #     notification_targets: [
+    #       {
+    #         target_id: "IntelligenceNotificationTargetEntryTargetIdString",
+    #         target: { # required
+    #           type: "sns", # required, accepts sns, slack, pagerduty
+    #           arn: "IntelligenceNotificationTargetArnString", # required
+    #           metadata: {
+    #             "IntelligenceNotificationTargetMetadataMapKeyString" => "IntelligenceNotificationTargetMetadataMapValueString",
+    #           },
+    #         },
+    #         filter: {
+    #           services: ["IntelligenceNotificationServiceName"],
+    #           minimum_severity: "LOW", # accepts LOW, MEDIUM, HIGH
+    #         },
+    #       },
+    #     ],
+    #     auto_investigations: [
+    #       {
+    #         integration_arn: "AutoInvestigationEntryIntegrationArnString", # required
+    #         minimum_severity: "LOW", # accepts LOW, MEDIUM, HIGH
+    #       },
+    #     ],
     #   })
     #
     # @example Response structure
     #
     #   resp.account_id #=> String
+    #   resp.intelligence_enabled #=> Boolean
     #   resp.kms_key_arn #=> String
     #   resp.updated_at #=> Time
     #   resp.created_at #=> Time
+    #   resp.notification_targets #=> Array
+    #   resp.notification_targets[0].target_id #=> String
+    #   resp.notification_targets[0].target.type #=> String, one of "sns", "slack", "pagerduty"
+    #   resp.notification_targets[0].target.arn #=> String
+    #   resp.notification_targets[0].target.metadata #=> Hash
+    #   resp.notification_targets[0].target.metadata["IntelligenceNotificationTargetMetadataMapKeyString"] #=> String
+    #   resp.notification_targets[0].filter.services #=> Array
+    #   resp.notification_targets[0].filter.services[0] #=> String
+    #   resp.notification_targets[0].filter.minimum_severity #=> String, one of "LOW", "MEDIUM", "HIGH"
+    #   resp.auto_investigations #=> Array
+    #   resp.auto_investigations[0].integration_arn #=> String
+    #   resp.auto_investigations[0].minimum_severity #=> String, one of "LOW", "MEDIUM", "HIGH"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/PutIntelligenceConfiguration AWS API Documentation
     #
@@ -5246,6 +9157,431 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def search_principals(params = {}, options = {})
       req = build_request(:search_principals, params)
+      req.send_request(options)
+    end
+
+    # Starts a hosted run of an experiment.
+    #
+    # The service runs the dataset's cases against the given version of the
+    # experiment's target with an Amazon Bedrock AgentCore batch evaluation
+    # and scores them with the given evaluators. The run starts as RUNNING
+    # and ends as COMPLETED, or as DID\_NOT\_FINISH when it is stopped or
+    # fails. Use GetExperimentRun to check the run's progress.
+    #
+    # When the run has a rule, it gets a verdict when it ends. A target
+    # control starts a second, live control run alongside this one.
+    #
+    # @option params [required, String] :experiment_id
+    #   The ID of the experiment to start the run in.
+    #
+    # @option params [String] :client_token
+    #   Idempotency token for safe retries. Repeated requests with the same
+    #   token return the original run instead of starting another.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [Types::ExperimentRule] :rule
+    #   An optional rule. When present, the run gets a verdict when it ends.
+    #
+    # @option params [required, Array<Types::ExperimentEvaluator>] :evaluators
+    #   The evaluators to score the run with, from 1 to 10 for a hosted run.
+    #   The run's rule can reference only these evaluators.
+    #
+    # @option params [required, Types::TargetConfig] :target
+    #   The version of the experiment's target to run. Hosted runs support
+    #   only agentCoreRuntime.
+    #
+    # @option params [required, Types::ExperimentRunDataset] :dataset
+    #   The dataset to run, with source AGENTCORE, an id and a published
+    #   version. Fails with FIELD\_REQUIRED without a version, and the version
+    #   cannot be DRAFT. Omit caseCount and contentHash.
+    #
+    # @option params [Types::ControlSource] :control
+    #   An optional control to compare the run with. A target control starts a
+    #   second run on the same dataset alongside this one, which uses a second
+    #   AgentCore batch evaluation and counts toward the experiment's run
+    #   quota. Required by rules that use vsControl or paired metrics
+    #   (RULE\_CONTROL\_REQUIRED).
+    #
+    # @option params [Hash<String,String>] :metadata
+    #   Additional details about what the run tested, beyond the target and
+    #   dataset versions.
+    #
+    # @option params [String] :description
+    #   An optional description of the run, up to 1024 characters with no
+    #   control characters. Cannot be changed after the run starts.
+    #
+    # @return [Types::StartExperimentRunOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StartExperimentRunOutput#run #run} => Types::ExperimentRunDetails
+    #
+    #
+    # @example Example: Start a hosted run
+    #
+    #   # The following example starts a hosted run of an experiment against version 3 of an AgentCore dataset, scored with one
+    #   # evaluator and gated on a 90% pass rate. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.start_experiment_run({
+    #     metadata: {
+    #       "modelId" => "anthropic.claude-sonnet", 
+    #       "promptVersion" => "v3", 
+    #     }, 
+    #     client_token: "release-2026-11-10-hosted", 
+    #     dataset: {
+    #       version: "3", 
+    #       id: "support-faq-dataset", 
+    #       source: "AGENTCORE", 
+    #     }, 
+    #     description: "Release candidate with the v3 support prompt", 
+    #     evaluators: [
+    #       {
+    #         evaluator_id: "Builtin.Helpfulness", 
+    #         rating_scale: "NUMERIC", 
+    #       }, 
+    #     ], 
+    #     experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #     rule: {
+    #       name: "release-gate", 
+    #       case_criteria: [
+    #         {
+    #           evaluator: {
+    #             evaluator_id: "Builtin.Helpfulness", 
+    #             threshold: {
+    #               min_score: 0.7, 
+    #             }, 
+    #           }, 
+    #         }, 
+    #       ], 
+    #       gates: [
+    #         {
+    #           bound: {
+    #             min: 0.9, 
+    #           }, 
+    #           metric: {
+    #             pass_rate: {
+    #             }, 
+    #           }, 
+    #         }, 
+    #       ], 
+    #       source: "INLINE", 
+    #     }, 
+    #     target: {
+    #       agent_core_runtime: {
+    #         endpoint_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production", 
+    #       }, 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     run: {
+    #       metadata: {
+    #         "modelId" => "anthropic.claude-sonnet", 
+    #         "promptVersion" => "v3", 
+    #       }, 
+    #       created_at: Time.parse("2026-11-10T14:22:31Z"), 
+    #       dataset: {
+    #         version: "3", 
+    #         case_count: 120, 
+    #         content_hash: "sha256:3b7e9f2a1c4d6e8f0a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5f", 
+    #         id: "support-faq-dataset", 
+    #         source: "AGENTCORE", 
+    #       }, 
+    #       description: "Release candidate with the v3 support prompt", 
+    #       evaluators: [
+    #         {
+    #           evaluator_id: "Builtin.Helpfulness", 
+    #           rating_scale: "NUMERIC", 
+    #         }, 
+    #       ], 
+    #       experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #       producer_principal: "arn:aws:iam::123456789012:role/ReleaseAutomation", 
+    #       role: "TARGET", 
+    #       rule: {
+    #         name: "release-gate", 
+    #         case_criteria: [
+    #           {
+    #             evaluator: {
+    #               evaluator_id: "Builtin.Helpfulness", 
+    #               threshold: {
+    #                 min_score: 0.7, 
+    #               }, 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         content_hash: "sha256:9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9", 
+    #         gates: [
+    #           {
+    #             bound: {
+    #               min: 0.9, 
+    #             }, 
+    #             metric: {
+    #               pass_rate: {
+    #               }, 
+    #             }, 
+    #           }, 
+    #         ], 
+    #         source: "INLINE", 
+    #       }, 
+    #       run_id: "run-01JD8M2A4C6E8G0J2K4M6P8R0T", 
+    #       source: "HOSTED", 
+    #       status: "RUNNING", 
+    #       target: {
+    #         agent_core_runtime: {
+    #           version: "7", 
+    #           endpoint_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production", 
+    #         }, 
+    #       }, 
+    #       updated_at: Time.parse("2026-11-10T14:22:31Z"), 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.start_experiment_run({
+    #     experiment_id: "ExperimentId", # required
+    #     client_token: "ClientToken",
+    #     rule: {
+    #       source: "FILE", # required, accepts FILE, INLINE
+    #       name: "ExperimentRuleNameString",
+    #       case_criteria: [
+    #         {
+    #           evaluator: {
+    #             evaluator_id: "EvaluatorIdentifier", # required
+    #             threshold: { # required
+    #               min_score: 1.0,
+    #               max_score: 1.0,
+    #               pass_labels: ["EvaluatorLabel"],
+    #             },
+    #           },
+    #         },
+    #       ],
+    #       gates: [ # required
+    #         {
+    #           metric: { # required
+    #             pass_rate: {
+    #             },
+    #             not_scored_rate: {
+    #             },
+    #             evaluator_average: {
+    #               evaluator_id: "EvaluatorIdentifier", # required
+    #             },
+    #             regressed_cases: {
+    #             },
+    #             fixed_cases: {
+    #             },
+    #             regressed_scores: {
+    #             },
+    #             unpaired_case_rate: {
+    #             },
+    #           },
+    #           bound: {
+    #             min: 1.0,
+    #             max: 1.0,
+    #             vs_control: {
+    #               min_delta: 1.0, # required
+    #               mode: "ABSOLUTE", # required, accepts ABSOLUTE, RATIO
+    #             },
+    #           },
+    #         },
+    #       ],
+    #       content_hash: "ExperimentRuleContentHashString",
+    #     },
+    #     evaluators: [ # required
+    #       {
+    #         evaluator_id: "EvaluatorIdentifier", # required
+    #         rating_scale: "NUMERIC", # accepts NUMERIC, CATEGORICAL
+    #         score_direction: "HIGHER_IS_BETTER", # accepts HIGHER_IS_BETTER, LOWER_IS_BETTER
+    #       },
+    #     ],
+    #     target: { # required
+    #       agent_core_runtime: {
+    #         endpoint_arn: "AgentCoreRuntimeTargetEndpointArnString", # required
+    #         request_template: "RequestTemplate",
+    #         version: "AgentCoreRuntimeTargetVersionString",
+    #       },
+    #       https_endpoint: {
+    #         url: "HttpsEndpointTargetUrlString",
+    #         version: "HttpsEndpointTargetVersionString",
+    #       },
+    #       custom: {
+    #         version: "CustomTargetVersionString",
+    #         endpoint: "CustomTargetEndpointString",
+    #       },
+    #     },
+    #     dataset: { # required
+    #       source: "AGENTCORE", # required, accepts AGENTCORE, FILE, OTHER
+    #       id: "ExperimentRunDatasetIdString",
+    #       name: "ExperimentRunDatasetNameString",
+    #       version: "ExperimentRunDatasetVersionString",
+    #       case_count: 1,
+    #       content_hash: "ExperimentRunDatasetContentHashString",
+    #     },
+    #     control: {
+    #       target: {
+    #         agent_core_runtime: {
+    #           endpoint_arn: "AgentCoreRuntimeTargetEndpointArnString", # required
+    #           request_template: "RequestTemplate",
+    #           version: "AgentCoreRuntimeTargetVersionString",
+    #         },
+    #         https_endpoint: {
+    #           url: "HttpsEndpointTargetUrlString",
+    #           version: "HttpsEndpointTargetVersionString",
+    #         },
+    #         custom: {
+    #           version: "CustomTargetVersionString",
+    #           endpoint: "CustomTargetEndpointString",
+    #         },
+    #       },
+    #       run_id: "ExperimentRunId",
+    #       latest_passed: {
+    #         endpoint_arn: "LatestPassedFilterEndpointArnString",
+    #       },
+    #     },
+    #     metadata: {
+    #       "RunMetadataMapKeyString" => "RunMetadataValue",
+    #     },
+    #     description: "Description",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.run.experiment_id #=> String
+    #   resp.run.run_id #=> String
+    #   resp.run.source #=> String, one of "REPORTED", "HOSTED"
+    #   resp.run.status #=> String, one of "RUNNING", "STOPPING", "COMPLETED", "DID_NOT_FINISH"
+    #   resp.run.status_reason #=> String, one of "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "RESULTS_WRITE_FAILED"
+    #   resp.run.status_detail #=> String
+    #   resp.run.producer.kind #=> String, one of "SDK", "CUSTOM"
+    #   resp.run.producer.name #=> String
+    #   resp.run.producer.version #=> String
+    #   resp.run.producer.external_id #=> String
+    #   resp.run.producer_principal #=> String
+    #   resp.run.target.agent_core_runtime.endpoint_arn #=> String
+    #   resp.run.target.agent_core_runtime.request_template #=> String
+    #   resp.run.target.agent_core_runtime.version #=> String
+    #   resp.run.target.https_endpoint.url #=> String
+    #   resp.run.target.https_endpoint.version #=> String
+    #   resp.run.target.custom.version #=> String
+    #   resp.run.target.custom.endpoint #=> String
+    #   resp.run.control.target.agent_core_runtime.endpoint_arn #=> String
+    #   resp.run.control.target.agent_core_runtime.request_template #=> String
+    #   resp.run.control.target.agent_core_runtime.version #=> String
+    #   resp.run.control.target.https_endpoint.url #=> String
+    #   resp.run.control.target.https_endpoint.version #=> String
+    #   resp.run.control.target.custom.version #=> String
+    #   resp.run.control.target.custom.endpoint #=> String
+    #   resp.run.control.run_id #=> String
+    #   resp.run.control.latest_passed.endpoint_arn #=> String
+    #   resp.run.control_run_id #=> String
+    #   resp.run.role #=> String, one of "TARGET", "CONTROL"
+    #   resp.run.target_run_id #=> String
+    #   resp.run.dataset.source #=> String, one of "AGENTCORE", "FILE", "OTHER"
+    #   resp.run.dataset.id #=> String
+    #   resp.run.dataset.name #=> String
+    #   resp.run.dataset.version #=> String
+    #   resp.run.dataset.case_count #=> Integer
+    #   resp.run.dataset.content_hash #=> String
+    #   resp.run.evaluators #=> Array
+    #   resp.run.evaluators[0].evaluator_id #=> String
+    #   resp.run.evaluators[0].rating_scale #=> String, one of "NUMERIC", "CATEGORICAL"
+    #   resp.run.evaluators[0].score_direction #=> String, one of "HIGHER_IS_BETTER", "LOWER_IS_BETTER"
+    #   resp.run.rule.source #=> String, one of "FILE", "INLINE"
+    #   resp.run.rule.name #=> String
+    #   resp.run.rule.case_criteria #=> Array
+    #   resp.run.rule.case_criteria[0].evaluator.evaluator_id #=> String
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.min_score #=> Float
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.max_score #=> Float
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.pass_labels #=> Array
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.pass_labels[0] #=> String
+    #   resp.run.rule.gates #=> Array
+    #   resp.run.rule.gates[0].metric.evaluator_average.evaluator_id #=> String
+    #   resp.run.rule.gates[0].bound.min #=> Float
+    #   resp.run.rule.gates[0].bound.max #=> Float
+    #   resp.run.rule.gates[0].bound.vs_control.min_delta #=> Float
+    #   resp.run.rule.gates[0].bound.vs_control.mode #=> String, one of "ABSOLUTE", "RATIO"
+    #   resp.run.rule.content_hash #=> String
+    #   resp.run.metadata #=> Hash
+    #   resp.run.metadata["RunMetadataMapKeyString"] #=> String
+    #   resp.run.description #=> String
+    #   resp.run.trace_stats.status #=> String, one of "PENDING", "AVAILABLE", "UNAVAILABLE"
+    #   resp.run.trace_stats.status_reason #=> String, one of "NO_TRACES", "SPANS_NOT_FOUND", "ACCESS_DENIED", "SCAN_LIMIT", "QUERY_FAILED", "INTERNAL_ERROR"
+    #   resp.run.trace_stats.cases_read #=> Integer
+    #   resp.run.trace_stats.sampled #=> Boolean
+    #   resp.run.trace_stats.cases_with_spans #=> Integer
+    #   resp.run.trace_stats.attributes #=> Array
+    #   resp.run.trace_stats.attributes[0].name #=> String, one of "MODEL", "TOOL_NAME", "SYSTEM_INSTRUCTIONS"
+    #   resp.run.trace_stats.attributes[0].version #=> Integer
+    #   resp.run.trace_stats.attributes[0].distinct #=> Integer
+    #   resp.run.trace_stats.attributes[0].values_hash #=> String
+    #   resp.run.trace_stats.attributes[0].values #=> Array
+    #   resp.run.trace_stats.attributes[0].values[0].value #=> String
+    #   resp.run.trace_stats.attributes[0].values[0].cases #=> Integer
+    #   resp.run.trace_stats.metrics #=> Array
+    #   resp.run.trace_stats.metrics[0].name #=> String, one of "MODEL_CALLS", "TOOL_CALLS", "INPUT_TOKENS", "OUTPUT_TOKENS", "TURN_LATENCY_MS", "FAILED"
+    #   resp.run.trace_stats.metrics[0].version #=> Integer
+    #   resp.run.trace_stats.metrics[0].count #=> Integer
+    #   resp.run.trace_stats.metrics[0].mean #=> Float
+    #   resp.run.trace_stats.metrics[0].p50 #=> Float
+    #   resp.run.trace_stats.metrics[0].p90 #=> Float
+    #   resp.run.trace_stats.computed_at #=> Time
+    #   resp.run.batch_evaluation.batch_evaluation_arn #=> String
+    #   resp.run.batch_evaluation.total_sessions #=> Integer
+    #   resp.run.batch_evaluation.sessions_completed #=> Integer
+    #   resp.run.batch_evaluation.sessions_in_progress #=> Integer
+    #   resp.run.batch_evaluation.sessions_failed #=> Integer
+    #   resp.run.batch_evaluation.sessions_ignored #=> Integer
+    #   resp.run.summary.cases_total #=> Integer
+    #   resp.run.summary.cases_reported #=> Integer
+    #   resp.run.summary.cases_done #=> Integer
+    #   resp.run.summary.passed #=> Integer
+    #   resp.run.summary.failed #=> Integer
+    #   resp.run.summary.completed #=> Integer
+    #   resp.run.summary.target_error #=> Integer
+    #   resp.run.summary.timed_out #=> Integer
+    #   resp.run.summary.not_scored #=> Integer
+    #   resp.run.summary.not_run #=> Integer
+    #   resp.run.summary.pass_rate #=> Float
+    #   resp.run.summary.not_scored_rate #=> Float
+    #   resp.run.metrics #=> Array
+    #   resp.run.metrics[0].evaluator_id #=> String
+    #   resp.run.metrics[0].average #=> Float
+    #   resp.run.metrics[0].min #=> Float
+    #   resp.run.metrics[0].max #=> Float
+    #   resp.run.metrics[0].label_counts #=> Hash
+    #   resp.run.metrics[0].label_counts["LabelCountMapKeyString"] #=> Integer
+    #   resp.run.metrics[0].scored_count #=> Integer
+    #   resp.run.metrics[0].passed_count #=> Integer
+    #   resp.run.case_records_written #=> Integer
+    #   resp.run.verdict #=> String, one of "PASSED", "FAILED", "DID_NOT_FINISH"
+    #   resp.run.verdict_reason_code #=> String, one of "PASSED", "NOT_SCORED_RATE_ABOVE_MAX", "PASS_RATE_BELOW_MIN", "AVERAGE_BELOW_MIN", "AVERAGE_ABOVE_MAX", "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "BELOW_CONTROL", "REGRESSED_CASES_ABOVE_MAX", "FIXED_CASES_BELOW_MIN", "UNPAIRED_CASE_RATE_ABOVE_MAX", "SCORE_REGRESSED", "CONTROL_DID_NOT_FINISH", "RESULTS_WRITE_FAILED"
+    #   resp.run.verdict_reason #=> String
+    #   resp.run.checks #=> Array
+    #   resp.run.checks[0].metric.evaluator_average.evaluator_id #=> String
+    #   resp.run.checks[0].bound.min #=> Float
+    #   resp.run.checks[0].bound.max #=> Float
+    #   resp.run.checks[0].bound.vs_control.min_delta #=> Float
+    #   resp.run.checks[0].bound.vs_control.mode #=> String, one of "ABSOLUTE", "RATIO"
+    #   resp.run.checks[0].observed #=> Float
+    #   resp.run.checks[0].control_observed #=> Float
+    #   resp.run.checks[0].delta #=> Float
+    #   resp.run.checks[0].passed #=> Boolean
+    #   resp.run.checks[0].decisive #=> Boolean
+    #   resp.run.checks[0].observed_by_evaluator #=> Array
+    #   resp.run.checks[0].observed_by_evaluator[0].evaluator_id #=> String
+    #   resp.run.checks[0].observed_by_evaluator[0].count #=> Integer
+    #   resp.run.created_at #=> Time
+    #   resp.run.started_at #=> Time
+    #   resp.run.completed_at #=> Time
+    #   resp.run.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/StartExperimentRun AWS API Documentation
+    #
+    # @overload start_experiment_run(params = {})
+    # @param [Hash] params ({})
+    def start_experiment_run(params = {}, options = {})
+      req = build_request(:start_experiment_run, params)
       req.send_request(options)
     end
 
@@ -5352,6 +9688,248 @@ module Aws::CloudWatchOmni
       req.send_request(options)
     end
 
+    # Stops a run.
+    #
+    # Applies to runs reported from the caller's code and to hosted runs.
+    # The run ends as DID\_NOT\_FINISH with statusReason STOPPED; a hosted
+    # run is STOPPING until its batch evaluation has stopped. Stopping a run
+    # that is STOPPING or has ended returns its current state.
+    #
+    # Fails with a ConflictException (RUN\_TERMINAL) while a
+    # CompleteExperimentRun call is finishing the run; retry
+    # CompleteExperimentRun instead.
+    #
+    # @option params [required, String] :experiment_id
+    #   The ID of the experiment the run belongs to.
+    #
+    # @option params [required, String] :run_id
+    #   The ID of the run to stop.
+    #
+    # @option params [String] :detail
+    #   An optional reason for stopping the run, stored as the run's
+    #   statusDetail. For example, "agent unreachable after 5 consecutive
+    #   errors".
+    #
+    # @return [Types::StopExperimentRunOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StopExperimentRunOutput#run #run} => Types::ExperimentRunDetails
+    #
+    #
+    # @example Example: Stop a reported run
+    #
+    #   # The following example stops a run reported from the caller's code after the agent under test became unreachable. The run
+    #   # ends as DID_NOT_FINISH, and cases that were never reported count as not run. Payloads are shown as JSON; on the wire
+    #   # they are CBOR-encoded.
+    #
+    #   resp = client.stop_experiment_run({
+    #     detail: "agent unreachable after 5 consecutive errors", 
+    #     experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #     run_id: "ci-build-4821", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     run: {
+    #       case_records_written: 20, 
+    #       completed_at: Time.parse("2026-11-10T15:09:44Z"), 
+    #       created_at: Time.parse("2026-11-10T15:02:10Z"), 
+    #       dataset: {
+    #         name: "support-faq.jsonl", 
+    #         case_count: 50, 
+    #         source: "FILE", 
+    #       }, 
+    #       evaluators: [
+    #         {
+    #           evaluator_id: "Builtin.Helpfulness", 
+    #           rating_scale: "NUMERIC", 
+    #         }, 
+    #       ], 
+    #       experiment_id: "exp-01JD8K3M5N7P9Q2R4S6T8V0W1X", 
+    #       producer: {
+    #         version: "1.4.0", 
+    #         name: "release-eval-harness", 
+    #         external_id: "4821", 
+    #         kind: "CUSTOM", 
+    #       }, 
+    #       producer_principal: "arn:aws:iam::123456789012:role/ReleaseAutomation", 
+    #       role: "TARGET", 
+    #       run_id: "ci-build-4821", 
+    #       source: "REPORTED", 
+    #       started_at: Time.parse("2026-11-10T15:02:10Z"), 
+    #       status: "DID_NOT_FINISH", 
+    #       status_detail: "agent unreachable after 5 consecutive errors", 
+    #       status_reason: "STOPPED", 
+    #       summary: {
+    #         cases_done: 20, 
+    #         cases_reported: 20, 
+    #         cases_total: 50, 
+    #         completed: 20, 
+    #         failed: 0, 
+    #         not_run: 30, 
+    #         not_scored: 0, 
+    #         not_scored_rate: 0.0, 
+    #         passed: 0, 
+    #         target_error: 0, 
+    #         timed_out: 0, 
+    #       }, 
+    #       target: {
+    #         agent_core_runtime: {
+    #           version: "7", 
+    #           endpoint_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production", 
+    #         }, 
+    #       }, 
+    #       updated_at: Time.parse("2026-11-10T15:09:44Z"), 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.stop_experiment_run({
+    #     experiment_id: "ExperimentId", # required
+    #     run_id: "ExperimentRunId", # required
+    #     detail: "DetailText",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.run.experiment_id #=> String
+    #   resp.run.run_id #=> String
+    #   resp.run.source #=> String, one of "REPORTED", "HOSTED"
+    #   resp.run.status #=> String, one of "RUNNING", "STOPPING", "COMPLETED", "DID_NOT_FINISH"
+    #   resp.run.status_reason #=> String, one of "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "RESULTS_WRITE_FAILED"
+    #   resp.run.status_detail #=> String
+    #   resp.run.producer.kind #=> String, one of "SDK", "CUSTOM"
+    #   resp.run.producer.name #=> String
+    #   resp.run.producer.version #=> String
+    #   resp.run.producer.external_id #=> String
+    #   resp.run.producer_principal #=> String
+    #   resp.run.target.agent_core_runtime.endpoint_arn #=> String
+    #   resp.run.target.agent_core_runtime.request_template #=> String
+    #   resp.run.target.agent_core_runtime.version #=> String
+    #   resp.run.target.https_endpoint.url #=> String
+    #   resp.run.target.https_endpoint.version #=> String
+    #   resp.run.target.custom.version #=> String
+    #   resp.run.target.custom.endpoint #=> String
+    #   resp.run.control.target.agent_core_runtime.endpoint_arn #=> String
+    #   resp.run.control.target.agent_core_runtime.request_template #=> String
+    #   resp.run.control.target.agent_core_runtime.version #=> String
+    #   resp.run.control.target.https_endpoint.url #=> String
+    #   resp.run.control.target.https_endpoint.version #=> String
+    #   resp.run.control.target.custom.version #=> String
+    #   resp.run.control.target.custom.endpoint #=> String
+    #   resp.run.control.run_id #=> String
+    #   resp.run.control.latest_passed.endpoint_arn #=> String
+    #   resp.run.control_run_id #=> String
+    #   resp.run.role #=> String, one of "TARGET", "CONTROL"
+    #   resp.run.target_run_id #=> String
+    #   resp.run.dataset.source #=> String, one of "AGENTCORE", "FILE", "OTHER"
+    #   resp.run.dataset.id #=> String
+    #   resp.run.dataset.name #=> String
+    #   resp.run.dataset.version #=> String
+    #   resp.run.dataset.case_count #=> Integer
+    #   resp.run.dataset.content_hash #=> String
+    #   resp.run.evaluators #=> Array
+    #   resp.run.evaluators[0].evaluator_id #=> String
+    #   resp.run.evaluators[0].rating_scale #=> String, one of "NUMERIC", "CATEGORICAL"
+    #   resp.run.evaluators[0].score_direction #=> String, one of "HIGHER_IS_BETTER", "LOWER_IS_BETTER"
+    #   resp.run.rule.source #=> String, one of "FILE", "INLINE"
+    #   resp.run.rule.name #=> String
+    #   resp.run.rule.case_criteria #=> Array
+    #   resp.run.rule.case_criteria[0].evaluator.evaluator_id #=> String
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.min_score #=> Float
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.max_score #=> Float
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.pass_labels #=> Array
+    #   resp.run.rule.case_criteria[0].evaluator.threshold.pass_labels[0] #=> String
+    #   resp.run.rule.gates #=> Array
+    #   resp.run.rule.gates[0].metric.evaluator_average.evaluator_id #=> String
+    #   resp.run.rule.gates[0].bound.min #=> Float
+    #   resp.run.rule.gates[0].bound.max #=> Float
+    #   resp.run.rule.gates[0].bound.vs_control.min_delta #=> Float
+    #   resp.run.rule.gates[0].bound.vs_control.mode #=> String, one of "ABSOLUTE", "RATIO"
+    #   resp.run.rule.content_hash #=> String
+    #   resp.run.metadata #=> Hash
+    #   resp.run.metadata["RunMetadataMapKeyString"] #=> String
+    #   resp.run.description #=> String
+    #   resp.run.trace_stats.status #=> String, one of "PENDING", "AVAILABLE", "UNAVAILABLE"
+    #   resp.run.trace_stats.status_reason #=> String, one of "NO_TRACES", "SPANS_NOT_FOUND", "ACCESS_DENIED", "SCAN_LIMIT", "QUERY_FAILED", "INTERNAL_ERROR"
+    #   resp.run.trace_stats.cases_read #=> Integer
+    #   resp.run.trace_stats.sampled #=> Boolean
+    #   resp.run.trace_stats.cases_with_spans #=> Integer
+    #   resp.run.trace_stats.attributes #=> Array
+    #   resp.run.trace_stats.attributes[0].name #=> String, one of "MODEL", "TOOL_NAME", "SYSTEM_INSTRUCTIONS"
+    #   resp.run.trace_stats.attributes[0].version #=> Integer
+    #   resp.run.trace_stats.attributes[0].distinct #=> Integer
+    #   resp.run.trace_stats.attributes[0].values_hash #=> String
+    #   resp.run.trace_stats.attributes[0].values #=> Array
+    #   resp.run.trace_stats.attributes[0].values[0].value #=> String
+    #   resp.run.trace_stats.attributes[0].values[0].cases #=> Integer
+    #   resp.run.trace_stats.metrics #=> Array
+    #   resp.run.trace_stats.metrics[0].name #=> String, one of "MODEL_CALLS", "TOOL_CALLS", "INPUT_TOKENS", "OUTPUT_TOKENS", "TURN_LATENCY_MS", "FAILED"
+    #   resp.run.trace_stats.metrics[0].version #=> Integer
+    #   resp.run.trace_stats.metrics[0].count #=> Integer
+    #   resp.run.trace_stats.metrics[0].mean #=> Float
+    #   resp.run.trace_stats.metrics[0].p50 #=> Float
+    #   resp.run.trace_stats.metrics[0].p90 #=> Float
+    #   resp.run.trace_stats.computed_at #=> Time
+    #   resp.run.batch_evaluation.batch_evaluation_arn #=> String
+    #   resp.run.batch_evaluation.total_sessions #=> Integer
+    #   resp.run.batch_evaluation.sessions_completed #=> Integer
+    #   resp.run.batch_evaluation.sessions_in_progress #=> Integer
+    #   resp.run.batch_evaluation.sessions_failed #=> Integer
+    #   resp.run.batch_evaluation.sessions_ignored #=> Integer
+    #   resp.run.summary.cases_total #=> Integer
+    #   resp.run.summary.cases_reported #=> Integer
+    #   resp.run.summary.cases_done #=> Integer
+    #   resp.run.summary.passed #=> Integer
+    #   resp.run.summary.failed #=> Integer
+    #   resp.run.summary.completed #=> Integer
+    #   resp.run.summary.target_error #=> Integer
+    #   resp.run.summary.timed_out #=> Integer
+    #   resp.run.summary.not_scored #=> Integer
+    #   resp.run.summary.not_run #=> Integer
+    #   resp.run.summary.pass_rate #=> Float
+    #   resp.run.summary.not_scored_rate #=> Float
+    #   resp.run.metrics #=> Array
+    #   resp.run.metrics[0].evaluator_id #=> String
+    #   resp.run.metrics[0].average #=> Float
+    #   resp.run.metrics[0].min #=> Float
+    #   resp.run.metrics[0].max #=> Float
+    #   resp.run.metrics[0].label_counts #=> Hash
+    #   resp.run.metrics[0].label_counts["LabelCountMapKeyString"] #=> Integer
+    #   resp.run.metrics[0].scored_count #=> Integer
+    #   resp.run.metrics[0].passed_count #=> Integer
+    #   resp.run.case_records_written #=> Integer
+    #   resp.run.verdict #=> String, one of "PASSED", "FAILED", "DID_NOT_FINISH"
+    #   resp.run.verdict_reason_code #=> String, one of "PASSED", "NOT_SCORED_RATE_ABOVE_MAX", "PASS_RATE_BELOW_MIN", "AVERAGE_BELOW_MIN", "AVERAGE_ABOVE_MAX", "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "BELOW_CONTROL", "REGRESSED_CASES_ABOVE_MAX", "FIXED_CASES_BELOW_MIN", "UNPAIRED_CASE_RATE_ABOVE_MAX", "SCORE_REGRESSED", "CONTROL_DID_NOT_FINISH", "RESULTS_WRITE_FAILED"
+    #   resp.run.verdict_reason #=> String
+    #   resp.run.checks #=> Array
+    #   resp.run.checks[0].metric.evaluator_average.evaluator_id #=> String
+    #   resp.run.checks[0].bound.min #=> Float
+    #   resp.run.checks[0].bound.max #=> Float
+    #   resp.run.checks[0].bound.vs_control.min_delta #=> Float
+    #   resp.run.checks[0].bound.vs_control.mode #=> String, one of "ABSOLUTE", "RATIO"
+    #   resp.run.checks[0].observed #=> Float
+    #   resp.run.checks[0].control_observed #=> Float
+    #   resp.run.checks[0].delta #=> Float
+    #   resp.run.checks[0].passed #=> Boolean
+    #   resp.run.checks[0].decisive #=> Boolean
+    #   resp.run.checks[0].observed_by_evaluator #=> Array
+    #   resp.run.checks[0].observed_by_evaluator[0].evaluator_id #=> String
+    #   resp.run.checks[0].observed_by_evaluator[0].count #=> Integer
+    #   resp.run.created_at #=> Time
+    #   resp.run.started_at #=> Time
+    #   resp.run.completed_at #=> Time
+    #   resp.run.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/StopExperimentRun AWS API Documentation
+    #
+    # @overload stop_experiment_run(params = {})
+    # @param [Hash] params ({})
+    def stop_experiment_run(params = {}, options = {})
+      req = build_request(:stop_experiment_run, params)
+      req.send_request(options)
+    end
+
     # Stops a running telemetry query.
     #
     # @option params [required, String] :query_id
@@ -5422,6 +10000,50 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def stop_telemetry_query_session(params = {}, options = {})
       req = build_request(:stop_telemetry_query_session, params)
+      req.send_request(options)
+    end
+
+    # This operation is in preview release for Amazon CloudWatch Omni and is
+    # subject to change.
+    #
+    # Sends feedback about the CloudWatch Omni observability experience.
+    # Describe what was helpful, wrong, or missing in the `text` member. The
+    # feedback is recorded against the calling account, which is taken from
+    # the caller's identity rather than from the request.
+    #
+    # @option params [required, String] :text
+    #   The feedback to record, as free text — what was helpful, wrong, or
+    #   missing. A request that omits it, or whose value is only whitespace,
+    #   returns a ValidationException.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Send free-text feedback
+    #
+    #   # The following example sends a free-text comment about an observability finding. Payloads are shown as JSON; on the wire
+    #   # they are CBOR-encoded.
+    #
+    #   resp = client.submit_feedback({
+    #     text: "The observation for the checkout service identified the wrong root cause.", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.submit_feedback({
+    #     text: "FeedbackText", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/SubmitFeedback AWS API Documentation
+    #
+    # @overload submit_feedback(params = {})
+    # @param [Hash] params ({})
+    def submit_feedback(params = {}, options = {})
+      req = build_request(:submit_feedback, params)
       req.send_request(options)
     end
 
@@ -5526,12 +10148,16 @@ module Aws::CloudWatchOmni
     #
     # @option params [Types::Rule] :rule
     #   The rule that defines how the alert is evaluated. Omit to leave
-    #   unchanged. Each sub-block is replaced whole when present: \{@code
-    #   query}, \{@code condition}, \{@code evaluation} and \{@code noData}
-    #   are applied only when supplied, and within a supplied block an omitted
-    #   optional member is cleared to unset (null/absent) rather than
-    #   preserved from the stored alert or defaulted. See \{@link
-    #   AlertCondition} and \{@link AlertEvaluation}.
+    #   unchanged. For a telemetryRule, each of \{@code query}, \{@code
+    #   condition}, \{@code evaluation} and \{@code noData} is replaced whole
+    #   when present. For an sloRule, each of \{@code sloId}, \{@code
+    #   condition}, \{@code evaluation} and \{@code noData} is applied only
+    #   when supplied; omitted members keep their stored value, and a supplied
+    #   block is replaced whole. Within any supplied block, an omitted
+    #   optional member is cleared to unset (null/absent), not preserved from
+    #   the stored alert or defaulted. The rule kind cannot change: supplying
+    #   a sloRule for a telemetry alert, or a telemetryRule for an SLO alert,
+    #   is a validation error.
     #
     # @option params [Boolean] :notifications_enabled
     #   Whether actions (notifications) are enabled for this alert. Omitted =
@@ -5602,6 +10228,29 @@ module Aws::CloudWatchOmni
     #           treat_as: "OK", # required, accepts OK, WARNING, CRITICAL, NODATA
     #         },
     #       },
+    #       slo_rule: {
+    #         slo_id: "SloId",
+    #         condition: {
+    #           burn_rate: {
+    #             window_minutes: 1, # required
+    #             short_window_minutes: 1,
+    #             warning_threshold: 1.0,
+    #             critical_threshold: 1.0,
+    #           },
+    #           error_budget: {
+    #             warning_threshold: 1.0,
+    #             critical_threshold: 1.0,
+    #           },
+    #         },
+    #         evaluation: {
+    #           interval_seconds: 1, # required
+    #           pending_duration_seconds: 1,
+    #           recovery_duration_seconds: 1,
+    #         },
+    #         no_data: {
+    #           treat_as: "OK", # required, accepts OK, WARNING, CRITICAL, NODATA
+    #         },
+    #       },
     #     },
     #     notifications_enabled: false,
     #     notification_rules: [
@@ -5610,7 +10259,7 @@ module Aws::CloudWatchOmni
     #           state_values: ["OK"], # accepts OK, WARNING, CRITICAL, NODATA
     #         },
     #         target: { # required
-    #           type: "sns", # required, accepts sns, slack, pagerduty
+    #           type: "sns", # required, accepts sns, slack, pagerduty, investigation
     #           arn: "NotificationTargetArnString", # required
     #           metadata: {
     #             "NotificationTargetMetadataMapKeyString" => "NotificationTargetMetadataMapValueString",
@@ -5700,6 +10349,9 @@ module Aws::CloudWatchOmni
     #     identity_provider_configuration: {
     #       identity_center_configuration: {
     #         identity_center_instance_arn: "IdentityCenterInstanceArn",
+    #         cross_region_configuration: {
+    #           enabled: false, # required
+    #         },
     #       },
     #     },
     #   })
@@ -5712,6 +10364,7 @@ module Aws::CloudWatchOmni
     #   resp.domain.identity_providers #=> Array
     #   resp.domain.identity_providers[0] #=> String, one of "IAM", "IDC"
     #   resp.domain.identity_provider_configuration.identity_center_configuration.identity_center_instance_arn #=> String
+    #   resp.domain.identity_provider_configuration.identity_center_configuration.cross_region_configuration.enabled #=> Boolean
     #   resp.domain.domain_endpoint_url #=> String
     #   resp.domain.custom_endpoint_urls #=> Array
     #   resp.domain.custom_endpoint_urls[0] #=> String
@@ -5809,6 +10462,9 @@ module Aws::CloudWatchOmni
     #     identity_provider_configuration: {
     #       identity_center_configuration: {
     #         identity_center_instance_arn: "IdentityCenterInstanceArn",
+    #         cross_region_configuration: {
+    #           enabled: false, # required
+    #         },
     #       },
     #     },
     #   })
@@ -5826,6 +10482,7 @@ module Aws::CloudWatchOmni
     #   resp.organization_domain.identity_providers #=> Array
     #   resp.organization_domain.identity_providers[0] #=> String, one of "IAM", "IDC"
     #   resp.organization_domain.identity_provider_configuration.identity_center_configuration.identity_center_instance_arn #=> String
+    #   resp.organization_domain.identity_provider_configuration.identity_center_configuration.cross_region_configuration.enabled #=> Boolean
     #   resp.organization_domain.identity_center_application_arn #=> String
     #   resp.organization_domain.region #=> String
     #   resp.organization_domain.status #=> String, one of "ACTIVE"
@@ -5839,6 +10496,189 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def update_domain_for_organization(params = {}, options = {})
       req = build_request(:update_domain_for_organization, params)
+      req.send_request(options)
+    end
+
+    # Updates an experiment.
+    #
+    # Only the provided fields are changed; omitted fields are left
+    # unchanged. A request must set at least one of name, description,
+    # experimentConfig, or baselineRunId, and the target and type cannot be
+    # changed.
+    #
+    # Fails with a ConflictException if experimentConfig is changed while a
+    # run is RUNNING or STOPPING. Changes to the name, description, or
+    # baseline run are always allowed.
+    #
+    # @option params [required, String] :experiment_id
+    #   The ID of the experiment to update.
+    #
+    # @option params [String] :name
+    #   A new name for the experiment. Omit to leave unchanged.
+    #
+    # @option params [String] :description
+    #   A new description of the experiment. Omit to leave unchanged; an empty
+    #   string clears it.
+    #
+    # @option params [Types::ExperimentConfig] :experiment_config
+    #   A new configuration for the experiment. Omit to leave unchanged.
+    #   Replaces the configuration in full, and its member must match the
+    #   experiment's type: a DATASET experiment takes only
+    #   experimentConfig.dataset. The configuration is validated as in
+    #   CreateExperiment: a new execution role requires iam:PassRole, the role
+    #   must be assumable, and the results log group must exist and use the
+    #   Standard log class. Applies to runs started after the update.
+    #
+    # @option params [String] :baseline_run_id
+    #   The ID of the run to make the experiment's baseline. Omit to leave
+    #   unchanged; an empty string clears it. The run must be a COMPLETED
+    #   target run of this experiment. A live control's run is rejected
+    #   whether or not it has ended, but a run used as another run's
+    #   historical control is a target run and is accepted. Otherwise fails
+    #   with a ValidationException. Deleting the baseline run clears the
+    #   baseline.
+    #
+    # @return [Types::UpdateExperimentOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateExperimentOutput#experiment #experiment} => Types::ExperimentDetails
+    #
+    #
+    # @example Example: Set an experiment's baseline run and description
+    #
+    #   # The following example makes a completed run the experiment's baseline and changes its description; omitted fields,
+    #   # including the configuration, are left unchanged. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.update_experiment({
+    #     baseline_run_id: "ci-build-4790", 
+    #     description: "Checks booking accuracy before each release. Baseline is the November release.", 
+    #     experiment_id: "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     experiment: {
+    #       name: "Travel agent regression suite", 
+    #       baseline_run_id: "ci-build-4790", 
+    #       created_at: Time.parse("2026-11-10T14:22:31Z"), 
+    #       description: "Checks booking accuracy before each release. Baseline is the November release.", 
+    #       experiment_arn: "arn:aws:cloudwatch:us-east-1:123456789012:experiment/exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #       experiment_config: {
+    #         dataset: {
+    #           execution_role_arn: "arn:aws:iam::123456789012:role/ExperimentExecutionRole", 
+    #           results_log_group: "/experiments/travel-agent/results", 
+    #         }, 
+    #       }, 
+    #       experiment_id: "exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC", 
+    #       experiment_type: "DATASET", 
+    #       run_count: 3, 
+    #       target: {
+    #         name: "Travel agent", 
+    #         definition: {
+    #           agent_core_runtime: {
+    #             runtime_arn: "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5", 
+    #           }, 
+    #         }, 
+    #         environment: "staging", 
+    #         service_name: "travel-agent", 
+    #       }, 
+    #       target_run_count: 3, 
+    #       updated_at: Time.parse("2026-11-11T10:47:55Z"), 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_experiment({
+    #     experiment_id: "ExperimentId", # required
+    #     name: "ExperimentName",
+    #     description: "Description",
+    #     experiment_config: {
+    #       dataset: {
+    #         execution_role_arn: "ExecutionRoleArn", # required
+    #         results_log_group: "LogGroupName", # required
+    #         trace_log_groups: ["LogGroupName"],
+    #         collect_trace_stats: false,
+    #       },
+    #     },
+    #     baseline_run_id: "ExperimentRunIdOrEmpty",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.experiment.experiment_id #=> String
+    #   resp.experiment.experiment_arn #=> String
+    #   resp.experiment.name #=> String
+    #   resp.experiment.description #=> String
+    #   resp.experiment.target.name #=> String
+    #   resp.experiment.target.service_name #=> String
+    #   resp.experiment.target.environment #=> String
+    #   resp.experiment.target.definition.agent_core_runtime.runtime_arn #=> String
+    #   resp.experiment.target.definition.https_endpoint.base_url #=> String
+    #   resp.experiment.experiment_type #=> String, one of "DATASET"
+    #   resp.experiment.experiment_config.dataset.execution_role_arn #=> String
+    #   resp.experiment.experiment_config.dataset.results_log_group #=> String
+    #   resp.experiment.experiment_config.dataset.trace_log_groups #=> Array
+    #   resp.experiment.experiment_config.dataset.trace_log_groups[0] #=> String
+    #   resp.experiment.experiment_config.dataset.collect_trace_stats #=> Boolean
+    #   resp.experiment.run_count #=> Integer
+    #   resp.experiment.target_run_count #=> Integer
+    #   resp.experiment.latest_run.run_id #=> String
+    #   resp.experiment.latest_run.source #=> String, one of "REPORTED", "HOSTED"
+    #   resp.experiment.latest_run.status #=> String, one of "RUNNING", "STOPPING", "COMPLETED", "DID_NOT_FINISH"
+    #   resp.experiment.latest_run.status_reason #=> String, one of "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "RESULTS_WRITE_FAILED"
+    #   resp.experiment.latest_run.producer_kind #=> String, one of "SDK", "CUSTOM"
+    #   resp.experiment.latest_run.target_version #=> String
+    #   resp.experiment.latest_run.dataset_source #=> String, one of "AGENTCORE", "FILE", "OTHER"
+    #   resp.experiment.latest_run.dataset_id #=> String
+    #   resp.experiment.latest_run.dataset_name #=> String
+    #   resp.experiment.latest_run.dataset_version #=> String
+    #   resp.experiment.latest_run.rule_name #=> String
+    #   resp.experiment.latest_run.rule_content_hash #=> String
+    #   resp.experiment.latest_run.metadata #=> Hash
+    #   resp.experiment.latest_run.metadata["RunMetadataMapKeyString"] #=> String
+    #   resp.experiment.latest_run.description #=> String
+    #   resp.experiment.latest_run.trace_stats.status #=> String, one of "PENDING", "AVAILABLE", "UNAVAILABLE"
+    #   resp.experiment.latest_run.trace_stats.status_reason #=> String, one of "NO_TRACES", "SPANS_NOT_FOUND", "ACCESS_DENIED", "SCAN_LIMIT", "QUERY_FAILED", "INTERNAL_ERROR"
+    #   resp.experiment.latest_run.trace_stats.cases_read #=> Integer
+    #   resp.experiment.latest_run.trace_stats.sampled #=> Boolean
+    #   resp.experiment.latest_run.trace_stats.cases_with_spans #=> Integer
+    #   resp.experiment.latest_run.trace_stats.attributes #=> Array
+    #   resp.experiment.latest_run.trace_stats.attributes[0].name #=> String, one of "MODEL", "TOOL_NAME", "SYSTEM_INSTRUCTIONS"
+    #   resp.experiment.latest_run.trace_stats.attributes[0].version #=> Integer
+    #   resp.experiment.latest_run.trace_stats.attributes[0].distinct #=> Integer
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values_hash #=> String
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values #=> Array
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values[0].value #=> String
+    #   resp.experiment.latest_run.trace_stats.attributes[0].values[0].cases #=> Integer
+    #   resp.experiment.latest_run.trace_stats.metrics #=> Array
+    #   resp.experiment.latest_run.trace_stats.metrics[0].name #=> String, one of "MODEL_CALLS", "TOOL_CALLS", "INPUT_TOKENS", "OUTPUT_TOKENS", "TURN_LATENCY_MS", "FAILED"
+    #   resp.experiment.latest_run.trace_stats.metrics[0].version #=> Integer
+    #   resp.experiment.latest_run.trace_stats.metrics[0].count #=> Integer
+    #   resp.experiment.latest_run.trace_stats.metrics[0].mean #=> Float
+    #   resp.experiment.latest_run.trace_stats.metrics[0].p50 #=> Float
+    #   resp.experiment.latest_run.trace_stats.metrics[0].p90 #=> Float
+    #   resp.experiment.latest_run.trace_stats.computed_at #=> Time
+    #   resp.experiment.latest_run.verdict #=> String, one of "PASSED", "FAILED", "DID_NOT_FINISH"
+    #   resp.experiment.latest_run.verdict_reason_code #=> String, one of "PASSED", "NOT_SCORED_RATE_ABOVE_MAX", "PASS_RATE_BELOW_MIN", "AVERAGE_BELOW_MIN", "AVERAGE_ABOVE_MAX", "STOPPED", "RUNNER_FAILED", "RESULTS_WRITE_DENIED", "INTERNAL_ERROR", "BELOW_CONTROL", "REGRESSED_CASES_ABOVE_MAX", "FIXED_CASES_BELOW_MIN", "UNPAIRED_CASE_RATE_ABOVE_MAX", "SCORE_REGRESSED", "CONTROL_DID_NOT_FINISH", "RESULTS_WRITE_FAILED"
+    #   resp.experiment.latest_run.verdict_reason #=> String
+    #   resp.experiment.latest_run.pass_rate #=> Float
+    #   resp.experiment.latest_run.control_pass_rate #=> Float
+    #   resp.experiment.latest_run.role #=> String, one of "TARGET", "CONTROL"
+    #   resp.experiment.latest_run.control_run_id #=> String
+    #   resp.experiment.latest_run.cases_total #=> Integer
+    #   resp.experiment.latest_run.passed #=> Integer
+    #   resp.experiment.latest_run.created_at #=> Time
+    #   resp.experiment.latest_run.completed_at #=> Time
+    #   resp.experiment.baseline_run_id #=> String
+    #   resp.experiment.created_at #=> Time
+    #   resp.experiment.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateExperiment AWS API Documentation
+    #
+    # @overload update_experiment(params = {})
+    # @param [Hash] params ({})
+    def update_experiment(params = {}, options = {})
+      req = build_request(:update_experiment, params)
       req.send_request(options)
     end
 
@@ -5925,7 +10765,7 @@ module Aws::CloudWatchOmni
     #
     #   resp.integration.integration_id #=> String
     #   resp.integration.integration_arn #=> String
-    #   resp.integration.integration_type #=> String, one of "AWS_CONFIG_SLREC", "SLACK", "EXTERNAL_AGENT", "AWS_INTEGRATION"
+    #   resp.integration.integration_type #=> String, one of "AWS_CONFIG_SLREC", "AWS_CONFIG_AZURE_SLREC", "GITHUB", "SLACK", "EXTERNAL_AGENT", "AWS_INTEGRATION", "PAGERDUTY", "GITHUB_ENTERPRISE"
     #   resp.integration.name #=> String
     #   resp.integration.status #=> String, one of "ACTIVE", "DELETED", "PENDING", "PENDING_OAUTH", "ERROR", "FAILED"
     #   resp.integration.auth_type #=> String, one of "NONE", "OAUTH2", "API_KEY"
@@ -5945,6 +10785,77 @@ module Aws::CloudWatchOmni
     # @param [Hash] params ({})
     def update_integration(params = {}, options = {})
       req = build_request(:update_integration, params)
+      req.send_request(options)
+    end
+
+    # Replaces a lookup table's content, its description, or both.
+    #
+    # Only the fields you provide are changed. Replacing the content
+    # replaces every row: there is no partial row update.
+    #
+    # @option params [required, String] :identifier
+    #   The id of the lookup table to update.
+    #
+    # @option params [String] :description
+    #   The new description of the lookup table. Omit to leave the description
+    #   unchanged, or supply an empty string to remove it, leaving the table
+    #   with no description.
+    #
+    # @option params [String] :body
+    #   The replacement CSV content of the lookup table. Omit to leave the
+    #   content unchanged. At most one of body and queryId may be specified.
+    #
+    # @option params [String] :query_id
+    #   The identifier of a query whose results become the lookup table's
+    #   content.
+    #
+    # @option params [String] :kms_key_arn
+    #   The ARN of a customer managed KMS key used to encrypt the lookup
+    #   table's content.
+    #
+    # @return [Types::UpdateLookupResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateLookupResponse#arn #arn} => String
+    #   * {Types::UpdateLookupResponse#updated_at #updated_at} => Time
+    #
+    #
+    # @example Example: Replace a lookup table's content
+    #
+    #   # The following example replaces every row of a lookup table. The omitted description is left unchanged. Call GetLookup to
+    #   # read the table's metadata after the update. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.update_lookup({
+    #     body: "service,team\ncheckout,payments\nsearch,discovery\ncatalog,retail\n", 
+    #     identifier: "3k7f2m9qx4pd8w1n6v0b5j2tz", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     arn: "arn:aws:cloudwatch:us-east-1:123456789012:lookup/service_owners/3k7f2m9qx4pd8w1n6v0b5j2tz", 
+    #     updated_at: Time.parse("2026-10-20T16:04:09Z"), 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_lookup({
+    #     identifier: "LookupIdentifier", # required
+    #     description: "LookupDescription",
+    #     body: "LookupBody",
+    #     query_id: "LookupQueryId",
+    #     kms_key_arn: "KmsKeyArn",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.arn #=> String
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateLookup AWS API Documentation
+    #
+    # @overload update_lookup(params = {})
+    # @param [Hash] params ({})
+    def update_lookup(params = {}, options = {})
+      req = build_request(:update_lookup, params)
       req.send_request(options)
     end
 
@@ -5980,7 +10891,7 @@ module Aws::CloudWatchOmni
     #   # shown as JSON; on the wire they are CBOR-encoded.
     #
     #   resp = client.update_omni_dashboard({
-    #     body: "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":24,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"OrderProcessor\"],[\"AWS/Lambda\",\"Throttles\",\"FunctionName\",\"OrderProcessor\"]],\"region\":\"us-east-1\",\"title\":\"Lambda Errors and Throttles\"}}]}", 
+    #     body: "{\"panels\":[{\"type\":\"markdown\",\"title\":\"Overview\",\"layout\":{\"x\":0,\"y\":0,\"w\":60,\"h\":120},\"config\":{\"content\":\"Service health for OrderProcessor.\"}},{\"type\":\"divider\",\"title\":\"Errors\",\"layout\":{\"x\":0,\"y\":120,\"w\":60,\"h\":40}},{\"type\":\"explore\",\"title\":\"Lambda errors (5-minute rate)\",\"layout\":{\"x\":0,\"y\":160,\"w\":60,\"h\":400},\"config\":{\"queries\":[{\"queryId\":\"A\",\"queryLanguage\":\"promql\",\"queryString\":\"sum(rate(aws_lambda_errors_sum{function_name=\\\"OrderProcessor\\\"}[5m]))\"}],\"visualization\":\"line\"}}]}", 
     #     dashboard_id: "c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f", 
     #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
     #   })
@@ -5990,7 +10901,7 @@ module Aws::CloudWatchOmni
     #     omni_dashboard: {
     #       name: "service-health-overview", 
     #       arn: "arn:aws:cloudwatch:us-east-1:123456789012:omni-dashboard/c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f", 
-    #       body: "{\"widgets\":[{\"type\":\"metric\",\"x\":0,\"y\":0,\"width\":24,\"height\":6,\"properties\":{\"metrics\":[[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"OrderProcessor\"],[\"AWS/Lambda\",\"Throttles\",\"FunctionName\",\"OrderProcessor\"]],\"region\":\"us-east-1\",\"title\":\"Lambda Errors and Throttles\"}}]}", 
+    #       body: "{\"panels\":[{\"type\":\"markdown\",\"title\":\"Overview\",\"layout\":{\"x\":0,\"y\":0,\"w\":60,\"h\":120},\"config\":{\"content\":\"Service health for OrderProcessor.\"}},{\"type\":\"divider\",\"title\":\"Errors\",\"layout\":{\"x\":0,\"y\":120,\"w\":60,\"h\":40}},{\"type\":\"explore\",\"title\":\"Lambda errors (5-minute rate)\",\"layout\":{\"x\":0,\"y\":160,\"w\":60,\"h\":400},\"config\":{\"queries\":[{\"queryId\":\"A\",\"queryLanguage\":\"promql\",\"queryString\":\"sum(rate(aws_lambda_errors_sum{function_name=\\\"OrderProcessor\\\"}[5m]))\"}],\"visualization\":\"line\"}}]}", 
     #       created_at: Time.parse("2026-09-16T14:22:31Z"), 
     #       created_by: "arn:aws:iam::123456789012:role/ObservabilityAdmin", 
     #       dashboard_id: "c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f", 
@@ -6034,6 +10945,163 @@ module Aws::CloudWatchOmni
       req.send_request(options)
     end
 
+    # Updates an existing SLO.
+    #
+    # Omitted members are left unchanged, and a member that is present
+    # replaces that block whole, so read the SLO, change it, and write it
+    # back. Changing the SLI starts a new revision, which restarts the
+    # window totals.
+    #
+    # @option params [required, String] :space_id
+    #   The unique ID of the space that owns the SLO.
+    #
+    # @option params [required, String] :slo_id
+    #   The SLO to update.
+    #
+    # @option params [String] :name
+    #   A new display name. Renaming never changes the sloId or the ARN.
+    #
+    # @option params [String] :description
+    #   A new description.
+    #
+    # @option params [Types::SloServiceAttributes] :service_attributes
+    #   Replaces the whole service attributes block, so resend every member to
+    #   keep. Omit it to leave the stored attributes unchanged.
+    #
+    # @option params [Types::Sli] :sli
+    #   Replaces the whole SLI. Starts a new revision.
+    #
+    # @option params [Types::SloObjective] :objective
+    #   Replaces the whole objective, including the time window, so resend
+    #   every member to keep. The error budget is recomputed from the stored
+    #   window totals; no new revision starts.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Lower the target of an SLO
+    #
+    #   # The following example lowers the target of an SLO from 99.9 to 99.5 percent. A supplied objective is replaced whole, so
+    #   # the warning ratio and the time window to keep are sent again. The SLI is not changed, so no new revision starts and the
+    #   # error budget is recomputed from the stored window totals. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.update_omni_slo({
+    #     objective: {
+    #       target: 99.5, 
+    #       time_window: {
+    #         rolling: {
+    #           days: 30, 
+    #         }, 
+    #       }, 
+    #       warning_budget_consumed_ratio: 0.75, 
+    #     }, 
+    #     slo_id: "9f8e7d6c5b4a49382716051a2b3c4d5e", 
+    #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Example: Change the SLI of an SLO
+    #
+    #   # The following example changes the good condition of a time-slice SLI to a p99 latency of at most 250 milliseconds. A
+    #   # supplied SLI is replaced whole, so the period length and the query are sent again. Changing the SLI starts a new
+    #   # revision, and the window totals restart. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+    #
+    #   resp = client.update_omni_slo({
+    #     sli: {
+    #       periods: {
+    #         good: {
+    #           comparator: "LTE", 
+    #           threshold: 0.25, 
+    #         }, 
+    #         period_minutes: 1, 
+    #         query: {
+    #           expression: "histogram_quantile(0.99, sum by (le) (rate({\"http.server.request.duration_bucket\", \"service.name\"=\"checkout-api\"}[$__interval])))", 
+    #           language: "PROMQL", 
+    #         }, 
+    #       }, 
+    #     }, 
+    #     slo_id: "7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2", 
+    #     space_id: "a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_omni_slo({
+    #     space_id: "SpaceId", # required
+    #     slo_id: "SloId", # required
+    #     name: "SloName",
+    #     description: "SloDescription",
+    #     service_attributes: {
+    #       service_name: "SloServiceAttributeValue", # required
+    #       service_namespace: "SloServiceAttributeValue",
+    #       cloud_provider: "SloServiceAttributeValue",
+    #       cloud_account_id: "SloServiceAttributeValue",
+    #       cloud_region: "SloServiceAttributeValue",
+    #       deployment_environment_name: "SloServiceAttributeValue",
+    #     },
+    #     sli: {
+    #       events: {
+    #         bad: {
+    #           language: "SQL", # required, accepts SQL, PROMQL
+    #           expression: "AlertRuleQueryExpressionString", # required
+    #         },
+    #         good: {
+    #           language: "SQL", # required, accepts SQL, PROMQL
+    #           expression: "AlertRuleQueryExpressionString", # required
+    #         },
+    #         total: { # required
+    #           language: "SQL", # required, accepts SQL, PROMQL
+    #           expression: "AlertRuleQueryExpressionString", # required
+    #         },
+    #       },
+    #       periods: {
+    #         period_minutes: 1,
+    #         query: { # required
+    #           language: "SQL", # required, accepts SQL, PROMQL
+    #           expression: "AlertRuleQueryExpressionString", # required
+    #         },
+    #         good: {
+    #           comparator: "GT", # required, accepts GT, LT, GTE, LTE
+    #           threshold: 1.0, # required
+    #         },
+    #         bad: {
+    #           comparator: "GT", # required, accepts GT, LT, GTE, LTE
+    #           threshold: 1.0, # required
+    #         },
+    #       },
+    #     },
+    #     objective: {
+    #       target: 1.0, # required
+    #       warning_budget_consumed_ratio: 1.0,
+    #       time_window: { # required
+    #         rolling: {
+    #           days: 1, # required
+    #         },
+    #         calendar: {
+    #           unit: "WEEK", # required, accepts WEEK, MONTH
+    #           week_start_day: "MONDAY", # accepts MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+    #           time_zone: "String",
+    #         },
+    #       },
+    #     },
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudwatchomni-2025-01-01/UpdateOmniSlo AWS API Documentation
+    #
+    # @overload update_omni_slo(params = {})
+    # @param [Hash] params ({})
+    def update_omni_slo(params = {}, options = {})
+      req = build_request(:update_omni_slo, params)
+      req.send_request(options)
+    end
+
     # Updates a space.
     #
     # Only the provided fields are changed; omitted fields are left
@@ -6041,6 +11109,10 @@ module Aws::CloudWatchOmni
     #
     # @option params [required, String] :space_id
     #   The unique ID of the space to update.
+    #
+    # @option params [Types::SpaceIdentityCenterConfiguration] :identity_center_configuration
+    #   Identity Center settings for this space. Omit to leave the
+    #   configuration unchanged.
     #
     # @option params [String] :name
     #   A new name for the space. Omit to leave unchanged. Must be 3-64
@@ -6097,6 +11169,9 @@ module Aws::CloudWatchOmni
     #
     #   resp = client.update_space({
     #     space_id: "SpaceId", # required
+    #     identity_center_configuration: {
+    #       region: "RegionName", # required
+    #     },
     #     name: "UpdateSpaceInputNameString",
     #     agent_core_evaluation_role_arn: "Arn",
     #     encryption_configuration: {
@@ -6112,6 +11187,7 @@ module Aws::CloudWatchOmni
     #   resp.space.space_arn #=> String
     #   resp.space.domain_arn #=> String
     #   resp.space.region #=> String
+    #   resp.space.identity_center_configuration.region #=> String
     #   resp.space.owner_account_id #=> String
     #   resp.space.data_access_role_arn #=> String
     #   resp.space.created_at #=> Time
@@ -6223,7 +11299,7 @@ module Aws::CloudWatchOmni
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-cloudwatchomni'
-      context[:gem_version] = '1.12.0'
+      context[:gem_version] = '1.17.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

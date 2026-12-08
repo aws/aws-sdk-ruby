@@ -14,6 +14,7 @@ module Aws::EMR
 
     include Seahorse::Model
 
+    AccessDeniedException = Shapes::StructureShape.new(name: 'AccessDeniedException')
     ActionOnFailure = Shapes::StringShape.new(name: 'ActionOnFailure')
     AddInstanceFleetInput = Shapes::StructureShape.new(name: 'AddInstanceFleetInput')
     AddInstanceFleetOutput = Shapes::StructureShape.new(name: 'AddInstanceFleetOutput')
@@ -68,6 +69,7 @@ module Aws::EMR
     ComputeLimitsUnitType = Shapes::StringShape.new(name: 'ComputeLimitsUnitType')
     Configuration = Shapes::StructureShape.new(name: 'Configuration')
     ConfigurationList = Shapes::ListShape.new(name: 'ConfigurationList')
+    ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     CreatePersistentAppUIInput = Shapes::StructureShape.new(name: 'CreatePersistentAppUIInput')
     CreatePersistentAppUIOutput = Shapes::StructureShape.new(name: 'CreatePersistentAppUIOutput')
     CreateSecurityConfigurationInput = Shapes::StructureShape.new(name: 'CreateSecurityConfigurationInput')
@@ -136,6 +138,8 @@ module Aws::EMR
     GetSessionOutput = Shapes::StructureShape.new(name: 'GetSessionOutput')
     GetStudioSessionMappingInput = Shapes::StructureShape.new(name: 'GetStudioSessionMappingInput')
     GetStudioSessionMappingOutput = Shapes::StructureShape.new(name: 'GetStudioSessionMappingOutput')
+    GetSystemTablesConfigurationInput = Shapes::StructureShape.new(name: 'GetSystemTablesConfigurationInput')
+    GetSystemTablesConfigurationOutput = Shapes::StructureShape.new(name: 'GetSystemTablesConfigurationOutput')
     HadoopJarStepConfig = Shapes::StructureShape.new(name: 'HadoopJarStepConfig')
     HadoopStepConfig = Shapes::StructureShape.new(name: 'HadoopStepConfig')
     IAMRoleArn = Shapes::StringShape.new(name: 'IAMRoleArn')
@@ -203,6 +207,7 @@ module Aws::EMR
     KerberosAttributes = Shapes::StructureShape.new(name: 'KerberosAttributes')
     KeyValue = Shapes::StructureShape.new(name: 'KeyValue')
     KeyValueList = Shapes::ListShape.new(name: 'KeyValueList')
+    KmsKeyArn = Shapes::StringShape.new(name: 'KmsKeyArn')
     ListBootstrapActionsInput = Shapes::StructureShape.new(name: 'ListBootstrapActionsInput')
     ListBootstrapActionsOutput = Shapes::StructureShape.new(name: 'ListBootstrapActionsOutput')
     ListClustersInput = Shapes::StructureShape.new(name: 'ListClustersInput')
@@ -285,6 +290,8 @@ module Aws::EMR
     PutBlockPublicAccessConfigurationOutput = Shapes::StructureShape.new(name: 'PutBlockPublicAccessConfigurationOutput')
     PutManagedScalingPolicyInput = Shapes::StructureShape.new(name: 'PutManagedScalingPolicyInput')
     PutManagedScalingPolicyOutput = Shapes::StructureShape.new(name: 'PutManagedScalingPolicyOutput')
+    PutSystemTablesConfigurationInput = Shapes::StructureShape.new(name: 'PutSystemTablesConfigurationInput')
+    PutSystemTablesConfigurationOutput = Shapes::StructureShape.new(name: 'PutSystemTablesConfigurationOutput')
     ReconfigurationType = Shapes::StringShape.new(name: 'ReconfigurationType')
     ReleaseLabelFilter = Shapes::StructureShape.new(name: 'ReleaseLabelFilter')
     RemoveAutoScalingPolicyInput = Shapes::StructureShape.new(name: 'RemoveAutoScalingPolicyInput')
@@ -374,11 +381,25 @@ module Aws::EMR
     SupportedInstanceTypesList = Shapes::ListShape.new(name: 'SupportedInstanceTypesList')
     SupportedProductConfig = Shapes::StructureShape.new(name: 'SupportedProductConfig')
     SupportedProductsList = Shapes::ListShape.new(name: 'SupportedProductsList')
+    SystemTable = Shapes::StructureShape.new(name: 'SystemTable')
+    SystemTableList = Shapes::ListShape.new(name: 'SystemTableList')
+    SystemTableStatus = Shapes::StringShape.new(name: 'SystemTableStatus')
+    SystemTableStatusReason = Shapes::StringShape.new(name: 'SystemTableStatusReason')
+    SystemTableType = Shapes::StringShape.new(name: 'SystemTableType')
+    SystemTablesConfiguration = Shapes::StructureShape.new(name: 'SystemTablesConfiguration')
+    SystemTablesConfigurationList = Shapes::ListShape.new(name: 'SystemTablesConfigurationList')
+    SystemTablesConfigurationSummary = Shapes::StructureShape.new(name: 'SystemTablesConfigurationSummary')
+    SystemTablesConfigurationSummaryList = Shapes::ListShape.new(name: 'SystemTablesConfigurationSummaryList')
+    SystemTablesEncryptionConfiguration = Shapes::StructureShape.new(name: 'SystemTablesEncryptionConfiguration')
+    SystemTablesMode = Shapes::StringShape.new(name: 'SystemTablesMode')
+    SystemTablesPlatform = Shapes::StringShape.new(name: 'SystemTablesPlatform')
+    SystemTablesSelection = Shapes::StructureShape.new(name: 'SystemTablesSelection')
     Tag = Shapes::StructureShape.new(name: 'Tag')
     TagList = Shapes::ListShape.new(name: 'TagList')
     TerminateJobFlowsInput = Shapes::StructureShape.new(name: 'TerminateJobFlowsInput')
     TerminateSessionInput = Shapes::StructureShape.new(name: 'TerminateSessionInput')
     TerminateSessionOutput = Shapes::StructureShape.new(name: 'TerminateSessionOutput')
+    ThrottlingException = Shapes::StructureShape.new(name: 'ThrottlingException')
     ThroughputVal = Shapes::IntegerShape.new(name: 'ThroughputVal')
     Unit = Shapes::StringShape.new(name: 'Unit')
     UpdateStudioInput = Shapes::StructureShape.new(name: 'UpdateStudioInput')
@@ -386,12 +407,16 @@ module Aws::EMR
     UriString = Shapes::StringShape.new(name: 'UriString')
     UsernamePassword = Shapes::StructureShape.new(name: 'UsernamePassword')
     UtilizationPerformanceIndexInteger = Shapes::IntegerShape.new(name: 'UtilizationPerformanceIndexInteger')
+    ValidationException = Shapes::StructureShape.new(name: 'ValidationException')
     VolumeSpecification = Shapes::StructureShape.new(name: 'VolumeSpecification')
     WholeNumber = Shapes::IntegerShape.new(name: 'WholeNumber')
     XmlString = Shapes::StringShape.new(name: 'XmlString')
     XmlStringList = Shapes::ListShape.new(name: 'XmlStringList')
     XmlStringMaxLen256 = Shapes::StringShape.new(name: 'XmlStringMaxLen256')
     XmlStringMaxLen256List = Shapes::ListShape.new(name: 'XmlStringMaxLen256List')
+
+    AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
+    AccessDeniedException.struct_class = Types::AccessDeniedException
 
     AddInstanceFleetInput.add_member(:cluster_id, Shapes::ShapeRef.new(shape: XmlStringMaxLen256, required: true, location_name: "ClusterId"))
     AddInstanceFleetInput.add_member(:instance_fleet, Shapes::ShapeRef.new(shape: InstanceFleetConfig, required: true, location_name: "InstanceFleet"))
@@ -592,6 +617,9 @@ module Aws::EMR
     Configuration.struct_class = Types::Configuration
 
     ConfigurationList.member = Shapes::ShapeRef.new(shape: Configuration)
+
+    ConflictException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
+    ConflictException.struct_class = Types::ConflictException
 
     CreatePersistentAppUIInput.add_member(:target_resource_arn, Shapes::ShapeRef.new(shape: ArnType, required: true, location_name: "TargetResourceArn"))
     CreatePersistentAppUIInput.add_member(:emr_containers_config, Shapes::ShapeRef.new(shape: EMRContainersConfig, location_name: "EMRContainersConfig"))
@@ -859,6 +887,12 @@ module Aws::EMR
 
     GetStudioSessionMappingOutput.add_member(:session_mapping, Shapes::ShapeRef.new(shape: SessionMappingDetail, location_name: "SessionMapping"))
     GetStudioSessionMappingOutput.struct_class = Types::GetStudioSessionMappingOutput
+
+    GetSystemTablesConfigurationInput.add_member(:platform, Shapes::ShapeRef.new(shape: SystemTablesPlatform, location_name: "Platform"))
+    GetSystemTablesConfigurationInput.struct_class = Types::GetSystemTablesConfigurationInput
+
+    GetSystemTablesConfigurationOutput.add_member(:configurations, Shapes::ShapeRef.new(shape: SystemTablesConfigurationSummaryList, required: true, location_name: "Configurations"))
+    GetSystemTablesConfigurationOutput.struct_class = Types::GetSystemTablesConfigurationOutput
 
     HadoopJarStepConfig.add_member(:properties, Shapes::ShapeRef.new(shape: KeyValueList, location_name: "Properties"))
     HadoopJarStepConfig.add_member(:jar, Shapes::ShapeRef.new(shape: XmlString, required: true, location_name: "Jar"))
@@ -1443,6 +1477,12 @@ module Aws::EMR
 
     PutManagedScalingPolicyOutput.struct_class = Types::PutManagedScalingPolicyOutput
 
+    PutSystemTablesConfigurationInput.add_member(:platforms, Shapes::ShapeRef.new(shape: SystemTablesConfigurationList, required: true, location_name: "Platforms"))
+    PutSystemTablesConfigurationInput.struct_class = Types::PutSystemTablesConfigurationInput
+
+    PutSystemTablesConfigurationOutput.add_member(:configurations, Shapes::ShapeRef.new(shape: SystemTablesConfigurationSummaryList, required: true, location_name: "Configurations"))
+    PutSystemTablesConfigurationOutput.struct_class = Types::PutSystemTablesConfigurationOutput
+
     ReleaseLabelFilter.add_member(:prefix, Shapes::ShapeRef.new(shape: String, location_name: "Prefix"))
     ReleaseLabelFilter.add_member(:application, Shapes::ShapeRef.new(shape: String, location_name: "Application"))
     ReleaseLabelFilter.struct_class = Types::ReleaseLabelFilter
@@ -1825,6 +1865,34 @@ module Aws::EMR
 
     SupportedProductsList.member = Shapes::ShapeRef.new(shape: XmlStringMaxLen256)
 
+    SystemTable.add_member(:table_type, Shapes::ShapeRef.new(shape: SystemTableType, required: true, location_name: "TableType"))
+    SystemTable.add_member(:status, Shapes::ShapeRef.new(shape: SystemTableStatus, required: true, location_name: "Status"))
+    SystemTable.add_member(:status_reason, Shapes::ShapeRef.new(shape: SystemTableStatusReason, location_name: "StatusReason"))
+    SystemTable.struct_class = Types::SystemTable
+
+    SystemTableList.member = Shapes::ShapeRef.new(shape: SystemTable)
+
+    SystemTablesConfiguration.add_member(:platform, Shapes::ShapeRef.new(shape: SystemTablesPlatform, required: true, location_name: "Platform"))
+    SystemTablesConfiguration.add_member(:system_tables, Shapes::ShapeRef.new(shape: SystemTablesSelection, required: true, location_name: "SystemTables"))
+    SystemTablesConfiguration.add_member(:encryption_configuration, Shapes::ShapeRef.new(shape: SystemTablesEncryptionConfiguration, location_name: "EncryptionConfiguration"))
+    SystemTablesConfiguration.struct_class = Types::SystemTablesConfiguration
+
+    SystemTablesConfigurationList.member = Shapes::ShapeRef.new(shape: SystemTablesConfiguration)
+
+    SystemTablesConfigurationSummary.add_member(:platform, Shapes::ShapeRef.new(shape: SystemTablesPlatform, required: true, location_name: "Platform"))
+    SystemTablesConfigurationSummary.add_member(:system_tables, Shapes::ShapeRef.new(shape: SystemTablesSelection, required: true, location_name: "SystemTables"))
+    SystemTablesConfigurationSummary.add_member(:encryption_configuration, Shapes::ShapeRef.new(shape: SystemTablesEncryptionConfiguration, location_name: "EncryptionConfiguration"))
+    SystemTablesConfigurationSummary.add_member(:tables, Shapes::ShapeRef.new(shape: SystemTableList, required: true, location_name: "Tables"))
+    SystemTablesConfigurationSummary.struct_class = Types::SystemTablesConfigurationSummary
+
+    SystemTablesConfigurationSummaryList.member = Shapes::ShapeRef.new(shape: SystemTablesConfigurationSummary)
+
+    SystemTablesEncryptionConfiguration.add_member(:kms_key_arn, Shapes::ShapeRef.new(shape: KmsKeyArn, location_name: "KmsKeyArn"))
+    SystemTablesEncryptionConfiguration.struct_class = Types::SystemTablesEncryptionConfiguration
+
+    SystemTablesSelection.add_member(:mode, Shapes::ShapeRef.new(shape: SystemTablesMode, required: true, location_name: "Mode"))
+    SystemTablesSelection.struct_class = Types::SystemTablesSelection
+
     Tag.add_member(:key, Shapes::ShapeRef.new(shape: String, location_name: "Key"))
     Tag.add_member(:value, Shapes::ShapeRef.new(shape: String, location_name: "Value"))
     Tag.struct_class = Types::Tag
@@ -1842,6 +1910,9 @@ module Aws::EMR
     TerminateSessionOutput.add_member(:session_id, Shapes::ShapeRef.new(shape: SessionId, required: true, location_name: "SessionId"))
     TerminateSessionOutput.add_member(:state, Shapes::ShapeRef.new(shape: SessionState, required: true, location_name: "State"))
     TerminateSessionOutput.struct_class = Types::TerminateSessionOutput
+
+    ThrottlingException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
+    ThrottlingException.struct_class = Types::ThrottlingException
 
     UpdateStudioInput.add_member(:studio_id, Shapes::ShapeRef.new(shape: XmlStringMaxLen256, required: true, location_name: "StudioId"))
     UpdateStudioInput.add_member(:name, Shapes::ShapeRef.new(shape: XmlStringMaxLen256, location_name: "Name"))
@@ -1861,6 +1932,9 @@ module Aws::EMR
     UsernamePassword.add_member(:username, Shapes::ShapeRef.new(shape: XmlStringMaxLen256, location_name: "Username"))
     UsernamePassword.add_member(:password, Shapes::ShapeRef.new(shape: XmlStringMaxLen256, location_name: "Password"))
     UsernamePassword.struct_class = Types::UsernamePassword
+
+    ValidationException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "Message"))
+    ValidationException.struct_class = Types::ValidationException
 
     VolumeSpecification.add_member(:volume_type, Shapes::ShapeRef.new(shape: String, required: true, location_name: "VolumeType"))
     VolumeSpecification.add_member(:iops, Shapes::ShapeRef.new(shape: Integer, location_name: "Iops"))
@@ -2177,6 +2251,18 @@ module Aws::EMR
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
       end)
 
+      api.add_operation(:get_system_tables_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSystemTablesConfiguration"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetSystemTablesConfigurationInput)
+        o.output = Shapes::ShapeRef.new(shape: GetSystemTablesConfigurationOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+      end)
+
       api.add_operation(:list_bootstrap_actions, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListBootstrapActions"
         o.http_method = "POST"
@@ -2434,6 +2520,19 @@ module Aws::EMR
         o.http_request_uri = "/"
         o.input = Shapes::ShapeRef.new(shape: PutManagedScalingPolicyInput)
         o.output = Shapes::ShapeRef.new(shape: PutManagedScalingPolicyOutput)
+      end)
+
+      api.add_operation(:put_system_tables_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutSystemTablesConfiguration"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: PutSystemTablesConfigurationInput)
+        o.output = Shapes::ShapeRef.new(shape: PutSystemTablesConfigurationOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
       end)
 
       api.add_operation(:remove_auto_scaling_policy, Seahorse::Model::Operation.new.tap do |o|

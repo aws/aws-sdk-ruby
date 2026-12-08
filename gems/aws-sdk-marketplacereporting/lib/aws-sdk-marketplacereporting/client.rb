@@ -482,6 +482,146 @@ module Aws::MarketplaceReporting
 
     # @!group API Operations
 
+    # Creates a data subscription that delivers a seller dataset to an S3
+    # bucket in the caller's AWS account on a schedule. The delivery
+    # destination is validated before the subscription is created: the
+    # service performs a test write to the bucket as its delivery principal
+    # using the supplied KMS key. Subscriptions are immutable; delete and
+    # recreate to change one.
+    #
+    # @option params [required, String] :dataset_identifier
+    #   The ARN of the seller dataset to subscribe to. The account in the ARN
+    #   must be the calling account.
+    #
+    # @option params [required, String] :delivery_method
+    #   How the dataset is delivered.
+    #
+    # @option params [required, String] :s3_arn
+    #   The ARN of the S3 bucket in the caller's account that receives
+    #   deliveries.
+    #
+    # @option params [required, String] :kms_key_arn
+    #   The ARN of the caller-owned KMS key used to encrypt delivered objects.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that ensures the idempotency of
+    #   the request. Reusing a token within 24 hours with the same parameters
+    #   returns the original subscription; reusing it with different
+    #   parameters is rejected.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   Tags to apply to the new subscription. Up to 50 tags; key length
+    #   1-128, value length 0-256; keys beginning with the reserved `aws:`
+    #   prefix are rejected.
+    #
+    # @return [Types::CreateDataSubscriptionOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateDataSubscriptionOutput#data_subscription_identifier #data_subscription_identifier} => String
+    #
+    #
+    # @example Example: Creating a data subscription
+    #
+    #   # The following example creates a subscription that delivers the billed revenue dataset to an S3 bucket in the calling
+    #   # account, encrypted with a KMS key the account owns.
+    #
+    #   resp = client.create_data_subscription({
+    #     dataset_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/BilledRevenue_V1", 
+    #     delivery_method: "S3", 
+    #     kms_key_arn: "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab", 
+    #     s3_arn: "arn:aws:s3:::example-seller-reporting-bucket", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     data_subscription_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde", 
+    #   }
+    #
+    # @example Example: Creating a data subscription with tags and an idempotency token
+    #
+    #   # The following example creates a subscription to the collections and disbursements dataset, applies tags at creation, and
+    #   # supplies a client token so the request can be retried safely for 24 hours.
+    #
+    #   resp = client.create_data_subscription({
+    #     client_token: "7d3c1f0e-5b2a-4c9d-8e6f-0a1b2c3d4e5f", 
+    #     dataset_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/CollectionsAndDisbursements_V1", 
+    #     delivery_method: "S3", 
+    #     kms_key_arn: "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab", 
+    #     s3_arn: "arn:aws:s3:::example-seller-reporting-bucket", 
+    #     tags: {
+    #       "environment" => "production", 
+    #       "team" => "finance", 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     data_subscription_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-1a2b3c4d5e6f7g8", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_data_subscription({
+    #     dataset_identifier: "SellerDatasetIdentifier", # required
+    #     delivery_method: "S3", # required, accepts S3
+    #     s3_arn: "S3BucketArn", # required
+    #     kms_key_arn: "KmsKeyArn", # required
+    #     client_token: "ClientToken",
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.data_subscription_identifier #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/CreateDataSubscription AWS API Documentation
+    #
+    # @overload create_data_subscription(params = {})
+    # @param [Hash] params ({})
+    def create_data_subscription(params = {}, options = {})
+      req = build_request(:create_data_subscription, params)
+      req.send_request(options)
+    end
+
+    # Deletes a data subscription owned by the calling account. Delivery
+    # stops immediately; data already delivered stays in the caller's
+    # bucket. Deleting an already-deleted subscription succeeds.
+    #
+    # @option params [required, String] :data_subscription_identifier
+    #   The ARN of the data subscription to delete.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Deleting a data subscription
+    #
+    #   # The following example deletes a data subscription. Delivery stops immediately; objects already delivered remain in the
+    #   # bucket.
+    #
+    #   resp = client.delete_data_subscription({
+    #     data_subscription_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_data_subscription({
+    #     data_subscription_identifier: "DataSubscriptionIdentifier", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/DeleteDataSubscription AWS API Documentation
+    #
+    # @overload delete_data_subscription(params = {})
+    # @param [Hash] params ({})
+    def delete_data_subscription(params = {}, options = {})
+      req = build_request(:delete_data_subscription, params)
+      req.send_request(options)
+    end
+
     # Generates an embedding URL for an Amazon QuickSight dashboard for an
     # anonymous user.
     #
@@ -581,6 +721,277 @@ module Aws::MarketplaceReporting
       req.send_request(options)
     end
 
+    # Returns the full details of a data subscription owned by the calling
+    # account, including its delivery status and how far delivery has
+    # progressed.
+    #
+    # @option params [required, String] :data_subscription_identifier
+    #   The ARN of the data subscription.
+    #
+    # @return [Types::GetDataSubscriptionOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetDataSubscriptionOutput#data_subscription_identifier #data_subscription_identifier} => String
+    #   * {Types::GetDataSubscriptionOutput#dataset_identifier #dataset_identifier} => String
+    #   * {Types::GetDataSubscriptionOutput#delivery_method #delivery_method} => String
+    #   * {Types::GetDataSubscriptionOutput#s3_arn #s3_arn} => String
+    #   * {Types::GetDataSubscriptionOutput#kms_key_arn #kms_key_arn} => String
+    #   * {Types::GetDataSubscriptionOutput#create_timestamp #create_timestamp} => Time
+    #   * {Types::GetDataSubscriptionOutput#delivery_completeness #delivery_completeness} => Time
+    #   * {Types::GetDataSubscriptionOutput#delivery_status #delivery_status} => String
+    #   * {Types::GetDataSubscriptionOutput#delivery_status_message #delivery_status_message} => String
+    #   * {Types::GetDataSubscriptionOutput#delete_timestamp #delete_timestamp} => Time
+    #
+    #
+    # @example Example: Getting a data subscription
+    #
+    #   # The following example returns a data subscription, including its delivery status and the extract date through which data
+    #   # has been delivered.
+    #
+    #   resp = client.get_data_subscription({
+    #     data_subscription_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     create_timestamp: Time.parse("2026-01-15T17:30:00Z"), 
+    #     data_subscription_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde", 
+    #     dataset_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/BilledRevenue_V1", 
+    #     delivery_completeness: Time.parse("2026-02-01T00:00:00Z"), 
+    #     delivery_method: "S3", 
+    #     delivery_status: "Created", 
+    #     kms_key_arn: "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab", 
+    #     s3_arn: "arn:aws:s3:::example-seller-reporting-bucket", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_data_subscription({
+    #     data_subscription_identifier: "DataSubscriptionIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.data_subscription_identifier #=> String
+    #   resp.dataset_identifier #=> String
+    #   resp.delivery_method #=> String, one of "S3"
+    #   resp.s3_arn #=> String
+    #   resp.kms_key_arn #=> String
+    #   resp.create_timestamp #=> Time
+    #   resp.delivery_completeness #=> Time
+    #   resp.delivery_status #=> String, one of "Initiated", "Pending", "Created", "Create_Failed", "Deleted", "Delete_Failed"
+    #   resp.delivery_status_message #=> String
+    #   resp.delete_timestamp #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/GetDataSubscription AWS API Documentation
+    #
+    # @overload get_data_subscription(params = {})
+    # @param [Hash] params ({})
+    def get_data_subscription(params = {}, options = {})
+      req = build_request(:get_data_subscription, params)
+      req.send_request(options)
+    end
+
+    # Lists the data subscriptions owned by the calling account. Deleted
+    # subscriptions are not listed; use GetDataSubscription to retrieve a
+    # deleted subscription by its ARN.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of subscriptions to return per page.
+    #
+    # @option params [String] :next_token
+    #   Opaque pagination token from a previous response.
+    #
+    # @return [Types::ListDataSubscriptionsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListDataSubscriptionsOutput#data_subscriptions #data_subscriptions} => Array&lt;Types::DataSubscriptionSummary&gt;
+    #   * {Types::ListDataSubscriptionsOutput#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Listing data subscriptions
+    #
+    #   # The following example lists the active data subscriptions owned by the calling account, up to ten per page. The response
+    #   # carries no nextToken, so there are no further pages.
+    #
+    #   resp = client.list_data_subscriptions({
+    #     max_results: 10, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     data_subscriptions: [
+    #       {
+    #         data_subscription_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde", 
+    #         dataset_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/BilledRevenue_V1", 
+    #       }, 
+    #       {
+    #         data_subscription_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-1a2b3c4d5e6f7g8", 
+    #         dataset_identifier: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/Dataset/CollectionsAndDisbursements_V1", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_data_subscriptions({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.data_subscriptions #=> Array
+    #   resp.data_subscriptions[0].data_subscription_identifier #=> String
+    #   resp.data_subscriptions[0].dataset_identifier #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/ListDataSubscriptions AWS API Documentation
+    #
+    # @overload list_data_subscriptions(params = {})
+    # @param [Hash] params ({})
+    def list_data_subscriptions(params = {}, options = {})
+      req = build_request(:list_data_subscriptions, params)
+      req.send_request(options)
+    end
+
+    # Lists the tags on a data subscription owned by the calling account.
+    #
+    # @option params [required, String] :resource_arn
+    #   The ARN of the data subscription.
+    #
+    # @return [Types::ListTagsForResourceOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListTagsForResourceOutput#tags #tags} => Hash&lt;String,String&gt;
+    #
+    #
+    # @example Example: Listing the tags on a data subscription
+    #
+    #   # The following example lists the tags on a data subscription.
+    #
+    #   resp = client.list_tags_for_resource({
+    #     resource_arn: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     tags: {
+    #       "environment" => "production", 
+    #       "team" => "finance", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_tags_for_resource({
+    #     resource_arn: "DataSubscriptionIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.tags #=> Hash
+    #   resp.tags["TagKey"] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/ListTagsForResource AWS API Documentation
+    #
+    # @overload list_tags_for_resource(params = {})
+    # @param [Hash] params ({})
+    def list_tags_for_resource(params = {}, options = {})
+      req = build_request(:list_tags_for_resource, params)
+      req.send_request(options)
+    end
+
+    # Adds or overwrites tags on a data subscription owned by the calling
+    # account.
+    #
+    # @option params [required, String] :resource_arn
+    #   The ARN of the data subscription to tag.
+    #
+    # @option params [required, Hash<String,String>] :tags
+    #   The tags to add or overwrite. Up to 50 tags; key length 1-128, value
+    #   length 0-256; keys beginning with the reserved `aws:` prefix are
+    #   rejected.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Adding tags to a data subscription
+    #
+    #   # The following example adds two tags to a data subscription.
+    #
+    #   resp = client.tag_resource({
+    #     resource_arn: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde", 
+    #     tags: {
+    #       "environment" => "production", 
+    #       "team" => "finance", 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.tag_resource({
+    #     resource_arn: "DataSubscriptionIdentifier", # required
+    #     tags: { # required
+    #       "TagKey" => "TagValue",
+    #     },
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/TagResource AWS API Documentation
+    #
+    # @overload tag_resource(params = {})
+    # @param [Hash] params ({})
+    def tag_resource(params = {}, options = {})
+      req = build_request(:tag_resource, params)
+      req.send_request(options)
+    end
+
+    # Removes the named tag keys from a data subscription owned by the
+    # calling account.
+    #
+    # @option params [required, String] :resource_arn
+    #   The ARN of the data subscription to untag.
+    #
+    # @option params [required, Array<String>] :tag_keys
+    #   The tag keys to remove.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Removing tags from a data subscription
+    #
+    #   # The following example removes the environment tag from a data subscription.
+    #
+    #   resp = client.untag_resource({
+    #     resource_arn: "arn:aws:aws-marketplace::123456789012:AWSMarketplace/ReportingData/BillingEvent_V1/DataSubscription/ds-0123456789abcde", 
+    #     tag_keys: [
+    #       "environment", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.untag_resource({
+    #     resource_arn: "DataSubscriptionIdentifier", # required
+    #     tag_keys: ["TagKey"], # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-reporting-2018-05-10/UntagResource AWS API Documentation
+    #
+    # @overload untag_resource(params = {})
+    # @param [Hash] params ({})
+    def untag_resource(params = {}, options = {})
+      req = build_request(:untag_resource, params)
+      req.send_request(options)
+    end
+
     # @!endgroup
 
     # @param params ({})
@@ -599,7 +1010,7 @@ module Aws::MarketplaceReporting
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-marketplacereporting'
-      context[:gem_version] = '1.36.0'
+      context[:gem_version] = '1.39.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

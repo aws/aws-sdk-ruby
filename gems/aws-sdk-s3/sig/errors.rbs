@@ -43,6 +43,8 @@ module Aws
       end
       class NoSuchKey < ServiceError
       end
+      class NoSuchPart < ServiceError
+      end
       class NoSuchUpload < ServiceError
       end
       class ObjectAlreadyInActiveTierError < ServiceError

@@ -24,6 +24,12 @@ module Aws::DLM
       SENSITIVE: []
     end
 
+    class CopyInterval
+      attr_accessor interval: ::Integer
+      attr_accessor interval_unit: ("HOURS" | "DAYS")
+      SENSITIVE: []
+    end
+
     class CreateLifecyclePolicyRequest
       attr_accessor execution_role_arn: ::String
       attr_accessor description: ::String
@@ -31,11 +37,13 @@ module Aws::DLM
       attr_accessor policy_details: Types::PolicyDetails
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor default_policy: ("VOLUME" | "INSTANCE")
+      attr_accessor policy_class: ("MULTI_AVAILABILITY_ZONE_POLICY")
       attr_accessor create_interval: ::Integer
       attr_accessor retain_interval: ::Integer
       attr_accessor copy_tags: bool
       attr_accessor extend_deletion: bool
       attr_accessor cross_region_copy_targets: ::Array[Types::CrossRegionCopyTarget]
+      attr_accessor cross_region_copy_configuration: Types::CrossRegionCopyConfiguration
       attr_accessor exclusions: Types::Exclusions
       SENSITIVE: []
     end
@@ -59,6 +67,12 @@ module Aws::DLM
       attr_accessor target: ::String
       attr_accessor encryption_configuration: Types::EncryptionConfiguration
       attr_accessor retain_rule: Types::CrossRegionCopyRetainRule
+      SENSITIVE: []
+    end
+
+    class CrossRegionCopyConfiguration
+      attr_accessor copy_interval: Types::CopyInterval
+      attr_accessor destinations: ::Array[Types::CrossRegionCopyTarget]
       SENSITIVE: []
     end
 
@@ -147,6 +161,7 @@ module Aws::DLM
       attr_accessor target_tags: ::Array[::String]
       attr_accessor tags_to_add: ::Array[::String]
       attr_accessor default_policy_type: ("VOLUME" | "INSTANCE" | "ALL")
+      attr_accessor policy_class: ("MULTI_AVAILABILITY_ZONE_POLICY")
       SENSITIVE: []
     end
 
@@ -191,6 +206,7 @@ module Aws::DLM
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor policy_arn: ::String
       attr_accessor default_policy: bool
+      attr_accessor policy_class: ("MULTI_AVAILABILITY_ZONE_POLICY")
       SENSITIVE: []
     end
 
@@ -201,6 +217,7 @@ module Aws::DLM
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor policy_type: ("EBS_SNAPSHOT_MANAGEMENT" | "IMAGE_MANAGEMENT" | "EVENT_BASED_POLICY")
       attr_accessor default_policy: bool
+      attr_accessor policy_class: ("MULTI_AVAILABILITY_ZONE_POLICY")
       SENSITIVE: []
     end
 
@@ -243,6 +260,7 @@ module Aws::DLM
       attr_accessor retain_interval: ::Integer
       attr_accessor copy_tags: bool
       attr_accessor cross_region_copy_targets: ::Array[Types::CrossRegionCopyTarget]
+      attr_accessor cross_region_copy_configuration: Types::CrossRegionCopyConfiguration
       attr_accessor extend_deletion: bool
       attr_accessor exclusions: Types::Exclusions
       SENSITIVE: []
@@ -337,6 +355,7 @@ module Aws::DLM
       attr_accessor copy_tags: bool
       attr_accessor extend_deletion: bool
       attr_accessor cross_region_copy_targets: ::Array[Types::CrossRegionCopyTarget]
+      attr_accessor cross_region_copy_configuration: Types::CrossRegionCopyConfiguration
       attr_accessor exclusions: Types::Exclusions
       SENSITIVE: []
     end

@@ -643,15 +643,6 @@ module Aws::STS
     #   about ARNs, see [Amazon Resource Names (ARNs) and Amazon Web Services
     #   Service Namespaces][1] in the Amazon Web Services General Reference.
     #
-    #   <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    #   policy, managed policy ARNs, and session tags into a packed binary
-    #   format that has a separate limit. Your request can fail for this limit
-    #   even if your plaintext meets the other requirements. The
-    #   `PackedPolicySize` response element indicates by percentage how close
-    #   the policies and tags for your request are to the upper size limit.
-    #
-    #    </note>
-    #
     #   Passing policies to this operation returns new temporary credentials.
     #   The resulting session's permissions are the intersection of the
     #   role's identity-based policy and the session policies. You can use
@@ -687,15 +678,6 @@ module Aws::STS
     #   valid character list (\\u0020 through \\u00FF). It can also include
     #   the tab (\\u0009), linefeed (\\u000A), and carriage return (\\u000D)
     #   characters.
-    #
-    #   <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    #   policy, managed policy ARNs, and session tags into a packed binary
-    #   format that has a separate limit. Your request can fail for this limit
-    #   even if your plaintext meets the other requirements. The
-    #   `PackedPolicySize` response element indicates by percentage how close
-    #   the policies and tags for your request are to the upper size limit.
-    #
-    #    </note>
     #
     #   For more information about role session permissions, see [Session
     #   policies][1].
@@ -752,15 +734,6 @@ module Aws::STS
     #   plaintext session tag keys can’t exceed 128 characters, and the values
     #   can’t exceed 256 characters. For these and additional limits, see [IAM
     #   and STS Character Limits][2] in the *IAM User Guide*.
-    #
-    #   <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    #   policy, managed policy ARNs, and session tags into a packed binary
-    #   format that has a separate limit. Your request can fail for this limit
-    #   even if your plaintext meets the other requirements. The
-    #   `PackedPolicySize` response element indicates by percentage how close
-    #   the policies and tags for your request are to the upper size limit.
-    #
-    #    </note>
     #
     #   You can pass a session tag with the same key as a tag that is already
     #   attached to the role. When you do, session tags override a role tag
@@ -1094,15 +1067,6 @@ module Aws::STS
     # characters. For these and additional limits, see [IAM and STS
     # Character Limits][8] in the *IAM User Guide*.
     #
-    # <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    # policy, managed policy ARNs, and session tags into a packed binary
-    # format that has a separate limit. Your request can fail for this limit
-    # even if your plaintext meets the other requirements. The
-    # `PackedPolicySize` response element indicates by percentage how close
-    # the policies and tags for your request are to the upper size limit.
-    #
-    #  </note>
-    #
     # You can pass a session tag with the same key as a tag that is attached
     # to the role. When you do, session tags override the role's tags with
     # the same key.
@@ -1185,15 +1149,6 @@ module Aws::STS
     #   about ARNs, see [Amazon Resource Names (ARNs) and Amazon Web Services
     #   Service Namespaces][1] in the Amazon Web Services General Reference.
     #
-    #   <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    #   policy, managed policy ARNs, and session tags into a packed binary
-    #   format that has a separate limit. Your request can fail for this limit
-    #   even if your plaintext meets the other requirements. The
-    #   `PackedPolicySize` response element indicates by percentage how close
-    #   the policies and tags for your request are to the upper size limit.
-    #
-    #    </note>
-    #
     #   Passing policies to this operation returns new temporary credentials.
     #   The resulting session's permissions are the intersection of the
     #   role's identity-based policy and the session policies. You can use
@@ -1232,15 +1187,6 @@ module Aws::STS
     #
     #   For more information about role session permissions, see [Session
     #   policies][1].
-    #
-    #   <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    #   policy, managed policy ARNs, and session tags into a packed binary
-    #   format that has a separate limit. Your request can fail for this limit
-    #   even if your plaintext meets the other requirements. The
-    #   `PackedPolicySize` response element indicates by percentage how close
-    #   the policies and tags for your request are to the upper size limit.
-    #
-    #    </note>
     #
     #
     #
@@ -1297,6 +1243,7 @@ module Aws::STS
     #   * {Types::AssumeRoleWithSAMLResponse#source_identity #source_identity} => String
     #   * {Types::AssumeRoleWithSAMLResponse#session_token_utilization #session_token_utilization} => Integer
     #   * {Types::AssumeRoleWithSAMLResponse#session_token_size #session_token_size} => Integer
+    #   * {Types::AssumeRoleWithSAMLResponse#trusted_identity_propagation_context #trusted_identity_propagation_context} => Types::TrustedIdentityPropagationContext
     #
     #
     # @example Example: To assume a role using a SAML assertion
@@ -1361,6 +1308,12 @@ module Aws::STS
     #   resp.source_identity #=> String
     #   resp.session_token_utilization #=> Integer
     #   resp.session_token_size #=> Integer
+    #   resp.trusted_identity_propagation_context.origin_identity.subject #=> String
+    #   resp.trusted_identity_propagation_context.origin_identity.subject_type #=> String
+    #   resp.trusted_identity_propagation_context.origin_identity.issuer #=> String
+    #   resp.trusted_identity_propagation_context.origin_identity.federated_provider_arn #=> String
+    #   resp.trusted_identity_propagation_context.transaction_context.identity_provider #=> Hash
+    #   resp.trusted_identity_propagation_context.transaction_context.identity_provider["transactionContextKeyType"] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/AssumeRoleWithSAML AWS API Documentation
     #
@@ -1457,15 +1410,6 @@ module Aws::STS
     # characters. For these and additional limits, see [IAM and STS
     # Character Limits][10] in the *IAM User Guide*.
     #
-    # <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    # policy, managed policy ARNs, and session tags into a packed binary
-    # format that has a separate limit. Your request can fail for this limit
-    # even if your plaintext meets the other requirements. The
-    # `PackedPolicySize` response element indicates by percentage how close
-    # the policies and tags for your request are to the upper size limit.
-    #
-    #  </note>
-    #
     # You can pass a session tag with the same key as a tag that is attached
     # to the role. When you do, the session tag overrides the role tag with
     # the same key.
@@ -1531,31 +1475,58 @@ module Aws::STS
     #   The Amazon Resource Name (ARN) of the role that the caller is
     #   assuming.
     #
+    #   Your identity provider can limit which roles you can assume, by
+    #   including the `https://aws.amazon.com/roles` claim in the identity
+    #   token. When the token carries that claim, the claim's list of role
+    #   ARNs must include the value of this parameter. Otherwise, STS returns
+    #   `InvalidIdentityToken`. When the token does not carry the claim, only
+    #   the role's trust policy limits which roles you can assume.
+    #
+    #   When the claim authorizes the role, STS sets the [
+    #   `sts:RoleAuthorizedByIdp` ][1] condition key to `true` for the
+    #   request. A role trust policy or a resource control policy can require
+    #   that value. Requiring it means you can assume the role only when your
+    #   provider named the role in the token.
+    #
     #   <note markdown="1"> Additional considerations apply to Amazon Cognito identity pools that
-    #   assume [cross-account IAM roles][1]. The trust policies of these roles
+    #   assume [cross-account IAM roles][2]. The trust policies of these roles
     #   must accept the `cognito-identity.amazonaws.com` service principal and
     #   must contain the `cognito-identity.amazonaws.com:aud` condition key to
     #   restrict role assumption to users from your intended identity pools. A
     #   policy that trusts Amazon Cognito identity pools without this
     #   condition creates a risk that a user from an unintended identity pool
     #   can assume the role. For more information, see [ Trust policies for
-    #   IAM roles in Basic (Classic) authentication ][2] in the *Amazon
+    #   IAM roles in Basic (Classic) authentication ][3] in the *Amazon
     #   Cognito Developer Guide*.
     #
     #    </note>
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html
-    #   [2]: https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#trust-policies
+    #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#condition-keys-sts
+    #   [2]: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html
+    #   [3]: https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#trust-policies
     #
-    # @option params [required, String] :role_session_name
+    # @option params [String] :role_session_name
     #   An identifier for the assumed role session. Typically, you pass the
     #   name or identifier that is associated with the user who is using your
     #   application. That way, the temporary security credentials that your
     #   application will use are associated with that user. This session name
     #   is included as part of the ARN and assumed role ID in the
     #   `AssumedRoleUser` response element.
+    #
+    #   Your identity provider can name the session instead, by including the
+    #   `https://aws.amazon.com/role_session_name` claim in the identity
+    #   token. When the token carries that claim, its value names the session;
+    #   otherwise the `RoleSessionName` parameter names it. You must supply
+    #   one or the other, and if you supply both they must match exactly,
+    #   including letter case. STS returns `ValidationError` when the request
+    #   omits the `RoleSessionName` parameter and the token carries no
+    #   `role_session_name` claim, or when the two disagree.
+    #
+    #   The `role_session_name` claim must meet the same length and character
+    #   constraints as the `RoleSessionName` parameter. STS returns
+    #   `InvalidIdentityToken` when the claim falls outside them.
     #
     #   For security purposes, administrators can view this field in
     #   [CloudTrail logs][1] to help identify who performed an action in
@@ -1605,15 +1576,6 @@ module Aws::STS
     #   about ARNs, see [Amazon Resource Names (ARNs) and Amazon Web Services
     #   Service Namespaces][1] in the Amazon Web Services General Reference.
     #
-    #   <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    #   policy, managed policy ARNs, and session tags into a packed binary
-    #   format that has a separate limit. Your request can fail for this limit
-    #   even if your plaintext meets the other requirements. The
-    #   `PackedPolicySize` response element indicates by percentage how close
-    #   the policies and tags for your request are to the upper size limit.
-    #
-    #    </note>
-    #
     #   Passing policies to this operation returns new temporary credentials.
     #   The resulting session's permissions are the intersection of the
     #   role's identity-based policy and the session policies. You can use
@@ -1653,15 +1615,6 @@ module Aws::STS
     #   For more information about role session permissions, see [Session
     #   policies][1].
     #
-    #   <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    #   policy, managed policy ARNs, and session tags into a packed binary
-    #   format that has a separate limit. Your request can fail for this limit
-    #   even if your plaintext meets the other requirements. The
-    #   `PackedPolicySize` response element indicates by percentage how close
-    #   the policies and tags for your request are to the upper size limit.
-    #
-    #    </note>
-    #
     #
     #
     #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session
@@ -1678,6 +1631,20 @@ module Aws::STS
     #   *IAM User Guide*.
     #
     #   By default, the value is set to `3600` seconds.
+    #
+    #   Your identity provider can limit the session instead, by including the
+    #   `https://aws.amazon.com/session_duration` claim in the identity token.
+    #   When the token carries that claim, STS uses the lower of the claim and
+    #   the duration the request asks for, so the `session_duration` claim can
+    #   shorten a session but never lengthen one. Because this operation
+    #   defaults to one hour, a claim above `3600` has no effect on a request
+    #   that omits the `DurationSeconds` parameter.
+    #
+    #   The `session_duration` claim must be a whole number of seconds from
+    #   900 seconds (15 minutes) to 43200 seconds (12 hours), supplied either
+    #   as a JSON number or as a numeric string. STS returns
+    #   `InvalidIdentityToken` when the claim falls outside that range or is
+    #   not a whole number.
     #
     #   <note markdown="1"> The `DurationSeconds` parameter is separate from the duration of a
     #   console session that you might request using the returned credentials.
@@ -1712,6 +1679,7 @@ module Aws::STS
     #   * {Types::AssumeRoleWithWebIdentityResponse#source_identity #source_identity} => String
     #   * {Types::AssumeRoleWithWebIdentityResponse#session_token_utilization #session_token_utilization} => Integer
     #   * {Types::AssumeRoleWithWebIdentityResponse#session_token_size #session_token_size} => Integer
+    #   * {Types::AssumeRoleWithWebIdentityResponse#trusted_identity_propagation_context #trusted_identity_propagation_context} => Types::TrustedIdentityPropagationContext
     #
     #
     # @example Example: To assume a role as an OpenID Connect-federated user
@@ -1747,7 +1715,7 @@ module Aws::STS
     #
     #   resp = client.assume_role_with_web_identity({
     #     role_arn: "arnType", # required
-    #     role_session_name: "roleSessionNameType", # required
+    #     role_session_name: "roleSessionNameType",
     #     web_identity_token: "clientTokenType", # required
     #     provider_id: "urlType",
     #     policy_arns: [
@@ -1775,6 +1743,12 @@ module Aws::STS
     #   resp.source_identity #=> String
     #   resp.session_token_utilization #=> Integer
     #   resp.session_token_size #=> Integer
+    #   resp.trusted_identity_propagation_context.origin_identity.subject #=> String
+    #   resp.trusted_identity_propagation_context.origin_identity.subject_type #=> String
+    #   resp.trusted_identity_propagation_context.origin_identity.issuer #=> String
+    #   resp.trusted_identity_propagation_context.origin_identity.federated_provider_arn #=> String
+    #   resp.trusted_identity_propagation_context.transaction_context.identity_provider #=> Hash
+    #   resp.trusted_identity_propagation_context.transaction_context.identity_provider["transactionContextKeyType"] #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/AssumeRoleWithWebIdentity AWS API Documentation
     #
@@ -2151,6 +2125,126 @@ module Aws::STS
       req.send_request(options)
     end
 
+    # Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for
+    # the workload identity of the calling session. Your workload can use
+    # the certificate to prove its identity to peers, for example in mutual
+    # TLS (mTLS). The X.509 signer of the workload identity provider that
+    # issued the workload identity of the session signs the certificate in
+    # the Amazon Web Services Region that you send the request to.
+    #
+    # You can call `GetCertificate` only with temporary credentials for a
+    # role session that has a workload identity, and the workload identity
+    # provider must use the SPIFFE naming scheme. You can't call it with
+    # long-term IAM user credentials or with federated user credentials from
+    # GetFederationToken. Amazon Web Services STS denies the request if the
+    # calling session doesn't have a workload identity. Amazon Web Services
+    # STS also denies the request if the workload identity template or
+    # provider of the session no longer exists.
+    #
+    # Amazon Web Services STS takes the identity in the certificate from the
+    # calling session, not from the request. Amazon Web Services STS uses
+    # only the public key from the certificate signing request (CSR) that
+    # you provide. The certificate chain in the response can include the
+    # root certificate authority (CA) certificate, so don't use it as a
+    # source of trust anchors. To verify certificates that Amazon Web
+    # Services STS issues, get trust anchors only from GetTrustBundles.
+    #
+    # To call `GetCertificate`, you must have permission for the
+    # `sts:GetCertificate` action. Because Amazon Web Services STS issues
+    # the certificate on your behalf, you must also have permission for the
+    # `acm-pca:IssueCertificate` and `acm-pca:GetCertificate` actions on the
+    # certificate authority (CA) that the signer of the workload identity
+    # provider uses.
+    #
+    # Amazon Web Services STS returns some errors from Amazon Web Services
+    # Private CA to you. If Amazon Web Services Private CA denies the
+    # request, the request fails with an access denied error. Check your
+    # permissions on the CA. If the account that owns the CA has exceeded
+    # its Amazon Web Services Private CA quota for issuing certificates, the
+    # request fails with a throttling error. Check the quotas for Amazon Web
+    # Services Private CA in that account.
+    #
+    # <note markdown="1"> The `GetCertificate` API is not available on the STS global endpoint.
+    # Send requests to an STS endpoint in an Amazon Web Services Region.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :certificate_signing_request
+    #   A PEM-encoded PKCS #10 certificate signing request (CSR) that contains
+    #   the public key for the certificate. The CSR must be signed with the
+    #   matching private key.
+    #
+    #   Amazon Web Services STS uses only the public key from the CSR. Amazon
+    #   Web Services STS ignores the subject, subject alternative names
+    #   (SANs), and requested extensions in the CSR. The signing algorithm of
+    #   the certificate is set by the signer of the workload identity
+    #   provider, not by the CSR.
+    #
+    #   The CSR can be up to 32,768 characters long. If the CSR is blank,
+    #   can't be parsed, has a signature that doesn't verify, or uses a key
+    #   type or key size that the signer doesn't support, the request fails
+    #   with `MalformedCertificateSigningRequestException`.
+    #
+    # @option params [Integer] :max_duration_seconds
+    #   The time, in seconds, that the certificate is valid. The value can
+    #   range from 3,600 seconds (1 hour) to 43,200 seconds (12 hours). If you
+    #   don't specify a value, the certificate is valid for 43,200 seconds
+    #   (12 hours).
+    #
+    #   The expiration of the calling session doesn't limit this value. The
+    #   certificate can remain valid after the session that requested it
+    #   expires. This differs from `GetWebIdentityToken`, which rejects a
+    #   token duration that ends after the calling session expires.
+    #
+    # @return [Types::GetCertificateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetCertificateResponse#certificate #certificate} => String
+    #   * {Types::GetCertificateResponse#certificate_chain #certificate_chain} => String
+    #   * {Types::GetCertificateResponse#not_before #not_before} => Time
+    #   * {Types::GetCertificateResponse#not_after #not_after} => Time
+    #   * {Types::GetCertificateResponse#subject #subject} => String
+    #
+    #
+    # @example Example: To get an X.509 certificate for the workload identity of the calling session
+    #
+    #   resp = client.get_certificate({
+    #     certificate_signing_request: "-----BEGIN CERTIFICATE REQUEST-----\nMIIBETCBuAIBADAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXAMPLE...\n-----END CERTIFICATE REQUEST-----", 
+    #     max_duration_seconds: 3600, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     certificate: "-----BEGIN CERTIFICATE-----\nMIICxzCCAk2gAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----", 
+    #     certificate_chain: "-----BEGIN CERTIFICATE-----\nMIICIjCCAaigAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----", 
+    #     not_after: Time.parse("2026-11-12T18:00:00Z"), 
+    #     not_before: Time.parse("2026-11-12T16:55:00Z"), 
+    #     subject: "spiffe://example.org/payments/checkout", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_certificate({
+    #     certificate_signing_request: "certificateSigningRequestType", # required
+    #     max_duration_seconds: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.certificate #=> String
+    #   resp.certificate_chain #=> String
+    #   resp.not_before #=> Time
+    #   resp.not_after #=> Time
+    #   resp.subject #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetCertificate AWS API Documentation
+    #
+    # @overload get_certificate(params = {})
+    # @param [Hash] params ({})
+    def get_certificate(params = {}, options = {})
+      req = build_request(:get_certificate, params)
+      req.send_request(options)
+    end
+
     # Exchanges a trade-in token for temporary Amazon Web Services
     # credentials with the permissions associated with the assumed
     # principal. This operation allows you to obtain credentials for a
@@ -2238,7 +2332,8 @@ module Aws::STS
     # * You cannot call any IAM operations using the CLI or the Amazon Web
     #   Services API. This limitation does not apply to console sessions.
     #
-    # * You cannot call any STS operations except `GetCallerIdentity`.
+    # * You cannot call any STS operations except `GetCallerIdentity`,
+    #   `GetScopedCredentials`, or `GetDelegatedAccessToken`.
     #
     # You can use temporary credentials for single sign-on (SSO) to the
     # console.
@@ -2356,15 +2451,6 @@ module Aws::STS
     #   the tab (\\u0009), linefeed (\\u000A), and carriage return (\\u000D)
     #   characters.
     #
-    #   <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    #   policy, managed policy ARNs, and session tags into a packed binary
-    #   format that has a separate limit. Your request can fail for this limit
-    #   even if your plaintext meets the other requirements. The
-    #   `PackedPolicySize` response element indicates by percentage how close
-    #   the policies and tags for your request are to the upper size limit.
-    #
-    #    </note>
-    #
     #
     #
     #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session
@@ -2403,15 +2489,6 @@ module Aws::STS
     #   are granted in addition to the permissions that are granted by the
     #   session policies.
     #
-    #   <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    #   policy, managed policy ARNs, and session tags into a packed binary
-    #   format that has a separate limit. Your request can fail for this limit
-    #   even if your plaintext meets the other requirements. The
-    #   `PackedPolicySize` response element indicates by percentage how close
-    #   the policies and tags for your request are to the upper size limit.
-    #
-    #    </note>
-    #
     #
     #
     #   [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session
@@ -2435,15 +2512,6 @@ module Aws::STS
     #   plaintext session tag keys can’t exceed 128 characters and the values
     #   can’t exceed 256 characters. For these and additional limits, see [IAM
     #   and STS Character Limits][2] in the *IAM User Guide*.
-    #
-    #   <note markdown="1"> An Amazon Web Services conversion compresses the passed inline session
-    #   policy, managed policy ARNs, and session tags into a packed binary
-    #   format that has a separate limit. Your request can fail for this limit
-    #   even if your plaintext meets the other requirements. The
-    #   `PackedPolicySize` response element indicates by percentage how close
-    #   the policies and tags for your request are to the upper size limit.
-    #
-    #    </note>
     #
     #   You can pass a session tag with the same key as a tag that is already
     #   attached to the user you are federating. When you do, session tags
@@ -2551,6 +2619,149 @@ module Aws::STS
       req.send_request(options)
     end
 
+    # Returns a set of temporary security credentials that are scoped down
+    # from the caller's existing temporary security credentials.
+    # `GetScopedCredentials` preserves the caller's identity while
+    # narrowing the permissions and optionally shortening the session
+    # lifetime.
+    #
+    # For a comparison of `GetScopedCredentials` with the other API
+    # operations that produce temporary security credentials, see
+    # [Requesting Temporary Security Credentials][1] and [Compare STS
+    # credentials][2] in the IAM User Guide.
+    #
+    # **Credential requirements**
+    #
+    # You can only call `GetScopedCredentials` with temporary security
+    # credentials, for example, credentials from an assumed role or a
+    # federated session. You cannot call it with IAM user credentials or
+    # root credentials. If you want to scope down IAM user credentials,
+    # first call `GetSessionToken` to get temporary security credentials,
+    # and then call `GetScopedCredentials` with those credentials.
+    #
+    # <note markdown="1"> The `GetScopedCredentials` API is not available on the STS Global
+    # endpoint.
+    #
+    #  </note>
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html
+    # [2]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_sts-comparison.html
+    #
+    # @option params [String] :policy
+    #   An IAM policy in JSON format that you want to use as a scope down
+    #   policy.
+    #
+    #   A request must provide at least one of `Policy` or `DurationSeconds`.
+    #   Both parameters are optional individually, but you must specify at
+    #   least one of them.
+    #
+    #   The resulting session's permissions are the intersection of the
+    #   calling session's existing permissions and this scope down policy.
+    #   You cannot use this scope down policy to grant more permissions than
+    #   the calling session already has.
+    #
+    #   The plaintext of the scope down policy cannot exceed 2,048 characters.
+    #   The JSON policy characters can be any ASCII character from the space
+    #   character to the end of the valid character list (\\u0020 through
+    #   \\u00FF). It can also include the tab (\\u0009), linefeed (\\u000A),
+    #   and carriage return (\\u000D) characters.
+    #
+    #   <note markdown="1"> If the session token exceeds the maximum allowed size,
+    #   `GetScopedCredentials` returns a `PackedPolicyTooLarge` error. Reduce
+    #   the size of the scope down policy and try again.
+    #
+    #    If the document is not valid IAM policy JSON, `GetScopedCredentials`
+    #   returns a `MalformedPolicyDocument` error. Correct the policy document
+    #   and try again.
+    #
+    #    </note>
+    #
+    # @option params [Integer] :duration_seconds
+    #   The duration, in seconds, of the resulting scoped down credentials.
+    #   The value can range from 1 second to 129,600 seconds (36 hours).
+    #
+    #   If you do not specify this value, the scoped down credentials will
+    #   inherit the calling session's expiration time.
+    #
+    # @option params [Integer] :minimum_session_token_size
+    #   The minimum size, in bytes, of the session token that STS issues for
+    #   the request. STS increases the session token to at least this size,
+    #   regardless of its actual content. The value must not exceed 4,096
+    #   bytes. When set to 0 or not specified, the session token size is
+    #   unchanged.
+    #
+    # @option params [String] :scoped_session_description
+    #   A caller-supplied description of the scoped session. The value cannot
+    #   exceed 256 characters. This description is logged to CloudTrail for
+    #   the request, so you can use it to record the purpose of the scoped
+    #   session.
+    #
+    # @return [Types::GetScopedCredentialsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetScopedCredentialsResponse#credentials #credentials} => Types::Credentials
+    #   * {Types::GetScopedCredentialsResponse#session_info #session_info} => Types::ScopedSession
+    #   * {Types::GetScopedCredentialsResponse#session_token_utilization #session_token_utilization} => Integer
+    #   * {Types::GetScopedCredentialsResponse#session_token_size #session_token_size} => Integer
+    #   * {Types::GetScopedCredentialsResponse#scoped_policies_count #scoped_policies_count} => Integer
+    #   * {Types::GetScopedCredentialsResponse#source_identity #source_identity} => String
+    #
+    #
+    # @example Example: To scope down existing temporary credentials
+    #
+    #   resp = client.get_scoped_credentials({
+    #     duration_seconds: 3600, 
+    #     policy: "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::example-bucket/*\"}]}", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     credentials: {
+    #       access_key_id: "AKIAIOSFODNN7EXAMPLE", 
+    #       expiration: Time.parse("2011-07-15T23:28:33.359Z"), 
+    #       secret_access_key: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYzEXAMPLEKEY", 
+    #       session_token: "AQoEXAMPLEH4aoAH0gNCAPyJxz4BlCFFxWNE1OPTgk5TthT+FvwqnKwRcOIfrRh3c/LTo6UDdyJwOOvEVPvLXCrrrUtdnniCEXAMPLE/IvU1dYUg2RVAJBanLiHb4IgRmpRV3zrkuWJOgQs8IZZaIv2BXIa2R4OlgkBN9bkUDNCJiBeb/AXlzBBko7b15fjrBs2+cTQtpZ3CYWFXG8C5zqx37wnOE49mRl/+OtkIKGO7fAE", 
+    #     }, 
+    #     scoped_policies_count: 1, 
+    #     session_info: {
+    #       arn: "arn:aws:sts::123456789012:assumed-role/example-role/example-session", 
+    #       scoped_session_id: "AROAEXAMPLEID:example-session", 
+    #     }, 
+    #     source_identity: "example-source-identity", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_scoped_credentials({
+    #     policy: "sessionPolicyDocumentType",
+    #     duration_seconds: 1,
+    #     minimum_session_token_size: 1,
+    #     scoped_session_description: "scopedSessionDescriptionType",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.credentials.access_key_id #=> String
+    #   resp.credentials.secret_access_key #=> String
+    #   resp.credentials.session_token #=> String
+    #   resp.credentials.expiration #=> Time
+    #   resp.session_info.scoped_session_id #=> String
+    #   resp.session_info.arn #=> String
+    #   resp.session_token_utilization #=> Integer
+    #   resp.session_token_size #=> Integer
+    #   resp.scoped_policies_count #=> Integer
+    #   resp.source_identity #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetScopedCredentials AWS API Documentation
+    #
+    # @overload get_scoped_credentials(params = {})
+    # @param [Hash] params ({})
+    def get_scoped_credentials(params = {}, options = {})
+      req = build_request(:get_scoped_credentials, params)
+      req.send_request(options)
+    end
+
     # Returns a set of temporary credentials for an Amazon Web Services
     # account or IAM user. The credentials consist of an access key ID, a
     # secret access key, and a security token. Typically, you use
@@ -2596,8 +2807,9 @@ module Aws::STS
     # * You cannot call any IAM API operations unless MFA authentication
     #   information is included in the request.
     #
-    # * You cannot call any STS API *except* `AssumeRole` or
-    #   `GetCallerIdentity`.
+    # * You cannot call any STS API *except* `AssumeRole`,
+    #   `GetCallerIdentity`, `GetScopedCredentials`, `GetWebIdentityToken`,
+    #   or `GetDelegatedAccessToken`.
     #
     # The credentials that `GetSessionToken` returns are based on
     # permissions associated with the IAM user whose credentials were used
@@ -2720,12 +2932,130 @@ module Aws::STS
       req.send_request(options)
     end
 
+    # Returns the trust bundles for a workload identity provider. Relying
+    # parties use a trust bundle to verify the X509-SVIDs and JWT-SVIDs of
+    # the workloads of that provider. For more information, see
+    # GetCertificate and GetWebIdentityToken.
+    #
+    # A trust bundle contains the public keys that the provider currently
+    # publishes. Amazon Web Services STS publishes the key of a new signer
+    # before the signer starts signing. After a signer stops signing, Amazon
+    # Web Services STS continues to publish its key for at least as long as
+    # any certificate or token that it signed is valid. Get the trust bundle
+    # again at the interval in its `spiffe_refresh_hint` value, and trust
+    # every key that it contains. If the provider has no signers, the trust
+    # bundle contains no keys.
+    #
+    # You can get the trust bundles for a provider that your account owns.
+    # For a provider that an organization owns, you can get its trust
+    # bundles from any account in that organization. If you specify a
+    # provider that doesn't exist or that is outside that scope, the
+    # request fails with `ResourceNotFoundException`.
+    #
+    # You can call `GetTrustBundles` with long-term or temporary
+    # credentials. You must have permission for the `sts:GetTrustBundles`
+    # action. The action doesn't support resource-level permissions.
+    #
+    # <note markdown="1"> The `GetTrustBundles` API is not available on the STS global endpoint.
+    # Send requests to an STS endpoint in an Amazon Web Services Region.
+    #
+    #  </note>
+    #
+    # @option params [required, String] :provider_arn
+    #   The Amazon Resource Name (ARN) of the workload identity provider. The
+    #   ARN of a provider that an account owns contains the account ID, and
+    #   the ARN of a provider that an organization owns contains the
+    #   organization ID in place of the account ID. For example:
+    #
+    #   * `arn:aws:iam::444455556666:workload-identity-provider/provider-id`
+    #
+    #   * `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/provider-id`
+    #
+    #   If the value isn't a valid workload identity provider ARN, the
+    #   request fails with a validation error.
+    #
+    # @return [Types::GetTrustBundlesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetTrustBundlesResponse#trust_bundles #trust_bundles} => Array&lt;Types::TrustBundleEntry&gt;
+    #
+    #
+    # @example Example: To get the trust bundles for a workload identity provider
+    #
+    #   resp = client.get_trust_bundles({
+    #     provider_arn: "arn:aws:iam::444455556666:workload-identity-provider/provider-id", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     trust_bundles: [
+    #       {
+    #         bundle: "{\"spiffe_refresh_hint\":300,\"keys\":[{\"use\":\"x509-svid\",\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"x5c\":[\"MIICIjCCAaigAwIBAgIQEXAMPLE...\"]},{\"use\":\"jwt-svid\",\"kty\":\"EC\",\"crv\":\"P-384\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"kid\":\"EXAMPLEKEYID\"}]}", 
+    #         trust_domain: "example.org", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_trust_bundles({
+    #     provider_arn: "arnType", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.trust_bundles #=> Array
+    #   resp.trust_bundles[0].trust_domain #=> String
+    #   resp.trust_bundles[0].bundle #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/GetTrustBundles AWS API Documentation
+    #
+    # @overload get_trust_bundles(params = {})
+    # @param [Hash] params ({})
+    def get_trust_bundles(params = {}, options = {})
+      req = build_request(:get_trust_bundles, params)
+      req.send_request(options)
+    end
+
     # Returns a signed JSON Web Token (JWT) that represents the calling
-    # Amazon Web Services identity. The returned JWT can be used to
-    # authenticate with external services that support OIDC discovery. The
-    # token is signed by Amazon Web Services STS and can be publicly
-    # verified using the verification keys published at the issuer's JWKS
-    # endpoint.
+    # Amazon Web Services identity or, if you set `SubjectMode` to
+    # `OriginIdentity`, the human user or workload on whose behalf the
+    # calling session acts. The returned JWT can be used to authenticate
+    # with external services that support OIDC discovery. The token is
+    # signed by Amazon Web Services STS and can be publicly verified using
+    # the verification keys published at the issuer's JWKS endpoint.
+    #
+    # For a token of type `AWSIdentity` (the default), the `sub` (subject)
+    # claim contains the identity that `SubjectMode` selects. Whichever
+    # subject mode you use, the `principal_id` claim under the
+    # `https://sts.amazonaws.com/` namespace contains the ARN of the
+    # principal that requested the token, when that principal has an ARN.
+    # For a role session, this is the ARN of the role.
+    #
+    # If you set `TokenType` to `JWT_SVID`, Amazon Web Services STS instead
+    # returns a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the
+    # workload identity of the calling session. You can request a JWT-SVID
+    # only with temporary credentials for a role session that has a workload
+    # identity, and the workload identity provider must use the SPIFFE
+    # naming scheme. Amazon Web Services STS sets the `sub` claim to the
+    # SPIFFE ID of the workload and the `iss` claim from the workload
+    # identity provider, and signs the token with the JWT signer of the
+    # provider.
+    #
+    # A JWT-SVID contains only the `sub`, `aud`, `iss`, `iat`, `exp`, and
+    # `jti` claims. You must specify exactly one audience for a JWT-SVID,
+    # and you can't specify `Tags`.
+    #
+    # The `iss` claim of a JWT-SVID identifies a public issuer endpoint that
+    # publishes OpenID Connect (OIDC) discovery metadata and a JSON Web Key
+    # Set (JWKS) for the provider. Services that verify the token (relying
+    # parties) can verify a JWT-SVID through standard OIDC discovery from
+    # the `iss` value, in the same way as a token of type `AWSIdentity`.
+    # They can also verify it with the trust bundle that GetTrustBundles
+    # returns.
+    #
+    # `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If
+    # you specify `TokenType`, with either value, you can't also specify
+    # `SubjectMode` or `Scope`.
     #
     # <note markdown="1"> The `GetWebIdentityToken` API is not available on the STS Global
     # endpoint.
@@ -2739,6 +3069,9 @@ module Aws::STS
     #   should verify this claim to ensure the token was intended for their
     #   use.
     #
+    #   If you set `TokenType` to `JWT_SVID`, you must specify exactly one
+    #   audience.
+    #
     # @option params [Integer] :duration_seconds
     #   The duration, in seconds, for which the JSON Web Token (JWT) will
     #   remain valid. The value can range from 60 seconds (1 minute) to 3600
@@ -2747,15 +3080,126 @@ module Aws::STS
     #   should be used for proof of identity, then exchanged for credentials
     #   or short-lived tokens in the external service.
     #
+    #   The token can't remain valid after the calling session expires. If
+    #   the requested duration ends after the calling session expires, Amazon
+    #   Web Services STS rejects the request with
+    #   `SessionDurationEscalationException`. This applies to both token
+    #   types. A certificate from GetCertificate, in contrast, can remain
+    #   valid after the session that requested it expires.
+    #
     # @option params [required, String] :signing_algorithm
     #   The cryptographic algorithm to use for signing the JSON Web Token
     #   (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA
-    #   using P-384 curve with SHA-384).
+    #   using P-384 curve with SHA-384). You can use either algorithm with
+    #   both token types, `AWSIdentity` and `JWT_SVID`.
+    #
+    # @option params [String] :scope
+    #   One or more OAuth 2.0 scope values to include in the JSON Web Token
+    #   (JWT). Amazon Web Services STS copies the value exactly as you send it
+    #   into the top-level `scope` claim of the token. If you don't specify
+    #   `Scope`, the token doesn't include a `scope` claim.
+    #
+    #   Separate multiple values with a single space, as defined in [RFC 6749,
+    #   section 3.3][1] on the IETF website. Don't begin or end `Scope` with
+    #   a space. Each scope value can contain printable ASCII characters
+    #   except spaces, double quotation marks (`"`), commas (`,`), and
+    #   backslashes (``).
+    #
+    #   You can't repeat a scope value. Scope values are case sensitive. This
+    #   means that `read` and `READ` are separate values.
+    #
+    #   `Scope` and `TokenType` are mutually exclusive. If you specify both,
+    #   Amazon Web Services STS rejects the request with a validation error,
+    #   whichever value of `TokenType` you specify.
+    #
+    #   You can specify `Scope` only when `SubjectMode` is `OriginIdentity`
+    #   and you request exactly one audience. To specify `Scope`, the calling
+    #   principal must have permission for the `sts:SetWebIdentityTokenScope`
+    #   action in addition to `sts:GetWebIdentityToken`. You can use the
+    #   multivalued `sts:IdentityTokenScope` condition key in a policy to
+    #   control which scope values a principal can request.
+    #
+    #
+    #
+    #   [1]: https://www.rfc-editor.org/rfc/rfc6749#section-3.3
+    #
+    # @option params [String] :subject_mode
+    #   Specifies which identity STS puts in the `sub` (subject) claim of the
+    #   JSON Web Token (JWT). Valid values are `AWSIdentity` and
+    #   `OriginIdentity`. If you don't specify a value, Amazon Web Services
+    #   STS uses `AWSIdentity`.
+    #
+    #   `SubjectMode` and `TokenType` are mutually exclusive. If you specify
+    #   both, Amazon Web Services STS rejects the request with a validation
+    #   error, whichever value of `TokenType` you specify.
+    #
+    #   * `AWSIdentity` – The `sub` claim contains the ARN of the calling
+    #     Amazon Web Services principal.
+    #
+    #   * `OriginIdentity` – The `sub` claim contains the value of the
+    #     `aws:OriginIdentity/Subject` key in the trusted identity propagation
+    #     context of the calling session. For example, this can identify the
+    #     human user or workload on whose behalf the calling session acts.
+    #     Amazon Web Services STS also adds a `subject_mode` claim to the
+    #     token.
+    #
+    #     To use `OriginIdentity`, the trusted identity propagation context of
+    #     the calling session must contain the `aws:OriginIdentity/Subject`
+    #     key and either the `aws:OriginIdentity/Issuer` key or the
+    #     `aws:OriginIdentity/FederatedProviderArn` key. If it doesn't, or if
+    #     the subject is blank, Amazon Web Services STS rejects the request
+    #     with a validation error.
+    #
+    #     Amazon Web Services STS denies the request if the subject begins
+    #     with the text `arn:`, in any combination of uppercase and lowercase
+    #     letters. Amazon Web Services STS also denies the request if the
+    #     subject begins or ends with a space, or contains a control, format,
+    #     or separator character other than a space.
+    #
+    #   You can use the `sts:SubjectMode` condition key in a policy to control
+    #   which subject modes a principal can request.
     #
     # @option params [Array<Types::Tag>] :tags
     #   An optional list of tags to include in the JSON Web Token (JWT). These
     #   tags are added as custom claims to the JWT and can be used by the
     #   downstream service for authorization decisions.
+    #
+    #   You can't specify `Tags` if you set `TokenType` to `JWT_SVID`.
+    #
+    # @option params [String] :token_type
+    #   The type of token to return. Valid values are `AWSIdentity` and
+    #   `JWT_SVID`. If you don't specify a value, Amazon Web Services STS
+    #   uses `AWSIdentity`. Each value returns the following type of token:
+    #
+    #   AWSIdentity
+    #
+    #   : A JSON Web Token (JWT) that represents the calling Amazon Web
+    #     Services identity. You can verify it with the keys at the issuer's
+    #     JSON Web Key Set (JWKS) endpoint.
+    #
+    #   JWT\_SVID
+    #
+    #   : A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the
+    #     workload identity of the calling session. You can request a JWT-SVID
+    #     only with temporary credentials for a role session that has a
+    #     workload identity, and the workload identity provider must use the
+    #     SPIFFE naming scheme. Amazon Web Services STS sets the `sub` claim
+    #     to the SPIFFE ID of the workload and the `iss` claim from the
+    #     workload identity provider. You can't set either value in the
+    #     request. You can verify a JWT-SVID through OIDC discovery from its
+    #     `iss` claim, or with the trust bundle that `GetTrustBundles`
+    #     returns.
+    #
+    #     With `JWT_SVID`, you must specify exactly one audience, and you
+    #     can't specify `Tags`.
+    #
+    #   `TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If
+    #   you specify `TokenType`, with either value, and also specify
+    #   `SubjectMode` or `Scope`, Amazon Web Services STS rejects the request
+    #   with a validation error.
+    #
+    #   You can use the `sts:TokenType` condition key in a policy to control
+    #   which token types a principal can request.
     #
     # @return [Types::GetWebIdentityTokenResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2768,12 +3212,15 @@ module Aws::STS
     #     audience: ["webIdentityTokenAudienceStringType"], # required
     #     duration_seconds: 1,
     #     signing_algorithm: "jwtAlgorithmType", # required
+    #     scope: "webIdentityTokenScopeType",
+    #     subject_mode: "AWSIdentity", # accepts AWSIdentity, OriginIdentity
     #     tags: [
     #       {
     #         key: "tagKeyType", # required
     #         value: "tagValueType", # required
     #       },
     #     ],
+    #     token_type: "AWSIdentity", # accepts AWSIdentity, JWT_SVID
     #   })
     #
     # @example Response structure
@@ -2787,6 +3234,157 @@ module Aws::STS
     # @param [Hash] params ({})
     def get_web_identity_token(params = {}, options = {})
       req = build_request(:get_web_identity_token, params)
+      req.send_request(options)
+    end
+
+    # Issues a workload identity context for a workload that an Amazon Web
+    # Services service runs for you. The service passes the context to
+    # AssumeRole in `ProvidedContexts` to get temporary security credentials
+    # for the workload. The resulting role session has the workload
+    # identity. If the workload identity provider uses the SPIFFE naming
+    # scheme, your workload can then call GetCertificate, or
+    # GetWebIdentityToken with a `TokenType` of `JWT_SVID`.
+    #
+    # Amazon Web Services services that run workloads call this operation
+    # with their own service credentials. You don't call it yourself. The
+    # service describes the workload in an attestation document, and names a
+    # workload identity template in `WorkloadIdentityTemplateArn`. Amazon
+    # Web Services STS builds the identity of the workload from the template
+    # and the attested values.
+    #
+    # The service must also name the account and the resource that it acts
+    # for, which Amazon Web Services STS makes available as the
+    # `aws:SourceAccount` and `aws:SourceArn` condition keys. For a template
+    # that an account owns, the source account must be that account. For one
+    # that an organization owns, the source account must be a member of that
+    # organization.
+    #
+    # Amazon Web Services STS issues the context only if the template has an
+    # attestation policy, and that policy allows the calling service to
+    # issue it for the attested values. The attestation policy sees each
+    # attested value as a condition key whose name begins with
+    # `aws:WorkloadAttestation/aws/`. If the policy doesn't allow the
+    # request, or the template doesn't exist, the request fails with
+    # `AccessDenied`.
+    #
+    # A context can be redeemed only by the service that requested it, with
+    # the same source account and source ARN, only for the role in
+    # `TargetRoleArn`, and only until `Expiration`. The role session that
+    # `AssumeRole` returns ends no later than `SessionExpiration`. The trust
+    # policy of the role must allow the `sts:AssumeRole` action for the
+    # calling service.
+    #
+    # <note markdown="1"> The `IssueWorkloadIdentityContext` API is not available on the STS
+    # global endpoint or in every partition. Send requests to an STS
+    # endpoint in an Amazon Web Services Region where the API is available.
+    #
+    #  </note>
+    #
+    # @option params [String] :workload_identity_template_arn
+    #   The Amazon Resource Name (ARN) of the workload identity template that
+    #   Amazon Web Services STS uses to build the identity of the workload
+    #   from the attested values. The ARN of a template that an organization
+    #   owns contains the organization ID in place of the account ID.
+    #
+    #   If you don't specify a template, the request fails with a validation
+    #   error.
+    #
+    # @option params [required, String] :attestation_document
+    #   The facts that the calling service attests about the workload, as a
+    #   JSON object. The keys and value types that the document can contain
+    #   are set for each calling service. The document must be a single JSON
+    #   object of up to 2,048 characters, with at least one key. Each value is
+    #   a non-empty string of printable characters.
+    #
+    #   Amazon Web Services STS records the attestation document in the
+    #   CloudTrail event for the request, so don't put secrets in it. If the
+    #   document isn't valid, the request fails with
+    #   `InvalidAttestationDocumentException`.
+    #
+    # @option params [String] :target_role_arn
+    #   The Amazon Resource Name (ARN) of the role that the calling service
+    #   assumes with the context. The role must be in the account that owns
+    #   the template. For a template that an organization owns, the role must
+    #   be in the source account. If the role doesn't exist or is in another
+    #   account, the request fails with `AccessDenied`.
+    #
+    #   If you don't specify a role, the response contains only the `Subject`
+    #   and the `ProviderArn`, with no context assertion to pass to
+    #   `AssumeRole`.
+    #
+    # @option params [Integer] :duration_seconds
+    #   The time, in seconds, during which the calling service can pass the
+    #   context to `AssumeRole`. The value can range from 60 seconds (1
+    #   minute) to 300 seconds (5 minutes). If you don't specify a value, the
+    #   value is 60 seconds.
+    #
+    # @option params [Integer] :session_duration_seconds
+    #   The longest time, in seconds, that a role session from this context
+    #   can last, counted from when Amazon Web Services STS issues the
+    #   context. The value can range from 900 seconds (15 minutes) to 43,200
+    #   seconds (12 hours). The role session that `AssumeRole` returns ends at
+    #   the earlier of this time and the session duration that the
+    #   `AssumeRole` request sets.
+    #
+    #   If you don't specify a value, the context doesn't limit the session
+    #   duration.
+    #
+    # @return [Types::IssueWorkloadIdentityContextResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::IssueWorkloadIdentityContextResponse#provided_context #provided_context} => Types::ProvidedContext
+    #   * {Types::IssueWorkloadIdentityContextResponse#subject #subject} => String
+    #   * {Types::IssueWorkloadIdentityContextResponse#audience #audience} => String
+    #   * {Types::IssueWorkloadIdentityContextResponse#expiration #expiration} => Time
+    #   * {Types::IssueWorkloadIdentityContextResponse#session_expiration #session_expiration} => Time
+    #
+    #
+    # @example Example: To issue a workload identity context for a workload
+    #
+    #   resp = client.issue_workload_identity_context({
+    #     attestation_document: "{\"ClusterName\":\"prod-cluster\",\"Namespace\":\"payments\",\"ServiceAccount\":\"checkout\"}", 
+    #     duration_seconds: 60, 
+    #     session_duration_seconds: 3600, 
+    #     target_role_arn: "arn:aws:iam::444455556666:role/checkout-role", 
+    #     workload_identity_template_arn: "arn:aws:iam::444455556666:workload-identity-template/checkout", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     audience: "eks.amazonaws.com", 
+    #     expiration: Time.parse("2026-11-27T18:01:00Z"), 
+    #     provided_context: {
+    #       context_assertion: "AQoDYXdzEXAMPLE...", 
+    #       provider_arn: "arn:aws:iam::444455556666:workload-identity-provider/provider-id", 
+    #     }, 
+    #     session_expiration: Time.parse("2026-11-27T19:00:00Z"), 
+    #     subject: "spiffe://example.org/payments/checkout", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.issue_workload_identity_context({
+    #     workload_identity_template_arn: "workloadIdentityTemplateArnType",
+    #     attestation_document: "attestationDocumentType", # required
+    #     target_role_arn: "arnType",
+    #     duration_seconds: 1,
+    #     session_duration_seconds: 1,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.provided_context.provider_arn #=> String
+    #   resp.provided_context.context_assertion #=> String
+    #   resp.subject #=> String
+    #   resp.audience #=> String
+    #   resp.expiration #=> Time
+    #   resp.session_expiration #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sts-2011-06-15/IssueWorkloadIdentityContext AWS API Documentation
+    #
+    # @overload issue_workload_identity_context(params = {})
+    # @param [Hash] params ({})
+    def issue_workload_identity_context(params = {}, options = {})
+      req = build_request(:issue_workload_identity_context, params)
       req.send_request(options)
     end
 
@@ -2808,7 +3406,7 @@ module Aws::STS
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-core'
-      context[:gem_version] = '3.268.0'
+      context[:gem_version] = '3.275.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

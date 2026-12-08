@@ -59,6 +59,7 @@ module Aws::MWAAServerless
       attr_accessor environment: Types::Environment
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor trigger_mode: ::String
+      attr_accessor on_behalf_of: ("EXECUTION_ROLE" | "ORIGIN_IDENTITY")
       SENSITIVE: []
     end
 
@@ -155,6 +156,8 @@ module Aws::MWAAServerless
       attr_accessor environment: Types::Environment
       attr_accessor trigger_mode: ::String
       attr_accessor workflow_definition: ::String
+      attr_accessor on_behalf_of: Types::OnBehalfOfDetails
+      attr_accessor identity_context_status: Types::IdentityContextStatus
       SENSITIVE: []
     end
 
@@ -171,7 +174,15 @@ module Aws::MWAAServerless
       attr_accessor run_type: ("ON_DEMAND" | "SCHEDULED")
       attr_accessor override_parameters: ::Hash[::String, untyped]
       attr_accessor run_detail: Types::WorkflowRunDetail
+      attr_accessor on_behalf_of: Types::OnBehalfOfDetails
       SENSITIVE: [:override_parameters]
+    end
+
+    class IdentityContextStatus
+      attr_accessor status: ("ACTIVE" | "EXPIRED")
+      attr_accessor reason: ::String
+      attr_accessor expires_at: ::Time
+      SENSITIVE: []
     end
 
     class InternalServerException
@@ -252,6 +263,11 @@ module Aws::MWAAServerless
       attr_accessor security_group_ids: ::Array[::String]
       attr_accessor subnet_ids: ::Array[::String]
       SENSITIVE: []
+    end
+
+    class OnBehalfOfDetails
+      attr_accessor subject: ::String
+      SENSITIVE: [:subject]
     end
 
     class OperationTimeoutException
@@ -372,6 +388,7 @@ module Aws::MWAAServerless
       attr_accessor network_configuration: Types::NetworkConfiguration
       attr_accessor environment: Types::Environment
       attr_accessor trigger_mode: ::String
+      attr_accessor on_behalf_of: ("EXECUTION_ROLE" | "ORIGIN_IDENTITY")
       SENSITIVE: []
     end
 

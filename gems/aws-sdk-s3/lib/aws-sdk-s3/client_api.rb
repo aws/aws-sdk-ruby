@@ -66,6 +66,7 @@ module Aws::S3
     BucketAlreadyExists = Shapes::StructureShape.new(name: 'BucketAlreadyExists')
     BucketAlreadyOwnedByYou = Shapes::StructureShape.new(name: 'BucketAlreadyOwnedByYou')
     BucketCannedACL = Shapes::StringShape.new(name: 'BucketCannedACL')
+    BucketDefaultStorageClass = Shapes::StringShape.new(name: 'BucketDefaultStorageClass')
     BucketInfo = Shapes::StructureShape.new(name: 'BucketInfo')
     BucketKeyEnabled = Shapes::BooleanShape.new(name: 'BucketKeyEnabled')
     BucketLifecycleConfiguration = Shapes::StructureShape.new(name: 'BucketLifecycleConfiguration')
@@ -157,6 +158,7 @@ module Aws::S3
     Days = Shapes::IntegerShape.new(name: 'Days')
     DaysAfterInitiation = Shapes::IntegerShape.new(name: 'DaysAfterInitiation')
     DefaultRetention = Shapes::StructureShape.new(name: 'DefaultRetention')
+    DefaultStorageClassConfiguration = Shapes::StructureShape.new(name: 'DefaultStorageClassConfiguration', locationName: "DefaultStorageClassConfiguration")
     Delete = Shapes::StructureShape.new(name: 'Delete')
     DeleteBucketAnalyticsConfigurationRequest = Shapes::StructureShape.new(name: 'DeleteBucketAnalyticsConfigurationRequest')
     DeleteBucketCorsRequest = Shapes::StructureShape.new(name: 'DeleteBucketCorsRequest')
@@ -246,6 +248,8 @@ module Aws::S3
     GetBucketAnalyticsConfigurationRequest = Shapes::StructureShape.new(name: 'GetBucketAnalyticsConfigurationRequest')
     GetBucketCorsOutput = Shapes::StructureShape.new(name: 'GetBucketCorsOutput')
     GetBucketCorsRequest = Shapes::StructureShape.new(name: 'GetBucketCorsRequest')
+    GetBucketDefaultStorageClassOutput = Shapes::StructureShape.new(name: 'GetBucketDefaultStorageClassOutput')
+    GetBucketDefaultStorageClassRequest = Shapes::StructureShape.new(name: 'GetBucketDefaultStorageClassRequest')
     GetBucketEncryptionOutput = Shapes::StructureShape.new(name: 'GetBucketEncryptionOutput')
     GetBucketEncryptionRequest = Shapes::StructureShape.new(name: 'GetBucketEncryptionRequest')
     GetBucketIntelligentTieringConfigurationOutput = Shapes::StructureShape.new(name: 'GetBucketIntelligentTieringConfigurationOutput')
@@ -305,6 +309,8 @@ module Aws::S3
     GetObjectTaggingRequest = Shapes::StructureShape.new(name: 'GetObjectTaggingRequest')
     GetObjectTorrentOutput = Shapes::StructureShape.new(name: 'GetObjectTorrentOutput')
     GetObjectTorrentRequest = Shapes::StructureShape.new(name: 'GetObjectTorrentRequest')
+    GetPartOutput = Shapes::StructureShape.new(name: 'GetPartOutput')
+    GetPartRequest = Shapes::StructureShape.new(name: 'GetPartRequest')
     GetPublicAccessBlockOutput = Shapes::StructureShape.new(name: 'GetPublicAccessBlockOutput')
     GetPublicAccessBlockRequest = Shapes::StructureShape.new(name: 'GetPublicAccessBlockRequest')
     GlacierJobParameters = Shapes::StructureShape.new(name: 'GlacierJobParameters')
@@ -459,6 +465,7 @@ module Aws::S3
     MultipartUpload = Shapes::StructureShape.new(name: 'MultipartUpload')
     MultipartUploadId = Shapes::StringShape.new(name: 'MultipartUploadId')
     MultipartUploadList = Shapes::ListShape.new(name: 'MultipartUploadList', flattened: true)
+    MultipartUploadStatus = Shapes::StringShape.new(name: 'MultipartUploadStatus')
     NextKeyMarker = Shapes::StringShape.new(name: 'NextKeyMarker')
     NextMarker = Shapes::StringShape.new(name: 'NextMarker')
     NextPartNumberMarker = Shapes::IntegerShape.new(name: 'NextPartNumberMarker')
@@ -468,6 +475,7 @@ module Aws::S3
     NoSuchAnnotation = Shapes::StructureShape.new(name: 'NoSuchAnnotation')
     NoSuchBucket = Shapes::StructureShape.new(name: 'NoSuchBucket')
     NoSuchKey = Shapes::StructureShape.new(name: 'NoSuchKey')
+    NoSuchPart = Shapes::StructureShape.new(name: 'NoSuchPart')
     NoSuchUpload = Shapes::StructureShape.new(name: 'NoSuchUpload')
     NonEmptyKmsKeyArnString = Shapes::StringShape.new(name: 'NonEmptyKmsKeyArnString')
     NoncurrentVersionExpiration = Shapes::StructureShape.new(name: 'NoncurrentVersionExpiration')
@@ -546,6 +554,7 @@ module Aws::S3
     PutBucketAclRequest = Shapes::StructureShape.new(name: 'PutBucketAclRequest')
     PutBucketAnalyticsConfigurationRequest = Shapes::StructureShape.new(name: 'PutBucketAnalyticsConfigurationRequest')
     PutBucketCorsRequest = Shapes::StructureShape.new(name: 'PutBucketCorsRequest')
+    PutBucketDefaultStorageClassRequest = Shapes::StructureShape.new(name: 'PutBucketDefaultStorageClassRequest')
     PutBucketEncryptionRequest = Shapes::StructureShape.new(name: 'PutBucketEncryptionRequest')
     PutBucketIntelligentTieringConfigurationRequest = Shapes::StructureShape.new(name: 'PutBucketIntelligentTieringConfigurationRequest')
     PutBucketInventoryConfigurationRequest = Shapes::StructureShape.new(name: 'PutBucketInventoryConfigurationRequest')
@@ -607,9 +616,12 @@ module Aws::S3
     ReplicaModifications = Shapes::StructureShape.new(name: 'ReplicaModifications')
     ReplicaModificationsStatus = Shapes::StringShape.new(name: 'ReplicaModificationsStatus')
     ReplicationConfiguration = Shapes::StructureShape.new(name: 'ReplicationConfiguration')
+    ReplicationPrefixList = Shapes::ListShape.new(name: 'ReplicationPrefixList')
     ReplicationRule = Shapes::StructureShape.new(name: 'ReplicationRule')
     ReplicationRuleAndOperator = Shapes::StructureShape.new(name: 'ReplicationRuleAndOperator')
     ReplicationRuleFilter = Shapes::StructureShape.new(name: 'ReplicationRuleFilter')
+    ReplicationRuleNotOperator = Shapes::StructureShape.new(name: 'ReplicationRuleNotOperator')
+    ReplicationRuleOrOperator = Shapes::StructureShape.new(name: 'ReplicationRuleOrOperator')
     ReplicationRuleStatus = Shapes::StringShape.new(name: 'ReplicationRuleStatus')
     ReplicationRules = Shapes::ListShape.new(name: 'ReplicationRules', flattened: true)
     ReplicationStatus = Shapes::StringShape.new(name: 'ReplicationStatus')
@@ -727,6 +739,8 @@ module Aws::S3
     UploadPartCopyRequest = Shapes::StructureShape.new(name: 'UploadPartCopyRequest')
     UploadPartOutput = Shapes::StructureShape.new(name: 'UploadPartOutput')
     UploadPartRequest = Shapes::StructureShape.new(name: 'UploadPartRequest')
+    UseSourceMultiRegionKey = Shapes::StructureShape.new(name: 'UseSourceMultiRegionKey')
+    UseSourceMultiRegionKeyStatus = Shapes::StringShape.new(name: 'UseSourceMultiRegionKeyStatus')
     UserMetadata = Shapes::ListShape.new(name: 'UserMetadata')
     Value = Shapes::StringShape.new(name: 'Value')
     VersionCount = Shapes::IntegerShape.new(name: 'VersionCount')
@@ -745,6 +759,7 @@ module Aws::S3
     AbortIncompleteMultipartUpload.struct_class = Types::AbortIncompleteMultipartUpload
 
     AbortMultipartUploadOutput.add_member(:request_charged, Shapes::ShapeRef.new(shape: RequestCharged, location: "header", location_name: "x-amz-request-charged"))
+    AbortMultipartUploadOutput.add_member(:version_id, Shapes::ShapeRef.new(shape: ObjectVersionId, location: "header", location_name: "x-amz-version-id"))
     AbortMultipartUploadOutput.struct_class = Types::AbortMultipartUploadOutput
 
     AbortMultipartUploadRequest.add_member(:bucket, Shapes::ShapeRef.new(shape: BucketName, required: true, location: "uri", location_name: "Bucket", metadata: {"contextParam" => {"name" => "Bucket"}}))
@@ -1136,6 +1151,7 @@ module Aws::S3
     CreateMultipartUploadOutput.add_member(:request_charged, Shapes::ShapeRef.new(shape: RequestCharged, location: "header", location_name: "x-amz-request-charged"))
     CreateMultipartUploadOutput.add_member(:checksum_algorithm, Shapes::ShapeRef.new(shape: ChecksumAlgorithm, location: "header", location_name: "x-amz-checksum-algorithm"))
     CreateMultipartUploadOutput.add_member(:checksum_type, Shapes::ShapeRef.new(shape: ChecksumType, location: "header", location_name: "x-amz-checksum-type"))
+    CreateMultipartUploadOutput.add_member(:version_id, Shapes::ShapeRef.new(shape: ObjectVersionId, location: "header", location_name: "x-amz-version-id"))
     CreateMultipartUploadOutput.struct_class = Types::CreateMultipartUploadOutput
 
     CreateMultipartUploadRequest.add_member(:acl, Shapes::ShapeRef.new(shape: ObjectCannedACL, location: "header", location_name: "x-amz-acl"))
@@ -1194,6 +1210,9 @@ module Aws::S3
     DefaultRetention.add_member(:years, Shapes::ShapeRef.new(shape: Years, location_name: "Years"))
     DefaultRetention.add_member(:default_event_hold, Shapes::ShapeRef.new(shape: EventHoldDuration, location_name: "DefaultEventHold"))
     DefaultRetention.struct_class = Types::DefaultRetention
+
+    DefaultStorageClassConfiguration.add_member(:default_storage_class, Shapes::ShapeRef.new(shape: BucketDefaultStorageClass, required: true, location_name: "DefaultStorageClass"))
+    DefaultStorageClassConfiguration.struct_class = Types::DefaultStorageClassConfiguration
 
     Delete.add_member(:objects, Shapes::ShapeRef.new(shape: ObjectIdentifierList, required: true, location_name: "Object"))
     Delete.add_member(:quiet, Shapes::ShapeRef.new(shape: Quiet, location_name: "Quiet"))
@@ -1362,6 +1381,7 @@ module Aws::S3
     Encryption.struct_class = Types::Encryption
 
     EncryptionConfiguration.add_member(:replica_kms_key_id, Shapes::ShapeRef.new(shape: ReplicaKmsKeyID, location_name: "ReplicaKmsKeyID"))
+    EncryptionConfiguration.add_member(:use_source_multi_region_key, Shapes::ShapeRef.new(shape: UseSourceMultiRegionKey, location_name: "UseSourceMultiRegionKey"))
     EncryptionConfiguration.struct_class = Types::EncryptionConfiguration
 
     EncryptionTypeList.member = Shapes::ShapeRef.new(shape: EncryptionType, location_name: "EncryptionType")
@@ -1446,6 +1466,15 @@ module Aws::S3
     GetBucketCorsRequest.add_member(:bucket, Shapes::ShapeRef.new(shape: BucketName, required: true, location: "uri", location_name: "Bucket", metadata: {"contextParam" => {"name" => "Bucket"}}))
     GetBucketCorsRequest.add_member(:expected_bucket_owner, Shapes::ShapeRef.new(shape: AccountId, location: "header", location_name: "x-amz-expected-bucket-owner"))
     GetBucketCorsRequest.struct_class = Types::GetBucketCorsRequest
+
+    GetBucketDefaultStorageClassOutput.add_member(:default_storage_class_configuration, Shapes::ShapeRef.new(shape: DefaultStorageClassConfiguration, location_name: "DefaultStorageClassConfiguration"))
+    GetBucketDefaultStorageClassOutput.struct_class = Types::GetBucketDefaultStorageClassOutput
+    GetBucketDefaultStorageClassOutput[:payload] = :default_storage_class_configuration
+    GetBucketDefaultStorageClassOutput[:payload_member] = GetBucketDefaultStorageClassOutput.member(:default_storage_class_configuration)
+
+    GetBucketDefaultStorageClassRequest.add_member(:bucket, Shapes::ShapeRef.new(shape: BucketName, required: true, location: "uri", location_name: "Bucket", metadata: {"contextParam" => {"name" => "Bucket"}}))
+    GetBucketDefaultStorageClassRequest.add_member(:expected_bucket_owner, Shapes::ShapeRef.new(shape: AccountId, location: "header", location_name: "x-amz-expected-bucket-owner"))
+    GetBucketDefaultStorageClassRequest.struct_class = Types::GetBucketDefaultStorageClassRequest
 
     GetBucketEncryptionOutput.add_member(:server_side_encryption_configuration, Shapes::ShapeRef.new(shape: ServerSideEncryptionConfiguration, location_name: "ServerSideEncryptionConfiguration"))
     GetBucketEncryptionOutput.struct_class = Types::GetBucketEncryptionOutput
@@ -1818,6 +1847,42 @@ module Aws::S3
     GetObjectTorrentRequest.add_member(:request_payer, Shapes::ShapeRef.new(shape: RequestPayer, location: "header", location_name: "x-amz-request-payer"))
     GetObjectTorrentRequest.add_member(:expected_bucket_owner, Shapes::ShapeRef.new(shape: AccountId, location: "header", location_name: "x-amz-expected-bucket-owner"))
     GetObjectTorrentRequest.struct_class = Types::GetObjectTorrentRequest
+
+    GetPartOutput.add_member(:body, Shapes::ShapeRef.new(shape: Body, location_name: "Body", metadata: {"streaming" => true}))
+    GetPartOutput.add_member(:accept_ranges, Shapes::ShapeRef.new(shape: AcceptRanges, location: "header", location_name: "accept-ranges"))
+    GetPartOutput.add_member(:content_length, Shapes::ShapeRef.new(shape: ContentLength, location: "header", location_name: "Content-Length"))
+    GetPartOutput.add_member(:etag, Shapes::ShapeRef.new(shape: ETag, location: "header", location_name: "ETag"))
+    GetPartOutput.add_member(:multipart_upload_status, Shapes::ShapeRef.new(shape: MultipartUploadStatus, location: "header", location_name: "x-amz-multipart-upload-status"))
+    GetPartOutput.add_member(:checksum_crc32, Shapes::ShapeRef.new(shape: ChecksumCRC32, location: "header", location_name: "x-amz-checksum-crc32"))
+    GetPartOutput.add_member(:checksum_crc32c, Shapes::ShapeRef.new(shape: ChecksumCRC32C, location: "header", location_name: "x-amz-checksum-crc32c"))
+    GetPartOutput.add_member(:checksum_crc64nvme, Shapes::ShapeRef.new(shape: ChecksumCRC64NVME, location: "header", location_name: "x-amz-checksum-crc64nvme"))
+    GetPartOutput.add_member(:checksum_sha1, Shapes::ShapeRef.new(shape: ChecksumSHA1, location: "header", location_name: "x-amz-checksum-sha1"))
+    GetPartOutput.add_member(:checksum_sha256, Shapes::ShapeRef.new(shape: ChecksumSHA256, location: "header", location_name: "x-amz-checksum-sha256"))
+    GetPartOutput.add_member(:checksum_sha512, Shapes::ShapeRef.new(shape: ChecksumSHA512, location: "header", location_name: "x-amz-checksum-sha512"))
+    GetPartOutput.add_member(:checksum_md5, Shapes::ShapeRef.new(shape: ChecksumMD5, location: "header", location_name: "x-amz-checksum-md5"))
+    GetPartOutput.add_member(:checksum_xxhash64, Shapes::ShapeRef.new(shape: ChecksumXXHASH64, location: "header", location_name: "x-amz-checksum-xxhash64"))
+    GetPartOutput.add_member(:checksum_xxhash3, Shapes::ShapeRef.new(shape: ChecksumXXHASH3, location: "header", location_name: "x-amz-checksum-xxhash3"))
+    GetPartOutput.add_member(:checksum_xxhash128, Shapes::ShapeRef.new(shape: ChecksumXXHASH128, location: "header", location_name: "x-amz-checksum-xxhash128"))
+    GetPartOutput.add_member(:version_id, Shapes::ShapeRef.new(shape: ObjectVersionId, location: "header", location_name: "x-amz-version-id"))
+    GetPartOutput.add_member(:content_range, Shapes::ShapeRef.new(shape: ContentRange, location: "header", location_name: "Content-Range"))
+    GetPartOutput.add_member(:server_side_encryption, Shapes::ShapeRef.new(shape: ServerSideEncryption, location: "header", location_name: "x-amz-server-side-encryption"))
+    GetPartOutput.add_member(:ssekms_key_id, Shapes::ShapeRef.new(shape: SSEKMSKeyId, location: "header", location_name: "x-amz-server-side-encryption-aws-kms-key-id"))
+    GetPartOutput.add_member(:bucket_key_enabled, Shapes::ShapeRef.new(shape: BucketKeyEnabled, location: "header", location_name: "x-amz-server-side-encryption-bucket-key-enabled"))
+    GetPartOutput.add_member(:storage_class, Shapes::ShapeRef.new(shape: StorageClass, location: "header", location_name: "x-amz-storage-class"))
+    GetPartOutput.add_member(:request_charged, Shapes::ShapeRef.new(shape: RequestCharged, location: "header", location_name: "x-amz-request-charged"))
+    GetPartOutput.struct_class = Types::GetPartOutput
+    GetPartOutput[:payload] = :body
+    GetPartOutput[:payload_member] = GetPartOutput.member(:body)
+
+    GetPartRequest.add_member(:bucket, Shapes::ShapeRef.new(shape: BucketName, required: true, location: "uri", location_name: "Bucket", metadata: {"contextParam" => {"name" => "Bucket"}}))
+    GetPartRequest.add_member(:key, Shapes::ShapeRef.new(shape: ObjectKey, required: true, location: "uri", location_name: "Key", metadata: {"contextParam" => {"name" => "Key"}}))
+    GetPartRequest.add_member(:range, Shapes::ShapeRef.new(shape: Range, location: "header", location_name: "Range"))
+    GetPartRequest.add_member(:request_payer, Shapes::ShapeRef.new(shape: RequestPayer, location: "header", location_name: "x-amz-request-payer"))
+    GetPartRequest.add_member(:upload_id, Shapes::ShapeRef.new(shape: MultipartUploadId, required: true, location: "querystring", location_name: "uploadId"))
+    GetPartRequest.add_member(:part_number, Shapes::ShapeRef.new(shape: PartNumber, required: true, location: "querystring", location_name: "partNumber"))
+    GetPartRequest.add_member(:expected_bucket_owner, Shapes::ShapeRef.new(shape: AccountId, location: "header", location_name: "x-amz-expected-bucket-owner"))
+    GetPartRequest.add_member(:checksum_mode, Shapes::ShapeRef.new(shape: ChecksumMode, location: "header", location_name: "x-amz-checksum-mode"))
+    GetPartRequest.struct_class = Types::GetPartRequest
 
     GetPublicAccessBlockOutput.add_member(:public_access_block_configuration, Shapes::ShapeRef.new(shape: PublicAccessBlockConfiguration, location_name: "PublicAccessBlockConfiguration"))
     GetPublicAccessBlockOutput.struct_class = Types::GetPublicAccessBlockOutput
@@ -2289,6 +2354,7 @@ module Aws::S3
     ListPartsOutput.add_member(:request_charged, Shapes::ShapeRef.new(shape: RequestCharged, location: "header", location_name: "x-amz-request-charged"))
     ListPartsOutput.add_member(:checksum_algorithm, Shapes::ShapeRef.new(shape: ChecksumAlgorithm, location_name: "ChecksumAlgorithm"))
     ListPartsOutput.add_member(:checksum_type, Shapes::ShapeRef.new(shape: ChecksumType, location_name: "ChecksumType"))
+    ListPartsOutput.add_member(:version_id, Shapes::ShapeRef.new(shape: ObjectVersionId, location: "header", location_name: "x-amz-version-id"))
     ListPartsOutput.struct_class = Types::ListPartsOutput
 
     ListPartsRequest.add_member(:bucket, Shapes::ShapeRef.new(shape: BucketName, required: true, location: "uri", location_name: "Bucket", metadata: {"contextParam" => {"name" => "Bucket"}}))
@@ -2370,6 +2436,7 @@ module Aws::S3
     MultipartUpload.add_member(:initiator, Shapes::ShapeRef.new(shape: Initiator, location_name: "Initiator"))
     MultipartUpload.add_member(:checksum_algorithm, Shapes::ShapeRef.new(shape: ChecksumAlgorithm, location_name: "ChecksumAlgorithm"))
     MultipartUpload.add_member(:checksum_type, Shapes::ShapeRef.new(shape: ChecksumType, location_name: "ChecksumType"))
+    MultipartUpload.add_member(:version_id, Shapes::ShapeRef.new(shape: ObjectVersionId, location_name: "VersionId"))
     MultipartUpload.struct_class = Types::MultipartUpload
 
     MultipartUploadList.member = Shapes::ShapeRef.new(shape: MultipartUpload)
@@ -2379,6 +2446,8 @@ module Aws::S3
     NoSuchBucket.struct_class = Types::NoSuchBucket
 
     NoSuchKey.struct_class = Types::NoSuchKey
+
+    NoSuchPart.struct_class = Types::NoSuchPart
 
     NoSuchUpload.struct_class = Types::NoSuchUpload
 
@@ -2597,6 +2666,15 @@ module Aws::S3
     PutBucketCorsRequest.struct_class = Types::PutBucketCorsRequest
     PutBucketCorsRequest[:payload] = :cors_configuration
     PutBucketCorsRequest[:payload_member] = PutBucketCorsRequest.member(:cors_configuration)
+
+    PutBucketDefaultStorageClassRequest.add_member(:bucket, Shapes::ShapeRef.new(shape: BucketName, required: true, location: "uri", location_name: "Bucket", metadata: {"contextParam" => {"name" => "Bucket"}}))
+    PutBucketDefaultStorageClassRequest.add_member(:content_md5, Shapes::ShapeRef.new(shape: ContentMD5, location: "header", location_name: "Content-MD5"))
+    PutBucketDefaultStorageClassRequest.add_member(:checksum_algorithm, Shapes::ShapeRef.new(shape: ChecksumAlgorithm, location: "header", location_name: "x-amz-sdk-checksum-algorithm"))
+    PutBucketDefaultStorageClassRequest.add_member(:expected_bucket_owner, Shapes::ShapeRef.new(shape: AccountId, location: "header", location_name: "x-amz-expected-bucket-owner"))
+    PutBucketDefaultStorageClassRequest.add_member(:default_storage_class_configuration, Shapes::ShapeRef.new(shape: DefaultStorageClassConfiguration, required: true, location_name: "DefaultStorageClassConfiguration", metadata: {"xmlNamespace" => {"uri" => "http://s3.amazonaws.com/doc/2006-03-01/"}}))
+    PutBucketDefaultStorageClassRequest.struct_class = Types::PutBucketDefaultStorageClassRequest
+    PutBucketDefaultStorageClassRequest[:payload] = :default_storage_class_configuration
+    PutBucketDefaultStorageClassRequest[:payload_member] = PutBucketDefaultStorageClassRequest.member(:default_storage_class_configuration)
 
     PutBucketEncryptionRequest.add_member(:bucket, Shapes::ShapeRef.new(shape: BucketName, required: true, location: "uri", location_name: "Bucket", metadata: {"contextParam" => {"name" => "Bucket"}}))
     PutBucketEncryptionRequest.add_member(:content_md5, Shapes::ShapeRef.new(shape: ContentMD5, location: "header", location_name: "Content-MD5"))
@@ -3009,6 +3087,8 @@ module Aws::S3
     ReplicationConfiguration.add_member(:rules, Shapes::ShapeRef.new(shape: ReplicationRules, required: true, location_name: "Rule"))
     ReplicationConfiguration.struct_class = Types::ReplicationConfiguration
 
+    ReplicationPrefixList.member = Shapes::ShapeRef.new(shape: Prefix, location_name: "Prefix")
+
     ReplicationRule.add_member(:id, Shapes::ShapeRef.new(shape: ID, location_name: "ID"))
     ReplicationRule.add_member(:priority, Shapes::ShapeRef.new(shape: Priority, location_name: "Priority"))
     ReplicationRule.add_member(:prefix, Shapes::ShapeRef.new(shape: Prefix, deprecated: true, location_name: "Prefix"))
@@ -3022,12 +3102,23 @@ module Aws::S3
 
     ReplicationRuleAndOperator.add_member(:prefix, Shapes::ShapeRef.new(shape: Prefix, location_name: "Prefix"))
     ReplicationRuleAndOperator.add_member(:tags, Shapes::ShapeRef.new(shape: TagSet, location_name: "Tag", metadata: {"flattened" => true}))
+    ReplicationRuleAndOperator.add_member(:not, Shapes::ShapeRef.new(shape: ReplicationRuleNotOperator, location_name: "Not"))
     ReplicationRuleAndOperator.struct_class = Types::ReplicationRuleAndOperator
 
     ReplicationRuleFilter.add_member(:prefix, Shapes::ShapeRef.new(shape: Prefix, location_name: "Prefix"))
     ReplicationRuleFilter.add_member(:tag, Shapes::ShapeRef.new(shape: Tag, location_name: "Tag"))
     ReplicationRuleFilter.add_member(:and, Shapes::ShapeRef.new(shape: ReplicationRuleAndOperator, location_name: "And"))
+    ReplicationRuleFilter.add_member(:not, Shapes::ShapeRef.new(shape: ReplicationRuleNotOperator, location_name: "Not"))
     ReplicationRuleFilter.struct_class = Types::ReplicationRuleFilter
+
+    ReplicationRuleNotOperator.add_member(:prefix, Shapes::ShapeRef.new(shape: Prefix, location_name: "Prefix"))
+    ReplicationRuleNotOperator.add_member(:tag, Shapes::ShapeRef.new(shape: Tag, location_name: "Tag"))
+    ReplicationRuleNotOperator.add_member(:or, Shapes::ShapeRef.new(shape: ReplicationRuleOrOperator, location_name: "Or"))
+    ReplicationRuleNotOperator.struct_class = Types::ReplicationRuleNotOperator
+
+    ReplicationRuleOrOperator.add_member(:prefixes, Shapes::ShapeRef.new(shape: ReplicationPrefixList, location_name: "Prefix", metadata: {"flattened" => true}))
+    ReplicationRuleOrOperator.add_member(:tags, Shapes::ShapeRef.new(shape: TagSet, location_name: "Tag", metadata: {"flattened" => true}))
+    ReplicationRuleOrOperator.struct_class = Types::ReplicationRuleOrOperator
 
     ReplicationRules.member = Shapes::ShapeRef.new(shape: ReplicationRule)
 
@@ -3302,6 +3393,7 @@ module Aws::S3
     UploadPartCopyOutput.add_member(:ssekms_key_id, Shapes::ShapeRef.new(shape: SSEKMSKeyId, location: "header", location_name: "x-amz-server-side-encryption-aws-kms-key-id"))
     UploadPartCopyOutput.add_member(:bucket_key_enabled, Shapes::ShapeRef.new(shape: BucketKeyEnabled, location: "header", location_name: "x-amz-server-side-encryption-bucket-key-enabled"))
     UploadPartCopyOutput.add_member(:request_charged, Shapes::ShapeRef.new(shape: RequestCharged, location: "header", location_name: "x-amz-request-charged"))
+    UploadPartCopyOutput.add_member(:version_id, Shapes::ShapeRef.new(shape: ObjectVersionId, location: "header", location_name: "x-amz-version-id"))
     UploadPartCopyOutput.struct_class = Types::UploadPartCopyOutput
     UploadPartCopyOutput[:payload] = :copy_part_result
     UploadPartCopyOutput[:payload_member] = UploadPartCopyOutput.member(:copy_part_result)
@@ -3344,6 +3436,7 @@ module Aws::S3
     UploadPartOutput.add_member(:ssekms_key_id, Shapes::ShapeRef.new(shape: SSEKMSKeyId, location: "header", location_name: "x-amz-server-side-encryption-aws-kms-key-id"))
     UploadPartOutput.add_member(:bucket_key_enabled, Shapes::ShapeRef.new(shape: BucketKeyEnabled, location: "header", location_name: "x-amz-server-side-encryption-bucket-key-enabled"))
     UploadPartOutput.add_member(:request_charged, Shapes::ShapeRef.new(shape: RequestCharged, location: "header", location_name: "x-amz-request-charged"))
+    UploadPartOutput.add_member(:version_id, Shapes::ShapeRef.new(shape: ObjectVersionId, location: "header", location_name: "x-amz-version-id"))
     UploadPartOutput.struct_class = Types::UploadPartOutput
 
     UploadPartRequest.add_member(:body, Shapes::ShapeRef.new(shape: Body, location_name: "Body", metadata: {"streaming" => true}))
@@ -3372,6 +3465,9 @@ module Aws::S3
     UploadPartRequest.struct_class = Types::UploadPartRequest
     UploadPartRequest[:payload] = :body
     UploadPartRequest[:payload_member] = UploadPartRequest.member(:body)
+
+    UseSourceMultiRegionKey.add_member(:status, Shapes::ShapeRef.new(shape: UseSourceMultiRegionKeyStatus, required: true, location_name: "Status"))
+    UseSourceMultiRegionKey.struct_class = Types::UseSourceMultiRegionKey
 
     UserMetadata.member = Shapes::ShapeRef.new(shape: MetadataEntry, location_name: "MetadataEntry")
 
@@ -3750,6 +3846,14 @@ module Aws::S3
         o.output = Shapes::ShapeRef.new(shape: GetBucketCorsOutput)
       end)
 
+      api.add_operation(:get_bucket_default_storage_class, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetBucketDefaultStorageClass"
+        o.http_method = "GET"
+        o.http_request_uri = "/?default-storage-class"
+        o.input = Shapes::ShapeRef.new(shape: GetBucketDefaultStorageClassRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetBucketDefaultStorageClassOutput)
+      end)
+
       api.add_operation(:get_bucket_encryption, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetBucketEncryption"
         o.http_method = "GET"
@@ -4007,6 +4111,26 @@ module Aws::S3
         o.output = Shapes::ShapeRef.new(shape: GetObjectTorrentOutput)
       end)
 
+      api.add_operation(:get_part, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetPart"
+        o.http_method = "GET"
+        o.http_request_uri = "/{Key+}?part"
+        o.http_checksum = {
+          "requestValidationModeMember" => "checksum_mode",
+          "responseAlgorithms" => ["CRC64NVME", "CRC32", "CRC32C", "SHA256", "SHA1", "SHA512", "MD5", "XXHASH64", "XXHASH3", "XXHASH128"],
+        }
+        o.http_checksum = {
+          "requestValidationModeMember" => "checksum_mode",
+          "responseAlgorithms" => ["CRC64NVME", "CRC32", "CRC32C", "SHA256", "SHA1", "SHA512", "MD5", "XXHASH64", "XXHASH3", "XXHASH128"],
+        }
+        o.input = Shapes::ShapeRef.new(shape: GetPartRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetPartOutput)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchBucket)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchUpload)
+        o.errors << Shapes::ShapeRef.new(shape: NoSuchPart)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidObjectState)
+      end)
+
       api.add_operation(:get_public_access_block, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetPublicAccessBlock"
         o.http_method = "GET"
@@ -4257,6 +4381,22 @@ module Aws::S3
           "requestChecksumRequired" => true,
         }
         o.input = Shapes::ShapeRef.new(shape: PutBucketCorsRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+      end)
+
+      api.add_operation(:put_bucket_default_storage_class, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutBucketDefaultStorageClass"
+        o.http_method = "PUT"
+        o.http_request_uri = "/?default-storage-class"
+        o.http_checksum = {
+          "requestAlgorithmMember" => "checksum_algorithm",
+          "requestChecksumRequired" => true,
+        }
+        o.http_checksum = {
+          "requestAlgorithmMember" => "checksum_algorithm",
+          "requestChecksumRequired" => true,
+        }
+        o.input = Shapes::ShapeRef.new(shape: PutBucketDefaultStorageClassRequest)
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
       end)
 

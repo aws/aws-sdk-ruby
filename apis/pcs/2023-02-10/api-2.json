@@ -471,6 +471,7 @@
         "slurmCustomSettings":{"shape":"SlurmCustomSettings"},
         "slurmdbdCustomSettings":{"shape":"SlurmdbdCustomSettings"},
         "cgroupCustomSettings":{"shape":"CgroupCustomSettings"},
+        "jobSubmitPlugins":{"shape":"JobSubmitPluginList"},
         "authKey":{"shape":"SlurmAuthKey"},
         "jwtAuth":{"shape":"JwtAuth"},
         "accounting":{"shape":"Accounting"},
@@ -484,6 +485,7 @@
         "slurmCustomSettings":{"shape":"SlurmCustomSettings"},
         "slurmdbdCustomSettings":{"shape":"SlurmdbdCustomSettings"},
         "cgroupCustomSettings":{"shape":"CgroupCustomSettings"},
+        "jobSubmitPlugins":{"shape":"JobSubmitPluginList"},
         "accounting":{"shape":"AccountingRequest"},
         "slurmRest":{"shape":"SlurmRestRequest"}
       }
@@ -570,6 +572,7 @@
         "spotOptions":{"shape":"SpotOptions"},
         "slurmConfiguration":{"shape":"ComputeNodeGroupSlurmConfiguration"},
         "nodeLifecycleActions":{"shape":"NodeLifecycleActions"},
+        "instanceHealthChecks":{"shape":"InstanceHealthChecks"},
         "errorInfo":{"shape":"ErrorInfoList"}
       }
     },
@@ -729,6 +732,7 @@
         "spotOptions":{"shape":"SpotOptions"},
         "slurmConfiguration":{"shape":"ComputeNodeGroupSlurmConfigurationRequest"},
         "nodeLifecycleActions":{"shape":"NodeLifecycleActionsRequest"},
+        "instanceHealthChecks":{"shape":"InstanceHealthChecksRequest"},
         "clientToken":{
           "shape":"SBClientToken",
           "idempotencyToken":true
@@ -775,6 +779,37 @@
       "members":{
         "id":{"shape":"String"},
         "version":{"shape":"String"}
+      }
+    },
+    "DeepHealthCheckOnStart":{
+      "type":"structure",
+      "members":{
+        "profile":{"shape":"DeepHealthCheckOnStartProfile"},
+        "repairAction":{"shape":"DeepHealthCheckOnStartRepairAction"}
+      }
+    },
+    "DeepHealthCheckOnStartProfile":{
+      "type":"string",
+      "enum":[
+        "NONE",
+        "QUICK",
+        "MEDIUM",
+        "LONG"
+      ]
+    },
+    "DeepHealthCheckOnStartRepairAction":{
+      "type":"string",
+      "enum":[
+        "AUTO",
+        "REPLACE",
+        "ISOLATE",
+        "NONE"
+      ]
+    },
+    "DeepHealthChecks":{
+      "type":"structure",
+      "members":{
+        "onStart":{"shape":"DeepHealthCheckOnStart"}
       }
     },
     "DeleteClusterRequest":{
@@ -931,10 +966,47 @@
       "type":"list",
       "member":{"shape":"GresCustomSettingMap"}
     },
+    "HealthMonitoring":{
+      "type":"structure",
+      "members":{
+        "mode":{"shape":"HealthMonitoringMode"},
+        "repairAction":{"shape":"HealthMonitoringRepairAction"}
+      }
+    },
+    "HealthMonitoringMode":{
+      "type":"string",
+      "enum":[
+        "NONE",
+        "STANDARD"
+      ]
+    },
+    "HealthMonitoringRepairAction":{
+      "type":"string",
+      "enum":[
+        "AUTO",
+        "REPLACE",
+        "ISOLATE",
+        "NONE"
+      ]
+    },
     "InstanceConfig":{
       "type":"structure",
       "members":{
         "instanceType":{"shape":"String"}
+      }
+    },
+    "InstanceHealthChecks":{
+      "type":"structure",
+      "members":{
+        "healthMonitoring":{"shape":"HealthMonitoring"},
+        "deepHealthChecks":{"shape":"DeepHealthChecks"}
+      }
+    },
+    "InstanceHealthChecksRequest":{
+      "type":"structure",
+      "members":{
+        "healthMonitoring":{"shape":"HealthMonitoring"},
+        "deepHealthChecks":{"shape":"DeepHealthChecks"}
       }
     },
     "InstanceList":{
@@ -958,6 +1030,61 @@
       "exception":true,
       "fault":true,
       "retryable":{"throttling":false}
+    },
+    "JobSubmitPlugin":{
+      "type":"structure",
+      "required":[
+        "name",
+        "type",
+        "scriptSource"
+      ],
+      "members":{
+        "name":{"shape":"JobSubmitPluginNameString"},
+        "type":{"shape":"JobSubmitPluginType"},
+        "scriptSource":{"shape":"JobSubmitScriptSource"}
+      }
+    },
+    "JobSubmitPluginList":{
+      "type":"list",
+      "member":{"shape":"JobSubmitPlugin"},
+      "max":1,
+      "min":0
+    },
+    "JobSubmitPluginNameString":{
+      "type":"string",
+      "max":64,
+      "min":1,
+      "pattern":"[A-Za-z0-9][A-Za-z0-9_-]*"
+    },
+    "JobSubmitPluginType":{
+      "type":"string",
+      "enum":["STARLARK"]
+    },
+    "JobSubmitScriptSource":{
+      "type":"structure",
+      "required":["scriptLocation"],
+      "members":{
+        "scriptLocation":{"shape":"JobSubmitScriptSourceScriptLocationString"},
+        "s3VersionId":{"shape":"JobSubmitScriptSourceS3VersionIdString"},
+        "checksum":{"shape":"JobSubmitScriptSourceChecksumString"}
+      }
+    },
+    "JobSubmitScriptSourceChecksumString":{
+      "type":"string",
+      "max":64,
+      "min":64,
+      "pattern":"[a-fA-F0-9]{64}"
+    },
+    "JobSubmitScriptSourceS3VersionIdString":{
+      "type":"string",
+      "max":1024,
+      "min":0
+    },
+    "JobSubmitScriptSourceScriptLocationString":{
+      "type":"string",
+      "max":1024,
+      "min":1,
+      "pattern":"s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/.+"
     },
     "JwtAuth":{
       "type":"structure",
@@ -1274,7 +1401,8 @@
         "computeNodeGroupId":{"shape":"String"},
         "computeNodeGroupName":{"shape":"String"},
         "nodeLifecycleActions":{"shape":"NodeLifecycleActions"},
-        "schedulerVersion":{"shape":"String"}
+        "schedulerVersion":{"shape":"String"},
+        "instanceHealthChecks":{"shape":"InstanceHealthChecks"}
       }
     },
     "RequestTagMap":{
@@ -1637,6 +1765,7 @@
         "slurmCustomSettings":{"shape":"SlurmCustomSettings"},
         "slurmdbdCustomSettings":{"shape":"SlurmdbdCustomSettings"},
         "cgroupCustomSettings":{"shape":"CgroupCustomSettings"},
+        "jobSubmitPlugins":{"shape":"JobSubmitPluginList"},
         "accounting":{"shape":"UpdateAccountingRequest"},
         "slurmRest":{"shape":"UpdateSlurmRestRequest"}
       }
@@ -1668,6 +1797,7 @@
         "iamInstanceProfileArn":{"shape":"InstanceProfileArn"},
         "slurmConfiguration":{"shape":"UpdateComputeNodeGroupSlurmConfigurationRequest"},
         "nodeLifecycleActions":{"shape":"UpdateNodeLifecycleActionsRequest"},
+        "instanceHealthChecks":{"shape":"UpdateInstanceHealthChecksRequest"},
         "clientToken":{
           "shape":"SBClientToken",
           "idempotencyToken":true
@@ -1693,6 +1823,13 @@
       "box":true,
       "max":10000000,
       "min":-1
+    },
+    "UpdateInstanceHealthChecksRequest":{
+      "type":"structure",
+      "members":{
+        "healthMonitoring":{"shape":"HealthMonitoring"},
+        "deepHealthChecks":{"shape":"DeepHealthChecks"}
+      }
     },
     "UpdateNodeLifecycleActionsRequest":{
       "type":"structure",

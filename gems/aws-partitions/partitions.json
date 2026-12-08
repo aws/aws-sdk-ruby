@@ -756,6 +756,7 @@
       },
       "aoss" : {
         "endpoints" : {
+          "af-south-1" : { },
           "ap-east-1" : { },
           "ap-northeast-1" : { },
           "ap-northeast-2" : { },
@@ -21876,6 +21877,7 @@
               "tags" : [ "dualstack" ]
             } ]
           },
+          "ap-east-2" : { },
           "ap-northeast-1" : {
             "credentialScope" : {
               "region" : "ap-northeast-1"
@@ -21975,6 +21977,9 @@
               "tags" : [ "dualstack" ]
             } ]
           },
+          "ap-southeast-5" : { },
+          "ap-southeast-6" : { },
+          "ap-southeast-7" : { },
           "ca-central-1" : {
             "credentialScope" : {
               "region" : "ca-central-1"
@@ -22146,6 +22151,7 @@
               "tags" : [ "dualstack" ]
             } ]
           },
+          "mx-central-1" : { },
           "sa-east-1" : {
             "credentialScope" : {
               "region" : "sa-east-1"
@@ -37066,6 +37072,11 @@
         "isRegionalized" : false,
         "partitionEndpoint" : "aws-iso-global"
       },
+      "identitystore" : {
+        "endpoints" : {
+          "us-iso-east-1" : { }
+        }
+      },
       "kafka" : {
         "endpoints" : {
           "us-iso-east-1" : { }
@@ -37336,6 +37347,12 @@
         },
         "isRegionalized" : false,
         "partitionEndpoint" : "aws-iso-global"
+      },
+      "route53profiles" : {
+        "endpoints" : {
+          "us-iso-east-1" : { },
+          "us-iso-west-1" : { }
+        }
       },
       "route53resolver" : {
         "endpoints" : {
@@ -38223,6 +38240,11 @@
         "isRegionalized" : false,
         "partitionEndpoint" : "aws-iso-b-global"
       },
+      "identitystore" : {
+        "endpoints" : {
+          "us-isob-east-1" : { }
+        }
+      },
       "kinesis" : {
         "endpoints" : {
           "us-isob-east-1" : { },
@@ -38435,6 +38457,12 @@
         },
         "isRegionalized" : false,
         "partitionEndpoint" : "aws-iso-b-global"
+      },
+      "route53profiles" : {
+        "endpoints" : {
+          "us-isob-east-1" : { },
+          "us-isob-west-1" : { }
+        }
       },
       "route53resolver" : {
         "endpoints" : {
@@ -39416,6 +39444,12 @@
           "us-isof-south-1" : { }
         }
       },
+      "apigateway" : {
+        "endpoints" : {
+          "us-isof-east-1" : { },
+          "us-isof-south-1" : { }
+        }
+      },
       "appconfig" : {
         "endpoints" : {
           "us-isof-east-1" : { },
@@ -39800,7 +39834,8 @@
       },
       "identitystore" : {
         "endpoints" : {
-          "us-isof-east-1" : { }
+          "us-isof-east-1" : { },
+          "us-isof-south-1" : { }
         }
       },
       "kinesis" : {
@@ -40288,6 +40323,11 @@
           "eusc-de-east-1" : { }
         }
       },
+      "aps" : {
+        "endpoints" : {
+          "eusc-de-east-1" : { }
+        }
+      },
       "arc-zonal-shift" : {
         "endpoints" : {
           "eusc-de-east-1" : { }
@@ -40334,6 +40374,11 @@
         }
       },
       "codebuild" : {
+        "endpoints" : {
+          "eusc-de-east-1" : { }
+        }
+      },
+      "codecommit" : {
         "endpoints" : {
           "eusc-de-east-1" : { }
         }
@@ -40464,6 +40509,11 @@
         }
       },
       "email" : {
+        "endpoints" : {
+          "eusc-de-east-1" : { }
+        }
+      },
+      "emr-containers" : {
         "endpoints" : {
           "eusc-de-east-1" : { }
         }
@@ -40620,6 +40670,11 @@
           "eusc-de-east-1" : { }
         }
       },
+      "outposts" : {
+        "endpoints" : {
+          "eusc-de-east-1" : { }
+        }
+      },
       "pi" : {
         "endpoints" : {
           "eusc-de-east-1" : { }
@@ -40661,6 +40716,11 @@
         }
       },
       "redshift-serverless" : {
+        "endpoints" : {
+          "eusc-de-east-1" : { }
+        }
+      },
+      "resource-explorer-2" : {
         "endpoints" : {
           "eusc-de-east-1" : { }
         }

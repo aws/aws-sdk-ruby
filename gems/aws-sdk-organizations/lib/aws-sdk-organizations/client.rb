@@ -512,6 +512,15 @@ module Aws::Organizations
     # For more information, see [Responding to invitations][3] and [Enabling
     # all features][1] in the *Organizations User Guide*.
     #
+    # Some invitation handshakes require a one-time passcode to join an
+    # organization. For these invitations, the handshake's `Resources`
+    # includes a `VERIFICATION_METHOD` entry with the value
+    # `ONE_TIME_PASSCODE`, and we send a one-time passcode to the primary
+    # email address of the invited account. To accept the invitation,
+    # specify the passcode in the `OneTimePasscode` parameter. A passcode is
+    # valid for 15 minutes. To get a new passcode, call
+    # ResendOneTimePasscode.
+    #
     # When a handshake is accepted, Organizations logs membership events in
     # CloudTrail, available only in the management account's event history.
     # If the account was standalone and joined a new organization, an
@@ -546,6 +555,16 @@ module Aws::Organizations
     #
     #
     #   [1]: http://wikipedia.org/wiki/regex
+    #
+    # @option params [String] :one_time_passcode
+    #   The one-time passcode that we sent to the primary email address of the
+    #   invited account. Required only when the handshake's `Resources`
+    #   includes a `VERIFICATION_METHOD` entry with the value
+    #   `ONE_TIME_PASSCODE`. If you requested a new passcode, specify the most
+    #   recent one. If you specify this parameter for a handshake that
+    #   doesn't require a passcode, the operation fails with
+    #   `ConstraintViolationException` and the reason
+    #   `ONE_TIME_PASSCODE_NOT_APPLICABLE`.
     #
     # @return [Types::AcceptHandshakeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -607,10 +626,72 @@ module Aws::Organizations
     #     }, 
     #   }
     #
+    # @example Example: To accept a handshake that requires a one-time passcode
+    #
+    #   # Diego Ramirez is the owner of an organization, and he invites an account (444455556666) owned by Arnav Desai to join his
+    #   # organization. The invitation requires a one-time passcode. The following example calls AcceptHandshake to accept the
+    #   # handshake for Arnav's account with the passcode that was sent to the primary email address of his account.
+    #
+    #   resp = client.accept_handshake({
+    #     handshake_id: "h-examplehandshakeid111", 
+    #     one_time_passcode: "A1B2C3", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     handshake: {
+    #       action: "INVITE", 
+    #       arn: "arn:aws:organizations::111122223333:handshake/o-exampleorgid/invite/h-examplehandshakeid111", 
+    #       expiration_timestamp: Time.parse("20170228T1215Z"), 
+    #       id: "h-examplehandshakeid111", 
+    #       parties: [
+    #         {
+    #           id: "o-exampleorgid", 
+    #           type: "ORGANIZATION", 
+    #         }, 
+    #         {
+    #           id: "arnav_desai@example.com", 
+    #           type: "EMAIL", 
+    #         }, 
+    #       ], 
+    #       requested_timestamp: Time.parse("20170214T1215Z"), 
+    #       resources: [
+    #         {
+    #           resources: [
+    #             {
+    #               type: "MASTER_EMAIL", 
+    #               value: "diego_ramirez@example.com", 
+    #             }, 
+    #             {
+    #               type: "MASTER_NAME", 
+    #               value: "Org management account", 
+    #             }, 
+    #             {
+    #               type: "ORGANIZATION_FEATURE_SET", 
+    #               value: "ALL", 
+    #             }, 
+    #           ], 
+    #           type: "ORGANIZATION", 
+    #           value: "o-exampleorgid", 
+    #         }, 
+    #         {
+    #           type: "ACCOUNT", 
+    #           value: "444455556666", 
+    #         }, 
+    #         {
+    #           type: "VERIFICATION_METHOD", 
+    #           value: "ONE_TIME_PASSCODE", 
+    #         }, 
+    #       ], 
+    #       state: "ACCEPTED", 
+    #     }, 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.accept_handshake({
     #     handshake_id: "HandshakeId", # required
+    #     one_time_passcode: "OneTimePasscode",
     #   })
     #
     # @example Response structure
@@ -626,7 +707,7 @@ module Aws::Organizations
     #   resp.handshake.action #=> String, one of "INVITE", "ENABLE_ALL_FEATURES", "APPROVE_ALL_FEATURES", "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", "TRANSFER_RESPONSIBILITY"
     #   resp.handshake.resources #=> Array
     #   resp.handshake.resources[0].value #=> String
-    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME"
+    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME", "VERIFICATION_METHOD"
     #   resp.handshake.resources[0].resources #=> Types::HandshakeResources
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/AcceptHandshake AWS API Documentation
@@ -869,7 +950,7 @@ module Aws::Organizations
     #   resp.handshake.action #=> String, one of "INVITE", "ENABLE_ALL_FEATURES", "APPROVE_ALL_FEATURES", "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", "TRANSFER_RESPONSIBILITY"
     #   resp.handshake.resources #=> Array
     #   resp.handshake.resources[0].value #=> String
-    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME"
+    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME", "VERIFICATION_METHOD"
     #   resp.handshake.resources[0].resources #=> Types::HandshakeResources
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/CancelHandshake AWS API Documentation
@@ -2023,7 +2104,7 @@ module Aws::Organizations
     #   resp.handshake.action #=> String, one of "INVITE", "ENABLE_ALL_FEATURES", "APPROVE_ALL_FEATURES", "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", "TRANSFER_RESPONSIBILITY"
     #   resp.handshake.resources #=> Array
     #   resp.handshake.resources[0].value #=> String
-    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME"
+    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME", "VERIFICATION_METHOD"
     #   resp.handshake.resources[0].resources #=> Types::HandshakeResources
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/DeclineHandshake AWS API Documentation
@@ -2543,7 +2624,7 @@ module Aws::Organizations
     #   resp.handshake.action #=> String, one of "INVITE", "ENABLE_ALL_FEATURES", "APPROVE_ALL_FEATURES", "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", "TRANSFER_RESPONSIBILITY"
     #   resp.handshake.resources #=> Array
     #   resp.handshake.resources[0].value #=> String
-    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME"
+    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME", "VERIFICATION_METHOD"
     #   resp.handshake.resources[0].resources #=> Types::HandshakeResources
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/DescribeHandshake AWS API Documentation
@@ -3301,7 +3382,7 @@ module Aws::Organizations
     #   resp.handshake.action #=> String, one of "INVITE", "ENABLE_ALL_FEATURES", "APPROVE_ALL_FEATURES", "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", "TRANSFER_RESPONSIBILITY"
     #   resp.handshake.resources #=> Array
     #   resp.handshake.resources[0].value #=> String
-    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME"
+    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME", "VERIFICATION_METHOD"
     #   resp.handshake.resources[0].resources #=> Types::HandshakeResources
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/EnableAllFeatures AWS API Documentation
@@ -3612,7 +3693,7 @@ module Aws::Organizations
     #   resp.handshake.action #=> String, one of "INVITE", "ENABLE_ALL_FEATURES", "APPROVE_ALL_FEATURES", "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", "TRANSFER_RESPONSIBILITY"
     #   resp.handshake.resources #=> Array
     #   resp.handshake.resources[0].value #=> String
-    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME"
+    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME", "VERIFICATION_METHOD"
     #   resp.handshake.resources[0].resources #=> Types::HandshakeResources
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/InviteAccountToOrganization AWS API Documentation
@@ -3788,7 +3869,7 @@ module Aws::Organizations
     #   resp.handshake.action #=> String, one of "INVITE", "ENABLE_ALL_FEATURES", "APPROVE_ALL_FEATURES", "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", "TRANSFER_RESPONSIBILITY"
     #   resp.handshake.resources #=> Array
     #   resp.handshake.resources[0].value #=> String
-    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME"
+    #   resp.handshake.resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME", "VERIFICATION_METHOD"
     #   resp.handshake.resources[0].resources #=> Types::HandshakeResources
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/InviteOrganizationToTransferResponsibility AWS API Documentation
@@ -4928,7 +5009,7 @@ module Aws::Organizations
     #   resp.handshakes[0].action #=> String, one of "INVITE", "ENABLE_ALL_FEATURES", "APPROVE_ALL_FEATURES", "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", "TRANSFER_RESPONSIBILITY"
     #   resp.handshakes[0].resources #=> Array
     #   resp.handshakes[0].resources[0].value #=> String
-    #   resp.handshakes[0].resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME"
+    #   resp.handshakes[0].resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME", "VERIFICATION_METHOD"
     #   resp.handshakes[0].resources[0].resources #=> Types::HandshakeResources
     #   resp.next_token #=> String
     #
@@ -5104,7 +5185,7 @@ module Aws::Organizations
     #   resp.handshakes[0].action #=> String, one of "INVITE", "ENABLE_ALL_FEATURES", "APPROVE_ALL_FEATURES", "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", "TRANSFER_RESPONSIBILITY"
     #   resp.handshakes[0].resources #=> Array
     #   resp.handshakes[0].resources[0].value #=> String
-    #   resp.handshakes[0].resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME"
+    #   resp.handshakes[0].resources[0].type #=> String, one of "ACCOUNT", "ORGANIZATION", "ORGANIZATION_FEATURE_SET", "EMAIL", "MASTER_EMAIL", "MASTER_NAME", "NOTES", "PARENT_HANDSHAKE", "RESPONSIBILITY_TRANSFER", "TRANSFER_START_TIMESTAMP", "TRANSFER_TYPE", "MANAGEMENT_ACCOUNT", "MANAGEMENT_EMAIL", "MANAGEMENT_NAME", "VERIFICATION_METHOD"
     #   resp.handshakes[0].resources[0].resources #=> Types::HandshakeResources
     #   resp.next_token #=> String
     #
@@ -6372,6 +6453,69 @@ module Aws::Organizations
       req.send_request(options)
     end
 
+    # Sends a new one-time passcode for a resource that requires one. We
+    # send the passcode to the primary email address of the account. The new
+    # passcode replaces the previous one, which no longer works. The new
+    # passcode is valid for 15 minutes.
+    #
+    # You can request up to three new passcodes for each resource. If you
+    # request one too soon after the previous one was sent, the operation
+    # fails with `OneTimePasscodeResendCooldownException`, which tells you
+    # when you can request the next passcode.
+    #
+    # Only the account that receives the one-time passcode can call this
+    # operation.
+    #
+    # @option params [required, String] :resource_id
+    #   The ID of the resource that you want a new one-time passcode for, such
+    #   as a handshake that requires one.
+    #
+    #   The [regex pattern][1] for handshake ID string requires "h-"
+    #   followed by from 8 to 32 lowercase letters or digits.
+    #
+    #
+    #
+    #   [1]: http://wikipedia.org/wiki/regex
+    #
+    # @return [Types::ResendOneTimePasscodeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ResendOneTimePasscodeResponse#passcodes_remaining #passcodes_remaining} => Integer
+    #
+    #
+    # @example Example: To request a new one-time passcode
+    #
+    #   # The following example calls ResendOneTimePasscode to request a new one-time passcode for an invitation that an account
+    #   # owned by Arnav Desai received to join an organization. The response shows that Arnav can request two more passcodes for
+    #   # this invitation.
+    #
+    #   resp = client.resend_one_time_passcode({
+    #     resource_id: "h-examplehandshakeid111", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     passcodes_remaining: 2, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.resend_one_time_passcode({
+    #     resource_id: "OneTimePasscodeResourceId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.passcodes_remaining #=> Integer
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/organizations-2016-11-28/ResendOneTimePasscode AWS API Documentation
+    #
+    # @overload resend_one_time_passcode(params = {})
+    # @param [Hash] params ({})
+    def resend_one_time_passcode(params = {}, options = {})
+      req = build_request(:resend_one_time_passcode, params)
+      req.send_request(options)
+    end
+
     # Adds one or more tags to the specified resource.
     #
     # Currently, you can attach tags to the following resources in
@@ -6874,7 +7018,7 @@ module Aws::Organizations
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-organizations'
-      context[:gem_version] = '1.162.0'
+      context[:gem_version] = '1.166.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

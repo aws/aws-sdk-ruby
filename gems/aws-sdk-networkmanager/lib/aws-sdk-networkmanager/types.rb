@@ -60,10 +60,20 @@ module Aws::NetworkManager
     # @!attribute [rw] message
     #   @return [String]
     #
+    # @!attribute [rw] reason_code
+    #   A prerequisite that you must complete before you retry the request.
+    #   Only the network scope operations return this value. Branch on this
+    #   value rather than on `Message`. These are the same codes that a
+    #   network scope and a network scope principal carry in `StateReason`,
+    #   so a prerequisite that is missing when you make the request and one
+    #   that is found to be missing later are reported the same way.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AccessDeniedException AWS API Documentation
     #
     class AccessDeniedException < Struct.new(
-      :message)
+      :message,
+      :reason_code)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -123,6 +133,36 @@ module Aws::NetworkManager
     #
     class AssociateConnectPeerResponse < Struct.new(
       :connect_peer_association)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] transit_gateway_arn
+    #   The Amazon Resource Name (ARN) of the transit gateway to associate
+    #   with the context store.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateContextStoreRequest AWS API Documentation
+    #
+    class AssociateContextStoreRequest < Struct.new(
+      :context_store_id,
+      :transit_gateway_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store_association
+    #   Information about the context store association.
+    #   @return [Types::ContextStoreAssociation]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateContextStoreResponse AWS API Documentation
+    #
+    class AssociateContextStoreResponse < Struct.new(
+      :context_store_association)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -196,6 +236,60 @@ module Aws::NetworkManager
     #
     class AssociateLinkResponse < Struct.new(
       :link_association)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope to associate the principal with.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The 12-digit ID of the AWS account to associate with the network
+    #   scope.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipalRequest AWS API Documentation
+    #
+    class AssociateNetworkScopePrincipalRequest < Struct.new(
+      :network_scope_id,
+      :principal)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The principal.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal_regions
+    #   The AWS Regions of the network scope. A principal always has all of
+    #   the Regions of the network scope. To see whether the account is
+    #   covered in each Region, call `ListNetworkScopePrincipals`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] state
+    #   The state of the principal, which is `ASSOCIATING` while the
+    #   association is being applied.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the principal, if a reason
+    #   applies.
+    #   @return [Types::NetworkScopePrincipalStateReason]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/AssociateNetworkScopePrincipalResponse AWS API Documentation
+    #
+    class AssociateNetworkScopePrincipalResponse < Struct.new(
+      :network_scope_id,
+      :principal,
+      :principal_regions,
+      :state,
+      :state_reason)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -867,6 +961,179 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # Describes a context entry that was added to or removed from a context
+    # store.
+    #
+    # @!attribute [rw] change_type
+    #   The type of change. The possible values are the following:
+    #
+    #   * `ADDED`: The context entry was added to the context store.
+    #
+    #   * `REMOVED`: The context entry was removed from the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] context
+    #   The context entry that was added or removed.
+    #   @return [Types::ContextEntry]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ContextChange AWS API Documentation
+    #
+    class ContextChange < Struct.new(
+      :change_type,
+      :context)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a context entry in a context store. A context entry
+    # describes a resource, such as a security group, subnet, or attachment.
+    #
+    # @!attribute [rw] context_id
+    #   The ID of the context entry.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_type
+    #   The type of the context entry, for example `SegmentId`, `Subnet`, or
+    #   `Attachment`.
+    #   @return [String]
+    #
+    # @!attribute [rw] segment_type
+    #   The type of the segment, for example `SecurityGroup`. Network
+    #   Manager returns this value only when the context type is
+    #   `SegmentId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] public_id
+    #   The ID of the resource, for example a security group ID, subnet ID,
+    #   or transit gateway attachment ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] region
+    #   The Amazon Web Services Region of the resource.
+    #   @return [String]
+    #
+    # @!attribute [rw] availability_zone
+    #   The ID of the Availability Zone of the resource, for example
+    #   `use1-az2`. Network Manager returns this value only when the context
+    #   type is `Subnet`.
+    #   @return [String]
+    #
+    # @!attribute [rw] attachment_type
+    #   The type of the attachment, for example `VPC`. Network Manager
+    #   returns this value only when the context type is `Attachment`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ContextEntry AWS API Documentation
+    #
+    class ContextEntry < Struct.new(
+      :context_id,
+      :context_type,
+      :segment_type,
+      :public_id,
+      :region,
+      :availability_zone,
+      :attachment_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a context store.
+    #
+    # @!attribute [rw] global_network_id
+    #   The ID of the global network that the context store belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] context_store_arn
+    #   The Amazon Resource Name (ARN) of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the context store was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] state
+    #   The state of the context store. The possible values are the
+    #   following:
+    #
+    #   * `PENDING`: The context store is being created.
+    #
+    #   * `AVAILABLE`: The context store is ready to use.
+    #
+    #   * `UPDATING`: The context store is being updated.
+    #
+    #   * `DELETING`: The context store is being deleted.
+    #
+    #   * `DELETED`: The context store is deleted.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags associated with the context store.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ContextStore AWS API Documentation
+    #
+    class ContextStore < Struct.new(
+      :global_network_id,
+      :context_store_id,
+      :context_store_arn,
+      :description,
+      :created_at,
+      :state,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the association between a context store and a transit
+    # gateway.
+    #
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] transit_gateway_arn
+    #   The Amazon Resource Name (ARN) of the transit gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the association was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] state
+    #   The state of the association. The possible values are the following:
+    #
+    #   * `ASSOCIATING`: The transit gateway is being associated with the
+    #     context store.
+    #
+    #   * `ASSOCIATED`: The transit gateway is associated with the context
+    #     store.
+    #
+    #   * `DISASSOCIATING`: The transit gateway is being disassociated from
+    #     the context store.
+    #
+    #   * `FAILED`: The association failed. To remove it, disassociate the
+    #     transit gateway.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ContextStoreAssociation AWS API Documentation
+    #
+    class ContextStoreAssociation < Struct.new(
+      :context_store_id,
+      :transit_gateway_arn,
+      :created_at,
+      :state)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes a core network.
     #
     # @!attribute [rw] global_network_id
@@ -1137,6 +1404,11 @@ module Aws::NetworkManager
     #   the core network change values.
     #   @return [Array<Types::RoutingPolicyAssociationDetail>]
     #
+    # @!attribute [rw] multipath_resilience
+    #   The change in multipath resilience configuration in the core network
+    #   change values.
+    #   @return [Types::MultipathResilienceChangeValues]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CoreNetworkChangeValues AWS API Documentation
     #
     class CoreNetworkChangeValues < Struct.new(
@@ -1156,7 +1428,8 @@ module Aws::NetworkManager
       :routing_policy,
       :peer_edge_locations,
       :attachment_id,
-      :routing_policy_association_details)
+      :routing_policy_association_details,
+      :multipath_resilience)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1269,6 +1542,32 @@ module Aws::NetworkManager
     #   Describes a core network policy.
     #   @return [String]
     #
+    # @!attribute [rw] dry_run_state
+    #   The state of the dry run for the policy version.
+    #
+    #   Possible values:
+    #
+    #   `PENDING` - The dry run is in progress.
+    #
+    #   `AVAILABLE` - The dry run results are ready.
+    #
+    #   `STALE` - The dry run no longer reflects the current state of the
+    #   core network. To get current results, start a new dry run.
+    #
+    #   `FAILED` - The dry run failed. For the reason, see
+    #   `DryRunFailureReason`.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run_updated_at
+    #   The timestamp when the dry run state of the policy version was last
+    #   updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] dry_run_failure_reason
+    #   The reason that the dry run failed. The service returns this value
+    #   only when `DryRunState` is `FAILED`.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CoreNetworkPolicy AWS API Documentation
     #
     class CoreNetworkPolicy < Struct.new(
@@ -1279,7 +1578,10 @@ module Aws::NetworkManager
       :created_at,
       :change_set_state,
       :policy_errors,
-      :policy_document)
+      :policy_document,
+      :dry_run_state,
+      :dry_run_updated_at,
+      :dry_run_failure_reason)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1694,6 +1996,52 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] global_network_id
+    #   The ID of the global network to create the context store in.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the context store.
+    #
+    #   Constraints: Maximum length of 256 characters. Only printable ASCII
+    #   characters are allowed.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to apply to the context store during creation.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateContextStoreRequest AWS API Documentation
+    #
+    class CreateContextStoreRequest < Struct.new(
+      :global_network_id,
+      :description,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store
+    #   Information about the context store.
+    #   @return [Types::ContextStore]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateContextStoreResponse AWS API Documentation
+    #
+    class CreateContextStoreResponse < Struct.new(
+      :context_store)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] core_network_id
     #   The ID of the core network to associate with the prefix list.
     #   @return [String]
@@ -2046,6 +2394,72 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] name
+    #   The name of the network scope. The name can be up to 128 characters
+    #   long and can contain letters, numbers, and spaces, as well as the
+    #   following characters: . \_ : / + = @ -
+    #   @return [String]
+    #
+    # @!attribute [rw] access_mode
+    #   How the network scope admits principals. Each principal must be the
+    #   ID of an AWS account that has the AWS Network Manager service-linked
+    #   role. With `ACCOUNTS`, the account can be any AWS account. With
+    #   `ORGANIZATIONS`, the account that owns the network scope must be the
+    #   management account or a delegated administrator for AWS Network
+    #   Manager in its organization, and each principal must be an active
+    #   member account of that organization. A delegated administrator
+    #   can't add the management account. You choose the access mode when
+    #   you create the network scope, and you can't change it.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_scope_regions
+    #   The AWS Regions that the network scope covers. Each Region must be
+    #   one where AWS Ops Agent for networking is available and can appear
+    #   only once.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] tags
+    #   The tags to apply to the resource during creation.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If you retry within 8 hours with the
+    #   same client token and the same parameters, the operation returns the
+    #   network scope that the first request created. If that network scope
+    #   no longer exists, the operation returns `ConflictException`, and you
+    #   need a new client token. If you reuse a client token with different
+    #   parameters, the operation returns `ValidationException`. If you
+    #   don't specify a client token, the AWS SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScopeRequest AWS API Documentation
+    #
+    class CreateNetworkScopeRequest < Struct.new(
+      :name,
+      :access_mode,
+      :network_scope_regions,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope
+    #   Information about the network scope.
+    #   @return [Types::NetworkScope]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateNetworkScopeResponse AWS API Documentation
+    #
+    class CreateNetworkScopeResponse < Struct.new(
+      :network_scope)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] global_network_id
     #   The ID of the global network.
     #   @return [String]
@@ -2165,6 +2579,176 @@ module Aws::NetworkManager
     #
     class CreateSiteToSiteVpnAttachmentResponse < Struct.new(
       :site_to_site_vpn_attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] core_network_id
+    #   The ID of the core network to attach to the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_connect_arn
+    #   The ARN of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to apply to the attachment.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same client token, the operation returns the result
+    #   of the original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachmentRequest AWS API Documentation
+    #
+    class CreateSseConnectAttachmentRequest < Struct.new(
+      :core_network_id,
+      :sse_connect_arn,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_attachment
+    #   Information about the SSE connect core network attachment.
+    #   @return [Types::SseConnectAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectAttachmentResponse AWS API Documentation
+    #
+    class CreateSseConnectAttachmentResponse < Struct.new(
+      :sse_connect_attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] description
+    #   A description of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_regions
+    #   The Regions where the SSE connect peers with the SSE provider. You
+    #   must specify at least two Regions, and the SSE provider must be
+    #   available in each Region.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] sse_vendor
+    #   The SSE provider to connect to. You can't change the SSE provider
+    #   after you create the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_license_model
+    #   How you subscribe to the SSE provider. Valid values:
+    #
+    #   * `BRING_YOUR_OWN_LICENSE` – You have an agreement directly with the
+    #     SSE provider. This is the default.
+    #
+    #   * `AWS_MARKETPLACE` – You subscribed to the SSE provider through
+    #     Amazon Web Services Marketplace.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] tags
+    #   The tags to apply to the SSE connect.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same client token, the operation returns the result
+    #   of the original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectRequest AWS API Documentation
+    #
+    class CreateSseConnectRequest < Struct.new(
+      :description,
+      :sse_regions,
+      :sse_vendor,
+      :sse_license_model,
+      :dry_run,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect
+    #   Information about the SSE connect.
+    #   @return [Types::SseConnect]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectResponse AWS API Documentation
+    #
+    class CreateSseConnectResponse < Struct.new(
+      :sse_connect)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] transit_gateway_arn
+    #   The ARN of the transit gateway to attach.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] tags
+    #   The tags to apply to the attachment.
+    #   @return [Array<Types::Tag>]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same client token, the operation returns the result
+    #   of the original request instead of creating another resource.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachmentRequest AWS API Documentation
+    #
+    class CreateSseConnectTransitGatewayAttachmentRequest < Struct.new(
+      :sse_connect_id,
+      :transit_gateway_arn,
+      :dry_run,
+      :tags,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachment
+    #   Information about the SSE connect transit gateway attachment.
+    #   @return [Types::SseConnectTransitGatewayAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/CreateSseConnectTransitGatewayAttachmentResponse AWS API Documentation
+    #
+    class CreateSseConnectTransitGatewayAttachmentResponse < Struct.new(
+      :sse_connect_transit_gateway_attachment)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2447,6 +3031,30 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteContextStoreRequest AWS API Documentation
+    #
+    class DeleteContextStoreRequest < Struct.new(
+      :context_store_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store
+    #   Information about the context store.
+    #   @return [Types::ContextStore]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteContextStoreResponse AWS API Documentation
+    #
+    class DeleteContextStoreResponse < Struct.new(
+      :context_store)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] core_network_id
     #   The ID of a core network for the deleted policy.
     #   @return [String]
@@ -2619,6 +3227,30 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScopeRequest AWS API Documentation
+    #
+    class DeleteNetworkScopeRequest < Struct.new(
+      :network_scope_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope
+    #   Information about the network scope.
+    #   @return [Types::NetworkScope]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteNetworkScopeResponse AWS API Documentation
+    #
+    class DeleteNetworkScopeResponse < Struct.new(
+      :network_scope)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] peering_id
     #   The ID of the peering connection to delete.
     #   @return [String]
@@ -2684,6 +3316,70 @@ module Aws::NetworkManager
     #
     class DeleteSiteResponse < Struct.new(
       :site)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect to delete.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectRequest AWS API Documentation
+    #
+    class DeleteSseConnectRequest < Struct.new(
+      :sse_connect_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect
+    #   Information about the SSE connect.
+    #   @return [Types::SseConnect]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectResponse AWS API Documentation
+    #
+    class DeleteSseConnectResponse < Struct.new(
+      :sse_connect)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment to delete.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachmentRequest AWS API Documentation
+    #
+    class DeleteSseConnectTransitGatewayAttachmentRequest < Struct.new(
+      :sse_connect_transit_gateway_attachment_id,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachment
+    #   Information about the SSE connect transit gateway attachment.
+    #   @return [Types::SseConnectTransitGatewayAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DeleteSseConnectTransitGatewayAttachmentResponse AWS API Documentation
+    #
+    class DeleteSseConnectTransitGatewayAttachmentResponse < Struct.new(
+      :sse_connect_transit_gateway_attachment)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2883,6 +3579,36 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] transit_gateway_arn
+    #   The Amazon Resource Name (ARN) of the transit gateway to
+    #   disassociate from the context store.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateContextStoreRequest AWS API Documentation
+    #
+    class DisassociateContextStoreRequest < Struct.new(
+      :context_store_id,
+      :transit_gateway_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store_association
+    #   Information about the context store association.
+    #   @return [Types::ContextStoreAssociation]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateContextStoreResponse AWS API Documentation
+    #
+    class DisassociateContextStoreResponse < Struct.new(
+      :context_store_association)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] global_network_id
     #   The ID of the global network.
     #   @return [String]
@@ -2946,6 +3672,53 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope to disassociate the principal from.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The principal to disassociate.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipalRequest AWS API Documentation
+    #
+    class DisassociateNetworkScopePrincipalRequest < Struct.new(
+      :network_scope_id,
+      :principal)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The principal.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the principal, which is `DISASSOCIATING` while the
+    #   principal is being removed.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the principal, if a reason
+    #   applies. A reason is included only when the removal has already
+    #   started and is blocked by a prerequisite that you must complete.
+    #   @return [Types::NetworkScopePrincipalStateReason]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DisassociateNetworkScopePrincipalResponse AWS API Documentation
+    #
+    class DisassociateNetworkScopePrincipalResponse < Struct.new(
+      :network_scope_id,
+      :principal,
+      :state,
+      :state_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] global_network_id
     #   The ID of the global network.
     #   @return [String]
@@ -2971,6 +3744,20 @@ module Aws::NetworkManager
     #
     class DisassociateTransitGatewayConnectPeerResponse < Struct.new(
       :transit_gateway_connect_peer_association)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # You have the required permissions. You specified the `DryRun`
+    # parameter, so the request didn't run.
+    #
+    # @!attribute [rw] message
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/DryRunOperation AWS API Documentation
+    #
+    class DryRunOperation < Struct.new(
+      :message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3152,6 +3939,83 @@ module Aws::NetworkManager
     class GetConnectionsResponse < Struct.new(
       :connections,
       :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] transit_gateway_arn
+    #   The Amazon Resource Name (ARN) of the transit gateway.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextStoreAssociationRequest AWS API Documentation
+    #
+    class GetContextStoreAssociationRequest < Struct.new(
+      :context_store_id,
+      :transit_gateway_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store_association
+    #   Information about the context store association.
+    #   @return [Types::ContextStoreAssociation]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextStoreAssociationResponse AWS API Documentation
+    #
+    class GetContextStoreAssociationResponse < Struct.new(
+      :context_store_association)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextStoreRequest AWS API Documentation
+    #
+    class GetContextStoreRequest < Struct.new(
+      :context_store_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store
+    #   Information about the context store.
+    #   @return [Types::ContextStore]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextStoreResponse AWS API Documentation
+    #
+    class GetContextStoreResponse < Struct.new(
+      :context_store)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextVersionRequest AWS API Documentation
+    #
+    class GetContextVersionRequest < Struct.new(
+      :context_store_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] version_id
+    #   The current version of the context entries.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetContextVersionResponse AWS API Documentation
+    #
+    class GetContextVersionResponse < Struct.new(
+      :version_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3920,7 +4784,8 @@ module Aws::NetworkManager
     #   @return [String]
     #
     # @!attribute [rw] route_table_timestamp
-    #   The route table creation time.
+    #   The time when Network Manager last collected the routes in the route
+    #   table.
     #   @return [Time]
     #
     # @!attribute [rw] network_routes
@@ -3941,6 +4806,30 @@ module Aws::NetworkManager
       :route_table_timestamp,
       :network_routes,
       :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope to describe.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScopeRequest AWS API Documentation
+    #
+    class GetNetworkScopeRequest < Struct.new(
+      :network_scope_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope
+    #   Information about the network scope.
+    #   @return [Types::NetworkScope]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetNetworkScopeResponse AWS API Documentation
+    #
+    class GetNetworkScopeResponse < Struct.new(
+      :network_scope)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4137,6 +5026,151 @@ module Aws::NetworkManager
     class GetSitesResponse < Struct.new(
       :sites,
       :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] attachment_id
+    #   The ID of the attachment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachmentRequest AWS API Documentation
+    #
+    class GetSseConnectAttachmentRequest < Struct.new(
+      :attachment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_attachment
+    #   Information about the SSE connect core network attachment.
+    #   @return [Types::SseConnectAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectAttachmentResponse AWS API Documentation
+    #
+    class GetSseConnectAttachmentResponse < Struct.new(
+      :sse_connect_attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRequest AWS API Documentation
+    #
+    class GetSseConnectRequest < Struct.new(
+      :sse_connect_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect
+    #   Information about the SSE connect.
+    #   @return [Types::SseConnect]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectResponse AWS API Documentation
+    #
+    class GetSseConnectResponse < Struct.new(
+      :sse_connect)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] region_name
+    #   The Region to return routes for. The Region must be one of the
+    #   Regions of the SSE connect or a Region where the SSE connect has an
+    #   attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @!attribute [rw] destination_filters
+    #   Filters the routes by route destination. A route matches a filter if
+    #   any of its destinations has one of the filter values. If you specify
+    #   more than one filter, a route must match all of them. The following
+    #   filters are supported:
+    #
+    #   * `sse-connect-transit-gateway-attachment-id` – The ID of an SSE
+    #     connect transit gateway attachment.
+    #
+    #   * `sse-connect-core-network-attachment-id` – The ID of an SSE
+    #     connect core network attachment.
+    #
+    #   * `sse-region` – The Region of the SSE provider destination.
+    #
+    #   * `sse-vendor` – The SSE provider of the destination.
+    #
+    #   * `sse-route-type` – The type of SSE provider route, `DEFAULT` or
+    #     `SNAT`.
+    #   @return [Hash<String,Array<String>>]
+    #
+    # @!attribute [rw] exact_cidr_matches
+    #   Returns only the routes whose destination CIDR block exactly matches
+    #   one of these CIDR blocks.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutesRequest AWS API Documentation
+    #
+    class GetSseConnectRoutesRequest < Struct.new(
+      :sse_connect_id,
+      :region_name,
+      :max_results,
+      :next_token,
+      :destination_filters,
+      :exact_cidr_matches)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] routes
+    #   The routes.
+    #   @return [Array<Types::SseConnectRoute>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectRoutesResponse AWS API Documentation
+    #
+    class GetSseConnectRoutesResponse < Struct.new(
+      :routes,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachmentRequest AWS API Documentation
+    #
+    class GetSseConnectTransitGatewayAttachmentRequest < Struct.new(
+      :sse_connect_transit_gateway_attachment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachment
+    #   Information about the SSE connect transit gateway attachment.
+    #   @return [Types::SseConnectTransitGatewayAttachment]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/GetSseConnectTransitGatewayAttachmentResponse AWS API Documentation
+    #
+    class GetSseConnectTransitGatewayAttachmentResponse < Struct.new(
+      :sse_connect_transit_gateway_attachment)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4672,6 +5706,312 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] from_version_id
+    #   The version to return changes from. Specify a version returned by
+    #   `ListContexts`, `GetContextVersion`, or the `ToVersionId` of a
+    #   previous `ListContextChanges` request. If the version is no longer
+    #   available, the request fails, and you must call `ListContexts` to
+    #   get the current context entries.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextChangesRequest AWS API Documentation
+    #
+    class ListContextChangesRequest < Struct.new(
+      :context_store_id,
+      :from_version_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_changes
+    #   The context entries that were added or removed.
+    #   @return [Array<Types::ContextChange>]
+    #
+    # @!attribute [rw] from_version_id
+    #   The version that the changes start from.
+    #   @return [String]
+    #
+    # @!attribute [rw] to_version_id
+    #   The version that the changes bring the context entries up to. To get
+    #   later changes, specify this value as `FromVersionId` in your next
+    #   request. All pages of the same request return the same version.
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextChangesResponse AWS API Documentation
+    #
+    class ListContextChangesResponse < Struct.new(
+      :context_changes,
+      :from_version_id,
+      :to_version_id,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextStoreAssociationsRequest AWS API Documentation
+    #
+    class ListContextStoreAssociationsRequest < Struct.new(
+      :context_store_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store_associations
+    #   The context store associations.
+    #   @return [Array<Types::ContextStoreAssociation>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextStoreAssociationsResponse AWS API Documentation
+    #
+    class ListContextStoreAssociationsResponse < Struct.new(
+      :context_store_associations,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] global_network_id
+    #   The ID of a global network. If you specify this parameter, only the
+    #   context stores in the global network are returned.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextStoresRequest AWS API Documentation
+    #
+    class ListContextStoresRequest < Struct.new(
+      :global_network_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_stores
+    #   The context stores.
+    #   @return [Array<Types::ContextStore>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextStoresResponse AWS API Documentation
+    #
+    class ListContextStoresResponse < Struct.new(
+      :context_stores,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextsRequest AWS API Documentation
+    #
+    class ListContextsRequest < Struct.new(
+      :context_store_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] contexts
+    #   The context entries.
+    #   @return [Array<Types::ContextEntry>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @!attribute [rw] version_id
+    #   The version of the returned context entries. All pages of the same
+    #   request return the same version.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListContextsResponse AWS API Documentation
+    #
+    class ListContextsResponse < Struct.new(
+      :contexts,
+      :next_token,
+      :version_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] core_network_id
+    #   The ID of the core network.
+    #   @return [String]
+    #
+    # @!attribute [rw] edge_location
+    #   The edge location to return routes for.
+    #   @return [String]
+    #
+    # @!attribute [rw] segment_name
+    #   The name of the segment to return routes for. You must specify
+    #   either `SegmentName` or `NetworkFunctionGroupName`, but not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_function_group_name
+    #   The name of the network function group to return routes for. You
+    #   must specify either `SegmentName` or `NetworkFunctionGroupName`, but
+    #   not both.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_version_id
+    #   The ID of the policy version that the dry run was started for.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] exact_cidr_matches
+    #   The Classless Inter-Domain Routing (CIDR) blocks that the routes
+    #   must exactly match. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] longest_prefix_matches
+    #   The CIDR blocks for which to return the most specific route (longest
+    #   prefix match). You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] subnet_of_matches
+    #   The CIDR blocks that the CIDR blocks of the routes must be subnets
+    #   of. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] supernet_of_matches
+    #   The CIDR blocks that the CIDR blocks of the routes must encompass.
+    #   For example, if you specify 10.24.34.0/23, the results include
+    #   10.24.34.0/22. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] prefix_list_ids
+    #   The IDs of the prefix lists that the routes must belong to. You can
+    #   specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] states
+    #   The states of the routes to return. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] types
+    #   The types of the routes to return. You can specify up to 10 values.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] destination_filters
+    #   Filters the routes by destination. Possible values:
+    #   `TRANSIT_GATEWAY_ATTACHMENT_ID`, `RESOURCE_ID`, or `RESOURCE_TYPE`.
+    #   You can specify up to 20 filters, with up to 20 values for each
+    #   filter.
+    #   @return [Hash<String,Array<String>>]
+    #
+    # @!attribute [rw] dry_run_change_states
+    #   The change states that the routes must have. For a description of
+    #   each change state, see `NetworkRoute$DryRunChangeState`.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] is_overlapping_route
+    #   Specifies whether to return only overlapping routes.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutesRequest AWS API Documentation
+    #
+    class ListCoreNetworkDryRunRoutesRequest < Struct.new(
+      :core_network_id,
+      :edge_location,
+      :segment_name,
+      :network_function_group_name,
+      :policy_version_id,
+      :exact_cidr_matches,
+      :longest_prefix_matches,
+      :subnet_of_matches,
+      :supernet_of_matches,
+      :prefix_list_ids,
+      :states,
+      :types,
+      :destination_filters,
+      :dry_run_change_states,
+      :is_overlapping_route,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_routes
+    #   The routes that the policy version produces.
+    #   @return [Array<Types::NetworkRoute>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListCoreNetworkDryRunRoutesResponse AWS API Documentation
+    #
+    class ListCoreNetworkDryRunRoutesResponse < Struct.new(
+      :network_routes,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] core_network_id
     #   The ID of a core network.
     #   @return [String]
@@ -4917,6 +6257,89 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] principals
+    #   The principals to return. Only principals that are associated with
+    #   the network scope are returned, so a page can contain fewer than
+    #   `MaxResults` principals and still include a `NextToken`. You can
+    #   specify from 1 to 100 principals.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return. Valid values are from 1 to
+    #   500.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipalsRequest AWS API Documentation
+    #
+    class ListNetworkScopePrincipalsRequest < Struct.new(
+      :network_scope_id,
+      :principals,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope_principals
+    #   Information about the principals.
+    #   @return [Array<Types::NetworkScopePrincipal>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopePrincipalsResponse AWS API Documentation
+    #
+    class ListNetworkScopePrincipalsResponse < Struct.new(
+      :network_scope_principals,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return. Valid values are from 1 to
+    #   500.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopesRequest AWS API Documentation
+    #
+    class ListNetworkScopesRequest < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scopes
+    #   Information about the network scopes.
+    #   @return [Array<Types::NetworkScopeSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListNetworkScopesResponse AWS API Documentation
+    #
+    class ListNetworkScopesResponse < Struct.new(
+      :network_scopes,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] max_results
     #   The maximum number of results to return.
     #   @return [Integer]
@@ -5005,6 +6428,119 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] sse_vendor
+    #   The SSE provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegionsRequest AWS API Documentation
+    #
+    class ListSSERegionsRequest < Struct.new(
+      :sse_vendor,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] regions
+    #   The Regions where the SSE provider is available.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSSERegionsResponse AWS API Documentation
+    #
+    class ListSSERegionsResponse < Struct.new(
+      :regions,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of an SSE connect. If you specify this parameter, only the
+    #   attachments of this SSE connect are returned.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachmentsRequest AWS API Documentation
+    #
+    class ListSseConnectTransitGatewayAttachmentsRequest < Struct.new(
+      :sse_connect_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_transit_gateway_attachments
+    #   The SSE connect transit gateway attachments.
+    #   @return [Array<Types::SseConnectTransitGatewayAttachment>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectTransitGatewayAttachmentsResponse AWS API Documentation
+    #
+    class ListSseConnectTransitGatewayAttachmentsResponse < Struct.new(
+      :sse_connect_transit_gateway_attachments,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectsRequest AWS API Documentation
+    #
+    class ListSseConnectsRequest < Struct.new(
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connects
+    #   The SSE connects.
+    #   @return [Array<Types::SseConnect>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ListSseConnectsResponse AWS API Documentation
+    #
+    class ListSseConnectsResponse < Struct.new(
+      :sse_connects,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] resource_arn
     #   The Amazon Resource Name (ARN) of the resource.
     #   @return [String]
@@ -5049,6 +6585,25 @@ module Aws::NetworkManager
       :address,
       :latitude,
       :longitude)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Information about a change in multipath resilience.
+    #
+    # @!attribute [rw] mode
+    #   The mode (best-effort/disabled) of multipath resilience.
+    #   @return [String]
+    #
+    # @!attribute [rw] edge_sets
+    #   A set of two edge locations.
+    #   @return [Array<Array<String>>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/MultipathResilienceChangeValues AWS API Documentation
+    #
+    class MultipathResilienceChangeValues < Struct.new(
+      :mode,
+      :edge_sets)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5338,13 +6893,41 @@ module Aws::NetworkManager
     #   @return [String]
     #
     # @!attribute [rw] state
-    #   The route state. The possible values are `active` and `blackhole`.
+    #   The route state. The possible values are `ACTIVE`, `BLACKHOLE`, and
+    #   `PENDING_DEPLOYMENT`.
+    #
+    #   `PENDING_DEPLOYMENT` - The route might not be installed, because
+    #   routing policies or service insertion act on an overlapping CIDR
+    #   block. The route is resolved only after the policy version is
+    #   deployed. Only `ListCoreNetworkDryRunRoutes` returns this value.
     #   @return [String]
     #
     # @!attribute [rw] type
     #   The route type. The possible values are `PROPAGATED`, `STATIC`, and
     #   `SYSTEM`. A `SYSTEM` route is installed by the core network for the
     #   NAT CIDR block of an attachment's NAT rule.
+    #   @return [String]
+    #
+    # @!attribute [rw] is_overlapping_route
+    #   Indicates whether the route overlaps with another route, so that the
+    #   route used to forward traffic can't be determined. Only
+    #   `ListCoreNetworkDryRunRoutes` returns this value.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] dry_run_change_state
+    #   How the route changes when the policy version is applied, compared
+    #   to the current routes of the core network. Only
+    #   `ListCoreNetworkDryRunRoutes` returns this value.
+    #
+    #   Possible values:
+    #
+    #   `ADDED` - The policy version adds the route.
+    #
+    #   `REMOVED` - The policy version removes the route.
+    #
+    #   `UPDATED` - The policy version changes the route.
+    #
+    #   `NO_CHANGES` - The policy version doesn't change the route.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkRoute AWS API Documentation
@@ -5354,7 +6937,9 @@ module Aws::NetworkManager
       :destinations,
       :prefix_list_id,
       :state,
-      :type)
+      :type,
+      :is_overlapping_route,
+      :dry_run_change_state)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5399,6 +6984,258 @@ module Aws::NetworkManager
       :edge_location,
       :resource_type,
       :resource_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a network scope.
+    #
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_scope_arn
+    #   The Amazon Resource Name (ARN) of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] access_mode
+    #   How the network scope admits principals. Each principal must be the
+    #   ID of an AWS account that has the AWS Network Manager service-linked
+    #   role. With `ACCOUNTS`, the account can be any AWS account. With
+    #   `ORGANIZATIONS`, the account that owns the network scope must be the
+    #   management account or a delegated administrator for AWS Network
+    #   Manager in its organization, and each principal must be an active
+    #   member account of that organization. A delegated administrator
+    #   can't add the management account. You choose the access mode when
+    #   you create the network scope, and you can't change it.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_scope_regions
+    #   The AWS Regions that the network scope covers.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] state
+    #   The state of the network scope. The possible values are the
+    #   following:
+    #
+    #   * `PENDING`: The network scope is being created.
+    #
+    #   * `AVAILABLE`: The network scope is ready to use.
+    #
+    #   * `UPDATING`: A change to the Regions of the network scope is being
+    #     applied.
+    #
+    #   * `DELETING`: The network scope is being deleted.
+    #
+    #   * `DELETED`: The network scope is deleted. `GetNetworkScope` and
+    #     `ListNetworkScopes` return it for 2 hours.
+    #
+    #   * `FAILED`: A prerequisite that you must complete blocked the
+    #     creation or the deletion of the network scope. The network scope
+    #     isn't in use, `StateReason` describes what to complete, and
+    #     deleting the network scope is the only way to leave this state. A
+    #     change that's blocked by a prerequisite that you must complete
+    #     leaves the network scope `AVAILABLE` with a `StateReason`. If a
+    #     change fails for another reason, the network scope stays
+    #     `UPDATING` while the change is retried.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the network scope. A `FAILED`
+    #   network scope always has a reason. An `AVAILABLE` network scope has
+    #   a reason when there's a prerequisite that you must complete. For an
+    #   `AVAILABLE` network scope, the reason clears after you resolve the
+    #   cause and the network scope is next checked. A `FAILED` network
+    #   scope keeps its reason until you delete it.
+    #   @return [Types::NetworkScopeStateReason]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the network scope was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkScope AWS API Documentation
+    #
+    class NetworkScope < Struct.new(
+      :network_scope_id,
+      :network_scope_arn,
+      :name,
+      :access_mode,
+      :network_scope_regions,
+      :state,
+      :state_reason,
+      :created_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a principal associated with a network scope.
+    #
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal
+    #   The principal.
+    #   @return [String]
+    #
+    # @!attribute [rw] principal_regions
+    #   The AWS Regions of the network scope. A principal always has all of
+    #   the Regions of the network scope. If the account isn't covered in a
+    #   Region for a reason that you must fix, `StateReason` says so.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] state
+    #   The state of the principal. The possible values are the following:
+    #
+    #   * `ASSOCIATING`: The principal is being associated with the network
+    #     scope.
+    #
+    #   * `ASSOCIATED`: The principal is associated with the network scope.
+    #
+    #   * `FAILED`: The principal isn't covered in any Region of the
+    #     network scope. If you must fix the cause, `StateReason` describes
+    #     it. The association is retried, and the principal becomes
+    #     `ASSOCIATED` when it's covered in at least one Region.
+    #
+    #   * `DISASSOCIATING`: The principal is being disassociated from the
+    #     network scope.
+    #
+    #   * `DISASSOCIATED`: The principal is disassociated from the network
+    #     scope. The network scope then removes the principal, so
+    #     `ListNetworkScopePrincipals` no longer returns it.
+    #
+    #   * `INACTIVE`: The principal no longer qualifies for the network
+    #     scope, because the account left the organization or the network
+    #     scope's owner lost its standing in the organization. The network
+    #     scope keeps the principal but doesn't cover it, and `StateReason`
+    #     describes the cause. The principal returns to `ASSOCIATING` when
+    #     the cause is resolved. This state applies only to network scopes
+    #     with the `ORGANIZATIONS` access mode.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the principal. A reason is
+    #   always returned for a principal in the `INACTIVE` state. For a
+    #   principal in the `FAILED` state, or in the `ASSOCIATED` state when
+    #   it covers only some of the Regions of the network scope, a reason is
+    #   returned when the cause is one that you must fix. A reason is also
+    #   returned for a principal in the `DISASSOCIATING` state when you must
+    #   complete a prerequisite to finish removing it.
+    #   @return [Types::NetworkScopePrincipalStateReason]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkScopePrincipal AWS API Documentation
+    #
+    class NetworkScopePrincipal < Struct.new(
+      :network_scope_id,
+      :principal,
+      :principal_regions,
+      :state,
+      :state_reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains a code and a message that describe why a network scope
+    # principal is in its current state, for example why the account isn't
+    # covered in a Region of the network scope.
+    #
+    # @!attribute [rw] code
+    #   A stable code that identifies why the resource is in its current
+    #   state. Branch on this value rather than on `Message`.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A human-readable description of the reason, including details such
+    #   as the action that was denied, the account, or the Region. Don't
+    #   parse this value to determine state.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkScopePrincipalStateReason AWS API Documentation
+    #
+    class NetworkScopePrincipalStateReason < Struct.new(
+      :code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains a code and a message that describe why a network scope is in
+    # its current state.
+    #
+    # @!attribute [rw] code
+    #   A stable code that identifies why the resource is in its current
+    #   state. Branch on this value rather than on `Message`.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A human-readable description of the reason, including details such
+    #   as the action that was denied, the account, or the Region. Don't
+    #   parse this value to determine state.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkScopeStateReason AWS API Documentation
+    #
+    class NetworkScopeStateReason < Struct.new(
+      :code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a network scope returned by `ListNetworkScopes`.
+    #
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_scope_arn
+    #   The Amazon Resource Name (ARN) of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the network scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] access_mode
+    #   How the network scope admits principals. Each principal must be the
+    #   ID of an AWS account that has the AWS Network Manager service-linked
+    #   role. With `ACCOUNTS`, the account can be any AWS account. With
+    #   `ORGANIZATIONS`, the account that owns the network scope must be the
+    #   management account or a delegated administrator for AWS Network
+    #   Manager in its organization, and each principal must be an active
+    #   member account of that organization. A delegated administrator
+    #   can't add the management account. You choose the access mode when
+    #   you create the network scope, and you can't change it.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the network scope. To see the Regions of the network
+    #   scope, call `GetNetworkScope`.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the network scope, if a reason
+    #   applies.
+    #   @return [Types::NetworkScopeStateReason]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the network scope was created.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/NetworkScopeSummary AWS API Documentation
+    #
+    class NetworkScopeSummary < Struct.new(
+      :network_scope_id,
+      :network_scope_arn,
+      :name,
+      :access_mode,
+      :state,
+      :state_reason,
+      :created_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6423,6 +8260,417 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # Describes an SSE connect, which connects your transit gateways or core
+    # network to an SSE provider.
+    #
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_connect_arn
+    #   The ARN of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_regions
+    #   The Regions where the SSE connect peers with the SSE provider, and
+    #   the peer health in each Region.
+    #   @return [Array<Types::SseConnectSseRegion>]
+    #
+    # @!attribute [rw] attachment_regions
+    #   The Regions where the SSE connect has attachments.
+    #   @return [Array<Types::SseConnectAttachmentRegion>]
+    #
+    # @!attribute [rw] sse_vendor
+    #   The SSE provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the SSE connect. Valid values:
+    #
+    #   * `CREATING` – The SSE connect is being created.
+    #
+    #   * `AVAILABLE` – The SSE connect is available for use.
+    #
+    #   * `UPDATING` – An update is in progress.
+    #
+    #   * `FAILED` – The operation didn't complete.
+    #
+    #   * `DELETING` – The SSE connect is being deleted.
+    #
+    #   * `DELETED` – The SSE connect was deleted.
+    #   @return [String]
+    #
+    # @!attribute [rw] partner_link_status
+    #   The status of the link between the SSE connect and your account with
+    #   the SSE provider. The link status is separate from the state of the
+    #   SSE connect. Link the SSE connect before you add attachments.
+    #
+    #   * `PENDING` – Account linking is in progress.
+    #
+    #   * `LINKED` – Account linking is complete.
+    #
+    #   * `NOT_LINKED` – The SSE connect isn't linked to an account with
+    #     the SSE provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The timestamp when the SSE connect was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp when the SSE connect was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags associated with the SSE connect.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnect AWS API Documentation
+    #
+    class SseConnect < Struct.new(
+      :sse_connect_id,
+      :sse_connect_arn,
+      :description,
+      :sse_regions,
+      :attachment_regions,
+      :sse_vendor,
+      :state,
+      :partner_link_status,
+      :created_at,
+      :updated_at,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an attachment between an SSE connect and a Cloud WAN core
+    # network.
+    #
+    # @!attribute [rw] attachment
+    #   The attachment details.
+    #   @return [Types::Attachment]
+    #
+    # @!attribute [rw] sse_connect_arn
+    #   The ARN of the SSE connect.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectAttachment AWS API Documentation
+    #
+    class SseConnectAttachment < Struct.new(
+      :attachment,
+      :sse_connect_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a Region where an SSE connect has attachments.
+    #
+    # @!attribute [rw] region_name
+    #   The name of the Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectAttachmentRegion AWS API Documentation
+    #
+    class SseConnectAttachmentRegion < Struct.new(
+      :region_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a route of an SSE connect.
+    #
+    # @!attribute [rw] destination_cidr_block
+    #   The destination CIDR block of the route.
+    #   @return [String]
+    #
+    # @!attribute [rw] destinations
+    #   The destinations of the route.
+    #   @return [Array<Types::SseConnectRouteDestination>]
+    #
+    # @!attribute [rw] source
+    #   The source of the traffic that this route applies to. Valid values:
+    #
+    #   * `SSE` – Traffic that the SSE connect receives from the SSE
+    #     provider.
+    #
+    #   * `ATTACHED_NETWORK` – Traffic that the SSE connect receives from an
+    #     attached transit gateway or core network.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectRoute AWS API Documentation
+    #
+    class SseConnectRoute < Struct.new(
+      :destination_cidr_block,
+      :destinations,
+      :source)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a destination of an SSE connect route. Exactly one of the
+    # members is set.
+    #
+    # @!attribute [rw] sse_destination
+    #   The SSE provider destination, if the route points to the SSE
+    #   provider.
+    #   @return [Types::SseRouteSseDestination]
+    #
+    # @!attribute [rw] transit_gateway_destination
+    #   The transit gateway destination, if the route points to an SSE
+    #   connect transit gateway attachment.
+    #   @return [Types::SseRouteTransitGatewayDestination]
+    #
+    # @!attribute [rw] core_network_destination
+    #   The core network destination, if the route points to an SSE connect
+    #   core network attachment.
+    #   @return [Types::SseRouteCoreNetworkDestination]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectRouteDestination AWS API Documentation
+    #
+    class SseConnectRouteDestination < Struct.new(
+      :sse_destination,
+      :transit_gateway_destination,
+      :core_network_destination)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a Region where an SSE connect peers with the SSE provider.
+    #
+    # @!attribute [rw] region_name
+    #   The name of the Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] peer_health_status
+    #   The health of the connection between the SSE connect and the SSE
+    #   provider in the Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectSseRegion AWS API Documentation
+    #
+    class SseConnectSseRegion < Struct.new(
+      :region_name,
+      :peer_health_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an attachment between an SSE connect and a transit gateway.
+    #
+    # @!attribute [rw] sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_connect_transit_gateway_attachment_arn
+    #   The ARN of the SSE connect transit gateway attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_account_id
+    #   The ID of the account that owns the attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] transit_gateway_arn
+    #   The ARN of the transit gateway.
+    #   @return [String]
+    #
+    # @!attribute [rw] transit_gateway_attachment_id
+    #   The ID of the underlying transit gateway attachment. Use this ID to
+    #   accept or reject the attachment and to configure transit gateway
+    #   route table association and propagation.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the attachment. Valid values:
+    #
+    #   * `CREATING` – The attachment is being created.
+    #
+    #   * `PENDING_ATTACHMENT_ACCEPTANCE` – The transit gateway owner must
+    #     accept the attachment.
+    #
+    #   * `AVAILABLE` – The attachment is available for routing.
+    #
+    #   * `UPDATING` – An update is in progress.
+    #
+    #   * `FAILED` – The attachment couldn't be created or updated.
+    #
+    #   * `REJECTED` – The transit gateway owner rejected the attachment.
+    #
+    #   * `DELETING` – The attachment is being deleted.
+    #
+    #   * `DELETED` – The attachment was deleted.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the current state of the attachment, if available.
+    #   @return [Types::SseConnectTransitGatewayAttachmentStateReason]
+    #
+    # @!attribute [rw] created_at
+    #   The timestamp when the attachment was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp when the attachment was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags associated with the attachment.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectTransitGatewayAttachment AWS API Documentation
+    #
+    class SseConnectTransitGatewayAttachment < Struct.new(
+      :sse_connect_transit_gateway_attachment_id,
+      :sse_connect_transit_gateway_attachment_arn,
+      :sse_connect_id,
+      :owner_account_id,
+      :transit_gateway_arn,
+      :transit_gateway_attachment_id,
+      :state,
+      :state_reason,
+      :created_at,
+      :updated_at,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes the reason for the state of an SSE connect transit gateway
+    # attachment.
+    #
+    # @!attribute [rw] code
+    #   The reason code. `TRANSIT_GATEWAY_OWNER_REJECTED` means that the
+    #   transit gateway owner rejected the attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A message that describes the reason for the state.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseConnectTransitGatewayAttachmentStateReason AWS API Documentation
+    #
+    class SseConnectTransitGatewayAttachmentStateReason < Struct.new(
+      :code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a core network route destination.
+    #
+    # @!attribute [rw] sse_connect_core_network_attachment_id
+    #   The ID of the SSE connect core network attachment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseRouteCoreNetworkDestination AWS API Documentation
+    #
+    class SseRouteCoreNetworkDestination < Struct.new(
+      :sse_connect_core_network_attachment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an SSE provider route destination.
+    #
+    # @!attribute [rw] sse_region
+    #   The Region of the SSE provider destination.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_vendor
+    #   The SSE provider.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_route_type
+    #   The type of SSE provider route. Valid values:
+    #
+    #   * `DEFAULT` – A default route that sends traffic from your network
+    #     to the SSE provider.
+    #
+    #   * `SNAT` – A route for the source NAT (SNAT) prefixes that the SSE
+    #     provider assigned to your account.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseRouteSseDestination AWS API Documentation
+    #
+    class SseRouteSseDestination < Struct.new(
+      :sse_region,
+      :sse_vendor,
+      :sse_route_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes a transit gateway route destination.
+    #
+    # @!attribute [rw] sse_connect_transit_gateway_attachment_id
+    #   The ID of the SSE connect transit gateway attachment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/SseRouteTransitGatewayDestination AWS API Documentation
+    #
+    class SseRouteTransitGatewayDestination < Struct.new(
+      :sse_connect_transit_gateway_attachment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] core_network_id
+    #   The ID of the core network.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_version_id
+    #   The ID of the policy version for which to start the dry run.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If a dry run is already in the `PENDING`
+    #   state for the policy version, the service returns the current
+    #   `DryRunState` of that dry run and doesn't start another dry run.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRunRequest AWS API Documentation
+    #
+    class StartCoreNetworkPolicyDryRunRequest < Struct.new(
+      :core_network_id,
+      :policy_version_id,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] core_network_id
+    #   The ID of the core network.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_version_id
+    #   The ID of the policy version.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] dry_run_state
+    #   The state of the dry run.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/StartCoreNetworkPolicyDryRunResponse AWS API Documentation
+    #
+    class StartCoreNetworkPolicyDryRunResponse < Struct.new(
+      :core_network_id,
+      :policy_version_id,
+      :dry_run_state)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] action
     #   The action to take for the update request. This can be either
     #   `ENABLE` or `DISABLE`.
@@ -6835,6 +9083,38 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] context_store_id
+    #   The ID of the context store.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The new description of the context store.
+    #
+    #   Constraints: Maximum length of 256 characters. Only printable ASCII
+    #   characters are allowed.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateContextStoreRequest AWS API Documentation
+    #
+    class UpdateContextStoreRequest < Struct.new(
+      :context_store_id,
+      :description)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] context_store
+    #   Information about the context store.
+    #   @return [Types::ContextStore]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateContextStoreResponse AWS API Documentation
+    #
+    class UpdateContextStoreResponse < Struct.new(
+      :context_store)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] core_network_id
     #   The ID of a core network.
     #   @return [String]
@@ -7101,6 +9381,46 @@ module Aws::NetworkManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] network_scope_id
+    #   The ID of the network scope to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The new name of the network scope. The name can be up to 128
+    #   characters long and can contain letters, numbers, and spaces, as
+    #   well as the following characters: . \_ : / + = @ -. If you omit this
+    #   parameter, the name is unchanged.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_scope_regions
+    #   The complete set of AWS Regions for the network scope. The Regions
+    #   that you specify replace the existing Regions of the network scope.
+    #   Each Region must be one where AWS Ops Agent for networking is
+    #   available. If you omit this parameter, the Regions are unchanged.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScopeRequest AWS API Documentation
+    #
+    class UpdateNetworkScopeRequest < Struct.new(
+      :network_scope_id,
+      :name,
+      :network_scope_regions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_scope
+    #   Information about the network scope.
+    #   @return [Types::NetworkScope]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateNetworkScopeResponse AWS API Documentation
+    #
+    class UpdateNetworkScopeResponse < Struct.new(
+      :network_scope)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] global_network_id
     #   The ID of the global network.
     #   @return [String]
@@ -7144,6 +9464,53 @@ module Aws::NetworkManager
     #
     class UpdateSiteResponse < Struct.new(
       :site)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect_id
+    #   The ID of the SSE connect to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] sse_regions
+    #   The complete list of Regions where the SSE connect peers with the
+    #   SSE provider. This list replaces the current Regions. You must
+    #   specify at least two Regions, and the SSE provider must be available
+    #   in each Region. If you omit this parameter, the Regions are
+    #   unchanged.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] description
+    #   The new description of the SSE connect. If you omit this parameter,
+    #   the description is unchanged.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnectRequest AWS API Documentation
+    #
+    class UpdateSseConnectRequest < Struct.new(
+      :sse_connect_id,
+      :sse_regions,
+      :description,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] sse_connect
+    #   Information about the SSE connect.
+    #   @return [Types::SseConnect]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/UpdateSseConnectResponse AWS API Documentation
+    #
+    class UpdateSseConnectResponse < Struct.new(
+      :sse_connect)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7200,12 +9567,22 @@ module Aws::NetworkManager
     #   The fields that caused the error, if applicable.
     #   @return [Array<Types::ValidationExceptionField>]
     #
+    # @!attribute [rw] reason_code
+    #   A prerequisite that you must complete before you retry the request.
+    #   Only the network scope operations return this value. Branch on this
+    #   value rather than on `Message`. These are the same codes that a
+    #   network scope and a network scope principal carry in `StateReason`,
+    #   so a prerequisite that is missing when you make the request and one
+    #   that is found to be missing later are reported the same way.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/networkmanager-2019-07-05/ValidationException AWS API Documentation
     #
     class ValidationException < Struct.new(
       :message,
       :reason,
-      :fields)
+      :fields,
+      :reason_code)
       SENSITIVE = []
       include Aws::Structure
     end

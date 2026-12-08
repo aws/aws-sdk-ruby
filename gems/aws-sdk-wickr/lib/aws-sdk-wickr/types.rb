@@ -97,7 +97,7 @@ module Aws::Wickr
       :network_id,
       :users,
       :client_token)
-      SENSITIVE = []
+      SENSITIVE = [:client_token]
       include Aws::Structure
     end
 
@@ -209,7 +209,7 @@ module Aws::Wickr
       :network_id,
       :user_ids,
       :client_token)
-      SENSITIVE = []
+      SENSITIVE = [:client_token]
       include Aws::Structure
     end
 
@@ -300,7 +300,7 @@ module Aws::Wickr
       :network_id,
       :unames,
       :client_token)
-      SENSITIVE = []
+      SENSITIVE = [:client_token]
       include Aws::Structure
     end
 
@@ -351,7 +351,7 @@ module Aws::Wickr
       :network_id,
       :user_ids,
       :client_token)
-      SENSITIVE = []
+      SENSITIVE = [:client_token]
       include Aws::Structure
     end
 
@@ -407,7 +407,7 @@ module Aws::Wickr
       :user_id,
       :app_ids,
       :client_token)
-      SENSITIVE = []
+      SENSITIVE = [:client_token]
       include Aws::Structure
     end
 
@@ -464,7 +464,7 @@ module Aws::Wickr
       :suspend,
       :user_ids,
       :client_token)
-      SENSITIVE = []
+      SENSITIVE = [:client_token]
       include Aws::Structure
     end
 
@@ -867,10 +867,25 @@ module Aws::Wickr
     #   network starts with premium features for a limited trial period.
     #   @return [Boolean]
     #
+    # @!attribute [rw] client_token
+    #   A unique token used to make CreateNetwork idempotent. Requests using
+    #   the same token and identical parameters return the original result
+    #   for eight hours; reusing the token with different parameters returns
+    #   a validation error.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
     # @!attribute [rw] encryption_key_arn
     #   The ARN of the Amazon Web Services KMS customer managed key to use
     #   for encrypting sensitive data in the network.
     #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tag key-value pairs to apply to the network when it is created.
+    #   If you don't specify tags, the network is created without any.
+    #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/CreateNetworkRequest AWS API Documentation
     #
@@ -878,8 +893,10 @@ module Aws::Wickr
       :network_name,
       :access_level,
       :enable_premium_free_trial,
-      :encryption_key_arn)
-      SENSITIVE = []
+      :client_token,
+      :encryption_key_arn,
+      :tags)
+      SENSITIVE = [:client_token]
       include Aws::Structure
     end
 
@@ -934,7 +951,7 @@ module Aws::Wickr
       :name,
       :security_group_settings,
       :client_token)
-      SENSITIVE = []
+      SENSITIVE = [:client_token]
       include Aws::Structure
     end
 
@@ -1024,7 +1041,7 @@ module Aws::Wickr
     class DeleteNetworkRequest < Struct.new(
       :network_id,
       :client_token)
-      SENSITIVE = []
+      SENSITIVE = [:client_token]
       include Aws::Structure
     end
 
@@ -1360,6 +1377,10 @@ module Aws::Wickr
     #   encrypting sensitive data in the network.
     #   @return [String]
     #
+    # @!attribute [rw] tags
+    #   The tag key-value pairs associated with the network.
+    #   @return [Hash<String,String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetNetworkResponse AWS API Documentation
     #
     class GetNetworkResponse < Struct.new(
@@ -1371,7 +1392,8 @@ module Aws::Wickr
       :standing,
       :free_trial_expiration,
       :migration_state,
-      :encryption_key_arn)
+      :encryption_key_arn,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1407,37 +1429,57 @@ module Aws::Wickr
     #   @return [String]
     #
     # @!attribute [rw] client_id
-    #   The OAuth client ID for retrieving access tokens (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The OAuth client ID for retrieving access tokens
+    #   (optional).
     #   @return [String]
     #
     # @!attribute [rw] code
-    #   The authorization code for retrieving access tokens (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The authorization code for retrieving access tokens
+    #   (optional).
     #   @return [String]
     #
     # @!attribute [rw] grant_type
-    #   The OAuth grant type for retrieving access tokens (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The OAuth grant type for retrieving access tokens
+    #   (optional).
     #   @return [String]
     #
     # @!attribute [rw] redirect_uri
-    #   The redirect URI for the OAuth flow (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The redirect URI for the OAuth flow (optional).
     #   @return [String]
     #
     # @!attribute [rw] url
-    #   The URL for the OIDC provider (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The URL for the OIDC provider (optional).
     #   @return [String]
     #
     # @!attribute [rw] client_secret
-    #   The OAuth client secret for retrieving access tokens (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The OAuth client secret for retrieving access tokens
+    #   (optional).
     #   @return [String]
     #
     # @!attribute [rw] code_verifier
-    #   The PKCE code verifier for enhanced security in the OAuth flow
-    #   (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The PKCE code verifier for enhanced security in the
+    #   OAuth flow (optional).
     #   @return [String]
     #
     # @!attribute [rw] certificate
-    #   The CA certificate for secure communication with the OIDC provider
-    #   (optional).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not send OIDC token exchange data through `GetOidcInfo` query
+    #   parameters. The CA certificate for secure communication with the
+    #   OIDC provider (optional).
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetOidcInfoRequest AWS API Documentation
@@ -1462,9 +1504,11 @@ module Aws::Wickr
     #   @return [Types::OidcConfigInfo]
     #
     # @!attribute [rw] token_info
-    #   OAuth token information including access token, refresh token, and
-    #   expiration details (only present if token parameters were provided
-    #   in the request).
+    #   Deprecated. This member is retained only for backward compatibility.
+    #   Do not use `GetOidcInfo` for OIDC token exchange. OAuth token
+    #   information including access token, refresh token, and expiration
+    #   details (only present if token parameters were provided in the
+    #   request).
     #   @return [Types::OidcTokenInfo]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetOidcInfoResponse AWS API Documentation
@@ -1544,6 +1588,43 @@ module Aws::Wickr
     #
     class GetSecurityGroupResponse < Struct.new(
       :security_group)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_id
+    #   The ID of the Wickr network for which to retrieve serverless data
+    #   retention resources.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetServerlessDataRetentionResourcesRequest AWS API Documentation
+    #
+    class GetServerlessDataRetentionResourcesRequest < Struct.new(
+      :network_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] s3_bucket_name
+    #   The name of the Amazon S3 bucket where retained data is stored.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_arn
+    #   The ARN of the Amazon Web Services KMS key used to encrypt retained
+    #   data.
+    #   @return [String]
+    #
+    # @!attribute [rw] password_recovery_kms_key_arn
+    #   The ARN of the Amazon Web Services KMS key used for password
+    #   recovery.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/GetServerlessDataRetentionResourcesResponse AWS API Documentation
+    #
+    class GetServerlessDataRetentionResourcesResponse < Struct.new(
+      :s3_bucket_name,
+      :kms_key_arn,
+      :password_recovery_kms_key_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2189,6 +2270,32 @@ module Aws::Wickr
       include Aws::Structure
     end
 
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the network whose tags you want to
+    #   list. For example,
+    #   `arn:aws:wickr:us-east-1:123456789012:network/12345678`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/ListTagsForResourceRequest AWS API Documentation
+    #
+    class ListTagsForResourceRequest < Struct.new(
+      :arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tags
+    #   The tag key-value pairs associated with the network.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/ListTagsForResourceResponse AWS API Documentation
+    #
+    class ListTagsForResourceResponse < Struct.new(
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] network_id
     #   The ID of the Wickr network from which to list users.
     #   @return [String]
@@ -2319,6 +2426,10 @@ module Aws::Wickr
     #   encrypting sensitive data in the network.
     #   @return [String]
     #
+    # @!attribute [rw] tags
+    #   The tag key-value pairs associated with the network.
+    #   @return [Hash<String,String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/Network AWS API Documentation
     #
     class Network < Struct.new(
@@ -2330,7 +2441,8 @@ module Aws::Wickr
       :standing,
       :free_trial_expiration,
       :migration_state,
-      :encryption_key_arn)
+      :encryption_key_arn,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2476,44 +2588,59 @@ module Aws::Wickr
       include Aws::Structure
     end
 
-    # Contains OAuth token information returned from the identity provider,
-    # including access tokens, ID tokens, and PKCE parameters used for
-    # secure authentication.
+    # Deprecated. This shape is retained only for backward compatibility. Do
+    # not use `GetOidcInfo` for OIDC token exchange. Contains OAuth token
+    # information returned from the identity provider, including access
+    # tokens, ID tokens, and PKCE parameters used for secure authentication.
     #
     # @!attribute [rw] code_verifier
-    #   The PKCE (Proof Key for Code Exchange) code verifier, a
+    #   Deprecated as part of `OidcTokenInfo`, which is retained only for
+    #   backward compatibility. Do not use `GetOidcInfo` for OIDC token
+    #   exchange. The PKCE (Proof Key for Code Exchange) code verifier, a
     #   cryptographically random string used to enhance security in the
     #   OAuth flow.
     #   @return [String]
     #
     # @!attribute [rw] code_challenge
-    #   The PKCE code challenge, a transformed version of the code verifier
-    #   sent during the authorization request for verification.
+    #   Deprecated as part of `OidcTokenInfo`, which is retained only for
+    #   backward compatibility. Do not use `GetOidcInfo` for OIDC token
+    #   exchange. The PKCE code challenge, a transformed version of the code
+    #   verifier sent during the authorization request for verification.
     #   @return [String]
     #
     # @!attribute [rw] access_token
-    #   The OAuth access token that can be used to access protected
-    #   resources on behalf of the authenticated user.
+    #   Deprecated as part of `OidcTokenInfo`, which is retained only for
+    #   backward compatibility. Do not use `GetOidcInfo` for OIDC token
+    #   exchange. The OAuth access token that can be used to access
+    #   protected resources on behalf of the authenticated user.
     #   @return [String]
     #
     # @!attribute [rw] id_token
-    #   The OpenID Connect ID token containing user identity information and
-    #   authentication context as a signed JWT.
+    #   Deprecated as part of `OidcTokenInfo`, which is retained only for
+    #   backward compatibility. Do not use `GetOidcInfo` for OIDC token
+    #   exchange. The OpenID Connect ID token containing user identity
+    #   information and authentication context as a signed JWT.
     #   @return [String]
     #
     # @!attribute [rw] refresh_token
-    #   The OAuth refresh token that can be used to obtain new access tokens
-    #   without requiring the user to re-authenticate.
+    #   Deprecated as part of `OidcTokenInfo`, which is retained only for
+    #   backward compatibility. Do not use `GetOidcInfo` for OIDC token
+    #   exchange. The OAuth refresh token that can be used to obtain new
+    #   access tokens without requiring the user to re-authenticate.
     #   @return [String]
     #
     # @!attribute [rw] token_type
-    #   The type of access token issued, typically 'Bearer', which
-    #   indicates how the token should be used in API requests.
+    #   Deprecated as part of `OidcTokenInfo`, which is retained only for
+    #   backward compatibility. Do not use `GetOidcInfo` for OIDC token
+    #   exchange. The type of access token issued, typically 'Bearer',
+    #   which indicates how the token should be used in API requests.
     #   @return [String]
     #
     # @!attribute [rw] expires_in
-    #   The lifetime of the access token in seconds, indicating when the
-    #   token will expire and need to be refreshed.
+    #   Deprecated as part of `OidcTokenInfo`, which is retained only for
+    #   backward compatibility. Do not use `GetOidcInfo` for OIDC token
+    #   exchange. The lifetime of the access token in seconds, indicating
+    #   when the token will expire and need to be refreshed.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/OidcTokenInfo AWS API Documentation
@@ -2583,6 +2710,48 @@ module Aws::Wickr
     class PermittedWickrEnterpriseNetwork < Struct.new(
       :domain,
       :network_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_id
+    #   The ID of the Wickr network for which to configure serverless data
+    #   retention resources.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_bucket_name
+    #   The name of the Amazon S3 bucket where retained data is stored.
+    #   @return [String]
+    #
+    # @!attribute [rw] kms_key_arn
+    #   The ARN of the Amazon Web Services KMS key used to encrypt retained
+    #   data.
+    #   @return [String]
+    #
+    # @!attribute [rw] password_recovery_kms_key_arn
+    #   The optional ARN of the Amazon Web Services KMS key used for
+    #   password recovery of serverless data retention resources.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/PutServerlessDataRetentionResourcesRequest AWS API Documentation
+    #
+    class PutServerlessDataRetentionResourcesRequest < Struct.new(
+      :network_id,
+      :s3_bucket_name,
+      :kms_key_arn,
+      :password_recovery_kms_key_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] message
+    #   A message indicating the result of the operation.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/PutServerlessDataRetentionResourcesResponse AWS API Documentation
+    #
+    class PutServerlessDataRetentionResourcesResponse < Struct.new(
+      :message)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2936,6 +3105,31 @@ module Aws::Wickr
       :client_secret,
       :provider)
       SENSITIVE = [:client_secret]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_id
+    #   The ID of the Wickr network to register for serverless data
+    #   retention.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/RegisterServerlessDataRetentionPortfolioRequest AWS API Documentation
+    #
+    class RegisterServerlessDataRetentionPortfolioRequest < Struct.new(
+      :network_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] portfolio_id
+    #   The ID of the Service Catalog portfolio associated with the network.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/RegisterServerlessDataRetentionPortfolioResponse AWS API Documentation
+    #
+    class RegisterServerlessDataRetentionPortfolioResponse < Struct.new(
+      :portfolio_id)
+      SENSITIVE = []
       include Aws::Structure
     end
 
@@ -3367,6 +3561,80 @@ module Aws::Wickr
       include Aws::Structure
     end
 
+    # @!attribute [rw] network_id
+    #   The ID of the Wickr network for which to start the serverless data
+    #   retention bot device.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StartServerlessDataRetentionBotDeviceRequest AWS API Documentation
+    #
+    class StartServerlessDataRetentionBotDeviceRequest < Struct.new(
+      :network_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] message
+    #   A message indicating the result of the start operation.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StartServerlessDataRetentionBotDeviceResponse AWS API Documentation
+    #
+    class StartServerlessDataRetentionBotDeviceResponse < Struct.new(
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] network_id
+    #   The ID of the Wickr network for which to stop the data retention bot
+    #   device.
+    #   @return [String]
+    #
+    # @!attribute [rw] data_retention_type
+    #   The type of data retention bot device to stop. Valid values are
+    #   serverless or dockerimage.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StopDataRetentionBotDeviceRequest AWS API Documentation
+    #
+    class StopDataRetentionBotDeviceRequest < Struct.new(
+      :network_id,
+      :data_retention_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] message
+    #   A message indicating the result of the stop operation.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/StopDataRetentionBotDeviceResponse AWS API Documentation
+    #
+    class StopDataRetentionBotDeviceResponse < Struct.new(
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the network to tag. For example,
+    #   `arn:aws:wickr:us-east-1:123456789012:network/12345678`.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tag key-value pairs to add or update.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/TagResourceRequest AWS API Documentation
+    #
+    class TagResourceRequest < Struct.new(
+      :arn,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The request was not authenticated or the authentication credentials
     # were invalid. This error occurs when the request lacks valid
     # authentication credentials or the credentials have expired.
@@ -3379,6 +3647,25 @@ module Aws::Wickr
     #
     class UnauthorizedError < Struct.new(
       :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the network from which to remove
+    #   tags. For example,
+    #   `arn:aws:wickr:us-east-1:123456789012:network/12345678`.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_keys
+    #   The tag keys to remove from the network.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/wickr-2024-02-01/UntagResourceRequest AWS API Documentation
+    #
+    class UntagResourceRequest < Struct.new(
+      :arn,
+      :tag_keys)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3526,7 +3813,7 @@ module Aws::Wickr
       :network_name,
       :client_token,
       :encryption_key_arn)
-      SENSITIVE = []
+      SENSITIVE = [:client_token]
       include Aws::Structure
     end
 

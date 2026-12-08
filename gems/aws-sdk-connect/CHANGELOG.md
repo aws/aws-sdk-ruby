@@ -1,6 +1,41 @@
 Unreleased Changes
 ------------------
 
+1.306.0 (2026-12-07)
+------------------
+
+* Feature - Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances.
+
+1.305.0 (2026-12-04)
+------------------
+
+* Feature - Updating workspace visibility in docs for end customer workspace launch
+
+1.304.0 (2026-11-30)
+------------------
+
+* Feature - This is the combined reInvent release for Amazon Connect.
+
+1.303.0 (2026-11-19)
+------------------
+
+* Feature - Amazon Connect adds voicemail support, with new reference types, file use case types, contact details, and a voicemail task contact subtype for managing voicemail recordings and transcripts.
+
+1.302.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.301.0 (2026-11-17)
+------------------
+
+* Feature - Evaluation forms can now adapt to each contact. Questions and sections can be shown or hidden, and single-select answers can be set automatically, based on answers to other questions, contact data (Contact Lens categories, sentiment, agent, queue, contact attributes and more).
+
+1.300.0 (2026-11-16)
+------------------
+
+* Feature - Adds the DeleteAllEntitySessions API, which signs a user out of all of their active sessions in an Amazon Connect instance.
+
 1.299.0 (2026-11-12)
 ------------------
 

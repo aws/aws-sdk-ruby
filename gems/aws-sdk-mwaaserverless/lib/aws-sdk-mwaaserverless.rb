@@ -55,7 +55,7 @@ module Aws::MWAAServerless
   autoload :EndpointProvider, 'aws-sdk-mwaaserverless/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-mwaaserverless/endpoints'
 
-  GEM_VERSION = '1.23.0'
+  GEM_VERSION = '1.27.0'
 
 end
 

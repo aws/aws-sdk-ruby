@@ -516,9 +516,9 @@ module Aws::Glue
     #
     # @return [Types::AssociateGlossaryTermsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::AssociateGlossaryTermsResponse#asset_identifier #asset_identifier} => String
+    #   * {Types::AssociateGlossaryTermsResponse#asset_id #asset_id} => String
     #   * {Types::AssociateGlossaryTermsResponse#iterable_form_name #iterable_form_name} => String
-    #   * {Types::AssociateGlossaryTermsResponse#item_identifier #item_identifier} => String
+    #   * {Types::AssociateGlossaryTermsResponse#item_id #item_id} => String
     #   * {Types::AssociateGlossaryTermsResponse#glossary_terms #glossary_terms} => Array&lt;String&gt;
     #
     # @example Request syntax with placeholder values
@@ -533,9 +533,9 @@ module Aws::Glue
     #
     # @example Response structure
     #
-    #   resp.asset_identifier #=> String
+    #   resp.asset_id #=> String
     #   resp.iterable_form_name #=> String
-    #   resp.item_identifier #=> String
+    #   resp.item_id #=> String
     #   resp.glossary_terms #=> Array
     #   resp.glossary_terms[0] #=> String
     #
@@ -983,6 +983,8 @@ module Aws::Glue
     #   resp.crawlers[0].targets.hudi_targets[0].exclusions #=> Array
     #   resp.crawlers[0].targets.hudi_targets[0].exclusions[0] #=> String
     #   resp.crawlers[0].targets.hudi_targets[0].maximum_traversal_depth #=> Integer
+    #   resp.crawlers[0].targets.lineage_targets #=> Array
+    #   resp.crawlers[0].targets.lineage_targets[0].connection_name #=> String
     #   resp.crawlers[0].database_name #=> String
     #   resp.crawlers[0].description #=> String
     #   resp.crawlers[0].classifiers #=> Array
@@ -1392,7 +1394,7 @@ module Aws::Glue
     #   resp.dev_endpoints[0].zeppelin_remote_spark_interpreter_port #=> Integer
     #   resp.dev_endpoints[0].public_address #=> String
     #   resp.dev_endpoints[0].status #=> String
-    #   resp.dev_endpoints[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.dev_endpoints[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.dev_endpoints[0].glue_version #=> String
     #   resp.dev_endpoints[0].number_of_workers #=> Integer
     #   resp.dev_endpoints[0].number_of_nodes #=> Integer
@@ -1880,7 +1882,7 @@ module Aws::Glue
     #   resp.workflows[0].last_run.graph.nodes[0].job_details.job_runs[0].execution_time #=> Integer
     #   resp.workflows[0].last_run.graph.nodes[0].job_details.job_runs[0].timeout #=> Integer
     #   resp.workflows[0].last_run.graph.nodes[0].job_details.job_runs[0].max_capacity #=> Float
-    #   resp.workflows[0].last_run.graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.workflows[0].last_run.graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.workflows[0].last_run.graph.nodes[0].job_details.job_runs[0].number_of_workers #=> Integer
     #   resp.workflows[0].last_run.graph.nodes[0].job_details.job_runs[0].security_configuration #=> String
     #   resp.workflows[0].last_run.graph.nodes[0].job_details.job_runs[0].log_group_name #=> String
@@ -1954,7 +1956,7 @@ module Aws::Glue
     #   resp.workflows[0].graph.nodes[0].job_details.job_runs[0].execution_time #=> Integer
     #   resp.workflows[0].graph.nodes[0].job_details.job_runs[0].timeout #=> Integer
     #   resp.workflows[0].graph.nodes[0].job_details.job_runs[0].max_capacity #=> Float
-    #   resp.workflows[0].graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.workflows[0].graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.workflows[0].graph.nodes[0].job_details.job_runs[0].number_of_workers #=> Integer
     #   resp.workflows[0].graph.nodes[0].job_details.job_runs[0].security_configuration #=> String
     #   resp.workflows[0].graph.nodes[0].job_details.job_runs[0].log_group_name #=> String
@@ -2413,6 +2415,33 @@ module Aws::Glue
     #         identifier: "FederationIdentifier",
     #         connection_name: "NameString",
     #         connection_type: "NameString",
+    #         sync_configuration: {
+    #           role_arn: "IAMRoleArn", # required
+    #           assets_sync_configuration: {
+    #             status: "ENABLED", # required, accepts ENABLED, DISABLED
+    #             refresh_interval_minutes: 1,
+    #             managed_crawler_details: {
+    #               crawler_arn: "ResourceArnString",
+    #               status: "PROVISIONING", # required, accepts PROVISIONING, PROVISIONED, FAILED
+    #               error: {
+    #                 error_code: "NameString",
+    #                 error_message: "DescriptionString",
+    #               },
+    #             },
+    #           },
+    #           lineage_sync_configuration: {
+    #             status: "ENABLED", # required, accepts ENABLED, DISABLED
+    #             refresh_interval_minutes: 1,
+    #             managed_crawler_details: {
+    #               crawler_arn: "ResourceArnString",
+    #               status: "PROVISIONING", # required, accepts PROVISIONING, PROVISIONED, FAILED
+    #               error: {
+    #                 error_code: "NameString",
+    #                 error_message: "DescriptionString",
+    #               },
+    #             },
+    #           },
+    #         },
     #       },
     #       parameters: {
     #         "KeyString" => "ParametersMapValue",
@@ -2641,7 +2670,7 @@ module Aws::Glue
     #       authentication_configuration: {
     #         authentication_type: "BASIC", # accepts BASIC, OAUTH2, CUSTOM, IAM
     #         o_auth_2_properties: {
-    #           o_auth_2_grant_type: "AUTHORIZATION_CODE", # accepts AUTHORIZATION_CODE, CLIENT_CREDENTIALS, JWT_BEARER, REFRESH_TOKEN
+    #           o_auth_2_grant_type: "AUTHORIZATION_CODE", # accepts AUTHORIZATION_CODE, CLIENT_CREDENTIALS, JWT_BEARER, REFRESH_TOKEN, TOKEN_EXCHANGE
     #           o_auth_2_client_application: {
     #             user_managed_client_application_client_id: "UserManagedClientApplicationClientId",
     #             aws_managed_client_application_reference: "AWSManagedClientApplicationReference",
@@ -2663,6 +2692,11 @@ module Aws::Glue
     #         },
     #         secret_arn: "SecretArn",
     #         kms_key_arn: "KmsKeyArn",
+    #         credential_broker_properties: {
+    #           credential_provider_arn: "CredentialProviderArn",
+    #           o_auth_2_grant_type: "AUTHORIZATION_CODE", # accepts AUTHORIZATION_CODE, CLIENT_CREDENTIALS, JWT_BEARER, REFRESH_TOKEN, TOKEN_EXCHANGE
+    #           scopes: ["ScopeValue"],
+    #         },
     #         basic_authentication_credentials: {
     #           username: "Username",
     #           password: "Password",
@@ -2845,6 +2879,11 @@ module Aws::Glue
     #           connection_name: "ConnectionName",
     #           exclusions: ["Path"],
     #           maximum_traversal_depth: 1,
+    #         },
+    #       ],
+    #       lineage_targets: [
+    #         {
+    #           connection_name: "ConnectionName", # required
     #         },
     #       ],
     #     },
@@ -3461,7 +3500,7 @@ module Aws::Glue
     #     public_key: "GenericString",
     #     public_keys: ["GenericString"],
     #     number_of_nodes: 1,
-    #     worker_type: "Standard", # accepts Standard, G.1X, G.2X, G.4X, G.8X, G.025X, Z.2X, G.12X, G.16X, R.1X, R.2X, R.4X, R.8X
+    #     worker_type: "Standard", # accepts Standard, G.1X, G.2X, G.4X, G.8X, G.025X, Z.2X, G.12X, G.16X, R.1X, R.2X, R.4X, R.8X, G.1X.GRAVITON, G.2X.GRAVITON, G.4X.GRAVITON, G.8X.GRAVITON, G.12X.GRAVITON, G.16X.GRAVITON, R.1X.GRAVITON, R.2X.GRAVITON, R.4X.GRAVITON, R.8X.GRAVITON
     #     glue_version: "GlueVersionString",
     #     number_of_workers: 1,
     #     extra_python_libs_s3_path: "GenericString",
@@ -3486,7 +3525,7 @@ module Aws::Glue
     #   resp.yarn_endpoint_address #=> String
     #   resp.zeppelin_remote_spark_interpreter_port #=> Integer
     #   resp.number_of_nodes #=> Integer
-    #   resp.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.glue_version #=> String
     #   resp.number_of_workers #=> Integer
     #   resp.availability_zone #=> String
@@ -3588,8 +3627,8 @@ module Aws::Glue
     #   resp = client.create_glossary_term({
     #     glossary_identifier: "GlossaryId", # required
     #     name: "GlossaryTermName", # required
-    #     short_description: "GlossaryShortDescription",
-    #     long_description: "GlossaryLongDescription",
+    #     short_description: "GlossaryTermShortDescription",
+    #     long_description: "GlossaryTermLongDescription",
     #     client_token: "HashString",
     #   })
     #
@@ -4421,7 +4460,7 @@ module Aws::Glue
     #     role: "RoleString", # required
     #     glue_version: "GlueVersionString",
     #     max_capacity: 1.0,
-    #     worker_type: "Standard", # accepts Standard, G.1X, G.2X, G.4X, G.8X, G.025X, Z.2X, G.12X, G.16X, R.1X, R.2X, R.4X, R.8X
+    #     worker_type: "Standard", # accepts Standard, G.1X, G.2X, G.4X, G.8X, G.025X, Z.2X, G.12X, G.16X, R.1X, R.2X, R.4X, R.8X, G.1X.GRAVITON, G.2X.GRAVITON, G.4X.GRAVITON, G.8X.GRAVITON, G.12X.GRAVITON, G.16X.GRAVITON, R.1X.GRAVITON, R.2X.GRAVITON, R.4X.GRAVITON, R.8X.GRAVITON
     #     number_of_workers: 1,
     #     timeout: 1,
     #     max_retries: 1,
@@ -5074,7 +5113,7 @@ module Aws::Glue
     #     },
     #     max_capacity: 1.0,
     #     number_of_workers: 1,
-    #     worker_type: "Standard", # accepts Standard, G.1X, G.2X, G.4X, G.8X, G.025X, Z.2X, G.12X, G.16X, R.1X, R.2X, R.4X, R.8X
+    #     worker_type: "Standard", # accepts Standard, G.1X, G.2X, G.4X, G.8X, G.025X, Z.2X, G.12X, G.16X, R.1X, R.2X, R.4X, R.8X, G.1X.GRAVITON, G.2X.GRAVITON, G.4X.GRAVITON, G.8X.GRAVITON, G.12X.GRAVITON, G.16X.GRAVITON, R.1X.GRAVITON, R.2X.GRAVITON, R.4X.GRAVITON, R.8X.GRAVITON
     #     security_configuration: "NameString",
     #     glue_version: "GlueVersionString",
     #     tags: {
@@ -5103,7 +5142,7 @@ module Aws::Glue
     #   resp.session.security_configuration #=> String
     #   resp.session.glue_version #=> String
     #   resp.session.number_of_workers #=> Integer
-    #   resp.session.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.session.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.session.completed_on #=> Time
     #   resp.session.execution_time #=> Float
     #   resp.session.dpu_seconds #=> Float
@@ -5719,28 +5758,6 @@ module Aws::Glue
       req.send_request(options)
     end
 
-    # Deletes an asset type from Glue Data Catalog.
-    #
-    # @option params [required, String] :identifier
-    #   The identifier of the asset type to delete.
-    #
-    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
-    #
-    # @example Request syntax with placeholder values
-    #
-    #   resp = client.delete_asset_type({
-    #     identifier: "AssetTypeId", # required
-    #   })
-    #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteAssetType AWS API Documentation
-    #
-    # @overload delete_asset_type(params = {})
-    # @param [Hash] params ({})
-    def delete_asset_type(params = {}, options = {})
-      req = build_request(:delete_asset_type, params)
-      req.send_request(options)
-    end
-
     # Deletes a form attachment from an asset in Glue Data Catalog.
     #
     # @option params [required, String] :asset_identifier
@@ -5761,9 +5778,10 @@ module Aws::Glue
     #
     # @return [Types::DeleteAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::DeleteAttachmentResponse#asset_identifier #asset_identifier} => String
+    #   * {Types::DeleteAttachmentResponse#asset_id #asset_id} => String
     #   * {Types::DeleteAttachmentResponse#iterable_form_name #iterable_form_name} => String
-    #   * {Types::DeleteAttachmentResponse#item_identifier #item_identifier} => String
+    #   * {Types::DeleteAttachmentResponse#item_id #item_id} => String
+    #   * {Types::DeleteAttachmentResponse#attachment_name #attachment_name} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -5776,9 +5794,10 @@ module Aws::Glue
     #
     # @example Response structure
     #
-    #   resp.asset_identifier #=> String
+    #   resp.asset_id #=> String
     #   resp.iterable_form_name #=> String
-    #   resp.item_identifier #=> String
+    #   resp.item_id #=> String
+    #   resp.attachment_name #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/DeleteAttachment AWS API Documentation
     #
@@ -6567,6 +6586,12 @@ module Aws::Glue
     end
 
     # Deletes a specified policy.
+    #
+    # To restrict who can delete the Data Catalog resource policy, use a
+    # `Deny` statement for `glue:DeleteResourcePolicy` in an identity-based
+    # policy or a service control policy (SCP), not in the Data Catalog
+    # resource policy. This prevents a resource policy from blocking its own
+    # removal.
     #
     # @option params [String] :policy_hash_condition
     #   The hash value returned when this policy was set.
@@ -7600,9 +7625,9 @@ module Aws::Glue
     #
     # @return [Types::DisassociateGlossaryTermsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::DisassociateGlossaryTermsResponse#asset_identifier #asset_identifier} => String
+    #   * {Types::DisassociateGlossaryTermsResponse#asset_id #asset_id} => String
     #   * {Types::DisassociateGlossaryTermsResponse#iterable_form_name #iterable_form_name} => String
-    #   * {Types::DisassociateGlossaryTermsResponse#item_identifier #item_identifier} => String
+    #   * {Types::DisassociateGlossaryTermsResponse#item_id #item_id} => String
     #   * {Types::DisassociateGlossaryTermsResponse#glossary_terms #glossary_terms} => Array&lt;String&gt;
     #
     # @example Request syntax with placeholder values
@@ -7617,9 +7642,9 @@ module Aws::Glue
     #
     # @example Response structure
     #
-    #   resp.asset_identifier #=> String
+    #   resp.asset_id #=> String
     #   resp.iterable_form_name #=> String
-    #   resp.item_identifier #=> String
+    #   resp.item_id #=> String
     #   resp.glossary_terms #=> Array
     #   resp.glossary_terms[0] #=> String
     #
@@ -7694,7 +7719,7 @@ module Aws::Glue
     #
     #   * {Types::GetAssetTypeResponse#id #id} => String
     #   * {Types::GetAssetTypeResponse#name #name} => String
-    #   * {Types::GetAssetTypeResponse#forms #forms} => Hash&lt;String,Types::AssetTypeFormReference&gt;
+    #   * {Types::GetAssetTypeResponse#forms #forms} => Hash&lt;String,Types::AssetTypeFormOutput&gt;
     #
     # @example Request syntax with placeholder values
     #
@@ -7707,7 +7732,7 @@ module Aws::Glue
     #   resp.id #=> String
     #   resp.name #=> String
     #   resp.forms #=> Hash
-    #   resp.forms["AssetTypeFormKey"].form_type_identifier #=> String
+    #   resp.forms["AssetTypeFormKey"].form_type_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetAssetType AWS API Documentation
     #
@@ -7888,6 +7913,19 @@ module Aws::Glue
     #   resp.catalog.federated_catalog.identifier #=> String
     #   resp.catalog.federated_catalog.connection_name #=> String
     #   resp.catalog.federated_catalog.connection_type #=> String
+    #   resp.catalog.federated_catalog.sync_configuration.role_arn #=> String
+    #   resp.catalog.federated_catalog.sync_configuration.assets_sync_configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.catalog.federated_catalog.sync_configuration.assets_sync_configuration.refresh_interval_minutes #=> Integer
+    #   resp.catalog.federated_catalog.sync_configuration.assets_sync_configuration.managed_crawler_details.crawler_arn #=> String
+    #   resp.catalog.federated_catalog.sync_configuration.assets_sync_configuration.managed_crawler_details.status #=> String, one of "PROVISIONING", "PROVISIONED", "FAILED"
+    #   resp.catalog.federated_catalog.sync_configuration.assets_sync_configuration.managed_crawler_details.error.error_code #=> String
+    #   resp.catalog.federated_catalog.sync_configuration.assets_sync_configuration.managed_crawler_details.error.error_message #=> String
+    #   resp.catalog.federated_catalog.sync_configuration.lineage_sync_configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.catalog.federated_catalog.sync_configuration.lineage_sync_configuration.refresh_interval_minutes #=> Integer
+    #   resp.catalog.federated_catalog.sync_configuration.lineage_sync_configuration.managed_crawler_details.crawler_arn #=> String
+    #   resp.catalog.federated_catalog.sync_configuration.lineage_sync_configuration.managed_crawler_details.status #=> String, one of "PROVISIONING", "PROVISIONED", "FAILED"
+    #   resp.catalog.federated_catalog.sync_configuration.lineage_sync_configuration.managed_crawler_details.error.error_code #=> String
+    #   resp.catalog.federated_catalog.sync_configuration.lineage_sync_configuration.managed_crawler_details.error.error_message #=> String
     #   resp.catalog.catalog_properties.data_lake_access_properties.data_lake_access #=> Boolean
     #   resp.catalog.catalog_properties.data_lake_access_properties.data_transfer_role #=> String
     #   resp.catalog.catalog_properties.data_lake_access_properties.kms_key #=> String
@@ -7922,6 +7960,30 @@ module Aws::Glue
     # @param [Hash] params ({})
     def get_catalog(params = {}, options = {})
       req = build_request(:get_catalog, params)
+      req.send_request(options)
+    end
+
+    # Retrieves the catalog discovery mode for the Glue Data Catalog in your
+    # account, and any problems with the last change to it.
+    #
+    # @return [Types::GetCatalogDiscoveryOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetCatalogDiscoveryOutput#mode #mode} => String
+    #   * {Types::GetCatalogDiscoveryOutput#errors #errors} => Array&lt;Types::CatalogDiscoveryError&gt;
+    #
+    # @example Response structure
+    #
+    #   resp.mode #=> String, one of "OPTED_IN", "OPTED_OUT"
+    #   resp.errors #=> Array
+    #   resp.errors[0].error_code #=> String
+    #   resp.errors[0].error_message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetCatalogDiscovery AWS API Documentation
+    #
+    # @overload get_catalog_discovery(params = {})
+    # @param [Hash] params ({})
+    def get_catalog_discovery(params = {}, options = {})
+      req = build_request(:get_catalog_discovery, params)
       req.send_request(options)
     end
 
@@ -8024,6 +8086,19 @@ module Aws::Glue
     #   resp.catalog_list[0].federated_catalog.identifier #=> String
     #   resp.catalog_list[0].federated_catalog.connection_name #=> String
     #   resp.catalog_list[0].federated_catalog.connection_type #=> String
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.role_arn #=> String
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.assets_sync_configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.assets_sync_configuration.refresh_interval_minutes #=> Integer
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.assets_sync_configuration.managed_crawler_details.crawler_arn #=> String
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.assets_sync_configuration.managed_crawler_details.status #=> String, one of "PROVISIONING", "PROVISIONED", "FAILED"
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.assets_sync_configuration.managed_crawler_details.error.error_code #=> String
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.assets_sync_configuration.managed_crawler_details.error.error_message #=> String
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.lineage_sync_configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.lineage_sync_configuration.refresh_interval_minutes #=> Integer
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.lineage_sync_configuration.managed_crawler_details.crawler_arn #=> String
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.lineage_sync_configuration.managed_crawler_details.status #=> String, one of "PROVISIONING", "PROVISIONED", "FAILED"
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.lineage_sync_configuration.managed_crawler_details.error.error_code #=> String
+    #   resp.catalog_list[0].federated_catalog.sync_configuration.lineage_sync_configuration.managed_crawler_details.error.error_message #=> String
     #   resp.catalog_list[0].catalog_properties.data_lake_access_properties.data_lake_access #=> Boolean
     #   resp.catalog_list[0].catalog_properties.data_lake_access_properties.data_transfer_role #=> String
     #   resp.catalog_list[0].catalog_properties.data_lake_access_properties.kms_key #=> String
@@ -8591,7 +8666,11 @@ module Aws::Glue
     #   resp.connection.authentication_configuration.authentication_type #=> String, one of "BASIC", "OAUTH2", "CUSTOM", "IAM"
     #   resp.connection.authentication_configuration.secret_arn #=> String
     #   resp.connection.authentication_configuration.kms_key_arn #=> String
-    #   resp.connection.authentication_configuration.o_auth_2_properties.o_auth_2_grant_type #=> String, one of "AUTHORIZATION_CODE", "CLIENT_CREDENTIALS", "JWT_BEARER", "REFRESH_TOKEN"
+    #   resp.connection.authentication_configuration.credential_broker_properties.credential_provider_arn #=> String
+    #   resp.connection.authentication_configuration.credential_broker_properties.o_auth_2_grant_type #=> String, one of "AUTHORIZATION_CODE", "CLIENT_CREDENTIALS", "JWT_BEARER", "REFRESH_TOKEN", "TOKEN_EXCHANGE"
+    #   resp.connection.authentication_configuration.credential_broker_properties.scopes #=> Array
+    #   resp.connection.authentication_configuration.credential_broker_properties.scopes[0] #=> String
+    #   resp.connection.authentication_configuration.o_auth_2_properties.o_auth_2_grant_type #=> String, one of "AUTHORIZATION_CODE", "CLIENT_CREDENTIALS", "JWT_BEARER", "REFRESH_TOKEN", "TOKEN_EXCHANGE"
     #   resp.connection.authentication_configuration.o_auth_2_properties.o_auth_2_client_application.user_managed_client_application_client_id #=> String
     #   resp.connection.authentication_configuration.o_auth_2_properties.o_auth_2_client_application.aws_managed_client_application_reference #=> String
     #   resp.connection.authentication_configuration.o_auth_2_properties.token_url #=> String
@@ -8683,7 +8762,11 @@ module Aws::Glue
     #   resp.connection_list[0].authentication_configuration.authentication_type #=> String, one of "BASIC", "OAUTH2", "CUSTOM", "IAM"
     #   resp.connection_list[0].authentication_configuration.secret_arn #=> String
     #   resp.connection_list[0].authentication_configuration.kms_key_arn #=> String
-    #   resp.connection_list[0].authentication_configuration.o_auth_2_properties.o_auth_2_grant_type #=> String, one of "AUTHORIZATION_CODE", "CLIENT_CREDENTIALS", "JWT_BEARER", "REFRESH_TOKEN"
+    #   resp.connection_list[0].authentication_configuration.credential_broker_properties.credential_provider_arn #=> String
+    #   resp.connection_list[0].authentication_configuration.credential_broker_properties.o_auth_2_grant_type #=> String, one of "AUTHORIZATION_CODE", "CLIENT_CREDENTIALS", "JWT_BEARER", "REFRESH_TOKEN", "TOKEN_EXCHANGE"
+    #   resp.connection_list[0].authentication_configuration.credential_broker_properties.scopes #=> Array
+    #   resp.connection_list[0].authentication_configuration.credential_broker_properties.scopes[0] #=> String
+    #   resp.connection_list[0].authentication_configuration.o_auth_2_properties.o_auth_2_grant_type #=> String, one of "AUTHORIZATION_CODE", "CLIENT_CREDENTIALS", "JWT_BEARER", "REFRESH_TOKEN", "TOKEN_EXCHANGE"
     #   resp.connection_list[0].authentication_configuration.o_auth_2_properties.o_auth_2_client_application.user_managed_client_application_client_id #=> String
     #   resp.connection_list[0].authentication_configuration.o_auth_2_properties.o_auth_2_client_application.aws_managed_client_application_reference #=> String
     #   resp.connection_list[0].authentication_configuration.o_auth_2_properties.token_url #=> String
@@ -8772,6 +8855,8 @@ module Aws::Glue
     #   resp.crawler.targets.hudi_targets[0].exclusions #=> Array
     #   resp.crawler.targets.hudi_targets[0].exclusions[0] #=> String
     #   resp.crawler.targets.hudi_targets[0].maximum_traversal_depth #=> Integer
+    #   resp.crawler.targets.lineage_targets #=> Array
+    #   resp.crawler.targets.lineage_targets[0].connection_name #=> String
     #   resp.crawler.database_name #=> String
     #   resp.crawler.description #=> String
     #   resp.crawler.classifiers #=> Array
@@ -8846,6 +8931,9 @@ module Aws::Glue
     #   resp.crawler_metrics_list[0].tables_created #=> Integer
     #   resp.crawler_metrics_list[0].tables_updated #=> Integer
     #   resp.crawler_metrics_list[0].tables_deleted #=> Integer
+    #   resp.crawler_metrics_list[0].assets_created #=> Integer
+    #   resp.crawler_metrics_list[0].assets_updated #=> Integer
+    #   resp.crawler_metrics_list[0].assets_deleted #=> Integer
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetCrawlerMetrics AWS API Documentation
@@ -8934,6 +9022,8 @@ module Aws::Glue
     #   resp.crawlers[0].targets.hudi_targets[0].exclusions #=> Array
     #   resp.crawlers[0].targets.hudi_targets[0].exclusions[0] #=> String
     #   resp.crawlers[0].targets.hudi_targets[0].maximum_traversal_depth #=> Integer
+    #   resp.crawlers[0].targets.lineage_targets #=> Array
+    #   resp.crawlers[0].targets.lineage_targets[0].connection_name #=> String
     #   resp.crawlers[0].database_name #=> String
     #   resp.crawlers[0].description #=> String
     #   resp.crawlers[0].classifiers #=> Array
@@ -9083,22 +9173,26 @@ module Aws::Glue
     #
     # @return [Types::GetDataCatalogExportConfigurationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::GetDataCatalogExportConfigurationOutput#export_setting #export_setting} => String
-    #   * {Types::GetDataCatalogExportConfigurationOutput#status #status} => String
-    #   * {Types::GetDataCatalogExportConfigurationOutput#encryption_configuration #encryption_configuration} => Types::ExportEncryptionConfiguration
-    #   * {Types::GetDataCatalogExportConfigurationOutput#s3_table_bucket_arn #s3_table_bucket_arn} => String
     #   * {Types::GetDataCatalogExportConfigurationOutput#created_at #created_at} => Time
     #   * {Types::GetDataCatalogExportConfigurationOutput#updated_at #updated_at} => Time
+    #   * {Types::GetDataCatalogExportConfigurationOutput#s3_tables_configuration #s3_tables_configuration} => Types::S3TablesConfigurationResult
+    #   * {Types::GetDataCatalogExportConfigurationOutput#assets #assets} => Types::AssetsExportResult
+    #   * {Types::GetDataCatalogExportConfigurationOutput#lineage #lineage} => Types::LineageExportResult
+    #   * {Types::GetDataCatalogExportConfigurationOutput#data_quality #data_quality} => Types::DataQualityExportResult
     #
     # @example Response structure
     #
-    #   resp.export_setting #=> String, one of "ENABLED", "DISABLED"
-    #   resp.status #=> String, one of "ENABLING", "ENABLED", "DISABLING", "DISABLED", "FAILED"
-    #   resp.encryption_configuration.sse_algorithm #=> String
-    #   resp.encryption_configuration.kms_key_arn #=> String
-    #   resp.s3_table_bucket_arn #=> String
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
+    #   resp.s3_tables_configuration.table_bucket_arn #=> String
+    #   resp.s3_tables_configuration.encryption_configuration.sse_algorithm #=> String
+    #   resp.s3_tables_configuration.encryption_configuration.kms_key_arn #=> String
+    #   resp.assets.s3_tables_export #=> String, one of "ENABLED", "DISABLED"
+    #   resp.assets.s3_tables_export_state.status #=> String, one of "ENABLING", "ENABLED", "DISABLING", "DISABLED", "FAILED"
+    #   resp.lineage.s3_tables_export #=> String, one of "ENABLED", "DISABLED"
+    #   resp.lineage.s3_tables_export_state.status #=> String, one of "ENABLING", "ENABLED", "DISABLING", "DISABLED", "FAILED"
+    #   resp.data_quality.s3_tables_export #=> String, one of "ENABLED", "DISABLED"
+    #   resp.data_quality.s3_tables_export_state.status #=> String, one of "ENABLING", "ENABLED", "DISABLING", "DISABLED", "FAILED"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetDataCatalogExportConfiguration AWS API Documentation
     #
@@ -9955,7 +10049,7 @@ module Aws::Glue
     #   resp.dev_endpoint.zeppelin_remote_spark_interpreter_port #=> Integer
     #   resp.dev_endpoint.public_address #=> String
     #   resp.dev_endpoint.status #=> String
-    #   resp.dev_endpoint.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.dev_endpoint.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.dev_endpoint.glue_version #=> String
     #   resp.dev_endpoint.number_of_workers #=> Integer
     #   resp.dev_endpoint.number_of_nodes #=> Integer
@@ -10026,7 +10120,7 @@ module Aws::Glue
     #   resp.dev_endpoints[0].zeppelin_remote_spark_interpreter_port #=> Integer
     #   resp.dev_endpoints[0].public_address #=> String
     #   resp.dev_endpoints[0].status #=> String
-    #   resp.dev_endpoints[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.dev_endpoints[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.dev_endpoints[0].glue_version #=> String
     #   resp.dev_endpoints[0].number_of_workers #=> Integer
     #   resp.dev_endpoints[0].number_of_nodes #=> Integer
@@ -10146,6 +10240,7 @@ module Aws::Glue
     #   * {Types::GetFormTypeResponse#id #id} => String
     #   * {Types::GetFormTypeResponse#name #name} => String
     #   * {Types::GetFormTypeResponse#schema #schema} => String
+    #   * {Types::GetFormTypeResponse#updated_at #updated_at} => Time
     #
     # @example Request syntax with placeholder values
     #
@@ -10158,6 +10253,7 @@ module Aws::Glue
     #   resp.id #=> String
     #   resp.name #=> String
     #   resp.schema #=> String
+    #   resp.updated_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetFormType AWS API Documentation
     #
@@ -10178,6 +10274,8 @@ module Aws::Glue
     #   * {Types::GetGlossaryResponse#id #id} => String
     #   * {Types::GetGlossaryResponse#name #name} => String
     #   * {Types::GetGlossaryResponse#description #description} => String
+    #   * {Types::GetGlossaryResponse#created_at #created_at} => Time
+    #   * {Types::GetGlossaryResponse#updated_at #updated_at} => Time
     #
     # @example Request syntax with placeholder values
     #
@@ -10190,6 +10288,8 @@ module Aws::Glue
     #   resp.id #=> String
     #   resp.name #=> String
     #   resp.description #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetGlossary AWS API Documentation
     #
@@ -10212,6 +10312,8 @@ module Aws::Glue
     #   * {Types::GetGlossaryTermResponse#name #name} => String
     #   * {Types::GetGlossaryTermResponse#short_description #short_description} => String
     #   * {Types::GetGlossaryTermResponse#long_description #long_description} => String
+    #   * {Types::GetGlossaryTermResponse#created_at #created_at} => Time
+    #   * {Types::GetGlossaryTermResponse#updated_at #updated_at} => Time
     #
     # @example Request syntax with placeholder values
     #
@@ -10226,6 +10328,8 @@ module Aws::Glue
     #   resp.name #=> String
     #   resp.short_description #=> String
     #   resp.long_description #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetGlossaryTerm AWS API Documentation
     #
@@ -10482,7 +10586,7 @@ module Aws::Glue
     #   resp.job_run.execution_time #=> Integer
     #   resp.job_run.timeout #=> Integer
     #   resp.job_run.max_capacity #=> Float
-    #   resp.job_run.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.job_run.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.job_run.number_of_workers #=> Integer
     #   resp.job_run.security_configuration #=> String
     #   resp.job_run.log_group_name #=> String
@@ -10557,7 +10661,7 @@ module Aws::Glue
     #   resp.job_runs[0].execution_time #=> Integer
     #   resp.job_runs[0].timeout #=> Integer
     #   resp.job_runs[0].max_capacity #=> Float
-    #   resp.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.job_runs[0].number_of_workers #=> Integer
     #   resp.job_runs[0].security_configuration #=> String
     #   resp.job_runs[0].log_group_name #=> String
@@ -10656,6 +10760,58 @@ module Aws::Glue
     # @param [Hash] params ({})
     def get_jobs(params = {}, options = {})
       req = build_request(:get_jobs, params)
+      req.send_request(options)
+    end
+
+    # Retrieves a lineage node from the Glue Data Catalog, with the nodes
+    # immediately upstream and downstream of it. A node represents one
+    # dataset or one run in the lineage graph.
+    #
+    # @option params [required, String] :identifier
+    #   The identifier of the lineage node that you want to get. Both a
+    #   lineage node identifier and the `SourceIdentifier` of the lineage node
+    #   are supported.
+    #
+    # @return [Types::GetLineageNodeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetLineageNodeResponse#id #id} => String
+    #   * {Types::GetLineageNodeResponse#type_name #type_name} => String
+    #   * {Types::GetLineageNodeResponse#source_identifier #source_identifier} => String
+    #   * {Types::GetLineageNodeResponse#event_timestamp #event_timestamp} => Time
+    #   * {Types::GetLineageNodeResponse#name #name} => String
+    #   * {Types::GetLineageNodeResponse#description #description} => String
+    #   * {Types::GetLineageNodeResponse#upstream_nodes #upstream_nodes} => Array&lt;Types::LineageNodeReference&gt;
+    #   * {Types::GetLineageNodeResponse#downstream_nodes #downstream_nodes} => Array&lt;Types::LineageNodeReference&gt;
+    #   * {Types::GetLineageNodeResponse#forms_output #forms_output} => Array&lt;Types::LineageForm&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_lineage_node({
+    #     identifier: "LineageNodeIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.id #=> String
+    #   resp.type_name #=> String
+    #   resp.source_identifier #=> String
+    #   resp.event_timestamp #=> Time
+    #   resp.name #=> String
+    #   resp.description #=> String
+    #   resp.upstream_nodes #=> Array
+    #   resp.upstream_nodes[0].id #=> String
+    #   resp.downstream_nodes #=> Array
+    #   resp.downstream_nodes[0].id #=> String
+    #   resp.forms_output #=> Array
+    #   resp.forms_output[0].type_name #=> String
+    #   resp.forms_output[0].content #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetLineageNode AWS API Documentation
+    #
+    # @overload get_lineage_node(params = {})
+    # @param [Hash] params ({})
+    def get_lineage_node(params = {}, options = {})
+      req = build_request(:get_lineage_node, params)
       req.send_request(options)
     end
 
@@ -10880,7 +11036,7 @@ module Aws::Glue
     #   resp.role #=> String
     #   resp.glue_version #=> String
     #   resp.max_capacity #=> Float
-    #   resp.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.number_of_workers #=> Integer
     #   resp.timeout #=> Integer
     #   resp.max_retries #=> Integer
@@ -10990,7 +11146,7 @@ module Aws::Glue
     #   resp.transforms[0].role #=> String
     #   resp.transforms[0].glue_version #=> String
     #   resp.transforms[0].max_capacity #=> Float
-    #   resp.transforms[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.transforms[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.transforms[0].number_of_workers #=> Integer
     #   resp.transforms[0].timeout #=> Integer
     #   resp.transforms[0].max_retries #=> Integer
@@ -12101,7 +12257,7 @@ module Aws::Glue
     #   resp.session.security_configuration #=> String
     #   resp.session.glue_version #=> String
     #   resp.session.number_of_workers #=> Integer
-    #   resp.session.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.session.worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.session.completed_on #=> Time
     #   resp.session.execution_time #=> Float
     #   resp.session.dpu_seconds #=> Float
@@ -12254,6 +12410,48 @@ module Aws::Glue
     # @param [Hash] params ({})
     def get_system_logs_for_session(params = {}, options = {})
       req = build_request(:get_system_logs_for_session, params)
+      req.send_request(options)
+    end
+
+    # Retrieves the status and configuration of a single Glue system table
+    # for the account in the current Region.
+    #
+    # @option params [required, String] :system_table_type
+    #   The type of the system table to retrieve. Valid values are
+    #   `GLUE_JOB_RUNS` and `GLUE_SESSIONS`.
+    #
+    # @return [Types::GetSystemTableResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetSystemTableResponse#system_table_type #system_table_type} => String
+    #   * {Types::GetSystemTableResponse#status #status} => String
+    #   * {Types::GetSystemTableResponse#table_arn #table_arn} => String
+    #   * {Types::GetSystemTableResponse#status_details #status_details} => String
+    #   * {Types::GetSystemTableResponse#encryption_configuration #encryption_configuration} => Types::SystemTableEncryptionConfiguration
+    #   * {Types::GetSystemTableResponse#additional_configuration #additional_configuration} => Hash&lt;String,String&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_system_table({
+    #     system_table_type: "SystemTableType", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.system_table_type #=> String
+    #   resp.status #=> String
+    #   resp.table_arn #=> String
+    #   resp.status_details #=> String
+    #   resp.encryption_configuration.encryption_type #=> String
+    #   resp.encryption_configuration.kms_key_arn #=> String
+    #   resp.additional_configuration #=> Hash
+    #   resp.additional_configuration["ConfigurationKey"] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/GetSystemTable AWS API Documentation
+    #
+    # @overload get_system_table(params = {})
+    # @param [Hash] params ({})
+    def get_system_table(params = {}, options = {})
+      req = build_request(:get_system_table, params)
       req.send_request(options)
     end
 
@@ -14302,7 +14500,7 @@ module Aws::Glue
     #   resp.workflow.last_run.graph.nodes[0].job_details.job_runs[0].execution_time #=> Integer
     #   resp.workflow.last_run.graph.nodes[0].job_details.job_runs[0].timeout #=> Integer
     #   resp.workflow.last_run.graph.nodes[0].job_details.job_runs[0].max_capacity #=> Float
-    #   resp.workflow.last_run.graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.workflow.last_run.graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.workflow.last_run.graph.nodes[0].job_details.job_runs[0].number_of_workers #=> Integer
     #   resp.workflow.last_run.graph.nodes[0].job_details.job_runs[0].security_configuration #=> String
     #   resp.workflow.last_run.graph.nodes[0].job_details.job_runs[0].log_group_name #=> String
@@ -14376,7 +14574,7 @@ module Aws::Glue
     #   resp.workflow.graph.nodes[0].job_details.job_runs[0].execution_time #=> Integer
     #   resp.workflow.graph.nodes[0].job_details.job_runs[0].timeout #=> Integer
     #   resp.workflow.graph.nodes[0].job_details.job_runs[0].max_capacity #=> Float
-    #   resp.workflow.graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.workflow.graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.workflow.graph.nodes[0].job_details.job_runs[0].number_of_workers #=> Integer
     #   resp.workflow.graph.nodes[0].job_details.job_runs[0].security_configuration #=> String
     #   resp.workflow.graph.nodes[0].job_details.job_runs[0].log_group_name #=> String
@@ -14504,7 +14702,7 @@ module Aws::Glue
     #   resp.run.graph.nodes[0].job_details.job_runs[0].execution_time #=> Integer
     #   resp.run.graph.nodes[0].job_details.job_runs[0].timeout #=> Integer
     #   resp.run.graph.nodes[0].job_details.job_runs[0].max_capacity #=> Float
-    #   resp.run.graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.run.graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.run.graph.nodes[0].job_details.job_runs[0].number_of_workers #=> Integer
     #   resp.run.graph.nodes[0].job_details.job_runs[0].security_configuration #=> String
     #   resp.run.graph.nodes[0].job_details.job_runs[0].log_group_name #=> String
@@ -14671,7 +14869,7 @@ module Aws::Glue
     #   resp.runs[0].graph.nodes[0].job_details.job_runs[0].execution_time #=> Integer
     #   resp.runs[0].graph.nodes[0].job_details.job_runs[0].timeout #=> Integer
     #   resp.runs[0].graph.nodes[0].job_details.job_runs[0].max_capacity #=> Float
-    #   resp.runs[0].graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.runs[0].graph.nodes[0].job_details.job_runs[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.runs[0].graph.nodes[0].job_details.job_runs[0].number_of_workers #=> Integer
     #   resp.runs[0].graph.nodes[0].job_details.job_runs[0].security_configuration #=> String
     #   resp.runs[0].graph.nodes[0].job_details.job_runs[0].log_group_name #=> String
@@ -15819,6 +16017,7 @@ module Aws::Glue
     #   resp.items #=> Array
     #   resp.items[0].id #=> String
     #   resp.items[0].name #=> String
+    #   resp.items[0].updated_at #=> Time
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/ListFormTypes AWS API Documentation
@@ -15858,6 +16057,8 @@ module Aws::Glue
     #   resp.items[0].id #=> String
     #   resp.items[0].name #=> String
     #   resp.items[0].description #=> String
+    #   resp.items[0].created_at #=> Time
+    #   resp.items[0].updated_at #=> Time
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/ListGlossaries AWS API Documentation
@@ -15901,6 +16102,8 @@ module Aws::Glue
     #   resp.items[0].id #=> String
     #   resp.items[0].name #=> String
     #   resp.items[0].short_description #=> String
+    #   resp.items[0].created_at #=> Time
+    #   resp.items[0].updated_at #=> Time
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/ListGlossaryTerms AWS API Documentation
@@ -16486,7 +16689,7 @@ module Aws::Glue
     #   resp.sessions[0].security_configuration #=> String
     #   resp.sessions[0].glue_version #=> String
     #   resp.sessions[0].number_of_workers #=> Integer
-    #   resp.sessions[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X"
+    #   resp.sessions[0].worker_type #=> String, one of "Standard", "G.1X", "G.2X", "G.4X", "G.8X", "G.025X", "Z.2X", "G.12X", "G.16X", "R.1X", "R.2X", "R.4X", "R.8X", "G.1X.GRAVITON", "G.2X.GRAVITON", "G.4X.GRAVITON", "G.8X.GRAVITON", "G.12X.GRAVITON", "G.16X.GRAVITON", "R.1X.GRAVITON", "R.2X.GRAVITON", "R.4X.GRAVITON", "R.8X.GRAVITON"
     #   resp.sessions[0].completed_on #=> Time
     #   resp.sessions[0].execution_time #=> Float
     #   resp.sessions[0].dpu_seconds #=> Float
@@ -16856,6 +17059,32 @@ module Aws::Glue
       req.send_request(options)
     end
 
+    # Publishes a lineage event to the Glue Data Catalog. The event
+    # describes a run and the datasets that it reads and writes. Glue uses
+    # the event to build the lineage graph that you retrieve with
+    # `GetLineageNode`.
+    #
+    # @option params [required, String] :event
+    #   The lineage event that you want to post, in OpenLineage format.
+    #   Supported event types are run events and dataset events.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.post_lineage_event({
+    #     event: "LineageEvent", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PostLineageEvent AWS API Documentation
+    #
+    # @overload post_lineage_event(params = {})
+    # @param [Hash] params ({})
+    def post_lineage_event(params = {}, options = {})
+      req = build_request(:post_lineage_event, params)
+      req.send_request(options)
+    end
+
     # <note markdown="1"> This operation is intended for internal use. Do not call it directly.
     #
     #  </note>
@@ -17058,8 +17287,9 @@ module Aws::Glue
     # Creates or updates an asset in Glue Data Catalog. If the asset already
     # exists, this operation updates it; otherwise, a new asset is created.
     #
-    # @option params [required, String] :asset_type_id
-    #   The identifier of the asset type for the asset.
+    # @option params [String] :asset_type_identifier
+    #   The identifier of the asset type for the asset. This field is
+    #   required.
     #
     # @option params [required, String] :identifier
     #   The unique identifier of the asset. If an asset with this identifier
@@ -17071,7 +17301,7 @@ module Aws::Glue
     # @option params [String] :description
     #   The description of the asset.
     #
-    # @option params [required, Hash<String,Types::AssetFormEntry>] :forms
+    # @option params [required, Hash<String,Types::AssetFormInput>] :forms
     #   The forms to set on the asset, keyed by form name. Each entry
     #   specifies the form type and its JSON content.
     #
@@ -17087,19 +17317,20 @@ module Aws::Glue
     #   * {Types::PutAssetResponse#id #id} => String
     #   * {Types::PutAssetResponse#name #name} => String
     #   * {Types::PutAssetResponse#description #description} => String
+    #   * {Types::PutAssetResponse#asset_type_id #asset_type_id} => String
     #   * {Types::PutAssetResponse#created_at #created_at} => Time
     #   * {Types::PutAssetResponse#forms #forms} => Hash&lt;String,Types::AssetFormEntry&gt;
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.put_asset({
-    #     asset_type_id: "AssetTypeId", # required
+    #     asset_type_identifier: "AssetTypeId",
     #     identifier: "AssetId", # required
     #     name: "AssetName", # required
     #     description: "AssetDescription",
     #     forms: { # required
     #       "AssetFormKey" => {
-    #         form_type_id: "FormTypeId",
+    #         form_type_identifier: "FormTypeId",
     #         content: "FormContent",
     #       },
     #     },
@@ -17111,6 +17342,7 @@ module Aws::Glue
     #   resp.id #=> String
     #   resp.name #=> String
     #   resp.description #=> String
+    #   resp.asset_type_id #=> String
     #   resp.created_at #=> Time
     #   resp.forms #=> Hash
     #   resp.forms["AssetFormKey"].form_type_id #=> String
@@ -17122,59 +17354,6 @@ module Aws::Glue
     # @param [Hash] params ({})
     def put_asset(params = {}, options = {})
       req = build_request(:put_asset, params)
-      req.send_request(options)
-    end
-
-    # Creates or updates an asset type in Glue Data Catalog. An asset type
-    # defines the structure of assets by specifying which forms they
-    # include. If an asset type with the given name already exists, it is
-    # updated.
-    #
-    # @option params [required, String] :name
-    #   The name of the asset type.
-    #
-    # @option params [required, Hash<String,Types::AssetTypeFormReference>] :forms
-    #   The forms that make up the asset type, keyed by form name. Each entry
-    #   references the form type that defines the form's schema.
-    #
-    # @option params [String] :client_token
-    #   A unique, case-sensitive identifier that you provide to ensure the
-    #   idempotency of the request.
-    #
-    #   **A suitable default value is auto-generated.** You should normally
-    #   not need to pass this option.**
-    #
-    # @return [Types::PutAssetTypeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
-    #
-    #   * {Types::PutAssetTypeResponse#id #id} => String
-    #   * {Types::PutAssetTypeResponse#name #name} => String
-    #   * {Types::PutAssetTypeResponse#forms #forms} => Hash&lt;String,Types::AssetTypeFormReference&gt;
-    #
-    # @example Request syntax with placeholder values
-    #
-    #   resp = client.put_asset_type({
-    #     name: "AssetTypeName", # required
-    #     forms: { # required
-    #       "AssetTypeFormKey" => {
-    #         form_type_identifier: "FormTypeId", # required
-    #       },
-    #     },
-    #     client_token: "HashString",
-    #   })
-    #
-    # @example Response structure
-    #
-    #   resp.id #=> String
-    #   resp.name #=> String
-    #   resp.forms #=> Hash
-    #   resp.forms["AssetTypeFormKey"].form_type_identifier #=> String
-    #
-    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutAssetType AWS API Documentation
-    #
-    # @overload put_asset_type(params = {})
-    # @param [Hash] params ({})
-    def put_asset_type(params = {}, options = {})
-      req = build_request(:put_asset_type, params)
       req.send_request(options)
     end
 
@@ -17201,8 +17380,9 @@ module Aws::Glue
     #   The JSON content of the form, conforming to the schema of the
     #   specified form type.
     #
-    # @option params [required, String] :form_type_id
-    #   The identifier of the form type for this attachment.
+    # @option params [String] :form_type_identifier
+    #   The identifier of the form type for this attachment. This field is
+    #   required.
     #
     # @option params [String] :client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
@@ -17213,10 +17393,11 @@ module Aws::Glue
     #
     # @return [Types::PutAttachmentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::PutAttachmentResponse#asset_identifier #asset_identifier} => String
+    #   * {Types::PutAttachmentResponse#asset_id #asset_id} => String
     #   * {Types::PutAttachmentResponse#iterable_form_name #iterable_form_name} => String
-    #   * {Types::PutAttachmentResponse#item_identifier #item_identifier} => String
+    #   * {Types::PutAttachmentResponse#item_id #item_id} => String
     #   * {Types::PutAttachmentResponse#attachment_name #attachment_name} => String
+    #   * {Types::PutAttachmentResponse#content #content} => String
     #   * {Types::PutAttachmentResponse#form_type_id #form_type_id} => String
     #
     # @example Request syntax with placeholder values
@@ -17227,16 +17408,17 @@ module Aws::Glue
     #     item_identifier: "ItemIdentifier",
     #     attachment_name: "AttachmentName", # required
     #     content: "FormContent", # required
-    #     form_type_id: "FormTypeId", # required
+    #     form_type_identifier: "FormTypeId",
     #     client_token: "HashString",
     #   })
     #
     # @example Response structure
     #
-    #   resp.asset_identifier #=> String
+    #   resp.asset_id #=> String
     #   resp.iterable_form_name #=> String
-    #   resp.item_identifier #=> String
+    #   resp.item_id #=> String
     #   resp.attachment_name #=> String
+    #   resp.content #=> String
     #   resp.form_type_id #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutAttachment AWS API Documentation
@@ -17245,6 +17427,46 @@ module Aws::Glue
     # @param [Hash] params ({})
     def put_attachment(params = {}, options = {})
       req = build_request(:put_attachment, params)
+      req.send_request(options)
+    end
+
+    # Turns business context and search on or off for the Glue Data Catalog
+    # in your account. Set `Mode` to `OPTED_IN` to turn it on, or to
+    # `OPTED_OUT` to turn it off.
+    #
+    # A call with the mode that is already set has no effect, unless the
+    # last change failed. In that case the call runs the change again. If an
+    # earlier change is still in progress, the call fails with a
+    # `ConflictException`.
+    #
+    # @option params [String] :mode
+    #   The catalog discovery mode to set. Valid values are `OPTED_IN` and
+    #   `OPTED_OUT`. This field is required.
+    #
+    # @return [Types::PutCatalogDiscoveryOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutCatalogDiscoveryOutput#mode #mode} => String
+    #   * {Types::PutCatalogDiscoveryOutput#errors #errors} => Array&lt;Types::CatalogDiscoveryError&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_catalog_discovery({
+    #     mode: "OPTED_IN", # accepts OPTED_IN, OPTED_OUT
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.mode #=> String, one of "OPTED_IN", "OPTED_OUT"
+    #   resp.errors #=> Array
+    #   resp.errors[0].error_code #=> String
+    #   resp.errors[0].error_message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutCatalogDiscovery AWS API Documentation
+    #
+    # @overload put_catalog_discovery(params = {})
+    # @param [Hash] params ({})
+    def put_catalog_discovery(params = {}, options = {})
+      req = build_request(:put_catalog_discovery, params)
       req.send_request(options)
     end
 
@@ -17292,15 +17514,6 @@ module Aws::Glue
     # Use this operation to enable or disable the export of catalog metadata
     # to S3 Tables.
     #
-    # @option params [required, String] :export_setting
-    #   The export setting for the data catalog. Specify `ENABLED` to start
-    #   exporting catalog metadata to S3 Tables, or `DISABLED` to stop
-    #   exporting. This field is required.
-    #
-    # @option params [Types::ExportEncryptionConfiguration] :encryption_configuration
-    #   The encryption configuration for the exported data. If not specified,
-    #   the default encryption settings are used.
-    #
     # @option params [String] :client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
     #   idempotency of the request.
@@ -17308,27 +17521,67 @@ module Aws::Glue
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
     #
+    # @option params [Types::S3TablesConfiguration] :s3_tables_configuration
+    #   The S3 Tables configuration for the export. The encryption
+    #   configuration applies only when Glue creates the table bucket that
+    #   holds the exported catalog metadata. If not specified, the default
+    #   encryption settings are used.
+    #
+    # @option params [Types::AssetsExport] :assets
+    #   The export setting for asset metadata. Set `S3TablesExport` to
+    #   `ENABLED` to start exporting asset metadata to S3 Tables, or to
+    #   `DISABLED` to stop exporting.
+    #
+    # @option params [Types::LineageExport] :lineage
+    #   The export setting for lineage events. Set `S3TablesExport` to
+    #   `ENABLED` to start exporting lineage events to the `lineage.events`
+    #   table in the same `aws-catalog` table bucket and with the same
+    #   encryption configuration as the catalog metadata export, or to
+    #   `DISABLED` to stop exporting.
+    #
+    # @option params [Types::DataQualityExport] :data_quality
+    #   The export setting for data quality results. Set `S3TablesExport` to
+    #   `ENABLED` to start exporting Glue Data Quality results to tables in
+    #   the same `aws-catalog` table bucket and with the same encryption
+    #   configuration as the catalog metadata export, or to `DISABLED` to stop
+    #   exporting. Results produced before the export is enabled are not
+    #   exported.
+    #
     # @return [Types::PutDataCatalogExportConfigurationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::PutDataCatalogExportConfigurationOutput#export_setting #export_setting} => String
-    #   * {Types::PutDataCatalogExportConfigurationOutput#encryption_configuration #encryption_configuration} => Types::ExportEncryptionConfiguration
+    #   * {Types::PutDataCatalogExportConfigurationOutput#s3_tables_configuration #s3_tables_configuration} => Types::S3TablesConfiguration
+    #   * {Types::PutDataCatalogExportConfigurationOutput#assets #assets} => Types::AssetsExport
+    #   * {Types::PutDataCatalogExportConfigurationOutput#lineage #lineage} => Types::LineageExport
+    #   * {Types::PutDataCatalogExportConfigurationOutput#data_quality #data_quality} => Types::DataQualityExport
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.put_data_catalog_export_configuration({
-    #     export_setting: "ENABLED", # required, accepts ENABLED, DISABLED
-    #     encryption_configuration: {
-    #       sse_algorithm: "SseAlgorithm",
-    #       kms_key_arn: "KmsKeyArnString",
-    #     },
     #     client_token: "HashString",
+    #     s3_tables_configuration: {
+    #       encryption_configuration: {
+    #         sse_algorithm: "SseAlgorithm",
+    #         kms_key_arn: "KmsKeyArnString",
+    #       },
+    #     },
+    #     assets: {
+    #       s3_tables_export: "ENABLED", # accepts ENABLED, DISABLED
+    #     },
+    #     lineage: {
+    #       s3_tables_export: "ENABLED", # accepts ENABLED, DISABLED
+    #     },
+    #     data_quality: {
+    #       s3_tables_export: "ENABLED", # accepts ENABLED, DISABLED
+    #     },
     #   })
     #
     # @example Response structure
     #
-    #   resp.export_setting #=> String, one of "ENABLED", "DISABLED"
-    #   resp.encryption_configuration.sse_algorithm #=> String
-    #   resp.encryption_configuration.kms_key_arn #=> String
+    #   resp.s3_tables_configuration.encryption_configuration.sse_algorithm #=> String
+    #   resp.s3_tables_configuration.encryption_configuration.kms_key_arn #=> String
+    #   resp.assets.s3_tables_export #=> String, one of "ENABLED", "DISABLED"
+    #   resp.lineage.s3_tables_export #=> String, one of "ENABLED", "DISABLED"
+    #   resp.data_quality.s3_tables_export #=> String, one of "ENABLED", "DISABLED"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/PutDataCatalogExportConfiguration AWS API Documentation
     #
@@ -18507,8 +18760,8 @@ module Aws::Glue
     end
 
     # Searches for assets in Glue Data Catalog using full-text search,
-    # filters, sorting, and aggregations. Returns matching assets with
-    # relevance-ranked results.
+    # filters, and sorting. Returns matching assets with relevance-ranked
+    # results.
     #
     # @option params [String] :search_text
     #   The text to search for. At least one of `searchText` or `filterClause`
@@ -18557,7 +18810,7 @@ module Aws::Glue
     #       ],
     #       attribute_filter: {
     #         attribute: "SearchAttribute", # required
-    #         operator: "equals", # required, accepts equals, greaterThan, greaterThanOrEquals, lessThan, lessThanOrEquals, notExists
+    #         comparator: "EQUALS", # accepts EQUALS, GREATER_THAN, GREATER_THAN_OR_EQUALS, LESS_THAN, LESS_THAN_OR_EQUALS, NOT_EXISTS
     #         value: {
     #           string_value: "SearchFilterStringValue",
     #           long_value: 1,
@@ -18577,8 +18830,9 @@ module Aws::Glue
     #
     #   resp.items #=> Array
     #   resp.items[0].id #=> String
-    #   resp.items[0].asset_name #=> String
-    #   resp.items[0].asset_description #=> String
+    #   resp.items[0].name #=> String
+    #   resp.items[0].description #=> String
+    #   resp.items[0].created_at #=> Time
     #   resp.items[0].updated_at #=> Time
     #   resp.items[0].asset_type_id #=> String
     #   resp.next_token #=> String
@@ -19645,7 +19899,7 @@ module Aws::Glue
     #     notification_property: {
     #       notify_delay_after: 1,
     #     },
-    #     worker_type: "Standard", # accepts Standard, G.1X, G.2X, G.4X, G.8X, G.025X, Z.2X, G.12X, G.16X, R.1X, R.2X, R.4X, R.8X
+    #     worker_type: "Standard", # accepts Standard, G.1X, G.2X, G.4X, G.8X, G.025X, Z.2X, G.12X, G.16X, R.1X, R.2X, R.4X, R.8X, G.1X.GRAVITON, G.2X.GRAVITON, G.4X.GRAVITON, G.8X.GRAVITON, G.12X.GRAVITON, G.16X.GRAVITON, R.1X.GRAVITON, R.2X.GRAVITON, R.4X.GRAVITON, R.8X.GRAVITON
     #     number_of_workers: 1,
     #     execution_class: "FLEX", # accepts FLEX, STANDARD
     #     execution_role_session_policy: "OrchestrationPolicyJsonString",
@@ -20234,7 +20488,7 @@ module Aws::Glue
     #       authentication_configuration: {
     #         authentication_type: "BASIC", # accepts BASIC, OAUTH2, CUSTOM, IAM
     #         o_auth_2_properties: {
-    #           o_auth_2_grant_type: "AUTHORIZATION_CODE", # accepts AUTHORIZATION_CODE, CLIENT_CREDENTIALS, JWT_BEARER, REFRESH_TOKEN
+    #           o_auth_2_grant_type: "AUTHORIZATION_CODE", # accepts AUTHORIZATION_CODE, CLIENT_CREDENTIALS, JWT_BEARER, REFRESH_TOKEN, TOKEN_EXCHANGE
     #           o_auth_2_client_application: {
     #             user_managed_client_application_client_id: "UserManagedClientApplicationClientId",
     #             aws_managed_client_application_reference: "AWSManagedClientApplicationReference",
@@ -20256,6 +20510,11 @@ module Aws::Glue
     #         },
     #         secret_arn: "SecretArn",
     #         kms_key_arn: "KmsKeyArn",
+    #         credential_broker_properties: {
+    #           credential_provider_arn: "CredentialProviderArn",
+    #           o_auth_2_grant_type: "AUTHORIZATION_CODE", # accepts AUTHORIZATION_CODE, CLIENT_CREDENTIALS, JWT_BEARER, REFRESH_TOKEN, TOKEN_EXCHANGE
+    #           scopes: ["ScopeValue"],
+    #         },
     #         basic_authentication_credentials: {
     #           username: "Username",
     #           password: "Password",
@@ -20411,6 +20670,33 @@ module Aws::Glue
     #         identifier: "FederationIdentifier",
     #         connection_name: "NameString",
     #         connection_type: "NameString",
+    #         sync_configuration: {
+    #           role_arn: "IAMRoleArn", # required
+    #           assets_sync_configuration: {
+    #             status: "ENABLED", # required, accepts ENABLED, DISABLED
+    #             refresh_interval_minutes: 1,
+    #             managed_crawler_details: {
+    #               crawler_arn: "ResourceArnString",
+    #               status: "PROVISIONING", # required, accepts PROVISIONING, PROVISIONED, FAILED
+    #               error: {
+    #                 error_code: "NameString",
+    #                 error_message: "DescriptionString",
+    #               },
+    #             },
+    #           },
+    #           lineage_sync_configuration: {
+    #             status: "ENABLED", # required, accepts ENABLED, DISABLED
+    #             refresh_interval_minutes: 1,
+    #             managed_crawler_details: {
+    #               crawler_arn: "ResourceArnString",
+    #               status: "PROVISIONING", # required, accepts PROVISIONING, PROVISIONED, FAILED
+    #               error: {
+    #                 error_code: "NameString",
+    #                 error_message: "DescriptionString",
+    #               },
+    #             },
+    #           },
+    #         },
     #       },
     #       parameters: {
     #         "KeyString" => "ParametersMapValue",
@@ -20898,7 +21184,7 @@ module Aws::Glue
     #       authentication_configuration: {
     #         authentication_type: "BASIC", # accepts BASIC, OAUTH2, CUSTOM, IAM
     #         o_auth_2_properties: {
-    #           o_auth_2_grant_type: "AUTHORIZATION_CODE", # accepts AUTHORIZATION_CODE, CLIENT_CREDENTIALS, JWT_BEARER, REFRESH_TOKEN
+    #           o_auth_2_grant_type: "AUTHORIZATION_CODE", # accepts AUTHORIZATION_CODE, CLIENT_CREDENTIALS, JWT_BEARER, REFRESH_TOKEN, TOKEN_EXCHANGE
     #           o_auth_2_client_application: {
     #             user_managed_client_application_client_id: "UserManagedClientApplicationClientId",
     #             aws_managed_client_application_reference: "AWSManagedClientApplicationReference",
@@ -20920,6 +21206,11 @@ module Aws::Glue
     #         },
     #         secret_arn: "SecretArn",
     #         kms_key_arn: "KmsKeyArn",
+    #         credential_broker_properties: {
+    #           credential_provider_arn: "CredentialProviderArn",
+    #           o_auth_2_grant_type: "AUTHORIZATION_CODE", # accepts AUTHORIZATION_CODE, CLIENT_CREDENTIALS, JWT_BEARER, REFRESH_TOKEN, TOKEN_EXCHANGE
+    #           scopes: ["ScopeValue"],
+    #         },
     #         basic_authentication_credentials: {
     #           username: "Username",
     #           password: "Password",
@@ -21083,6 +21374,11 @@ module Aws::Glue
     #           connection_name: "ConnectionName",
     #           exclusions: ["Path"],
     #           maximum_traversal_depth: 1,
+    #         },
+    #       ],
+    #       lineage_targets: [
+    #         {
+    #           connection_name: "ConnectionName", # required
     #         },
     #       ],
     #     },
@@ -21610,7 +21906,8 @@ module Aws::Glue
     #   The updated name of the glossary.
     #
     # @option params [String] :description
-    #   The updated description of the glossary.
+    #   The new description. Omit it to keep the current description; set it
+    #   to an empty string to clear it.
     #
     # @option params [String] :client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
@@ -21630,7 +21927,7 @@ module Aws::Glue
     #   resp = client.update_glossary({
     #     identifier: "GlossaryId", # required
     #     name: "GlossaryName",
-    #     description: "MetadataDescription",
+    #     description: "UpdateGlossaryDescription",
     #     client_token: "HashString",
     #   })
     #
@@ -21658,10 +21955,12 @@ module Aws::Glue
     #   The updated name of the glossary term.
     #
     # @option params [String] :short_description
-    #   The updated short description of the glossary term.
+    #   The new short description. Omit it to keep the current one; set it to
+    #   an empty string to clear it.
     #
     # @option params [String] :long_description
-    #   The updated long description of the glossary term.
+    #   The new long description. Omit it to keep the current one; set it to
+    #   an empty string to clear it.
     #
     # @option params [String] :client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
@@ -21683,8 +21982,8 @@ module Aws::Glue
     #   resp = client.update_glossary_term({
     #     identifier: "GlossaryTermId", # required
     #     name: "GlossaryTermName",
-    #     short_description: "GlossaryShortDescription",
-    #     long_description: "GlossaryLongDescription",
+    #     short_description: "UpdateGlossaryTermShortDescription",
+    #     long_description: "UpdateGlossaryTermLongDescription",
     #     client_token: "HashString",
     #   })
     #
@@ -22047,7 +22346,7 @@ module Aws::Glue
     #     role: "RoleString",
     #     glue_version: "GlueVersionString",
     #     max_capacity: 1.0,
-    #     worker_type: "Standard", # accepts Standard, G.1X, G.2X, G.4X, G.8X, G.025X, Z.2X, G.12X, G.16X, R.1X, R.2X, R.4X, R.8X
+    #     worker_type: "Standard", # accepts Standard, G.1X, G.2X, G.4X, G.8X, G.025X, Z.2X, G.12X, G.16X, R.1X, R.2X, R.4X, R.8X, G.1X.GRAVITON, G.2X.GRAVITON, G.4X.GRAVITON, G.8X.GRAVITON, G.12X.GRAVITON, G.16X.GRAVITON, R.1X.GRAVITON, R.2X.GRAVITON, R.4X.GRAVITON, R.8X.GRAVITON
     #     number_of_workers: 1,
     #     timeout: 1,
     #     max_retries: 1,
@@ -22351,6 +22650,52 @@ module Aws::Glue
     # @param [Hash] params ({})
     def update_source_control_from_job(params = {}, options = {})
       req = build_request(:update_source_control_from_job, params)
+      req.send_request(options)
+    end
+
+    # Updates the status of a single Glue system table for the account in
+    # the current Region. Provisioning happens asynchronously; use
+    # `GetSystemTable` to retrieve the resulting state of the table.
+    #
+    # @option params [required, String] :system_table_type
+    #   The type of the system table to update. Valid values are
+    #   `GLUE_JOB_RUNS` and `GLUE_SESSIONS`.
+    #
+    # @option params [required, String] :action
+    #   The action to perform on the system table. Valid values are `ENABLE`
+    #   and `DISABLE`.
+    #
+    # @option params [Types::SystemTableEncryptionConfiguration] :encryption_configuration
+    #   The encryption configuration to apply to the system table. This field
+    #   is valid only when `Action` is `ENABLE`. If you don't specify it, the
+    #   table is encrypted using `SSE_S3`.
+    #
+    # @option params [Hash<String,String>] :additional_configuration
+    #   A map of additional configuration properties to apply to the system
+    #   table.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_system_table({
+    #     system_table_type: "SystemTableType", # required
+    #     action: "TableAction", # required
+    #     encryption_configuration: {
+    #       encryption_type: "GenericString", # required
+    #       kms_key_arn: "ArnString",
+    #     },
+    #     additional_configuration: {
+    #       "ConfigurationKey" => "ConfigurationValue",
+    #     },
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/glue-2017-03-31/UpdateSystemTable AWS API Documentation
+    #
+    # @overload update_system_table(params = {})
+    # @param [Hash] params ({})
+    def update_system_table(params = {}, options = {})
+      req = build_request(:update_system_table, params)
       req.send_request(options)
     end
 
@@ -22942,7 +23287,7 @@ module Aws::Glue
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-glue'
-      context[:gem_version] = '1.296.0'
+      context[:gem_version] = '1.301.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

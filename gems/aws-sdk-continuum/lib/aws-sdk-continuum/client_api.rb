@@ -15,6 +15,8 @@ module Aws::Continuum
     include Seahorse::Model
 
     AccessDeniedException = Shapes::StructureShape.new(name: 'AccessDeniedException')
+    AdvisoryUrl = Shapes::StringShape.new(name: 'AdvisoryUrl')
+    AdvisoryUrlList = Shapes::ListShape.new(name: 'AdvisoryUrlList')
     AffectedPackage = Shapes::StructureShape.new(name: 'AffectedPackage')
     AffectedPackageList = Shapes::ListShape.new(name: 'AffectedPackageList')
     ArtifactCitation = Shapes::StringShape.new(name: 'ArtifactCitation')
@@ -31,12 +33,15 @@ module Aws::Continuum
     AssociatedEnvironment = Shapes::StructureShape.new(name: 'AssociatedEnvironment')
     AssociatedEnvironments = Shapes::ListShape.new(name: 'AssociatedEnvironments')
     AssociationClientToken = Shapes::StringShape.new(name: 'AssociationClientToken')
+    AssociationCollectorArn = Shapes::StringShape.new(name: 'AssociationCollectorArn')
     AttackFlowId = Shapes::StringShape.new(name: 'AttackFlowId')
     AttackFlowIds = Shapes::ListShape.new(name: 'AttackFlowIds')
     AuthorizationCode = Shapes::StringShape.new(name: 'AuthorizationCode')
     AwsAccountId = Shapes::StringShape.new(name: 'AwsAccountId')
     Boolean = Shapes::BooleanShape.new(name: 'Boolean')
     BuildRepositoryName = Shapes::StringShape.new(name: 'BuildRepositoryName')
+    CcvGitLabTargetPath = Shapes::StringShape.new(name: 'CcvGitLabTargetPath')
+    ClientToken = Shapes::StringShape.new(name: 'ClientToken')
     CodeConfigurationDetails = Shapes::StructureShape.new(name: 'CodeConfigurationDetails')
     CodeFindingSummaries = Shapes::ListShape.new(name: 'CodeFindingSummaries')
     CodeIssueArtifactItems = Shapes::ListShape.new(name: 'CodeIssueArtifactItems')
@@ -53,6 +58,11 @@ module Aws::Continuum
     CollectorSummaries = Shapes::ListShape.new(name: 'CollectorSummaries')
     CollectorSummary = Shapes::StructureShape.new(name: 'CollectorSummary')
     CollectorType = Shapes::StringShape.new(name: 'CollectorType')
+    Condition = Shapes::StructureShape.new(name: 'Condition')
+    ConditionList = Shapes::ListShape.new(name: 'ConditionList')
+    ConditionScalar = Shapes::StringShape.new(name: 'ConditionScalar')
+    ConditionStringSet = Shapes::ListShape.new(name: 'ConditionStringSet')
+    ConditionValue = Shapes::UnionShape.new(name: 'ConditionValue')
     ConfigRecorderArn = Shapes::StringShape.new(name: 'ConfigRecorderArn')
     ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
     CreateCodeConfiguration = Shapes::StructureShape.new(name: 'CreateCodeConfiguration')
@@ -67,12 +77,28 @@ module Aws::Continuum
     CreateEnvironmentOutput = Shapes::StructureShape.new(name: 'CreateEnvironmentOutput')
     CreateIntegrationInput = Shapes::StructureShape.new(name: 'CreateIntegrationInput')
     CreateIntegrationOutput = Shapes::StructureShape.new(name: 'CreateIntegrationOutput')
+    CreatePackageDecisionRequest = Shapes::StructureShape.new(name: 'CreatePackageDecisionRequest')
+    CreatePackageDecisionResponse = Shapes::StructureShape.new(name: 'CreatePackageDecisionResponse')
+    CreateSupplyChainPolicyExceptionRequest = Shapes::StructureShape.new(name: 'CreateSupplyChainPolicyExceptionRequest')
+    CreateSupplyChainPolicyExceptionResponse = Shapes::StructureShape.new(name: 'CreateSupplyChainPolicyExceptionResponse')
+    CreateSupplyChainPolicyRequest = Shapes::StructureShape.new(name: 'CreateSupplyChainPolicyRequest')
+    CreateSupplyChainPolicyResponse = Shapes::StructureShape.new(name: 'CreateSupplyChainPolicyResponse')
     CveId = Shapes::StringShape.new(name: 'CveId')
     CweId = Shapes::StringShape.new(name: 'CweId')
     CweIdList = Shapes::ListShape.new(name: 'CweIdList')
+    CweList = Shapes::ListShape.new(name: 'CweList')
+    CweNumber = Shapes::IntegerShape.new(name: 'CweNumber')
+    DecisionEvidence = Shapes::UnionShape.new(name: 'DecisionEvidence')
+    DecisionEvidencePage = Shapes::ListShape.new(name: 'DecisionEvidencePage')
+    DecisionId = Shapes::StringShape.new(name: 'DecisionId')
+    DecisionReason = Shapes::StringShape.new(name: 'DecisionReason')
     DeleteCollectorInput = Shapes::StructureShape.new(name: 'DeleteCollectorInput')
     DeleteEnvironmentInput = Shapes::StructureShape.new(name: 'DeleteEnvironmentInput')
     DeleteIntegrationInput = Shapes::StructureShape.new(name: 'DeleteIntegrationInput')
+    DeleteSupplyChainPolicyExceptionRequest = Shapes::StructureShape.new(name: 'DeleteSupplyChainPolicyExceptionRequest')
+    DeleteSupplyChainPolicyRequest = Shapes::StructureShape.new(name: 'DeleteSupplyChainPolicyRequest')
+    DeliveredChangeRequest = Shapes::StructureShape.new(name: 'DeliveredChangeRequest')
+    DeliveredChangeRequestState = Shapes::StringShape.new(name: 'DeliveredChangeRequestState')
     DeliveryGitCommitSha = Shapes::StringShape.new(name: 'DeliveryGitCommitSha')
     DeliveryGitHubName = Shapes::StringShape.new(name: 'DeliveryGitHubName')
     DeliveryObjectKey = Shapes::StringShape.new(name: 'DeliveryObjectKey')
@@ -80,12 +106,15 @@ module Aws::Continuum
     DeliveryReason = Shapes::StringShape.new(name: 'DeliveryReason')
     DeliveryStatus = Shapes::StringShape.new(name: 'DeliveryStatus')
     DeliveryVersionId = Shapes::StringShape.new(name: 'DeliveryVersionId')
+    DenyWhen = Shapes::StructureShape.new(name: 'DenyWhen')
     DestinationTarget = Shapes::UnionShape.new(name: 'DestinationTarget')
     DisassociateCollectorInput = Shapes::StructureShape.new(name: 'DisassociateCollectorInput')
     Document = Shapes::DocumentShape.new(name: 'Document', document: true)
     DomainName = Shapes::StringShape.new(name: 'DomainName')
     DomainNames = Shapes::ListShape.new(name: 'DomainNames')
     Double = Shapes::FloatShape.new(name: 'Double')
+    Ecosystem = Shapes::StringShape.new(name: 'Ecosystem')
+    EnforcementMode = Shapes::StringShape.new(name: 'EnforcementMode')
     EnvironmentArn = Shapes::StringShape.new(name: 'EnvironmentArn')
     EnvironmentConfiguration = Shapes::StructureShape.new(name: 'EnvironmentConfiguration')
     EnvironmentConfigurationDetails = Shapes::StructureShape.new(name: 'EnvironmentConfigurationDetails')
@@ -104,6 +133,8 @@ module Aws::Continuum
     EnvironmentSourceRoleArn = Shapes::StringShape.new(name: 'EnvironmentSourceRoleArn')
     EnvironmentStatus = Shapes::StringShape.new(name: 'EnvironmentStatus')
     EnvironmentStatusMessage = Shapes::StringShape.new(name: 'EnvironmentStatusMessage')
+    ExceptionName = Shapes::StringShape.new(name: 'ExceptionName')
+    ExceptionStatus = Shapes::StringShape.new(name: 'ExceptionStatus')
     ExploitEffect = Shapes::StringShape.new(name: 'ExploitEffect')
     ExploitabilityVerdict = Shapes::StringShape.new(name: 'ExploitabilityVerdict')
     FindingArn = Shapes::StringShape.new(name: 'FindingArn')
@@ -143,6 +174,7 @@ module Aws::Continuum
     FlowVerdict = Shapes::StructureShape.new(name: 'FlowVerdict')
     FlowVerdictValue = Shapes::StringShape.new(name: 'FlowVerdictValue')
     FlowVerdicts = Shapes::ListShape.new(name: 'FlowVerdicts')
+    FocusMode = Shapes::StringShape.new(name: 'FocusMode')
     GetCodeFindingInput = Shapes::StructureShape.new(name: 'GetCodeFindingInput')
     GetCodeFindingOutput = Shapes::StructureShape.new(name: 'GetCodeFindingOutput')
     GetCodeIssueArtifactInput = Shapes::StructureShape.new(name: 'GetCodeIssueArtifactInput')
@@ -159,8 +191,18 @@ module Aws::Continuum
     GetEnvironmentOutput = Shapes::StructureShape.new(name: 'GetEnvironmentOutput')
     GetIntegrationInput = Shapes::StructureShape.new(name: 'GetIntegrationInput')
     GetIntegrationOutput = Shapes::StructureShape.new(name: 'GetIntegrationOutput')
+    GetPackageDecisionRequest = Shapes::StructureShape.new(name: 'GetPackageDecisionRequest')
+    GetPackageDecisionResponse = Shapes::StructureShape.new(name: 'GetPackageDecisionResponse')
     GetResourcePolicyInput = Shapes::StructureShape.new(name: 'GetResourcePolicyInput')
     GetResourcePolicyOutput = Shapes::StructureShape.new(name: 'GetResourcePolicyOutput')
+    GetSupplyChainManagedPolicyRequest = Shapes::StructureShape.new(name: 'GetSupplyChainManagedPolicyRequest')
+    GetSupplyChainManagedPolicyResponse = Shapes::StructureShape.new(name: 'GetSupplyChainManagedPolicyResponse')
+    GetSupplyChainPolicyExceptionRequest = Shapes::StructureShape.new(name: 'GetSupplyChainPolicyExceptionRequest')
+    GetSupplyChainPolicyExceptionResponse = Shapes::StructureShape.new(name: 'GetSupplyChainPolicyExceptionResponse')
+    GetSupplyChainPolicyRequest = Shapes::StructureShape.new(name: 'GetSupplyChainPolicyRequest')
+    GetSupplyChainPolicyResponse = Shapes::StructureShape.new(name: 'GetSupplyChainPolicyResponse')
+    GetVulnerabilityRequest = Shapes::StructureShape.new(name: 'GetVulnerabilityRequest')
+    GetVulnerabilityResponse = Shapes::StructureShape.new(name: 'GetVulnerabilityResponse')
     GitHubAuthorizationConfiguration = Shapes::StructureShape.new(name: 'GitHubAuthorizationConfiguration')
     GitHubConfiguration = Shapes::StructureShape.new(name: 'GitHubConfiguration')
     GitHubDetails = Shapes::StructureShape.new(name: 'GitHubDetails')
@@ -170,9 +212,12 @@ module Aws::Continuum
     GitLabConfiguration = Shapes::StructureShape.new(name: 'GitLabConfiguration')
     GitLabDetails = Shapes::StructureShape.new(name: 'GitLabDetails')
     GitLabInstanceUrl = Shapes::StringShape.new(name: 'GitLabInstanceUrl')
+    GitLabMergeRequestUri = Shapes::StringShape.new(name: 'GitLabMergeRequestUri')
+    GitLabTarget = Shapes::StructureShape.new(name: 'GitLabTarget')
     GitLabTargetPath = Shapes::StringShape.new(name: 'GitLabTargetPath')
     GitLabTargetType = Shapes::StringShape.new(name: 'GitLabTargetType')
     GitLabTokenRotation = Shapes::StringShape.new(name: 'GitLabTokenRotation')
+    InspectorSeverity = Shapes::StringShape.new(name: 'InspectorSeverity')
     Integer = Shapes::IntegerShape.new(name: 'Integer')
     IntegrationArn = Shapes::StringShape.new(name: 'IntegrationArn')
     IntegrationAuthorizationProviderType = Shapes::StringShape.new(name: 'IntegrationAuthorizationProviderType')
@@ -195,6 +240,7 @@ module Aws::Continuum
     IssueArtifactProducerName = Shapes::StringShape.new(name: 'IssueArtifactProducerName')
     IssueArtifactProducerSummary = Shapes::StructureShape.new(name: 'IssueArtifactProducerSummary')
     IssueArtifactType = Shapes::StringShape.new(name: 'IssueArtifactType')
+    IssueBudget = Shapes::StructureShape.new(name: 'IssueBudget')
     IssueConfidence = Shapes::IntegerShape.new(name: 'IssueConfidence')
     IssueEvidenceAvailability = Shapes::StringShape.new(name: 'IssueEvidenceAvailability')
     IssueFindingIds = Shapes::ListShape.new(name: 'IssueFindingIds')
@@ -203,6 +249,7 @@ module Aws::Continuum
     IssuePatchDelivery = Shapes::StructureShape.new(name: 'IssuePatchDelivery')
     IssuePatchDeliveryCount = Shapes::IntegerShape.new(name: 'IssuePatchDeliveryCount')
     IssuePatchDeliveryFailureReasons = Shapes::ListShape.new(name: 'IssuePatchDeliveryFailureReasons')
+    IssuePatchDeliverySkippedReasons = Shapes::ListShape.new(name: 'IssuePatchDeliverySkippedReasons')
     IssuePatchDeliveryStatus = Shapes::StringShape.new(name: 'IssuePatchDeliveryStatus')
     IssuePhase = Shapes::StringShape.new(name: 'IssuePhase')
     IssueRemediationSummary = Shapes::StringShape.new(name: 'IssueRemediationSummary')
@@ -213,6 +260,8 @@ module Aws::Continuum
     IssueStatusReason = Shapes::StringShape.new(name: 'IssueStatusReason')
     IssueSummary = Shapes::StructureShape.new(name: 'IssueSummary')
     IssueSynopsis = Shapes::StringShape.new(name: 'IssueSynopsis')
+    Justification = Shapes::StringShape.new(name: 'Justification')
+    KmsKeyId = Shapes::StringShape.new(name: 'KmsKeyId')
     KubernetesClusterExternalId = Shapes::StringShape.new(name: 'KubernetesClusterExternalId')
     KubernetesClusterRoleArn = Shapes::StringShape.new(name: 'KubernetesClusterRoleArn')
     KubernetesClusterRoleConfiguration = Shapes::StructureShape.new(name: 'KubernetesClusterRoleConfiguration')
@@ -231,25 +280,67 @@ module Aws::Continuum
     ListCodeScansOutput = Shapes::StructureShape.new(name: 'ListCodeScansOutput')
     ListCollectorsInput = Shapes::StructureShape.new(name: 'ListCollectorsInput')
     ListCollectorsOutput = Shapes::StructureShape.new(name: 'ListCollectorsOutput')
+    ListDecisionEvidenceRequest = Shapes::StructureShape.new(name: 'ListDecisionEvidenceRequest')
+    ListDecisionEvidenceRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListDecisionEvidenceRequestMaxResultsInteger')
+    ListDecisionEvidenceResponse = Shapes::StructureShape.new(name: 'ListDecisionEvidenceResponse')
     ListEnvironmentsInput = Shapes::StructureShape.new(name: 'ListEnvironmentsInput')
     ListEnvironmentsOutput = Shapes::StructureShape.new(name: 'ListEnvironmentsOutput')
     ListIntegrationsInput = Shapes::StructureShape.new(name: 'ListIntegrationsInput')
     ListIntegrationsOutput = Shapes::StructureShape.new(name: 'ListIntegrationsOutput')
+    ListPackageDecisionsRequest = Shapes::StructureShape.new(name: 'ListPackageDecisionsRequest')
+    ListPackageDecisionsRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListPackageDecisionsRequestMaxResultsInteger')
+    ListPackageDecisionsResponse = Shapes::StructureShape.new(name: 'ListPackageDecisionsResponse')
+    ListSupplyChainPoliciesRequest = Shapes::StructureShape.new(name: 'ListSupplyChainPoliciesRequest')
+    ListSupplyChainPoliciesRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListSupplyChainPoliciesRequestMaxResultsInteger')
+    ListSupplyChainPoliciesResponse = Shapes::StructureShape.new(name: 'ListSupplyChainPoliciesResponse')
+    ListSupplyChainPolicyExceptionsRequest = Shapes::StructureShape.new(name: 'ListSupplyChainPolicyExceptionsRequest')
+    ListSupplyChainPolicyExceptionsRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListSupplyChainPolicyExceptionsRequestMaxResultsInteger')
+    ListSupplyChainPolicyExceptionsResponse = Shapes::StructureShape.new(name: 'ListSupplyChainPolicyExceptionsResponse')
+    ListTagsForResourceInput = Shapes::StructureShape.new(name: 'ListTagsForResourceInput')
+    ListTagsForResourceOutput = Shapes::StructureShape.new(name: 'ListTagsForResourceOutput')
     Long = Shapes::IntegerShape.new(name: 'Long')
+    ManagedPolicyArn = Shapes::StringShape.new(name: 'ManagedPolicyArn')
+    ManagedPolicyId = Shapes::StringShape.new(name: 'ManagedPolicyId')
+    ManagedPolicySummary = Shapes::StructureShape.new(name: 'ManagedPolicySummary')
+    MandatoryBaselineEvidence = Shapes::StructureShape.new(name: 'MandatoryBaselineEvidence')
+    MaxIssuesPerScan = Shapes::IntegerShape.new(name: 'MaxIssuesPerScan')
     MaxResults = Shapes::IntegerShape.new(name: 'MaxResults')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
+    NotPursuedReason = Shapes::StringShape.new(name: 'NotPursuedReason')
     OAuthCodeChallenge = Shapes::StringShape.new(name: 'OAuthCodeChallenge')
     OAuthCodeChallengeMethod = Shapes::StringShape.new(name: 'OAuthCodeChallengeMethod')
     OAuthState = Shapes::StringShape.new(name: 'OAuthState')
+    Operator = Shapes::StringShape.new(name: 'Operator')
+    PackageAction = Shapes::StringShape.new(name: 'PackageAction')
+    PackageDecisionSummary = Shapes::StructureShape.new(name: 'PackageDecisionSummary')
+    PackageDecisionSummaryList = Shapes::ListShape.new(name: 'PackageDecisionSummaryList')
+    PackageIdentity = Shapes::StructureShape.new(name: 'PackageIdentity')
     PackageManager = Shapes::StringShape.new(name: 'PackageManager')
     PackageName = Shapes::StringShape.new(name: 'PackageName')
+    PackageUrl = Shapes::StringShape.new(name: 'PackageUrl')
     PackageVersion = Shapes::StringShape.new(name: 'PackageVersion')
+    PackageVersionRange = Shapes::StringShape.new(name: 'PackageVersionRange')
     PatchBody = Shapes::StructureShape.new(name: 'PatchBody')
     PatchCreationPolicy = Shapes::StringShape.new(name: 'PatchCreationPolicy')
     PatchDelivery = Shapes::StructureShape.new(name: 'PatchDelivery')
     PatchFormat = Shapes::StringShape.new(name: 'PatchFormat')
     PerFindingResult = Shapes::StructureShape.new(name: 'PerFindingResult')
     PerFindingResults = Shapes::ListShape.new(name: 'PerFindingResults')
+    PolicyArn = Shapes::StringShape.new(name: 'PolicyArn')
+    PolicyDescription = Shapes::StringShape.new(name: 'PolicyDescription')
+    PolicyEnforcementMode = Shapes::StringShape.new(name: 'PolicyEnforcementMode')
+    PolicyExceptionArn = Shapes::StringShape.new(name: 'PolicyExceptionArn')
+    PolicyExceptionEvidence = Shapes::StructureShape.new(name: 'PolicyExceptionEvidence')
+    PolicyExceptionId = Shapes::StringShape.new(name: 'PolicyExceptionId')
+    PolicyExceptionSummary = Shapes::StructureShape.new(name: 'PolicyExceptionSummary')
+    PolicyExceptionSummaryList = Shapes::ListShape.new(name: 'PolicyExceptionSummaryList')
+    PolicyId = Shapes::StringShape.new(name: 'PolicyId')
+    PolicyList = Shapes::ListShape.new(name: 'PolicyList')
+    PolicyListEntry = Shapes::UnionShape.new(name: 'PolicyListEntry')
+    PolicyName = Shapes::StringShape.new(name: 'PolicyName')
+    PolicyReferenceArn = Shapes::StringShape.new(name: 'PolicyReferenceArn')
+    PolicyRuleMatchEvidence = Shapes::StructureShape.new(name: 'PolicyRuleMatchEvidence')
+    PolicySummary = Shapes::StructureShape.new(name: 'PolicySummary')
     PrevalidationSignal = Shapes::StructureShape.new(name: 'PrevalidationSignal')
     PrevalidationSignals = Shapes::ListShape.new(name: 'PrevalidationSignals')
     PrevalidationSignalsBody = Shapes::StructureShape.new(name: 'PrevalidationSignalsBody')
@@ -269,6 +360,10 @@ module Aws::Continuum
     ResourcePolicyInputDocument = Shapes::StringShape.new(name: 'ResourcePolicyInputDocument')
     ResourcePolicyRevisionId = Shapes::StringShape.new(name: 'ResourcePolicyRevisionId')
     ResourcePolicyTargetArn = Shapes::StringShape.new(name: 'ResourcePolicyTargetArn')
+    Rule = Shapes::StructureShape.new(name: 'Rule')
+    RuleId = Shapes::StringShape.new(name: 'RuleId')
+    RuleIdList = Shapes::ListShape.new(name: 'RuleIdList')
+    RuleList = Shapes::ListShape.new(name: 'RuleList')
     S3Configuration = Shapes::StructureShape.new(name: 'S3Configuration')
     S3Details = Shapes::StructureShape.new(name: 'S3Details')
     S3Target = Shapes::StructureShape.new(name: 'S3Target')
@@ -279,7 +374,9 @@ module Aws::Continuum
     ScanRunFailureMessage = Shapes::StringShape.new(name: 'ScanRunFailureMessage')
     ScanRunId = Shapes::StringShape.new(name: 'ScanRunId')
     ScanStatus = Shapes::StringShape.new(name: 'ScanStatus')
+    ServicePrincipal = Shapes::StringShape.new(name: 'ServicePrincipal')
     ServiceQuotaExceededException = Shapes::StructureShape.new(name: 'ServiceQuotaExceededException')
+    Signal = Shapes::StringShape.new(name: 'Signal')
     SignalAccessLevel = Shapes::StringShape.new(name: 'SignalAccessLevel')
     SignalAccessPrecondition = Shapes::StructureShape.new(name: 'SignalAccessPrecondition')
     SignalAttackerGains = Shapes::StringShape.new(name: 'SignalAttackerGains')
@@ -302,8 +399,21 @@ module Aws::Continuum
     StartIntegrationAuthorizationInput = Shapes::StructureShape.new(name: 'StartIntegrationAuthorizationInput')
     StartIntegrationAuthorizationOutput = Shapes::StructureShape.new(name: 'StartIntegrationAuthorizationOutput')
     String = Shapes::StringShape.new(name: 'String')
+    SupplyChainPolicy = Shapes::StructureShape.new(name: 'SupplyChainPolicy')
+    SupplyChainPolicyException = Shapes::StructureShape.new(name: 'SupplyChainPolicyException')
+    SupplyChainPolicyType = Shapes::StringShape.new(name: 'SupplyChainPolicyType')
     SyntheticTimestamp_date_time = Shapes::TimestampShape.new(name: 'SyntheticTimestamp_date_time', timestampFormat: "iso8601")
+    TagKey = Shapes::StringShape.new(name: 'TagKey')
+    TagKeyList = Shapes::ListShape.new(name: 'TagKeyList')
+    TagMap = Shapes::MapShape.new(name: 'TagMap')
+    TagResourceInput = Shapes::StructureShape.new(name: 'TagResourceInput')
+    TagResourceOutput = Shapes::StructureShape.new(name: 'TagResourceOutput')
+    TagValue = Shapes::StringShape.new(name: 'TagValue')
+    TaggableResourceArn = Shapes::StringShape.new(name: 'TaggableResourceArn')
     ThrottlingException = Shapes::StructureShape.new(name: 'ThrottlingException')
+    Timestamp = Shapes::TimestampShape.new(name: 'Timestamp')
+    UntagResourceInput = Shapes::StructureShape.new(name: 'UntagResourceInput')
+    UntagResourceOutput = Shapes::StructureShape.new(name: 'UntagResourceOutput')
     UpdateCodeConfiguration = Shapes::StructureShape.new(name: 'UpdateCodeConfiguration')
     UpdateCollectorInput = Shapes::StructureShape.new(name: 'UpdateCollectorInput')
     UpdateCollectorOutput = Shapes::StructureShape.new(name: 'UpdateCollectorOutput')
@@ -314,26 +424,56 @@ module Aws::Continuum
     UpdateIntegrationOutput = Shapes::StructureShape.new(name: 'UpdateIntegrationOutput')
     UpdateProviderConfiguration = Shapes::UnionShape.new(name: 'UpdateProviderConfiguration')
     UpdateS3Configuration = Shapes::StructureShape.new(name: 'UpdateS3Configuration')
+    UpdateSupplyChainPolicyExceptionRequest = Shapes::StructureShape.new(name: 'UpdateSupplyChainPolicyExceptionRequest')
+    UpdateSupplyChainPolicyExceptionResponse = Shapes::StructureShape.new(name: 'UpdateSupplyChainPolicyExceptionResponse')
+    UpdateSupplyChainPolicyRequest = Shapes::StructureShape.new(name: 'UpdateSupplyChainPolicyRequest')
+    UpdateSupplyChainPolicyResponse = Shapes::StructureShape.new(name: 'UpdateSupplyChainPolicyResponse')
     ValidationConfidence = Shapes::FloatShape.new(name: 'ValidationConfidence')
     ValidationConfidenceTier = Shapes::StringShape.new(name: 'ValidationConfidenceTier')
+    ValidationDiagramNodeId = Shapes::StringShape.new(name: 'ValidationDiagramNodeId')
     ValidationEvidenceBody = Shapes::StructureShape.new(name: 'ValidationEvidenceBody')
     ValidationException = Shapes::StructureShape.new(name: 'ValidationException')
     ValidationExceptionField = Shapes::StructureShape.new(name: 'ValidationExceptionField')
     ValidationExceptionFieldList = Shapes::ListShape.new(name: 'ValidationExceptionFieldList')
     ValidationExecutedProof = Shapes::StructureShape.new(name: 'ValidationExecutedProof')
     ValidationExploitArtifact = Shapes::StructureShape.new(name: 'ValidationExploitArtifact')
+    ValidationLineNumber = Shapes::IntegerShape.new(name: 'ValidationLineNumber')
     ValidationProofCode = Shapes::StructureShape.new(name: 'ValidationProofCode')
+    ValidationProofCommand = Shapes::StringShape.new(name: 'ValidationProofCommand')
     ValidationProofConsoleOutput = Shapes::StringShape.new(name: 'ValidationProofConsoleOutput')
     ValidationProofMaterial = Shapes::StructureShape.new(name: 'ValidationProofMaterial')
     ValidationProofMaterialText = Shapes::StringShape.new(name: 'ValidationProofMaterialText')
     ValidationProofMaterials = Shapes::ListShape.new(name: 'ValidationProofMaterials')
     ValidationProofOutput = Shapes::StructureShape.new(name: 'ValidationProofOutput')
+    ValidationProofPath = Shapes::StringShape.new(name: 'ValidationProofPath')
+    ValidationProofResultChange = Shapes::StringShape.new(name: 'ValidationProofResultChange')
+    ValidationProofResultMaterial = Shapes::StructureShape.new(name: 'ValidationProofResultMaterial')
+    ValidationProofResultMaterials = Shapes::ListShape.new(name: 'ValidationProofResultMaterials')
+    ValidationProofResultPath = Shapes::StringShape.new(name: 'ValidationProofResultPath')
+    ValidationProofResultText = Shapes::StringShape.new(name: 'ValidationProofResultText')
+    ValidationProofSetting = Shapes::StructureShape.new(name: 'ValidationProofSetting')
+    ValidationProofSettingItem = Shapes::StringShape.new(name: 'ValidationProofSettingItem')
+    ValidationProofSettingItems = Shapes::ListShape.new(name: 'ValidationProofSettingItems')
+    ValidationProofSettingText = Shapes::StringShape.new(name: 'ValidationProofSettingText')
     ValidationProofSummary = Shapes::StringShape.new(name: 'ValidationProofSummary')
+    ValidationProofWorkingDirectory = Shapes::StringShape.new(name: 'ValidationProofWorkingDirectory')
     ValidationSourceAnalysis = Shapes::StructureShape.new(name: 'ValidationSourceAnalysis')
+    ValidationSourceDiagram = Shapes::StringShape.new(name: 'ValidationSourceDiagram')
+    ValidationSourceExcerpt = Shapes::StringShape.new(name: 'ValidationSourceExcerpt')
+    ValidationSourcePath = Shapes::StringShape.new(name: 'ValidationSourcePath')
+    ValidationSourceReference = Shapes::StructureShape.new(name: 'ValidationSourceReference')
+    ValidationSourceReferences = Shapes::ListShape.new(name: 'ValidationSourceReferences')
     ValidationTerminalStatus = Shapes::StringShape.new(name: 'ValidationTerminalStatus')
+    VulnerabilityAnalysisState = Shapes::StringShape.new(name: 'VulnerabilityAnalysisState')
+    VulnerabilityDescription = Shapes::StringShape.new(name: 'VulnerabilityDescription')
+    VulnerabilityId = Shapes::StringShape.new(name: 'VulnerabilityId')
+    VulnerabilityIdList = Shapes::ListShape.new(name: 'VulnerabilityIdList')
+    VulnerabilitySeverity = Shapes::StringShape.new(name: 'VulnerabilitySeverity')
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     AccessDeniedException.struct_class = Types::AccessDeniedException
+
+    AdvisoryUrlList.member = Shapes::ShapeRef.new(shape: AdvisoryUrl)
 
     AffectedPackage.add_member(:name, Shapes::ShapeRef.new(shape: PackageName, required: true, location_name: "name"))
     AffectedPackage.add_member(:version, Shapes::ShapeRef.new(shape: PackageVersion, location_name: "version"))
@@ -350,7 +490,7 @@ module Aws::Continuum
 
     AssociateCollectorInput.add_member(:environment_id, Shapes::ShapeRef.new(shape: EnvironmentId, required: true, location: "uri", location_name: "environmentId"))
     AssociateCollectorInput.add_member(:client_token, Shapes::ShapeRef.new(shape: AssociationClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
-    AssociateCollectorInput.add_member(:collector_arn, Shapes::ShapeRef.new(shape: CollectorArn, required: true, location_name: "collectorArn"))
+    AssociateCollectorInput.add_member(:collector_arn, Shapes::ShapeRef.new(shape: AssociationCollectorArn, required: true, location_name: "collectorArn"))
     AssociateCollectorInput.add_member(:collector_data_access_role_arn, Shapes::ShapeRef.new(shape: EnvironmentSourceRoleArn, required: true, location_name: "collectorDataAccessRoleArn"))
     AssociateCollectorInput.struct_class = Types::AssociateCollectorInput
 
@@ -420,6 +560,27 @@ module Aws::Continuum
     CollectorSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
     CollectorSummary.struct_class = Types::CollectorSummary
 
+    Condition.add_member(:signal, Shapes::ShapeRef.new(shape: Signal, required: true, location_name: "signal"))
+    Condition.add_member(:operator, Shapes::ShapeRef.new(shape: Operator, required: true, location_name: "operator"))
+    Condition.add_member(:value, Shapes::ShapeRef.new(shape: ConditionValue, location_name: "value"))
+    Condition.struct_class = Types::Condition
+
+    ConditionList.member = Shapes::ShapeRef.new(shape: Condition)
+
+    ConditionStringSet.member = Shapes::ShapeRef.new(shape: ConditionScalar)
+
+    ConditionValue.add_member(:package_identity, Shapes::ShapeRef.new(shape: PackageIdentity, location_name: "packageIdentity"))
+    ConditionValue.add_member(:severity, Shapes::ShapeRef.new(shape: InspectorSeverity, location_name: "severity"))
+    ConditionValue.add_member(:string_value, Shapes::ShapeRef.new(shape: ConditionScalar, location_name: "stringValue"))
+    ConditionValue.add_member(:string_set, Shapes::ShapeRef.new(shape: ConditionStringSet, location_name: "stringSet"))
+    ConditionValue.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    ConditionValue.add_member_subclass(:package_identity, Types::ConditionValue::PackageIdentity)
+    ConditionValue.add_member_subclass(:severity, Types::ConditionValue::Severity)
+    ConditionValue.add_member_subclass(:string_value, Types::ConditionValue::StringValue)
+    ConditionValue.add_member_subclass(:string_set, Types::ConditionValue::StringSet)
+    ConditionValue.add_member_subclass(:unknown, Types::ConditionValue::Unknown)
+    ConditionValue.struct_class = Types::ConditionValue
+
     ConflictException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     ConflictException.struct_class = Types::ConflictException
 
@@ -474,14 +635,71 @@ module Aws::Continuum
     CreateIntegrationInput.add_member(:client_token, Shapes::ShapeRef.new(shape: IntegrationClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
     CreateIntegrationInput.add_member(:name, Shapes::ShapeRef.new(shape: IntegrationName, required: true, location_name: "name"))
     CreateIntegrationInput.add_member(:provider_configuration, Shapes::ShapeRef.new(shape: ProviderConfiguration, required: true, location_name: "providerConfiguration"))
+    CreateIntegrationInput.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, location_name: "kmsKeyId"))
+    CreateIntegrationInput.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
     CreateIntegrationInput.struct_class = Types::CreateIntegrationInput
 
     CreateIntegrationOutput.add_member(:integration_id, Shapes::ShapeRef.new(shape: IntegrationId, required: true, location_name: "integrationId"))
     CreateIntegrationOutput.add_member(:integration_arn, Shapes::ShapeRef.new(shape: IntegrationArn, required: true, location_name: "integrationArn"))
     CreateIntegrationOutput.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
+    CreateIntegrationOutput.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, location_name: "kmsKeyId"))
+    CreateIntegrationOutput.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
     CreateIntegrationOutput.struct_class = Types::CreateIntegrationOutput
 
+    CreatePackageDecisionRequest.add_member(:purl, Shapes::ShapeRef.new(shape: PackageUrl, required: true, location_name: "purl"))
+    CreatePackageDecisionRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    CreatePackageDecisionRequest.struct_class = Types::CreatePackageDecisionRequest
+
+    CreatePackageDecisionResponse.add_member(:decision_id, Shapes::ShapeRef.new(shape: DecisionId, required: true, location_name: "decisionId"))
+    CreatePackageDecisionResponse.add_member(:canonical_purl, Shapes::ShapeRef.new(shape: PackageUrl, required: true, location_name: "canonicalPurl"))
+    CreatePackageDecisionResponse.add_member(:evaluated_action, Shapes::ShapeRef.new(shape: PackageAction, required: true, location_name: "evaluatedAction"))
+    CreatePackageDecisionResponse.add_member(:enforcement_action, Shapes::ShapeRef.new(shape: PackageAction, required: true, location_name: "enforcementAction"))
+    CreatePackageDecisionResponse.add_member(:enforcement_mode, Shapes::ShapeRef.new(shape: EnforcementMode, required: true, location_name: "enforcementMode"))
+    CreatePackageDecisionResponse.add_member(:reason, Shapes::ShapeRef.new(shape: DecisionReason, required: true, location_name: "reason"))
+    CreatePackageDecisionResponse.struct_class = Types::CreatePackageDecisionResponse
+
+    CreateSupplyChainPolicyExceptionRequest.add_member(:exception, Shapes::ShapeRef.new(shape: SupplyChainPolicyException, required: true, location_name: "exception"))
+    CreateSupplyChainPolicyExceptionRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
+    CreateSupplyChainPolicyExceptionRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    CreateSupplyChainPolicyExceptionRequest.struct_class = Types::CreateSupplyChainPolicyExceptionRequest
+
+    CreateSupplyChainPolicyExceptionResponse.add_member(:id, Shapes::ShapeRef.new(shape: PolicyExceptionId, required: true, location_name: "id"))
+    CreateSupplyChainPolicyExceptionResponse.add_member(:arn, Shapes::ShapeRef.new(shape: PolicyExceptionArn, required: true, location_name: "arn"))
+    CreateSupplyChainPolicyExceptionResponse.add_member(:exception, Shapes::ShapeRef.new(shape: SupplyChainPolicyException, required: true, location_name: "exception"))
+    CreateSupplyChainPolicyExceptionResponse.add_member(:status, Shapes::ShapeRef.new(shape: ExceptionStatus, required: true, location_name: "status"))
+    CreateSupplyChainPolicyExceptionResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
+    CreateSupplyChainPolicyExceptionResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    CreateSupplyChainPolicyExceptionResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
+    CreateSupplyChainPolicyExceptionResponse.struct_class = Types::CreateSupplyChainPolicyExceptionResponse
+
+    CreateSupplyChainPolicyRequest.add_member(:policy, Shapes::ShapeRef.new(shape: SupplyChainPolicy, required: true, location_name: "policy"))
+    CreateSupplyChainPolicyRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
+    CreateSupplyChainPolicyRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    CreateSupplyChainPolicyRequest.struct_class = Types::CreateSupplyChainPolicyRequest
+
+    CreateSupplyChainPolicyResponse.add_member(:id, Shapes::ShapeRef.new(shape: PolicyId, required: true, location_name: "id"))
+    CreateSupplyChainPolicyResponse.add_member(:arn, Shapes::ShapeRef.new(shape: PolicyArn, required: true, location_name: "arn"))
+    CreateSupplyChainPolicyResponse.add_member(:policy, Shapes::ShapeRef.new(shape: SupplyChainPolicy, required: true, location_name: "policy"))
+    CreateSupplyChainPolicyResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
+    CreateSupplyChainPolicyResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    CreateSupplyChainPolicyResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
+    CreateSupplyChainPolicyResponse.struct_class = Types::CreateSupplyChainPolicyResponse
+
     CweIdList.member = Shapes::ShapeRef.new(shape: CweId)
+
+    CweList.member = Shapes::ShapeRef.new(shape: CweNumber)
+
+    DecisionEvidence.add_member(:mandatory_baseline, Shapes::ShapeRef.new(shape: MandatoryBaselineEvidence, location_name: "mandatoryBaseline"))
+    DecisionEvidence.add_member(:policy_rule_match, Shapes::ShapeRef.new(shape: PolicyRuleMatchEvidence, location_name: "policyRuleMatch"))
+    DecisionEvidence.add_member(:policy_exception, Shapes::ShapeRef.new(shape: PolicyExceptionEvidence, location_name: "policyException"))
+    DecisionEvidence.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    DecisionEvidence.add_member_subclass(:mandatory_baseline, Types::DecisionEvidence::MandatoryBaseline)
+    DecisionEvidence.add_member_subclass(:policy_rule_match, Types::DecisionEvidence::PolicyRuleMatch)
+    DecisionEvidence.add_member_subclass(:policy_exception, Types::DecisionEvidence::PolicyException)
+    DecisionEvidence.add_member_subclass(:unknown, Types::DecisionEvidence::Unknown)
+    DecisionEvidence.struct_class = Types::DecisionEvidence
+
+    DecisionEvidencePage.member = Shapes::ShapeRef.new(shape: DecisionEvidence)
 
     DeleteCollectorInput.add_member(:collector_id, Shapes::ShapeRef.new(shape: CollectorId, required: true, location: "uri", location_name: "collectorId"))
     DeleteCollectorInput.struct_class = Types::DeleteCollectorInput
@@ -492,16 +710,33 @@ module Aws::Continuum
     DeleteIntegrationInput.add_member(:integration_id, Shapes::ShapeRef.new(shape: IntegrationId, required: true, location: "uri", location_name: "integrationId"))
     DeleteIntegrationInput.struct_class = Types::DeleteIntegrationInput
 
+    DeleteSupplyChainPolicyExceptionRequest.add_member(:id, Shapes::ShapeRef.new(shape: PolicyExceptionId, required: true, location: "uri", location_name: "id"))
+    DeleteSupplyChainPolicyExceptionRequest.struct_class = Types::DeleteSupplyChainPolicyExceptionRequest
+
+    DeleteSupplyChainPolicyRequest.add_member(:id, Shapes::ShapeRef.new(shape: PolicyId, required: true, location: "uri", location_name: "id"))
+    DeleteSupplyChainPolicyRequest.struct_class = Types::DeleteSupplyChainPolicyRequest
+
+    DeliveredChangeRequest.add_member(:state, Shapes::ShapeRef.new(shape: DeliveredChangeRequestState, required: true, location_name: "state"))
+    DeliveredChangeRequest.add_member(:merged_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, location_name: "mergedAt"))
+    DeliveredChangeRequest.add_member(:closed_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, location_name: "closedAt"))
+    DeliveredChangeRequest.add_member(:checked_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "checkedAt"))
+    DeliveredChangeRequest.struct_class = Types::DeliveredChangeRequest
+
+    DenyWhen.add_member(:all_of, Shapes::ShapeRef.new(shape: ConditionList, required: true, location_name: "allOf"))
+    DenyWhen.struct_class = Types::DenyWhen
+
     DestinationTarget.add_member(:s3, Shapes::ShapeRef.new(shape: S3Target, location_name: "s3"))
     DestinationTarget.add_member(:github, Shapes::ShapeRef.new(shape: GitHubTarget, location_name: "github"))
+    DestinationTarget.add_member(:gitlab, Shapes::ShapeRef.new(shape: GitLabTarget, location_name: "gitlab"))
     DestinationTarget.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     DestinationTarget.add_member_subclass(:s3, Types::DestinationTarget::S3)
     DestinationTarget.add_member_subclass(:github, Types::DestinationTarget::Github)
+    DestinationTarget.add_member_subclass(:gitlab, Types::DestinationTarget::Gitlab)
     DestinationTarget.add_member_subclass(:unknown, Types::DestinationTarget::Unknown)
     DestinationTarget.struct_class = Types::DestinationTarget
 
     DisassociateCollectorInput.add_member(:environment_id, Shapes::ShapeRef.new(shape: EnvironmentId, required: true, location: "uri", location_name: "environmentId"))
-    DisassociateCollectorInput.add_member(:collector_arn, Shapes::ShapeRef.new(shape: CollectorArn, required: true, location_name: "collectorArn"))
+    DisassociateCollectorInput.add_member(:collector_arn, Shapes::ShapeRef.new(shape: AssociationCollectorArn, required: true, location_name: "collectorArn"))
     DisassociateCollectorInput.struct_class = Types::DisassociateCollectorInput
 
     DomainNames.member = Shapes::ShapeRef.new(shape: DomainName)
@@ -509,6 +744,8 @@ module Aws::Continuum
     EnvironmentConfiguration.add_member(:network, Shapes::ShapeRef.new(shape: EnvironmentNetworkConfiguration, location_name: "network"))
     EnvironmentConfiguration.add_member(:scan_frequency, Shapes::ShapeRef.new(shape: ScanFrequency, location_name: "scanFrequency"))
     EnvironmentConfiguration.add_member(:patch_creation_policy, Shapes::ShapeRef.new(shape: PatchCreationPolicy, location_name: "patchCreationPolicy"))
+    EnvironmentConfiguration.add_member(:focus_mode, Shapes::ShapeRef.new(shape: FocusMode, location_name: "focusMode"))
+    EnvironmentConfiguration.add_member(:issue_budget, Shapes::ShapeRef.new(shape: IssueBudget, location_name: "issueBudget"))
     EnvironmentConfiguration.struct_class = Types::EnvironmentConfiguration
 
     EnvironmentConfigurationDetails.add_member(:code_configuration, Shapes::ShapeRef.new(shape: CodeConfigurationDetails, location_name: "codeConfiguration"))
@@ -610,6 +847,7 @@ module Aws::Continuum
     FindingSummary.add_member(:severity, Shapes::ShapeRef.new(shape: FindingSeverityId, required: true, location_name: "severity"))
     FindingSummary.add_member(:category, Shapes::ShapeRef.new(shape: FindingCategory, location_name: "category"))
     FindingSummary.add_member(:file_path, Shapes::ShapeRef.new(shape: FindingFilePath, location_name: "filePath"))
+    FindingSummary.add_member(:not_pursued_reason, Shapes::ShapeRef.new(shape: NotPursuedReason, location_name: "notPursuedReason"))
     FindingSummary.struct_class = Types::FindingSummary
 
     FindingValidation.add_member(:verdict, Shapes::ShapeRef.new(shape: FindingVerdict, required: true, location_name: "verdict"))
@@ -703,6 +941,7 @@ module Aws::Continuum
     GetCodeFindingOutput.add_member(:duplicate_of_issue_id, Shapes::ShapeRef.new(shape: IssueId, location_name: "duplicateOfIssueId"))
     GetCodeFindingOutput.add_member(:created_issue_id, Shapes::ShapeRef.new(shape: IssueId, location_name: "createdIssueId"))
     GetCodeFindingOutput.add_member(:completed_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, location_name: "completedAt"))
+    GetCodeFindingOutput.add_member(:not_pursued_reason, Shapes::ShapeRef.new(shape: NotPursuedReason, location_name: "notPursuedReason"))
     GetCodeFindingOutput.struct_class = Types::GetCodeFindingOutput
 
     GetCodeIssueArtifactInput.add_member(:environment_id, Shapes::ShapeRef.new(shape: EnvironmentId, required: true, location: "uri", location_name: "environmentId"))
@@ -794,7 +1033,22 @@ module Aws::Continuum
     GetIntegrationOutput.add_member(:provider_details, Shapes::ShapeRef.new(shape: ProviderDetails, required: true, location_name: "providerDetails"))
     GetIntegrationOutput.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
     GetIntegrationOutput.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    GetIntegrationOutput.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, location_name: "kmsKeyId"))
+    GetIntegrationOutput.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
     GetIntegrationOutput.struct_class = Types::GetIntegrationOutput
+
+    GetPackageDecisionRequest.add_member(:decision_id, Shapes::ShapeRef.new(shape: DecisionId, required: true, location: "uri", location_name: "decisionId"))
+    GetPackageDecisionRequest.struct_class = Types::GetPackageDecisionRequest
+
+    GetPackageDecisionResponse.add_member(:decision_id, Shapes::ShapeRef.new(shape: DecisionId, required: true, location_name: "decisionId"))
+    GetPackageDecisionResponse.add_member(:evaluated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "evaluatedAt"))
+    GetPackageDecisionResponse.add_member(:completed_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "completedAt"))
+    GetPackageDecisionResponse.add_member(:canonical_purl, Shapes::ShapeRef.new(shape: PackageUrl, required: true, location_name: "canonicalPurl"))
+    GetPackageDecisionResponse.add_member(:evaluated_action, Shapes::ShapeRef.new(shape: PackageAction, required: true, location_name: "evaluatedAction"))
+    GetPackageDecisionResponse.add_member(:enforcement_action, Shapes::ShapeRef.new(shape: PackageAction, required: true, location_name: "enforcementAction"))
+    GetPackageDecisionResponse.add_member(:enforcement_mode, Shapes::ShapeRef.new(shape: EnforcementMode, required: true, location_name: "enforcementMode"))
+    GetPackageDecisionResponse.add_member(:reason, Shapes::ShapeRef.new(shape: DecisionReason, required: true, location_name: "reason"))
+    GetPackageDecisionResponse.struct_class = Types::GetPackageDecisionResponse
 
     GetResourcePolicyInput.add_member(:arn, Shapes::ShapeRef.new(shape: ResourcePolicyTargetArn, required: true, location: "querystring", location_name: "arn"))
     GetResourcePolicyInput.struct_class = Types::GetResourcePolicyInput
@@ -803,6 +1057,50 @@ module Aws::Continuum
     GetResourcePolicyOutput.add_member(:policy, Shapes::ShapeRef.new(shape: ResourcePolicyDocument, required: true, location_name: "policy"))
     GetResourcePolicyOutput.add_member(:revision_id, Shapes::ShapeRef.new(shape: ResourcePolicyRevisionId, required: true, location_name: "revisionId"))
     GetResourcePolicyOutput.struct_class = Types::GetResourcePolicyOutput
+
+    GetSupplyChainManagedPolicyRequest.add_member(:id, Shapes::ShapeRef.new(shape: ManagedPolicyId, required: true, location: "uri", location_name: "id"))
+    GetSupplyChainManagedPolicyRequest.struct_class = Types::GetSupplyChainManagedPolicyRequest
+
+    GetSupplyChainManagedPolicyResponse.add_member(:id, Shapes::ShapeRef.new(shape: ManagedPolicyId, required: true, location_name: "id"))
+    GetSupplyChainManagedPolicyResponse.add_member(:arn, Shapes::ShapeRef.new(shape: ManagedPolicyArn, required: true, location_name: "arn"))
+    GetSupplyChainManagedPolicyResponse.add_member(:managed_by, Shapes::ShapeRef.new(shape: ServicePrincipal, required: true, location_name: "managedBy"))
+    GetSupplyChainManagedPolicyResponse.add_member(:policy, Shapes::ShapeRef.new(shape: SupplyChainPolicy, required: true, location_name: "policy"))
+    GetSupplyChainManagedPolicyResponse.struct_class = Types::GetSupplyChainManagedPolicyResponse
+
+    GetSupplyChainPolicyExceptionRequest.add_member(:id, Shapes::ShapeRef.new(shape: PolicyExceptionId, required: true, location: "uri", location_name: "id"))
+    GetSupplyChainPolicyExceptionRequest.struct_class = Types::GetSupplyChainPolicyExceptionRequest
+
+    GetSupplyChainPolicyExceptionResponse.add_member(:id, Shapes::ShapeRef.new(shape: PolicyExceptionId, required: true, location_name: "id"))
+    GetSupplyChainPolicyExceptionResponse.add_member(:arn, Shapes::ShapeRef.new(shape: PolicyExceptionArn, required: true, location_name: "arn"))
+    GetSupplyChainPolicyExceptionResponse.add_member(:exception, Shapes::ShapeRef.new(shape: SupplyChainPolicyException, required: true, location_name: "exception"))
+    GetSupplyChainPolicyExceptionResponse.add_member(:status, Shapes::ShapeRef.new(shape: ExceptionStatus, required: true, location_name: "status"))
+    GetSupplyChainPolicyExceptionResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
+    GetSupplyChainPolicyExceptionResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    GetSupplyChainPolicyExceptionResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
+    GetSupplyChainPolicyExceptionResponse.struct_class = Types::GetSupplyChainPolicyExceptionResponse
+
+    GetSupplyChainPolicyRequest.add_member(:id, Shapes::ShapeRef.new(shape: PolicyId, required: true, location: "uri", location_name: "id"))
+    GetSupplyChainPolicyRequest.struct_class = Types::GetSupplyChainPolicyRequest
+
+    GetSupplyChainPolicyResponse.add_member(:id, Shapes::ShapeRef.new(shape: PolicyId, required: true, location_name: "id"))
+    GetSupplyChainPolicyResponse.add_member(:arn, Shapes::ShapeRef.new(shape: PolicyArn, required: true, location_name: "arn"))
+    GetSupplyChainPolicyResponse.add_member(:policy, Shapes::ShapeRef.new(shape: SupplyChainPolicy, required: true, location_name: "policy"))
+    GetSupplyChainPolicyResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
+    GetSupplyChainPolicyResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    GetSupplyChainPolicyResponse.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
+    GetSupplyChainPolicyResponse.struct_class = Types::GetSupplyChainPolicyResponse
+
+    GetVulnerabilityRequest.add_member(:vulnerability_id, Shapes::ShapeRef.new(shape: VulnerabilityId, required: true, location: "uri", location_name: "vulnerabilityId"))
+    GetVulnerabilityRequest.struct_class = Types::GetVulnerabilityRequest
+
+    GetVulnerabilityResponse.add_member(:id, Shapes::ShapeRef.new(shape: VulnerabilityId, required: true, location_name: "id"))
+    GetVulnerabilityResponse.add_member(:malicious, Shapes::ShapeRef.new(shape: Boolean, location_name: "malicious"))
+    GetVulnerabilityResponse.add_member(:severity, Shapes::ShapeRef.new(shape: VulnerabilitySeverity, location_name: "severity"))
+    GetVulnerabilityResponse.add_member(:analysis_state, Shapes::ShapeRef.new(shape: VulnerabilityAnalysisState, location_name: "analysisState"))
+    GetVulnerabilityResponse.add_member(:description, Shapes::ShapeRef.new(shape: VulnerabilityDescription, location_name: "description"))
+    GetVulnerabilityResponse.add_member(:cwes, Shapes::ShapeRef.new(shape: CweList, location_name: "cwes"))
+    GetVulnerabilityResponse.add_member(:advisory_urls, Shapes::ShapeRef.new(shape: AdvisoryUrlList, location_name: "advisoryUrls"))
+    GetVulnerabilityResponse.struct_class = Types::GetVulnerabilityResponse
 
     GitHubAuthorizationConfiguration.add_member(:authorization_code, Shapes::ShapeRef.new(shape: AuthorizationCode, required: true, location_name: "authorizationCode"))
     GitHubAuthorizationConfiguration.add_member(:state, Shapes::ShapeRef.new(shape: OAuthState, required: true, location_name: "state"))
@@ -835,6 +1133,12 @@ module Aws::Continuum
     GitLabDetails.add_member(:expires_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, location_name: "expiresAt"))
     GitLabDetails.struct_class = Types::GitLabDetails
 
+    GitLabTarget.add_member(:project_path, Shapes::ShapeRef.new(shape: CcvGitLabTargetPath, required: true, location_name: "projectPath"))
+    GitLabTarget.add_member(:merge_request_number, Shapes::ShapeRef.new(shape: DeliveryPullRequestNumber, location_name: "mergeRequestNumber"))
+    GitLabTarget.add_member(:merge_request_uri, Shapes::ShapeRef.new(shape: GitLabMergeRequestUri, location_name: "mergeRequestUri"))
+    GitLabTarget.add_member(:head_sha, Shapes::ShapeRef.new(shape: DeliveryGitCommitSha, location_name: "headSha"))
+    GitLabTarget.struct_class = Types::GitLabTarget
+
     IntegrationSummaries.member = Shapes::ShapeRef.new(shape: IntegrationSummary)
 
     IntegrationSummary.add_member(:integration_id, Shapes::ShapeRef.new(shape: IntegrationId, required: true, location_name: "integrationId"))
@@ -844,6 +1148,7 @@ module Aws::Continuum
     IntegrationSummary.add_member(:provider_details, Shapes::ShapeRef.new(shape: ProviderDetails, required: true, location_name: "providerDetails"))
     IntegrationSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
     IntegrationSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    IntegrationSummary.add_member(:kms_key_id, Shapes::ShapeRef.new(shape: KmsKeyId, location_name: "kmsKeyId"))
     IntegrationSummary.struct_class = Types::IntegrationSummary
 
     InternalServerException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
@@ -874,6 +1179,9 @@ module Aws::Continuum
     IssueArtifactProducerSummary.add_member(:agent, Shapes::ShapeRef.new(shape: IssueArtifactProducerName, required: true, location_name: "agent"))
     IssueArtifactProducerSummary.struct_class = Types::IssueArtifactProducerSummary
 
+    IssueBudget.add_member(:max_issues_per_scan, Shapes::ShapeRef.new(shape: MaxIssuesPerScan, required: true, location_name: "maxIssuesPerScan"))
+    IssueBudget.struct_class = Types::IssueBudget
+
     IssueFindingIds.member = Shapes::ShapeRef.new(shape: FindingId)
 
     IssuePatchDelivery.add_member(:status, Shapes::ShapeRef.new(shape: IssuePatchDeliveryStatus, required: true, location_name: "status"))
@@ -881,9 +1189,12 @@ module Aws::Continuum
     IssuePatchDelivery.add_member(:succeeded_count, Shapes::ShapeRef.new(shape: IssuePatchDeliveryCount, required: true, location_name: "succeededCount"))
     IssuePatchDelivery.add_member(:failed_count, Shapes::ShapeRef.new(shape: IssuePatchDeliveryCount, required: true, location_name: "failedCount"))
     IssuePatchDelivery.add_member(:failure_reasons, Shapes::ShapeRef.new(shape: IssuePatchDeliveryFailureReasons, location_name: "failureReasons"))
+    IssuePatchDelivery.add_member(:skipped_reasons, Shapes::ShapeRef.new(shape: IssuePatchDeliverySkippedReasons, location_name: "skippedReasons"))
     IssuePatchDelivery.struct_class = Types::IssuePatchDelivery
 
     IssuePatchDeliveryFailureReasons.member = Shapes::ShapeRef.new(shape: DeliveryReason)
+
+    IssuePatchDeliverySkippedReasons.member = Shapes::ShapeRef.new(shape: DeliveryReason)
 
     IssueSummary.add_member(:issue_id, Shapes::ShapeRef.new(shape: IssueId, required: true, location_name: "issueId"))
     IssueSummary.add_member(:issue_arn, Shapes::ShapeRef.new(shape: IssueArn, required: true, location_name: "issueArn"))
@@ -972,6 +1283,15 @@ module Aws::Continuum
     ListCollectorsOutput.add_member(:items, Shapes::ShapeRef.new(shape: CollectorSummaries, required: true, location_name: "items"))
     ListCollectorsOutput.struct_class = Types::ListCollectorsOutput
 
+    ListDecisionEvidenceRequest.add_member(:decision_id, Shapes::ShapeRef.new(shape: DecisionId, required: true, location: "uri", location_name: "decisionId"))
+    ListDecisionEvidenceRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ListDecisionEvidenceRequestMaxResultsInteger, location: "querystring", location_name: "maxResults"))
+    ListDecisionEvidenceRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListDecisionEvidenceRequest.struct_class = Types::ListDecisionEvidenceRequest
+
+    ListDecisionEvidenceResponse.add_member(:evidence, Shapes::ShapeRef.new(shape: DecisionEvidencePage, required: true, location_name: "evidence"))
+    ListDecisionEvidenceResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListDecisionEvidenceResponse.struct_class = Types::ListDecisionEvidenceResponse
+
     ListEnvironmentsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
     ListEnvironmentsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
     ListEnvironmentsInput.struct_class = Types::ListEnvironmentsInput
@@ -988,6 +1308,68 @@ module Aws::Continuum
     ListIntegrationsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
     ListIntegrationsOutput.struct_class = Types::ListIntegrationsOutput
 
+    ListPackageDecisionsRequest.add_member(:completed_after, Shapes::ShapeRef.new(shape: Timestamp, location: "querystring", location_name: "completedAfter"))
+    ListPackageDecisionsRequest.add_member(:completed_before, Shapes::ShapeRef.new(shape: Timestamp, location: "querystring", location_name: "completedBefore"))
+    ListPackageDecisionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ListPackageDecisionsRequestMaxResultsInteger, location: "querystring", location_name: "maxResults"))
+    ListPackageDecisionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListPackageDecisionsRequest.struct_class = Types::ListPackageDecisionsRequest
+
+    ListPackageDecisionsResponse.add_member(:decisions, Shapes::ShapeRef.new(shape: PackageDecisionSummaryList, required: true, location_name: "decisions"))
+    ListPackageDecisionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListPackageDecisionsResponse.struct_class = Types::ListPackageDecisionsResponse
+
+    ListSupplyChainPoliciesRequest.add_member(:policy_type, Shapes::ShapeRef.new(shape: SupplyChainPolicyType, location: "querystring", location_name: "policyType"))
+    ListSupplyChainPoliciesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ListSupplyChainPoliciesRequestMaxResultsInteger, location: "querystring", location_name: "maxResults"))
+    ListSupplyChainPoliciesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListSupplyChainPoliciesRequest.struct_class = Types::ListSupplyChainPoliciesRequest
+
+    ListSupplyChainPoliciesResponse.add_member(:policies, Shapes::ShapeRef.new(shape: PolicyList, required: true, location_name: "policies"))
+    ListSupplyChainPoliciesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListSupplyChainPoliciesResponse.struct_class = Types::ListSupplyChainPoliciesResponse
+
+    ListSupplyChainPolicyExceptionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: ListSupplyChainPolicyExceptionsRequestMaxResultsInteger, location: "querystring", location_name: "maxResults"))
+    ListSupplyChainPolicyExceptionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListSupplyChainPolicyExceptionsRequest.struct_class = Types::ListSupplyChainPolicyExceptionsRequest
+
+    ListSupplyChainPolicyExceptionsResponse.add_member(:exceptions, Shapes::ShapeRef.new(shape: PolicyExceptionSummaryList, required: true, location_name: "exceptions"))
+    ListSupplyChainPolicyExceptionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListSupplyChainPolicyExceptionsResponse.struct_class = Types::ListSupplyChainPolicyExceptionsResponse
+
+    ListTagsForResourceInput.add_member(:resource_arn, Shapes::ShapeRef.new(shape: TaggableResourceArn, required: true, location: "uri", location_name: "resourceArn"))
+    ListTagsForResourceInput.struct_class = Types::ListTagsForResourceInput
+
+    ListTagsForResourceOutput.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
+    ListTagsForResourceOutput.struct_class = Types::ListTagsForResourceOutput
+
+    ManagedPolicySummary.add_member(:id, Shapes::ShapeRef.new(shape: ManagedPolicyId, required: true, location_name: "id"))
+    ManagedPolicySummary.add_member(:policy_type, Shapes::ShapeRef.new(shape: SupplyChainPolicyType, required: true, location_name: "policyType"))
+    ManagedPolicySummary.add_member(:arn, Shapes::ShapeRef.new(shape: ManagedPolicyArn, required: true, location_name: "arn"))
+    ManagedPolicySummary.add_member(:managed_by, Shapes::ShapeRef.new(shape: ServicePrincipal, required: true, location_name: "managedBy"))
+    ManagedPolicySummary.add_member(:name, Shapes::ShapeRef.new(shape: PolicyName, required: true, location_name: "name"))
+    ManagedPolicySummary.struct_class = Types::ManagedPolicySummary
+
+    MandatoryBaselineEvidence.add_member(:baseline_arn, Shapes::ShapeRef.new(shape: ManagedPolicyArn, required: true, location_name: "baselineArn"))
+    MandatoryBaselineEvidence.add_member(:vulnerability_ids, Shapes::ShapeRef.new(shape: VulnerabilityIdList, location_name: "vulnerabilityIds"))
+    MandatoryBaselineEvidence.struct_class = Types::MandatoryBaselineEvidence
+
+    PackageDecisionSummary.add_member(:decision_id, Shapes::ShapeRef.new(shape: DecisionId, required: true, location_name: "decisionId"))
+    PackageDecisionSummary.add_member(:evaluated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "evaluatedAt"))
+    PackageDecisionSummary.add_member(:completed_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "completedAt"))
+    PackageDecisionSummary.add_member(:canonical_purl, Shapes::ShapeRef.new(shape: PackageUrl, required: true, location_name: "canonicalPurl"))
+    PackageDecisionSummary.add_member(:evaluated_action, Shapes::ShapeRef.new(shape: PackageAction, required: true, location_name: "evaluatedAction"))
+    PackageDecisionSummary.add_member(:enforcement_action, Shapes::ShapeRef.new(shape: PackageAction, required: true, location_name: "enforcementAction"))
+    PackageDecisionSummary.add_member(:enforcement_mode, Shapes::ShapeRef.new(shape: EnforcementMode, required: true, location_name: "enforcementMode"))
+    PackageDecisionSummary.add_member(:reason, Shapes::ShapeRef.new(shape: DecisionReason, required: true, location_name: "reason"))
+    PackageDecisionSummary.struct_class = Types::PackageDecisionSummary
+
+    PackageDecisionSummaryList.member = Shapes::ShapeRef.new(shape: PackageDecisionSummary)
+
+    PackageIdentity.add_member(:ecosystem, Shapes::ShapeRef.new(shape: Ecosystem, required: true, location_name: "ecosystem"))
+    PackageIdentity.add_member(:name, Shapes::ShapeRef.new(shape: PackageName, required: true, location_name: "name"))
+    PackageIdentity.add_member(:version, Shapes::ShapeRef.new(shape: PackageVersion, location_name: "version"))
+    PackageIdentity.add_member(:version_range, Shapes::ShapeRef.new(shape: PackageVersionRange, location_name: "versionRange"))
+    PackageIdentity.struct_class = Types::PackageIdentity
+
     PatchBody.add_member(:patch, Shapes::ShapeRef.new(shape: IssueArtifactContent, required: true, location_name: "patch"))
     PatchBody.add_member(:format, Shapes::ShapeRef.new(shape: PatchFormat, location_name: "format"))
     PatchBody.add_member(:repository_name, Shapes::ShapeRef.new(shape: BuildRepositoryName, location_name: "repositoryName"))
@@ -999,6 +1381,7 @@ module Aws::Continuum
     PatchDelivery.add_member(:status, Shapes::ShapeRef.new(shape: DeliveryStatus, required: true, location_name: "status"))
     PatchDelivery.add_member(:target, Shapes::ShapeRef.new(shape: DestinationTarget, location_name: "target"))
     PatchDelivery.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    PatchDelivery.add_member(:change_request, Shapes::ShapeRef.new(shape: DeliveredChangeRequest, location_name: "changeRequest"))
     PatchDelivery.struct_class = Types::PatchDelivery
 
     PerFindingResult.add_member(:finding_id, Shapes::ShapeRef.new(shape: FindingId, required: true, location_name: "findingId"))
@@ -1010,6 +1393,47 @@ module Aws::Continuum
     PerFindingResult.struct_class = Types::PerFindingResult
 
     PerFindingResults.member = Shapes::ShapeRef.new(shape: PerFindingResult)
+
+    PolicyExceptionEvidence.add_member(:exception_arn, Shapes::ShapeRef.new(shape: PolicyExceptionArn, required: true, location_name: "exceptionArn"))
+    PolicyExceptionEvidence.add_member(:policy_arn, Shapes::ShapeRef.new(shape: PolicyReferenceArn, required: true, location_name: "policyArn"))
+    PolicyExceptionEvidence.add_member(:rule_ids, Shapes::ShapeRef.new(shape: RuleIdList, required: true, location_name: "ruleIds"))
+    PolicyExceptionEvidence.struct_class = Types::PolicyExceptionEvidence
+
+    PolicyExceptionSummary.add_member(:id, Shapes::ShapeRef.new(shape: PolicyExceptionId, required: true, location_name: "id"))
+    PolicyExceptionSummary.add_member(:arn, Shapes::ShapeRef.new(shape: PolicyExceptionArn, required: true, location_name: "arn"))
+    PolicyExceptionSummary.add_member(:name, Shapes::ShapeRef.new(shape: ExceptionName, required: true, location_name: "name"))
+    PolicyExceptionSummary.add_member(:policy_arn, Shapes::ShapeRef.new(shape: PolicyReferenceArn, required: true, location_name: "policyArn"))
+    PolicyExceptionSummary.add_member(:rule_ids, Shapes::ShapeRef.new(shape: RuleIdList, required: true, location_name: "ruleIds"))
+    PolicyExceptionSummary.add_member(:status, Shapes::ShapeRef.new(shape: ExceptionStatus, required: true, location_name: "status"))
+    PolicyExceptionSummary.add_member(:expires_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "expiresAt"))
+    PolicyExceptionSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
+    PolicyExceptionSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    PolicyExceptionSummary.struct_class = Types::PolicyExceptionSummary
+
+    PolicyExceptionSummaryList.member = Shapes::ShapeRef.new(shape: PolicyExceptionSummary)
+
+    PolicyList.member = Shapes::ShapeRef.new(shape: PolicyListEntry)
+
+    PolicyListEntry.add_member(:policy, Shapes::ShapeRef.new(shape: PolicySummary, location_name: "policy"))
+    PolicyListEntry.add_member(:managed_policy, Shapes::ShapeRef.new(shape: ManagedPolicySummary, location_name: "managedPolicy"))
+    PolicyListEntry.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    PolicyListEntry.add_member_subclass(:policy, Types::PolicyListEntry::Policy)
+    PolicyListEntry.add_member_subclass(:managed_policy, Types::PolicyListEntry::ManagedPolicy)
+    PolicyListEntry.add_member_subclass(:unknown, Types::PolicyListEntry::Unknown)
+    PolicyListEntry.struct_class = Types::PolicyListEntry
+
+    PolicyRuleMatchEvidence.add_member(:policy_arn, Shapes::ShapeRef.new(shape: PolicyArn, required: true, location_name: "policyArn"))
+    PolicyRuleMatchEvidence.add_member(:rule_id, Shapes::ShapeRef.new(shape: RuleId, required: true, location_name: "ruleId"))
+    PolicyRuleMatchEvidence.add_member(:enforcement_mode, Shapes::ShapeRef.new(shape: EnforcementMode, required: true, location_name: "enforcementMode"))
+    PolicyRuleMatchEvidence.struct_class = Types::PolicyRuleMatchEvidence
+
+    PolicySummary.add_member(:id, Shapes::ShapeRef.new(shape: PolicyId, required: true, location_name: "id"))
+    PolicySummary.add_member(:policy_type, Shapes::ShapeRef.new(shape: SupplyChainPolicyType, required: true, location_name: "policyType"))
+    PolicySummary.add_member(:arn, Shapes::ShapeRef.new(shape: PolicyArn, required: true, location_name: "arn"))
+    PolicySummary.add_member(:name, Shapes::ShapeRef.new(shape: PolicyName, required: true, location_name: "name"))
+    PolicySummary.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
+    PolicySummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    PolicySummary.struct_class = Types::PolicySummary
 
     PrevalidationSignal.add_member(:subject_ref, Shapes::ShapeRef.new(shape: ArtifactCitation, location_name: "subjectRef"))
     PrevalidationSignal.add_member(:dimension, Shapes::ShapeRef.new(shape: SignalDimension, location_name: "dimension"))
@@ -1079,6 +1503,15 @@ module Aws::Continuum
 
     ResourceNotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     ResourceNotFoundException.struct_class = Types::ResourceNotFoundException
+
+    Rule.add_member(:rule_id, Shapes::ShapeRef.new(shape: RuleId, required: true, location_name: "ruleId"))
+    Rule.add_member(:enforcement_mode, Shapes::ShapeRef.new(shape: PolicyEnforcementMode, required: true, location_name: "enforcementMode"))
+    Rule.add_member(:deny_when, Shapes::ShapeRef.new(shape: DenyWhen, required: true, location_name: "denyWhen"))
+    Rule.struct_class = Types::Rule
+
+    RuleIdList.member = Shapes::ShapeRef.new(shape: RuleId)
+
+    RuleList.member = Shapes::ShapeRef.new(shape: Rule)
 
     S3Configuration.add_member(:bucket, Shapes::ShapeRef.new(shape: IntegrationS3BucketName, required: true, location_name: "bucket"))
     S3Configuration.add_member(:role_arn, Shapes::ShapeRef.new(shape: IntegrationS3RoleArn, required: true, location_name: "roleArn"))
@@ -1167,8 +1600,38 @@ module Aws::Continuum
     StartIntegrationAuthorizationOutput.add_member(:expires_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "expiresAt"))
     StartIntegrationAuthorizationOutput.struct_class = Types::StartIntegrationAuthorizationOutput
 
+    SupplyChainPolicy.add_member(:name, Shapes::ShapeRef.new(shape: PolicyName, required: true, location_name: "name"))
+    SupplyChainPolicy.add_member(:description, Shapes::ShapeRef.new(shape: PolicyDescription, location_name: "description"))
+    SupplyChainPolicy.add_member(:rules, Shapes::ShapeRef.new(shape: RuleList, required: true, location_name: "rules"))
+    SupplyChainPolicy.struct_class = Types::SupplyChainPolicy
+
+    SupplyChainPolicyException.add_member(:name, Shapes::ShapeRef.new(shape: ExceptionName, required: true, location_name: "name"))
+    SupplyChainPolicyException.add_member(:policy_arn, Shapes::ShapeRef.new(shape: PolicyReferenceArn, required: true, location_name: "policyArn"))
+    SupplyChainPolicyException.add_member(:rule_ids, Shapes::ShapeRef.new(shape: RuleIdList, required: true, location_name: "ruleIds"))
+    SupplyChainPolicyException.add_member(:package, Shapes::ShapeRef.new(shape: PackageIdentity, required: true, location_name: "package"))
+    SupplyChainPolicyException.add_member(:justification, Shapes::ShapeRef.new(shape: Justification, required: true, location_name: "justification"))
+    SupplyChainPolicyException.add_member(:expires_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "expiresAt"))
+    SupplyChainPolicyException.struct_class = Types::SupplyChainPolicyException
+
+    TagKeyList.member = Shapes::ShapeRef.new(shape: TagKey)
+
+    TagMap.key = Shapes::ShapeRef.new(shape: TagKey)
+    TagMap.value = Shapes::ShapeRef.new(shape: TagValue)
+
+    TagResourceInput.add_member(:resource_arn, Shapes::ShapeRef.new(shape: TaggableResourceArn, required: true, location: "uri", location_name: "resourceArn"))
+    TagResourceInput.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, required: true, location_name: "tags"))
+    TagResourceInput.struct_class = Types::TagResourceInput
+
+    TagResourceOutput.struct_class = Types::TagResourceOutput
+
     ThrottlingException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     ThrottlingException.struct_class = Types::ThrottlingException
+
+    UntagResourceInput.add_member(:resource_arn, Shapes::ShapeRef.new(shape: TaggableResourceArn, required: true, location: "uri", location_name: "resourceArn"))
+    UntagResourceInput.add_member(:tag_keys, Shapes::ShapeRef.new(shape: TagKeyList, required: true, location: "querystring", location_name: "tagKeys"))
+    UntagResourceInput.struct_class = Types::UntagResourceInput
+
+    UntagResourceOutput.struct_class = Types::UntagResourceOutput
 
     UpdateCodeConfiguration.add_member(:source_configuration, Shapes::ShapeRef.new(shape: EnvironmentSourceConfiguration, location_name: "sourceConfiguration"))
     UpdateCodeConfiguration.add_member(:environment_configuration, Shapes::ShapeRef.new(shape: EnvironmentConfiguration, location_name: "environmentConfiguration"))
@@ -1230,6 +1693,29 @@ module Aws::Continuum
     UpdateS3Configuration.add_member(:external_id, Shapes::ShapeRef.new(shape: IntegrationS3ExternalId, location_name: "externalId"))
     UpdateS3Configuration.struct_class = Types::UpdateS3Configuration
 
+    UpdateSupplyChainPolicyExceptionRequest.add_member(:id, Shapes::ShapeRef.new(shape: PolicyExceptionId, required: true, location: "uri", location_name: "id"))
+    UpdateSupplyChainPolicyExceptionRequest.add_member(:exception, Shapes::ShapeRef.new(shape: SupplyChainPolicyException, required: true, location_name: "exception"))
+    UpdateSupplyChainPolicyExceptionRequest.struct_class = Types::UpdateSupplyChainPolicyExceptionRequest
+
+    UpdateSupplyChainPolicyExceptionResponse.add_member(:id, Shapes::ShapeRef.new(shape: PolicyExceptionId, required: true, location_name: "id"))
+    UpdateSupplyChainPolicyExceptionResponse.add_member(:arn, Shapes::ShapeRef.new(shape: PolicyExceptionArn, required: true, location_name: "arn"))
+    UpdateSupplyChainPolicyExceptionResponse.add_member(:exception, Shapes::ShapeRef.new(shape: SupplyChainPolicyException, required: true, location_name: "exception"))
+    UpdateSupplyChainPolicyExceptionResponse.add_member(:status, Shapes::ShapeRef.new(shape: ExceptionStatus, required: true, location_name: "status"))
+    UpdateSupplyChainPolicyExceptionResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
+    UpdateSupplyChainPolicyExceptionResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    UpdateSupplyChainPolicyExceptionResponse.struct_class = Types::UpdateSupplyChainPolicyExceptionResponse
+
+    UpdateSupplyChainPolicyRequest.add_member(:id, Shapes::ShapeRef.new(shape: PolicyId, required: true, location: "uri", location_name: "id"))
+    UpdateSupplyChainPolicyRequest.add_member(:policy, Shapes::ShapeRef.new(shape: SupplyChainPolicy, required: true, location_name: "policy"))
+    UpdateSupplyChainPolicyRequest.struct_class = Types::UpdateSupplyChainPolicyRequest
+
+    UpdateSupplyChainPolicyResponse.add_member(:id, Shapes::ShapeRef.new(shape: PolicyId, required: true, location_name: "id"))
+    UpdateSupplyChainPolicyResponse.add_member(:arn, Shapes::ShapeRef.new(shape: PolicyArn, required: true, location_name: "arn"))
+    UpdateSupplyChainPolicyResponse.add_member(:policy, Shapes::ShapeRef.new(shape: SupplyChainPolicy, required: true, location_name: "policy"))
+    UpdateSupplyChainPolicyResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "createdAt"))
+    UpdateSupplyChainPolicyResponse.add_member(:updated_at, Shapes::ShapeRef.new(shape: SyntheticTimestamp_date_time, required: true, location_name: "updatedAt"))
+    UpdateSupplyChainPolicyResponse.struct_class = Types::UpdateSupplyChainPolicyResponse
+
     ValidationEvidenceBody.add_member(:exploitable, Shapes::ShapeRef.new(shape: ExploitabilityVerdict, required: true, location_name: "exploitable"))
     ValidationEvidenceBody.add_member(:terminal_status, Shapes::ShapeRef.new(shape: ValidationTerminalStatus, location_name: "terminalStatus"))
     ValidationEvidenceBody.add_member(:flow_verdicts, Shapes::ShapeRef.new(shape: FlowVerdicts, location_name: "flowVerdicts"))
@@ -1253,6 +1739,8 @@ module Aws::Continuum
     ValidationExecutedProof.add_member(:code, Shapes::ShapeRef.new(shape: ValidationProofCode, required: true, location_name: "code"))
     ValidationExecutedProof.add_member(:output, Shapes::ShapeRef.new(shape: ValidationProofOutput, location_name: "output"))
     ValidationExecutedProof.add_member(:observed_effect, Shapes::ShapeRef.new(shape: ExploitEffect, location_name: "observedEffect"))
+    ValidationExecutedProof.add_member(:setting, Shapes::ShapeRef.new(shape: ValidationProofSetting, location_name: "setting"))
+    ValidationExecutedProof.add_member(:result_materials, Shapes::ShapeRef.new(shape: ValidationProofResultMaterials, location_name: "resultMaterials"))
     ValidationExecutedProof.struct_class = Types::ValidationExecutedProof
 
     ValidationExploitArtifact.add_member(:payload, Shapes::ShapeRef.new(shape: ArtifactText, required: true, location_name: "payload"))
@@ -1265,9 +1753,12 @@ module Aws::Continuum
     ValidationExploitArtifact.struct_class = Types::ValidationExploitArtifact
 
     ValidationProofCode.add_member(:proof_code, Shapes::ShapeRef.new(shape: ValidationProofMaterials, required: true, location_name: "proofCode"))
+    ValidationProofCode.add_member(:command, Shapes::ShapeRef.new(shape: ValidationProofCommand, location_name: "command"))
+    ValidationProofCode.add_member(:working_directory, Shapes::ShapeRef.new(shape: ValidationProofWorkingDirectory, location_name: "workingDirectory"))
     ValidationProofCode.struct_class = Types::ValidationProofCode
 
     ValidationProofMaterial.add_member(:content, Shapes::ShapeRef.new(shape: ValidationProofMaterialText, required: true, location_name: "content"))
+    ValidationProofMaterial.add_member(:path, Shapes::ShapeRef.new(shape: ValidationProofPath, location_name: "path"))
     ValidationProofMaterial.struct_class = Types::ValidationProofMaterial
 
     ValidationProofMaterials.member = Shapes::ShapeRef.new(shape: ValidationProofMaterial)
@@ -1275,9 +1766,37 @@ module Aws::Continuum
     ValidationProofOutput.add_member(:console_output, Shapes::ShapeRef.new(shape: ValidationProofConsoleOutput, required: true, location_name: "consoleOutput"))
     ValidationProofOutput.struct_class = Types::ValidationProofOutput
 
+    ValidationProofResultMaterial.add_member(:path, Shapes::ShapeRef.new(shape: ValidationProofResultPath, required: true, location_name: "path"))
+    ValidationProofResultMaterial.add_member(:change, Shapes::ShapeRef.new(shape: ValidationProofResultChange, required: true, location_name: "change"))
+    ValidationProofResultMaterial.add_member(:before, Shapes::ShapeRef.new(shape: ValidationProofResultText, location_name: "before"))
+    ValidationProofResultMaterial.add_member(:after, Shapes::ShapeRef.new(shape: ValidationProofResultText, location_name: "after"))
+    ValidationProofResultMaterial.struct_class = Types::ValidationProofResultMaterial
+
+    ValidationProofResultMaterials.member = Shapes::ShapeRef.new(shape: ValidationProofResultMaterial)
+
+    ValidationProofSetting.add_member(:test_boundary, Shapes::ShapeRef.new(shape: ValidationProofSettingText, required: true, location_name: "testBoundary"))
+    ValidationProofSetting.add_member(:conditions, Shapes::ShapeRef.new(shape: ValidationProofSettingItems, required: true, location_name: "conditions"))
+    ValidationProofSetting.add_member(:substitutions, Shapes::ShapeRef.new(shape: ValidationProofSettingItems, required: true, location_name: "substitutions"))
+    ValidationProofSetting.struct_class = Types::ValidationProofSetting
+
+    ValidationProofSettingItems.member = Shapes::ShapeRef.new(shape: ValidationProofSettingItem)
+
     ValidationSourceAnalysis.add_member(:summary, Shapes::ShapeRef.new(shape: ValidationProofSummary, required: true, location_name: "summary"))
     ValidationSourceAnalysis.add_member(:inferred_effect, Shapes::ShapeRef.new(shape: ExploitEffect, location_name: "inferredEffect"))
+    ValidationSourceAnalysis.add_member(:diagram, Shapes::ShapeRef.new(shape: ValidationSourceDiagram, location_name: "diagram"))
+    ValidationSourceAnalysis.add_member(:references, Shapes::ShapeRef.new(shape: ValidationSourceReferences, location_name: "references"))
     ValidationSourceAnalysis.struct_class = Types::ValidationSourceAnalysis
+
+    ValidationSourceReference.add_member(:node_id, Shapes::ShapeRef.new(shape: ValidationDiagramNodeId, required: true, location_name: "nodeId"))
+    ValidationSourceReference.add_member(:path, Shapes::ShapeRef.new(shape: ValidationSourcePath, required: true, location_name: "path"))
+    ValidationSourceReference.add_member(:start_line, Shapes::ShapeRef.new(shape: ValidationLineNumber, required: true, location_name: "startLine"))
+    ValidationSourceReference.add_member(:end_line, Shapes::ShapeRef.new(shape: ValidationLineNumber, location_name: "endLine"))
+    ValidationSourceReference.add_member(:excerpt, Shapes::ShapeRef.new(shape: ValidationSourceExcerpt, required: true, location_name: "excerpt"))
+    ValidationSourceReference.struct_class = Types::ValidationSourceReference
+
+    ValidationSourceReferences.member = Shapes::ShapeRef.new(shape: ValidationSourceReference)
+
+    VulnerabilityIdList.member = Shapes::ShapeRef.new(shape: VulnerabilityId)
 
 
     # @api private
@@ -1304,11 +1823,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/collectors"
         o.input = Shapes::ShapeRef.new(shape: AssociateCollectorInput)
         o.output = Shapes::ShapeRef.new(shape: AssociateCollectorOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
@@ -1318,11 +1837,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/code-findings"
         o.input = Shapes::ShapeRef.new(shape: CreateCodeFindingInput)
         o.output = Shapes::ShapeRef.new(shape: CreateCodeFindingOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
@@ -1332,11 +1851,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/code-scans"
         o.input = Shapes::ShapeRef.new(shape: CreateCodeScanInput)
         o.output = Shapes::ShapeRef.new(shape: CreateCodeScanOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
       end)
@@ -1347,10 +1866,10 @@ module Aws::Continuum
         o.http_request_uri = "/collectors"
         o.input = Shapes::ShapeRef.new(shape: CreateCollectorInput)
         o.output = Shapes::ShapeRef.new(shape: CreateCollectorOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
       end)
@@ -1361,11 +1880,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments"
         o.input = Shapes::ShapeRef.new(shape: CreateEnvironmentInput)
         o.output = Shapes::ShapeRef.new(shape: CreateEnvironmentOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
       end)
@@ -1376,12 +1895,54 @@ module Aws::Continuum
         o.http_request_uri = "/integrations"
         o.input = Shapes::ShapeRef.new(shape: CreateIntegrationInput)
         o.output = Shapes::ShapeRef.new(shape: CreateIntegrationOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+      end)
+
+      api.add_operation(:create_package_decision, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreatePackageDecision"
+        o.http_method = "POST"
+        o.http_request_uri = "/supplychain/package-decisions"
+        o.endpoint_pattern = {
+          "hostPrefix" => "data-",
+        }
+        o.input = Shapes::ShapeRef.new(shape: CreatePackageDecisionRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreatePackageDecisionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
+      api.add_operation(:create_supply_chain_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSupplyChainPolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/supplychain/policies"
+        o.input = Shapes::ShapeRef.new(shape: CreateSupplyChainPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSupplyChainPolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+      end)
+
+      api.add_operation(:create_supply_chain_policy_exception, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateSupplyChainPolicyException"
+        o.http_method = "POST"
+        o.http_request_uri = "/supplychain/policy-exceptions"
+        o.input = Shapes::ShapeRef.new(shape: CreateSupplyChainPolicyExceptionRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateSupplyChainPolicyExceptionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
       api.add_operation(:delete_collector, Seahorse::Model::Operation.new.tap do |o|
@@ -1390,11 +1951,11 @@ module Aws::Continuum
         o.http_request_uri = "/collectors/{collectorId}"
         o.input = Shapes::ShapeRef.new(shape: DeleteCollectorInput)
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
@@ -1404,11 +1965,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}"
         o.input = Shapes::ShapeRef.new(shape: DeleteEnvironmentInput)
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
@@ -1418,11 +1979,37 @@ module Aws::Continuum
         o.http_request_uri = "/integrations/{integrationId}"
         o.input = Shapes::ShapeRef.new(shape: DeleteIntegrationInput)
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+      end)
+
+      api.add_operation(:delete_supply_chain_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteSupplyChainPolicy"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/supplychain/policies/{id}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteSupplyChainPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+      end)
+
+      api.add_operation(:delete_supply_chain_policy_exception, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteSupplyChainPolicyException"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/supplychain/policy-exceptions/{id}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteSupplyChainPolicyExceptionRequest)
+        o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
@@ -1432,10 +2019,10 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/collectors/disassociate"
         o.input = Shapes::ShapeRef.new(shape: DisassociateCollectorInput)
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
@@ -1445,11 +2032,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/code-findings/{findingId}"
         o.input = Shapes::ShapeRef.new(shape: GetCodeFindingInput)
         o.output = Shapes::ShapeRef.new(shape: GetCodeFindingOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:get_code_issue, Seahorse::Model::Operation.new.tap do |o|
@@ -1458,11 +2045,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/code-issues/{issueId}"
         o.input = Shapes::ShapeRef.new(shape: GetCodeIssueInput)
         o.output = Shapes::ShapeRef.new(shape: GetCodeIssueOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:get_code_issue_artifact, Seahorse::Model::Operation.new.tap do |o|
@@ -1471,11 +2058,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/code-issues/{issueId}/artifacts/{artifactId}"
         o.input = Shapes::ShapeRef.new(shape: GetCodeIssueArtifactInput)
         o.output = Shapes::ShapeRef.new(shape: GetCodeIssueArtifactOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:get_code_scan, Seahorse::Model::Operation.new.tap do |o|
@@ -1484,11 +2071,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/code-scans/{scanRunId}"
         o.input = Shapes::ShapeRef.new(shape: GetCodeScanInput)
         o.output = Shapes::ShapeRef.new(shape: GetCodeScanOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:get_collector, Seahorse::Model::Operation.new.tap do |o|
@@ -1497,11 +2084,11 @@ module Aws::Continuum
         o.http_request_uri = "/collectors/{collectorId}"
         o.input = Shapes::ShapeRef.new(shape: GetCollectorInput)
         o.output = Shapes::ShapeRef.new(shape: GetCollectorOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:get_collector_data_access_authorization, Seahorse::Model::Operation.new.tap do |o|
@@ -1510,10 +2097,10 @@ module Aws::Continuum
         o.http_request_uri = "/collectors/{collectorId}/data-access-authorization"
         o.input = Shapes::ShapeRef.new(shape: GetCollectorDataAccessAuthorizationInput)
         o.output = Shapes::ShapeRef.new(shape: GetCollectorDataAccessAuthorizationOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:get_environment, Seahorse::Model::Operation.new.tap do |o|
@@ -1522,11 +2109,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}"
         o.input = Shapes::ShapeRef.new(shape: GetEnvironmentInput)
         o.output = Shapes::ShapeRef.new(shape: GetEnvironmentOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:get_integration, Seahorse::Model::Operation.new.tap do |o|
@@ -1535,11 +2122,27 @@ module Aws::Continuum
         o.http_request_uri = "/integrations/{integrationId}"
         o.input = Shapes::ShapeRef.new(shape: GetIntegrationInput)
         o.output = Shapes::ShapeRef.new(shape: GetIntegrationOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
+      api.add_operation(:get_package_decision, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetPackageDecision"
+        o.http_method = "GET"
+        o.http_request_uri = "/supplychain/package-decisions/{decisionId}"
+        o.endpoint_pattern = {
+          "hostPrefix" => "data-",
+        }
+        o.input = Shapes::ShapeRef.new(shape: GetPackageDecisionRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetPackageDecisionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:get_resource_policy, Seahorse::Model::Operation.new.tap do |o|
@@ -1548,11 +2151,66 @@ module Aws::Continuum
         o.http_request_uri = "/resourcepolicy"
         o.input = Shapes::ShapeRef.new(shape: GetResourcePolicyInput)
         o.output = Shapes::ShapeRef.new(shape: GetResourcePolicyOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
+      api.add_operation(:get_supply_chain_managed_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSupplyChainManagedPolicy"
+        o.http_method = "GET"
+        o.http_request_uri = "/supplychain/managed-policies/{id}"
+        o.input = Shapes::ShapeRef.new(shape: GetSupplyChainManagedPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSupplyChainManagedPolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
+      api.add_operation(:get_supply_chain_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSupplyChainPolicy"
+        o.http_method = "GET"
+        o.http_request_uri = "/supplychain/policies/{id}"
+        o.input = Shapes::ShapeRef.new(shape: GetSupplyChainPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSupplyChainPolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
+      api.add_operation(:get_supply_chain_policy_exception, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetSupplyChainPolicyException"
+        o.http_method = "GET"
+        o.http_request_uri = "/supplychain/policy-exceptions/{id}"
+        o.input = Shapes::ShapeRef.new(shape: GetSupplyChainPolicyExceptionRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetSupplyChainPolicyExceptionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
+      api.add_operation(:get_vulnerability, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetVulnerability"
+        o.http_method = "GET"
+        o.http_request_uri = "/supplychain/vulnerabilities/{vulnerabilityId}"
+        o.endpoint_pattern = {
+          "hostPrefix" => "data-",
+        }
+        o.input = Shapes::ShapeRef.new(shape: GetVulnerabilityRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetVulnerabilityResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:list_associated_collectors, Seahorse::Model::Operation.new.tap do |o|
@@ -1561,11 +2219,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/collectors"
         o.input = Shapes::ShapeRef.new(shape: ListAssociatedCollectorsInput)
         o.output = Shapes::ShapeRef.new(shape: ListAssociatedCollectorsOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {
@@ -1580,11 +2238,11 @@ module Aws::Continuum
         o.http_request_uri = "/collectors/{collectorId}/environments"
         o.input = Shapes::ShapeRef.new(shape: ListAssociatedEnvironmentsInput)
         o.output = Shapes::ShapeRef.new(shape: ListAssociatedEnvironmentsOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {
@@ -1599,11 +2257,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/code-findings"
         o.input = Shapes::ShapeRef.new(shape: ListCodeFindingsInput)
         o.output = Shapes::ShapeRef.new(shape: ListCodeFindingsOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {
@@ -1618,11 +2276,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/code-issues/{issueId}/artifacts"
         o.input = Shapes::ShapeRef.new(shape: ListCodeIssueArtifactsInput)
         o.output = Shapes::ShapeRef.new(shape: ListCodeIssueArtifactsOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {
@@ -1637,11 +2295,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/code-issues"
         o.input = Shapes::ShapeRef.new(shape: ListCodeIssuesInput)
         o.output = Shapes::ShapeRef.new(shape: ListCodeIssuesOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {
@@ -1656,11 +2314,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}/code-scans"
         o.input = Shapes::ShapeRef.new(shape: ListCodeScansInput)
         o.output = Shapes::ShapeRef.new(shape: ListCodeScansOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {
@@ -1675,10 +2333,32 @@ module Aws::Continuum
         o.http_request_uri = "/collectors"
         o.input = Shapes::ShapeRef.new(shape: ListCollectorsInput)
         o.output = Shapes::ShapeRef.new(shape: ListCollectorsOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
+      api.add_operation(:list_decision_evidence, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListDecisionEvidence"
+        o.http_method = "GET"
+        o.http_request_uri = "/supplychain/package-decisions/{decisionId}/evidence"
+        o.endpoint_pattern = {
+          "hostPrefix" => "data-",
+        }
+        o.input = Shapes::ShapeRef.new(shape: ListDecisionEvidenceRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListDecisionEvidenceResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
       end)
 
       api.add_operation(:list_environments, Seahorse::Model::Operation.new.tap do |o|
@@ -1687,10 +2367,10 @@ module Aws::Continuum
         o.http_request_uri = "/environments"
         o.input = Shapes::ShapeRef.new(shape: ListEnvironmentsInput)
         o.output = Shapes::ShapeRef.new(shape: ListEnvironmentsOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {
@@ -1705,10 +2385,10 @@ module Aws::Continuum
         o.http_request_uri = "/integrations"
         o.input = Shapes::ShapeRef.new(shape: ListIntegrationsInput)
         o.output = Shapes::ShapeRef.new(shape: ListIntegrationsOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o[:pager] = Aws::Pager.new(
           limit_key: "max_results",
           tokens: {
@@ -1717,17 +2397,87 @@ module Aws::Continuum
         )
       end)
 
+      api.add_operation(:list_package_decisions, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListPackageDecisions"
+        o.http_method = "GET"
+        o.http_request_uri = "/supplychain/package-decisions"
+        o.endpoint_pattern = {
+          "hostPrefix" => "data-",
+        }
+        o.input = Shapes::ShapeRef.new(shape: ListPackageDecisionsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListPackageDecisionsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_supply_chain_policies, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListSupplyChainPolicies"
+        o.http_method = "GET"
+        o.http_request_uri = "/supplychain/policies"
+        o.input = Shapes::ShapeRef.new(shape: ListSupplyChainPoliciesRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListSupplyChainPoliciesResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_supply_chain_policy_exceptions, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListSupplyChainPolicyExceptions"
+        o.http_method = "GET"
+        o.http_request_uri = "/supplychain/policy-exceptions"
+        o.input = Shapes::ShapeRef.new(shape: ListSupplyChainPolicyExceptionsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListSupplyChainPolicyExceptionsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_tags_for_resource, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListTagsForResource"
+        o.http_method = "GET"
+        o.http_request_uri = "/tags/{resourceArn}"
+        o.input = Shapes::ShapeRef.new(shape: ListTagsForResourceInput)
+        o.output = Shapes::ShapeRef.new(shape: ListTagsForResourceOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
       api.add_operation(:put_resource_policy, Seahorse::Model::Operation.new.tap do |o|
         o.name = "PutResourcePolicy"
         o.http_method = "PUT"
         o.http_request_uri = "/resourcepolicy"
         o.input = Shapes::ShapeRef.new(shape: PutResourcePolicyInput)
         o.output = Shapes::ShapeRef.new(shape: PutResourcePolicyOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
@@ -1737,11 +2487,37 @@ module Aws::Continuum
         o.http_request_uri = "/integration-authorizations"
         o.input = Shapes::ShapeRef.new(shape: StartIntegrationAuthorizationInput)
         o.output = Shapes::ShapeRef.new(shape: StartIntegrationAuthorizationOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+      end)
+
+      api.add_operation(:tag_resource, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "TagResource"
+        o.http_method = "POST"
+        o.http_request_uri = "/tags/{resourceArn}"
+        o.input = Shapes::ShapeRef.new(shape: TagResourceInput)
+        o.output = Shapes::ShapeRef.new(shape: TagResourceOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+      end)
+
+      api.add_operation(:untag_resource, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UntagResource"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/tags/{resourceArn}"
+        o.input = Shapes::ShapeRef.new(shape: UntagResourceInput)
+        o.output = Shapes::ShapeRef.new(shape: UntagResourceOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:update_collector, Seahorse::Model::Operation.new.tap do |o|
@@ -1750,11 +2526,11 @@ module Aws::Continuum
         o.http_request_uri = "/collectors/{collectorId}"
         o.input = Shapes::ShapeRef.new(shape: UpdateCollectorInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateCollectorOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
@@ -1764,11 +2540,11 @@ module Aws::Continuum
         o.http_request_uri = "/environments/{environmentId}"
         o.input = Shapes::ShapeRef.new(shape: UpdateEnvironmentInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateEnvironmentOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
@@ -1778,11 +2554,39 @@ module Aws::Continuum
         o.http_request_uri = "/integrations/{integrationId}"
         o.input = Shapes::ShapeRef.new(shape: UpdateIntegrationInput)
         o.output = Shapes::ShapeRef.new(shape: UpdateIntegrationOutput)
-        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
-        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
-        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+      end)
+
+      api.add_operation(:update_supply_chain_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateSupplyChainPolicy"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/supplychain/policies/{id}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateSupplyChainPolicyRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateSupplyChainPolicyResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+      end)
+
+      api.add_operation(:update_supply_chain_policy_exception, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateSupplyChainPolicyException"
+        o.http_method = "PATCH"
+        o.http_request_uri = "/supplychain/policy-exceptions/{id}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateSupplyChainPolicyExceptionRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateSupplyChainPolicyExceptionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
     end

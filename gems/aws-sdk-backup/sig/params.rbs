@@ -39,7 +39,7 @@ module Aws
         move_to_cold_storage_after_days: ::Integer?,
         delete_after_days: ::Integer?,
         opt_in_to_archive_for_supported_resources: bool?,
-        delete_after_event: ("DELETE_AFTER_COPY")?
+        delete_after_event: ("DELETE_AFTER_COPY" | "DELETE_AFTER_NEXT_BACKUP")?
       }?,
       recovery_point_tags: Hash[::String, ::String]?,
       copy_actions: Array[
@@ -57,7 +57,12 @@ module Aws
           malware_scanner: ("GUARDDUTY")?,
           scan_mode: ("FULL_SCAN" | "INCREMENTAL_SCAN")?
         }
-      ]?
+      ]?,
+      local_backup_configuration: {
+        backup_to_local_vault_only: bool?,
+        delete_after_days: ::Integer,
+        delete_after_next_backup: bool?
+      }?
     }
 
       type copy_action = {
@@ -65,7 +70,7 @@ module Aws
         move_to_cold_storage_after_days: ::Integer?,
         delete_after_days: ::Integer?,
         opt_in_to_archive_for_supported_resources: bool?,
-        delete_after_event: ("DELETE_AFTER_COPY")?
+        delete_after_event: ("DELETE_AFTER_COPY" | "DELETE_AFTER_NEXT_BACKUP")?
       }?,
       destination_backup_vault_arn: ::String
     }

@@ -493,6 +493,123 @@ module Aws::BedrockAgentCore
 
     # @!group API Operations
 
+    # Authorize a payment intent with its stored payment connector.
+    #
+    # Completes provider authorization and transitions the intent to
+    # AUTHORIZED (captureStrategy=FUTURE — funds held) or CAPTURED
+    # (captureStrategy=INSTANT — funds captured). For Stripe this is a
+    # server-side verify of the browser-confirmed authorization; for
+    # PayPal/Amazon Pay it is a mandatory server call that produces the
+    # authorization/charge-permission.
+    #
+    # The partnerCallbackResult varies by partner:
+    #
+    # * Stripe: not required (confirmed client-side)
+    # * PayPal: not required
+    # * Amazon Pay: amazonCheckoutSessionId (required)
+    #
+    # Authentication: IAM or OAuth
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent to authorize (must be in INITIATED
+    #   status).
+    #
+    # @option params [String] :partner_callback_result
+    #   Optional callback result returned by the payment partner after browser
+    #   interaction. Stripe and PayPal do not require it in the current flow;
+    #   Amazon Pay uses it.
+    #
+    # @option params [String] :client_token
+    #   Idempotency token to ensure request uniqueness.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::AuthorizePaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::AuthorizePaymentIntentResponse#payment_intent #payment_intent} => Types::PaymentIntent
+    #   * {Types::AuthorizePaymentIntentResponse#capture #capture} => Types::Capture
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.authorize_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #     partner_callback_result: "PartnerCallbackResult",
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent.payment_intent_id #=> String
+    #   resp.payment_intent.payment_manager_arn #=> String
+    #   resp.payment_intent.version #=> Integer
+    #   resp.payment_intent.buyer_approval_status #=> String, one of "BUYER_APPROVAL_REQUIRED", "BUYER_APPROVAL_IN_PROGRESS", "BUYER_APPROVAL_CONFIRMED", "BUYER_APPROVAL_REJECTED", "BUYER_APPROVAL_EXPIRED"
+    #   resp.payment_intent.payment_connector_id #=> String
+    #   resp.payment_intent.checkout_details.line_items #=> Array
+    #   resp.payment_intent.checkout_details.line_items[0].sku #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].quantity #=> Integer
+    #   resp.payment_intent.checkout_details.line_items[0].amount.value #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.total_amount.value #=> String
+    #   resp.payment_intent.checkout_details.total_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_mode #=> String, one of "EXACT", "UPTO"
+    #   resp.payment_intent.checkout_details.return_url #=> String
+    #   resp.payment_intent.checkout_details.reference_id #=> String
+    #   resp.payment_intent.checkout_details.merchant.name #=> String
+    #   resp.payment_intent.checkout_details.merchant.website #=> String
+    #   resp.payment_intent.status #=> String, one of "CREATED", "INITIATED", "AUTHORIZED", "PARTIALLY_CAPTURED", "CAPTURED", "FAILED", "CANCELLED", "SAVE_PENDING", "SAVED", "SAVE_FAILED", "REAUTH_REQUIRED", "PAYMENT_DECLINED"
+    #   resp.payment_intent.capture_strategy #=> String, one of "INSTANT", "FUTURE", "SETUP"
+    #   resp.payment_intent.authorized_amount.value #=> String
+    #   resp.payment_intent.authorized_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captured_amount.value #=> String
+    #   resp.payment_intent.captured_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.partner_intent_reference #=> String
+    #   resp.payment_intent.partner_authorization_reference #=> String
+    #   resp.payment_intent.captures #=> Array
+    #   resp.payment_intent.captures[0].capture_id #=> String
+    #   resp.payment_intent.captures[0].capture_amount.value #=> String
+    #   resp.payment_intent.captures[0].capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captures[0].status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.payment_intent.captures[0].partner_capture_reference #=> String
+    #   resp.payment_intent.captures[0].created_at #=> Time
+    #   resp.payment_intent.captures[0].updated_at #=> Time
+    #   resp.payment_intent.created_at #=> Time
+    #   resp.payment_intent.updated_at #=> Time
+    #   resp.capture.capture_id #=> String
+    #   resp.capture.capture_amount.value #=> String
+    #   resp.capture.capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.capture.status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.capture.partner_capture_reference #=> String
+    #   resp.capture.created_at #=> Time
+    #   resp.capture.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/AuthorizePaymentIntent AWS API Documentation
+    #
+    # @overload authorize_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def authorize_payment_intent(params = {}, options = {})
+      req = build_request(:authorize_payment_intent, params)
+      req.send_request(options)
+    end
+
     # Creates multiple memory records in a single batch operation for the
     # specified memory with custom content.
     #
@@ -720,6 +837,228 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
+    # Cancel a payment intent.
+    #
+    # Cancels an intent that has not been captured: a pre-authorization
+    # intent is abandoned (CANCELLED), and an authorized (held) intent has
+    # its authorization released / voided. Terminal intents (CAPTURED,
+    # FAILED, already CANCELLED) cannot be cancelled.
+    #
+    # Authentication: IAM or OAuth
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent to cancel.
+    #
+    # @option params [String] :client_token
+    #   Idempotency token to ensure request uniqueness.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CancelPaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CancelPaymentIntentResponse#payment_intent #payment_intent} => Types::PaymentIntent
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.cancel_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent.payment_intent_id #=> String
+    #   resp.payment_intent.payment_manager_arn #=> String
+    #   resp.payment_intent.version #=> Integer
+    #   resp.payment_intent.buyer_approval_status #=> String, one of "BUYER_APPROVAL_REQUIRED", "BUYER_APPROVAL_IN_PROGRESS", "BUYER_APPROVAL_CONFIRMED", "BUYER_APPROVAL_REJECTED", "BUYER_APPROVAL_EXPIRED"
+    #   resp.payment_intent.payment_connector_id #=> String
+    #   resp.payment_intent.checkout_details.line_items #=> Array
+    #   resp.payment_intent.checkout_details.line_items[0].sku #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].quantity #=> Integer
+    #   resp.payment_intent.checkout_details.line_items[0].amount.value #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.total_amount.value #=> String
+    #   resp.payment_intent.checkout_details.total_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_mode #=> String, one of "EXACT", "UPTO"
+    #   resp.payment_intent.checkout_details.return_url #=> String
+    #   resp.payment_intent.checkout_details.reference_id #=> String
+    #   resp.payment_intent.checkout_details.merchant.name #=> String
+    #   resp.payment_intent.checkout_details.merchant.website #=> String
+    #   resp.payment_intent.status #=> String, one of "CREATED", "INITIATED", "AUTHORIZED", "PARTIALLY_CAPTURED", "CAPTURED", "FAILED", "CANCELLED", "SAVE_PENDING", "SAVED", "SAVE_FAILED", "REAUTH_REQUIRED", "PAYMENT_DECLINED"
+    #   resp.payment_intent.capture_strategy #=> String, one of "INSTANT", "FUTURE", "SETUP"
+    #   resp.payment_intent.authorized_amount.value #=> String
+    #   resp.payment_intent.authorized_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captured_amount.value #=> String
+    #   resp.payment_intent.captured_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.partner_intent_reference #=> String
+    #   resp.payment_intent.partner_authorization_reference #=> String
+    #   resp.payment_intent.captures #=> Array
+    #   resp.payment_intent.captures[0].capture_id #=> String
+    #   resp.payment_intent.captures[0].capture_amount.value #=> String
+    #   resp.payment_intent.captures[0].capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captures[0].status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.payment_intent.captures[0].partner_capture_reference #=> String
+    #   resp.payment_intent.captures[0].created_at #=> Time
+    #   resp.payment_intent.captures[0].updated_at #=> Time
+    #   resp.payment_intent.created_at #=> Time
+    #   resp.payment_intent.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CancelPaymentIntent AWS API Documentation
+    #
+    # @overload cancel_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def cancel_payment_intent(params = {}, options = {})
+      req = build_request(:cancel_payment_intent, params)
+      req.send_request(options)
+    end
+
+    # Capture previously-authorized funds for a payment intent (FUTURE
+    # capture strategy).
+    #
+    # Settles funds held at Authorize using the intent's
+    # partnerAuthorizationReference. Transitions the intent to CAPTURED
+    # (full/final) or PARTIALLY\_CAPTURED. Not used for INSTANT intents
+    # (already captured at Authorize). Supported for Stripe and PayPal.
+    #
+    # If the provider accepts the capture but has not settled it yet (e.g.
+    # PayPal capture status PENDING), the capture is returned with status
+    # CAPTURE\_PENDING, it is not counted in the intent's capturedAmount,
+    # and the intent status is unchanged. Do not retry with a new
+    # clientToken: the capture already exists at the provider. Any later
+    # CapturePaymentIntent call first refreshes pending captures, and
+    # GetPaymentIntent lists them.
+    #
+    # Authentication: IAM or OAuth
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent to capture (must be in AUTHORIZED or
+    #   PARTIALLY\_CAPTURED status).
+    #
+    # @option params [Types::PaymentIntentAmount] :capture_amount
+    #   The amount to capture. Omit to capture the remaining authorized
+    #   amount.
+    #
+    # @option params [String] :client_token
+    #   Idempotency token identifying this capture. AWS SDKs and the CLI
+    #   generate one automatically.
+    #
+    #   An intent can be captured more than once (partial captures), so the
+    #   service cannot tell a retry from a new capture on its own: the token
+    #   is what makes them distinguishable. Reuse the same clientToken when
+    #   retrying the same capture (the original result is returned and the
+    #   provider is not charged again); a new clientToken always requests a
+    #   new capture.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CapturePaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CapturePaymentIntentResponse#payment_intent #payment_intent} => Types::PaymentIntent
+    #   * {Types::CapturePaymentIntentResponse#capture #capture} => Types::Capture
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.capture_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #     capture_amount: {
+    #       value: "AmountValue", # required
+    #       currency: "USD", # required, accepts USD, EUR
+    #     },
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent.payment_intent_id #=> String
+    #   resp.payment_intent.payment_manager_arn #=> String
+    #   resp.payment_intent.version #=> Integer
+    #   resp.payment_intent.buyer_approval_status #=> String, one of "BUYER_APPROVAL_REQUIRED", "BUYER_APPROVAL_IN_PROGRESS", "BUYER_APPROVAL_CONFIRMED", "BUYER_APPROVAL_REJECTED", "BUYER_APPROVAL_EXPIRED"
+    #   resp.payment_intent.payment_connector_id #=> String
+    #   resp.payment_intent.checkout_details.line_items #=> Array
+    #   resp.payment_intent.checkout_details.line_items[0].sku #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].quantity #=> Integer
+    #   resp.payment_intent.checkout_details.line_items[0].amount.value #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.total_amount.value #=> String
+    #   resp.payment_intent.checkout_details.total_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_mode #=> String, one of "EXACT", "UPTO"
+    #   resp.payment_intent.checkout_details.return_url #=> String
+    #   resp.payment_intent.checkout_details.reference_id #=> String
+    #   resp.payment_intent.checkout_details.merchant.name #=> String
+    #   resp.payment_intent.checkout_details.merchant.website #=> String
+    #   resp.payment_intent.status #=> String, one of "CREATED", "INITIATED", "AUTHORIZED", "PARTIALLY_CAPTURED", "CAPTURED", "FAILED", "CANCELLED", "SAVE_PENDING", "SAVED", "SAVE_FAILED", "REAUTH_REQUIRED", "PAYMENT_DECLINED"
+    #   resp.payment_intent.capture_strategy #=> String, one of "INSTANT", "FUTURE", "SETUP"
+    #   resp.payment_intent.authorized_amount.value #=> String
+    #   resp.payment_intent.authorized_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captured_amount.value #=> String
+    #   resp.payment_intent.captured_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.partner_intent_reference #=> String
+    #   resp.payment_intent.partner_authorization_reference #=> String
+    #   resp.payment_intent.captures #=> Array
+    #   resp.payment_intent.captures[0].capture_id #=> String
+    #   resp.payment_intent.captures[0].capture_amount.value #=> String
+    #   resp.payment_intent.captures[0].capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captures[0].status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.payment_intent.captures[0].partner_capture_reference #=> String
+    #   resp.payment_intent.captures[0].created_at #=> Time
+    #   resp.payment_intent.captures[0].updated_at #=> Time
+    #   resp.payment_intent.created_at #=> Time
+    #   resp.payment_intent.updated_at #=> Time
+    #   resp.capture.capture_id #=> String
+    #   resp.capture.capture_amount.value #=> String
+    #   resp.capture.capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.capture.status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.capture.partner_capture_reference #=> String
+    #   resp.capture.created_at #=> Time
+    #   resp.capture.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CapturePaymentIntent AWS API Documentation
+    #
+    # @overload capture_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def capture_payment_intent(params = {}, options = {})
+      req = build_request(:capture_payment_intent, params)
+      req.send_request(options)
+    end
+
     # Confirms the user authentication session for obtaining OAuth2.0 tokens
     # for a resource.
     #
@@ -868,6 +1207,66 @@ module Aws::BedrockAgentCore
     # @param [Hash] params ({})
     def create_ab_test(params = {}, options = {})
       req = build_request(:create_ab_test, params)
+      req.send_request(options)
+    end
+
+    # Create an opaque URL for collecting buyer approval of the current
+    # PaymentIntent version.
+    #
+    # Authentication: IAM or OAuth
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent whose current version requires approval.
+    #
+    # @option params [required, String] :parent_origin
+    #   The exact origin that is permitted to embed the Buyer Approval widget.
+    #
+    # @option params [String] :client_token
+    #   Idempotency token used to replay the original created URL response.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateBuyerApprovalUrlResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateBuyerApprovalUrlResponse#payment_intent_id #payment_intent_id} => String
+    #   * {Types::CreateBuyerApprovalUrlResponse#payment_intent_version #payment_intent_version} => Integer
+    #   * {Types::CreateBuyerApprovalUrlResponse#buyer_approval_url #buyer_approval_url} => String
+    #   * {Types::CreateBuyerApprovalUrlResponse#expires_at #expires_at} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_buyer_approval_url({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #     parent_origin: "BuyerApprovalParentOrigin", # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent_id #=> String
+    #   resp.payment_intent_version #=> Integer
+    #   resp.buyer_approval_url #=> String
+    #   resp.expires_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreateBuyerApprovalUrl AWS API Documentation
+    #
+    # @overload create_buyer_approval_url(params = {})
+    # @param [Hash] params ({})
+    def create_buyer_approval_url(params = {}, options = {})
+      req = build_request(:create_buyer_approval_url, params)
       req.send_request(options)
     end
 
@@ -1139,6 +1538,145 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
+    # Create a new payment intent.
+    #
+    # A payment intent represents a customer's intention to make a payment.
+    # It captures the checkout details (line items, total amount, return
+    # URL) and serves as the entry point for the traditional payment flow
+    # before a specific connector is selected.
+    #
+    # Authentication: IAM or OAuth
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_connector_id
+    #   The connector used for this payment intent.
+    #
+    # @option params [required, Types::PaymentIntentCheckoutDetails] :checkout_details
+    #   The checkout details for this payment intent including line items and
+    #   total amount.
+    #
+    # @option params [required, String] :capture_strategy
+    #   The capture timing strategy (INSTANT \| FUTURE).
+    #
+    # @option params [String] :client_token
+    #   Idempotency token to ensure request uniqueness.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreatePaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreatePaymentIntentResponse#payment_intent #payment_intent} => Types::PaymentIntent
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_connector_id: "PaymentConnectorId", # required
+    #     checkout_details: { # required
+    #       line_items: [
+    #         {
+    #           sku: "Sku", # required
+    #           quantity: 1, # required
+    #           amount: { # required
+    #             value: "AmountValue", # required
+    #             currency: "USD", # required, accepts USD, EUR
+    #           },
+    #         },
+    #       ],
+    #       total_amount: { # required
+    #         value: "AmountValue", # required
+    #         currency: "USD", # required, accepts USD, EUR
+    #       },
+    #       amount_breakdown: {
+    #         shipping: {
+    #           value: "AmountValue", # required
+    #           currency: "USD", # required, accepts USD, EUR
+    #         },
+    #         tax: {
+    #           value: "AmountValue", # required
+    #           currency: "USD", # required, accepts USD, EUR
+    #         },
+    #         discount: {
+    #           value: "AmountValue", # required
+    #           currency: "USD", # required, accepts USD, EUR
+    #         },
+    #       },
+    #       amount_mode: "EXACT", # accepts EXACT, UPTO
+    #       return_url: "ReturnUrl",
+    #       reference_id: "ReferenceId",
+    #       merchant: { # required
+    #         name: "MerchantName", # required
+    #         website: "MerchantWebsite",
+    #       },
+    #     },
+    #     capture_strategy: "INSTANT", # required, accepts INSTANT, FUTURE, SETUP
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent.payment_intent_id #=> String
+    #   resp.payment_intent.payment_manager_arn #=> String
+    #   resp.payment_intent.version #=> Integer
+    #   resp.payment_intent.buyer_approval_status #=> String, one of "BUYER_APPROVAL_REQUIRED", "BUYER_APPROVAL_IN_PROGRESS", "BUYER_APPROVAL_CONFIRMED", "BUYER_APPROVAL_REJECTED", "BUYER_APPROVAL_EXPIRED"
+    #   resp.payment_intent.payment_connector_id #=> String
+    #   resp.payment_intent.checkout_details.line_items #=> Array
+    #   resp.payment_intent.checkout_details.line_items[0].sku #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].quantity #=> Integer
+    #   resp.payment_intent.checkout_details.line_items[0].amount.value #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.total_amount.value #=> String
+    #   resp.payment_intent.checkout_details.total_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_mode #=> String, one of "EXACT", "UPTO"
+    #   resp.payment_intent.checkout_details.return_url #=> String
+    #   resp.payment_intent.checkout_details.reference_id #=> String
+    #   resp.payment_intent.checkout_details.merchant.name #=> String
+    #   resp.payment_intent.checkout_details.merchant.website #=> String
+    #   resp.payment_intent.status #=> String, one of "CREATED", "INITIATED", "AUTHORIZED", "PARTIALLY_CAPTURED", "CAPTURED", "FAILED", "CANCELLED", "SAVE_PENDING", "SAVED", "SAVE_FAILED", "REAUTH_REQUIRED", "PAYMENT_DECLINED"
+    #   resp.payment_intent.capture_strategy #=> String, one of "INSTANT", "FUTURE", "SETUP"
+    #   resp.payment_intent.authorized_amount.value #=> String
+    #   resp.payment_intent.authorized_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captured_amount.value #=> String
+    #   resp.payment_intent.captured_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.partner_intent_reference #=> String
+    #   resp.payment_intent.partner_authorization_reference #=> String
+    #   resp.payment_intent.captures #=> Array
+    #   resp.payment_intent.captures[0].capture_id #=> String
+    #   resp.payment_intent.captures[0].capture_amount.value #=> String
+    #   resp.payment_intent.captures[0].capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captures[0].status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.payment_intent.captures[0].partner_capture_reference #=> String
+    #   resp.payment_intent.captures[0].created_at #=> Time
+    #   resp.payment_intent.captures[0].updated_at #=> Time
+    #   resp.payment_intent.created_at #=> Time
+    #   resp.payment_intent.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/CreatePaymentIntent AWS API Documentation
+    #
+    # @overload create_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def create_payment_intent(params = {}, options = {})
+      req = build_request(:create_payment_intent, params)
+      req.send_request(options)
+    end
+
     # Create a new payment session.
     #
     # @option params [String] :user_id
@@ -1176,7 +1714,7 @@ module Aws::BedrockAgentCore
     #     payment_manager_arn: "PaymentManagerArn", # required
     #     limits: {
     #       max_spend_amount: { # required
-    #         value: "String", # required
+    #         value: "AmountValue", # required
     #         currency: "USD", # required, accepts USD
     #       },
     #     },
@@ -1309,6 +1847,43 @@ module Aws::BedrockAgentCore
     # @param [Hash] params ({})
     def delete_capacity_provider_session(params = {}, options = {})
       req = build_request(:delete_capacity_provider_session, params)
+      req.send_request(options)
+    end
+
+    # Deletes the record of a dataset generation. The examples the
+    # generation added stay in the dataset's draft. To remove them, find
+    # them with the `generationIds` filter of `ListDatasetExamples`, then
+    # call `DeleteDatasetExamples`.
+    #
+    # @option params [required, String] :dataset_id
+    #   The unique identifier of the dataset.
+    #
+    # @option params [required, String] :generation_id
+    #   The unique identifier of the dataset generation.
+    #
+    # @return [Types::DeleteDatasetGenerationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteDatasetGenerationResponse#generation_id #generation_id} => String
+    #   * {Types::DeleteDatasetGenerationResponse#status #status} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_dataset_generation({
+    #     dataset_id: "DatasetId", # required
+    #     generation_id: "DatasetGenerationId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.generation_id #=> String
+    #   resp.status #=> String, one of "IN_PROGRESS", "COMPLETED", "COMPLETED_WITH_ERRORS", "FAILED", "DELETING"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/DeleteDatasetGeneration AWS API Documentation
+    #
+    # @overload delete_dataset_generation(params = {})
+    # @param [Hash] params ({})
+    def delete_dataset_generation(params = {}, options = {})
+      req = build_request(:delete_dataset_generation, params)
       req.send_request(options)
     end
 
@@ -1748,6 +2323,91 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
+    # Amazon Bedrock AgentCore Agent Insights identifies patterns detected
+    # across your agent sessions. Use Agent Insights to identify recurring
+    # issues and prioritize fixes.
+    #
+    # Retrieves detailed information about an Amazon Bedrock AgentCore Agent
+    # Insight, including its archive status, affected sessions, and, when
+    # applicable, the batch evaluation that produced it.
+    #
+    # @option params [required, String] :application_name
+    #   The application that the Agent Insight belongs to.
+    #
+    # @option params [required, String] :agent_insight_id
+    #   The unique identifier of the Agent Insight to retrieve.
+    #
+    # @return [Types::GetAgentInsightResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetAgentInsightResponse#type #type} => String
+    #   * {Types::GetAgentInsightResponse#name #name} => String
+    #   * {Types::GetAgentInsightResponse#description #description} => String
+    #   * {Types::GetAgentInsightResponse#created_at #created_at} => Time
+    #   * {Types::GetAgentInsightResponse#affected_session_count #affected_session_count} => Integer
+    #   * {Types::GetAgentInsightResponse#sample_sessions #sample_sessions} => Array&lt;Types::SampleSession&gt;
+    #   * {Types::GetAgentInsightResponse#root_causes #root_causes} => Array&lt;Types::InsightRootCause&gt;
+    #   * {Types::GetAgentInsightResponse#agent_insight_id #agent_insight_id} => String
+    #   * {Types::GetAgentInsightResponse#application_name #application_name} => String
+    #   * {Types::GetAgentInsightResponse#batch_evaluation_id #batch_evaluation_id} => String
+    #   * {Types::GetAgentInsightResponse#customer_metadata_status #customer_metadata_status} => String
+    #   * {Types::GetAgentInsightResponse#updated_at #updated_at} => Time
+    #   * {Types::GetAgentInsightResponse#archive_status #archive_status} => String
+    #   * {Types::GetAgentInsightResponse#last_seen_at #last_seen_at} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_agent_insight({
+    #     application_name: "AgentApplicationName", # required
+    #     agent_insight_id: "AgentInsightId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.type #=> String, one of "FAILURE"
+    #   resp.name #=> String
+    #   resp.description #=> String
+    #   resp.created_at #=> Time
+    #   resp.affected_session_count #=> Integer
+    #   resp.sample_sessions #=> Array
+    #   resp.sample_sessions[0].session_id #=> String
+    #   resp.sample_sessions[0].last_seen_at #=> Time
+    #   resp.sample_sessions[0].findings #=> Array
+    #   resp.sample_sessions[0].findings[0].target_id #=> String
+    #   resp.sample_sessions[0].findings[0].target_type #=> String, one of "SPAN_ID", "TRACE_ID", "SPAN_NAME"
+    #   resp.sample_sessions[0].findings[0].description #=> String
+    #   resp.sample_sessions[0].findings[0].category #=> String
+    #   resp.sample_sessions[0].findings[0].confidence #=> Float
+    #   resp.root_causes #=> Array
+    #   resp.root_causes[0].name #=> String
+    #   resp.root_causes[0].explanation #=> String
+    #   resp.root_causes[0].affected_session_count #=> Integer
+    #   resp.root_causes[0].suggested_fix #=> String
+    #   resp.root_causes[0].sample_sessions #=> Array
+    #   resp.root_causes[0].sample_sessions[0].session_id #=> String
+    #   resp.root_causes[0].sample_sessions[0].last_seen_at #=> Time
+    #   resp.root_causes[0].sample_sessions[0].findings #=> Array
+    #   resp.root_causes[0].sample_sessions[0].findings[0].target_id #=> String
+    #   resp.root_causes[0].sample_sessions[0].findings[0].target_type #=> String, one of "SPAN_ID", "TRACE_ID", "SPAN_NAME"
+    #   resp.root_causes[0].sample_sessions[0].findings[0].description #=> String
+    #   resp.root_causes[0].sample_sessions[0].findings[0].category #=> String
+    #   resp.root_causes[0].sample_sessions[0].findings[0].confidence #=> Float
+    #   resp.agent_insight_id #=> String
+    #   resp.application_name #=> String
+    #   resp.batch_evaluation_id #=> String
+    #   resp.customer_metadata_status #=> String, one of "AVAILABLE", "CUSTOMER_KEY_UNAVAILABLE", "UNAVAILABLE"
+    #   resp.updated_at #=> Time
+    #   resp.archive_status #=> String, one of "ACTIVE", "ARCHIVED"
+    #   resp.last_seen_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetAgentInsight AWS API Documentation
+    #
+    # @overload get_agent_insight(params = {})
+    # @param [Hash] params ({})
+    def get_agent_insight(params = {}, options = {})
+      req = build_request(:get_agent_insight, params)
+      req.send_request(options)
+    end
+
     # Retrieves detailed information about a batch evaluation, including its
     # status, configuration, results, and any error details.
     #
@@ -1774,6 +2434,7 @@ module Aws::BedrockAgentCore
     #   * {Types::GetBatchEvaluationResponse#description #description} => String
     #   * {Types::GetBatchEvaluationResponse#updated_at #updated_at} => Time
     #   * {Types::GetBatchEvaluationResponse#kms_key_arn #kms_key_arn} => String
+    #   * {Types::GetBatchEvaluationResponse#dataset_execution_details #dataset_execution_details} => Types::DatasetExecutionDetails
     #
     # @example Request syntax with placeholder values
     #
@@ -1904,6 +2565,11 @@ module Aws::BedrockAgentCore
     #   resp.description #=> String
     #   resp.updated_at #=> Time
     #   resp.kms_key_arn #=> String
+    #   resp.dataset_execution_details.dataset.dataset_id #=> String
+    #   resp.dataset_execution_details.dataset.dataset_version #=> String
+    #   resp.dataset_execution_details.agent_invocation.agent_core_runtime.agent_runtime_endpoint_arn #=> String
+    #   resp.dataset_execution_details.agent_invocation.agent_core_runtime.agent_runtime_version #=> String
+    #   resp.dataset_execution_details.agent_invocation.agent_core_runtime.request_template #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetBatchEvaluation AWS API Documentation
     #
@@ -2092,6 +2758,126 @@ module Aws::BedrockAgentCore
     # @param [Hash] params ({})
     def get_code_interpreter_session(params = {}, options = {})
       req = build_request(:get_code_interpreter_session, params)
+      req.send_request(options)
+    end
+
+    # Gets a dataset generation, including its status, the request it was
+    # started with, its progress counts, its redaction summary and its
+    # errors. Call this operation to track a generation that you started
+    # with `StartDatasetGeneration`.
+    #
+    # @option params [required, String] :dataset_id
+    #   The unique identifier of the dataset.
+    #
+    # @option params [required, String] :generation_id
+    #   The unique identifier of the dataset generation.
+    #
+    # @return [Types::GetDatasetGenerationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetDatasetGenerationResponse#generation_id #generation_id} => String
+    #   * {Types::GetDatasetGenerationResponse#name #name} => String
+    #   * {Types::GetDatasetGenerationResponse#description #description} => String
+    #   * {Types::GetDatasetGenerationResponse#dataset_id #dataset_id} => String
+    #   * {Types::GetDatasetGenerationResponse#scenario_type #scenario_type} => String
+    #   * {Types::GetDatasetGenerationResponse#status #status} => String
+    #   * {Types::GetDatasetGenerationResponse#failure_reason #failure_reason} => String
+    #   * {Types::GetDatasetGenerationResponse#created_at #created_at} => Time
+    #   * {Types::GetDatasetGenerationResponse#updated_at #updated_at} => Time
+    #   * {Types::GetDatasetGenerationResponse#completed_at #completed_at} => Time
+    #   * {Types::GetDatasetGenerationResponse#source #source} => Types::GenerationSourceRecord
+    #   * {Types::GetDatasetGenerationResponse#generation_results #generation_results} => Types::GenerationResults
+    #   * {Types::GetDatasetGenerationResponse#redaction_summary #redaction_summary} => Types::RedactionSummary
+    #   * {Types::GetDatasetGenerationResponse#error_details #error_details} => Array&lt;Types::GenerationErrorDetail&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_dataset_generation({
+    #     dataset_id: "DatasetId", # required
+    #     generation_id: "DatasetGenerationId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.generation_id #=> String
+    #   resp.name #=> String
+    #   resp.description #=> String
+    #   resp.dataset_id #=> String
+    #   resp.scenario_type #=> String, one of "FIXED", "DYNAMIC"
+    #   resp.status #=> String, one of "IN_PROGRESS", "COMPLETED", "COMPLETED_WITH_ERRORS", "FAILED", "DELETING"
+    #   resp.failure_reason #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #   resp.completed_at #=> Time
+    #   resp.source.trace_generation.source_config.cloud_watch_logs.log_group_names #=> Array
+    #   resp.source.trace_generation.source_config.cloud_watch_logs.log_group_names[0] #=> String
+    #   resp.source.trace_generation.source_config.cloud_watch_logs.log_group_name_prefixes #=> Array
+    #   resp.source.trace_generation.source_config.cloud_watch_logs.log_group_name_prefixes[0] #=> String
+    #   resp.source.trace_generation.source_config.cloud_watch_logs.service_names #=> Array
+    #   resp.source.trace_generation.source_config.cloud_watch_logs.service_names[0] #=> String
+    #   resp.source.trace_generation.source_config.cloud_watch_logs.start_time #=> Time
+    #   resp.source.trace_generation.source_config.cloud_watch_logs.end_time #=> Time
+    #   resp.source.trace_generation.source_config.online_evaluation.online_evaluation_config_arn #=> String
+    #   resp.source.trace_generation.source_config.online_evaluation.start_time #=> Time
+    #   resp.source.trace_generation.source_config.online_evaluation.end_time #=> Time
+    #   resp.source.trace_generation.source_config.batch_evaluation.batch_evaluation_arn #=> String
+    #   resp.source.trace_generation.selection.filters.attribute_filters #=> Array
+    #   resp.source.trace_generation.selection.filters.attribute_filters[0].key #=> String
+    #   resp.source.trace_generation.selection.filters.attribute_filters[0].operator #=> String, one of "Equals", "NotEquals", "GreaterThan", "LessThan", "GreaterThanOrEqual", "LessThanOrEqual", "Contains", "NotContains"
+    #   resp.source.trace_generation.selection.filters.attribute_filters[0].value.string_value #=> String
+    #   resp.source.trace_generation.selection.filters.attribute_filters[0].value.double_value #=> Float
+    #   resp.source.trace_generation.selection.filters.attribute_filters[0].value.boolean_value #=> Boolean
+    #   resp.source.trace_generation.selection.filters.turn_count.min #=> Integer
+    #   resp.source.trace_generation.selection.filters.turn_count.max #=> Integer
+    #   resp.source.trace_generation.selection.filters.evaluator_filters #=> Array
+    #   resp.source.trace_generation.selection.filters.evaluator_filters[0].evaluator_id #=> String
+    #   resp.source.trace_generation.selection.filters.evaluator_filters[0].evaluation_dimension_name #=> String
+    #   resp.source.trace_generation.selection.filters.evaluator_filters[0].operator #=> String, one of "Equals", "NotEquals", "GreaterThan", "LessThan", "GreaterThanOrEqual", "LessThanOrEqual", "Contains", "NotContains"
+    #   resp.source.trace_generation.selection.filters.evaluator_filters[0].value.string_value #=> String
+    #   resp.source.trace_generation.selection.filters.evaluator_filters[0].value.double_value #=> Float
+    #   resp.source.trace_generation.selection.filters.evaluator_filters[0].value.boolean_value #=> Boolean
+    #   resp.source.trace_generation.selection.filters.evaluator_filters[0].aggregation #=> String, one of "Min", "Max", "Mean", "AllMatch", "AnyMatch"
+    #   resp.source.trace_generation.selection.identifiers.session_id_count #=> Integer
+    #   resp.source.trace_generation.selection.identifiers.trace_id_count #=> Integer
+    #   resp.source.trace_generation.sampling.max_scenarios #=> Integer
+    #   resp.source.trace_generation.ground_truth.fields #=> Array
+    #   resp.source.trace_generation.ground_truth.fields[0] #=> String, one of "expected_response", "expected_trajectory"
+    #   resp.source.trace_generation.ground_truth.quality_filters #=> Array
+    #   resp.source.trace_generation.ground_truth.quality_filters[0].evaluator_id #=> String
+    #   resp.source.trace_generation.ground_truth.quality_filters[0].evaluation_dimension_name #=> String
+    #   resp.source.trace_generation.ground_truth.quality_filters[0].operator #=> String, one of "Equals", "NotEquals", "GreaterThan", "LessThan", "GreaterThanOrEqual", "LessThanOrEqual", "Contains", "NotContains"
+    #   resp.source.trace_generation.ground_truth.quality_filters[0].value.string_value #=> String
+    #   resp.source.trace_generation.ground_truth.quality_filters[0].value.double_value #=> Float
+    #   resp.source.trace_generation.ground_truth.quality_filters[0].value.boolean_value #=> Boolean
+    #   resp.source.trace_generation.ground_truth.quality_filters[0].aggregation #=> String, one of "Min", "Max", "Mean", "AllMatch", "AnyMatch"
+    #   resp.source.trace_generation.redaction_configuration.identifiers #=> Array
+    #   resp.source.trace_generation.redaction_configuration.identifiers[0] #=> String, one of "ADDRESS", "AWS_SECRET_KEY", "BANK_ACCOUNT_NUMBER_DE", "BANK_ACCOUNT_NUMBER_ES", "BANK_ACCOUNT_NUMBER_FR", "BANK_ACCOUNT_NUMBER_GB", "BANK_ACCOUNT_NUMBER_IT", "BANK_ACCOUNT_NUMBER_US", "CEP_CODE_BR", "CNPJ_BR", "CPF_CODE_BR", "CREDIT_CARD_EXPIRATION", "CREDIT_CARD_MAGNETIC_STRIPE", "CREDIT_CARD_NUMBER", "CREDIT_CARD_SECURITY_CODE", "DATE_OF_BIRTH", "DRIVERS_LICENSE_AT", "DRIVERS_LICENSE_AU", "DRIVERS_LICENSE_BE", "DRIVERS_LICENSE_BG", "DRIVERS_LICENSE_CA", "DRIVERS_LICENSE_CY", "DRIVERS_LICENSE_CZ", "DRIVERS_LICENSE_DE", "DRIVERS_LICENSE_DK", "DRIVERS_LICENSE_EE", "DRIVERS_LICENSE_ES", "DRIVERS_LICENSE_FI", "DRIVERS_LICENSE_FR", "DRIVERS_LICENSE_GB", "DRIVERS_LICENSE_GR", "DRIVERS_LICENSE_HR", "DRIVERS_LICENSE_HU", "DRIVERS_LICENSE_IE", "DRIVERS_LICENSE_IT", "DRIVERS_LICENSE_LT", "DRIVERS_LICENSE_LU", "DRIVERS_LICENSE_LV", "DRIVERS_LICENSE_MT", "DRIVERS_LICENSE_NL", "DRIVERS_LICENSE_PL", "DRIVERS_LICENSE_PT", "DRIVERS_LICENSE_RO", "DRIVERS_LICENSE_SE", "DRIVERS_LICENSE_SI", "DRIVERS_LICENSE_SK", "DRIVERS_LICENSE_US", "DRUG_ENFORCEMENT_AGENCY_NUMBER_US", "ELECTORAL_ROLL_NUMBER_GB", "EMAIL_ADDRESS", "HEALTH_INSURANCE_CARD_NUMBER_EU", "HEALTH_INSURANCE_CLAIM_NUMBER_US", "HEALTH_INSURANCE_NUMBER_FR", "HEALTHCARE_PROCEDURE_CODE_US", "INDIVIDUAL_TAX_IDENTIFICATION_NUMBER_US", "INSEE_CODE_FR", "IP_ADDRESS", "LAT_LONG", "MEDICARE_BENEFICIARY_NUMBER_US", "NAME", "NATIONAL_DRUG_CODE_US", "NATIONAL_IDENTIFICATION_NUMBER_DE", "NATIONAL_IDENTIFICATION_NUMBER_ES", "NATIONAL_IDENTIFICATION_NUMBER_IT", "NATIONAL_INSURANCE_NUMBER_GB", "NATIONAL_PROVIDER_ID_US", "NHS_NUMBER_GB", "NIE_NUMBER_ES", "NIF_NUMBER_ES", "OPEN_SSH_PRIVATE_KEY", "PASSPORT_NUMBER_CA", "PASSPORT_NUMBER_DE", "PASSPORT_NUMBER_ES", "PASSPORT_NUMBER_FR", "PASSPORT_NUMBER_GB", "PASSPORT_NUMBER_IT", "PASSPORT_NUMBER_US", "PERMANENT_RESIDENCE_NUMBER_CA", "PERSONAL_HEALTH_NUMBER_CA", "PGP_PRIVATE_KEY", "PHONE_NUMBER_BR", "PHONE_NUMBER_DE", "PHONE_NUMBER_ES", "PHONE_NUMBER_FR", "PHONE_NUMBER_GB", "PHONE_NUMBER_IT", "PHONE_NUMBER_US", "PKCS_PRIVATE_KEY", "POSTAL_CODE_CA", "PUTTY_PRIVATE_KEY", "RG_NUMBER_BR", "SOCIAL_INSURANCE_NUMBER_CA", "SSN_ES", "SSN_US", "TAX_ID_DE", "TAX_ID_ES", "TAX_ID_FR", "TAX_ID_GB", "VEHICLE_IDENTIFICATION_NUMBER", "ZIP_CODE_US"
+    #   resp.source.trace_generation.redaction_configuration.custom_data_identifiers #=> Array
+    #   resp.source.trace_generation.redaction_configuration.custom_data_identifiers[0].name #=> String
+    #   resp.source.trace_generation.redaction_configuration.custom_data_identifiers[0].regex #=> String
+    #   resp.generation_results.sessions_matched #=> Integer
+    #   resp.generation_results.sessions_selected #=> Integer
+    #   resp.generation_results.sessions_unscored #=> Integer
+    #   resp.generation_results.sessions_failed #=> Integer
+    #   resp.generation_results.scenarios_generated #=> Integer
+    #   resp.generation_results.scenarios_deduplicated #=> Integer
+    #   resp.generation_results.examples_written #=> Integer
+    #   resp.generation_results.examples_with_ground_truth #=> Integer
+    #   resp.redaction_summary.scenarios_scanned #=> Integer
+    #   resp.redaction_summary.finding_counts #=> Hash
+    #   resp.redaction_summary.finding_counts["FindingIdentifierKey"] #=> Integer
+    #   resp.error_details #=> Array
+    #   resp.error_details[0].error_code #=> String
+    #   resp.error_details[0].error_message #=> String
+    #   resp.error_details[0].count #=> Integer
+    #   resp.error_details[0].session_ids #=> Array
+    #   resp.error_details[0].session_ids[0] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetDatasetGeneration AWS API Documentation
+    #
+    # @overload get_dataset_generation(params = {})
+    # @param [Hash] params ({})
+    def get_dataset_generation(params = {}, options = {})
+      req = build_request(:get_dataset_generation, params)
       req.send_request(options)
     end
 
@@ -2340,6 +3126,90 @@ module Aws::BedrockAgentCore
     # @param [Hash] params ({})
     def get_payment_instrument_balance(params = {}, options = {})
       req = build_request(:get_payment_instrument_balance, params)
+      req.send_request(options)
+    end
+
+    # Get a payment intent by ID.
+    #
+    # Returns the full payment intent record from the database.
+    #
+    # Authentication: IAM or OAuth
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent to retrieve.
+    #
+    # @return [Types::GetPaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetPaymentIntentResponse#payment_intent #payment_intent} => Types::PaymentIntent
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_intent.payment_intent_id #=> String
+    #   resp.payment_intent.payment_manager_arn #=> String
+    #   resp.payment_intent.version #=> Integer
+    #   resp.payment_intent.buyer_approval_status #=> String, one of "BUYER_APPROVAL_REQUIRED", "BUYER_APPROVAL_IN_PROGRESS", "BUYER_APPROVAL_CONFIRMED", "BUYER_APPROVAL_REJECTED", "BUYER_APPROVAL_EXPIRED"
+    #   resp.payment_intent.payment_connector_id #=> String
+    #   resp.payment_intent.checkout_details.line_items #=> Array
+    #   resp.payment_intent.checkout_details.line_items[0].sku #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].quantity #=> Integer
+    #   resp.payment_intent.checkout_details.line_items[0].amount.value #=> String
+    #   resp.payment_intent.checkout_details.line_items[0].amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.total_amount.value #=> String
+    #   resp.payment_intent.checkout_details.total_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.shipping.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.tax.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.value #=> String
+    #   resp.payment_intent.checkout_details.amount_breakdown.discount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.checkout_details.amount_mode #=> String, one of "EXACT", "UPTO"
+    #   resp.payment_intent.checkout_details.return_url #=> String
+    #   resp.payment_intent.checkout_details.reference_id #=> String
+    #   resp.payment_intent.checkout_details.merchant.name #=> String
+    #   resp.payment_intent.checkout_details.merchant.website #=> String
+    #   resp.payment_intent.status #=> String, one of "CREATED", "INITIATED", "AUTHORIZED", "PARTIALLY_CAPTURED", "CAPTURED", "FAILED", "CANCELLED", "SAVE_PENDING", "SAVED", "SAVE_FAILED", "REAUTH_REQUIRED", "PAYMENT_DECLINED"
+    #   resp.payment_intent.capture_strategy #=> String, one of "INSTANT", "FUTURE", "SETUP"
+    #   resp.payment_intent.authorized_amount.value #=> String
+    #   resp.payment_intent.authorized_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captured_amount.value #=> String
+    #   resp.payment_intent.captured_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.partner_intent_reference #=> String
+    #   resp.payment_intent.partner_authorization_reference #=> String
+    #   resp.payment_intent.captures #=> Array
+    #   resp.payment_intent.captures[0].capture_id #=> String
+    #   resp.payment_intent.captures[0].capture_amount.value #=> String
+    #   resp.payment_intent.captures[0].capture_amount.currency #=> String, one of "USD", "EUR"
+    #   resp.payment_intent.captures[0].status #=> String, one of "CAPTURE_PENDING", "CAPTURED", "FAILED"
+    #   resp.payment_intent.captures[0].partner_capture_reference #=> String
+    #   resp.payment_intent.captures[0].created_at #=> Time
+    #   resp.payment_intent.captures[0].updated_at #=> Time
+    #   resp.payment_intent.created_at #=> Time
+    #   resp.payment_intent.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetPaymentIntent AWS API Documentation
+    #
+    # @overload get_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def get_payment_intent(params = {}, options = {})
+      req = build_request(:get_payment_intent, params)
       req.send_request(options)
     end
 
@@ -2663,6 +3533,10 @@ module Aws::BedrockAgentCore
     #         request_body: "StripePrivyRequestBodyType", # required
     #         include_authorization_signature: false,
     #       },
+    #       stripe_token_request: {
+    #       },
+    #       pay_pal_token_request: {
+    #       },
     #     },
     #   })
     #
@@ -2674,6 +3548,12 @@ module Aws::BedrockAgentCore
     #   resp.payment_token_response.stripe_privy_token_response.request_expiry #=> Integer
     #   resp.payment_token_response.stripe_privy_token_response.app_id #=> String
     #   resp.payment_token_response.stripe_privy_token_response.basic_auth_token #=> String
+    #   resp.payment_token_response.stripe_token_response.bearer_token #=> String
+    #   resp.payment_token_response.stripe_token_response.publishable_key #=> String
+    #   resp.payment_token_response.pay_pal_token_response.bearer_token #=> String
+    #   resp.payment_token_response.pay_pal_token_response.token_expiry #=> Integer
+    #   resp.payment_token_response.pay_pal_token_response.scope #=> String
+    #   resp.payment_token_response.pay_pal_token_response.environment #=> String, one of "LIVE", "SANDBOX"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/GetResourcePaymentToken AWS API Documentation
     #
@@ -2874,6 +3754,67 @@ module Aws::BedrockAgentCore
     # @param [Hash] params ({})
     def ingest_data(params = {}, options = {})
       req = build_request(:ingest_data, params)
+      req.send_request(options)
+    end
+
+    # Initiate the approved payment intent with its stored payment
+    # connector.
+    #
+    # Creates a partner-side payment session only after Buyer Approval is
+    # confirmed for the current PaymentIntent version. The connector is
+    # selected at CreatePaymentIntent and loaded by the service.
+    #
+    # Authentication: IAM or OAuth
+    #
+    # @option params [String] :user_id
+    #   The user ID associated with this payment intent.
+    #
+    # @option params [String] :agent_name
+    #   The agent name associated with this request, used for observability.
+    #
+    # @option params [required, String] :payment_manager_arn
+    #   The ARN of the payment manager that owns this payment intent.
+    #
+    # @option params [required, String] :payment_intent_id
+    #   The ID of the payment intent to initiate.
+    #
+    # @option params [String] :client_token
+    #   Idempotency token to ensure request uniqueness.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::InitiatePaymentIntentResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::InitiatePaymentIntentResponse#payment_manager_arn #payment_manager_arn} => String
+    #   * {Types::InitiatePaymentIntentResponse#payment_connector_id #payment_connector_id} => String
+    #   * {Types::InitiatePaymentIntentResponse#payment_intent_id #payment_intent_id} => String
+    #   * {Types::InitiatePaymentIntentResponse#partner_intent_reference #partner_intent_reference} => String
+    #   * {Types::InitiatePaymentIntentResponse#partner_intent_data #partner_intent_data} => Hash,Array,String,Numeric,Boolean
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.initiate_payment_intent({
+    #     user_id: "UserId",
+    #     agent_name: "PaymentAgentName",
+    #     payment_manager_arn: "PaymentManagerArn", # required
+    #     payment_intent_id: "PaymentIntentId", # required
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.payment_manager_arn #=> String
+    #   resp.payment_connector_id #=> String
+    #   resp.payment_intent_id #=> String
+    #   resp.partner_intent_reference #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/InitiatePaymentIntent AWS API Documentation
+    #
+    # @overload initiate_payment_intent(params = {})
+    # @param [Hash] params ({})
+    def initiate_payment_intent(params = {}, options = {})
+      req = build_request(:initiate_payment_intent, params)
       req.send_request(options)
     end
 
@@ -4319,6 +5260,17 @@ module Aws::BedrockAgentCore
     # @option params [Types::WebSearchFilters] :filters
     #   The filters to apply to the search results.
     #
+    # @option params [Types::WebSearchUserLocation] :user_location
+    #   `userLocation` may allow for Web Search results to be refined for that
+    #   location. This is done by supplying a `country`. The field is
+    #   optional.
+    #
+    #   The value is checked against assigned ISO 3166-1 alpha-2 codes, so
+    #   unassigned and user-assigned codes such as `UK` and `XK`, empty or
+    #   whitespace-only values are rejected. An omitted value is treated as
+    #   absent. Without location, as a fallback Web Search may use your query
+    #   to localize results or default to `en_US`.
+    #
     # @return [Types::InvokeWebSearchOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::InvokeWebSearchOutput#results #results} => Array&lt;Types::WebSearchResult&gt;
@@ -4339,6 +5291,9 @@ module Aws::BedrockAgentCore
     #     }, 
     #     max_results: 1, 
     #     search_query: "Amazon Bedrock AgentCore web search", 
+    #     user_location: {
+    #       country: "US", 
+    #     }, 
     #     web_search_id: "web-search.v1", 
     #   })
     #
@@ -4369,6 +5324,9 @@ module Aws::BedrockAgentCore
     #         published_after: Time.now,
     #         published_before: Time.now,
     #       },
+    #     },
+    #     user_location: {
+    #       country: "WebSearchCountryCode",
     #     },
     #   })
     #
@@ -4487,6 +5445,73 @@ module Aws::BedrockAgentCore
     # @param [Hash] params ({})
     def list_actors(params = {}, options = {})
       req = build_request(:list_actors, params)
+      req.send_request(options)
+    end
+
+    # Lists Amazon Bedrock AgentCore Agent Insight summaries in your account
+    # and Region. Use this operation to review patterns across sessions
+    # before you investigate or archive an insight. The response paginates
+    # the results. Use the `nextToken` parameter to retrieve additional
+    # results.
+    #
+    # @option params [String] :application_name
+    #   Filters the results to Agent Insights for an application.
+    #
+    # @option params [String] :batch_evaluation_id
+    #   Filters the results to Agent Insights produced by a batch evaluation.
+    #
+    # @option params [String] :archive_status
+    #   Filters the results by archive status.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of Agent Insight summaries to return in one
+    #   response. If you don't specify a value, the operation returns up to
+    #   50 summaries.
+    #
+    # @option params [String] :next_token
+    #   A token to specify where to start paginating the results. This token
+    #   is returned in a previous response.
+    #
+    # @return [Types::ListAgentInsightsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAgentInsightsResponse#agent_insights #agent_insights} => Array&lt;Types::AgentInsightSummary&gt;
+    #   * {Types::ListAgentInsightsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_agent_insights({
+    #     application_name: "AgentApplicationName",
+    #     batch_evaluation_id: "BatchEvaluationId",
+    #     archive_status: "ACTIVE", # accepts ACTIVE, ARCHIVED
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agent_insights #=> Array
+    #   resp.agent_insights[0].type #=> String, one of "FAILURE"
+    #   resp.agent_insights[0].name #=> String
+    #   resp.agent_insights[0].description #=> String
+    #   resp.agent_insights[0].created_at #=> Time
+    #   resp.agent_insights[0].affected_session_count #=> Integer
+    #   resp.agent_insights[0].agent_insight_id #=> String
+    #   resp.agent_insights[0].application_name #=> String
+    #   resp.agent_insights[0].batch_evaluation_id #=> String
+    #   resp.agent_insights[0].customer_metadata_status #=> String, one of "AVAILABLE", "CUSTOMER_KEY_UNAVAILABLE", "UNAVAILABLE"
+    #   resp.agent_insights[0].updated_at #=> Time
+    #   resp.agent_insights[0].archive_status #=> String, one of "ACTIVE", "ARCHIVED"
+    #   resp.agent_insights[0].last_seen_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/ListAgentInsights AWS API Documentation
+    #
+    # @overload list_agent_insights(params = {})
+    # @param [Hash] params ({})
+    def list_agent_insights(params = {}, options = {})
+      req = build_request(:list_agent_insights, params)
       req.send_request(options)
     end
 
@@ -4713,6 +5738,63 @@ module Aws::BedrockAgentCore
     # @param [Hash] params ({})
     def list_code_interpreter_sessions(params = {}, options = {})
       req = build_request(:list_code_interpreter_sessions, params)
+      req.send_request(options)
+    end
+
+    # Lists the generations for a dataset. AgentCore keeps a generation
+    # until you delete it with `DeleteDatasetGeneration` or delete the
+    # dataset. To get a generation's counts and the request it was started
+    # with, call `GetDatasetGeneration`.
+    #
+    # @option params [required, String] :dataset_id
+    #   The unique identifier of the dataset.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return in the response. The default
+    #   is 20. If the total number of results is greater than this value, use
+    #   the token returned in the response in the `nextToken` field when
+    #   making another request to return the next batch of results.
+    #
+    # @option params [String] :next_token
+    #   If the total number of results is greater than the `maxResults` value
+    #   provided in the request, enter the token returned in the `nextToken`
+    #   field in the response in this field to return the next batch of
+    #   results.
+    #
+    # @return [Types::ListDatasetGenerationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListDatasetGenerationsResponse#dataset_generations #dataset_generations} => Array&lt;Types::DatasetGenerationSummary&gt;
+    #   * {Types::ListDatasetGenerationsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_dataset_generations({
+    #     dataset_id: "DatasetId", # required
+    #     max_results: 1,
+    #     next_token: "String",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.dataset_generations #=> Array
+    #   resp.dataset_generations[0].generation_id #=> String
+    #   resp.dataset_generations[0].dataset_id #=> String
+    #   resp.dataset_generations[0].name #=> String
+    #   resp.dataset_generations[0].description #=> String
+    #   resp.dataset_generations[0].scenario_type #=> String, one of "FIXED", "DYNAMIC"
+    #   resp.dataset_generations[0].status #=> String, one of "IN_PROGRESS", "COMPLETED", "COMPLETED_WITH_ERRORS", "FAILED", "DELETING"
+    #   resp.dataset_generations[0].created_at #=> Time
+    #   resp.dataset_generations[0].completed_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/ListDatasetGenerations AWS API Documentation
+    #
+    # @overload list_dataset_generations(params = {})
+    # @param [Hash] params ({})
+    def list_dataset_generations(params = {}, options = {})
+      req = build_request(:list_dataset_generations, params)
       req.send_request(options)
     end
 
@@ -5227,7 +6309,12 @@ module Aws::BedrockAgentCore
     #   The ID of the payment session.
     #
     # @option params [required, String] :payment_instrument_id
-    #   The ID of the payment instrument to use.
+    #   The ID of the payment instrument to use. For the `CRYPTO_X402` and
+    #   `MPP` payment types, specify the ID of a payment instrument that you
+    #   created. For the `AWS_BILLING_X402` payment type, specify the
+    #   service-managed instrument ID `aws.agentcorepayments.awsbilling.v1`.
+    #   You don't create this instrument; it's available for any payment
+    #   manager that has an Amazon Web Services Billing payment connector.
     #
     # @option params [required, String] :payment_type
     #   The type of payment to process.
@@ -5262,7 +6349,7 @@ module Aws::BedrockAgentCore
     #     payment_manager_arn: "PaymentManagerArn", # required
     #     payment_session_id: "PaymentSessionId", # required
     #     payment_instrument_id: "PaymentInstrumentId", # required
-    #     payment_type: "CRYPTO_X402", # required, accepts CRYPTO_X402, MPP
+    #     payment_type: "CRYPTO_X402", # required, accepts CRYPTO_X402, MPP, AWS_BILLING_X402
     #     payment_input: { # required
     #       crypto_x402: {
     #         version: "String", # required
@@ -5275,6 +6362,19 @@ module Aws::BedrockAgentCore
     #         www_authenticate_headers: ["WwwAuthenticateHeader"], # required
     #         buyer_pays_gas_fees: false,
     #       },
+    #       aws_billing_x402: {
+    #         version: "Version", # required
+    #         payload: { # required
+    #         },
+    #         options: {
+    #           dpop_jwk: {
+    #             kty: "EC", # required, accepts EC
+    #             crv: "P-256", # required, accepts P-256, P-384, P-521
+    #             x: "DpopJwkXString", # required
+    #             y: "DpopJwkYString", # required
+    #           },
+    #         },
+    #       },
     #     },
     #     client_token: "ClientToken",
     #   })
@@ -5285,12 +6385,14 @@ module Aws::BedrockAgentCore
     #   resp.payment_manager_arn #=> String
     #   resp.payment_session_id #=> String
     #   resp.payment_instrument_id #=> String
-    #   resp.payment_type #=> String, one of "CRYPTO_X402", "MPP"
+    #   resp.payment_type #=> String, one of "CRYPTO_X402", "MPP", "AWS_BILLING_X402"
     #   resp.status #=> String, one of "PROOF_GENERATED"
     #   resp.payment_output.crypto_x402.version #=> String
     #   resp.payment_output.mpp.version #=> String
     #   resp.payment_output.mpp.selected_payment_id #=> String
     #   resp.payment_output.mpp.payment_credential #=> String
+    #   resp.payment_output.aws_billing_x402.version #=> String
+    #   resp.payment_output.aws_billing_x402.payment_token #=> String
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
     #
@@ -5620,6 +6722,17 @@ module Aws::BedrockAgentCore
     # @option params [Types::OutputConfig] :output_config
     #   Output destination configuration.
     #
+    # @option params [Types::DatasetExecutionConfig] :dataset_execution_config
+    #   The configuration for running the scenarios in a dataset against an
+    #   agent before evaluating the resulting sessions. When you specify this
+    #   field, the batch evaluation runs each scenario in the dataset against
+    #   the agent. It then evaluates the sessions that the agent produces. You
+    #   must also specify `evaluators` and a `dataSourceConfig` that uses
+    #   `cloudWatchLogs`. Configure `cloudWatchLogs` with the service name and
+    #   log groups that the agent uses for its traces. You can't specify
+    #   `insights` or an `onlineEvaluationConfigSource` data source with this
+    #   field.
+    #
     # @return [Types::StartBatchEvaluationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::StartBatchEvaluationResponse#batch_evaluation_id #batch_evaluation_id} => String
@@ -5720,6 +6833,18 @@ module Aws::BedrockAgentCore
     #         log_stream_name: "LogStreamName",
     #         metrics_namespace: "MetricsNamespace",
     #         result_destination: "DEDICATED_LOG_GROUP", # accepts DEDICATED_LOG_GROUP, SOURCE_LOG_GROUP
+    #       },
+    #     },
+    #     dataset_execution_config: {
+    #       dataset: { # required
+    #         dataset_id: "DatasetId", # required
+    #         dataset_version: "DatasetVersion",
+    #       },
+    #       agent_invocation: { # required
+    #         agent_core_runtime: {
+    #           agent_runtime_endpoint_arn: "AgentRuntimeEndpointArn", # required
+    #           request_template: "RequestTemplate",
+    #         },
     #       },
     #     },
     #   })
@@ -6076,6 +7201,174 @@ module Aws::BedrockAgentCore
     # @param [Hash] params ({})
     def start_code_interpreter_session(params = {}, options = {})
       req = build_request(:start_code_interpreter_session, params)
+      req.send_request(options)
+    end
+
+    # Starts a dataset generation, which creates examples for an existing
+    # dataset from your agent's traces. The dataset must be `ACTIVE`. Each
+    # generation produces one scenario type, set by `scenarioType`. When the
+    # generation finishes, AgentCore adds the examples to the dataset's
+    # draft. Examples that duplicate each other, or that duplicate examples
+    # already in the draft, are left out.
+    #
+    # A dataset can have only one generation in progress at a time. While it
+    # runs, requests that change the dataset's draft or publish a version
+    # are rejected with a `ConflictException`.
+    #
+    # AgentCore reads the traces with your credentials, so you need read
+    # access to the trace log groups, and to the dataset's KMS key if the
+    # dataset uses a customer managed key. The draft can hold at most 1,000
+    # examples, including the examples this generation can add
+    # (`maxScenarios`).
+    #
+    # The operation returns immediately. To track progress, call
+    # `GetDatasetGeneration`.
+    #
+    # @option params [required, String] :dataset_id
+    #   The unique identifier of the dataset to add the generated examples to.
+    #   The dataset must be `ACTIVE`.
+    #
+    # @option params [required, String] :name
+    #   The name of the dataset generation. The generation ID starts with this
+    #   name.
+    #
+    # @option params [String] :description
+    #   A description of the dataset generation.
+    #
+    # @option params [String] :scenario_type
+    #   The type of scenario to generate. If you don't specify a value, the
+    #   generation produces `DYNAMIC` scenarios.
+    #
+    # @option params [required, Types::GenerationSource] :source
+    #   Where the generation reads sessions from, and how it selects, samples,
+    #   labels and redacts them.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier to ensure that the API request
+    #   completes no more than one time. If this token matches a previous
+    #   request, the service ignores the request, but does not return an
+    #   error.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::StartDatasetGenerationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StartDatasetGenerationResponse#generation_id #generation_id} => String
+    #   * {Types::StartDatasetGenerationResponse#name #name} => String
+    #   * {Types::StartDatasetGenerationResponse#dataset_id #dataset_id} => String
+    #   * {Types::StartDatasetGenerationResponse#status #status} => String
+    #   * {Types::StartDatasetGenerationResponse#created_at #created_at} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.start_dataset_generation({
+    #     dataset_id: "DatasetId", # required
+    #     name: "DatasetGenerationName", # required
+    #     description: "DatasetGenerationDescription",
+    #     scenario_type: "FIXED", # accepts FIXED, DYNAMIC
+    #     source: { # required
+    #       trace_generation: {
+    #         source_config: { # required
+    #           cloud_watch_logs: {
+    #             log_group_names: ["LogGroupName"],
+    #             log_group_name_prefixes: ["LogGroupNamePrefix"],
+    #             service_names: ["ServiceName"], # required
+    #             start_time: Time.now,
+    #             end_time: Time.now,
+    #           },
+    #           online_evaluation: {
+    #             online_evaluation_config_arn: "OnlineEvaluationConfigArn", # required
+    #             start_time: Time.now,
+    #             end_time: Time.now,
+    #           },
+    #           batch_evaluation: {
+    #             batch_evaluation_arn: "BatchEvaluationArn", # required
+    #           },
+    #         },
+    #         selection: {
+    #           filters: {
+    #             attribute_filters: [
+    #               {
+    #                 key: "GenerationAttributeFilterKeyString", # required
+    #                 operator: "Equals", # required, accepts Equals, NotEquals, GreaterThan, LessThan, GreaterThanOrEqual, LessThanOrEqual, Contains, NotContains
+    #                 value: { # required
+    #                   string_value: "GenerationFilterStringValue",
+    #                   double_value: 1.0,
+    #                   boolean_value: false,
+    #                 },
+    #               },
+    #             ],
+    #             turn_count: {
+    #               min: 1,
+    #               max: 1,
+    #             },
+    #             evaluator_filters: [
+    #               {
+    #                 evaluator_id: "EvaluatorId", # required
+    #                 evaluation_dimension_name: "EvaluationDimensionName",
+    #                 operator: "Equals", # required, accepts Equals, NotEquals, GreaterThan, LessThan, GreaterThanOrEqual, LessThanOrEqual, Contains, NotContains
+    #                 value: { # required
+    #                   string_value: "GenerationFilterStringValue",
+    #                   double_value: 1.0,
+    #                   boolean_value: false,
+    #                 },
+    #                 aggregation: "Min", # accepts Min, Max, Mean, AllMatch, AnyMatch
+    #               },
+    #             ],
+    #           },
+    #           identifiers: {
+    #             session_ids: ["SessionId"],
+    #             trace_ids: ["TraceId"],
+    #           },
+    #         },
+    #         sampling: {
+    #           max_scenarios: 1,
+    #         },
+    #         ground_truth: {
+    #           fields: ["expected_response"], # required, accepts expected_response, expected_trajectory
+    #           quality_filters: [
+    #             {
+    #               evaluator_id: "EvaluatorId", # required
+    #               evaluation_dimension_name: "EvaluationDimensionName",
+    #               operator: "Equals", # required, accepts Equals, NotEquals, GreaterThan, LessThan, GreaterThanOrEqual, LessThanOrEqual, Contains, NotContains
+    #               value: { # required
+    #                 string_value: "GenerationFilterStringValue",
+    #                 double_value: 1.0,
+    #                 boolean_value: false,
+    #               },
+    #               aggregation: "Min", # accepts Min, Max, Mean, AllMatch, AnyMatch
+    #             },
+    #           ],
+    #         },
+    #         redaction_configuration: {
+    #           identifiers: ["ADDRESS"], # accepts ADDRESS, AWS_SECRET_KEY, BANK_ACCOUNT_NUMBER_DE, BANK_ACCOUNT_NUMBER_ES, BANK_ACCOUNT_NUMBER_FR, BANK_ACCOUNT_NUMBER_GB, BANK_ACCOUNT_NUMBER_IT, BANK_ACCOUNT_NUMBER_US, CEP_CODE_BR, CNPJ_BR, CPF_CODE_BR, CREDIT_CARD_EXPIRATION, CREDIT_CARD_MAGNETIC_STRIPE, CREDIT_CARD_NUMBER, CREDIT_CARD_SECURITY_CODE, DATE_OF_BIRTH, DRIVERS_LICENSE_AT, DRIVERS_LICENSE_AU, DRIVERS_LICENSE_BE, DRIVERS_LICENSE_BG, DRIVERS_LICENSE_CA, DRIVERS_LICENSE_CY, DRIVERS_LICENSE_CZ, DRIVERS_LICENSE_DE, DRIVERS_LICENSE_DK, DRIVERS_LICENSE_EE, DRIVERS_LICENSE_ES, DRIVERS_LICENSE_FI, DRIVERS_LICENSE_FR, DRIVERS_LICENSE_GB, DRIVERS_LICENSE_GR, DRIVERS_LICENSE_HR, DRIVERS_LICENSE_HU, DRIVERS_LICENSE_IE, DRIVERS_LICENSE_IT, DRIVERS_LICENSE_LT, DRIVERS_LICENSE_LU, DRIVERS_LICENSE_LV, DRIVERS_LICENSE_MT, DRIVERS_LICENSE_NL, DRIVERS_LICENSE_PL, DRIVERS_LICENSE_PT, DRIVERS_LICENSE_RO, DRIVERS_LICENSE_SE, DRIVERS_LICENSE_SI, DRIVERS_LICENSE_SK, DRIVERS_LICENSE_US, DRUG_ENFORCEMENT_AGENCY_NUMBER_US, ELECTORAL_ROLL_NUMBER_GB, EMAIL_ADDRESS, HEALTH_INSURANCE_CARD_NUMBER_EU, HEALTH_INSURANCE_CLAIM_NUMBER_US, HEALTH_INSURANCE_NUMBER_FR, HEALTHCARE_PROCEDURE_CODE_US, INDIVIDUAL_TAX_IDENTIFICATION_NUMBER_US, INSEE_CODE_FR, IP_ADDRESS, LAT_LONG, MEDICARE_BENEFICIARY_NUMBER_US, NAME, NATIONAL_DRUG_CODE_US, NATIONAL_IDENTIFICATION_NUMBER_DE, NATIONAL_IDENTIFICATION_NUMBER_ES, NATIONAL_IDENTIFICATION_NUMBER_IT, NATIONAL_INSURANCE_NUMBER_GB, NATIONAL_PROVIDER_ID_US, NHS_NUMBER_GB, NIE_NUMBER_ES, NIF_NUMBER_ES, OPEN_SSH_PRIVATE_KEY, PASSPORT_NUMBER_CA, PASSPORT_NUMBER_DE, PASSPORT_NUMBER_ES, PASSPORT_NUMBER_FR, PASSPORT_NUMBER_GB, PASSPORT_NUMBER_IT, PASSPORT_NUMBER_US, PERMANENT_RESIDENCE_NUMBER_CA, PERSONAL_HEALTH_NUMBER_CA, PGP_PRIVATE_KEY, PHONE_NUMBER_BR, PHONE_NUMBER_DE, PHONE_NUMBER_ES, PHONE_NUMBER_FR, PHONE_NUMBER_GB, PHONE_NUMBER_IT, PHONE_NUMBER_US, PKCS_PRIVATE_KEY, POSTAL_CODE_CA, PUTTY_PRIVATE_KEY, RG_NUMBER_BR, SOCIAL_INSURANCE_NUMBER_CA, SSN_ES, SSN_US, TAX_ID_DE, TAX_ID_ES, TAX_ID_FR, TAX_ID_GB, VEHICLE_IDENTIFICATION_NUMBER, ZIP_CODE_US
+    #           custom_data_identifiers: [
+    #             {
+    #               name: "CustomDataIdentifierNameString", # required
+    #               regex: "CustomDataIdentifierRegexString", # required
+    #             },
+    #           ],
+    #         },
+    #       },
+    #     },
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.generation_id #=> String
+    #   resp.name #=> String
+    #   resp.dataset_id #=> String
+    #   resp.status #=> String, one of "IN_PROGRESS", "COMPLETED", "COMPLETED_WITH_ERRORS", "FAILED", "DELETING"
+    #   resp.created_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/StartDatasetGeneration AWS API Documentation
+    #
+    # @overload start_dataset_generation(params = {})
+    # @param [Hash] params ({})
+    def start_dataset_generation(params = {}, options = {})
+      req = build_request(:start_dataset_generation, params)
       req.send_request(options)
     end
 
@@ -6692,6 +7985,51 @@ module Aws::BedrockAgentCore
       req.send_request(options)
     end
 
+    # Updates the archive status of an Amazon Bedrock AgentCore Agent
+    # Insight.
+    #
+    # @option params [required, String] :application_name
+    #   The application that the Agent Insight belongs to.
+    #
+    # @option params [required, String] :agent_insight_id
+    #   The unique identifier of the Agent Insight to update.
+    #
+    # @option params [required, String] :archive_status
+    #   The archive status to apply to the Agent Insight. Valid values:
+    #
+    #   * `ACTIVE` - Marks the insight as active.
+    #
+    #   * `ARCHIVED` - Marks the insight as archived.
+    #
+    # @return [Types::UpdateAgentInsightResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateAgentInsightResponse#agent_insight_id #agent_insight_id} => String
+    #   * {Types::UpdateAgentInsightResponse#archive_status #archive_status} => String
+    #   * {Types::UpdateAgentInsightResponse#updated_at #updated_at} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_agent_insight({
+    #     application_name: "AgentApplicationName", # required
+    #     agent_insight_id: "AgentInsightId", # required
+    #     archive_status: "ACTIVE", # required, accepts ACTIVE, ARCHIVED
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agent_insight_id #=> String
+    #   resp.archive_status #=> String, one of "ACTIVE", "ARCHIVED"
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/bedrock-agentcore-2024-02-28/UpdateAgentInsight AWS API Documentation
+    #
+    # @overload update_agent_insight(params = {})
+    # @param [Hash] params ({})
+    def update_agent_insight(params = {}, options = {})
+      req = build_request(:update_agent_insight, params)
+      req.send_request(options)
+    end
+
     # Updates a browser stream. To use this operation, you must have
     # permissions to perform the bedrock:UpdateBrowserStream action.
     #
@@ -6769,7 +8107,7 @@ module Aws::BedrockAgentCore
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-bedrockagentcore'
-      context[:gem_version] = '1.69.0'
+      context[:gem_version] = '1.76.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

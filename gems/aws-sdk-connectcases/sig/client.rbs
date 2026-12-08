@@ -623,7 +623,8 @@ module Aws
                                                   {
                                                     id: ::String
                                                   }
-                                                ]
+                                                ],
+                                                auto_include_fields: ("All" | "System" | "Custom")?
                                               }?,
                                               related_item_data: {
                                                 include_content: bool
@@ -828,6 +829,11 @@ module Aws
                                      fields: Array[
                                        Params::field_value
                                      ]
+                                   }?,
+                                   sla: {
+                                     sla_update_configuration: {
+                                       target_sla_minutes: ::Integer
+                                     }?
                                    }?
                                  },
                                  ?performed_by: {

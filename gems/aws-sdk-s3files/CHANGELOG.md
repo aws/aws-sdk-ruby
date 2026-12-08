@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.21.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.20.0 (2026-11-29)
+------------------
+
+* Feature - Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC).
+
+1.19.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.18.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.17.0 (2026-11-11)
 ------------------
 

@@ -493,6 +493,44 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: [:access_token, :refresh_token, :id_token]
     end
 
+    class CIMDPolicySummaryType
+      attr_accessor cimd_policy_id: ::String
+      attr_accessor client_id: ::String
+      attr_accessor policy_name: ::String
+      attr_accessor cache_duration: ::Integer
+      attr_accessor creation_date: ::Time
+      attr_accessor last_modified_date: ::Time
+      SENSITIVE: [:client_id]
+    end
+
+    class CIMDPolicyType
+      attr_accessor user_pool_id: ::String
+      attr_accessor cimd_policy_id: ::String
+      attr_accessor client_id: ::String
+      attr_accessor policy_name: ::String
+      attr_accessor cache_duration: ::Integer
+      attr_accessor url_patterns: ::Array[::String]
+      attr_accessor creation_date: ::Time
+      attr_accessor last_modified_date: ::Time
+      SENSITIVE: [:client_id]
+    end
+
+    class CachedCIMDURLDoesNotExistException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class CancelPointInTimeRecoveryRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor restore_id: ::String
+      SENSITIVE: []
+    end
+
+    class CancelPointInTimeRecoveryResponse
+      attr_accessor restoration: Types::RestorationType
+      SENSITIVE: []
+    end
+
     class ChallengeResponseType
       attr_accessor challenge_name: ("Password" | "Mfa")
       attr_accessor challenge_response: ("Success" | "Failure")
@@ -514,6 +552,13 @@ module Aws::CognitoIdentityProvider
       attr_accessor expires_in: ::Integer
       attr_accessor token_type: ::String
       SENSITIVE: [:access_token]
+    end
+
+    class ClientMetadataURLType
+      attr_accessor url: ::String
+      attr_accessor cached_date: ::Time
+      attr_accessor expiration_date: ::Time
+      SENSITIVE: []
     end
 
     class ClientSSOSessionConfigType
@@ -630,6 +675,20 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: []
     end
 
+    class CreateCIMDPolicyRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor client_id: ::String
+      attr_accessor policy_name: ::String
+      attr_accessor cache_duration: ::Integer
+      attr_accessor url_patterns: ::Array[::String]
+      SENSITIVE: [:client_id]
+    end
+
+    class CreateCIMDPolicyResponse
+      attr_accessor cimd_policy: Types::CIMDPolicyType
+      SENSITIVE: []
+    end
+
     class CreateGroupRequest
       attr_accessor group_name: ::String
       attr_accessor user_pool_id: ::String
@@ -726,7 +785,7 @@ module Aws::CognitoIdentityProvider
       attr_accessor token_validity_units: Types::TokenValidityUnitsType
       attr_accessor read_attributes: ::Array[::String]
       attr_accessor write_attributes: ::Array[::String]
-      attr_accessor explicit_auth_flows: ::Array[("ADMIN_NO_SRP_AUTH" | "CUSTOM_AUTH_FLOW_ONLY" | "USER_PASSWORD_AUTH" | "ALLOW_ADMIN_USER_PASSWORD_AUTH" | "ALLOW_CUSTOM_AUTH" | "ALLOW_USER_PASSWORD_AUTH" | "ALLOW_USER_SRP_AUTH" | "ALLOW_REFRESH_TOKEN_AUTH" | "ALLOW_USER_AUTH")]
+      attr_accessor explicit_auth_flows: ::Array[("ADMIN_NO_SRP_AUTH" | "CUSTOM_AUTH_FLOW_ONLY" | "USER_PASSWORD_AUTH" | "ALLOW_ADMIN_USER_PASSWORD_AUTH" | "ALLOW_CUSTOM_AUTH" | "ALLOW_USER_PASSWORD_AUTH" | "ALLOW_USER_SRP_AUTH" | "ALLOW_REFRESH_TOKEN_AUTH" | "ALLOW_USER_AUTH" | "ALLOW_TOKEN_EXCHANGE_DELEGATION" | "ALLOW_TOKEN_EXCHANGE_IMPERSONATION")]
       attr_accessor supported_identity_providers: ::Array[::String]
       attr_accessor callback_urls: ::Array[::String]
       attr_accessor logout_urls: ::Array[::String]
@@ -740,6 +799,7 @@ module Aws::CognitoIdentityProvider
       attr_accessor enable_propagate_additional_user_context_data: bool
       attr_accessor auth_session_validity: ::Integer
       attr_accessor refresh_token_rotation: Types::RefreshTokenRotationType
+      attr_accessor publish_secrets_in_aws_secrets_manager: bool
       SENSITIVE: [:client_secret]
     end
 
@@ -840,6 +900,15 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: []
     end
 
+    class DeleteCIMDPolicyRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor cimd_policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteCIMDPolicyResponse < Aws::EmptyStructure
+    end
+
     class DeleteGroupRequest
       attr_accessor group_name: ::String
       attr_accessor user_pool_id: ::String
@@ -934,6 +1003,17 @@ module Aws::CognitoIdentityProvider
     class DeleteWebAuthnCredentialResponse < Aws::EmptyStructure
     end
 
+    class DescribeCIMDPolicyRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor cimd_policy_id: ::String
+      SENSITIVE: []
+    end
+
+    class DescribeCIMDPolicyResponse
+      attr_accessor cimd_policy: Types::CIMDPolicyType
+      SENSITIVE: []
+    end
+
     class DescribeIdentityProviderRequest
       attr_accessor user_pool_id: ::String
       attr_accessor provider_name: ::String
@@ -966,6 +1046,17 @@ module Aws::CognitoIdentityProvider
 
     class DescribeManagedLoginBrandingResponse
       attr_accessor managed_login_branding: Types::ManagedLoginBrandingType
+      SENSITIVE: []
+    end
+
+    class DescribePointInTimeRecoveryRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor restore_id: ::String
+      SENSITIVE: []
+    end
+
+    class DescribePointInTimeRecoveryResponse
+      attr_accessor restoration: Types::RestorationType
       SENSITIVE: []
     end
 
@@ -1232,6 +1323,31 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: []
     end
 
+    class GetDerivedTokenRequest
+      attr_accessor client_id: ::String
+      attr_accessor client_secret: ::String
+      attr_accessor subject_token: ::String
+      attr_accessor subject_token_type: ("ACCESS_TOKEN" | "ID_TOKEN" | "SAML2")
+      attr_accessor subject_token_provider_name: ::String
+      attr_accessor actor_token: ::String
+      attr_accessor actor_token_type: ("ACCESS_TOKEN" | "ID_TOKEN" | "SAML2")
+      attr_accessor actor_token_provider_name: ::String
+      attr_accessor scopes: ::Array[::String]
+      attr_accessor audiences: ::Array[::String]
+      attr_accessor resources: ::Array[::String]
+      attr_accessor requested_token_type: ("ACCESS_TOKEN" | "ID_TOKEN")
+      SENSITIVE: [:client_id, :client_secret, :subject_token, :actor_token]
+    end
+
+    class GetDerivedTokenResponse
+      attr_accessor issued_token: ::String
+      attr_accessor issued_token_type: ("ACCESS_TOKEN" | "ID_TOKEN")
+      attr_accessor token_type: ("Bearer" | "N_A")
+      attr_accessor expires_in: ::Integer
+      attr_accessor scopes: ::Array[::String]
+      SENSITIVE: [:issued_token]
+    end
+
     class GetDeviceRequest
       attr_accessor device_key: ::String
       attr_accessor access_token: ::String
@@ -1467,6 +1583,17 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: [:session]
     end
 
+    class InitiatePointInTimeRecoveryRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor restore_timestamp: ::Time
+      SENSITIVE: []
+    end
+
+    class InitiatePointInTimeRecoveryResponse
+      attr_accessor restoration: Types::RestorationType
+      SENSITIVE: []
+    end
+
     class InternalErrorException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -1566,6 +1693,33 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: []
     end
 
+    class ListCIMDPoliciesRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListCIMDPoliciesResponse
+      attr_accessor next_token: ::String
+      attr_accessor cimd_policies: ::Array[Types::CIMDPolicySummaryType]
+      SENSITIVE: []
+    end
+
+    class ListClientMetadataURLsRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor cimd_policy_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListClientMetadataURLsResponse
+      attr_accessor next_token: ::String
+      attr_accessor client_metadata_urls: ::Array[Types::ClientMetadataURLType]
+      SENSITIVE: []
+    end
+
     class ListDevicesRequest
       attr_accessor access_token: ::String
       attr_accessor limit: ::Integer
@@ -1601,6 +1755,19 @@ module Aws::CognitoIdentityProvider
 
     class ListIdentityProvidersResponse
       attr_accessor providers: ::Array[Types::ProviderDescription]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPointInTimeRecoveriesRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListPointInTimeRecoveriesResponse
+      attr_accessor restorations: ::Array[Types::RestorationDescriptionType]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end
@@ -1966,6 +2133,30 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: [:session]
     end
 
+    class RestorationDescriptionType
+      attr_accessor restore_id: ::String
+      attr_accessor restore_status: ("PREVIEW_GENERATING" | "PREVIEW_GENERATED" | "PREVIEW_CANCELLED" | "PREVIEW_GENERATION_FAILED" | "PREVIEW_EXPIRED" | "RESTORING" | "RESTORE_COMPLETED" | "TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE" | "AWS_ABORTED")
+      attr_accessor restore_timestamp: ::Time
+      SENSITIVE: []
+    end
+
+    class RestorationType
+      attr_accessor restore_id: ::String
+      attr_accessor restore_status: ("PREVIEW_GENERATING" | "PREVIEW_GENERATED" | "PREVIEW_CANCELLED" | "PREVIEW_GENERATION_FAILED" | "PREVIEW_EXPIRED" | "RESTORING" | "RESTORE_COMPLETED" | "TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE" | "AWS_ABORTED")
+      attr_accessor restore_timestamp: ::Time
+      attr_accessor trigger_timestamp: ::Time
+      attr_accessor restore_preview: ::Array[Types::RestorePreviewType]
+      SENSITIVE: []
+    end
+
+    class RestorePreviewType
+      attr_accessor entity: ::String
+      attr_accessor create_count: ::Integer
+      attr_accessor update_count: ::Integer
+      attr_accessor delete_count: ::Integer
+      SENSITIVE: []
+    end
+
     class RevokeTokenRequest
       attr_accessor token: ::String
       attr_accessor client_id: ::String
@@ -2222,6 +2413,17 @@ module Aws::CognitoIdentityProvider
       SENSITIVE: []
     end
 
+    class StartPointInTimeRecoveryRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor restore_id: ::String
+      SENSITIVE: []
+    end
+
+    class StartPointInTimeRecoveryResponse
+      attr_accessor restoration: Types::RestorationType
+      SENSITIVE: []
+    end
+
     class StartUserImportJobRequest
       attr_accessor user_pool_id: ::String
       attr_accessor job_id: ::String
@@ -2380,6 +2582,32 @@ module Aws::CognitoIdentityProvider
     class UpdateAuthEventFeedbackResponse < Aws::EmptyStructure
     end
 
+    class UpdateCIMDPolicyRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor cimd_policy_id: ::String
+      attr_accessor client_id: ::String
+      attr_accessor policy_name: ::String
+      attr_accessor cache_duration: ::Integer
+      attr_accessor url_patterns: ::Array[::String]
+      SENSITIVE: [:client_id]
+    end
+
+    class UpdateCIMDPolicyResponse
+      attr_accessor cimd_policy: Types::CIMDPolicyType
+      SENSITIVE: []
+    end
+
+    class UpdateClientMetadataURLStateRequest
+      attr_accessor user_pool_id: ::String
+      attr_accessor cimd_policy_id: ::String
+      attr_accessor url: ::String
+      attr_accessor action: ("REFRESH" | "INVALIDATE")
+      SENSITIVE: []
+    end
+
+    class UpdateClientMetadataURLStateResponse < Aws::EmptyStructure
+    end
+
     class UpdateDeviceStatusRequest
       attr_accessor access_token: ::String
       attr_accessor device_key: ::String
@@ -2494,7 +2722,7 @@ module Aws::CognitoIdentityProvider
       attr_accessor token_validity_units: Types::TokenValidityUnitsType
       attr_accessor read_attributes: ::Array[::String]
       attr_accessor write_attributes: ::Array[::String]
-      attr_accessor explicit_auth_flows: ::Array[("ADMIN_NO_SRP_AUTH" | "CUSTOM_AUTH_FLOW_ONLY" | "USER_PASSWORD_AUTH" | "ALLOW_ADMIN_USER_PASSWORD_AUTH" | "ALLOW_CUSTOM_AUTH" | "ALLOW_USER_PASSWORD_AUTH" | "ALLOW_USER_SRP_AUTH" | "ALLOW_REFRESH_TOKEN_AUTH" | "ALLOW_USER_AUTH")]
+      attr_accessor explicit_auth_flows: ::Array[("ADMIN_NO_SRP_AUTH" | "CUSTOM_AUTH_FLOW_ONLY" | "USER_PASSWORD_AUTH" | "ALLOW_ADMIN_USER_PASSWORD_AUTH" | "ALLOW_CUSTOM_AUTH" | "ALLOW_USER_PASSWORD_AUTH" | "ALLOW_USER_SRP_AUTH" | "ALLOW_REFRESH_TOKEN_AUTH" | "ALLOW_USER_AUTH" | "ALLOW_TOKEN_EXCHANGE_DELEGATION" | "ALLOW_TOKEN_EXCHANGE_IMPERSONATION")]
       attr_accessor supported_identity_providers: ::Array[::String]
       attr_accessor callback_urls: ::Array[::String]
       attr_accessor logout_urls: ::Array[::String]
@@ -2508,6 +2736,7 @@ module Aws::CognitoIdentityProvider
       attr_accessor enable_propagate_additional_user_context_data: bool
       attr_accessor auth_session_validity: ::Integer
       attr_accessor refresh_token_rotation: Types::RefreshTokenRotationType
+      attr_accessor publish_secrets_in_aws_secrets_manager: bool
       SENSITIVE: [:client_id]
     end
 
@@ -2648,6 +2877,7 @@ module Aws::CognitoIdentityProvider
       attr_accessor client_name: ::String
       attr_accessor client_id: ::String
       attr_accessor client_secret: ::String
+      attr_accessor client_secret_arn: ::String
       attr_accessor last_modified_date: ::Time
       attr_accessor creation_date: ::Time
       attr_accessor refresh_token_validity: ::Integer
@@ -2656,7 +2886,7 @@ module Aws::CognitoIdentityProvider
       attr_accessor token_validity_units: Types::TokenValidityUnitsType
       attr_accessor read_attributes: ::Array[::String]
       attr_accessor write_attributes: ::Array[::String]
-      attr_accessor explicit_auth_flows: ::Array[("ADMIN_NO_SRP_AUTH" | "CUSTOM_AUTH_FLOW_ONLY" | "USER_PASSWORD_AUTH" | "ALLOW_ADMIN_USER_PASSWORD_AUTH" | "ALLOW_CUSTOM_AUTH" | "ALLOW_USER_PASSWORD_AUTH" | "ALLOW_USER_SRP_AUTH" | "ALLOW_REFRESH_TOKEN_AUTH" | "ALLOW_USER_AUTH")]
+      attr_accessor explicit_auth_flows: ::Array[("ADMIN_NO_SRP_AUTH" | "CUSTOM_AUTH_FLOW_ONLY" | "USER_PASSWORD_AUTH" | "ALLOW_ADMIN_USER_PASSWORD_AUTH" | "ALLOW_CUSTOM_AUTH" | "ALLOW_USER_PASSWORD_AUTH" | "ALLOW_USER_SRP_AUTH" | "ALLOW_REFRESH_TOKEN_AUTH" | "ALLOW_USER_AUTH" | "ALLOW_TOKEN_EXCHANGE_DELEGATION" | "ALLOW_TOKEN_EXCHANGE_IMPERSONATION")]
       attr_accessor supported_identity_providers: ::Array[::String]
       attr_accessor callback_urls: ::Array[::String]
       attr_accessor logout_urls: ::Array[::String]

@@ -121,6 +121,7 @@ module Aws
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateAgentRuntimeResponse]
         def agent_runtime_arn: () -> ::String
         def workload_identity_details: () -> Types::WorkloadIdentityDetails
+        def workload_identity_template_arn: () -> ::String
         def agent_runtime_id: () -> ::String
         def agent_runtime_version: () -> ::String
         def created_at: () -> ::Time
@@ -152,9 +153,12 @@ module Aws
                                   ?filesystem_configurations: Array[
                                     Params::filesystem_configuration
                                   ],
-                                  ?capacity_provider_configuration: {
-                                    capacity_provider_arn: ::String
-                                  },
+                                  ?capacity_provider_configuration: Params::capacity_provider_configuration,
+                                  ?cpu_configurations: Array[
+                                    {
+                                      architecture: ("ARM64" | "X86_64")
+                                    }
+                                  ],
                                   ?tags: Hash[::String, ::String],
                                   ?platform_version: ::String,
                                   ?allowed_ports: Array[
@@ -170,7 +174,8 @@ module Aws
                                     {
                                       minimum_memory_in_mi_b: ::Integer
                                     }
-                                  ]
+                                  ],
+                                  ?workload_identity_template_arn: ::String
                                 ) -> _CreateAgentRuntimeResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateAgentRuntimeResponseSuccess
 
@@ -348,7 +353,10 @@ module Aws
                                               }?,
                                               ssh_key_name: ::String?,
                                               instance_profile_arn: ::String?,
-                                              propagated_tags: Hash[::String, ::String]?
+                                              propagated_tags: Hash[::String, ::String]?,
+                                              cpu_options: {
+                                                nested_virtualization: ("ENABLED" | "DISABLED")?
+                                              }?
                                             }?
                                           },
                                           vpc_configuration: {
@@ -497,8 +505,8 @@ module Aws
                             ?client_token: ::String,
                             dataset_name: ::String,
                             ?description: ::String,
-                            source: Params::data_source_type,
-                            schema_type: ("AGENTCORE_EVALUATION_PREDEFINED_V1" | "AGENTCORE_EVALUATION_SIMULATED_V1" | "THIRD_PARTY_EVALUATION_V1"),
+                            ?source: Params::data_source_type,
+                            ?schema_type: ("AGENTCORE_EVALUATION_PREDEFINED_V1" | "AGENTCORE_EVALUATION_SIMULATED_V1" | "THIRD_PARTY_EVALUATION_V1"),
                             ?kms_key_arn: ::String,
                             ?tags: Hash[::String, ::String]
                           ) -> _CreateDatasetResponseSuccess
@@ -563,6 +571,7 @@ module Aws
         def web_acl_arn: () -> ::String
         def waf_configuration: () -> Types::WafConfiguration
         def domain_override: () -> Types::DomainOverride
+        def workload_identity_template_arn: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#create_gateway-instance_method
       def create_gateway: (
@@ -587,7 +596,8 @@ module Aws
                             ?domain_override: {
                               default_domain: ::String,
                               alternate_domains: Array[::String]?
-                            }
+                            },
+                            ?workload_identity_template_arn: ::String
                           ) -> _CreateGatewayResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateGatewayResponseSuccess
 
@@ -850,7 +860,7 @@ module Aws
         def payment_connector_id: () -> ::String
         def payment_manager_id: () -> ::String
         def name: () -> ::String
-        def type: () -> ("CoinbaseCDP" | "StripePrivy")
+        def type: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
         def credential_provider_configurations: () -> ::Array[Types::CredentialsProviderConfiguration]
         def created_at: () -> ::Time
         def status: () -> ("CREATING" | "UPDATING" | "DELETING" | "READY" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED" | "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED" | "PENDING_AUTHENTICATION" | "PROVISIONING" | "AUTHENTICATION_EXPIRED" | "AUTHENTICATION_FAILED")
@@ -861,8 +871,8 @@ module Aws
                                       payment_manager_id: ::String,
                                       name: ::String,
                                       ?description: ::String,
-                                      type: ("CoinbaseCDP" | "StripePrivy"),
-                                      credential_provider_configurations: Array[
+                                      type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling"),
+                                      ?credential_provider_configurations: Array[
                                         Params::credentials_provider_configuration
                                       ],
                                       ?provision_mode: ("MANUAL" | "QUICK_CREATE"),
@@ -873,14 +883,14 @@ module Aws
       interface _CreatePaymentCredentialProviderResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreatePaymentCredentialProviderResponse]
         def name: () -> ::String
-        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy")
+        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
         def credential_provider_arn: () -> ::String
         def provider_configuration_output: () -> Types::PaymentProviderConfigurationOutput
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#create_payment_credential_provider-instance_method
       def create_payment_credential_provider: (
                                                 name: ::String,
-                                                credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy"),
+                                                credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay"),
                                                 provider_configuration_input: Params::payment_provider_configuration_input,
                                                 ?tags: Hash[::String, ::String]
                                               ) -> _CreatePaymentCredentialProviderResponseSuccess
@@ -950,6 +960,7 @@ module Aws
         def encryption_key_arn: () -> ::String
         def description: () -> ::String
         def status_reasons: () -> ::Array[::String]
+        def policy_information_provider_configuration: () -> ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#create_policy_engine-instance_method
       def create_policy_engine: (
@@ -957,7 +968,17 @@ module Aws
                                   ?description: ::String,
                                   ?client_token: ::String,
                                   ?encryption_key_arn: ::String,
-                                  ?tags: Hash[::String, ::String]
+                                  ?tags: Hash[::String, ::String],
+                                  ?policy_information_provider_configuration: Hash[::String, {
+                                      credential_provider: {
+                                        api_key: {
+                                          arn: ::String
+                                        }?,
+                                        iam: {
+                                        }?
+                                      },
+                                      url: ::String?
+                                    }]
                                 ) -> _CreatePolicyEngineResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreatePolicyEngineResponseSuccess
 
@@ -1367,6 +1388,7 @@ module Aws
         def encryption_key_arn: () -> ::String
         def description: () -> ::String
         def status_reasons: () -> ::Array[::String]
+        def policy_information_provider_configuration: () -> ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#delete_policy_engine-instance_method
       def delete_policy_engine: (
@@ -1412,6 +1434,23 @@ module Aws
                                     ) -> _DeleteWorkloadIdentityResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWorkloadIdentityResponseSuccess
 
+      interface _GetAgentInsightStoreResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAgentInsightStoreResponse]
+        def agent_insight_store_arn: () -> ::String
+        def agent_insight_store_id: () -> ::String
+        def status: () -> ("ACTIVE" | "UPDATING" | "INACTIVE" | "ERROR")
+        def enablement_status: () -> ("ENABLED" | "DISABLED")
+        def encryption_configuration: () -> Types::AgentInsightStoreEncryptionConfiguration
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def failure_reason: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#get_agent_insight_store-instance_method
+      def get_agent_insight_store: (
+                                     agent_insight_store_id: ::String
+                                   ) -> _GetAgentInsightStoreResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAgentInsightStoreResponseSuccess
+
       interface _GetAgentRuntimeResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetAgentRuntimeResponse]
         def agent_runtime_arn: () -> ::String
@@ -1428,6 +1467,7 @@ module Aws
         def failure_reason: () -> ::String
         def description: () -> ::String
         def workload_identity_details: () -> Types::WorkloadIdentityDetails
+        def workload_identity_template_arn: () -> ::String
         def agent_runtime_artifact: () -> Types::AgentRuntimeArtifact
         def protocol_configuration: () -> Types::ProtocolConfiguration
         def environment_variables: () -> ::Hash[::String, ::String]
@@ -1439,6 +1479,8 @@ module Aws
         def platform_version: () -> ::String
         def allowed_ports: () -> ::Array[Types::AllowedPort]
         def resource_configurations: () -> ::Array[Types::ResourceConfiguration]
+        def cpu_configurations: () -> ::Array[Types::CpuConfiguration]
+        def quarantine_status: () -> ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#get_agent_runtime-instance_method
       def get_agent_runtime: (
@@ -1460,6 +1502,7 @@ module Aws
         def failure_reason: () -> ::String
         def name: () -> ::String
         def id: () -> ::String
+        def quarantine_status: () -> ("QUARANTINING" | "QUARANTINED" | "UNQUARANTINING")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#get_agent_runtime_endpoint-instance_method
       def get_agent_runtime_endpoint: (
@@ -1642,6 +1685,7 @@ module Aws
         def schema_type: () -> ("AGENTCORE_EVALUATION_PREDEFINED_V1" | "AGENTCORE_EVALUATION_SIMULATED_V1" | "THIRD_PARTY_EVALUATION_V1")
         def kms_key_arn: () -> ::String
         def example_count: () -> ::Integer
+        def example_count_by_field: () -> Types::ExampleCountByField
         def download_url: () -> ::String
         def download_url_expires_at: () -> ::Time
         def created_at: () -> ::Time
@@ -1703,6 +1747,7 @@ module Aws
         def web_acl_arn: () -> ::String
         def waf_configuration: () -> Types::WafConfiguration
         def domain_override: () -> Types::DomainOverride
+        def workload_identity_template_arn: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#get_gateway-instance_method
       def get_gateway: (
@@ -1859,7 +1904,7 @@ module Aws
         def payment_connector_id: () -> ::String
         def name: () -> ::String
         def description: () -> ::String
-        def type: () -> ("CoinbaseCDP" | "StripePrivy")
+        def type: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
         def provision_mode: () -> ("MANUAL" | "QUICK_CREATE")
         def credential_provider_configurations: () -> ::Array[Types::CredentialsProviderConfiguration]
         def created_at: () -> ::Time
@@ -1879,7 +1924,7 @@ module Aws
         include ::Seahorse::Client::_ResponseSuccess[Types::GetPaymentCredentialProviderResponse]
         def name: () -> ::String
         def credential_provider_arn: () -> ::String
-        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy")
+        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
         def provider_configuration_output: () -> Types::PaymentProviderConfigurationOutput
         def created_time: () -> ::Time
         def last_updated_time: () -> ::Time
@@ -1945,6 +1990,7 @@ module Aws
         def encryption_key_arn: () -> ::String
         def description: () -> ::String
         def status_reasons: () -> ::Array[::String]
+        def policy_information_provider_configuration: () -> ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#get_policy_engine-instance_method
       def get_policy_engine: (
@@ -2104,6 +2150,18 @@ module Aws
                                    name: ::String
                                  ) -> _GetWorkloadIdentityResponseSuccess
                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetWorkloadIdentityResponseSuccess
+
+      interface _ListAgentInsightStoresResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListAgentInsightStoresResponse]
+        def agent_insight_stores: () -> ::Array[Types::AgentInsightStoreSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#list_agent_insight_stores-instance_method
+      def list_agent_insight_stores: (
+                                       ?next_token: ::String,
+                                       ?max_results: ::Integer
+                                     ) -> _ListAgentInsightStoresResponseSuccess
+                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListAgentInsightStoresResponseSuccess
 
       interface _ListAgentRuntimeEndpointsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListAgentRuntimeEndpointsResponse]
@@ -2273,6 +2331,14 @@ module Aws
       def list_dataset_examples: (
                                    dataset_id: ::String,
                                    ?dataset_version: ::String,
+                                   ?filter: {
+                                     generation_ids: Array[::String]?,
+                                     example_fields: Array[
+                                       {
+                                         any_of: Array[("TURNS" | "INPUT" | "ACTOR_PROFILE")]?
+                                       }
+                                     ]?
+                                   },
                                    ?max_results: ::Integer,
                                    ?next_token: ::String
                                  ) -> _ListDatasetExamplesResponseSuccess
@@ -2286,6 +2352,15 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#list_dataset_versions-instance_method
       def list_dataset_versions: (
                                    dataset_id: ::String,
+                                   ?filter: {
+                                     example_count_by_field: Array[
+                                       {
+                                         any_of: Array[("TURNS" | "INPUT" | "ACTOR_PROFILE")]?,
+                                         min: ::Integer?,
+                                         max: ::Integer?
+                                       }
+                                     ]?
+                                   },
                                    ?next_token: ::String,
                                    ?max_results: ::Integer
                                  ) -> _ListDatasetVersionsResponseSuccess
@@ -2298,6 +2373,15 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#list_datasets-instance_method
       def list_datasets: (
+                           ?filter: {
+                             example_count_by_field: Array[
+                               {
+                                 any_of: Array[("TURNS" | "INPUT" | "ACTOR_PROFILE")]?,
+                                 min: ::Integer?,
+                                 max: ::Integer?
+                               }
+                             ]?
+                           },
                            ?next_token: ::String,
                            ?max_results: ::Integer
                          ) -> _ListDatasetsResponseSuccess
@@ -2753,11 +2837,33 @@ module Aws
                           ) -> _UntagResourceResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
 
+      interface _UpdateAgentInsightStoreResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAgentInsightStoreResponse]
+        def agent_insight_store_arn: () -> ::String
+        def agent_insight_store_id: () -> ::String
+        def status: () -> ("ACTIVE" | "UPDATING" | "INACTIVE" | "ERROR")
+        def enablement_status: () -> ("ENABLED" | "DISABLED")
+        def updated_at: () -> ::Time
+        def failure_reason: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#update_agent_insight_store-instance_method
+      def update_agent_insight_store: (
+                                        ?client_token: ::String,
+                                        agent_insight_store_id: ::String,
+                                        ?enablement_status: ("ENABLED" | "DISABLED"),
+                                        ?encryption_configuration: {
+                                          mode: ("AWS_OWNED_KMS_KEY" | "CUSTOMER_MANAGED_KMS"),
+                                          kms_key_arn: ::String?
+                                        }
+                                      ) -> _UpdateAgentInsightStoreResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAgentInsightStoreResponseSuccess
+
       interface _UpdateAgentRuntimeResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateAgentRuntimeResponse]
         def agent_runtime_arn: () -> ::String
         def agent_runtime_id: () -> ::String
         def workload_identity_details: () -> Types::WorkloadIdentityDetails
+        def workload_identity_template_arn: () -> ::String
         def agent_runtime_version: () -> ::String
         def created_at: () -> ::Time
         def last_updated_at: () -> ::Time
@@ -2791,9 +2897,7 @@ module Aws
                                   ?filesystem_configurations: Array[
                                     Params::filesystem_configuration
                                   ],
-                                  ?capacity_provider_configuration: {
-                                    capacity_provider_arn: ::String
-                                  },
+                                  ?capacity_provider_configuration: Params::capacity_provider_configuration,
                                   ?platform_version: ::String,
                                   ?allowed_ports: Array[
                                     {
@@ -2809,7 +2913,13 @@ module Aws
                                       minimum_memory_in_mi_b: ::Integer
                                     }
                                   ],
-                                  ?client_token: ::String
+                                  ?client_token: ::String,
+                                  ?cpu_configurations: Array[
+                                    {
+                                      architecture: ("ARM64" | "X86_64")
+                                    }
+                                  ],
+                                  ?workload_identity_template_arn: ::String
                                 ) -> _UpdateAgentRuntimeResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAgentRuntimeResponseSuccess
 
@@ -3006,6 +3116,7 @@ module Aws
         def web_acl_arn: () -> ::String
         def waf_configuration: () -> Types::WafConfiguration
         def domain_override: () -> Types::DomainOverride
+        def workload_identity_template_arn: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#update_gateway-instance_method
       def update_gateway: (
@@ -3037,7 +3148,8 @@ module Aws
                             ?domain_override: {
                               default_domain: ::String,
                               alternate_domains: Array[::String]?
-                            }
+                            },
+                            ?workload_identity_template_arn: ::String
                           ) -> _UpdateGatewayResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateGatewayResponseSuccess
 
@@ -3373,7 +3485,7 @@ module Aws
         def payment_connector_id: () -> ::String
         def payment_manager_id: () -> ::String
         def name: () -> ::String
-        def type: () -> ("CoinbaseCDP" | "StripePrivy")
+        def type: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling")
         def credential_provider_configurations: () -> ::Array[Types::CredentialsProviderConfiguration]
         def last_updated_at: () -> ::Time
         def status: () -> ("CREATING" | "UPDATING" | "DELETING" | "READY" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED" | "AWS_MARKETPLACE_SUBSCRIPTION_REQUIRED" | "PENDING_AUTHENTICATION" | "PROVISIONING" | "AUTHENTICATION_EXPIRED" | "AUTHENTICATION_FAILED")
@@ -3384,7 +3496,7 @@ module Aws
                                       payment_manager_id: ::String,
                                       payment_connector_id: ::String,
                                       ?description: ::String,
-                                      ?type: ("CoinbaseCDP" | "StripePrivy"),
+                                      ?type: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay" | "AwsBilling"),
                                       ?credential_provider_configurations: Array[
                                         Params::credentials_provider_configuration
                                       ],
@@ -3395,7 +3507,7 @@ module Aws
       interface _UpdatePaymentCredentialProviderResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdatePaymentCredentialProviderResponse]
         def name: () -> ::String
-        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy")
+        def credential_provider_vendor: () -> ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay")
         def credential_provider_arn: () -> ::String
         def provider_configuration_output: () -> Types::PaymentProviderConfigurationOutput
         def created_time: () -> ::Time
@@ -3404,7 +3516,7 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#update_payment_credential_provider-instance_method
       def update_payment_credential_provider: (
                                                 name: ::String,
-                                                credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy"),
+                                                credential_provider_vendor: ("CoinbaseCDP" | "StripePrivy" | "Stripe" | "PayPal" | "AmazonPay"),
                                                 provider_configuration_input: Params::payment_provider_configuration_input
                                               ) -> _UpdatePaymentCredentialProviderResponseSuccess
                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePaymentCredentialProviderResponseSuccess
@@ -3471,13 +3583,28 @@ module Aws
         def encryption_key_arn: () -> ::String
         def description: () -> ::String
         def status_reasons: () -> ::Array[::String]
+        def policy_information_provider_configuration: () -> ::Hash[::String, Types::PolicyInformationProviderConfiguration]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/BedrockAgentCoreControl/Client.html#update_policy_engine-instance_method
       def update_policy_engine: (
                                   policy_engine_id: ::String,
                                   ?description: {
                                     optional_value: ::String?
-                                  }
+                                  },
+                                  ?policy_information_provider_configuration: Hash[::String, {
+                                      provider_configuration: {
+                                        credential_provider: {
+                                          api_key: {
+                                            arn: ::String
+                                          }?,
+                                          iam: {
+                                          }?
+                                        }?,
+                                        url: {
+                                          optional_value: ::String?
+                                        }?
+                                      }?
+                                    }]
                                 ) -> _UpdatePolicyEngineResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdatePolicyEngineResponseSuccess
 

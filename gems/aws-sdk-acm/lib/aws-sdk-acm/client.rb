@@ -418,7 +418,7 @@ module Aws::ACM
     #     `Aws::ACM::EndpointParameters`.
     #
     #   @option options [string] :service_type
-    #     The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+    #     The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
     #
     #   @option options [Float] :http_continue_timeout (1)
     #     The number of seconds to wait for a 100-continue response before sending the
@@ -899,6 +899,119 @@ module Aws::ACM
       req.send_request(options)
     end
 
+    # Deletes an AWS Certificate Manager (ACM) certificate in a member
+    # account of the caller's organization. ACM applies the rules of its
+    # DeleteCertificate operation, including when it cannot delete a
+    # certificate. For details, see DeleteCertificate in the AWS Certificate
+    # Manager API Reference.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator, Certificate actions for organizations must be
+    # on, and the call must be made in the organization's home Region. For
+    # every check and error, see RenewMemberCertificate.
+    #
+    # @option params [required, String] :certificate_arn
+    #   The ARN of the certificate to delete.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Delete a certificate in a member account
+    #
+    #   # No AWS resource in account 444455556666 uses the certificate any longer.
+    #
+    #   resp = client.delete_member_certificate({
+    #     certificate_arn: "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Example: Delete a certificate that is still in use
+    #
+    #   # A load balancer in the member account still uses the certificate.
+    #
+    #   resp = client.delete_member_certificate({
+    #     certificate_arn: "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_member_certificate({
+    #     certificate_arn: "MemberCertificateArn", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/DeleteMemberCertificate AWS API Documentation
+    #
+    # @overload delete_member_certificate(params = {})
+    # @param [Hash] params ({})
+    def delete_member_certificate(params = {}, options = {})
+      req = build_request(:delete_member_certificate, params)
+      req.send_request(options)
+    end
+
+    # Deletes a private certificate authority (CA) in a member account of
+    # the caller's organization. AWS Private Certificate Authority (AWS
+    # Private CA) applies the rules of its DeleteCertificateAuthority
+    # operation, including which CA states can be deleted and how long a
+    # deleted CA can be restored. For details, see
+    # DeleteCertificateAuthority in the AWS Private CA API Reference.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator, Certificate actions for organizations must be
+    # on, and the call must be made in the organization's home Region. For
+    # every check and error, see UpdateMemberCertificateAuthority.
+    #
+    # @option params [required, String] :certificate_authority_arn
+    #   The ARN of the certificate authority to delete.
+    #
+    # @option params [Integer] :permanent_deletion_time_in_days
+    #   How many days the deleted certificate authority can be restored, 7 to
+    #   30. If you omit it, AWS Private Certificate Authority (AWS Private CA)
+    #   applies its default; see DeleteCertificateAuthority in the AWS Private
+    #   CA API Reference.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Delete a certificate authority in a member account
+    #
+    #   # The certificate authority is DISABLED and can be restored for 7 days.
+    #
+    #   resp = client.delete_member_certificate_authority({
+    #     certificate_authority_arn: "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012", 
+    #     permanent_deletion_time_in_days: 7, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Example: Delete a certificate authority that is still active
+    #
+    #   # AWS Private CA rejects the request because the certificate authority is ACTIVE.
+    #
+    #   resp = client.delete_member_certificate_authority({
+    #     certificate_authority_arn: "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_member_certificate_authority({
+    #     certificate_authority_arn: "MemberCertificateAuthorityArn", # required
+    #     permanent_deletion_time_in_days: 1,
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/DeleteMemberCertificateAuthority AWS API Documentation
+    #
+    # @overload delete_member_certificate_authority(params = {})
+    # @param [Hash] params ({})
+    def delete_member_certificate_authority(params = {}, options = {})
+      req = build_request(:delete_member_certificate_authority, params)
+      req.send_request(options)
+    end
+
     # Returns detailed metadata about the specified ACME account, including
     # its status, public key thumbprint, and associated external account
     # binding.
@@ -1174,6 +1287,8 @@ module Aws::ACM
     #   resp.certificate.certificate_key_pair_origin #=> String, one of "AWS_MANAGED", "ACME", "CUSTOMER_PROVIDED"
     #   resp.certificate.acme_endpoint_arn #=> String
     #   resp.certificate.acme_account_id #=> String
+    #   resp.certificate.certificate_usage #=> String, one of "CLIENT_AND_SERVER_AUTH", "CLIENT_AUTH_ONLY"
+    #   resp.certificate.root_hierarchy_type #=> String, one of "N2_AMAZON_MANAGED", "N2_SFG2_AMAZON_MANAGED"
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -1358,6 +1473,646 @@ module Aws::ACM
     # @param [Hash] params ({})
     def get_certificate(params = {}, options = {})
       req = build_request(:get_certificate, params)
+      req.send_request(options)
+    end
+
+    # Returns the organization's configuration for Certificate inventory
+    # for organizations. The certificate inventory is the set of
+    # certificates observed in the organization's accounts. The
+    # configuration says which Regions and accounts are collected, how long
+    # data is kept, and whether collection is on. It also shows how far
+    # setup has progressed, the organization's AWS Certificate Manager
+    # (ACM) plan (Essentials or Pro), and whether Certificate actions for
+    # organizations are on. Certificate actions are the operations that act
+    # on certificates and certificate authorities in the organization's
+    # member accounts.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator. If the caller's account is not in an
+    # organization, or the caller is neither of these accounts, the
+    # operation returns AccessDeniedException. The message names the unmet
+    # condition. Before the first PutInventoryConfiguration call, the
+    # operation returns ResourceNotFoundException.
+    #
+    # @return [Types::GetInventoryConfigurationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetInventoryConfigurationOutput#configuration #configuration} => Types::InventoryConfiguration
+    #
+    #
+    # @example Example: Get the inventory configuration
+    #
+    #   # Collection is on for every Region and for every account except one. Data is kept for 180 days. Expiry notifications go
+    #   # weekly to an Amazon SNS topic, starting 30 days before a certificate expires. The latest notification was delivered.
+    #
+    #   resp = client.get_inventory_configuration({
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     configuration: {
+    #       account_scope: {
+    #         account_ids: [
+    #           "444455556666", 
+    #         ], 
+    #         mode: "EXCLUDE", 
+    #       }, 
+    #       data_retention_days: 180, 
+    #       expiry_notification: {
+    #         channel: "SNS", 
+    #         enabled: true, 
+    #         frequency: "WEEKLY", 
+    #         lead_time_days: 30, 
+    #         topic_arn: "arn:aws:sns:us-east-1:111122223333:cert-expiry", 
+    #       }, 
+    #       home_region: "us-east-1", 
+    #       inventory_tier_configuration: {
+    #         status: "ACTIVE", 
+    #         tier: "PRO", 
+    #       }, 
+    #       last_delivery_status: {
+    #         status: "DELIVERED", 
+    #         updated_at: Time.parse(1794819600), 
+    #       }, 
+    #       lifecycle_management: {
+    #         provisioning_status: "ENABLED", 
+    #         status: "ENABLED", 
+    #       }, 
+    #       provisioning_status: "ENABLED", 
+    #       regional_scope: {
+    #         mode: "ALL_REGIONS", 
+    #       }, 
+    #       status: "ENABLED", 
+    #     }, 
+    #   }
+    #
+    # @example Example: Get the configuration while the ACM plan is scheduled to end
+    #
+    #   # The organization is on the Pro plan, and the plan is scheduled to end on December 1, 2026. The plan stays in effect
+    #   # until then. After that, the configuration has no InventoryTierConfiguration.
+    #
+    #   resp = client.get_inventory_configuration({
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     configuration: {
+    #       account_scope: {
+    #         mode: "ALL_ACCOUNTS", 
+    #       }, 
+    #       data_retention_days: 90, 
+    #       expiry_notification: {
+    #         enabled: false, 
+    #         frequency: "ONCE", 
+    #         lead_time_days: 7, 
+    #       }, 
+    #       home_region: "us-east-1", 
+    #       inventory_tier_configuration: {
+    #         scheduled_change: {
+    #           effective_at: Time.parse(1796083200), 
+    #         }, 
+    #         status: "ACTIVE", 
+    #         tier: "PRO", 
+    #       }, 
+    #       lifecycle_management: {
+    #         provisioning_status: "DISABLED", 
+    #         status: "DISABLED", 
+    #       }, 
+    #       provisioning_status: "ENABLED", 
+    #       regional_scope: {
+    #         mode: "ALL_REGIONS", 
+    #       }, 
+    #       status: "ENABLED", 
+    #     }, 
+    #   }
+    #
+    # @example Example: Get the configuration while a new ACM plan is being applied
+    #
+    #   # PutInventoryConfiguration requested the Pro plan a few seconds ago. The plan is PENDING until it takes effect, usually
+    #   # within seconds.
+    #
+    #   resp = client.get_inventory_configuration({
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     configuration: {
+    #       account_scope: {
+    #         mode: "ALL_ACCOUNTS", 
+    #       }, 
+    #       data_retention_days: 90, 
+    #       expiry_notification: {
+    #         enabled: false, 
+    #         frequency: "ONCE", 
+    #         lead_time_days: 7, 
+    #       }, 
+    #       home_region: "us-east-1", 
+    #       inventory_tier_configuration: {
+    #         status: "PENDING", 
+    #         tier: "PRO", 
+    #       }, 
+    #       lifecycle_management: {
+    #         provisioning_status: "DISABLED", 
+    #         status: "DISABLED", 
+    #       }, 
+    #       provisioning_status: "ENABLING", 
+    #       regional_scope: {
+    #         mode: "ALL_REGIONS", 
+    #       }, 
+    #       status: "ENABLED", 
+    #     }, 
+    #   }
+    #
+    # @example Example: Get the configuration before inventory is set up
+    #
+    #   # The organization has never called PutInventoryConfiguration.
+    #
+    #   resp = client.get_inventory_configuration({
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.configuration.regional_scope.mode #=> String, one of "ALL_REGIONS", "INCLUDE", "EXCLUDE"
+    #   resp.configuration.regional_scope.regions #=> Array
+    #   resp.configuration.regional_scope.regions[0] #=> String
+    #   resp.configuration.account_scope.mode #=> String, one of "ALL_ACCOUNTS", "INCLUDE", "EXCLUDE"
+    #   resp.configuration.account_scope.organizational_unit_ids #=> Array
+    #   resp.configuration.account_scope.organizational_unit_ids[0] #=> String
+    #   resp.configuration.account_scope.account_ids #=> Array
+    #   resp.configuration.account_scope.account_ids[0] #=> String
+    #   resp.configuration.data_retention_days #=> Integer
+    #   resp.configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.configuration.provisioning_status #=> String, one of "ENABLING", "ENABLED", "DISABLING", "DISABLED", "FAILED"
+    #   resp.configuration.provisioning_status_reason.code #=> String, one of "TRUSTED_ACCESS_DISABLED", "INTERNAL_FAILURE"
+    #   resp.configuration.provisioning_status_reason.message #=> String
+    #   resp.configuration.home_region #=> String
+    #   resp.configuration.lifecycle_management.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.configuration.lifecycle_management.provisioning_status #=> String, one of "ENABLING", "ENABLED", "DISABLING", "DISABLED", "FAILED"
+    #   resp.configuration.lifecycle_management.provisioning_status_reason.code #=> String, one of "TRUSTED_ACCESS_DISABLED", "INTERNAL_FAILURE"
+    #   resp.configuration.lifecycle_management.provisioning_status_reason.message #=> String
+    #   resp.configuration.expiry_notification.enabled #=> Boolean
+    #   resp.configuration.expiry_notification.channel #=> String, one of "SNS"
+    #   resp.configuration.expiry_notification.topic_arn #=> String
+    #   resp.configuration.expiry_notification.lead_time_days #=> Integer
+    #   resp.configuration.expiry_notification.frequency #=> String, one of "ONCE", "DAILY", "WEEKLY"
+    #   resp.configuration.last_delivery_status.status #=> String, one of "PENDING_VERIFICATION", "VERIFIED", "VERIFICATION_FAILED", "DELIVERED", "DELIVERY_FAILED"
+    #   resp.configuration.last_delivery_status.updated_at #=> Time
+    #   resp.configuration.last_delivery_status.message #=> String
+    #   resp.configuration.inventory_tier_configuration.tier #=> String, one of "ESSENTIALS", "PRO"
+    #   resp.configuration.inventory_tier_configuration.status #=> String, one of "PENDING", "ACTIVE"
+    #   resp.configuration.inventory_tier_configuration.scheduled_change.tier #=> String, one of "ESSENTIALS", "PRO"
+    #   resp.configuration.inventory_tier_configuration.scheduled_change.effective_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/GetInventoryConfiguration AWS API Documentation
+    #
+    # @overload get_inventory_configuration(params = {})
+    # @param [Hash] params ({})
+    def get_inventory_configuration(params = {}, options = {})
+      req = build_request(:get_inventory_configuration, params)
+      req.send_request(options)
+    end
+
+    # Returns certificate counts from Certificate inventory for
+    # organizations, broken down by the requested aggregates. The
+    # certificate inventory is the set of certificates observed in the
+    # organization's accounts. An aggregate groups the count by one
+    # property, such as Region or key algorithm. Every aggregate except
+    # EXPIRY\_WINDOW is ranked: it lists groups largest first and omits
+    # empty groups.
+    #
+    # The counts are precomputed, so the response and each aggregate result
+    # carry their own UpdatedAt, which can be earlier than the request. For
+    # a count under any other filter, use SearchInventory, whose TotalCount
+    # is computed at query time.
+    #
+    # Each aggregate is computed on its own, so one aggregate can be FAILED
+    # while the others are COMPLETE. Before the first
+    # PutInventoryConfiguration call, and while ProvisioningStatus is
+    # ENABLING, the counts might not be computed yet. Until they are,
+    # CertificateCount is 0 and UpdatedAt is absent. Ranked aggregates are
+    # COMPLETE with an empty Groups list. EXPIRY\_WINDOW is FAILED until the
+    # first daily EXPIRY\_WINDOW computation has run. While Status is
+    # DISABLED, retained data is served until retention removes it.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator. If the caller's account is not in an
+    # organization, or the caller is neither of these accounts, the
+    # operation returns AccessDeniedException. The message names the unmet
+    # condition. GetInventoryInsights does not return
+    # ResourceNotFoundException. Before the first PutInventoryConfiguration
+    # call, only the management account can call it; a delegated
+    # administrator receives AccessDeniedException.
+    #
+    # A repeated aggregate returns ValidationException. An entry that
+    # selects no aggregate, or more than one, also returns
+    # ValidationException.
+    #
+    # @option params [required, Array<Types::InventoryAggregateRequest>] :requested_aggregates
+    #   The aggregates to return, 0 to 25 entries. CertificateCount is always
+    #   returned and needs no entry, so an empty list returns CertificateCount
+    #   with an empty Aggregates list. Each aggregate can appear at most once.
+    #   A repeated aggregate, or an aggregate the service does not support,
+    #   returns ValidationException.
+    #
+    # @return [Types::GetInventoryInsightsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetInventoryInsightsOutput#certificate_count #certificate_count} => Integer
+    #   * {Types::GetInventoryInsightsOutput#updated_at #updated_at} => Time
+    #   * {Types::GetInventoryInsightsOutput#aggregates #aggregates} => Array&lt;Types::InventoryAggregateResult&gt;
+    #
+    #
+    # @example Example: Summarize certificate expiry, issuance type, and usage across the organization
+    #
+    #   # The counts are precomputed, so UpdatedAt can be earlier than the request. EXPIRY_WINDOW is computed once a day, so it
+    #   # can be older than the other aggregates. EXPIRY_WINDOW returns all six groups, including the empty 0 to 7 day group. Its
+    #   # counts sum to CertificateCount. ISSUANCE_TYPE and IN_USE list only non-empty groups, largest first.
+    #
+    #   resp = client.get_inventory_insights({
+    #     requested_aggregates: [
+    #       {
+    #         expiry_window: {
+    #         }, 
+    #       }, 
+    #       {
+    #         issuance_type: {
+    #         }, 
+    #       }, 
+    #       {
+    #         in_use: {
+    #         }, 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     aggregates: [
+    #       {
+    #         aggregate: "EXPIRY_WINDOW", 
+    #         groups: [
+    #           {
+    #             count: 12, 
+    #             max_days: -1, 
+    #           }, 
+    #           {
+    #             count: 0, 
+    #             max_days: 7, 
+    #             min_days: 0, 
+    #           }, 
+    #           {
+    #             count: 85, 
+    #             max_days: 30, 
+    #             min_days: 8, 
+    #           }, 
+    #           {
+    #             count: 93, 
+    #             max_days: 60, 
+    #             min_days: 31, 
+    #           }, 
+    #           {
+    #             count: 110, 
+    #             max_days: 90, 
+    #             min_days: 61, 
+    #           }, 
+    #           {
+    #             count: 180, 
+    #             min_days: 91, 
+    #           }, 
+    #         ], 
+    #         status: "COMPLETE", 
+    #         updated_at: Time.parse(1792483200), 
+    #       }, 
+    #       {
+    #         aggregate: "ISSUANCE_TYPE", 
+    #         groups: [
+    #           {
+    #             count: 301, 
+    #             value: "AMAZON_ISSUED", 
+    #           }, 
+    #           {
+    #             count: 122, 
+    #             value: "IMPORTED", 
+    #           }, 
+    #           {
+    #             count: 57, 
+    #             value: "PRIVATE_CA_ISSUED", 
+    #           }, 
+    #         ], 
+    #         status: "COMPLETE", 
+    #         updated_at: Time.parse(1792522800), 
+    #       }, 
+    #       {
+    #         aggregate: "IN_USE", 
+    #         groups: [
+    #           {
+    #             count: 352, 
+    #             value: "true", 
+    #           }, 
+    #           {
+    #             count: 128, 
+    #             value: "false", 
+    #           }, 
+    #         ], 
+    #         status: "COMPLETE", 
+    #         updated_at: Time.parse(1792522800), 
+    #       }, 
+    #     ], 
+    #     certificate_count: 480, 
+    #     updated_at: Time.parse(1792522800), 
+    #   }
+    #
+    # @example Example: Count certificates by their highest open finding severity
+    #
+    #   # HIGHEST_FINDING_SEVERITY lists only non-empty groups, largest first, with ties ordered by Value. Twenty certificates
+    #   # have not had their findings evaluated yet. They are counted in NOT_EVALUATED, so the groups sum to CertificateCount.
+    #
+    #   resp = client.get_inventory_insights({
+    #     requested_aggregates: [
+    #       {
+    #         highest_finding_severity: {
+    #         }, 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     aggregates: [
+    #       {
+    #         aggregate: "HIGHEST_FINDING_SEVERITY", 
+    #         groups: [
+    #           {
+    #             count: 312, 
+    #             value: "HEALTHY", 
+    #           }, 
+    #           {
+    #             count: 96, 
+    #             value: "NOT_APPLICABLE", 
+    #           }, 
+    #           {
+    #             count: 29, 
+    #             value: "LOW", 
+    #           }, 
+    #           {
+    #             count: 20, 
+    #             value: "NOT_EVALUATED", 
+    #           }, 
+    #           {
+    #             count: 14, 
+    #             value: "HIGH", 
+    #           }, 
+    #           {
+    #             count: 9, 
+    #             value: "CRITICAL", 
+    #           }, 
+    #         ], 
+    #         status: "COMPLETE", 
+    #         updated_at: Time.parse(1792522800), 
+    #       }, 
+    #     ], 
+    #     certificate_count: 480, 
+    #     updated_at: Time.parse(1792522800), 
+    #   }
+    #
+    # @example Example: Count certificates by highest open finding severity for each certificate type
+    #
+    #   # GroupBy CERTIFICATE_TYPE adds CertificateTypeGroups, ordered alphabetically by CertificateType value. Each type's
+    #   # severity groups are ranked like Groups. Groups still counts all types together. Four certificates have not had their
+    #   # findings evaluated yet: one IMPORTED, one PRIVATE_TLS, and two PUBLIC_TLS certificates. They are counted in
+    #   # NOT_EVALUATED, both in Groups and in their type's groups, so each type's groups sum to its CertificateCount.
+    #
+    #   resp = client.get_inventory_insights({
+    #     requested_aggregates: [
+    #       {
+    #         highest_finding_severity: {
+    #           group_by: "CERTIFICATE_TYPE", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     aggregates: [
+    #       {
+    #         aggregate: "HIGHEST_FINDING_SEVERITY", 
+    #         certificate_type_groups: [
+    #           {
+    #             certificate_count: 2, 
+    #             certificate_type: "ACME", 
+    #             groups: [
+    #               {
+    #                 count: 2, 
+    #                 value: "HEALTHY", 
+    #               }, 
+    #             ], 
+    #           }, 
+    #           {
+    #             certificate_count: 3, 
+    #             certificate_type: "IMPORTED", 
+    #             groups: [
+    #               {
+    #                 count: 1, 
+    #                 value: "HEALTHY", 
+    #               }, 
+    #               {
+    #                 count: 1, 
+    #                 value: "HIGH", 
+    #               }, 
+    #               {
+    #                 count: 1, 
+    #                 value: "NOT_EVALUATED", 
+    #               }, 
+    #             ], 
+    #           }, 
+    #           {
+    #             certificate_count: 3, 
+    #             certificate_type: "OTHER", 
+    #             groups: [
+    #               {
+    #                 count: 3, 
+    #                 value: "NOT_APPLICABLE", 
+    #               }, 
+    #             ], 
+    #           }, 
+    #           {
+    #             certificate_count: 9, 
+    #             certificate_type: "PRIVATE_TLS", 
+    #             groups: [
+    #               {
+    #                 count: 6, 
+    #                 value: "HEALTHY", 
+    #               }, 
+    #               {
+    #                 count: 2, 
+    #                 value: "LOW", 
+    #               }, 
+    #               {
+    #                 count: 1, 
+    #                 value: "NOT_EVALUATED", 
+    #               }, 
+    #             ], 
+    #           }, 
+    #           {
+    #             certificate_count: 17, 
+    #             certificate_type: "PUBLIC_TLS", 
+    #             groups: [
+    #               {
+    #                 count: 10, 
+    #                 value: "HEALTHY", 
+    #               }, 
+    #               {
+    #                 count: 3, 
+    #                 value: "HIGH", 
+    #               }, 
+    #               {
+    #                 count: 2, 
+    #                 value: "CRITICAL", 
+    #               }, 
+    #               {
+    #                 count: 2, 
+    #                 value: "NOT_EVALUATED", 
+    #               }, 
+    #             ], 
+    #           }, 
+    #         ], 
+    #         groups: [
+    #           {
+    #             count: 19, 
+    #             value: "HEALTHY", 
+    #           }, 
+    #           {
+    #             count: 4, 
+    #             value: "HIGH", 
+    #           }, 
+    #           {
+    #             count: 4, 
+    #             value: "NOT_EVALUATED", 
+    #           }, 
+    #           {
+    #             count: 3, 
+    #             value: "NOT_APPLICABLE", 
+    #           }, 
+    #           {
+    #             count: 2, 
+    #             value: "CRITICAL", 
+    #           }, 
+    #           {
+    #             count: 2, 
+    #             value: "LOW", 
+    #           }, 
+    #         ], 
+    #         status: "COMPLETE", 
+    #         updated_at: Time.parse(1794769200), 
+    #       }, 
+    #     ], 
+    #     certificate_count: 34, 
+    #     updated_at: Time.parse(1794769200), 
+    #   }
+    #
+    # @example Example: Read insights before the first EXPIRY_WINDOW computation
+    #
+    #   # The inventory was enabled just now, and no counts have been computed, so CertificateCount is 0 and UpdatedAt is absent.
+    #   # The first daily EXPIRY_WINDOW computation has not run, so EXPIRY_WINDOW is FAILED with no Groups and no UpdatedAt.
+    #   # REGION is COMPLETE with an empty Groups list, because no certificate has been counted yet.
+    #
+    #   resp = client.get_inventory_insights({
+    #     requested_aggregates: [
+    #       {
+    #         expiry_window: {
+    #         }, 
+    #       }, 
+    #       {
+    #         region: {
+    #         }, 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     aggregates: [
+    #       {
+    #         aggregate: "EXPIRY_WINDOW", 
+    #         status: "FAILED", 
+    #       }, 
+    #       {
+    #         aggregate: "REGION", 
+    #         groups: [
+    #         ], 
+    #         status: "COMPLETE", 
+    #       }, 
+    #     ], 
+    #     certificate_count: 0, 
+    #   }
+    #
+    # @example Example: Request the same aggregate twice
+    #
+    #   # The second entry repeats ISSUANCE_TYPE, so the request is rejected and names the repeated entry.
+    #
+    #   resp = client.get_inventory_insights({
+    #     requested_aggregates: [
+    #       {
+    #         issuance_type: {
+    #         }, 
+    #       }, 
+    #       {
+    #         issuance_type: {
+    #         }, 
+    #       }, 
+    #     ], 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_inventory_insights({
+    #     requested_aggregates: [ # required
+    #       {
+    #         expiry_window: {
+    #         },
+    #         issuance_type: {
+    #         },
+    #         region: {
+    #         },
+    #         in_use: {
+    #         },
+    #         key_algorithm: {
+    #         },
+    #         highest_finding_severity: {
+    #           group_by: "CERTIFICATE_TYPE", # accepts CERTIFICATE_TYPE
+    #         },
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.certificate_count #=> Integer
+    #   resp.updated_at #=> Time
+    #   resp.aggregates #=> Array
+    #   resp.aggregates[0].aggregate #=> String, one of "EXPIRY_WINDOW", "ISSUANCE_TYPE", "REGION", "IN_USE", "KEY_ALGORITHM", "HIGHEST_FINDING_SEVERITY"
+    #   resp.aggregates[0].status #=> String, one of "COMPLETE", "FAILED"
+    #   resp.aggregates[0].updated_at #=> Time
+    #   resp.aggregates[0].groups #=> Array
+    #   resp.aggregates[0].groups[0].value #=> String
+    #   resp.aggregates[0].groups[0].count #=> Integer
+    #   resp.aggregates[0].groups[0].min_days #=> Integer
+    #   resp.aggregates[0].groups[0].max_days #=> Integer
+    #   resp.aggregates[0].other_count #=> Integer
+    #   resp.aggregates[0].certificate_type_groups #=> Array
+    #   resp.aggregates[0].certificate_type_groups[0].certificate_type #=> String, one of "PUBLIC_TLS", "PRIVATE_TLS", "ACME", "IMPORTED", "OTHER"
+    #   resp.aggregates[0].certificate_type_groups[0].certificate_count #=> Integer
+    #   resp.aggregates[0].certificate_type_groups[0].groups #=> Array
+    #   resp.aggregates[0].certificate_type_groups[0].groups[0].value #=> String
+    #   resp.aggregates[0].certificate_type_groups[0].groups[0].count #=> Integer
+    #   resp.aggregates[0].certificate_type_groups[0].groups[0].min_days #=> Integer
+    #   resp.aggregates[0].certificate_type_groups[0].groups[0].max_days #=> Integer
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/GetInventoryInsights AWS API Documentation
+    #
+    # @overload get_inventory_insights(params = {})
+    # @param [Hash] params ({})
+    def get_inventory_insights(params = {}, options = {})
+      req = build_request(:get_inventory_insights, params)
       req.send_request(options)
     end
 
@@ -1761,6 +2516,13 @@ module Aws::ACM
     #
     #  </note>
     #
+    # <note markdown="1"> By default, this action does not return certificates with a
+    # `RootHierarchyType` of `N2_AMAZON_MANAGED` or
+    # `N2_SFG2_AMAZON_MANAGED`. To list only Amazon N2 certificates, specify
+    # one or both of these values in the `RootHierarchyTypes` filter.
+    #
+    #  </note>
+    #
     # @option params [Array<String>] :certificate_statuses
     #   Filter the certificate list by status value.
     #
@@ -1769,6 +2531,14 @@ module Aws::ACM
     #   one or more `CertificateKeyPairOrigin` values. Default filtering
     #   returns only certificates with key pair origin of `AWS_MANAGED` and
     #   `CUSTOMER_PROVIDED`.
+    #
+    # @option params [Array<String>] :root_hierarchy_types
+    #   Filter the certificate list by root hierarchy type. Specify one or
+    #   more `RootHierarchyType` values. By default, this action does not
+    #   return certificates with a `RootHierarchyType` of `N2_AMAZON_MANAGED`
+    #   or `N2_SFG2_AMAZON_MANAGED`. To list only Amazon N2 certificates,
+    #   specify one or both of these values in the `RootHierarchyTypes`
+    #   filter.
     #
     # @option params [Types::Filters] :includes
     #   Filter the certificate list. For more information, see the Filters
@@ -1807,6 +2577,7 @@ module Aws::ACM
     #   resp = client.list_certificates({
     #     certificate_statuses: ["PENDING_VALIDATION"], # accepts PENDING_VALIDATION, ISSUED, INACTIVE, EXPIRED, VALIDATION_TIMED_OUT, REVOKED, FAILED
     #     certificate_key_pair_origins: ["AWS_MANAGED"], # accepts AWS_MANAGED, ACME, CUSTOMER_PROVIDED
+    #     root_hierarchy_types: ["N2_AMAZON_MANAGED"], # accepts N2_AMAZON_MANAGED, N2_SFG2_AMAZON_MANAGED
     #     includes: {
     #       extended_key_usage: ["TLS_WEB_SERVER_AUTHENTICATION"], # accepts TLS_WEB_SERVER_AUTHENTICATION, TLS_WEB_CLIENT_AUTHENTICATION, CODE_SIGNING, EMAIL_PROTECTION, TIME_STAMPING, OCSP_SIGNING, IPSEC_END_SYSTEM, IPSEC_TUNNEL, IPSEC_USER, ANY, NONE, CUSTOM
     #       key_usage: ["DIGITAL_SIGNATURE"], # accepts DIGITAL_SIGNATURE, NON_REPUDIATION, KEY_ENCIPHERMENT, DATA_ENCIPHERMENT, KEY_AGREEMENT, CERTIFICATE_SIGNING, CRL_SIGNING, ENCIPHER_ONLY, DECIPHER_ONLY, ANY, CUSTOM
@@ -1848,6 +2619,8 @@ module Aws::ACM
     #   resp.certificate_summary_list[0].revoked_at #=> Time
     #   resp.certificate_summary_list[0].managed_by #=> String, one of "CLOUDFRONT"
     #   resp.certificate_summary_list[0].certificate_key_pair_origin #=> String, one of "AWS_MANAGED", "ACME", "CUSTOMER_PROVIDED"
+    #   resp.certificate_summary_list[0].certificate_usage #=> String, one of "CLIENT_AND_SERVER_AUTH", "CLIENT_AUTH_ONLY"
+    #   resp.certificate_summary_list[0].root_hierarchy_type #=> String, one of "N2_AMAZON_MANAGED", "N2_SFG2_AMAZON_MANAGED"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListCertificates AWS API Documentation
     #
@@ -1855,6 +2628,482 @@ module Aws::ACM
     # @param [Hash] params ({})
     def list_certificates(params = {}, options = {})
       req = build_request(:list_certificates, params)
+      req.send_request(options)
+    end
+
+    # Lists the open findings for one certificate. Returns one page of
+    # findings and the total number of findings.
+    #
+    # A finding says that a certificate series has a problem you can fix,
+    # and how severe it is. A series is the set of certificates that one AWS
+    # Certificate Manager (ACM) certificate holds across renewals and
+    # reimports. A certificate's findings are the open findings of every
+    # series in which it is a current certificate. A rule that passes or
+    # does not apply produces no finding, so a certificate with no problems
+    # returns an empty list.
+    #
+    # Findings are sorted by severity, highest first, and then by RuleId in
+    # alphabetical order. Ties are broken in a fixed order that is unique to
+    # each finding, so paging returns every finding at least once. A finding
+    # can change while you page, for example when its severity rises. Then
+    # it is returned again, with its new values, at the top of a later page.
+    # Its FindingId does not change, so you can replace the copy you already
+    # have.
+    #
+    # To read the next page, repeat the request with the NextToken from the
+    # previous response. Keep the same CertificateIdentifier and Severity. A
+    # NextToken from a request with a different CertificateIdentifier or
+    # Severity returns ValidationException.
+    #
+    # Every response also reports the certificate's HighestFindingSeverity.
+    # It is NOT\_EVALUATED until the certificate's findings have been
+    # evaluated.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator. If the caller's account is not in an
+    # organization, or the caller is neither of these accounts, the
+    # operation returns AccessDeniedException. The message names the unmet
+    # condition.
+    #
+    # The operation returns ResourceNotFoundException in two cases, each
+    # with its own message:
+    #
+    # * The inventory is not configured: no PutInventoryConfiguration call
+    #   has run.
+    # * The inventory has no certificate with the identifier.
+    #
+    # Do not match on the message to tell the cases apart.
+    # GetInventoryConfiguration says whether the inventory is configured.
+    #
+    # Before the first PutInventoryConfiguration call, only the management
+    # account can call it; a delegated administrator receives
+    # AccessDeniedException.
+    #
+    # @option params [required, String] :certificate_identifier
+    #   The identifier of the certificate whose findings to list, as
+    #   SearchInventory returns it.
+    #
+    # @option params [String] :severity
+    #   Return only findings of this severity. Omit it to return findings of
+    #   every severity.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of findings to return, 1 to 100. Defaults to 25.
+    #
+    # @option params [String] :next_token
+    #   The NextToken from the previous response, to read the next page.
+    #
+    # @return [Types::ListInventoryFindingsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListInventoryFindingsOutput#findings #findings} => Array&lt;Types::InventoryFinding&gt;
+    #   * {Types::ListInventoryFindingsOutput#highest_finding_severity #highest_finding_severity} => String
+    #   * {Types::ListInventoryFindingsOutput#next_token #next_token} => String
+    #   * {Types::ListInventoryFindingsOutput#total_count #total_count} => Integer
+    #   * {Types::ListInventoryFindingsOutput#total_count_relation #total_count_relation} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: List the findings of a certificate
+    #
+    #   # ACM has not renewed the exported certificate. The inventory cannot observe where an exported certificate is used.
+    #
+    #   resp = client.list_inventory_findings({
+    #     certificate_identifier: "38fdac0e1a578bcf38ca654a0d2722da2dfe9bc6b77d803ee20218f9025d0883", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     findings: [
+    #       {
+    #         actual: "The certificate expires on 2026-12-13 and has not been renewed.", 
+    #         certificate_identifier: "38fdac0e1a578bcf38ca654a0d2722da2dfe9bc6b77d803ee20218f9025d0883", 
+    #         evaluated_at: Time.parse(1794531574), 
+    #         expected: "ACM renews the certificate 45 days before it expires.", 
+    #         finding_id: "f19cb34e5c046d43568f2d4f8bb233e0ff", 
+    #         remediation: "Check the certificate's domain validation and renewal status in ACM and resolve what blocks renewal.", 
+    #         rule_id: "ACM_RENEWAL_OVERDUE", 
+    #         scope: {
+    #           series: {
+    #             account_id: "111122223333", 
+    #             certificate_arn: "arn:aws:acm:us-west-2:111122223333:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE11111", 
+    #             region: "us-west-2", 
+    #           }, 
+    #         }, 
+    #         severity: "HIGH", 
+    #       }, 
+    #       {
+    #         actual: "The certificate is exported, so the inventory cannot observe where it is used.", 
+    #         certificate_identifier: "38fdac0e1a578bcf38ca654a0d2722da2dfe9bc6b77d803ee20218f9025d0883", 
+    #         evaluated_at: Time.parse(1794531574), 
+    #         expected: "The certificate is used by at least one resource.", 
+    #         finding_id: "f1164cd0676ee47e5a4a91b3f91c40c0e0", 
+    #         reason: "USAGE_NOT_OBSERVABLE", 
+    #         remediation: "The certificate may be used outside ACM-integrated services, for example on an EC2 instance or an on-premises server. Confirm where it is used, and delete it if it is no longer needed.", 
+    #         rule_id: "NO_USAGE_EVIDENCE", 
+    #         scope: {
+    #           series: {
+    #             account_id: "111122223333", 
+    #             certificate_arn: "arn:aws:acm:us-west-2:111122223333:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE11111", 
+    #             region: "us-west-2", 
+    #           }, 
+    #         }, 
+    #         severity: "LOW", 
+    #       }, 
+    #     ], 
+    #     highest_finding_severity: "HIGH", 
+    #     total_count: 2, 
+    #     total_count_relation: "EXACT", 
+    #   }
+    #
+    # @example Example: List the findings of a healthy certificate
+    #
+    #   # Every rule that applies to the certificate passes.
+    #
+    #   resp = client.list_inventory_findings({
+    #     certificate_identifier: "5b2d8e1f4a7c0936d2e5f8b1a4c7d0e3f6a9b2c5d8e1f4a7b0c3d6e9f2a5b8c1", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     findings: [
+    #     ], 
+    #     highest_finding_severity: "HEALTHY", 
+    #     total_count: 0, 
+    #     total_count_relation: "EXACT", 
+    #   }
+    #
+    # @example Example: List the findings of a certificate the inventory has not observed
+    #
+    #   # No certificate in the organization's inventory has this identifier.
+    #
+    #   resp = client.list_inventory_findings({
+    #     certificate_identifier: "9c1e4b7a2d5f8036e9b2c5f8a1d4e7b0c3f6a9d2e5b8c1f4a7d0e3b6c9f2a5d8", 
+    #   })
+    #
+    # @example Example: Continue with a token from another severity
+    #
+    #   # The NextToken came from a request for HIGH findings, and this request asks for CRITICAL findings.
+    #
+    #   resp = client.list_inventory_findings({
+    #     certificate_identifier: "38fdac0e1a578bcf38ca654a0d2722da2dfe9bc6b77d803ee20218f9025d0883", 
+    #     next_token: "AAEXAMPLENextTokenFindings1111", 
+    #     severity: "CRITICAL", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_inventory_findings({
+    #     certificate_identifier: "ContentHashIdentifier", # required
+    #     severity: "CRITICAL", # accepts CRITICAL, HIGH, MEDIUM, LOW, INFORMATIONAL
+    #     max_results: 1,
+    #     next_token: "ListInventoryFindingsInputNextTokenString",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.findings #=> Array
+    #   resp.findings[0].finding_id #=> String
+    #   resp.findings[0].certificate_identifier #=> String
+    #   resp.findings[0].rule_id #=> String, one of "NO_VALID_CERTIFICATE", "ACM_RENEWAL_OVERDUE", "EXPIRING_SOON", "NO_USAGE_EVIDENCE", "EXPIRED_CERTIFICATE_IN_USE"
+    #   resp.findings[0].severity #=> String, one of "CRITICAL", "HIGH", "MEDIUM", "LOW", "INFORMATIONAL"
+    #   resp.findings[0].scope.series.certificate_arn #=> String
+    #   resp.findings[0].scope.series.account_id #=> String
+    #   resp.findings[0].scope.series.region #=> String
+    #   resp.findings[0].reason #=> String, one of "USAGE_NOT_OBSERVABLE", "EXPIRED_NOT_IN_USE", "NOT_IN_USE"
+    #   resp.findings[0].expected #=> String
+    #   resp.findings[0].actual #=> String
+    #   resp.findings[0].remediation #=> String
+    #   resp.findings[0].evaluated_at #=> Time
+    #   resp.highest_finding_severity #=> String, one of "CRITICAL", "HIGH", "MEDIUM", "LOW", "INFORMATIONAL", "HEALTHY", "NOT_APPLICABLE", "NOT_EVALUATED"
+    #   resp.next_token #=> String
+    #   resp.total_count #=> Integer
+    #   resp.total_count_relation #=> String, one of "EXACT", "AT_LEAST"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryFindings AWS API Documentation
+    #
+    # @overload list_inventory_findings(params = {})
+    # @param [Hash] params ({})
+    def list_inventory_findings(params = {}, options = {})
+      req = build_request(:list_inventory_findings, params)
+      req.send_request(options)
+    end
+
+    # Lists the resources that one certificate maps to: AWS Certificate
+    # Manager certificates, AWS Private Certificate Authority (AWS Private
+    # CA) certificates, and AWS Private CA certificate authorities. Returns
+    # one page of related resources and the total number of related
+    # resources.
+    #
+    # Related resources are sorted by ResourceArn, in ascending order. To
+    # read the next page, repeat the request with the NextToken from the
+    # previous response and the same CertificateIdentifier. A NextToken from
+    # a request for a different certificate returns ValidationException.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator. If the caller's account is not in an
+    # organization, or the caller is neither of these accounts, the
+    # operation returns AccessDeniedException. The message names the unmet
+    # condition.
+    #
+    # The operation returns ResourceNotFoundException before the first
+    # PutInventoryConfiguration call. Until then, only the management
+    # account can call it; a delegated administrator receives
+    # AccessDeniedException. It also returns ResourceNotFoundException when
+    # the inventory has no certificate with the identifier.
+    #
+    # @option params [required, String] :certificate_identifier
+    #   The identifier of the certificate whose related resources to list, as
+    #   SearchInventory returns it.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of related resources to return, 1 to 100. Defaults
+    #   to 25.
+    #
+    # @option params [String] :next_token
+    #   The NextToken from the previous response, to read the next page.
+    #
+    # @return [Types::ListInventoryRelatedResourcesOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListInventoryRelatedResourcesOutput#related_resources #related_resources} => Array&lt;Types::InventoryRelatedResource&gt;
+    #   * {Types::ListInventoryRelatedResourcesOutput#next_token #next_token} => String
+    #   * {Types::ListInventoryRelatedResourcesOutput#total_count #total_count} => Integer
+    #   * {Types::ListInventoryRelatedResourcesOutput#total_count_relation #total_count_relation} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: List the resources a certificate maps to
+    #
+    #   # The certificate is the one an ACM certificate holds now. The inventory last read the ACM certificate on November 2,
+    #   # 2026.
+    #
+    #   resp = client.list_inventory_related_resources({
+    #     certificate_identifier: "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     related_resources: [
+    #       {
+    #         association_status: "CURRENT", 
+    #         issuance_type: "AMAZON_ISSUED", 
+    #         metadata: {
+    #           acm_certificate: {
+    #             certificate_key_pair_origin: "AWS_MANAGED", 
+    #             created_at: Time.parse(1763576400), 
+    #             domain_name: "www.example.com", 
+    #             in_use_by_count: 1, 
+    #             issued_at: Time.parse(1763597100), 
+    #             not_after: Time.parse(1795132799), 
+    #             options: {
+    #               export: "DISABLED", 
+    #               validation_method: "DNS", 
+    #             }, 
+    #             renewal_eligibility: "ELIGIBLE", 
+    #             serial: "0a:1b:2c:3d:4e:5f:60:71:82:93:a4:b5:c6:d7:e8:f9", 
+    #             status: "ISSUED", 
+    #             type: "AMAZON_ISSUED", 
+    #             updated_at: Time.parse(1793628000), 
+    #           }, 
+    #         }, 
+    #         resource_arn: "arn:aws:acm:us-west-2:111122223333:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE11111", 
+    #         resource_type: "ACM_CERTIFICATE", 
+    #       }, 
+    #     ], 
+    #     total_count: 1, 
+    #     total_count_relation: "EXACT", 
+    #   }
+    #
+    # @example Example: Continue with a token from another certificate
+    #
+    #   # The NextToken came from a request for a different certificate.
+    #
+    #   resp = client.list_inventory_related_resources({
+    #     certificate_identifier: "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91", 
+    #     next_token: "AAEXAMPLENextTokenRelated11111", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_inventory_related_resources({
+    #     certificate_identifier: "ContentHashIdentifier", # required
+    #     max_results: 1,
+    #     next_token: "ListInventoryRelatedResourcesInputNextTokenString",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.related_resources #=> Array
+    #   resp.related_resources[0].resource_type #=> String, one of "ACM_CERTIFICATE", "PCA_CERTIFICATE", "PCA_CERTIFICATE_AUTHORITY"
+    #   resp.related_resources[0].resource_arn #=> String
+    #   resp.related_resources[0].issuance_type #=> String, one of "AMAZON_ISSUED", "PRIVATE_CA_ISSUED", "IMPORTED", "EXTERNAL", "PRIVATE_CA_DIRECT"
+    #   resp.related_resources[0].association_status #=> String, one of "CURRENT", "REPLACED"
+    #   resp.related_resources[0].metadata.acm_certificate.updated_at #=> Time
+    #   resp.related_resources[0].metadata.acm_certificate.domain_name #=> String
+    #   resp.related_resources[0].metadata.acm_certificate.serial #=> String
+    #   resp.related_resources[0].metadata.acm_certificate.not_after #=> Time
+    #   resp.related_resources[0].metadata.acm_certificate.status #=> String, one of "PENDING_VALIDATION", "ISSUED", "INACTIVE", "EXPIRED", "VALIDATION_TIMED_OUT", "REVOKED", "FAILED"
+    #   resp.related_resources[0].metadata.acm_certificate.type #=> String, one of "IMPORTED", "AMAZON_ISSUED", "PRIVATE"
+    #   resp.related_resources[0].metadata.acm_certificate.in_use_by_count #=> Integer
+    #   resp.related_resources[0].metadata.acm_certificate.renewal_eligibility #=> String, one of "ELIGIBLE", "INELIGIBLE"
+    #   resp.related_resources[0].metadata.acm_certificate.renewal_summary.renewal_status #=> String, one of "PENDING_AUTO_RENEWAL", "PENDING_VALIDATION", "SUCCESS", "FAILED"
+    #   resp.related_resources[0].metadata.acm_certificate.renewal_summary.renewal_status_reason #=> String, one of "NO_AVAILABLE_CONTACTS", "ADDITIONAL_VERIFICATION_REQUIRED", "DOMAIN_NOT_ALLOWED", "INVALID_PUBLIC_DOMAIN", "DOMAIN_VALIDATION_DENIED", "CAA_ERROR", "PCA_LIMIT_EXCEEDED", "PCA_INVALID_ARN", "PCA_INVALID_STATE", "PCA_REQUEST_FAILED", "PCA_NAME_CONSTRAINTS_VALIDATION", "PCA_RESOURCE_NOT_FOUND", "PCA_INVALID_ARGS", "PCA_INVALID_DURATION", "PCA_ACCESS_DENIED", "SLR_NOT_FOUND", "OTHER"
+    #   resp.related_resources[0].metadata.acm_certificate.renewal_summary.updated_at #=> Time
+    #   resp.related_resources[0].metadata.acm_certificate.options.export #=> String, one of "ENABLED", "DISABLED"
+    #   resp.related_resources[0].metadata.acm_certificate.options.validation_method #=> String, one of "EMAIL", "DNS", "HTTP"
+    #   resp.related_resources[0].metadata.acm_certificate.update_summary.status #=> String, one of "PENDING_DOMAIN_VALIDATION", "SUCCESS", "FAILED"
+    #   resp.related_resources[0].metadata.acm_certificate.update_summary.type #=> String, one of "DOMAIN_VALIDATION_METHOD"
+    #   resp.related_resources[0].metadata.acm_certificate.update_summary.requested_at #=> Time
+    #   resp.related_resources[0].metadata.acm_certificate.update_summary.updated_at #=> Time
+    #   resp.related_resources[0].metadata.acm_certificate.certificate_key_pair_origin #=> String, one of "AWS_MANAGED", "ACME", "CUSTOMER_PROVIDED"
+    #   resp.related_resources[0].metadata.acm_certificate.managed_by #=> String, one of "CLOUDFRONT"
+    #   resp.related_resources[0].metadata.acm_certificate.created_at #=> Time
+    #   resp.related_resources[0].metadata.acm_certificate.issued_at #=> Time
+    #   resp.related_resources[0].metadata.acm_certificate.imported_at #=> Time
+    #   resp.related_resources[0].metadata.acm_certificate.revoked_at #=> Time
+    #   resp.related_resources[0].metadata.acm_certificate.revocation_reason #=> String, one of "UNSPECIFIED", "KEY_COMPROMISE", "CA_COMPROMISE", "AFFILIATION_CHANGED", "SUPERCEDED", "SUPERSEDED", "CESSATION_OF_OPERATION", "CERTIFICATE_HOLD", "REMOVE_FROM_CRL", "PRIVILEGE_WITHDRAWN", "A_A_COMPROMISE"
+    #   resp.related_resources[0].metadata.acm_certificate.certificate_authority_arn #=> String
+    #   resp.related_resources[0].metadata.acm_certificate.acme_endpoint_arn #=> String
+    #   resp.related_resources[0].metadata.acm_certificate.acme_account_id #=> String
+    #   resp.related_resources[0].metadata.pca_certificate_authority.updated_at #=> Time
+    #   resp.related_resources[0].metadata.pca_certificate_authority.status #=> String, one of "CREATING", "PENDING_CERTIFICATE", "ACTIVE", "DELETED", "DISABLED", "EXPIRED", "FAILED"
+    #   resp.related_resources[0].metadata.pca_certificate_authority.type #=> String, one of "ROOT", "SUBORDINATE"
+    #   resp.related_resources[0].metadata.pca_certificate_authority.usage_mode #=> String, one of "GENERAL_PURPOSE", "SHORT_LIVED_CERTIFICATE"
+    #   resp.related_resources[0].metadata.pca_certificate_authority.key_storage_security_standard #=> String, one of "FIPS_140_2_LEVEL_2_OR_HIGHER", "FIPS_140_2_LEVEL_3_OR_HIGHER", "CCPC_LEVEL_1_OR_HIGHER"
+    #   resp.related_resources[0].metadata.pca_certificate_authority.serial #=> String
+    #   resp.related_resources[0].metadata.pca_certificate_authority.not_before #=> Time
+    #   resp.related_resources[0].metadata.pca_certificate_authority.not_after #=> Time
+    #   resp.related_resources[0].metadata.pca_certificate_authority.created_at #=> Time
+    #   resp.related_resources[0].metadata.pca_certificate_authority.last_state_change_at #=> Time
+    #   resp.related_resources[0].metadata.pca_certificate_authority.restorable_until #=> Time
+    #   resp.next_token #=> String
+    #   resp.total_count #=> Integer
+    #   resp.total_count_relation #=> String, one of "EXACT", "AT_LEAST"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryRelatedResources AWS API Documentation
+    #
+    # @overload list_inventory_related_resources(params = {})
+    # @param [Hash] params ({})
+    def list_inventory_related_resources(params = {}, options = {})
+      req = build_request(:list_inventory_related_resources, params)
+      req.send_request(options)
+    end
+
+    # Lists the places where one certificate was observed in use, such as
+    # load balancers and Amazon CloudFront distributions. Returns one page
+    # of usages and the total number of usages.
+    #
+    # Usages are sorted by target, in ascending order. To read the next
+    # page, repeat the request with the NextToken from the previous response
+    # and the same CertificateIdentifier. A NextToken from a request for a
+    # different certificate returns ValidationException.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator. If the caller's account is not in an
+    # organization, or the caller is neither of these accounts, the
+    # operation returns AccessDeniedException. The message names the unmet
+    # condition.
+    #
+    # The operation returns ResourceNotFoundException before the first
+    # PutInventoryConfiguration call. Until then, only the management
+    # account can call it; a delegated administrator receives
+    # AccessDeniedException. It also returns ResourceNotFoundException when
+    # the inventory has no certificate with the identifier.
+    #
+    # @option params [required, String] :certificate_identifier
+    #   The identifier of the certificate whose usages to list, as
+    #   SearchInventory returns it.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of usages to return, 1 to 100. Defaults to 25.
+    #
+    # @option params [String] :next_token
+    #   The NextToken from the previous response, to read the next page.
+    #
+    # @return [Types::ListInventoryUsagesOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListInventoryUsagesOutput#usages #usages} => Array&lt;Types::InventoryUsage&gt;
+    #   * {Types::ListInventoryUsagesOutput#next_token #next_token} => String
+    #   * {Types::ListInventoryUsagesOutput#total_count #total_count} => Integer
+    #   * {Types::ListInventoryUsagesOutput#total_count_relation #total_count_relation} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: List where a certificate is used
+    #
+    #   # The certificate is attached to an Application Load Balancer and an Amazon CloudFront distribution.
+    #
+    #   resp = client.list_inventory_usages({
+    #     certificate_identifier: "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91", 
+    #     max_results: 25, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     total_count: 2, 
+    #     total_count_relation: "EXACT", 
+    #     usages: [
+    #       {
+    #         account_id: "111122223333", 
+    #         certificate_identifier: "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91", 
+    #         last_observed_at: Time.parse(1793628000), 
+    #         target: {
+    #           arn: "arn:aws:cloudfront::111122223333:distribution/E2QWRUHAPOMQZL", 
+    #         }, 
+    #       }, 
+    #       {
+    #         account_id: "111122223333", 
+    #         certificate_identifier: "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91", 
+    #         last_observed_at: Time.parse(1793628300), 
+    #         region: "us-west-2", 
+    #         target: {
+    #           arn: "arn:aws:elasticloadbalancing:us-west-2:111122223333:loadbalancer/app/web-frontend/50dc6c495c0c9188", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Example: List the usages of a certificate the inventory has not observed
+    #
+    #   # No certificate in the organization's inventory has this identifier.
+    #
+    #   resp = client.list_inventory_usages({
+    #     certificate_identifier: "9c1e4b7a2d5f8036e9b2c5f8a1d4e7b0c3f6a9d2e5b8c1f4a7d0e3b6c9f2a5d8", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_inventory_usages({
+    #     certificate_identifier: "ContentHashIdentifier", # required
+    #     max_results: 1,
+    #     next_token: "ListInventoryUsagesInputNextTokenString",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.usages #=> Array
+    #   resp.usages[0].certificate_identifier #=> String
+    #   resp.usages[0].target.arn #=> String
+    #   resp.usages[0].target.resource_identifier.resource_type #=> String, one of "HOST", "EKS_POD"
+    #   resp.usages[0].target.resource_identifier.value #=> String
+    #   resp.usages[0].last_observed_at #=> Time
+    #   resp.usages[0].account_id #=> String
+    #   resp.usages[0].region #=> String
+    #   resp.usages[0].agent_reported.discovery.port #=> Integer
+    #   resp.usages[0].agent_reported.discovery.server_name #=> String
+    #   resp.usages[0].agent_reported.automation.certificate_arn #=> String
+    #   resp.next_token #=> String
+    #   resp.total_count #=> Integer
+    #   resp.total_count_relation #=> String, one of "EXACT", "AT_LEAST"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/ListInventoryUsages AWS API Documentation
+    #
+    # @overload list_inventory_usages(params = {})
+    # @param [Hash] params ({})
+    def list_inventory_usages(params = {}, options = {})
+      req = build_request(:list_inventory_usages, params)
       req.send_request(options)
     end
 
@@ -1984,6 +3233,519 @@ module Aws::ACM
       req.send_request(options)
     end
 
+    # Sets the organization's configuration for Certificate inventory for
+    # organizations, and returns it. The certificate inventory is the set of
+    # certificates observed in the organization's accounts.
+    #
+    # The first call with Status ENABLED creates the configuration. The
+    # Region of that call becomes the home Region, and later calls must be
+    # made there. Setup in the organization's accounts continues after the
+    # call returns. To follow it, read ProvisioningStatus with
+    # GetInventoryConfiguration.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator in AWS Organizations. Otherwise, the operation
+    # returns AccessDeniedException. The first call starts the
+    # organization's AWS Certificate Manager (ACM) plan (Essentials or
+    # Pro), so only the management account can make it. A delegated
+    # administrator can make later calls as soon as it is registered.
+    #
+    # The call does not require that AWS Organizations trusted access is on,
+    # that all features are enabled in the organization, or that a delegated
+    # administrator is registered. Setup requires them. If a requirement is
+    # not met, GetInventoryConfiguration shows ProvisioningStatus FAILED,
+    # with a reason code and a message.
+    #
+    # The operation returns ConflictException for these calls:
+    #
+    # * A first call with Status DISABLED.
+    # * A call from a Region other than the home Region.
+    # * A call while a previous change is still being set up, unless it
+    #   repeats the stored configuration.
+    #
+    # DataRetentionDays is not kept when you omit it. A call without it sets
+    # retention to 90 days, even if a different value is stored.
+    #
+    # LifecycleManagement turns Certificate actions for organizations on or
+    # off. Certificate actions are the operations that act on certificates
+    # and certificate authorities in the organization's member accounts.
+    # Omit LifecycleManagement to keep the stored value. The first call can
+    # turn certificate actions on, and no registered delegated administrator
+    # is needed. Status DISABLED also turns certificate actions off. Turning
+    # them on while Status is DISABLED returns ValidationException. To
+    # follow setup in the member accounts, read
+    # LifecycleManagement.ProvisioningStatus with GetInventoryConfiguration.
+    #
+    # ExpiryNotification sets certificate expiry notifications. Omit it to
+    # keep the stored setting, or set Enabled to false to turn notifications
+    # off. With Enabled true, Channel and TopicArn are required. The topic
+    # must be a standard (non-FIFO) Amazon SNS topic in the management
+    # account and the home Region. It must also be in the partition of the
+    # endpoint you call. Otherwise, the operation returns
+    # ValidationException. Each save with Enabled true verifies the topic
+    # again after the call returns. To follow it, read LastDeliveryStatus
+    # with GetInventoryConfiguration.
+    #
+    # A call that repeats the stored configuration returns it, even while a
+    # previous change is still being set up. To retry a failed setup, repeat
+    # the call with Status ENABLED after ProvisioningStatus is FAILED. With
+    # ExpiryNotification Enabled true, a repeated call also verifies the
+    # topic again.
+    #
+    # InventoryTier names the organization's ACM plan: Essentials or Pro.
+    # It is optional. Omit it to keep the current plan. While the
+    # organization has no plan, such as on the first call, a call with
+    # Status ENABLED must name one. Otherwise, it returns
+    # ValidationException. With Status ENABLED, the named plan is the plan
+    # to subscribe to. The first plan and a higher plan take effect
+    # immediately. A lower plan takes effect at the end of the billing
+    # period.
+    #
+    # With Status DISABLED, InventoryTier is ignored. Certificate actions
+    # turn off immediately. The plan ends at the end of the billing period,
+    # and collection stays on until then. Repeating the DISABLED call before
+    # then does not change the plan again. If the organization has no plan,
+    # a DISABLED call turns collection off immediately.
+    #
+    # Until the plan ends, a Status ENABLED call that omits InventoryTier
+    # leaves the end in place. To read the scheduled end, use
+    # InventoryTierConfiguration.ScheduledChange in
+    # GetInventoryConfiguration. A call that names the ending plan returns
+    # ConflictException. A call that names the other plan replaces the
+    # scheduled end with that plan. A scheduled downgrade cannot be taken
+    # back either. While one is scheduled, a call that names the plan in
+    # effect returns ConflictException.
+    #
+    # Only the management account can start, change, or end the plan. A
+    # delegated administrator call that would do so returns
+    # AccessDeniedException. A delegated administrator call succeeds when it
+    # omits InventoryTier or names the plan last requested. While the plan
+    # is scheduled to end, there is no requested plan, so a delegated
+    # administrator call that names any plan returns AccessDeniedException.
+    # The response does not include the plan. Read
+    # InventoryTierConfiguration with GetInventoryConfiguration, which can
+    # take a few seconds to show a change.
+    #
+    # @option params [required, Types::RegionalScope] :regional_scope
+    #   The Regions to collect from.
+    #
+    # @option params [required, Types::AccountScope] :account_scope
+    #   The accounts to collect from.
+    #
+    # @option params [Integer] :data_retention_days
+    #   How many days inventory data is kept, 90 to 365. When omitted,
+    #   retention is set to 90 days, even if a different value is stored.
+    #
+    # @option params [required, String] :status
+    #   ENABLED turns collection on. DISABLED turns collection off and keeps
+    #   an existing configuration.
+    #
+    #   If the organization has an ACM plan, DISABLED instead ends the plan at
+    #   the end of the billing period. Collection stays on until then, and the
+    #   configuration's Status stays ENABLED. To see when the plan ends, read
+    #   InventoryTierConfiguration.ScheduledChange with
+    #   GetInventoryConfiguration. Certificate actions for organizations still
+    #   turn off immediately. Without a plan, DISABLED turns collection off
+    #   immediately.
+    #
+    #   DISABLED cannot create the organization's first configuration.
+    #
+    # @option params [Types::LifecycleManagement] :lifecycle_management
+    #   Turns Certificate actions for organizations on or off. Certificate
+    #   actions are the operations that act on certificates and certificate
+    #   authorities in the organization's member accounts, such as
+    #   RenewMemberCertificate. Omit it to keep the stored value.
+    #
+    # @option params [Types::InventoryExpiryNotification] :expiry_notification
+    #   Certificate expiry notifications. Omit it to keep the stored setting.
+    #   Set Enabled to false to turn notifications off. Members you leave out
+    #   of ExpiryNotification take their defaults.
+    #
+    # @option params [String] :inventory_tier
+    #   The organization's ACM plan: Essentials or Pro. This API calls the
+    #   ACM plan the inventory tier. Omit it to keep the current plan. With
+    #   Status ENABLED, this is the plan to subscribe to. While the
+    #   organization has no plan, such as on the first call, a call with
+    #   Status ENABLED must name one. Otherwise, it returns
+    #   ValidationException. With Status DISABLED, it is ignored, and the plan
+    #   ends at the end of the billing period.
+    #
+    #   Only the organization's management account can start, change, or end
+    #   the plan. A delegated administrator call that would do so returns
+    #   AccessDeniedException, even when its IAM policy allows the action.
+    #   PutInventoryConfiguration never returns the plan.
+    #
+    #   A template or script that always sends the same plan undoes a plan set
+    #   another way. For example, it changes an upgrade made in the console
+    #   back to the plan it sends. To leave the plan as it is, omit
+    #   InventoryTier.
+    #
+    # @return [Types::PutInventoryConfigurationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutInventoryConfigurationOutput#configuration #configuration} => Types::InventoryConfiguration
+    #
+    #
+    # @example Example: Collect from two Regions and every account
+    #
+    #   # DataRetentionDays is omitted, so data is kept for 90 days. Setup is still running when the call returns.
+    #
+    #   resp = client.put_inventory_configuration({
+    #     account_scope: {
+    #       mode: "ALL_ACCOUNTS", 
+    #     }, 
+    #     inventory_tier: "ESSENTIALS", 
+    #     regional_scope: {
+    #       mode: "INCLUDE", 
+    #       regions: [
+    #         "us-east-1", 
+    #         "eu-west-1", 
+    #       ], 
+    #     }, 
+    #     status: "ENABLED", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     configuration: {
+    #       account_scope: {
+    #         mode: "ALL_ACCOUNTS", 
+    #       }, 
+    #       data_retention_days: 90, 
+    #       expiry_notification: {
+    #         enabled: false, 
+    #         frequency: "ONCE", 
+    #         lead_time_days: 7, 
+    #       }, 
+    #       home_region: "us-east-1", 
+    #       lifecycle_management: {
+    #         provisioning_status: "DISABLED", 
+    #         status: "DISABLED", 
+    #       }, 
+    #       provisioning_status: "ENABLING", 
+    #       regional_scope: {
+    #         mode: "INCLUDE", 
+    #         regions: [
+    #           "us-east-1", 
+    #           "eu-west-1", 
+    #         ], 
+    #       }, 
+    #       status: "ENABLED", 
+    #     }, 
+    #   }
+    #
+    # @example Example: Turn on collection and certificate actions
+    #
+    #   # The organization's first call. Setup in the member accounts is still running when the call returns.
+    #
+    #   resp = client.put_inventory_configuration({
+    #     account_scope: {
+    #       mode: "ALL_ACCOUNTS", 
+    #     }, 
+    #     inventory_tier: "PRO", 
+    #     lifecycle_management: {
+    #       status: "ENABLED", 
+    #     }, 
+    #     regional_scope: {
+    #       mode: "ALL_REGIONS", 
+    #     }, 
+    #     status: "ENABLED", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     configuration: {
+    #       account_scope: {
+    #         mode: "ALL_ACCOUNTS", 
+    #       }, 
+    #       data_retention_days: 90, 
+    #       expiry_notification: {
+    #         enabled: false, 
+    #         frequency: "ONCE", 
+    #         lead_time_days: 7, 
+    #       }, 
+    #       home_region: "us-east-1", 
+    #       lifecycle_management: {
+    #         provisioning_status: "ENABLING", 
+    #         status: "ENABLED", 
+    #       }, 
+    #       provisioning_status: "ENABLING", 
+    #       regional_scope: {
+    #         mode: "ALL_REGIONS", 
+    #       }, 
+    #       status: "ENABLED", 
+    #     }, 
+    #   }
+    #
+    # @example Example: Turn on expiry notifications
+    #
+    #   # Notifications go daily to an Amazon SNS topic in the management account and home Region. They start 30 days before a
+    #   # certificate expires. The topic is verified after the call returns.
+    #
+    #   resp = client.put_inventory_configuration({
+    #     account_scope: {
+    #       mode: "ALL_ACCOUNTS", 
+    #     }, 
+    #     expiry_notification: {
+    #       channel: "SNS", 
+    #       enabled: true, 
+    #       frequency: "DAILY", 
+    #       lead_time_days: 30, 
+    #       topic_arn: "arn:aws:sns:us-east-1:111122223333:cert-expiry", 
+    #     }, 
+    #     inventory_tier: "ESSENTIALS", 
+    #     regional_scope: {
+    #       mode: "ALL_REGIONS", 
+    #     }, 
+    #     status: "ENABLED", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     configuration: {
+    #       account_scope: {
+    #         mode: "ALL_ACCOUNTS", 
+    #       }, 
+    #       data_retention_days: 90, 
+    #       expiry_notification: {
+    #         channel: "SNS", 
+    #         enabled: true, 
+    #         frequency: "DAILY", 
+    #         lead_time_days: 30, 
+    #         topic_arn: "arn:aws:sns:us-east-1:111122223333:cert-expiry", 
+    #       }, 
+    #       home_region: "us-east-1", 
+    #       last_delivery_status: {
+    #         status: "PENDING_VERIFICATION", 
+    #       }, 
+    #       lifecycle_management: {
+    #         provisioning_status: "DISABLED", 
+    #         status: "DISABLED", 
+    #       }, 
+    #       provisioning_status: "ENABLING", 
+    #       regional_scope: {
+    #         mode: "ALL_REGIONS", 
+    #       }, 
+    #       status: "ENABLED", 
+    #     }, 
+    #   }
+    #
+    # @example Example: Put the configuration from another Region
+    #
+    #   # The configuration's home Region is us-east-1, and this call was made in eu-west-1.
+    #
+    #   resp = client.put_inventory_configuration({
+    #     account_scope: {
+    #       mode: "ALL_ACCOUNTS", 
+    #     }, 
+    #     regional_scope: {
+    #       mode: "ALL_REGIONS", 
+    #     }, 
+    #     status: "ENABLED", 
+    #   })
+    #
+    # @example Example: Turn off collection and end the ACM plan
+    #
+    #   # The organization is on the Pro plan. The plan ends at the end of the billing period, and collection stays on until then.
+    #   # GetInventoryConfiguration reports the scheduled end.
+    #
+    #   resp = client.put_inventory_configuration({
+    #     account_scope: {
+    #       mode: "ALL_ACCOUNTS", 
+    #     }, 
+    #     regional_scope: {
+    #       mode: "ALL_REGIONS", 
+    #     }, 
+    #     status: "DISABLED", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     configuration: {
+    #       account_scope: {
+    #         mode: "ALL_ACCOUNTS", 
+    #       }, 
+    #       data_retention_days: 90, 
+    #       expiry_notification: {
+    #         enabled: false, 
+    #         frequency: "ONCE", 
+    #         lead_time_days: 7, 
+    #       }, 
+    #       home_region: "us-east-1", 
+    #       lifecycle_management: {
+    #         provisioning_status: "DISABLED", 
+    #         status: "DISABLED", 
+    #       }, 
+    #       provisioning_status: "ENABLED", 
+    #       regional_scope: {
+    #         mode: "ALL_REGIONS", 
+    #       }, 
+    #       status: "ENABLED", 
+    #     }, 
+    #   }
+    #
+    # @example Example: Change the Regions from the delegated administrator
+    #
+    #   # The delegated administrator narrows collection to two Regions. InventoryTier is omitted, so the organization's ACM plan
+    #   # is unchanged.
+    #
+    #   resp = client.put_inventory_configuration({
+    #     account_scope: {
+    #       mode: "ALL_ACCOUNTS", 
+    #     }, 
+    #     regional_scope: {
+    #       mode: "INCLUDE", 
+    #       regions: [
+    #         "us-east-1", 
+    #         "eu-west-1", 
+    #       ], 
+    #     }, 
+    #     status: "ENABLED", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     configuration: {
+    #       account_scope: {
+    #         mode: "ALL_ACCOUNTS", 
+    #       }, 
+    #       data_retention_days: 90, 
+    #       expiry_notification: {
+    #         enabled: false, 
+    #         frequency: "ONCE", 
+    #         lead_time_days: 7, 
+    #       }, 
+    #       home_region: "us-east-1", 
+    #       lifecycle_management: {
+    #         provisioning_status: "DISABLED", 
+    #         status: "DISABLED", 
+    #       }, 
+    #       provisioning_status: "ENABLING", 
+    #       regional_scope: {
+    #         mode: "INCLUDE", 
+    #         regions: [
+    #           "us-east-1", 
+    #           "eu-west-1", 
+    #         ], 
+    #       }, 
+    #       status: "ENABLED", 
+    #     }, 
+    #   }
+    #
+    # @example Example: Turn on collection without an ACM plan
+    #
+    #   # The organization's first call omits InventoryTier. The message calls the ACM plan a tier.
+    #
+    #   resp = client.put_inventory_configuration({
+    #     account_scope: {
+    #       mode: "ALL_ACCOUNTS", 
+    #     }, 
+    #     regional_scope: {
+    #       mode: "ALL_REGIONS", 
+    #     }, 
+    #     status: "ENABLED", 
+    #   })
+    #
+    # @example Example: Change the ACM plan from the delegated administrator
+    #
+    #   # The organization is on the Essentials plan, and the delegated administrator asks for Pro. Only the management account
+    #   # can change the plan. The message calls the ACM plan a tier.
+    #
+    #   resp = client.put_inventory_configuration({
+    #     account_scope: {
+    #       mode: "ALL_ACCOUNTS", 
+    #     }, 
+    #     inventory_tier: "PRO", 
+    #     regional_scope: {
+    #       mode: "ALL_REGIONS", 
+    #     }, 
+    #     status: "ENABLED", 
+    #   })
+    #
+    # @example Example: Turn collection back on before the ACM plan ends
+    #
+    #   # The Pro plan is scheduled to end on December 1, 2026, and the call asks for Pro again before then. The message calls the
+    #   # ACM plan a tier.
+    #
+    #   resp = client.put_inventory_configuration({
+    #     account_scope: {
+    #       mode: "ALL_ACCOUNTS", 
+    #     }, 
+    #     inventory_tier: "PRO", 
+    #     regional_scope: {
+    #       mode: "ALL_REGIONS", 
+    #     }, 
+    #     status: "ENABLED", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_inventory_configuration({
+    #     regional_scope: { # required
+    #       mode: "ALL_REGIONS", # required, accepts ALL_REGIONS, INCLUDE, EXCLUDE
+    #       regions: ["Region"],
+    #     },
+    #     account_scope: { # required
+    #       mode: "ALL_ACCOUNTS", # required, accepts ALL_ACCOUNTS, INCLUDE, EXCLUDE
+    #       organizational_unit_ids: ["OrganizationalUnitId"],
+    #       account_ids: ["AccountId"],
+    #     },
+    #     data_retention_days: 1,
+    #     status: "ENABLED", # required, accepts ENABLED, DISABLED
+    #     lifecycle_management: {
+    #       status: "ENABLED", # required, accepts ENABLED, DISABLED
+    #     },
+    #     expiry_notification: {
+    #       enabled: false,
+    #       channel: "SNS", # accepts SNS
+    #       topic_arn: "InventoryNotificationTopicArn",
+    #       lead_time_days: 1,
+    #       frequency: "ONCE", # accepts ONCE, DAILY, WEEKLY
+    #     },
+    #     inventory_tier: "ESSENTIALS", # accepts ESSENTIALS, PRO
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.configuration.regional_scope.mode #=> String, one of "ALL_REGIONS", "INCLUDE", "EXCLUDE"
+    #   resp.configuration.regional_scope.regions #=> Array
+    #   resp.configuration.regional_scope.regions[0] #=> String
+    #   resp.configuration.account_scope.mode #=> String, one of "ALL_ACCOUNTS", "INCLUDE", "EXCLUDE"
+    #   resp.configuration.account_scope.organizational_unit_ids #=> Array
+    #   resp.configuration.account_scope.organizational_unit_ids[0] #=> String
+    #   resp.configuration.account_scope.account_ids #=> Array
+    #   resp.configuration.account_scope.account_ids[0] #=> String
+    #   resp.configuration.data_retention_days #=> Integer
+    #   resp.configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.configuration.provisioning_status #=> String, one of "ENABLING", "ENABLED", "DISABLING", "DISABLED", "FAILED"
+    #   resp.configuration.provisioning_status_reason.code #=> String, one of "TRUSTED_ACCESS_DISABLED", "INTERNAL_FAILURE"
+    #   resp.configuration.provisioning_status_reason.message #=> String
+    #   resp.configuration.home_region #=> String
+    #   resp.configuration.lifecycle_management.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.configuration.lifecycle_management.provisioning_status #=> String, one of "ENABLING", "ENABLED", "DISABLING", "DISABLED", "FAILED"
+    #   resp.configuration.lifecycle_management.provisioning_status_reason.code #=> String, one of "TRUSTED_ACCESS_DISABLED", "INTERNAL_FAILURE"
+    #   resp.configuration.lifecycle_management.provisioning_status_reason.message #=> String
+    #   resp.configuration.expiry_notification.enabled #=> Boolean
+    #   resp.configuration.expiry_notification.channel #=> String, one of "SNS"
+    #   resp.configuration.expiry_notification.topic_arn #=> String
+    #   resp.configuration.expiry_notification.lead_time_days #=> Integer
+    #   resp.configuration.expiry_notification.frequency #=> String, one of "ONCE", "DAILY", "WEEKLY"
+    #   resp.configuration.last_delivery_status.status #=> String, one of "PENDING_VERIFICATION", "VERIFIED", "VERIFICATION_FAILED", "DELIVERED", "DELIVERY_FAILED"
+    #   resp.configuration.last_delivery_status.updated_at #=> Time
+    #   resp.configuration.last_delivery_status.message #=> String
+    #   resp.configuration.inventory_tier_configuration.tier #=> String, one of "ESSENTIALS", "PRO"
+    #   resp.configuration.inventory_tier_configuration.status #=> String, one of "PENDING", "ACTIVE"
+    #   resp.configuration.inventory_tier_configuration.scheduled_change.tier #=> String, one of "ESSENTIALS", "PRO"
+    #   resp.configuration.inventory_tier_configuration.scheduled_change.effective_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/PutInventoryConfiguration AWS API Documentation
+    #
+    # @overload put_inventory_configuration(params = {})
+    # @param [Hash] params ({})
+    def put_inventory_configuration(params = {}, options = {})
+      req = build_request(:put_inventory_configuration, params)
+      req.send_request(options)
+    end
+
     # Remove one or more tags from an ACM certificate. A tag consists of a
     # key-value pair. If you do not specify the value portion of the tag
     # when calling this function, the tag will be removed regardless of
@@ -2075,6 +3837,104 @@ module Aws::ACM
     # @param [Hash] params ({})
     def renew_certificate(params = {}, options = {})
       req = build_request(:renew_certificate, params)
+      req.send_request(options)
+    end
+
+    # Renews an AWS Certificate Manager (ACM) certificate in a member
+    # account of the caller's organization. ACM applies the rules of its
+    # RenewCertificate operation, including which certificates it can renew.
+    # For details, see RenewCertificate in the AWS Certificate Manager API
+    # Reference.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator. The operation acts in the member account and
+    # Region that the certificate ARN names. It returns
+    # AccessDeniedException in these cases, and, except where noted, the
+    # message names the unmet condition:
+    #
+    # * The caller's account is not in an organization, or the organization
+    #   is not active in AWS Certificate Manager.
+    # * The caller is neither the management account nor the delegated
+    #   administrator.
+    # * The certificate is in the caller's own account. Call the ACM
+    #   operation in that account instead.
+    # * The organization has no certificate inventory configuration.
+    # * Certificate actions for organizations are turned off. Certificate
+    #   actions are the operations that act on certificates and certificate
+    #   authorities in member accounts. Turn them on with
+    #   LifecycleManagement in PutInventoryConfiguration.
+    # * The certificate's Region is outside the RegionalScope of the
+    #   configuration.
+    # * The certificate's account is not an active member of the
+    #   organization, or is outside the AccountScope of the configuration.
+    # * The Regions enabled for the certificate's account are not recorded
+    #   yet.
+    # * AWS Certificate Manager is not authorized to act in the
+    #   certificate's account, because the account is not in the
+    #   organization or access setup there has not finished.
+    #
+    # If member operations are not available in the Region you call, the
+    # operation returns AccessDeniedException with the message Unauthorized,
+    # before any of the checks above. An ARN that is malformed, does not
+    # name an ACM certificate, is in another partition, or names an unknown
+    # Region also returns AccessDeniedException with the message
+    # Unauthorized. A call outside the organization's home Region returns
+    # ResourceNotFoundException, and the message names the home Region. A
+    # certificate ARN whose Region is not enabled for its account, or where
+    # ACM is not available, returns ValidationException. A certificate ARN
+    # that is too long for the operation to act on, even within the length
+    # limit of CertificateArn, also returns ValidationException.
+    #
+    # Errors that ACM returns in the member account are returned as these
+    # errors:
+    #
+    # * ResourceNotFoundException: ACM did not find the certificate.
+    # * ConflictException: ACM reports a conflict, such as a certificate
+    #   state that does not allow the change.
+    # * ValidationException: ACM rejects the request, or reports that a
+    #   quota is reached.
+    # * ThrottlingException: ACM throttles the call.
+    #
+    # Any other error returns InternalServerException.
+    #
+    # @option params [required, String] :certificate_arn
+    #   The ARN of the certificate to renew.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Renew a certificate in a member account
+    #
+    #   # The delegated administrator renews a certificate that account 444455556666 holds in us-west-2.
+    #
+    #   resp = client.renew_member_certificate({
+    #     certificate_arn: "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Example: Renew a certificate that does not exist
+    #
+    #   # ACM in the member account has no certificate with this ARN.
+    #
+    #   resp = client.renew_member_certificate({
+    #     certificate_arn: "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.renew_member_certificate({
+    #     certificate_arn: "MemberCertificateArn", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RenewMemberCertificate AWS API Documentation
+    #
+    # @overload renew_member_certificate(params = {})
+    # @param [Hash] params ({})
+    def renew_member_certificate(params = {}, options = {})
+      req = build_request(:renew_member_certificate, params)
       req.send_request(options)
     end
 
@@ -2181,9 +4041,10 @@ module Aws::ACM
     #   You can use this parameter to specify whether to export your
     #   certificate.
     #
-    #   Certificate transparency logging opt-out is no longer available. All
-    #   public certificates are recorded in a certificate transparency log.
-    #   For more information, see [Certificate Transparency Logging][1].
+    #   Certificate transparency logging opt-out is no longer available. ACM
+    #   records all public certificates other than Amazon N2 certificates in a
+    #   certificate transparency log. For more information, see [Certificate
+    #   Transparency Logging][1].
     #
     #   You can export public ACM certificates to use with Amazon Web Services
     #   services as well as outside the Amazon Web Services Cloud. For more
@@ -2253,6 +4114,57 @@ module Aws::ACM
     #   Identifies the Amazon Web Services service that manages the
     #   certificate issued by ACM.
     #
+    # @option params [String] :certificate_usage
+    #   The Extended Key Usage profile of the certificate. You can specify
+    #   this parameter only when `RootHierarchyType` is `N2_AMAZON_MANAGED` or
+    #   `N2_SFG2_AMAZON_MANAGED`. If you specify `CertificateUsage` with any
+    #   other root hierarchy type, or without `RootHierarchyType`, the request
+    #   fails with a `ValidationException`.
+    #
+    #   * `CLIENT_AND_SERVER_AUTH` authenticates both the client and the
+    #     server. Valid for both N2 root hierarchy types.
+    #
+    #   * `CLIENT_AUTH_ONLY` authenticates only the client. Valid only for
+    #     `N2_AMAZON_MANAGED`.
+    #
+    #   Default: CLIENT\_AND\_SERVER\_AUTH
+    #
+    # @option params [String] :root_hierarchy_type
+    #   The root hierarchy from which ACM issues the certificate. Specify one
+    #   of the following values to request an Amazon N2 certificate:
+    #
+    #   * `N2_AMAZON_MANAGED` – An Amazon N2 certificate that chains to an
+    #     Amazon N2 root. The maximum validity period, which is also the
+    #     default, is 395 days.
+    #
+    #   * `N2_SFG2_AMAZON_MANAGED` – An Amazon N2 certificate that chains to
+    #     an Amazon N2 root cross-signed by Starfield G2. The maximum validity
+    #     period, which is also the default, is 98 days.
+    #
+    #   You cannot specify `RootHierarchyType` together with
+    #   `CertificateAuthorityArn`.
+    #
+    #   If you omit this parameter, ACM issues a standard public certificate.
+    #   A request that specifies any value other than `N2_AMAZON_MANAGED` or
+    #   `N2_SFG2_AMAZON_MANAGED` fails with a `ValidationException`.
+    #
+    #   An Amazon N2 certificate request must specify a `ValidationMethod` of
+    #   `DNS`. Amazon N2 certificates are not recorded in a certificate
+    #   transparency log.
+    #
+    #   A request for a validity period longer than the maximum fails with a
+    #   `ValidationException`.
+    #
+    #   <note markdown="1"> Algorithms supported for an N2 certificate request include:
+    #
+    #    * `RSA_2048`
+    #
+    #   * `EC_prime256v1`
+    #
+    #   * `EC_secp384r1`
+    #
+    #    </note>
+    #
     # @return [Types::RequestCertificateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::RequestCertificateResponse#certificate_arn #certificate_arn} => String
@@ -2284,6 +4196,8 @@ module Aws::ACM
     #     ],
     #     key_algorithm: "RSA_1024", # accepts RSA_1024, RSA_2048, RSA_3072, RSA_4096, EC_prime256v1, EC_secp384r1, EC_secp521r1
     #     managed_by: "CLOUDFRONT", # accepts CLOUDFRONT
+    #     certificate_usage: "CLIENT_AND_SERVER_AUTH", # accepts CLIENT_AND_SERVER_AUTH, CLIENT_AUTH_ONLY
+    #     root_hierarchy_type: "N2_AMAZON_MANAGED", # accepts N2_AMAZON_MANAGED, N2_SFG2_AMAZON_MANAGED
     #   })
     #
     # @example Response structure
@@ -2364,6 +4278,59 @@ module Aws::ACM
     # @param [Hash] params ({})
     def resend_validation_email(params = {}, options = {})
       req = build_request(:resend_validation_email, params)
+      req.send_request(options)
+    end
+
+    # Restores a deleted private certificate authority (CA) in a member
+    # account of the caller's organization. AWS Private Certificate
+    # Authority (AWS Private CA) applies the rules of its
+    # RestoreCertificateAuthority operation, including which CAs can be
+    # restored and until when. For details, see RestoreCertificateAuthority
+    # in the AWS Private CA API Reference.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator, Certificate actions for organizations must be
+    # on, and the call must be made in the organization's home Region. For
+    # every check and error, see UpdateMemberCertificateAuthority.
+    #
+    # @option params [required, String] :certificate_authority_arn
+    #   The ARN of the certificate authority to restore.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Restore a deleted certificate authority in a member account
+    #
+    #   # The certificate authority in account 444455556666 was deleted and is still in its permanent deletion period.
+    #
+    #   resp = client.restore_member_certificate_authority({
+    #     certificate_authority_arn: "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Example: Restore a certificate authority that is not deleted
+    #
+    #   # AWS Private CA rejects the request because the certificate authority is not deleted.
+    #
+    #   resp = client.restore_member_certificate_authority({
+    #     certificate_authority_arn: "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.restore_member_certificate_authority({
+    #     certificate_authority_arn: "MemberCertificateAuthorityArn", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RestoreMemberCertificateAuthority AWS API Documentation
+    #
+    # @overload restore_member_certificate_authority(params = {})
+    # @param [Hash] params ({})
+    def restore_member_certificate_authority(params = {}, options = {})
+      req = build_request(:restore_member_certificate_authority, params)
       req.send_request(options)
     end
 
@@ -2456,6 +4423,136 @@ module Aws::ACM
     # @param [Hash] params ({})
     def revoke_certificate(params = {}, options = {})
       req = build_request(:revoke_certificate, params)
+      req.send_request(options)
+    end
+
+    # Revokes an AWS Certificate Manager (ACM) certificate in a member
+    # account of the caller's organization, and returns the ARN of the
+    # revoked certificate. ACM applies the rules of its RevokeCertificate
+    # operation, including which certificates it can revoke. For details,
+    # see RevokeCertificate in the AWS Certificate Manager API Reference.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator, Certificate actions for organizations must be
+    # on, and the call must be made in the organization's home Region. For
+    # every check and error, see RenewMemberCertificate.
+    #
+    # @option params [required, String] :certificate_arn
+    #   The ARN of the certificate to revoke.
+    #
+    # @option params [required, String] :revocation_reason
+    #   Why the certificate is revoked.
+    #
+    # @return [Types::RevokeMemberCertificateOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::RevokeMemberCertificateOutput#certificate_arn #certificate_arn} => String
+    #
+    #
+    # @example Example: Revoke a certificate in a member account
+    #
+    #   # The certificate's private key was exposed.
+    #
+    #   resp = client.revoke_member_certificate({
+    #     certificate_arn: "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222", 
+    #     revocation_reason: "KEY_COMPROMISE", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     certificate_arn: "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222", 
+    #   }
+    #
+    # @example Example: Revoke a certificate that is already revoked
+    #
+    #   # ACM in the member account has already revoked the certificate.
+    #
+    #   resp = client.revoke_member_certificate({
+    #     certificate_arn: "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222", 
+    #     revocation_reason: "SUPERSEDED", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.revoke_member_certificate({
+    #     certificate_arn: "MemberCertificateArn", # required
+    #     revocation_reason: "UNSPECIFIED", # required, accepts UNSPECIFIED, KEY_COMPROMISE, CA_COMPROMISE, AFFILIATION_CHANGED, SUPERCEDED, SUPERSEDED, CESSATION_OF_OPERATION, CERTIFICATE_HOLD, REMOVE_FROM_CRL, PRIVILEGE_WITHDRAWN, A_A_COMPROMISE
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.certificate_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RevokeMemberCertificate AWS API Documentation
+    #
+    # @overload revoke_member_certificate(params = {})
+    # @param [Hash] params ({})
+    def revoke_member_certificate(params = {}, options = {})
+      req = build_request(:revoke_member_certificate, params)
+      req.send_request(options)
+    end
+
+    # Revokes a certificate that a private certificate authority (CA) in a
+    # member account of the caller's organization issued. AWS Private
+    # Certificate Authority (AWS Private CA) applies the rules of its
+    # RevokeCertificate operation, including which certificates it can
+    # revoke. For details, see RevokeCertificate in the AWS Private CA API
+    # Reference.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator, Certificate actions for organizations must be
+    # on, and the call must be made in the organization's home Region. For
+    # every check and error, see UpdateMemberCertificateAuthority.
+    #
+    # @option params [required, String] :certificate_authority_arn
+    #   The ARN of the certificate authority that issued the certificate.
+    #
+    # @option params [required, String] :certificate_serial
+    #   The serial number of the certificate to revoke.
+    #
+    # @option params [required, String] :revocation_reason
+    #   Why the certificate is revoked.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Revoke a certificate a member account's certificate authority issued
+    #
+    #   # The certificate authority in account 444455556666 issued a certificate whose private key was exposed.
+    #
+    #   resp = client.revoke_member_issued_certificate({
+    #     certificate_authority_arn: "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012", 
+    #     certificate_serial: "79:3f:0d:5b:6a:04:12:5e:2c:9c:fb:52:37:35:98:fe", 
+    #     revocation_reason: "KEY_COMPROMISE", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Example: Revoke a certificate that is already revoked
+    #
+    #   # AWS Private CA in the member account has already revoked the certificate.
+    #
+    #   resp = client.revoke_member_issued_certificate({
+    #     certificate_authority_arn: "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012", 
+    #     certificate_serial: "79:3f:0d:5b:6a:04:12:5e:2c:9c:fb:52:37:35:98:fe", 
+    #     revocation_reason: "SUPERSEDED", 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.revoke_member_issued_certificate({
+    #     certificate_authority_arn: "MemberCertificateAuthorityArn", # required
+    #     certificate_serial: "CertificateSerialNumber", # required
+    #     revocation_reason: "UNSPECIFIED", # required, accepts UNSPECIFIED, KEY_COMPROMISE, CERTIFICATE_AUTHORITY_COMPROMISE, AFFILIATION_CHANGED, SUPERSEDED, CESSATION_OF_OPERATION, PRIVILEGE_WITHDRAWN, A_A_COMPROMISE
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/RevokeMemberIssuedCertificate AWS API Documentation
+    #
+    # @overload revoke_member_issued_certificate(params = {})
+    # @param [Hash] params ({})
+    def revoke_member_issued_certificate(params = {}, options = {})
+      req = build_request(:revoke_member_issued_certificate, params)
       req.send_request(options)
     end
 
@@ -2555,6 +4652,7 @@ module Aws::ACM
     #           certificate_key_pair_origin: "AWS_MANAGED", # accepts AWS_MANAGED, ACME, CUSTOMER_PROVIDED
     #           acme_endpoint_arn: "Arn",
     #           acme_account_id: "AcmeAccountId",
+    #           root_hierarchy_type: "N2_AMAZON_MANAGED", # accepts N2_AMAZON_MANAGED, N2_SFG2_AMAZON_MANAGED
     #         },
     #       },
     #     },
@@ -2657,6 +4755,8 @@ module Aws::ACM
     #   resp.results[0].certificate_metadata.acm_certificate_metadata.certificate_key_pair_origin #=> String, one of "AWS_MANAGED", "ACME", "CUSTOMER_PROVIDED"
     #   resp.results[0].certificate_metadata.acm_certificate_metadata.acme_endpoint_arn #=> String
     #   resp.results[0].certificate_metadata.acm_certificate_metadata.acme_account_id #=> String
+    #   resp.results[0].certificate_metadata.acm_certificate_metadata.certificate_usage #=> String, one of "CLIENT_AND_SERVER_AUTH", "CLIENT_AUTH_ONLY"
+    #   resp.results[0].certificate_metadata.acm_certificate_metadata.root_hierarchy_type #=> String, one of "N2_AMAZON_MANAGED", "N2_SFG2_AMAZON_MANAGED"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/SearchCertificates AWS API Documentation
@@ -2665,6 +4765,244 @@ module Aws::ACM
     # @param [Hash] params ({})
     def search_certificates(params = {}, options = {})
       req = build_request(:search_certificates, params)
+      req.send_request(options)
+    end
+
+    # Searches Certificate inventory for organizations and returns one page
+    # of certificates, with the number that match. The certificate inventory
+    # is the set of certificates observed in the organization's accounts.
+    #
+    # Filter combines typed predicates with And, Or, and Not. Omit it to
+    # search every certificate. These limits apply:
+    #
+    # * An And or Or list holds 1 to 15 statements.
+    # * Statements nest at most 3 levels deep. Filter itself is level 1, and
+    #   each statement inside an And, Or, or Not is one level deeper. For
+    #   example, an And of Not statements that each hold a predicate is 3
+    #   levels deep.
+    # * A filter holds at most 20 predicates in total.
+    #
+    # Results are sorted by NotAfter, latest first, unless SortBy and
+    # SortOrder say otherwise. To read the next page, repeat the request
+    # with the NextToken from the previous response. Keep the same Filter,
+    # SortBy, and SortOrder. A NextToken from a search with a different
+    # Filter, SortBy, or SortOrder returns ValidationException.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator. If the caller's account is not in an
+    # organization, or the caller is neither of these accounts, the
+    # operation returns AccessDeniedException. The message names the unmet
+    # condition. Before the first PutInventoryConfiguration call, the
+    # operation returns ResourceNotFoundException. Until then, only the
+    # management account can call it; a delegated administrator receives
+    # AccessDeniedException.
+    #
+    # @option params [Types::InventoryFilterStatement] :filter
+    #   Which certificates to return. Omit it to return every certificate.
+    #
+    # @option params [String] :sort_by
+    #   The field to sort by. Defaults to NOT\_AFTER.
+    #
+    # @option params [String] :sort_order
+    #   The sort direction. Defaults to DESCENDING.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of certificates to return, 1 to 100. Defaults to
+    #   25.
+    #
+    # @option params [String] :next_token
+    #   The NextToken from the previous response, to read the next page.
+    #
+    # @return [Types::SearchInventoryOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::SearchInventoryOutput#certificates #certificates} => Array&lt;Types::InventoryCertificate&gt;
+    #   * {Types::SearchInventoryOutput#next_token #next_token} => String
+    #   * {Types::SearchInventoryOutput#total_count #total_count} => Integer
+    #   * {Types::SearchInventoryOutput#total_count_relation #total_count_relation} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Find certificates for a domain that expire soon
+    #
+    #   # Certificates for example.com and its subdomains that expire before December 1, 2026. Results are soonest first, one per
+    #   # page.
+    #
+    #   resp = client.search_inventory({
+    #     filter: {
+    #       and: [
+    #         {
+    #           filter: {
+    #             domain: {
+    #               match: "IN_DOMAIN", 
+    #               value: "example.com", 
+    #             }, 
+    #           }, 
+    #         }, 
+    #         {
+    #           filter: {
+    #             not_after: {
+    #               before: Time.parse(1796083200), 
+    #             }, 
+    #           }, 
+    #         }, 
+    #       ], 
+    #     }, 
+    #     max_results: 1, 
+    #     sort_by: "NOT_AFTER", 
+    #     sort_order: "ASCENDING", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     certificates: [
+    #       {
+    #         finding_counts: {
+    #           critical: 0, 
+    #           high: 1, 
+    #           informational: 0, 
+    #           low: 0, 
+    #           medium: 0, 
+    #         }, 
+    #         highest_finding_severity: "HIGH", 
+    #         identifier: "3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91", 
+    #         identity: {
+    #           has_additional_identifiers: false, 
+    #           identifiers: [
+    #             "www.example.com", 
+    #             "example.com", 
+    #           ], 
+    #           subject: "CN=www.example.com", 
+    #         }, 
+    #         material_type: "X509_CERTIFICATE", 
+    #         related_resource_count: 1, 
+    #         usage_count: 2, 
+    #         validity: {
+    #           not_after: Time.parse(1795132799), 
+    #           not_before: Time.parse(1763596800), 
+    #         }, 
+    #         x509_details: {
+    #           issuance_type: "AMAZON_ISSUED", 
+    #           issuer: "CN=Amazon RSA 2048 M03,O=Amazon,C=US", 
+    #           key_algorithm: "RSA_2048", 
+    #           key_size_bits: 2048, 
+    #           not_after: Time.parse(1795132799), 
+    #           not_before: Time.parse(1763596800), 
+    #           serial_number: "0a1b2c3d4e5f60718293a4b5c6d7e8f9", 
+    #           signature_algorithm: "SHA256WITHRSA", 
+    #           subject_alternative_names: [
+    #             "www.example.com", 
+    #             "example.com", 
+    #           ], 
+    #         }, 
+    #       }, 
+    #     ], 
+    #     next_token: "AAEXAMPLENextTokenSearch111111", 
+    #     total_count: 14, 
+    #     total_count_relation: "EXACT", 
+    #   }
+    #
+    # @example Example: Search before inventory is set up
+    #
+    #   # The organization has never called PutInventoryConfiguration.
+    #
+    #   resp = client.search_inventory({
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.search_inventory({
+    #     filter: {
+    #       and: [
+    #         {
+    #           # recursive InventoryFilterStatement
+    #         },
+    #       ],
+    #       or: [
+    #         {
+    #           # recursive InventoryFilterStatement
+    #         },
+    #       ],
+    #       not: {
+    #         # recursive InventoryFilterStatement
+    #       },
+    #       filter: {
+    #         identifier: "ContentHashIdentifier",
+    #         material_type: "X509_CERTIFICATE", # accepts X509_CERTIFICATE
+    #         account_id: "InventoryAccountId",
+    #         region: "InventoryRegion",
+    #         issuance_type: "AMAZON_ISSUED", # accepts AMAZON_ISSUED, PRIVATE_CA_ISSUED, IMPORTED, EXTERNAL, PRIVATE_CA_DIRECT
+    #         key_algorithm: "RSA_1024", # accepts RSA_1024, RSA_2048, RSA_3072, RSA_4096, EC_prime256v1, EC_secp384r1, EC_secp521r1, ED25519, ED448, OTHER
+    #         usage_status: "IN_USE", # accepts IN_USE, NOT_IN_USE
+    #         issuer: "InventoryIssuerDn",
+    #         domain: {
+    #           value: "InventoryDomainName", # required
+    #           match: "EQUALS", # required, accepts EQUALS, IN_DOMAIN, CONTAINS
+    #         },
+    #         not_after: {
+    #           after: Time.now,
+    #           before: Time.now,
+    #         },
+    #         related_resource_type: "ACM_CERTIFICATE", # accepts ACM_CERTIFICATE, PCA_CERTIFICATE, PCA_CERTIFICATE_AUTHORITY
+    #         highest_finding_severity: "CRITICAL", # accepts CRITICAL, HIGH, MEDIUM, LOW, INFORMATIONAL, HEALTHY, NOT_APPLICABLE, NOT_EVALUATED
+    #         acm_certificate_arn: {
+    #           value: "MemberCertificateArn", # required
+    #           match: "CURRENT", # required, accepts CURRENT, ANY
+    #         },
+    #         pca_certificate_arn: "PrivateCaCertificateArn",
+    #         pca_certificate_authority_arn: {
+    #           value: "InventoryCertificateAuthorityArn", # required
+    #           relationship: "ISSUED_BY", # required, accepts ISSUED_BY, CA_CERTIFICATE
+    #         },
+    #         issuer_words: "InventoryIssuerDn",
+    #         signature_algorithm: "InventorySignatureAlgorithm",
+    #       },
+    #     },
+    #     sort_by: "NOT_AFTER", # accepts NOT_AFTER, NOT_BEFORE, USAGE_COUNT, SUBJECT, HIGHEST_FINDING_SEVERITY
+    #     sort_order: "ASCENDING", # accepts ASCENDING, DESCENDING
+    #     max_results: 1,
+    #     next_token: "SearchInventoryInputNextTokenString",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.certificates #=> Array
+    #   resp.certificates[0].identifier #=> String
+    #   resp.certificates[0].material_type #=> String, one of "X509_CERTIFICATE"
+    #   resp.certificates[0].validity.not_before #=> Time
+    #   resp.certificates[0].validity.not_after #=> Time
+    #   resp.certificates[0].identity.subject #=> String
+    #   resp.certificates[0].identity.identifiers #=> Array
+    #   resp.certificates[0].identity.identifiers[0] #=> String
+    #   resp.certificates[0].identity.has_additional_identifiers #=> Boolean
+    #   resp.certificates[0].usage_count #=> Integer
+    #   resp.certificates[0].finding_counts.critical #=> Integer
+    #   resp.certificates[0].finding_counts.high #=> Integer
+    #   resp.certificates[0].finding_counts.medium #=> Integer
+    #   resp.certificates[0].finding_counts.low #=> Integer
+    #   resp.certificates[0].finding_counts.informational #=> Integer
+    #   resp.certificates[0].x509_details.issuer #=> String
+    #   resp.certificates[0].x509_details.serial_number #=> String
+    #   resp.certificates[0].x509_details.not_before #=> Time
+    #   resp.certificates[0].x509_details.not_after #=> Time
+    #   resp.certificates[0].x509_details.subject_alternative_names #=> Array
+    #   resp.certificates[0].x509_details.subject_alternative_names[0] #=> String
+    #   resp.certificates[0].x509_details.key_algorithm #=> String, one of "RSA_1024", "RSA_2048", "RSA_3072", "RSA_4096", "EC_prime256v1", "EC_secp384r1", "EC_secp521r1", "ED25519", "ED448", "OTHER"
+    #   resp.certificates[0].x509_details.issuance_type #=> String, one of "AMAZON_ISSUED", "PRIVATE_CA_ISSUED", "IMPORTED", "EXTERNAL", "PRIVATE_CA_DIRECT"
+    #   resp.certificates[0].x509_details.signature_algorithm #=> String
+    #   resp.certificates[0].x509_details.key_size_bits #=> Integer
+    #   resp.certificates[0].highest_finding_severity #=> String, one of "CRITICAL", "HIGH", "MEDIUM", "LOW", "INFORMATIONAL", "HEALTHY", "NOT_APPLICABLE", "NOT_EVALUATED"
+    #   resp.certificates[0].related_resource_count #=> Integer
+    #   resp.next_token #=> String
+    #   resp.total_count #=> Integer
+    #   resp.total_count_relation #=> String, one of "EXACT", "AT_LEAST"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/SearchInventory AWS API Documentation
+    #
+    # @overload search_inventory(params = {})
+    # @param [Hash] params ({})
+    def search_inventory(params = {}, options = {})
+      req = build_request(:search_inventory, params)
       req.send_request(options)
     end
 
@@ -2873,6 +5211,218 @@ module Aws::ACM
       req.send_request(options)
     end
 
+    # Updates the status or the revocation configuration of a private
+    # certificate authority (CA) in a member account of the caller's
+    # organization. AWS Private Certificate Authority (AWS Private CA)
+    # applies the rules of its UpdateCertificateAuthority operation,
+    # including which status changes and revocation settings it accepts. For
+    # details, see UpdateCertificateAuthority in the AWS Private CA API
+    # Reference.
+    #
+    # A parameter you omit is not sent to AWS Private CA, so that setting is
+    # unchanged. AWS Private CA writes CRLs to the Amazon S3 bucket named by
+    # S3BucketName in its own CrlConfiguration, which you set with AWS
+    # Private CA in the member account.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator. The operation acts in the member account and
+    # Region that the certificate authority ARN names. It returns
+    # AccessDeniedException in these cases, and, except where noted, the
+    # message names the unmet condition:
+    #
+    # * The caller's account is not in an organization, or the organization
+    #   is not active in AWS Certificate Manager.
+    # * The caller is neither the management account nor the delegated
+    #   administrator.
+    # * The certificate authority is in the caller's own account. Call the
+    #   AWS Private CA operation in that account instead.
+    # * The organization has no certificate inventory configuration.
+    # * Certificate actions for organizations are turned off. Certificate
+    #   actions are the operations that act on certificates and certificate
+    #   authorities in member accounts. Turn them on with
+    #   LifecycleManagement in PutInventoryConfiguration.
+    # * The certificate authority's Region is outside the RegionalScope of
+    #   the configuration.
+    # * The certificate authority's account is not an active member of the
+    #   organization, or is outside the AccountScope of the configuration.
+    # * The Regions enabled for the certificate authority's account are not
+    #   recorded yet.
+    # * AWS Certificate Manager is not authorized to act in the certificate
+    #   authority's account, because the account is not in the organization
+    #   or access setup there has not finished.
+    #
+    # If member operations are not available in the Region you call, the
+    # operation returns AccessDeniedException with the message Unauthorized,
+    # before any of the checks above. An ARN that is malformed, does not
+    # name an AWS Private CA certificate authority, is in another partition,
+    # or names an unknown Region also returns AccessDeniedException with the
+    # message Unauthorized. A call outside the organization's home Region
+    # returns ResourceNotFoundException, and the message names the home
+    # Region. A certificate authority ARN whose Region is not enabled for
+    # its account, or where AWS Private CA is not available, returns
+    # ValidationException. A certificate authority ARN that is too long for
+    # the operation to act on, even within the length limit of
+    # CertificateAuthorityArn, also returns ValidationException.
+    #
+    # Errors that AWS Private CA returns in the member account are returned
+    # as these errors:
+    #
+    # * ResourceNotFoundException: AWS Private CA did not find the
+    #   certificate authority.
+    # * ConflictException: AWS Private CA reports a conflict, such as a
+    #   certificate authority state that does not allow the change.
+    # * ValidationException: AWS Private CA rejects the request, or reports
+    #   that a quota is reached.
+    # * ThrottlingException: AWS Private CA throttles the call.
+    #
+    # Any other error returns InternalServerException.
+    #
+    # @option params [required, String] :certificate_authority_arn
+    #   The ARN of the certificate authority to update.
+    #
+    # @option params [String] :status
+    #   The status to set. If you omit it, the status is unchanged. AWS
+    #   Private Certificate Authority (AWS Private CA) decides which values it
+    #   accepts; see UpdateCertificateAuthority in the AWS Private CA API
+    #   Reference.
+    #
+    # @option params [Types::PrivateCaRevocationConfiguration] :revocation_configuration
+    #   The revocation configuration to set. If you omit it, the configuration
+    #   is unchanged.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Disable a certificate authority in a member account
+    #
+    #   # The delegated administrator stops the certificate authority in account 444455556666 from issuing certificates.
+    #
+    #   resp = client.update_member_certificate_authority({
+    #     certificate_authority_arn: "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012", 
+    #     status: "DISABLED", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Example: Update a certificate authority that does not exist
+    #
+    #   # AWS Private CA in the member account has no certificate authority with this ARN.
+    #
+    #   resp = client.update_member_certificate_authority({
+    #     certificate_authority_arn: "arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012", 
+    #     revocation_configuration: {
+    #       ocsp_configuration: {
+    #         enabled: true, 
+    #       }, 
+    #     }, 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_member_certificate_authority({
+    #     certificate_authority_arn: "MemberCertificateAuthorityArn", # required
+    #     status: "CREATING", # accepts CREATING, PENDING_CERTIFICATE, ACTIVE, DELETED, DISABLED, EXPIRED, FAILED
+    #     revocation_configuration: {
+    #       crl_configuration: {
+    #         enabled: false, # required
+    #         expiration_in_days: 1,
+    #         custom_cname: "PrivateCaCrlConfigurationCustomCnameString",
+    #         s3_object_acl: "PUBLIC_READ", # accepts PUBLIC_READ, BUCKET_OWNER_FULL_CONTROL
+    #         crl_distribution_point_extension_configuration: {
+    #           omit_extension: false, # required
+    #         },
+    #         crl_type: "COMPLETE", # accepts COMPLETE, PARTITIONED
+    #         custom_path: "PrivateCaCrlConfigurationCustomPathString",
+    #       },
+    #       ocsp_configuration: {
+    #         enabled: false, # required
+    #         ocsp_custom_cname: "PrivateCaOcspConfigurationOcspCustomCnameString",
+    #       },
+    #     },
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/UpdateMemberCertificateAuthority AWS API Documentation
+    #
+    # @overload update_member_certificate_authority(params = {})
+    # @param [Hash] params ({})
+    def update_member_certificate_authority(params = {}, options = {})
+      req = build_request(:update_member_certificate_authority, params)
+      req.send_request(options)
+    end
+
+    # Updates the options of an AWS Certificate Manager (ACM) certificate in
+    # a member account of the caller's organization. ACM applies the rules
+    # of its UpdateCertificateOptions operation, including which options can
+    # change after a certificate is created. For details, see
+    # UpdateCertificateOptions in the AWS Certificate Manager API Reference.
+    #
+    # An option you omit is not sent to ACM, so it is unchanged. A request
+    # that sets neither Export nor ValidationMethod returns
+    # ValidationException.
+    #
+    # The caller must be the organization's management account or its
+    # delegated administrator, Certificate actions for organizations must be
+    # on, and the call must be made in the organization's home Region. For
+    # every check and error, see RenewMemberCertificate.
+    #
+    # @option params [required, String] :certificate_arn
+    #   The ARN of the certificate to update.
+    #
+    # @option params [required, Types::AcmCertificateOptions] :options
+    #   The options to set. Set at least one. An option you omit is not sent
+    #   to ACM, so it is unchanged.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Move a certificate in a member account to DNS validation
+    #
+    #   # The certificate in account 444455556666 uses email validation, and the delegated administrator moves it to DNS
+    #   # validation.
+    #
+    #   resp = client.update_member_certificate_options({
+    #     certificate_arn: "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222", 
+    #     options: {
+    #       validation_method: "DNS", 
+    #     }, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Example: Update the options of a certificate that does not exist
+    #
+    #   # ACM in the member account has no certificate with this ARN.
+    #
+    #   resp = client.update_member_certificate_options({
+    #     certificate_arn: "arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222", 
+    #     options: {
+    #       validation_method: "DNS", 
+    #     }, 
+    #   })
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_member_certificate_options({
+    #     certificate_arn: "MemberCertificateArn", # required
+    #     options: { # required
+    #       export: "ENABLED", # accepts ENABLED, DISABLED
+    #       validation_method: "EMAIL", # accepts EMAIL, DNS, HTTP
+    #     },
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-2015-12-08/UpdateMemberCertificateOptions AWS API Documentation
+    #
+    # @overload update_member_certificate_options(params = {})
+    # @param [Hash] params ({})
+    def update_member_certificate_options(params = {}, options = {})
+      req = build_request(:update_member_certificate_options, params)
+      req.send_request(options)
+    end
+
     # @!endgroup
 
     # @param params ({})
@@ -2891,7 +5441,7 @@ module Aws::ACM
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-acm'
-      context[:gem_version] = '1.121.0'
+      context[:gem_version] = '1.126.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -153,6 +153,648 @@ module Aws::PartnerCentralAccount
     #
     class AssociateAwsTrainingCertificationEmailDomainResponse < Aws::EmptyStructure; end
 
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the business plan item to link.
+    #   @return [String]
+    #
+    # @!attribute [rw] association_resource_identifier
+    #   The Amazon Resource Name (ARN) of the opportunity or campaign to
+    #   link to the item. Its catalog must match `Catalog`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/AssociateBusinessPlanRequest AWS API Documentation
+    #
+    class AssociateBusinessPlanRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :plan_item_id,
+      :association_resource_identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/AssociateBusinessPlanResponse AWS API Documentation
+    #
+    class AssociateBusinessPlanResponse < Aws::EmptyStructure; end
+
+    # Contains information about an association between a business plan item
+    # and an opportunity or a campaign.
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_id
+    #   The ID of the business plan that contains the item.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the business plan item that the association links.
+    #   @return [String]
+    #
+    # @!attribute [rw] association_resource_arn
+    #   The Amazon Resource Name (ARN) of the associated opportunity or
+    #   campaign.
+    #   @return [String]
+    #
+    # @!attribute [rw] associated_at
+    #   The date and time of the first association between the item and the
+    #   resource, in ISO 8601 format (UTC). Associating them again doesn't
+    #   change this value.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/AssociationSummary AWS API Documentation
+    #
+    class AssociationSummary < Struct.new(
+      :catalog,
+      :plan_id,
+      :plan_item_id,
+      :association_resource_arn,
+      :associated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about an attachment in a business plan.
+    #
+    # @!attribute [rw] file_name
+    #   The file name of the attachment, which identifies it in the plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] source
+    #   Indicates who added the attachment: you (`PARTNER`) or AWS (`AWS`).
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the business plan item that the attachment relates to. The
+    #   response doesn't include this field if the attachment relates to
+    #   the whole plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] size_bytes
+    #   The size of the file, in bytes.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] content_type
+    #   The media type of the file, detected when the file was scanned.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the attachment was added or last replaced, in
+    #   ISO 8601 format (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/AttachmentDetail AWS API Documentation
+    #
+    class AttachmentDetail < Struct.new(
+      :file_name,
+      :source,
+      :plan_item_id,
+      :size_bytes,
+      :content_type,
+      :created_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains summary information about an attachment in a business plan.
+    # When you list attachments, each summary includes the ID, ARN, and
+    # catalog of the business plan. When you delete an attachment, the
+    # summary omits them.
+    #
+    # @!attribute [rw] plan_id
+    #   The ID of the business plan that contains the attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_arn
+    #   The Amazon Resource Name (ARN) of the business plan that contains
+    #   the attachment.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] file_name
+    #   The file name of the attachment, which identifies it in the plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] source
+    #   Indicates who added the attachment: you (`PARTNER`) or AWS (`AWS`).
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the business plan item that the attachment relates to. The
+    #   response doesn't include this field if the attachment relates to
+    #   the whole plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] size_bytes
+    #   The size of the file, in bytes.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] content_type
+    #   The media type of the file, detected when the file was scanned.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the attachment was added or last replaced, in
+    #   ISO 8601 format (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/AttachmentSummary AWS API Documentation
+    #
+    class AttachmentSummary < Struct.new(
+      :plan_id,
+      :plan_arn,
+      :catalog,
+      :file_name,
+      :source,
+      :plan_item_id,
+      :size_bytes,
+      :content_type,
+      :created_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about an attachment import task.
+    #
+    # @!attribute [rw] id
+    #   The ID of the business plan to attach the file to. The task's own
+    #   ID is `TaskId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan. Tasks don't
+    #   have ARNs.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   The ID of the attachment import task.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the attachment import task. An import task has one of
+    #   the following statuses:
+    #
+    #   * `IN_PROGRESS` - The file isn't attached yet.
+    #
+    #   * `SUCCEEDED` - The file passed the malware and file type checks and
+    #     is attached.
+    #
+    #   * `FAILED` - AWS Partner Central rejected the file, couldn't read
+    #     it, or couldn't finish checking it in time. `ErrorDetailList`
+    #     gives each reason. To try again, start a new attachment import
+    #     task.
+    #
+    #   * `CANCELED` - Attachment import tasks don't use this status.
+    #   @return [String]
+    #
+    # @!attribute [rw] file_name
+    #   The file name of the attachment, taken from the last segment of the
+    #   `FileUrl` path.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the business plan item that the attachment relates to. The
+    #   response includes this field only if you provided one when you
+    #   started the task.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the task started, in ISO 8601 format (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] ended_at
+    #   The date and time when the task finished, in ISO 8601 format (UTC).
+    #   The response doesn't include this field while the task is
+    #   `IN_PROGRESS`.
+    #   @return [Time]
+    #
+    # @!attribute [rw] error_detail_list
+    #   The reasons that the task failed. The response includes this field
+    #   only when `Status` is `FAILED`.
+    #   @return [Array<Types::BusinessPlanErrorDetail>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/BusinessPlanAttachmentImportTask AWS API Documentation
+    #
+    class BusinessPlanAttachmentImportTask < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :task_id,
+      :status,
+      :file_name,
+      :plan_item_id,
+      :started_at,
+      :ended_at,
+      :error_detail_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about why a task failed.
+    #
+    # @!attribute [rw] reason
+    #   The reason code for the failure.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the request field that caused the failure, such as
+    #   `FileUrl`. The response doesn't include this field if the failure
+    #   isn't about one field.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A description of the failure.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/BusinessPlanErrorDetail AWS API Documentation
+    #
+    class BusinessPlanErrorDetail < Struct.new(
+      :reason,
+      :name,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about a change to one attribute, recorded in the
+    # change history of a business plan.
+    #
+    # @!attribute [rw] attribute_name
+    #   The name of the attribute that changed. Fields in an item's
+    #   `Detail` start with `Detail.`, for example `Detail.Priority`.
+    #   @return [String]
+    #
+    # @!attribute [rw] old_value
+    #   The value before the change. The response doesn't include this
+    #   field if the entry records a creation, or if the attribute had no
+    #   value.
+    #   @return [Hash,Array,String,Numeric,Boolean]
+    #
+    # @!attribute [rw] new_value
+    #   The value after the change. The response doesn't include this field
+    #   if the change removed the value.
+    #   @return [Hash,Array,String,Numeric,Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/BusinessPlanHistoryAttributeChange AWS API Documentation
+    #
+    class BusinessPlanHistoryAttributeChange < Struct.new(
+      :attribute_name,
+      :old_value,
+      :new_value)
+      SENSITIVE = [:old_value, :new_value]
+      include Aws::Structure
+    end
+
+    # Contains information about one change to a business plan or to one of
+    # its items. The entry lists the attributes that the change modified.
+    #
+    # @!attribute [rw] id
+    #   The ID of the history entry.
+    #   @return [String]
+    #
+    # @!attribute [rw] scope
+    #   Indicates whether the entry records a change to the plan (`PLAN`) or
+    #   to one of its items (`ITEM`).
+    #   @return [String]
+    #
+    # @!attribute [rw] action
+    #   The kind of change: `CREATE`, `UPDATE`, or `DELETE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_id
+    #   The ID of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_arn
+    #   The Amazon Resource Name (ARN) of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the item that changed. The response includes this field
+    #   only when `Scope` is `ITEM`.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the item that changed. The response includes this field
+    #   only when `Scope` is `ITEM`.
+    #   @return [String]
+    #
+    # @!attribute [rw] changed_by
+    #   Indicates who made the change: you (`PARTNER`) or AWS (`AWS`).
+    #   @return [String]
+    #
+    # @!attribute [rw] changed_at
+    #   The date and time when the change was made, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] changes
+    #   The attributes that the change modified. An `UPDATE` entry lists
+    #   only the attributes whose values changed.
+    #   @return [Array<Types::BusinessPlanHistoryAttributeChange>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/BusinessPlanHistoryEntry AWS API Documentation
+    #
+    class BusinessPlanHistoryEntry < Struct.new(
+      :id,
+      :scope,
+      :action,
+      :plan_id,
+      :plan_arn,
+      :plan_item_id,
+      :catalog,
+      :type,
+      :changed_by,
+      :changed_at,
+      :changes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains summary information about a business plan item.
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the item.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_id
+    #   The ID of the business plan that contains the item.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_arn
+    #   The Amazon Resource Name (ARN) of the business plan that contains
+    #   the item.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the item. An item has one of the following types:
+    #
+    #   * `GOAL` - A revenue objective for the plan year, with a target.
+    #
+    #   * `KPI` - A key performance indicator (KPI) that measures one of the
+    #     predefined business plan metrics.
+    #
+    #   * `INITIATIVE` - A program that you run during the plan year.
+    #
+    #   * `ACTIVITY` - A task in an initiative.
+    #
+    #   * `PARTNERSHIP_GOAL` - A partnership goal from a business plan that
+    #     AWS migrated to AWS Partner Central. You can't create items of
+    #     this type.
+    #
+    #   * `STRATEGIC_GOAL` - A strategic goal from a business plan that AWS
+    #     migrated to AWS Partner Central. You can't create items of this
+    #     type.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name that you give a business plan item.
+    #   @return [String]
+    #
+    # @!attribute [rw] display_name
+    #   The name of the item, taken from its `Detail`: the metric name of a
+    #   goal or key performance indicator (KPI), or the name of an
+    #   initiative or activity. The response doesn't include this field if
+    #   the `Detail` doesn't include one.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   The person in your organization who owns the item. The response
+    #   doesn't include this field if the item has no owner.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The progress status of the item. An item has one of the following
+    #   statuses:
+    #
+    #   * `NOT_STARTED` - Work on the item hasn't started.
+    #
+    #   * `ON_TRACK` - The item is on track.
+    #
+    #   * `AT_RISK` - The item is at risk.
+    #
+    #   * `DROPPED` - You stopped working on the item. You can change the
+    #     status again later.
+    #
+    #   * `COMPLETED` - The item is complete.
+    #
+    #   * `MISSED` - The item didn't meet its target. Applies only to
+    #     `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+    #
+    #   * `NOT_COMPLETE` - The item wasn't completed. Applies only to
+    #     `INITIATIVE` and `ACTIVITY` items.
+    #
+    #   You set `Status`. For goals and key performance indicators (KPIs),
+    #   AWS Partner Central also reports whether the item met its target in
+    #   `CompletionStatus`.
+    #   @return [String]
+    #
+    # @!attribute [rw] stage
+    #   The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or
+    #   `ONBOARD`.
+    #   @return [String]
+    #
+    # @!attribute [rw] location
+    #   The location of the item. The response doesn't include this field
+    #   if the item has the plan's location.
+    #   @return [String]
+    #
+    # @!attribute [rw] parent_item_id
+    #   For an activity, the ID of the initiative that contains it. The
+    #   response doesn't include this field for other item types.
+    #   @return [String]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the item was last updated, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/BusinessPlanItemSummary AWS API Documentation
+    #
+    class BusinessPlanItemSummary < Struct.new(
+      :plan_item_id,
+      :plan_id,
+      :plan_arn,
+      :catalog,
+      :type,
+      :name,
+      :display_name,
+      :owner,
+      :status,
+      :stage,
+      :location,
+      :parent_item_id,
+      :updated_at)
+      SENSITIVE = [:owner]
+      include Aws::Structure
+    end
+
+    # Contains information about a submission task.
+    #
+    # @!attribute [rw] id
+    #   The ID of the business plan that the task submitted. The task's own
+    #   ID is `TaskId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan. Tasks don't
+    #   have ARNs.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   The ID of the submission task.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the submission task, which is separate from the
+    #   plan's status. A submission task has one of the following statuses:
+    #
+    #   * `IN_PROGRESS` - AWS is reviewing the plan.
+    #
+    #   * `SUCCEEDED` - AWS approved the plan, and the plan is `ACTIVE`.
+    #
+    #   * `FAILED` - AWS asked for changes, or AWS Partner Central couldn't
+    #     process the submission. The plan is back in `DRAFT` status.
+    #
+    #   * `CANCELED` - `CancelBusinessPlanSubmissionTask` or
+    #     `CancelBusinessPlan` canceled the submission.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the plan was submitted, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] ended_at
+    #   The date and time when the task finished, in ISO 8601 format (UTC).
+    #   The response doesn't include this field while the task is
+    #   `IN_PROGRESS`.
+    #   @return [Time]
+    #
+    # @!attribute [rw] error_detail_list
+    #   The reason that the task failed. The response includes this field
+    #   only when `Status` is `FAILED`. If the reason is `REWORK_NEEDED`,
+    #   AWS asked for changes: update the plan and submit it again. If the
+    #   reason is `INTERNAL_PROCESSING_ERROR`, AWS Partner Central couldn't
+    #   process the submission: submit the plan again.
+    #   @return [Array<Types::BusinessPlanErrorDetail>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/BusinessPlanSubmissionTask AWS API Documentation
+    #
+    class BusinessPlanSubmissionTask < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :task_id,
+      :status,
+      :started_at,
+      :ended_at,
+      :error_detail_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains summary information about a business plan.
+    #
+    # @!attribute [rw] id
+    #   The ID of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] location
+    #   The location that the business plan covers.
+    #   @return [String]
+    #
+    # @!attribute [rw] ended_at
+    #   The end date of the business plan. Its UTC calendar year is the plan
+    #   year.
+    #   @return [Time]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the business plan was created, in ISO 8601
+    #   format (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the business plan was last updated, in ISO
+    #   8601 format (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/BusinessPlanSummary AWS API Documentation
+    #
+    class BusinessPlanSummary < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :name,
+      :status,
+      :location,
+      :ended_at,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains information about a business rule validation error that
     # occurred during an operation.
     #
@@ -236,6 +878,237 @@ module Aws::PartnerCentralAccount
       :business_verification_details,
       :completion_url,
       :completion_url_expires_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same token and the same parameters, the operation
+    #   doesn't make the change again and returns the result of the first
+    #   request. If you use the same token with different parameters, the
+    #   operation returns a `ConflictException`. If you use an AWS SDK and
+    #   don't provide a token, the SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelBusinessPlanRequest AWS API Documentation
+    #
+    class CancelBusinessPlanRequest < Struct.new(
+      :catalog,
+      :identifier,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] ended_at
+    #   The end date of the business plan. Its UTC calendar year is the plan
+    #   year.
+    #   @return [Time]
+    #
+    # @!attribute [rw] location
+    #   The location that the business plan covers. Locations have four
+    #   levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a
+    #   sub-region such as `CANADA_SUB_REGION`, and a country, as an ISO
+    #   3166-1 alpha-2 code such as `CA`. Each level contains the levels
+    #   below it.
+    #   @return [String]
+    #
+    # @!attribute [rw] analysis_document
+    #   The narrative of the business plan, as Markdown text.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the business plan. A plan has one of the following
+    #   statuses:
+    #
+    #   * `DRAFT` - A new plan, or a plan that AWS asked you to change.
+    #
+    #   * `IN_REVIEW` - You submitted the plan, and AWS is reviewing it.
+    #
+    #   * `ACTIVE` - AWS approved the plan.
+    #
+    #   * `CANCELED` - You or AWS canceled the plan. This status is final.
+    #
+    #   * `COMPLETED` - The plan's end date passed while the plan was
+    #     `ACTIVE`. This status is final.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the business plan was created, in ISO 8601
+    #   format (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the business plan was last updated, in ISO
+    #   8601 format (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelBusinessPlanResponse AWS API Documentation
+    #
+    class CancelBusinessPlanResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :name,
+      :ended_at,
+      :location,
+      :analysis_document,
+      :status,
+      :created_at,
+      :updated_at)
+      SENSITIVE = [:analysis_document]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same token and the same parameters, the operation
+    #   doesn't make the change again and returns the result of the first
+    #   request. If you use the same token with different parameters, the
+    #   operation returns a `ConflictException`. If you use an AWS SDK and
+    #   don't provide a token, the SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   The ID of the submission task to cancel. It must be the plan's most
+    #   recent submission task, and its status must be `IN_PROGRESS`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelBusinessPlanSubmissionTaskRequest AWS API Documentation
+    #
+    class CancelBusinessPlanSubmissionTaskRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :client_token,
+      :task_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan that the task submitted. The task's own
+    #   ID is `TaskId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan. Tasks don't
+    #   have ARNs.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   The ID of the submission task.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the submission task, which is separate from the
+    #   plan's status. A submission task has one of the following statuses:
+    #
+    #   * `IN_PROGRESS` - AWS is reviewing the plan.
+    #
+    #   * `SUCCEEDED` - AWS approved the plan, and the plan is `ACTIVE`.
+    #
+    #   * `FAILED` - AWS asked for changes, or AWS Partner Central couldn't
+    #     process the submission. The plan is back in `DRAFT` status.
+    #
+    #   * `CANCELED` - `CancelBusinessPlanSubmissionTask` or
+    #     `CancelBusinessPlan` canceled the submission.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the plan was submitted, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] ended_at
+    #   The date and time when the task finished, in ISO 8601 format (UTC).
+    #   The response doesn't include this field while the task is
+    #   `IN_PROGRESS`.
+    #   @return [Time]
+    #
+    # @!attribute [rw] error_detail_list
+    #   The reason that the task failed. The response includes this field
+    #   only when `Status` is `FAILED`. If the reason is `REWORK_NEEDED`,
+    #   AWS asked for changes: update the plan and submit it again. If the
+    #   reason is `INTERNAL_PROCESSING_ERROR`, AWS Partner Central couldn't
+    #   process the submission: submit the plan again.
+    #   @return [Array<Types::BusinessPlanErrorDetail>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CancelBusinessPlanSubmissionTaskResponse AWS API Documentation
+    #
+    class CancelBusinessPlanSubmissionTaskResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :task_id,
+      :status,
+      :started_at,
+      :ended_at,
+      :error_detail_list)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -744,6 +1617,464 @@ module Aws::PartnerCentralAccount
     end
 
     # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the item. You can create items of the following types:
+    #
+    #   * `GOAL` - A revenue objective for the plan year, with a target.
+    #
+    #   * `KPI` - A key performance indicator (KPI) that measures one of the
+    #     predefined business plan metrics.
+    #
+    #   * `INITIATIVE` - A program that you run during the plan year.
+    #
+    #   * `ACTIVITY` - A task in an initiative.
+    #
+    #   You can't create `PARTNERSHIP_GOAL` or `STRATEGIC_GOAL` items.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name that you give the item. Required when you create or update
+    #   an item of any type. When you update an item, the name that you
+    #   provide replaces the current name.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The progress status of the item. If you don't provide a status when
+    #   you create an item, the status is `NOT_STARTED`. You can use the
+    #   following statuses:
+    #
+    #   * `NOT_STARTED` - Work on the item hasn't started.
+    #
+    #   * `ON_TRACK` - The item is on track.
+    #
+    #   * `AT_RISK` - The item is at risk.
+    #
+    #   * `DROPPED` - You stopped working on the item. You can change the
+    #     status again later.
+    #
+    #   * `COMPLETED` - The item is complete.
+    #
+    #   * `MISSED` - The item didn't meet its target. Applies only to
+    #     `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+    #
+    #   * `NOT_COMPLETE` - The item wasn't completed. Applies only to
+    #     `INITIATIVE` and `ACTIVITY` items.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   The person in your organization who owns the item. If you don't
+    #   provide an owner when you create an item, the item has no owner.
+    #   When you update an item, the owner doesn't change if you don't
+    #   provide one.
+    #   @return [String]
+    #
+    # @!attribute [rw] location
+    #   The location of the item. Locations have four levels: `GLOBAL`, a
+    #   geographic region such as `NORTH_AMERICA`, a sub-region such as
+    #   `CANADA_SUB_REGION`, and a country, as an ISO 3166-1 alpha-2 code
+    #   such as `CA`. Each level contains the levels below it. The item's
+    #   location must be the same as, or within, the location of the plan
+    #   and of the item's parent initiative. For example, in a plan whose
+    #   location is `NORTH_AMERICA`, an item can use `NORTH_AMERICA`,
+    #   `CANADA_SUB_REGION`, or `CA`, but not `GLOBAL` or `EUROPE_NORTH`. If
+    #   you don't provide a location when you create an item, the item has
+    #   the plan's location.
+    #   @return [String]
+    #
+    # @!attribute [rw] stage
+    #   The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or
+    #   `ONBOARD`. If an activity's stage is `MARKET`, its `Detail` must
+    #   follow the `MARKETING_ACTIVITY` entry of the plan's item schema.
+    #   @return [String]
+    #
+    # @!attribute [rw] due_at
+    #   The date and time when the item is due, in ISO 8601 format (UTC).
+    #   Applies only to initiatives and activities. After you set a due
+    #   date, you can change it but not remove it.
+    #   @return [Time]
+    #
+    # @!attribute [rw] parent_item_id
+    #   The ID of the initiative that contains the activity. The initiative
+    #   must be in the same plan. Required for activities and not allowed
+    #   for other item types.
+    #   @return [String]
+    #
+    # @!attribute [rw] contributes_to_item_ids
+    #   The IDs of the goals and key performance indicators (KPIs) in the
+    #   same plan that the item contributes to. Applies only to initiatives
+    #   and activities. You can list up to 10 goals and 10 KPIs.
+    #
+    #   When you update an item, the list that you provide replaces the
+    #   current list, and an empty list removes all contribution links. If
+    #   you send two updates to the same item at the same time, the update
+    #   that AWS Partner Central processes last takes effect.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] keywords
+    #   Keywords for the item, up to 20. When you update an item, the list
+    #   that you provide replaces the current list, and an empty list
+    #   removes all keywords.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] detail
+    #   The content of the item, as a JSON document that follows the plan's
+    #   item schema. Its structure depends on the item's `Type` and, for an
+    #   activity, its `Stage`. To get the schema, call
+    #   `GetBusinessPlanItemSchema`.
+    #   @return [Hash,Array,String,Numeric,Boolean]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same token and the same parameters, the operation
+    #   doesn't make the change again and returns the result of the first
+    #   request. If you use the same token with different parameters, the
+    #   operation returns a `ConflictException`. If you use an AWS SDK and
+    #   don't provide a token, the SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateBusinessPlanItemRequest AWS API Documentation
+    #
+    class CreateBusinessPlanItemRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :type,
+      :name,
+      :status,
+      :owner,
+      :location,
+      :stage,
+      :due_at,
+      :parent_item_id,
+      :contributes_to_item_ids,
+      :keywords,
+      :detail,
+      :client_token)
+      SENSITIVE = [:owner, :detail]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] plan_id
+    #   The ID of the business plan that contains the item.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_arn
+    #   The Amazon Resource Name (ARN) of the business plan that contains
+    #   the item. Items don't have ARNs.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the item.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the item. An item has one of the following types:
+    #
+    #   * `GOAL` - A revenue objective for the plan year, with a target.
+    #
+    #   * `KPI` - A key performance indicator (KPI) that measures one of the
+    #     predefined business plan metrics.
+    #
+    #   * `INITIATIVE` - A program that you run during the plan year.
+    #
+    #   * `ACTIVITY` - A task in an initiative.
+    #
+    #   * `PARTNERSHIP_GOAL` - A partnership goal from a business plan that
+    #     AWS migrated to AWS Partner Central. You can't create items of
+    #     this type.
+    #
+    #   * `STRATEGIC_GOAL` - A strategic goal from a business plan that AWS
+    #     migrated to AWS Partner Central. You can't create items of this
+    #     type.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name that you give a business plan item.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   The person in your organization who owns the item. The response
+    #   doesn't include this field if the item has no owner.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The progress status of the item. An item has one of the following
+    #   statuses:
+    #
+    #   * `NOT_STARTED` - Work on the item hasn't started.
+    #
+    #   * `ON_TRACK` - The item is on track.
+    #
+    #   * `AT_RISK` - The item is at risk.
+    #
+    #   * `DROPPED` - You stopped working on the item. You can change the
+    #     status again later.
+    #
+    #   * `COMPLETED` - The item is complete.
+    #
+    #   * `MISSED` - The item didn't meet its target. Applies only to
+    #     `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+    #
+    #   * `NOT_COMPLETE` - The item wasn't completed. Applies only to
+    #     `INITIATIVE` and `ACTIVITY` items.
+    #
+    #   You set `Status`. For goals and key performance indicators (KPIs),
+    #   AWS Partner Central also reports whether the item met its target in
+    #   `CompletionStatus`.
+    #   @return [String]
+    #
+    # @!attribute [rw] completion_status
+    #   Indicates whether a goal or key performance indicator (KPI) met its
+    #   target: `COMPLETED` or `DID_NOT_MEET`. AWS Partner Central sets this
+    #   value from the item's results, and you can't change it. The
+    #   response doesn't include this field for other item types, or until
+    #   the outcome is known.
+    #   @return [String]
+    #
+    # @!attribute [rw] stage
+    #   The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or
+    #   `ONBOARD`.
+    #   @return [String]
+    #
+    # @!attribute [rw] due_at
+    #   The date and time when the initiative or activity is due, in ISO
+    #   8601 format (UTC). The response doesn't include this field for
+    #   other item types, or if no due date is set.
+    #   @return [Time]
+    #
+    # @!attribute [rw] location
+    #   The location of the item. If the response doesn't include this
+    #   field, the item has the plan's location.
+    #   @return [String]
+    #
+    # @!attribute [rw] parent_item_id
+    #   For an activity, the ID of the initiative that contains it. The
+    #   response doesn't include this field for other item types.
+    #   @return [String]
+    #
+    # @!attribute [rw] contributes_to_item_ids
+    #   For an initiative or activity, the IDs of the goals and key
+    #   performance indicators (KPIs) that it contributes to. The response
+    #   doesn't include this field for other item types, or if the item has
+    #   no contribution links.
+    #
+    #   To get the types and names of these items, call
+    #   `ListBusinessPlanItems` with `ContributionByItemId` set to this
+    #   item's ID.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] keywords
+    #   The keywords of the item.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] detail
+    #   The content of the item, as a JSON document that follows the plan's
+    #   item schema. Its structure depends on the item's `Type` and, for an
+    #   activity, its `Stage`.
+    #   @return [Hash,Array,String,Numeric,Boolean]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the item was created, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the item was last updated, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateBusinessPlanItemResponse AWS API Documentation
+    #
+    class CreateBusinessPlanItemResponse < Struct.new(
+      :plan_id,
+      :plan_arn,
+      :plan_item_id,
+      :catalog,
+      :type,
+      :name,
+      :owner,
+      :status,
+      :completion_status,
+      :stage,
+      :due_at,
+      :location,
+      :parent_item_id,
+      :contributes_to_item_ids,
+      :keywords,
+      :detail,
+      :created_at,
+      :updated_at)
+      SENSITIVE = [:owner, :detail]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog to create the business plan in. Use one of the following
+    #   values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same token and the same parameters, the operation
+    #   doesn't make the change again and returns the result of the first
+    #   request. If you use the same token with different parameters, the
+    #   operation returns a `ConflictException`. If you use an AWS SDK and
+    #   don't provide a token, the SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the business plan. It must be unique among your business
+    #   plans in the catalog, including canceled and completed plans.
+    #   @return [String]
+    #
+    # @!attribute [rw] ended_at
+    #   The end date of the business plan. You must provide this value. Its
+    #   UTC calendar year is the plan year, which must be the current year
+    #   or the next year.
+    #   @return [Time]
+    #
+    # @!attribute [rw] location
+    #   The location that the business plan covers. Locations have four
+    #   levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a
+    #   sub-region such as `CANADA_SUB_REGION`, and a country, as an ISO
+    #   3166-1 alpha-2 code such as `CA`. Each level contains the levels
+    #   below it.
+    #   @return [String]
+    #
+    # @!attribute [rw] analysis_document
+    #   The narrative of the business plan, as Markdown text. If you don't
+    #   provide it, the plan starts with a narrative template.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   The tags to add to the business plan. Business plan responses don't
+    #   include tags. To get a plan's tags, call `ListTagsForResource`.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateBusinessPlanRequest AWS API Documentation
+    #
+    class CreateBusinessPlanRequest < Struct.new(
+      :catalog,
+      :client_token,
+      :name,
+      :ended_at,
+      :location,
+      :analysis_document,
+      :tags)
+      SENSITIVE = [:analysis_document]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] ended_at
+    #   The end date of the business plan. Its UTC calendar year is the plan
+    #   year.
+    #   @return [Time]
+    #
+    # @!attribute [rw] location
+    #   The location that the business plan covers. Locations have four
+    #   levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a
+    #   sub-region such as `CANADA_SUB_REGION`, and a country, as an ISO
+    #   3166-1 alpha-2 code such as `CA`. Each level contains the levels
+    #   below it.
+    #   @return [String]
+    #
+    # @!attribute [rw] analysis_document
+    #   The narrative of the business plan, as Markdown text.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the business plan. A plan has one of the following
+    #   statuses:
+    #
+    #   * `DRAFT` - A new plan, or a plan that AWS asked you to change.
+    #
+    #   * `IN_REVIEW` - You submitted the plan, and AWS is reviewing it.
+    #
+    #   * `ACTIVE` - AWS approved the plan.
+    #
+    #   * `CANCELED` - You or AWS canceled the plan. This status is final.
+    #
+    #   * `COMPLETED` - The plan's end date passed while the plan was
+    #     `ACTIVE`. This status is final.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the business plan was created, in ISO 8601
+    #   format (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the business plan was last updated, in ISO
+    #   8601 format (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/CreateBusinessPlanResponse AWS API Documentation
+    #
+    class CreateBusinessPlanResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :name,
+      :ended_at,
+      :location,
+      :analysis_document,
+      :status,
+      :created_at,
+      :updated_at)
+      SENSITIVE = [:analysis_document]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
     #   The catalog identifier where the connection invitation will be
     #   created.
     #   @return [String]
@@ -972,6 +2303,116 @@ module Aws::PartnerCentralAccount
     end
 
     # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] file_name
+    #   The file name of the attachment to delete. To find it, call
+    #   `ListBusinessPlanAttachments` or
+    #   `GetBusinessPlanAttachmentImportTask`.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same token and the same parameters, the operation
+    #   doesn't make the change again and returns the result of the first
+    #   request. If you use the same token with different parameters, the
+    #   operation returns a `ConflictException`. If you use an AWS SDK and
+    #   don't provide a token, the SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DeleteBusinessPlanAttachmentRequest AWS API Documentation
+    #
+    class DeleteBusinessPlanAttachmentRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :file_name,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] attachment
+    #   The details of the deleted attachment.
+    #   @return [Types::AttachmentSummary]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DeleteBusinessPlanAttachmentResponse AWS API Documentation
+    #
+    class DeleteBusinessPlanAttachmentResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :attachment)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the item to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DeleteBusinessPlanItemRequest AWS API Documentation
+    #
+    class DeleteBusinessPlanItemRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :plan_item_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DeleteBusinessPlanItemResponse AWS API Documentation
+    #
+    class DeleteBusinessPlanItemResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] catalog
     #   The catalog identifier for the partner account.
     #   @return [String]
     #
@@ -1005,6 +2446,47 @@ module Aws::PartnerCentralAccount
     # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DisassociateAwsTrainingCertificationEmailDomainResponse AWS API Documentation
     #
     class DisassociateAwsTrainingCertificationEmailDomainResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the business plan item to unlink.
+    #   @return [String]
+    #
+    # @!attribute [rw] association_resource_identifier
+    #   The Amazon Resource Name (ARN) of the opportunity or campaign to
+    #   unlink from the item.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DisassociateBusinessPlanRequest AWS API Documentation
+    #
+    class DisassociateBusinessPlanRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :plan_item_id,
+      :association_resource_identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/DisassociateBusinessPlanResponse AWS API Documentation
+    #
+    class DisassociateBusinessPlanResponse < Aws::EmptyStructure; end
 
     # Contains detailed information about an error that occurred during an
     # operation.
@@ -1097,6 +2579,671 @@ module Aws::PartnerCentralAccount
       :arn,
       :id,
       :alliance_lead_contact)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   The ID of the attachment import task. The task must belong to the
+    #   plan in `PlanIdentifier`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanAttachmentImportTaskRequest AWS API Documentation
+    #
+    class GetBusinessPlanAttachmentImportTaskRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :task_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan to attach the file to. The task's own
+    #   ID is `TaskId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan. Tasks don't
+    #   have ARNs.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   The ID of the attachment import task.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the attachment import task. An import task has one of
+    #   the following statuses:
+    #
+    #   * `IN_PROGRESS` - The file isn't attached yet.
+    #
+    #   * `SUCCEEDED` - The file passed the malware and file type checks and
+    #     is attached.
+    #
+    #   * `FAILED` - AWS Partner Central rejected the file, couldn't read
+    #     it, or couldn't finish checking it in time. `ErrorDetailList`
+    #     gives each reason. To try again, start a new attachment import
+    #     task.
+    #
+    #   * `CANCELED` - Attachment import tasks don't use this status.
+    #   @return [String]
+    #
+    # @!attribute [rw] file_name
+    #   The file name of the attachment, taken from the last segment of the
+    #   `FileUrl` path.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the business plan item that the attachment relates to. The
+    #   response includes this field only if you provided one when you
+    #   started the task.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the task started, in ISO 8601 format (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] ended_at
+    #   The date and time when the task finished, in ISO 8601 format (UTC).
+    #   The response doesn't include this field while the task is
+    #   `IN_PROGRESS`.
+    #   @return [Time]
+    #
+    # @!attribute [rw] error_detail_list
+    #   The reasons that the task failed. The response includes this field
+    #   only when `Status` is `FAILED`.
+    #   @return [Array<Types::BusinessPlanErrorDetail>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanAttachmentImportTaskResponse AWS API Documentation
+    #
+    class GetBusinessPlanAttachmentImportTaskResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :task_id,
+      :status,
+      :file_name,
+      :plan_item_id,
+      :started_at,
+      :ended_at,
+      :error_detail_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] file_name
+    #   The file name of the attachment. To find it, call
+    #   `ListBusinessPlanAttachments` or
+    #   `GetBusinessPlanAttachmentImportTask`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanAttachmentRequest AWS API Documentation
+    #
+    class GetBusinessPlanAttachmentRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :file_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] attachment
+    #   The details of the attachment.
+    #   @return [Types::AttachmentDetail]
+    #
+    # @!attribute [rw] download_url
+    #   A presigned URL that you can use to download the file. The URL
+    #   expires after 15 minutes. To get a new URL, call
+    #   `GetBusinessPlanAttachment` again.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanAttachmentResponse AWS API Documentation
+    #
+    class GetBusinessPlanAttachmentResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :attachment,
+      :download_url)
+      SENSITIVE = [:download_url]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the item.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanItemRequest AWS API Documentation
+    #
+    class GetBusinessPlanItemRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :plan_item_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] plan_id
+    #   The ID of the business plan that contains the item.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_arn
+    #   The Amazon Resource Name (ARN) of the business plan that contains
+    #   the item. Items don't have ARNs.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the item.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the item. An item has one of the following types:
+    #
+    #   * `GOAL` - A revenue objective for the plan year, with a target.
+    #
+    #   * `KPI` - A key performance indicator (KPI) that measures one of the
+    #     predefined business plan metrics.
+    #
+    #   * `INITIATIVE` - A program that you run during the plan year.
+    #
+    #   * `ACTIVITY` - A task in an initiative.
+    #
+    #   * `PARTNERSHIP_GOAL` - A partnership goal from a business plan that
+    #     AWS migrated to AWS Partner Central. You can't create items of
+    #     this type.
+    #
+    #   * `STRATEGIC_GOAL` - A strategic goal from a business plan that AWS
+    #     migrated to AWS Partner Central. You can't create items of this
+    #     type.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name that you give a business plan item.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   The person in your organization who owns the item. The response
+    #   doesn't include this field if the item has no owner.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The progress status of the item. An item has one of the following
+    #   statuses:
+    #
+    #   * `NOT_STARTED` - Work on the item hasn't started.
+    #
+    #   * `ON_TRACK` - The item is on track.
+    #
+    #   * `AT_RISK` - The item is at risk.
+    #
+    #   * `DROPPED` - You stopped working on the item. You can change the
+    #     status again later.
+    #
+    #   * `COMPLETED` - The item is complete.
+    #
+    #   * `MISSED` - The item didn't meet its target. Applies only to
+    #     `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+    #
+    #   * `NOT_COMPLETE` - The item wasn't completed. Applies only to
+    #     `INITIATIVE` and `ACTIVITY` items.
+    #
+    #   You set `Status`. For goals and key performance indicators (KPIs),
+    #   AWS Partner Central also reports whether the item met its target in
+    #   `CompletionStatus`.
+    #   @return [String]
+    #
+    # @!attribute [rw] completion_status
+    #   Indicates whether a goal or key performance indicator (KPI) met its
+    #   target: `COMPLETED` or `DID_NOT_MEET`. AWS Partner Central sets this
+    #   value from the item's results, and you can't change it. The
+    #   response doesn't include this field for other item types, or until
+    #   the outcome is known.
+    #   @return [String]
+    #
+    # @!attribute [rw] stage
+    #   The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or
+    #   `ONBOARD`.
+    #   @return [String]
+    #
+    # @!attribute [rw] due_at
+    #   The date and time when the initiative or activity is due, in ISO
+    #   8601 format (UTC). The response doesn't include this field for
+    #   other item types, or if no due date is set.
+    #   @return [Time]
+    #
+    # @!attribute [rw] location
+    #   The location of the item. If the response doesn't include this
+    #   field, the item has the plan's location.
+    #   @return [String]
+    #
+    # @!attribute [rw] parent_item_id
+    #   For an activity, the ID of the initiative that contains it. The
+    #   response doesn't include this field for other item types.
+    #   @return [String]
+    #
+    # @!attribute [rw] contributes_to_item_ids
+    #   For an initiative or activity, the IDs of the goals and key
+    #   performance indicators (KPIs) that it contributes to. The response
+    #   doesn't include this field for other item types, or if the item has
+    #   no contribution links.
+    #
+    #   To get the types and names of these items, call
+    #   `ListBusinessPlanItems` with `ContributionByItemId` set to this
+    #   item's ID.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] keywords
+    #   The keywords of the item.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] detail
+    #   The content of the item, as a JSON document that follows the plan's
+    #   item schema. Its structure depends on the item's `Type` and, for an
+    #   activity, its `Stage`.
+    #   @return [Hash,Array,String,Numeric,Boolean]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the item was created, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the item was last updated, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanItemResponse AWS API Documentation
+    #
+    class GetBusinessPlanItemResponse < Struct.new(
+      :plan_id,
+      :plan_arn,
+      :plan_item_id,
+      :catalog,
+      :type,
+      :name,
+      :owner,
+      :status,
+      :completion_status,
+      :stage,
+      :due_at,
+      :location,
+      :parent_item_id,
+      :contributes_to_item_ids,
+      :keywords,
+      :detail,
+      :created_at,
+      :updated_at)
+      SENSITIVE = [:owner, :detail]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanItemSchemaRequest AWS API Documentation
+    #
+    class GetBusinessPlanItemSchemaRequest < Struct.new(
+      :catalog,
+      :plan_identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] plan_id
+    #   The ID of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_arn
+    #   The Amazon Resource Name (ARN) of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] schema
+    #   The JSON Schema (draft-07) document that describes the `Detail` of
+    #   each item type in the plan.
+    #   @return [Hash,Array,String,Numeric,Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanItemSchemaResponse AWS API Documentation
+    #
+    class GetBusinessPlanItemSchemaResponse < Struct.new(
+      :plan_id,
+      :plan_arn,
+      :catalog,
+      :schema)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanRequest AWS API Documentation
+    #
+    class GetBusinessPlanRequest < Struct.new(
+      :catalog,
+      :identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] ended_at
+    #   The end date of the business plan. Its UTC calendar year is the plan
+    #   year.
+    #   @return [Time]
+    #
+    # @!attribute [rw] location
+    #   The location that the business plan covers. Locations have four
+    #   levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a
+    #   sub-region such as `CANADA_SUB_REGION`, and a country, as an ISO
+    #   3166-1 alpha-2 code such as `CA`. Each level contains the levels
+    #   below it.
+    #   @return [String]
+    #
+    # @!attribute [rw] analysis_document
+    #   The narrative of the business plan, as Markdown text.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the business plan. A plan has one of the following
+    #   statuses:
+    #
+    #   * `DRAFT` - A new plan, or a plan that AWS asked you to change.
+    #
+    #   * `IN_REVIEW` - You submitted the plan, and AWS is reviewing it.
+    #
+    #   * `ACTIVE` - AWS approved the plan.
+    #
+    #   * `CANCELED` - You or AWS canceled the plan. This status is final.
+    #
+    #   * `COMPLETED` - The plan's end date passed while the plan was
+    #     `ACTIVE`. This status is final.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the business plan was created, in ISO 8601
+    #   format (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the business plan was last updated, in ISO
+    #   8601 format (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanResponse AWS API Documentation
+    #
+    class GetBusinessPlanResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :name,
+      :ended_at,
+      :location,
+      :analysis_document,
+      :status,
+      :created_at,
+      :updated_at)
+      SENSITIVE = [:analysis_document]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog to get the settings for. Use one of the following
+    #   values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanSettingsRequest AWS API Documentation
+    #
+    class GetBusinessPlanSettingsRequest < Struct.new(
+      :catalog)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] allow_aws_engagement
+    #   Indicates whether you allow AWS to make changes to your business
+    #   plans in the catalog. The value is `DISABLED` if you have never
+    #   turned on AWS engagement in the catalog.
+    #   @return [String]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the setting last changed, in ISO 8601 format
+    #   (UTC). The response doesn't include this field if you have never
+    #   turned on AWS engagement in the catalog.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanSettingsResponse AWS API Documentation
+    #
+    class GetBusinessPlanSettingsResponse < Struct.new(
+      :allow_aws_engagement,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   The ID of the submission task. The task must belong to the plan in
+    #   `PlanIdentifier`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanSubmissionTaskRequest AWS API Documentation
+    #
+    class GetBusinessPlanSubmissionTaskRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :task_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan that the task submitted. The task's own
+    #   ID is `TaskId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan. Tasks don't
+    #   have ARNs.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   The ID of the submission task.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the submission task, which is separate from the
+    #   plan's status. A submission task has one of the following statuses:
+    #
+    #   * `IN_PROGRESS` - AWS is reviewing the plan.
+    #
+    #   * `SUCCEEDED` - AWS approved the plan, and the plan is `ACTIVE`.
+    #
+    #   * `FAILED` - AWS asked for changes, or AWS Partner Central couldn't
+    #     process the submission. The plan is back in `DRAFT` status.
+    #
+    #   * `CANCELED` - `CancelBusinessPlanSubmissionTask` or
+    #     `CancelBusinessPlan` canceled the submission.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the plan was submitted, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] ended_at
+    #   The date and time when the task finished, in ISO 8601 format (UTC).
+    #   The response doesn't include this field while the task is
+    #   `IN_PROGRESS`.
+    #   @return [Time]
+    #
+    # @!attribute [rw] error_detail_list
+    #   The reason that the task failed. The response includes this field
+    #   only when `Status` is `FAILED`. If the reason is `REWORK_NEEDED`,
+    #   AWS asked for changes: update the plan and submit it again. If the
+    #   reason is `INTERNAL_PROCESSING_ERROR`, AWS Partner Central couldn't
+    #   process the submission: submit the plan again.
+    #   @return [Array<Types::BusinessPlanErrorDetail>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/GetBusinessPlanSubmissionTaskResponse AWS API Documentation
+    #
+    class GetBusinessPlanSubmissionTaskResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :task_id,
+      :status,
+      :started_at,
+      :ended_at,
+      :error_detail_list)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1799,6 +3946,492 @@ module Aws::PartnerCentralAccount
     end
 
     # @!attribute [rw] catalog
+    #   The catalog to list associations in. Use one of the following
+    #   values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in one page. The default is
+    #   25.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results, from a previous response.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan, to list only that plan's associations. Specify
+    #   one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] association_resource_identifier
+    #   The Amazon Resource Name (ARN) of an opportunity or campaign, to
+    #   list only its associations.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAssociationsRequest AWS API Documentation
+    #
+    class ListBusinessPlanAssociationsRequest < Struct.new(
+      :catalog,
+      :max_results,
+      :next_token,
+      :plan_identifier,
+      :association_resource_identifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] associations
+    #   The associations on this page. A page can be empty while more
+    #   results remain.
+    #   @return [Array<Types::AssociationSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results. A page can contain fewer
+    #   results than `MaxResults`, or none, while more results remain. The
+    #   response doesn't include this field when there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAssociationsResponse AWS API Documentation
+    #
+    class ListBusinessPlanAssociationsResponse < Struct.new(
+      :associations,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in one page. The default is
+    #   25.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results, from a previous response.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAttachmentImportTasksRequest AWS API Documentation
+    #
+    class ListBusinessPlanAttachmentImportTasksRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tasks
+    #   The attachment import tasks of the plan, newest first. The list is
+    #   empty if the plan has no import tasks.
+    #   @return [Array<Types::BusinessPlanAttachmentImportTask>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results. The response doesn't
+    #   include this field when there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAttachmentImportTasksResponse AWS API Documentation
+    #
+    class ListBusinessPlanAttachmentImportTasksResponse < Struct.new(
+      :tasks,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of a business plan item, to list only the attachments that
+    #   relate to it.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in one page. The default is
+    #   25. If you specify a value greater than 50, a page contains at most
+    #   50 attachments.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results, from a previous response.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAttachmentsRequest AWS API Documentation
+    #
+    class ListBusinessPlanAttachmentsRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :plan_item_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] attachment_summary_list
+    #   The attachments on this page, in file name order. A page can contain
+    #   fewer results than `MaxResults`, or none, while more results remain.
+    #   @return [Array<Types::AttachmentSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results. A page can contain fewer
+    #   results than `MaxResults`, or none, while more results remain. The
+    #   response doesn't include this field when there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanAttachmentsResponse AWS API Documentation
+    #
+    class ListBusinessPlanAttachmentsResponse < Struct.new(
+      :attachment_summary_list,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in one page. The default is
+    #   25.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results, from a previous response.
+    #   @return [String]
+    #
+    # @!attribute [rw] scope
+    #   Lists only changes to the plan (`PLAN`) or only changes to its items
+    #   (`ITEM`). You can't use `PLAN` with `PlanItemId` or `Type`.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of an item, to list only the changes to that item. The
+    #   history of a deleted item remains available.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   An item type, to list only the changes to items of that type.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanHistoryRequest AWS API Documentation
+    #
+    class ListBusinessPlanHistoryRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :max_results,
+      :next_token,
+      :scope,
+      :plan_item_id,
+      :type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] entries
+    #   The history entries on this page, newest first. The list is empty if
+    #   no entry matches the request.
+    #   @return [Array<Types::BusinessPlanHistoryEntry>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results. The response doesn't
+    #   include this field when there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanHistoryResponse AWS API Documentation
+    #
+    class ListBusinessPlanHistoryResponse < Struct.new(
+      :entries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog to list items in. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in one page. The default is
+    #   25.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results, from a previous response.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan, to list only that plan's items. If you don't
+    #   provide it, the operation lists the items of all your plans in the
+    #   catalog. Required when you use `ContributionByItemId` or
+    #   `ContributionToItemId`. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   Lists only items of this type.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Lists only items with this status.
+    #   @return [String]
+    #
+    # @!attribute [rw] location
+    #   Lists only items with exactly this location. A geographic region
+    #   such as `NORTH_AMERICA` doesn't match items whose location is a
+    #   sub-region or country in that region.
+    #   @return [String]
+    #
+    # @!attribute [rw] parent_item_id
+    #   The ID of an initiative, to list its activities.
+    #   @return [String]
+    #
+    # @!attribute [rw] contribution_by_item_id
+    #   The ID of an initiative or activity, to list the goals and key
+    #   performance indicators (KPIs) that it contributes to. The results
+    #   list the most recent contribution link first. Requires
+    #   `PlanIdentifier`. You can't use it with `ContributionToItemId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] contribution_to_item_id
+    #   The ID of a goal or key performance indicator (KPI), to list the
+    #   initiatives and activities that contribute to it. The results list
+    #   the most recent contribution link first. Requires `PlanIdentifier`.
+    #   You can't use it with `ContributionByItemId`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanItemsRequest AWS API Documentation
+    #
+    class ListBusinessPlanItemsRequest < Struct.new(
+      :catalog,
+      :max_results,
+      :next_token,
+      :plan_identifier,
+      :type,
+      :status,
+      :location,
+      :parent_item_id,
+      :contribution_by_item_id,
+      :contribution_to_item_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] business_plan_item_summary_list
+    #   The items on this page.
+    #   @return [Array<Types::BusinessPlanItemSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results. A page can contain fewer
+    #   results than `MaxResults`, or none, while more results remain. The
+    #   response doesn't include this field when there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanItemsResponse AWS API Documentation
+    #
+    class ListBusinessPlanItemsResponse < Struct.new(
+      :business_plan_item_summary_list,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in one page. The default is
+    #   25.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results, from a previous response.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanSubmissionTasksRequest AWS API Documentation
+    #
+    class ListBusinessPlanSubmissionTasksRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] tasks
+    #   The submission tasks of the plan, newest first. The list is empty if
+    #   the plan has never been submitted.
+    #   @return [Array<Types::BusinessPlanSubmissionTask>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results. The response doesn't
+    #   include this field when there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlanSubmissionTasksResponse AWS API Documentation
+    #
+    class ListBusinessPlanSubmissionTasksResponse < Struct.new(
+      :tasks,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog to list business plans in. Use one of the following
+    #   values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in one page. The default is
+    #   25.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results, from a previous response.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Lists only plans with this status.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   Lists only plans whose name contains this text. The match isn't
+    #   case sensitive.
+    #   @return [String]
+    #
+    # @!attribute [rw] location
+    #   Lists only plans with exactly this location. A geographic region
+    #   such as `NORTH_AMERICA` doesn't match plans whose location is a
+    #   sub-region or country in that region.
+    #   @return [String]
+    #
+    # @!attribute [rw] ended_after
+    #   Lists only plans whose end date is on or after this date and time.
+    #   @return [Time]
+    #
+    # @!attribute [rw] ended_before
+    #   Lists only plans whose end date is before this date and time.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlansRequest AWS API Documentation
+    #
+    class ListBusinessPlansRequest < Struct.new(
+      :catalog,
+      :max_results,
+      :next_token,
+      :status,
+      :name,
+      :location,
+      :ended_after,
+      :ended_before)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] business_plan_summary_list
+    #   The business plans on this page, most recently updated first.
+    #   @return [Array<Types::BusinessPlanSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results. A page can contain fewer
+    #   results than `MaxResults`, or none, while more results remain. The
+    #   response doesn't include this field when there are no more results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/ListBusinessPlansResponse AWS API Documentation
+    #
+    class ListBusinessPlansResponse < Struct.new(
+      :business_plan_summary_list,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
     #   The catalog identifier for the partner account.
     #   @return [String]
     #
@@ -2247,6 +4880,65 @@ module Aws::PartnerCentralAccount
     end
 
     # @!attribute [rw] catalog
+    #   The catalog to update the settings for. The setting applies only to
+    #   this catalog. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] allow_aws_engagement
+    #   Specifies whether you allow AWS to make changes to your business
+    #   plans in the catalog. If you don't provide a value, the current
+    #   value doesn't change.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same token and the same parameters, the operation
+    #   doesn't make the change again and returns the result of the first
+    #   request. If you use the same token with different parameters, the
+    #   operation returns a `ConflictException`. If you use an AWS SDK and
+    #   don't provide a token, the SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/PutBusinessPlanSettingsRequest AWS API Documentation
+    #
+    class PutBusinessPlanSettingsRequest < Struct.new(
+      :catalog,
+      :allow_aws_engagement,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] allow_aws_engagement
+    #   Indicates whether you allow AWS to make changes to your business
+    #   plans in the catalog.
+    #   @return [String]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the setting last changed, in ISO 8601 format
+    #   (UTC). If the request didn't change the setting, this is the time
+    #   of the earlier change. The response doesn't include this field if
+    #   the setting has never been set in the catalog.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/PutBusinessPlanSettingsResponse AWS API Documentation
+    #
+    class PutBusinessPlanSettingsResponse < Struct.new(
+      :allow_aws_engagement,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
     #   The catalog identifier for the partner account.
     #   @return [String]
     #
@@ -2547,6 +5239,252 @@ module Aws::PartnerCentralAccount
     class ServiceQuotaExceededException < Struct.new(
       :message,
       :reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] file_url
+    #   The HTTPS URL of the file to attach. AWS Partner Central must be
+    #   able to download the file from this URL without credentials, for
+    #   example from a presigned Amazon S3 URL. Responses don't include
+    #   this value.
+    #
+    #   The file must be a PDF, Word (.docx), Excel (.xlsx), PowerPoint
+    #   (.pptx), PNG, JPEG, or CSV file, and it can be up to 25 MB. The
+    #   file's content, not its extension, determines its type. The file
+    #   name of the attachment is the last segment of the URL path.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the business plan item that the attachment relates to. If
+    #   you don't provide it, the attachment relates to the whole plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same token and the same parameters, the operation
+    #   doesn't make the change again and returns the result of the first
+    #   request. If you use the same token with different parameters, the
+    #   operation returns a `ConflictException`. If you use an AWS SDK and
+    #   don't provide a token, the SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/StartBusinessPlanAttachmentImportTaskRequest AWS API Documentation
+    #
+    class StartBusinessPlanAttachmentImportTaskRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :file_url,
+      :plan_item_id,
+      :client_token)
+      SENSITIVE = [:file_url]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan to attach the file to. The task's own
+    #   ID is `TaskId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan. Tasks don't
+    #   have ARNs.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   The ID of the attachment import task.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the attachment import task. An import task has one of
+    #   the following statuses:
+    #
+    #   * `IN_PROGRESS` - The file isn't attached yet.
+    #
+    #   * `SUCCEEDED` - The file passed the malware and file type checks and
+    #     is attached.
+    #
+    #   * `FAILED` - AWS Partner Central rejected the file, couldn't read
+    #     it, or couldn't finish checking it in time. `ErrorDetailList`
+    #     gives each reason. To try again, start a new attachment import
+    #     task.
+    #
+    #   * `CANCELED` - Attachment import tasks don't use this status.
+    #   @return [String]
+    #
+    # @!attribute [rw] file_name
+    #   The file name of the attachment, taken from the last segment of the
+    #   `FileUrl` path.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the business plan item that the attachment relates to. The
+    #   response includes this field only if you provided one when you
+    #   started the task.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the task started, in ISO 8601 format (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] ended_at
+    #   The date and time when the task finished, in ISO 8601 format (UTC).
+    #   The response doesn't include this field while the task is
+    #   `IN_PROGRESS`.
+    #   @return [Time]
+    #
+    # @!attribute [rw] error_detail_list
+    #   The reasons that the task failed. The response includes this field
+    #   only when `Status` is `FAILED`.
+    #   @return [Array<Types::BusinessPlanErrorDetail>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/StartBusinessPlanAttachmentImportTaskResponse AWS API Documentation
+    #
+    class StartBusinessPlanAttachmentImportTaskResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :task_id,
+      :status,
+      :file_name,
+      :plan_item_id,
+      :started_at,
+      :ended_at,
+      :error_detail_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a
+    #   request with the same token and the same parameters, the operation
+    #   doesn't make the change again and returns the result of the first
+    #   request. If you use the same token with different parameters, the
+    #   operation returns a `ConflictException`. If you use an AWS SDK and
+    #   don't provide a token, the SDK generates one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/StartBusinessPlanSubmissionTaskRequest AWS API Documentation
+    #
+    class StartBusinessPlanSubmissionTaskRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :client_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan that the task submitted. The task's own
+    #   ID is `TaskId`.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan. Tasks don't
+    #   have ARNs.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   The ID of the submission task.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the submission task, which is separate from the
+    #   plan's status. A submission task has one of the following statuses:
+    #
+    #   * `IN_PROGRESS` - AWS is reviewing the plan.
+    #
+    #   * `SUCCEEDED` - AWS approved the plan, and the plan is `ACTIVE`.
+    #
+    #   * `FAILED` - AWS asked for changes, or AWS Partner Central couldn't
+    #     process the submission. The plan is back in `DRAFT` status.
+    #
+    #   * `CANCELED` - `CancelBusinessPlanSubmissionTask` or
+    #     `CancelBusinessPlan` canceled the submission.
+    #   @return [String]
+    #
+    # @!attribute [rw] started_at
+    #   The date and time when the plan was submitted, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] ended_at
+    #   The date and time when the task finished, in ISO 8601 format (UTC).
+    #   The response doesn't include this field while the task is
+    #   `IN_PROGRESS`.
+    #   @return [Time]
+    #
+    # @!attribute [rw] error_detail_list
+    #   The reason that the task failed. The response includes this field
+    #   only when `Status` is `FAILED`. If the reason is `REWORK_NEEDED`,
+    #   AWS asked for changes: update the plan and submit it again. If the
+    #   reason is `INTERNAL_PROCESSING_ERROR`, AWS Partner Central couldn't
+    #   process the submission: submit the plan again.
+    #   @return [Array<Types::BusinessPlanErrorDetail>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/StartBusinessPlanSubmissionTaskResponse AWS API Documentation
+    #
+    class StartBusinessPlanSubmissionTaskResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :task_id,
+      :status,
+      :started_at,
+      :ended_at,
+      :error_detail_list)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3017,6 +5955,436 @@ module Aws::PartnerCentralAccount
     # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UntagResourceResponse AWS API Documentation
     #
     class UntagResourceResponse < Aws::EmptyStructure; end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the item. You can create items of type `GOAL`, `KPI`,
+    #   `INITIATIVE`, and `ACTIVITY`. `PARTNERSHIP_GOAL` and
+    #   `STRATEGIC_GOAL` items come from business plans that AWS migrated to
+    #   AWS Partner Central. You can't create items of these types.
+    #   Required when you create an item. When you update an item, the value
+    #   must match the item's current type.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name that you give the item. Required when you create or update
+    #   an item of any type. When you update an item, the name that you
+    #   provide replaces the current name.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The progress status of the item. If you don't provide a status when
+    #   you create an item, the status is `NOT_STARTED`. You can use the
+    #   following statuses:
+    #
+    #   * `NOT_STARTED` - Work on the item hasn't started.
+    #
+    #   * `ON_TRACK` - The item is on track.
+    #
+    #   * `AT_RISK` - The item is at risk.
+    #
+    #   * `DROPPED` - You stopped working on the item. You can change the
+    #     status again later.
+    #
+    #   * `COMPLETED` - The item is complete.
+    #
+    #   * `MISSED` - The item didn't meet its target. Applies only to
+    #     `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+    #
+    #   * `NOT_COMPLETE` - The item wasn't completed. Applies only to
+    #     `INITIATIVE` and `ACTIVITY` items.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   The person in your organization who owns the item. If you don't
+    #   provide an owner when you create an item, the item has no owner.
+    #   When you update an item, the owner doesn't change if you don't
+    #   provide one.
+    #   @return [String]
+    #
+    # @!attribute [rw] location
+    #   The location of the item. Locations have four levels: `GLOBAL`, a
+    #   geographic region such as `NORTH_AMERICA`, a sub-region such as
+    #   `CANADA_SUB_REGION`, and a country, as an ISO 3166-1 alpha-2 code
+    #   such as `CA`. Each level contains the levels below it. The item's
+    #   location must be the same as, or within, the location of the plan
+    #   and of the item's parent initiative. For example, in a plan whose
+    #   location is `NORTH_AMERICA`, an item can use `NORTH_AMERICA`,
+    #   `CANADA_SUB_REGION`, or `CA`, but not `GLOBAL` or `EUROPE_NORTH`. If
+    #   you don't provide a location when you create an item, the item has
+    #   the plan's location.
+    #   @return [String]
+    #
+    # @!attribute [rw] stage
+    #   The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or
+    #   `ONBOARD`. If an activity's stage is `MARKET`, its `Detail` must
+    #   follow the `MARKETING_ACTIVITY` entry of the plan's item schema.
+    #   @return [String]
+    #
+    # @!attribute [rw] due_at
+    #   The date and time when the item is due, in ISO 8601 format (UTC).
+    #   Applies only to initiatives and activities. After you set a due
+    #   date, you can change it but not remove it.
+    #   @return [Time]
+    #
+    # @!attribute [rw] parent_item_id
+    #   The ID of the initiative that contains the activity. The initiative
+    #   must be in the same plan. Required for activities and not allowed
+    #   for other item types.
+    #   @return [String]
+    #
+    # @!attribute [rw] contributes_to_item_ids
+    #   The IDs of the goals and key performance indicators (KPIs) in the
+    #   same plan that the item contributes to. Applies only to initiatives
+    #   and activities. You can list up to 10 goals and 10 KPIs.
+    #
+    #   When you update an item, the list that you provide replaces the
+    #   current list, and an empty list removes all contribution links. If
+    #   you send two updates to the same item at the same time, the update
+    #   that AWS Partner Central processes last takes effect.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] keywords
+    #   Keywords for the item, up to 20. When you update an item, the list
+    #   that you provide replaces the current list, and an empty list
+    #   removes all keywords.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] detail
+    #   The content of the item, as a JSON document that follows the plan's
+    #   item schema. Its structure depends on the item's `Type` and, for an
+    #   activity, its `Stage`. To get the schema, call
+    #   `GetBusinessPlanItemSchema`. Required when you create an item.
+    #   @return [Hash,Array,String,Numeric,Boolean]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the item to update.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UpdateBusinessPlanItemRequest AWS API Documentation
+    #
+    class UpdateBusinessPlanItemRequest < Struct.new(
+      :catalog,
+      :plan_identifier,
+      :type,
+      :name,
+      :status,
+      :owner,
+      :location,
+      :stage,
+      :due_at,
+      :parent_item_id,
+      :contributes_to_item_ids,
+      :keywords,
+      :detail,
+      :plan_item_id)
+      SENSITIVE = [:owner, :detail]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] plan_id
+    #   The ID of the business plan that contains the item.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_arn
+    #   The Amazon Resource Name (ARN) of the business plan that contains
+    #   the item. Items don't have ARNs.
+    #   @return [String]
+    #
+    # @!attribute [rw] plan_item_id
+    #   The ID of the item.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] type
+    #   The type of the item. An item has one of the following types:
+    #
+    #   * `GOAL` - A revenue objective for the plan year, with a target.
+    #
+    #   * `KPI` - A key performance indicator (KPI) that measures one of the
+    #     predefined business plan metrics.
+    #
+    #   * `INITIATIVE` - A program that you run during the plan year.
+    #
+    #   * `ACTIVITY` - A task in an initiative.
+    #
+    #   * `PARTNERSHIP_GOAL` - A partnership goal from a business plan that
+    #     AWS migrated to AWS Partner Central. You can't create items of
+    #     this type.
+    #
+    #   * `STRATEGIC_GOAL` - A strategic goal from a business plan that AWS
+    #     migrated to AWS Partner Central. You can't create items of this
+    #     type.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name that you give a business plan item.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   The person in your organization who owns the item. The response
+    #   doesn't include this field if the item has no owner.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The progress status of the item. An item has one of the following
+    #   statuses:
+    #
+    #   * `NOT_STARTED` - Work on the item hasn't started.
+    #
+    #   * `ON_TRACK` - The item is on track.
+    #
+    #   * `AT_RISK` - The item is at risk.
+    #
+    #   * `DROPPED` - You stopped working on the item. You can change the
+    #     status again later.
+    #
+    #   * `COMPLETED` - The item is complete.
+    #
+    #   * `MISSED` - The item didn't meet its target. Applies only to
+    #     `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+    #
+    #   * `NOT_COMPLETE` - The item wasn't completed. Applies only to
+    #     `INITIATIVE` and `ACTIVITY` items.
+    #
+    #   You set `Status`. For goals and key performance indicators (KPIs),
+    #   AWS Partner Central also reports whether the item met its target in
+    #   `CompletionStatus`.
+    #   @return [String]
+    #
+    # @!attribute [rw] completion_status
+    #   Indicates whether a goal or key performance indicator (KPI) met its
+    #   target: `COMPLETED` or `DID_NOT_MEET`. AWS Partner Central sets this
+    #   value from the item's results, and you can't change it. The
+    #   response doesn't include this field for other item types, or until
+    #   the outcome is known.
+    #   @return [String]
+    #
+    # @!attribute [rw] stage
+    #   The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or
+    #   `ONBOARD`.
+    #   @return [String]
+    #
+    # @!attribute [rw] due_at
+    #   The date and time when the initiative or activity is due, in ISO
+    #   8601 format (UTC). The response doesn't include this field for
+    #   other item types, or if no due date is set.
+    #   @return [Time]
+    #
+    # @!attribute [rw] location
+    #   The location of the item. If the response doesn't include this
+    #   field, the item has the plan's location.
+    #   @return [String]
+    #
+    # @!attribute [rw] parent_item_id
+    #   For an activity, the ID of the initiative that contains it. The
+    #   response doesn't include this field for other item types.
+    #   @return [String]
+    #
+    # @!attribute [rw] contributes_to_item_ids
+    #   For an initiative or activity, the IDs of the goals and key
+    #   performance indicators (KPIs) that it contributes to. The response
+    #   doesn't include this field for other item types, or if the item has
+    #   no contribution links.
+    #
+    #   To get the types and names of these items, call
+    #   `ListBusinessPlanItems` with `ContributionByItemId` set to this
+    #   item's ID.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] keywords
+    #   The keywords of the item.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] detail
+    #   The content of the item, as a JSON document that follows the plan's
+    #   item schema. Its structure depends on the item's `Type` and, for an
+    #   activity, its `Stage`.
+    #   @return [Hash,Array,String,Numeric,Boolean]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the item was created, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the item was last updated, in ISO 8601 format
+    #   (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UpdateBusinessPlanItemResponse AWS API Documentation
+    #
+    class UpdateBusinessPlanItemResponse < Struct.new(
+      :plan_id,
+      :plan_arn,
+      :plan_item_id,
+      :catalog,
+      :type,
+      :name,
+      :owner,
+      :status,
+      :completion_status,
+      :stage,
+      :due_at,
+      :location,
+      :parent_item_id,
+      :contributes_to_item_ids,
+      :keywords,
+      :detail,
+      :created_at,
+      :updated_at)
+      SENSITIVE = [:owner, :detail]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan. Use one of the following values:
+    #
+    #   * `AWS` - For production.
+    #
+    #   * `Sandbox` - For testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] identifier
+    #   The business plan. Specify one of the following:
+    #
+    #   * The plan ID, for example `bp-a1b2c3d4e5f6g`.
+    #
+    #   * The plan's Amazon Resource Name (ARN). Its catalog must match
+    #     `Catalog`.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The new name of the business plan. It must be unique among your
+    #   business plans in the catalog.
+    #   @return [String]
+    #
+    # @!attribute [rw] ended_at
+    #   The new end date of the business plan. It must be in the same UTC
+    #   calendar year as the current end date.
+    #   @return [Time]
+    #
+    # @!attribute [rw] location
+    #   The new location of the business plan. It must be the same as, or
+    #   contain, the location of every item in the plan. For example, if an
+    #   item's location is `CANADA_SUB_REGION`, the plan's location must
+    #   be `CANADA_SUB_REGION`, `NORTH_AMERICA`, or `GLOBAL`.
+    #   @return [String]
+    #
+    # @!attribute [rw] analysis_document
+    #   The new narrative of the business plan, as Markdown text. It
+    #   replaces the current narrative.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UpdateBusinessPlanRequest AWS API Documentation
+    #
+    class UpdateBusinessPlanRequest < Struct.new(
+      :catalog,
+      :identifier,
+      :name,
+      :ended_at,
+      :location,
+      :analysis_document)
+      SENSITIVE = [:analysis_document]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] id
+    #   The ID of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] catalog
+    #   The catalog of the business plan: `AWS` for production or `Sandbox`
+    #   for testing.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   The name of the business plan.
+    #   @return [String]
+    #
+    # @!attribute [rw] ended_at
+    #   The end date of the business plan. Its UTC calendar year is the plan
+    #   year.
+    #   @return [Time]
+    #
+    # @!attribute [rw] location
+    #   The location that the business plan covers. Locations have four
+    #   levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a
+    #   sub-region such as `CANADA_SUB_REGION`, and a country, as an ISO
+    #   3166-1 alpha-2 code such as `CA`. Each level contains the levels
+    #   below it.
+    #   @return [String]
+    #
+    # @!attribute [rw] analysis_document
+    #   The narrative of the business plan, as Markdown text.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the business plan. A plan has one of the following
+    #   statuses:
+    #
+    #   * `DRAFT` - A new plan, or a plan that AWS asked you to change.
+    #
+    #   * `IN_REVIEW` - You submitted the plan, and AWS is reviewing it.
+    #
+    #   * `ACTIVE` - AWS approved the plan.
+    #
+    #   * `CANCELED` - You or AWS canceled the plan. This status is final.
+    #
+    #   * `COMPLETED` - The plan's end date passed while the plan was
+    #     `ACTIVE`. This status is final.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the business plan was created, in ISO 8601
+    #   format (UTC).
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the business plan was last updated, in ISO
+    #   8601 format (UTC).
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/partnercentral-account-2025-04-04/UpdateBusinessPlanResponse AWS API Documentation
+    #
+    class UpdateBusinessPlanResponse < Struct.new(
+      :id,
+      :arn,
+      :catalog,
+      :name,
+      :ended_at,
+      :location,
+      :analysis_document,
+      :status,
+      :created_at,
+      :updated_at)
+      SENSITIVE = [:analysis_document]
+      include Aws::Structure
+    end
 
     # @!attribute [rw] catalog
     #   The catalog identifier for the partner account.

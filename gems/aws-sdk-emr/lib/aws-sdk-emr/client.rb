@@ -2246,6 +2246,45 @@ module Aws::EMR
       req.send_request(options)
     end
 
+    # Returns the system tables configuration of your account in the current
+    # Region. For each Amazon EMR platform, the response shows which system
+    # tables are enabled, how they are encrypted, and the status of each
+    # table. You can request a single platform.
+    #
+    # @option params [String] :platform
+    #   The platform to return. If you omit it, the response includes every
+    #   platform.
+    #
+    # @return [Types::GetSystemTablesConfigurationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetSystemTablesConfigurationOutput#configurations #configurations} => Array&lt;Types::SystemTablesConfigurationSummary&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_system_tables_configuration({
+    #     platform: "EMR_EC2", # accepts EMR_EC2, EMR_SERVERLESS, EMR_EKS
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.configurations #=> Array
+    #   resp.configurations[0].platform #=> String, one of "EMR_EC2", "EMR_SERVERLESS", "EMR_EKS"
+    #   resp.configurations[0].system_tables.mode #=> String, one of "ALL", "NONE"
+    #   resp.configurations[0].encryption_configuration.kms_key_arn #=> String
+    #   resp.configurations[0].tables #=> Array
+    #   resp.configurations[0].tables[0].table_type #=> String, one of "JOB_RUNS", "JOB_LIFECYCLE", "SESSIONS", "SESSION_LIFECYCLE"
+    #   resp.configurations[0].tables[0].status #=> String, one of "DISABLED", "PROVISIONING", "ACTIVE", "FAILED"
+    #   resp.configurations[0].tables[0].status_reason #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/GetSystemTablesConfiguration AWS API Documentation
+    #
+    # @overload get_system_tables_configuration(params = {})
+    # @param [Hash] params ({})
+    def get_system_tables_configuration(params = {}, options = {})
+      req = build_request(:get_system_tables_configuration, params)
+      req.send_request(options)
+    end
+
     # Provides information about the bootstrap actions associated with a
     # cluster.
     #
@@ -3561,6 +3600,65 @@ module Aws::EMR
     # @param [Hash] params ({})
     def put_managed_scaling_policy(params = {}, options = {})
       req = build_request(:put_managed_scaling_policy, params)
+      req.send_request(options)
+    end
+
+    # Enables or disables system tables for one or more Amazon EMR platforms
+    # in your account in the current Region. System tables store Amazon EMR
+    # operational data as Apache Iceberg tables in Amazon S3 Tables in your
+    # account. For each platform in the request, the operation replaces that
+    # platform's system tables configuration; platforms that you don't
+    # specify are unchanged. The operation isn't atomic across platforms:
+    # if it returns an error, some of the platforms in the request might
+    # already be updated. Call `GetSystemTablesConfiguration` to see the
+    # current configuration of each platform before you retry. Tables are
+    # set up asynchronously: a table that you enable reports `PROVISIONING`
+    # until it is ready. Use `GetSystemTablesConfiguration` to check its
+    # status. If the storage for your system tables is still transitioning
+    # after a recent deletion, the operation returns a `ConflictException`.
+    # Wait a few minutes and retry.
+    #
+    # @option params [required, Array<Types::SystemTablesConfiguration>] :platforms
+    #   The system tables configuration to apply to each platform. Specify
+    #   each platform at most once.
+    #
+    # @return [Types::PutSystemTablesConfigurationOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutSystemTablesConfigurationOutput#configurations #configurations} => Array&lt;Types::SystemTablesConfigurationSummary&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_system_tables_configuration({
+    #     platforms: [ # required
+    #       {
+    #         platform: "EMR_EC2", # required, accepts EMR_EC2, EMR_SERVERLESS, EMR_EKS
+    #         system_tables: { # required
+    #           mode: "ALL", # required, accepts ALL, NONE
+    #         },
+    #         encryption_configuration: {
+    #           kms_key_arn: "KmsKeyArn",
+    #         },
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.configurations #=> Array
+    #   resp.configurations[0].platform #=> String, one of "EMR_EC2", "EMR_SERVERLESS", "EMR_EKS"
+    #   resp.configurations[0].system_tables.mode #=> String, one of "ALL", "NONE"
+    #   resp.configurations[0].encryption_configuration.kms_key_arn #=> String
+    #   resp.configurations[0].tables #=> Array
+    #   resp.configurations[0].tables[0].table_type #=> String, one of "JOB_RUNS", "JOB_LIFECYCLE", "SESSIONS", "SESSION_LIFECYCLE"
+    #   resp.configurations[0].tables[0].status #=> String, one of "DISABLED", "PROVISIONING", "ACTIVE", "FAILED"
+    #   resp.configurations[0].tables[0].status_reason #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticmapreduce-2009-03-31/PutSystemTablesConfiguration AWS API Documentation
+    #
+    # @overload put_system_tables_configuration(params = {})
+    # @param [Hash] params ({})
+    def put_system_tables_configuration(params = {}, options = {})
+      req = build_request(:put_system_tables_configuration, params)
       req.send_request(options)
     end
 
@@ -4952,7 +5050,7 @@ module Aws::EMR
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-emr'
-      context[:gem_version] = '1.147.0'
+      context[:gem_version] = '1.151.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -1,6 +1,21 @@
 Unreleased Changes
 ------------------
 
+1.60.0 (2026-12-04)
+------------------
+
+* Feature - Documentation update release for AWS service
+
+1.59.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.58.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.57.0 (2026-11-11)
 ------------------
 

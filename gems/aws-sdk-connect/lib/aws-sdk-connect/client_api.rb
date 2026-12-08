@@ -194,6 +194,11 @@ module Aws::Connect
     AutoAcceptConfigs = Shapes::ListShape.new(name: 'AutoAcceptConfigs')
     AutoEvaluationConfiguration = Shapes::StructureShape.new(name: 'AutoEvaluationConfiguration')
     AutoEvaluationDetails = Shapes::StructureShape.new(name: 'AutoEvaluationDetails')
+    AutoEvaluationParticipantIdentifier = Shapes::StringShape.new(name: 'AutoEvaluationParticipantIdentifier')
+    AutoEvaluationParticipantIdentifierList = Shapes::ListShape.new(name: 'AutoEvaluationParticipantIdentifierList')
+    AutoEvaluationParticipantSelection = Shapes::StructureShape.new(name: 'AutoEvaluationParticipantSelection')
+    AutoEvaluationParticipantSelectionMode = Shapes::StringShape.new(name: 'AutoEvaluationParticipantSelectionMode')
+    AutoEvaluationParticipantType = Shapes::StringShape.new(name: 'AutoEvaluationParticipantType')
     AutoEvaluationStatus = Shapes::StringShape.new(name: 'AutoEvaluationStatus')
     AutomaticFailConfiguration = Shapes::StructureShape.new(name: 'AutomaticFailConfiguration')
     AvailableFilter = Shapes::StructureShape.new(name: 'AvailableFilter')
@@ -567,6 +572,8 @@ module Aws::Connect
     DefaultVocabulary = Shapes::StructureShape.new(name: 'DefaultVocabulary')
     DefaultVocabularyList = Shapes::ListShape.new(name: 'DefaultVocabularyList')
     Delay = Shapes::IntegerShape.new(name: 'Delay')
+    DeleteAllEntitySessionsRequest = Shapes::StructureShape.new(name: 'DeleteAllEntitySessionsRequest')
+    DeleteAllEntitySessionsResponse = Shapes::StructureShape.new(name: 'DeleteAllEntitySessionsResponse')
     DeleteAttachedFileRequest = Shapes::StructureShape.new(name: 'DeleteAttachedFileRequest')
     DeleteAttachedFileResponse = Shapes::StructureShape.new(name: 'DeleteAttachedFileResponse')
     DeleteContactDataRequest = Shapes::StructureShape.new(name: 'DeleteContactDataRequest')
@@ -831,15 +838,25 @@ module Aws::Connect
     EvaluationAutomationRuleCategoryList = Shapes::ListShape.new(name: 'EvaluationAutomationRuleCategoryList')
     EvaluationContactLensAnswerAnalysisDetails = Shapes::StructureShape.new(name: 'EvaluationContactLensAnswerAnalysisDetails')
     EvaluationContactParticipant = Shapes::StructureShape.new(name: 'EvaluationContactParticipant')
+    EvaluationEnablementStatus = Shapes::StringShape.new(name: 'EvaluationEnablementStatus')
+    EvaluationEnablementStatusMap = Shapes::MapShape.new(name: 'EvaluationEnablementStatusMap')
     EvaluationForm = Shapes::StructureShape.new(name: 'EvaluationForm')
     EvaluationFormAIVersion = Shapes::StringShape.new(name: 'EvaluationFormAIVersion')
     EvaluationFormAIVersionLifecycle = Shapes::StructureShape.new(name: 'EvaluationFormAIVersionLifecycle')
     EvaluationFormAIVersionStatus = Shapes::StringShape.new(name: 'EvaluationFormAIVersionStatus')
     EvaluationFormAIVersionSummary = Shapes::StructureShape.new(name: 'EvaluationFormAIVersionSummary')
     EvaluationFormAIVersionSummaryList = Shapes::ListShape.new(name: 'EvaluationFormAIVersionSummaryList')
+    EvaluationFormAiMetricsField = Shapes::StringShape.new(name: 'EvaluationFormAiMetricsField')
     EvaluationFormAutoEvaluationConfiguration = Shapes::StructureShape.new(name: 'EvaluationFormAutoEvaluationConfiguration')
+    EvaluationFormAutomatedParticipantRole = Shapes::StringShape.new(name: 'EvaluationFormAutomatedParticipantRole')
+    EvaluationFormContactAttributeKey = Shapes::StringShape.new(name: 'EvaluationFormContactAttributeKey')
+    EvaluationFormContactField = Shapes::StringShape.new(name: 'EvaluationFormContactField')
     EvaluationFormContent = Shapes::StructureShape.new(name: 'EvaluationFormContent')
     EvaluationFormDescription = Shapes::StringShape.new(name: 'EvaluationFormDescription')
+    EvaluationFormEnablementBooleanValue = Shapes::BooleanShape.new(name: 'EvaluationFormEnablementBooleanValue')
+    EvaluationFormEnablementNumericValue = Shapes::FloatShape.new(name: 'EvaluationFormEnablementNumericValue')
+    EvaluationFormEnablementStringValue = Shapes::StringShape.new(name: 'EvaluationFormEnablementStringValue')
+    EvaluationFormEvaluationMetadataField = Shapes::StringShape.new(name: 'EvaluationFormEvaluationMetadataField')
     EvaluationFormId = Shapes::StringShape.new(name: 'EvaluationFormId')
     EvaluationFormItem = Shapes::UnionShape.new(name: 'EvaluationFormItem')
     EvaluationFormItemEnablementAction = Shapes::StringShape.new(name: 'EvaluationFormItemEnablementAction')
@@ -895,6 +912,7 @@ module Aws::Connect
     EvaluationFormSearchSummaryList = Shapes::ListShape.new(name: 'EvaluationFormSearchSummaryList')
     EvaluationFormSection = Shapes::StructureShape.new(name: 'EvaluationFormSection')
     EvaluationFormSectionTitle = Shapes::StringShape.new(name: 'EvaluationFormSectionTitle')
+    EvaluationFormSegmentAttributeKey = Shapes::StringShape.new(name: 'EvaluationFormSegmentAttributeKey')
     EvaluationFormSingleSelectQuestionAutomation = Shapes::StructureShape.new(name: 'EvaluationFormSingleSelectQuestionAutomation')
     EvaluationFormSingleSelectQuestionAutomationOption = Shapes::UnionShape.new(name: 'EvaluationFormSingleSelectQuestionAutomationOption')
     EvaluationFormSingleSelectQuestionAutomationOptionList = Shapes::ListShape.new(name: 'EvaluationFormSingleSelectQuestionAutomationOptionList')
@@ -926,6 +944,7 @@ module Aws::Connect
     EvaluationFormVersionSummaryList = Shapes::ListShape.new(name: 'EvaluationFormVersionSummaryList')
     EvaluationGenAIAnswerAnalysisDetails = Shapes::StructureShape.new(name: 'EvaluationGenAIAnswerAnalysisDetails')
     EvaluationId = Shapes::StringShape.new(name: 'EvaluationId')
+    EvaluationItemResolutionStatus = Shapes::StringShape.new(name: 'EvaluationItemResolutionStatus')
     EvaluationMetadata = Shapes::StructureShape.new(name: 'EvaluationMetadata')
     EvaluationNote = Shapes::StructureShape.new(name: 'EvaluationNote')
     EvaluationNoteString = Shapes::StringShape.new(name: 'EvaluationNoteString')
@@ -933,6 +952,9 @@ module Aws::Connect
     EvaluationQuestionAnswerAnalysisDetails = Shapes::UnionShape.new(name: 'EvaluationQuestionAnswerAnalysisDetails')
     EvaluationQuestionAnswerAnalysisType = Shapes::StringShape.new(name: 'EvaluationQuestionAnswerAnalysisType')
     EvaluationQuestionInputDetails = Shapes::StructureShape.new(name: 'EvaluationQuestionInputDetails')
+    EvaluationResolvedSource = Shapes::StructureShape.new(name: 'EvaluationResolvedSource')
+    EvaluationResolvedSourceList = Shapes::ListShape.new(name: 'EvaluationResolvedSourceList')
+    EvaluationResolvedSourceValueList = Shapes::ListShape.new(name: 'EvaluationResolvedSourceValueList')
     EvaluationReviewConfiguration = Shapes::StructureShape.new(name: 'EvaluationReviewConfiguration')
     EvaluationReviewMetadata = Shapes::StructureShape.new(name: 'EvaluationReviewMetadata')
     EvaluationReviewNotificationRecipient = Shapes::StructureShape.new(name: 'EvaluationReviewNotificationRecipient')
@@ -1472,6 +1494,7 @@ module Aws::Connect
     NullableProficiencyLimitValue = Shapes::IntegerShape.new(name: 'NullableProficiencyLimitValue')
     NumberComparisonType = Shapes::StringShape.new(name: 'NumberComparisonType')
     NumberCondition = Shapes::StructureShape.new(name: 'NumberCondition')
+    NumberOfVoicemails = Shapes::IntegerShape.new(name: 'NumberOfVoicemails')
     NumberReference = Shapes::StructureShape.new(name: 'NumberReference')
     NumberValueList = Shapes::ListShape.new(name: 'NumberValueList')
     NumericQuestionPropertyAutomationLabel = Shapes::StringShape.new(name: 'NumericQuestionPropertyAutomationLabel')
@@ -1543,6 +1566,14 @@ module Aws::Connect
     PersistentConnection = Shapes::BooleanShape.new(name: 'PersistentConnection')
     PersistentConnectionConfig = Shapes::StructureShape.new(name: 'PersistentConnectionConfig')
     PersistentConnectionConfigs = Shapes::ListShape.new(name: 'PersistentConnectionConfigs')
+    PersonaCommunicationStyle = Shapes::StringShape.new(name: 'PersonaCommunicationStyle')
+    PersonaCooperativeness = Shapes::StringShape.new(name: 'PersonaCooperativeness')
+    PersonaDomainKnowledge = Shapes::StringShape.new(name: 'PersonaDomainKnowledge')
+    PersonaEmotionalState = Shapes::StringShape.new(name: 'PersonaEmotionalState')
+    PersonaLanguage = Shapes::StringShape.new(name: 'PersonaLanguage')
+    PersonaName = Shapes::StringShape.new(name: 'PersonaName')
+    PersonaVoice = Shapes::StringShape.new(name: 'PersonaVoice')
+    PersonaVoiceEngine = Shapes::StringShape.new(name: 'PersonaVoiceEngine')
     PersonalizeDomainName = Shapes::StringShape.new(name: 'PersonalizeDomainName')
     PhoneNumber = Shapes::StringShape.new(name: 'PhoneNumber')
     PhoneNumberConfig = Shapes::StructureShape.new(name: 'PhoneNumberConfig')
@@ -1731,6 +1762,7 @@ module Aws::Connect
     RecommenderName = Shapes::StringShape.new(name: 'RecommenderName')
     RecordIds = Shapes::ListShape.new(name: 'RecordIds')
     RecordPrimaryValue = Shapes::StructureShape.new(name: 'RecordPrimaryValue')
+    RecordType = Shapes::StringShape.new(name: 'RecordType')
     RecordingDeletionReason = Shapes::StringShape.new(name: 'RecordingDeletionReason')
     RecordingInfo = Shapes::StructureShape.new(name: 'RecordingInfo')
     RecordingLocation = Shapes::StringShape.new(name: 'RecordingLocation')
@@ -1850,6 +1882,16 @@ module Aws::Connect
     RulesSearchFilter = Shapes::StructureShape.new(name: 'RulesSearchFilter')
     S3Config = Shapes::StructureShape.new(name: 'S3Config')
     S3Uri = Shapes::StringShape.new(name: 'S3Uri')
+    ScenarioExpectedOutcome = Shapes::StringShape.new(name: 'ScenarioExpectedOutcome')
+    ScenarioGoal = Shapes::StringShape.new(name: 'ScenarioGoal')
+    ScenarioInitialQuery = Shapes::StringShape.new(name: 'ScenarioInitialQuery')
+    ScenarioKnownInput = Shapes::StructureShape.new(name: 'ScenarioKnownInput')
+    ScenarioKnownInputName = Shapes::StringShape.new(name: 'ScenarioKnownInputName')
+    ScenarioKnownInputValue = Shapes::StringShape.new(name: 'ScenarioKnownInputValue')
+    ScenarioKnownInputsList = Shapes::ListShape.new(name: 'ScenarioKnownInputsList')
+    ScenarioMaxTurns = Shapes::IntegerShape.new(name: 'ScenarioMaxTurns')
+    ScenarioName = Shapes::StringShape.new(name: 'ScenarioName')
+    ScenarioStopConditions = Shapes::StructureShape.new(name: 'ScenarioStopConditions')
     ScreenShareCapability = Shapes::StringShape.new(name: 'ScreenShareCapability')
     SearchAgentStatusesRequest = Shapes::StructureShape.new(name: 'SearchAgentStatusesRequest')
     SearchAgentStatusesResponse = Shapes::StructureShape.new(name: 'SearchAgentStatusesResponse')
@@ -1976,12 +2018,14 @@ module Aws::Connect
     SentimentConfiguration = Shapes::StructureShape.new(name: 'SentimentConfiguration')
     ServiceQuotaExceededException = Shapes::StructureShape.new(name: 'ServiceQuotaExceededException')
     ServiceQuotaExceededExceptionReason = Shapes::UnionShape.new(name: 'ServiceQuotaExceededExceptionReason')
+    SessionEntityType = Shapes::StringShape.new(name: 'SessionEntityType')
     SessionId = Shapes::StringShape.new(name: 'SessionId')
     SessionInactivityDurationMinutes = Shapes::IntegerShape.new(name: 'SessionInactivityDurationMinutes')
     SignInConfig = Shapes::StructureShape.new(name: 'SignInConfig')
     SignInDistribution = Shapes::StructureShape.new(name: 'SignInDistribution')
     SignInDistributionList = Shapes::ListShape.new(name: 'SignInDistributionList')
     SingleSelectOptions = Shapes::ListShape.new(name: 'SingleSelectOptions')
+    SingleSelectQuestionAutomationRule = Shapes::StructureShape.new(name: 'SingleSelectQuestionAutomationRule')
     SingleSelectQuestionRuleCategoryAutomation = Shapes::StructureShape.new(name: 'SingleSelectQuestionRuleCategoryAutomation')
     SingleSelectQuestionRuleCategoryAutomationCondition = Shapes::StringShape.new(name: 'SingleSelectQuestionRuleCategoryAutomationCondition')
     SingleSelectQuestionRuleCategoryAutomationLabel = Shapes::StringShape.new(name: 'SingleSelectQuestionRuleCategoryAutomationLabel')
@@ -2075,6 +2119,9 @@ module Aws::Connect
     SupportsPreaggregateCalculation = Shapes::BooleanShape.new(name: 'SupportsPreaggregateCalculation')
     SuspendContactRecordingRequest = Shapes::StructureShape.new(name: 'SuspendContactRecordingRequest')
     SuspendContactRecordingResponse = Shapes::StructureShape.new(name: 'SuspendContactRecordingResponse')
+    SyntheticCustomerConfiguration = Shapes::StructureShape.new(name: 'SyntheticCustomerConfiguration')
+    SyntheticCustomerPersona = Shapes::StructureShape.new(name: 'SyntheticCustomerPersona')
+    SyntheticCustomerScenario = Shapes::StructureShape.new(name: 'SyntheticCustomerScenario')
     TagAndConditionList = Shapes::ListShape.new(name: 'TagAndConditionList')
     TagCondition = Shapes::StructureShape.new(name: 'TagCondition')
     TagContactRequest = Shapes::StructureShape.new(name: 'TagContactRequest')
@@ -2171,6 +2218,8 @@ module Aws::Connect
     Transcript = Shapes::StructureShape.new(name: 'Transcript')
     TranscriptCriteria = Shapes::StructureShape.new(name: 'TranscriptCriteria')
     TranscriptCriteriaList = Shapes::ListShape.new(name: 'TranscriptCriteriaList')
+    TranscriptionLanguageCode = Shapes::StringShape.new(name: 'TranscriptionLanguageCode')
+    TranscriptionLanguageCodeList = Shapes::ListShape.new(name: 'TranscriptionLanguageCodeList')
     TransferContactRequest = Shapes::StructureShape.new(name: 'TransferContactRequest')
     TransferContactResponse = Shapes::StructureShape.new(name: 'TransferContactResponse')
     TrendIndicator = Shapes::StringShape.new(name: 'TrendIndicator')
@@ -2395,6 +2444,9 @@ module Aws::Connect
     VoiceEnhancementMode = Shapes::StringShape.new(name: 'VoiceEnhancementMode')
     VoiceRecordingConfiguration = Shapes::StructureShape.new(name: 'VoiceRecordingConfiguration')
     VoiceRecordingTrack = Shapes::StringShape.new(name: 'VoiceRecordingTrack')
+    VoicemailAnalysisReference = Shapes::StructureShape.new(name: 'VoicemailAnalysisReference')
+    VoicemailInfo = Shapes::StructureShape.new(name: 'VoicemailInfo')
+    VoicemailRecordingReference = Shapes::StructureShape.new(name: 'VoicemailRecordingReference')
     WebBrowserId = Shapes::StringShape.new(name: 'WebBrowserId')
     WebNotificationContent = Shapes::StructureShape.new(name: 'WebNotificationContent')
     WebNotificationSource = Shapes::StructureShape.new(name: 'WebNotificationSource')
@@ -2956,6 +3008,13 @@ module Aws::Connect
     AutoEvaluationDetails.add_member(:auto_evaluation_status, Shapes::ShapeRef.new(shape: AutoEvaluationStatus, location_name: "AutoEvaluationStatus"))
     AutoEvaluationDetails.struct_class = Types::AutoEvaluationDetails
 
+    AutoEvaluationParticipantIdentifierList.member = Shapes::ShapeRef.new(shape: AutoEvaluationParticipantIdentifier)
+
+    AutoEvaluationParticipantSelection.add_member(:participant_type, Shapes::ShapeRef.new(shape: AutoEvaluationParticipantType, required: true, location_name: "ParticipantType"))
+    AutoEvaluationParticipantSelection.add_member(:selection_mode, Shapes::ShapeRef.new(shape: AutoEvaluationParticipantSelectionMode, required: true, location_name: "SelectionMode"))
+    AutoEvaluationParticipantSelection.add_member(:participant_identifiers, Shapes::ShapeRef.new(shape: AutoEvaluationParticipantIdentifierList, location_name: "ParticipantIdentifiers"))
+    AutoEvaluationParticipantSelection.struct_class = Types::AutoEvaluationParticipantSelection
+
     AutomaticFailConfiguration.add_member(:target_section, Shapes::ShapeRef.new(shape: ReferenceId, location_name: "TargetSection"))
     AutomaticFailConfiguration.struct_class = Types::AutomaticFailConfiguration
 
@@ -3303,6 +3362,7 @@ module Aws::Connect
     Contact.add_member(:next_contacts, Shapes::ShapeRef.new(shape: NextContacts, location_name: "NextContacts"))
     Contact.add_member(:global_resiliency_metadata, Shapes::ShapeRef.new(shape: GlobalResiliencyMetadata, location_name: "GlobalResiliencyMetadata"))
     Contact.add_member(:contact_lens, Shapes::ShapeRef.new(shape: ContactLens, location_name: "ContactLens"))
+    Contact.add_member(:voicemail_info, Shapes::ShapeRef.new(shape: VoicemailInfo, location_name: "VoicemailInfo"))
     Contact.struct_class = Types::Contact
 
     ContactAnalysis.add_member(:transcript, Shapes::ShapeRef.new(shape: Transcript, location_name: "Transcript"))
@@ -4103,6 +4163,7 @@ module Aws::Connect
     CreateTestCaseRequest.add_member(:content, Shapes::ShapeRef.new(shape: TestCaseContent, required: true, location_name: "Content"))
     CreateTestCaseRequest.add_member(:entry_point, Shapes::ShapeRef.new(shape: TestCaseEntryPoint, location_name: "EntryPoint"))
     CreateTestCaseRequest.add_member(:initialization_data, Shapes::ShapeRef.new(shape: TestCaseInitializationData, location_name: "InitializationData"))
+    CreateTestCaseRequest.add_member(:synthetic_customer_configuration, Shapes::ShapeRef.new(shape: SyntheticCustomerConfiguration, location_name: "SyntheticCustomerConfiguration"))
     CreateTestCaseRequest.add_member(:status, Shapes::ShapeRef.new(shape: TestCaseStatus, location_name: "Status"))
     CreateTestCaseRequest.add_member(:test_case_id, Shapes::ShapeRef.new(shape: TestCaseId, location: "header", location_name: "x-amz-resource-id"))
     CreateTestCaseRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
@@ -4431,6 +4492,13 @@ module Aws::Connect
     DefaultVocabulary.struct_class = Types::DefaultVocabulary
 
     DefaultVocabularyList.member = Shapes::ShapeRef.new(shape: DefaultVocabulary)
+
+    DeleteAllEntitySessionsRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location_name: "InstanceId"))
+    DeleteAllEntitySessionsRequest.add_member(:entity_id, Shapes::ShapeRef.new(shape: EntityId, required: true, location_name: "EntityId"))
+    DeleteAllEntitySessionsRequest.add_member(:entity_type, Shapes::ShapeRef.new(shape: SessionEntityType, required: true, location_name: "EntityType"))
+    DeleteAllEntitySessionsRequest.struct_class = Types::DeleteAllEntitySessionsRequest
+
+    DeleteAllEntitySessionsResponse.struct_class = Types::DeleteAllEntitySessionsResponse
 
     DeleteAttachedFileRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
     DeleteAttachedFileRequest.add_member(:file_id, Shapes::ShapeRef.new(shape: FileId, required: true, location: "uri", location_name: "FileId"))
@@ -5214,6 +5282,9 @@ module Aws::Connect
     Evaluation.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "LastModifiedTime"))
     Evaluation.add_member(:evaluation_type, Shapes::ShapeRef.new(shape: EvaluationType, location_name: "EvaluationType"))
     Evaluation.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
+    Evaluation.add_member(:item_enablement_status, Shapes::ShapeRef.new(shape: EvaluationEnablementStatusMap, location_name: "ItemEnablementStatus"))
+    Evaluation.add_member(:source_resolution_status, Shapes::ShapeRef.new(shape: EvaluationItemResolutionStatus, location_name: "SourceResolutionStatus"))
+    Evaluation.add_member(:source_values, Shapes::ShapeRef.new(shape: EvaluationResolvedSourceList, location_name: "SourceValues"))
     Evaluation.struct_class = Types::Evaluation
 
     EvaluationAcknowledgement.add_member(:acknowledged_time, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "AcknowledgedTime"))
@@ -5269,6 +5340,9 @@ module Aws::Connect
     EvaluationContactParticipant.add_member(:contact_participant_role, Shapes::ShapeRef.new(shape: ContactParticipantRole, location_name: "ContactParticipantRole"))
     EvaluationContactParticipant.add_member(:contact_participant_id, Shapes::ShapeRef.new(shape: ResourceId, location_name: "ContactParticipantId"))
     EvaluationContactParticipant.struct_class = Types::EvaluationContactParticipant
+
+    EvaluationEnablementStatusMap.key = Shapes::ShapeRef.new(shape: ReferenceId)
+    EvaluationEnablementStatusMap.value = Shapes::ShapeRef.new(shape: EvaluationEnablementStatus)
 
     EvaluationForm.add_member(:evaluation_form_id, Shapes::ShapeRef.new(shape: ResourceId, required: true, location_name: "EvaluationFormId"))
     EvaluationForm.add_member(:evaluation_form_version, Shapes::ShapeRef.new(shape: VersionNumber, required: true, location_name: "EvaluationFormVersion"))
@@ -5355,10 +5429,19 @@ module Aws::Connect
 
     EvaluationFormItemEnablementSource.add_member(:type, Shapes::ShapeRef.new(shape: EvaluationFormItemEnablementSourceType, required: true, location_name: "Type"))
     EvaluationFormItemEnablementSource.add_member(:ref_id, Shapes::ShapeRef.new(shape: ReferenceId, location_name: "RefId"))
+    EvaluationFormItemEnablementSource.add_member(:contact_field, Shapes::ShapeRef.new(shape: EvaluationFormContactField, location_name: "ContactField"))
+    EvaluationFormItemEnablementSource.add_member(:contact_attribute_key, Shapes::ShapeRef.new(shape: EvaluationFormContactAttributeKey, location_name: "ContactAttributeKey"))
+    EvaluationFormItemEnablementSource.add_member(:segment_attribute_key, Shapes::ShapeRef.new(shape: EvaluationFormSegmentAttributeKey, location_name: "SegmentAttributeKey"))
+    EvaluationFormItemEnablementSource.add_member(:evaluation_metadata_field, Shapes::ShapeRef.new(shape: EvaluationFormEvaluationMetadataField, location_name: "EvaluationMetadataField"))
+    EvaluationFormItemEnablementSource.add_member(:ai_metrics_field, Shapes::ShapeRef.new(shape: EvaluationFormAiMetricsField, location_name: "AiMetricsField"))
     EvaluationFormItemEnablementSource.struct_class = Types::EvaluationFormItemEnablementSource
 
     EvaluationFormItemEnablementSourceValue.add_member(:type, Shapes::ShapeRef.new(shape: EvaluationFormItemEnablementSourceValueType, required: true, location_name: "Type"))
     EvaluationFormItemEnablementSourceValue.add_member(:ref_id, Shapes::ShapeRef.new(shape: ReferenceId, location_name: "RefId"))
+    EvaluationFormItemEnablementSourceValue.add_member(:string_value, Shapes::ShapeRef.new(shape: EvaluationFormEnablementStringValue, location_name: "StringValue"))
+    EvaluationFormItemEnablementSourceValue.add_member(:numeric_value, Shapes::ShapeRef.new(shape: EvaluationFormEnablementNumericValue, location_name: "NumericValue", metadata: {"box" => true}))
+    EvaluationFormItemEnablementSourceValue.add_member(:boolean_value, Shapes::ShapeRef.new(shape: EvaluationFormEnablementBooleanValue, location_name: "BooleanValue", metadata: {"box" => true}))
+    EvaluationFormItemEnablementSourceValue.add_member(:date_time_value, Shapes::ShapeRef.new(shape: Timestamp, location_name: "DateTimeValue"))
     EvaluationFormItemEnablementSourceValue.struct_class = Types::EvaluationFormItemEnablementSourceValue
 
     EvaluationFormItemEnablementSourceValueList.member = Shapes::ShapeRef.new(shape: EvaluationFormItemEnablementSourceValue)
@@ -5497,6 +5580,7 @@ module Aws::Connect
     EvaluationFormSearchSummary.add_member(:auto_evaluation_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "AutoEvaluationEnabled"))
     EvaluationFormSearchSummary.add_member(:evaluation_form_language, Shapes::ShapeRef.new(shape: EvaluationFormLanguageCode, location_name: "EvaluationFormLanguage"))
     EvaluationFormSearchSummary.add_member(:contact_interaction_type, Shapes::ShapeRef.new(shape: ContactInteractionType, location_name: "ContactInteractionType"))
+    EvaluationFormSearchSummary.add_member(:automated_participant_role, Shapes::ShapeRef.new(shape: EvaluationFormAutomatedParticipantRole, location_name: "AutomatedParticipantRole"))
     EvaluationFormSearchSummary.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
     EvaluationFormSearchSummary.add_member(:ai_version, Shapes::ShapeRef.new(shape: EvaluationFormAIVersion, location_name: "AIVersion"))
     EvaluationFormSearchSummary.struct_class = Types::EvaluationFormSearchSummary
@@ -5510,6 +5594,7 @@ module Aws::Connect
     EvaluationFormSection.add_member(:weight, Shapes::ShapeRef.new(shape: EvaluationFormItemWeight, location_name: "Weight"))
     EvaluationFormSection.add_member(:is_excluded_from_scoring, Shapes::ShapeRef.new(shape: Boolean, location_name: "IsExcludedFromScoring"))
     EvaluationFormSection.add_member(:score_thresholds, Shapes::ShapeRef.new(shape: EvaluationFormScoreThresholdList, location_name: "ScoreThresholds"))
+    EvaluationFormSection.add_member(:enablement, Shapes::ShapeRef.new(shape: EvaluationFormItemEnablementConfiguration, location_name: "Enablement"))
     EvaluationFormSection.struct_class = Types::EvaluationFormSection
 
     EvaluationFormSingleSelectQuestionAutomation.add_member(:options, Shapes::ShapeRef.new(shape: EvaluationFormSingleSelectQuestionAutomationOptionList, location_name: "Options"))
@@ -5518,8 +5603,10 @@ module Aws::Connect
     EvaluationFormSingleSelectQuestionAutomation.struct_class = Types::EvaluationFormSingleSelectQuestionAutomation
 
     EvaluationFormSingleSelectQuestionAutomationOption.add_member(:rule_category, Shapes::ShapeRef.new(shape: SingleSelectQuestionRuleCategoryAutomation, location_name: "RuleCategory"))
+    EvaluationFormSingleSelectQuestionAutomationOption.add_member(:automation_rule, Shapes::ShapeRef.new(shape: SingleSelectQuestionAutomationRule, location_name: "AutomationRule"))
     EvaluationFormSingleSelectQuestionAutomationOption.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     EvaluationFormSingleSelectQuestionAutomationOption.add_member_subclass(:rule_category, Types::EvaluationFormSingleSelectQuestionAutomationOption::RuleCategory)
+    EvaluationFormSingleSelectQuestionAutomationOption.add_member_subclass(:automation_rule, Types::EvaluationFormSingleSelectQuestionAutomationOption::AutomationRule)
     EvaluationFormSingleSelectQuestionAutomationOption.add_member_subclass(:unknown, Types::EvaluationFormSingleSelectQuestionAutomationOption::Unknown)
     EvaluationFormSingleSelectQuestionAutomationOption.struct_class = Types::EvaluationFormSingleSelectQuestionAutomationOption
 
@@ -5556,6 +5643,7 @@ module Aws::Connect
     EvaluationFormSummaryList.member = Shapes::ShapeRef.new(shape: EvaluationFormSummary)
 
     EvaluationFormTargetConfiguration.add_member(:contact_interaction_type, Shapes::ShapeRef.new(shape: ContactInteractionType, required: true, location_name: "ContactInteractionType"))
+    EvaluationFormTargetConfiguration.add_member(:automated_participant_role, Shapes::ShapeRef.new(shape: EvaluationFormAutomatedParticipantRole, location_name: "AutomatedParticipantRole"))
     EvaluationFormTargetConfiguration.struct_class = Types::EvaluationFormTargetConfiguration
 
     EvaluationFormTextQuestionAutomation.add_member(:answer_source, Shapes::ShapeRef.new(shape: EvaluationFormQuestionAutomationAnswerSource, location_name: "AnswerSource"))
@@ -5624,6 +5712,15 @@ module Aws::Connect
 
     EvaluationQuestionInputDetails.add_member(:transcript_type, Shapes::ShapeRef.new(shape: EvaluationTranscriptType, location_name: "TranscriptType"))
     EvaluationQuestionInputDetails.struct_class = Types::EvaluationQuestionInputDetails
+
+    EvaluationResolvedSource.add_member(:source, Shapes::ShapeRef.new(shape: EvaluationFormItemEnablementSource, required: true, location_name: "Source"))
+    EvaluationResolvedSource.add_member(:status, Shapes::ShapeRef.new(shape: EvaluationItemResolutionStatus, required: true, location_name: "Status"))
+    EvaluationResolvedSource.add_member(:values, Shapes::ShapeRef.new(shape: EvaluationResolvedSourceValueList, location_name: "Values"))
+    EvaluationResolvedSource.struct_class = Types::EvaluationResolvedSource
+
+    EvaluationResolvedSourceList.member = Shapes::ShapeRef.new(shape: EvaluationResolvedSource)
+
+    EvaluationResolvedSourceValueList.member = Shapes::ShapeRef.new(shape: EvaluationFormItemEnablementSourceValue)
 
     EvaluationReviewConfiguration.add_member(:review_notification_recipients, Shapes::ShapeRef.new(shape: EvaluationReviewNotificationRecipientList, required: true, location_name: "ReviewNotificationRecipients"))
     EvaluationReviewConfiguration.add_member(:eligibility_days, Shapes::ShapeRef.new(shape: Integer, location_name: "EligibilityDays"))
@@ -5766,6 +5863,7 @@ module Aws::Connect
     ExecutionRecord.add_member(:status, Shapes::ShapeRef.new(shape: ExecutionRecordStatus, location_name: "Status"))
     ExecutionRecord.add_member(:timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "Timestamp"))
     ExecutionRecord.add_member(:record, Shapes::ShapeRef.new(shape: ExecutionRecordString, location_name: "Record"))
+    ExecutionRecord.add_member(:record_type, Shapes::ShapeRef.new(shape: RecordType, location_name: "RecordType"))
     ExecutionRecord.struct_class = Types::ExecutionRecord
 
     ExecutionRecordList.member = Shapes::ShapeRef.new(shape: ExecutionRecord)
@@ -8143,6 +8241,10 @@ module Aws::Connect
     ReferenceSummary.add_member(:date, Shapes::ShapeRef.new(shape: DateReference, location_name: "Date"))
     ReferenceSummary.add_member(:email, Shapes::ShapeRef.new(shape: EmailReference, location_name: "Email"))
     ReferenceSummary.add_member(:contact_analysis, Shapes::ShapeRef.new(shape: ContactAnalysisReference, location_name: "ContactAnalysis"))
+    ReferenceSummary.add_member(:voicemail_recording, Shapes::ShapeRef.new(shape: VoicemailRecordingReference, location_name: "VoicemailRecording"))
+    ReferenceSummary.add_member(:voicemail_recording_redacted, Shapes::ShapeRef.new(shape: VoicemailRecordingReference, location_name: "VoicemailRecordingRedacted"))
+    ReferenceSummary.add_member(:voicemail_analysis, Shapes::ShapeRef.new(shape: VoicemailAnalysisReference, location_name: "VoicemailAnalysis"))
+    ReferenceSummary.add_member(:voicemail_analysis_redacted, Shapes::ShapeRef.new(shape: VoicemailAnalysisReference, location_name: "VoicemailAnalysisRedacted"))
     ReferenceSummary.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     ReferenceSummary.add_member_subclass(:url, Types::ReferenceSummary::Url)
     ReferenceSummary.add_member_subclass(:attachment, Types::ReferenceSummary::Attachment)
@@ -8155,6 +8257,10 @@ module Aws::Connect
     ReferenceSummary.add_member_subclass(:date, Types::ReferenceSummary::Date)
     ReferenceSummary.add_member_subclass(:email, Types::ReferenceSummary::Email)
     ReferenceSummary.add_member_subclass(:contact_analysis, Types::ReferenceSummary::ContactAnalysis)
+    ReferenceSummary.add_member_subclass(:voicemail_recording, Types::ReferenceSummary::VoicemailRecording)
+    ReferenceSummary.add_member_subclass(:voicemail_recording_redacted, Types::ReferenceSummary::VoicemailRecordingRedacted)
+    ReferenceSummary.add_member_subclass(:voicemail_analysis, Types::ReferenceSummary::VoicemailAnalysis)
+    ReferenceSummary.add_member_subclass(:voicemail_analysis_redacted, Types::ReferenceSummary::VoicemailAnalysisRedacted)
     ReferenceSummary.add_member_subclass(:unknown, Types::ReferenceSummary::Unknown)
     ReferenceSummary.struct_class = Types::ReferenceSummary
 
@@ -8196,6 +8302,7 @@ module Aws::Connect
     ReplicationStatusSummary.add_member(:region, Shapes::ShapeRef.new(shape: AwsRegion, location_name: "Region"))
     ReplicationStatusSummary.add_member(:replication_status, Shapes::ShapeRef.new(shape: InstanceReplicationStatus, location_name: "ReplicationStatus"))
     ReplicationStatusSummary.add_member(:replication_status_reason, Shapes::ShapeRef.new(shape: ReplicationStatusReason, location_name: "ReplicationStatusReason"))
+    ReplicationStatusSummary.add_member(:regional_access_url, Shapes::ShapeRef.new(shape: Url, location_name: "RegionalAccessUrl"))
     ReplicationStatusSummary.struct_class = Types::ReplicationStatusSummary
 
     ReplicationStatusSummaryList.member = Shapes::ShapeRef.new(shape: ReplicationStatusSummary)
@@ -8445,6 +8552,15 @@ module Aws::Connect
     S3Config.add_member(:bucket_prefix, Shapes::ShapeRef.new(shape: Prefix, required: true, location_name: "BucketPrefix"))
     S3Config.add_member(:encryption_config, Shapes::ShapeRef.new(shape: EncryptionConfig, location_name: "EncryptionConfig"))
     S3Config.struct_class = Types::S3Config
+
+    ScenarioKnownInput.add_member(:input_name, Shapes::ShapeRef.new(shape: ScenarioKnownInputName, required: true, location_name: "InputName"))
+    ScenarioKnownInput.add_member(:input_value, Shapes::ShapeRef.new(shape: ScenarioKnownInputValue, required: true, location_name: "InputValue"))
+    ScenarioKnownInput.struct_class = Types::ScenarioKnownInput
+
+    ScenarioKnownInputsList.member = Shapes::ShapeRef.new(shape: ScenarioKnownInput)
+
+    ScenarioStopConditions.add_member(:max_turns, Shapes::ShapeRef.new(shape: ScenarioMaxTurns, location_name: "MaxTurns"))
+    ScenarioStopConditions.struct_class = Types::ScenarioStopConditions
 
     SearchAgentStatusesRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location_name: "InstanceId"))
     SearchAgentStatusesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken2500, location_name: "NextToken"))
@@ -9006,6 +9122,10 @@ module Aws::Connect
 
     SingleSelectOptions.member = Shapes::ShapeRef.new(shape: TaskTemplateSingleSelectOption)
 
+    SingleSelectQuestionAutomationRule.add_member(:condition, Shapes::ShapeRef.new(shape: EvaluationFormItemEnablementCondition, required: true, location_name: "Condition"))
+    SingleSelectQuestionAutomationRule.add_member(:option_ref_id, Shapes::ShapeRef.new(shape: ReferenceId, required: true, location_name: "OptionRefId"))
+    SingleSelectQuestionAutomationRule.struct_class = Types::SingleSelectQuestionAutomationRule
+
     SingleSelectQuestionRuleCategoryAutomation.add_member(:category, Shapes::ShapeRef.new(shape: SingleSelectQuestionRuleCategoryAutomationLabel, required: true, location_name: "Category"))
     SingleSelectQuestionRuleCategoryAutomation.add_member(:condition, Shapes::ShapeRef.new(shape: SingleSelectQuestionRuleCategoryAutomationCondition, required: true, location_name: "Condition"))
     SingleSelectQuestionRuleCategoryAutomation.add_member(:option_ref_id, Shapes::ShapeRef.new(shape: ReferenceId, required: true, location_name: "OptionRefId"))
@@ -9097,6 +9217,7 @@ module Aws::Connect
     StartContactEvaluationRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
     StartContactEvaluationRequest.add_member(:contact_id, Shapes::ShapeRef.new(shape: ContactId, required: true, location_name: "ContactId"))
     StartContactEvaluationRequest.add_member(:evaluation_form_id, Shapes::ShapeRef.new(shape: ResourceId, required: true, location_name: "EvaluationFormId"))
+    StartContactEvaluationRequest.add_member(:contact_participant, Shapes::ShapeRef.new(shape: EvaluationContactParticipant, location_name: "ContactParticipant"))
     StartContactEvaluationRequest.add_member(:auto_evaluation_configuration, Shapes::ShapeRef.new(shape: AutoEvaluationConfiguration, location_name: "AutoEvaluationConfiguration"))
     StartContactEvaluationRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     StartContactEvaluationRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "Tags"))
@@ -9327,6 +9448,7 @@ module Aws::Connect
     StringValueList.member = Shapes::ShapeRef.new(shape: String)
 
     SubmitAutoEvaluationActionDefinition.add_member(:evaluation_form_id, Shapes::ShapeRef.new(shape: EvaluationFormId, required: true, location_name: "EvaluationFormId"))
+    SubmitAutoEvaluationActionDefinition.add_member(:participant_selection, Shapes::ShapeRef.new(shape: AutoEvaluationParticipantSelection, location_name: "ParticipantSelection"))
     SubmitAutoEvaluationActionDefinition.struct_class = Types::SubmitAutoEvaluationActionDefinition
 
     SubmitContactEvaluationRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location: "uri", location_name: "InstanceId"))
@@ -9369,6 +9491,29 @@ module Aws::Connect
     SuspendContactRecordingRequest.struct_class = Types::SuspendContactRecordingRequest
 
     SuspendContactRecordingResponse.struct_class = Types::SuspendContactRecordingResponse
+
+    SyntheticCustomerConfiguration.add_member(:enabled, Shapes::ShapeRef.new(shape: NullableBoolean, required: true, location_name: "Enabled"))
+    SyntheticCustomerConfiguration.add_member(:persona, Shapes::ShapeRef.new(shape: SyntheticCustomerPersona, location_name: "Persona"))
+    SyntheticCustomerConfiguration.add_member(:scenario, Shapes::ShapeRef.new(shape: SyntheticCustomerScenario, location_name: "Scenario"))
+    SyntheticCustomerConfiguration.struct_class = Types::SyntheticCustomerConfiguration
+
+    SyntheticCustomerPersona.add_member(:name, Shapes::ShapeRef.new(shape: PersonaName, location_name: "Name"))
+    SyntheticCustomerPersona.add_member(:communication_style, Shapes::ShapeRef.new(shape: PersonaCommunicationStyle, location_name: "CommunicationStyle"))
+    SyntheticCustomerPersona.add_member(:language, Shapes::ShapeRef.new(shape: PersonaLanguage, location_name: "Language"))
+    SyntheticCustomerPersona.add_member(:voice, Shapes::ShapeRef.new(shape: PersonaVoice, location_name: "Voice"))
+    SyntheticCustomerPersona.add_member(:voice_engine, Shapes::ShapeRef.new(shape: PersonaVoiceEngine, location_name: "VoiceEngine"))
+    SyntheticCustomerPersona.add_member(:domain_knowledge, Shapes::ShapeRef.new(shape: PersonaDomainKnowledge, location_name: "DomainKnowledge"))
+    SyntheticCustomerPersona.add_member(:emotional_state, Shapes::ShapeRef.new(shape: PersonaEmotionalState, location_name: "EmotionalState"))
+    SyntheticCustomerPersona.add_member(:cooperativeness, Shapes::ShapeRef.new(shape: PersonaCooperativeness, location_name: "Cooperativeness"))
+    SyntheticCustomerPersona.struct_class = Types::SyntheticCustomerPersona
+
+    SyntheticCustomerScenario.add_member(:name, Shapes::ShapeRef.new(shape: ScenarioName, location_name: "Name"))
+    SyntheticCustomerScenario.add_member(:goal, Shapes::ShapeRef.new(shape: ScenarioGoal, location_name: "Goal"))
+    SyntheticCustomerScenario.add_member(:expected_outcome, Shapes::ShapeRef.new(shape: ScenarioExpectedOutcome, location_name: "ExpectedOutcome"))
+    SyntheticCustomerScenario.add_member(:initial_query, Shapes::ShapeRef.new(shape: ScenarioInitialQuery, location_name: "InitialQuery"))
+    SyntheticCustomerScenario.add_member(:stop_conditions, Shapes::ShapeRef.new(shape: ScenarioStopConditions, location_name: "StopConditions"))
+    SyntheticCustomerScenario.add_member(:known_inputs, Shapes::ShapeRef.new(shape: ScenarioKnownInputsList, location_name: "KnownInputs"))
+    SyntheticCustomerScenario.struct_class = Types::SyntheticCustomerScenario
 
     TagAndConditionList.member = Shapes::ShapeRef.new(shape: TagCondition)
 
@@ -9481,6 +9626,7 @@ module Aws::Connect
     TestCase.add_member(:content, Shapes::ShapeRef.new(shape: TestCaseContent, location_name: "Content"))
     TestCase.add_member(:entry_point, Shapes::ShapeRef.new(shape: TestCaseEntryPoint, location_name: "EntryPoint"))
     TestCase.add_member(:initialization_data, Shapes::ShapeRef.new(shape: TestCaseInitializationData, location_name: "InitializationData"))
+    TestCase.add_member(:synthetic_customer_configuration, Shapes::ShapeRef.new(shape: SyntheticCustomerConfiguration, location_name: "SyntheticCustomerConfiguration"))
     TestCase.add_member(:description, Shapes::ShapeRef.new(shape: TestCaseDescription, location_name: "Description"))
     TestCase.add_member(:status, Shapes::ShapeRef.new(shape: TestCaseStatus, location_name: "Status"))
     TestCase.add_member(:last_modified_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModifiedTime"))
@@ -9578,6 +9724,8 @@ module Aws::Connect
     TranscriptCriteria.struct_class = Types::TranscriptCriteria
 
     TranscriptCriteriaList.member = Shapes::ShapeRef.new(shape: TranscriptCriteria)
+
+    TranscriptionLanguageCodeList.member = Shapes::ShapeRef.new(shape: TranscriptionLanguageCode)
 
     TransferContactRequest.add_member(:instance_id, Shapes::ShapeRef.new(shape: InstanceId, required: true, location_name: "InstanceId"))
     TransferContactRequest.add_member(:contact_id, Shapes::ShapeRef.new(shape: ContactId, required: true, location_name: "ContactId"))
@@ -10092,6 +10240,7 @@ module Aws::Connect
     UpdateTestCaseRequest.add_member(:content, Shapes::ShapeRef.new(shape: TestCaseContent, location_name: "Content"))
     UpdateTestCaseRequest.add_member(:entry_point, Shapes::ShapeRef.new(shape: TestCaseEntryPoint, location_name: "EntryPoint"))
     UpdateTestCaseRequest.add_member(:initialization_data, Shapes::ShapeRef.new(shape: TestCaseInitializationData, location_name: "InitializationData"))
+    UpdateTestCaseRequest.add_member(:synthetic_customer_configuration, Shapes::ShapeRef.new(shape: SyntheticCustomerConfiguration, location_name: "SyntheticCustomerConfiguration"))
     UpdateTestCaseRequest.add_member(:name, Shapes::ShapeRef.new(shape: TestCaseName, location_name: "Name"))
     UpdateTestCaseRequest.add_member(:description, Shapes::ShapeRef.new(shape: TestCaseDescription, location_name: "Description"))
     UpdateTestCaseRequest.add_member(:status, Shapes::ShapeRef.new(shape: TestCaseStatus, location_name: "Status"))
@@ -10503,6 +10652,7 @@ module Aws::Connect
     VoiceCallEntryPointParameters.add_member(:source_phone_number, Shapes::ShapeRef.new(shape: PhoneNumber, location_name: "SourcePhoneNumber"))
     VoiceCallEntryPointParameters.add_member(:destination_phone_number, Shapes::ShapeRef.new(shape: PhoneNumber, location_name: "DestinationPhoneNumber"))
     VoiceCallEntryPointParameters.add_member(:flow_id, Shapes::ShapeRef.new(shape: ContactFlowId, location_name: "FlowId"))
+    VoiceCallEntryPointParameters.add_member(:transcription_language_codes, Shapes::ShapeRef.new(shape: TranscriptionLanguageCodeList, location_name: "TranscriptionLanguageCodes"))
     VoiceCallEntryPointParameters.struct_class = Types::VoiceCallEntryPointParameters
 
     VoiceEnhancementConfig.add_member(:channel, Shapes::ShapeRef.new(shape: Channel, required: true, location_name: "Channel"))
@@ -10514,6 +10664,21 @@ module Aws::Connect
     VoiceRecordingConfiguration.add_member(:voice_recording_track, Shapes::ShapeRef.new(shape: VoiceRecordingTrack, location_name: "VoiceRecordingTrack"))
     VoiceRecordingConfiguration.add_member(:ivr_recording_track, Shapes::ShapeRef.new(shape: IvrRecordingTrack, location_name: "IvrRecordingTrack"))
     VoiceRecordingConfiguration.struct_class = Types::VoiceRecordingConfiguration
+
+    VoicemailAnalysisReference.add_member(:name, Shapes::ShapeRef.new(shape: ReferenceKey, location_name: "Name"))
+    VoicemailAnalysisReference.add_member(:value, Shapes::ShapeRef.new(shape: ReferenceValue, location_name: "Value"))
+    VoicemailAnalysisReference.add_member(:status, Shapes::ShapeRef.new(shape: ReferenceStatus, location_name: "Status"))
+    VoicemailAnalysisReference.add_member(:arn, Shapes::ShapeRef.new(shape: ARN, location_name: "Arn"))
+    VoicemailAnalysisReference.struct_class = Types::VoicemailAnalysisReference
+
+    VoicemailInfo.add_member(:number_of_voicemails, Shapes::ShapeRef.new(shape: NumberOfVoicemails, location_name: "NumberOfVoicemails"))
+    VoicemailInfo.struct_class = Types::VoicemailInfo
+
+    VoicemailRecordingReference.add_member(:name, Shapes::ShapeRef.new(shape: ReferenceKey, location_name: "Name"))
+    VoicemailRecordingReference.add_member(:value, Shapes::ShapeRef.new(shape: ReferenceValue, location_name: "Value"))
+    VoicemailRecordingReference.add_member(:status, Shapes::ShapeRef.new(shape: ReferenceStatus, location_name: "Status"))
+    VoicemailRecordingReference.add_member(:arn, Shapes::ShapeRef.new(shape: ARN, location_name: "Arn"))
+    VoicemailRecordingReference.struct_class = Types::VoicemailRecordingReference
 
     WebNotificationContent.add_member(:type, Shapes::ShapeRef.new(shape: NotificationType, required: true, location_name: "Type"))
     WebNotificationContent.add_member(:view_arn, Shapes::ShapeRef.new(shape: ViewArn, location_name: "ViewArn"))
@@ -11772,6 +11937,20 @@ module Aws::Connect
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+      end)
+
+      api.add_operation(:delete_all_entity_sessions, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteAllEntitySessions"
+        o.http_method = "POST"
+        o.http_request_uri = "/auth/sessions/delete-all-entity-sessions"
+        o.input = Shapes::ShapeRef.new(shape: DeleteAllEntitySessionsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteAllEntitySessionsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
       api.add_operation(:delete_attached_file, Seahorse::Model::Operation.new.tap do |o|

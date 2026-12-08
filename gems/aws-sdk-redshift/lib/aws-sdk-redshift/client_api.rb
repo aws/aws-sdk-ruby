@@ -20,6 +20,9 @@ module Aws::Redshift
     AccessToSnapshotDeniedFault = Shapes::StructureShape.new(name: 'AccessToSnapshotDeniedFault', error: {"code" => "AccessToSnapshotDenied", "httpStatusCode" => 400, "senderFault" => true})
     AccountAttribute = Shapes::StructureShape.new(name: 'AccountAttribute')
     AccountAttributeList = Shapes::StructureShape.new(name: 'AccountAttributeList')
+    AccountIdentityConfiguration = Shapes::StructureShape.new(name: 'AccountIdentityConfiguration')
+    AccountIdentityFederation = Shapes::StructureShape.new(name: 'AccountIdentityFederation')
+    AccountSystemRolesFederation = Shapes::StructureShape.new(name: 'AccountSystemRolesFederation')
     AccountWithRestoreAccess = Shapes::StructureShape.new(name: 'AccountWithRestoreAccess')
     AccountsWithRestoreAccessList = Shapes::ListShape.new(name: 'AccountsWithRestoreAccessList')
     ActionType = Shapes::StringShape.new(name: 'ActionType')
@@ -336,6 +339,9 @@ module Aws::Redshift
     IPRangeList = Shapes::ListShape.new(name: 'IPRangeList')
     IamRoleArnList = Shapes::ListShape.new(name: 'IamRoleArnList')
     IdcDisplayNameString = Shapes::StringShape.new(name: 'IdcDisplayNameString')
+    IdentityConfiguration = Shapes::StructureShape.new(name: 'IdentityConfiguration')
+    IdentityFederationSetting = Shapes::StructureShape.new(name: 'IdentityFederationSetting')
+    IdentityFederationValue = Shapes::StringShape.new(name: 'IdentityFederationValue')
     IdentityNamespaceString = Shapes::StringShape.new(name: 'IdentityNamespaceString')
     ImpactRankingType = Shapes::StringShape.new(name: 'ImpactRankingType')
     ImportTablesCompleted = Shapes::ListShape.new(name: 'ImportTablesCompleted')
@@ -415,6 +421,8 @@ module Aws::Redshift
     LongOptional = Shapes::IntegerShape.new(name: 'LongOptional')
     MaintenanceTrack = Shapes::StructureShape.new(name: 'MaintenanceTrack')
     Mode = Shapes::StringShape.new(name: 'Mode')
+    ModifyAccountAttributesMessage = Shapes::StructureShape.new(name: 'ModifyAccountAttributesMessage')
+    ModifyAccountAttributesResult = Shapes::StructureShape.new(name: 'ModifyAccountAttributesResult')
     ModifyAquaInputMessage = Shapes::StructureShape.new(name: 'ModifyAquaInputMessage')
     ModifyAquaOutputMessage = Shapes::StructureShape.new(name: 'ModifyAquaOutputMessage')
     ModifyAuthenticationProfileMessage = Shapes::StructureShape.new(name: 'ModifyAuthenticationProfileMessage')
@@ -636,6 +644,9 @@ module Aws::Redshift
     SupportedOperationList = Shapes::ListShape.new(name: 'SupportedOperationList')
     SupportedPlatform = Shapes::StructureShape.new(name: 'SupportedPlatform')
     SupportedPlatformsList = Shapes::ListShape.new(name: 'SupportedPlatformsList')
+    SystemRoleName = Shapes::StringShape.new(name: 'SystemRoleName')
+    SystemRoleNameList = Shapes::ListShape.new(name: 'SystemRoleNameList')
+    SystemRolesFederationSetting = Shapes::StructureShape.new(name: 'SystemRolesFederationSetting')
     TStamp = Shapes::TimestampShape.new(name: 'TStamp')
     TableLimitExceededFault = Shapes::StructureShape.new(name: 'TableLimitExceededFault', error: {"code" => "TableLimitExceeded", "httpStatusCode" => 400, "senderFault" => true})
     TableRestoreNotFoundFault = Shapes::StructureShape.new(name: 'TableRestoreNotFoundFault', error: {"code" => "TableRestoreNotFoundFault", "httpStatusCode" => 400, "senderFault" => true})
@@ -695,7 +706,18 @@ module Aws::Redshift
     AccountAttribute.struct_class = Types::AccountAttribute
 
     AccountAttributeList.add_member(:account_attributes, Shapes::ShapeRef.new(shape: AttributeList, location_name: "AccountAttributes"))
+    AccountAttributeList.add_member(:identity_configuration, Shapes::ShapeRef.new(shape: AccountIdentityConfiguration, location_name: "IdentityConfiguration"))
     AccountAttributeList.struct_class = Types::AccountAttributeList
+
+    AccountIdentityConfiguration.add_member(:identity_federation, Shapes::ShapeRef.new(shape: AccountIdentityFederation, location_name: "IdentityFederation"))
+    AccountIdentityConfiguration.add_member(:system_roles_federation, Shapes::ShapeRef.new(shape: AccountSystemRolesFederation, location_name: "SystemRolesFederation"))
+    AccountIdentityConfiguration.struct_class = Types::AccountIdentityConfiguration
+
+    AccountIdentityFederation.add_member(:mode, Shapes::ShapeRef.new(shape: IdentityFederationValue, required: true, location_name: "Mode"))
+    AccountIdentityFederation.struct_class = Types::AccountIdentityFederation
+
+    AccountSystemRolesFederation.add_member(:roles, Shapes::ShapeRef.new(shape: SystemRoleNameList, location_name: "Roles"))
+    AccountSystemRolesFederation.struct_class = Types::AccountSystemRolesFederation
 
     AccountWithRestoreAccess.add_member(:account_id, Shapes::ShapeRef.new(shape: String, location_name: "AccountId"))
     AccountWithRestoreAccess.add_member(:account_alias, Shapes::ShapeRef.new(shape: String, location_name: "AccountAlias"))
@@ -828,6 +850,7 @@ module Aws::Redshift
     CertificateAssociationList.member = Shapes::ShapeRef.new(shape: CertificateAssociation, location_name: "CertificateAssociation")
 
     Cluster.add_member(:cluster_identifier, Shapes::ShapeRef.new(shape: String, location_name: "ClusterIdentifier"))
+    Cluster.add_member(:identity_configuration, Shapes::ShapeRef.new(shape: IdentityConfiguration, location_name: "IdentityConfiguration"))
     Cluster.add_member(:node_type, Shapes::ShapeRef.new(shape: String, location_name: "NodeType"))
     Cluster.add_member(:cluster_status, Shapes::ShapeRef.new(shape: String, location_name: "ClusterStatus"))
     Cluster.add_member(:cluster_availability_status, Shapes::ShapeRef.new(shape: String, location_name: "ClusterAvailabilityStatus"))
@@ -1127,6 +1150,7 @@ module Aws::Redshift
     CreateClusterMessage.add_member(:redshift_idc_application_arn, Shapes::ShapeRef.new(shape: String, location_name: "RedshiftIdcApplicationArn"))
     CreateClusterMessage.add_member(:catalog_name, Shapes::ShapeRef.new(shape: CatalogNameString, location_name: "CatalogName"))
     CreateClusterMessage.add_member(:extra_compute_for_automatic_optimization, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "ExtraComputeForAutomaticOptimization"))
+    CreateClusterMessage.add_member(:identity_configuration, Shapes::ShapeRef.new(shape: IdentityConfiguration, location_name: "IdentityConfiguration"))
     CreateClusterMessage.struct_class = Types::CreateClusterMessage
 
     CreateClusterParameterGroupMessage.add_member(:parameter_group_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "ParameterGroupName"))
@@ -2010,6 +2034,14 @@ module Aws::Redshift
 
     IamRoleArnList.member = Shapes::ShapeRef.new(shape: String, location_name: "IamRoleArn")
 
+    IdentityConfiguration.add_member(:identity_federation, Shapes::ShapeRef.new(shape: IdentityFederationSetting, location_name: "IdentityFederation"))
+    IdentityConfiguration.add_member(:system_roles_federation, Shapes::ShapeRef.new(shape: SystemRolesFederationSetting, location_name: "SystemRolesFederation"))
+    IdentityConfiguration.struct_class = Types::IdentityConfiguration
+
+    IdentityFederationSetting.add_member(:mode, Shapes::ShapeRef.new(shape: IdentityFederationValue, location_name: "Mode"))
+    IdentityFederationSetting.add_member(:inherited, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "Inherited"))
+    IdentityFederationSetting.struct_class = Types::IdentityFederationSetting
+
     ImportTablesCompleted.member = Shapes::ShapeRef.new(shape: String)
 
     ImportTablesInProgress.member = Shapes::ShapeRef.new(shape: String)
@@ -2191,6 +2223,12 @@ module Aws::Redshift
     MaintenanceTrack.add_member(:update_targets, Shapes::ShapeRef.new(shape: EligibleTracksToUpdateList, location_name: "UpdateTargets"))
     MaintenanceTrack.struct_class = Types::MaintenanceTrack
 
+    ModifyAccountAttributesMessage.add_member(:identity_configuration, Shapes::ShapeRef.new(shape: AccountIdentityConfiguration, location_name: "IdentityConfiguration"))
+    ModifyAccountAttributesMessage.struct_class = Types::ModifyAccountAttributesMessage
+
+    ModifyAccountAttributesResult.add_member(:identity_configuration, Shapes::ShapeRef.new(shape: AccountIdentityConfiguration, location_name: "IdentityConfiguration"))
+    ModifyAccountAttributesResult.struct_class = Types::ModifyAccountAttributesResult
+
     ModifyAquaInputMessage.add_member(:cluster_identifier, Shapes::ShapeRef.new(shape: String, required: true, location_name: "ClusterIdentifier"))
     ModifyAquaInputMessage.add_member(:aqua_configuration_status, Shapes::ShapeRef.new(shape: AquaConfigurationStatus, location_name: "AquaConfigurationStatus"))
     ModifyAquaInputMessage.struct_class = Types::ModifyAquaInputMessage
@@ -2263,6 +2301,7 @@ module Aws::Redshift
     ModifyClusterMessage.add_member(:ip_address_type, Shapes::ShapeRef.new(shape: String, location_name: "IpAddressType"))
     ModifyClusterMessage.add_member(:multi_az, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "MultiAZ"))
     ModifyClusterMessage.add_member(:extra_compute_for_automatic_optimization, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "ExtraComputeForAutomaticOptimization"))
+    ModifyClusterMessage.add_member(:identity_configuration, Shapes::ShapeRef.new(shape: IdentityConfiguration, location_name: "IdentityConfiguration"))
     ModifyClusterMessage.struct_class = Types::ModifyClusterMessage
 
     ModifyClusterParameterGroupMessage.add_member(:parameter_group_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "ParameterGroupName"))
@@ -2766,6 +2805,7 @@ module Aws::Redshift
     RestoreFromClusterSnapshotMessage.add_member(:multi_az, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "MultiAZ"))
     RestoreFromClusterSnapshotMessage.add_member(:catalog_name, Shapes::ShapeRef.new(shape: CatalogNameString, location_name: "CatalogName"))
     RestoreFromClusterSnapshotMessage.add_member(:redshift_idc_application_arn, Shapes::ShapeRef.new(shape: String, location_name: "RedshiftIdcApplicationArn"))
+    RestoreFromClusterSnapshotMessage.add_member(:identity_configuration, Shapes::ShapeRef.new(shape: IdentityConfiguration, location_name: "IdentityConfiguration"))
     RestoreFromClusterSnapshotMessage.struct_class = Types::RestoreFromClusterSnapshotMessage
 
     RestoreFromClusterSnapshotResult.add_member(:cluster, Shapes::ShapeRef.new(shape: Cluster, location_name: "Cluster"))
@@ -3059,6 +3099,12 @@ module Aws::Redshift
     SupportedPlatform.struct_class = Types::SupportedPlatform
 
     SupportedPlatformsList.member = Shapes::ShapeRef.new(shape: SupportedPlatform, location_name: "SupportedPlatform")
+
+    SystemRoleNameList.member = Shapes::ShapeRef.new(shape: SystemRoleName, location_name: "SystemRoleName")
+
+    SystemRolesFederationSetting.add_member(:roles, Shapes::ShapeRef.new(shape: SystemRoleNameList, location_name: "Roles"))
+    SystemRolesFederationSetting.add_member(:inherited, Shapes::ShapeRef.new(shape: BooleanOptional, location_name: "Inherited"))
+    SystemRolesFederationSetting.struct_class = Types::SystemRolesFederationSetting
 
     TableLimitExceededFault.struct_class = Types::TableLimitExceededFault
 
@@ -4667,6 +4713,16 @@ module Aws::Redshift
             "marker" => "marker"
           }
         )
+      end)
+
+      api.add_operation(:modify_account_attributes, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ModifyAccountAttributes"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ModifyAccountAttributesMessage)
+        o.output = Shapes::ShapeRef.new(shape: ModifyAccountAttributesResult)
+        o.errors << Shapes::ShapeRef.new(shape: UnsupportedOperationFault)
+        o.errors << Shapes::ShapeRef.new(shape: UnauthorizedOperation)
       end)
 
       api.add_operation(:modify_aqua_configuration, Seahorse::Model::Operation.new.tap do |o|

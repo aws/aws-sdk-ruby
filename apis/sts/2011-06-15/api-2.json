@@ -33,7 +33,8 @@
         {"shape":"MalformedPolicyDocumentException"},
         {"shape":"PackedPolicyTooLargeException"},
         {"shape":"RegionDisabledException"},
-        {"shape":"ExpiredTokenException"}
+        {"shape":"ExpiredTokenException"},
+        {"shape":"InvalidContextAssertionException"}
       ]
     },
     "AssumeRoleWithSAML":{
@@ -136,6 +137,23 @@
         "resultWrapper":"GetCallerIdentityResult"
       }
     },
+    "GetCertificate":{
+      "name":"GetCertificate",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetCertificateRequest"},
+      "output":{
+        "shape":"GetCertificateResponse",
+        "resultWrapper":"GetCertificateResult"
+      },
+      "errors":[
+        {"shape":"MalformedCertificateSigningRequestException"},
+        {"shape":"SignerNotConfiguredException"},
+        {"shape":"RegionalSignerUnavailableException"}
+      ]
+    },
     "GetDelegatedAccessToken":{
       "name":"GetDelegatedAccessToken",
       "http":{
@@ -170,6 +188,24 @@
         {"shape":"RegionDisabledException"}
       ]
     },
+    "GetScopedCredentials":{
+      "name":"GetScopedCredentials",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetScopedCredentialsRequest"},
+      "output":{
+        "shape":"GetScopedCredentialsResponse",
+        "resultWrapper":"GetScopedCredentialsResult"
+      },
+      "errors":[
+        {"shape":"MalformedPolicyDocumentException"},
+        {"shape":"PackedPolicyTooLargeException"},
+        {"shape":"InsufficientSessionLifetimeException"},
+        {"shape":"InvalidSubjectCredentialsException"}
+      ]
+    },
     "GetSessionToken":{
       "name":"GetSessionToken",
       "http":{
@@ -183,6 +219,21 @@
       },
       "errors":[
         {"shape":"RegionDisabledException"}
+      ]
+    },
+    "GetTrustBundles":{
+      "name":"GetTrustBundles",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"GetTrustBundlesRequest"},
+      "output":{
+        "shape":"GetTrustBundlesResponse",
+        "resultWrapper":"GetTrustBundlesResult"
+      },
+      "errors":[
+        {"shape":"ResourceNotFoundException"}
       ]
     },
     "GetWebIdentityToken":{
@@ -199,7 +250,25 @@
       "errors":[
         {"shape":"SessionDurationEscalationException"},
         {"shape":"OutboundWebIdentityFederationDisabledException"},
-        {"shape":"JWTPayloadSizeExceededException"}
+        {"shape":"JWTPayloadSizeExceededException"},
+        {"shape":"SignerNotConfiguredException"},
+        {"shape":"RegionalSignerUnavailableException"}
+      ]
+    },
+    "IssueWorkloadIdentityContext":{
+      "name":"IssueWorkloadIdentityContext",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"IssueWorkloadIdentityContextRequest"},
+      "output":{
+        "shape":"IssueWorkloadIdentityContextResponse",
+        "resultWrapper":"IssueWorkloadIdentityContextResult"
+      },
+      "errors":[
+        {"shape":"InvalidAttestationDocumentException"},
+        {"shape":"InvalidWorkloadIdentityConfigurationException"}
       ]
     }
   },
@@ -277,14 +346,14 @@
         "NameQualifier":{"shape":"NameQualifier"},
         "SourceIdentity":{"shape":"sourceIdentityType"},
         "SessionTokenUtilization":{"shape":"sessionTokenUtilizationType"},
-        "SessionTokenSize":{"shape":"sessionTokenSizeType"}
+        "SessionTokenSize":{"shape":"sessionTokenSizeType"},
+        "TrustedIdentityPropagationContext":{"shape":"TrustedIdentityPropagationContext"}
       }
     },
     "AssumeRoleWithWebIdentityRequest":{
       "type":"structure",
       "required":[
         "RoleArn",
-        "RoleSessionName",
         "WebIdentityToken"
       ],
       "members":{
@@ -314,7 +383,8 @@
         "Audience":{"shape":"Audience"},
         "SourceIdentity":{"shape":"sourceIdentityType"},
         "SessionTokenUtilization":{"shape":"sessionTokenUtilizationType"},
-        "SessionTokenSize":{"shape":"sessionTokenSizeType"}
+        "SessionTokenSize":{"shape":"sessionTokenSizeType"},
+        "TrustedIdentityPropagationContext":{"shape":"TrustedIdentityPropagationContext"}
       }
     },
     "AssumeRootRequest":{
@@ -439,6 +509,24 @@
         "Arn":{"shape":"arnType"}
       }
     },
+    "GetCertificateRequest":{
+      "type":"structure",
+      "required":["CertificateSigningRequest"],
+      "members":{
+        "CertificateSigningRequest":{"shape":"certificateSigningRequestType"},
+        "MaxDurationSeconds":{"shape":"workloadIdentityCertificateMaxDurationSecondsType"}
+      }
+    },
+    "GetCertificateResponse":{
+      "type":"structure",
+      "members":{
+        "Certificate":{"shape":"certificateBodyType"},
+        "CertificateChain":{"shape":"certificateBodyType"},
+        "NotBefore":{"shape":"dateType"},
+        "NotAfter":{"shape":"dateType"},
+        "Subject":{"shape":"workloadIdentitySubjectType"}
+      }
+    },
     "GetDelegatedAccessTokenRequest":{
       "type":"structure",
       "required":["TradeInToken"],
@@ -486,6 +574,26 @@
         "SessionTokenSize":{"shape":"sessionTokenSizeType"}
       }
     },
+    "GetScopedCredentialsRequest":{
+      "type":"structure",
+      "members":{
+        "Policy":{"shape":"sessionPolicyDocumentType"},
+        "DurationSeconds":{"shape":"scopedCredentialDurationSecondsType"},
+        "MinimumSessionTokenSize":{"shape":"minimumSessionTokenSizeType"},
+        "ScopedSessionDescription":{"shape":"scopedSessionDescriptionType"}
+      }
+    },
+    "GetScopedCredentialsResponse":{
+      "type":"structure",
+      "members":{
+        "Credentials":{"shape":"Credentials"},
+        "SessionInfo":{"shape":"ScopedSession"},
+        "SessionTokenUtilization":{"shape":"sessionTokenUtilizationType"},
+        "SessionTokenSize":{"shape":"sessionTokenSizeType"},
+        "ScopedPoliciesCount":{"shape":"scopedPoliciesCountType"},
+        "SourceIdentity":{"shape":"sourceIdentityType"}
+      }
+    },
     "GetSessionTokenRequest":{
       "type":"structure",
       "members":{
@@ -503,6 +611,19 @@
         "SessionTokenSize":{"shape":"sessionTokenSizeType"}
       }
     },
+    "GetTrustBundlesRequest":{
+      "type":"structure",
+      "required":["ProviderArn"],
+      "members":{
+        "ProviderArn":{"shape":"arnType"}
+      }
+    },
+    "GetTrustBundlesResponse":{
+      "type":"structure",
+      "members":{
+        "TrustBundles":{"shape":"trustBundleListType"}
+      }
+    },
     "GetWebIdentityTokenRequest":{
       "type":"structure",
       "required":[
@@ -513,7 +634,10 @@
         "Audience":{"shape":"webIdentityTokenAudienceListType"},
         "DurationSeconds":{"shape":"webIdentityTokenDurationSecondsType"},
         "SigningAlgorithm":{"shape":"jwtAlgorithmType"},
-        "Tags":{"shape":"tagListType"}
+        "Scope":{"shape":"webIdentityTokenScopeType"},
+        "SubjectMode":{"shape":"webIdentityTokenSubjectModeType"},
+        "Tags":{"shape":"tagListType"},
+        "TokenType":{"shape":"webIdentityTokenTypeType"}
       }
     },
     "GetWebIdentityTokenResponse":{
@@ -547,6 +671,38 @@
       },
       "exception":true
     },
+    "InsufficientSessionLifetimeException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"insufficientSessionLifetimeMessage"}
+      },
+      "error":{
+        "code":"InsufficientSessionLifetime",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "InvalidAttestationDocumentException":{
+      "type":"structure",
+      "required":[
+        "message",
+        "reason"
+      ],
+      "members":{
+        "message":{
+          "shape":"invalidAttestationDocumentMessage",
+          "locationName":"Message"
+        },
+        "reason":{"shape":"invalidAttestationDocumentReason"}
+      },
+      "error":{
+        "code":"InvalidAttestationDocument",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
     "InvalidAuthorizationMessageException":{
       "type":"structure",
       "members":{
@@ -559,6 +715,19 @@
       },
       "exception":true
     },
+    "InvalidContextAssertionException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"InvalidContextAssertionMessage"}
+      },
+      "error":{
+        "code":"InvalidContextAssertion",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "InvalidContextAssertionMessage":{"type":"string"},
     "InvalidIdentityTokenException":{
       "type":"structure",
       "members":{
@@ -571,6 +740,64 @@
       },
       "exception":true
     },
+    "InvalidSubjectCredentialsException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"InvalidSubjectCredentialsMessage"}
+      },
+      "error":{
+        "code":"InvalidSubjectCredentials",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "InvalidSubjectCredentialsMessage":{"type":"string"},
+    "InvalidWorkloadIdentityConfigurationException":{
+      "type":"structure",
+      "required":[
+        "message",
+        "reason"
+      ],
+      "members":{
+        "message":{
+          "shape":"invalidWorkloadIdentityConfigurationMessage",
+          "locationName":"Message"
+        },
+        "reason":{"shape":"invalidWorkloadIdentityConfigurationReason"}
+      },
+      "error":{
+        "code":"InvalidWorkloadIdentityConfiguration",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "IssueWorkloadIdentityContextRequest":{
+      "type":"structure",
+      "required":["AttestationDocument"],
+      "members":{
+        "WorkloadIdentityTemplateArn":{"shape":"workloadIdentityTemplateArnType"},
+        "AttestationDocument":{"shape":"attestationDocumentType"},
+        "TargetRoleArn":{"shape":"arnType"},
+        "DurationSeconds":{"shape":"workloadIdentityContextDurationSecondsType"},
+        "SessionDurationSeconds":{"shape":"workloadIdentitySessionDurationSecondsType"}
+      }
+    },
+    "IssueWorkloadIdentityContextResponse":{
+      "type":"structure",
+      "required":[
+        "ProvidedContext",
+        "Subject"
+      ],
+      "members":{
+        "ProvidedContext":{"shape":"ProvidedContext"},
+        "Subject":{"shape":"Subject"},
+        "Audience":{"shape":"assertionAudienceType"},
+        "Expiration":{"shape":"dateType"},
+        "SessionExpiration":{"shape":"dateType"}
+      }
+    },
     "Issuer":{"type":"string"},
     "JWTPayloadSizeExceededException":{
       "type":"structure",
@@ -579,6 +806,18 @@
       },
       "error":{
         "code":"JWTPayloadSizeExceededException",
+        "httpStatusCode":400,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "MalformedCertificateSigningRequestException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"malformedCertificateSigningRequestMessage"}
+      },
+      "error":{
+        "code":"MalformedCertificateSigningRequestException",
         "httpStatusCode":400,
         "senderFault":true
       },
@@ -597,6 +836,15 @@
       "exception":true
     },
     "NameQualifier":{"type":"string"},
+    "OriginIdentity":{
+      "type":"structure",
+      "members":{
+        "Subject":{"shape":"originIdentitySubjectType"},
+        "SubjectType":{"shape":"originIdentitySubjectTypeType"},
+        "Issuer":{"shape":"originIdentityIssuerType"},
+        "FederatedProviderArn":{"shape":"arnType"}
+      }
+    },
     "OutboundWebIdentityFederationDisabledException":{
       "type":"structure",
       "members":{
@@ -652,6 +900,32 @@
       },
       "exception":true
     },
+    "RegionalSignerUnavailableException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"regionalSignerUnavailableMessage"}
+      },
+      "error":{
+        "code":"RegionalSignerUnavailableException",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "ResourceNotFoundException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"resourceNotFoundMessage"},
+        "ResourceId":{"shape":"resourceIdType"},
+        "ResourceType":{"shape":"resourceTypeType"}
+      },
+      "error":{
+        "code":"ResourceNotFoundException",
+        "httpStatusCode":404,
+        "senderFault":true
+      },
+      "exception":true
+    },
     "RootDurationSecondsType":{
       "type":"integer",
       "max":900,
@@ -663,6 +937,17 @@
       "min":4,
       "sensitive":true
     },
+    "ScopedSession":{
+      "type":"structure",
+      "required":[
+        "ScopedSessionId",
+        "Arn"
+      ],
+      "members":{
+        "ScopedSessionId":{"shape":"scopedSessionIdType"},
+        "Arn":{"shape":"arnType"}
+      }
+    },
     "SessionDurationEscalationException":{
       "type":"structure",
       "members":{
@@ -671,6 +956,18 @@
       "error":{
         "code":"SessionDurationEscalationException",
         "httpStatusCode":403,
+        "senderFault":true
+      },
+      "exception":true
+    },
+    "SignerNotConfiguredException":{
+      "type":"structure",
+      "members":{
+        "message":{"shape":"signerNotConfiguredMessage"}
+      },
+      "error":{
+        "code":"SignerNotConfiguredException",
+        "httpStatusCode":404,
         "senderFault":true
       },
       "exception":true
@@ -693,6 +990,31 @@
       "max":2048,
       "min":12
     },
+    "TransactionContext":{
+      "type":"structure",
+      "members":{
+        "IdentityProvider":{"shape":"transactionContextIdentityProviderMapType"}
+      }
+    },
+    "TrustBundleEntry":{
+      "type":"structure",
+      "required":[
+        "TrustDomain",
+        "Bundle"
+      ],
+      "members":{
+        "TrustDomain":{"shape":"trustDomainType"},
+        "Bundle":{"shape":"trustBundleDocumentType"}
+      }
+    },
+    "TrustedIdentityPropagationContext":{
+      "type":"structure",
+      "members":{
+        "OriginIdentity":{"shape":"OriginIdentity"},
+        "TransactionContext":{"shape":"TransactionContext"}
+      },
+      "sensitive":true
+    },
     "accessKeyIdType":{
       "type":"string",
       "max":128,
@@ -710,11 +1032,28 @@
       "min":20,
       "pattern":"[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+"
     },
+    "assertionAudienceType":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
     "assumedRoleIdType":{
       "type":"string",
       "max":193,
       "min":2,
       "pattern":"[\\w+=,.@:-]*"
+    },
+    "attestationDocumentType":{
+      "type":"string",
+      "max":2048,
+      "min":1
+    },
+    "certificateBodyType":{"type":"string"},
+    "certificateSigningRequestType":{
+      "type":"string",
+      "max":32768,
+      "min":1,
+      "pattern":"[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+"
     },
     "clientTokenType":{
       "type":"string",
@@ -724,7 +1063,7 @@
     },
     "contextAssertionType":{
       "type":"string",
-      "max":2048,
+      "max":3072,
       "min":4
     },
     "dateType":{"type":"timestamp"},
@@ -755,14 +1094,40 @@
     },
     "idpCommunicationErrorMessage":{"type":"string"},
     "idpRejectedClaimMessage":{"type":"string"},
+    "insufficientSessionLifetimeMessage":{"type":"string"},
+    "invalidAttestationDocumentMessage":{"type":"string"},
+    "invalidAttestationDocumentReason":{
+      "type":"string",
+      "enum":[
+        "providerNotFound",
+        "cannotParse",
+        "duplicateKey",
+        "invalidKey",
+        "invalidValue",
+        "tooLarge",
+        "unexpectedAttestation",
+        "unresolvedTemplateVariable"
+      ]
+    },
     "invalidAuthorizationMessage":{"type":"string"},
     "invalidIdentityTokenMessage":{"type":"string"},
+    "invalidWorkloadIdentityConfigurationMessage":{"type":"string"},
+    "invalidWorkloadIdentityConfigurationReason":{
+      "type":"string",
+      "enum":[
+        "unrenderableTemplate",
+        "identifierTooLarge",
+        "caseOnlyDuplicateTagKeys",
+        "unsupportedTagKeyCharacters"
+      ]
+    },
     "jwtAlgorithmType":{
       "type":"string",
       "max":5,
       "min":5
     },
     "jwtPayloadSizeExceededException":{"type":"string"},
+    "malformedCertificateSigningRequestMessage":{"type":"string"},
     "malformedPolicyDocumentMessage":{"type":"string"},
     "minimumSessionTokenSizeType":{
       "type":"integer",
@@ -773,6 +1138,18 @@
       "type":"integer",
       "min":0
     },
+    "originIdentityIssuerType":{
+      "type":"string",
+      "sensitive":true
+    },
+    "originIdentitySubjectType":{
+      "type":"string",
+      "sensitive":true
+    },
+    "originIdentitySubjectTypeType":{
+      "type":"string",
+      "sensitive":true
+    },
     "outboundWebIdentityFederationDisabledException":{"type":"string"},
     "packedPolicyTooLargeMessage":{"type":"string"},
     "policyDescriptorListType":{
@@ -780,6 +1157,10 @@
       "member":{"shape":"PolicyDescriptorType"}
     },
     "regionDisabledMessage":{"type":"string"},
+    "regionalSignerUnavailableMessage":{"type":"string"},
+    "resourceIdType":{"type":"string"},
+    "resourceNotFoundMessage":{"type":"string"},
+    "resourceTypeType":{"type":"string"},
     "roleDurationSecondsType":{
       "type":"integer",
       "max":43200,
@@ -790,6 +1171,27 @@
       "max":64,
       "min":2,
       "pattern":"[\\w+=,.@-]*"
+    },
+    "scopedCredentialDurationSecondsType":{
+      "type":"integer",
+      "max":129600,
+      "min":1
+    },
+    "scopedPoliciesCountType":{
+      "type":"integer",
+      "min":0
+    },
+    "scopedSessionDescriptionType":{
+      "type":"string",
+      "max":256,
+      "min":2,
+      "pattern":"[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*"
+    },
+    "scopedSessionIdType":{
+      "type":"string",
+      "max":193,
+      "min":2,
+      "pattern":"[\\w+=,.@:-]*"
     },
     "serialNumberType":{
       "type":"string",
@@ -812,9 +1214,10 @@
       "type":"integer",
       "min":0
     },
+    "signerNotConfiguredMessage":{"type":"string"},
     "sourceIdentityType":{
       "type":"string",
-      "max":64,
+      "max":256,
       "min":2,
       "pattern":"[\\w+=,.@-]*"
     },
@@ -851,6 +1254,23 @@
       "type":"string",
       "sensitive":true
     },
+    "transactionContextIdentityProviderMapType":{
+      "type":"map",
+      "key":{"shape":"transactionContextKeyType"},
+      "value":{"shape":"transactionContextValueType"}
+    },
+    "transactionContextKeyType":{"type":"string"},
+    "transactionContextValueType":{
+      "type":"string",
+      "max":128,
+      "sensitive":true
+    },
+    "trustBundleDocumentType":{"type":"string"},
+    "trustBundleListType":{
+      "type":"list",
+      "member":{"shape":"TrustBundleEntry"}
+    },
+    "trustDomainType":{"type":"string"},
     "unrestrictedSessionPolicyDocumentType":{
       "type":"string",
       "min":1,
@@ -889,9 +1309,51 @@
       "max":3600,
       "min":60
     },
+    "webIdentityTokenScopeType":{
+      "type":"string",
+      "max":256,
+      "min":1,
+      "pattern":"[\\x21\\x23-\\x2B\\x2D-\\x5B\\x5D-\\x7E]+( [\\x21\\x23-\\x2B\\x2D-\\x5B\\x5D-\\x7E]+)*"
+    },
+    "webIdentityTokenSubjectModeType":{
+      "type":"string",
+      "enum":[
+        "AWSIdentity",
+        "OriginIdentity"
+      ]
+    },
     "webIdentityTokenType":{
       "type":"string",
       "sensitive":true
+    },
+    "webIdentityTokenTypeType":{
+      "type":"string",
+      "enum":[
+        "AWSIdentity",
+        "JWT_SVID"
+      ]
+    },
+    "workloadIdentityCertificateMaxDurationSecondsType":{
+      "type":"integer",
+      "max":43200,
+      "min":3600
+    },
+    "workloadIdentityContextDurationSecondsType":{
+      "type":"integer",
+      "max":300,
+      "min":60
+    },
+    "workloadIdentitySessionDurationSecondsType":{
+      "type":"integer",
+      "max":43200,
+      "min":900
+    },
+    "workloadIdentitySubjectType":{"type":"string"},
+    "workloadIdentityTemplateArnType":{
+      "type":"string",
+      "max":2048,
+      "min":20,
+      "pattern":"arn:[^:]+:iam::(\\d{12}|o-[a-z0-9]{10,32}):workload-identity-template/[\\w+=,.@/-]+"
     }
   }
 }

@@ -125,6 +125,21 @@ module Aws
                                                       ) -> _BatchGetCalculatedAttributeForProfileResponseSuccess
                                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetCalculatedAttributeForProfileResponseSuccess
 
+      interface _BatchGetIntentForProfileResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetIntentForProfileResponse]
+        def intents: () -> ::Array[Types::IntentResult]
+        def errors: () -> ::Array[Types::IntentError]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#batch_get_intent_for_profile-instance_method
+      def batch_get_intent_for_profile: (
+                                          domain_name: ::String,
+                                          intent_domain: ("DEFAULT"),
+                                          intents: Array[("PRICE_SENSITIVITY" | "WEB_SESSION_SUMMARY" | "UPGRADE_UPSELL_PROPENSITY" | "LAST_SEARCH_INTENT")],
+                                          key_name: ::String,
+                                          key_values: Array[::String]
+                                        ) -> _BatchGetIntentForProfileResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _BatchGetIntentForProfileResponseSuccess
+
       interface _BatchGetProfileResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::BatchGetProfileResponse]
         def errors: () -> ::Array[Types::BatchGetProfileError]
@@ -262,6 +277,19 @@ module Aws
                                 ) -> _CreateDomainLayoutResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDomainLayoutResponseSuccess
 
+      interface _CreateDomainReplicaDefinitionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateDomainReplicaDefinitionResponse]
+        def domain_replica_definition: () -> Types::DomainReplicaDefinition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#create_domain_replica_definition-instance_method
+      def create_domain_replica_definition: (
+                                              domain_name: ::String,
+                                              region: ::String,
+                                              kms_key: ::String,
+                                              ?dead_letter_queue_url: ::String
+                                            ) -> _CreateDomainReplicaDefinitionResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateDomainReplicaDefinitionResponseSuccess
+
       interface _CreateEventStreamResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateEventStreamResponse]
         def event_stream_arn: () -> ::String
@@ -283,6 +311,7 @@ module Aws
         def description: () -> ::String
         def event_trigger_conditions: () -> ::Array[Types::EventTriggerCondition]
         def segment_filter: () -> ::String
+        def intent_filter_definition: () -> Types::IntentFilterDefinition
         def event_trigger_limits: () -> Types::EventTriggerLimits
         def created_at: () -> ::Time
         def last_updated_at: () -> ::Time
@@ -298,6 +327,7 @@ module Aws
                                     Params::event_trigger_condition
                                   ],
                                   ?segment_filter: ::String,
+                                  ?intent_filter_definition: Params::intent_filter_definition,
                                   ?event_trigger_limits: Params::event_trigger_limits,
                                   ?tags: Hash[::String, ::String]
                                 ) -> _CreateEventTriggerResponseSuccess
@@ -582,6 +612,16 @@ module Aws
                               ) -> _DeleteIntegrationResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteIntegrationResponseSuccess
 
+      interface _DeleteIntentDefinitionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteIntentDefinitionResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#delete_intent_definition-instance_method
+      def delete_intent_definition: (
+                                      domain_name: ::String,
+                                      intent_domain: ("DEFAULT")
+                                    ) -> _DeleteIntentDefinitionResponseSuccess
+                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteIntentDefinitionResponseSuccess
+
       interface _DeleteProfileResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteProfileResponse]
         def message: () -> ::String
@@ -833,6 +873,17 @@ module Aws
                                   ) -> _GetDomainObjectTypeResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDomainObjectTypeResponseSuccess
 
+      interface _GetDomainReplicaDefinitionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDomainReplicaDefinitionResponse]
+        def domain_replica_definition: () -> Types::DomainReplicaDefinition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#get_domain_replica_definition-instance_method
+      def get_domain_replica_definition: (
+                                           domain_name: ::String,
+                                           region: ::String
+                                         ) -> _GetDomainReplicaDefinitionResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDomainReplicaDefinitionResponseSuccess
+
       interface _GetEventStreamResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetEventStreamResponse]
         def domain_name: () -> ::String
@@ -857,6 +908,7 @@ module Aws
         def description: () -> ::String
         def event_trigger_conditions: () -> ::Array[Types::EventTriggerCondition]
         def segment_filter: () -> ::String
+        def intent_filter_definition: () -> Types::IntentFilterDefinition
         def event_trigger_limits: () -> Types::EventTriggerLimits
         def created_at: () -> ::Time
         def last_updated_at: () -> ::Time
@@ -911,6 +963,21 @@ module Aws
                              uri: ::String
                            ) -> _GetIntegrationResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIntegrationResponseSuccess
+
+      interface _GetIntentDefinitionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetIntentDefinitionResponse]
+        def domain_name: () -> ::String
+        def intent_domain: () -> ("DEFAULT")
+        def intents: () -> ::Array[Types::IntentConfig]
+        def created_at: () -> ::Time
+        def last_updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#get_intent_definition-instance_method
+      def get_intent_definition: (
+                                   domain_name: ::String,
+                                   intent_domain: ("DEFAULT")
+                                 ) -> _GetIntentDefinitionResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIntentDefinitionResponseSuccess
 
       interface _GetMatchesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetMatchesResponse]
@@ -1351,6 +1418,19 @@ module Aws
                                     ) -> _ListDomainObjectTypesResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDomainObjectTypesResponseSuccess
 
+      interface _ListDomainReplicaDefinitionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListDomainReplicaDefinitionsResponse]
+        def domain_replica_definitions: () -> ::Array[Types::DomainReplicaDefinition]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#list_domain_replica_definitions-instance_method
+      def list_domain_replica_definitions: (
+                                             domain_name: ::String,
+                                             ?max_results: ::Integer,
+                                             ?next_token: ::String
+                                           ) -> _ListDomainReplicaDefinitionsResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDomainReplicaDefinitionsResponseSuccess
+
       interface _ListDomainsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListDomainsResponse]
         def items: () -> ::Array[Types::ListDomainItem]
@@ -1415,6 +1495,19 @@ module Aws
                                ?include_hidden: bool
                              ) -> _ListIntegrationsResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIntegrationsResponseSuccess
+
+      interface _ListIntentTypesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListIntentTypesResponse]
+        def items: () -> ::Array[Types::IntentTypeGroup]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#list_intent_types-instance_method
+      def list_intent_types: (
+                               ?intent_domain: ("DEFAULT"),
+                               ?max_results: ::Integer,
+                               ?next_token: ::String
+                             ) -> _ListIntentTypesResponseSuccess
+                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIntentTypesResponseSuccess
 
       interface _ListObjectTypeAttributeValuesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListObjectTypeAttributeValuesResponse]
@@ -1743,6 +1836,40 @@ module Aws
                            ) -> _PutIntegrationResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutIntegrationResponseSuccess
 
+      interface _PutIntentDefinitionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutIntentDefinitionResponse]
+        def domain_name: () -> ::String
+        def intent_domain: () -> ("DEFAULT")
+        def intent_definition_arn: () -> ::String
+        def intents: () -> ::Array[Types::IntentConfig]
+        def created_at: () -> ::Time
+        def last_updated_at: () -> ::Time
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#put_intent_definition-instance_method
+      def put_intent_definition: (
+                                   domain_name: ::String,
+                                   intent_domain: ("DEFAULT"),
+                                   intents: Array[
+                                     {
+                                       price_sensitivity_config: {
+                                         enabled: bool
+                                       }?,
+                                       web_session_summary_config: {
+                                         enabled: bool
+                                       }?,
+                                       upgrade_upsell_propensity_config: {
+                                         enabled: bool
+                                       }?,
+                                       last_search_intent_config: {
+                                         enabled: bool
+                                       }?
+                                     }
+                                   ],
+                                   ?tags: Hash[::String, ::String]
+                                 ) -> _PutIntentDefinitionResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutIntentDefinitionResponseSuccess
+
       interface _PutProfileObjectResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutProfileObjectResponse]
         def profile_object_unique_key: () -> ::String
@@ -2017,6 +2144,18 @@ module Aws
                                 ) -> _UpdateDomainLayoutResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateDomainLayoutResponseSuccess
 
+      interface _UpdateDomainReplicaDefinitionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateDomainReplicaDefinitionResponse]
+        def domain_replica_definition: () -> Types::DomainReplicaDefinition
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CustomerProfiles/Client.html#update_domain_replica_definition-instance_method
+      def update_domain_replica_definition: (
+                                              domain_name: ::String,
+                                              region: ::String,
+                                              dead_letter_queue_url: ::String
+                                            ) -> _UpdateDomainReplicaDefinitionResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateDomainReplicaDefinitionResponseSuccess
+
       interface _UpdateEventTriggerResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateEventTriggerResponse]
         def event_trigger_name: () -> ::String
@@ -2024,6 +2163,7 @@ module Aws
         def description: () -> ::String
         def event_trigger_conditions: () -> ::Array[Types::EventTriggerCondition]
         def segment_filter: () -> ::String
+        def intent_filter_definition: () -> Types::IntentFilterDefinition
         def event_trigger_limits: () -> Types::EventTriggerLimits
         def created_at: () -> ::Time
         def last_updated_at: () -> ::Time
@@ -2039,6 +2179,7 @@ module Aws
                                     Params::event_trigger_condition
                                   ],
                                   ?segment_filter: ::String,
+                                  ?intent_filter_definition: Params::intent_filter_definition,
                                   ?event_trigger_limits: Params::event_trigger_limits
                                 ) -> _UpdateEventTriggerResponseSuccess
                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateEventTriggerResponseSuccess

@@ -5999,6 +5999,10 @@
         "SmartSubtitleSourceSettings": {
           "shape": "SmartSubtitleSourceSettings",
           "locationName": "smartSubtitleSourceSettings"
+        },
+        "WebvttSourceSettings": {
+          "shape": "WebvttSourceSettings",
+          "locationName": "webvttSourceSettings"
         }
       }
     },
@@ -6114,6 +6118,10 @@
         "InferenceSettings": {
           "shape": "DescribeInferenceSettings",
           "locationName": "inferenceSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       }
     },
@@ -6252,6 +6260,10 @@
         "InferenceSettings": {
           "shape": "DescribeInferenceSettings",
           "locationName": "inferenceSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       }
     },
@@ -6412,6 +6424,10 @@
         "InferenceSettings": {
           "shape": "InferenceSettings",
           "locationName": "inferenceSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       }
     },
@@ -6499,6 +6515,10 @@
         "InferenceSettings": {
           "shape": "InferenceSettings",
           "locationName": "inferenceSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       }
     },
@@ -7047,6 +7067,10 @@
         "InferenceSettings": {
           "shape": "DescribeInferenceSettings",
           "locationName": "inferenceSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       }
     },
@@ -7445,6 +7469,10 @@
         "InferenceSettings": {
           "shape": "DescribeInferenceSettings",
           "locationName": "inferenceSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       }
     },
@@ -8637,6 +8665,14 @@
         "StyleControl": {
           "shape": "EmbeddedDestinationStyleControl",
           "locationName": "styleControl"
+        },
+        "CaptionServiceChannel": {
+          "shape": "__integerMin1Max63",
+          "locationName": "captionServiceChannel"
+        },
+        "EmbeddedMode": {
+          "shape": "EmbeddedModeType",
+          "locationName": "embeddedMode"
         }
       }
     },
@@ -9568,6 +9604,10 @@
         "Hlg2020Settings": {
           "shape": "Hlg2020Settings",
           "locationName": "hlg2020Settings"
+        },
+        "DolbyVision84Settings": {
+          "shape": "DolbyVision84Settings",
+          "locationName": "dolbyVision84Settings"
         }
       }
     },
@@ -10672,7 +10712,8 @@
       "enum": [
         "MPEG2",
         "AVC",
-        "HEVC"
+        "HEVC",
+        "JPEGXS"
       ]
     },
     "InputDeblockFilter": {
@@ -14275,7 +14316,8 @@
         "HEVC",
         "AUDIO",
         "LINK",
-        "AV1"
+        "AV1",
+        "JPEGXS"
       ]
     },
     "ReservationMaximumBitrate": {
@@ -14283,7 +14325,8 @@
       "enum": [
         "MAX_10_MBPS",
         "MAX_20_MBPS",
-        "MAX_50_MBPS"
+        "MAX_50_MBPS",
+        "MAX_500_MBPS"
       ]
     },
     "ReservationMaximumFramerate": {
@@ -15136,6 +15179,10 @@
         "InferenceSettings": {
           "shape": "DescribeInferenceSettings",
           "locationName": "inferenceSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       }
     },
@@ -15497,6 +15544,10 @@
         "InferenceSettings": {
           "shape": "DescribeInferenceSettings",
           "locationName": "inferenceSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       }
     },
@@ -16086,6 +16137,10 @@
         "SpecialRouterSettings": {
           "shape": "SpecialRouterSettings",
           "locationName": "specialRouterSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       }
     },
@@ -16207,6 +16262,10 @@
         "SpecialRouterSettings": {
           "shape": "SpecialRouterSettings",
           "locationName": "specialRouterSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       },
       "required": [
@@ -17754,6 +17813,10 @@
         "InferenceSettings": {
           "shape": "DescribeInferenceSettings",
           "locationName": "inferenceSettings"
+        },
+        "JpegXsInputSpecification": {
+          "shape": "JpegXsInputSpecification",
+          "locationName": "jpegXsInputSpecification"
         }
       }
     },
@@ -26035,6 +26098,14 @@
         "TargetPsnr": {
           "shape": "__doubleMin32Max46",
           "locationName": "targetPsnr"
+        },
+        "FrequencyMode": {
+          "shape": "AbWatermarkingFrequencyMode",
+          "locationName": "frequencyMode"
+        },
+        "InitialOffset": {
+          "shape": "__integerMinNegative1",
+          "locationName": "initialOffset"
         }
       },
       "required": [
@@ -26051,7 +26122,8 @@
         "DEFAULT",
         "HQ",
         "MEZZANINE",
-        "ROBUST"
+        "ROBUST",
+        "VMASK"
       ]
     },
     "CmafIngestAbWatermarkerIrdetoSettings": {
@@ -26088,6 +26160,10 @@
         "WatermarkIdLength": {
           "shape": "AbWatermarkerIdLength",
           "locationName": "watermarkIdLength"
+        },
+        "VmaskProfile": {
+          "shape": "AbWatermarkingVmaskProfile",
+          "locationName": "vmaskProfile"
         }
       },
       "required": [
@@ -26139,6 +26215,10 @@
         "WatermarkIdLength": {
           "shape": "AbWatermarkerIdLength",
           "locationName": "watermarkIdLength"
+        },
+        "VmaskProfile": {
+          "shape": "AbWatermarkingVmaskProfile",
+          "locationName": "vmaskProfile"
         }
       },
       "required": [
@@ -26273,6 +26353,135 @@
         "AUTO",
         "NONE"
       ]
+    },
+    "JpegXsInputMaximumBitrate": {
+      "type": "string",
+      "enum": [
+        "MAX_500_MBPS"
+      ]
+    },
+    "JpegXsInputResolution": {
+      "type": "string",
+      "enum": [
+        "HD"
+      ]
+    },
+    "JpegXsInputSpecification": {
+      "type": "structure",
+      "members": {
+        "Codec": {
+          "shape": "InputCodec",
+          "locationName": "codec"
+        },
+        "MaximumBitrate": {
+          "shape": "JpegXsInputMaximumBitrate",
+          "locationName": "maximumBitrate"
+        },
+        "Resolution": {
+          "shape": "JpegXsInputResolution",
+          "locationName": "resolution"
+        }
+      }
+    },
+    "EmbeddedModeType": {
+      "type": "string",
+      "enum": [
+        "EMBEDDED_608_AND_708",
+        "EMBEDDED_608_ONLY",
+        "EMBEDDED_708_ONLY"
+      ]
+    },
+    "WebvttSourceSettings": {
+      "type": "structure",
+      "members": {
+        "GroupId": {
+          "shape": "__stringMin1",
+          "locationName": "groupId"
+        },
+        "Name": {
+          "shape": "__stringMin1",
+          "locationName": "name"
+        }
+      }
+    },
+    "__integerMin1Max63": {
+      "type": "integer"
+    },
+    "AbWatermarkingFrequencyMode": {
+      "type": "string",
+      "enum": [
+        "FRAMES",
+        "MILLISECONDS",
+        "NONE",
+        "PERIODICAL"
+      ]
+    },
+    "AbWatermarkingVmaskPreset": {
+      "type": "string",
+      "enum": [
+        "CUSTOM",
+        "LIGHT",
+        "MEDIUM",
+        "STRONG"
+      ]
+    },
+    "AbWatermarkingVmaskProfile": {
+      "type": "structure",
+      "members": {
+        "EmbeddingFrequency": {
+          "shape": "__double",
+          "locationName": "embeddingFrequency"
+        },
+        "FrequencyMode": {
+          "shape": "AbWatermarkingFrequencyMode",
+          "locationName": "frequencyMode"
+        },
+        "InitialOffset": {
+          "shape": "__integerMinNegative1",
+          "locationName": "initialOffset"
+        },
+        "Preset": {
+          "shape": "AbWatermarkingVmaskPreset",
+          "locationName": "preset"
+        },
+        "PsnrHf": {
+          "shape": "__doubleMin34Max40",
+          "locationName": "psnrHf"
+        },
+        "PsnrLf": {
+          "shape": "__doubleMin40Max48",
+          "locationName": "psnrLf"
+        },
+        "SceneCut": {
+          "shape": "__doubleMinNegative1Max5",
+          "locationName": "sceneCut"
+        },
+        "Strength": {
+          "shape": "__doubleMin1Max10",
+          "locationName": "strength"
+        }
+      },
+      "required": [
+        "Preset",
+        "SceneCut",
+        "EmbeddingFrequency"
+      ]
+    },
+    "DolbyVision84Settings": {
+      "type": "structure",
+      "members": {}
+    },
+    "__doubleMin1Max10": {
+      "type": "double"
+    },
+    "__doubleMin34Max40": {
+      "type": "double"
+    },
+    "__doubleMin40Max48": {
+      "type": "double"
+    },
+    "__integerMinNegative1": {
+      "type": "integer"
     }
   }
 }

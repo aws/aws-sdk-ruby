@@ -1,0 +1,2189 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::AmplifyGen3
+  module Types
+
+    class AcceptForkPullRequestDeploymentRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor commit_sha: ::String
+      attr_accessor pull_request_number: ::String
+      SENSITIVE: []
+    end
+
+    class AcceptForkPullRequestDeploymentResponse
+      attr_accessor outcome: ("ACCEPTED" | "ALREADY_ACCEPTED")
+      SENSITIVE: []
+    end
+
+    class AccessControlRule
+      attr_accessor any_authenticated_user: Types::Unit
+      attr_accessor user_claims: ::Array[Types::AccessRuleCondition]
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class AnyAuthenticatedUser < AccessControlRule
+      end
+      class UserClaims < AccessControlRule
+      end
+      class Unknown < AccessControlRule
+      end
+    end
+
+    class AccessControlSummary
+      attr_accessor environment_name: ::String
+      attr_accessor provider_type: ("OIDC" | "IAM_IDENTITY_CENTER")
+      attr_accessor scope: ("ALL_DEPLOYMENTS" | "NON_ACTIVE_DEPLOYMENTS")
+      attr_accessor rule: Types::AccessControlRule
+      attr_accessor status: ("ENABLING" | "ENABLED" | "ENABLE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DISABLING" | "DISABLED" | "DISABLE_FAILED")
+      attr_accessor enabled_at: ::Time
+      SENSITIVE: []
+    end
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AccessLogConfig
+      attr_accessor cloud_watch_logs_config: Types::CloudWatchLogsDeliveryConfig
+      attr_accessor s3_config: Types::S3DeliveryConfig
+      SENSITIVE: []
+    end
+
+    class AccessLogConfigRequest
+      attr_accessor cloud_watch_logs_config: Types::CloudWatchLogsDeliveryConfigRequest
+      attr_accessor s3_config: Types::S3DeliveryConfigRequest
+      SENSITIVE: []
+    end
+
+    class AccessRuleCondition
+      attr_accessor key: ::String
+      attr_accessor operator: ("EQUALS" | "CONTAINS" | "BEGINS_WITH" | "ENDS_WITH")
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class AliasRouting
+      attr_accessor alias_arn: ::String
+      SENSITIVE: []
+    end
+
+    class AliasSummary
+      attr_accessor alias_name: ::String
+      attr_accessor alias_arn: ::String
+      attr_accessor type: ("ENVIRONMENT" | "BRANCH" | "PULL_REQUEST")
+      attr_accessor url: ::String
+      attr_accessor routing_config: ::Array[Types::RoutingConfigEntry]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ApiKeySummary
+      attr_accessor api_key_id: ::String
+      attr_accessor status: ("ACTIVE" | "INACTIVE")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class AppBackend
+      attr_accessor migrations_directory: ::String
+      attr_accessor status: ("READY" | "CREATING" | "DELETING" | "PAUSING" | "PAUSED" | "RESUMING")
+      attr_accessor database_usage: Types::BackendDatabaseUsage
+      SENSITIVE: []
+    end
+
+    class AppBackendRequest
+      attr_accessor migrations_directory: ::String
+      SENSITIVE: []
+    end
+
+    class AppBuildConfig
+      attr_accessor install_command: ::String
+      attr_accessor build_command: ::String
+      attr_accessor root_directory: ::String
+      attr_accessor output_directory: ::String
+      SENSITIVE: []
+    end
+
+    class AppBuildConfigRequest
+      attr_accessor install_command: ::String
+      attr_accessor build_command: ::String
+      attr_accessor root_directory: ::String
+      attr_accessor output_directory: ::String
+      SENSITIVE: []
+    end
+
+    class AppGitHubSource
+      attr_accessor repository_url: ::String
+      SENSITIVE: []
+    end
+
+    class AppGitHubSourceRequest
+      attr_accessor repository_url: ::String
+      attr_accessor production_branch: ::String
+      SENSITIVE: []
+    end
+
+    class AppGitLabSource
+      attr_accessor repository_url: ::String
+      attr_accessor owner: ::String
+      SENSITIVE: []
+    end
+
+    class AppGitLabSourceRequest
+      attr_accessor repository_url: ::String
+      attr_accessor owner: ::String
+      attr_accessor production_branch: ::String
+      SENSITIVE: []
+    end
+
+    class AppLimit
+      attr_accessor arn: ::String
+      attr_accessor region: ::String
+      attr_accessor current: ::Integer
+      attr_accessor target_limit: ::Integer
+      SENSITIVE: []
+    end
+
+    class AppSourceConfig
+      attr_accessor git_hub_source: Types::AppGitHubSource
+      attr_accessor git_lab_source: Types::AppGitLabSource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GitHubSource < AppSourceConfig
+      end
+      class GitLabSource < AppSourceConfig
+      end
+      class Unknown < AppSourceConfig
+      end
+    end
+
+    class AppSourceConfigRequest
+      attr_accessor git_hub_source: Types::AppGitHubSourceRequest
+      attr_accessor git_lab_source: Types::AppGitLabSourceRequest
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GitHubSource < AppSourceConfigRequest
+      end
+      class GitLabSource < AppSourceConfigRequest
+      end
+      class Unknown < AppSourceConfigRequest
+      end
+    end
+
+    class AppSummary
+      attr_accessor app_name: ::String
+      attr_accessor app_arn: ::String
+      attr_accessor source_config: Types::AppSourceConfig
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class AppUpdateBuildConfigRequest
+      attr_accessor install_command: ::String
+      attr_accessor build_command: ::String
+      attr_accessor root_directory: ::String
+      attr_accessor output_directory: ::String
+      SENSITIVE: []
+    end
+
+    class AppUpdateGitHubSourceRequest
+      attr_accessor repository_url: ::String
+      SENSITIVE: []
+    end
+
+    class AppUpdateGitLabSourceRequest
+      attr_accessor repository_url: ::String
+      attr_accessor owner: ::String
+      SENSITIVE: []
+    end
+
+    class AppUpdateSourceConfigRequest
+      attr_accessor git_hub_source: Types::AppUpdateGitHubSourceRequest
+      attr_accessor git_lab_source: Types::AppUpdateGitLabSourceRequest
+      attr_accessor no_source: Types::NoSource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GitHubSource < AppUpdateSourceConfigRequest
+      end
+      class GitLabSource < AppUpdateSourceConfigRequest
+      end
+      class NoSource < AppUpdateSourceConfigRequest
+      end
+      class Unknown < AppUpdateSourceConfigRequest
+      end
+    end
+
+    class AppUpdateWebConfigRequest
+      attr_accessor build_config: Types::AppUpdateBuildConfigRequest
+      SENSITIVE: []
+    end
+
+    class AppWebConfig
+      attr_accessor build_config: Types::AppBuildConfig
+      SENSITIVE: []
+    end
+
+    class AppWebConfigRequest
+      attr_accessor build_config: Types::AppBuildConfigRequest
+      SENSITIVE: []
+    end
+
+    class BackendDatabaseUsage
+      attr_accessor last_used_at: ::Time
+      attr_accessor monthly_backend_capacity_unit_hours: ::Float
+      SENSITIVE: []
+    end
+
+    class BedrockConfiguration
+      attr_accessor region_name: ::String
+      attr_accessor model_id: ::String
+      SENSITIVE: []
+    end
+
+    class BranchBackend
+      attr_accessor url: ::String
+      attr_accessor status: ("READY" | "CREATING" | "DELETING" | "FAILED_TO_CREATE" | "PAUSING" | "PAUSED" | "RESUMING")
+      attr_accessor database_config: Types::BranchDatabaseConfiguration
+      attr_accessor auth: ::String
+      attr_accessor database_usage: Types::BranchDatabaseUsage
+      attr_accessor database_connection: Types::BranchDatabaseConnection
+      SENSITIVE: []
+    end
+
+    class BranchDatabaseConfiguration
+      attr_accessor max_backend_capacity_units: ::Integer
+      attr_accessor backup_retention_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class BranchDatabaseConnection
+      attr_accessor host: ::String
+      attr_accessor port: ::Integer
+      attr_accessor username: ::String
+      attr_accessor database_name: ::String
+      SENSITIVE: []
+    end
+
+    class BranchDatabaseUsage
+      attr_accessor storage_bytes: ::Integer
+      attr_accessor connections: ::Integer
+      attr_accessor last_used_at: ::Time
+      attr_accessor sampled_at: ::Time
+      attr_accessor monthly_backend_capacity_unit_hours: ::Float
+      SENSITIVE: []
+    end
+
+    class BranchSummary
+      attr_accessor branch_name: ::String
+      attr_accessor branch_arn: ::String
+      attr_accessor git_branch_name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor source_branch: Types::RestoreSourceBranch
+      SENSITIVE: []
+    end
+
+    class BuildStep
+      attr_accessor status: ("NOT_STARTED" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED")
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CancelGradualRolloutRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor alias_name: ::String
+      SENSITIVE: []
+    end
+
+    class CancelGradualRolloutResponse < Aws::EmptyStructure
+    end
+
+    class CloudWatchLogsDeliveryConfig
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      attr_accessor log_group_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CloudWatchLogsDeliveryConfigRequest
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      SENSITIVE: []
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ConnectorReferenceSummary
+      attr_accessor environment_name: ::String
+      attr_accessor environment_arn: ::String
+      attr_accessor app_name: ::String
+      attr_accessor app_arn: ::String
+      attr_accessor connection_types: ::Array[("BUILD" | "COMPUTE")]
+      SENSITIVE: []
+    end
+
+    class CreateAppRequest
+      attr_accessor app_name: ::String
+      attr_accessor source_config: Types::AppSourceConfigRequest
+      attr_accessor web: Types::AppWebConfigRequest
+      attr_accessor backend: Types::AppBackendRequest
+      attr_accessor default_environments_configuration: ::Array[Types::DefaultEnvironmentConfiguration]
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateAppResponse
+      attr_accessor app_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CreateDeploymentRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor source_config: Types::DeploymentSourceConfigRequest
+      attr_accessor description: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor branch_arn: ::String
+      attr_accessor publishable_key_action: ("REUSE" | "CREATE_NEW")
+      SENSITIVE: []
+    end
+
+    class CreateDeploymentResponse
+      attr_accessor deployment_id: ::String
+      attr_accessor deployment_arn: ::String
+      attr_accessor status: ("QUEUED" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "EXPIRED" | "CANCELLED")
+      SENSITIVE: []
+    end
+
+    class CreateDomainAssociationRequest
+      attr_accessor app_name: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor routing: Types::Routing
+      attr_accessor dns_management_type: ("ROUTE_53" | "MANUAL" | "NS_DELEGATION")
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateDomainAssociationResponse
+      attr_accessor domain_association_arn: ::String
+      attr_accessor domain_status: ("CREATING" | "PENDING_CERTIFICATE_VALIDATION" | "PENDING_OWNERSHIP_VALIDATION" | "PENDING_DNS_VALIDATION" | "PENDING_NS_DELEGATION" | "PROVISIONING" | "ACTIVE" | "UPDATING" | "DELETING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED")
+      attr_accessor dns_records: ::Array[Types::DnsRecord]
+      SENSITIVE: []
+    end
+
+    class CreateEnvironmentRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor environment_role_arn: ::String
+      attr_accessor environment_role_permission_mode: ("SCOPED" | "FULL")
+      attr_accessor source_config: Types::EnvironmentSourceConfigRequest
+      attr_accessor gradual_rollout_config: Types::GradualRolloutConfig
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor web: Types::EnvironmentWebConfigRequest
+      attr_accessor network_config: Types::EnvironmentNetworkConfigRequest
+      attr_accessor backend: Types::EnvironmentBackendConfigRequest
+      SENSITIVE: []
+    end
+
+    class CreateEnvironmentResponse
+      attr_accessor environment_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CreateIntegrationConfigurationRequest
+      attr_accessor integration_name: ::String
+      attr_accessor integration_type_id: ::String
+      attr_accessor resource_configuration: Types::ResourceConfiguration
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor environment_variables: ::Array[Types::IntegrationEnvironmentVariableInput]
+      SENSITIVE: []
+    end
+
+    class CreateIntegrationConfigurationResponse
+      attr_accessor integration_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CreateIntegrationConnectionRequest
+      attr_accessor integration_arn: ::String
+      attr_accessor environment_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CreateIntegrationConnectionResponse
+      attr_accessor connection_id: ::String
+      attr_accessor integration_name: ::String
+      SENSITIVE: []
+    end
+
+    class CreateNetworkConnectorRequest
+      attr_accessor network_connector_name: ::String
+      attr_accessor subnet_ids: ::Array[::String]
+      attr_accessor security_group_ids: ::Array[::String]
+      attr_accessor network_connector_role_arn: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateNetworkConnectorResponse
+      attr_accessor status: ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+      SENSITIVE: []
+    end
+
+    class CreateSourceUploadRequest
+      attr_accessor zip_upload: Types::ZipUploadRequest
+      SENSITIVE: []
+    end
+
+    class CreateSourceUploadResponse
+      attr_accessor source_upload_id: ::String
+      attr_accessor zip_upload: Types::ZipUpload
+      attr_accessor upload_expires_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CustomConfiguration
+      attr_accessor resource_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DatabaseCloudWatchLogsDeliveryConfig
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      attr_accessor log_group_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DatabaseCloudWatchLogsDeliveryConfigRequest
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      SENSITIVE: []
+    end
+
+    class DatabaseConfig
+      attr_accessor max_backend_capacity_units: ::Integer
+      attr_accessor backup_retention_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class DatabaseConfigRequest
+      attr_accessor max_backend_capacity_units: ::Integer
+      attr_accessor backup_retention_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class DatabaseLogConfig
+      attr_accessor cloud_watch_logs_config: Types::DatabaseCloudWatchLogsDeliveryConfig
+      attr_accessor s3_config: Types::DatabaseS3DeliveryConfig
+      SENSITIVE: []
+    end
+
+    class DatabaseLogConfigRequest
+      attr_accessor cloud_watch_logs_config: Types::DatabaseCloudWatchLogsDeliveryConfigRequest
+      attr_accessor s3_config: Types::DatabaseS3DeliveryConfigRequest
+      SENSITIVE: []
+    end
+
+    class DatabaseS3DeliveryConfig
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      attr_accessor bucket_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DatabaseS3DeliveryConfigRequest
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      attr_accessor bucket_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DefaultEnvironmentConfiguration
+      attr_accessor environment_type: ("PRODUCTION" | "PREVIEW")
+      attr_accessor environment_permissions_config: Types::EnvironmentPermissionsConfigRequest
+      attr_accessor environment_network_config: Types::EnvironmentNetworkConfigRequest
+      attr_accessor backend: Types::EnvironmentBackendConfigRequest
+      SENSITIVE: []
+    end
+
+    class DeleteAliasRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor alias_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteAliasResponse < Aws::EmptyStructure
+    end
+
+    class DeleteAppRequest
+      attr_accessor app_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteAppResponse < Aws::EmptyStructure
+    end
+
+    class DeleteBackendFromAppRequest
+      attr_accessor app_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteBackendFromAppResponse < Aws::EmptyStructure
+    end
+
+    class DeleteBranchRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor branch_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteBranchResponse < Aws::EmptyStructure
+    end
+
+    class DeleteDeploymentRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor deployment_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteDeploymentResponse < Aws::EmptyStructure
+    end
+
+    class DeleteDomainAssociationRequest
+      attr_accessor app_name: ::String
+      attr_accessor domain_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteDomainAssociationResponse
+      attr_accessor domain_status: ("CREATING" | "PENDING_CERTIFICATE_VALIDATION" | "PENDING_OWNERSHIP_VALIDATION" | "PENDING_DNS_VALIDATION" | "PENDING_NS_DELEGATION" | "PROVISIONING" | "ACTIVE" | "UPDATING" | "DELETING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED")
+      SENSITIVE: []
+    end
+
+    class DeleteEnvironmentRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteEnvironmentResponse < Aws::EmptyStructure
+    end
+
+    class DeleteEnvironmentVariablesRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class DeleteEnvironmentVariablesResponse < Aws::EmptyStructure
+    end
+
+    class DeleteGitConnectionRequest
+      attr_accessor provider: ("GITHUB" | "GITLAB")
+      attr_accessor owner: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteIdentityProviderConfigRequest
+      attr_accessor app_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteIdentityProviderConfigResponse < Aws::EmptyStructure
+    end
+
+    class DeleteIntegrationConfigurationRequest
+      attr_accessor integration_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteIntegrationConfigurationResponse < Aws::EmptyStructure
+    end
+
+    class DeleteIntegrationConnectionRequest
+      attr_accessor connection_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteIntegrationConnectionResponse < Aws::EmptyStructure
+    end
+
+    class DeleteNetworkConnectorRequest
+      attr_accessor network_connector_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteNetworkConnectorResponse
+      attr_accessor status: ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+      SENSITIVE: []
+    end
+
+    class DeleteSourceUploadRequest
+      attr_accessor source_upload_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeployStep
+      attr_accessor status: ("NOT_STARTED" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED")
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      SENSITIVE: []
+    end
+
+    class DeploymentBackend
+      attr_accessor migrations_directory: ::String
+      attr_accessor auth: ::String
+      attr_accessor database: Types::DatabaseConfig
+      SENSITIVE: []
+    end
+
+    class DeploymentBranch
+      attr_accessor branch_name: ::String
+      attr_accessor branch_arn: ::String
+      attr_accessor backend: Types::DeploymentBranchBackend
+      SENSITIVE: []
+    end
+
+    class DeploymentBranchBackend
+      attr_accessor url: ::String
+      attr_accessor publishable_key_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeploymentGitSource
+      attr_accessor git_ref: ::String
+      attr_accessor repository_url: ::String
+      attr_accessor commit_id: ::String
+      attr_accessor commit_message: ::String
+      attr_accessor author: ::String
+      SENSITIVE: []
+    end
+
+    class DeploymentGitSourceRequest
+      attr_accessor git_ref: ::String
+      SENSITIVE: []
+    end
+
+    class DeploymentManualUploadSource
+      attr_accessor source_upload_id: ::String
+      attr_accessor source_type: ("SOURCE_CODE" | "PREBUILT_ARTIFACT")
+      SENSITIVE: []
+    end
+
+    class DeploymentManualUploadSourceRequest
+      attr_accessor source_upload_id: ::String
+      attr_accessor source_type: ("SOURCE_CODE" | "PREBUILT_ARTIFACT")
+      SENSITIVE: []
+    end
+
+    class DeploymentSourceConfig
+      attr_accessor git_source: Types::DeploymentGitSource
+      attr_accessor manual_upload_source: Types::DeploymentManualUploadSource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GitSource < DeploymentSourceConfig
+      end
+      class ManualUploadSource < DeploymentSourceConfig
+      end
+      class Unknown < DeploymentSourceConfig
+      end
+    end
+
+    class DeploymentSourceConfigRequest
+      attr_accessor git_source: Types::DeploymentGitSourceRequest
+      attr_accessor manual_upload_source: Types::DeploymentManualUploadSourceRequest
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GitSource < DeploymentSourceConfigRequest
+      end
+      class ManualUploadSource < DeploymentSourceConfigRequest
+      end
+      class Unknown < DeploymentSourceConfigRequest
+      end
+    end
+
+    class DeploymentSteps
+      attr_accessor build: Types::BuildStep
+      attr_accessor migration: Types::MigrationStep
+      attr_accessor deploy: Types::DeployStep
+      SENSITIVE: []
+    end
+
+    class DeploymentSummary
+      attr_accessor app_name: ::String
+      attr_accessor deployment_id: ::String
+      attr_accessor deployment_arn: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor status: ("QUEUED" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "EXPIRED" | "CANCELLED")
+      attr_accessor source_config: Types::DeploymentSourceConfig
+      attr_accessor description: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor expired_at: ::Time
+      attr_accessor status_reason: ::String
+      attr_accessor status_reason_code: ("INTERNAL_SERVICE_ERROR" | "BUILD_FAILED" | "BUILD_TIMEOUT" | "OUTPUT_DIRECTORY_NOT_FOUND" | "GIT_CLONE_FAILED" | "SOURCE_DOWNLOAD_FAILED" | "CONFIG_RETRIEVAL_FAILED" | "BINDING_RESOLUTION_FAILED" | "RESOURCE_DELETED" | "COLLAPSED" | "AT_ACCOUNT_CONCURRENCY_LIMIT" | "OTHER_DEPLOYMENT_IN_PROGRESS" | "MIGRATION_FAILED" | "BRANCH_LIMIT_EXCEEDED" | "PUBLISHABLE_KEY_LIMIT_EXCEEDED" | "ROLE_NOT_ASSUMABLE")
+      attr_accessor branch_name: ::String
+      attr_accessor branch_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DisableAccessControlRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      SENSITIVE: []
+    end
+
+    class DisableAccessControlResponse < Aws::EmptyStructure
+    end
+
+    class DnsRecord
+      attr_accessor type: ("CNAME" | "TXT" | "A" | "AAAA" | "NS")
+      attr_accessor name: ::String
+      attr_accessor value: ::String
+      attr_accessor purpose: ("CERTIFICATE_VALIDATION" | "OWNERSHIP_VERIFICATION" | "NAMESERVER_DELEGATION" | "DNS_VALIDATION")
+      SENSITIVE: []
+    end
+
+    class DomainAssociationAccountSummary
+      attr_accessor domain_name: ::String
+      attr_accessor app_name: ::String
+      attr_accessor domain_status: ("CREATING" | "PENDING_CERTIFICATE_VALIDATION" | "PENDING_OWNERSHIP_VALIDATION" | "PENDING_DNS_VALIDATION" | "PENDING_NS_DELEGATION" | "PROVISIONING" | "ACTIVE" | "UPDATING" | "DELETING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED")
+      attr_accessor routing: Types::Routing
+      SENSITIVE: []
+    end
+
+    class DomainAssociationSummary
+      attr_accessor domain_association_arn: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor domain_status: ("CREATING" | "PENDING_CERTIFICATE_VALIDATION" | "PENDING_OWNERSHIP_VALIDATION" | "PENDING_DNS_VALIDATION" | "PENDING_NS_DELEGATION" | "PROVISIONING" | "ACTIVE" | "UPDATING" | "DELETING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED")
+      attr_accessor routing: Types::Routing
+      SENSITIVE: []
+    end
+
+    class DsqlConfiguration
+      attr_accessor cluster_arn: ::String
+      attr_accessor database_user: ::String
+      SENSITIVE: []
+    end
+
+    class EnableAccessControlRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor scope: ("ALL_DEPLOYMENTS" | "NON_ACTIVE_DEPLOYMENTS")
+      attr_accessor rule: Types::AccessControlRule
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class EnableAccessControlResponse
+      attr_accessor status: ("ENABLING" | "ENABLED" | "ENABLE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DISABLING" | "DISABLED" | "DISABLE_FAILED")
+      attr_accessor status_reason: ::String
+      SENSITIVE: []
+    end
+
+    class EnvironmentAliasConfig
+      attr_accessor routing_mode: ("AUTO_ROUTE_TO_LATEST" | "MANUAL")
+      SENSITIVE: []
+    end
+
+    class EnvironmentBackend
+      attr_accessor auth: ::String
+      attr_accessor database: Types::DatabaseConfig
+      attr_accessor database_log_config: Types::DatabaseLogConfig
+      SENSITIVE: []
+    end
+
+    class EnvironmentBackendConfigRequest
+      attr_accessor auth: ::String
+      attr_accessor database: Types::DatabaseConfigRequest
+      SENSITIVE: []
+    end
+
+    class EnvironmentBackendSummary
+      attr_accessor database_log_config: Types::DatabaseLogConfig
+      SENSITIVE: []
+    end
+
+    class EnvironmentGitSource
+      attr_accessor branch_match_patterns: ::Array[::String]
+      attr_accessor deployment_trigger_events: ::Array[("PUSH" | "PULL_REQUEST" | "FORK_PULL_REQUEST")]
+      SENSITIVE: []
+    end
+
+    class EnvironmentGitSourceRequest
+      attr_accessor branch_match_patterns: ::Array[::String]
+      attr_accessor deployment_trigger_events: ::Array[("PUSH" | "PULL_REQUEST" | "FORK_PULL_REQUEST")]
+      SENSITIVE: []
+    end
+
+    class EnvironmentNetworkConfig
+      attr_accessor build_network_connector_arn: ::String
+      attr_accessor compute_network_connector_arn: ::String
+      SENSITIVE: []
+    end
+
+    class EnvironmentNetworkConfigRequest
+      attr_accessor build_network_connector_arn: ::String
+      attr_accessor compute_network_connector_arn: ::String
+      SENSITIVE: []
+    end
+
+    class EnvironmentPermissionsConfigRequest
+      attr_accessor execution_role_arn: ::String
+      attr_accessor permission_mode: ("SCOPED" | "FULL")
+      SENSITIVE: []
+    end
+
+    class EnvironmentSourceConfig
+      attr_accessor git_source: Types::EnvironmentGitSource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GitSource < EnvironmentSourceConfig
+      end
+      class Unknown < EnvironmentSourceConfig
+      end
+    end
+
+    class EnvironmentSourceConfigRequest
+      attr_accessor git_source: Types::EnvironmentGitSourceRequest
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GitSource < EnvironmentSourceConfigRequest
+      end
+      class Unknown < EnvironmentSourceConfigRequest
+      end
+    end
+
+    class EnvironmentSummary
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor environment_arn: ::String
+      attr_accessor type: ("PRODUCTION" | "PREVIEW" | "CUSTOM")
+      attr_accessor source_config: Types::EnvironmentSourceConfig
+      attr_accessor waf_log_configs: ::Array[Types::WafLogConfig]
+      attr_accessor web: Types::EnvironmentWebConfigSummary
+      attr_accessor backend: Types::EnvironmentBackendSummary
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class EnvironmentUpdateBackendRequest
+      attr_accessor auth: ::String
+      attr_accessor database: Types::DatabaseConfigRequest
+      attr_accessor database_log_config: Types::DatabaseLogConfigRequest
+      SENSITIVE: []
+    end
+
+    class EnvironmentUpdateNetworkConfigRequest
+      attr_accessor build_network_connector_arn: ::String
+      attr_accessor compute_network_connector_arn: ::String
+      SENSITIVE: []
+    end
+
+    class EnvironmentUpdateSourceConfigRequest
+      attr_accessor git_source: Types::EnvironmentGitSourceRequest
+      attr_accessor no_source: Types::NoSource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GitSource < EnvironmentUpdateSourceConfigRequest
+      end
+      class NoSource < EnvironmentUpdateSourceConfigRequest
+      end
+      class Unknown < EnvironmentUpdateSourceConfigRequest
+      end
+    end
+
+    class EnvironmentUpdateWebConfigRequest
+      attr_accessor access_log_config: Types::AccessLogConfigRequest
+      attr_accessor environment_alias_config: Types::EnvironmentAliasConfig
+      attr_accessor skew_protection_config: Types::SkewProtectionConfig
+      SENSITIVE: []
+    end
+
+    class EnvironmentVariableInput
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      attr_accessor type: ("PLAINTEXT" | "SENSITIVE")
+      attr_accessor comment: ::String
+      attr_accessor scope: ("BUILD" | "RUNTIME" | "ALL" | "BACKEND")
+      SENSITIVE: [:value]
+    end
+
+    class EnvironmentVariableOutput
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      attr_accessor type: ("PLAINTEXT" | "SENSITIVE")
+      attr_accessor comment: ::String
+      attr_accessor source_integration_arn: ::String
+      attr_accessor scope: ("BUILD" | "RUNTIME" | "ALL" | "BACKEND")
+      SENSITIVE: [:value]
+    end
+
+    class EnvironmentWebConfig
+      attr_accessor access_log_config: Types::AccessLogConfig
+      attr_accessor environment_alias_config: Types::EnvironmentAliasConfig
+      attr_accessor skew_protection_config: Types::SkewProtectionConfig
+      SENSITIVE: []
+    end
+
+    class EnvironmentWebConfigRequest
+      attr_accessor environment_alias_config: Types::EnvironmentAliasConfig
+      attr_accessor skew_protection_config: Types::SkewProtectionConfig
+      SENSITIVE: []
+    end
+
+    class EnvironmentWebConfigSummary
+      attr_accessor access_log_config: Types::AccessLogConfig
+      SENSITIVE: []
+    end
+
+    class FileReference
+      attr_accessor absolute_path: ::String
+      attr_accessor relative_path: ::String
+      SENSITIVE: []
+    end
+
+    class FolderReference
+      attr_accessor absolute_path: ::String
+      attr_accessor relative_path: ::String
+      SENSITIVE: []
+    end
+
+    class GetAccessControlRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetAccessControlResponse
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor provider_type: ("OIDC" | "IAM_IDENTITY_CENTER")
+      attr_accessor scope: ("ALL_DEPLOYMENTS" | "NON_ACTIVE_DEPLOYMENTS")
+      attr_accessor rule: Types::AccessControlRule
+      attr_accessor status: ("ENABLING" | "ENABLED" | "ENABLE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DISABLING" | "DISABLED" | "DISABLE_FAILED")
+      attr_accessor status_reason: ::String
+      attr_accessor enabled_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetAliasRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor alias_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetAliasResponse
+      attr_accessor alias_name: ::String
+      attr_accessor alias_arn: ::String
+      attr_accessor type: ("ENVIRONMENT" | "BRANCH" | "PULL_REQUEST")
+      attr_accessor url: ::String
+      attr_accessor routing_config: ::Array[Types::RoutingConfigEntry]
+      attr_accessor gradual_rollout_config: Types::GradualRolloutConfig
+      attr_accessor gradual_rollout_state: Types::GradualRolloutState
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetApiKeyRequest
+      attr_accessor branch_arn: ::String
+      attr_accessor api_key_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetApiKeyResponse
+      attr_accessor api_key: ::String
+      attr_accessor api_key_id: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor status: ("ACTIVE" | "INACTIVE")
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:api_key]
+    end
+
+    class GetAppRequest
+      attr_accessor app_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetAppResponse
+      attr_accessor app_name: ::String
+      attr_accessor app_arn: ::String
+      attr_accessor source_config: Types::AppSourceConfig
+      attr_accessor web: Types::AppWebConfig
+      attr_accessor backend: Types::AppBackend
+      attr_accessor waf_configs: ::Array[Types::WafConfig]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetBranchRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor branch_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetBranchResponse
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor branch_name: ::String
+      attr_accessor branch_arn: ::String
+      attr_accessor git_branch_name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor backend: Types::BranchBackend
+      attr_accessor source_branch: Types::RestoreSourceBranch
+      SENSITIVE: []
+    end
+
+    class GetDeploymentRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor deployment_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetDeploymentResponse
+      attr_accessor app_name: ::String
+      attr_accessor deployment_id: ::String
+      attr_accessor deployment_arn: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor source_config: Types::DeploymentSourceConfig
+      attr_accessor description: ::String
+      attr_accessor status: ("QUEUED" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "EXPIRED" | "CANCELLED")
+      attr_accessor domain_name: ::String
+      attr_accessor aliases: ::Array[Types::AliasSummary]
+      attr_accessor environment_variables: ::Array[Types::EnvironmentVariableOutput]
+      attr_accessor created_at: ::Time
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor expired_at: ::Time
+      attr_accessor status_reason: ::String
+      attr_accessor status_reason_code: ("INTERNAL_SERVICE_ERROR" | "BUILD_FAILED" | "BUILD_TIMEOUT" | "OUTPUT_DIRECTORY_NOT_FOUND" | "GIT_CLONE_FAILED" | "SOURCE_DOWNLOAD_FAILED" | "CONFIG_RETRIEVAL_FAILED" | "BINDING_RESOLUTION_FAILED" | "RESOURCE_DELETED" | "COLLAPSED" | "AT_ACCOUNT_CONCURRENCY_LIMIT" | "OTHER_DEPLOYMENT_IN_PROGRESS" | "MIGRATION_FAILED" | "BRANCH_LIMIT_EXCEEDED" | "PUBLISHABLE_KEY_LIMIT_EXCEEDED" | "ROLE_NOT_ASSUMABLE")
+      attr_accessor session_policy: ::String
+      attr_accessor branch: Types::DeploymentBranch
+      attr_accessor backend: Types::DeploymentBackend
+      attr_accessor steps: Types::DeploymentSteps
+      SENSITIVE: []
+    end
+
+    class GetDomainAssociationRequest
+      attr_accessor app_name: ::String
+      attr_accessor domain_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetDomainAssociationResponse
+      attr_accessor domain_association_arn: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor app_name: ::String
+      attr_accessor routing: Types::Routing
+      attr_accessor dns_management_type: ("ROUTE_53" | "MANUAL" | "NS_DELEGATION")
+      attr_accessor domain_status: ("CREATING" | "PENDING_CERTIFICATE_VALIDATION" | "PENDING_OWNERSHIP_VALIDATION" | "PENDING_DNS_VALIDATION" | "PENDING_NS_DELEGATION" | "PROVISIONING" | "ACTIVE" | "UPDATING" | "DELETING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED")
+      attr_accessor status_reason_code: ("CERTIFICATE_VALIDATION_TIMEOUT" | "DNS_VALIDATION_TIMEOUT" | "OWNERSHIP_VALIDATION_TIMEOUT" | "NS_DELEGATION_TIMEOUT" | "CAA_RECORD_BLOCKED" | "ALIAS_NOT_FOUND" | "CLOUDFRONT_LIMIT_EXCEEDED" | "CERTIFICATE_ISSUANCE_FAILED" | "CLOUDFRONT_CONFIGURATION_FAILED" | "CLOUDFRONT_UPDATE_FAILED" | "CLOUDFRONT_CLEANUP_FAILED" | "INTERNAL_ERROR")
+      attr_accessor status_message: ::String
+      attr_accessor ownership_verification_status: ("PENDING_VERIFICATION" | "VERIFIED" | "FAILED")
+      attr_accessor certificate_status: ("PENDING_VERIFICATION" | "ISSUED" | "FAILED")
+      attr_accessor dns_records: ::Array[Types::DnsRecord]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetDomainConnectUrlRequest
+      attr_accessor app_name: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor callback_url: ::String
+      SENSITIVE: []
+    end
+
+    class GetDomainConnectUrlResponse
+      attr_accessor status: ("SUPPORTED" | "UNSUPPORTED")
+      attr_accessor signed_redirect_url: ::String
+      attr_accessor provider_id: ::String
+      attr_accessor provider_display_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetEnvironmentRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetEnvironmentResponse
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor environment_arn: ::String
+      attr_accessor type: ("PRODUCTION" | "PREVIEW" | "CUSTOM")
+      attr_accessor environment_role_arn: ::String
+      attr_accessor environment_role_permission_mode: ("SCOPED" | "FULL")
+      attr_accessor source_config: Types::EnvironmentSourceConfig
+      attr_accessor waf_log_configs: ::Array[Types::WafLogConfig]
+      attr_accessor gradual_rollout_config: Types::GradualRolloutConfig
+      attr_accessor web: Types::EnvironmentWebConfig
+      attr_accessor backend: Types::EnvironmentBackend
+      attr_accessor network_config: Types::EnvironmentNetworkConfig
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetEnvironmentsForNetworkConnectorRequest
+      attr_accessor network_connector_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetEnvironmentsForNetworkConnectorResponse
+      attr_accessor connector_references: ::Array[Types::ConnectorReferenceSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetFileRequest
+      attr_accessor provider: ("GITHUB" | "GITLAB")
+      attr_accessor owner: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_path: ::String
+      attr_accessor file_path: ::String
+      attr_accessor branch: ::String
+      SENSITIVE: []
+    end
+
+    class GetFileResponse
+      attr_accessor file_path: ::String
+      attr_accessor content: ::String
+      attr_accessor sha: ::String
+      attr_accessor size: ::Integer
+      SENSITIVE: []
+    end
+
+    class GetFolderRequest
+      attr_accessor provider: ("GITHUB" | "GITLAB")
+      attr_accessor owner: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_path: ::String
+      attr_accessor folder_path: ::String
+      attr_accessor branch: ::String
+      SENSITIVE: []
+    end
+
+    class GetFolderResponse
+      attr_accessor folder_path: ::String
+      attr_accessor sub_folders: ::Array[Types::FolderReference]
+      attr_accessor files: ::Array[Types::FileReference]
+      SENSITIVE: []
+    end
+
+    class GetIdentityProviderConfigRequest
+      attr_accessor app_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetIdentityProviderConfigResponse
+      attr_accessor app_name: ::String
+      attr_accessor identity_provider_name: ::String
+      attr_accessor identity_provider_config: Types::IdentityProviderConfig
+      attr_accessor status: ("ACTIVE" | "UPDATING" | "ROLLED_BACK")
+      attr_accessor status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetIntegrationConfigurationRequest
+      attr_accessor integration_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetIntegrationConfigurationResponse
+      attr_accessor integration_name: ::String
+      attr_accessor integration_arn: ::String
+      attr_accessor integration_type_id: ::String
+      attr_accessor resource_configuration: Types::ResourceConfiguration
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor environment_variables: ::Array[Types::IntegrationEnvironmentVariable]
+      SENSITIVE: []
+    end
+
+    class GetIntegrationConnectionRequest
+      attr_accessor connection_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetIntegrationConnectionResponse
+      attr_accessor connection_id: ::String
+      attr_accessor integration_name: ::String
+      attr_accessor integration_arn: ::String
+      attr_accessor environment_arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetNetworkConnectorRequest
+      attr_accessor network_connector_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetNetworkConnectorResponse
+      attr_accessor network_connector_name: ::String
+      attr_accessor network_connector_arn: ::String
+      attr_accessor subnet_ids: ::Array[::String]
+      attr_accessor security_group_ids: ::Array[::String]
+      attr_accessor network_connector_role_arn: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+      attr_accessor status_reason: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetRestoreWindowRequest
+      attr_accessor branch_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetRestoreWindowResponse
+      attr_accessor earliest_restorable_time: ::Time
+      attr_accessor latest_restorable_time: ::Time
+      SENSITIVE: []
+    end
+
+    class GetSourceUploadRequest
+      attr_accessor source_upload_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetSourceUploadResponse
+      attr_accessor source_upload_id: ::String
+      attr_accessor zip_upload: Types::ZipUpload
+      attr_accessor created_at: ::Time
+      attr_accessor upload_expires_at: ::Time
+      attr_accessor size_in_bytes: ::Integer
+      SENSITIVE: []
+    end
+
+    class GitBranchSummary
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class GitConnectionDisconnectedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class GitConnectionSummary
+      attr_accessor provider: ("GITHUB" | "GITLAB")
+      attr_accessor owner: ::String
+      SENSITIVE: []
+    end
+
+    class GradualRolloutConfig
+      attr_accessor preset_config: Types::PresetConfig
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class PresetConfig < GradualRolloutConfig
+      end
+      class Unknown < GradualRolloutConfig
+      end
+    end
+
+    class GradualRolloutState
+      attr_accessor status: ("IN_PROGRESS" | "COMPLETED" | "CANCELLED")
+      attr_accessor source_routing_config: ::Array[Types::RoutingConfigEntry]
+      attr_accessor target_routing_config: ::Array[Types::RoutingConfigEntry]
+      attr_accessor schedule: ::Array[Types::RolloutStage]
+      attr_accessor current_stage_index: ::Integer
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      SENSITIVE: []
+    end
+
+    class IamIdentityCenterConfig
+      attr_accessor instance_arn: ::String
+      attr_accessor group_id: ::String
+      SENSITIVE: []
+    end
+
+    class IdentityProviderConfig
+      attr_accessor oidc: Types::OidcConfigOutput
+      attr_accessor iam_identity_center: Types::IamIdentityCenterConfig
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Oidc < IdentityProviderConfig
+      end
+      class IamIdentityCenter < IdentityProviderConfig
+      end
+      class Unknown < IdentityProviderConfig
+      end
+    end
+
+    class IdentityProviderConfigRequest
+      attr_accessor oidc: Types::OidcConfig
+      attr_accessor iam_identity_center: Types::IamIdentityCenterConfig
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Oidc < IdentityProviderConfigRequest
+      end
+      class IamIdentityCenter < IdentityProviderConfigRequest
+      end
+      class Unknown < IdentityProviderConfigRequest
+      end
+    end
+
+    class IntegrationConfigurationSummary
+      attr_accessor integration_name: ::String
+      attr_accessor integration_arn: ::String
+      attr_accessor integration_type_id: ::String
+      attr_accessor resource_configuration: Types::ResourceConfiguration
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor environment_variables: ::Array[Types::IntegrationEnvironmentVariable]
+      SENSITIVE: []
+    end
+
+    class IntegrationConnectionSummary
+      attr_accessor connection_id: ::String
+      attr_accessor integration_name: ::String
+      attr_accessor integration_arn: ::String
+      attr_accessor environment_arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class IntegrationEnvironmentVariable
+      attr_accessor key: ::String
+      attr_accessor key_override: ::String
+      attr_accessor value: ::String
+      attr_accessor type: ("PLAINTEXT" | "SENSITIVE")
+      SENSITIVE: [:value]
+    end
+
+    class IntegrationEnvironmentVariableDescriptor
+      attr_accessor key: ::String
+      SENSITIVE: []
+    end
+
+    class IntegrationEnvironmentVariableInput
+      attr_accessor key: ::String
+      attr_accessor key_override: ::String
+      attr_accessor value: ::String
+      attr_accessor type: ("PLAINTEXT" | "SENSITIVE")
+      SENSITIVE: [:value]
+    end
+
+    class IntegrationType
+      attr_accessor id: ::String
+      attr_accessor name: ::String
+      attr_accessor environment_variables: ::Array[Types::IntegrationEnvironmentVariableDescriptor]
+      SENSITIVE: []
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      attr_accessor retry_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListAccessControlsRequest
+      attr_accessor app_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAccessControlsResponse
+      attr_accessor access_controls: ::Array[Types::AccessControlSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAliasesRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListAliasesResponse
+      attr_accessor aliases: ::Array[Types::AliasSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListApiKeysRequest
+      attr_accessor branch_arn: ::String
+      attr_accessor status: ("ACTIVE" | "INACTIVE")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListApiKeysResponse
+      attr_accessor api_keys: ::Array[Types::ApiKeySummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAppsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAppsResponse
+      attr_accessor apps: ::Array[Types::AppSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListBranchesRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListBranchesResponse
+      attr_accessor branches: ::Array[Types::BranchSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDeploymentsForAppRequest
+      attr_accessor app_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDeploymentsForAppResponse
+      attr_accessor deployments: ::Array[Types::DeploymentSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDeploymentsForEnvironmentRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDeploymentsForEnvironmentResponse
+      attr_accessor deployments: ::Array[Types::DeploymentSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDomainAssociationsForAccountRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDomainAssociationsForAccountResponse
+      attr_accessor domain_associations: ::Array[Types::DomainAssociationAccountSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDomainAssociationsForAppRequest
+      attr_accessor app_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListDomainAssociationsForAppResponse
+      attr_accessor domain_associations: ::Array[Types::DomainAssociationSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEnvironmentVariablesRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEnvironmentVariablesResponse
+      attr_accessor environment_variables: ::Array[Types::EnvironmentVariableOutput]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListEnvironmentsRequest
+      attr_accessor app_name: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListEnvironmentsResponse
+      attr_accessor environments: ::Array[Types::EnvironmentSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListGitBranchesRequest
+      attr_accessor provider: ("GITHUB" | "GITLAB")
+      attr_accessor owner: ::String
+      attr_accessor repository_name: ::String
+      attr_accessor repository_path: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListGitBranchesResponse
+      attr_accessor branches: ::Array[Types::GitBranchSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListGitConnectionsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListGitConnectionsResponse
+      attr_accessor git_connections: ::Array[Types::GitConnectionSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIntegrationConfigurationsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIntegrationConfigurationsResponse
+      attr_accessor integration_configurations: ::Array[Types::IntegrationConfigurationSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIntegrationConnectionsRequest
+      attr_accessor integration_arn: ::String
+      attr_accessor environment_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIntegrationConnectionsResponse
+      attr_accessor integration_connections: ::Array[Types::IntegrationConnectionSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIntegrationTypesRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIntegrationTypesResponse
+      attr_accessor integration_types: ::Array[Types::IntegrationType]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNetworkConnectorsRequest
+      attr_accessor status_filter: ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNetworkConnectorsResponse
+      attr_accessor network_connectors: ::Array[Types::NetworkConnectorSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPlanViolationsRequest
+      attr_accessor target_plan: ("BASIC" | "PRO")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPlanViolationsResponse
+      attr_accessor violations: ::Array[Types::PlanViolation]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListRepositoriesRequest
+      attr_accessor provider: ("GITHUB" | "GITLAB")
+      attr_accessor owner: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListRepositoriesResponse
+      attr_accessor repositories: ::Array[Types::RepositorySummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSourceUploadsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSourceUploadsResponse
+      attr_accessor source_uploads: ::Array[Types::SourceUploadSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceRequest
+      attr_accessor resource_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceResponse
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class MigrationStep
+      attr_accessor status: ("NOT_STARTED" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED")
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor applied_migration_names: ::Array[::String]
+      attr_accessor skipped_migration_names: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class NetworkConnectorSummary
+      attr_accessor network_connector_name: ::String
+      attr_accessor network_connector_arn: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+      attr_accessor status_reason: ::String
+      SENSITIVE: []
+    end
+
+    class NoSource < Aws::EmptyStructure
+    end
+
+    class OidcConfig
+      attr_accessor issuer_url: ::String
+      attr_accessor client_id: ::String
+      attr_accessor client_secret: ::String
+      attr_accessor token_type: ("ID" | "ACCESS")
+      attr_accessor token_validations: ::Array[::String]
+      attr_accessor authorization_endpoint: ::String
+      attr_accessor token_endpoint: ::String
+      attr_accessor grant_type: ("CODE" | "CODE_WITH_PKCE")
+      attr_accessor refresh_token_strategy: ("OFFLINE_ACCESS_SCOPE" | "NO_SCOPE")
+      attr_accessor authorize_request_params: ::Hash[::String, ::String]
+      attr_accessor token_request_params: ::Hash[::String, ::String]
+      SENSITIVE: [:client_secret]
+    end
+
+    class OidcConfigOutput
+      attr_accessor issuer_url: ::String
+      attr_accessor client_id: ::String
+      attr_accessor token_type: ("ID" | "ACCESS")
+      attr_accessor token_validations: ::Array[::String]
+      attr_accessor authorization_endpoint: ::String
+      attr_accessor token_endpoint: ::String
+      attr_accessor grant_type: ("CODE" | "CODE_WITH_PKCE")
+      attr_accessor refresh_token_strategy: ("OFFLINE_ACCESS_SCOPE" | "NO_SCOPE")
+      attr_accessor authorize_request_params: ::Hash[::String, ::String]
+      attr_accessor token_request_params: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class PlanViolation
+      attr_accessor code: ("APP_LIMIT" | "ENVIRONMENT_LIMIT" | "BACKEND_LIMIT" | "BRANCH_LIMIT" | "BRANCH_STORAGE_LIMIT" | "DATABASE_MAX_CAPACITY_LIMIT" | "DATABASE_BACKUP_RETENTION_LIMIT" | "GRADUAL_DEPLOY" | "VPC_BINDING" | "OIDC")
+      attr_accessor message: ::String
+      attr_accessor region_limits: ::Array[Types::RegionLimit]
+      attr_accessor app_limits: ::Array[Types::AppLimit]
+      attr_accessor resources: ::Array[Types::ViolationResource]
+      SENSITIVE: []
+    end
+
+    class PresetConfig
+      attr_accessor preset: ("ALL_AT_ONCE" | "CANARY_10_PERCENT_5_MINUTES" | "CANARY_10_PERCENT_15_MINUTES" | "CANARY_10_PERCENT_30_MINUTES" | "LINEAR_10_PERCENT_EVERY_1_MINUTE" | "LINEAR_10_PERCENT_EVERY_3_MINUTES" | "LINEAR_10_PERCENT_EVERY_10_MINUTES")
+      SENSITIVE: []
+    end
+
+    class PutEnvironmentVariablesRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor environment_variables: ::Array[Types::EnvironmentVariableInput]
+      SENSITIVE: []
+    end
+
+    class PutEnvironmentVariablesResponse < Aws::EmptyStructure
+    end
+
+    class PutIdentityProviderConfigRequest
+      attr_accessor app_name: ::String
+      attr_accessor identity_provider_name: ::String
+      attr_accessor identity_provider_config: Types::IdentityProviderConfigRequest
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class PutIdentityProviderConfigResponse
+      attr_accessor status: ("ACTIVE" | "UPDATING" | "ROLLED_BACK")
+      attr_accessor status_reason: ::String
+      SENSITIVE: []
+    end
+
+    class RedirectRouting
+      attr_accessor target_url: ::String
+      attr_accessor status_code: ("HTTP_301" | "HTTP_302" | "HTTP_307" | "HTTP_308")
+      SENSITIVE: []
+    end
+
+    class RegionLimit
+      attr_accessor region: ::String
+      attr_accessor current: ::Integer
+      attr_accessor target_limit: ::Integer
+      SENSITIVE: []
+    end
+
+    class RepositorySummary
+      attr_accessor provider: ("GITHUB" | "GITLAB")
+      attr_accessor owner: ::String
+      attr_accessor name: ::String
+      attr_accessor default_branch: ::String
+      attr_accessor repository_path: ::String
+      attr_accessor updated_at: ::Time
+      attr_accessor clone_url: ::String
+      SENSITIVE: []
+    end
+
+    class ResetCacheInput
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor deployment_id: ::String
+      attr_accessor cache_tags: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class ResetCacheOutput < Aws::EmptyStructure
+    end
+
+    class ResourceConfiguration
+      attr_accessor s3: Types::S3Configuration
+      attr_accessor dsql: Types::DsqlConfiguration
+      attr_accessor bedrock: Types::BedrockConfiguration
+      attr_accessor custom: Types::CustomConfiguration
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class S3 < ResourceConfiguration
+      end
+      class Dsql < ResourceConfiguration
+      end
+      class Bedrock < ResourceConfiguration
+      end
+      class Custom < ResourceConfiguration
+      end
+      class Unknown < ResourceConfiguration
+      end
+    end
+
+    class ResourceNotFoundException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class RestoreBranchRequest
+      attr_accessor branch_arn: ::String
+      attr_accessor restore_to_time: ::Time
+      SENSITIVE: []
+    end
+
+    class RestoreBranchResponse
+      attr_accessor branch_arn: ::String
+      SENSITIVE: []
+    end
+
+    class RestoreSourceBranch
+      attr_accessor branch_name: ::String
+      attr_accessor branch_arn: ::String
+      attr_accessor restore_to_time: ::Time
+      SENSITIVE: []
+    end
+
+    class ResumeBackendRequest
+      attr_accessor app_name: ::String
+      SENSITIVE: []
+    end
+
+    class ResumeBackendResponse
+      attr_accessor status: ("READY" | "CREATING" | "DELETING" | "PAUSING" | "PAUSED" | "RESUMING")
+      SENSITIVE: []
+    end
+
+    class RevokeApiKeyRequest
+      attr_accessor branch_arn: ::String
+      attr_accessor api_key_id: ::String
+      SENSITIVE: []
+    end
+
+    class RevokeApiKeyResponse
+      attr_accessor api_key_id: ::String
+      attr_accessor status: ("ACTIVE" | "INACTIVE")
+      SENSITIVE: []
+    end
+
+    class RoleNotAssumableException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class RolloutStage
+      attr_accessor weight: ::Integer
+      attr_accessor effective_at: ::Time
+      SENSITIVE: []
+    end
+
+    class RotateIdentityProviderSecretRequest
+      attr_accessor app_name: ::String
+      attr_accessor client_secret: ::String
+      SENSITIVE: [:client_secret]
+    end
+
+    class RotateIdentityProviderSecretResponse < Aws::EmptyStructure
+    end
+
+    class Routing
+      attr_accessor alias: Types::AliasRouting
+      attr_accessor redirect: Types::RedirectRouting
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Alias < Routing
+      end
+      class Redirect < Routing
+      end
+      class Unknown < Routing
+      end
+    end
+
+    class RoutingConfigEntry
+      attr_accessor deployment_id: ::String
+      attr_accessor weight: ::Integer
+      SENSITIVE: []
+    end
+
+    class S3Configuration
+      attr_accessor bucket_arn: ::String
+      SENSITIVE: []
+    end
+
+    class S3DeliveryConfig
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      attr_accessor bucket_arn: ::String
+      SENSITIVE: []
+    end
+
+    class S3DeliveryConfigRequest
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      attr_accessor bucket_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ServiceQuotaExceededException
+      attr_accessor message: ::String
+      attr_accessor quota_code: ::String
+      attr_accessor service_code: ::String
+      SENSITIVE: []
+    end
+
+    class SkewProtectionConfig
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor cookie_max_age_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class SourceUploadSummary
+      attr_accessor source_upload_id: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor upload_expires_at: ::Time
+      attr_accessor size_in_bytes: ::Integer
+      SENSITIVE: []
+    end
+
+    class StartAuthorizationFlowRequest
+      attr_accessor provider: ("GITHUB" | "GITLAB")
+      attr_accessor redirect_url: ::String
+      SENSITIVE: []
+    end
+
+    class StartAuthorizationFlowResponse
+      attr_accessor git_provider_authorization_url: ::String
+      SENSITIVE: []
+    end
+
+    class StartCacheRevalidationInput
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor deployment_id: ::String
+      attr_accessor cache_tags: ::Array[::String]
+      attr_accessor expiration_period_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class StartCacheRevalidationOutput < Aws::EmptyStructure
+    end
+
+    class TagResourceRequest
+      attr_accessor resource_arn: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class TagResourceResponse < Aws::EmptyStructure
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
+      attr_accessor quota_code: ::String
+      attr_accessor service_code: ::String
+      attr_accessor retry_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class Unit < Aws::EmptyStructure
+    end
+
+    class UntagResourceRequest
+      attr_accessor resource_arn: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UntagResourceResponse < Aws::EmptyStructure
+    end
+
+    class UpdateAccessControlRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor scope: ("ALL_DEPLOYMENTS" | "NON_ACTIVE_DEPLOYMENTS")
+      attr_accessor rule: Types::AccessControlRule
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateAccessControlResponse
+      attr_accessor status: ("ENABLING" | "ENABLED" | "ENABLE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DISABLING" | "DISABLED" | "DISABLE_FAILED")
+      attr_accessor status_reason: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateAliasRoutingRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor alias_name: ::String
+      attr_accessor routing_config: ::Array[Types::RoutingConfigEntry]
+      attr_accessor gradual_rollout_config: Types::GradualRolloutConfig
+      SENSITIVE: []
+    end
+
+    class UpdateAliasRoutingResponse
+      attr_accessor gradual_rollout_state: Types::GradualRolloutState
+      SENSITIVE: []
+    end
+
+    class UpdateAppRequest
+      attr_accessor app_name: ::String
+      attr_accessor source_config: Types::AppUpdateSourceConfigRequest
+      attr_accessor web: Types::AppUpdateWebConfigRequest
+      attr_accessor backend: Types::AppBackendRequest
+      SENSITIVE: []
+    end
+
+    class UpdateAppResponse < Aws::EmptyStructure
+    end
+
+    class UpdateDomainAssociationRequest
+      attr_accessor app_name: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor routing: Types::Routing
+      SENSITIVE: []
+    end
+
+    class UpdateDomainAssociationResponse
+      attr_accessor domain_status: ("CREATING" | "PENDING_CERTIFICATE_VALIDATION" | "PENDING_OWNERSHIP_VALIDATION" | "PENDING_DNS_VALIDATION" | "PENDING_NS_DELEGATION" | "PROVISIONING" | "ACTIVE" | "UPDATING" | "DELETING" | "CREATE_FAILED" | "UPDATE_FAILED" | "DELETE_FAILED")
+      SENSITIVE: []
+    end
+
+    class UpdateEnvironmentRequest
+      attr_accessor app_name: ::String
+      attr_accessor environment_name: ::String
+      attr_accessor environment_role_arn: ::String
+      attr_accessor environment_role_permission_mode: ("SCOPED" | "FULL")
+      attr_accessor source_config: Types::EnvironmentUpdateSourceConfigRequest
+      attr_accessor waf_log_configs: ::Array[Types::WafLogConfigRequest]
+      attr_accessor gradual_rollout_config: Types::GradualRolloutConfig
+      attr_accessor web: Types::EnvironmentUpdateWebConfigRequest
+      attr_accessor backend: Types::EnvironmentUpdateBackendRequest
+      attr_accessor network_config: Types::EnvironmentUpdateNetworkConfigRequest
+      SENSITIVE: []
+    end
+
+    class UpdateEnvironmentResponse < Aws::EmptyStructure
+    end
+
+    class UpdateIntegrationConfigurationRequest
+      attr_accessor integration_name: ::String
+      attr_accessor integration_type_id: ::String
+      attr_accessor resource_configuration: Types::ResourceConfiguration
+      attr_accessor environment_variables: ::Array[Types::IntegrationEnvironmentVariableInput]
+      attr_accessor remove_environment_variable_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UpdateIntegrationConfigurationResponse < Aws::EmptyStructure
+    end
+
+    class UpdateNetworkConnectorRequest
+      attr_accessor network_connector_name: ::String
+      attr_accessor subnet_ids: ::Array[::String]
+      attr_accessor security_group_ids: ::Array[::String]
+      attr_accessor network_connector_role_arn: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateNetworkConnectorResponse
+      attr_accessor status: ("CREATING" | "ACTIVE" | "CREATE_FAILED" | "UPDATING" | "UPDATE_FAILED" | "DELETING" | "DELETE_FAILED")
+      SENSITIVE: []
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ViolationResource
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class WafCloudWatchLogsDeliveryConfig
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      attr_accessor scope: ("ALL_REQUESTS" | "BLOCKED_ONLY")
+      attr_accessor log_group_arn: ::String
+      SENSITIVE: []
+    end
+
+    class WafCloudWatchLogsDeliveryConfigRequest
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      attr_accessor scope: ("ALL_REQUESTS" | "BLOCKED_ONLY")
+      SENSITIVE: []
+    end
+
+    class WafConfig
+      attr_accessor web_acl_arn: ::String
+      attr_accessor waf_status: ("ASSOCIATING" | "ASSOCIATED" | "ASSOCIATION_FAILED" | "DISASSOCIATING" | "DISASSOCIATION_FAILED")
+      attr_accessor status_reason: ::String
+      attr_accessor status_reason_code: ("WEBACL_NOT_FOUND" | "ASSOCIATION_LIMIT_EXCEEDED" | "FIREWALL_UPDATE_TIMEOUT" | "FIREWALL_UPDATE_FAILED" | "INTERNAL_ERROR")
+      SENSITIVE: []
+    end
+
+    class WafLogConfig
+      attr_accessor cloud_watch_logs_config: Types::WafCloudWatchLogsDeliveryConfig
+      attr_accessor s3_config: Types::WafS3DeliveryConfig
+      SENSITIVE: []
+    end
+
+    class WafLogConfigRequest
+      attr_accessor cloud_watch_logs_config: Types::WafCloudWatchLogsDeliveryConfigRequest
+      attr_accessor s3_config: Types::WafS3DeliveryConfigRequest
+      SENSITIVE: []
+    end
+
+    class WafS3DeliveryConfig
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      attr_accessor scope: ("ALL_REQUESTS" | "BLOCKED_ONLY")
+      attr_accessor bucket_arn: ::String
+      SENSITIVE: []
+    end
+
+    class WafS3DeliveryConfigRequest
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor sampling_rate: ::Integer
+      attr_accessor scope: ("ALL_REQUESTS" | "BLOCKED_ONLY")
+      attr_accessor bucket_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ZipUpload
+      attr_accessor digest: ::String
+      attr_accessor upload_url: ::String
+      attr_accessor url_expires_at: ::Time
+      SENSITIVE: [:upload_url]
+    end
+
+    class ZipUploadRequest
+      attr_accessor digest: ::String
+      SENSITIVE: []
+    end
+  end
+end

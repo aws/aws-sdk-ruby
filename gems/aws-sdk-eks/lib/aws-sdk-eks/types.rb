@@ -2387,12 +2387,12 @@ module Aws::EKS
     #
     #   The valid principals differ depending on the type of the access
     #   entry in the `type` field. For `STANDARD` access entries, you can
-    #   use every IAM principal type. For nodes (`EC2` (for EKS Auto Mode),
-    #   `EC2_LINUX`, `EC2_WINDOWS`, `FARGATE_LINUX`, and `HYBRID_LINUX`),
-    #   the only valid ARN is IAM roles. You can't use the STS session
-    #   principal type with access entries because this is a temporary
-    #   principal for each session and not a permanent identity that can be
-    #   assigned permissions.
+    #   use every IAM principal type. For nodes (`EC2`, `EC2_LINUX`,
+    #   `EC2_WINDOWS`, `FARGATE_LINUX`, and `HYBRID_LINUX`), the only valid
+    #   ARN is IAM roles. You can't use the STS session principal type with
+    #   access entries because this is a temporary principal for each
+    #   session and not a permanent identity that can be assigned
+    #   permissions.
     #
     #   [IAM best practices][1] recommend using IAM roles with temporary
     #   credentials, rather than IAM users with long-term credentials.
@@ -2458,8 +2458,8 @@ module Aws::EKS
     #
     # @!attribute [rw] type
     #   The type of the new access entry. Valid values are `STANDARD`,
-    #   `FARGATE_LINUX`, `EC2_LINUX`, `EC2_WINDOWS`, `EC2` (for EKS Auto
-    #   Mode), `HYBRID_LINUX`, and `HYPERPOD_LINUX`.
+    #   `FARGATE_LINUX`, `EC2_LINUX`, `EC2_WINDOWS`, `EC2`, `HYBRID_LINUX`,
+    #   and `HYPERPOD_LINUX`.
     #
     #   If the `principalArn` is for an IAM role that's used for
     #   self-managed Amazon EC2 nodes, specify `EC2_LINUX` or `EC2_WINDOWS`.
@@ -3586,6 +3586,28 @@ module Aws::EKS
     #     target role.
     #   @return [String]
     #
+    # @!attribute [rw] workload_identity_config
+    #   The workload identity configuration for the association. Workload
+    #   identity gives each workload a SPIFFE ID in addition to the
+    #   permissions that the IAM role grants. By default, the SPIFFE ID is
+    #   carried in the workload's Amazon Web Services credentials, with no
+    #   additional configuration. It can also be delivered as an X.509
+    #   certificate or a JWT. Workload identity applies only to Pods that
+    #   are created after it's enabled.
+    #
+    #   To enable workload identity, set `enabled` to `true` and provide
+    #   `templateArn` and `providerArn`. You can't enable workload identity
+    #   on an association that also sets `targetRoleArn`.
+    #
+    #   You create the workload identity template, its policy, and the IAM
+    #   Workload Identity Provider before you create the association. EKS
+    #   Pod Identity doesn't create them for you. The trust policy of the
+    #   IAM role in `roleArn` must also allow the `sts:SetContext` action in
+    #   addition to `sts:AssumeRole`. EKS Pod Identity can't add this
+    #   permission. If it's missing, credential requests from workloads
+    #   that use this association fail.
+    #   @return [Types::WorkloadIdentityConfigRequest]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/eks-2017-11-01/CreatePodIdentityAssociationRequest AWS API Documentation
     #
     class CreatePodIdentityAssociationRequest < Struct.new(
@@ -3597,7 +3619,8 @@ module Aws::EKS
       :tags,
       :disable_session_tags,
       :target_role_arn,
-      :policy)
+      :policy,
+      :workload_identity_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -8049,6 +8072,14 @@ module Aws::EKS
     #   still leveraging a shared IAM role across multiple applications.
     #   @return [String]
     #
+    # @!attribute [rw] workload_identity_config
+    #   The workload identity configuration of the association. This object
+    #   is absent if workload identity was never configured for the
+    #   association. It shows the stored configuration. After a change,
+    #   workloads that are already running might use the previous
+    #   configuration until their current session expires.
+    #   @return [Types::WorkloadIdentityConfigResponse]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/eks-2017-11-01/PodIdentityAssociation AWS API Documentation
     #
     class PodIdentityAssociation < Struct.new(
@@ -8065,7 +8096,8 @@ module Aws::EKS
       :disable_session_tags,
       :target_role_arn,
       :external_id,
-      :policy)
+      :policy,
+      :workload_identity_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9949,6 +9981,37 @@ module Aws::EKS
     #     target role.
     #   @return [String]
     #
+    # @!attribute [rw] workload_identity_config
+    #   The workload identity configuration to change on the association.
+    #   Omit a member to keep its current value. To change the template or
+    #   provider, provide both ARNs, even if only one changes. Changing the
+    #   ARNs doesn't change `enabled`.
+    #
+    #   * **Enable:** Set `enabled` to `true`. Provide `templateArn` and
+    #     `providerArn` unless the association already has them. The trust
+    #     policy of the IAM role must allow `sts:SetContext`. Workload
+    #     identity applies only to Pods that are created after it's
+    #     enabled. Recreate existing Pods to have them receive the identity.
+    #
+    #   * **Disable:** Set `enabled` to `false`. The association keeps its
+    #     ARNs, so you can enable workload identity again without providing
+    #     them.
+    #
+    #   * **Clear the ARNs:** Set `templateArn` and `providerArn` to an
+    #     empty string. You can do this only while workload identity is
+    #     disabled, or in the same request that disables it.
+    #
+    #   You can't use `targetRoleArn` while workload identity is enabled.
+    #   To switch to workload identity, set `enabled` to `true` and clear
+    #   `targetRoleArn` in the same request. To switch back, set `enabled`
+    #   to `false` and set `targetRoleArn` in the same request.
+    #
+    #   Changes to workload identity can take several hours to take effect.
+    #   Workloads that are already running might continue to receive new
+    #   workload identities until their current session expires, and
+    #   identities that were already issued remain valid until they expire.
+    #   @return [Types::WorkloadIdentityConfigRequest]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/eks-2017-11-01/UpdatePodIdentityAssociationRequest AWS API Documentation
     #
     class UpdatePodIdentityAssociationRequest < Struct.new(
@@ -9958,7 +10021,8 @@ module Aws::EKS
       :client_request_token,
       :disable_session_tags,
       :target_role_arn,
-      :policy)
+      :policy,
+      :workload_identity_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -10341,6 +10405,76 @@ module Aws::EKS
       :max_group_prepared_capacity,
       :pool_state,
       :reuse_on_scale_in)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The workload identity configuration for an EKS Pod Identity
+    # association.
+    #
+    # @!attribute [rw] enabled
+    #   Whether workload identity is enabled for the association. This value
+    #   is required when you include `workloadIdentityConfig` in a create
+    #   request. When you update an association, omit this value to keep the
+    #   current value.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   to use for the association. The template defines how attested facts
+    #   about the workload, such as its Kubernetes namespace, service
+    #   account, and Pod, are rendered into the workload's SPIFFE ID. The
+    #   template's policy defines the attestation that a Pod must satisfy
+    #   to receive a workload identity.
+    #
+    #   The template must be in the same Amazon Web Services account as the
+    #   cluster. Provide `templateArn` and `providerArn` together.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_arn
+    #   The Amazon Resource Name (ARN) of the IAM Workload Identity Provider
+    #   to use for the association. The provider is the authority that
+    #   issues the workload's identity context. It can be in the same
+    #   Amazon Web Services account as the cluster, or it can be an
+    #   organization-level provider. Provide `providerArn` and `templateArn`
+    #   together.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/eks-2017-11-01/WorkloadIdentityConfigRequest AWS API Documentation
+    #
+    class WorkloadIdentityConfigRequest < Struct.new(
+      :enabled,
+      :template_arn,
+      :provider_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The workload identity configuration that's stored on an EKS Pod
+    # Identity association.
+    #
+    # @!attribute [rw] enabled
+    #   Whether workload identity is enabled for the association. When this
+    #   value is `false`, the `templateArn` and `providerArn` values, if
+    #   present, aren't in effect.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] template_arn
+    #   The Amazon Resource Name (ARN) of the IAM workload identity template
+    #   that's stored on the association.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_arn
+    #   The Amazon Resource Name (ARN) of the IAM Workload Identity Provider
+    #   that's stored on the association.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/eks-2017-11-01/WorkloadIdentityConfigResponse AWS API Documentation
+    #
+    class WorkloadIdentityConfigResponse < Struct.new(
+      :enabled,
+      :template_arn,
+      :provider_arn)
       SENSITIVE = []
       include Aws::Structure
     end

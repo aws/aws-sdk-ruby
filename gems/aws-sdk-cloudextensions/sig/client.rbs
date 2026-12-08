@@ -1,0 +1,365 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module CloudExtensions
+    class Client < ::Seahorse::Client::Base
+      include ::Aws::ClientStubs
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#initialize-instance_method
+      def self.new: (
+                      ?credentials: untyped,
+                      ?region: String,
+                      ?access_key_id: String,
+                      ?account_id: String,
+                      ?active_endpoint_cache: bool,
+                      ?adaptive_retry_wait_to_fill: bool,
+                      ?auth_scheme_preference: Array[String],
+                      ?client_side_monitoring: bool,
+                      ?client_side_monitoring_client_id: String,
+                      ?client_side_monitoring_host: String,
+                      ?client_side_monitoring_port: Integer,
+                      ?client_side_monitoring_publisher: untyped,
+                      ?convert_params: bool,
+                      ?correct_clock_skew: bool,
+                      ?defaults_mode: String,
+                      ?disable_clock_skew_correction: bool,
+                      ?disable_host_prefix_injection: bool,
+                      ?disable_request_compression: bool,
+                      ?endpoint: String,
+                      ?endpoint_cache_max_entries: Integer,
+                      ?endpoint_cache_max_threads: Integer,
+                      ?endpoint_cache_poll_interval: Integer,
+                      ?endpoint_discovery: bool,
+                      ?ignore_configured_endpoint_urls: bool,
+                      ?log_formatter: untyped,
+                      ?log_level: Symbol,
+                      ?logger: untyped,
+                      ?max_attempts: Integer,
+                      ?profile: String,
+                      ?request_checksum_calculation: String,
+                      ?request_min_compression_size_bytes: Integer,
+                      ?response_checksum_validation: String,
+                      ?retry_backoff: Proc,
+                      ?retry_base_delay: Float,
+                      ?retry_jitter: (:none | :equal | :full | ^(Integer) -> Integer),
+                      ?retry_limit: Integer,
+                      ?retry_max_delay: Integer,
+                      ?retry_mode: ("legacy" | "standard" | "adaptive"),
+                      ?sdk_ua_app_id: String,
+                      ?secret_access_key: String,
+                      ?session_token: String,
+                      ?sigv4a_signing_region_set: Array[String],
+                      ?stub_responses: untyped,
+                      ?telemetry_provider: Aws::Telemetry::TelemetryProviderBase,
+                      ?token_provider: untyped,
+                      ?use_dualstack_endpoint: bool,
+                      ?use_fips_endpoint: bool,
+                      ?validate_params: bool,
+                      ?endpoint_provider: untyped,
+                      ?http_proxy: String,
+                      ?http_open_timeout: (Float | Integer),
+                      ?http_read_timeout: (Float | Integer),
+                      ?http_idle_timeout: (Float | Integer),
+                      ?http_continue_timeout: (Float | Integer),
+                      ?ssl_timeout: (Float | Integer | nil),
+                      ?http_wire_trace: bool,
+                      ?ssl_verify_peer: bool,
+                      ?ssl_ca_bundle: String,
+                      ?ssl_ca_directory: String,
+                      ?ssl_ca_store: String,
+                      ?on_chunk_received: Proc,
+                      ?on_chunk_sent: Proc,
+                      ?raise_response_errors: bool
+                    ) -> instance
+                  | (?Hash[Symbol, untyped]) -> instance
+
+
+      interface _CreateProfileResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateProfileOutput]
+        def id: () -> ::String
+        def name: () -> ::String
+        def arn: () -> ::String
+        def entry_count: () -> ::Integer
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def description: () -> ::String
+        def extension_defaults: () -> Types::ExtensionDefaults
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#create_profile-instance_method
+      def create_profile: (
+                            ?client_token: ::String,
+                            name: ::String,
+                            ?description: ::String,
+                            ?extension_defaults: Params::extension_defaults,
+                            ?tags: Hash[::String, ::String]
+                          ) -> _CreateProfileResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateProfileResponseSuccess
+
+      interface _CreateProfileEntryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateProfileEntryOutput]
+        def id: () -> ::String
+        def name: () -> ::String
+        def arn: () -> ::String
+        def profile_id: () -> ::String
+        def profile_name: () -> ::String
+        def extension_id: () -> ::String
+        def extension_display_name: () -> ::String
+        def version_policy: () -> Types::VersionPolicy
+        def resolved_version: () -> ::String
+        def latest_version: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def execution_role: () -> ::String
+        def description: () -> ::String
+        def effective_settings: () -> untyped
+        def approved_capabilities: () -> ::Hash[::String, Types::CapabilityDefinition]
+        def inherited: () -> Types::ExtensionDefaults
+        def interfaces: () -> ::Hash[::String, Types::InterfaceOptions]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#create_profile_entry-instance_method
+      def create_profile_entry: (
+                                  profile_identifier: ::String,
+                                  ?client_token: ::String,
+                                  extension_identifier: ::String,
+                                  ?name: ::String,
+                                  ?description: ::String,
+                                  ?interfaces: Hash[::String, Params::interface_options],
+                                  ?execution_role: ::String,
+                                  ?version_policy: {
+                                    update_strategy: ("AUTOMATIC" | "MANUAL")?,
+                                    version_selector: ::String?
+                                  },
+                                  ?settings: {
+                                  },
+                                  ?approve: Array[::String],
+                                  ?tags: Hash[::String, ::String]
+                                ) -> _CreateProfileEntryResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateProfileEntryResponseSuccess
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#delete_profile-instance_method
+      def delete_profile: (
+                            identifier: ::String
+                          ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#delete_profile_entry-instance_method
+      def delete_profile_entry: (
+                                  identifier: ::String,
+                                  profile_identifier: ::String
+                                ) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> ::Seahorse::Client::_ResponseSuccess[::Aws::EmptyStructure]
+
+      interface _GetExtensionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetExtensionOutput]
+        def id: () -> ::String
+        def display_name: () -> ::String
+        def arn: () -> ::String
+        def version: () -> ::String
+        def overview: () -> ::String
+        def documentation_link: () -> ::String
+        def release_notes: () -> ::String
+        def released_at: () -> ::Time
+        def description: () -> ::String
+        def configuration: () -> Types::ExtensionConfiguration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#get_extension-instance_method
+      def get_extension: (
+                           identifier: ::String,
+                           ?extension_version: ::String
+                         ) -> _GetExtensionResponseSuccess
+                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetExtensionResponseSuccess
+
+      interface _GetProfileResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetProfileOutput]
+        def id: () -> ::String
+        def name: () -> ::String
+        def arn: () -> ::String
+        def entry_count: () -> ::Integer
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def description: () -> ::String
+        def extension_defaults: () -> Types::ExtensionDefaults
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#get_profile-instance_method
+      def get_profile: (
+                         identifier: ::String
+                       ) -> _GetProfileResponseSuccess
+                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetProfileResponseSuccess
+
+      interface _GetProfileEntryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetProfileEntryOutput]
+        def id: () -> ::String
+        def name: () -> ::String
+        def arn: () -> ::String
+        def profile_id: () -> ::String
+        def profile_name: () -> ::String
+        def extension_id: () -> ::String
+        def extension_display_name: () -> ::String
+        def version_policy: () -> Types::VersionPolicy
+        def resolved_version: () -> ::String
+        def latest_version: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def execution_role: () -> ::String
+        def description: () -> ::String
+        def effective_settings: () -> untyped
+        def approved_capabilities: () -> ::Hash[::String, Types::CapabilityDefinition]
+        def inherited: () -> Types::ExtensionDefaults
+        def interfaces: () -> ::Hash[::String, Types::InterfaceOptions]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#get_profile_entry-instance_method
+      def get_profile_entry: (
+                               identifier: ::String,
+                               profile_identifier: ::String
+                             ) -> _GetProfileEntryResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetProfileEntryResponseSuccess
+
+      interface _ListExtensionVersionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListExtensionVersionsOutput]
+        def items: () -> ::Array[Types::ExtensionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#list_extension_versions-instance_method
+      def list_extension_versions: (
+                                     identifier: ::String,
+                                     ?version_selector: ::String,
+                                     ?max_results: ::Integer,
+                                     ?next_token: ::String
+                                   ) -> _ListExtensionVersionsResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListExtensionVersionsResponseSuccess
+
+      interface _ListExtensionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListExtensionsOutput]
+        def items: () -> ::Array[Types::ExtensionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#list_extensions-instance_method
+      def list_extensions: (
+                             ?max_results: ::Integer,
+                             ?next_token: ::String
+                           ) -> _ListExtensionsResponseSuccess
+                         | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListExtensionsResponseSuccess
+
+      interface _ListProfileEntriesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListProfileEntriesOutput]
+        def items: () -> ::Array[Types::ProfileEntrySummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#list_profile_entries-instance_method
+      def list_profile_entries: (
+                                  profile_identifier: ::String,
+                                  ?max_results: ::Integer,
+                                  ?next_token: ::String
+                                ) -> _ListProfileEntriesResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListProfileEntriesResponseSuccess
+
+      interface _ListProfilesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListProfilesOutput]
+        def items: () -> ::Array[Types::ProfileSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#list_profiles-instance_method
+      def list_profiles: (
+                           ?name: ::String,
+                           ?max_results: ::Integer,
+                           ?next_token: ::String
+                         ) -> _ListProfilesResponseSuccess
+                       | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListProfilesResponseSuccess
+
+      interface _ListTagsForResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceOutput]
+        def tags: () -> ::Hash[::String, ::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#list_tags_for_resource-instance_method
+      def list_tags_for_resource: (
+                                    resource_arn: ::String
+                                  ) -> _ListTagsForResourceResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _TagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#tag_resource-instance_method
+      def tag_resource: (
+                          resource_arn: ::String,
+                          tags: Hash[::String, ::String]
+                        ) -> _TagResourceResponseSuccess
+                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _TagResourceResponseSuccess
+
+      interface _UntagResourceResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UntagResourceOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#untag_resource-instance_method
+      def untag_resource: (
+                            resource_arn: ::String,
+                            tag_keys: Array[::String]
+                          ) -> _UntagResourceResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UntagResourceResponseSuccess
+
+      interface _UpdateProfileResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateProfileOutput]
+        def id: () -> ::String
+        def name: () -> ::String
+        def arn: () -> ::String
+        def entry_count: () -> ::Integer
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def description: () -> ::String
+        def extension_defaults: () -> Types::ExtensionDefaults
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#update_profile-instance_method
+      def update_profile: (
+                            identifier: ::String,
+                            ?name: ::String,
+                            ?description: ::String,
+                            ?extension_defaults: Params::extension_defaults
+                          ) -> _UpdateProfileResponseSuccess
+                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateProfileResponseSuccess
+
+      interface _UpdateProfileEntryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateProfileEntryOutput]
+        def id: () -> ::String
+        def name: () -> ::String
+        def arn: () -> ::String
+        def profile_id: () -> ::String
+        def profile_name: () -> ::String
+        def extension_id: () -> ::String
+        def extension_display_name: () -> ::String
+        def version_policy: () -> Types::VersionPolicy
+        def resolved_version: () -> ::String
+        def latest_version: () -> ::String
+        def created_at: () -> ::Time
+        def updated_at: () -> ::Time
+        def execution_role: () -> ::String
+        def description: () -> ::String
+        def effective_settings: () -> untyped
+        def approved_capabilities: () -> ::Hash[::String, Types::CapabilityDefinition]
+        def inherited: () -> Types::ExtensionDefaults
+        def interfaces: () -> ::Hash[::String, Types::InterfaceOptions]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudExtensions/Client.html#update_profile_entry-instance_method
+      def update_profile_entry: (
+                                  identifier: ::String,
+                                  profile_identifier: ::String,
+                                  ?name: ::String,
+                                  ?description: ::String,
+                                  ?interfaces: Hash[::String, Params::interface_options],
+                                  ?execution_role: ::String,
+                                  ?version_policy: {
+                                    update_strategy: ("AUTOMATIC" | "MANUAL")?,
+                                    version_selector: ::String?
+                                  },
+                                  ?settings: {
+                                  },
+                                  ?approve: Array[::String]
+                                ) -> _UpdateProfileEntryResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateProfileEntryResponseSuccess
+    end
+  end
+end
+

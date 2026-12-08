@@ -1,0 +1,1399 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::AppMonetization
+  module Types
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class AlternativeInputs
+      attr_accessor comparables_opt_in: ("OPTED_IN" | "OPTED_OUT")
+      attr_accessor comparables: ::Array[Types::Comparable]
+      attr_accessor outside_options: ::Array[Types::OutsideOption]
+      SENSITIVE: [:comparables, :outside_options]
+    end
+
+    class AlternativesOutcome
+      attr_accessor comparables_used: ::Array[::String]
+      attr_accessor comparables_dropped: ::Array[Types::DroppedComparable]
+      SENSITIVE: []
+    end
+
+    class App
+      attr_accessor app_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("ACTIVE" | "DELETED")
+      attr_accessor created_at: ::Time
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class AppPaymentRegistration
+      attr_accessor app_id: ::String
+      attr_accessor status: ("ACTIVE" | "PENDING" | "FAILED")
+      attr_accessor payment_registration_id: ::String
+      attr_accessor payment_registration_status: ("ACTIVE" | "PENDING" | "FAILED")
+      attr_accessor additional_app_eligibility: ("ELIGIBLE" | "ONBOARDING_INCOMPLETE" | "IDENTITY_PENDING" | "REGISTRATION_FAILED")
+      attr_accessor legal_name: ::String
+      attr_accessor developer_address: Types::DeveloperAddress
+      attr_accessor tax_registration_number: ::String
+      attr_accessor business_type: ("INDIVIDUAL" | "REGISTERED_BUSINESS")
+      attr_accessor email: ::String
+      attr_accessor support_email: ::String
+      attr_accessor display_name: ::String
+      attr_accessor support_phone: ::String
+      attr_accessor tax_registrations: ::Array[Types::TaxRegistration]
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:legal_name, :tax_registration_number, :email, :support_email, :display_name, :support_phone]
+    end
+
+    class AppQuota
+      attr_accessor included_quantity: ::Integer
+      attr_accessor overage_policy: ("NO_OVERAGE_THROTTLE" | "APPLY_FIXED_OVERAGE" | "APPLY_TIERED_OVERAGE")
+      attr_accessor overage_price: Types::Price
+      attr_accessor tiered_overage: Types::TieredOverage
+      attr_accessor max_quantity: ::Integer
+      SENSITIVE: []
+    end
+
+    class AppQuotaConfig
+      attr_accessor flat: Types::AppQuota
+      attr_accessor tiered: Types::AppTieredQuota
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Flat < AppQuotaConfig
+      end
+      class Tiered < AppQuotaConfig
+      end
+      class Unknown < AppQuotaConfig
+      end
+    end
+
+    class AppTieredQuota
+      attr_accessor included_quantity: ::Integer
+      attr_accessor tiered_price: Types::TieredPrice
+      attr_accessor max_quantity: ::Integer
+      SENSITIVE: []
+    end
+
+    class ArchiveMetricRequest
+      attr_accessor app_id: ::String
+      attr_accessor metric_id: ::String
+      SENSITIVE: []
+    end
+
+    class ArchiveMetricResponse
+      attr_accessor app_id: ::String
+      attr_accessor metric_id: ::String
+      SENSITIVE: []
+    end
+
+    class ArchivePlanRequest
+      attr_accessor app_id: ::String
+      attr_accessor plan_id: ::String
+      SENSITIVE: []
+    end
+
+    class ArchivePlanResponse
+      attr_accessor app_id: ::String
+      attr_accessor plan_id: ::String
+      SENSITIVE: []
+    end
+
+    class BillableAction
+      attr_accessor name: ::String
+      attr_accessor unit: ::String
+      attr_accessor unit_cost: ::Float
+      attr_accessor typical_monthly_usage: ::Float
+      attr_accessor minutes_saved: ::Float
+      attr_accessor money_saved: ::Float
+      attr_accessor value_per_use: ::Float
+      SENSITIVE: [:unit_cost, :money_saved, :value_per_use]
+    end
+
+    class BreakEvenPoint
+      attr_accessor cost_per_payer: Types::Price
+      attr_accessor payers: ::Float
+      SENSITIVE: []
+    end
+
+    class BreakEvenRange
+      attr_accessor expected: Types::BreakEvenPoint
+      attr_accessor low: Types::BreakEvenPoint
+      attr_accessor high: Types::BreakEvenPoint
+      SENSITIVE: []
+    end
+
+    class CancelSubscriptionRequest
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor effective_at: ::Time
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class CancelSubscriptionResponse
+      attr_accessor subscription: Types::Subscription
+      attr_accessor cancellation_effective_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CheckoutDropOff
+      attr_accessor free_plan: ::Float
+      attr_accessor flat: ::Float
+      attr_accessor per_use: ::Float
+      attr_accessor tiered: ::Float
+      SENSITIVE: []
+    end
+
+    class CheckoutItem
+      attr_accessor one_time_price_id: ::String
+      attr_accessor quantity: ::Integer
+      SENSITIVE: []
+    end
+
+    class CheckoutOutcome
+      attr_accessor payment_required: Types::CheckoutRedirect
+      attr_accessor payment_not_required: Types::SubscriptionChange
+      attr_accessor plan_selection_required: Types::PlanSelectionRedirect
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class PaymentRequired < CheckoutOutcome
+      end
+      class PaymentNotRequired < CheckoutOutcome
+      end
+      class PlanSelectionRequired < CheckoutOutcome
+      end
+      class Unknown < CheckoutOutcome
+      end
+    end
+
+    class CheckoutRedirect
+      attr_accessor checkout_url: ::String
+      attr_accessor expires_at: ::Time
+      SENSITIVE: []
+    end
+
+    class Comparable
+      attr_accessor name: ::String
+      attr_accessor url: ::String
+      attr_accessor mechanism: ("PAID_SUB" | "PER_REQUEST" | "FREE_CAPPED" | "FREEMIUM" | "ONE_TIME")
+      attr_accessor price: Types::Price
+      attr_accessor cap: ::Float
+      attr_accessor included_units: ::Float
+      attr_accessor overage_rate: ::Float
+      attr_accessor quality: ::Float
+      attr_accessor features: ::Hash[::String, ::Float]
+      SENSITIVE: [:overage_rate]
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ::String
+      SENSITIVE: []
+    end
+
+    class CostCover
+      attr_accessor margin: ::Float
+      attr_accessor price: Types::Price
+      SENSITIVE: []
+    end
+
+    class CostGroup
+      attr_accessor key: ::String
+      attr_accessor cost: ::String
+      SENSITIVE: []
+    end
+
+    class CostInputs
+      attr_accessor source: ("ACTUALS" | "LIVE" | "ESTIMATE" | "NONE")
+      attr_accessor unknown: ::Array[::String]
+      attr_accessor fixed_monthly_cost: ::Float
+      attr_accessor margins: ::Array[::Float]
+      SENSITIVE: [:unknown, :fixed_monthly_cost, :margins]
+    end
+
+    class CostOutcome
+      attr_accessor status: ("COMPLETE" | "INCOMPLETE" | "NOT_CHECKED")
+      attr_accessor cover_status: ("MODELED" | "COVERED" | "ARITHMETIC" | "NOT_CHECKED")
+      attr_accessor cover_prices: ::Array[Types::CostCover]
+      attr_accessor break_even: Types::BreakEvenRange
+      attr_accessor implied_margin: ::Float
+      SENSITIVE: [:cover_prices, :break_even]
+    end
+
+    class CostTrackingConfiguration
+      attr_accessor role_arn: ::String
+      SENSITIVE: []
+    end
+
+    class CreateAppPaymentRegistrationRequest
+      attr_accessor app_id: ::String
+      attr_accessor legal_name: ::String
+      attr_accessor developer_address: Types::DeveloperAddress
+      attr_accessor tax_registration_number: ::String
+      attr_accessor business_type: ("INDIVIDUAL" | "REGISTERED_BUSINESS")
+      attr_accessor email: ::String
+      attr_accessor support_email: ::String
+      attr_accessor display_name: ::String
+      attr_accessor support_phone: ::String
+      attr_accessor invoice_logo: ::String
+      attr_accessor tax_registrations: ::Array[Types::TaxRegistration]
+      attr_accessor return_url: ::String
+      attr_accessor refresh_url: ::String
+      attr_accessor client_token: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: [:legal_name, :tax_registration_number, :email, :support_email, :display_name, :support_phone, :invoice_logo]
+    end
+
+    class CreateAppPaymentRegistrationResponse
+      attr_accessor registration_url: ::String
+      attr_accessor expires_at: ::Time
+      SENSITIVE: []
+    end
+
+    class CreateAppRequest
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor cost_tracking: Types::CostTrackingConfiguration
+      SENSITIVE: []
+    end
+
+    class CreateAppResponse
+      attr_accessor app: Types::App
+      SENSITIVE: []
+    end
+
+    class CreateBillingPortalSessionRequest
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor return_url: ::String
+      attr_accessor refresh_url: ::String
+      attr_accessor session_duration_seconds: ::Integer
+      attr_accessor client_token: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class CreateBillingPortalSessionResponse
+      attr_accessor billing_portal_url: ::String
+      attr_accessor session_token: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor manage_token: ::String
+      SENSITIVE: [:billing_portal_url, :session_token, :manage_token]
+    end
+
+    class CreateMetricRequest
+      attr_accessor app_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor event_type: ::String
+      attr_accessor unit_name: ::String
+      attr_accessor definition: Types::MetricDefinition
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateMetricResponse
+      attr_accessor metric: Types::Metric
+      SENSITIVE: []
+    end
+
+    class CreateOneTimeCheckoutSessionRequest
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor items: ::Array[Types::CheckoutItem]
+      attr_accessor return_url: ::String
+      attr_accessor client_token: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class CreateOneTimeCheckoutSessionResponse
+      attr_accessor checkout_url: ::String
+      attr_accessor expires_at: ::Time
+      attr_accessor checkout_session_id: ::String
+      SENSITIVE: []
+    end
+
+    class CreateOneTimePriceRequest
+      attr_accessor app_id: ::String
+      attr_accessor definition: Types::OneTimePriceDefinition
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateOneTimePriceResponse
+      attr_accessor one_time_price: Types::OneTimePrice
+      SENSITIVE: []
+    end
+
+    class CreatePlanRequest
+      attr_accessor app_id: ::String
+      attr_accessor definition: Types::PlanDefinition
+      attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreatePlanResponse
+      attr_accessor plan: Types::Plan
+      SENSITIVE: []
+    end
+
+    class CreateSubscriptionCheckoutSessionRequest
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor plan_id: ::String
+      attr_accessor return_url: ::String
+      attr_accessor refresh_url: ::String
+      attr_accessor session_duration_seconds: ::Integer
+      attr_accessor client_token: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class CreateSubscriptionCheckoutSessionResponse
+      attr_accessor outcome: Types::CheckoutOutcome
+      SENSITIVE: []
+    end
+
+    class CustomCharge
+      attr_accessor charge_id: ::String
+      attr_accessor description: ::String
+      attr_accessor amount: ::String
+      attr_accessor currency: ::String
+      attr_accessor metric_id: ::String
+      attr_accessor tax_code: ::String
+      SENSITIVE: []
+    end
+
+    class CustomerType
+      attr_accessor name: ::String
+      attr_accessor share: ::Float
+      attr_accessor usage_multiplier: ::Float
+      attr_accessor value_per_use_multiplier: ::Float
+      attr_accessor usage_spread: ("SIMILAR" | "NORMAL" | "VARIED" | "EXTREME")
+      attr_accessor feature_weights: ::Hash[::String, ::Float]
+      SENSITIVE: []
+    end
+
+    class DeleteAppRequest
+      attr_accessor app_id: ::String
+      attr_accessor identifier: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class DeleteAppResponse
+      attr_accessor app_id: ::String
+      attr_accessor status: ("ACTIVE" | "DELETED")
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteOneTimePriceRequest
+      attr_accessor app_id: ::String
+      attr_accessor one_time_price_id: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteOneTimePriceResponse < Aws::EmptyStructure
+    end
+
+    class DeleteThirdPartyCostRequest
+      attr_accessor app_id: ::String
+      attr_accessor cost_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteThirdPartyCostResponse < Aws::EmptyStructure
+    end
+
+    class DeveloperAddress
+      attr_accessor street1: ::String
+      attr_accessor street2: ::String
+      attr_accessor city: ::String
+      attr_accessor state: ::String
+      attr_accessor postal_code: ::String
+      attr_accessor country: ::String
+      SENSITIVE: [:street1, :street2, :city, :state, :postal_code]
+    end
+
+    class DroppedComparable
+      attr_accessor name: ::String
+      attr_accessor price: Types::Price
+      attr_accessor reason: ::String
+      SENSITIVE: [:reason]
+    end
+
+    class EntitlementMetricStatus
+      attr_accessor metric_id: ::String
+      attr_accessor used_quantity: ::Integer
+      attr_accessor included_quantity: ::Integer
+      attr_accessor remaining_quantity: ::Integer
+      SENSITIVE: []
+    end
+
+    class EntitlementReason
+      attr_accessor category: ("CAPABILITY" | "USAGE" | "SYSTEM")
+      attr_accessor code: ("ALLOWED" | "WITHIN_QUOTA" | "NO_QUOTA_RESTRICTION" | "OVERAGE_ACCRUING" | "SERVICE_DEGRADED" | "PAYMENT_PAST_DUE" | "COVERED_BY_PURCHASED_UNITS" | "NO_SUBSCRIPTION" | "SUBSCRIPTION_INACTIVE" | "CAPABILITY_NOT_INCLUDED" | "QUOTA_EXCEEDED" | "SUBSCRIPTION_SUSPENDED" | "OUT_OF_UNITS")
+      SENSITIVE: []
+    end
+
+    class EvaluatedPlanPrice
+      attr_accessor plan_code: ::String
+      attr_accessor price: Types::Price
+      attr_accessor monthly_profit: ::String
+      attr_accessor paid_share: ::Float
+      attr_accessor verdict: ("HEALTHY" | "THIN_MARGIN" | "NOT_MONETIZABLE" | "COST_ONLY" | "COST_NOT_CHECKED")
+      attr_accessor plans: ::Array[Types::RecommendedPlan]
+      attr_accessor credit_packs: ::Array[Types::RecommendedCreditPack]
+      SENSITIVE: []
+    end
+
+    class FeatureScores
+      attr_accessor app_scores: ::Hash[::String, ::Float]
+      attr_accessor weights: ::Hash[::String, ::Float]
+      SENSITIVE: []
+    end
+
+    class FreeTierOutcome
+      attr_accessor status: ("INCLUDED" | "TRIAL_SUGGESTED" | "NOT_INCLUDED")
+      attr_accessor status_source: ("REQUESTED" | "SEGMENT_DEFAULT")
+      attr_accessor trial_days: ::Integer
+      attr_accessor free_users: ::Float
+      attr_accessor conversion: ::Float
+      attr_accessor monthly_cost: Types::Price
+      SENSITIVE: []
+    end
+
+    class GetAppInfraCostSummaryRequest
+      attr_accessor app_id: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor cost_type: ("ESTIMATE" | "ACTUAL")
+      attr_accessor group_by: ("SERVICE" | "USER" | "TIME")
+      attr_accessor filter_by: ::Hash[("SERVICE" | "USER" | "TIME"), ::Array[::String]]
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetAppInfraCostSummaryResponse
+      attr_accessor app_id: ::String
+      attr_accessor cost_type: ("ESTIMATE" | "ACTUAL")
+      attr_accessor currency: ("USD")
+      attr_accessor group_by: ("SERVICE" | "USER" | "TIME")
+      attr_accessor total: ::String
+      attr_accessor groups: ::Array[Types::CostGroup]
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetAppPaymentRegistrationRequest
+      attr_accessor app_id: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetAppPaymentRegistrationResponse
+      attr_accessor app_payment_registration: Types::AppPaymentRegistration
+      SENSITIVE: []
+    end
+
+    class GetAppRequest
+      attr_accessor app_id: ::String
+      attr_accessor identifier: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetAppResponse
+      attr_accessor app: Types::App
+      SENSITIVE: []
+    end
+
+    class GetAppRevenueSummaryRequest
+      attr_accessor app_id: ::String
+      attr_accessor period: ::String
+      attr_accessor group_by: ("PLAN")
+      attr_accessor filter_by: ::Hash[("PLAN"), ::Array[::String]]
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetAppRevenueSummaryResponse
+      attr_accessor app_id: ::String
+      attr_accessor period: ::String
+      attr_accessor currency: ("USD")
+      attr_accessor group_by: ("PLAN")
+      attr_accessor total_revenue: ::String
+      attr_accessor subscription_revenue: ::String
+      attr_accessor usage_revenue: ::String
+      attr_accessor groups: ::Array[Types::RevenueGroup]
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetAppSubscriptionSummaryRequest
+      attr_accessor app_id: ::String
+      attr_accessor group_by: ("STATUS" | "PLAN")
+      attr_accessor filter_by: ::Hash[("STATUS" | "PLAN"), ::Array[::String]]
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetAppSubscriptionSummaryResponse
+      attr_accessor app_id: ::String
+      attr_accessor group_by: ("STATUS" | "PLAN")
+      attr_accessor total_subscribers: ::Integer
+      attr_accessor groups: ::Array[Types::SubscriptionGroup]
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetAppUsageSummaryRequest
+      attr_accessor app_id: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor group_by: ("METRIC" | "USER" | "TIME")
+      attr_accessor filter_by: ::Hash[("METRIC" | "USER" | "TIME"), ::Array[::String]]
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetAppUsageSummaryResponse
+      attr_accessor app_id: ::String
+      attr_accessor group_by: ("METRIC" | "USER" | "TIME")
+      attr_accessor total_events: ::Integer
+      attr_accessor groups: ::Array[Types::UsageGroup]
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetEntitlementDecisionRequest
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor event_type: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      attr_accessor quantity: ::String
+      attr_accessor properties: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class GetEntitlementDecisionResponse
+      attr_accessor decision: ("ALLOW" | "DENY")
+      attr_accessor reason: Types::EntitlementReason
+      attr_accessor plan_id: ::String
+      attr_accessor metrics: ::Array[Types::EntitlementMetricStatus]
+      SENSITIVE: []
+    end
+
+    class GetMetricRequest
+      attr_accessor app_id: ::String
+      attr_accessor metric_id: ::String
+      attr_accessor stage: ("DRAFT" | "PUBLISHED")
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetMetricResponse
+      attr_accessor metric: Types::Metric
+      SENSITIVE: []
+    end
+
+    class GetMetricUsageRequest
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor started_at: ::Time
+      attr_accessor ended_at: ::Time
+      attr_accessor scope: ("sandbox" | "live")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetMetricUsageResponse
+      attr_accessor usage: ::Array[Types::MetricUsage]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetOneTimePriceRequest
+      attr_accessor app_id: ::String
+      attr_accessor one_time_price_id: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetOneTimePriceResponse
+      attr_accessor one_time_price: Types::OneTimePrice
+      SENSITIVE: []
+    end
+
+    class GetPlanRecommendationRequest
+      attr_accessor app_name: ::String
+      attr_accessor segment: ("CONSUMER" | "PROSUMER" | "ENTERPRISE")
+      attr_accessor app_type: ("INFRASTRUCTURE" | "DAILY_WORKFLOW" | "PERIODIC_WORKFLOW" | "POINT_UTILITY" | "CREATIVE" | "API_WRAPPER")
+      attr_accessor value_kind: ("PRODUCTIVITY" | "EXPERIENTIAL")
+      attr_accessor actions: ::Array[Types::BillableAction]
+      attr_accessor hourly_rate: ::Float
+      attr_accessor value_share: ::Float
+      attr_accessor features: Types::FeatureScores
+      attr_accessor costs: Types::CostInputs
+      attr_accessor alternatives: Types::AlternativeInputs
+      attr_accessor market: Types::MarketInputs
+      attr_accessor plan_options: Types::PlanOptions
+      attr_accessor context: Types::RequestContext
+      SENSITIVE: [:actions, :hourly_rate, :value_share, :features, :context]
+    end
+
+    class GetPlanRecommendationResponse
+      attr_accessor pricing_model: ("FLAT" | "TIERED" | "PER_USE" | "PER_USE_SPLIT")
+      attr_accessor recommended_price: Types::Price
+      attr_accessor recommended_price_range: Types::PriceRange
+      attr_accessor unit_prices: ::Array[Types::UnitPrice]
+      attr_accessor plans: ::Array[Types::RecommendedPlan]
+      attr_accessor credit_packs: ::Array[Types::RecommendedCreditPack]
+      attr_accessor verdict: ("HEALTHY" | "THIN_MARGIN" | "NOT_MONETIZABLE" | "COST_ONLY" | "COST_NOT_CHECKED")
+      attr_accessor confidence: ("HIGH" | "MEDIUM" | "LOW")
+      attr_accessor confidence_reason: ::String
+      attr_accessor basis: ::String
+      attr_accessor costs: Types::CostOutcome
+      attr_accessor alternatives: Types::AlternativesOutcome
+      attr_accessor plan_options: Types::PlanOptionsOutcome
+      attr_accessor analysis: Types::PricingAnalysis
+      attr_accessor recommendation_version: ::String
+      attr_accessor summary: ::String
+      attr_accessor details: ::String
+      SENSITIVE: [:confidence_reason, :basis, :costs, :alternatives, :plan_options, :analysis, :summary, :details]
+    end
+
+    class GetPlanRequest
+      attr_accessor app_id: ::String
+      attr_accessor plan_id: ::String
+      attr_accessor stage: ("DRAFT" | "PUBLISHED")
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetPlanResponse
+      attr_accessor plan: Types::Plan
+      SENSITIVE: []
+    end
+
+    class GetSubscriptionHistoryRequest
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor effective_after: ::Time
+      attr_accessor effective_before: ::Time
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetSubscriptionHistoryResponse
+      attr_accessor items: ::Array[Types::Subscription]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetSubscriptionRequest
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class GetSubscriptionResponse
+      attr_accessor subscription: Types::Subscription
+      attr_accessor pending_change: Types::PendingChange
+      attr_accessor current_period_ends_at: ::Time
+      SENSITIVE: []
+    end
+
+    class GetThirdPartyCostRequest
+      attr_accessor app_id: ::String
+      attr_accessor cost_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetThirdPartyCostResponse
+      attr_accessor item: Types::ThirdPartyCostItem
+      SENSITIVE: []
+    end
+
+    class IdempotencyConflictException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      attr_accessor retry_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class InvalidConfigurationException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class ListAppsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAppsResponse
+      attr_accessor apps: ::Array[Types::App]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListMetricsRequest
+      attr_accessor app_id: ::String
+      attr_accessor stage: ("DRAFT" | "PUBLISHED")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class ListMetricsResponse
+      attr_accessor metrics: ::Array[Types::Metric]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListOneTimePricesRequest
+      attr_accessor app_id: ::String
+      attr_accessor stage: ("DRAFT" | "PUBLISHED")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class ListOneTimePricesResponse
+      attr_accessor one_time_prices: ::Array[Types::OneTimePrice]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPlansRequest
+      attr_accessor app_id: ::String
+      attr_accessor stage: ("DRAFT" | "PUBLISHED")
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class ListPlansResponse
+      attr_accessor plans: ::Array[Types::Plan]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSubscriptionsRequest
+      attr_accessor app_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class ListSubscriptionsResponse
+      attr_accessor items: ::Array[Types::SubscriptionSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceRequest
+      attr_accessor resource_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ListTagsForResourceResponse
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class ListThirdPartyCostsRequest
+      attr_accessor app_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListThirdPartyCostsResponse
+      attr_accessor items: ::Array[Types::ThirdPartyCostItem]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class MarketInputs
+      attr_accessor expected_users: ::Integer
+      attr_accessor measured_conversion: Types::MeasuredConversion
+      attr_accessor customer_types: ::Array[Types::CustomerType]
+      attr_accessor checkout_drop_off: Types::CheckoutDropOff
+      SENSITIVE: [:expected_users, :measured_conversion, :customer_types, :checkout_drop_off]
+    end
+
+    class MaxTierOutcome
+      attr_accessor status: ("INCLUDED" | "INCLUDED_AS_REQUESTED" | "NOT_INCLUDED")
+      attr_accessor price: Types::Price
+      SENSITIVE: []
+    end
+
+    class MeasuredConversion
+      attr_accessor paying_users: ::Integer
+      attr_accessor users: ::Integer
+      SENSITIVE: []
+    end
+
+    class Metric
+      attr_accessor app_id: ::String
+      attr_accessor metric_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor event_type: ::String
+      attr_accessor unit_name: ::String
+      attr_accessor definition: Types::MetricDefinition
+      attr_accessor arn: ::String
+      attr_accessor stage: ("DRAFT" | "PUBLISHED")
+      SENSITIVE: []
+    end
+
+    class MetricDefinition
+      attr_accessor filters: ::Array[Types::MetricFilter]
+      attr_accessor function: ("SUM" | "COUNT" | "MAX")
+      attr_accessor function_field: ::String
+      attr_accessor group_by: ::Array[::String]
+      attr_accessor period: ("MONTHLY")
+      SENSITIVE: []
+    end
+
+    class MetricFilter
+      attr_accessor field: ::String
+      attr_accessor operator: ("EQUALS" | "NOT_EQUALS" | "IN" | "NOT_IN")
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class MetricUsage
+      attr_accessor metric_id: ::String
+      attr_accessor quantity: ::String
+      SENSITIVE: []
+    end
+
+    class ModelComparison
+      attr_accessor pricing_model: ("FLAT" | "TIERED" | "PER_USE" | "PER_USE_SPLIT")
+      attr_accessor monthly_profit: ::String
+      attr_accessor monthly_revenue: Types::Price
+      attr_accessor margin: ::Float
+      attr_accessor paid_share: ::Float
+      SENSITIVE: []
+    end
+
+    class OneTimePrice
+      attr_accessor arn: ::String
+      attr_accessor app_id: ::String
+      attr_accessor one_time_price_id: ::String
+      attr_accessor definition: Types::OneTimePriceDefinition
+      attr_accessor stage: ("DRAFT" | "PUBLISHED")
+      SENSITIVE: []
+    end
+
+    class OneTimePriceDefinition
+      attr_accessor name: ::String
+      attr_accessor price: Types::Price
+      attr_accessor metric_id: ::String
+      attr_accessor capacity: ::Integer
+      SENSITIVE: []
+    end
+
+    class OutsideOption
+      attr_accessor name: ::String
+      attr_accessor monthly_cost: ::Float
+      attr_accessor quality: ::Float
+      attr_accessor features: ::Hash[::String, ::Float]
+      SENSITIVE: [:monthly_cost]
+    end
+
+    class PaymentFailurePolicy
+      attr_accessor retry_attempts: ::Integer
+      attr_accessor retry_window_days: ::Integer
+      attr_accessor downgrade_to_plan_id: ::String
+      SENSITIVE: []
+    end
+
+    class PendingChange
+      attr_accessor plan_id: ::String
+      attr_accessor plan_name: ::String
+      attr_accessor effective_at: ::Time
+      SENSITIVE: []
+    end
+
+    class Plan
+      attr_accessor app_id: ::String
+      attr_accessor plan_id: ::String
+      attr_accessor definition: Types::PlanDefinition
+      attr_accessor stage: ("DRAFT" | "PUBLISHED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor arn: ::String
+      SENSITIVE: []
+    end
+
+    class PlanDefinition
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor billing_cycle: ("MONTHLY" | "ANNUAL" | "ONE_TIME")
+      attr_accessor subscription_price: Types::Price
+      attr_accessor included_quotas: ::Hash[::String, Types::AppQuotaConfig]
+      attr_accessor tax_code: ::String
+      attr_accessor payment_failure_policy: Types::PaymentFailurePolicy
+      SENSITIVE: []
+    end
+
+    class PlanOptions
+      attr_accessor pricing_model_preference: ("FLAT" | "TIERED" | "PER_USE" | "PER_USE_SPLIT")
+      attr_accessor free_tier_inclusion: ("INCLUDE" | "EXCLUDE")
+      attr_accessor max_tier_inclusion: ("INCLUDE" | "EXCLUDE")
+      attr_accessor annual_plan_inclusion: ("INCLUDE" | "EXCLUDE")
+      attr_accessor credit_pack_inclusion: ("INCLUDE" | "EXCLUDE")
+      attr_accessor plan_prices: ::Array[Types::PlanPrice]
+      attr_accessor published_price: Types::PublishedPrice
+      SENSITIVE: [:plan_prices, :published_price]
+    end
+
+    class PlanOptionsOutcome
+      attr_accessor preference_outcome: ("HONORED" | "NOT_HONORED" | "NOT_REQUESTED")
+      attr_accessor free_tier: Types::FreeTierOutcome
+      attr_accessor max_tier: Types::MaxTierOutcome
+      attr_accessor evaluated_plan_prices: ::Array[Types::EvaluatedPlanPrice]
+      SENSITIVE: []
+    end
+
+    class PlanPrice
+      attr_accessor plan_code: ::String
+      attr_accessor action_name: ::String
+      attr_accessor price: Types::Price
+      SENSITIVE: []
+    end
+
+    class PlanSelectionRedirect
+      attr_accessor pricing_url: ::String
+      attr_accessor session_token: ::String
+      attr_accessor expires_at: ::Time
+      SENSITIVE: [:pricing_url, :session_token]
+    end
+
+    class Price
+      attr_accessor currency_code: ::String
+      attr_accessor amount: ::String
+      SENSITIVE: []
+    end
+
+    class PriceRange
+      attr_accessor low: Types::Price
+      attr_accessor high: Types::Price
+      SENSITIVE: []
+    end
+
+    class PricingAnalysis
+      attr_accessor model_comparison: ::Array[Types::ModelComparison]
+      attr_accessor pricing_model_caveats: ::Array[("CLOSE_CALL" | "CHECKOUT_DROP_OFF")]
+      attr_accessor friction_alternative: ("FLAT" | "TIERED" | "PER_USE" | "PER_USE_SPLIT")
+      SENSITIVE: []
+    end
+
+    class PublishDraftRequest
+      attr_accessor app_id: ::String
+      SENSITIVE: []
+    end
+
+    class PublishDraftResponse
+      attr_accessor app: Types::App
+      SENSITIVE: []
+    end
+
+    class PublishedPrice
+      attr_accessor currency_code: ::String
+      attr_accessor amount: ::String
+      SENSITIVE: []
+    end
+
+    class PutAwsServiceEventRequest
+      attr_accessor app_id: ::String
+      attr_accessor client_token: ::String
+      attr_accessor user_id: ::String
+      attr_accessor service: ::String
+      attr_accessor operation: ::String
+      attr_accessor quantity: ::String
+      attr_accessor timestamp: ::Time
+      attr_accessor aws_region: ::String
+      attr_accessor properties: ::Hash[::String, ::String]
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class PutAwsServiceEventResponse
+      attr_accessor event_id: ::String
+      attr_accessor status: ("ACCEPTED")
+      SENSITIVE: []
+    end
+
+    class PutCustomChargesRequest
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor charges: ::Array[Types::CustomCharge]
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class PutCustomChargesResponse
+      attr_accessor billing_period_start_at: ::Time
+      attr_accessor billing_period_end_at: ::Time
+      SENSITIVE: []
+    end
+
+    class PutEventRequest
+      attr_accessor app_id: ::String
+      attr_accessor client_token: ::String
+      attr_accessor user_id: ::String
+      attr_accessor event_type: ::String
+      attr_accessor quantity: ::String
+      attr_accessor timestamp: ::Time
+      attr_accessor properties: ::Hash[::String, ::String]
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: []
+    end
+
+    class PutEventResponse
+      attr_accessor event_id: ::String
+      attr_accessor status: ::String
+      SENSITIVE: []
+    end
+
+    class PutThirdPartyCostRequest
+      attr_accessor app_id: ::String
+      attr_accessor cost_id: ::String
+      attr_accessor label: ::String
+      attr_accessor amount: ::String
+      attr_accessor frequency: ("MONTHLY")
+      attr_accessor currency: ("USD")
+      attr_accessor description: ::String
+      attr_accessor effective_from: ::String
+      attr_accessor effective_to: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class PutThirdPartyCostResponse
+      attr_accessor item: Types::ThirdPartyCostItem
+      SENSITIVE: []
+    end
+
+    class RecommendedCreditPack
+      attr_accessor name: ::String
+      attr_accessor action_name: ::String
+      attr_accessor quantity: ::Integer
+      attr_accessor price: Types::Price
+      SENSITIVE: []
+    end
+
+    class RecommendedPlan
+      attr_accessor plan_code: ::String
+      attr_accessor name: ::String
+      attr_accessor billing_cycle: ("MONTHLY" | "ANNUAL" | "ONE_TIME")
+      attr_accessor price: Types::Price
+      attr_accessor included_quotas: ::Array[Types::RecommendedQuota]
+      attr_accessor upgrade_plan_codes: ::Array[::String]
+      attr_accessor downgrade_plan_codes: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class RecommendedQuota
+      attr_accessor action_name: ::String
+      attr_accessor included_quantity: ::Integer
+      attr_accessor overage_policy: ("NO_OVERAGE_THROTTLE" | "APPLY_FIXED_OVERAGE" | "APPLY_TIERED_OVERAGE")
+      attr_accessor overage_price: Types::Price
+      SENSITIVE: []
+    end
+
+    class RequestContext
+      attr_accessor non_aws_costs_note: ::String
+      attr_accessor value_basis: ::String
+      attr_accessor expected_users_basis: ::String
+      attr_accessor usage_sources: ::Hash[::String, ("ESTIMATE" | "MEASURED")]
+      attr_accessor customer_type_descriptions: ::Hash[::String, ::String]
+      SENSITIVE: [:non_aws_costs_note, :value_basis, :expected_users_basis, :customer_type_descriptions]
+    end
+
+    class ResourceNotFoundException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ::String
+      SENSITIVE: []
+    end
+
+    class RevenueGroup
+      attr_accessor key: ::String
+      attr_accessor users: ::Integer
+      attr_accessor subscription_revenue: ::String
+      attr_accessor usage_revenue: ::String
+      attr_accessor total_revenue: ::String
+      SENSITIVE: []
+    end
+
+    class RevisionConflictException
+      attr_accessor message: ::String
+      attr_accessor current_revision: ::Integer
+      SENSITIVE: []
+    end
+
+    class ServiceQuotaExceededException
+      attr_accessor message: ::String
+      attr_accessor resource_id: ::String
+      attr_accessor resource_type: ::String
+      attr_accessor service_code: ::String
+      attr_accessor quota_code: ::String
+      SENSITIVE: []
+    end
+
+    class ServiceUnavailableException
+      attr_accessor message: ::String
+      attr_accessor retry_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class Subscription
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor plan_id: ::String
+      attr_accessor effective_at: ::Time
+      attr_accessor billing_anchor_date: ::Time
+      attr_accessor billing_cycle: ("MONTHLY" | "ANNUAL" | "ONE_TIME")
+      SENSITIVE: []
+    end
+
+    class SubscriptionChange
+      attr_accessor effective_at: ::Time
+      SENSITIVE: []
+    end
+
+    class SubscriptionGroup
+      attr_accessor key: ::String
+      attr_accessor count: ::Integer
+      SENSITIVE: []
+    end
+
+    class SubscriptionSummary
+      attr_accessor app_id: ::String
+      attr_accessor user_id: ::String
+      attr_accessor plan_id: ::String
+      attr_accessor effective_at: ::Time
+      attr_accessor billing_anchor_date: ::Time
+      attr_accessor billing_cycle: ("MONTHLY" | "ANNUAL" | "ONE_TIME")
+      SENSITIVE: []
+    end
+
+    class TagResourceRequest
+      attr_accessor resource_arn: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class TagResourceResponse < Aws::EmptyStructure
+    end
+
+    class TaxRegistration
+      attr_accessor country_code: ::String
+      attr_accessor state: ::String
+      attr_accessor collection_type: ::String
+      attr_accessor registration_type: ("SALES_USE" | "RETAIL_DELIVERY_FEE" | "VAT" | "VAT_OSS" | "VAT_IOSS" | "GST" | "FEDERAL_EIN" | "CPF" | "CNPJ" | "SST" | "TIN" | "NIP" | "NPWP" | "NCID")
+      attr_accessor registration_id: ::String
+      attr_accessor locality: ::String
+      SENSITIVE: [:state, :registration_id]
+    end
+
+    class ThirdPartyCostItem
+      attr_accessor app_id: ::String
+      attr_accessor cost_id: ::String
+      attr_accessor label: ::String
+      attr_accessor amount: ::String
+      attr_accessor frequency: ("MONTHLY")
+      attr_accessor currency: ("USD")
+      attr_accessor description: ::String
+      attr_accessor effective_from: ::String
+      attr_accessor effective_to: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
+      attr_accessor service_code: ::String
+      attr_accessor quota_code: ::String
+      attr_accessor retry_after_seconds: ::Integer
+      SENSITIVE: []
+    end
+
+    class TierBand
+      attr_accessor first_unit: ::Integer
+      attr_accessor last_unit: ::Integer
+      attr_accessor unit_price: Types::Price
+      SENSITIVE: []
+    end
+
+    class TieredOverage
+      attr_accessor semantics: ("GRADUATED" | "VOLUME")
+      attr_accessor tiers: ::Array[Types::TierBand]
+      SENSITIVE: []
+    end
+
+    class TieredPrice
+      attr_accessor semantics: ("GRADUATED" | "VOLUME")
+      attr_accessor tiers: ::Array[Types::TierBand]
+      SENSITIVE: []
+    end
+
+    class UnitPrice
+      attr_accessor action_name: ::String
+      attr_accessor price: Types::Price
+      SENSITIVE: []
+    end
+
+    class UntagResourceRequest
+      attr_accessor resource_arn: ::String
+      attr_accessor tag_keys: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UntagResourceResponse < Aws::EmptyStructure
+    end
+
+    class UpdateAppPaymentRegistrationRequest
+      attr_accessor app_id: ::String
+      attr_accessor payment_registration_id: ::String
+      attr_accessor legal_name: ::String
+      attr_accessor developer_address: Types::DeveloperAddress
+      attr_accessor tax_registration_number: ::String
+      attr_accessor email: ::String
+      attr_accessor support_email: ::String
+      attr_accessor display_name: ::String
+      attr_accessor support_phone: ::String
+      attr_accessor invoice_logo: ::String
+      attr_accessor tax_registrations: ::Array[Types::TaxRegistration]
+      attr_accessor scope: ("sandbox" | "live")
+      SENSITIVE: [:legal_name, :tax_registration_number, :email, :support_email, :display_name, :support_phone, :invoice_logo]
+    end
+
+    class UpdateAppPaymentRegistrationResponse
+      attr_accessor app_payment_registration: Types::AppPaymentRegistration
+      SENSITIVE: []
+    end
+
+    class UpdateAppRequest
+      attr_accessor app_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor identifier: ::String
+      attr_accessor scope: ("sandbox" | "live")
+      attr_accessor cost_tracking: Types::CostTrackingConfiguration
+      SENSITIVE: []
+    end
+
+    class UpdateAppResponse
+      attr_accessor app: Types::App
+      SENSITIVE: []
+    end
+
+    class UpdateMetricRequest
+      attr_accessor app_id: ::String
+      attr_accessor metric_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor event_type: ::String
+      attr_accessor unit_name: ::String
+      attr_accessor definition: Types::MetricDefinition
+      SENSITIVE: []
+    end
+
+    class UpdateMetricResponse
+      attr_accessor metric: Types::Metric
+      SENSITIVE: []
+    end
+
+    class UpdateOneTimePriceRequest
+      attr_accessor app_id: ::String
+      attr_accessor one_time_price_id: ::String
+      attr_accessor definition: Types::OneTimePriceDefinition
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateOneTimePriceResponse
+      attr_accessor one_time_price: Types::OneTimePrice
+      SENSITIVE: []
+    end
+
+    class UpdatePlanRequest
+      attr_accessor app_id: ::String
+      attr_accessor plan_id: ::String
+      attr_accessor definition: Types::PlanDefinition
+      SENSITIVE: []
+    end
+
+    class UpdatePlanResponse
+      attr_accessor plan: Types::Plan
+      SENSITIVE: []
+    end
+
+    class UsageGroup
+      attr_accessor key: ::String
+      attr_accessor metric_name: ::String
+      attr_accessor usage: ::Integer
+      SENSITIVE: []
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
+      attr_accessor reason: ("UNKNOWN_OPERATION" | "CANNOT_PARSE" | "FIELD_VALIDATION_FAILED" | "OTHER")
+      attr_accessor field_list: ::Array[Types::ValidationExceptionField]
+      SENSITIVE: []
+    end
+
+    class ValidationExceptionField
+      attr_accessor name: ::String
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+  end
+end

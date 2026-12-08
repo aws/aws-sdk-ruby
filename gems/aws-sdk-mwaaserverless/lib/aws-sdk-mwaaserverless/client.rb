@@ -644,6 +644,26 @@ module Aws::MWAAServerless
     # @option params [String] :trigger_mode
     #   The trigger mode for the workflow execution.
     #
+    # @option params [String] :on_behalf_of
+    #   Specifies whether scheduled runs of the workflow carry your identity
+    #   context in addition to the execution role. Identity context is
+    #   information about your user identity that Amazon Web Services
+    #   propagates with your credentials, for example when you sign in through
+    #   IAM Identity Center. Specify one of the following values:
+    #
+    #   * `EXECUTION_ROLE` – If you specify this value, scheduled runs use
+    #     only the execution role that you specify in `RoleArn`. This is the
+    #     default value.
+    #
+    #   * `ORIGIN_IDENTITY` – If you specify this value, scheduled runs use
+    #     the execution role that you specify in `RoleArn`, with your identity
+    #     context attached. To use this value, the workflow definition must
+    #     include a schedule. The credentials that you sign the request with
+    #     must also include identity context.
+    #
+    #   If you don't specify this parameter, scheduled runs use
+    #   `EXECUTION_ROLE`.
+    #
     # @return [Types::CreateWorkflowResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateWorkflowResponse#workflow_arn #workflow_arn} => String
@@ -694,6 +714,7 @@ module Aws::MWAAServerless
     #       "TagKey" => "TagValue",
     #     },
     #     trigger_mode: "GenericString",
+    #     on_behalf_of: "EXECUTION_ROLE", # accepts EXECUTION_ROLE, ORIGIN_IDENTITY
     #   })
     #
     # @example Response structure
@@ -716,14 +737,10 @@ module Aws::MWAAServerless
       req.send_request(options)
     end
 
-    # Deletes a workflow and all its versions. This operation permanently
-    # removes the workflow and cannot be undone. Amazon Managed Workflows
-    # for Apache Airflow Serverless ensures that all associated resources
-    # are properly cleaned up, including stopping any running executions,
-    # removing scheduled triggers, and cleaning up execution history. The
-    # deletion process respects the multi-tenant isolation boundaries and
-    # ensures that no residual data or configurations remain that could
-    # affect other customers or workflows.
+    # Deletes a workflow. By default, this operation deletes the workflow
+    # and all of its versions. To delete only a specific version, provide
+    # the `WorkflowVersion` parameter. This operation is permanent and
+    # can't be undone.
     #
     # @option params [required, String] :workflow_arn
     #   The Amazon Resource Name (ARN) of the workflow you want to delete.
@@ -863,6 +880,8 @@ module Aws::MWAAServerless
     #   * {Types::GetWorkflowResponse#environment #environment} => Types::Environment
     #   * {Types::GetWorkflowResponse#trigger_mode #trigger_mode} => String
     #   * {Types::GetWorkflowResponse#workflow_definition #workflow_definition} => String
+    #   * {Types::GetWorkflowResponse#on_behalf_of #on_behalf_of} => Types::OnBehalfOfDetails
+    #   * {Types::GetWorkflowResponse#identity_context_status #identity_context_status} => Types::IdentityContextStatus
     #
     # @example Request syntax with placeholder values
     #
@@ -901,6 +920,10 @@ module Aws::MWAAServerless
     #   resp.environment.variables["EnvironmentVariableKey"] #=> String
     #   resp.trigger_mode #=> String
     #   resp.workflow_definition #=> String
+    #   resp.on_behalf_of.subject #=> String
+    #   resp.identity_context_status.status #=> String, one of "ACTIVE", "EXPIRED"
+    #   resp.identity_context_status.reason #=> String
+    #   resp.identity_context_status.expires_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mwaa-serverless-2024-07-26/GetWorkflow AWS API Documentation
     #
@@ -928,6 +951,7 @@ module Aws::MWAAServerless
     #   * {Types::GetWorkflowRunResponse#run_type #run_type} => String
     #   * {Types::GetWorkflowRunResponse#override_parameters #override_parameters} => Hash&lt;String,Hash,Array,String,Numeric,Boolean&gt;
     #   * {Types::GetWorkflowRunResponse#run_detail #run_detail} => Types::WorkflowRunDetail
+    #   * {Types::GetWorkflowRunResponse#on_behalf_of #on_behalf_of} => Types::OnBehalfOfDetails
     #
     # @example Request syntax with placeholder values
     #
@@ -956,6 +980,7 @@ module Aws::MWAAServerless
     #   resp.run_detail.task_instances #=> Array
     #   resp.run_detail.task_instances[0] #=> String
     #   resp.run_detail.run_state #=> String, one of "STARTING", "QUEUED", "RUNNING", "SUCCESS", "FAILED", "TIMEOUT", "STOPPING", "STOPPED"
+    #   resp.on_behalf_of.subject #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mwaa-serverless-2024-07-26/GetWorkflowRun AWS API Documentation
     #
@@ -1440,6 +1465,28 @@ module Aws::MWAAServerless
     # @option params [String] :trigger_mode
     #   The trigger mode for the workflow execution.
     #
+    # @option params [String] :on_behalf_of
+    #   Specifies whether scheduled runs of the new workflow version carry
+    #   your identity context in addition to the execution role. Identity
+    #   context is information about your user identity that Amazon Web
+    #   Services propagates with your credentials, for example when you sign
+    #   in through IAM Identity Center. Specify one of the following values:
+    #
+    #   * `EXECUTION_ROLE` – If you specify this value, scheduled runs use
+    #     only the execution role that you specify in `RoleArn`.
+    #
+    #   * `ORIGIN_IDENTITY` – If you specify this value, scheduled runs use
+    #     the execution role that you specify in `RoleArn`, with your identity
+    #     context attached. To use this value, the workflow definition must
+    #     include a schedule. The credentials that you sign the request with
+    #     must also include identity context.
+    #
+    #   If you don't specify this parameter, the new workflow version uses
+    #   `EXECUTION_ROLE`, and its scheduled runs no longer carry your identity
+    #   context. To keep your identity context attached to scheduled runs,
+    #   specify `ORIGIN_IDENTITY` again. Scheduled runs of the new version
+    #   then carry the identity context from your update request.
+    #
     # @return [Types::UpdateWorkflowResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateWorkflowResponse#workflow_arn #workflow_arn} => String
@@ -1479,6 +1526,7 @@ module Aws::MWAAServerless
     #       },
     #     },
     #     trigger_mode: "GenericString",
+    #     on_behalf_of: "EXECUTION_ROLE", # accepts EXECUTION_ROLE, ORIGIN_IDENTITY
     #   })
     #
     # @example Response structure
@@ -1516,7 +1564,7 @@ module Aws::MWAAServerless
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-mwaaserverless'
-      context[:gem_version] = '1.23.0'
+      context[:gem_version] = '1.27.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

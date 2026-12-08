@@ -168,6 +168,25 @@ module Aws::Athena
       SENSITIVE: []
     end
 
+    class CompatibilityContext
+      attr_accessor id: ::String
+      attr_accessor source_query_execution_id: ::String
+      attr_accessor source_work_group: ::String
+      SENSITIVE: []
+    end
+
+    class CompatibilityResult
+      attr_accessor id: ::String
+      attr_accessor target_query: ::String
+      attr_accessor status: ("SUCCEEDED" | "FAILED")
+      attr_accessor confidence: ("NO_TRANSLATION_NEEDED" | "TRANSLATED_TO_TARGET_DIALECT" | "TRANSLATION_NEEDS_HUMAN_REVIEW")
+      attr_accessor source_query_execution_id: ::String
+      attr_accessor target_query_execution_id: ::String
+      attr_accessor target_query_execution_attempts: ::Array[::String]
+      attr_accessor result_summary: ::String
+      SENSITIVE: []
+    end
+
     class CreateCapacityReservationInput
       attr_accessor target_dpus: ::Integer
       attr_accessor name: ::String
@@ -536,6 +555,20 @@ module Aws::Athena
       SENSITIVE: []
     end
 
+    class GetQueryResultStreamInput
+      attr_accessor query_execution_id: ::String
+      attr_accessor range: ::String
+      SENSITIVE: []
+    end
+
+    class GetQueryResultStreamOutput
+      attr_accessor body: ::IO
+      attr_accessor content_type: ::String
+      attr_accessor content_range: ::String
+      attr_accessor accept_ranges: ::String
+      SENSITIVE: []
+    end
+
     class GetQueryResultsInput
       attr_accessor query_execution_id: ::String
       attr_accessor next_token: ::String
@@ -737,6 +770,7 @@ module Aws::Athena
       attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
       attr_accessor work_group: ::String
+      attr_accessor attributes_to_get: ::Array[("NAME")]
       SENSITIVE: []
     end
 
@@ -872,6 +906,7 @@ module Aws::Athena
       attr_accessor next_token: ::String
       attr_accessor max_results: ::Integer
       attr_accessor work_group: ::String
+      attr_accessor attributes_to_get: ::Array[("NAME" | "TABLE_TYPE")]
       SENSITIVE: []
     end
 
@@ -949,6 +984,16 @@ module Aws::Athena
       attr_accessor query_string: ::String
       attr_accessor named_query_id: ::String
       attr_accessor work_group: ::String
+      attr_accessor compatibility_result: Types::NamedQueryCompatibilityResult
+      SENSITIVE: []
+    end
+
+    class NamedQueryCompatibilityResult
+      attr_accessor id: ::String
+      attr_accessor target_query: ::String
+      attr_accessor status: ("SUCCEEDED" | "FAILED")
+      attr_accessor confidence: ("NO_TRANSLATION_NEEDED" | "TRANSLATED_TO_TARGET_DIALECT" | "TRANSLATION_NEEDS_HUMAN_REVIEW")
+      attr_accessor result_summary: ::String
       SENSITIVE: []
     end
 
@@ -1007,6 +1052,9 @@ module Aws::Athena
       attr_accessor execution_parameters: ::Array[::String]
       attr_accessor substatement_type: ::String
       attr_accessor query_results_s3_access_grants_configuration: Types::QueryResultsS3AccessGrantsConfiguration
+      attr_accessor engine_configuration: Types::EngineConfiguration
+      attr_accessor compatibility_result: Types::CompatibilityResult
+      attr_accessor compatibility_context: Types::CompatibilityContext
       SENSITIVE: []
     end
 
@@ -1027,6 +1075,7 @@ module Aws::Athena
       attr_accessor service_processing_time_in_millis: ::Integer
       attr_accessor result_reuse_information: Types::ResultReuseInformation
       attr_accessor dpu_count: ::Float
+      attr_accessor dpu_consumed_in_millis: ::Integer
       SENSITIVE: []
     end
 
@@ -1089,6 +1138,11 @@ module Aws::Athena
       attr_accessor identifier: ::String
       attr_accessor children: ::Array[Types::QueryStagePlanNode]
       attr_accessor remote_sources: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class RangeNotSatisfiableException
+      attr_accessor message: ::String
       SENSITIVE: []
     end
 
@@ -1219,6 +1273,7 @@ module Aws::Athena
       attr_accessor execution_parameters: ::Array[::String]
       attr_accessor result_reuse_configuration: Types::ResultReuseConfiguration
       attr_accessor engine_configuration: Types::EngineConfiguration
+      attr_accessor engine_version: ::String
       SENSITIVE: []
     end
 

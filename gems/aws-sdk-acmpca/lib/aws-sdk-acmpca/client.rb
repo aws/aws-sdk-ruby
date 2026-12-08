@@ -489,6 +489,88 @@ module Aws::ACMPCA
 
     # @!group API Operations
 
+    # Creates replicas of an `ACTIVE` multi-Region private certificate
+    # authority (CA) in up to 20 Amazon Web Services Regions. Call this
+    # operation in the Region of the primary CA. Each replica has the same
+    # Amazon Resource Name (ARN) as the primary CA, except for the Region,
+    # and counts against the CA quota of its Region.
+    #
+    # If the request is not valid, for example because the primary CA is not
+    # `ACTIVE`, the operation returns an error and creates no replicas.
+    #
+    # Amazon Web Services Private CA processes each Region independently and
+    # lists the results under `Successful` or `Failed`. For more information
+    # about failure reasons, see `FailedReplica`.
+    #
+    # To use this operation, you must have the
+    # `acm-pca:CreateCertificateAuthorityReplica` permission on the primary
+    # CA, and the `acm-pca:CreateCertificateAuthority` permission in each
+    # replica Region. If you tag the replicas, you must also have the
+    # `acm-pca:TagCertificateAuthority` permission in each replica Region.
+    # Amazon Web Services Private CA checks
+    # `acm-pca:CreateCertificateAuthorityReplica` once for each replica. If
+    # any replica is denied, the whole request is denied and Amazon Web
+    # Services Private CA creates no replicas.
+    #
+    # Amazon Web Services Private CA creates replicas asynchronously. To
+    # check the status of each replica, use the
+    # `ListCertificateAuthorityReplicas` operation.
+    #
+    # @option params [required, String] :certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the primary CA to replicate. This
+    #   must be of the form:
+    #
+    #   `arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+    #   `
+    #
+    # @option params [required, Array<Types::BatchCreateCertificateAuthorityReplicaRequestEntry>] :replicas
+    #   The replicas to create, one entry for each replica Region. You can
+    #   specify up to 20 entries.
+    #
+    # @return [Types::BatchCreateCertificateAuthorityReplicaResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchCreateCertificateAuthorityReplicaResponse#successful #successful} => Array&lt;Types::Replica&gt;
+    #   * {Types::BatchCreateCertificateAuthorityReplicaResponse#failed #failed} => Array&lt;Types::FailedReplica&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_create_certificate_authority_replica({
+    #     certificate_authority_arn: "Arn", # required
+    #     replicas: [ # required
+    #       {
+    #         replica_region: "AwsRegion", # required
+    #         tags: [
+    #           {
+    #             key: "TagKey", # required
+    #             value: "TagValue",
+    #           },
+    #         ],
+    #         idempotency_token: "ClientToken", # required
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.successful #=> Array
+    #   resp.successful[0].arn #=> String
+    #   resp.successful[0].region #=> String
+    #   resp.successful[0].status #=> String, one of "CREATING", "PENDING_CERTIFICATE", "ACTIVE", "DELETED", "DISABLED", "EXPIRED", "FAILED"
+    #   resp.successful[0].failure_reason #=> String, one of "REQUEST_TIMED_OUT", "UNSUPPORTED_ALGORITHM", "OTHER"
+    #   resp.failed #=> Array
+    #   resp.failed[0].region #=> String
+    #   resp.failed[0].failure_reason #=> String, one of "REQUEST_TIMED_OUT", "LIMIT_EXCEEDED", "INVALID_TAG", "CONFLICT", "REQUEST_IN_PROGRESS", "OTHER"
+    #   resp.failed[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/BatchCreateCertificateAuthorityReplica AWS API Documentation
+    #
+    # @overload batch_create_certificate_authority_replica(params = {})
+    # @param [Hash] params ({})
+    def batch_create_certificate_authority_replica(params = {}, options = {})
+      req = build_request(:batch_create_certificate_authority_replica, params)
+      req.send_request(options)
+    end
+
     # Creates a root or subordinate private certificate authority (CA). You
     # must specify the CA configuration, an optional configuration for
     # Online Certificate Status Protocol (OCSP) and/or a certificate
@@ -607,11 +689,21 @@ module Aws::ACMPCA
     #
     # @option params [String] :usage_mode
     #   Specifies whether the CA issues general-purpose certificates that
-    #   typically require a revocation mechanism, or short-lived certificates
-    #   that may optionally omit revocation because they expire quickly.
-    #   Short-lived certificate validity is limited to seven days.
+    #   typically require a revocation mechanism, short-lived certificates
+    #   that might omit revocation because they expire quickly, or
+    #   certificates that only an affiliated Amazon Web Services service can
+    #   issue. Short-lived certificate validity is limited to seven days. For
+    #   `SERVICE_AFFILIATED`, you must also specify `ServiceAffiliation`.
+    #
+    #   You can't change the usage mode after you create the CA.
     #
     #   The default value is GENERAL\_PURPOSE.
+    #
+    # @option params [Types::ServiceAffiliation] :service_affiliation
+    #   Specifies the Amazon Web Services service that can issue certificates
+    #   from the new private CA. Specify this parameter when you set
+    #   `UsageMode` to `SERVICE_AFFILIATED`. You can't change the service
+    #   affiliation after you create the CA.
     #
     # @return [Types::CreateCertificateAuthorityResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -731,7 +823,10 @@ module Aws::ACMPCA
     #         value: "TagValue",
     #       },
     #     ],
-    #     usage_mode: "GENERAL_PURPOSE", # accepts GENERAL_PURPOSE, SHORT_LIVED_CERTIFICATE
+    #     usage_mode: "GENERAL_PURPOSE", # accepts GENERAL_PURPOSE, SHORT_LIVED_CERTIFICATE, SERVICE_AFFILIATED
+    #     service_affiliation: {
+    #       service_affiliation_code: "ServiceAffiliationCode", # required
+    #     },
     #   })
     #
     # @example Response structure
@@ -744,6 +839,40 @@ module Aws::ACMPCA
     # @param [Hash] params ({})
     def create_certificate_authority(params = {}, options = {})
       req = build_request(:create_certificate_authority, params)
+      req.send_request(options)
+    end
+
+    # Associates an Amazon Web Services resource with a service-affiliated
+    # private certificate authority (CA), authorizing the affiliated Amazon
+    # Web Services service to use the CA to issue certificates for that
+    # resource. The association is identified by the private CA and the
+    # Amazon Resource Name (ARN) of the associated resource. This operation
+    # is idempotent; associating a resource that is already associated with
+    # the private CA succeeds.
+    #
+    # @option params [required, String] :certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the service-affiliated private CA to
+    #   associate the resource with.
+    #
+    # @option params [required, String] :associated_resource_arn
+    #   The Amazon Resource Name (ARN) of the Amazon Web Services resource to
+    #   associate with the private CA.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_certificate_authority_association({
+    #     certificate_authority_arn: "Arn", # required
+    #     associated_resource_arn: "AssociatedResourceArn", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityAssociation AWS API Documentation
+    #
+    # @overload create_certificate_authority_association(params = {})
+    # @param [Hash] params ({})
+    def create_certificate_authority_association(params = {}, options = {})
+      req = build_request(:create_certificate_authority_association, params)
       req.send_request(options)
     end
 
@@ -812,6 +941,86 @@ module Aws::ACMPCA
       req.send_request(options)
     end
 
+    # Creates a replica of an `ACTIVE` multi-Region private certificate
+    # authority (CA) in the Amazon Web Services Region that you specify.
+    # Call this operation in the Region of the primary CA. The replica has
+    # the same Amazon Resource Name (ARN) as the primary CA, except for the
+    # Region, and counts against the CA quota of its Region. If the Region
+    # already has a replica, the operation returns a `ConflictException`.
+    #
+    # Amazon Web Services Private CA creates the replica in its Region with
+    # your credentials. To use this operation, you must also have the
+    # `acm-pca:CreateCertificateAuthority` permission in the replica Region,
+    # and the `acm-pca:TagCertificateAuthority` permission there if you tag
+    # the replica.
+    #
+    # Amazon Web Services Private CA creates replicas asynchronously. To
+    # check the status of the replica, use the
+    # `ListCertificateAuthorityReplicas` operation.
+    #
+    # @option params [required, String] :certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the primary CA to replicate. This
+    #   must be of the form:
+    #
+    #   `arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+    #   `
+    #
+    # @option params [required, String] :replica_region
+    #   The Amazon Web Services Region in which to create the replica. Specify
+    #   a Region other than the Region of the primary CA. If the Region is an
+    #   opt-in Region, you must enable it for your account first.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The key-value pairs to attach to the replica. You can attach up to 50
+    #   tags to a private CA. Amazon Web Services Private CA doesn't copy the
+    #   tags of the primary CA to the replica.
+    #
+    # @option params [String] :idempotency_token
+    #   A unique, case-sensitive string that ensures the request completes no
+    #   more than one time. If this token matches a previous request, Amazon
+    #   Web Services Private CA returns the same replica instead of creating
+    #   another one.
+    #
+    #   If you don't specify an idempotency token, the Amazon Web Services
+    #   SDK generates one for you.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreateCertificateAuthorityReplicaResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateCertificateAuthorityReplicaResponse#replica #replica} => Types::Replica
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_certificate_authority_replica({
+    #     certificate_authority_arn: "Arn", # required
+    #     replica_region: "AwsRegion", # required
+    #     tags: [
+    #       {
+    #         key: "TagKey", # required
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #     idempotency_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.replica.arn #=> String
+    #   resp.replica.region #=> String
+    #   resp.replica.status #=> String, one of "CREATING", "PENDING_CERTIFICATE", "ACTIVE", "DELETED", "DISABLED", "EXPIRED", "FAILED"
+    #   resp.replica.failure_reason #=> String, one of "REQUEST_TIMED_OUT", "UNSUPPORTED_ALGORITHM", "OTHER"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreateCertificateAuthorityReplica AWS API Documentation
+    #
+    # @overload create_certificate_authority_replica(params = {})
+    # @param [Hash] params ({})
+    def create_certificate_authority_replica(params = {}, options = {})
+      req = build_request(:create_certificate_authority_replica, params)
+      req.send_request(options)
+    end
+
     # Grants one or more permissions on a private CA to the Certificate
     # Manager (ACM) service principal (`acm.amazonaws.com`). These
     # permissions allow ACM to issue and renew ACM certificates that reside
@@ -876,7 +1085,7 @@ module Aws::ACMPCA
     #     certificate_authority_arn: "Arn", # required
     #     principal: "Principal", # required
     #     source_account: "AccountId",
-    #     actions: ["IssueCertificate"], # required, accepts IssueCertificate, GetCertificate, ListPermissions
+    #     actions: ["IssueCertificate"], # required, accepts IssueCertificate, GetCertificate, ListPermissions, CreateCertificateAuthorityAssociation, DescribeCertificateAuthority, GetCertificateAuthorityCertificate, DeleteCertificateAuthorityAssociation
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/CreatePermission AWS API Documentation
@@ -967,6 +1176,39 @@ module Aws::ACMPCA
     # @param [Hash] params ({})
     def delete_certificate_authority(params = {}, options = {})
       req = build_request(:delete_certificate_authority, params)
+      req.send_request(options)
+    end
+
+    # Removes the association between an Amazon Web Services resource and a
+    # service-affiliated private certificate authority (CA). After the
+    # association is removed, the affiliated Amazon Web Services service can
+    # no longer use the CA to issue certificates for that resource. This
+    # operation is idempotent; removing an association that does not exist
+    # succeeds.
+    #
+    # @option params [required, String] :certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the service-affiliated private CA
+    #   whose association you want to remove.
+    #
+    # @option params [required, String] :associated_resource_arn
+    #   The Amazon Resource Name (ARN) of the associated Amazon Web Services
+    #   resource to remove.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_certificate_authority_association({
+    #     certificate_authority_arn: "Arn", # required
+    #     associated_resource_arn: "AssociatedResourceArn", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/DeleteCertificateAuthorityAssociation AWS API Documentation
+    #
+    # @overload delete_certificate_authority_association(params = {})
+    # @param [Hash] params ({})
+    def delete_certificate_authority_association(params = {}, options = {})
+      req = build_request(:delete_certificate_authority_association, params)
       req.send_request(options)
     end
 
@@ -1245,7 +1487,9 @@ module Aws::ACMPCA
     #   resp.certificate_authority.revocation_configuration.ocsp_configuration.ocsp_custom_cname #=> String
     #   resp.certificate_authority.restorable_until #=> Time
     #   resp.certificate_authority.key_storage_security_standard #=> String, one of "FIPS_140_2_LEVEL_2_OR_HIGHER", "FIPS_140_2_LEVEL_3_OR_HIGHER", "CCPC_LEVEL_1_OR_HIGHER"
-    #   resp.certificate_authority.usage_mode #=> String, one of "GENERAL_PURPOSE", "SHORT_LIVED_CERTIFICATE"
+    #   resp.certificate_authority.usage_mode #=> String, one of "GENERAL_PURPOSE", "SHORT_LIVED_CERTIFICATE", "SERVICE_AFFILIATED"
+    #   resp.certificate_authority.service_affiliation.service_affiliation_code #=> String
+    #   resp.certificate_authority.multi_region_configuration.multi_region_type #=> String, one of "PRIMARY", "REPLICA"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/DescribeCertificateAuthority AWS API Documentation
     #
@@ -1834,9 +2078,18 @@ module Aws::ACMPCA
     #   If you change the idempotency token for each call, Amazon Web Services
     #   Private CA recognizes that you are requesting multiple certificates.
     #
+    # @option params [String] :return_values
+    #   Specifies what the response contains. With `ARN`, the default, the
+    #   response contains only the ARN of the issued certificate. With
+    #   `CERTIFICATE`, the response also contains the issued certificate and
+    #   its certificate chain. To use `CERTIFICATE`, you must have the
+    #   `acm-pca:GetCertificate` permission on the private CA.
+    #
     # @return [Types::IssueCertificateResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::IssueCertificateResponse#certificate_arn #certificate_arn} => String
+    #   * {Types::IssueCertificateResponse#certificate #certificate} => String
+    #   * {Types::IssueCertificateResponse#certificate_chain #certificate_chain} => String
     #
     # @example Request syntax with placeholder values
     #
@@ -1956,11 +2209,14 @@ module Aws::ACMPCA
     #       type: "END_DATE", # required, accepts END_DATE, ABSOLUTE, DAYS, MONTHS, YEARS
     #     },
     #     idempotency_token: "IdempotencyToken",
+    #     return_values: "ARN", # accepts ARN, CERTIFICATE
     #   })
     #
     # @example Response structure
     #
     #   resp.certificate_arn #=> String
+    #   resp.certificate #=> String
+    #   resp.certificate_chain #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/IssueCertificate AWS API Documentation
     #
@@ -2096,7 +2352,9 @@ module Aws::ACMPCA
     #   resp.certificate_authorities[0].revocation_configuration.ocsp_configuration.ocsp_custom_cname #=> String
     #   resp.certificate_authorities[0].restorable_until #=> Time
     #   resp.certificate_authorities[0].key_storage_security_standard #=> String, one of "FIPS_140_2_LEVEL_2_OR_HIGHER", "FIPS_140_2_LEVEL_3_OR_HIGHER", "CCPC_LEVEL_1_OR_HIGHER"
-    #   resp.certificate_authorities[0].usage_mode #=> String, one of "GENERAL_PURPOSE", "SHORT_LIVED_CERTIFICATE"
+    #   resp.certificate_authorities[0].usage_mode #=> String, one of "GENERAL_PURPOSE", "SHORT_LIVED_CERTIFICATE", "SERVICE_AFFILIATED"
+    #   resp.certificate_authorities[0].service_affiliation.service_affiliation_code #=> String
+    #   resp.certificate_authorities[0].multi_region_configuration.multi_region_type #=> String, one of "PRIMARY", "REPLICA"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorities AWS API Documentation
     #
@@ -2104,6 +2362,119 @@ module Aws::ACMPCA
     # @param [Hash] params ({})
     def list_certificate_authorities(params = {}, options = {})
       req = build_request(:list_certificate_authorities, params)
+      req.send_request(options)
+    end
+
+    # Lists the resource associations for a service-affiliated private
+    # certificate authority (CA). Each entry pairs the private CA with an
+    # associated Amazon Web Services resource. The results can be paginated.
+    #
+    # @option params [Integer] :max_results
+    #   Use this parameter when paginating results to specify the maximum
+    #   number of associations to return in the response on each page. If
+    #   additional associations exist beyond the number you specify, the
+    #   `NextToken` element is sent in the response. Use this `NextToken`
+    #   value in a subsequent request to retrieve additional associations.
+    #
+    # @option params [String] :next_token
+    #   Use this parameter when paginating results in a subsequent request
+    #   after you receive a response with truncated results. Set it to the
+    #   value of the `NextToken` parameter from the response you just
+    #   received.
+    #
+    # @option params [required, String] :certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the service-affiliated private CA
+    #   whose associations you want to list.
+    #
+    # @return [Types::ListCertificateAuthorityAssociationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListCertificateAuthorityAssociationsResponse#next_token #next_token} => String
+    #   * {Types::ListCertificateAuthorityAssociationsResponse#associations #associations} => Array&lt;Types::Association&gt;
+    #   * {Types::ListCertificateAuthorityAssociationsResponse#service_affiliation #service_affiliation} => Types::ServiceAffiliation
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_certificate_authority_associations({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #     certificate_authority_arn: "Arn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.next_token #=> String
+    #   resp.associations #=> Array
+    #   resp.associations[0].certificate_authority_arn #=> String
+    #   resp.associations[0].associated_resource_arn #=> String
+    #   resp.associations[0].created_at #=> Time
+    #   resp.service_affiliation.service_affiliation_code #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityAssociations AWS API Documentation
+    #
+    # @overload list_certificate_authority_associations(params = {})
+    # @param [Hash] params ({})
+    def list_certificate_authority_associations(params = {}, options = {})
+      req = build_request(:list_certificate_authority_associations, params)
+      req.send_request(options)
+    end
+
+    # Lists the replicas of a multi-Region private certificate authority
+    # (CA). Call this operation in the Region of the primary CA, and specify
+    # the ARN of the primary CA. The response does not include deleted
+    # replicas. We recommend using pagination to ensure that the operation
+    # returns quickly and successfully. To retrieve additional replicas, use
+    # the `NextToken` value from the response in a subsequent request.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of replicas to return on each page. If more
+    #   replicas exist, the response includes a `NextToken` value that you can
+    #   use in a subsequent request to retrieve them.
+    #
+    # @option params [String] :next_token
+    #   Use this parameter when paginating results in a subsequent request
+    #   after you receive a response with truncated results. Set it to the
+    #   value of the `NextToken` parameter from the response you just
+    #   received.
+    #
+    # @option params [required, String] :certificate_authority_arn
+    #   The Amazon Resource Name (ARN) of the primary CA whose replicas you
+    #   want to list. This must be of the form:
+    #
+    #   `arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+    #   `
+    #
+    # @return [Types::ListCertificateAuthorityReplicasResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListCertificateAuthorityReplicasResponse#next_token #next_token} => String
+    #   * {Types::ListCertificateAuthorityReplicasResponse#replicas #replicas} => Array&lt;Types::Replica&gt;
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_certificate_authority_replicas({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #     certificate_authority_arn: "Arn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.next_token #=> String
+    #   resp.replicas #=> Array
+    #   resp.replicas[0].arn #=> String
+    #   resp.replicas[0].region #=> String
+    #   resp.replicas[0].status #=> String, one of "CREATING", "PENDING_CERTIFICATE", "ACTIVE", "DELETED", "DISABLED", "EXPIRED", "FAILED"
+    #   resp.replicas[0].failure_reason #=> String, one of "REQUEST_TIMED_OUT", "UNSUPPORTED_ALGORITHM", "OTHER"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListCertificateAuthorityReplicas AWS API Documentation
+    #
+    # @overload list_certificate_authority_replicas(params = {})
+    # @param [Hash] params ({})
+    def list_certificate_authority_replicas(params = {}, options = {})
+      req = build_request(:list_certificate_authority_replicas, params)
       req.send_request(options)
     end
 
@@ -2187,7 +2558,7 @@ module Aws::ACMPCA
     #   resp.permissions[0].principal #=> String
     #   resp.permissions[0].source_account #=> String
     #   resp.permissions[0].actions #=> Array
-    #   resp.permissions[0].actions[0] #=> String, one of "IssueCertificate", "GetCertificate", "ListPermissions"
+    #   resp.permissions[0].actions[0] #=> String, one of "IssueCertificate", "GetCertificate", "ListPermissions", "CreateCertificateAuthorityAssociation", "DescribeCertificateAuthority", "GetCertificateAuthorityCertificate", "DeleteCertificateAuthorityAssociation"
     #   resp.permissions[0].policy #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/acm-pca-2017-08-22/ListPermissions AWS API Documentation
@@ -2719,7 +3090,7 @@ module Aws::ACMPCA
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-acmpca'
-      context[:gem_version] = '1.125.0'
+      context[:gem_version] = '1.129.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.79.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.78.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.77.0 (2026-11-17)
+------------------
+
+* Feature - AWS Control Tower now reports source drift when an enabled baseline no longer matches the landing zone's configuration.
+
+1.76.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.75.0 (2026-11-11)
 ------------------
 

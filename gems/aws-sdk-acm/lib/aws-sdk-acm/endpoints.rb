@@ -84,6 +84,24 @@ module Aws::ACM
       end
     end
 
+    class DeleteMemberCertificate
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
+    class DeleteMemberCertificateAuthority
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
     class DescribeAcmeAccount
       def self.build(context)
         Aws::ACM::EndpointParameters.create(
@@ -165,6 +183,24 @@ module Aws::ACM
       end
     end
 
+    class GetInventoryConfiguration
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
+    class GetInventoryInsights
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
     class ImportCertificate
       def self.build(context)
         Aws::ACM::EndpointParameters.create(
@@ -228,6 +264,33 @@ module Aws::ACM
       end
     end
 
+    class ListInventoryFindings
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
+    class ListInventoryRelatedResources
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
+    class ListInventoryUsages
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
     class ListTagsForCertificate
       def self.build(context)
         Aws::ACM::EndpointParameters.create(
@@ -255,6 +318,15 @@ module Aws::ACM
       end
     end
 
+    class PutInventoryConfiguration
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
     class RemoveTagsFromCertificate
       def self.build(context)
         Aws::ACM::EndpointParameters.create(
@@ -273,6 +345,15 @@ module Aws::ACM
       end
     end
 
+    class RenewMemberCertificate
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
     class RequestCertificate
       def self.build(context)
         Aws::ACM::EndpointParameters.create(
@@ -287,6 +368,15 @@ module Aws::ACM
         Aws::ACM::EndpointParameters.create(
           context.config,
           service_type: "ACM",
+        )
+      end
+    end
+
+    class RestoreMemberCertificateAuthority
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
         )
       end
     end
@@ -318,11 +408,38 @@ module Aws::ACM
       end
     end
 
+    class RevokeMemberCertificate
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
+    class RevokeMemberIssuedCertificate
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
     class SearchCertificates
       def self.build(context)
         Aws::ACM::EndpointParameters.create(
           context.config,
           service_type: "ACM",
+        )
+      end
+    end
+
+    class SearchInventory
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
         )
       end
     end
@@ -372,6 +489,24 @@ module Aws::ACM
       end
     end
 
+    class UpdateMemberCertificateAuthority
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
+    class UpdateMemberCertificateOptions
+      def self.build(context)
+        Aws::ACM::EndpointParameters.create(
+          context.config,
+          service_type: "ACM-INVENTORY",
+        )
+      end
+    end
+
 
     def self.parameters_for_operation(context)
       case context.operation_name
@@ -391,6 +526,10 @@ module Aws::ACM
         DeleteAcmeExternalAccountBinding.build(context)
       when :delete_certificate
         DeleteCertificate.build(context)
+      when :delete_member_certificate
+        DeleteMemberCertificate.build(context)
+      when :delete_member_certificate_authority
+        DeleteMemberCertificateAuthority.build(context)
       when :describe_acme_account
         DescribeAcmeAccount.build(context)
       when :describe_acme_domain_validation
@@ -409,6 +548,10 @@ module Aws::ACM
         GetAcmeExternalAccountBindingCredentials.build(context)
       when :get_certificate
         GetCertificate.build(context)
+      when :get_inventory_configuration
+        GetInventoryConfiguration.build(context)
+      when :get_inventory_insights
+        GetInventoryInsights.build(context)
       when :import_certificate
         ImportCertificate.build(context)
       when :list_acme_accounts
@@ -423,28 +566,46 @@ module Aws::ACM
         ListCertificateDomainValidations.build(context)
       when :list_certificates
         ListCertificates.build(context)
+      when :list_inventory_findings
+        ListInventoryFindings.build(context)
+      when :list_inventory_related_resources
+        ListInventoryRelatedResources.build(context)
+      when :list_inventory_usages
+        ListInventoryUsages.build(context)
       when :list_tags_for_certificate
         ListTagsForCertificate.build(context)
       when :list_tags_for_resource
         ListTagsForResource.build(context)
       when :put_account_configuration
         PutAccountConfiguration.build(context)
+      when :put_inventory_configuration
+        PutInventoryConfiguration.build(context)
       when :remove_tags_from_certificate
         RemoveTagsFromCertificate.build(context)
       when :renew_certificate
         RenewCertificate.build(context)
+      when :renew_member_certificate
+        RenewMemberCertificate.build(context)
       when :request_certificate
         RequestCertificate.build(context)
       when :resend_validation_email
         ResendValidationEmail.build(context)
+      when :restore_member_certificate_authority
+        RestoreMemberCertificateAuthority.build(context)
       when :revoke_acme_account
         RevokeAcmeAccount.build(context)
       when :revoke_acme_external_account_binding
         RevokeAcmeExternalAccountBinding.build(context)
       when :revoke_certificate
         RevokeCertificate.build(context)
+      when :revoke_member_certificate
+        RevokeMemberCertificate.build(context)
+      when :revoke_member_issued_certificate
+        RevokeMemberIssuedCertificate.build(context)
       when :search_certificates
         SearchCertificates.build(context)
+      when :search_inventory
+        SearchInventory.build(context)
       when :tag_resource
         TagResource.build(context)
       when :untag_resource
@@ -455,6 +616,10 @@ module Aws::ACM
         UpdateAcmeEndpoint.build(context)
       when :update_certificate_options
         UpdateCertificateOptions.build(context)
+      when :update_member_certificate_authority
+        UpdateMemberCertificateAuthority.build(context)
+      when :update_member_certificate_options
+        UpdateMemberCertificateOptions.build(context)
       else
         Aws::ACM::EndpointParameters.create(context.config)
       end

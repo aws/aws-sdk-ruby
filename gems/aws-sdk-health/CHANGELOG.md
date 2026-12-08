@@ -1,6 +1,21 @@
 Unreleased Changes
 ------------------
 
+1.119.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.118.0 (2026-11-18)
+------------------
+
+* Feature - Adds resource tags functionality to the AWS Health service
+
+1.117.0 (2026-11-16)
+------------------
+
+* Feature - Adds resource tags functionality to the AWS Health service
+
 1.116.0 (2026-11-11)
 ------------------
 

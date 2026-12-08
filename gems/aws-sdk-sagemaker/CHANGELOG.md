@@ -1,6 +1,41 @@
 Unreleased Changes
 ------------------
 
+1.422.0 (2026-12-07)
+------------------
+
+* Feature - SageMaker Training Plans can now be used with multiple SageMaker resource types
+
+1.421.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.420.0 (2026-11-30)
+------------------
+
+* Feature - Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform
+
+1.419.0 (2026-11-21)
+------------------
+
+* Feature - Amazon SageMaker AI adds APIs to view capacity reservations and their usage.
+
+1.418.0 (2026-11-20)
+------------------
+
+* Feature - Adds HyperPod Global Inference Gateway APIs to route inference across HyperPod clusters in multiple Regions. Adds the MoveClusterNodes API, which moves running nodes between instance groups, within a cluster or between clusters in the same region, account and subnet, without releasing the instances.
+
+1.417.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.416.0 (2026-11-16)
+------------------
+
+* Feature - Amazon SageMaker adds Synthetic Data Generation, Auto-labeling, Data Quality Evaluation, and Data Transformation capabilities, Cross-Region Inference Routing, KV Aware routing for realtime inference endpoints.
+
 1.415.0 (2026-11-13)
 ------------------
 

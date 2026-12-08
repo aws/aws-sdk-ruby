@@ -14,11 +14,17 @@
       "Aws::APIGateway::Plugins::ApplyContentTypeHeader"
     ]
   },
+  "APIPortal": {
+    "models": "apiportal/2026-04-30"
+  },
   "ARCRegionswitch": {
     "models": "arc-region-switch/2022-07-26"
   },
   "ARCZonalShift": {
     "models": "arc-zonal-shift/2022-10-30"
+  },
+  "AbuseSignal": {
+    "models": "abuse-signal/2026-01-12"
   },
   "AccessAnalyzer": {
     "models": "accessanalyzer/2019-11-01"
@@ -32,6 +38,9 @@
   "AccountAccessRuntime": {
     "models": "account-access-runtime/2018-05-10"
   },
+  "AgentDiscovery": {
+    "models": "agent-discovery/2022-07-26"
+  },
   "AgentRegistry": {
     "models": "agent-registry/2025-12-01"
   },
@@ -43,6 +52,9 @@
   },
   "AmplifyBackend": {
     "models": "amplifybackend/2020-08-11"
+  },
+  "AmplifyGen3": {
+    "models": "amplifygen3/2025-09-18"
   },
   "AmplifyUIBuilder": {
     "models": "amplifyuibuilder/2021-08-11"
@@ -56,6 +68,9 @@
   "AppConfig": {
     "models": "appconfig/2019-10-09"
   },
+  "AppConfigCloudExtension": {
+    "models": "appconfigcloudextension/2024-10-09"
+  },
   "AppConfigData": {
     "models": "appconfigdata/2021-11-11"
   },
@@ -67,6 +82,9 @@
   },
   "AppMesh": {
     "models": "appmesh/2019-01-25"
+  },
+  "AppMonetization": {
+    "models": "appmonetization/2022-07-26"
   },
   "AppRegistry": {
     "models": "servicecatalog-appregistry/2020-06-24"
@@ -102,6 +120,9 @@
   "Artifact": {
     "models": "artifact/2018-05-10"
   },
+  "Assurance": {
+    "models": "assurance/2022-07-26"
+  },
   "Athena": {
     "models": "athena/2017-05-18"
   },
@@ -134,6 +155,9 @@
   },
   "Backup": {
     "models": "backup/2018-11-15"
+  },
+  "BackupExternal": {
+    "models": "backup-external/2026-01-01"
   },
   "BackupGateway": {
     "models": "backup-gateway/2021-01-01"
@@ -221,6 +245,9 @@
   },
   "CloudDirectory": {
     "models": "clouddirectory/2017-01-11"
+  },
+  "CloudExtensions": {
+    "models": "cloudextensions/2026-11-29"
   },
   "CloudFormation": {
     "models": "cloudformation/2010-05-15"
@@ -356,8 +383,14 @@
   "ConnectParticipant": {
     "models": "connectparticipant/2018-09-07"
   },
+  "ConnectScheduling": {
+    "models": "connectscheduling/2026-07-16"
+  },
   "ConnectWisdomService": {
     "models": "wisdom/2020-10-19"
+  },
+  "Context": {
+    "models": "context/2022-07-26"
   },
   "Continuum": {
     "models": "continuum/2022-07-26"
@@ -376,6 +409,12 @@
   },
   "CostandUsageReportService": {
     "models": "cur/2017-01-06"
+  },
+  "CredentialBroker": {
+    "models": "credentialbroker/2026-07-01"
+  },
+  "CredentialBrokerControl": {
+    "models": "credentialbroker-control/2026-09-30"
   },
   "CustomerProfiles": {
     "models": "customer-profiles/2020-08-15"
@@ -484,6 +523,9 @@
   },
   "EKSAuth": {
     "models": "eks-auth/2023-11-26"
+  },
+  "ELBProxy": {
+    "models": "elb-proxy/2026-11-20"
   },
   "EMR": {
     "models": "elasticmapreduce/2009-03-31"
@@ -935,6 +977,9 @@
   "Omics": {
     "models": "omics/2022-11-28"
   },
+  "OpenSearchMemory": {
+    "models": "opensearchmemory/2026-08-24"
+  },
   "OpenSearchServerless": {
     "models": "opensearchserverless/2021-11-01"
   },
@@ -956,11 +1001,17 @@
   "PartnerCentralAccount": {
     "models": "partnercentral-account/2025-04-04"
   },
+  "PartnerCentralAnalytics": {
+    "models": "partnercentral-analytics/2018-05-10"
+  },
   "PartnerCentralBenefits": {
     "models": "partnercentral-benefits/2018-05-10"
   },
   "PartnerCentralChannel": {
     "models": "partnercentral-channel/2024-03-18"
+  },
+  "PartnerCentralMarketing": {
+    "models": "partnercentral-marketing/2026-05-31"
   },
   "PartnerCentralRevenueMeasurement": {
     "models": "partnercentral-revenue-measurement/2022-07-26"
@@ -973,6 +1024,9 @@
   },
   "PaymentCryptographyData": {
     "models": "payment-cryptography-data/2022-02-03"
+  },
+  "Payments": {
+    "models": "payments/2026-09-23"
   },
   "PcaConnectorAd": {
     "models": "pca-connector-ad/2018-05-10"
@@ -1219,8 +1273,14 @@
   "SageMakerFeatureStoreRuntime": {
     "models": "sagemaker-featurestore-runtime/2020-07-01"
   },
+  "SageMakerGatewayRuntime": {
+    "models": "sagemaker-gateway-runtime/2026-10-01"
+  },
   "SageMakerGeospatial": {
     "models": "sagemaker-geospatial/2020-05-27"
+  },
+  "SageMakerInferenceRouterRuntime": {
+    "models": "sagemaker-inference-router-runtime/2026-01-01"
   },
   "SageMakerMetrics": {
     "models": "sagemaker-metrics/2022-09-30"

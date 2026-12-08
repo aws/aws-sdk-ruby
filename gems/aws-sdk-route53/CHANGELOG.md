@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.155.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.154.0 (2026-11-20)
+------------------
+
+* Feature - Amazon Route 53 support for advanced hosted zones. Including change guardrails, public dns fallback, change history. Also support for AZAffinityRouting.
+
+1.153.0 (2026-11-19)
+------------------
+
+* Feature - Route 53 Private Endpoint Health Checks support
+
+1.152.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.151.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.150.0 (2026-11-12)
 ------------------
 

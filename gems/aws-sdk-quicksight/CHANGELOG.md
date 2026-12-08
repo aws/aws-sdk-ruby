@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.217.0 (2026-12-04)
+------------------
+
+* Feature - Adds support for new capability configurations.
+
+1.216.0 (2026-11-30)
+------------------
+
+* Feature - This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center
+
+1.215.0 (2026-11-21)
+------------------
+
+* Feature - Quicksight public SDK release for November 20
+
+1.214.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.213.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.212.0 (2026-11-11)
 ------------------
 

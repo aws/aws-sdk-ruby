@@ -482,6 +482,183 @@ module Aws::AgentRegistryControl
 
     # @!group API Operations
 
+    # Associates a registry record in Amazon Web Services Agent Registry
+    # with a publisher and assigns the record a public identifier under the
+    # publisher's verified domain. The registry record must be `APPROVED`,
+    # and the publisher must be `ACTIVE`. A registry record supports only
+    # one publisher association. The new association starts in
+    # `PENDING_APPROVAL`. A curator approves or rejects it by calling
+    # `UpdatePublisherAssociationApprovalStatus`.
+    #
+    # The request fails with `ConflictException` in these cases:
+    #
+    # * The publisher isn't `ACTIVE`. Call `GetPublisher` to check its
+    #   status.
+    #
+    # * The registry record already has an association. To change it, call
+    #   `DisassociatePublisher` first.
+    #
+    # * Another registry record already uses the same public identifier.
+    #   Specify a different `subdomain` or different `categories`.
+    #
+    # To retry safely, repeat the request with the same `clientToken`. A
+    # retry returns the original association instead of failing.
+    #
+    # If the publisher has reached its association quota, the request fails
+    # with `ServiceQuotaExceededException`. You can remove an unused
+    # association or request a quota increase.
+    #
+    # If your account doesn't own the registry record, the request fails
+    # with `AccessDeniedException`. Call the operation from the account that
+    # owns the registry record.
+    #
+    # If a service that the request depends on is temporarily unavailable,
+    # the request fails with `DependencyException`. Retry the request.
+    #
+    # @option params [required, String] :record_arn
+    #   The Amazon Resource Name (ARN) of the registry record to associate
+    #   with the publisher. The registry record must be `APPROVED`.
+    #
+    # @option params [required, String] :publisher_arn
+    #   The Amazon Resource Name (ARN) of the publisher to associate the
+    #   registry record with. The publisher must be `ACTIVE`.
+    #
+    # @option params [String] :subdomain
+    #   An optional Domain Name System (DNS) label to place in front of the
+    #   publisher's domain in the public identifier. For example, `agents`
+    #   with the domain `example.com` produces the authority
+    #   `agents.example.com`. If you omit it, the public identifier uses the
+    #   publisher's domain. The label can contain letters, digits, and
+    #   hyphens, can't start or end with a hyphen, and can be up to 63
+    #   characters long.
+    #
+    # @option params [Array<String>] :categories
+    #   An optional ordered list of categories to include in the public
+    #   identifier, after the domain. You can specify up to 8 categories. Each
+    #   category can be up to 64 characters long and can contain lowercase
+    #   letters, digits, periods (.), underscores (\_), and hyphens (-).
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, the service returns the original
+    #   association instead of creating a new one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::AssociatePublisherResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::AssociatePublisherResponse#record_arn #record_arn} => String
+    #   * {Types::AssociatePublisherResponse#public_identifier #public_identifier} => String
+    #   * {Types::AssociatePublisherResponse#publisher #publisher} => String
+    #   * {Types::AssociatePublisherResponse#status #status} => String
+    #   * {Types::AssociatePublisherResponse#status_reason #status_reason} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_publisher({
+    #     record_arn: "RegistryRecordArn", # required
+    #     publisher_arn: "PublisherIdentifierArn", # required
+    #     subdomain: "Subdomain",
+    #     categories: ["Category"],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.record_arn #=> String
+    #   resp.public_identifier #=> String
+    #   resp.publisher #=> String
+    #   resp.status #=> String, one of "PENDING_APPROVAL", "APPROVED", "REJECTED", "SUSPENDED"
+    #   resp.status_reason #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/AssociatePublisher AWS API Documentation
+    #
+    # @overload associate_publisher(params = {})
+    # @param [Hash] params ({})
+    def associate_publisher(params = {}, options = {})
+      req = build_request(:associate_publisher, params)
+      req.send_request(options)
+    end
+
+    # Creates a publisher for a domain that you control. With a publisher,
+    # you can assign public identifiers under your domain to registry
+    # records. The publisher starts in `ACTION_REQUIRED` and becomes
+    # `ACTIVE` after you complete the `domainChallenge` in the response.
+    #
+    # Your account can have one publisher for each domain. Creating a second
+    # publisher for the same domain fails with `ConflictException`, unless
+    # the request repeats the original `clientToken`, which returns the
+    # existing publisher. The request also fails with `ConflictException` if
+    # another account has already verified the domain. If your account has
+    # reached its publisher quota, the request fails with
+    # `ServiceQuotaExceededException`. You can delete an unused publisher or
+    # request a quota increase.
+    #
+    # @option params [required, Types::Identifier] :value
+    #   The domain that the publisher represents.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   The tags to attach to the publisher. Each tag is a key-value pair. You
+    #   can attach up to 50 tags.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If you retry a request
+    #   with the same client token, the service returns the existing publisher
+    #   instead of creating a new one.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::CreatePublisherResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreatePublisherResponse#value #value} => Types::Identifier
+    #   * {Types::CreatePublisherResponse#identifier_type #identifier_type} => String
+    #   * {Types::CreatePublisherResponse#status #status} => String
+    #   * {Types::CreatePublisherResponse#status_reason #status_reason} => String
+    #   * {Types::CreatePublisherResponse#domain_challenge #domain_challenge} => Types::DomainChallenge
+    #   * {Types::CreatePublisherResponse#tags #tags} => Hash&lt;String,String&gt;
+    #   * {Types::CreatePublisherResponse#created_at #created_at} => Time
+    #   * {Types::CreatePublisherResponse#updated_at #updated_at} => Time
+    #   * {Types::CreatePublisherResponse#publisher_arn #publisher_arn} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_publisher({
+    #     value: { # required
+    #       domain: "DomainName",
+    #     },
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.value.domain #=> String
+    #   resp.identifier_type #=> String, one of "DOMAIN"
+    #   resp.status #=> String, one of "ACTION_REQUIRED", "ACTIVE", "FAILED", "SUSPENDED", "DELETING"
+    #   resp.status_reason #=> String
+    #   resp.domain_challenge.record_name #=> String
+    #   resp.domain_challenge.record_value #=> String
+    #   resp.tags #=> Hash
+    #   resp.tags["TagKey"] #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #   resp.publisher_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/CreatePublisher AWS API Documentation
+    #
+    # @overload create_publisher(params = {})
+    # @param [Hash] params ({})
+    def create_publisher(params = {}, options = {})
+      req = build_request(:create_publisher, params)
+      req.send_request(options)
+    end
+
     # Creates a new registry, a catalog that organizes registry records and
     # defines their discovery authorization and record approval behavior.
     # Creation is asynchronous: the registry begins in the CREATING status
@@ -529,6 +706,13 @@ module Aws::AgentRegistryControl
     #   discovered according to the configuration. Omit this field for
     #   registries whose records are managed exclusively through the Agent
     #   Registry Control API.
+    #
+    # @option params [String] :record_visibility_configuration
+    #   The registry's record visibility configuration, as a stringified JSON
+    #   object. It controls which records each caller can discover. To use
+    #   this field, you must also have the
+    #   `agent-registry:PutRecordVisibilityConfiguration` permission on
+    #   `registry/*`.
     #
     # @return [Types::CreateRegistryResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -612,15 +796,16 @@ module Aws::AgentRegistryControl
     #       default_schema: "CustomMetadataSchemaDefinition",
     #       record_type_schema_overrides: [
     #         {
-    #           record_type: "MCP", # required, accepts MCP, AGENT, CUSTOM, SKILL, GATEWAY
+    #           record_type: "MCP", # required, accepts MCP, AGENT, CUSTOM, SKILL, GATEWAY, WEB_BOT
     #           schema: "CustomMetadataSchemaDefinition", # required
     #         },
     #       ],
     #     },
     #     auto_detection_configuration: {
-    #       scope: "ORGANIZATION", # required, accepts ORGANIZATION
+    #       scope: "ORGANIZATION", # required, accepts ORGANIZATION, ACCOUNT
     #       enabled: false, # required
     #     },
+    #     record_visibility_configuration: "RecordVisibilityConfigurationDocument",
     #   })
     #
     # @example Response structure
@@ -638,8 +823,13 @@ module Aws::AgentRegistryControl
 
     # Creates a registry record within a registry. A registry record
     # describes a discoverable resource, such as an MCP server, an agent, an
-    # agent skill, or a custom resource. Creation is asynchronous: the
-    # record is returned with the CREATING status while it is processed.
+    # agent skill, or a custom resource. For an agent skill, you can upload
+    # a skill package in `artifact`, or synchronize the skill from an Amazon
+    # S3 or GitHub source. Creation is asynchronous: the operation returns
+    # the record with the `CREATING` status while the registry processes it.
+    # If a GitHub user must first authorize access to the source, the
+    # operation returns the record with the `CREATE_PENDING_AUTH` status
+    # instead.
     #
     # @option params [required, String] :registry_id
     #   The identifier of the registry in which to create the record (ARN or
@@ -658,8 +848,15 @@ module Aws::AgentRegistryControl
     #   The type of the registry record, which determines the descriptor
     #   format
     #
-    # @option params [required, Types::Descriptors] :descriptors
+    # @option params [Types::Descriptors] :descriptors
     #   The typed descriptor content for the registry record
+    #
+    # @option params [Types::RegistryRecordArtifactUpload] :artifact
+    #   The skill package to store with the record, for a record of type
+    #   `SKILL` with an `agentSkillsDefinition` descriptor. The registry
+    #   validates the package after the operation returns and sets
+    #   `skillMd.data` from the package's SKILL.md. A request that uploads a
+    #   package can't also set a skill source or send new `skillMd.data`.
     #
     # @option params [String] :record_version
     #   The version of the registry record
@@ -692,6 +889,7 @@ module Aws::AgentRegistryControl
     #
     #   * {Types::CreateRegistryRecordResponse#record_arn #record_arn} => String
     #   * {Types::CreateRegistryRecordResponse#status #status} => String
+    #   * {Types::CreateRegistryRecordResponse#authorization_data #authorization_data} => Types::AuthorizationData
     #
     # @example Request syntax with placeholder values
     #
@@ -700,8 +898,8 @@ module Aws::AgentRegistryControl
     #     name: "RegistryRecordName", # required
     #     display_name: "RegistryRecordDisplayName",
     #     description: "Description",
-    #     record_type: "MCP", # required, accepts MCP, AGENT, CUSTOM, SKILL, GATEWAY
-    #     descriptors: { # required
+    #     record_type: "MCP", # required, accepts MCP, AGENT, CUSTOM, SKILL, GATEWAY, WEB_BOT
+    #     descriptors: {
     #       mcp_server: {
     #         data: "DescriptorData",
     #         data_schema_version: "DataSchemaVersion",
@@ -720,11 +918,12 @@ module Aws::AgentRegistryControl
     #                 credential_provider: { # required
     #                   oauth_credential_provider: {
     #                     provider_arn: "CredentialProviderArn", # required
-    #                     grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS
+    #                     grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
     #                     scopes: ["String"],
     #                     custom_parameters: {
     #                       "String" => "String",
     #                     },
+    #                     return_url: "OAuthReturnUrl",
     #                   },
     #                   iam_credential_provider: {
     #                     role_arn: "IamRoleArn",
@@ -749,11 +948,12 @@ module Aws::AgentRegistryControl
     #                 credential_provider: { # required
     #                   oauth_credential_provider: {
     #                     provider_arn: "CredentialProviderArn", # required
-    #                     grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS
+    #                     grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
     #                     scopes: ["String"],
     #                     custom_parameters: {
     #                       "String" => "String",
     #                     },
+    #                     return_url: "OAuthReturnUrl",
     #                   },
     #                   iam_credential_provider: {
     #                     role_arn: "IamRoleArn",
@@ -782,11 +982,12 @@ module Aws::AgentRegistryControl
     #                     credential_provider: { # required
     #                       oauth_credential_provider: {
     #                         provider_arn: "CredentialProviderArn", # required
-    #                         grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS
+    #                         grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
     #                         scopes: ["String"],
     #                         custom_parameters: {
     #                           "String" => "String",
     #                         },
+    #                         return_url: "OAuthReturnUrl",
     #                       },
     #                       iam_credential_provider: {
     #                         role_arn: "IamRoleArn",
@@ -797,6 +998,40 @@ module Aws::AgentRegistryControl
     #                   },
     #                 ],
     #               },
+    #             },
+    #           },
+    #           skill_package: {
+    #             source: {
+    #               from_url: {
+    #                 url: "DescriptorSourceUrl", # required
+    #                 credential_provider_configurations: [
+    #                   {
+    #                     credential_provider_type: "OAUTH", # required, accepts OAUTH, IAM
+    #                     credential_provider: { # required
+    #                       oauth_credential_provider: {
+    #                         provider_arn: "CredentialProviderArn", # required
+    #                         grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
+    #                         scopes: ["String"],
+    #                         custom_parameters: {
+    #                           "String" => "String",
+    #                         },
+    #                         return_url: "OAuthReturnUrl",
+    #                       },
+    #                       iam_credential_provider: {
+    #                         role_arn: "IamRoleArn",
+    #                         service: "IamSigningServiceName",
+    #                         region: "IamSigningRegion",
+    #                       },
+    #                     },
+    #                   },
+    #                 ],
+    #               },
+    #             },
+    #           },
+    #           repository_provider: "GITHUB", # accepts GITHUB
+    #           source_configuration: {
+    #             s3: {
+    #               bucket_owner_account_id: "S3BucketOwnerAccountId",
     #             },
     #           },
     #         },
@@ -814,11 +1049,12 @@ module Aws::AgentRegistryControl
     #                 credential_provider: { # required
     #                   oauth_credential_provider: {
     #                     provider_arn: "CredentialProviderArn", # required
-    #                     grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS
+    #                     grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
     #                     scopes: ["String"],
     #                     custom_parameters: {
     #                       "String" => "String",
     #                     },
+    #                     return_url: "OAuthReturnUrl",
     #                   },
     #                   iam_credential_provider: {
     #                     role_arn: "IamRoleArn",
@@ -841,11 +1077,12 @@ module Aws::AgentRegistryControl
     #                 credential_provider: { # required
     #                   oauth_credential_provider: {
     #                     provider_arn: "CredentialProviderArn", # required
-    #                     grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS
+    #                     grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
     #                     scopes: ["String"],
     #                     custom_parameters: {
     #                       "String" => "String",
     #                     },
+    #                     return_url: "OAuthReturnUrl",
     #                   },
     #                   iam_credential_provider: {
     #                     role_arn: "IamRoleArn",
@@ -858,6 +1095,43 @@ module Aws::AgentRegistryControl
     #           },
     #         },
     #       },
+    #       signature_agent_card: {
+    #         data: "DescriptorData",
+    #         data_schema_version: "DataSchemaVersion",
+    #         source: {
+    #           from_url: {
+    #             url: "DescriptorSourceUrl", # required
+    #             credential_provider_configurations: [
+    #               {
+    #                 credential_provider_type: "OAUTH", # required, accepts OAUTH, IAM
+    #                 credential_provider: { # required
+    #                   oauth_credential_provider: {
+    #                     provider_arn: "CredentialProviderArn", # required
+    #                     grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
+    #                     scopes: ["String"],
+    #                     custom_parameters: {
+    #                       "String" => "String",
+    #                     },
+    #                     return_url: "OAuthReturnUrl",
+    #                   },
+    #                   iam_credential_provider: {
+    #                     role_arn: "IamRoleArn",
+    #                     service: "IamSigningServiceName",
+    #                     region: "IamSigningRegion",
+    #                   },
+    #                 },
+    #               },
+    #             ],
+    #           },
+    #         },
+    #         additional_data: {
+    #           category: "advertising", # accepts advertising, archiver, content_fetcher, email_client, http_library, link_checker, miscellaneous, monitoring, page_preview, scraping_framework, search_engine, security, seo, social_media, ai_training, ai_search, ai_assistant, ai_content_optimization
+    #         },
+    #       },
+    #     },
+    #     artifact: {
+    #       content: "data", # required
+    #       sha256: "Sha256Hash",
     #     },
     #     record_version: "RegistryRecordVersion",
     #     client_token: "ClientToken",
@@ -865,7 +1139,7 @@ module Aws::AgentRegistryControl
     #       {
     #         relation: "DETECTED_FROM", # required, accepts DETECTED_FROM
     #         source_id: "SourceId", # required
-    #         source_type: "AWS::BedrockAgentCore::Runtime", # accepts AWS::BedrockAgentCore::Runtime, AWS::BedrockAgentCore::Gateway
+    #         source_type: "AWS::BedrockAgentCore::Runtime", # accepts AWS::BedrockAgentCore::Runtime, AWS::BedrockAgentCore::Gateway, AWS::QuickSight::Agent, AWS::DevOpsAgent::AgentSpace, AWS::EKS::Deployment
     #         source_details: {
     #           agentcore_runtime: {
     #             protocol_configuration: {
@@ -930,6 +1204,7 @@ module Aws::AgentRegistryControl
     #             workload_identity_details: {
     #               workload_identity_arn: "WorkloadIdentityDetailsWorkloadIdentityArnString", # required
     #             },
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #           },
     #           agentcore_gateway: {
     #             protocol_type: "MCP", # accepts MCP
@@ -993,6 +1268,23 @@ module Aws::AgentRegistryControl
     #             workload_identity_details: {
     #               workload_identity_arn: "WorkloadIdentityDetailsWorkloadIdentityArnString", # required
     #             },
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
+    #           },
+    #           quick_agent: {
+    #             created_at: Time.now,
+    #             updated_at: Time.now,
+    #           },
+    #           devops_agent_agent_space: {
+    #             created_at: Time.now,
+    #             updated_at: Time.now,
+    #           },
+    #           eks_deployment: {
+    #             cluster_arn: "EksClusterArn", # required
+    #             namespace: "KubernetesNamespace", # required
+    #             deployment_name: "KubernetesObjectName", # required
+    #             service_account_name: "KubernetesObjectName",
+    #             workload_type: "KubernetesLabelValue", # required
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #           },
     #         },
     #       },
@@ -1007,7 +1299,11 @@ module Aws::AgentRegistryControl
     # @example Response structure
     #
     #   resp.record_arn #=> String
-    #   resp.status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED"
+    #   resp.status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "CREATE_PENDING_AUTH", "UPDATE_PENDING_AUTH"
+    #   resp.authorization_data.oauth2.authorization_url #=> String
+    #   resp.authorization_data.oauth2.user_id #=> String
+    #   resp.authorization_data.oauth2.authorization_attempt_id #=> String
+    #   resp.authorization_data.oauth2.expires_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/CreateRegistryRecord AWS API Documentation
     #
@@ -1015,6 +1311,36 @@ module Aws::AgentRegistryControl
     # @param [Hash] params ({})
     def create_registry_record(params = {}, options = {})
       req = build_request(:create_registry_record, params)
+      req.send_request(options)
+    end
+
+    # Deletes a publisher. You can't delete a publisher that has registry
+    # record associations. Call `DisassociatePublisher` for each associated
+    # registry record first. The request fails with `ConflictException`
+    # while the publisher has associations or while another delete of the
+    # publisher is in progress. Association removals can take a few seconds
+    # to take effect, so a delete that follows a disassociation can briefly
+    # fail with `ConflictException`. Retry after a short wait. If the
+    # publisher ARN is in your account and the publisher doesn't exist, the
+    # request fails with `ResourceNotFoundException`.
+    #
+    # @option params [required, String] :publisher_arn
+    #   The Amazon Resource Name (ARN) of the publisher to delete.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_publisher({
+    #     publisher_arn: "PublisherIdentifierArn", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/DeletePublisher AWS API Documentation
+    #
+    # @overload delete_publisher(params = {})
+    # @param [Hash] params ({})
+    def delete_publisher(params = {}, options = {})
+      req = build_request(:delete_publisher, params)
       req.send_request(options)
     end
 
@@ -1073,6 +1399,81 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
+    # Removes the publisher association from a registry record and releases
+    # the record's public identifier. Disassociating a registry record that
+    # has no association succeeds. If another account created the
+    # association, the request fails with `AccessDeniedException`.
+    #
+    # @option params [required, String] :record_arn
+    #   The Amazon Resource Name (ARN) of the registry record to disassociate
+    #   from its publisher.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disassociate_publisher({
+    #     record_arn: "RegistryRecordArn", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/DisassociatePublisher AWS API Documentation
+    #
+    # @overload disassociate_publisher(params = {})
+    # @param [Hash] params ({})
+    def disassociate_publisher(params = {}, options = {})
+      req = build_request(:disassociate_publisher, params)
+      req.send_request(options)
+    end
+
+    # Gets a publisher, including its domain verification status and the
+    # Domain Name System (DNS) challenge for its domain. If the publisher
+    # ARN is in your account and the publisher doesn't exist, the request
+    # fails with `ResourceNotFoundException`.
+    #
+    # @option params [required, String] :publisher_arn
+    #   The Amazon Resource Name (ARN) of the publisher to get.
+    #
+    # @return [Types::Publisher] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::Publisher#value #value} => Types::Identifier
+    #   * {Types::Publisher#identifier_type #identifier_type} => String
+    #   * {Types::Publisher#status #status} => String
+    #   * {Types::Publisher#status_reason #status_reason} => String
+    #   * {Types::Publisher#domain_challenge #domain_challenge} => Types::DomainChallenge
+    #   * {Types::Publisher#tags #tags} => Hash&lt;String,String&gt;
+    #   * {Types::Publisher#created_at #created_at} => Time
+    #   * {Types::Publisher#updated_at #updated_at} => Time
+    #   * {Types::Publisher#publisher_arn #publisher_arn} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_publisher({
+    #     publisher_arn: "PublisherIdentifierArn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.value.domain #=> String
+    #   resp.identifier_type #=> String, one of "DOMAIN"
+    #   resp.status #=> String, one of "ACTION_REQUIRED", "ACTIVE", "FAILED", "SUSPENDED", "DELETING"
+    #   resp.status_reason #=> String
+    #   resp.domain_challenge.record_name #=> String
+    #   resp.domain_challenge.record_value #=> String
+    #   resp.tags #=> Hash
+    #   resp.tags["TagKey"] #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #   resp.publisher_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/GetPublisher AWS API Documentation
+    #
+    # @overload get_publisher(params = {})
+    # @param [Hash] params ({})
+    def get_publisher(params = {}, options = {})
+      req = build_request(:get_publisher, params)
+      req.send_request(options)
+    end
+
     # Gets a registry by identifier (ARN or ID)
     #
     # @option params [required, String] :registry_id
@@ -1091,6 +1492,7 @@ module Aws::AgentRegistryControl
     #   * {Types::GetRegistryResponse#status #status} => String
     #   * {Types::GetRegistryResponse#status_reason #status_reason} => String
     #   * {Types::GetRegistryResponse#auto_detection #auto_detection} => Types::AutoDetection
+    #   * {Types::GetRegistryResponse#record_visibility_configuration_state #record_visibility_configuration_state} => Types::RecordVisibilityConfigurationState
     #   * {Types::GetRegistryResponse#created_at #created_at} => Time
     #   * {Types::GetRegistryResponse#updated_at #updated_at} => Time
     #
@@ -1148,14 +1550,18 @@ module Aws::AgentRegistryControl
     #   resp.approval_configuration.auto_approval_rules[0] #=> String, one of "APPROVE_ALL"
     #   resp.custom_metadata_schema_configuration.default_schema #=> String
     #   resp.custom_metadata_schema_configuration.record_type_schema_overrides #=> Array
-    #   resp.custom_metadata_schema_configuration.record_type_schema_overrides[0].record_type #=> String, one of "MCP", "AGENT", "CUSTOM", "SKILL", "GATEWAY"
+    #   resp.custom_metadata_schema_configuration.record_type_schema_overrides[0].record_type #=> String, one of "MCP", "AGENT", "CUSTOM", "SKILL", "GATEWAY", "WEB_BOT"
     #   resp.custom_metadata_schema_configuration.record_type_schema_overrides[0].schema #=> String
     #   resp.status #=> String, one of "CREATING", "READY", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "DELETING", "DELETE_FAILED"
     #   resp.status_reason #=> String
-    #   resp.auto_detection.configuration.scope #=> String, one of "ORGANIZATION"
+    #   resp.auto_detection.configuration.scope #=> String, one of "ORGANIZATION", "ACCOUNT"
     #   resp.auto_detection.configuration.enabled #=> Boolean
     #   resp.auto_detection.status #=> String, one of "ACTIVE", "INACTIVE"
     #   resp.auto_detection.status_reason #=> String
+    #   resp.record_visibility_configuration_state.current.document #=> String
+    #   resp.record_visibility_configuration_state.current.revision #=> String
+    #   resp.record_visibility_configuration_state.pending.change #=> String, one of "PUT", "DELETE"
+    #   resp.record_visibility_configuration_state.pending.document #=> String
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
     #
@@ -1173,7 +1579,11 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
-    # Retrieves the details of a registry record
+    # Retrieves the details of a registry record. The response describes the
+    # record's latest revision, including a revision that isn't approved
+    # yet. For a skill record, the operation also returns the skill package
+    # in `artifact` and the source that the registry last synchronized the
+    # skill from in `synchronizedSource`.
     #
     # @option params [required, String] :registry_id
     #   The identifier of the registry containing the record (ARN or ID)
@@ -1201,6 +1611,13 @@ module Aws::AgentRegistryControl
     #   * {Types::GetRegistryRecordResponse#created_by #created_by} => String
     #   * {Types::GetRegistryRecordResponse#custom_metadata #custom_metadata} => Hash,Array,String,Numeric,Boolean
     #   * {Types::GetRegistryRecordResponse#custom_metadata_schema_compliance_status #custom_metadata_schema_compliance_status} => String
+    #   * {Types::GetRegistryRecordResponse#quarantine_status #quarantine_status} => String
+    #   * {Types::GetRegistryRecordResponse#quarantined_by #quarantined_by} => String
+    #   * {Types::GetRegistryRecordResponse#quarantined_at #quarantined_at} => Time
+    #   * {Types::GetRegistryRecordResponse#quarantine_reason #quarantine_reason} => String
+    #   * {Types::GetRegistryRecordResponse#publisher_association #publisher_association} => Types::RegistryRecordPublisherAssociation
+    #   * {Types::GetRegistryRecordResponse#artifact #artifact} => Types::RegistryRecordArtifactDownload
+    #   * {Types::GetRegistryRecordResponse#synchronized_source #synchronized_source} => Types::RegistryRecordSynchronizedSource
     #
     # @example Request syntax with placeholder values
     #
@@ -1217,7 +1634,7 @@ module Aws::AgentRegistryControl
     #   resp.name #=> String
     #   resp.display_name #=> String
     #   resp.description #=> String
-    #   resp.record_type #=> String, one of "MCP", "AGENT", "CUSTOM", "SKILL", "GATEWAY"
+    #   resp.record_type #=> String, one of "MCP", "AGENT", "CUSTOM", "SKILL", "GATEWAY", "WEB_BOT"
     #   resp.descriptors.mcp_server.data #=> String
     #   resp.descriptors.mcp_server.data_schema_version #=> String
     #   resp.descriptors.mcp_server.additional_data.tools.data #=> String
@@ -1226,11 +1643,12 @@ module Aws::AgentRegistryControl
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations #=> Array
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
-    #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS"
+    #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
@@ -1240,11 +1658,12 @@ module Aws::AgentRegistryControl
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations #=> Array
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
-    #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS"
+    #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
@@ -1256,24 +1675,41 @@ module Aws::AgentRegistryControl
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations #=> Array
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
-    #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS"
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.url #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations #=> Array
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.repository_provider #=> String, one of "GITHUB"
+    #   resp.descriptors.agent_skills_definition.additional_data.source_configuration.s3.bucket_owner_account_id #=> String
     #   resp.descriptors.custom.data #=> String
     #   resp.descriptors.http.source.from_url.url #=> String
     #   resp.descriptors.http.source.from_url.credential_provider_configurations #=> Array
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
-    #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS"
+    #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
@@ -1281,23 +1717,40 @@ module Aws::AgentRegistryControl
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations #=> Array
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
-    #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS"
+    #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.descriptors.signature_agent_card.data #=> String
+    #   resp.descriptors.signature_agent_card.data_schema_version #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.url #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations #=> Array
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.descriptors.signature_agent_card.additional_data.category #=> String, one of "advertising", "archiver", "content_fetcher", "email_client", "http_library", "link_checker", "miscellaneous", "monitoring", "page_preview", "scraping_framework", "search_engine", "security", "seo", "social_media", "ai_training", "ai_search", "ai_assistant", "ai_content_optimization"
     #   resp.record_version #=> String
-    #   resp.status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED"
+    #   resp.status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "CREATE_PENDING_AUTH", "UPDATE_PENDING_AUTH"
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
     #   resp.status_reason #=> String
     #   resp.provenance #=> Array
     #   resp.provenance[0].relation #=> String, one of "DETECTED_FROM"
     #   resp.provenance[0].source_id #=> String
-    #   resp.provenance[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway"
+    #   resp.provenance[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway", "AWS::QuickSight::Agent", "AWS::DevOpsAgent::AgentSpace", "AWS::EKS::Deployment"
     #   resp.provenance[0].source_details.agentcore_runtime.protocol_configuration.server_protocol #=> String, one of "HTTP", "A2A", "MCP", "AGUI"
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.allowed_audience #=> Array
@@ -1336,6 +1789,7 @@ module Aws::AgentRegistryControl
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.tags["TagKey"] #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.routing_domain #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.workload_identity_details.workload_identity_arn #=> String
+    #   resp.provenance[0].source_details.agentcore_runtime.workload_identity_template_arn #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.protocol_type #=> String, one of "MCP"
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_type #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
@@ -1375,9 +1829,37 @@ module Aws::AgentRegistryControl
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.tags["TagKey"] #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.routing_domain #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.workload_identity_details.workload_identity_arn #=> String
+    #   resp.provenance[0].source_details.agentcore_gateway.workload_identity_template_arn #=> String
+    #   resp.provenance[0].source_details.quick_agent.created_at #=> Time
+    #   resp.provenance[0].source_details.quick_agent.updated_at #=> Time
+    #   resp.provenance[0].source_details.devops_agent_agent_space.created_at #=> Time
+    #   resp.provenance[0].source_details.devops_agent_agent_space.updated_at #=> Time
+    #   resp.provenance[0].source_details.eks_deployment.cluster_arn #=> String
+    #   resp.provenance[0].source_details.eks_deployment.namespace #=> String
+    #   resp.provenance[0].source_details.eks_deployment.deployment_name #=> String
+    #   resp.provenance[0].source_details.eks_deployment.service_account_name #=> String
+    #   resp.provenance[0].source_details.eks_deployment.workload_type #=> String
+    #   resp.provenance[0].source_details.eks_deployment.workload_identity_template_arn #=> String
     #   resp.created_by_auto_detection #=> Boolean
     #   resp.created_by #=> String
     #   resp.custom_metadata_schema_compliance_status #=> String, one of "COMPLIANT", "NON_COMPLIANT"
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
+    #   resp.quarantined_by #=> String
+    #   resp.quarantined_at #=> Time
+    #   resp.quarantine_reason #=> String
+    #   resp.publisher_association.public_identifier #=> String
+    #   resp.publisher_association.publisher_arn #=> String
+    #   resp.publisher_association.status #=> String, one of "PENDING_APPROVAL", "APPROVED", "REJECTED", "SUSPENDED"
+    #   resp.publisher_association.status_reason #=> String
+    #   resp.artifact.sha256 #=> String
+    #   resp.artifact.download_url #=> String
+    #   resp.synchronized_source.s3.url #=> String
+    #   resp.synchronized_source.s3.synchronized_at #=> Time
+    #   resp.synchronized_source.s3.version_id #=> String
+    #   resp.synchronized_source.s3.e_tag #=> String
+    #   resp.synchronized_source.git_hub.url #=> String
+    #   resp.synchronized_source.git_hub.synchronized_at #=> Time
+    #   resp.synchronized_source.git_hub.commit_id #=> String
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -1390,6 +1872,103 @@ module Aws::AgentRegistryControl
     # @param [Hash] params ({})
     def get_registry_record(params = {}, options = {})
       req = build_request(:get_registry_record, params)
+      req.send_request(options)
+    end
+
+    # Lists the registry record associations that your account created.
+    # Specify `publisherArn` to list only the associations for that
+    # publisher, or omit it to list associations across all of your
+    # publishers. Results are eventually consistent, so an association that
+    # you just created or removed can take a few seconds to appear in or
+    # disappear from the list.
+    #
+    # @option params [String] :publisher_arn
+    #   The Amazon Resource Name (ARN) of a publisher. If you specify it, only
+    #   the associations for this publisher are returned.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return in a single call.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results. Use the value returned in the
+    #   previous response.
+    #
+    # @return [Types::ListPublisherAssociationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListPublisherAssociationsResponse#items #items} => Array&lt;Types::PublisherAssociation&gt;
+    #   * {Types::ListPublisherAssociationsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_publisher_associations({
+    #     publisher_arn: "PublisherIdentifierArn",
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].record_arn #=> String
+    #   resp.items[0].public_identifier #=> String
+    #   resp.items[0].publisher #=> String
+    #   resp.items[0].status #=> String, one of "PENDING_APPROVAL", "APPROVED", "REJECTED", "SUSPENDED"
+    #   resp.items[0].status_reason #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListPublisherAssociations AWS API Documentation
+    #
+    # @overload list_publisher_associations(params = {})
+    # @param [Hash] params ({})
+    def list_publisher_associations(params = {}, options = {})
+      req = build_request(:list_publisher_associations, params)
+      req.send_request(options)
+    end
+
+    # Lists the publishers that your account owns, followed by the `ACTIVE`
+    # publishers that are shared with your account.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return in a single call.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results. Use the value returned in the
+    #   previous response.
+    #
+    # @return [Types::ListPublishersResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListPublishersResponse#items #items} => Array&lt;Types::PublisherSummary&gt;
+    #   * {Types::ListPublishersResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_publishers({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].value.domain #=> String
+    #   resp.items[0].identifier_type #=> String, one of "DOMAIN"
+    #   resp.items[0].status #=> String, one of "ACTION_REQUIRED", "ACTIVE", "FAILED", "SUSPENDED", "DELETING"
+    #   resp.items[0].created_at #=> Time
+    #   resp.items[0].publisher_arn #=> String
+    #   resp.items[0].association_count #=> Integer
+    #   resp.items[0].pending_association_approval_count #=> Integer
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListPublishers AWS API Documentation
+    #
+    # @overload list_publishers(params = {})
+    # @param [Hash] params ({})
+    def list_publishers(params = {}, options = {})
+      req = build_request(:list_publishers, params)
       req.send_request(options)
     end
 
@@ -1471,7 +2050,7 @@ module Aws::AgentRegistryControl
     #   resp.registries[0].discovery_configuration.authorizer_type #=> String, one of "CUSTOM_JWT", "AWS_IAM"
     #   resp.registries[0].status #=> String, one of "CREATING", "READY", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "DELETING", "DELETE_FAILED"
     #   resp.registries[0].status_reason #=> String
-    #   resp.registries[0].auto_detection.configuration.scope #=> String, one of "ORGANIZATION"
+    #   resp.registries[0].auto_detection.configuration.scope #=> String, one of "ORGANIZATION", "ACCOUNT"
     #   resp.registries[0].auto_detection.configuration.enabled #=> Boolean
     #   resp.registries[0].auto_detection.status #=> String, one of "ACTIVE", "INACTIVE"
     #   resp.registries[0].auto_detection.status_reason #=> String
@@ -1533,9 +2112,9 @@ module Aws::AgentRegistryControl
     #   resp.registry_records[0].name #=> String
     #   resp.registry_records[0].display_name #=> String
     #   resp.registry_records[0].description #=> String
-    #   resp.registry_records[0].record_type #=> String, one of "MCP", "AGENT", "CUSTOM", "SKILL", "GATEWAY"
+    #   resp.registry_records[0].record_type #=> String, one of "MCP", "AGENT", "CUSTOM", "SKILL", "GATEWAY", "WEB_BOT"
     #   resp.registry_records[0].record_version #=> String
-    #   resp.registry_records[0].status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED"
+    #   resp.registry_records[0].status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "CREATE_PENDING_AUTH", "UPDATE_PENDING_AUTH"
     #   resp.registry_records[0].created_at #=> Time
     #   resp.registry_records[0].updated_at #=> Time
     #   resp.registry_records[0].created_by_auto_detection #=> Boolean
@@ -1543,8 +2122,13 @@ module Aws::AgentRegistryControl
     #   resp.registry_records[0].provenance_summary_list #=> Array
     #   resp.registry_records[0].provenance_summary_list[0].relation #=> String, one of "DETECTED_FROM"
     #   resp.registry_records[0].provenance_summary_list[0].source_id #=> String
-    #   resp.registry_records[0].provenance_summary_list[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway"
+    #   resp.registry_records[0].provenance_summary_list[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway", "AWS::QuickSight::Agent", "AWS::DevOpsAgent::AgentSpace", "AWS::EKS::Deployment"
+    #   resp.registry_records[0].publisher_association.public_identifier #=> String
+    #   resp.registry_records[0].publisher_association.publisher_arn #=> String
+    #   resp.registry_records[0].publisher_association.status #=> String, one of "PENDING_APPROVAL", "APPROVED", "REJECTED", "SUSPENDED"
+    #   resp.registry_records[0].publisher_association.status_reason #=> String
     #   resp.registry_records[0].custom_metadata_schema_compliance_status #=> String, one of "COMPLIANT", "NON_COMPLIANT"
+    #   resp.registry_records[0].quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ListRegistryRecords AWS API Documentation
@@ -1588,6 +2172,63 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
+    # Quarantines the workload that a registry record describes. The service
+    # denies invocations of the workload and stops its active sessions. The
+    # operation is asynchronous, so call `GetRegistryRecord` to check the
+    # quarantine status.
+    #
+    # @option params [required, String] :registry_id
+    #   The identifier of the registry. You can specify:
+    #
+    #   * The registry ARN.
+    #
+    #   * The registry ID.
+    #
+    # @option params [required, String] :record_id
+    #   The identifier of the registry record. You can specify:
+    #
+    #   * The registry record ARN.
+    #
+    #   * The registry record ID.
+    #
+    # @option params [required, String] :reason
+    #   The reason for quarantining the workload.
+    #
+    # @return [Types::QuarantineRegisteredWorkloadResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::QuarantineRegisteredWorkloadResponse#registry_arn #registry_arn} => String
+    #   * {Types::QuarantineRegisteredWorkloadResponse#record_arn #record_arn} => String
+    #   * {Types::QuarantineRegisteredWorkloadResponse#record_id #record_id} => String
+    #   * {Types::QuarantineRegisteredWorkloadResponse#quarantine_status #quarantine_status} => String
+    #   * {Types::QuarantineRegisteredWorkloadResponse#reason #reason} => String
+    #   * {Types::QuarantineRegisteredWorkloadResponse#quarantine_requested_at #quarantine_requested_at} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.quarantine_registered_workload({
+    #     registry_id: "RegistryIdentifier", # required
+    #     record_id: "RecordIdentifier", # required
+    #     reason: "QuarantineActionReason", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.registry_arn #=> String
+    #   resp.record_arn #=> String
+    #   resp.record_id #=> String
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
+    #   resp.reason #=> String
+    #   resp.quarantine_requested_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/QuarantineRegisteredWorkload AWS API Documentation
+    #
+    # @overload quarantine_registered_workload(params = {})
+    # @param [Hash] params ({})
+    def quarantine_registered_workload(params = {}, options = {})
+      req = build_request(:quarantine_registered_workload, params)
+      req.send_request(options)
+    end
+
     # Submits a DRAFT registry record for approval, moving it into the
     # registry's approval workflow. Depending on the registry's approval
     # configuration, the record is either auto-approved or set to
@@ -1620,7 +2261,7 @@ module Aws::AgentRegistryControl
     #   resp.registry_arn #=> String
     #   resp.record_arn #=> String
     #   resp.record_id #=> String
-    #   resp.status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED"
+    #   resp.status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "CREATE_PENDING_AUTH", "UPDATE_PENDING_AUTH"
     #   resp.updated_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/SubmitRegistryRecordForApproval AWS API Documentation
@@ -1666,6 +2307,56 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
+    # Lifts the quarantine on the workload that a registry record describes.
+    # You can call this operation from any registry that has auto-detection
+    # enabled and whose auto-detected record comes from the quarantined
+    # workload. This operation is asynchronous. Call `GetRegistryRecord` to
+    # confirm that the record no longer has a quarantine status.
+    #
+    # @option params [required, String] :registry_id
+    #   The identifier of the registry. You can specify:
+    #
+    #   * The registry ARN.
+    #
+    #   * The registry ID.
+    #
+    # @option params [required, String] :record_id
+    #   The identifier of the registry record. You can specify:
+    #
+    #   * The registry record ARN.
+    #
+    #   * The registry record ID.
+    #
+    # @return [Types::UnquarantineRegisteredWorkloadResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UnquarantineRegisteredWorkloadResponse#registry_arn #registry_arn} => String
+    #   * {Types::UnquarantineRegisteredWorkloadResponse#record_arn #record_arn} => String
+    #   * {Types::UnquarantineRegisteredWorkloadResponse#record_id #record_id} => String
+    #   * {Types::UnquarantineRegisteredWorkloadResponse#quarantine_status #quarantine_status} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.unquarantine_registered_workload({
+    #     registry_id: "RegistryIdentifier", # required
+    #     record_id: "RecordIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.registry_arn #=> String
+    #   resp.record_arn #=> String
+    #   resp.record_id #=> String
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UnquarantineRegisteredWorkload AWS API Documentation
+    #
+    # @overload unquarantine_registered_workload(params = {})
+    # @param [Hash] params ({})
+    def unquarantine_registered_workload(params = {}, options = {})
+      req = build_request(:unquarantine_registered_workload, params)
+      req.send_request(options)
+    end
+
     # Removes one or more tags from the specified Amazon Web Services Agent
     # Registry resource. The operation removes only the tags whose keys you
     # supply; other tags on the resource remain unchanged.
@@ -1693,6 +2384,47 @@ module Aws::AgentRegistryControl
     # @param [Hash] params ({})
     def untag_resource(params = {}, options = {})
       req = build_request(:untag_resource, params)
+      req.send_request(options)
+    end
+
+    # Records a curator's decision, `APPROVED` or `REJECTED`, on the
+    # publisher association of a registry record. Repeating the decision
+    # that the association already has changes nothing. The same
+    # `approvalStatus` with a different `approvalStatusReason` updates the
+    # reason. If you have no access to a publisher association for the
+    # registry record, the request fails with `AccessDeniedException`. The
+    # request fails with `ConflictException` if the association isn't in a
+    # status that accepts the decision, such as `SUSPENDED`, or if it
+    # changed while the request was being applied. Get the association again
+    # before you decide whether to resubmit.
+    #
+    # @option params [required, String] :record_arn
+    #   The Amazon Resource Name (ARN) of the registry record whose publisher
+    #   association you're deciding on.
+    #
+    # @option params [required, String] :approval_status
+    #   The decision on the association: `APPROVED` or `REJECTED`.
+    #
+    # @option params [required, String] :approval_status_reason
+    #   The reason for the decision. Can be an empty string, and can be up to
+    #   255 characters long.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_publisher_association_approval_status({
+    #     record_arn: "RegistryRecordArn", # required
+    #     approval_status: "APPROVED", # required, accepts APPROVED, REJECTED
+    #     approval_status_reason: "StatusReason", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UpdatePublisherAssociationApprovalStatus AWS API Documentation
+    #
+    # @overload update_publisher_association_approval_status(params = {})
+    # @param [Hash] params ({})
+    def update_publisher_association_approval_status(params = {}, options = {})
+      req = build_request(:update_publisher_association_approval_status, params)
       req.send_request(options)
     end
 
@@ -1731,6 +2463,13 @@ module Aws::AgentRegistryControl
     #   unchanged. Supply an empty wrapper to unset it. Supply `optionalValue`
     #   to replace it.
     #
+    # @option params [Types::RecordVisibilityConfigurationUpdate] :record_visibility_configuration
+    #   The change to the registry's record visibility configuration. Omit
+    #   this field to leave the configuration unchanged, unless a failed
+    #   update left a `pending` change. To use this field, you must also have
+    #   the `agent-registry:PutRecordVisibilityConfiguration` permission on
+    #   the registry.
+    #
     # @return [Types::UpdateRegistryResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateRegistryResponse#name #name} => String
@@ -1744,6 +2483,7 @@ module Aws::AgentRegistryControl
     #   * {Types::UpdateRegistryResponse#status #status} => String
     #   * {Types::UpdateRegistryResponse#status_reason #status_reason} => String
     #   * {Types::UpdateRegistryResponse#auto_detection #auto_detection} => Types::AutoDetection
+    #   * {Types::UpdateRegistryResponse#record_visibility_configuration_state #record_visibility_configuration_state} => Types::RecordVisibilityConfigurationState
     #   * {Types::UpdateRegistryResponse#created_at #created_at} => Time
     #   * {Types::UpdateRegistryResponse#updated_at #updated_at} => Time
     #
@@ -1825,7 +2565,7 @@ module Aws::AgentRegistryControl
     #         default_schema: "CustomMetadataSchemaDefinition",
     #         record_type_schema_overrides: [
     #           {
-    #             record_type: "MCP", # required, accepts MCP, AGENT, CUSTOM, SKILL, GATEWAY
+    #             record_type: "MCP", # required, accepts MCP, AGENT, CUSTOM, SKILL, GATEWAY, WEB_BOT
     #             schema: "CustomMetadataSchemaDefinition", # required
     #           },
     #         ],
@@ -1833,8 +2573,17 @@ module Aws::AgentRegistryControl
     #     },
     #     auto_detection_configuration: {
     #       optional_value: {
-    #         scope: "ORGANIZATION", # required, accepts ORGANIZATION
+    #         scope: "ORGANIZATION", # required, accepts ORGANIZATION, ACCOUNT
     #         enabled: false, # required
+    #       },
+    #     },
+    #     record_visibility_configuration: {
+    #       put: {
+    #         document: "RecordVisibilityConfigurationDocument", # required
+    #         revision: "RecordVisibilityConfigurationRevision",
+    #       },
+    #       delete: {
+    #         revision: "RecordVisibilityConfigurationRevision",
     #       },
     #     },
     #   })
@@ -1887,14 +2636,18 @@ module Aws::AgentRegistryControl
     #   resp.approval_configuration.auto_approval_rules[0] #=> String, one of "APPROVE_ALL"
     #   resp.custom_metadata_schema_configuration.default_schema #=> String
     #   resp.custom_metadata_schema_configuration.record_type_schema_overrides #=> Array
-    #   resp.custom_metadata_schema_configuration.record_type_schema_overrides[0].record_type #=> String, one of "MCP", "AGENT", "CUSTOM", "SKILL", "GATEWAY"
+    #   resp.custom_metadata_schema_configuration.record_type_schema_overrides[0].record_type #=> String, one of "MCP", "AGENT", "CUSTOM", "SKILL", "GATEWAY", "WEB_BOT"
     #   resp.custom_metadata_schema_configuration.record_type_schema_overrides[0].schema #=> String
     #   resp.status #=> String, one of "CREATING", "READY", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "DELETING", "DELETE_FAILED"
     #   resp.status_reason #=> String
-    #   resp.auto_detection.configuration.scope #=> String, one of "ORGANIZATION"
+    #   resp.auto_detection.configuration.scope #=> String, one of "ORGANIZATION", "ACCOUNT"
     #   resp.auto_detection.configuration.enabled #=> Boolean
     #   resp.auto_detection.status #=> String, one of "ACTIVE", "INACTIVE"
     #   resp.auto_detection.status_reason #=> String
+    #   resp.record_visibility_configuration_state.current.document #=> String
+    #   resp.record_visibility_configuration_state.current.revision #=> String
+    #   resp.record_visibility_configuration_state.pending.change #=> String, one of "PUT", "DELETE"
+    #   resp.record_visibility_configuration_state.pending.document #=> String
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
     #
@@ -1907,10 +2660,12 @@ module Aws::AgentRegistryControl
       req.send_request(options)
     end
 
-    # Updates a registry record. The update is asynchronous: the record is
-    # returned with the UPDATING status while it is processed. Fields that
-    # use update wrappers follow PATCH semantics: omit the field to leave it
-    # unchanged.
+    # Updates a registry record. The update is asynchronous: the operation
+    # returns the record with the `UPDATING` status while the registry
+    # processes it. If a GitHub user must first authorize access to the
+    # record's skill source, the operation returns the record with the
+    # `UPDATE_PENDING_AUTH` status instead. Fields that use update wrappers
+    # follow PATCH semantics: omit the field to leave it unchanged.
     #
     # @option params [required, String] :registry_id
     #   The identifier of the registry containing the record (ARN or ID)
@@ -1938,6 +2693,15 @@ module Aws::AgentRegistryControl
     #   The updated typed descriptor content for the registry record. Omit to
     #   leave the descriptors unchanged.
     #
+    # @option params [Types::UpdatedRegistryRecordArtifact] :artifact
+    #   The change to the record's uploaded skill package. Omit it to keep
+    #   the current package, specify an empty object to remove an uploaded
+    #   package, or specify `optionalValue` to upload a new package. An empty
+    #   object doesn't remove a package that the record synchronizes from a
+    #   source. To stop that synchronization, remove `skillPackage`. A request
+    #   that changes `skillMd.data` replaces the record's package with that
+    #   text, even if you omit this member.
+    #
     # @option params [String] :record_version
     #   The updated version of the registry record. Omit to leave the version
     #   unchanged.
@@ -1950,8 +2714,23 @@ module Aws::AgentRegistryControl
     #   clear all metadata.
     #
     # @option params [Boolean] :trigger_synchronization
-    #   Whether to trigger synchronization of the record's descriptor content
-    #   from its source
+    #   Specifies whether to synchronize the record's descriptor content from
+    #   its source. For a skill record, the registry reads the stored
+    #   `skillMd.source` or `skillPackage.source` again, because it doesn't
+    #   watch the source for changes. For a GitHub source, the operation also
+    #   returns a new authorization link when one is needed. An update that
+    #   sets a different skill source starts a synchronization even if you
+    #   omit this member.
+    #
+    # @option params [Boolean] :force_authentication
+    #   Specifies whether to ask a GitHub user to authorize access again, even
+    #   when the current authorization still works, for example to use a
+    #   different GitHub account. You can use it only together with
+    #   `triggerSynchronization`, for a GitHub source whose credential
+    #   provider uses the `AUTHORIZATION_CODE` grant. The new authorization
+    #   also replaces the one that the same IAM principal's other records in
+    #   the registry use for the same host, credential provider, scopes, and
+    #   custom parameters.
     #
     # @option params [Array<Types::Provenance>] :provenance
     #   The provenance lineage re-assertion for the registry record. This
@@ -1981,6 +2760,11 @@ module Aws::AgentRegistryControl
     #   * {Types::UpdateRegistryRecordResponse#created_by #created_by} => String
     #   * {Types::UpdateRegistryRecordResponse#custom_metadata #custom_metadata} => Hash,Array,String,Numeric,Boolean
     #   * {Types::UpdateRegistryRecordResponse#custom_metadata_schema_compliance_status #custom_metadata_schema_compliance_status} => String
+    #   * {Types::UpdateRegistryRecordResponse#quarantine_status #quarantine_status} => String
+    #   * {Types::UpdateRegistryRecordResponse#quarantined_by #quarantined_by} => String
+    #   * {Types::UpdateRegistryRecordResponse#quarantined_at #quarantined_at} => Time
+    #   * {Types::UpdateRegistryRecordResponse#quarantine_reason #quarantine_reason} => String
+    #   * {Types::UpdateRegistryRecordResponse#authorization_data #authorization_data} => Types::AuthorizationData
     #
     # @example Request syntax with placeholder values
     #
@@ -1994,7 +2778,7 @@ module Aws::AgentRegistryControl
     #     description: {
     #       optional_value: "Description",
     #     },
-    #     record_type: "MCP", # accepts MCP, AGENT, CUSTOM, SKILL, GATEWAY
+    #     record_type: "MCP", # accepts MCP, AGENT, CUSTOM, SKILL, GATEWAY, WEB_BOT
     #     descriptors: {
     #       optional_value: {
     #         mcp_server: {
@@ -2015,11 +2799,12 @@ module Aws::AgentRegistryControl
     #                       credential_provider: { # required
     #                         oauth_credential_provider: {
     #                           provider_arn: "CredentialProviderArn", # required
-    #                           grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS
+    #                           grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
     #                           scopes: ["String"],
     #                           custom_parameters: {
     #                             "String" => "String",
     #                           },
+    #                           return_url: "OAuthReturnUrl",
     #                         },
     #                         iam_credential_provider: {
     #                           role_arn: "IamRoleArn",
@@ -2066,11 +2851,12 @@ module Aws::AgentRegistryControl
     #                       credential_provider: { # required
     #                         oauth_credential_provider: {
     #                           provider_arn: "CredentialProviderArn", # required
-    #                           grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS
+    #                           grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
     #                           scopes: ["String"],
     #                           custom_parameters: {
     #                             "String" => "String",
     #                           },
+    #                           return_url: "OAuthReturnUrl",
     #                         },
     #                         iam_credential_provider: {
     #                           role_arn: "IamRoleArn",
@@ -2113,11 +2899,12 @@ module Aws::AgentRegistryControl
     #                               credential_provider: { # required
     #                                 oauth_credential_provider: {
     #                                   provider_arn: "CredentialProviderArn", # required
-    #                                   grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS
+    #                                   grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
     #                                   scopes: ["String"],
     #                                   custom_parameters: {
     #                                     "String" => "String",
     #                                   },
+    #                                   return_url: "OAuthReturnUrl",
     #                                 },
     #                                 iam_credential_provider: {
     #                                   role_arn: "IamRoleArn",
@@ -2129,6 +2916,46 @@ module Aws::AgentRegistryControl
     #                           ],
     #                         },
     #                       },
+    #                     },
+    #                   },
+    #                 },
+    #                 skill_package: {
+    #                   optional_value: {
+    #                     source: {
+    #                       from_url: {
+    #                         url: "DescriptorSourceUrl", # required
+    #                         credential_provider_configurations: [
+    #                           {
+    #                             credential_provider_type: "OAUTH", # required, accepts OAUTH, IAM
+    #                             credential_provider: { # required
+    #                               oauth_credential_provider: {
+    #                                 provider_arn: "CredentialProviderArn", # required
+    #                                 grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
+    #                                 scopes: ["String"],
+    #                                 custom_parameters: {
+    #                                   "String" => "String",
+    #                                 },
+    #                                 return_url: "OAuthReturnUrl",
+    #                               },
+    #                               iam_credential_provider: {
+    #                                 role_arn: "IamRoleArn",
+    #                                 service: "IamSigningServiceName",
+    #                                 region: "IamSigningRegion",
+    #                               },
+    #                             },
+    #                           },
+    #                         ],
+    #                       },
+    #                     },
+    #                   },
+    #                 },
+    #                 repository_provider: {
+    #                   optional_value: "GITHUB", # accepts GITHUB
+    #                 },
+    #                 source_configuration: {
+    #                   optional_value: {
+    #                     s3: {
+    #                       bucket_owner_account_id: "S3BucketOwnerAccountId",
     #                     },
     #                   },
     #                 },
@@ -2155,11 +2982,12 @@ module Aws::AgentRegistryControl
     #                       credential_provider: { # required
     #                         oauth_credential_provider: {
     #                           provider_arn: "CredentialProviderArn", # required
-    #                           grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS
+    #                           grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
     #                           scopes: ["String"],
     #                           custom_parameters: {
     #                             "String" => "String",
     #                           },
+    #                           return_url: "OAuthReturnUrl",
     #                         },
     #                         iam_credential_provider: {
     #                           role_arn: "IamRoleArn",
@@ -2186,11 +3014,12 @@ module Aws::AgentRegistryControl
     #                       credential_provider: { # required
     #                         oauth_credential_provider: {
     #                           provider_arn: "CredentialProviderArn", # required
-    #                           grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS
+    #                           grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
     #                           scopes: ["String"],
     #                           custom_parameters: {
     #                             "String" => "String",
     #                           },
+    #                           return_url: "OAuthReturnUrl",
     #                         },
     #                         iam_credential_provider: {
     #                           role_arn: "IamRoleArn",
@@ -2205,6 +3034,57 @@ module Aws::AgentRegistryControl
     #             },
     #           },
     #         },
+    #         signature_agent_card: {
+    #           optional_value: {
+    #             data: {
+    #               optional_value: "DescriptorData",
+    #             },
+    #             data_schema_version: {
+    #               optional_value: "DataSchemaVersion",
+    #             },
+    #             source: {
+    #               optional_value: {
+    #                 from_url: {
+    #                   url: "DescriptorSourceUrl", # required
+    #                   credential_provider_configurations: [
+    #                     {
+    #                       credential_provider_type: "OAUTH", # required, accepts OAUTH, IAM
+    #                       credential_provider: { # required
+    #                         oauth_credential_provider: {
+    #                           provider_arn: "CredentialProviderArn", # required
+    #                           grant_type: "CLIENT_CREDENTIALS", # accepts CLIENT_CREDENTIALS, AUTHORIZATION_CODE
+    #                           scopes: ["String"],
+    #                           custom_parameters: {
+    #                             "String" => "String",
+    #                           },
+    #                           return_url: "OAuthReturnUrl",
+    #                         },
+    #                         iam_credential_provider: {
+    #                           role_arn: "IamRoleArn",
+    #                           service: "IamSigningServiceName",
+    #                           region: "IamSigningRegion",
+    #                         },
+    #                       },
+    #                     },
+    #                   ],
+    #                 },
+    #               },
+    #             },
+    #             additional_data: {
+    #               optional_value: {
+    #                 category: {
+    #                   optional_value: "advertising", # accepts advertising, archiver, content_fetcher, email_client, http_library, link_checker, miscellaneous, monitoring, page_preview, scraping_framework, search_engine, security, seo, social_media, ai_training, ai_search, ai_assistant, ai_content_optimization
+    #                 },
+    #               },
+    #             },
+    #           },
+    #         },
+    #       },
+    #     },
+    #     artifact: {
+    #       optional_value: {
+    #         content: "data", # required
+    #         sha256: "Sha256Hash",
     #       },
     #     },
     #     record_version: "RegistryRecordVersion",
@@ -2213,11 +3093,12 @@ module Aws::AgentRegistryControl
     #       },
     #     },
     #     trigger_synchronization: false,
+    #     force_authentication: false,
     #     provenance: [
     #       {
     #         relation: "DETECTED_FROM", # required, accepts DETECTED_FROM
     #         source_id: "SourceId", # required
-    #         source_type: "AWS::BedrockAgentCore::Runtime", # accepts AWS::BedrockAgentCore::Runtime, AWS::BedrockAgentCore::Gateway
+    #         source_type: "AWS::BedrockAgentCore::Runtime", # accepts AWS::BedrockAgentCore::Runtime, AWS::BedrockAgentCore::Gateway, AWS::QuickSight::Agent, AWS::DevOpsAgent::AgentSpace, AWS::EKS::Deployment
     #         source_details: {
     #           agentcore_runtime: {
     #             protocol_configuration: {
@@ -2282,6 +3163,7 @@ module Aws::AgentRegistryControl
     #             workload_identity_details: {
     #               workload_identity_arn: "WorkloadIdentityDetailsWorkloadIdentityArnString", # required
     #             },
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #           },
     #           agentcore_gateway: {
     #             protocol_type: "MCP", # accepts MCP
@@ -2345,6 +3227,23 @@ module Aws::AgentRegistryControl
     #             workload_identity_details: {
     #               workload_identity_arn: "WorkloadIdentityDetailsWorkloadIdentityArnString", # required
     #             },
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
+    #           },
+    #           quick_agent: {
+    #             created_at: Time.now,
+    #             updated_at: Time.now,
+    #           },
+    #           devops_agent_agent_space: {
+    #             created_at: Time.now,
+    #             updated_at: Time.now,
+    #           },
+    #           eks_deployment: {
+    #             cluster_arn: "EksClusterArn", # required
+    #             namespace: "KubernetesNamespace", # required
+    #             deployment_name: "KubernetesObjectName", # required
+    #             service_account_name: "KubernetesObjectName",
+    #             workload_type: "KubernetesLabelValue", # required
+    #             workload_identity_template_arn: "WorkloadIdentityTemplateArn",
     #           },
     #         },
     #       },
@@ -2359,7 +3258,7 @@ module Aws::AgentRegistryControl
     #   resp.name #=> String
     #   resp.display_name #=> String
     #   resp.description #=> String
-    #   resp.record_type #=> String, one of "MCP", "AGENT", "CUSTOM", "SKILL", "GATEWAY"
+    #   resp.record_type #=> String, one of "MCP", "AGENT", "CUSTOM", "SKILL", "GATEWAY", "WEB_BOT"
     #   resp.descriptors.mcp_server.data #=> String
     #   resp.descriptors.mcp_server.data_schema_version #=> String
     #   resp.descriptors.mcp_server.additional_data.tools.data #=> String
@@ -2368,11 +3267,12 @@ module Aws::AgentRegistryControl
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations #=> Array
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
-    #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS"
+    #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.descriptors.mcp_server.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
@@ -2382,11 +3282,12 @@ module Aws::AgentRegistryControl
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations #=> Array
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
-    #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS"
+    #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.descriptors.a2a_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
@@ -2398,24 +3299,41 @@ module Aws::AgentRegistryControl
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations #=> Array
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
-    #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS"
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.descriptors.agent_skills_definition.additional_data.skill_md.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.url #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations #=> Array
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.skill_package.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.descriptors.agent_skills_definition.additional_data.repository_provider #=> String, one of "GITHUB"
+    #   resp.descriptors.agent_skills_definition.additional_data.source_configuration.s3.bucket_owner_account_id #=> String
     #   resp.descriptors.custom.data #=> String
     #   resp.descriptors.http.source.from_url.url #=> String
     #   resp.descriptors.http.source.from_url.credential_provider_configurations #=> Array
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
-    #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS"
+    #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.descriptors.http.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
@@ -2423,23 +3341,40 @@ module Aws::AgentRegistryControl
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations #=> Array
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
-    #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS"
+    #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
     #   resp.descriptors.agui.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.descriptors.signature_agent_card.data #=> String
+    #   resp.descriptors.signature_agent_card.data_schema_version #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.url #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations #=> Array
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider_type #=> String, one of "OAUTH", "IAM"
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.provider_arn #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.grant_type #=> String, one of "CLIENT_CREDENTIALS", "AUTHORIZATION_CODE"
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes #=> Array
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.scopes[0] #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters #=> Hash
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.custom_parameters["String"] #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.oauth_credential_provider.return_url #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.role_arn #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.service #=> String
+    #   resp.descriptors.signature_agent_card.source.from_url.credential_provider_configurations[0].credential_provider.iam_credential_provider.region #=> String
+    #   resp.descriptors.signature_agent_card.additional_data.category #=> String, one of "advertising", "archiver", "content_fetcher", "email_client", "http_library", "link_checker", "miscellaneous", "monitoring", "page_preview", "scraping_framework", "search_engine", "security", "seo", "social_media", "ai_training", "ai_search", "ai_assistant", "ai_content_optimization"
     #   resp.record_version #=> String
-    #   resp.status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED"
+    #   resp.status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "CREATE_PENDING_AUTH", "UPDATE_PENDING_AUTH"
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
     #   resp.status_reason #=> String
     #   resp.provenance #=> Array
     #   resp.provenance[0].relation #=> String, one of "DETECTED_FROM"
     #   resp.provenance[0].source_id #=> String
-    #   resp.provenance[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway"
+    #   resp.provenance[0].source_type #=> String, one of "AWS::BedrockAgentCore::Runtime", "AWS::BedrockAgentCore::Gateway", "AWS::QuickSight::Agent", "AWS::DevOpsAgent::AgentSpace", "AWS::EKS::Deployment"
     #   resp.provenance[0].source_details.agentcore_runtime.protocol_configuration.server_protocol #=> String, one of "HTTP", "A2A", "MCP", "AGUI"
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.allowed_audience #=> Array
@@ -2478,6 +3413,7 @@ module Aws::AgentRegistryControl
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.tags["TagKey"] #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.routing_domain #=> String
     #   resp.provenance[0].source_details.agentcore_runtime.workload_identity_details.workload_identity_arn #=> String
+    #   resp.provenance[0].source_details.agentcore_runtime.workload_identity_template_arn #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.protocol_type #=> String, one of "MCP"
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_type #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.discovery_url #=> String
@@ -2517,9 +3453,28 @@ module Aws::AgentRegistryControl
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.tags["TagKey"] #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides[0].private_endpoint.managed_vpc_resource.routing_domain #=> String
     #   resp.provenance[0].source_details.agentcore_gateway.workload_identity_details.workload_identity_arn #=> String
+    #   resp.provenance[0].source_details.agentcore_gateway.workload_identity_template_arn #=> String
+    #   resp.provenance[0].source_details.quick_agent.created_at #=> Time
+    #   resp.provenance[0].source_details.quick_agent.updated_at #=> Time
+    #   resp.provenance[0].source_details.devops_agent_agent_space.created_at #=> Time
+    #   resp.provenance[0].source_details.devops_agent_agent_space.updated_at #=> Time
+    #   resp.provenance[0].source_details.eks_deployment.cluster_arn #=> String
+    #   resp.provenance[0].source_details.eks_deployment.namespace #=> String
+    #   resp.provenance[0].source_details.eks_deployment.deployment_name #=> String
+    #   resp.provenance[0].source_details.eks_deployment.service_account_name #=> String
+    #   resp.provenance[0].source_details.eks_deployment.workload_type #=> String
+    #   resp.provenance[0].source_details.eks_deployment.workload_identity_template_arn #=> String
     #   resp.created_by_auto_detection #=> Boolean
     #   resp.created_by #=> String
     #   resp.custom_metadata_schema_compliance_status #=> String, one of "COMPLIANT", "NON_COMPLIANT"
+    #   resp.quarantine_status #=> String, one of "QUARANTINING", "QUARANTINED", "UNQUARANTINING"
+    #   resp.quarantined_by #=> String
+    #   resp.quarantined_at #=> Time
+    #   resp.quarantine_reason #=> String
+    #   resp.authorization_data.oauth2.authorization_url #=> String
+    #   resp.authorization_data.oauth2.user_id #=> String
+    #   resp.authorization_data.oauth2.authorization_attempt_id #=> String
+    #   resp.authorization_data.oauth2.expires_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/UpdateRegistryRecord AWS API Documentation
     #
@@ -2563,7 +3518,7 @@ module Aws::AgentRegistryControl
     #   resp = client.update_registry_record_status({
     #     registry_id: "RegistryIdentifier", # required
     #     record_id: "RecordIdentifier", # required
-    #     status: "DRAFT", # required, accepts DRAFT, PENDING_APPROVAL, APPROVED, REJECTED, DEPRECATED, CREATING, UPDATING, CREATE_FAILED, UPDATE_FAILED
+    #     status: "DRAFT", # required, accepts DRAFT, PENDING_APPROVAL, APPROVED, REJECTED, DEPRECATED, CREATING, UPDATING, CREATE_FAILED, UPDATE_FAILED, CREATE_PENDING_AUTH, UPDATE_PENDING_AUTH
     #     status_reason: "UpdateRegistryRecordStatusRequestStatusReasonString", # required
     #   })
     #
@@ -2572,7 +3527,7 @@ module Aws::AgentRegistryControl
     #   resp.registry_arn #=> String
     #   resp.record_arn #=> String
     #   resp.record_id #=> String
-    #   resp.status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED"
+    #   resp.status #=> String, one of "DRAFT", "PENDING_APPROVAL", "APPROVED", "REJECTED", "DEPRECATED", "CREATING", "UPDATING", "CREATE_FAILED", "UPDATE_FAILED", "CREATE_PENDING_AUTH", "UPDATE_PENDING_AUTH"
     #   resp.status_reason #=> String
     #   resp.updated_at #=> Time
     #
@@ -2582,6 +3537,59 @@ module Aws::AgentRegistryControl
     # @param [Hash] params ({})
     def update_registry_record_status(params = {}, options = {})
       req = build_request(:update_registry_record_status, params)
+      req.send_request(options)
+    end
+
+    # Restarts domain verification for a publisher that is `FAILED` or
+    # `SUSPENDED`. The publisher returns to `ACTION_REQUIRED` with a new
+    # `domainChallenge`, which the response includes. Update the Domain Name
+    # System (DNS) TXT record with the new `recordValue`. The previous value
+    # no longer verifies the domain. The request fails with
+    # `ConflictException` if the publisher is `ACTIVE`, verification is
+    # already in progress (`ACTION_REQUIRED`), or the publisher is being
+    # deleted.
+    #
+    # @option params [required, String] :publisher_arn
+    #   The Amazon Resource Name (ARN) of the publisher to verify again.
+    #
+    # @return [Types::ValidatePublisherResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ValidatePublisherResponse#value #value} => Types::Identifier
+    #   * {Types::ValidatePublisherResponse#identifier_type #identifier_type} => String
+    #   * {Types::ValidatePublisherResponse#status #status} => String
+    #   * {Types::ValidatePublisherResponse#status_reason #status_reason} => String
+    #   * {Types::ValidatePublisherResponse#domain_challenge #domain_challenge} => Types::DomainChallenge
+    #   * {Types::ValidatePublisherResponse#tags #tags} => Hash&lt;String,String&gt;
+    #   * {Types::ValidatePublisherResponse#created_at #created_at} => Time
+    #   * {Types::ValidatePublisherResponse#updated_at #updated_at} => Time
+    #   * {Types::ValidatePublisherResponse#publisher_arn #publisher_arn} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.validate_publisher({
+    #     publisher_arn: "PublisherIdentifierArn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.value.domain #=> String
+    #   resp.identifier_type #=> String, one of "DOMAIN"
+    #   resp.status #=> String, one of "ACTION_REQUIRED", "ACTIVE", "FAILED", "SUSPENDED", "DELETING"
+    #   resp.status_reason #=> String
+    #   resp.domain_challenge.record_name #=> String
+    #   resp.domain_challenge.record_value #=> String
+    #   resp.tags #=> Hash
+    #   resp.tags["TagKey"] #=> String
+    #   resp.created_at #=> Time
+    #   resp.updated_at #=> Time
+    #   resp.publisher_arn #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/agent-registry-control-2025-12-01/ValidatePublisher AWS API Documentation
+    #
+    # @overload validate_publisher(params = {})
+    # @param [Hash] params ({})
+    def validate_publisher(params = {}, options = {})
+      req = build_request(:validate_publisher, params)
       req.send_request(options)
     end
 
@@ -2603,7 +3611,7 @@ module Aws::AgentRegistryControl
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-agentregistrycontrol'
-      context[:gem_version] = '1.16.0'
+      context[:gem_version] = '1.22.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

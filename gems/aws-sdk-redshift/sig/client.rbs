@@ -316,7 +316,8 @@ module Aws
                             ?multi_az: bool,
                             ?redshift_idc_application_arn: ::String,
                             ?catalog_name: ::String,
-                            ?extra_compute_for_automatic_optimization: bool
+                            ?extra_compute_for_automatic_optimization: bool,
+                            ?identity_configuration: Params::identity_configuration
                           ) -> _CreateClusterResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateClusterResponseSuccess
 
@@ -885,6 +886,7 @@ module Aws
       interface _DescribeAccountAttributesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::AccountAttributeList]
         def account_attributes: () -> ::Array[Types::AccountAttribute]
+        def identity_configuration: () -> Types::AccountIdentityConfiguration
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Redshift/Client.html#describe_account_attributes-instance_method
       def describe_account_attributes: (
@@ -1710,6 +1712,23 @@ module Aws
                                 ) -> _ListRecommendationsResponseSuccess
                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListRecommendationsResponseSuccess
 
+      interface _ModifyAccountAttributesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ModifyAccountAttributesResult]
+        def identity_configuration: () -> Types::AccountIdentityConfiguration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Redshift/Client.html#modify_account_attributes-instance_method
+      def modify_account_attributes: (
+                                       ?identity_configuration: {
+                                         identity_federation: {
+                                           mode: ("DEFAULT" | "FEDERATED" | "FEDERATED_WITH_GROUPS")
+                                         }?,
+                                         system_roles_federation: {
+                                           roles: Array[::String]?
+                                         }?
+                                       }
+                                     ) -> _ModifyAccountAttributesResponseSuccess
+                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyAccountAttributesResponseSuccess
+
       interface _ModifyAquaConfigurationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ModifyAquaOutputMessage]
         def aqua_configuration: () -> Types::AquaConfiguration
@@ -1768,7 +1787,8 @@ module Aws
                             ?master_password_secret_kms_key_id: ::String,
                             ?ip_address_type: ::String,
                             ?multi_az: bool,
-                            ?extra_compute_for_automatic_optimization: bool
+                            ?extra_compute_for_automatic_optimization: bool,
+                            ?identity_configuration: Params::identity_configuration
                           ) -> _ModifyClusterResponseSuccess
                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ModifyClusterResponseSuccess
 
@@ -2197,7 +2217,8 @@ module Aws
                                            ?ip_address_type: ::String,
                                            ?multi_az: bool,
                                            ?catalog_name: ::String,
-                                           ?redshift_idc_application_arn: ::String
+                                           ?redshift_idc_application_arn: ::String,
+                                           ?identity_configuration: Params::identity_configuration
                                          ) -> _RestoreFromClusterSnapshotResponseSuccess
                                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RestoreFromClusterSnapshotResponseSuccess
 

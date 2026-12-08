@@ -32,6 +32,12 @@ module Aws::ACM
           end
           raise ArgumentError, "ACME operations are only available in the aws and aws-us-gov partitions"
         end
+        if Aws::Endpoints::Matchers.string_equals?(parameters.service_type, "ACM-INVENTORY")
+          if Aws::Endpoints::Matchers.boolean_equals?(parameters.use_fips, true)
+            return Aws::Endpoints::Endpoint.new(url: "https://acm-inventory-fips.#{parameters.region}.#{partition_result['dualStackDnsSuffix']}")
+          end
+          return Aws::Endpoints::Endpoint.new(url: "https://acm-inventory.#{parameters.region}.#{partition_result['dualStackDnsSuffix']}")
+        end
         if Aws::Endpoints::Matchers.boolean_equals?(parameters.use_fips, true) && Aws::Endpoints::Matchers.boolean_equals?(parameters.use_dual_stack, true)
           return Aws::Endpoints::Endpoint.new(url: "https://acm-fips.#{parameters.region}.#{partition_result['dualStackDnsSuffix']}")
         end

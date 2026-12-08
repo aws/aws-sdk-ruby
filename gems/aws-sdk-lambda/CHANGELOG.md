@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.217.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.216.0 (2026-11-19)
+------------------
+
+* Feature - Increase function timeout limit to 30 minutes for Lambda Event Functions.
+
+1.215.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.214.0 (2026-11-17)
+------------------
+
+* Feature - AWS Lambda durable functions now supports pausing, resuming, and deleting durable executions with the new PauseDurableExecution, ResumeDurableExecution, and DeleteDurableExecution APIs.
+
+1.213.0 (2026-11-16)
+------------------
+
+* Feature - Adds support for GPU instances on Lambda Managed Instances in the CreateFunction and UpdateFunctionConfiguration APIs. Lambda Event Functions on Lambda Managed Instances can now set the accelerator memory using the new AcceleratorConfig parameter and run on capacity providers with GPU instances.
+
 1.212.0 (2026-11-13)
 ------------------
 

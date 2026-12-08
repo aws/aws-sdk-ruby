@@ -533,6 +533,17 @@ module Aws
                                     ) -> _AssociateSoftwareTokenResponseSuccess
                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _AssociateSoftwareTokenResponseSuccess
 
+      interface _CancelPointInTimeRecoveryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelPointInTimeRecoveryResponse]
+        def restoration: () -> Types::RestorationType
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#cancel_point_in_time_recovery-instance_method
+      def cancel_point_in_time_recovery: (
+                                           user_pool_id: ::String,
+                                           restore_id: ::String
+                                         ) -> _CancelPointInTimeRecoveryResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelPointInTimeRecoveryResponseSuccess
+
       interface _ChangePasswordResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ChangePasswordResponse]
       end
@@ -614,6 +625,20 @@ module Aws
                              ?session: ::String
                            ) -> _ConfirmSignUpResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ConfirmSignUpResponseSuccess
+
+      interface _CreateCIMDPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateCIMDPolicyResponse]
+        def cimd_policy: () -> Types::CIMDPolicyType
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#create_cimd_policy-instance_method
+      def create_cimd_policy: (
+                                user_pool_id: ::String,
+                                client_id: ::String,
+                                policy_name: ::String,
+                                ?cache_duration: ::Integer,
+                                url_patterns: Array[::String]
+                              ) -> _CreateCIMDPolicyResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateCIMDPolicyResponseSuccess
 
       interface _CreateGroupResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateGroupResponse]
@@ -811,7 +836,7 @@ module Aws
                                      },
                                      ?read_attributes: Array[::String],
                                      ?write_attributes: Array[::String],
-                                     ?explicit_auth_flows: Array[("ADMIN_NO_SRP_AUTH" | "CUSTOM_AUTH_FLOW_ONLY" | "USER_PASSWORD_AUTH" | "ALLOW_ADMIN_USER_PASSWORD_AUTH" | "ALLOW_CUSTOM_AUTH" | "ALLOW_USER_PASSWORD_AUTH" | "ALLOW_USER_SRP_AUTH" | "ALLOW_REFRESH_TOKEN_AUTH" | "ALLOW_USER_AUTH")],
+                                     ?explicit_auth_flows: Array[("ADMIN_NO_SRP_AUTH" | "CUSTOM_AUTH_FLOW_ONLY" | "USER_PASSWORD_AUTH" | "ALLOW_ADMIN_USER_PASSWORD_AUTH" | "ALLOW_CUSTOM_AUTH" | "ALLOW_USER_PASSWORD_AUTH" | "ALLOW_USER_SRP_AUTH" | "ALLOW_REFRESH_TOKEN_AUTH" | "ALLOW_USER_AUTH" | "ALLOW_TOKEN_EXCHANGE_DELEGATION" | "ALLOW_TOKEN_EXCHANGE_IMPERSONATION")],
                                      ?supported_identity_providers: Array[::String],
                                      ?callback_urls: Array[::String],
                                      ?logout_urls: Array[::String],
@@ -833,7 +858,8 @@ module Aws
                                      ?refresh_token_rotation: {
                                        feature: ("ENABLED" | "DISABLED"),
                                        retry_grace_period_seconds: ::Integer?
-                                     }
+                                     },
+                                     ?publish_secrets_in_aws_secrets_manager: bool
                                    ) -> _CreateUserPoolClientResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateUserPoolClientResponseSuccess
 
@@ -872,6 +898,16 @@ module Aws
                                       ?user_pool_tags: Hash[::String, ::String]
                                     ) -> _CreateUserPoolReplicaResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateUserPoolReplicaResponseSuccess
+
+      interface _DeleteCIMDPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteCIMDPolicyResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#delete_cimd_policy-instance_method
+      def delete_cimd_policy: (
+                                user_pool_id: ::String,
+                                cimd_policy_id: ::String
+                              ) -> _DeleteCIMDPolicyResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteCIMDPolicyResponseSuccess
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#delete_group-instance_method
       def delete_group: (
@@ -979,6 +1015,17 @@ module Aws
                                        ) -> _DeleteWebAuthnCredentialResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteWebAuthnCredentialResponseSuccess
 
+      interface _DescribeCIMDPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribeCIMDPolicyResponse]
+        def cimd_policy: () -> Types::CIMDPolicyType
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#describe_cimd_policy-instance_method
+      def describe_cimd_policy: (
+                                  user_pool_id: ::String,
+                                  cimd_policy_id: ::String
+                                ) -> _DescribeCIMDPolicyResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeCIMDPolicyResponseSuccess
+
       interface _DescribeIdentityProviderResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeIdentityProviderResponse]
         def identity_provider: () -> Types::IdentityProviderType
@@ -1013,6 +1060,17 @@ module Aws
                                                        ?return_merged_resources: bool
                                                      ) -> _DescribeManagedLoginBrandingByClientResponseSuccess
                                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribeManagedLoginBrandingByClientResponseSuccess
+
+      interface _DescribePointInTimeRecoveryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DescribePointInTimeRecoveryResponse]
+        def restoration: () -> Types::RestorationType
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#describe_point_in_time_recovery-instance_method
+      def describe_point_in_time_recovery: (
+                                             user_pool_id: ::String,
+                                             restore_id: ::String
+                                           ) -> _DescribePointInTimeRecoveryResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DescribePointInTimeRecoveryResponseSuccess
 
       interface _DescribeResourceServerResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DescribeResourceServerResponse]
@@ -1151,6 +1209,31 @@ module Aws
                               ?client_metadata: Hash[::String, ::String]
                             ) -> _GetClientTokenResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetClientTokenResponseSuccess
+
+      interface _GetDerivedTokenResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetDerivedTokenResponse]
+        def issued_token: () -> ::String
+        def issued_token_type: () -> ("ACCESS_TOKEN" | "ID_TOKEN")
+        def token_type: () -> ("Bearer" | "N_A")
+        def expires_in: () -> ::Integer
+        def scopes: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#get_derived_token-instance_method
+      def get_derived_token: (
+                               client_id: ::String,
+                               ?client_secret: ::String,
+                               subject_token: ::String,
+                               subject_token_type: ("ACCESS_TOKEN" | "ID_TOKEN" | "SAML2"),
+                               ?subject_token_provider_name: ::String,
+                               ?actor_token: ::String,
+                               ?actor_token_type: ("ACCESS_TOKEN" | "ID_TOKEN" | "SAML2"),
+                               ?actor_token_provider_name: ::String,
+                               ?scopes: Array[::String],
+                               ?audiences: Array[::String],
+                               ?resources: Array[::String],
+                               ?requested_token_type: ("ACCESS_TOKEN" | "ID_TOKEN")
+                             ) -> _GetDerivedTokenResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetDerivedTokenResponseSuccess
 
       interface _GetDeviceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetDeviceResponse]
@@ -1355,6 +1438,44 @@ module Aws
                          ) -> _InitiateAuthResponseSuccess
                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _InitiateAuthResponseSuccess
 
+      interface _InitiatePointInTimeRecoveryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::InitiatePointInTimeRecoveryResponse]
+        def restoration: () -> Types::RestorationType
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#initiate_point_in_time_recovery-instance_method
+      def initiate_point_in_time_recovery: (
+                                             user_pool_id: ::String,
+                                             restore_timestamp: ::Time
+                                           ) -> _InitiatePointInTimeRecoveryResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _InitiatePointInTimeRecoveryResponseSuccess
+
+      interface _ListCIMDPoliciesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListCIMDPoliciesResponse]
+        def next_token: () -> ::String
+        def cimd_policies: () -> ::Array[Types::CIMDPolicySummaryType]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#list_cimd_policies-instance_method
+      def list_cimd_policies: (
+                                user_pool_id: ::String,
+                                ?next_token: ::String,
+                                ?max_results: ::Integer
+                              ) -> _ListCIMDPoliciesResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListCIMDPoliciesResponseSuccess
+
+      interface _ListClientMetadataURLsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListClientMetadataURLsResponse]
+        def next_token: () -> ::String
+        def client_metadata_urls: () -> ::Array[Types::ClientMetadataURLType]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#list_client_metadata_urls-instance_method
+      def list_client_metadata_urls: (
+                                       user_pool_id: ::String,
+                                       cimd_policy_id: ::String,
+                                       ?next_token: ::String,
+                                       ?max_results: ::Integer
+                                     ) -> _ListClientMetadataURLsResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListClientMetadataURLsResponseSuccess
+
       interface _ListDevicesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListDevicesResponse]
         def devices: () -> ::Array[Types::DeviceType]
@@ -1393,6 +1514,19 @@ module Aws
                                      ?next_token: ::String
                                    ) -> _ListIdentityProvidersResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIdentityProvidersResponseSuccess
+
+      interface _ListPointInTimeRecoveriesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPointInTimeRecoveriesResponse]
+        def restorations: () -> ::Array[Types::RestorationDescriptionType]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#list_point_in_time_recoveries-instance_method
+      def list_point_in_time_recoveries: (
+                                           user_pool_id: ::String,
+                                           ?next_token: ::String,
+                                           ?max_results: ::Integer
+                                         ) -> _ListPointInTimeRecoveriesResponseSuccess
+                                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPointInTimeRecoveriesResponseSuccess
 
       interface _ListResourceServersResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListResourceServersResponse]
@@ -1849,6 +1983,17 @@ module Aws
                    ) -> _SignUpResponseSuccess
                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _SignUpResponseSuccess
 
+      interface _StartPointInTimeRecoveryResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartPointInTimeRecoveryResponse]
+        def restoration: () -> Types::RestorationType
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#start_point_in_time_recovery-instance_method
+      def start_point_in_time_recovery: (
+                                          user_pool_id: ::String,
+                                          restore_id: ::String
+                                        ) -> _StartPointInTimeRecoveryResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartPointInTimeRecoveryResponseSuccess
+
       interface _StartUserImportJobResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::StartUserImportJobResponse]
         def user_import_job: () -> Types::UserImportJobType
@@ -1913,6 +2058,33 @@ module Aws
                                         feedback_value: ("Valid" | "Invalid")
                                       ) -> _UpdateAuthEventFeedbackResponseSuccess
                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateAuthEventFeedbackResponseSuccess
+
+      interface _UpdateCIMDPolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateCIMDPolicyResponse]
+        def cimd_policy: () -> Types::CIMDPolicyType
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#update_cimd_policy-instance_method
+      def update_cimd_policy: (
+                                user_pool_id: ::String,
+                                cimd_policy_id: ::String,
+                                client_id: ::String,
+                                ?policy_name: ::String,
+                                ?cache_duration: ::Integer,
+                                url_patterns: Array[::String]
+                              ) -> _UpdateCIMDPolicyResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateCIMDPolicyResponseSuccess
+
+      interface _UpdateClientMetadataURLStateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateClientMetadataURLStateResponse]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CognitoIdentityProvider/Client.html#update_client_metadata_url_state-instance_method
+      def update_client_metadata_url_state: (
+                                              user_pool_id: ::String,
+                                              cimd_policy_id: ::String,
+                                              url: ::String,
+                                              action: ("REFRESH" | "INVALIDATE")
+                                            ) -> _UpdateClientMetadataURLStateResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateClientMetadataURLStateResponseSuccess
 
       interface _UpdateDeviceStatusResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateDeviceStatusResponse]
@@ -2129,7 +2301,7 @@ module Aws
                                      },
                                      ?read_attributes: Array[::String],
                                      ?write_attributes: Array[::String],
-                                     ?explicit_auth_flows: Array[("ADMIN_NO_SRP_AUTH" | "CUSTOM_AUTH_FLOW_ONLY" | "USER_PASSWORD_AUTH" | "ALLOW_ADMIN_USER_PASSWORD_AUTH" | "ALLOW_CUSTOM_AUTH" | "ALLOW_USER_PASSWORD_AUTH" | "ALLOW_USER_SRP_AUTH" | "ALLOW_REFRESH_TOKEN_AUTH" | "ALLOW_USER_AUTH")],
+                                     ?explicit_auth_flows: Array[("ADMIN_NO_SRP_AUTH" | "CUSTOM_AUTH_FLOW_ONLY" | "USER_PASSWORD_AUTH" | "ALLOW_ADMIN_USER_PASSWORD_AUTH" | "ALLOW_CUSTOM_AUTH" | "ALLOW_USER_PASSWORD_AUTH" | "ALLOW_USER_SRP_AUTH" | "ALLOW_REFRESH_TOKEN_AUTH" | "ALLOW_USER_AUTH" | "ALLOW_TOKEN_EXCHANGE_DELEGATION" | "ALLOW_TOKEN_EXCHANGE_IMPERSONATION")],
                                      ?supported_identity_providers: Array[::String],
                                      ?callback_urls: Array[::String],
                                      ?logout_urls: Array[::String],
@@ -2151,7 +2323,8 @@ module Aws
                                      ?refresh_token_rotation: {
                                        feature: ("ENABLED" | "DISABLED"),
                                        retry_grace_period_seconds: ::Integer?
-                                     }
+                                     },
+                                     ?publish_secrets_in_aws_secrets_manager: bool
                                    ) -> _UpdateUserPoolClientResponseSuccess
                                  | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateUserPoolClientResponseSuccess
 

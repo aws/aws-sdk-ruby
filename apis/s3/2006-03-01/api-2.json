@@ -419,6 +419,18 @@
         "UseS3ExpressControlEndpoint":{"value":true}
       }
     },
+    "GetBucketDefaultStorageClass":{
+      "name":"GetBucketDefaultStorageClass",
+      "http":{
+        "method":"GET",
+        "requestUri":"/{Bucket}?default-storage-class"
+      },
+      "input":{"shape":"GetBucketDefaultStorageClassRequest"},
+      "output":{"shape":"GetBucketDefaultStorageClassOutput"},
+      "staticContextParams":{
+        "UseS3ExpressControlEndpoint":{"value":true}
+      }
+    },
     "GetBucketEncryption":{
       "name":"GetBucketEncryption",
       "http":{
@@ -787,6 +799,36 @@
       "input":{"shape":"GetObjectTorrentRequest"},
       "output":{"shape":"GetObjectTorrentOutput"}
     },
+    "GetPart":{
+      "name":"GetPart",
+      "http":{
+        "method":"GET",
+        "requestUri":"/{Bucket}/{Key+}?part"
+      },
+      "input":{"shape":"GetPartRequest"},
+      "output":{"shape":"GetPartOutput"},
+      "errors":[
+        {"shape":"NoSuchBucket"},
+        {"shape":"NoSuchUpload"},
+        {"shape":"NoSuchPart"},
+        {"shape":"InvalidObjectState"}
+      ],
+      "httpChecksum":{
+        "requestValidationModeMember":"ChecksumMode",
+        "responseAlgorithms":[
+          "CRC64NVME",
+          "CRC32",
+          "CRC32C",
+          "SHA256",
+          "SHA1",
+          "SHA512",
+          "MD5",
+          "XXHASH64",
+          "XXHASH3",
+          "XXHASH128"
+        ]
+      }
+    },
     "GetPublicAccessBlock":{
       "name":"GetPublicAccessBlock",
       "http":{
@@ -1017,6 +1059,21 @@
         "requestUri":"/{Bucket}?cors"
       },
       "input":{"shape":"PutBucketCorsRequest"},
+      "httpChecksum":{
+        "requestAlgorithmMember":"ChecksumAlgorithm",
+        "requestChecksumRequired":true
+      },
+      "staticContextParams":{
+        "UseS3ExpressControlEndpoint":{"value":true}
+      }
+    },
+    "PutBucketDefaultStorageClass":{
+      "name":"PutBucketDefaultStorageClass",
+      "http":{
+        "method":"PUT",
+        "requestUri":"/{Bucket}?default-storage-class"
+      },
+      "input":{"shape":"PutBucketDefaultStorageClassRequest"},
       "httpChecksum":{
         "requestAlgorithmMember":"ChecksumAlgorithm",
         "requestChecksumRequired":true
@@ -1543,6 +1600,11 @@
           "shape":"RequestCharged",
           "location":"header",
           "locationName":"x-amz-request-charged"
+        },
+        "VersionId":{
+          "shape":"ObjectVersionId",
+          "location":"header",
+          "locationName":"x-amz-version-id"
         }
       }
     },
@@ -1849,6 +1911,13 @@
         "public-read",
         "public-read-write",
         "authenticated-read"
+      ]
+    },
+    "BucketDefaultStorageClass":{
+      "type":"string",
+      "enum":[
+        "STANDARD",
+        "INTELLIGENT_TIERING"
       ]
     },
     "BucketInfo":{
@@ -2945,6 +3014,11 @@
           "shape":"ChecksumType",
           "location":"header",
           "locationName":"x-amz-checksum-type"
+        },
+        "VersionId":{
+          "shape":"ObjectVersionId",
+          "location":"header",
+          "locationName":"x-amz-version-id"
         }
       }
     },
@@ -3224,6 +3298,14 @@
         "Years":{"shape":"Years"},
         "DefaultEventHold":{"shape":"EventHoldDuration"}
       }
+    },
+    "DefaultStorageClassConfiguration":{
+      "type":"structure",
+      "required":["DefaultStorageClass"],
+      "members":{
+        "DefaultStorageClass":{"shape":"BucketDefaultStorageClass"}
+      },
+      "locationName":"DefaultStorageClassConfiguration"
     },
     "Delete":{
       "type":"structure",
@@ -3878,7 +3960,8 @@
     "EncryptionConfiguration":{
       "type":"structure",
       "members":{
-        "ReplicaKmsKeyID":{"shape":"ReplicaKmsKeyID"}
+        "ReplicaKmsKeyID":{"shape":"ReplicaKmsKeyID"},
+        "UseSourceMultiRegionKey":{"shape":"UseSourceMultiRegionKey"}
       }
     },
     "EncryptionType":{
@@ -3974,7 +4057,11 @@
         "s3:ObjectAnnotation:*",
         "s3:ObjectAnnotation:Put",
         "s3:ObjectAnnotation:Delete",
-        "s3:ObjectRetention:Put"
+        "s3:ObjectRetention:Put",
+        "s3:MultipartUpload:*",
+        "s3:MultipartUpload:PartUploaded",
+        "s3:MultipartUpload:PartCopied",
+        "s3:MultipartUpload:Aborted"
       ]
     },
     "EventBridgeConfiguration":{
@@ -4197,6 +4284,30 @@
       }
     },
     "GetBucketCorsRequest":{
+      "type":"structure",
+      "required":["Bucket"],
+      "members":{
+        "Bucket":{
+          "shape":"BucketName",
+          "contextParam":{"name":"Bucket"},
+          "location":"uri",
+          "locationName":"Bucket"
+        },
+        "ExpectedBucketOwner":{
+          "shape":"AccountId",
+          "location":"header",
+          "locationName":"x-amz-expected-bucket-owner"
+        }
+      }
+    },
+    "GetBucketDefaultStorageClassOutput":{
+      "type":"structure",
+      "members":{
+        "DefaultStorageClassConfiguration":{"shape":"DefaultStorageClassConfiguration"}
+      },
+      "payload":"DefaultStorageClassConfiguration"
+    },
+    "GetBucketDefaultStorageClassRequest":{
       "type":"structure",
       "required":["Bucket"],
       "members":{
@@ -5585,6 +5696,174 @@
           "shape":"AccountId",
           "location":"header",
           "locationName":"x-amz-expected-bucket-owner"
+        }
+      }
+    },
+    "GetPartOutput":{
+      "type":"structure",
+      "members":{
+        "Body":{
+          "shape":"Body",
+          "streaming":true
+        },
+        "AcceptRanges":{
+          "shape":"AcceptRanges",
+          "location":"header",
+          "locationName":"accept-ranges"
+        },
+        "ContentLength":{
+          "shape":"ContentLength",
+          "location":"header",
+          "locationName":"Content-Length"
+        },
+        "ETag":{
+          "shape":"ETag",
+          "location":"header",
+          "locationName":"ETag"
+        },
+        "MultipartUploadStatus":{
+          "shape":"MultipartUploadStatus",
+          "location":"header",
+          "locationName":"x-amz-multipart-upload-status"
+        },
+        "ChecksumCRC32":{
+          "shape":"ChecksumCRC32",
+          "location":"header",
+          "locationName":"x-amz-checksum-crc32"
+        },
+        "ChecksumCRC32C":{
+          "shape":"ChecksumCRC32C",
+          "location":"header",
+          "locationName":"x-amz-checksum-crc32c"
+        },
+        "ChecksumCRC64NVME":{
+          "shape":"ChecksumCRC64NVME",
+          "location":"header",
+          "locationName":"x-amz-checksum-crc64nvme"
+        },
+        "ChecksumSHA1":{
+          "shape":"ChecksumSHA1",
+          "location":"header",
+          "locationName":"x-amz-checksum-sha1"
+        },
+        "ChecksumSHA256":{
+          "shape":"ChecksumSHA256",
+          "location":"header",
+          "locationName":"x-amz-checksum-sha256"
+        },
+        "ChecksumSHA512":{
+          "shape":"ChecksumSHA512",
+          "location":"header",
+          "locationName":"x-amz-checksum-sha512"
+        },
+        "ChecksumMD5":{
+          "shape":"ChecksumMD5",
+          "location":"header",
+          "locationName":"x-amz-checksum-md5"
+        },
+        "ChecksumXXHASH64":{
+          "shape":"ChecksumXXHASH64",
+          "location":"header",
+          "locationName":"x-amz-checksum-xxhash64"
+        },
+        "ChecksumXXHASH3":{
+          "shape":"ChecksumXXHASH3",
+          "location":"header",
+          "locationName":"x-amz-checksum-xxhash3"
+        },
+        "ChecksumXXHASH128":{
+          "shape":"ChecksumXXHASH128",
+          "location":"header",
+          "locationName":"x-amz-checksum-xxhash128"
+        },
+        "VersionId":{
+          "shape":"ObjectVersionId",
+          "location":"header",
+          "locationName":"x-amz-version-id"
+        },
+        "ContentRange":{
+          "shape":"ContentRange",
+          "location":"header",
+          "locationName":"Content-Range"
+        },
+        "ServerSideEncryption":{
+          "shape":"ServerSideEncryption",
+          "location":"header",
+          "locationName":"x-amz-server-side-encryption"
+        },
+        "SSEKMSKeyId":{
+          "shape":"SSEKMSKeyId",
+          "location":"header",
+          "locationName":"x-amz-server-side-encryption-aws-kms-key-id"
+        },
+        "BucketKeyEnabled":{
+          "shape":"BucketKeyEnabled",
+          "location":"header",
+          "locationName":"x-amz-server-side-encryption-bucket-key-enabled"
+        },
+        "StorageClass":{
+          "shape":"StorageClass",
+          "location":"header",
+          "locationName":"x-amz-storage-class"
+        },
+        "RequestCharged":{
+          "shape":"RequestCharged",
+          "location":"header",
+          "locationName":"x-amz-request-charged"
+        }
+      },
+      "payload":"Body"
+    },
+    "GetPartRequest":{
+      "type":"structure",
+      "required":[
+        "Bucket",
+        "Key",
+        "UploadId",
+        "PartNumber"
+      ],
+      "members":{
+        "Bucket":{
+          "shape":"BucketName",
+          "contextParam":{"name":"Bucket"},
+          "location":"uri",
+          "locationName":"Bucket"
+        },
+        "Key":{
+          "shape":"ObjectKey",
+          "contextParam":{"name":"Key"},
+          "location":"uri",
+          "locationName":"Key"
+        },
+        "Range":{
+          "shape":"Range",
+          "location":"header",
+          "locationName":"Range"
+        },
+        "RequestPayer":{
+          "shape":"RequestPayer",
+          "location":"header",
+          "locationName":"x-amz-request-payer"
+        },
+        "UploadId":{
+          "shape":"MultipartUploadId",
+          "location":"querystring",
+          "locationName":"uploadId"
+        },
+        "PartNumber":{
+          "shape":"PartNumber",
+          "location":"querystring",
+          "locationName":"partNumber"
+        },
+        "ExpectedBucketOwner":{
+          "shape":"AccountId",
+          "location":"header",
+          "locationName":"x-amz-expected-bucket-owner"
+        },
+        "ChecksumMode":{
+          "shape":"ChecksumMode",
+          "location":"header",
+          "locationName":"x-amz-checksum-mode"
         }
       }
     },
@@ -7153,7 +7432,12 @@
           "locationName":"x-amz-request-charged"
         },
         "ChecksumAlgorithm":{"shape":"ChecksumAlgorithm"},
-        "ChecksumType":{"shape":"ChecksumType"}
+        "ChecksumType":{"shape":"ChecksumType"},
+        "VersionId":{
+          "shape":"ObjectVersionId",
+          "location":"header",
+          "locationName":"x-amz-version-id"
+        }
       }
     },
     "ListPartsRequest":{
@@ -7419,7 +7703,8 @@
         "Owner":{"shape":"Owner"},
         "Initiator":{"shape":"Initiator"},
         "ChecksumAlgorithm":{"shape":"ChecksumAlgorithm"},
-        "ChecksumType":{"shape":"ChecksumType"}
+        "ChecksumType":{"shape":"ChecksumType"},
+        "VersionId":{"shape":"ObjectVersionId"}
       }
     },
     "MultipartUploadId":{"type":"string"},
@@ -7427,6 +7712,13 @@
       "type":"list",
       "member":{"shape":"MultipartUpload"},
       "flattened":true
+    },
+    "MultipartUploadStatus":{
+      "type":"string",
+      "enum":[
+        "IN_PROGRESS",
+        "COMPLETED"
+      ]
     },
     "NextKeyMarker":{"type":"string"},
     "NextMarker":{"type":"string"},
@@ -7450,6 +7742,12 @@
       "exception":true
     },
     "NoSuchKey":{
+      "type":"structure",
+      "members":{},
+      "error":{"httpStatusCode":404},
+      "exception":true
+    },
+    "NoSuchPart":{
       "type":"structure",
       "members":{},
       "error":{"httpStatusCode":404},
@@ -8148,6 +8446,42 @@
         }
       },
       "payload":"CORSConfiguration"
+    },
+    "PutBucketDefaultStorageClassRequest":{
+      "type":"structure",
+      "required":[
+        "Bucket",
+        "DefaultStorageClassConfiguration"
+      ],
+      "members":{
+        "Bucket":{
+          "shape":"BucketName",
+          "contextParam":{"name":"Bucket"},
+          "location":"uri",
+          "locationName":"Bucket"
+        },
+        "ContentMD5":{
+          "shape":"ContentMD5",
+          "location":"header",
+          "locationName":"Content-MD5"
+        },
+        "ChecksumAlgorithm":{
+          "shape":"ChecksumAlgorithm",
+          "location":"header",
+          "locationName":"x-amz-sdk-checksum-algorithm"
+        },
+        "ExpectedBucketOwner":{
+          "shape":"AccountId",
+          "location":"header",
+          "locationName":"x-amz-expected-bucket-owner"
+        },
+        "DefaultStorageClassConfiguration":{
+          "shape":"DefaultStorageClassConfiguration",
+          "locationName":"DefaultStorageClassConfiguration",
+          "xmlNamespace":{"uri":"http://s3.amazonaws.com/doc/2006-03-01/"}
+        }
+      },
+      "payload":"DefaultStorageClassConfiguration"
     },
     "PutBucketEncryptionRequest":{
       "type":"structure",
@@ -9881,6 +10215,13 @@
         }
       }
     },
+    "ReplicationPrefixList":{
+      "type":"list",
+      "member":{
+        "shape":"Prefix",
+        "locationName":"Prefix"
+      }
+    },
     "ReplicationRule":{
       "type":"structure",
       "required":[
@@ -9910,7 +10251,8 @@
           "shape":"TagSet",
           "flattened":true,
           "locationName":"Tag"
-        }
+        },
+        "Not":{"shape":"ReplicationRuleNotOperator"}
       }
     },
     "ReplicationRuleFilter":{
@@ -9918,7 +10260,31 @@
       "members":{
         "Prefix":{"shape":"Prefix"},
         "Tag":{"shape":"Tag"},
-        "And":{"shape":"ReplicationRuleAndOperator"}
+        "And":{"shape":"ReplicationRuleAndOperator"},
+        "Not":{"shape":"ReplicationRuleNotOperator"}
+      }
+    },
+    "ReplicationRuleNotOperator":{
+      "type":"structure",
+      "members":{
+        "Prefix":{"shape":"Prefix"},
+        "Tag":{"shape":"Tag"},
+        "Or":{"shape":"ReplicationRuleOrOperator"}
+      }
+    },
+    "ReplicationRuleOrOperator":{
+      "type":"structure",
+      "members":{
+        "Prefixes":{
+          "shape":"ReplicationPrefixList",
+          "flattened":true,
+          "locationName":"Prefix"
+        },
+        "Tags":{
+          "shape":"TagSet",
+          "flattened":true,
+          "locationName":"Tag"
+        }
       }
     },
     "ReplicationRuleStatus":{
@@ -10901,6 +11267,11 @@
           "shape":"RequestCharged",
           "location":"header",
           "locationName":"x-amz-request-charged"
+        },
+        "VersionId":{
+          "shape":"ObjectVersionId",
+          "location":"header",
+          "locationName":"x-amz-version-id"
         }
       },
       "payload":"CopyPartResult"
@@ -11100,6 +11471,11 @@
           "shape":"RequestCharged",
           "location":"header",
           "locationName":"x-amz-request-charged"
+        },
+        "VersionId":{
+          "shape":"ObjectVersionId",
+          "location":"header",
+          "locationName":"x-amz-version-id"
         }
       }
     },
@@ -11230,6 +11606,20 @@
         }
       },
       "payload":"Body"
+    },
+    "UseSourceMultiRegionKey":{
+      "type":"structure",
+      "required":["Status"],
+      "members":{
+        "Status":{"shape":"UseSourceMultiRegionKeyStatus"}
+      }
+    },
+    "UseSourceMultiRegionKeyStatus":{
+      "type":"string",
+      "enum":[
+        "Enabled",
+        "Disabled"
+      ]
     },
     "UserMetadata":{
       "type":"list",

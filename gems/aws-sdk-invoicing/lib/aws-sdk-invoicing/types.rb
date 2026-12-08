@@ -144,7 +144,7 @@ module Aws::Invoicing
     class Contact < Struct.new(
       :name,
       :email)
-      SENSITIVE = []
+      SENSITIVE = [:email]
       include Aws::Structure
     end
 
@@ -225,12 +225,25 @@ module Aws::Invoicing
     #   The unique identifier for the buyer in the procurement portal.
     #   @return [String]
     #
+    # @!attribute [rw] einvoice_delivery_email
+    #   The production email address that receives customer invoices for
+    #   Zip.
+    #   @return [String]
+    #
     # @!attribute [rw] supplier_domain
     #   The domain identifier for the supplier in the procurement portal.
     #   @return [String]
     #
     # @!attribute [rw] supplier_identifier
-    #   The unique identifier for the supplier in the procurement portal.
+    #   Specifies the supplier identifier in the procurement portal. The
+    #   value depends on the portal:
+    #
+    #   * For Coupa, specify a free-form value.
+    #
+    #   * For all other portals, call `ListProcurementPortals` to get the
+    #     portal identifier, and then call `ListProcurementPortalSuppliers`.
+    #     Use the exact `SupplierIdentifier` that the operation returns for
+    #     the appropriate environment.
     #   @return [String]
     #
     # @!attribute [rw] selector
@@ -273,11 +286,15 @@ module Aws::Invoicing
     #   @return [Boolean]
     #
     # @!attribute [rw] marketplace_punch_out_enabled
-    #   Defaults to false if not provided.
+    #   Specifies whether Amazon Web Services Marketplace PunchOut is
+    #   enabled for this procurement portal connection. The default value is
+    #   false.
     #   @return [Boolean]
     #
     # @!attribute [rw] marketplace_punch_out_preference
-    #   Required for Coupa when MarketplacePunchOutEnabled is true.
+    #   The configuration for Amazon Web Services Marketplace PunchOut. This
+    #   member is required for Coupa when `MarketplacePunchOutEnabled` is
+    #   `true`.
     #   @return [Types::MarketplacePunchOutPreference]
     #
     # @!attribute [rw] contacts
@@ -304,6 +321,7 @@ module Aws::Invoicing
       :procurement_portal_name,
       :buyer_domain,
       :buyer_identifier,
+      :einvoice_delivery_email,
       :supplier_domain,
       :supplier_identifier,
       :selector,
@@ -318,7 +336,7 @@ module Aws::Invoicing
       :contacts,
       :resource_tags,
       :client_token)
-      SENSITIVE = [:procurement_portal_shared_secret, :contacts]
+      SENSITIVE = [:einvoice_delivery_email, :procurement_portal_shared_secret, :contacts]
       include Aws::Structure
     end
 
@@ -510,7 +528,13 @@ module Aws::Invoicing
     #   @return [Array<String>]
     #
     # @!attribute [rw] protocol
-    #   The communication protocol to use for e-invoice delivery.
+    #   The communication protocol to use for e-invoice delivery. The value
+    #   depends on the portal:
+    #
+    #   * For Zip, use Universal Business Language (`UBL`).
+    #
+    #   * For all other procurement portals, use commerce eXtensible Markup
+    #     Language (cXML).
     #   @return [String]
     #
     # @!attribute [rw] purchase_order_data_sources
@@ -1434,8 +1458,8 @@ module Aws::Invoicing
       include Aws::Structure
     end
 
-    # Represents the Marketplace PunchOut configuration for a procurement
-    # portal preference.
+    # Represents the Amazon Web Services Marketplace PunchOut configuration
+    # for a procurement portal preference.
     #
     # @!attribute [rw] approval_request_redirect_url
     #   The URL that buyers are redirected to for approval requests in the
@@ -1507,12 +1531,17 @@ module Aws::Invoicing
     #   The unique identifier for the buyer in the procurement portal.
     #   @return [String]
     #
+    # @!attribute [rw] einvoice_delivery_email
+    #   The production email address that receives customer invoices for
+    #   Zip.
+    #   @return [String]
+    #
     # @!attribute [rw] supplier_domain
     #   The domain identifier for the supplier in the procurement portal.
     #   @return [String]
     #
     # @!attribute [rw] supplier_identifier
-    #   The unique identifier for the supplier in the procurement portal.
+    #   The supplier identifier in the procurement portal.
     #   @return [String]
     #
     # @!attribute [rw] selector
@@ -1556,14 +1585,14 @@ module Aws::Invoicing
     #   @return [Boolean]
     #
     # @!attribute [rw] marketplace_punch_out_enabled
-    #   Indicates whether Marketplace PunchOut is enabled for this
-    #   procurement portal preference. Defaults to `false`.
+    #   Indicates whether Amazon Web Services Marketplace PunchOut is
+    #   enabled for this procurement portal preference. Defaults to `false`.
     #   @return [Boolean]
     #
     # @!attribute [rw] marketplace_punch_out_preference
-    #   The Marketplace PunchOut configuration for this procurement portal
-    #   preference. This is present when `MarketplacePunchOutEnabled` is
-    #   `true`.
+    #   The Amazon Web Services Marketplace PunchOut configuration for this
+    #   procurement portal preference. This is present when
+    #   `MarketplacePunchOutEnabled` is `true`.
     #   @return [Types::MarketplacePunchOutPreference]
     #
     # @!attribute [rw] contacts
@@ -1611,6 +1640,7 @@ module Aws::Invoicing
       :procurement_portal_name,
       :buyer_domain,
       :buyer_identifier,
+      :einvoice_delivery_email,
       :supplier_domain,
       :supplier_identifier,
       :selector,
@@ -1631,7 +1661,7 @@ module Aws::Invoicing
       :version,
       :create_date,
       :last_update_date)
-      SENSITIVE = [:contacts]
+      SENSITIVE = [:einvoice_delivery_email, :contacts]
       include Aws::Structure
     end
 
@@ -1685,7 +1715,7 @@ module Aws::Invoicing
     #   @return [String]
     #
     # @!attribute [rw] supplier_identifier
-    #   The unique identifier for the supplier in the procurement portal.
+    #   The supplier identifier in the procurement portal.
     #   @return [String]
     #
     # @!attribute [rw] selector
@@ -1704,8 +1734,8 @@ module Aws::Invoicing
     #   @return [Boolean]
     #
     # @!attribute [rw] marketplace_punch_out_enabled
-    #   Indicates whether Marketplace PunchOut is enabled for this
-    #   procurement portal preference. Defaults to `false`.
+    #   Indicates whether Amazon Web Services Marketplace PunchOut is
+    #   enabled for this procurement portal preference. Defaults to `false`.
     #   @return [Boolean]
     #
     # @!attribute [rw] einvoice_delivery_preference_status
@@ -1772,7 +1802,9 @@ module Aws::Invoicing
     # portal.
     #
     # @!attribute [rw] supplier_identifier
-    #   The unique identifier of the supplier within the procurement portal.
+    #   The allowlisted supplier identifier in the procurement portal. Use
+    #   this exact value as the `SupplierIdentifier` when you create the
+    #   procurement portal preference.
     #   @return [String]
     #
     # @!attribute [rw] seller_of_record
@@ -1862,13 +1894,14 @@ module Aws::Invoicing
     #   @return [Boolean]
     #
     # @!attribute [rw] marketplace_punch_out_enabled
-    #   Whether Marketplace PunchOut is enabled for this connection.
-    #   Defaults to false if not provided.
+    #   Specifies whether Amazon Web Services Marketplace PunchOut is
+    #   enabled for this connection. The default value is false.
     #   @return [Boolean]
     #
     # @!attribute [rw] marketplace_punch_out_preference
-    #   Configuration for Marketplace PunchOut. Required when
-    #   MarketplacePunchOutEnabled is true.
+    #   The configuration for Amazon Web Services Marketplace PunchOut. This
+    #   member is required for Coupa when `MarketplacePunchOutEnabled` is
+    #   `true`.
     #   @return [Types::MarketplacePunchOutPreference]
     #
     # @!attribute [rw] contacts
@@ -2169,8 +2202,8 @@ module Aws::Invoicing
     #   @return [String]
     #
     # @!attribute [rw] supplier_identifier
-    #   The unique identifier for the supplier in the test environment of
-    #   the procurement portal.
+    #   Specifies the supplier identifier in the test environment of the
+    #   procurement portal.
     #   @return [String]
     #
     # @!attribute [rw] procurement_portal_shared_secret
@@ -2188,6 +2221,11 @@ module Aws::Invoicing
     #   environment.
     #   @return [String]
     #
+    # @!attribute [rw] einvoice_delivery_email
+    #   The test environment email address that receives customer invoices
+    #   for Zip.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/TestEnvPreference AWS API Documentation
     #
     class TestEnvPreference < Struct.new(
@@ -2197,8 +2235,9 @@ module Aws::Invoicing
       :supplier_identifier,
       :procurement_portal_shared_secret,
       :procurement_portal_instance_endpoint,
-      :purchase_order_retrieval_endpoint)
-      SENSITIVE = []
+      :purchase_order_retrieval_endpoint,
+      :einvoice_delivery_email)
+      SENSITIVE = [:einvoice_delivery_email]
       include Aws::Structure
     end
 
@@ -2219,8 +2258,13 @@ module Aws::Invoicing
     #   @return [String]
     #
     # @!attribute [rw] supplier_identifier
-    #   The unique identifier to use for the supplier in the test
-    #   environment.
+    #   Specifies the supplier identifier in the test environment. The value
+    #   depends on the portal:
+    #
+    #   * For Coupa, specify a free-form value.
+    #
+    #   * For all other portals, use the exact `SupplierIdentifier` that
+    #     `ListProcurementPortalSuppliers` returns for the test environment.
     #   @return [String]
     #
     # @!attribute [rw] procurement_portal_shared_secret
@@ -2233,6 +2277,11 @@ module Aws::Invoicing
     #   environment.
     #   @return [String]
     #
+    # @!attribute [rw] einvoice_delivery_email
+    #   The test environment email address that receives customer invoices
+    #   for Zip.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/TestEnvPreferenceInput AWS API Documentation
     #
     class TestEnvPreferenceInput < Struct.new(
@@ -2241,8 +2290,9 @@ module Aws::Invoicing
       :supplier_domain,
       :supplier_identifier,
       :procurement_portal_shared_secret,
-      :procurement_portal_instance_endpoint)
-      SENSITIVE = []
+      :procurement_portal_instance_endpoint,
+      :einvoice_delivery_email)
+      SENSITIVE = [:einvoice_delivery_email]
       include Aws::Structure
     end
 

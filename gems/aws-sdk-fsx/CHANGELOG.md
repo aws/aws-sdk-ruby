@@ -1,6 +1,31 @@
 Unreleased Changes
 ------------------
 
+1.155.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.154.0 (2026-11-23)
+------------------
+
+* Feature - Adds support for new FSx for NetApp ONTAP resources
+
+1.153.0 (2026-11-20)
+------------------
+
+* Feature - Adds support for FSx for NetApp ONTAP 3rd Generation file systems and API operations for new FSx for NetApp ONTAP resources
+
+1.152.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.151.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.150.0 (2026-11-11)
 ------------------
 

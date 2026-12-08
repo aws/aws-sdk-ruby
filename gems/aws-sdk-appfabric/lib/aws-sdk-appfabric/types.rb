@@ -823,8 +823,7 @@ module Aws::AppFabric
     #   @return [Types::S3Bucket]
     #
     # @!attribute [rw] firehose_stream
-    #   Contains information about an Amazon Kinesis Data Firehose delivery
-    #   stream.
+    #   Contains information about an Amazon Data Firehose delivery stream.
     #   @return [Types::FirehoseStream]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appfabric-2023-05-19/Destination AWS API Documentation
@@ -865,11 +864,10 @@ module Aws::AppFabric
       class Unknown < DestinationConfiguration; end
     end
 
-    # Contains information about an Amazon Kinesis Data Firehose delivery
-    # stream.
+    # Contains information about an Amazon Data Firehose delivery stream.
     #
     # @!attribute [rw] stream_name
-    #   The name of the Amazon Kinesis Data Firehose delivery stream.
+    #   The name of the Amazon Data Firehose delivery stream.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/appfabric-2023-05-19/FirehoseStream AWS API Documentation

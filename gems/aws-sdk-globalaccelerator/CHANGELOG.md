@@ -1,6 +1,26 @@
 Unreleased Changes
 ------------------
 
+1.111.0 (2026-12-04)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.110.0 (2026-11-24)
+------------------
+
+* Feature - AWS Global Accelerator supports Client IP Preservation for NLBs with TLS Listener endpoints.
+
+1.109.0 (2026-11-18)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
+1.108.0 (2026-11-16)
+------------------
+
+* Feature - Code Generated Changes, see `./build_tools` or `aws-sdk-core`'s CHANGELOG.md for details.
+
 1.107.0 (2026-11-11)
 ------------------
 

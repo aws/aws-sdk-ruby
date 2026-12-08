@@ -459,6 +459,7 @@ module Aws
         def reversed_direction_source_server_arn: () -> ::String
         def source_network_id: () -> ::String
         def agent_version: () -> ::String
+        def multi_az_enabled_type: () -> ("MULTI_AZ_ENABLED_VOLUME")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Drs/Client.html#disconnect_source_server-instance_method
       def disconnect_source_server: (
@@ -752,6 +753,7 @@ module Aws
         def reversed_direction_source_server_arn: () -> ::String
         def source_network_id: () -> ::String
         def agent_version: () -> ::String
+        def multi_az_enabled_type: () -> ("MULTI_AZ_ENABLED_VOLUME")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Drs/Client.html#retry_data_replication-instance_method
       def retry_data_replication: (
@@ -1054,10 +1056,10 @@ module Aws
                                                 {
                                                   device_name: ::String?,
                                                   is_boot_disk: bool?,
-                                                  staging_disk_type: ("AUTO" | "GP2" | "GP3" | "IO1" | "SC1" | "ST1" | "STANDARD")?,
+                                                  staging_disk_type: ("AUTO" | "GP2" | "GP3" | "IO1" | "IO2" | "SC1" | "ST1" | "STANDARD")?,
                                                   iops: ::Integer?,
                                                   throughput: ::Integer?,
-                                                  optimized_staging_disk_type: ("AUTO" | "GP2" | "GP3" | "IO1" | "SC1" | "ST1" | "STANDARD")?
+                                                  optimized_staging_disk_type: ("AUTO" | "GP2" | "GP3" | "IO1" | "IO2" | "SC1" | "ST1" | "STANDARD")?
                                                 }
                                               ],
                                               ?ebs_encryption: ("DEFAULT" | "CUSTOM" | "NONE"),

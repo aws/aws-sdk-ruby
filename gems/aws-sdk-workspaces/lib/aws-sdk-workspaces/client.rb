@@ -528,6 +528,96 @@ module Aws::WorkSpaces
       req.send_request(options)
     end
 
+    # Adds models from the supported model catalog to your account's model
+    # list. The operation ignores models that are already on the list. You
+    # can specify up to 25 models in a request. If a model isn't in the
+    # supported model catalog, the operation returns an error. If the
+    # request would exceed the maximum number of models on your account's
+    # model list, the operation returns `ServiceQuotaExceededException`.
+    #
+    # @option params [required, Array<String>] :model_ids
+    #   The identifiers of the models to add to your account's model list.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Adding models to an account's model list
+    #
+    #   # The following example adds three models to the account's model list.
+    #
+    #   resp = client.associate_account_models({
+    #     model_ids: [
+    #       "anthropic.claude-sonnet-5-5", 
+    #       "anthropic.claude-opus-5-5", 
+    #       "anthropic.claude-haiku-5-5", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_account_models({
+    #     model_ids: ["ModelId"], # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAccountModels AWS API Documentation
+    #
+    # @overload associate_account_models(params = {})
+    # @param [Hash] params ({})
+    def associate_account_models(params = {}, options = {})
+      req = build_request(:associate_account_models, params)
+      req.send_request(options)
+    end
+
+    # Associates an agent-enforced policy with the specified WorkSpace,
+    # replacing its current agent-enforced policy. If the WorkSpace can't
+    # apply the policy, the policy stays associated and the operation
+    # returns `PolicyApplyFailedException`. If the WorkSpace is in a state
+    # that doesn't allow the change, the policy is being deleted, or
+    # another request changed the WorkSpace's agent-enforced policy at the
+    # same time, the operation returns `ConflictException`.
+    #
+    # @option params [required, String] :workspace_id
+    #   The identifier of the WorkSpace.
+    #
+    # @option params [required, String] :policy_id
+    #   The identifier of the policy.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Applying an agent-enforced policy to a WorkSpace
+    #
+    #   # The following example applies an agent-enforced policy to a WorkSpace.
+    #
+    #   resp = client.associate_agent_enforced_policy({
+    #     policy_id: "wsae-a1b2c3d4", 
+    #     workspace_id: "ws-dk1example1", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_agent_enforced_policy({
+    #     workspace_id: "WorkspaceId", # required
+    #     policy_id: "AgentEnforcedPolicyId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateAgentEnforcedPolicy AWS API Documentation
+    #
+    # @overload associate_agent_enforced_policy(params = {})
+    # @param [Hash] params ({})
+    def associate_agent_enforced_policy(params = {}, options = {})
+      req = build_request(:associate_agent_enforced_policy, params)
+      req.send_request(options)
+    end
+
     # Associates the specified connection alias with the specified directory
     # to enable cross-Region redirection. For more information, see [
     # Cross-Region Redirection for Amazon WorkSpaces][1].
@@ -601,6 +691,99 @@ module Aws::WorkSpaces
       req.send_request(options)
     end
 
+    # Associates agentic connectors with the specified WorkSpace. The
+    # operation ignores connectors that are already associated with the
+    # WorkSpace. The connectors must be activated for your account. To
+    # activate a connector, call `UpdateAgenticConnectorActivationStatus`. A
+    # WorkSpace can have up to 25 connectors. If the request would exceed
+    # this limit, the operation returns `ServiceQuotaExceededException`.
+    #
+    # @option params [required, String] :workspace_id
+    #   The identifier of the WorkSpace.
+    #
+    # @option params [required, Array<String>] :agentic_connector_ids
+    #   The identifiers of the connectors to associate.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Adding a connector to a WorkSpace
+    #
+    #   # The following example adds an activated connector to an agentic WorkSpace.
+    #
+    #   resp = client.associate_workspace_agentic_connectors({
+    #     agentic_connector_ids: [
+    #       "wsacn-jira", 
+    #     ], 
+    #     workspace_id: "ws-dk1example1", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_workspace_agentic_connectors({
+    #     workspace_id: "WorkspaceId", # required
+    #     agentic_connector_ids: ["AgenticConnectorId"], # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticConnectors AWS API Documentation
+    #
+    # @overload associate_workspace_agentic_connectors(params = {})
+    # @param [Hash] params ({})
+    def associate_workspace_agentic_connectors(params = {}, options = {})
+      req = build_request(:associate_workspace_agentic_connectors, params)
+      req.send_request(options)
+    end
+
+    # Associates agentic contexts with the specified WorkSpace. The
+    # operation ignores contexts that are already associated with the
+    # WorkSpace. A WorkSpace can have up to 50 contexts. If the request
+    # would exceed this limit, the operation returns
+    # `ServiceQuotaExceededException`.
+    #
+    # @option params [required, String] :workspace_id
+    #   The identifier of the WorkSpace.
+    #
+    # @option params [required, Array<String>] :agentic_context_ids
+    #   The identifiers of the contexts to associate.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Adding a context to a WorkSpace
+    #
+    #   # The following example adds a context to an agentic WorkSpace.
+    #
+    #   resp = client.associate_workspace_agentic_contexts({
+    #     agentic_context_ids: [
+    #       "wsactx-e5f6g7h8", 
+    #     ], 
+    #     workspace_id: "ws-dk1example1", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_workspace_agentic_contexts({
+    #     workspace_id: "WorkspaceId", # required
+    #     agentic_context_ids: ["AgenticContextId"], # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceAgenticContexts AWS API Documentation
+    #
+    # @overload associate_workspace_agentic_contexts(params = {})
+    # @param [Hash] params ({})
+    def associate_workspace_agentic_contexts(params = {}, options = {})
+      req = build_request(:associate_workspace_agentic_contexts, params)
+      req.send_request(options)
+    end
+
     # Associates the specified application to the specified WorkSpace.
     #
     # @option params [required, String] :workspace_id
@@ -640,6 +823,99 @@ module Aws::WorkSpaces
       req.send_request(options)
     end
 
+    # Associates a WorkSpace-enforced policy with the specified WorkSpace,
+    # replacing its current WorkSpace-enforced policy. If the WorkSpace
+    # can't apply the policy, the policy stays associated and the operation
+    # returns `PolicyApplyFailedException`. If the WorkSpace is in a state
+    # that doesn't allow the change, the policy is being deleted, or
+    # another request changed the WorkSpace's WorkSpace-enforced policy at
+    # the same time, the operation returns `ConflictException`.
+    #
+    # @option params [required, String] :workspace_id
+    #   The identifier of the WorkSpace.
+    #
+    # @option params [required, String] :policy_id
+    #   The identifier of the policy.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Applying a WorkSpace-enforced policy to a WorkSpace
+    #
+    #   # The following example applies a WorkSpace-enforced policy to a WorkSpace.
+    #
+    #   resp = client.associate_workspace_enforced_policy({
+    #     policy_id: "wsep-a1b2c3d4", 
+    #     workspace_id: "ws-dk1example1", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_workspace_enforced_policy({
+    #     workspace_id: "WorkspaceId", # required
+    #     policy_id: "WorkspaceEnforcedPolicyId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceEnforcedPolicy AWS API Documentation
+    #
+    # @overload associate_workspace_enforced_policy(params = {})
+    # @param [Hash] params ({})
+    def associate_workspace_enforced_policy(params = {}, options = {})
+      req = build_request(:associate_workspace_enforced_policy, params)
+      req.send_request(options)
+    end
+
+    # Associates models with the specified WorkSpace. The models must be on
+    # your account's model list. The operation ignores models that are
+    # already associated with the WorkSpace. A WorkSpace can have up to 25
+    # models. If the request would exceed this limit, the operation returns
+    # `ServiceQuotaExceededException`.
+    #
+    # @option params [required, String] :workspace_id
+    #   The identifier of the WorkSpace.
+    #
+    # @option params [required, Array<String>] :model_ids
+    #   The identifiers of the models to associate.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Adding a model to a WorkSpace
+    #
+    #   # The following example adds a model to an agentic WorkSpace. The model must already be on your account's model list. To
+    #   # add it, call AssociateAccountModels.
+    #
+    #   resp = client.associate_workspace_models({
+    #     model_ids: [
+    #       "anthropic.claude-opus-5-5", 
+    #     ], 
+    #     workspace_id: "ws-dk1example1", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.associate_workspace_models({
+    #     workspace_id: "WorkspaceId", # required
+    #     model_ids: ["ModelId"], # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/AssociateWorkspaceModels AWS API Documentation
+    #
+    # @overload associate_workspace_models(params = {})
+    # @param [Hash] params ({})
+    def associate_workspace_models(params = {}, options = {})
+      req = build_request(:associate_workspace_models, params)
+      req.send_request(options)
+    end
+
     # Adds one or more rules to the specified IP access control group.
     #
     # This action gives users permission to access their WorkSpaces from the
@@ -671,6 +947,520 @@ module Aws::WorkSpaces
     # @param [Hash] params ({})
     def authorize_ip_rules(params = {}, options = {})
       req = build_request(:authorize_ip_rules, params)
+      req.send_request(options)
+    end
+
+    # Describes the specified agent-enforced policies.
+    #
+    # @option params [required, Array<String>] :policy_ids
+    #   The identifiers of the policies to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #
+    # @return [Types::BatchGetAgentEnforcedPolicyResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetAgentEnforcedPolicyResult#policies #policies} => Array&lt;Types::AgentEnforcedPolicy&gt;
+    #   * {Types::BatchGetAgentEnforcedPolicyResult#errors #errors} => Array&lt;Types::AgentEnforcedPolicyError&gt;
+    #
+    #
+    # @example Example: Example – Getting an agent-enforced policy
+    #
+    #   # The following example gets an agent-enforced policy, including its policy document.
+    #
+    #   resp = client.batch_get_agent_enforced_policy({
+    #     policy_ids: [
+    #       "wsae-a1b2c3d4", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     errors: [
+    #     ], 
+    #     policies: [
+    #       {
+    #         created_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #         id: "wsae-a1b2c3d4", 
+    #         name: "no-user-extensions", 
+    #         owner: "SELF", 
+    #         policy_body: "{\"allowUserExtensions\":false}", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_agent_enforced_policy({
+    #     policy_ids: ["AgentEnforcedPolicyId"], # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.policies #=> Array
+    #   resp.policies[0].id #=> String
+    #   resp.policies[0].name #=> String
+    #   resp.policies[0].policy_body #=> String
+    #   resp.policies[0].created_at #=> Time
+    #   resp.policies[0].owner #=> String, one of "SELF", "AMAZON"
+    #   resp.errors #=> Array
+    #   resp.errors[0].policy_id #=> String
+    #   resp.errors[0].error_code #=> String, one of "NOT_FOUND"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentEnforcedPolicy AWS API Documentation
+    #
+    # @overload batch_get_agent_enforced_policy(params = {})
+    # @param [Hash] params ({})
+    def batch_get_agent_enforced_policy(params = {}, options = {})
+      req = build_request(:batch_get_agent_enforced_policy, params)
+      req.send_request(options)
+    end
+
+    # Describes the specified agent runtimes.
+    #
+    # @option params [required, Array<String>] :agent_runtime_ids
+    #   The identifiers of the agent runtimes to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #
+    # @return [Types::BatchGetAgentRuntimeResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetAgentRuntimeResult#agent_runtimes #agent_runtimes} => Array&lt;Types::AgentRuntime&gt;
+    #   * {Types::BatchGetAgentRuntimeResult#errors #errors} => Array&lt;Types::AgentRuntimeError&gt;
+    #
+    #
+    # @example Example: Example – Getting details for an agent runtime
+    #
+    #   # The following example gets the name of an agent runtime.
+    #
+    #   resp = client.batch_get_agent_runtime({
+    #     agent_runtime_ids: [
+    #       "wsart-claudecode", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agent_runtimes: [
+    #       {
+    #         id: "wsart-claudecode", 
+    #         name: "Claude Code", 
+    #       }, 
+    #     ], 
+    #     errors: [
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_agent_runtime({
+    #     agent_runtime_ids: ["AgentRuntimeId"], # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agent_runtimes #=> Array
+    #   resp.agent_runtimes[0].id #=> String
+    #   resp.agent_runtimes[0].name #=> String
+    #   resp.errors #=> Array
+    #   resp.errors[0].agent_runtime_id #=> String
+    #   resp.errors[0].error_code #=> String, one of "NOT_FOUND"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgentRuntime AWS API Documentation
+    #
+    # @overload batch_get_agent_runtime(params = {})
+    # @param [Hash] params ({})
+    def batch_get_agent_runtime(params = {}, options = {})
+      req = build_request(:batch_get_agent_runtime, params)
+      req.send_request(options)
+    end
+
+    # Describes the specified agentic connectors.
+    #
+    # @option params [required, Array<String>] :agentic_connector_ids
+    #   The identifiers of the connectors to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #
+    # @return [Types::BatchGetAgenticConnectorResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetAgenticConnectorResult#connectors #connectors} => Array&lt;Types::AgenticConnector&gt;
+    #   * {Types::BatchGetAgenticConnectorResult#errors #errors} => Array&lt;Types::AgenticConnectorError&gt;
+    #
+    #
+    # @example Example: Example – Getting details for a connector
+    #
+    #   # The following example gets the configuration of a connector.
+    #
+    #   resp = client.batch_get_agentic_connector({
+    #     agentic_connector_ids: [
+    #       "wsacn-github", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     connectors: [
+    #       {
+    #         activation_status: "ACTIVATED", 
+    #         auth_type: "OAUTH", 
+    #         created_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #         description: "Repositories, issues and pull requests on github.com.", 
+    #         id: "wsacn-github", 
+    #         name: "github", 
+    #         server_type: "HOSTED", 
+    #         updated_at: Time.parse("2026-11-02T09:30:00Z"), 
+    #         url: "https://api.githubcopilot.com/mcp/", 
+    #       }, 
+    #     ], 
+    #     errors: [
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_agentic_connector({
+    #     agentic_connector_ids: ["AgenticConnectorId"], # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.connectors #=> Array
+    #   resp.connectors[0].id #=> String
+    #   resp.connectors[0].name #=> String
+    #   resp.connectors[0].description #=> String
+    #   resp.connectors[0].server_type #=> String, one of "HOSTED", "LOCAL"
+    #   resp.connectors[0].url #=> String
+    #   resp.connectors[0].command #=> String
+    #   resp.connectors[0].args #=> Array
+    #   resp.connectors[0].args[0] #=> String
+    #   resp.connectors[0].auth_type #=> String, one of "OAUTH", "API_KEY", "NONE"
+    #   resp.connectors[0].o_auth_config.client_id #=> String
+    #   resp.connectors[0].o_auth_config.client_secret_arn #=> String
+    #   resp.connectors[0].o_auth_config.scopes #=> Array
+    #   resp.connectors[0].o_auth_config.scopes[0] #=> String
+    #   resp.connectors[0].o_auth_config.authorization_url #=> String
+    #   resp.connectors[0].o_auth_config.token_url #=> String
+    #   resp.connectors[0].api_key_secret_arn #=> String
+    #   resp.connectors[0].allowed_tools #=> Array
+    #   resp.connectors[0].allowed_tools[0] #=> String
+    #   resp.connectors[0].blocked_tools #=> Array
+    #   resp.connectors[0].blocked_tools[0] #=> String
+    #   resp.connectors[0].created_at #=> Time
+    #   resp.connectors[0].updated_at #=> Time
+    #   resp.connectors[0].activation_status #=> String, one of "ACTIVATED", "DEACTIVATED", "PENDING", "PENDING_DELETE", "ACTIVATION_ERROR", "DEACTIVATION_ERROR"
+    #   resp.errors #=> Array
+    #   resp.errors[0].agentic_connector_id #=> String
+    #   resp.errors[0].error_code #=> String, one of "NOT_FOUND"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticConnector AWS API Documentation
+    #
+    # @overload batch_get_agentic_connector(params = {})
+    # @param [Hash] params ({})
+    def batch_get_agentic_connector(params = {}, options = {})
+      req = build_request(:batch_get_agentic_connector, params)
+      req.send_request(options)
+    end
+
+    # Describes the specified agentic contexts, without their bodies. To get
+    # the body of a context, call `GetAgenticContext`. If you don't have
+    # permission to describe any one of the specified contexts, the
+    # operation returns `AccessDeniedException` and no results.
+    #
+    # @option params [required, Array<String>] :agentic_context_ids
+    #   The identifiers of the contexts to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #
+    # @return [Types::BatchGetAgenticContextMetadataResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetAgenticContextMetadataResult#agentic_context_metadata #agentic_context_metadata} => Array&lt;Types::AgenticContextMetadata&gt;
+    #   * {Types::BatchGetAgenticContextMetadataResult#errors #errors} => Array&lt;Types::AgenticContextError&gt;
+    #
+    #
+    # @example Example: Example – Getting metadata for several contexts
+    #
+    #   # The following example gets the metadata, without the body, of two contexts.
+    #
+    #   resp = client.batch_get_agentic_context_metadata({
+    #     agentic_context_ids: [
+    #       "wsactx-a1b2c3d4", 
+    #       "wsactx-e5f6g7h8", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_context_metadata: [
+    #       {
+    #         context_body_size_bytes: 54, 
+    #         context_type: "STEERING", 
+    #         created_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #         id: "wsactx-a1b2c3d4", 
+    #         name: "coding-standards", 
+    #         target_file_path: "coding-standards.md", 
+    #         updated_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #       }, 
+    #       {
+    #         context_body_size_bytes: 1024, 
+    #         context_type: "WORKFLOW", 
+    #         created_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #         id: "wsactx-e5f6g7h8", 
+    #         name: "release-checklist", 
+    #         target_file_path: "release-checklist.md", 
+    #         updated_at: Time.parse("2026-11-02T09:30:00Z"), 
+    #       }, 
+    #     ], 
+    #     errors: [
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_agentic_context_metadata({
+    #     agentic_context_ids: ["AgenticContextId"], # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_context_metadata #=> Array
+    #   resp.agentic_context_metadata[0].id #=> String
+    #   resp.agentic_context_metadata[0].name #=> String
+    #   resp.agentic_context_metadata[0].description #=> String
+    #   resp.agentic_context_metadata[0].context_type #=> String, one of "STEERING", "SKILL", "WORKFLOW"
+    #   resp.agentic_context_metadata[0].target_file_path #=> String
+    #   resp.agentic_context_metadata[0].context_body_size_bytes #=> Integer
+    #   resp.agentic_context_metadata[0].created_at #=> Time
+    #   resp.agentic_context_metadata[0].updated_at #=> Time
+    #   resp.errors #=> Array
+    #   resp.errors[0].agentic_context_id #=> String
+    #   resp.errors[0].error_code #=> String, one of "NOT_FOUND"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticContextMetadata AWS API Documentation
+    #
+    # @overload batch_get_agentic_context_metadata(params = {})
+    # @param [Hash] params ({})
+    def batch_get_agentic_context_metadata(params = {}, options = {})
+      req = build_request(:batch_get_agentic_context_metadata, params)
+      req.send_request(options)
+    end
+
+    # Describes the specified agentic persona configurations. If you don't
+    # have permission to describe any one of the specified persona
+    # configurations, the operation returns `AccessDeniedException` and no
+    # results.
+    #
+    # @option params [required, Array<String>] :agentic_persona_configuration_ids
+    #   The identifiers of the persona configurations to describe. If you
+    #   specify an identifier more than once, the response includes it only
+    #   once.
+    #
+    # @return [Types::BatchGetAgenticPersonaConfigurationResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetAgenticPersonaConfigurationResult#agentic_persona_configurations #agentic_persona_configurations} => Array&lt;Types::AgenticPersonaConfiguration&gt;
+    #   * {Types::BatchGetAgenticPersonaConfigurationResult#errors #errors} => Array&lt;Types::AgenticPersonaConfigurationError&gt;
+    #
+    #
+    # @example Example: Example – Getting a persona configuration
+    #
+    #   # The following example gets a persona configuration.
+    #
+    #   resp = client.batch_get_agentic_persona_configuration({
+    #     agentic_persona_configuration_ids: [
+    #       "wsapc-a1b2c3d4", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_persona_configurations: [
+    #       {
+    #         agent_enforced_policy_id: "wsae-a1b2c3d4", 
+    #         agent_runtime_id: "wsart-claudecode", 
+    #         agentic_connector_ids: [
+    #           "wsacn-github", 
+    #         ], 
+    #         agentic_context_ids: [
+    #           "wsactx-a1b2c3d4", 
+    #         ], 
+    #         created_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #         description: "Persona for backend developers.", 
+    #         id: "wsapc-a1b2c3d4", 
+    #         model_ids: [
+    #           "anthropic.claude-sonnet-5-5", 
+    #           "anthropic.claude-opus-5-5", 
+    #         ], 
+    #         name: "backend-developer", 
+    #         workspace_enforced_policy_id: "wsep-a1b2c3d4", 
+    #       }, 
+    #     ], 
+    #     errors: [
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_agentic_persona_configuration({
+    #     agentic_persona_configuration_ids: ["AgenticPersonaConfigurationId"], # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_persona_configurations #=> Array
+    #   resp.agentic_persona_configurations[0].id #=> String
+    #   resp.agentic_persona_configurations[0].name #=> String
+    #   resp.agentic_persona_configurations[0].description #=> String
+    #   resp.agentic_persona_configurations[0].agent_runtime_id #=> String
+    #   resp.agentic_persona_configurations[0].model_ids #=> Array
+    #   resp.agentic_persona_configurations[0].model_ids[0] #=> String
+    #   resp.agentic_persona_configurations[0].agentic_connector_ids #=> Array
+    #   resp.agentic_persona_configurations[0].agentic_connector_ids[0] #=> String
+    #   resp.agentic_persona_configurations[0].agentic_context_ids #=> Array
+    #   resp.agentic_persona_configurations[0].agentic_context_ids[0] #=> String
+    #   resp.agentic_persona_configurations[0].created_at #=> Time
+    #   resp.agentic_persona_configurations[0].workspace_enforced_policy_id #=> String
+    #   resp.agentic_persona_configurations[0].agent_enforced_policy_id #=> String
+    #   resp.agentic_persona_configurations[0].agentic_management_mode #=> String, one of "SELF_MANAGED", "AMAZON_MANAGED"
+    #   resp.errors #=> Array
+    #   resp.errors[0].agentic_persona_configuration_id #=> String
+    #   resp.errors[0].error_code #=> String, one of "NOT_FOUND"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetAgenticPersonaConfiguration AWS API Documentation
+    #
+    # @overload batch_get_agentic_persona_configuration(params = {})
+    # @param [Hash] params ({})
+    def batch_get_agentic_persona_configuration(params = {}, options = {})
+      req = build_request(:batch_get_agentic_persona_configuration, params)
+      req.send_request(options)
+    end
+
+    # Describes the specified models from the supported model catalog.
+    #
+    # @option params [required, Array<String>] :model_ids
+    #   The identifiers of the models to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #
+    # @return [Types::BatchGetModelResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetModelResult#models #models} => Array&lt;Types::Model&gt;
+    #   * {Types::BatchGetModelResult#errors #errors} => Array&lt;Types::ModelError&gt;
+    #
+    #
+    # @example Example: Example – Getting details for several models
+    #
+    #   # The following example gets two models. The second model ID doesn't exist, so it's returned in Errors.
+    #
+    #   resp = client.batch_get_model({
+    #     model_ids: [
+    #       "anthropic.claude-sonnet-5-5", 
+    #       "example.unknown-model", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     errors: [
+    #       {
+    #         error_code: "NOT_FOUND", 
+    #         message: "The model example.unknown-model was not found.", 
+    #         model_id: "example.unknown-model", 
+    #       }, 
+    #     ], 
+    #     models: [
+    #       {
+    #         model_id: "anthropic.claude-sonnet-5-5", 
+    #         name: "Claude Sonnet 5.5", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_model({
+    #     model_ids: ["ModelId"], # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.models #=> Array
+    #   resp.models[0].model_id #=> String
+    #   resp.models[0].name #=> String
+    #   resp.errors #=> Array
+    #   resp.errors[0].model_id #=> String
+    #   resp.errors[0].error_code #=> String, one of "NOT_FOUND"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetModel AWS API Documentation
+    #
+    # @overload batch_get_model(params = {})
+    # @param [Hash] params ({})
+    def batch_get_model(params = {}, options = {})
+      req = build_request(:batch_get_model, params)
+      req.send_request(options)
+    end
+
+    # Describes the specified WorkSpace-enforced policies.
+    #
+    # @option params [required, Array<String>] :policy_ids
+    #   The identifiers of the policies to describe. If you specify an
+    #   identifier more than once, the response includes it only once.
+    #
+    # @return [Types::BatchGetWorkspaceEnforcedPolicyResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::BatchGetWorkspaceEnforcedPolicyResult#policies #policies} => Array&lt;Types::WorkspaceEnforcedPolicy&gt;
+    #   * {Types::BatchGetWorkspaceEnforcedPolicyResult#errors #errors} => Array&lt;Types::WorkspaceEnforcedPolicyError&gt;
+    #
+    #
+    # @example Example: Example – Getting a WorkSpace-enforced policy
+    #
+    #   # The following example gets a WorkSpace-enforced policy, including its policy document.
+    #
+    #   resp = client.batch_get_workspace_enforced_policy({
+    #     policy_ids: [
+    #       "wsep-a1b2c3d4", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     errors: [
+    #     ], 
+    #     policies: [
+    #       {
+    #         created_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #         id: "wsep-a1b2c3d4", 
+    #         name: "default-network", 
+    #         owner: "SELF", 
+    #         policy_body: "{\"disableInternetAccess\":false,\"deniedPaths\":[]}", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.batch_get_workspace_enforced_policy({
+    #     policy_ids: ["WorkspaceEnforcedPolicyId"], # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.policies #=> Array
+    #   resp.policies[0].id #=> String
+    #   resp.policies[0].name #=> String
+    #   resp.policies[0].policy_body #=> String
+    #   resp.policies[0].created_at #=> Time
+    #   resp.policies[0].owner #=> String, one of "SELF", "AMAZON"
+    #   resp.errors #=> Array
+    #   resp.errors[0].policy_id #=> String
+    #   resp.errors[0].error_code #=> String, one of "NOT_FOUND"
+    #   resp.errors[0].message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/BatchGetWorkspaceEnforcedPolicy AWS API Documentation
+    #
+    # @overload batch_get_workspace_enforced_policy(params = {})
+    # @param [Hash] params ({})
+    def batch_get_workspace_enforced_policy(params = {}, options = {})
+      req = build_request(:batch_get_workspace_enforced_policy, params)
       req.send_request(options)
     end
 
@@ -776,6 +1566,350 @@ module Aws::WorkSpaces
     # @param [Hash] params ({})
     def create_account_link_invitation(params = {}, options = {})
       req = build_request(:create_account_link_invitation, params)
+      req.send_request(options)
+    end
+
+    # Creates an agent-enforced policy, which the agent on the WorkSpace
+    # applies. The name must be unique among the agent-enforced policies in
+    # your account. If it isn't, the operation returns `ConflictException`,
+    # and its `ResourceId` identifies the existing policy. If your account
+    # would exceed its maximum number of agent-enforced policies, the
+    # operation returns `ServiceQuotaExceededException`.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request with the same parameters, the service returns the
+    #   result of that request and doesn't create another agent-enforced
+    #   policy.
+    #
+    #   If you reuse the token with different parameters, the operation
+    #   returns `ValidationException`. If you deleted the policy created with
+    #   this token, the operation returns `ConflictException`.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [required, String] :name
+    #   The name of the agent-enforced policy.
+    #
+    # @option params [required, String] :policy_body
+    #   Specifies the policy document, in JSON format, that defines the
+    #   enforced policy. It can be up to 65,536 characters long and can't
+    #   contain control characters other than tab, line feed, and carriage
+    #   return.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to add to the agent-enforced policy. Each tag key can appear
+    #   only once.
+    #
+    # @return [Types::CreateAgentEnforcedPolicyResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateAgentEnforcedPolicyResult#policy_summary #policy_summary} => Types::AgentEnforcedPolicySummary
+    #
+    #
+    # @example Example: Example – Creating an agent-enforced policy
+    #
+    #   # The following example creates an agent-enforced policy that blocks user-installed extensions.
+    #
+    #   resp = client.create_agent_enforced_policy({
+    #     client_token: "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #     name: "no-user-extensions", 
+    #     policy_body: "{\"allowUserExtensions\":false}", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     policy_summary: {
+    #       created_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #       id: "wsae-a1b2c3d4", 
+    #       name: "no-user-extensions", 
+    #       owner: "SELF", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_agent_enforced_policy({
+    #     client_token: "IdempotencyToken",
+    #     name: "EnforcedPolicyName", # required
+    #     policy_body: "EnforcedPolicyBody", # required
+    #     tags: [
+    #       {
+    #         key: "TagKey", # required
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.policy_summary.id #=> String
+    #   resp.policy_summary.name #=> String
+    #   resp.policy_summary.created_at #=> Time
+    #   resp.policy_summary.owner #=> String, one of "SELF", "AMAZON"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgentEnforcedPolicy AWS API Documentation
+    #
+    # @overload create_agent_enforced_policy(params = {})
+    # @param [Hash] params ({})
+    def create_agent_enforced_policy(params = {}, options = {})
+      req = build_request(:create_agent_enforced_policy, params)
+      req.send_request(options)
+    end
+
+    # Creates an agentic context, which is Markdown content that the service
+    # writes to a file on the WorkSpace for the agent to use. The name must
+    # be unique among the contexts in your account. If it isn't, the
+    # operation returns `ConflictException`, and its `ResourceId` identifies
+    # the existing context. If the tags would exceed the limit of 50 tags
+    # per resource, the operation returns `ServiceQuotaExceededException`.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request with the same parameters, the service returns the
+    #   result of that request and doesn't create another context.
+    #
+    #   If you reuse the token with different parameters, the operation
+    #   returns `ValidationException`. If you deleted the context created with
+    #   this token, the operation returns `ResourceNotFoundException`.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [required, String] :name
+    #   The name of the context.
+    #
+    # @option params [String] :description
+    #   The description of the context.
+    #
+    # @option params [required, String] :context_type
+    #   The type of the context. Valid values:
+    #
+    #   * `STEERING` – Guidance that shapes how the agent behaves.
+    #
+    #   * `SKILL` – A reusable capability that the agent can use.
+    #
+    #   * `WORKFLOW` – A multi-step procedure that the agent follows.
+    #
+    # @option params [required, String] :target_file_path
+    #   The name of the Markdown file that the context is written to on the
+    #   WorkSpace, for example `code-review.md`. This is a file name, not a
+    #   path. It can contain letters, digits, periods (.), underscores (\_),
+    #   and hyphens (-), can be 1–255 characters long, and can't be `.` or
+    #   `..`.
+    #
+    # @option params [String] :context_body
+    #   The Markdown content of the context, up to 1 MiB of UTF-8 text.
+    #   Currently, you must specify this field.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to add to the context. Each tag key can appear only once.
+    #
+    # @return [Types::CreateAgenticContextResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateAgenticContextResult#agentic_context_id #agentic_context_id} => String
+    #
+    #
+    # @example Example: Example – Creating a steering context
+    #
+    #   # The following example creates a steering context that agents read from the file coding-standards.md.
+    #
+    #   resp = client.create_agentic_context({
+    #     client_token: "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #     context_body: "# Coding standards\n\nWrite unit tests for every change.", 
+    #     context_type: "STEERING", 
+    #     description: "Team coding standards for agents.", 
+    #     name: "coding-standards", 
+    #     tags: [
+    #       {
+    #         key: "team", 
+    #         value: "platform", 
+    #       }, 
+    #     ], 
+    #     target_file_path: "coding-standards.md", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_context_id: "wsactx-a1b2c3d4", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_agentic_context({
+    #     client_token: "IdempotencyToken",
+    #     name: "AgenticContextName", # required
+    #     description: "AgenticContextDescription",
+    #     context_type: "STEERING", # required, accepts STEERING, SKILL, WORKFLOW
+    #     target_file_path: "AgenticContextTargetFilePath", # required
+    #     context_body: "AgenticContextBody",
+    #     tags: [
+    #       {
+    #         key: "TagKey", # required
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_context_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticContext AWS API Documentation
+    #
+    # @overload create_agentic_context(params = {})
+    # @param [Hash] params ({})
+    def create_agentic_context(params = {}, options = {})
+      req = build_request(:create_agentic_context, params)
+      req.send_request(options)
+    end
+
+    # Creates an Amazon WorkSpaces agentic persona configuration with the
+    # specified models, connectors, contexts, and enforced policies. The
+    # name must be unique among the persona configurations in your account.
+    #
+    # If the name is in use, the operation returns `ConflictException`, and
+    # its `ResourceId` identifies the existing persona configuration. If you
+    # exceed the persona or tag limit, it returns
+    # `ServiceQuotaExceededException`.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request with the same parameters, the service returns the
+    #   result of that request and doesn't create another persona
+    #   configuration.
+    #
+    #   If you reuse the token with different parameters, the operation
+    #   returns `ValidationException`. If you deleted the persona
+    #   configuration created with this token, the operation returns
+    #   `ResourceNotFoundException`.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [required, String] :name
+    #   The name of the persona configuration.
+    #
+    # @option params [String] :description
+    #   The description of the persona configuration.
+    #
+    # @option params [required, Array<String>] :model_ids
+    #   The identifiers of the models that WorkSpaces created with this
+    #   configuration can use. Specify 1–25 models. The models must be on your
+    #   account's model list.
+    #
+    # @option params [Array<String>] :agentic_connector_ids
+    #   The identifiers of the connectors to add to WorkSpaces created with
+    #   this configuration. The connectors must be activated for your account.
+    #
+    # @option params [Array<String>] :agentic_context_ids
+    #   The identifiers of the contexts to add to WorkSpaces created with this
+    #   configuration.
+    #
+    # @option params [String] :workspace_enforced_policy_id
+    #   The identifier of the WorkSpace-enforced policy to apply to WorkSpaces
+    #   created with this configuration.
+    #
+    # @option params [String] :agent_enforced_policy_id
+    #   The identifier of the agent-enforced policy to apply to WorkSpaces
+    #   created with this configuration.
+    #
+    # @option params [String] :agentic_management_mode
+    #   The management mode of WorkSpaces that you create with this persona
+    #   configuration. The management mode specifies who manages the agent.
+    #   Valid values:
+    #
+    #   * `AMAZON_MANAGED` – WorkSpaces applies the configuration's models,
+    #     connectors, contexts, and policies to the WorkSpace, and routes the
+    #     agent's model requests through the WorkSpaces gateway.
+    #
+    #   * `SELF_MANAGED` – You manage how the agent is configured and used,
+    #     and users sign in with the methods that you allow. WorkSpaces stores
+    #     the configuration but doesn't apply any of it or use the WorkSpaces
+    #     gateway. WorkSpaces that you create with this configuration don't
+    #     enforce its WorkSpace-enforced or agent-enforced policies.
+    #
+    #   If you don't specify a management mode, the persona configuration is
+    #   `AMAZON_MANAGED`.
+    #
+    #   You can't change the management mode after you create the
+    #   configuration.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to add to the persona configuration.
+    #
+    # @return [Types::CreateAgenticPersonaConfigurationResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateAgenticPersonaConfigurationResult#agentic_persona_configuration_id #agentic_persona_configuration_id} => String
+    #
+    #
+    # @example Example: Example – Creating a persona configuration
+    #
+    #   # The following example creates a persona configuration with two models, a connector, a context, and both enforced
+    #   # policies.
+    #
+    #   resp = client.create_agentic_persona_configuration({
+    #     agent_enforced_policy_id: "wsae-a1b2c3d4", 
+    #     agentic_connector_ids: [
+    #       "wsacn-github", 
+    #     ], 
+    #     agentic_context_ids: [
+    #       "wsactx-a1b2c3d4", 
+    #     ], 
+    #     client_token: "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #     description: "Persona for backend developers.", 
+    #     model_ids: [
+    #       "anthropic.claude-sonnet-5-5", 
+    #       "anthropic.claude-opus-5-5", 
+    #     ], 
+    #     name: "backend-developer", 
+    #     tags: [
+    #       {
+    #         key: "team", 
+    #         value: "platform", 
+    #       }, 
+    #     ], 
+    #     workspace_enforced_policy_id: "wsep-a1b2c3d4", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_persona_configuration_id: "wsapc-a1b2c3d4", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_agentic_persona_configuration({
+    #     client_token: "IdempotencyToken",
+    #     name: "AgenticPersonaConfigurationName", # required
+    #     description: "AgenticPersonaConfigurationDescription",
+    #     model_ids: ["ModelId"], # required
+    #     agentic_connector_ids: ["AgenticConnectorId"],
+    #     agentic_context_ids: ["AgenticContextId"],
+    #     workspace_enforced_policy_id: "WorkspaceEnforcedPolicyId",
+    #     agent_enforced_policy_id: "AgentEnforcedPolicyId",
+    #     agentic_management_mode: "SELF_MANAGED", # accepts SELF_MANAGED, AMAZON_MANAGED
+    #     tags: [
+    #       {
+    #         key: "TagKey", # required
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_persona_configuration_id #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateAgenticPersonaConfiguration AWS API Documentation
+    #
+    # @overload create_agentic_persona_configuration(params = {})
+    # @param [Hash] params ({})
+    def create_agentic_persona_configuration(params = {}, options = {})
+      req = build_request(:create_agentic_persona_configuration, params)
       req.send_request(options)
     end
 
@@ -998,7 +2132,9 @@ module Aws::WorkSpaces
     # @option params [required, String] :resource_id
     #   The identifier of the WorkSpaces resource. The supported resource
     #   types are WorkSpaces, registered directories, images, custom bundles,
-    #   IP access control groups, and connection aliases.
+    #   IP access control groups, connection aliases, agentic persona
+    #   configurations, agentic contexts (Markdown content files for agents),
+    #   WorkSpace-enforced policies, and agent-enforced policies.
     #
     # @option params [required, Array<Types::Tag>] :tags
     #   The tags. Each WorkSpaces resource can have a maximum of 50 tags.
@@ -1185,6 +2321,95 @@ module Aws::WorkSpaces
       req.send_request(options)
     end
 
+    # Creates a WorkSpace-enforced policy, which the WorkSpace applies. The
+    # name must be unique among the WorkSpace-enforced policies in your
+    # account. If it isn't, the operation returns `ConflictException`, and
+    # its `ResourceId` identifies the existing policy. If your account would
+    # exceed its maximum number of WorkSpace-enforced policies, the
+    # operation returns `ServiceQuotaExceededException`.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure that
+    #   the operation completes no more than one time. If this token matches a
+    #   previous request with the same parameters, the service returns the
+    #   result of that request and doesn't create another WorkSpace-enforced
+    #   policy.
+    #
+    #   If you reuse the token with different parameters, the operation
+    #   returns `ValidationException`. If you deleted the policy created with
+    #   this token, the operation returns `ConflictException`.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @option params [required, String] :name
+    #   The name of the WorkSpace-enforced policy.
+    #
+    # @option params [required, String] :policy_body
+    #   Specifies the policy document, in JSON format, that defines the
+    #   enforced policy. It can be up to 65,536 characters long and can't
+    #   contain control characters other than tab, line feed, and carriage
+    #   return.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   The tags to add to the WorkSpace-enforced policy. Each tag key can
+    #   appear only once.
+    #
+    # @return [Types::CreateWorkspaceEnforcedPolicyResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateWorkspaceEnforcedPolicyResult#policy_summary #policy_summary} => Types::WorkspaceEnforcedPolicySummary
+    #
+    #
+    # @example Example: Example – Creating a WorkSpace-enforced policy
+    #
+    #   # The following example creates a WorkSpace-enforced policy that keeps internet access on.
+    #
+    #   resp = client.create_workspace_enforced_policy({
+    #     client_token: "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #     name: "default-network", 
+    #     policy_body: "{\"disableInternetAccess\":false,\"deniedPaths\":[]}", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     policy_summary: {
+    #       created_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #       id: "wsep-a1b2c3d4", 
+    #       name: "default-network", 
+    #       owner: "SELF", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_workspace_enforced_policy({
+    #     client_token: "IdempotencyToken",
+    #     name: "EnforcedPolicyName", # required
+    #     policy_body: "EnforcedPolicyBody", # required
+    #     tags: [
+    #       {
+    #         key: "TagKey", # required
+    #         value: "TagValue",
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.policy_summary.id #=> String
+    #   resp.policy_summary.name #=> String
+    #   resp.policy_summary.created_at #=> Time
+    #   resp.policy_summary.owner #=> String, one of "SELF", "AMAZON"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateWorkspaceEnforcedPolicy AWS API Documentation
+    #
+    # @overload create_workspace_enforced_policy(params = {})
+    # @param [Hash] params ({})
+    def create_workspace_enforced_policy(params = {}, options = {})
+      req = build_request(:create_workspace_enforced_policy, params)
+      req.send_request(options)
+    end
+
     # Creates a new WorkSpace image from an existing WorkSpace.
     #
     # @option params [required, String] :name
@@ -1314,6 +2539,7 @@ module Aws::WorkSpaces
     #         ],
     #         workspace_name: "WorkspaceName",
     #         ipv_6_address: "Ipv6Address",
+    #         agentic_persona_configuration_id: "AgenticPersonaConfigurationId",
     #       },
     #     ],
     #   })
@@ -1343,6 +2569,7 @@ module Aws::WorkSpaces
     #   resp.failed_requests[0].workspace_request.tags[0].value #=> String
     #   resp.failed_requests[0].workspace_request.workspace_name #=> String
     #   resp.failed_requests[0].workspace_request.ipv_6_address #=> String
+    #   resp.failed_requests[0].workspace_request.agentic_persona_configuration_id #=> String
     #   resp.failed_requests[0].error_code #=> String
     #   resp.failed_requests[0].error_message #=> String
     #   resp.pending_requests #=> Array
@@ -1386,6 +2613,7 @@ module Aws::WorkSpaces
     #   resp.pending_requests[0].standby_workspaces_properties[0].standby_workspace_id #=> String
     #   resp.pending_requests[0].standby_workspaces_properties[0].data_replication #=> String, one of "NO_REPLICATION", "PRIMARY_AS_SOURCE"
     #   resp.pending_requests[0].standby_workspaces_properties[0].recovery_snapshot_time #=> Time
+    #   resp.pending_requests[0].workspace_category #=> String, one of "PERSONAL", "AGENTIC"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/CreateWorkspaces AWS API Documentation
     #
@@ -1539,6 +2767,123 @@ module Aws::WorkSpaces
       req.send_request(options)
     end
 
+    # Deletes an agent-enforced policy that you created. You can't undo
+    # this action. You can't delete a policy that Amazon owns. If you try,
+    # the operation returns `ValidationException`. You can't delete a
+    # policy that a persona configuration or a WorkSpace uses. If you try,
+    # the operation returns `ConflictException`, and its `ResourceId`
+    # identifies a persona configuration or WorkSpace that uses the policy.
+    #
+    # @option params [required, String] :policy_id
+    #   The identifier of the policy.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Deleting an agent-enforced policy
+    #
+    #   # The following example deletes an agent-enforced policy.
+    #
+    #   resp = client.delete_agent_enforced_policy({
+    #     policy_id: "wsae-a1b2c3d4", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_agent_enforced_policy({
+    #     policy_id: "AgentEnforcedPolicyId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgentEnforcedPolicy AWS API Documentation
+    #
+    # @overload delete_agent_enforced_policy(params = {})
+    # @param [Hash] params ({})
+    def delete_agent_enforced_policy(params = {}, options = {})
+      req = build_request(:delete_agent_enforced_policy, params)
+      req.send_request(options)
+    end
+
+    # Deletes an agentic context. You can't undo this action. You can't
+    # delete a context that a persona configuration or WorkSpace uses. If
+    # you try, the operation returns `ConflictException`, and its
+    # `ResourceId` identifies a persona configuration or WorkSpace that uses
+    # the context.
+    #
+    # @option params [required, String] :agentic_context_id
+    #   The identifier of the context.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Deleting a context
+    #
+    #   # The following example deletes a context.
+    #
+    #   resp = client.delete_agentic_context({
+    #     agentic_context_id: "wsactx-e5f6g7h8", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_agentic_context({
+    #     agentic_context_id: "AgenticContextId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticContext AWS API Documentation
+    #
+    # @overload delete_agentic_context(params = {})
+    # @param [Hash] params ({})
+    def delete_agentic_context(params = {}, options = {})
+      req = build_request(:delete_agentic_context, params)
+      req.send_request(options)
+    end
+
+    # Deletes an agentic persona configuration. You can't undo this action.
+    # Deleting a persona configuration doesn't affect WorkSpaces that you
+    # already created with it. If another request is already deleting the
+    # persona configuration, the operation returns `ConflictException`.
+    #
+    # @option params [required, String] :agentic_persona_configuration_id
+    #   The identifier of the persona configuration.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Deleting a persona configuration
+    #
+    #   # The following example deletes a persona configuration.
+    #
+    #   resp = client.delete_agentic_persona_configuration({
+    #     agentic_persona_configuration_id: "wsapc-a1b2c3d4", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_agentic_persona_configuration({
+    #     agentic_persona_configuration_id: "AgenticPersonaConfigurationId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteAgenticPersonaConfiguration AWS API Documentation
+    #
+    # @overload delete_agentic_persona_configuration(params = {})
+    # @param [Hash] params ({})
+    def delete_agentic_persona_configuration(params = {}, options = {})
+      req = build_request(:delete_agentic_persona_configuration, params)
+      req.send_request(options)
+    end
+
     # Deletes customized client branding. Client branding allows you to
     # customize your WorkSpace's client login portal. You can tailor your
     # login portal company logo, the support email address, support link,
@@ -1673,7 +3018,9 @@ module Aws::WorkSpaces
     # @option params [required, String] :resource_id
     #   The identifier of the WorkSpaces resource. The supported resource
     #   types are WorkSpaces, registered directories, images, custom bundles,
-    #   IP access control groups, and connection aliases.
+    #   IP access control groups, connection aliases, agentic persona
+    #   configurations, agentic contexts (Markdown content files for agents),
+    #   WorkSpace-enforced policies, and agent-enforced policies.
     #
     # @option params [required, Array<String>] :tag_keys
     #   The tag keys.
@@ -1721,6 +3068,46 @@ module Aws::WorkSpaces
     # @param [Hash] params ({})
     def delete_workspace_bundle(params = {}, options = {})
       req = build_request(:delete_workspace_bundle, params)
+      req.send_request(options)
+    end
+
+    # Deletes a WorkSpace-enforced policy that you created. You can't undo
+    # this action. You can't delete a policy that Amazon owns. If you try,
+    # the operation returns `ValidationException`. You can't delete a
+    # policy that a persona configuration or a WorkSpace uses. If you try,
+    # the operation returns `ConflictException`, and its `ResourceId`
+    # identifies a persona configuration or WorkSpace that uses the policy.
+    #
+    # @option params [required, String] :policy_id
+    #   The identifier of the policy.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Deleting a WorkSpace-enforced policy
+    #
+    #   # The following example deletes a WorkSpace-enforced policy.
+    #
+    #   resp = client.delete_workspace_enforced_policy({
+    #     policy_id: "wsep-a1b2c3d4", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_workspace_enforced_policy({
+    #     policy_id: "WorkspaceEnforcedPolicyId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DeleteWorkspaceEnforcedPolicy AWS API Documentation
+    #
+    # @overload delete_workspace_enforced_policy(params = {})
+    # @param [Hash] params ({})
+    def delete_workspace_enforced_policy(params = {}, options = {})
+      req = build_request(:delete_workspace_enforced_policy, params)
       req.send_request(options)
     end
 
@@ -2472,7 +3859,9 @@ module Aws::WorkSpaces
     # @option params [required, String] :resource_id
     #   The identifier of the WorkSpaces resource. The supported resource
     #   types are WorkSpaces, registered directories, images, custom bundles,
-    #   IP access control groups, and connection aliases.
+    #   IP access control groups, connection aliases, agentic persona
+    #   configurations, agentic contexts (Markdown content files for agents),
+    #   WorkSpace-enforced policies, and agent-enforced policies.
     #
     # @return [Types::DescribeTagsResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2690,6 +4079,8 @@ module Aws::WorkSpaces
     #   resp.directories[0].selfservice_permissions.change_compute_type #=> String, one of "ENABLED", "DISABLED"
     #   resp.directories[0].selfservice_permissions.switch_running_mode #=> String, one of "ENABLED", "DISABLED"
     #   resp.directories[0].selfservice_permissions.rebuild_workspace #=> String, one of "ENABLED", "DISABLED"
+    #   resp.directories[0].selfservice_permissions.nested_virtualization #=> String, one of "ENABLED", "DISABLED"
+    #   resp.directories[0].selfservice_permissions.enable_end_user_advisor #=> String, one of "ENABLED", "DISABLED"
     #   resp.directories[0].saml_properties.status #=> String, one of "DISABLED", "ENABLED", "ENABLED_WITH_DIRECTORY_LOGIN_FALLBACK"
     #   resp.directories[0].saml_properties.user_access_url #=> String
     #   resp.directories[0].saml_properties.relay_state_parameter_name #=> String
@@ -2716,6 +4107,7 @@ module Aws::WorkSpaces
     #   resp.directories[0].streaming_properties.storage_connectors[0].status #=> String, one of "ENABLED", "DISABLED"
     #   resp.directories[0].streaming_properties.global_accelerator.mode #=> String, one of "ENABLED_AUTO", "DISABLED"
     #   resp.directories[0].streaming_properties.global_accelerator.preferred_protocol #=> String, one of "TCP", "NONE"
+    #   resp.directories[0].workspace_os_user_mode #=> String, one of "LOCAL_USER", "DOMAIN_JOIN", "ENTRA_JOIN", "SELF_MANAGED"
     #   resp.directories[0].error_message #=> String
     #   resp.next_token #=> String
     #
@@ -2962,6 +4354,7 @@ module Aws::WorkSpaces
     #   resp.workspaces[0].standby_workspaces_properties[0].standby_workspace_id #=> String
     #   resp.workspaces[0].standby_workspaces_properties[0].data_replication #=> String, one of "NO_REPLICATION", "PRIMARY_AS_SOURCE"
     #   resp.workspaces[0].standby_workspaces_properties[0].recovery_snapshot_time #=> Time
+    #   resp.workspaces[0].workspace_category #=> String, one of "PERSONAL", "AGENTIC"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DescribeWorkspaces AWS API Documentation
@@ -3163,6 +4556,50 @@ module Aws::WorkSpaces
       req.send_request(options)
     end
 
+    # Removes models from your account's model list. The operation ignores
+    # models that aren't on the list. WorkSpaces and persona configurations
+    # that use a removed model continue to reference it in their
+    # configuration, but the service blocks requests to the model. Your
+    # account must keep at least one model. If the request would remove the
+    # last model, the operation returns `ValidationException`.
+    #
+    # @option params [required, Array<String>] :model_ids
+    #   The identifiers of the models to remove from your account's model
+    #   list.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Removing models from an account
+    #
+    #   # The following example removes two models from the account's model list.
+    #
+    #   resp = client.disassociate_account_models({
+    #     model_ids: [
+    #       "anthropic.claude-opus-5-5", 
+    #       "anthropic.claude-haiku-5-5", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disassociate_account_models({
+    #     model_ids: ["ModelId"], # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateAccountModels AWS API Documentation
+    #
+    # @overload disassociate_account_models(params = {})
+    # @param [Hash] params ({})
+    def disassociate_account_models(params = {}, options = {})
+      req = build_request(:disassociate_account_models, params)
+      req.send_request(options)
+    end
+
     # Disassociates a connection alias from a directory. Disassociating a
     # connection alias disables cross-Region redirection between two
     # directories in different Regions. For more information, see [
@@ -3226,6 +4663,96 @@ module Aws::WorkSpaces
       req.send_request(options)
     end
 
+    # Disassociates agentic connectors from the specified WorkSpace. The
+    # operation ignores connectors that aren't associated with the
+    # WorkSpace. If the WorkSpace is in a state that doesn't allow the
+    # change, the operation returns `ConflictException`.
+    #
+    # @option params [required, String] :workspace_id
+    #   The identifier of the WorkSpace.
+    #
+    # @option params [required, Array<String>] :agentic_connector_ids
+    #   The identifiers of the connectors to disassociate.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Removing a connector from a WorkSpace
+    #
+    #   # The following example removes a connector from an agentic WorkSpace.
+    #
+    #   resp = client.disassociate_workspace_agentic_connectors({
+    #     agentic_connector_ids: [
+    #       "wsacn-jira", 
+    #     ], 
+    #     workspace_id: "ws-dk1example1", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disassociate_workspace_agentic_connectors({
+    #     workspace_id: "WorkspaceId", # required
+    #     agentic_connector_ids: ["AgenticConnectorId"], # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticConnectors AWS API Documentation
+    #
+    # @overload disassociate_workspace_agentic_connectors(params = {})
+    # @param [Hash] params ({})
+    def disassociate_workspace_agentic_connectors(params = {}, options = {})
+      req = build_request(:disassociate_workspace_agentic_connectors, params)
+      req.send_request(options)
+    end
+
+    # Disassociates agentic contexts from the specified WorkSpace. The
+    # operation ignores contexts that aren't associated with the WorkSpace.
+    # If the WorkSpace is in a state that doesn't allow the change, the
+    # operation returns `ConflictException`.
+    #
+    # @option params [required, String] :workspace_id
+    #   The identifier of the WorkSpace.
+    #
+    # @option params [required, Array<String>] :agentic_context_ids
+    #   The identifiers of the contexts to disassociate.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Removing a context from a WorkSpace
+    #
+    #   # The following example removes a context from an agentic WorkSpace.
+    #
+    #   resp = client.disassociate_workspace_agentic_contexts({
+    #     agentic_context_ids: [
+    #       "wsactx-e5f6g7h8", 
+    #     ], 
+    #     workspace_id: "ws-dk1example1", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disassociate_workspace_agentic_contexts({
+    #     workspace_id: "WorkspaceId", # required
+    #     agentic_context_ids: ["AgenticContextId"], # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceAgenticContexts AWS API Documentation
+    #
+    # @overload disassociate_workspace_agentic_contexts(params = {})
+    # @param [Hash] params ({})
+    def disassociate_workspace_agentic_contexts(params = {}, options = {})
+      req = build_request(:disassociate_workspace_agentic_contexts, params)
+      req.send_request(options)
+    end
+
     # Disassociates the specified application from a WorkSpace.
     #
     # @option params [required, String] :workspace_id
@@ -3265,6 +4792,53 @@ module Aws::WorkSpaces
       req.send_request(options)
     end
 
+    # Disassociates models from the specified WorkSpace. The operation
+    # ignores models that aren't associated with the WorkSpace. A WorkSpace
+    # must keep at least one model. If the request would remove the last
+    # model, the operation returns `ValidationException`. If the WorkSpace
+    # is in a state that doesn't allow the change, the operation returns
+    # `ConflictException`.
+    #
+    # @option params [required, String] :workspace_id
+    #   The identifier of the WorkSpace.
+    #
+    # @option params [required, Array<String>] :model_ids
+    #   The identifiers of the models to disassociate.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    #
+    # @example Example: Example – Removing a model from a WorkSpace
+    #
+    #   # The following example removes a model from an agentic WorkSpace.
+    #
+    #   resp = client.disassociate_workspace_models({
+    #     model_ids: [
+    #       "anthropic.claude-opus-5-5", 
+    #     ], 
+    #     workspace_id: "ws-dk1example1", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disassociate_workspace_models({
+    #     workspace_id: "WorkspaceId", # required
+    #     model_ids: ["ModelId"], # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/DisassociateWorkspaceModels AWS API Documentation
+    #
+    # @overload disassociate_workspace_models(params = {})
+    # @param [Hash] params ({})
+    def disassociate_workspace_models(params = {}, options = {})
+      req = build_request(:disassociate_workspace_models, params)
+      req.send_request(options)
+    end
+
     # Retrieves account link information.
     #
     # @option params [String] :link_id
@@ -3297,6 +4871,208 @@ module Aws::WorkSpaces
     # @param [Hash] params ({})
     def get_account_link(params = {}, options = {})
       req = build_request(:get_account_link, params)
+      req.send_request(options)
+    end
+
+    # Describes the agentic setup of your account in the current Region. If
+    # you haven't set up your account, the status is `NOT_SET_UP`.
+    #
+    # @return [Types::GetAgenticAccountSetupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetAgenticAccountSetupResult#agentic_account_setup #agentic_account_setup} => Types::AgenticAccountSetup
+    #
+    #
+    # @example Example: Example – Checking the agentic setup status of an account
+    #
+    #   # The following example returns the agentic setup status of the calling account.
+    #
+    #   resp = client.get_agentic_account_setup({
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_account_setup: {
+    #       status: "READY", 
+    #     }, 
+    #   }
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_account_setup.status #=> String, one of "NOT_SET_UP", "SETTING_UP", "READY", "SETUP_FAILED", "FAILED", "UPDATING", "UPDATE_FAILED"
+    #   resp.agentic_account_setup.error_code #=> String, one of "INFERENCE_PROVIDER_ACCESS_DENIED", "GATEWAY_FAILED", "ROLE_NOT_ASSUMABLE", "INSUFFICIENT_CAPACITY", "UNKNOWN", "INTERNAL_ERROR"
+    #   resp.agentic_account_setup.error_message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticAccountSetup AWS API Documentation
+    #
+    # @overload get_agentic_account_setup(params = {})
+    # @param [Hash] params ({})
+    def get_agentic_account_setup(params = {}, options = {})
+      req = build_request(:get_agentic_account_setup, params)
+      req.send_request(options)
+    end
+
+    # Describes an agentic context, including its body.
+    #
+    # @option params [required, String] :agentic_context_id
+    #   The identifier of the context.
+    #
+    # @return [Types::GetAgenticContextResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetAgenticContextResult#agentic_context #agentic_context} => Types::AgenticContext
+    #
+    #
+    # @example Example: Example – Getting a context
+    #
+    #   # The following example gets a context, including its body.
+    #
+    #   resp = client.get_agentic_context({
+    #     agentic_context_id: "wsactx-a1b2c3d4", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_context: {
+    #       context_body: "# Coding standards\n\nWrite unit tests for every change.", 
+    #       context_body_size_bytes: 54, 
+    #       context_type: "STEERING", 
+    #       created_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #       description: "Team coding standards for agents.", 
+    #       id: "wsactx-a1b2c3d4", 
+    #       name: "coding-standards", 
+    #       target_file_path: "coding-standards.md", 
+    #       updated_at: Time.parse("2026-11-01T17:00:00Z"), 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_agentic_context({
+    #     agentic_context_id: "AgenticContextId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_context.id #=> String
+    #   resp.agentic_context.name #=> String
+    #   resp.agentic_context.description #=> String
+    #   resp.agentic_context.context_type #=> String, one of "STEERING", "SKILL", "WORKFLOW"
+    #   resp.agentic_context.target_file_path #=> String
+    #   resp.agentic_context.context_body #=> String
+    #   resp.agentic_context.context_body_size_bytes #=> Integer
+    #   resp.agentic_context.created_at #=> Time
+    #   resp.agentic_context.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticContext AWS API Documentation
+    #
+    # @overload get_agentic_context(params = {})
+    # @param [Hash] params ({})
+    def get_agentic_context(params = {}, options = {})
+      req = build_request(:get_agentic_context, params)
+      req.send_request(options)
+    end
+
+    # Describes the agentic configuration of the specified WorkSpace,
+    # including its models, agent runtime, connectors, contexts, enforced
+    # policies, and agent health.
+    #
+    # @option params [required, String] :workspace_id
+    #   The identifier of the WorkSpace.
+    #
+    # @return [Types::GetAgenticWorkspaceConfigurationResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetAgenticWorkspaceConfigurationResult#agentic_workspace_configuration #agentic_workspace_configuration} => Types::AgenticWorkspaceConfiguration
+    #
+    #
+    # @example Example: Example – Getting the agentic configuration of a WorkSpace
+    #
+    #   # The following example gets the models, agent runtime, connectors, contexts, enforced policies, and agent health of a
+    #   # WorkSpace.
+    #
+    #   resp = client.get_agentic_workspace_configuration({
+    #     workspace_id: "ws-dk1example1", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_workspace_configuration: {
+    #       agent_enforced_policy: {
+    #         policy_id: "wsae-a1b2c3d4", 
+    #         sync_status: "IN_SYNC", 
+    #       }, 
+    #       agent_runtime: {
+    #         id: "wsart-claudecode", 
+    #         name: "Claude Code", 
+    #       }, 
+    #       agentic_runtime_state: {
+    #         status: "AVAILABLE", 
+    #       }, 
+    #       connectors: [
+    #         {
+    #           id: "wsacn-github", 
+    #           name: "github", 
+    #         }, 
+    #       ], 
+    #       contexts: [
+    #         {
+    #           context_type: "STEERING", 
+    #           file_name: "coding-standards.md", 
+    #           id: "wsactx-a1b2c3d4", 
+    #           name: "coding-standards", 
+    #         }, 
+    #       ], 
+    #       models: [
+    #         {
+    #           id: "anthropic.claude-sonnet-5-5", 
+    #           name: "Claude Sonnet 5.5", 
+    #         }, 
+    #       ], 
+    #       workspace_enforced_policy: {
+    #         policy_id: "wsep-a1b2c3d4", 
+    #         sync_status: "IN_SYNC", 
+    #       }, 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_agentic_workspace_configuration({
+    #     workspace_id: "WorkspaceId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_workspace_configuration.models #=> Array
+    #   resp.agentic_workspace_configuration.models[0].id #=> String
+    #   resp.agentic_workspace_configuration.models[0].name #=> String
+    #   resp.agentic_workspace_configuration.agent_runtime.id #=> String
+    #   resp.agentic_workspace_configuration.agent_runtime.name #=> String
+    #   resp.agentic_workspace_configuration.connectors #=> Array
+    #   resp.agentic_workspace_configuration.connectors[0].id #=> String
+    #   resp.agentic_workspace_configuration.connectors[0].name #=> String
+    #   resp.agentic_workspace_configuration.contexts #=> Array
+    #   resp.agentic_workspace_configuration.contexts[0].id #=> String
+    #   resp.agentic_workspace_configuration.contexts[0].name #=> String
+    #   resp.agentic_workspace_configuration.contexts[0].context_type #=> String, one of "STEERING", "SKILL", "WORKFLOW"
+    #   resp.agentic_workspace_configuration.contexts[0].file_name #=> String
+    #   resp.agentic_workspace_configuration.workspace_enforced_policy.policy_id #=> String
+    #   resp.agentic_workspace_configuration.workspace_enforced_policy.sync_status #=> String, one of "PENDING_UPDATE", "IN_SYNC", "FAILED"
+    #   resp.agentic_workspace_configuration.workspace_enforced_policy.error_code #=> String, one of "POLICY_APPLY_FAILED"
+    #   resp.agentic_workspace_configuration.workspace_enforced_policy.error_message #=> String
+    #   resp.agentic_workspace_configuration.agent_enforced_policy.policy_id #=> String
+    #   resp.agentic_workspace_configuration.agent_enforced_policy.sync_status #=> String, one of "PENDING_UPDATE", "IN_SYNC", "FAILED"
+    #   resp.agentic_workspace_configuration.agent_enforced_policy.error_code #=> String, one of "POLICY_APPLY_FAILED"
+    #   resp.agentic_workspace_configuration.agent_enforced_policy.error_message #=> String
+    #   resp.agentic_workspace_configuration.agentic_runtime_state.status #=> String, one of "AVAILABLE", "PENDING", "IMPAIRED", "ERROR", "UNKNOWN"
+    #   resp.agentic_workspace_configuration.agentic_runtime_state.error_code #=> String, one of "BOOT", "INSTALL", "RECONCILE", "SELF_UPDATE", "ROLLBACK", "AGENT_UPDATE_REQUIRED", "CREDENTIAL_REFRESH_FAILING", "PERMISSION_DENIED", "SESSION_CAPACITY_EXHAUSTED", "BOOT_TIMED_OUT", "RECONCILE_TIMED_OUT", "CODING_AGENT_BINARY_MISSING", "CODING_AGENT_BINARY_CORRUPT", "CREDENTIALS_EXPIRED", "CONFIG_APPLY_FAILED", "DCV_CHANNEL_UNAVAILABLE", "WORKSPACE_NOT_RUNNING", "AGENT_UNREACHABLE"
+    #   resp.agentic_workspace_configuration.agentic_runtime_state.error_message #=> String
+    #   resp.agentic_workspace_configuration.agentic_management_mode #=> String, one of "SELF_MANAGED", "AMAZON_MANAGED"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/GetAgenticWorkspaceConfiguration AWS API Documentation
+    #
+    # @overload get_agentic_workspace_configuration(params = {})
+    # @param [Hash] params ({})
+    def get_agentic_workspace_configuration(params = {}, options = {})
+      req = build_request(:get_agentic_workspace_configuration, params)
       req.send_request(options)
     end
 
@@ -3697,6 +5473,352 @@ module Aws::WorkSpaces
       req.send_request(options)
     end
 
+    # Lists the models on your account's model list, sorted by model ID.
+    # This operation is paginated. To get the next page, pass the
+    # `NextToken` from the previous response.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #
+    # @option params [String] :next_token
+    #   If you received a `NextToken` from a previous call that was paginated,
+    #   provide this token to receive the next set of results.
+    #
+    # @return [Types::ListAccountModelsResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAccountModelsResult#models #models} => Array&lt;Types::AccountModel&gt;
+    #   * {Types::ListAccountModelsResult#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing the models on an account's model list
+    #
+    #   # The following example lists the models on the calling account's model list.
+    #
+    #   resp = client.list_account_models({
+    #     max_results: 25, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     models: [
+    #       {
+    #         model_id: "anthropic.claude-opus-5-5", 
+    #         name: "Claude Opus 5.5", 
+    #         status: "ASSOCIATED", 
+    #       }, 
+    #       {
+    #         model_id: "anthropic.claude-sonnet-5-5", 
+    #         name: "Claude Sonnet 5.5", 
+    #         status: "ASSOCIATED", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_account_models({
+    #     max_results: 1,
+    #     next_token: "PaginationToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.models #=> Array
+    #   resp.models[0].model_id #=> String
+    #   resp.models[0].name #=> String
+    #   resp.models[0].status #=> String, one of "ASSOCIATED"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAccountModels AWS API Documentation
+    #
+    # @overload list_account_models(params = {})
+    # @param [Hash] params ({})
+    def list_account_models(params = {}, options = {})
+      req = build_request(:list_account_models, params)
+      req.send_request(options)
+    end
+
+    # Lists the agent-enforced policies that you can use, including policies
+    # that Amazon owns. This operation is paginated. To get the next page,
+    # pass the `NextToken` from the previous response.
+    #
+    # @option params [String] :owner
+    #   If you specify this field, the operation returns only policies with
+    #   this owner: `SELF` or `AMAZON`. Omit it to return both.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #
+    # @option params [String] :next_token
+    #   If you received a `NextToken` from a previous call that was paginated,
+    #   provide this token to receive the next set of results.
+    #
+    # @return [Types::ListAgentEnforcedPoliciesResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAgentEnforcedPoliciesResult#policy_summaries #policy_summaries} => Array&lt;Types::AgentEnforcedPolicyListSummary&gt;
+    #   * {Types::ListAgentEnforcedPoliciesResult#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing your agent-enforced policies
+    #
+    #   # The following example lists the agent-enforced policies that you created.
+    #
+    #   resp = client.list_agent_enforced_policies({
+    #     max_results: 10, 
+    #     owner: "SELF", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     policy_summaries: [
+    #       {
+    #         id: "wsae-a1b2c3d4", 
+    #         name: "no-user-extensions", 
+    #         owner: "SELF", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_agent_enforced_policies({
+    #     owner: "SELF", # accepts SELF, AMAZON
+    #     max_results: 1,
+    #     next_token: "PaginationToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.policy_summaries #=> Array
+    #   resp.policy_summaries[0].id #=> String
+    #   resp.policy_summaries[0].name #=> String
+    #   resp.policy_summaries[0].owner #=> String, one of "SELF", "AMAZON"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgentEnforcedPolicies AWS API Documentation
+    #
+    # @overload list_agent_enforced_policies(params = {})
+    # @param [Hash] params ({})
+    def list_agent_enforced_policies(params = {}, options = {})
+      req = build_request(:list_agent_enforced_policies, params)
+      req.send_request(options)
+    end
+
+    # Lists the agentic connectors available to your account, with their
+    # activation status. This operation is paginated. To get the next page,
+    # pass the `NextToken` from the previous response.
+    #
+    # @option params [String] :activation_status
+    #   If you specify this field, the operation returns only connectors with
+    #   this activation status. Omit it to return connectors in every status.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of items to return. Valid range: 1–25. The default
+    #   is 25.
+    #
+    # @option params [String] :next_token
+    #   If you received a `NextToken` from a previous call that was paginated,
+    #   provide this token to receive the next set of results.
+    #
+    # @return [Types::ListAgenticConnectorsResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAgenticConnectorsResult#agentic_connector_summaries #agentic_connector_summaries} => Array&lt;Types::AgenticConnectorSummary&gt;
+    #   * {Types::ListAgenticConnectorsResult#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing activated connectors
+    #
+    #   # The following example lists the connectors that are activated in the account.
+    #
+    #   resp = client.list_agentic_connectors({
+    #     activation_status: "ACTIVATED", 
+    #     max_results: 25, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_connector_summaries: [
+    #       {
+    #         activation_status: "ACTIVATED", 
+    #         auth_type: "OAUTH", 
+    #         description: "Repositories, issues and pull requests on github.com.", 
+    #         id: "wsacn-github", 
+    #         name: "github", 
+    #         server_type: "HOSTED", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_agentic_connectors({
+    #     activation_status: "ACTIVATED", # accepts ACTIVATED, DEACTIVATED, PENDING, PENDING_DELETE, ACTIVATION_ERROR, DEACTIVATION_ERROR
+    #     max_results: 1,
+    #     next_token: "PaginationToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_connector_summaries #=> Array
+    #   resp.agentic_connector_summaries[0].id #=> String
+    #   resp.agentic_connector_summaries[0].name #=> String
+    #   resp.agentic_connector_summaries[0].description #=> String
+    #   resp.agentic_connector_summaries[0].server_type #=> String, one of "HOSTED", "LOCAL"
+    #   resp.agentic_connector_summaries[0].auth_type #=> String, one of "OAUTH", "API_KEY", "NONE"
+    #   resp.agentic_connector_summaries[0].activation_status #=> String, one of "ACTIVATED", "DEACTIVATED", "PENDING", "PENDING_DELETE", "ACTIVATION_ERROR", "DEACTIVATION_ERROR"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticConnectors AWS API Documentation
+    #
+    # @overload list_agentic_connectors(params = {})
+    # @param [Hash] params ({})
+    def list_agentic_connectors(params = {}, options = {})
+      req = build_request(:list_agentic_connectors, params)
+      req.send_request(options)
+    end
+
+    # Lists the agentic contexts in your account. This operation is
+    # paginated. To get the next page, pass the `NextToken` from the
+    # previous response.
+    #
+    # @option params [String] :context_type
+    #   If you specify this field, the operation returns only contexts of this
+    #   type. Omit it to return contexts of every type. When you filter by
+    #   type, a page can contain fewer than `MaxResults` items, or none, even
+    #   when more results are available. Continue to call the operation until
+    #   the response doesn't include a `NextToken`.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #
+    # @option params [String] :next_token
+    #   If you received a `NextToken` from a previous call that was paginated,
+    #   provide this token to receive the next set of results.
+    #
+    # @return [Types::ListAgenticContextsResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAgenticContextsResult#agentic_context_summaries #agentic_context_summaries} => Array&lt;Types::AgenticContextSummary&gt;
+    #   * {Types::ListAgenticContextsResult#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing steering contexts
+    #
+    #   # The following example lists the steering contexts in the account.
+    #
+    #   resp = client.list_agentic_contexts({
+    #     context_type: "STEERING", 
+    #     max_results: 10, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_context_summaries: [
+    #       {
+    #         context_type: "STEERING", 
+    #         description: "Team coding standards for agents.", 
+    #         id: "wsactx-a1b2c3d4", 
+    #         name: "coding-standards", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_agentic_contexts({
+    #     context_type: "STEERING", # accepts STEERING, SKILL, WORKFLOW
+    #     max_results: 1,
+    #     next_token: "PaginationToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_context_summaries #=> Array
+    #   resp.agentic_context_summaries[0].id #=> String
+    #   resp.agentic_context_summaries[0].name #=> String
+    #   resp.agentic_context_summaries[0].description #=> String
+    #   resp.agentic_context_summaries[0].context_type #=> String, one of "STEERING", "SKILL", "WORKFLOW"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticContexts AWS API Documentation
+    #
+    # @overload list_agentic_contexts(params = {})
+    # @param [Hash] params ({})
+    def list_agentic_contexts(params = {}, options = {})
+      req = build_request(:list_agentic_contexts, params)
+      req.send_request(options)
+    end
+
+    # Lists the agentic persona configurations in your account. This
+    # operation is paginated. To get the next page, pass the `NextToken`
+    # from the previous response.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #
+    # @option params [String] :next_token
+    #   If you received a `NextToken` from a previous call that was paginated,
+    #   provide this token to receive the next set of results.
+    #
+    # @return [Types::ListAgenticPersonaConfigurationsResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAgenticPersonaConfigurationsResult#agentic_persona_configuration_summaries #agentic_persona_configuration_summaries} => Array&lt;Types::AgenticPersonaConfigurationSummary&gt;
+    #   * {Types::ListAgenticPersonaConfigurationsResult#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing persona configurations
+    #
+    #   # The following example lists the persona configurations in the account.
+    #
+    #   resp = client.list_agentic_persona_configurations({
+    #     max_results: 10, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_persona_configuration_summaries: [
+    #       {
+    #         description: "Persona for backend developers.", 
+    #         id: "wsapc-a1b2c3d4", 
+    #         name: "backend-developer", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_agentic_persona_configurations({
+    #     max_results: 1,
+    #     next_token: "PaginationToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_persona_configuration_summaries #=> Array
+    #   resp.agentic_persona_configuration_summaries[0].id #=> String
+    #   resp.agentic_persona_configuration_summaries[0].name #=> String
+    #   resp.agentic_persona_configuration_summaries[0].description #=> String
+    #   resp.agentic_persona_configuration_summaries[0].agentic_management_mode #=> String, one of "SELF_MANAGED", "AMAZON_MANAGED"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListAgenticPersonaConfigurations AWS API Documentation
+    #
+    # @overload list_agentic_persona_configurations(params = {})
+    # @param [Hash] params ({})
+    def list_agentic_persona_configurations(params = {}, options = {})
+      req = build_request(:list_agentic_persona_configurations, params)
+      req.send_request(options)
+    end
+
     # Retrieves a list of IP address ranges, specified as IPv4 CIDR blocks,
     # that you can use for the network management interface when you enable
     # Bring Your Own License (BYOL).
@@ -3747,6 +5869,140 @@ module Aws::WorkSpaces
     # @param [Hash] params ({})
     def list_available_management_cidr_ranges(params = {}, options = {})
       req = build_request(:list_available_management_cidr_ranges, params)
+      req.send_request(options)
+    end
+
+    # Lists the models that you can add to your account's model list,
+    # sorted by model ID. This operation is paginated. To get the next page,
+    # pass the `NextToken` from the previous response.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #
+    # @option params [String] :next_token
+    #   If you received a `NextToken` from a previous call that was paginated,
+    #   provide this token to receive the next set of results.
+    #
+    # @return [Types::ListSupportedModelsResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListSupportedModelsResult#model_summaries #model_summaries} => Array&lt;Types::ModelSummary&gt;
+    #   * {Types::ListSupportedModelsResult#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing the models that Agentic WorkSpaces supports
+    #
+    #   # The following example lists the first two models that you can add to your account's model list. To get the next page,
+    #   # call ListSupportedModels again with the returned NextToken.
+    #
+    #   resp = client.list_supported_models({
+    #     max_results: 2, 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     model_summaries: [
+    #       {
+    #         model_id: "anthropic.claude-haiku-5-5", 
+    #         name: "Claude Haiku 5.5", 
+    #       }, 
+    #       {
+    #         model_id: "anthropic.claude-opus-5-5", 
+    #         name: "Claude Opus 5.5", 
+    #       }, 
+    #     ], 
+    #     next_token: "eyJsYXN0IjoiYW50aHJvcGljLmNsYXVkZS1vcHVzLTUtNSJ9EXAMPLE", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_supported_models({
+    #     max_results: 1,
+    #     next_token: "PaginationToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.model_summaries #=> Array
+    #   resp.model_summaries[0].model_id #=> String
+    #   resp.model_summaries[0].name #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListSupportedModels AWS API Documentation
+    #
+    # @overload list_supported_models(params = {})
+    # @param [Hash] params ({})
+    def list_supported_models(params = {}, options = {})
+      req = build_request(:list_supported_models, params)
+      req.send_request(options)
+    end
+
+    # Lists the WorkSpace-enforced policies that you can use, including
+    # policies that Amazon owns. This operation is paginated. To get the
+    # next page, pass the `NextToken` from the previous response.
+    #
+    # @option params [String] :owner
+    #   If you specify this field, the operation returns only policies with
+    #   this owner: `SELF` or `AMAZON`. Omit it to return both.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of items to return. Valid range: 1–100.
+    #
+    # @option params [String] :next_token
+    #   If you received a `NextToken` from a previous call that was paginated,
+    #   provide this token to receive the next set of results.
+    #
+    # @return [Types::ListWorkspaceEnforcedPoliciesResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListWorkspaceEnforcedPoliciesResult#policy_summaries #policy_summaries} => Array&lt;Types::WorkspaceEnforcedPolicyListSummary&gt;
+    #   * {Types::ListWorkspaceEnforcedPoliciesResult#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    #
+    # @example Example: Example – Listing your WorkSpace-enforced policies
+    #
+    #   # The following example lists the WorkSpace-enforced policies that you created.
+    #
+    #   resp = client.list_workspace_enforced_policies({
+    #     max_results: 10, 
+    #     owner: "SELF", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     policy_summaries: [
+    #       {
+    #         id: "wsep-a1b2c3d4", 
+    #         name: "default-network", 
+    #         owner: "SELF", 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_workspace_enforced_policies({
+    #     owner: "SELF", # accepts SELF, AMAZON
+    #     max_results: 1,
+    #     next_token: "PaginationToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.policy_summaries #=> Array
+    #   resp.policy_summaries[0].id #=> String
+    #   resp.policy_summaries[0].name #=> String
+    #   resp.policy_summaries[0].owner #=> String, one of "SELF", "AMAZON"
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/ListWorkspaceEnforcedPolicies AWS API Documentation
+    #
+    # @overload list_workspace_enforced_policies(params = {})
+    # @param [Hash] params ({})
+    def list_workspace_enforced_policies(params = {}, options = {})
+      req = build_request(:list_workspace_enforced_policies, params)
       req.send_request(options)
     end
 
@@ -4009,6 +6265,8 @@ module Aws::WorkSpaces
     #       change_compute_type: "ENABLED", # accepts ENABLED, DISABLED
     #       switch_running_mode: "ENABLED", # accepts ENABLED, DISABLED
     #       rebuild_workspace: "ENABLED", # accepts ENABLED, DISABLED
+    #       nested_virtualization: "ENABLED", # accepts ENABLED, DISABLED
+    #       enable_end_user_advisor: "ENABLED", # accepts ENABLED, DISABLED
     #     },
     #   })
     #
@@ -4385,6 +6643,11 @@ module Aws::WorkSpaces
     # @option params [String] :user_identity_type
     #   The type of identity management the user is using.
     #
+    # @option params [String] :workspace_os_user_mode
+    #   Indicates how users are set up on the WorkSpace operating system. To
+    #   use local users with an AWS IAM Identity Center directory, specify
+    #   `LOCAL_USER`.
+    #
     # @option params [String] :idc_instance_arn
     #   The Amazon Resource Name (ARN) of the identity center instance.
     #
@@ -4419,6 +6682,7 @@ module Aws::WorkSpaces
     #     workspace_directory_name: "WorkspaceDirectoryName",
     #     workspace_directory_description: "WorkspaceDirectoryDescription",
     #     user_identity_type: "CUSTOMER_MANAGED", # accepts CUSTOMER_MANAGED, AWS_DIRECTORY_SERVICE, AWS_IAM_IDENTITY_CENTER
+    #     workspace_os_user_mode: "LOCAL_USER", # accepts LOCAL_USER, DOMAIN_JOIN, ENTRA_JOIN, SELF_MANAGED
     #     idc_instance_arn: "ARN",
     #     microsoft_entra_config: {
     #       tenant_id: "MicrosoftEntraConfigTenantId",
@@ -4539,6 +6803,63 @@ module Aws::WorkSpaces
     # @param [Hash] params ({})
     def revoke_ip_rules(params = {}, options = {})
       req = build_request(:revoke_ip_rules, params)
+      req.send_request(options)
+    end
+
+    # Starts setting up Agentic WorkSpaces for your account in the current
+    # Region. Setup is asynchronous. To track its progress, call
+    # `GetAgenticAccountSetup`. If setup fails, this operation doesn't
+    # return an error. Instead, `GetAgenticAccountSetup` returns the
+    # `SETUP_FAILED` status.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to make the
+    #   request idempotent. A new token starts setup only when the status is
+    #   `NOT_SET_UP` or `SETUP_FAILED`; otherwise the current setup is
+    #   returned.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::StartAgenticAccountSetupResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StartAgenticAccountSetupResult#agentic_account_setup #agentic_account_setup} => Types::AgenticAccountSetup
+    #
+    #
+    # @example Example: Example – Setting up an account for Agentic WorkSpaces
+    #
+    #   # The following example starts agentic setup for the calling account. Setup runs asynchronously. To track its progress,
+    #   # call GetAgenticAccountSetup.
+    #
+    #   resp = client.start_agentic_account_setup({
+    #     client_token: "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_account_setup: {
+    #       status: "SETTING_UP", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.start_agentic_account_setup({
+    #     client_token: "IdempotencyToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_account_setup.status #=> String, one of "NOT_SET_UP", "SETTING_UP", "READY", "SETUP_FAILED", "FAILED", "UPDATING", "UPDATE_FAILED"
+    #   resp.agentic_account_setup.error_code #=> String, one of "INFERENCE_PROVIDER_ACCESS_DENIED", "GATEWAY_FAILED", "ROLE_NOT_ASSUMABLE", "INSUFFICIENT_CAPACITY", "UNKNOWN", "INTERNAL_ERROR"
+    #   resp.agentic_account_setup.error_message #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/StartAgenticAccountSetup AWS API Documentation
+    #
+    # @overload start_agentic_account_setup(params = {})
+    # @param [Hash] params ({})
+    def start_agentic_account_setup(params = {}, options = {})
+      req = build_request(:start_agentic_account_setup, params)
       req.send_request(options)
     end
 
@@ -4828,6 +7149,90 @@ module Aws::WorkSpaces
     # @param [Hash] params ({})
     def terminate_workspaces_pool_session(params = {}, options = {})
       req = build_request(:terminate_workspaces_pool_session, params)
+      req.send_request(options)
+    end
+
+    # Activates or deactivates an agentic connector for your account. Your
+    # account setup must be `READY` first. The change is asynchronous. To
+    # track it, check the connector's `ActivationStatus`. You can repeat
+    # the same change safely. An account can have up to 25 activated
+    # connectors. If activating a connector would exceed this limit, the
+    # operation returns `ServiceQuotaExceededException`.
+    #
+    # @option params [required, String] :agentic_connector_id
+    #   The identifier of the connector.
+    #
+    # @option params [required, String] :activation_status
+    #   The activation status to set:
+    #
+    #   * `ACTIVATED` – You activated the connector.
+    #
+    #   * `DEACTIVATED` – You deactivated the connector.
+    #
+    # @return [Types::UpdateAgenticConnectorActivationStatusResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateAgenticConnectorActivationStatusResult#agentic_connector #agentic_connector} => Types::AgenticConnector
+    #
+    #
+    # @example Example: Example – Activating a connector
+    #
+    #   # The following example activates a connector so that it can be associated with WorkSpaces and persona configurations.
+    #
+    #   resp = client.update_agentic_connector_activation_status({
+    #     activation_status: "ACTIVATED", 
+    #     agentic_connector_id: "wsacn-github", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agentic_connector: {
+    #       activation_status: "PENDING", 
+    #       auth_type: "OAUTH", 
+    #       id: "wsacn-github", 
+    #       name: "github", 
+    #       server_type: "HOSTED", 
+    #     }, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_agentic_connector_activation_status({
+    #     agentic_connector_id: "AgenticConnectorId", # required
+    #     activation_status: "ACTIVATED", # required, accepts ACTIVATED, DEACTIVATED
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agentic_connector.id #=> String
+    #   resp.agentic_connector.name #=> String
+    #   resp.agentic_connector.description #=> String
+    #   resp.agentic_connector.server_type #=> String, one of "HOSTED", "LOCAL"
+    #   resp.agentic_connector.url #=> String
+    #   resp.agentic_connector.command #=> String
+    #   resp.agentic_connector.args #=> Array
+    #   resp.agentic_connector.args[0] #=> String
+    #   resp.agentic_connector.auth_type #=> String, one of "OAUTH", "API_KEY", "NONE"
+    #   resp.agentic_connector.o_auth_config.client_id #=> String
+    #   resp.agentic_connector.o_auth_config.client_secret_arn #=> String
+    #   resp.agentic_connector.o_auth_config.scopes #=> Array
+    #   resp.agentic_connector.o_auth_config.scopes[0] #=> String
+    #   resp.agentic_connector.o_auth_config.authorization_url #=> String
+    #   resp.agentic_connector.o_auth_config.token_url #=> String
+    #   resp.agentic_connector.api_key_secret_arn #=> String
+    #   resp.agentic_connector.allowed_tools #=> Array
+    #   resp.agentic_connector.allowed_tools[0] #=> String
+    #   resp.agentic_connector.blocked_tools #=> Array
+    #   resp.agentic_connector.blocked_tools[0] #=> String
+    #   resp.agentic_connector.created_at #=> Time
+    #   resp.agentic_connector.updated_at #=> Time
+    #   resp.agentic_connector.activation_status #=> String, one of "ACTIVATED", "DEACTIVATED", "PENDING", "PENDING_DELETE", "ACTIVATION_ERROR", "DEACTIVATION_ERROR"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/workspaces-2015-04-08/UpdateAgenticConnectorActivationStatus AWS API Documentation
+    #
+    # @overload update_agentic_connector_activation_status(params = {})
+    # @param [Hash] params ({})
+    def update_agentic_connector_activation_status(params = {}, options = {})
+      req = build_request(:update_agentic_connector_activation_status, params)
       req.send_request(options)
     end
 
@@ -5173,7 +7578,7 @@ module Aws::WorkSpaces
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-workspaces'
-      context[:gem_version] = '1.177.0'
+      context[:gem_version] = '1.183.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -14,13 +14,14 @@ module Aws
       supplier_domain: ("NetworkID"),
       supplier_identifier: ::String,
       procurement_portal_shared_secret: ::String?,
-      procurement_portal_instance_endpoint: ::String?
+      procurement_portal_instance_endpoint: ::String?,
+      einvoice_delivery_email: ::String?
     }
 
       type einvoice_delivery_preference = {
       einvoice_delivery_document_types: Array[("AWS_CLOUD_INVOICE" | "AWS_CLOUD_CREDIT_MEMO" | "AWS_MARKETPLACE_INVOICE" | "AWS_MARKETPLACE_CREDIT_MEMO" | "AWS_REQUEST_FOR_PAYMENT")],
       einvoice_delivery_attachment_types: Array[("INVOICE_PDF" | "RFP_PDF")]?,
-      protocol: ("CXML"),
+      protocol: ("CXML" | "UBL"),
       purchase_order_data_sources: Array[
         {
           einvoice_delivery_document_type: ("AWS_CLOUD_INVOICE" | "AWS_CLOUD_CREDIT_MEMO" | "AWS_MARKETPLACE_INVOICE" | "AWS_MARKETPLACE_CREDIT_MEMO" | "AWS_REQUEST_FOR_PAYMENT")?,

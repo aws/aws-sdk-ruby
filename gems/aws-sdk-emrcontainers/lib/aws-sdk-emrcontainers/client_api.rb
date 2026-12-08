@@ -704,6 +704,8 @@ module Aws::EMRContainers
     VirtualCluster.add_member(:session_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "sessionEnabled"))
     VirtualCluster.add_member(:scheduler_configuration, Shapes::ShapeRef.new(shape: SchedulerConfiguration, location_name: "schedulerConfiguration"))
     VirtualCluster.add_member(:scheduler_status, Shapes::ShapeRef.new(shape: SchedulerStatus, location_name: "schedulerStatus"))
+    VirtualCluster.add_member(:state_details, Shapes::ShapeRef.new(shape: String256, location_name: "stateDetails"))
+    VirtualCluster.add_member(:failure_reason, Shapes::ShapeRef.new(shape: FailureReason, location_name: "failureReason"))
     VirtualCluster.struct_class = Types::VirtualCluster
 
     VirtualClusterStates.member = Shapes::ShapeRef.new(shape: VirtualClusterState)

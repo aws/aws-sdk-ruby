@@ -597,6 +597,34 @@ module Aws::QConnect
       SENSITIVE: []
     end
 
+    class ContextConfiguration
+      attr_accessor entries: ::Array[Types::ContextConfigurationEntry]
+      attr_accessor max_merged_context_characters: ::Integer
+      SENSITIVE: []
+    end
+
+    class ContextConfigurationEntry
+      attr_accessor destination_configuration: Types::DestinationConfiguration
+      attr_accessor data_configuration: Types::DataConfiguration
+      SENSITIVE: []
+    end
+
+    class ContextDataDestinationConfiguration
+      attr_accessor key: ::String
+      SENSITIVE: [:key]
+    end
+
+    class ContextFulfillmentConfiguration
+      attr_accessor data_request_fulfillment_configuration: Types::DataRequestFulfillmentConfiguration
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class DataRequestFulfillmentConfiguration < ContextFulfillmentConfiguration
+      end
+      class Unknown < ContextFulfillmentConfiguration
+      end
+    end
+
     class ConversationContext
       attr_accessor self_service_conversation_history: ::Array[Types::SelfServiceConversationHistory]
       SENSITIVE: []
@@ -940,6 +968,12 @@ module Aws::QConnect
       SENSITIVE: [:profile_id, :profile_arn, :first_name, :middle_name, :last_name, :account_number, :email_address, :phone_number, :additional_information, :party_type, :business_name, :birth_date, :gender, :mobile_phone_number, :home_phone_number, :business_phone_number, :business_email_address, :address1, :address2, :address3, :address4, :city, :county, :country, :postal_code, :province, :state, :shipping_address_1, :shipping_address_2, :shipping_address_3, :shipping_address_4, :shipping_city, :shipping_county, :shipping_country, :shipping_postal_code, :shipping_province, :shipping_state, :mailing_address_1, :mailing_address_2, :mailing_address_3, :mailing_address_4, :mailing_city, :mailing_county, :mailing_country, :mailing_postal_code, :mailing_province, :mailing_state, :billing_address_1, :billing_address_2, :billing_address_3, :billing_address_4, :billing_city, :billing_county, :billing_country, :billing_postal_code, :billing_province, :billing_state, :custom, :calculated_attributes]
     end
 
+    class DataConfiguration
+      attr_accessor context_fulfillment_timing: ("SESSION_INITIALIZATION" | "BEFORE_EACH_TURN")
+      attr_accessor context_fulfillment_configuration: Types::ContextFulfillmentConfiguration
+      SENSITIVE: []
+    end
+
     class DataDetails
       attr_accessor content_data: Types::ContentDataDetails
       attr_accessor generative_data: Types::GenerativeDataDetails
@@ -1002,6 +1036,12 @@ module Aws::QConnect
       end
       class Unknown < DataReference
       end
+    end
+
+    class DataRequestFulfillmentConfiguration
+      attr_accessor data_request_type: ("CUSTOMER_PROFILE" | "CASES" | "EMAIL" | "TASK")
+      attr_accessor max_single_context_characters: ::Integer
+      SENSITIVE: []
     end
 
     class DataSummary
@@ -1171,6 +1211,23 @@ module Aws::QConnect
     class DependencyFailedException
       attr_accessor message: ::String
       SENSITIVE: []
+    end
+
+    class DestinationConfiguration
+      attr_accessor destination_type: ("CONTEXT_DATA")
+      attr_accessor destination: Types::DestinationTypeConfiguration
+      SENSITIVE: []
+    end
+
+    class DestinationTypeConfiguration
+      attr_accessor context_data: Types::ContextDataDestinationConfiguration
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class ContextData < DestinationTypeConfiguration
+      end
+      class Unknown < DestinationTypeConfiguration
+      end
     end
 
     class Document
@@ -2270,6 +2327,7 @@ module Aws::QConnect
       attr_accessor orchestration_ai_prompt_id: ::String
       attr_accessor orchestration_ai_guardrail_id: ::String
       attr_accessor tool_configurations: ::Array[Types::ToolConfiguration]
+      attr_accessor context_configuration: Types::ContextConfiguration
       attr_accessor multi_agent_configurations: ::Array[Types::MultiAgentConfiguration]
       attr_accessor connect_instance_arn: ::String
       attr_accessor locale: ::String

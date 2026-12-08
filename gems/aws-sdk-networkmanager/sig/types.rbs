@@ -26,6 +26,7 @@ module Aws::NetworkManager
 
     class AccessDeniedException
       attr_accessor message: ::String
+      attr_accessor reason_code: ("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER" | "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR" | "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED" | "NOT_IN_OWNER_ORGANIZATION" | "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE")
       SENSITIVE: []
     end
 
@@ -45,6 +46,17 @@ module Aws::NetworkManager
 
     class AssociateConnectPeerResponse
       attr_accessor connect_peer_association: Types::ConnectPeerAssociation
+      SENSITIVE: []
+    end
+
+    class AssociateContextStoreRequest
+      attr_accessor context_store_id: ::String
+      attr_accessor transit_gateway_arn: ::String
+      SENSITIVE: []
+    end
+
+    class AssociateContextStoreResponse
+      attr_accessor context_store_association: Types::ContextStoreAssociation
       SENSITIVE: []
     end
 
@@ -70,6 +82,21 @@ module Aws::NetworkManager
 
     class AssociateLinkResponse
       attr_accessor link_association: Types::LinkAssociation
+      SENSITIVE: []
+    end
+
+    class AssociateNetworkScopePrincipalRequest
+      attr_accessor network_scope_id: ::String
+      attr_accessor principal: ::String
+      SENSITIVE: []
+    end
+
+    class AssociateNetworkScopePrincipalResponse
+      attr_accessor network_scope_id: ::String
+      attr_accessor principal: ::String
+      attr_accessor principal_regions: ::Array[::String]
+      attr_accessor state: ("ASSOCIATING" | "ASSOCIATED" | "FAILED" | "DISASSOCIATING" | "DISASSOCIATED" | "INACTIVE")
+      attr_accessor state_reason: Types::NetworkScopePrincipalStateReason
       SENSITIVE: []
     end
 
@@ -246,6 +273,42 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class ContextChange
+      attr_accessor change_type: ("ADDED" | "REMOVED")
+      attr_accessor context: Types::ContextEntry
+      SENSITIVE: []
+    end
+
+    class ContextEntry
+      attr_accessor context_id: ::String
+      attr_accessor context_type: ::String
+      attr_accessor segment_type: ::String
+      attr_accessor public_id: ::String
+      attr_accessor region: ::String
+      attr_accessor availability_zone: ::String
+      attr_accessor attachment_type: ::String
+      SENSITIVE: []
+    end
+
+    class ContextStore
+      attr_accessor global_network_id: ::String
+      attr_accessor context_store_id: ::String
+      attr_accessor context_store_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor state: ("PENDING" | "AVAILABLE" | "UPDATING" | "DELETING" | "DELETED")
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class ContextStoreAssociation
+      attr_accessor context_store_id: ::String
+      attr_accessor transit_gateway_arn: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor state: ("ASSOCIATING" | "ASSOCIATED" | "DISASSOCIATING" | "FAILED")
+      SENSITIVE: []
+    end
+
     class CoreNetwork
       attr_accessor global_network_id: ::String
       attr_accessor core_network_id: ::String
@@ -310,6 +373,7 @@ module Aws::NetworkManager
       attr_accessor peer_edge_locations: ::Array[::String]
       attr_accessor attachment_id: ::String
       attr_accessor routing_policy_association_details: ::Array[Types::RoutingPolicyAssociationDetail]
+      attr_accessor multipath_resilience: Types::MultipathResilienceChangeValues
       SENSITIVE: []
     end
 
@@ -343,6 +407,9 @@ module Aws::NetworkManager
       attr_accessor change_set_state: ("PENDING_GENERATION" | "FAILED_GENERATION" | "READY_TO_EXECUTE" | "EXECUTING" | "EXECUTION_SUCCEEDED" | "OUT_OF_DATE")
       attr_accessor policy_errors: ::Array[Types::CoreNetworkPolicyError]
       attr_accessor policy_document: ::String
+      attr_accessor dry_run_state: ("PENDING" | "AVAILABLE" | "STALE" | "FAILED")
+      attr_accessor dry_run_updated_at: ::Time
+      attr_accessor dry_run_failure_reason: ::String
       SENSITIVE: []
     end
 
@@ -455,6 +522,19 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class CreateContextStoreRequest
+      attr_accessor global_network_id: ::String
+      attr_accessor description: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateContextStoreResponse
+      attr_accessor context_store: Types::ContextStore
+      SENSITIVE: []
+    end
+
     class CreateCoreNetworkPrefixListAssociationRequest
       attr_accessor core_network_id: ::String
       attr_accessor prefix_list_arn: ::String
@@ -548,6 +628,20 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class CreateNetworkScopeRequest
+      attr_accessor name: ::String
+      attr_accessor access_mode: ("ACCOUNTS" | "ORGANIZATIONS")
+      attr_accessor network_scope_regions: ::Array[::String]
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateNetworkScopeResponse
+      attr_accessor network_scope: Types::NetworkScope
+      SENSITIVE: []
+    end
+
     class CreateSiteRequest
       attr_accessor global_network_id: ::String
       attr_accessor description: ::String
@@ -575,6 +669,49 @@ module Aws::NetworkManager
 
     class CreateSiteToSiteVpnAttachmentResponse
       attr_accessor site_to_site_vpn_attachment: Types::SiteToSiteVpnAttachment
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectAttachmentRequest
+      attr_accessor core_network_id: ::String
+      attr_accessor sse_connect_arn: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectAttachmentResponse
+      attr_accessor sse_connect_attachment: Types::SseConnectAttachment
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectRequest
+      attr_accessor description: ::String
+      attr_accessor sse_regions: ::Array[::String]
+      attr_accessor sse_vendor: ::String
+      attr_accessor sse_license_model: ("BRING_YOUR_OWN_LICENSE" | "AWS_MARKETPLACE")
+      attr_accessor dry_run: bool
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectResponse
+      attr_accessor sse_connect: Types::SseConnect
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectTransitGatewayAttachmentRequest
+      attr_accessor sse_connect_id: ::String
+      attr_accessor transit_gateway_arn: ::String
+      attr_accessor dry_run: bool
+      attr_accessor tags: ::Array[Types::Tag]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateSseConnectTransitGatewayAttachmentResponse
+      attr_accessor sse_connect_transit_gateway_attachment: Types::SseConnectTransitGatewayAttachment
       SENSITIVE: []
     end
 
@@ -663,6 +800,16 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class DeleteContextStoreRequest
+      attr_accessor context_store_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteContextStoreResponse
+      attr_accessor context_store: Types::ContextStore
+      SENSITIVE: []
+    end
+
     class DeleteCoreNetworkPolicyVersionRequest
       attr_accessor core_network_id: ::String
       attr_accessor policy_version_id: ::Integer
@@ -728,6 +875,16 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class DeleteNetworkScopeRequest
+      attr_accessor network_scope_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteNetworkScopeResponse
+      attr_accessor network_scope: Types::NetworkScope
+      SENSITIVE: []
+    end
+
     class DeletePeeringRequest
       attr_accessor peering_id: ::String
       SENSITIVE: []
@@ -754,6 +911,28 @@ module Aws::NetworkManager
 
     class DeleteSiteResponse
       attr_accessor site: Types::Site
+      SENSITIVE: []
+    end
+
+    class DeleteSseConnectRequest
+      attr_accessor sse_connect_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class DeleteSseConnectResponse
+      attr_accessor sse_connect: Types::SseConnect
+      SENSITIVE: []
+    end
+
+    class DeleteSseConnectTransitGatewayAttachmentRequest
+      attr_accessor sse_connect_transit_gateway_attachment_id: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class DeleteSseConnectTransitGatewayAttachmentResponse
+      attr_accessor sse_connect_transit_gateway_attachment: Types::SseConnectTransitGatewayAttachment
       SENSITIVE: []
     end
 
@@ -816,6 +995,17 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class DisassociateContextStoreRequest
+      attr_accessor context_store_id: ::String
+      attr_accessor transit_gateway_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DisassociateContextStoreResponse
+      attr_accessor context_store_association: Types::ContextStoreAssociation
+      SENSITIVE: []
+    end
+
     class DisassociateCustomerGatewayRequest
       attr_accessor global_network_id: ::String
       attr_accessor customer_gateway_arn: ::String
@@ -839,6 +1029,20 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class DisassociateNetworkScopePrincipalRequest
+      attr_accessor network_scope_id: ::String
+      attr_accessor principal: ::String
+      SENSITIVE: []
+    end
+
+    class DisassociateNetworkScopePrincipalResponse
+      attr_accessor network_scope_id: ::String
+      attr_accessor principal: ::String
+      attr_accessor state: ("ASSOCIATING" | "ASSOCIATED" | "FAILED" | "DISASSOCIATING" | "DISASSOCIATED" | "INACTIVE")
+      attr_accessor state_reason: Types::NetworkScopePrincipalStateReason
+      SENSITIVE: []
+    end
+
     class DisassociateTransitGatewayConnectPeerRequest
       attr_accessor global_network_id: ::String
       attr_accessor transit_gateway_connect_peer_arn: ::String
@@ -847,6 +1051,11 @@ module Aws::NetworkManager
 
     class DisassociateTransitGatewayConnectPeerResponse
       attr_accessor transit_gateway_connect_peer_association: Types::TransitGatewayConnectPeerAssociation
+      SENSITIVE: []
+    end
+
+    class DryRunOperation
+      attr_accessor message: ::String
       SENSITIVE: []
     end
 
@@ -911,6 +1120,37 @@ module Aws::NetworkManager
     class GetConnectionsResponse
       attr_accessor connections: ::Array[Types::Connection]
       attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetContextStoreAssociationRequest
+      attr_accessor context_store_id: ::String
+      attr_accessor transit_gateway_arn: ::String
+      SENSITIVE: []
+    end
+
+    class GetContextStoreAssociationResponse
+      attr_accessor context_store_association: Types::ContextStoreAssociation
+      SENSITIVE: []
+    end
+
+    class GetContextStoreRequest
+      attr_accessor context_store_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetContextStoreResponse
+      attr_accessor context_store: Types::ContextStore
+      SENSITIVE: []
+    end
+
+    class GetContextVersionRequest
+      attr_accessor context_store_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetContextVersionResponse
+      attr_accessor version_id: ::String
       SENSITIVE: []
     end
 
@@ -1095,7 +1335,7 @@ module Aws::NetworkManager
       attr_accessor subnet_of_matches: ::Array[::String]
       attr_accessor supernet_of_matches: ::Array[::String]
       attr_accessor prefix_list_ids: ::Array[::String]
-      attr_accessor states: ::Array[("ACTIVE" | "BLACKHOLE")]
+      attr_accessor states: ::Array[("ACTIVE" | "BLACKHOLE" | "PENDING_DEPLOYMENT")]
       attr_accessor types: ::Array[("PROPAGATED" | "STATIC" | "SYSTEM")]
       attr_accessor destination_filters: ::Hash[::String, ::Array[::String]]
       attr_accessor max_results: ::Integer
@@ -1111,6 +1351,16 @@ module Aws::NetworkManager
       attr_accessor route_table_timestamp: ::Time
       attr_accessor network_routes: ::Array[Types::NetworkRoute]
       attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetNetworkScopeRequest
+      attr_accessor network_scope_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetNetworkScopeResponse
+      attr_accessor network_scope: Types::NetworkScope
       SENSITIVE: []
     end
 
@@ -1175,6 +1425,52 @@ module Aws::NetworkManager
     class GetSitesResponse
       attr_accessor sites: ::Array[Types::Site]
       attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetSseConnectAttachmentRequest
+      attr_accessor attachment_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetSseConnectAttachmentResponse
+      attr_accessor sse_connect_attachment: Types::SseConnectAttachment
+      SENSITIVE: []
+    end
+
+    class GetSseConnectRequest
+      attr_accessor sse_connect_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetSseConnectResponse
+      attr_accessor sse_connect: Types::SseConnect
+      SENSITIVE: []
+    end
+
+    class GetSseConnectRoutesRequest
+      attr_accessor sse_connect_id: ::String
+      attr_accessor region_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor destination_filters: ::Hash[::String, ::Array[::String]]
+      attr_accessor exact_cidr_matches: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class GetSseConnectRoutesResponse
+      attr_accessor routes: ::Array[Types::SseConnectRoute]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetSseConnectTransitGatewayAttachmentRequest
+      attr_accessor sse_connect_transit_gateway_attachment_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetSseConnectTransitGatewayAttachmentResponse
+      attr_accessor sse_connect_transit_gateway_attachment: Types::SseConnectTransitGatewayAttachment
       SENSITIVE: []
     end
 
@@ -1334,6 +1630,89 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class ListContextChangesRequest
+      attr_accessor context_store_id: ::String
+      attr_accessor from_version_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListContextChangesResponse
+      attr_accessor context_changes: ::Array[Types::ContextChange]
+      attr_accessor from_version_id: ::String
+      attr_accessor to_version_id: ::String
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListContextStoreAssociationsRequest
+      attr_accessor context_store_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListContextStoreAssociationsResponse
+      attr_accessor context_store_associations: ::Array[Types::ContextStoreAssociation]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListContextStoresRequest
+      attr_accessor global_network_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListContextStoresResponse
+      attr_accessor context_stores: ::Array[Types::ContextStore]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListContextsRequest
+      attr_accessor context_store_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListContextsResponse
+      attr_accessor contexts: ::Array[Types::ContextEntry]
+      attr_accessor next_token: ::String
+      attr_accessor version_id: ::String
+      SENSITIVE: []
+    end
+
+    class ListCoreNetworkDryRunRoutesRequest
+      attr_accessor core_network_id: ::String
+      attr_accessor edge_location: ::String
+      attr_accessor segment_name: ::String
+      attr_accessor network_function_group_name: ::String
+      attr_accessor policy_version_id: ::Integer
+      attr_accessor exact_cidr_matches: ::Array[::String]
+      attr_accessor longest_prefix_matches: ::Array[::String]
+      attr_accessor subnet_of_matches: ::Array[::String]
+      attr_accessor supernet_of_matches: ::Array[::String]
+      attr_accessor prefix_list_ids: ::Array[::String]
+      attr_accessor states: ::Array[("ACTIVE" | "BLACKHOLE" | "PENDING_DEPLOYMENT")]
+      attr_accessor types: ::Array[("PROPAGATED" | "STATIC" | "SYSTEM")]
+      attr_accessor destination_filters: ::Hash[::String, ::Array[::String]]
+      attr_accessor dry_run_change_states: ::Array[("ADDED" | "REMOVED" | "UPDATED" | "NO_CHANGES")]
+      attr_accessor is_overlapping_route: bool
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListCoreNetworkDryRunRoutesResponse
+      attr_accessor network_routes: ::Array[Types::NetworkRoute]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListCoreNetworkPolicyVersionsRequest
       attr_accessor core_network_id: ::String
       attr_accessor max_results: ::Integer
@@ -1397,6 +1776,32 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class ListNetworkScopePrincipalsRequest
+      attr_accessor network_scope_id: ::String
+      attr_accessor principals: ::Array[::String]
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNetworkScopePrincipalsResponse
+      attr_accessor network_scope_principals: ::Array[Types::NetworkScopePrincipal]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNetworkScopesRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListNetworkScopesResponse
+      attr_accessor network_scopes: ::Array[Types::NetworkScopeSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListOrganizationServiceAccessStatusRequest
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
@@ -1425,6 +1830,44 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class ListSSERegionsRequest
+      attr_accessor sse_vendor: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSSERegionsResponse
+      attr_accessor regions: ::Array[::String]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSseConnectTransitGatewayAttachmentsRequest
+      attr_accessor sse_connect_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSseConnectTransitGatewayAttachmentsResponse
+      attr_accessor sse_connect_transit_gateway_attachments: ::Array[Types::SseConnectTransitGatewayAttachment]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSseConnectsRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListSseConnectsResponse
+      attr_accessor sse_connects: ::Array[Types::SseConnect]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListTagsForResourceRequest
       attr_accessor resource_arn: ::String
       SENSITIVE: []
@@ -1439,6 +1882,12 @@ module Aws::NetworkManager
       attr_accessor address: ::String
       attr_accessor latitude: ::String
       attr_accessor longitude: ::String
+      SENSITIVE: []
+    end
+
+    class MultipathResilienceChangeValues
+      attr_accessor mode: ("best-effort" | "disabled")
+      attr_accessor edge_sets: ::Array[::Array[::String]]
       SENSITIVE: []
     end
 
@@ -1497,8 +1946,10 @@ module Aws::NetworkManager
       attr_accessor destination_cidr_block: ::String
       attr_accessor destinations: ::Array[Types::NetworkRouteDestination]
       attr_accessor prefix_list_id: ::String
-      attr_accessor state: ("ACTIVE" | "BLACKHOLE")
+      attr_accessor state: ("ACTIVE" | "BLACKHOLE" | "PENDING_DEPLOYMENT")
       attr_accessor type: ("PROPAGATED" | "STATIC" | "SYSTEM")
+      attr_accessor is_overlapping_route: bool
+      attr_accessor dry_run_change_state: ("ADDED" | "REMOVED" | "UPDATED" | "NO_CHANGES")
       SENSITIVE: []
     end
 
@@ -1510,6 +1961,50 @@ module Aws::NetworkManager
       attr_accessor edge_location: ::String
       attr_accessor resource_type: ::String
       attr_accessor resource_id: ::String
+      SENSITIVE: []
+    end
+
+    class NetworkScope
+      attr_accessor network_scope_id: ::String
+      attr_accessor network_scope_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor access_mode: ("ACCOUNTS" | "ORGANIZATIONS")
+      attr_accessor network_scope_regions: ::Array[::String]
+      attr_accessor state: ("PENDING" | "AVAILABLE" | "UPDATING" | "DELETING" | "DELETED" | "FAILED")
+      attr_accessor state_reason: Types::NetworkScopeStateReason
+      attr_accessor created_at: ::Time
+      SENSITIVE: []
+    end
+
+    class NetworkScopePrincipal
+      attr_accessor network_scope_id: ::String
+      attr_accessor principal: ::String
+      attr_accessor principal_regions: ::Array[::String]
+      attr_accessor state: ("ASSOCIATING" | "ASSOCIATED" | "FAILED" | "DISASSOCIATING" | "DISASSOCIATED" | "INACTIVE")
+      attr_accessor state_reason: Types::NetworkScopePrincipalStateReason
+      SENSITIVE: []
+    end
+
+    class NetworkScopePrincipalStateReason
+      attr_accessor code: ("ORGANIZATION_ACCESS_LOST" | "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER" | "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED" | "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR" | "NOT_IN_OWNER_ORGANIZATION" | "ORGANIZATIONAL_UNIT_DELETED" | "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE" | "REGION_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED" | "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class NetworkScopeStateReason
+      attr_accessor code: ("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER" | "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED" | "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR" | "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED" | "PRINCIPALS_NOT_FULLY_COVERED")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class NetworkScopeSummary
+      attr_accessor network_scope_id: ::String
+      attr_accessor network_scope_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor access_mode: ("ACCOUNTS" | "ORGANIZATIONS")
+      attr_accessor state: ("PENDING" | "AVAILABLE" | "UPDATING" | "DELETING" | "DELETED" | "FAILED")
+      attr_accessor state_reason: Types::NetworkScopeStateReason
+      attr_accessor created_at: ::Time
       SENSITIVE: []
     end
 
@@ -1793,6 +2288,104 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class SseConnect
+      attr_accessor sse_connect_id: ::String
+      attr_accessor sse_connect_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor sse_regions: ::Array[Types::SseConnectSseRegion]
+      attr_accessor attachment_regions: ::Array[Types::SseConnectAttachmentRegion]
+      attr_accessor sse_vendor: ::String
+      attr_accessor state: ("CREATING" | "AVAILABLE" | "UPDATING" | "FAILED" | "DELETING" | "DELETED")
+      attr_accessor partner_link_status: ("PENDING" | "LINKED" | "NOT_LINKED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class SseConnectAttachment
+      attr_accessor attachment: Types::Attachment
+      attr_accessor sse_connect_arn: ::String
+      SENSITIVE: []
+    end
+
+    class SseConnectAttachmentRegion
+      attr_accessor region_name: ::String
+      SENSITIVE: []
+    end
+
+    class SseConnectRoute
+      attr_accessor destination_cidr_block: ::String
+      attr_accessor destinations: ::Array[Types::SseConnectRouteDestination]
+      attr_accessor source: ("SSE" | "ATTACHED_NETWORK")
+      SENSITIVE: []
+    end
+
+    class SseConnectRouteDestination
+      attr_accessor sse_destination: Types::SseRouteSseDestination
+      attr_accessor transit_gateway_destination: Types::SseRouteTransitGatewayDestination
+      attr_accessor core_network_destination: Types::SseRouteCoreNetworkDestination
+      SENSITIVE: []
+    end
+
+    class SseConnectSseRegion
+      attr_accessor region_name: ::String
+      attr_accessor peer_health_status: ("HEALTHY" | "UNHEALTHY")
+      SENSITIVE: []
+    end
+
+    class SseConnectTransitGatewayAttachment
+      attr_accessor sse_connect_transit_gateway_attachment_id: ::String
+      attr_accessor sse_connect_transit_gateway_attachment_arn: ::String
+      attr_accessor sse_connect_id: ::String
+      attr_accessor owner_account_id: ::String
+      attr_accessor transit_gateway_arn: ::String
+      attr_accessor transit_gateway_attachment_id: ::String
+      attr_accessor state: ("CREATING" | "PENDING_ATTACHMENT_ACCEPTANCE" | "AVAILABLE" | "UPDATING" | "FAILED" | "REJECTED" | "DELETING" | "DELETED")
+      attr_accessor state_reason: Types::SseConnectTransitGatewayAttachmentStateReason
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class SseConnectTransitGatewayAttachmentStateReason
+      attr_accessor code: ("TRANSIT_GATEWAY_OWNER_REJECTED")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class SseRouteCoreNetworkDestination
+      attr_accessor sse_connect_core_network_attachment_id: ::String
+      SENSITIVE: []
+    end
+
+    class SseRouteSseDestination
+      attr_accessor sse_region: ::String
+      attr_accessor sse_vendor: ::String
+      attr_accessor sse_route_type: ("SNAT" | "DEFAULT")
+      SENSITIVE: []
+    end
+
+    class SseRouteTransitGatewayDestination
+      attr_accessor sse_connect_transit_gateway_attachment_id: ::String
+      SENSITIVE: []
+    end
+
+    class StartCoreNetworkPolicyDryRunRequest
+      attr_accessor core_network_id: ::String
+      attr_accessor policy_version_id: ::Integer
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class StartCoreNetworkPolicyDryRunResponse
+      attr_accessor core_network_id: ::String
+      attr_accessor policy_version_id: ::Integer
+      attr_accessor dry_run_state: ("PENDING" | "AVAILABLE" | "STALE" | "FAILED")
+      SENSITIVE: []
+    end
+
     class StartOrganizationServiceAccessUpdateRequest
       attr_accessor action: ::String
       SENSITIVE: []
@@ -1914,6 +2507,17 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class UpdateContextStoreRequest
+      attr_accessor context_store_id: ::String
+      attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateContextStoreResponse
+      attr_accessor context_store: Types::ContextStore
+      SENSITIVE: []
+    end
+
     class UpdateCoreNetworkRequest
       attr_accessor core_network_id: ::String
       attr_accessor description: ::String
@@ -1994,6 +2598,18 @@ module Aws::NetworkManager
       SENSITIVE: []
     end
 
+    class UpdateNetworkScopeRequest
+      attr_accessor network_scope_id: ::String
+      attr_accessor name: ::String
+      attr_accessor network_scope_regions: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class UpdateNetworkScopeResponse
+      attr_accessor network_scope: Types::NetworkScope
+      SENSITIVE: []
+    end
+
     class UpdateSiteRequest
       attr_accessor global_network_id: ::String
       attr_accessor site_id: ::String
@@ -2004,6 +2620,19 @@ module Aws::NetworkManager
 
     class UpdateSiteResponse
       attr_accessor site: Types::Site
+      SENSITIVE: []
+    end
+
+    class UpdateSseConnectRequest
+      attr_accessor sse_connect_id: ::String
+      attr_accessor sse_regions: ::Array[::String]
+      attr_accessor description: ::String
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class UpdateSseConnectResponse
+      attr_accessor sse_connect: Types::SseConnect
       SENSITIVE: []
     end
 
@@ -2024,6 +2653,7 @@ module Aws::NetworkManager
       attr_accessor message: ::String
       attr_accessor reason: ("UnknownOperation" | "CannotParse" | "FieldValidationFailed" | "Other")
       attr_accessor fields: ::Array[Types::ValidationExceptionField]
+      attr_accessor reason_code: ("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER" | "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR" | "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED" | "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED" | "NOT_IN_OWNER_ORGANIZATION" | "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE")
       SENSITIVE: []
     end
 

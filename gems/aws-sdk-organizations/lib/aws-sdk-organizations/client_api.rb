@@ -194,6 +194,9 @@ module Aws::Organizations
     MaxResults = Shapes::IntegerShape.new(name: 'MaxResults')
     MoveAccountRequest = Shapes::StructureShape.new(name: 'MoveAccountRequest')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
+    OneTimePasscode = Shapes::StringShape.new(name: 'OneTimePasscode')
+    OneTimePasscodeResendCooldownException = Shapes::StructureShape.new(name: 'OneTimePasscodeResendCooldownException')
+    OneTimePasscodeResourceId = Shapes::StringShape.new(name: 'OneTimePasscodeResourceId')
     Organization = Shapes::StructureShape.new(name: 'Organization')
     OrganizationArn = Shapes::StringShape.new(name: 'OrganizationArn')
     OrganizationFeatureSet = Shapes::StringShape.new(name: 'OrganizationFeatureSet')
@@ -211,6 +214,7 @@ module Aws::Organizations
     ParentNotFoundException = Shapes::StructureShape.new(name: 'ParentNotFoundException')
     ParentType = Shapes::StringShape.new(name: 'ParentType')
     Parents = Shapes::ListShape.new(name: 'Parents')
+    PasscodesRemaining = Shapes::IntegerShape.new(name: 'PasscodesRemaining')
     Path = Shapes::StringShape.new(name: 'Path')
     PathToError = Shapes::StringShape.new(name: 'PathToError')
     Paths = Shapes::ListShape.new(name: 'Paths')
@@ -241,6 +245,8 @@ module Aws::Organizations
     PutResourcePolicyResponse = Shapes::StructureShape.new(name: 'PutResourcePolicyResponse')
     RegisterDelegatedAdministratorRequest = Shapes::StructureShape.new(name: 'RegisterDelegatedAdministratorRequest')
     RemoveAccountFromOrganizationRequest = Shapes::StructureShape.new(name: 'RemoveAccountFromOrganizationRequest')
+    ResendOneTimePasscodeRequest = Shapes::StructureShape.new(name: 'ResendOneTimePasscodeRequest')
+    ResendOneTimePasscodeResponse = Shapes::StructureShape.new(name: 'ResendOneTimePasscodeResponse')
     ResourcePolicy = Shapes::StructureShape.new(name: 'ResourcePolicy')
     ResourcePolicyArn = Shapes::StringShape.new(name: 'ResourcePolicyArn')
     ResourcePolicyContent = Shapes::StringShape.new(name: 'ResourcePolicyContent')
@@ -294,6 +300,7 @@ module Aws::Organizations
     AWSOrganizationsNotInUseException.struct_class = Types::AWSOrganizationsNotInUseException
 
     AcceptHandshakeRequest.add_member(:handshake_id, Shapes::ShapeRef.new(shape: HandshakeId, required: true, location_name: "HandshakeId"))
+    AcceptHandshakeRequest.add_member(:one_time_passcode, Shapes::ShapeRef.new(shape: OneTimePasscode, location_name: "OneTimePasscode"))
     AcceptHandshakeRequest.struct_class = Types::AcceptHandshakeRequest
 
     AcceptHandshakeResponse.add_member(:handshake, Shapes::ShapeRef.new(shape: Handshake, location_name: "Handshake"))
@@ -851,6 +858,10 @@ module Aws::Organizations
     MoveAccountRequest.add_member(:destination_parent_id, Shapes::ShapeRef.new(shape: ParentId, required: true, location_name: "DestinationParentId"))
     MoveAccountRequest.struct_class = Types::MoveAccountRequest
 
+    OneTimePasscodeResendCooldownException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, location_name: "Message"))
+    OneTimePasscodeResendCooldownException.add_member(:next_passcode_available_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "NextPasscodeAvailableAt"))
+    OneTimePasscodeResendCooldownException.struct_class = Types::OneTimePasscodeResendCooldownException
+
     Organization.add_member(:id, Shapes::ShapeRef.new(shape: OrganizationId, location_name: "Id"))
     Organization.add_member(:arn, Shapes::ShapeRef.new(shape: OrganizationArn, location_name: "Arn"))
     Organization.add_member(:feature_set, Shapes::ShapeRef.new(shape: OrganizationFeatureSet, location_name: "FeatureSet"))
@@ -952,6 +963,12 @@ module Aws::Organizations
 
     RemoveAccountFromOrganizationRequest.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, required: true, location_name: "AccountId"))
     RemoveAccountFromOrganizationRequest.struct_class = Types::RemoveAccountFromOrganizationRequest
+
+    ResendOneTimePasscodeRequest.add_member(:resource_id, Shapes::ShapeRef.new(shape: OneTimePasscodeResourceId, required: true, location_name: "ResourceId"))
+    ResendOneTimePasscodeRequest.struct_class = Types::ResendOneTimePasscodeRequest
+
+    ResendOneTimePasscodeResponse.add_member(:passcodes_remaining, Shapes::ShapeRef.new(shape: PasscodesRemaining, location_name: "PasscodesRemaining"))
+    ResendOneTimePasscodeResponse.struct_class = Types::ResendOneTimePasscodeResponse
 
     ResourcePolicy.add_member(:resource_policy_summary, Shapes::ShapeRef.new(shape: ResourcePolicySummary, location_name: "ResourcePolicySummary"))
     ResourcePolicy.add_member(:content, Shapes::ShapeRef.new(shape: ResourcePolicyContent, location_name: "Content"))
@@ -2103,6 +2120,23 @@ module Aws::Organizations
         o.errors << Shapes::ShapeRef.new(shape: MasterCannotLeaveOrganizationException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceException)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+      end)
+
+      api.add_operation(:resend_one_time_passcode, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ResendOneTimePasscode"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: ResendOneTimePasscodeRequest)
+        o.output = Shapes::ShapeRef.new(shape: ResendOneTimePasscodeResponse)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ConcurrentModificationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConstraintViolationException)
+        o.errors << Shapes::ShapeRef.new(shape: HandshakeNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidInputException)
+        o.errors << Shapes::ShapeRef.new(shape: OneTimePasscodeResendCooldownException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: UnsupportedAPIEndpointException)
       end)
 
       api.add_operation(:tag_resource, Seahorse::Model::Operation.new.tap do |o|

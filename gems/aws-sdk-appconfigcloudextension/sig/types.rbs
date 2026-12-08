@@ -1,0 +1,209 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws::AppConfigCloudExtension
+  module Types
+
+    class AccessDeniedException
+      attr_accessor message: ::String
+      attr_accessor reason: ("MISSING_AUTHENTICATION" | "SIGNATURE_EXPIRED" | "UNKNOWN_ACCESS_KEY" | "IAM_CREDENTIAL_USED" | "SIGNATURE_MISMATCH" | "ACCESS_DENIED_BY_REMOTE")
+      SENSITIVE: []
+    end
+
+    class BadGatewayException
+      attr_accessor message: ::String
+      attr_accessor reason: ("PROFILE_NOT_FOUND" | "PROFILE_ACCESS_DENIED" | "PROFILE_RETRIEVAL_THROTTLED" | "PROFILE_RETRIEVAL_FAILED" | "PROFILE_UNREADABLE" | "EXTENSION_INVALID_RESPONSE" | "EXTENSION_CRASHED" | "EXTENSION_INITIALIZE_FAILED" | "EXTENSION_UNREADABLE" | "EXTENSION_LOAD_FAILED" | "REMOTE_UNREACHABLE")
+      attr_accessor extension: ::String
+      attr_accessor version: ::String
+      SENSITIVE: []
+    end
+
+    class Constraint
+      attr_accessor required: bool
+      attr_accessor type: Types::TypeConstraint
+      attr_accessor length: Types::LengthConstraint
+      attr_accessor range: Types::RangeConstraint
+      attr_accessor pattern: Types::PatternConstraint
+      attr_accessor enum: Types::EnumConstraint
+      attr_accessor union: bool
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Required < Constraint
+      end
+      class Type < Constraint
+      end
+      class Length < Constraint
+      end
+      class Range < Constraint
+      end
+      class Pattern < Constraint
+      end
+      class Enum < Constraint
+      end
+      class Union < Constraint
+      end
+      class Unknown < Constraint
+      end
+    end
+
+    class EnumConstraint
+      attr_accessor allowed: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class FieldConstraint
+      attr_accessor field: ::String
+      attr_accessor value: ::String
+      attr_accessor constraint: Types::Constraint
+      SENSITIVE: []
+    end
+
+    class FlagAttributeValue
+      attr_accessor string: ::String
+      attr_accessor number: ::Float
+      attr_accessor boolean: bool
+      attr_accessor string_list: ::Array[::String]
+      attr_accessor number_list: ::Array[::Float]
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class String < FlagAttributeValue
+      end
+      class Number < FlagAttributeValue
+      end
+      class Boolean < FlagAttributeValue
+      end
+      class StringList < FlagAttributeValue
+      end
+      class NumberList < FlagAttributeValue
+      end
+      class Unknown < FlagAttributeValue
+      end
+    end
+
+    class GetConfigurationRequest
+      attr_accessor application: ::String
+      attr_accessor environment: ::String
+      attr_accessor configuration: ::String
+      SENSITIVE: []
+    end
+
+    class GetConfigurationResponse
+      attr_accessor content: ::String
+      attr_accessor content_type: ::String
+      attr_accessor revision: ::String
+      attr_accessor version_label: ::String
+      SENSITIVE: []
+    end
+
+    class GetFlagRequest
+      attr_accessor application: ::String
+      attr_accessor environment: ::String
+      attr_accessor configuration: ::String
+      attr_accessor flag: ::String
+      attr_accessor context: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class GetFlagResponse
+      attr_accessor enabled: bool
+      attr_accessor variant: ::String
+      attr_accessor attributes: ::Hash[::String, Types::FlagAttributeValue]
+      SENSITIVE: []
+    end
+
+    class InternalServerException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class LengthConstraint
+      attr_accessor min: ::Integer
+      attr_accessor max: ::Integer
+      attr_accessor tested: ::Integer
+      SENSITIVE: []
+    end
+
+    class LoopDetectedException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class PatternConstraint
+      attr_accessor pattern: ::String
+      SENSITIVE: []
+    end
+
+    class RangeConstraint
+      attr_accessor min: ::Float
+      attr_accessor max: ::Float
+      SENSITIVE: []
+    end
+
+    class RequestEntityTooLargeException
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class SemanticError
+      attr_accessor problem: ::String
+      attr_accessor item: ::String
+      attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class ServiceUnavailableException
+      attr_accessor message: ::String
+      attr_accessor reason: ("PROFILE_LOADING" | "EXTENSION_LOADING" | "EXTENSION_REMOVED" | "EXTENSION_RELOADED" | "EXTENSION_EXITED" | "RUNTIME_SHUTTING_DOWN" | "SECRET_KEY_UNAVAILABLE")
+      attr_accessor extension: ::String
+      SENSITIVE: []
+    end
+
+    class ThrottlingException
+      attr_accessor message: ::String
+      attr_accessor reason: ("THROTTLED_BY_RUNTIME" | "THROTTLED_BY_REMOTE")
+      attr_accessor retry_after_seconds: ::Integer
+      attr_accessor extension: ::String
+      SENSITIVE: []
+    end
+
+    class TypeConstraint
+      attr_accessor expected: ::String
+      SENSITIVE: []
+    end
+
+    class UpgradeRequiredException
+      attr_accessor message: ::String
+      attr_accessor reason: ("EXTENSION_REQUIRES_RUNTIME_UPGRADE" | "AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE")
+      attr_accessor extension: ::String
+      attr_accessor version: ::String
+      SENSITIVE: []
+    end
+
+    class ValidationError
+      attr_accessor field_constraint: Types::FieldConstraint
+      attr_accessor semantic_error: Types::SemanticError
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class FieldConstraint < ValidationError
+      end
+      class SemanticError < ValidationError
+      end
+      class Unknown < ValidationError
+      end
+    end
+
+    class ValidationException
+      attr_accessor message: ::String
+      attr_accessor reason: ("FIELD_VALIDATION_FAILED" | "CANNOT_PARSE" | "UNKNOWN_OPERATION")
+      attr_accessor errors: ::Array[Types::ValidationError]
+      SENSITIVE: []
+    end
+  end
+end

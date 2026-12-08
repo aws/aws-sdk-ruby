@@ -224,6 +224,7 @@ module Aws::Invoicing
     CreateProcurementPortalPreferenceRequest.add_member(:procurement_portal_name, Shapes::ShapeRef.new(shape: ProcurementPortalName, required: true, location_name: "ProcurementPortalName"))
     CreateProcurementPortalPreferenceRequest.add_member(:buyer_domain, Shapes::ShapeRef.new(shape: BuyerDomain, required: true, location_name: "BuyerDomain"))
     CreateProcurementPortalPreferenceRequest.add_member(:buyer_identifier, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, required: true, location_name: "BuyerIdentifier"))
+    CreateProcurementPortalPreferenceRequest.add_member(:einvoice_delivery_email, Shapes::ShapeRef.new(shape: EmailString, location_name: "EinvoiceDeliveryEmail"))
     CreateProcurementPortalPreferenceRequest.add_member(:supplier_domain, Shapes::ShapeRef.new(shape: SupplierDomain, required: true, location_name: "SupplierDomain"))
     CreateProcurementPortalPreferenceRequest.add_member(:supplier_identifier, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, required: true, location_name: "SupplierIdentifier"))
     CreateProcurementPortalPreferenceRequest.add_member(:selector, Shapes::ShapeRef.new(shape: ProcurementPortalPreferenceSelector, location_name: "Selector"))
@@ -485,6 +486,7 @@ module Aws::Invoicing
     ProcurementPortalPreference.add_member(:procurement_portal_name, Shapes::ShapeRef.new(shape: ProcurementPortalName, required: true, location_name: "ProcurementPortalName"))
     ProcurementPortalPreference.add_member(:buyer_domain, Shapes::ShapeRef.new(shape: BuyerDomain, required: true, location_name: "BuyerDomain"))
     ProcurementPortalPreference.add_member(:buyer_identifier, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, required: true, location_name: "BuyerIdentifier"))
+    ProcurementPortalPreference.add_member(:einvoice_delivery_email, Shapes::ShapeRef.new(shape: EmailString, location_name: "EinvoiceDeliveryEmail"))
     ProcurementPortalPreference.add_member(:supplier_domain, Shapes::ShapeRef.new(shape: SupplierDomain, required: true, location_name: "SupplierDomain"))
     ProcurementPortalPreference.add_member(:supplier_identifier, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, required: true, location_name: "SupplierIdentifier"))
     ProcurementPortalPreference.add_member(:selector, Shapes::ShapeRef.new(shape: ProcurementPortalPreferenceSelector, location_name: "Selector"))
@@ -637,6 +639,7 @@ module Aws::Invoicing
     TestEnvPreference.add_member(:procurement_portal_shared_secret, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, location_name: "ProcurementPortalSharedSecret"))
     TestEnvPreference.add_member(:procurement_portal_instance_endpoint, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, location_name: "ProcurementPortalInstanceEndpoint"))
     TestEnvPreference.add_member(:purchase_order_retrieval_endpoint, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, location_name: "PurchaseOrderRetrievalEndpoint"))
+    TestEnvPreference.add_member(:einvoice_delivery_email, Shapes::ShapeRef.new(shape: EmailString, location_name: "EinvoiceDeliveryEmail"))
     TestEnvPreference.struct_class = Types::TestEnvPreference
 
     TestEnvPreferenceInput.add_member(:buyer_domain, Shapes::ShapeRef.new(shape: BuyerDomain, required: true, location_name: "BuyerDomain"))
@@ -645,6 +648,7 @@ module Aws::Invoicing
     TestEnvPreferenceInput.add_member(:supplier_identifier, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, required: true, location_name: "SupplierIdentifier"))
     TestEnvPreferenceInput.add_member(:procurement_portal_shared_secret, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, location_name: "ProcurementPortalSharedSecret"))
     TestEnvPreferenceInput.add_member(:procurement_portal_instance_endpoint, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, location_name: "ProcurementPortalInstanceEndpoint"))
+    TestEnvPreferenceInput.add_member(:einvoice_delivery_email, Shapes::ShapeRef.new(shape: EmailString, location_name: "EinvoiceDeliveryEmail"))
     TestEnvPreferenceInput.struct_class = Types::TestEnvPreferenceInput
 
     ThrottlingException.add_member(:message, Shapes::ShapeRef.new(shape: BasicString, location_name: "message"))

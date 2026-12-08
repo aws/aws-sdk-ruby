@@ -107,7 +107,7 @@ module Aws
                                    s3_sub_prefix: ::String?
                                  },
                                  grantee: {
-                                   grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM")?,
+                                   grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM" | "ATTRIBUTE")?,
                                    grantee_identifier: ::String?
                                  },
                                  permission: ("READ" | "WRITE" | "READWRITE"),
@@ -1026,7 +1026,7 @@ module Aws
                                 ?account_id: ::String,
                                 ?next_token: ::String,
                                 ?max_results: ::Integer,
-                                ?grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM"),
+                                ?grantee_type: ("DIRECTORY_USER" | "DIRECTORY_GROUP" | "IAM" | "ATTRIBUTE"),
                                 ?grantee_identifier: ::String,
                                 ?permission: ("READ" | "WRITE" | "READWRITE"),
                                 ?grant_scope: ::String,
@@ -1531,12 +1531,24 @@ module Aws
                                                 s3_bucket_destination: Params::s3_bucket_destination?,
                                                 storage_lens_table_destination: Params::storage_lens_table_destination?
                                               }?,
+                                              cost_and_usage_reports_publish: {
+                                                prefix_level: {
+                                                  is_enabled: bool,
+                                                  selection_criteria: {
+                                                    min_depth: ::Integer?,
+                                                    max_depth: ::Integer?
+                                                  }?
+                                                }?
+                                              }?,
                                               is_enabled: bool,
                                               aws_org: {
                                                 arn: ::String
                                               }?,
                                               storage_lens_arn: ::String?,
-                                              prefix_delimiter: ::String?
+                                              prefix_delimiter: ::String?,
+                                              int_access_tiers: {
+                                                is_enabled: bool?
+                                              }?
                                             },
                                             ?tags: Array[
                                               {

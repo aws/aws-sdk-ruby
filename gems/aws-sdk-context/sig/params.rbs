@@ -1,0 +1,145 @@
+# WARNING ABOUT GENERATED CODE
+#
+# This file is generated. See the contributing guide for more information:
+# https://github.com/aws/aws-sdk-ruby/blob/version-3/CONTRIBUTING.md
+#
+# WARNING ABOUT GENERATED CODE
+
+module Aws
+  module Context
+    module Params
+      type data_filter = {
+      filters: Array[
+        Params::filter
+      ]?
+    }
+
+      type connection_mapping = {
+      connection_id: ::String,
+      ontology_mappings: Array[
+        {
+          ontology_id: ::String
+        }
+      ],
+      data_filter: Params::data_filter?,
+      extraction_depth: ::String?,
+      path_segments: Array[
+        {
+          level: ::String,
+          id: ::String
+        }
+      ]?,
+      type: ("GLUE_DATA_CATALOG" | "BEDROCK_KNOWLEDGE_BASE" | "DATABRICKS" | "SNOWFLAKE")?
+    }
+
+      type filter = {
+      file_type: ::String?,
+      exclude_tags: Array[::String]?,
+      include_tags: Array[::String]?,
+      updated_after: ::Time?,
+      created_after: ::Time?,
+      max_document_size_bytes: ::Integer?
+    }
+
+      type put_operation = {
+      entity: {
+        node_id: ::String?,
+        edge_id: {
+          from: ::String,
+          to: ::String
+        }?
+      }?,
+      properties: Hash[::String, Params::any_value]
+    }
+
+      type update_operation = {
+      entity: {
+        node_id: ::String?,
+        edge_id: {
+          from: ::String,
+          to: ::String
+        }?
+      },
+      properties: Hash[::String, Params::any_value]
+    }
+
+      type delete_operation = {
+      entity: {
+        node_id: ::String?,
+        edge_id: {
+          from: ::String,
+          to: ::String
+        }?
+      },
+      properties: Hash[::String, Params::any_value]?
+    }
+
+      type change_set_operation = {
+      put: Params::put_operation?,
+      update: Params::update_operation?,
+      delete: Params::delete_operation?
+    }
+
+      type any_value = {
+      string_value: ::String?,
+      int_value: ::Integer?,
+      long_value: ::Integer?,
+      bool_value: bool?,
+      float_value: ::Float?,
+      double_value: ::Float?,
+      string_list_value: Array[::String]?,
+      int_list_value: Array[::Integer]?,
+      long_list_value: Array[::Integer]?,
+      float_list_value: Array[::Float]?,
+      double_list_value: Array[::Float]?,
+      bool_list_value: Array[bool]?
+    }
+
+      type data_source_scope = {
+      selectors: Array[
+        {
+          path: Array[
+            {
+              level: ::String,
+              id: ::String
+            }
+          ]
+        }
+      ]?
+    }
+
+      type filter_attribute = {
+      key: ::String,
+      value: {
+        string_value: ::String?,
+        number_value: ::Float?,
+        boolean_value: bool?,
+        string_list_value: Array[::String]?
+      }
+    }
+
+      type search_filter = {
+      equal_to: Params::filter_attribute?,
+      not_equal_to: Params::filter_attribute?,
+      greater_than: Params::filter_attribute?,
+      greater_than_or_equal_to: Params::filter_attribute?,
+      less_than: Params::filter_attribute?,
+      less_than_or_equal_to: Params::filter_attribute?,
+      in: Params::filter_attribute?,
+      and_all: Array[
+        {
+          equal_to: Params::filter_attribute?,
+          not_equal_to: Params::filter_attribute?,
+          greater_than: Params::filter_attribute?,
+          greater_than_or_equal_to: Params::filter_attribute?,
+          less_than: Params::filter_attribute?,
+          less_than_or_equal_to: Params::filter_attribute?,
+          in: Params::filter_attribute?,
+          and_all: untyped?
+        }
+      ]?
+    }
+
+    end
+  end
+end
