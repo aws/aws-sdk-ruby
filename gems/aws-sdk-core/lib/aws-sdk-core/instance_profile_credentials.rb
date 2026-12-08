@@ -200,7 +200,7 @@ module Aws
     # Credentials without an expiration keep the IMDS behavior from before the
     # refresh lifecycle: keep the cached credentials and do not ask IMDS again for
     # 5 to 6 minutes.
-    def handle_failure_without_expiration(error, raise_to_caller:) # rubocop:disable Lint/UnusedMethodArgument
+    def handle_failure_without_expiration(error)
       @next_refresh_allowed_at = Time.now + rand(300..360)
       log_refresh_failure(error)
       @credentials

@@ -100,6 +100,13 @@ module Aws
 
     private
 
+    # On the initial fetch, a token file that can't be read or holds an invalid
+    # token needs the customer to fix the configuration, so it is raised and not
+    # retried.
+    def non_recoverable_error?(error)
+      @credentials.nil? && (error.is_a?(TokenFileReadError) || error.is_a?(InvalidTokenError))
+    end
+
     def initialize_uri(options, credential_path, endpoint)
       if credential_path
         initialize_relative_uri(options, credential_path)

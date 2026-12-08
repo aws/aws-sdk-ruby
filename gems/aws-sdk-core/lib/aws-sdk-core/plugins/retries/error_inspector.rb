@@ -159,7 +159,7 @@ module Aws
         private
 
         def auth_error_retryable?(context)
-          return false unless invalidating_auth_error? || refreshing_auth_error?
+          return false unless refreshing_auth_error?
           return false if modeled_error?(context)
           return invalidatable_credentials?(context) if context.config.credentials.respond_to?(:invalidate)
 

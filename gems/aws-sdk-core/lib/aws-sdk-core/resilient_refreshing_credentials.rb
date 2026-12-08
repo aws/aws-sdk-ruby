@@ -175,7 +175,7 @@ module Aws
       return @credentials unless @mutex.try_lock
 
       begin
-        perform_refresh(mandatory: false, raise_to_caller: true)
+        perform_refresh(mandatory: false)
       ensure
         @mutex.unlock
       end
@@ -183,18 +183,14 @@ module Aws
 
     def attempt_mandatory_refresh
       @mutex.synchronize do
-        perform_refresh(mandatory: true, raise_to_caller: true)
+        perform_refresh(mandatory: true)
       end
     end
 
-    def perform_refresh(mandatory:, raise_to_caller:)
+    def perform_refresh(mandatory:)
       return @credentials unless mandatory ? mandatory_refresh_needed? : refresh_needed?
 
-      if non_recoverable_error_cached?
-        raise @cached_error if raise_to_caller
-
-        return @credentials
-      end
+      raise @cached_error if non_recoverable_error_cached?
       return @credentials if rate_limited?
 
       error = call_source
@@ -203,7 +199,7 @@ module Aws
         return @credentials
       end
 
-      handle_failure(error, raise_to_caller: raise_to_caller)
+      handle_failure(error)
     end
 
     # Calls the source via #refresh. Returns nil on success, or restores
@@ -244,15 +240,13 @@ module Aws
       !@credentials.nil? && !@expiration.nil? && @expiration > Time.now && @expiration != prior[1]
     end
 
-    def handle_failure(error, raise_to_caller:)
+    def handle_failure(error)
       if non_recoverable_error?(error)
         cache_non_recoverable_error(error)
-        raise error if raise_to_caller
-
-        return @credentials
+        raise error
       end
 
-      return handle_failure_without_expiration(error, raise_to_caller: raise_to_caller) if @credentials && @expiration.nil?
+      return handle_failure_without_expiration(error) if @credentials && @expiration.nil?
 
       raise error if mandatory_refresh_needed? && !@static_stability
 
@@ -272,7 +266,7 @@ module Aws
     # backoff are computed from the expiration. They keep each provider's behavior
     # from before the lifecycle, which providers override. By default, a failed
     # refresh keeps the cached credentials and the next call resolves again.
-    def handle_failure_without_expiration(_error, raise_to_caller:) # rubocop:disable Lint/UnusedMethodArgument
+    def handle_failure_without_expiration(_error)
       @credentials
     end
 

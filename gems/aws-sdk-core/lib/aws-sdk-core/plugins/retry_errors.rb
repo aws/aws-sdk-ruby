@@ -443,7 +443,7 @@ module Aws
 
         # Marks the credentials that signed this request stale, if the provider supports invalidation
         def invalidate_credentials(context, error_inspector)
-          return unless error_inspector.invalidating_auth_error? || error_inspector.refreshing_auth_error?
+          return unless error_inspector.refreshing_auth_error?
           return if error_inspector.modeled_error?(context)
 
           provider = context.config.credentials
@@ -550,7 +550,7 @@ module Aws
 
         # Marks the credentials that signed this request stale, if the provider supports invalidation
         def invalidate_credentials(context, error_inspector)
-          return unless error_inspector.invalidating_auth_error? || error_inspector.refreshing_auth_error?
+          return unless error_inspector.refreshing_auth_error?
           return if error_inspector.modeled_error?(context)
 
           provider = context.config.credentials

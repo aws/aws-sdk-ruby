@@ -26,11 +26,15 @@ module Aws
       ))
 
       def self.sign(context)
-        new(
+        signer = new(
           context.config.credentials,
           context.params,
           context.config.force_path_style
-        ).sign(context.http_request)
+        )
+        signer.sign(context.http_request)
+        # Record the signing credentials so the retry layer can invalidate
+        # them on an auth failure and only if they still match
+        context[:signing_credentials] = Credentials.new(signer.credentials.access_key_id, nil, nil)
       end
 
       # @param [CredentialProvider] credentials

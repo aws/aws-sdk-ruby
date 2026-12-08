@@ -129,6 +129,22 @@ module Aws
           expect(c.send(:rate_limited?)).to be(true)
         end
 
+        it 'given a token file that cannot be read on refresh, keeps the cached credentials and backs off' do
+          ENV['AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE'] = '/some/path/to/file'
+          expiration = (Time.now.utc + 3600).strftime('%Y-%m-%dT%H:%M:%SZ')
+          stub_request(:get, "http://169.254.170.2#{path}")
+            .to_return(status: 200, body: %({"AccessKeyId":"akid","SecretAccessKey":"secret","Token":"token",) +
+                                          %("Expiration":"#{expiration}"}))
+          allow(File).to receive(:read).with('/some/path/to/file')
+                                       .and_invoke(->(*) { 'token' }, ->(*) { raise Errno::ENOENT })
+          c = ECSCredentials.new
+          expect(c.credentials.access_key_id).to eq('akid')
+
+          allow(Time).to receive(:now).and_return(Time.now + 3570) # inside the mandatory window
+          expect(c).to receive(:warn).with(/Credential refresh failed: .*the file doesn.t exist/)
+          expect(c.credentials.access_key_id).to eq('akid')
+        end
+
         it 'raises if credential path or endpoint is not set' do
           ENV['AWS_CONTAINER_CREDENTIALS_RELATIVE_URI'] = nil
           expect do
@@ -225,11 +241,9 @@ module Aws
           end
 
           it 'validates the token for carriage return and newline' do
-            # A malformed token is not a non-recoverable error, so on the
-            # initial fetch it surfaces as MissingCredentialsError.
             expect do
               ECSCredentials.new(backoff: 0, retries: 0)
-            end.to raise_error(Aws::Errors::MissingCredentialsError)
+            end.to raise_error(ECSCredentials::InvalidTokenError)
           end
         end
 
@@ -240,11 +254,9 @@ module Aws
           end
 
           it 'validates the token for carriage return and newline' do
-            # A malformed token is not a non-recoverable error, so on the
-            # initial fetch it surfaces as MissingCredentialsError.
             expect do
               ECSCredentials.new(backoff: 0, retries: 0)
-            end.to raise_error(Aws::Errors::MissingCredentialsError)
+            end.to raise_error(ECSCredentials::InvalidTokenError)
           end
         end
       end
@@ -377,12 +389,9 @@ module Aws
           expect = test_case['expect']
 
           if expect['type'] == 'error'
-            # Host/URI validation fails at construction (ArgumentError). A token
-            # file read failure happens during the initial fetch and, not being a
-            # SEP non-recoverable error, surfaces as MissingCredentialsError.
             error = ArgumentError
             if expect['reason'] =~ /failed to read authorization token/
-              error = Aws::Errors::MissingCredentialsError
+              error = ECSCredentials::TokenFileReadError
             end
             expect { ECSCredentials.new }.to raise_error(error)
           elsif expect['type'] == 'success'
