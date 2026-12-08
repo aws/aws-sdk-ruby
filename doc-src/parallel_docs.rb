@@ -13,7 +13,8 @@ module AwsDocs
   #   DOCS_PIN      comma separated groups kept together on worker 0
   module Parallel
     # These two services have the most pages.
-    DEFAULT_PIN = %w[Aws::EC2 Aws::QuickSight].freeze
+    # TEMP: pinning disabled for perf testing. Restore: %w[Aws::EC2 Aws::QuickSight]
+    DEFAULT_PIN = [].freeze
 
     module_function
 
