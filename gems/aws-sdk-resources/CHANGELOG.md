@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+3.289.0 (2026-12-08)
+------------------
+
+* Feature - Added a dependency on the new `aws-sdk-startups` gem.
+
 3.288.0 (2026-12-04)
 ------------------
 

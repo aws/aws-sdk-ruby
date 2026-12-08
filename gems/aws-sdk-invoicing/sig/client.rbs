@@ -120,7 +120,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Invoicing/Client.html#create_procurement_portal_preference-instance_method
       def create_procurement_portal_preference: (
-                                                  procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP"),
+                                                  procurement_portal_name: ("SAP_BUSINESS_NETWORK" | "COUPA" | "ZIP" | "CUSTOM"),
                                                   buyer_domain: ("NetworkID"),
                                                   buyer_identifier: ::String,
                                                   ?einvoice_delivery_email: ::String,
@@ -140,7 +140,7 @@ module Aws
                                                   ?marketplace_punch_out_preference: {
                                                     approval_request_redirect_url: ::String?
                                                   },
-                                                  contacts: Array[
+                                                  ?contacts: Array[
                                                     {
                                                       name: ::String?,
                                                       email: ::String?
@@ -177,6 +177,19 @@ module Aws
                                                   ?client_token: ::String
                                                 ) -> _DeleteProcurementPortalPreferenceResponseSuccess
                                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteProcurementPortalPreferenceResponseSuccess
+
+      interface _GetEinvoiceDocumentResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetEinvoiceDocumentResponse]
+        def einvoice_id: () -> ::String
+        def document_format: () -> ("UBL_2_1" | "CXML_1_2")
+        def document: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Invoicing/Client.html#get_einvoice_document-instance_method
+      def get_einvoice_document: (
+                                   einvoice_id: ::String,
+                                   document_format: ("UBL_2_1" | "CXML_1_2")
+                                 ) -> _GetEinvoiceDocumentResponseSuccess
+                               | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetEinvoiceDocumentResponseSuccess
 
       interface _GetInvoicePDFResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetInvoicePDFResponse]
@@ -330,7 +343,7 @@ module Aws
                                                ?marketplace_punch_out_preference: {
                                                  approval_request_redirect_url: ::String?
                                                },
-                                               contacts: Array[
+                                               ?contacts: Array[
                                                  {
                                                    name: ::String?,
                                                    email: ::String?

@@ -767,7 +767,10 @@ module Aws
                                               {
                                                 destinations: Array[
                                                   {
-                                                    destination_table_bucket_arn: ::String
+                                                    destination_table_bucket_arn: ::String,
+                                                    metrics: {
+                                                      status: ("enabled" | "disabled")
+                                                    }?
                                                   }
                                                 ]
                                               }
@@ -843,7 +846,10 @@ module Aws
                                        {
                                          destinations: Array[
                                            {
-                                             destination_table_bucket_arn: ::String
+                                             destination_table_bucket_arn: ::String,
+                                             metrics: {
+                                               status: ("enabled" | "disabled")
+                                             }?
                                            }
                                          ]
                                        }

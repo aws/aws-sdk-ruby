@@ -755,6 +755,8 @@ module Aws::MediaLive
     MotionGraphicsConfiguration = Shapes::StructureShape.new(name: 'MotionGraphicsConfiguration')
     MotionGraphicsDeactivateScheduleActionSettings = Shapes::StructureShape.new(name: 'MotionGraphicsDeactivateScheduleActionSettings')
     MotionGraphicsInsertion = Shapes::StringShape.new(name: 'MotionGraphicsInsertion')
+    MotionGraphicsOverlay = Shapes::StructureShape.new(name: 'MotionGraphicsOverlay')
+    MotionGraphicsOverlayActivateSettings = Shapes::StructureShape.new(name: 'MotionGraphicsOverlayActivateSettings')
     MotionGraphicsSettings = Shapes::StructureShape.new(name: 'MotionGraphicsSettings')
     Mp2CodingMode = Shapes::StringShape.new(name: 'Mp2CodingMode')
     Mp2Settings = Shapes::StructureShape.new(name: 'Mp2Settings')
@@ -1276,6 +1278,8 @@ module Aws::MediaLive
     __listOfMediaPackageAdditionalDestinations = Shapes::ListShape.new(name: '__listOfMediaPackageAdditionalDestinations')
     __listOfMediaPackageOutputDestinationSettings = Shapes::ListShape.new(name: '__listOfMediaPackageOutputDestinationSettings')
     __listOfMediaResourceNeighbor = Shapes::ListShape.new(name: '__listOfMediaResourceNeighbor')
+    __listOfMotionGraphicsOverlay = Shapes::ListShape.new(name: '__listOfMotionGraphicsOverlay')
+    __listOfMotionGraphicsOverlayActivateSettings = Shapes::ListShape.new(name: '__listOfMotionGraphicsOverlayActivateSettings')
     __listOfMulticastSource = Shapes::ListShape.new(name: '__listOfMulticastSource')
     __listOfMulticastSourceCreateRequest = Shapes::ListShape.new(name: '__listOfMulticastSourceCreateRequest')
     __listOfMulticastSourceUpdateRequest = Shapes::ListShape.new(name: '__listOfMulticastSourceUpdateRequest')
@@ -1341,6 +1345,7 @@ module Aws::MediaLive
     __stringMin1Max256 = Shapes::StringShape.new(name: '__stringMin1Max256')
     __stringMin1Max256PatternS = Shapes::StringShape.new(name: '__stringMin1Max256PatternS')
     __stringMin1Max35 = Shapes::StringShape.new(name: '__stringMin1Max35')
+    __stringMin1Max64 = Shapes::StringShape.new(name: '__stringMin1Max64')
     __stringMin1Max7 = Shapes::StringShape.new(name: '__stringMin1Max7')
     __stringMin2Max2 = Shapes::StringShape.new(name: '__stringMin2Max2')
     __stringMin32Max32 = Shapes::StringShape.new(name: '__stringMin32Max32')
@@ -4430,13 +4435,25 @@ module Aws::MediaLive
     MotionGraphicsActivateScheduleActionSettings.add_member(:password_param, Shapes::ShapeRef.new(shape: __string, location_name: "passwordParam"))
     MotionGraphicsActivateScheduleActionSettings.add_member(:url, Shapes::ShapeRef.new(shape: __string, location_name: "url"))
     MotionGraphicsActivateScheduleActionSettings.add_member(:username, Shapes::ShapeRef.new(shape: __string, location_name: "username"))
+    MotionGraphicsActivateScheduleActionSettings.add_member(:overlays, Shapes::ShapeRef.new(shape: __listOfMotionGraphicsOverlayActivateSettings, location_name: "overlays"))
     MotionGraphicsActivateScheduleActionSettings.struct_class = Types::MotionGraphicsActivateScheduleActionSettings
 
     MotionGraphicsConfiguration.add_member(:motion_graphics_insertion, Shapes::ShapeRef.new(shape: MotionGraphicsInsertion, location_name: "motionGraphicsInsertion"))
     MotionGraphicsConfiguration.add_member(:motion_graphics_settings, Shapes::ShapeRef.new(shape: MotionGraphicsSettings, required: true, location_name: "motionGraphicsSettings"))
+    MotionGraphicsConfiguration.add_member(:motion_graphics_overlays, Shapes::ShapeRef.new(shape: __listOfMotionGraphicsOverlay, location_name: "motionGraphicsOverlays"))
     MotionGraphicsConfiguration.struct_class = Types::MotionGraphicsConfiguration
 
     MotionGraphicsDeactivateScheduleActionSettings.struct_class = Types::MotionGraphicsDeactivateScheduleActionSettings
+
+    MotionGraphicsOverlay.add_member(:name, Shapes::ShapeRef.new(shape: __stringMin1Max64, required: true, location_name: "name"))
+    MotionGraphicsOverlay.add_member(:video_description_names, Shapes::ShapeRef.new(shape: __listOf__string, required: true, location_name: "videoDescriptionNames"))
+    MotionGraphicsOverlay.struct_class = Types::MotionGraphicsOverlay
+
+    MotionGraphicsOverlayActivateSettings.add_member(:name, Shapes::ShapeRef.new(shape: __stringMin1Max64, required: true, location_name: "name"))
+    MotionGraphicsOverlayActivateSettings.add_member(:password_param, Shapes::ShapeRef.new(shape: __string, location_name: "passwordParam"))
+    MotionGraphicsOverlayActivateSettings.add_member(:url, Shapes::ShapeRef.new(shape: __string, required: true, location_name: "url"))
+    MotionGraphicsOverlayActivateSettings.add_member(:username, Shapes::ShapeRef.new(shape: __string, location_name: "username"))
+    MotionGraphicsOverlayActivateSettings.struct_class = Types::MotionGraphicsOverlayActivateSettings
 
     MotionGraphicsSettings.add_member(:html_motion_graphics_settings, Shapes::ShapeRef.new(shape: HtmlMotionGraphicsSettings, location_name: "htmlMotionGraphicsSettings"))
     MotionGraphicsSettings.struct_class = Types::MotionGraphicsSettings
@@ -6267,6 +6284,10 @@ module Aws::MediaLive
     __listOfMediaPackageOutputDestinationSettings.member = Shapes::ShapeRef.new(shape: MediaPackageOutputDestinationSettings)
 
     __listOfMediaResourceNeighbor.member = Shapes::ShapeRef.new(shape: MediaResourceNeighbor)
+
+    __listOfMotionGraphicsOverlay.member = Shapes::ShapeRef.new(shape: MotionGraphicsOverlay)
+
+    __listOfMotionGraphicsOverlayActivateSettings.member = Shapes::ShapeRef.new(shape: MotionGraphicsOverlayActivateSettings)
 
     __listOfMulticastSource.member = Shapes::ShapeRef.new(shape: MulticastSource)
 

@@ -2848,6 +2848,7 @@ module Aws::Lambda
         o.http_request_uri = "/2016-08-19/account-settings"
         o.input = Shapes::ShapeRef.new(shape: GetAccountSettingsRequest)
         o.output = Shapes::ShapeRef.new(shape: GetAccountSettingsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceException)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
       end)
@@ -3714,6 +3715,7 @@ module Aws::Lambda
         o.input = Shapes::ShapeRef.new(shape: RemovePermissionRequest)
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
         o.errors << Shapes::ShapeRef.new(shape: PublicPolicyException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceException)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)

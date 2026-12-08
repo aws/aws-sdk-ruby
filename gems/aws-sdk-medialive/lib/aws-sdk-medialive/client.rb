@@ -691,6 +691,14 @@ module Aws::MediaLive
     #               password_param: "__string",
     #               url: "__string",
     #               username: "__string",
+    #               overlays: [
+    #                 {
+    #                   name: "__stringMin1Max64", # required
+    #                   password_param: "__string",
+    #                   url: "__string", # required
+    #                   username: "__string",
+    #                 },
+    #               ],
     #             },
     #             motion_graphics_image_deactivate_settings: {
     #             },
@@ -832,6 +840,11 @@ module Aws::MediaLive
     #   resp.creates.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.password_param #=> String
     #   resp.creates.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.url #=> String
     #   resp.creates.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.username #=> String
+    #   resp.creates.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays #=> Array
+    #   resp.creates.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].name #=> String
+    #   resp.creates.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].password_param #=> String
+    #   resp.creates.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].url #=> String
+    #   resp.creates.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].username #=> String
     #   resp.creates.schedule_actions[0].schedule_action_settings.pause_state_settings.pipelines #=> Array
     #   resp.creates.schedule_actions[0].schedule_action_settings.pause_state_settings.pipelines[0].pipeline_id #=> String, one of "PIPELINE_0", "PIPELINE_1"
     #   resp.creates.schedule_actions[0].schedule_action_settings.scte_35_input_settings.input_attachment_name_reference #=> String
@@ -915,6 +928,11 @@ module Aws::MediaLive
     #   resp.deletes.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.password_param #=> String
     #   resp.deletes.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.url #=> String
     #   resp.deletes.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.username #=> String
+    #   resp.deletes.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays #=> Array
+    #   resp.deletes.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].name #=> String
+    #   resp.deletes.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].password_param #=> String
+    #   resp.deletes.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].url #=> String
+    #   resp.deletes.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].username #=> String
     #   resp.deletes.schedule_actions[0].schedule_action_settings.pause_state_settings.pipelines #=> Array
     #   resp.deletes.schedule_actions[0].schedule_action_settings.pause_state_settings.pipelines[0].pipeline_id #=> String, one of "PIPELINE_0", "PIPELINE_1"
     #   resp.deletes.schedule_actions[0].schedule_action_settings.scte_35_input_settings.input_attachment_name_reference #=> String
@@ -2680,6 +2698,11 @@ module Aws::MediaLive
     #   resp.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.password_param #=> String
     #   resp.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.url #=> String
     #   resp.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.username #=> String
+    #   resp.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays #=> Array
+    #   resp.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].name #=> String
+    #   resp.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].password_param #=> String
+    #   resp.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].url #=> String
+    #   resp.schedule_actions[0].schedule_action_settings.motion_graphics_image_activate_settings.overlays[0].username #=> String
     #   resp.schedule_actions[0].schedule_action_settings.pause_state_settings.pipelines #=> Array
     #   resp.schedule_actions[0].schedule_action_settings.pause_state_settings.pipelines[0].pipeline_id #=> String, one of "PIPELINE_0", "PIPELINE_1"
     #   resp.schedule_actions[0].schedule_action_settings.scte_35_input_settings.input_attachment_name_reference #=> String
@@ -8165,7 +8188,7 @@ module Aws::MediaLive
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-medialive'
-      context[:gem_version] = '1.215.0'
+      context[:gem_version] = '1.216.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

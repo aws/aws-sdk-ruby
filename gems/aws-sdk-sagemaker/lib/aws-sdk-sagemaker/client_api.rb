@@ -1535,6 +1535,7 @@ module Aws::SageMaker
     HiddenMlToolsList = Shapes::ListShape.new(name: 'HiddenMlToolsList')
     HiddenSageMakerImage = Shapes::StructureShape.new(name: 'HiddenSageMakerImage')
     HiddenSageMakerImageVersionAliasesList = Shapes::ListShape.new(name: 'HiddenSageMakerImageVersionAliasesList')
+    HiddenSpaceFeaturesList = Shapes::ListShape.new(name: 'HiddenSpaceFeaturesList')
     HolidayConfig = Shapes::ListShape.new(name: 'HolidayConfig')
     HolidayConfigAttributes = Shapes::StructureShape.new(name: 'HolidayConfigAttributes')
     HomeEfsFileSystemCreation = Shapes::StringShape.new(name: 'HomeEfsFileSystemCreation')
@@ -2963,6 +2964,7 @@ module Aws::SageMaker
     SpaceCodeEditorAppSettings = Shapes::StructureShape.new(name: 'SpaceCodeEditorAppSettings')
     SpaceDetails = Shapes::StructureShape.new(name: 'SpaceDetails')
     SpaceEbsVolumeSizeInGb = Shapes::IntegerShape.new(name: 'SpaceEbsVolumeSizeInGb')
+    SpaceFeature = Shapes::StringShape.new(name: 'SpaceFeature')
     SpaceIdleSettings = Shapes::StructureShape.new(name: 'SpaceIdleSettings')
     SpaceJupyterLabAppSettings = Shapes::StructureShape.new(name: 'SpaceJupyterLabAppSettings')
     SpaceList = Shapes::ListShape.new(name: 'SpaceList')
@@ -9073,6 +9075,8 @@ module Aws::SageMaker
 
     HiddenSageMakerImageVersionAliasesList.member = Shapes::ShapeRef.new(shape: HiddenSageMakerImage)
 
+    HiddenSpaceFeaturesList.member = Shapes::ShapeRef.new(shape: SpaceFeature)
+
     HolidayConfig.member = Shapes::ShapeRef.new(shape: HolidayConfigAttributes)
 
     HolidayConfigAttributes.add_member(:country_code, Shapes::ShapeRef.new(shape: CountryCode, location_name: "CountryCode"))
@@ -13689,6 +13693,7 @@ module Aws::SageMaker
     StudioWebPortalSettings.add_member(:hidden_instance_types, Shapes::ShapeRef.new(shape: HiddenInstanceTypesList, location_name: "HiddenInstanceTypes"))
     StudioWebPortalSettings.add_member(:hidden_sage_maker_image_version_aliases, Shapes::ShapeRef.new(shape: HiddenSageMakerImageVersionAliasesList, location_name: "HiddenSageMakerImageVersionAliases"))
     StudioWebPortalSettings.add_member(:execution_role_session_name_mode, Shapes::ShapeRef.new(shape: ExecutionRoleSessionNameMode, location_name: "ExecutionRoleSessionNameMode"))
+    StudioWebPortalSettings.add_member(:hidden_space_features, Shapes::ShapeRef.new(shape: HiddenSpaceFeaturesList, location_name: "HiddenSpaceFeatures"))
     StudioWebPortalSettings.struct_class = Types::StudioWebPortalSettings
 
     Subnets.member = Shapes::ShapeRef.new(shape: SubnetId)

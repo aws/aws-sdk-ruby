@@ -438,6 +438,31 @@ module Aws
                       ) -> _GetPolicyResponseSuccess
                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPolicyResponseSuccess
 
+      interface _GetResilienceScoreResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetResilienceScoreResponse]
+        def service_arn: () -> ::String
+        def resilience_score: () -> Types::ResilienceScore
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#get_resilience_score-instance_method
+      def get_resilience_score: (
+                                  service_arn: ::String,
+                                  ?signals: Params::scoring_signals,
+                                  ?score_thresholds: {
+                                    good: ::Integer?,
+                                    fair: ::Integer?
+                                  }
+                                ) -> _GetResilienceScoreResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetResilienceScoreResponseSuccess
+
+      interface _GetScoringConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetScoringConfigurationResponse]
+        def scoring_configuration: () -> Types::ScoringConfiguration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#get_scoring_configuration-instance_method
+      def get_scoring_configuration: (
+                                     ) -> _GetScoringConfigurationResponseSuccess
+                                   | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetScoringConfigurationResponseSuccess
+
       interface _GetServiceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetServiceResponse]
         def service: () -> Types::Service
@@ -724,6 +749,21 @@ module Aws
                                   ) -> _ListServiceFunctionsResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListServiceFunctionsResponseSuccess
 
+      interface _ListServiceScoreEventsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListServiceScoreEventsResponse]
+        def events: () -> ::Array[Types::ServiceScoreEvent]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#list_service_score_events-instance_method
+      def list_service_score_events: (
+                                       service_arn: ::String,
+                                       ?start_time: ::Time,
+                                       ?end_time: ::Time,
+                                       ?max_results: ::Integer,
+                                       ?next_token: ::String
+                                     ) -> _ListServiceScoreEventsResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListServiceScoreEventsResponseSuccess
+
       interface _ListServiceTopologyEdgesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListServiceTopologyEdgesResponse]
         def service_topology_edge_summaries: () -> ::Array[Types::ServiceTopologyEdgeSummary]
@@ -921,6 +961,22 @@ module Aws
                               ) -> _ListUserJourneysResponseSuccess
                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListUserJourneysResponseSuccess
 
+      interface _PutScoringConfigurationResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutScoringConfigurationResponse]
+        def scoring_configuration: () -> Types::ScoringConfiguration
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#put_scoring_configuration-instance_method
+      def put_scoring_configuration: (
+                                       status: ("ENABLED" | "DISABLED"),
+                                       scope: ("ACCOUNT" | "ORG_STANDARD"),
+                                       ?signals: Params::scoring_signals,
+                                       ?score_thresholds: {
+                                         good: ::Integer?,
+                                         fair: ::Integer?
+                                       }
+                                     ) -> _PutScoringConfigurationResponseSuccess
+                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutScoringConfigurationResponseSuccess
+
       interface _PutTestSourcesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::PutTestSourcesResponse]
       end
@@ -962,7 +1018,7 @@ module Aws
       interface _StartTestRunResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::StartTestRunResponse]
         def test_run_id: () -> ::String
-        def status: () -> ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR")
+        def status: () -> ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR" | "FAILED_TO_COMPLETE")
         def experiment_arns: () -> ::Array[::String]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#start_test_run-instance_method
@@ -975,7 +1031,7 @@ module Aws
       interface _StopTestRunResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::StopTestRunResponse]
         def test_run_id: () -> ::String
-        def status: () -> ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR")
+        def status: () -> ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR" | "FAILED_TO_COMPLETE")
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#stop_test_run-instance_method
       def stop_test_run: (

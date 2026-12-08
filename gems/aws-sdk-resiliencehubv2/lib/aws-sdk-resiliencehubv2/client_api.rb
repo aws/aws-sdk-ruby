@@ -135,6 +135,7 @@ module Aws::Resiliencehubv2
     EksNamespace = Shapes::StringShape.new(name: 'EksNamespace')
     EksSource = Shapes::StructureShape.new(name: 'EksSource')
     EksSourceNamespacesList = Shapes::ListShape.new(name: 'EksSourceNamespacesList')
+    EnablementStatus = Shapes::StringShape.new(name: 'EnablementStatus')
     EntityDescription = Shapes::StringShape.new(name: 'EntityDescription')
     EntityId = Shapes::StringShape.new(name: 'EntityId')
     EntityLabel = Shapes::StringShape.new(name: 'EntityLabel')
@@ -145,6 +146,12 @@ module Aws::Resiliencehubv2
     ExperimentDetailsList = Shapes::ListShape.new(name: 'ExperimentDetailsList')
     FailedReportOutput = Shapes::StructureShape.new(name: 'FailedReportOutput')
     FailureCategory = Shapes::StringShape.new(name: 'FailureCategory')
+    FailureModeAssessmentRecencySignal = Shapes::StructureShape.new(name: 'FailureModeAssessmentRecencySignal')
+    FailureModeAssessmentSignals = Shapes::StructureShape.new(name: 'FailureModeAssessmentSignals')
+    FailureModeFindingResolutionRateDetails = Shapes::StructureShape.new(name: 'FailureModeFindingResolutionRateDetails')
+    FailureModeFindingResolutionRateSignal = Shapes::StructureShape.new(name: 'FailureModeFindingResolutionRateSignal')
+    FailureModeFindingSeverityDetails = Shapes::StructureShape.new(name: 'FailureModeFindingSeverityDetails')
+    FailureModeFindingSeveritySignal = Shapes::StructureShape.new(name: 'FailureModeFindingSeveritySignal')
     Finding = Shapes::StructureShape.new(name: 'Finding')
     FindingCommentString = Shapes::StringShape.new(name: 'FindingCommentString')
     FindingSeverity = Shapes::StringShape.new(name: 'FindingSeverity')
@@ -160,6 +167,10 @@ module Aws::Resiliencehubv2
     GetFailureModeFindingResponse = Shapes::StructureShape.new(name: 'GetFailureModeFindingResponse')
     GetPolicyRequest = Shapes::StructureShape.new(name: 'GetPolicyRequest')
     GetPolicyResponse = Shapes::StructureShape.new(name: 'GetPolicyResponse')
+    GetResilienceScoreRequest = Shapes::StructureShape.new(name: 'GetResilienceScoreRequest')
+    GetResilienceScoreResponse = Shapes::StructureShape.new(name: 'GetResilienceScoreResponse')
+    GetScoringConfigurationRequest = Shapes::StructureShape.new(name: 'GetScoringConfigurationRequest')
+    GetScoringConfigurationResponse = Shapes::StructureShape.new(name: 'GetScoringConfigurationResponse')
     GetServiceRequest = Shapes::StructureShape.new(name: 'GetServiceRequest')
     GetServiceResponse = Shapes::StructureShape.new(name: 'GetServiceResponse')
     GetSystemRequest = Shapes::StructureShape.new(name: 'GetSystemRequest')
@@ -213,6 +224,8 @@ module Aws::Resiliencehubv2
     ListServiceEventsResponse = Shapes::StructureShape.new(name: 'ListServiceEventsResponse')
     ListServiceFunctionsRequest = Shapes::StructureShape.new(name: 'ListServiceFunctionsRequest')
     ListServiceFunctionsResponse = Shapes::StructureShape.new(name: 'ListServiceFunctionsResponse')
+    ListServiceScoreEventsRequest = Shapes::StructureShape.new(name: 'ListServiceScoreEventsRequest')
+    ListServiceScoreEventsResponse = Shapes::StructureShape.new(name: 'ListServiceScoreEventsResponse')
     ListServiceTopologyEdgesRequest = Shapes::StructureShape.new(name: 'ListServiceTopologyEdgesRequest')
     ListServiceTopologyEdgesResponse = Shapes::StructureShape.new(name: 'ListServiceTopologyEdgesResponse')
     ListServicesRequest = Shapes::StructureShape.new(name: 'ListServicesRequest')
@@ -265,6 +278,7 @@ module Aws::Resiliencehubv2
     ParameterValue = Shapes::StringShape.new(name: 'ParameterValue')
     PermissionModel = Shapes::StructureShape.new(name: 'PermissionModel')
     Policy = Shapes::StructureShape.new(name: 'Policy')
+    PolicyAchievabilitySignal = Shapes::StructureShape.new(name: 'PolicyAchievabilitySignal')
     PolicyAttachedToServiceMetadata = Shapes::StructureShape.new(name: 'PolicyAttachedToServiceMetadata')
     PolicyComponent = Shapes::StringShape.new(name: 'PolicyComponent')
     PolicyDeletedMetadata = Shapes::StructureShape.new(name: 'PolicyDeletedMetadata')
@@ -280,6 +294,8 @@ module Aws::Resiliencehubv2
     PolicySummary = Shapes::StructureShape.new(name: 'PolicySummary')
     PolicySummaryList = Shapes::ListShape.new(name: 'PolicySummaryList')
     PolicyValueSource = Shapes::StringShape.new(name: 'PolicyValueSource')
+    PutScoringConfigurationRequest = Shapes::StructureShape.new(name: 'PutScoringConfigurationRequest')
+    PutScoringConfigurationResponse = Shapes::StructureShape.new(name: 'PutScoringConfigurationResponse')
     PutTestSourcesRequest = Shapes::StructureShape.new(name: 'PutTestSourcesRequest')
     PutTestSourcesResponse = Shapes::StructureShape.new(name: 'PutTestSourcesResponse')
     QueryDataPoint = Shapes::StructureShape.new(name: 'QueryDataPoint')
@@ -296,6 +312,9 @@ module Aws::Resiliencehubv2
     ReportOutputConfiguration = Shapes::UnionShape.new(name: 'ReportOutputConfiguration')
     ReportOutputConfigurationList = Shapes::ListShape.new(name: 'ReportOutputConfigurationList')
     ReportType = Shapes::StringShape.new(name: 'ReportType')
+    ResilienceScore = Shapes::StructureShape.new(name: 'ResilienceScore')
+    ResilienceScoreSummary = Shapes::StructureShape.new(name: 'ResilienceScoreSummary')
+    ResilienceTestingSignals = Shapes::StructureShape.new(name: 'ResilienceTestingSignals')
     ResolvedTargetInformation = Shapes::MapShape.new(name: 'ResolvedTargetInformation')
     ResolvedTargetInformationKey = Shapes::StringShape.new(name: 'ResolvedTargetInformationKey')
     ResolvedTargetInformationValue = Shapes::StringShape.new(name: 'ResolvedTargetInformationValue')
@@ -320,6 +339,19 @@ module Aws::Resiliencehubv2
     S3ReportOutput = Shapes::StructureShape.new(name: 'S3ReportOutput')
     S3ReportOutputConfiguration = Shapes::StructureShape.new(name: 'S3ReportOutputConfiguration')
     S3Url = Shapes::StringShape.new(name: 'S3Url')
+    ScoreBand = Shapes::StringShape.new(name: 'ScoreBand')
+    ScoreSignal = Shapes::StructureShape.new(name: 'ScoreSignal')
+    ScoreSignalDetails = Shapes::UnionShape.new(name: 'ScoreSignalDetails')
+    ScoreSignalList = Shapes::ListShape.new(name: 'ScoreSignalList')
+    ScoreSignalName = Shapes::StringShape.new(name: 'ScoreSignalName')
+    ScoreSignalStatus = Shapes::StringShape.new(name: 'ScoreSignalStatus')
+    ScoreThresholds = Shapes::StructureShape.new(name: 'ScoreThresholds')
+    ScoreThresholdsFairInteger = Shapes::IntegerShape.new(name: 'ScoreThresholdsFairInteger')
+    ScoreThresholdsGoodInteger = Shapes::IntegerShape.new(name: 'ScoreThresholdsGoodInteger')
+    ScoringConfiguration = Shapes::StructureShape.new(name: 'ScoringConfiguration')
+    ScoringConfigurationScope = Shapes::StringShape.new(name: 'ScoringConfigurationScope')
+    ScoringConfigurationSource = Shapes::StringShape.new(name: 'ScoringConfigurationSource')
+    ScoringSignals = Shapes::StructureShape.new(name: 'ScoringSignals')
     Service = Shapes::StructureShape.new(name: 'Service')
     ServiceAchievabilityUpdatedMetadata = Shapes::StructureShape.new(name: 'ServiceAchievabilityUpdatedMetadata')
     ServiceCreatedMetadata = Shapes::StructureShape.new(name: 'ServiceCreatedMetadata')
@@ -352,6 +384,10 @@ module Aws::Resiliencehubv2
     ServiceResourceList = Shapes::ListShape.new(name: 'ServiceResourceList')
     ServiceResourcesAssociatedMetadata = Shapes::StructureShape.new(name: 'ServiceResourcesAssociatedMetadata')
     ServiceResourcesDisassociatedMetadata = Shapes::StructureShape.new(name: 'ServiceResourcesDisassociatedMetadata')
+    ServiceScoreEvent = Shapes::StructureShape.new(name: 'ServiceScoreEvent')
+    ServiceScoreEventDetails = Shapes::StructureShape.new(name: 'ServiceScoreEventDetails')
+    ServiceScoreEventList = Shapes::ListShape.new(name: 'ServiceScoreEventList')
+    ServiceScoreEventType = Shapes::StringShape.new(name: 'ServiceScoreEventType')
     ServiceSummary = Shapes::StructureShape.new(name: 'ServiceSummary')
     ServiceSummaryList = Shapes::ListShape.new(name: 'ServiceSummaryList')
     ServiceSystemAssociatedMetadata = Shapes::StructureShape.new(name: 'ServiceSystemAssociatedMetadata')
@@ -359,6 +395,8 @@ module Aws::Resiliencehubv2
     ServiceTopologyEdgeSummary = Shapes::StructureShape.new(name: 'ServiceTopologyEdgeSummary')
     ServiceTopologyEdgeSummaryList = Shapes::ListShape.new(name: 'ServiceTopologyEdgeSummaryList')
     ServiceWorkflowUpdatedMetadata = Shapes::StructureShape.new(name: 'ServiceWorkflowUpdatedMetadata')
+    SignalDays = Shapes::IntegerShape.new(name: 'SignalDays')
+    SignalWeight = Shapes::IntegerShape.new(name: 'SignalWeight')
     SloSource = Shapes::StructureShape.new(name: 'SloSource')
     SortOrder = Shapes::StringShape.new(name: 'SortOrder')
     StartDependencyInsightsRequest = Shapes::StructureShape.new(name: 'StartDependencyInsightsRequest')
@@ -429,6 +467,7 @@ module Aws::Resiliencehubv2
     TestRunId = Shapes::StringShape.new(name: 'TestRunId')
     TestRunObservabilityAlarmSummary = Shapes::StructureShape.new(name: 'TestRunObservabilityAlarmSummary')
     TestRunPolicySnapshot = Shapes::StructureShape.new(name: 'TestRunPolicySnapshot')
+    TestRunReasonCode = Shapes::StringShape.new(name: 'TestRunReasonCode')
     TestRunReportConfiguration = Shapes::StructureShape.new(name: 'TestRunReportConfiguration')
     TestRunSourceArn = Shapes::StringShape.new(name: 'TestRunSourceArn')
     TestRunSourceEvent = Shapes::StructureShape.new(name: 'TestRunSourceEvent')
@@ -443,6 +482,8 @@ module Aws::Resiliencehubv2
     TestRunSourceType = Shapes::StringShape.new(name: 'TestRunSourceType')
     TestRunStatus = Shapes::StringShape.new(name: 'TestRunStatus')
     TestRunSuccessCriteriaAlarmSummary = Shapes::StructureShape.new(name: 'TestRunSuccessCriteriaAlarmSummary')
+    TestRunSuccessRateDetails = Shapes::StructureShape.new(name: 'TestRunSuccessRateDetails')
+    TestRunSuccessRateSignal = Shapes::StructureShape.new(name: 'TestRunSuccessRateSignal')
     TestRunSummary = Shapes::StructureShape.new(name: 'TestRunSummary')
     TestRunSummaryList = Shapes::ListShape.new(name: 'TestRunSummaryList')
     TestSourceInput = Shapes::UnionShape.new(name: 'TestSourceInput')
@@ -867,6 +908,37 @@ module Aws::Resiliencehubv2
     FailedReportOutput.add_member(:error_message, Shapes::ShapeRef.new(shape: String, location_name: "errorMessage"))
     FailedReportOutput.struct_class = Types::FailedReportOutput
 
+    FailureModeAssessmentRecencySignal.add_member(:status, Shapes::ShapeRef.new(shape: EnablementStatus, location_name: "status"))
+    FailureModeAssessmentRecencySignal.add_member(:weight, Shapes::ShapeRef.new(shape: SignalWeight, location_name: "weight"))
+    FailureModeAssessmentRecencySignal.add_member(:staleness_threshold_days, Shapes::ShapeRef.new(shape: SignalDays, location_name: "stalenessThresholdDays"))
+    FailureModeAssessmentRecencySignal.struct_class = Types::FailureModeAssessmentRecencySignal
+
+    FailureModeAssessmentSignals.add_member(:failure_mode_finding_severity, Shapes::ShapeRef.new(shape: FailureModeFindingSeveritySignal, location_name: "failureModeFindingSeverity"))
+    FailureModeAssessmentSignals.add_member(:failure_mode_finding_resolution_rate, Shapes::ShapeRef.new(shape: FailureModeFindingResolutionRateSignal, location_name: "failureModeFindingResolutionRate"))
+    FailureModeAssessmentSignals.add_member(:policy_achievability, Shapes::ShapeRef.new(shape: PolicyAchievabilitySignal, location_name: "policyAchievability"))
+    FailureModeAssessmentSignals.add_member(:failure_mode_assessment_recency, Shapes::ShapeRef.new(shape: FailureModeAssessmentRecencySignal, location_name: "failureModeAssessmentRecency"))
+    FailureModeAssessmentSignals.struct_class = Types::FailureModeAssessmentSignals
+
+    FailureModeFindingResolutionRateDetails.add_member(:resolved_finding_count, Shapes::ShapeRef.new(shape: Integer, location_name: "resolvedFindingCount"))
+    FailureModeFindingResolutionRateDetails.add_member(:total_resolution_days, Shapes::ShapeRef.new(shape: Integer, location_name: "totalResolutionDays"))
+    FailureModeFindingResolutionRateDetails.add_member(:open_finding_count, Shapes::ShapeRef.new(shape: Integer, location_name: "openFindingCount"))
+    FailureModeFindingResolutionRateDetails.add_member(:total_open_days, Shapes::ShapeRef.new(shape: Integer, location_name: "totalOpenDays"))
+    FailureModeFindingResolutionRateDetails.struct_class = Types::FailureModeFindingResolutionRateDetails
+
+    FailureModeFindingResolutionRateSignal.add_member(:status, Shapes::ShapeRef.new(shape: EnablementStatus, location_name: "status"))
+    FailureModeFindingResolutionRateSignal.add_member(:weight, Shapes::ShapeRef.new(shape: SignalWeight, location_name: "weight"))
+    FailureModeFindingResolutionRateSignal.add_member(:resolution_target_days, Shapes::ShapeRef.new(shape: SignalDays, location_name: "resolutionTargetDays"))
+    FailureModeFindingResolutionRateSignal.struct_class = Types::FailureModeFindingResolutionRateSignal
+
+    FailureModeFindingSeverityDetails.add_member(:open_high_finding_count, Shapes::ShapeRef.new(shape: Integer, location_name: "openHighFindingCount"))
+    FailureModeFindingSeverityDetails.add_member(:open_medium_finding_count, Shapes::ShapeRef.new(shape: Integer, location_name: "openMediumFindingCount"))
+    FailureModeFindingSeverityDetails.add_member(:open_low_finding_count, Shapes::ShapeRef.new(shape: Integer, location_name: "openLowFindingCount"))
+    FailureModeFindingSeverityDetails.struct_class = Types::FailureModeFindingSeverityDetails
+
+    FailureModeFindingSeveritySignal.add_member(:status, Shapes::ShapeRef.new(shape: EnablementStatus, location_name: "status"))
+    FailureModeFindingSeveritySignal.add_member(:weight, Shapes::ShapeRef.new(shape: SignalWeight, location_name: "weight"))
+    FailureModeFindingSeveritySignal.struct_class = Types::FailureModeFindingSeveritySignal
+
     Finding.add_member(:finding_id, Shapes::ShapeRef.new(shape: Uuid, location_name: "findingId"))
     Finding.add_member(:name, Shapes::ShapeRef.new(shape: String, location_name: "name"))
     Finding.add_member(:description, Shapes::ShapeRef.new(shape: EntityDescription, location_name: "description"))
@@ -923,6 +995,20 @@ module Aws::Resiliencehubv2
 
     GetPolicyResponse.add_member(:policy, Shapes::ShapeRef.new(shape: Policy, required: true, location_name: "policy"))
     GetPolicyResponse.struct_class = Types::GetPolicyResponse
+
+    GetResilienceScoreRequest.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "serviceArn"))
+    GetResilienceScoreRequest.add_member(:signals, Shapes::ShapeRef.new(shape: ScoringSignals, location_name: "signals"))
+    GetResilienceScoreRequest.add_member(:score_thresholds, Shapes::ShapeRef.new(shape: ScoreThresholds, location_name: "scoreThresholds"))
+    GetResilienceScoreRequest.struct_class = Types::GetResilienceScoreRequest
+
+    GetResilienceScoreResponse.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "serviceArn"))
+    GetResilienceScoreResponse.add_member(:resilience_score, Shapes::ShapeRef.new(shape: ResilienceScore, location_name: "resilienceScore"))
+    GetResilienceScoreResponse.struct_class = Types::GetResilienceScoreResponse
+
+    GetScoringConfigurationRequest.struct_class = Types::GetScoringConfigurationRequest
+
+    GetScoringConfigurationResponse.add_member(:scoring_configuration, Shapes::ShapeRef.new(shape: ScoringConfiguration, required: true, location_name: "scoringConfiguration"))
+    GetScoringConfigurationResponse.struct_class = Types::GetScoringConfigurationResponse
 
     GetServiceRequest.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location: "querystring", location_name: "serviceArn"))
     GetServiceRequest.struct_class = Types::GetServiceRequest
@@ -1146,6 +1232,17 @@ module Aws::Resiliencehubv2
     ListServiceFunctionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
     ListServiceFunctionsResponse.struct_class = Types::ListServiceFunctionsResponse
 
+    ListServiceScoreEventsRequest.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location: "querystring", location_name: "serviceArn"))
+    ListServiceScoreEventsRequest.add_member(:start_time, Shapes::ShapeRef.new(shape: Timestamp, location: "querystring", location_name: "startTime"))
+    ListServiceScoreEventsRequest.add_member(:end_time, Shapes::ShapeRef.new(shape: Timestamp, location: "querystring", location_name: "endTime"))
+    ListServiceScoreEventsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListServiceScoreEventsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListServiceScoreEventsRequest.struct_class = Types::ListServiceScoreEventsRequest
+
+    ListServiceScoreEventsResponse.add_member(:events, Shapes::ShapeRef.new(shape: ServiceScoreEventList, required: true, location_name: "events"))
+    ListServiceScoreEventsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListServiceScoreEventsResponse.struct_class = Types::ListServiceScoreEventsResponse
+
     ListServiceTopologyEdgesRequest.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location: "querystring", location_name: "serviceArn"))
     ListServiceTopologyEdgesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
     ListServiceTopologyEdgesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
@@ -1337,6 +1434,10 @@ module Aws::Resiliencehubv2
     Policy.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "updatedAt"))
     Policy.struct_class = Types::Policy
 
+    PolicyAchievabilitySignal.add_member(:status, Shapes::ShapeRef.new(shape: EnablementStatus, location_name: "status"))
+    PolicyAchievabilitySignal.add_member(:weight, Shapes::ShapeRef.new(shape: SignalWeight, location_name: "weight"))
+    PolicyAchievabilitySignal.struct_class = Types::PolicyAchievabilitySignal
+
     PolicyAttachedToServiceMetadata.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, location_name: "serviceArn"))
     PolicyAttachedToServiceMetadata.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, location_name: "accountId"))
     PolicyAttachedToServiceMetadata.struct_class = Types::PolicyAttachedToServiceMetadata
@@ -1395,6 +1496,15 @@ module Aws::Resiliencehubv2
 
     PolicySummaryList.member = Shapes::ShapeRef.new(shape: PolicySummary)
 
+    PutScoringConfigurationRequest.add_member(:status, Shapes::ShapeRef.new(shape: EnablementStatus, required: true, location_name: "status"))
+    PutScoringConfigurationRequest.add_member(:scope, Shapes::ShapeRef.new(shape: ScoringConfigurationScope, required: true, location_name: "scope"))
+    PutScoringConfigurationRequest.add_member(:signals, Shapes::ShapeRef.new(shape: ScoringSignals, location_name: "signals"))
+    PutScoringConfigurationRequest.add_member(:score_thresholds, Shapes::ShapeRef.new(shape: ScoreThresholds, location_name: "scoreThresholds"))
+    PutScoringConfigurationRequest.struct_class = Types::PutScoringConfigurationRequest
+
+    PutScoringConfigurationResponse.add_member(:scoring_configuration, Shapes::ShapeRef.new(shape: ScoringConfiguration, required: true, location_name: "scoringConfiguration"))
+    PutScoringConfigurationResponse.struct_class = Types::PutScoringConfigurationResponse
+
     PutTestSourcesRequest.add_member(:test_id, Shapes::ShapeRef.new(shape: TestId, required: true, location_name: "testId"))
     PutTestSourcesRequest.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "serviceArn"))
     PutTestSourcesRequest.add_member(:test_sources, Shapes::ShapeRef.new(shape: TestSourceInputList, required: true, location_name: "testSources"))
@@ -1443,6 +1553,18 @@ module Aws::Resiliencehubv2
     ReportOutputConfiguration.struct_class = Types::ReportOutputConfiguration
 
     ReportOutputConfigurationList.member = Shapes::ShapeRef.new(shape: ReportOutputConfiguration)
+
+    ResilienceScore.add_member(:score, Shapes::ShapeRef.new(shape: Double, location_name: "score"))
+    ResilienceScore.add_member(:band, Shapes::ShapeRef.new(shape: ScoreBand, location_name: "band"))
+    ResilienceScore.add_member(:signals, Shapes::ShapeRef.new(shape: ScoreSignalList, location_name: "signals"))
+    ResilienceScore.struct_class = Types::ResilienceScore
+
+    ResilienceScoreSummary.add_member(:score, Shapes::ShapeRef.new(shape: Double, location_name: "score"))
+    ResilienceScoreSummary.add_member(:band, Shapes::ShapeRef.new(shape: ScoreBand, location_name: "band"))
+    ResilienceScoreSummary.struct_class = Types::ResilienceScoreSummary
+
+    ResilienceTestingSignals.add_member(:test_run_success_rate, Shapes::ShapeRef.new(shape: TestRunSuccessRateSignal, location_name: "testRunSuccessRate"))
+    ResilienceTestingSignals.struct_class = Types::ResilienceTestingSignals
 
     ResolvedTargetInformation.key = Shapes::ShapeRef.new(shape: ResolvedTargetInformationKey)
     ResolvedTargetInformation.value = Shapes::ShapeRef.new(shape: ResolvedTargetInformationValue)
@@ -1510,6 +1632,41 @@ module Aws::Resiliencehubv2
     S3ReportOutputConfiguration.add_member(:bucket_owner, Shapes::ShapeRef.new(shape: AwsAccountId, required: true, location_name: "bucketOwner"))
     S3ReportOutputConfiguration.struct_class = Types::S3ReportOutputConfiguration
 
+    ScoreSignal.add_member(:name, Shapes::ShapeRef.new(shape: ScoreSignalName, required: true, location_name: "name"))
+    ScoreSignal.add_member(:weight, Shapes::ShapeRef.new(shape: Integer, required: true, location_name: "weight"))
+    ScoreSignal.add_member(:status, Shapes::ShapeRef.new(shape: ScoreSignalStatus, required: true, location_name: "status"))
+    ScoreSignal.add_member(:sub_score, Shapes::ShapeRef.new(shape: Double, location_name: "subScore"))
+    ScoreSignal.add_member(:details, Shapes::ShapeRef.new(shape: ScoreSignalDetails, location_name: "details"))
+    ScoreSignal.struct_class = Types::ScoreSignal
+
+    ScoreSignalDetails.add_member(:failure_mode_finding_severity, Shapes::ShapeRef.new(shape: FailureModeFindingSeverityDetails, location_name: "failureModeFindingSeverity"))
+    ScoreSignalDetails.add_member(:failure_mode_finding_resolution_rate, Shapes::ShapeRef.new(shape: FailureModeFindingResolutionRateDetails, location_name: "failureModeFindingResolutionRate"))
+    ScoreSignalDetails.add_member(:test_run_success_rate, Shapes::ShapeRef.new(shape: TestRunSuccessRateDetails, location_name: "testRunSuccessRate"))
+    ScoreSignalDetails.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    ScoreSignalDetails.add_member_subclass(:failure_mode_finding_severity, Types::ScoreSignalDetails::FailureModeFindingSeverity)
+    ScoreSignalDetails.add_member_subclass(:failure_mode_finding_resolution_rate, Types::ScoreSignalDetails::FailureModeFindingResolutionRate)
+    ScoreSignalDetails.add_member_subclass(:test_run_success_rate, Types::ScoreSignalDetails::TestRunSuccessRate)
+    ScoreSignalDetails.add_member_subclass(:unknown, Types::ScoreSignalDetails::Unknown)
+    ScoreSignalDetails.struct_class = Types::ScoreSignalDetails
+
+    ScoreSignalList.member = Shapes::ShapeRef.new(shape: ScoreSignal)
+
+    ScoreThresholds.add_member(:good, Shapes::ShapeRef.new(shape: ScoreThresholdsGoodInteger, location_name: "good"))
+    ScoreThresholds.add_member(:fair, Shapes::ShapeRef.new(shape: ScoreThresholdsFairInteger, location_name: "fair"))
+    ScoreThresholds.struct_class = Types::ScoreThresholds
+
+    ScoringConfiguration.add_member(:status, Shapes::ShapeRef.new(shape: EnablementStatus, required: true, location_name: "status"))
+    ScoringConfiguration.add_member(:scope, Shapes::ShapeRef.new(shape: ScoringConfigurationScope, location_name: "scope"))
+    ScoringConfiguration.add_member(:source, Shapes::ShapeRef.new(shape: ScoringConfigurationSource, location_name: "source"))
+    ScoringConfiguration.add_member(:signals, Shapes::ShapeRef.new(shape: ScoringSignals, location_name: "signals"))
+    ScoringConfiguration.add_member(:score_thresholds, Shapes::ShapeRef.new(shape: ScoreThresholds, location_name: "scoreThresholds"))
+    ScoringConfiguration.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "updatedAt"))
+    ScoringConfiguration.struct_class = Types::ScoringConfiguration
+
+    ScoringSignals.add_member(:failure_mode_assessment, Shapes::ShapeRef.new(shape: FailureModeAssessmentSignals, location_name: "failureModeAssessment"))
+    ScoringSignals.add_member(:resilience_testing, Shapes::ShapeRef.new(shape: ResilienceTestingSignals, location_name: "resilienceTesting"))
+    ScoringSignals.struct_class = Types::ScoringSignals
+
     Service.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "serviceArn"))
     Service.add_member(:name, Shapes::ShapeRef.new(shape: EntityName, required: true, location_name: "name"))
     Service.add_member(:description, Shapes::ShapeRef.new(shape: LongDescription, location_name: "description"))
@@ -1533,6 +1690,7 @@ module Aws::Resiliencehubv2
     Service.add_member(:ou_id, Shapes::ShapeRef.new(shape: OuId, location_name: "ouId"))
     Service.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, location_name: "accountId"))
     Service.add_member(:dev_ops_agent_configuration, Shapes::ShapeRef.new(shape: DevOpsAgentConfigurationView, location_name: "devOpsAgentConfiguration"))
+    Service.add_member(:resilience_score, Shapes::ShapeRef.new(shape: ResilienceScore, location_name: "resilienceScore"))
     Service.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "createdAt"))
     Service.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "updatedAt"))
     Service.struct_class = Types::Service
@@ -1541,6 +1699,7 @@ module Aws::Resiliencehubv2
     ServiceAchievabilityUpdatedMetadata.add_member(:availability_slo, Shapes::ShapeRef.new(shape: String, location_name: "availabilitySlo"))
     ServiceAchievabilityUpdatedMetadata.add_member(:multi_az_rto_rpo, Shapes::ShapeRef.new(shape: String, location_name: "multiAzRtoRpo"))
     ServiceAchievabilityUpdatedMetadata.add_member(:multi_region_rto_rpo, Shapes::ShapeRef.new(shape: String, location_name: "multiRegionRtoRpo"))
+    ServiceAchievabilityUpdatedMetadata.add_member(:data_recovery_time_between_backups, Shapes::ShapeRef.new(shape: String, location_name: "dataRecoveryTimeBetweenBackups"))
     ServiceAchievabilityUpdatedMetadata.struct_class = Types::ServiceAchievabilityUpdatedMetadata
 
     ServiceCreatedMetadata.struct_class = Types::ServiceCreatedMetadata
@@ -1689,6 +1848,22 @@ module Aws::Resiliencehubv2
     ServiceResourcesDisassociatedMetadata.add_member(:resource_types, Shapes::ShapeRef.new(shape: ResourceTypeList, location_name: "resourceTypes"))
     ServiceResourcesDisassociatedMetadata.struct_class = Types::ServiceResourcesDisassociatedMetadata
 
+    ServiceScoreEvent.add_member(:event_id, Shapes::ShapeRef.new(shape: Uuid, required: true, location_name: "eventId"))
+    ServiceScoreEvent.add_member(:timestamp, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "timestamp"))
+    ServiceScoreEvent.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "serviceArn"))
+    ServiceScoreEvent.add_member(:event_type, Shapes::ShapeRef.new(shape: ServiceScoreEventType, required: true, location_name: "eventType"))
+    ServiceScoreEvent.add_member(:old_score, Shapes::ShapeRef.new(shape: Double, location_name: "oldScore"))
+    ServiceScoreEvent.add_member(:new_score, Shapes::ShapeRef.new(shape: Double, location_name: "newScore"))
+    ServiceScoreEvent.add_member(:band, Shapes::ShapeRef.new(shape: ScoreBand, location_name: "band"))
+    ServiceScoreEvent.add_member(:event_details, Shapes::ShapeRef.new(shape: ServiceScoreEventDetails, location_name: "eventDetails"))
+    ServiceScoreEvent.struct_class = Types::ServiceScoreEvent
+
+    ServiceScoreEventDetails.add_member(:title, Shapes::ShapeRef.new(shape: String, required: true, location_name: "title"))
+    ServiceScoreEventDetails.add_member(:description, Shapes::ShapeRef.new(shape: String, location_name: "description"))
+    ServiceScoreEventDetails.struct_class = Types::ServiceScoreEventDetails
+
+    ServiceScoreEventList.member = Shapes::ShapeRef.new(shape: ServiceScoreEvent)
+
     ServiceSummary.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "serviceArn"))
     ServiceSummary.add_member(:name, Shapes::ShapeRef.new(shape: EntityName, required: true, location_name: "name"))
     ServiceSummary.add_member(:associated_systems, Shapes::ShapeRef.new(shape: AssociatedSystemList, location_name: "associatedSystems"))
@@ -1704,6 +1879,7 @@ module Aws::Resiliencehubv2
     ServiceSummary.add_member(:organization_id, Shapes::ShapeRef.new(shape: OrganizationId, location_name: "organizationId"))
     ServiceSummary.add_member(:ou_id, Shapes::ShapeRef.new(shape: OuId, location_name: "ouId"))
     ServiceSummary.add_member(:account_id, Shapes::ShapeRef.new(shape: AccountId, location_name: "accountId"))
+    ServiceSummary.add_member(:resilience_score, Shapes::ShapeRef.new(shape: ResilienceScoreSummary, location_name: "resilienceScore"))
     ServiceSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "createdAt"))
     ServiceSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "updatedAt"))
     ServiceSummary.struct_class = Types::ServiceSummary
@@ -1947,6 +2123,7 @@ module Aws::Resiliencehubv2
     TestRun.add_member(:event_count, Shapes::ShapeRef.new(shape: Integer, location_name: "eventCount"))
     TestRun.add_member(:parameters, Shapes::ShapeRef.new(shape: TestParameters, location_name: "parameters"))
     TestRun.add_member(:error_message, Shapes::ShapeRef.new(shape: String, location_name: "errorMessage"))
+    TestRun.add_member(:reason_code, Shapes::ShapeRef.new(shape: TestRunReasonCode, location_name: "reasonCode"))
     TestRun.add_member(:stop_conditions, Shapes::ShapeRef.new(shape: StopConditionList, location_name: "stopConditions"))
     TestRun.add_member(:logging_configuration, Shapes::ShapeRef.new(shape: LoggingConfiguration, location_name: "loggingConfiguration"))
     TestRun.add_member(:role_name, Shapes::ShapeRef.new(shape: IamRoleName, location_name: "roleName"))
@@ -2052,6 +2229,14 @@ module Aws::Resiliencehubv2
     TestRunSuccessCriteriaAlarmSummary.add_member(:outcome_reason, Shapes::ShapeRef.new(shape: String, location_name: "outcomeReason"))
     TestRunSuccessCriteriaAlarmSummary.struct_class = Types::TestRunSuccessCriteriaAlarmSummary
 
+    TestRunSuccessRateDetails.add_member(:total_test_run_count, Shapes::ShapeRef.new(shape: Integer, location_name: "totalTestRunCount"))
+    TestRunSuccessRateDetails.add_member(:passed_test_run_count, Shapes::ShapeRef.new(shape: Integer, location_name: "passedTestRunCount"))
+    TestRunSuccessRateDetails.struct_class = Types::TestRunSuccessRateDetails
+
+    TestRunSuccessRateSignal.add_member(:status, Shapes::ShapeRef.new(shape: EnablementStatus, location_name: "status"))
+    TestRunSuccessRateSignal.add_member(:weight, Shapes::ShapeRef.new(shape: SignalWeight, location_name: "weight"))
+    TestRunSuccessRateSignal.struct_class = Types::TestRunSuccessRateSignal
+
     TestRunSummary.add_member(:test_run_id, Shapes::ShapeRef.new(shape: TestRunId, required: true, location_name: "testRunId"))
     TestRunSummary.add_member(:status, Shapes::ShapeRef.new(shape: TestRunStatus, required: true, location_name: "status"))
     TestRunSummary.add_member(:started_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "startedAt"))
@@ -2059,6 +2244,7 @@ module Aws::Resiliencehubv2
     TestRunSummary.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
     TestRunSummary.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, location_name: "serviceArn"))
     TestRunSummary.add_member(:error_message, Shapes::ShapeRef.new(shape: String, location_name: "errorMessage"))
+    TestRunSummary.add_member(:reason_code, Shapes::ShapeRef.new(shape: TestRunReasonCode, location_name: "reasonCode"))
     TestRunSummary.add_member(:account_targeting, Shapes::ShapeRef.new(shape: AccountTargeting, location_name: "accountTargeting"))
     TestRunSummary.struct_class = Types::TestRunSummary
 
@@ -2587,6 +2773,30 @@ module Aws::Resiliencehubv2
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
+      api.add_operation(:get_resilience_score, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetResilienceScore"
+        o.http_method = "POST"
+        o.http_request_uri = "/v2/get-resilience-score"
+        o.input = Shapes::ShapeRef.new(shape: GetResilienceScoreRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetResilienceScoreResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:get_scoring_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetScoringConfiguration"
+        o.http_method = "GET"
+        o.http_request_uri = "/v2/get-scoring-configuration"
+        o.input = Shapes::ShapeRef.new(shape: GetScoringConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetScoringConfigurationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
       api.add_operation(:get_service, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetService"
         o.http_method = "GET"
@@ -2904,6 +3114,24 @@ module Aws::Resiliencehubv2
         )
       end)
 
+      api.add_operation(:list_service_score_events, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListServiceScoreEvents"
+        o.http_method = "GET"
+        o.http_request_uri = "/v2/list-service-score-events"
+        o.input = Shapes::ShapeRef.new(shape: ListServiceScoreEventsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListServiceScoreEventsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_service_topology_edges, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListServiceTopologyEdges"
         o.http_method = "GET"
@@ -3146,6 +3374,17 @@ module Aws::Resiliencehubv2
             "next_token" => "next_token"
           }
         )
+      end)
+
+      api.add_operation(:put_scoring_configuration, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutScoringConfiguration"
+        o.http_method = "POST"
+        o.http_request_uri = "/v2/put-scoring-configuration"
+        o.input = Shapes::ShapeRef.new(shape: PutScoringConfigurationRequest)
+        o.output = Shapes::ShapeRef.new(shape: PutScoringConfigurationResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
       api.add_operation(:put_test_sources, Seahorse::Model::Operation.new.tap do |o|

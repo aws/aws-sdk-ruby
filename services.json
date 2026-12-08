@@ -1368,6 +1368,9 @@
   "SsmSap": {
     "models": "ssm-sap/2018-05-10"
   },
+  "Startups": {
+    "models": "startups/2026-05-15"
+  },
   "States": {
     "models": "states/2016-11-23"
   },

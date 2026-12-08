@@ -218,6 +218,8 @@ module Aws::S3Tables
     ReplicationDestinationStatuses = Shapes::ListShape.new(name: 'ReplicationDestinationStatuses')
     ReplicationDestinations = Shapes::ListShape.new(name: 'ReplicationDestinations')
     ReplicationInformation = Shapes::StructureShape.new(name: 'ReplicationInformation')
+    ReplicationMetrics = Shapes::StructureShape.new(name: 'ReplicationMetrics')
+    ReplicationMetricsStatus = Shapes::StringShape.new(name: 'ReplicationMetricsStatus')
     ReplicationStatus = Shapes::StringShape.new(name: 'ReplicationStatus')
     ReportObjectKey = Shapes::StringShape.new(name: 'ReportObjectKey')
     ReportOverview = Shapes::StructureShape.new(name: 'ReportOverview')
@@ -953,6 +955,7 @@ module Aws::S3Tables
     RenameTableRequest.struct_class = Types::RenameTableRequest
 
     ReplicationDestination.add_member(:destination_table_bucket_arn, Shapes::ShapeRef.new(shape: TableBucketARN, required: true, location_name: "destinationTableBucketARN"))
+    ReplicationDestination.add_member(:metrics, Shapes::ShapeRef.new(shape: ReplicationMetrics, location_name: "metrics"))
     ReplicationDestination.struct_class = Types::ReplicationDestination
 
     ReplicationDestinationStatusModel.add_member(:replication_status, Shapes::ShapeRef.new(shape: ReplicationStatus, required: true, location_name: "replicationStatus"))
@@ -968,6 +971,9 @@ module Aws::S3Tables
 
     ReplicationInformation.add_member(:source_table_arn, Shapes::ShapeRef.new(shape: TableARN, required: true, location_name: "sourceTableARN"))
     ReplicationInformation.struct_class = Types::ReplicationInformation
+
+    ReplicationMetrics.add_member(:status, Shapes::ShapeRef.new(shape: ReplicationMetricsStatus, required: true, location_name: "status"))
+    ReplicationMetrics.struct_class = Types::ReplicationMetrics
 
     ReportOverview.add_member(:prefix, Shapes::ShapeRef.new(shape: MigrationReportPrefix, location_name: "prefix"))
     ReportOverview.add_member(:key, Shapes::ShapeRef.new(shape: ReportObjectKey, location_name: "key"))

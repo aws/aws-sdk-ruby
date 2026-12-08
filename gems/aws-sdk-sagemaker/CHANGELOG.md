@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.423.0 (2026-12-08)
+------------------
+
+* Feature - Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio.
+
 1.422.0 (2026-12-07)
 ------------------
 

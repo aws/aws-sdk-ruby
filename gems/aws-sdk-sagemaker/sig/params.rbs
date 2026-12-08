@@ -637,7 +637,8 @@ module Aws
           version_aliases: Array[::String]?
         }
       ]?,
-      execution_role_session_name_mode: ("STATIC" | "USER_IDENTITY")?
+      execution_role_session_name_mode: ("STATIC" | "USER_IDENTITY")?,
+      hidden_space_features: Array[("RemoteAccess" | "QuickStartTemplates" | "SharedSpaceCreation")]?
     }
 
       type user_settings = {

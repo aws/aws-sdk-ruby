@@ -49,12 +49,15 @@ module Aws::Invoicing
     DiscountsBreakdown = Shapes::StructureShape.new(name: 'DiscountsBreakdown')
     DiscountsBreakdownAmount = Shapes::StructureShape.new(name: 'DiscountsBreakdownAmount')
     DiscountsBreakdownAmountList = Shapes::ListShape.new(name: 'DiscountsBreakdownAmountList')
+    DocumentContent = Shapes::StringShape.new(name: 'DocumentContent')
+    DocumentFormat = Shapes::StringShape.new(name: 'DocumentFormat')
     EinvoiceDeliveryAttachmentType = Shapes::StringShape.new(name: 'EinvoiceDeliveryAttachmentType')
     EinvoiceDeliveryAttachmentTypes = Shapes::ListShape.new(name: 'EinvoiceDeliveryAttachmentTypes')
     EinvoiceDeliveryDocumentType = Shapes::StringShape.new(name: 'EinvoiceDeliveryDocumentType')
     EinvoiceDeliveryDocumentTypes = Shapes::ListShape.new(name: 'EinvoiceDeliveryDocumentTypes')
     EinvoiceDeliveryPreference = Shapes::StructureShape.new(name: 'EinvoiceDeliveryPreference')
     EinvoiceDeliveryStatus = Shapes::StringShape.new(name: 'EinvoiceDeliveryStatus')
+    EinvoiceIdString = Shapes::StringShape.new(name: 'EinvoiceIdString')
     EmailString = Shapes::StringShape.new(name: 'EmailString')
     Entity = Shapes::StructureShape.new(name: 'Entity')
     FeatureConfigurations = Shapes::StructureShape.new(name: 'FeatureConfigurations')
@@ -62,6 +65,8 @@ module Aws::Invoicing
     FeesBreakdownAmount = Shapes::StructureShape.new(name: 'FeesBreakdownAmount')
     FeesBreakdownAmountList = Shapes::ListShape.new(name: 'FeesBreakdownAmountList')
     Filters = Shapes::StructureShape.new(name: 'Filters')
+    GetEinvoiceDocumentRequest = Shapes::StructureShape.new(name: 'GetEinvoiceDocumentRequest')
+    GetEinvoiceDocumentResponse = Shapes::StructureShape.new(name: 'GetEinvoiceDocumentResponse')
     GetInvoicePDFRequest = Shapes::StructureShape.new(name: 'GetInvoicePDFRequest')
     GetInvoicePDFResponse = Shapes::StructureShape.new(name: 'GetInvoicePDFResponse')
     GetInvoiceUnitRequest = Shapes::StructureShape.new(name: 'GetInvoiceUnitRequest')
@@ -236,7 +241,7 @@ module Aws::Invoicing
     CreateProcurementPortalPreferenceRequest.add_member(:purchase_order_retrieval_enabled, Shapes::ShapeRef.new(shape: Boolean, required: true, location_name: "PurchaseOrderRetrievalEnabled"))
     CreateProcurementPortalPreferenceRequest.add_member(:marketplace_punch_out_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "MarketplacePunchOutEnabled"))
     CreateProcurementPortalPreferenceRequest.add_member(:marketplace_punch_out_preference, Shapes::ShapeRef.new(shape: MarketplacePunchOutPreference, location_name: "MarketplacePunchOutPreference"))
-    CreateProcurementPortalPreferenceRequest.add_member(:contacts, Shapes::ShapeRef.new(shape: Contacts, required: true, location_name: "Contacts"))
+    CreateProcurementPortalPreferenceRequest.add_member(:contacts, Shapes::ShapeRef.new(shape: Contacts, location_name: "Contacts"))
     CreateProcurementPortalPreferenceRequest.add_member(:resource_tags, Shapes::ShapeRef.new(shape: ResourceTagList, location_name: "ResourceTags"))
     CreateProcurementPortalPreferenceRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateProcurementPortalPreferenceRequest.struct_class = Types::CreateProcurementPortalPreferenceRequest
@@ -313,6 +318,15 @@ module Aws::Invoicing
     Filters.add_member(:accounts, Shapes::ShapeRef.new(shape: AccountIdList, location_name: "Accounts"))
     Filters.add_member(:bill_source_accounts, Shapes::ShapeRef.new(shape: AccountIdList, location_name: "BillSourceAccounts"))
     Filters.struct_class = Types::Filters
+
+    GetEinvoiceDocumentRequest.add_member(:einvoice_id, Shapes::ShapeRef.new(shape: EinvoiceIdString, required: true, location_name: "EinvoiceId"))
+    GetEinvoiceDocumentRequest.add_member(:document_format, Shapes::ShapeRef.new(shape: DocumentFormat, required: true, location_name: "DocumentFormat"))
+    GetEinvoiceDocumentRequest.struct_class = Types::GetEinvoiceDocumentRequest
+
+    GetEinvoiceDocumentResponse.add_member(:einvoice_id, Shapes::ShapeRef.new(shape: EinvoiceIdString, required: true, location_name: "EinvoiceId"))
+    GetEinvoiceDocumentResponse.add_member(:document_format, Shapes::ShapeRef.new(shape: DocumentFormat, required: true, location_name: "DocumentFormat"))
+    GetEinvoiceDocumentResponse.add_member(:document, Shapes::ShapeRef.new(shape: DocumentContent, required: true, location_name: "Document"))
+    GetEinvoiceDocumentResponse.struct_class = Types::GetEinvoiceDocumentResponse
 
     GetInvoicePDFRequest.add_member(:invoice_id, Shapes::ShapeRef.new(shape: StringWithoutNewLine, required: true, location_name: "InvoiceId"))
     GetInvoicePDFRequest.struct_class = Types::GetInvoicePDFRequest
@@ -563,7 +577,7 @@ module Aws::Invoicing
     PutProcurementPortalPreferenceRequest.add_member(:purchase_order_retrieval_enabled, Shapes::ShapeRef.new(shape: Boolean, required: true, location_name: "PurchaseOrderRetrievalEnabled"))
     PutProcurementPortalPreferenceRequest.add_member(:marketplace_punch_out_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "MarketplacePunchOutEnabled"))
     PutProcurementPortalPreferenceRequest.add_member(:marketplace_punch_out_preference, Shapes::ShapeRef.new(shape: MarketplacePunchOutPreference, location_name: "MarketplacePunchOutPreference"))
-    PutProcurementPortalPreferenceRequest.add_member(:contacts, Shapes::ShapeRef.new(shape: Contacts, required: true, location_name: "Contacts"))
+    PutProcurementPortalPreferenceRequest.add_member(:contacts, Shapes::ShapeRef.new(shape: Contacts, location_name: "Contacts"))
     PutProcurementPortalPreferenceRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: BasicStringWithoutSpace, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     PutProcurementPortalPreferenceRequest.struct_class = Types::PutProcurementPortalPreferenceRequest
 
@@ -785,6 +799,19 @@ module Aws::Invoicing
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:get_einvoice_document, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetEinvoiceDocument"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetEinvoiceDocumentRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetEinvoiceDocumentResponse)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)

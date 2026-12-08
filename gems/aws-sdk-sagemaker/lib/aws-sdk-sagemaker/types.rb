@@ -58562,6 +58562,20 @@ module Aws::SageMaker
     #   `STATIC` or is not set, the session name defaults to `SageMaker`.
     #   @return [String]
     #
+    # @!attribute [rw] hidden_space_features
+    #   The space features that are hidden from the Studio user interface.
+    #   Valid values:
+    #
+    #   * `RemoteAccess` - Hides the remote access option for a space.
+    #
+    #   * `QuickStartTemplates` - Hides the space templates.
+    #
+    #   * `SharedSpaceCreation` - Hides the option to create shared spaces.
+    #
+    #   Hiding a feature changes only what Studio displays. It does not
+    #   restrict the corresponding API operations.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/StudioWebPortalSettings AWS API Documentation
     #
     class StudioWebPortalSettings < Struct.new(
@@ -58569,7 +58583,8 @@ module Aws::SageMaker
       :hidden_app_types,
       :hidden_instance_types,
       :hidden_sage_maker_image_version_aliases,
-      :execution_role_session_name_mode)
+      :execution_role_session_name_mode,
+      :hidden_space_features)
       SENSITIVE = []
       include Aws::Structure
     end

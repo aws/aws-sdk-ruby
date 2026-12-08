@@ -1681,6 +1681,162 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # Defines the settings of the failure mode assessment recency signal.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] staleness_threshold_days
+    #   The number of days after which the latest assessment counts as
+    #   stale, from 1 to 90.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeAssessmentRecencySignal AWS API Documentation
+    #
+    class FailureModeAssessmentRecencySignal < Struct.new(
+      :status,
+      :weight,
+      :staleness_threshold_days)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the settings of the signals that use failure mode assessment
+    # results.
+    #
+    # @!attribute [rw] failure_mode_finding_severity
+    #   The settings of the failure mode finding severity signal.
+    #   @return [Types::FailureModeFindingSeveritySignal]
+    #
+    # @!attribute [rw] failure_mode_finding_resolution_rate
+    #   The settings of the failure mode finding resolution rate signal.
+    #   @return [Types::FailureModeFindingResolutionRateSignal]
+    #
+    # @!attribute [rw] policy_achievability
+    #   The settings of the policy achievability signal.
+    #   @return [Types::PolicyAchievabilitySignal]
+    #
+    # @!attribute [rw] failure_mode_assessment_recency
+    #   The settings of the failure mode assessment recency signal.
+    #   @return [Types::FailureModeAssessmentRecencySignal]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeAssessmentSignals AWS API Documentation
+    #
+    class FailureModeAssessmentSignals < Struct.new(
+      :failure_mode_finding_severity,
+      :failure_mode_finding_resolution_rate,
+      :policy_achievability,
+      :failure_mode_assessment_recency)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the data behind the failure mode finding resolution rate
+    # signal.
+    #
+    # @!attribute [rw] resolved_finding_count
+    #   The number of resolved findings that the signal counted.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] total_resolution_days
+    #   The total number of days that your team took to resolve those
+    #   findings.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] open_finding_count
+    #   The number of open findings that the signal counted.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] total_open_days
+    #   The total number of days that those findings have been open, counted
+    #   when the score was calculated.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeFindingResolutionRateDetails AWS API Documentation
+    #
+    class FailureModeFindingResolutionRateDetails < Struct.new(
+      :resolved_finding_count,
+      :total_resolution_days,
+      :open_finding_count,
+      :total_open_days)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Defines the settings of the failure mode finding resolution rate
+    # signal.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] resolution_target_days
+    #   The target average number of days to resolve a finding, from 1 to
+    #   90.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeFindingResolutionRateSignal AWS API Documentation
+    #
+    class FailureModeFindingResolutionRateSignal < Struct.new(
+      :status,
+      :weight,
+      :resolution_target_days)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the data behind the failure mode finding severity signal.
+    #
+    # @!attribute [rw] open_high_finding_count
+    #   The number of open high severity findings.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] open_medium_finding_count
+    #   The number of open medium severity findings.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] open_low_finding_count
+    #   The number of open low severity findings.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeFindingSeverityDetails AWS API Documentation
+    #
+    class FailureModeFindingSeverityDetails < Struct.new(
+      :open_high_finding_count,
+      :open_medium_finding_count,
+      :open_low_finding_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Defines the settings of the failure mode finding severity signal.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/FailureModeFindingSeveritySignal AWS API Documentation
+    #
+    class FailureModeFindingSeveritySignal < Struct.new(
+      :status,
+      :weight)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Represents a resilience finding from a failure mode assessment.
     #
     # @!attribute [rw] finding_id
@@ -1944,6 +2100,63 @@ module Aws::Resiliencehubv2
     #
     class GetPolicyResponse < Struct.new(
       :policy)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] service_arn
+    #   The ARN of the service to retrieve the score for.
+    #   @return [String]
+    #
+    # @!attribute [rw] signals
+    #   The signal settings of a proposed scoring configuration to preview.
+    #   @return [Types::ScoringSignals]
+    #
+    # @!attribute [rw] score_thresholds
+    #   The score thresholds of a proposed scoring configuration to preview.
+    #   @return [Types::ScoreThresholds]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScoreRequest AWS API Documentation
+    #
+    class GetResilienceScoreRequest < Struct.new(
+      :service_arn,
+      :signals,
+      :score_thresholds)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] service_arn
+    #   The ARN of the service.
+    #   @return [String]
+    #
+    # @!attribute [rw] resilience_score
+    #   The resilience score of the service.
+    #   @return [Types::ResilienceScore]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScoreResponse AWS API Documentation
+    #
+    class GetResilienceScoreResponse < Struct.new(
+      :service_arn,
+      :resilience_score)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @api private
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfigurationRequest AWS API Documentation
+    #
+    class GetScoringConfigurationRequest < Aws::EmptyStructure; end
+
+    # @!attribute [rw] scoring_configuration
+    #   The active scoring configuration for your account.
+    #   @return [Types::ScoringConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfigurationResponse AWS API Documentation
+    #
+    class GetScoringConfigurationResponse < Struct.new(
+      :scoring_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2928,6 +3141,56 @@ module Aws::Resiliencehubv2
     end
 
     # @!attribute [rw] service_arn
+    #   The ARN of the service to list score events for.
+    #   @return [String]
+    #
+    # @!attribute [rw] start_time
+    #   The start time for filtering events.
+    #   @return [Time]
+    #
+    # @!attribute [rw] end_time
+    #   The end time for filtering events.
+    #   @return [Time]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of events to return, from 1 to 100. The default
+    #   is 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEventsRequest AWS API Documentation
+    #
+    class ListServiceScoreEventsRequest < Struct.new(
+      :service_arn,
+      :start_time,
+      :end_time,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] events
+    #   The list of score events.
+    #   @return [Array<Types::ServiceScoreEvent>]
+    #
+    # @!attribute [rw] next_token
+    #   The token for the next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEventsResponse AWS API Documentation
+    #
+    class ListServiceScoreEventsResponse < Struct.new(
+      :events,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] service_arn
     #   ARN identifier.
     #   @return [String]
     #
@@ -3788,6 +4051,25 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # Defines the settings of the policy achievability signal.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PolicyAchievabilitySignal AWS API Documentation
+    #
+    class PolicyAchievabilitySignal < Struct.new(
+      :status,
+      :weight)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains details about the service that started using the policy, such
     # as the account that owns the service.
     #
@@ -4042,6 +4324,45 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # @!attribute [rw] status
+    #   The enablement status of scoring for your account.
+    #   @return [String]
+    #
+    # @!attribute [rw] scope
+    #   The scope of the scoring configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] signals
+    #   The settings of the signals that contribute to the resilience score.
+    #   @return [Types::ScoringSignals]
+    #
+    # @!attribute [rw] score_thresholds
+    #   The score thresholds that define the score bands.
+    #   @return [Types::ScoreThresholds]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfigurationRequest AWS API Documentation
+    #
+    class PutScoringConfigurationRequest < Struct.new(
+      :status,
+      :scope,
+      :signals,
+      :score_thresholds)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] scoring_configuration
+    #   The saved scoring configuration.
+    #   @return [Types::ScoringConfiguration]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfigurationResponse AWS API Documentation
+    #
+    class PutScoringConfigurationResponse < Struct.new(
+      :scoring_configuration)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] test_id
     #   The identifier of the test to add sources to.
     #   @return [String]
@@ -4215,6 +4536,63 @@ module Aws::Resiliencehubv2
 
       class S3 < ReportOutputConfiguration; end
       class Unknown < ReportOutputConfiguration; end
+    end
+
+    # Contains the resilience score of a service and the signals behind it.
+    #
+    # @!attribute [rw] score
+    #   The resilience score of the service, from 0 to 100.
+    #   @return [Float]
+    #
+    # @!attribute [rw] band
+    #   The band that the resilience score falls into.
+    #   @return [String]
+    #
+    # @!attribute [rw] signals
+    #   The signals that make up the resilience score.
+    #   @return [Array<Types::ScoreSignal>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ResilienceScore AWS API Documentation
+    #
+    class ResilienceScore < Struct.new(
+      :score,
+      :band,
+      :signals)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the resilience score of a service, without its signals.
+    #
+    # @!attribute [rw] score
+    #   The resilience score of the service, from 0 to 100.
+    #   @return [Float]
+    #
+    # @!attribute [rw] band
+    #   The band that the resilience score falls into.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ResilienceScoreSummary AWS API Documentation
+    #
+    class ResilienceScoreSummary < Struct.new(
+      :score,
+      :band)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the settings of the signals that use resilience test results.
+    #
+    # @!attribute [rw] test_run_success_rate
+    #   The settings of the test run success rate signal.
+    #   @return [Types::TestRunSuccessRateSignal]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ResilienceTestingSignals AWS API Documentation
+    #
+    class ResilienceTestingSignals < Struct.new(
+      :test_run_success_rate)
+      SENSITIVE = []
+      include Aws::Structure
     end
 
     # A single AWS resource that AWS Fault Injection Service (AWS FIS)
@@ -4451,6 +4829,152 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # Contains one signal that contributes to the resilience score.
+    #
+    # @!attribute [rw] name
+    #   The name of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] status
+    #   The status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] sub_score
+    #   The sub-score of the signal, from 0 to 100.
+    #   @return [Float]
+    #
+    # @!attribute [rw] details
+    #   The data behind the sub-score of the signal.
+    #   @return [Types::ScoreSignalDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ScoreSignal AWS API Documentation
+    #
+    class ScoreSignal < Struct.new(
+      :name,
+      :weight,
+      :status,
+      :sub_score,
+      :details)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the data behind the sub-score of a signal.
+    #
+    # @note ScoreSignalDetails is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ScoreSignalDetails corresponding to the set member.
+    #
+    # @!attribute [rw] failure_mode_finding_severity
+    #   The data behind the failure mode finding severity signal.
+    #   @return [Types::FailureModeFindingSeverityDetails]
+    #
+    # @!attribute [rw] failure_mode_finding_resolution_rate
+    #   The data behind the failure mode finding resolution rate signal.
+    #   @return [Types::FailureModeFindingResolutionRateDetails]
+    #
+    # @!attribute [rw] test_run_success_rate
+    #   The data behind the test run success rate signal.
+    #   @return [Types::TestRunSuccessRateDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ScoreSignalDetails AWS API Documentation
+    #
+    class ScoreSignalDetails < Struct.new(
+      :failure_mode_finding_severity,
+      :failure_mode_finding_resolution_rate,
+      :test_run_success_rate,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class FailureModeFindingSeverity < ScoreSignalDetails; end
+      class FailureModeFindingResolutionRate < ScoreSignalDetails; end
+      class TestRunSuccessRate < ScoreSignalDetails; end
+      class Unknown < ScoreSignalDetails; end
+    end
+
+    # Contains the score thresholds that map a resilience score to a band.
+    #
+    # @!attribute [rw] good
+    #   The lowest score, from 0 to 100, in the GOOD band.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] fair
+    #   The lowest score, from 0 to 100, in the FAIR band.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ScoreThresholds AWS API Documentation
+    #
+    class ScoreThresholds < Struct.new(
+      :good,
+      :fair)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the resilience scoring configuration of an account.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of scoring for the account.
+    #   @return [String]
+    #
+    # @!attribute [rw] scope
+    #   The scope of the scoring configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] source
+    #   The source of the active scoring configuration.
+    #   @return [String]
+    #
+    # @!attribute [rw] signals
+    #   The settings of the signals that contribute to the resilience score.
+    #   @return [Types::ScoringSignals]
+    #
+    # @!attribute [rw] score_thresholds
+    #   The score thresholds that define the score bands.
+    #   @return [Types::ScoreThresholds]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp when the configuration was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ScoringConfiguration AWS API Documentation
+    #
+    class ScoringConfiguration < Struct.new(
+      :status,
+      :scope,
+      :source,
+      :signals,
+      :score_thresholds,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the settings of the signals that contribute to the resilience
+    # score.
+    #
+    # @!attribute [rw] failure_mode_assessment
+    #   The settings of the signals that use failure mode assessment
+    #   results.
+    #   @return [Types::FailureModeAssessmentSignals]
+    #
+    # @!attribute [rw] resilience_testing
+    #   The settings of the signals that use resilience test results.
+    #   @return [Types::ResilienceTestingSignals]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ScoringSignals AWS API Documentation
+    #
+    class ScoringSignals < Struct.new(
+      :failure_mode_assessment,
+      :resilience_testing)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Represents a service in Resilience Hub. A service is the primary unit
     # of resilience assessment.
     #
@@ -4547,6 +5071,10 @@ module Aws::Resiliencehubv2
     #   The current DevOps Agent integration state for the service.
     #   @return [Types::DevOpsAgentConfigurationView]
     #
+    # @!attribute [rw] resilience_score
+    #   The resilience score of the service.
+    #   @return [Types::ResilienceScore]
+    #
     # @!attribute [rw] created_at
     #   The timestamp when the service was created.
     #   @return [Time]
@@ -4581,6 +5109,7 @@ module Aws::Resiliencehubv2
       :ou_id,
       :account_id,
       :dev_ops_agent_configuration,
+      :resilience_score,
       :created_at,
       :updated_at)
       SENSITIVE = [:tags]
@@ -4607,13 +5136,19 @@ module Aws::Resiliencehubv2
     #   targets.
     #   @return [String]
     #
+    # @!attribute [rw] data_recovery_time_between_backups
+    #   Specifies the updated achievability status of the data recovery time
+    #   between backups.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ServiceAchievabilityUpdatedMetadata AWS API Documentation
     #
     class ServiceAchievabilityUpdatedMetadata < Struct.new(
       :assessment_id,
       :availability_slo,
       :multi_az_rto_rpo,
-      :multi_region_rto_rpo)
+      :multi_region_rto_rpo,
+      :data_recovery_time_between_backups)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5197,6 +5732,74 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # Contains a change in the resilience score of a service and its cause.
+    #
+    # @!attribute [rw] event_id
+    #   The unique identifier of the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] timestamp
+    #   The timestamp of the event.
+    #   @return [Time]
+    #
+    # @!attribute [rw] service_arn
+    #   The ARN of the service the event belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] event_type
+    #   The type of the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] old_score
+    #   The score of the service before the change.
+    #   @return [Float]
+    #
+    # @!attribute [rw] new_score
+    #   The score of the service after the change.
+    #   @return [Float]
+    #
+    # @!attribute [rw] band
+    #   The band of the score after the change.
+    #   @return [String]
+    #
+    # @!attribute [rw] event_details
+    #   The title and description of the event.
+    #   @return [Types::ServiceScoreEventDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ServiceScoreEvent AWS API Documentation
+    #
+    class ServiceScoreEvent < Struct.new(
+      :event_id,
+      :timestamp,
+      :service_arn,
+      :event_type,
+      :old_score,
+      :new_score,
+      :band,
+      :event_details)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains the title and description of a score event.
+    #
+    # @!attribute [rw] title
+    #   The title of the event.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the event.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ServiceScoreEventDetails AWS API Documentation
+    #
+    class ServiceScoreEventDetails < Struct.new(
+      :title,
+      :description)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains summary information about a service.
     #
     # @!attribute [rw] service_arn
@@ -5268,6 +5871,10 @@ module Aws::Resiliencehubv2
     #   Displayed only if caller has access.
     #   @return [String]
     #
+    # @!attribute [rw] resilience_score
+    #   The resilience score of the service, without its signals.
+    #   @return [Types::ResilienceScoreSummary]
+    #
     # @!attribute [rw] created_at
     #   The timestamp when the service was created.
     #   @return [Time]
@@ -5294,6 +5901,7 @@ module Aws::Resiliencehubv2
       :organization_id,
       :ou_id,
       :account_id,
+      :resilience_score,
       :created_at,
       :updated_at)
       SENSITIVE = []
@@ -6278,6 +6886,10 @@ module Aws::Resiliencehubv2
     #   status is FAILED or ERROR.
     #   @return [String]
     #
+    # @!attribute [rw] reason_code
+    #   Reason code for a FAILED, FAILED\_TO\_COMPLETE, or ERROR run.
+    #   @return [String]
+    #
     # @!attribute [rw] stop_conditions
     #   The stop conditions snapshotted from the test when the run was
     #   started.
@@ -6360,6 +6972,7 @@ module Aws::Resiliencehubv2
       :event_count,
       :parameters,
       :error_message,
+      :reason_code,
       :stop_conditions,
       :logging_configuration,
       :role_name,
@@ -6753,6 +7366,45 @@ module Aws::Resiliencehubv2
       include Aws::Structure
     end
 
+    # Contains the data behind the test run success rate signal.
+    #
+    # @!attribute [rw] total_test_run_count
+    #   The number of recommended test templates whose latest run passed or
+    #   failed.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] passed_test_run_count
+    #   The number of recommended test templates whose latest run passed.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/TestRunSuccessRateDetails AWS API Documentation
+    #
+    class TestRunSuccessRateDetails < Struct.new(
+      :total_test_run_count,
+      :passed_test_run_count)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Defines the settings of the test run success rate signal.
+    #
+    # @!attribute [rw] status
+    #   The enablement status of the signal.
+    #   @return [String]
+    #
+    # @!attribute [rw] weight
+    #   The weight of the signal in the resilience score.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/TestRunSuccessRateSignal AWS API Documentation
+    #
+    class TestRunSuccessRateSignal < Struct.new(
+      :status,
+      :weight)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains summary information about a test run.
     #
     # @!attribute [rw] test_run_id
@@ -6784,6 +7436,10 @@ module Aws::Resiliencehubv2
     #   status is FAILED or ERROR.
     #   @return [String]
     #
+    # @!attribute [rw] reason_code
+    #   Reason code for a FAILED, FAILED\_TO\_COMPLETE, or ERROR run.
+    #   @return [String]
+    #
     # @!attribute [rw] account_targeting
     #   Indicates whether the test run targets resources in a single AWS
     #   account or across multiple accounts.
@@ -6799,6 +7455,7 @@ module Aws::Resiliencehubv2
       :test_template_arn,
       :service_arn,
       :error_message,
+      :reason_code,
       :account_targeting)
       SENSITIVE = []
       include Aws::Structure

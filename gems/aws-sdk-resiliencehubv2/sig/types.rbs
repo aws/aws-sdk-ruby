@@ -484,6 +484,49 @@ module Aws::Resiliencehubv2
       SENSITIVE: []
     end
 
+    class FailureModeAssessmentRecencySignal
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor weight: ::Integer
+      attr_accessor staleness_threshold_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class FailureModeAssessmentSignals
+      attr_accessor failure_mode_finding_severity: Types::FailureModeFindingSeveritySignal
+      attr_accessor failure_mode_finding_resolution_rate: Types::FailureModeFindingResolutionRateSignal
+      attr_accessor policy_achievability: Types::PolicyAchievabilitySignal
+      attr_accessor failure_mode_assessment_recency: Types::FailureModeAssessmentRecencySignal
+      SENSITIVE: []
+    end
+
+    class FailureModeFindingResolutionRateDetails
+      attr_accessor resolved_finding_count: ::Integer
+      attr_accessor total_resolution_days: ::Integer
+      attr_accessor open_finding_count: ::Integer
+      attr_accessor total_open_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class FailureModeFindingResolutionRateSignal
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor weight: ::Integer
+      attr_accessor resolution_target_days: ::Integer
+      SENSITIVE: []
+    end
+
+    class FailureModeFindingSeverityDetails
+      attr_accessor open_high_finding_count: ::Integer
+      attr_accessor open_medium_finding_count: ::Integer
+      attr_accessor open_low_finding_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class FailureModeFindingSeveritySignal
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor weight: ::Integer
+      SENSITIVE: []
+    end
+
     class Finding
       attr_accessor finding_id: ::String
       attr_accessor name: ::String
@@ -550,6 +593,27 @@ module Aws::Resiliencehubv2
 
     class GetPolicyResponse
       attr_accessor policy: Types::Policy
+      SENSITIVE: []
+    end
+
+    class GetResilienceScoreRequest
+      attr_accessor service_arn: ::String
+      attr_accessor signals: Types::ScoringSignals
+      attr_accessor score_thresholds: Types::ScoreThresholds
+      SENSITIVE: []
+    end
+
+    class GetResilienceScoreResponse
+      attr_accessor service_arn: ::String
+      attr_accessor resilience_score: Types::ResilienceScore
+      SENSITIVE: []
+    end
+
+    class GetScoringConfigurationRequest < Aws::EmptyStructure
+    end
+
+    class GetScoringConfigurationResponse
+      attr_accessor scoring_configuration: Types::ScoringConfiguration
       SENSITIVE: []
     end
 
@@ -859,6 +923,21 @@ module Aws::Resiliencehubv2
       SENSITIVE: []
     end
 
+    class ListServiceScoreEventsRequest
+      attr_accessor service_arn: ::String
+      attr_accessor start_time: ::Time
+      attr_accessor end_time: ::Time
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListServiceScoreEventsResponse
+      attr_accessor events: ::Array[Types::ServiceScoreEvent]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListServiceTopologyEdgesRequest
       attr_accessor service_arn: ::String
       attr_accessor max_results: ::Integer
@@ -1120,6 +1199,12 @@ module Aws::Resiliencehubv2
       SENSITIVE: [:tags]
     end
 
+    class PolicyAchievabilitySignal
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor weight: ::Integer
+      SENSITIVE: []
+    end
+
     class PolicyAttachedToServiceMetadata
       attr_accessor service_arn: ::String
       attr_accessor account_id: ::String
@@ -1194,6 +1279,19 @@ module Aws::Resiliencehubv2
       SENSITIVE: []
     end
 
+    class PutScoringConfigurationRequest
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor scope: ("ACCOUNT" | "ORG_STANDARD")
+      attr_accessor signals: Types::ScoringSignals
+      attr_accessor score_thresholds: Types::ScoreThresholds
+      SENSITIVE: []
+    end
+
+    class PutScoringConfigurationResponse
+      attr_accessor scoring_configuration: Types::ScoringConfiguration
+      SENSITIVE: []
+    end
+
     class PutTestSourcesRequest
       attr_accessor test_id: ::String
       attr_accessor service_arn: ::String
@@ -1253,6 +1351,24 @@ module Aws::Resiliencehubv2
       end
       class Unknown < ReportOutputConfiguration
       end
+    end
+
+    class ResilienceScore
+      attr_accessor score: ::Float
+      attr_accessor band: ("GOOD" | "FAIR" | "NEEDS_ATTENTION")
+      attr_accessor signals: ::Array[Types::ScoreSignal]
+      SENSITIVE: []
+    end
+
+    class ResilienceScoreSummary
+      attr_accessor score: ::Float
+      attr_accessor band: ("GOOD" | "FAIR" | "NEEDS_ATTENTION")
+      SENSITIVE: []
+    end
+
+    class ResilienceTestingSignals
+      attr_accessor test_run_success_rate: Types::TestRunSuccessRateSignal
+      SENSITIVE: []
     end
 
     class ResolvedTargetResource
@@ -1329,6 +1445,54 @@ module Aws::Resiliencehubv2
       SENSITIVE: []
     end
 
+    class ScoreSignal
+      attr_accessor name: ("FAILURE_MODE_FINDING_SEVERITY" | "FAILURE_MODE_FINDING_RESOLUTION_RATE" | "POLICY_ACHIEVABILITY" | "FAILURE_MODE_ASSESSMENT_RECENCY" | "TEST_RUN_SUCCESS_RATE")
+      attr_accessor weight: ::Integer
+      attr_accessor status: ("SCORED" | "INSUFFICIENT_DATA")
+      attr_accessor sub_score: ::Float
+      attr_accessor details: Types::ScoreSignalDetails
+      SENSITIVE: []
+    end
+
+    class ScoreSignalDetails
+      attr_accessor failure_mode_finding_severity: Types::FailureModeFindingSeverityDetails
+      attr_accessor failure_mode_finding_resolution_rate: Types::FailureModeFindingResolutionRateDetails
+      attr_accessor test_run_success_rate: Types::TestRunSuccessRateDetails
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class FailureModeFindingSeverity < ScoreSignalDetails
+      end
+      class FailureModeFindingResolutionRate < ScoreSignalDetails
+      end
+      class TestRunSuccessRate < ScoreSignalDetails
+      end
+      class Unknown < ScoreSignalDetails
+      end
+    end
+
+    class ScoreThresholds
+      attr_accessor good: ::Integer
+      attr_accessor fair: ::Integer
+      SENSITIVE: []
+    end
+
+    class ScoringConfiguration
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor scope: ("ACCOUNT" | "ORG_STANDARD")
+      attr_accessor source: ("SELF" | "ORG")
+      attr_accessor signals: Types::ScoringSignals
+      attr_accessor score_thresholds: Types::ScoreThresholds
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class ScoringSignals
+      attr_accessor failure_mode_assessment: Types::FailureModeAssessmentSignals
+      attr_accessor resilience_testing: Types::ResilienceTestingSignals
+      SENSITIVE: []
+    end
+
     class Service
       attr_accessor service_arn: ::String
       attr_accessor name: ::String
@@ -1353,6 +1517,7 @@ module Aws::Resiliencehubv2
       attr_accessor ou_id: ::String
       attr_accessor account_id: ::String
       attr_accessor dev_ops_agent_configuration: Types::DevOpsAgentConfigurationView
+      attr_accessor resilience_score: Types::ResilienceScore
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       SENSITIVE: [:tags]
@@ -1363,6 +1528,7 @@ module Aws::Resiliencehubv2
       attr_accessor availability_slo: ::String
       attr_accessor multi_az_rto_rpo: ::String
       attr_accessor multi_region_rto_rpo: ::String
+      attr_accessor data_recovery_time_between_backups: ::String
       SENSITIVE: []
     end
 
@@ -1562,6 +1728,24 @@ module Aws::Resiliencehubv2
       SENSITIVE: []
     end
 
+    class ServiceScoreEvent
+      attr_accessor event_id: ::String
+      attr_accessor timestamp: ::Time
+      attr_accessor service_arn: ::String
+      attr_accessor event_type: ("FAILURE_MODE_ASSESSMENT_COMPLETED" | "FAILURE_MODE_FINDING_CHANGED" | "TEST_RUN_COMPLETED" | "FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED" | "SCORING_CONFIGURATION_CHANGED")
+      attr_accessor old_score: ::Float
+      attr_accessor new_score: ::Float
+      attr_accessor band: ("GOOD" | "FAIR" | "NEEDS_ATTENTION")
+      attr_accessor event_details: Types::ServiceScoreEventDetails
+      SENSITIVE: []
+    end
+
+    class ServiceScoreEventDetails
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
     class ServiceSummary
       attr_accessor service_arn: ::String
       attr_accessor name: ::String
@@ -1578,6 +1762,7 @@ module Aws::Resiliencehubv2
       attr_accessor organization_id: ::String
       attr_accessor ou_id: ::String
       attr_accessor account_id: ::String
+      attr_accessor resilience_score: Types::ResilienceScoreSummary
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       SENSITIVE: []
@@ -1653,7 +1838,7 @@ module Aws::Resiliencehubv2
 
     class StartTestRunResponse
       attr_accessor test_run_id: ::String
-      attr_accessor status: ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR")
+      attr_accessor status: ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR" | "FAILED_TO_COMPLETE")
       attr_accessor experiment_arns: ::Array[::String]
       SENSITIVE: []
     end
@@ -1672,7 +1857,7 @@ module Aws::Resiliencehubv2
 
     class StopTestRunResponse
       attr_accessor test_run_id: ::String
-      attr_accessor status: ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR")
+      attr_accessor status: ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR" | "FAILED_TO_COMPLETE")
       SENSITIVE: []
     end
 
@@ -1869,7 +2054,7 @@ module Aws::Resiliencehubv2
     class TestRun
       attr_accessor test_run_id: ::String
       attr_accessor test_id: ::String
-      attr_accessor status: ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR")
+      attr_accessor status: ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR" | "FAILED_TO_COMPLETE")
       attr_accessor service_arn: ::String
       attr_accessor started_at: ::Time
       attr_accessor ended_at: ::Time
@@ -1877,6 +2062,7 @@ module Aws::Resiliencehubv2
       attr_accessor event_count: ::Integer
       attr_accessor parameters: ::Hash[::String, ::Array[::String]]
       attr_accessor error_message: ::String
+      attr_accessor reason_code: ("SUCCESS_CRITERIA_NOT_MET" | "PERMISSION_DENIED" | "INVALID_CONFIGURATION" | "STOP_CONDITION_NOT_OK" | "TARGET_NOT_FOUND" | "QUOTA_EXCEEDED" | "POLICY_NOT_CONFIGURED" | "POLICY_RTO_MISMATCH" | "TIMEOUT" | "INTERNAL_ERROR")
       attr_accessor stop_conditions: ::Array[Types::StopCondition]
       attr_accessor logging_configuration: Types::LoggingConfiguration
       attr_accessor role_name: ::String
@@ -2002,14 +2188,27 @@ module Aws::Resiliencehubv2
       SENSITIVE: []
     end
 
+    class TestRunSuccessRateDetails
+      attr_accessor total_test_run_count: ::Integer
+      attr_accessor passed_test_run_count: ::Integer
+      SENSITIVE: []
+    end
+
+    class TestRunSuccessRateSignal
+      attr_accessor status: ("ENABLED" | "DISABLED")
+      attr_accessor weight: ::Integer
+      SENSITIVE: []
+    end
+
     class TestRunSummary
       attr_accessor test_run_id: ::String
-      attr_accessor status: ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR")
+      attr_accessor status: ("INITIALIZING" | "RUNNING" | "STOPPING" | "PASSED" | "FAILED" | "STOPPED" | "ERROR" | "FAILED_TO_COMPLETE")
       attr_accessor started_at: ::Time
       attr_accessor ended_at: ::Time
       attr_accessor test_template_arn: ::String
       attr_accessor service_arn: ::String
       attr_accessor error_message: ::String
+      attr_accessor reason_code: ("SUCCESS_CRITERIA_NOT_MET" | "PERMISSION_DENIED" | "INVALID_CONFIGURATION" | "STOP_CONDITION_NOT_OK" | "TARGET_NOT_FOUND" | "QUOTA_EXCEEDED" | "POLICY_NOT_CONFIGURED" | "POLICY_RTO_MISMATCH" | "TIMEOUT" | "INTERNAL_ERROR")
       attr_accessor account_targeting: ("SINGLE_ACCOUNT" | "MULTI_ACCOUNT")
       SENSITIVE: []
     end

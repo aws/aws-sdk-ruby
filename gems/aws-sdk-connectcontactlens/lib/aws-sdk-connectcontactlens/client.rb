@@ -570,6 +570,8 @@ module Aws::ConnectContactLens
     #   resp.segments[0].transcript.issues_detected[0].character_offsets.begin_offset_char #=> Integer
     #   resp.segments[0].transcript.issues_detected[0].character_offsets.end_offset_char #=> Integer
     #   resp.segments[0].transcript.language_code #=> String
+    #   resp.segments[0].transcript.interaction_stage #=> String, one of "AUTOMATED_INTERACTION", "AGENT_INTERACTION", "AFTER_CONTACT_WORK"
+    #   resp.segments[0].transcript.input_type #=> String, one of "DTMF", "VOICE"
     #   resp.segments[0].categories.matched_categories #=> Array
     #   resp.segments[0].categories.matched_categories[0] #=> String
     #   resp.segments[0].categories.matched_details #=> Hash
@@ -577,9 +579,10 @@ module Aws::ConnectContactLens
     #   resp.segments[0].categories.matched_details["CategoryName"].points_of_interest[0].begin_offset_millis #=> Integer
     #   resp.segments[0].categories.matched_details["CategoryName"].points_of_interest[0].end_offset_millis #=> Integer
     #   resp.segments[0].categories.matched_details["CategoryName"].rule_id #=> String
+    #   resp.segments[0].categories.interaction_stage #=> String, one of "AUTOMATED_INTERACTION", "AGENT_INTERACTION", "AFTER_CONTACT_WORK"
     #   resp.segments[0].post_contact_summary.content #=> String
     #   resp.segments[0].post_contact_summary.status #=> String, one of "FAILED", "COMPLETED"
-    #   resp.segments[0].post_contact_summary.failure_code #=> String, one of "QUOTA_EXCEEDED", "INSUFFICIENT_CONVERSATION_CONTENT", "FAILED_SAFETY_GUIDELINES", "INVALID_ANALYSIS_CONFIGURATION", "INTERNAL_ERROR"
+    #   resp.segments[0].post_contact_summary.failure_code #=> String, one of "QUOTA_EXCEEDED", "INSUFFICIENT_CONVERSATION_CONTENT", "FAILED_SAFETY_GUIDELINES", "INVALID_ANALYSIS_CONFIGURATION", "INTERNAL_ERROR", "CRIS_ONLY_FEATURE"
     #   resp.segments[0].extracted_information.extraction_definition_id #=> String
     #   resp.segments[0].extracted_information.extraction_definition_name #=> String
     #   resp.segments[0].extracted_information.extraction_definition_display_label #=> String
@@ -589,6 +592,10 @@ module Aws::ConnectContactLens
     #   resp.segments[0].extracted_information.extracted_values[0].points_of_interest[0].begin_offset_millis #=> Integer
     #   resp.segments[0].extracted_information.extracted_values[0].points_of_interest[0].end_offset_millis #=> Integer
     #   resp.segments[0].extracted_information.failure_code #=> String, one of "QUOTA_EXCEEDED", "INSUFFICIENT_CONVERSATION_CONTENT", "FAILED_SAFETY_GUIDELINES", "INTERNAL_ERROR", "MAX_PACKAGE_FEATURE_ONLY"
+    #   resp.segments[0].extracted_information.interaction_stage #=> String, one of "AUTOMATED_INTERACTION", "AGENT_INTERACTION", "AFTER_CONTACT_WORK"
+    #   resp.segments[0].automated_interaction_summary.content #=> String
+    #   resp.segments[0].automated_interaction_summary.status #=> String, one of "FAILED", "COMPLETED"
+    #   resp.segments[0].automated_interaction_summary.failure_code #=> String, one of "QUOTA_EXCEEDED", "INSUFFICIENT_CONVERSATION_CONTENT", "FAILED_SAFETY_GUIDELINES", "INVALID_ANALYSIS_CONFIGURATION", "INTERNAL_ERROR", "CRIS_ONLY_FEATURE"
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/connect-contact-lens-2020-08-21/ListRealtimeContactAnalysisSegments AWS API Documentation
@@ -618,7 +625,7 @@ module Aws::ConnectContactLens
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-connectcontactlens'
-      context[:gem_version] = '1.77.0'
+      context[:gem_version] = '1.78.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

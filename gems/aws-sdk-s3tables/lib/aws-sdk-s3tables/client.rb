@@ -1813,6 +1813,7 @@ module Aws::S3Tables
     #   resp.configuration.rules #=> Array
     #   resp.configuration.rules[0].destinations #=> Array
     #   resp.configuration.rules[0].destinations[0].destination_table_bucket_arn #=> String
+    #   resp.configuration.rules[0].destinations[0].metrics.status #=> String, one of "enabled", "disabled"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetTableBucketReplication AWS API Documentation
     #
@@ -2319,6 +2320,7 @@ module Aws::S3Tables
     #   resp.configuration.rules #=> Array
     #   resp.configuration.rules[0].destinations #=> Array
     #   resp.configuration.rules[0].destinations[0].destination_table_bucket_arn #=> String
+    #   resp.configuration.rules[0].destinations[0].metrics.status #=> String, one of "enabled", "disabled"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/GetTableReplication AWS API Documentation
     #
@@ -2834,7 +2836,7 @@ module Aws::S3Tables
     #   payload is larger, the request fails with a `BadRequestException`
     #   error.
     #
-    # * The maximum number of rows in a payload is 500,000. If the payload
+    # * The maximum number of rows in a payload is 100,000. If the payload
     #   contains more rows, the request fails with a `BadRequestException`
     #   error.
     #
@@ -2876,7 +2878,7 @@ module Aws::S3Tables
     # @option params [required, String, StringIO, File] :payload
     #   The rows to write, encoded in the format that you specify in
     #   `payloadFormat`. The maximum payload size is 50 MiB (52,428,800
-    #   bytes), and the maximum number of rows is 500,000.
+    #   bytes), and the maximum number of rows is 100,000.
     #
     # @option params [required, String] :payload_format
     #   Specifies the format of the rows in `payload`. The following values
@@ -3373,6 +3375,9 @@ module Aws::S3Tables
     #           destinations: [ # required
     #             {
     #               destination_table_bucket_arn: "TableBucketARN", # required
+    #               metrics: {
+    #                 status: "enabled", # required, accepts enabled, disabled
+    #               },
     #             },
     #           ],
     #         },
@@ -3638,6 +3643,9 @@ module Aws::S3Tables
     #           destinations: [ # required
     #             {
     #               destination_table_bucket_arn: "TableBucketARN", # required
+    #               metrics: {
+    #                 status: "enabled", # required, accepts enabled, disabled
+    #               },
     #             },
     #           ],
     #         },
@@ -4271,7 +4279,7 @@ module Aws::S3Tables
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-s3tables'
-      context[:gem_version] = '1.50.0'
+      context[:gem_version] = '1.51.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

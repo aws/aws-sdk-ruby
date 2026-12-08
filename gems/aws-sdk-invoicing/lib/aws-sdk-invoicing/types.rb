@@ -214,15 +214,27 @@ module Aws::Invoicing
     end
 
     # @!attribute [rw] procurement_portal_name
-    #   The name of the procurement portal.
+    #   The name of the procurement portal. Valid values:
+    #
+    #   * `SAP_BUSINESS_NETWORK`: Deliver e-invoices to SAP Business
+    #     Network.
+    #
+    #   * `COUPA`: Deliver e-invoices to Coupa.
+    #
+    #   * `CUSTOM`: Receive an Amazon EventBridge event for each matching
+    #     e-invoice instead of delivering e-invoices to a procurement
+    #     portal. After you create the preference, Amazon Web Services sends
+    #     one test event with the e-invoice ID `TEST-EINVOICE`.
     #   @return [String]
     #
     # @!attribute [rw] buyer_domain
-    #   The domain identifier for the buyer in the procurement portal.
+    #   The domain identifier for the buyer in the procurement portal. For a
+    #   `CUSTOM` preference, this is a placeholder. Set it to `NetworkID`.
     #   @return [String]
     #
     # @!attribute [rw] buyer_identifier
-    #   The unique identifier for the buyer in the procurement portal.
+    #   The unique identifier for the buyer in the procurement portal. For a
+    #   `CUSTOM` preference, specify a label of your choice, without spaces.
     #   @return [String]
     #
     # @!attribute [rw] einvoice_delivery_email
@@ -232,6 +244,8 @@ module Aws::Invoicing
     #
     # @!attribute [rw] supplier_domain
     #   The domain identifier for the supplier in the procurement portal.
+    #   For a `CUSTOM` preference, this is a placeholder. Set it to
+    #   `NetworkID`.
     #   @return [String]
     #
     # @!attribute [rw] supplier_identifier
@@ -239,6 +253,8 @@ module Aws::Invoicing
     #   value depends on the portal:
     #
     #   * For Coupa, specify a free-form value.
+    #
+    #   * For `CUSTOM`, this is a placeholder. Set it to `AWS`.
     #
     #   * For all other portals, call `ListProcurementPortals` to get the
     #     portal identifier, and then call `ListProcurementPortalSuppliers`.
@@ -254,24 +270,27 @@ module Aws::Invoicing
     # @!attribute [rw] procurement_portal_shared_secret
     #   The shared secret or authentication credential used to establish
     #   secure communication with the procurement portal. This value must be
-    #   encrypted at rest.
+    #   encrypted at rest. Not supported for a `CUSTOM` preference.
     #   @return [String]
     #
     # @!attribute [rw] procurement_portal_instance_endpoint
     #   The endpoint URL where e-invoices will be delivered to the
-    #   procurement portal. Must be a valid HTTPS URL.
+    #   procurement portal. Must be a valid HTTPS URL. Not supported for a
+    #   `CUSTOM` preference.
     #   @return [String]
     #
     # @!attribute [rw] test_env_preference
     #   Configuration settings for the test environment of the procurement
     #   portal. Includes test credentials and endpoints that are used for
-    #   validation before production deployment.
+    #   validation before production deployment. Not supported for a
+    #   `CUSTOM` preference.
     #   @return [Types::TestEnvPreferenceInput]
     #
     # @!attribute [rw] einvoice_delivery_enabled
     #   Indicates whether e-invoice delivery is enabled for this procurement
     #   portal preference. Set to true to enable e-invoice delivery, false
-    #   to disable.
+    #   to disable. A `CUSTOM` preference sends events only when this is
+    #   `true`.
     #   @return [Boolean]
     #
     # @!attribute [rw] einvoice_delivery_preference
@@ -282,7 +301,7 @@ module Aws::Invoicing
     # @!attribute [rw] purchase_order_retrieval_enabled
     #   Indicates whether purchase order retrieval is enabled for this
     #   procurement portal preference. Set to true to enable PO retrieval,
-    #   false to disable.
+    #   false to disable. Must be `false` for a `CUSTOM` preference.
     #   @return [Boolean]
     #
     # @!attribute [rw] marketplace_punch_out_enabled
@@ -299,7 +318,10 @@ module Aws::Invoicing
     #
     # @!attribute [rw] contacts
     #   List of contact information for portal administrators and technical
-    #   contacts responsible for the e-invoice integration.
+    #   contacts responsible for the e-invoice integration. Specify exactly
+    #   one contact when `EinvoiceDeliveryEnabled` or
+    #   `PurchaseOrderRetrievalEnabled` is `true`, for every procurement
+    #   portal except `CUSTOM`. For a `CUSTOM` preference, omit this member.
     #   @return [Array<Types::Contact>]
     #
     # @!attribute [rw] resource_tags
@@ -520,11 +542,13 @@ module Aws::Invoicing
     # types, attachment types, and customization settings.
     #
     # @!attribute [rw] einvoice_delivery_document_types
-    #   The types of e-invoice documents to be delivered.
+    #   The types of e-invoice documents to be delivered. A `CUSTOM`
+    #   preference doesn't support `AWS_REQUEST_FOR_PAYMENT`.
     #   @return [Array<String>]
     #
     # @!attribute [rw] einvoice_delivery_attachment_types
-    #   The types of attachments to include with the e-invoice delivery.
+    #   The types of attachments to include with the e-invoice delivery. Not
+    #   supported for a `CUSTOM` preference.
     #   @return [Array<String>]
     #
     # @!attribute [rw] protocol
@@ -533,18 +557,24 @@ module Aws::Invoicing
     #
     #   * For Zip, use Universal Business Language (`UBL`).
     #
+    #   * For `CUSTOM`, this is a placeholder. Set it to `CXML`.
+    #
     #   * For all other procurement portals, use commerce eXtensible Markup
     #     Language (cXML).
     #   @return [String]
     #
     # @!attribute [rw] purchase_order_data_sources
     #   The sources of purchase order data to use for e-invoice generation
-    #   and delivery.
+    #   and delivery. A `CUSTOM` preference doesn't support an entry for
+    #   `AWS_REQUEST_FOR_PAYMENT`.
     #   @return [Array<Types::PurchaseOrderDataSource>]
     #
     # @!attribute [rw] connection_testing_method
     #   The method to use for testing the connection to the procurement
-    #   portal.
+    #   portal. For a `CUSTOM` preference, this is a placeholder. Set it to
+    #   `PROD_ENV_DOLLAR_TEST`; `TEST_ENV_REPLAY_TEST` isn't supported.
+    #   Amazon Web Services sends one test event with the e-invoice ID
+    #   `TEST-EINVOICE` instead.
     #   @return [String]
     #
     # @!attribute [rw] einvoice_delivery_activation_date
@@ -689,6 +719,45 @@ module Aws::Invoicing
       :accounts,
       :bill_source_accounts)
       SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] einvoice_id
+    #   The ID of the e-invoice to get the document for.
+    #   @return [String]
+    #
+    # @!attribute [rw] document_format
+    #   The standard format to return the e-invoice document in.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/GetEinvoiceDocumentRequest AWS API Documentation
+    #
+    class GetEinvoiceDocumentRequest < Struct.new(
+      :einvoice_id,
+      :document_format)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] einvoice_id
+    #   The ID of the e-invoice that the document was generated for.
+    #   @return [String]
+    #
+    # @!attribute [rw] document_format
+    #   The standard format that the document was generated in.
+    #   @return [String]
+    #
+    # @!attribute [rw] document
+    #   The e-invoice document, as an XML string in the requested format.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/invoicing-2024-12-01/GetEinvoiceDocumentResponse AWS API Documentation
+    #
+    class GetEinvoiceDocumentResponse < Struct.new(
+      :einvoice_id,
+      :document_format,
+      :document)
+      SENSITIVE = [:document]
       include Aws::Structure
     end
 
@@ -1597,7 +1666,7 @@ module Aws::Invoicing
     #
     # @!attribute [rw] contacts
     #   List of contact information for portal administrators and technical
-    #   contacts.
+    #   contacts. This list is empty for a `CUSTOM` preference.
     #   @return [Array<Types::Contact>]
     #
     # @!attribute [rw] einvoice_delivery_preference_status
@@ -1865,17 +1934,19 @@ module Aws::Invoicing
     #
     # @!attribute [rw] procurement_portal_shared_secret
     #   The updated shared secret or authentication credential for the
-    #   procurement portal. This value must be encrypted at rest.
+    #   procurement portal. This value must be encrypted at rest. Not
+    #   supported for a `CUSTOM` preference.
     #   @return [String]
     #
     # @!attribute [rw] procurement_portal_instance_endpoint
     #   The updated endpoint URL where e-invoices will be delivered to the
-    #   procurement portal. Must be a valid HTTPS URL.
+    #   procurement portal. Must be a valid HTTPS URL. Not supported for a
+    #   `CUSTOM` preference.
     #   @return [String]
     #
     # @!attribute [rw] test_env_preference
     #   Updated configuration settings for the test environment of the
-    #   procurement portal.
+    #   procurement portal. Not supported for a `CUSTOM` preference.
     #   @return [Types::TestEnvPreferenceInput]
     #
     # @!attribute [rw] einvoice_delivery_enabled
@@ -1890,7 +1961,8 @@ module Aws::Invoicing
     #
     # @!attribute [rw] purchase_order_retrieval_enabled
     #   Updated flag indicating whether purchase order retrieval is enabled
-    #   for this procurement portal preference.
+    #   for this procurement portal preference. Must be `false` for a
+    #   `CUSTOM` preference.
     #   @return [Boolean]
     #
     # @!attribute [rw] marketplace_punch_out_enabled
@@ -1906,7 +1978,10 @@ module Aws::Invoicing
     #
     # @!attribute [rw] contacts
     #   Updated list of contact information for portal administrators and
-    #   technical contacts.
+    #   technical contacts. Specify exactly one contact when
+    #   `EinvoiceDeliveryEnabled` or `PurchaseOrderRetrievalEnabled` is
+    #   `true`, for every procurement portal except `CUSTOM`. For a `CUSTOM`
+    #   preference, omit this member.
     #   @return [Array<Types::Contact>]
     #
     # @!attribute [rw] client_token

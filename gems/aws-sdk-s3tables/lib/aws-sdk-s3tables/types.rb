@@ -2924,7 +2924,7 @@ module Aws::S3Tables
     # @!attribute [rw] payload
     #   The rows to write, encoded in the format that you specify in
     #   `payloadFormat`. The maximum payload size is 50 MiB (52,428,800
-    #   bytes), and the maximum number of rows is 500,000.
+    #   bytes), and the maximum number of rows is 100,000.
     #   @return [String]
     #
     # @!attribute [rw] payload_format
@@ -3343,10 +3343,17 @@ module Aws::S3Tables
     #   tables will be replicated.
     #   @return [String]
     #
+    # @!attribute [rw] metrics
+    #   The replication metrics configuration for a destination. If you
+    #   don't specify `metrics`, Amazon S3 Tables doesn't publish
+    #   replication metrics for the destination.
+    #   @return [Types::ReplicationMetrics]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ReplicationDestination AWS API Documentation
     #
     class ReplicationDestination < Struct.new(
-      :destination_table_bucket_arn)
+      :destination_table_bucket_arn,
+      :metrics)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3400,6 +3407,32 @@ module Aws::S3Tables
     #
     class ReplicationInformation < Struct.new(
       :source_table_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies the replication metrics configuration for a destination. For
+    # more information, see [Using S3 Tables replication metrics][1] in the
+    # *Amazon Simple Storage Service User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html
+    #
+    # @!attribute [rw] status
+    #   The status of the replication metrics configuration. Valid values:
+    #
+    #   * `enabled` – S3 Tables publishes replication metrics for the
+    #     destination.
+    #
+    #   * `disabled` – S3 Tables doesn't publish replication metrics for
+    #     the destination.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3tables-2018-05-10/ReplicationMetrics AWS API Documentation
+    #
+    class ReplicationMetrics < Struct.new(
+      :status)
       SENSITIVE = []
       include Aws::Structure
     end

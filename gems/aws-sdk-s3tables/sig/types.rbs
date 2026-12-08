@@ -895,6 +895,7 @@ module Aws::S3Tables
 
     class ReplicationDestination
       attr_accessor destination_table_bucket_arn: ::String
+      attr_accessor metrics: Types::ReplicationMetrics
       SENSITIVE: []
     end
 
@@ -909,6 +910,11 @@ module Aws::S3Tables
 
     class ReplicationInformation
       attr_accessor source_table_arn: ::String
+      SENSITIVE: []
+    end
+
+    class ReplicationMetrics
+      attr_accessor status: ("enabled" | "disabled")
       SENSITIVE: []
     end
 

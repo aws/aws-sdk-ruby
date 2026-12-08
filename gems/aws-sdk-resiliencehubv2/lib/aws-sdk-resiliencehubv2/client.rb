@@ -913,6 +913,22 @@ module Aws::Resiliencehubv2
     #   resp.service.dev_ops_agent_configuration.operator_app_url #=> String
     #   resp.service.dev_ops_agent_configuration.connected_at #=> Time
     #   resp.service.dev_ops_agent_configuration.status_reason #=> String
+    #   resp.service.resilience_score.score #=> Float
+    #   resp.service.resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.service.resilience_score.signals #=> Array
+    #   resp.service.resilience_score.signals[0].name #=> String, one of "FAILURE_MODE_FINDING_SEVERITY", "FAILURE_MODE_FINDING_RESOLUTION_RATE", "POLICY_ACHIEVABILITY", "FAILURE_MODE_ASSESSMENT_RECENCY", "TEST_RUN_SUCCESS_RATE"
+    #   resp.service.resilience_score.signals[0].weight #=> Integer
+    #   resp.service.resilience_score.signals[0].status #=> String, one of "SCORED", "INSUFFICIENT_DATA"
+    #   resp.service.resilience_score.signals[0].sub_score #=> Float
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_high_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_medium_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_low_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.resolved_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_resolution_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.open_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_open_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.total_test_run_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.passed_test_run_count #=> Integer
     #   resp.service.created_at #=> Time
     #   resp.service.updated_at #=> Time
     #
@@ -1690,6 +1706,127 @@ module Aws::Resiliencehubv2
       req.send_request(options)
     end
 
+    # Retrieves the resilience score of a service, or previews it under a
+    # proposed scoring configuration.
+    #
+    # @option params [required, String] :service_arn
+    #   The ARN of the service to retrieve the score for.
+    #
+    # @option params [Types::ScoringSignals] :signals
+    #   The signal settings of a proposed scoring configuration to preview.
+    #
+    # @option params [Types::ScoreThresholds] :score_thresholds
+    #   The score thresholds of a proposed scoring configuration to preview.
+    #
+    # @return [Types::GetResilienceScoreResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetResilienceScoreResponse#service_arn #service_arn} => String
+    #   * {Types::GetResilienceScoreResponse#resilience_score #resilience_score} => Types::ResilienceScore
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_resilience_score({
+    #     service_arn: "Arn", # required
+    #     signals: {
+    #       failure_mode_assessment: {
+    #         failure_mode_finding_severity: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #         failure_mode_finding_resolution_rate: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #           resolution_target_days: 1,
+    #         },
+    #         policy_achievability: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #         failure_mode_assessment_recency: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #           staleness_threshold_days: 1,
+    #         },
+    #       },
+    #       resilience_testing: {
+    #         test_run_success_rate: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #       },
+    #     },
+    #     score_thresholds: {
+    #       good: 1,
+    #       fair: 1,
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.service_arn #=> String
+    #   resp.resilience_score.score #=> Float
+    #   resp.resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.resilience_score.signals #=> Array
+    #   resp.resilience_score.signals[0].name #=> String, one of "FAILURE_MODE_FINDING_SEVERITY", "FAILURE_MODE_FINDING_RESOLUTION_RATE", "POLICY_ACHIEVABILITY", "FAILURE_MODE_ASSESSMENT_RECENCY", "TEST_RUN_SUCCESS_RATE"
+    #   resp.resilience_score.signals[0].weight #=> Integer
+    #   resp.resilience_score.signals[0].status #=> String, one of "SCORED", "INSUFFICIENT_DATA"
+    #   resp.resilience_score.signals[0].sub_score #=> Float
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_severity.open_high_finding_count #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_severity.open_medium_finding_count #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_severity.open_low_finding_count #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.resolved_finding_count #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_resolution_days #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.open_finding_count #=> Integer
+    #   resp.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_open_days #=> Integer
+    #   resp.resilience_score.signals[0].details.test_run_success_rate.total_test_run_count #=> Integer
+    #   resp.resilience_score.signals[0].details.test_run_success_rate.passed_test_run_count #=> Integer
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetResilienceScore AWS API Documentation
+    #
+    # @overload get_resilience_score(params = {})
+    # @param [Hash] params ({})
+    def get_resilience_score(params = {}, options = {})
+      req = build_request(:get_resilience_score, params)
+      req.send_request(options)
+    end
+
+    # Retrieves the active resilience scoring configuration for your
+    # account.
+    #
+    # @return [Types::GetScoringConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetScoringConfigurationResponse#scoring_configuration #scoring_configuration} => Types::ScoringConfiguration
+    #
+    # @example Response structure
+    #
+    #   resp.scoring_configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.scope #=> String, one of "ACCOUNT", "ORG_STANDARD"
+    #   resp.scoring_configuration.source #=> String, one of "SELF", "ORG"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_severity.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_severity.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.resolution_target_days #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.policy_achievability.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.policy_achievability.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.staleness_threshold_days #=> Integer
+    #   resp.scoring_configuration.signals.resilience_testing.test_run_success_rate.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.resilience_testing.test_run_success_rate.weight #=> Integer
+    #   resp.scoring_configuration.score_thresholds.good #=> Integer
+    #   resp.scoring_configuration.score_thresholds.fair #=> Integer
+    #   resp.scoring_configuration.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/GetScoringConfiguration AWS API Documentation
+    #
+    # @overload get_scoring_configuration(params = {})
+    # @param [Hash] params ({})
+    def get_scoring_configuration(params = {}, options = {})
+      req = build_request(:get_scoring_configuration, params)
+      req.send_request(options)
+    end
+
     # Retrieves a service by ARN.
     #
     # @option params [required, String] :service_arn
@@ -1780,6 +1917,22 @@ module Aws::Resiliencehubv2
     #   resp.service.dev_ops_agent_configuration.operator_app_url #=> String
     #   resp.service.dev_ops_agent_configuration.connected_at #=> Time
     #   resp.service.dev_ops_agent_configuration.status_reason #=> String
+    #   resp.service.resilience_score.score #=> Float
+    #   resp.service.resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.service.resilience_score.signals #=> Array
+    #   resp.service.resilience_score.signals[0].name #=> String, one of "FAILURE_MODE_FINDING_SEVERITY", "FAILURE_MODE_FINDING_RESOLUTION_RATE", "POLICY_ACHIEVABILITY", "FAILURE_MODE_ASSESSMENT_RECENCY", "TEST_RUN_SUCCESS_RATE"
+    #   resp.service.resilience_score.signals[0].weight #=> Integer
+    #   resp.service.resilience_score.signals[0].status #=> String, one of "SCORED", "INSUFFICIENT_DATA"
+    #   resp.service.resilience_score.signals[0].sub_score #=> Float
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_high_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_medium_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_low_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.resolved_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_resolution_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.open_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_open_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.total_test_run_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.passed_test_run_count #=> Integer
     #   resp.service.created_at #=> Time
     #   resp.service.updated_at #=> Time
     #
@@ -1913,7 +2066,7 @@ module Aws::Resiliencehubv2
     #
     #   resp.test_run.test_run_id #=> String
     #   resp.test_run.test_id #=> String
-    #   resp.test_run.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR"
+    #   resp.test_run.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR", "FAILED_TO_COMPLETE"
     #   resp.test_run.service_arn #=> String
     #   resp.test_run.started_at #=> Time
     #   resp.test_run.ended_at #=> Time
@@ -1925,6 +2078,7 @@ module Aws::Resiliencehubv2
     #   resp.test_run.parameters["ParameterKey"] #=> Array
     #   resp.test_run.parameters["ParameterKey"][0] #=> String
     #   resp.test_run.error_message #=> String
+    #   resp.test_run.reason_code #=> String, one of "SUCCESS_CRITERIA_NOT_MET", "PERMISSION_DENIED", "INVALID_CONFIGURATION", "STOP_CONDITION_NOT_OK", "TARGET_NOT_FOUND", "QUOTA_EXCEEDED", "POLICY_NOT_CONFIGURED", "POLICY_RTO_MISMATCH", "TIMEOUT", "INTERNAL_ERROR"
     #   resp.test_run.stop_conditions #=> Array
     #   resp.test_run.stop_conditions[0].source #=> String, one of "aws:cloudwatch:alarm", "none"
     #   resp.test_run.stop_conditions[0].value #=> String
@@ -2210,6 +2364,22 @@ module Aws::Resiliencehubv2
     #   resp.service.dev_ops_agent_configuration.operator_app_url #=> String
     #   resp.service.dev_ops_agent_configuration.connected_at #=> Time
     #   resp.service.dev_ops_agent_configuration.status_reason #=> String
+    #   resp.service.resilience_score.score #=> Float
+    #   resp.service.resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.service.resilience_score.signals #=> Array
+    #   resp.service.resilience_score.signals[0].name #=> String, one of "FAILURE_MODE_FINDING_SEVERITY", "FAILURE_MODE_FINDING_RESOLUTION_RATE", "POLICY_ACHIEVABILITY", "FAILURE_MODE_ASSESSMENT_RECENCY", "TEST_RUN_SUCCESS_RATE"
+    #   resp.service.resilience_score.signals[0].weight #=> Integer
+    #   resp.service.resilience_score.signals[0].status #=> String, one of "SCORED", "INSUFFICIENT_DATA"
+    #   resp.service.resilience_score.signals[0].sub_score #=> Float
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_high_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_medium_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_low_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.resolved_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_resolution_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.open_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_open_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.total_test_run_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.passed_test_run_count #=> Integer
     #   resp.service.created_at #=> Time
     #   resp.service.updated_at #=> Time
     #
@@ -3032,6 +3202,7 @@ module Aws::Resiliencehubv2
     #   resp.events[0].event_details.event_metadata.service_achievability_updated.availability_slo #=> String
     #   resp.events[0].event_details.event_metadata.service_achievability_updated.multi_az_rto_rpo #=> String
     #   resp.events[0].event_details.event_metadata.service_achievability_updated.multi_region_rto_rpo #=> String
+    #   resp.events[0].event_details.event_metadata.service_achievability_updated.data_recovery_time_between_backups #=> String
     #   resp.events[0].event_details.event_metadata.assertion_created.assertion_id #=> String
     #   resp.events[0].event_details.event_metadata.assertion_created.assertion_name #=> String
     #   resp.events[0].event_details.event_metadata.assertion_updated.assertion_id #=> String
@@ -3095,6 +3266,64 @@ module Aws::Resiliencehubv2
     # @param [Hash] params ({})
     def list_service_functions(params = {}, options = {})
       req = build_request(:list_service_functions, params)
+      req.send_request(options)
+    end
+
+    # Lists score events for a service.
+    #
+    # @option params [required, String] :service_arn
+    #   The ARN of the service to list score events for.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :start_time
+    #   The start time for filtering events.
+    #
+    # @option params [Time,DateTime,Date,Integer,String] :end_time
+    #   The end time for filtering events.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of events to return, from 1 to 100. The default is
+    #   100.
+    #
+    # @option params [String] :next_token
+    #   The token for the next page of results.
+    #
+    # @return [Types::ListServiceScoreEventsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListServiceScoreEventsResponse#events #events} => Array&lt;Types::ServiceScoreEvent&gt;
+    #   * {Types::ListServiceScoreEventsResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_service_score_events({
+    #     service_arn: "Arn", # required
+    #     start_time: Time.now,
+    #     end_time: Time.now,
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.events #=> Array
+    #   resp.events[0].event_id #=> String
+    #   resp.events[0].timestamp #=> Time
+    #   resp.events[0].service_arn #=> String
+    #   resp.events[0].event_type #=> String, one of "FAILURE_MODE_ASSESSMENT_COMPLETED", "FAILURE_MODE_FINDING_CHANGED", "TEST_RUN_COMPLETED", "FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED", "SCORING_CONFIGURATION_CHANGED"
+    #   resp.events[0].old_score #=> Float
+    #   resp.events[0].new_score #=> Float
+    #   resp.events[0].band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.events[0].event_details.title #=> String
+    #   resp.events[0].event_details.description #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/ListServiceScoreEvents AWS API Documentation
+    #
+    # @overload list_service_score_events(params = {})
+    # @param [Hash] params ({})
+    def list_service_score_events(params = {}, options = {})
+      req = build_request(:list_service_score_events, params)
       req.send_request(options)
     end
 
@@ -3222,6 +3451,8 @@ module Aws::Resiliencehubv2
     #   resp.service_summaries[0].organization_id #=> String
     #   resp.service_summaries[0].ou_id #=> String
     #   resp.service_summaries[0].account_id #=> String
+    #   resp.service_summaries[0].resilience_score.score #=> Float
+    #   resp.service_summaries[0].resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
     #   resp.service_summaries[0].created_at #=> Time
     #   resp.service_summaries[0].updated_at #=> Time
     #   resp.next_token #=> String
@@ -3672,12 +3903,13 @@ module Aws::Resiliencehubv2
     #
     #   resp.test_runs #=> Array
     #   resp.test_runs[0].test_run_id #=> String
-    #   resp.test_runs[0].status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR"
+    #   resp.test_runs[0].status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR", "FAILED_TO_COMPLETE"
     #   resp.test_runs[0].started_at #=> Time
     #   resp.test_runs[0].ended_at #=> Time
     #   resp.test_runs[0].test_template_arn #=> String
     #   resp.test_runs[0].service_arn #=> String
     #   resp.test_runs[0].error_message #=> String
+    #   resp.test_runs[0].reason_code #=> String, one of "SUCCESS_CRITERIA_NOT_MET", "PERMISSION_DENIED", "INVALID_CONFIGURATION", "STOP_CONDITION_NOT_OK", "TARGET_NOT_FOUND", "QUOTA_EXCEEDED", "POLICY_NOT_CONFIGURED", "POLICY_RTO_MISMATCH", "TIMEOUT", "INTERNAL_ERROR"
     #   resp.test_runs[0].account_targeting #=> String, one of "SINGLE_ACCOUNT", "MULTI_ACCOUNT"
     #   resp.next_token #=> String
     #
@@ -3880,6 +4112,93 @@ module Aws::Resiliencehubv2
       req.send_request(options)
     end
 
+    # Sets the resilience scoring configuration for your account.
+    #
+    # @option params [required, String] :status
+    #   The enablement status of scoring for your account.
+    #
+    # @option params [required, String] :scope
+    #   The scope of the scoring configuration.
+    #
+    # @option params [Types::ScoringSignals] :signals
+    #   The settings of the signals that contribute to the resilience score.
+    #
+    # @option params [Types::ScoreThresholds] :score_thresholds
+    #   The score thresholds that define the score bands.
+    #
+    # @return [Types::PutScoringConfigurationResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::PutScoringConfigurationResponse#scoring_configuration #scoring_configuration} => Types::ScoringConfiguration
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_scoring_configuration({
+    #     status: "ENABLED", # required, accepts ENABLED, DISABLED
+    #     scope: "ACCOUNT", # required, accepts ACCOUNT, ORG_STANDARD
+    #     signals: {
+    #       failure_mode_assessment: {
+    #         failure_mode_finding_severity: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #         failure_mode_finding_resolution_rate: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #           resolution_target_days: 1,
+    #         },
+    #         policy_achievability: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #         failure_mode_assessment_recency: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #           staleness_threshold_days: 1,
+    #         },
+    #       },
+    #       resilience_testing: {
+    #         test_run_success_rate: {
+    #           status: "ENABLED", # accepts ENABLED, DISABLED
+    #           weight: 1,
+    #         },
+    #       },
+    #     },
+    #     score_thresholds: {
+    #       good: 1,
+    #       fair: 1,
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.scoring_configuration.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.scope #=> String, one of "ACCOUNT", "ORG_STANDARD"
+    #   resp.scoring_configuration.source #=> String, one of "SELF", "ORG"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_severity.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_severity.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_finding_resolution_rate.resolution_target_days #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.policy_achievability.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.policy_achievability.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.weight #=> Integer
+    #   resp.scoring_configuration.signals.failure_mode_assessment.failure_mode_assessment_recency.staleness_threshold_days #=> Integer
+    #   resp.scoring_configuration.signals.resilience_testing.test_run_success_rate.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.scoring_configuration.signals.resilience_testing.test_run_success_rate.weight #=> Integer
+    #   resp.scoring_configuration.score_thresholds.good #=> Integer
+    #   resp.scoring_configuration.score_thresholds.fair #=> Integer
+    #   resp.scoring_configuration.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/PutScoringConfiguration AWS API Documentation
+    #
+    # @overload put_scoring_configuration(params = {})
+    # @param [Hash] params ({})
+    def put_scoring_configuration(params = {}, options = {})
+      req = build_request(:put_scoring_configuration, params)
+      req.send_request(options)
+    end
+
     # Adds or updates the monitoring sources on a test. The operation is
     # transactional — either every source is written or the call fails and
     # nothing is written.
@@ -4026,7 +4345,7 @@ module Aws::Resiliencehubv2
     # @example Response structure
     #
     #   resp.test_run_id #=> String
-    #   resp.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR"
+    #   resp.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR", "FAILED_TO_COMPLETE"
     #   resp.experiment_arns #=> Array
     #   resp.experiment_arns[0] #=> String
     #
@@ -4062,7 +4381,7 @@ module Aws::Resiliencehubv2
     # @example Response structure
     #
     #   resp.test_run_id #=> String
-    #   resp.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR"
+    #   resp.status #=> String, one of "INITIALIZING", "RUNNING", "STOPPING", "PASSED", "FAILED", "STOPPED", "ERROR", "FAILED_TO_COMPLETE"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/resiliencehubv2-2026-02-17/StopTestRun AWS API Documentation
     #
@@ -4514,6 +4833,22 @@ module Aws::Resiliencehubv2
     #   resp.service.dev_ops_agent_configuration.operator_app_url #=> String
     #   resp.service.dev_ops_agent_configuration.connected_at #=> Time
     #   resp.service.dev_ops_agent_configuration.status_reason #=> String
+    #   resp.service.resilience_score.score #=> Float
+    #   resp.service.resilience_score.band #=> String, one of "GOOD", "FAIR", "NEEDS_ATTENTION"
+    #   resp.service.resilience_score.signals #=> Array
+    #   resp.service.resilience_score.signals[0].name #=> String, one of "FAILURE_MODE_FINDING_SEVERITY", "FAILURE_MODE_FINDING_RESOLUTION_RATE", "POLICY_ACHIEVABILITY", "FAILURE_MODE_ASSESSMENT_RECENCY", "TEST_RUN_SUCCESS_RATE"
+    #   resp.service.resilience_score.signals[0].weight #=> Integer
+    #   resp.service.resilience_score.signals[0].status #=> String, one of "SCORED", "INSUFFICIENT_DATA"
+    #   resp.service.resilience_score.signals[0].sub_score #=> Float
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_high_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_medium_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_severity.open_low_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.resolved_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_resolution_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.open_finding_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.failure_mode_finding_resolution_rate.total_open_days #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.total_test_run_count #=> Integer
+    #   resp.service.resilience_score.signals[0].details.test_run_success_rate.passed_test_run_count #=> Integer
     #   resp.service.created_at #=> Time
     #   resp.service.updated_at #=> Time
     #
@@ -4771,7 +5106,7 @@ module Aws::Resiliencehubv2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-resiliencehubv2'
-      context[:gem_version] = '1.21.0'
+      context[:gem_version] = '1.22.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.1318.0 (2026-12-08)
+------------------
+
+* Feature - Added support for enumerating regions for `Aws::Startups`.
+
 1.1317.0 (2026-12-07)
 ------------------
 

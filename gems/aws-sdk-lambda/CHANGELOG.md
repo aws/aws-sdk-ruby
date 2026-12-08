@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.218.0 (2026-12-08)
+------------------
+
+* Feature - Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed.
+
 1.217.0 (2026-12-04)
 ------------------
 

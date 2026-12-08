@@ -9488,13 +9488,22 @@ module Aws::MediaLive
     #   name="">"</p> </parameter>
     #   @return [String]
     #
+    # @!attribute [rw] overlays
+    #   Content to render into each named motion graphics overlay configured
+    #   on the channel. Each entry applies only to the overlay it names. The
+    #   url, username and passwordParam properties of this action apply only
+    #   to the main motion graphic of the channel. The url property is
+    #   optional only when this list contains at least one entry.
+    #   @return [Array<Types::MotionGraphicsOverlayActivateSettings>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/MotionGraphicsActivateScheduleActionSettings AWS API Documentation
     #
     class MotionGraphicsActivateScheduleActionSettings < Struct.new(
       :duration,
       :password_param,
       :url,
-      :username)
+      :username,
+      :overlays)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -9509,11 +9518,19 @@ module Aws::MediaLive
     #   Motion Graphics Settings
     #   @return [Types::MotionGraphicsSettings]
     #
+    # @!attribute [rw] motion_graphics_overlays
+    #   Named overlays composited onto specific video descriptions (for
+    #   example Starfish smart-crop renditions). Each overlay is driven
+    #   independently by schedule actions that reference it by name,
+    #   alongside the regular full-frame overlay.
+    #   @return [Array<Types::MotionGraphicsOverlay>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/MotionGraphicsConfiguration AWS API Documentation
     #
     class MotionGraphicsConfiguration < Struct.new(
       :motion_graphics_insertion,
-      :motion_graphics_settings)
+      :motion_graphics_settings,
+      :motion_graphics_overlays)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -23808,7 +23825,7 @@ module Aws::MediaLive
     #   This parameter is used for periodic watermarking only when
     #   frequencyMode is either "periodical" or "frames". The offset
     #   value cannot exceed the value of the embeddingFrequency parameter.
-    #   Set this paramter to -1 if there are no particular preferences.
+    #   Set this parameter to -1 if there are no particular preferences.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/AbWatermarkingCustomProfile AWS API Documentation
@@ -24166,7 +24183,7 @@ module Aws::MediaLive
     #   This parameter is used for periodic watermarking only when
     #   frequencyMode is either "periodical" or "frames". The offset
     #   value cannot exceed the value of the embeddingFrequency parameter.
-    #   Set this paramter to -1 if there are no particular preferences.
+    #   Set this parameter to -1 if there are no particular preferences.
     #   @return [Integer]
     #
     # @!attribute [rw] preset
@@ -24223,6 +24240,64 @@ module Aws::MediaLive
     # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/DolbyVision84Settings AWS API Documentation
     #
     class DolbyVision84Settings < Aws::EmptyStructure; end
+
+    # A named motion graphics overlay composited onto one or more named
+    # video descriptions (for example a Starfish smart-crop rendition). An
+    # activate action references an overlay by name to give it its own HTML
+    # content; a deactivate action clears every overlay.
+    #
+    # @!attribute [rw] name
+    #   A name for this overlay, unique within motionGraphicsOverlays.
+    #   Schedule action overlays reference it by name.
+    #   @return [String]
+    #
+    # @!attribute [rw] video_description_names
+    #   The names of the video descriptions this overlay is composited onto.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/MotionGraphicsOverlay AWS API Documentation
+    #
+    class MotionGraphicsOverlay < Struct.new(
+      :name,
+      :video_description_names)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Settings to specify the content to render into one named motion
+    # graphics overlay.
+    #
+    # @!attribute [rw] name
+    #   The name of a motion graphics overlay configured in
+    #   encoderSettings.motionGraphicsConfiguration.motionGraphicsOverlays\[\].name
+    #   on the channel.
+    #   @return [String]
+    #
+    # @!attribute [rw] password_param
+    #   Key used to extract the password from EC2 Parameter store
+    #   @return [String]
+    #
+    # @!attribute [rw] url
+    #   URI of the HTML5 content to be rendered into this overlay.
+    #   @return [String]
+    #
+    # @!attribute [rw] username
+    #   Username if credentials are required to access a file. This must be
+    #   a reference to an AWS parameter store name from which the password
+    #   can be retrieved. AWS Parameter store format: \\"ssm://<parameter
+    #   name="">"</p> </parameter>
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/medialive-2017-10-14/MotionGraphicsOverlayActivateSettings AWS API Documentation
+    #
+    class MotionGraphicsOverlayActivateSettings < Struct.new(
+      :name,
+      :password_param,
+      :url,
+      :username)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
   end
 end

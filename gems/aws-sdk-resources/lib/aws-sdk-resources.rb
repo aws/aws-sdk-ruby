@@ -428,6 +428,7 @@ module Aws
   autoload :Snowball, 'aws-sdk-snowball'
   autoload :SocialMessaging, 'aws-sdk-socialmessaging'
   autoload :SsmSap, 'aws-sdk-ssmsap'
+  autoload :Startups, 'aws-sdk-startups'
   autoload :States, 'aws-sdk-states'
   autoload :StorageGateway, 'aws-sdk-storagegateway'
   autoload :SupplyChain, 'aws-sdk-supplychain'

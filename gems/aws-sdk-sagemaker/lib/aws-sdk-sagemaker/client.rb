@@ -4422,6 +4422,7 @@ module Aws::SageMaker
     #           },
     #         ],
     #         execution_role_session_name_mode: "STATIC", # accepts STATIC, USER_IDENTITY
+    #         hidden_space_features: ["RemoteAccess"], # accepts RemoteAccess, QuickStartTemplates, SharedSpaceCreation
     #       },
     #       auto_mount_home_efs: "Enabled", # accepts Enabled, Disabled, DefaultAsDomain
     #     },
@@ -12969,6 +12970,7 @@ module Aws::SageMaker
     #           },
     #         ],
     #         execution_role_session_name_mode: "STATIC", # accepts STATIC, USER_IDENTITY
+    #         hidden_space_features: ["RemoteAccess"], # accepts RemoteAccess, QuickStartTemplates, SharedSpaceCreation
     #       },
     #       auto_mount_home_efs: "Enabled", # accepts Enabled, Disabled, DefaultAsDomain
     #     },
@@ -17559,6 +17561,8 @@ module Aws::SageMaker
     #   resp.default_user_settings.studio_web_portal_settings.hidden_sage_maker_image_version_aliases[0].version_aliases #=> Array
     #   resp.default_user_settings.studio_web_portal_settings.hidden_sage_maker_image_version_aliases[0].version_aliases[0] #=> String
     #   resp.default_user_settings.studio_web_portal_settings.execution_role_session_name_mode #=> String, one of "STATIC", "USER_IDENTITY"
+    #   resp.default_user_settings.studio_web_portal_settings.hidden_space_features #=> Array
+    #   resp.default_user_settings.studio_web_portal_settings.hidden_space_features[0] #=> String, one of "RemoteAccess", "QuickStartTemplates", "SharedSpaceCreation"
     #   resp.default_user_settings.auto_mount_home_efs #=> String, one of "Enabled", "Disabled", "DefaultAsDomain"
     #   resp.domain_settings.security_group_ids #=> Array
     #   resp.domain_settings.security_group_ids[0] #=> String
@@ -22894,6 +22898,8 @@ module Aws::SageMaker
     #   resp.user_settings.studio_web_portal_settings.hidden_sage_maker_image_version_aliases[0].version_aliases #=> Array
     #   resp.user_settings.studio_web_portal_settings.hidden_sage_maker_image_version_aliases[0].version_aliases[0] #=> String
     #   resp.user_settings.studio_web_portal_settings.execution_role_session_name_mode #=> String, one of "STATIC", "USER_IDENTITY"
+    #   resp.user_settings.studio_web_portal_settings.hidden_space_features #=> Array
+    #   resp.user_settings.studio_web_portal_settings.hidden_space_features[0] #=> String, one of "RemoteAccess", "QuickStartTemplates", "SharedSpaceCreation"
     #   resp.user_settings.auto_mount_home_efs #=> String, one of "Enabled", "Disabled", "DefaultAsDomain"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeUserProfile AWS API Documentation
@@ -34842,6 +34848,7 @@ module Aws::SageMaker
     #           },
     #         ],
     #         execution_role_session_name_mode: "STATIC", # accepts STATIC, USER_IDENTITY
+    #         hidden_space_features: ["RemoteAccess"], # accepts RemoteAccess, QuickStartTemplates, SharedSpaceCreation
     #       },
     #       auto_mount_home_efs: "Enabled", # accepts Enabled, Disabled, DefaultAsDomain
     #     },
@@ -38134,6 +38141,7 @@ module Aws::SageMaker
     #           },
     #         ],
     #         execution_role_session_name_mode: "STATIC", # accepts STATIC, USER_IDENTITY
+    #         hidden_space_features: ["RemoteAccess"], # accepts RemoteAccess, QuickStartTemplates, SharedSpaceCreation
     #       },
     #       auto_mount_home_efs: "Enabled", # accepts Enabled, Disabled, DefaultAsDomain
     #     },
@@ -38432,7 +38440,7 @@ module Aws::SageMaker
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sagemaker'
-      context[:gem_version] = '1.422.0'
+      context[:gem_version] = '1.423.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

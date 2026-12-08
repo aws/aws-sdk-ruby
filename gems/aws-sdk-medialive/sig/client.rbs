@@ -160,7 +160,15 @@ module Aws
                                              duration: ::Integer?,
                                              password_param: ::String?,
                                              url: ::String?,
-                                             username: ::String?
+                                             username: ::String?,
+                                             overlays: Array[
+                                               {
+                                                 name: ::String,
+                                                 password_param: ::String?,
+                                                 url: ::String,
+                                                 username: ::String?
+                                               }
+                                             ]?
                                            }?,
                                            motion_graphics_image_deactivate_settings: {
                                            }?,

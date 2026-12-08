@@ -2322,12 +2322,14 @@ module Aws::MediaLive
       attr_accessor password_param: ::String
       attr_accessor url: ::String
       attr_accessor username: ::String
+      attr_accessor overlays: ::Array[Types::MotionGraphicsOverlayActivateSettings]
       SENSITIVE: []
     end
 
     class MotionGraphicsConfiguration
       attr_accessor motion_graphics_insertion: ("DISABLED" | "ENABLED")
       attr_accessor motion_graphics_settings: Types::MotionGraphicsSettings
+      attr_accessor motion_graphics_overlays: ::Array[Types::MotionGraphicsOverlay]
       SENSITIVE: []
     end
 
@@ -6197,6 +6199,20 @@ module Aws::MediaLive
     end
 
     class DolbyVision84Settings < Aws::EmptyStructure
+    end
+
+    class MotionGraphicsOverlay
+      attr_accessor name: ::String
+      attr_accessor video_description_names: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class MotionGraphicsOverlayActivateSettings
+      attr_accessor name: ::String
+      attr_accessor password_param: ::String
+      attr_accessor url: ::String
+      attr_accessor username: ::String
+      SENSITIVE: []
     end
   end
 end

@@ -672,6 +672,7 @@ module Aws
             'Snowball' => 'snowball',
             'SocialMessaging' => 'social-messaging',
             'SsmSap' => 'ssm-sap',
+            'Startups' => 'startups',
             'States' => 'states',
             'StorageGateway' => 'storagegateway',
             'SupplyChain' => 'scn',

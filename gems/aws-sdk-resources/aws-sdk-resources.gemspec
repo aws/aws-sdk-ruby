@@ -434,6 +434,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency('aws-sdk-snowball', '~> 1')
   spec.add_dependency('aws-sdk-socialmessaging', '~> 1')
   spec.add_dependency('aws-sdk-ssmsap', '~> 1')
+  spec.add_dependency('aws-sdk-startups', '~> 1')
   spec.add_dependency('aws-sdk-states', '~> 1')
   spec.add_dependency('aws-sdk-storagegateway', '~> 1')
   spec.add_dependency('aws-sdk-supplychain', '~> 1')
