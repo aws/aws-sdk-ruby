@@ -23,7 +23,7 @@ module Seahorse
       # @see https://tools.ietf.org/html/rfc3986#section-3.2.2
       # @see https://tools.ietf.org/html/rfc1123#page-13
       def host_label?(str)
-        str =~ /^(?!-)[a-zA-Z0-9-]{1,63}(?<!-)$/
+        str =~ /\A(?!-)[a-zA-Z0-9-]{1,63}(?<!-)\z/
       end
     end
   end

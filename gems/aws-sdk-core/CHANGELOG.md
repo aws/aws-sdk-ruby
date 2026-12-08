@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Feature - Fix `Seahorse::Util.host_label?` to match the whole string so that multi-line region values are rejected with `InvalidRegionError`.
+
 * Feature - Validate `:region` when `:endpoint` is explicitly set to `nil`.
 
 3.276.0 (2026-12-14)
