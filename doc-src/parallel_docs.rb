@@ -8,13 +8,21 @@ module AwsDocs
   # workers. Each page depends only on the parsed registry, which the forked
   # workers share with the parent copy-on-write.
   #
+  # Pinned group N is rendered first by worker N. After that, every worker
+  # pulls the remaining objects from a shared queue (a pipe of indexes), so
+  # workers that finish early keep picking up work.
+  #
   # Environment:
   #   DOCS_WORKERS  number of worker processes (default 1, which disables this)
-  #   DOCS_PIN      comma separated groups kept together on worker 0
+  #   DOCS_PIN      comma separated groups, each rendered first by its own worker
   module Parallel
     # These two services have the most pages.
-    # TEMP: pinning disabled for perf testing. Restore: %w[Aws::EC2 Aws::QuickSight]
-    DEFAULT_PIN = [].freeze
+    DEFAULT_PIN = %w[Aws::EC2 Aws::QuickSight].freeze
+
+    # Queue entries are fixed size and smaller than PIPE_BUF, so each write is
+    # atomic and each read gets exactly one entry.
+    ENTRY = 'L'
+    ENTRY_SIZE = 4
 
     module_function
 
@@ -38,29 +46,23 @@ module AwsDocs
       parts[0] == 'Aws' && parts.size > 1 ? parts[0, 2].join('::') : parts[0].to_s
     end
 
-    # Pinned groups go to worker 0; everything else goes, in path order, to
-    # the worker with the fewest objects so far.
-    def partition(objects, workers, pins = [])
+    # Returns [firsts, rest]: firsts[i] is what worker i renders before
+    # pulling from the queue; rest is the queue, in path order.
+    def plan(objects, workers, pins = [])
       raise ArgumentError, 'workers must be >= 1' if workers < 1
 
-      buckets = Array.new(workers) { [] }
+      firsts = Array.new(workers) { [] }
       pinned, rest = objects.partition { |o| pins.include?(group(o.path)) }
-      buckets[0].concat(pinned)
-      loads = buckets.map(&:size)
-      rest.sort_by { |o| o.path.to_s }.each do |object|
-        i = loads.index(loads.min)
-        buckets[i] << object
-        loads[i] += 1
-      end
-      buckets
+      pinned.each { |o| firsts[pins.index(group(o.path)) % workers] << o }
+      [firsts, rest.sort_by { |o| o.path.to_s }]
     end
 
     # Calls +render+ with each object inside a forked worker. +render+ returns
     # false when a page failed (already logged). Raises if any worker fails.
     def each_in_workers(objects, &render)
-      buckets = partition(objects, workers, pins)
+      firsts, rest = plan(objects, workers, pins)
       log "#{objects.size} objects, #{workers} workers, " \
-          "pages per worker=#{buckets.map(&:size).inspect}, pinned=#{pins.inspect}"
+          "pinned per worker=#{firsts.map(&:size).inspect}, queued=#{rest.size}, pinned=#{pins.inspect}"
 
       # Move the registry to the old GC generation so workers share more memory.
       Process.respond_to?(:warmup) ? Process.warmup : GC.start
@@ -68,11 +70,23 @@ module AwsDocs
       $stderr.flush
 
       started = now
+      reader, writer = IO.pipe
       pids = {}
-      buckets.each_with_index do |bucket, i|
-        next if bucket.empty?
+      firsts.each_with_index do |first, i|
+        pid = Process.fork do
+          writer.close
+          run_worker(i, first, rest, reader, &render)
+        end
+        pids[pid] = i
+      end
+      reader.close
 
-        pids[Process.fork { run_worker(i, bucket, &render) }] = i
+      begin
+        rest.each_index { |n| writer.syswrite([n].pack(ENTRY)) }
+      rescue Errno::EPIPE
+        log 'all workers exited before the queue was drained'
+      ensure
+        writer.close
       end
 
       failed = []
@@ -94,12 +108,18 @@ module AwsDocs
       raise "parallel docs: #{missing.size} pages missing, e.g. #{missing.first(5).inspect}"
     end
 
-    def run_worker(index, bucket, &render)
+    def run_worker(index, first, rest, queue, &render)
       YARD::Logger.instance.show_progress = false
       started = now
-      errors = bucket.count { |object| !render.call(object) }
-      log format('[worker %<i>d] %<n>d pages in %<s>.1fs, page errors=%<e>d',
-                 i: index, n: bucket.size, s: now - started, e: errors)
+      errors = first.count { |object| !render.call(object) }
+      pinned_secs = now - started
+      pages = first.size
+      while (n = next_index(queue))
+        pages += 1
+        errors += 1 unless render.call(rest[n])
+      end
+      log format('[worker %<i>d] %<n>d pages (%<p>d pinned in %<ps>.1fs) in %<s>.1fs, page errors=%<e>d',
+                 i: index, n: pages, p: first.size, ps: pinned_secs, s: now - started, e: errors)
       $stdout.flush
       $stderr.flush
       Process.exit!(0) # skip the parent's at_exit handlers
@@ -109,6 +129,13 @@ module AwsDocs
       $stdout.flush
       $stderr.flush
       Process.exit!(1)
+    end
+
+    # Next queued index, or nil once the parent has closed the queue.
+    def next_index(queue)
+      queue.sysread(ENTRY_SIZE).unpack1(ENTRY)
+    rescue EOFError
+      nil
     end
 
     def log(message)
