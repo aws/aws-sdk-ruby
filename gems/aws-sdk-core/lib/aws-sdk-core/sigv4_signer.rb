@@ -52,9 +52,11 @@ module Aws
         properties = signer_properties || {}
         options = {
           service: properties['signingName'] || @signer.service,
-          region: signing_region(properties),
-          credentials_provider: properties['credentialsProvider'] || @signer.credentials_provider
+          region: signing_region(properties)
         }
+        # Omitted unless set, so the wrapped signer can honor explicit
+        # `:credentials` or `:access_key_id` options or fall back to its own provider.
+        options[:credentials_provider] = properties['credentialsProvider'] if properties['credentialsProvider']
         options[:uri_escape_path] = !properties['disableDoubleEncoding'] if properties.key?('disableDoubleEncoding')
         options[:normalize_path] = !properties['disableNormalizePath'] if properties.key?('disableNormalizePath')
         options

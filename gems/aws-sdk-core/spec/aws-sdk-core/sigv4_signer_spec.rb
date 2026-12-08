@@ -279,6 +279,31 @@ module Aws
           expect(CGI.unescape(URI(subject.presign_url(**options).url).query)).to include('/us-east-1/s3/aws4_request')
         end
 
+        context 'with explicit credentials' do
+          def credential_param(options)
+            CGI.parse(URI(subject.presign_url(**options).url).query)['X-Amz-Credential'].first
+          end
+
+          let(:provider_credentials) do
+            Aws::SigV4::StaticCredentialsProvider.new(access_key_id: 'provider-akid', secret_access_key: 'secret')
+          end
+
+          it 'uses :credentials over the default credentials provider' do
+            credentials = Aws::SigV4::Credentials.new(access_key_id: 'explicit-akid', secret_access_key: 'secret')
+            expect(credential_param(request_options.merge(credentials: credentials))).to start_with('explicit-akid/')
+          end
+
+          it 'uses :access_key_id over the default credentials provider' do
+            options = request_options.merge(access_key_id: 'explicit-akid', secret_access_key: 'secret')
+            expect(credential_param(options)).to start_with('explicit-akid/')
+          end
+
+          it 'uses a credentialsProvider signer property without explicit credentials' do
+            options = request_options.merge(signer_properties: { 'credentialsProvider' => provider_credentials })
+            expect(credential_param(options)).to start_with('provider-akid/')
+          end
+        end
+
         context 'with SigV4a' do
           let(:signer_options) { super().merge(signing_algorithm: 'sigv4a') }
 
