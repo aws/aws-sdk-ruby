@@ -2372,9 +2372,15 @@ module Aws::ElementalInference
     # response includes a nextToken that you pass in a subsequent request.
     #
     # @option params [required, String] :sport
-    #   The sport to search for fixtures. Valid values: basketball (search for
-    #   basketball fixtures), american-football (search for american-football
-    #   fixtures).
+    #   The sport to search for fixtures. Valid values:
+    #
+    #   * basketball
+    #
+    #   * american-football
+    #
+    #   * ice-hockey
+    #
+    #   * soccer
     #
     # @option params [required, String] :start_date
     #   The first day of the search window, in UTC. The search includes
@@ -2427,7 +2433,7 @@ module Aws::ElementalInference
     # @example Request syntax with placeholder values
     #
     #   resp = client.search_fixtures({
-    #     sport: "basketball", # required, accepts basketball, american-football
+    #     sport: "basketball", # required, accepts basketball, american-football, ice-hockey, soccer
     #     start_date: "FixtureDate", # required
     #     end_date: "FixtureDate",
     #     filters: [
@@ -3019,7 +3025,7 @@ module Aws::ElementalInference
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-elementalinference'
-      context[:gem_version] = '1.29.0'
+      context[:gem_version] = '1.30.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

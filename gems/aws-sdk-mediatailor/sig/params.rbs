@@ -81,7 +81,13 @@ module Aws
       ad_breaks: Array[
         Params::ad_break
       ]?,
-      duration_millis: ::Integer?
+      duration_millis: ::Integer?,
+      scte_35_markers: {
+        program_start_end_markers: {
+          segmentation_upid_type: ::Integer,
+          segmentation_upid: ::String
+        }?
+      }?
     }
 
       type access_configuration = {

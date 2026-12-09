@@ -1034,6 +1034,12 @@ module Aws::MediaTailor
     # @option params [Array<Types::AudienceMedia>] :audience_media
     #   The list of AudienceMedia defined in program.
     #
+    # @option params [Types::Scte35Markers] :scte_35_markers
+    #   The SCTE-35 marker configuration for the program. To emit program
+    #   start and end boundary markers in the output manifests, specify
+    #   `ProgramStartEndMarkers`. To disable markers, omit `Scte35Markers` or
+    #   include it without `ProgramStartEndMarkers`.
+    #
     # @option params [Hash<String,String>] :tags
     #   The tags to assign to the program. Tags are key-value pairs that you
     #   can associate with Amazon resources to help with organization, access
@@ -1058,6 +1064,7 @@ module Aws::MediaTailor
     #   * {Types::CreateProgramResponse#clip_range #clip_range} => Types::ClipRange
     #   * {Types::CreateProgramResponse#duration_millis #duration_millis} => Integer
     #   * {Types::CreateProgramResponse#audience_media #audience_media} => Array&lt;Types::AudienceMedia&gt;
+    #   * {Types::CreateProgramResponse#scte_35_markers #scte_35_markers} => Types::Scte35Markers
     #   * {Types::CreateProgramResponse#tags #tags} => Hash&lt;String,String&gt;
     #
     # @example Request syntax with placeholder values
@@ -1167,10 +1174,22 @@ module Aws::MediaTailor
     #               },
     #             ],
     #             duration_millis: 1,
+    #             scte_35_markers: {
+    #               program_start_end_markers: {
+    #                 segmentation_upid_type: 1, # required
+    #                 segmentation_upid: "ProgramStartEndMarkersSegmentationUpidString", # required
+    #               },
+    #             },
     #           },
     #         ],
     #       },
     #     ],
+    #     scte_35_markers: {
+    #       program_start_end_markers: {
+    #         segmentation_upid_type: 1, # required
+    #         segmentation_upid: "ProgramStartEndMarkersSegmentationUpidString", # required
+    #       },
+    #     },
     #     tags: {
     #       "__string" => "__string",
     #     },
@@ -1241,6 +1260,10 @@ module Aws::MediaTailor
     #   resp.audience_media[0].alternate_media[0].ad_breaks[0].ad_break_metadata[0].key #=> String
     #   resp.audience_media[0].alternate_media[0].ad_breaks[0].ad_break_metadata[0].value #=> String
     #   resp.audience_media[0].alternate_media[0].duration_millis #=> Integer
+    #   resp.audience_media[0].alternate_media[0].scte_35_markers.program_start_end_markers.segmentation_upid_type #=> Integer
+    #   resp.audience_media[0].alternate_media[0].scte_35_markers.program_start_end_markers.segmentation_upid #=> String
+    #   resp.scte_35_markers.program_start_end_markers.segmentation_upid_type #=> Integer
+    #   resp.scte_35_markers.program_start_end_markers.segmentation_upid #=> String
     #   resp.tags #=> Hash
     #   resp.tags["__string"] #=> String
     #
@@ -1827,6 +1850,7 @@ module Aws::MediaTailor
     #   * {Types::DescribeProgramResponse#clip_range #clip_range} => Types::ClipRange
     #   * {Types::DescribeProgramResponse#duration_millis #duration_millis} => Integer
     #   * {Types::DescribeProgramResponse#audience_media #audience_media} => Array&lt;Types::AudienceMedia&gt;
+    #   * {Types::DescribeProgramResponse#scte_35_markers #scte_35_markers} => Types::Scte35Markers
     #   * {Types::DescribeProgramResponse#tags #tags} => Hash&lt;String,String&gt;
     #
     # @example Request syntax with placeholder values
@@ -1901,6 +1925,10 @@ module Aws::MediaTailor
     #   resp.audience_media[0].alternate_media[0].ad_breaks[0].ad_break_metadata[0].key #=> String
     #   resp.audience_media[0].alternate_media[0].ad_breaks[0].ad_break_metadata[0].value #=> String
     #   resp.audience_media[0].alternate_media[0].duration_millis #=> Integer
+    #   resp.audience_media[0].alternate_media[0].scte_35_markers.program_start_end_markers.segmentation_upid_type #=> Integer
+    #   resp.audience_media[0].alternate_media[0].scte_35_markers.program_start_end_markers.segmentation_upid #=> String
+    #   resp.scte_35_markers.program_start_end_markers.segmentation_upid_type #=> Integer
+    #   resp.scte_35_markers.program_start_end_markers.segmentation_upid #=> String
     #   resp.tags #=> Hash
     #   resp.tags["__string"] #=> String
     #
@@ -2117,6 +2145,8 @@ module Aws::MediaTailor
     #   resp.items[0].vod_source_name #=> String
     #   resp.items[0].audiences #=> Array
     #   resp.items[0].audiences[0] #=> String
+    #   resp.items[0].scte_35_markers.program_start_end_markers.segmentation_upid_type #=> Integer
+    #   resp.items[0].scte_35_markers.program_start_end_markers.segmentation_upid #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mediatailor-2018-04-23/GetChannelSchedule AWS API Documentation
@@ -4208,6 +4238,12 @@ module Aws::MediaTailor
     # @option params [Array<Types::AudienceMedia>] :audience_media
     #   The list of AudienceMedia defined in program.
     #
+    # @option params [Types::Scte35Markers] :scte_35_markers
+    #   The SCTE-35 marker configuration for the program. To emit program
+    #   start and end boundary markers in the output manifests, specify
+    #   `ProgramStartEndMarkers`. Omitting `Scte35Markers` removes any
+    #   existing marker configuration from the program.
+    #
     # @return [Types::UpdateProgramResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::UpdateProgramResponse#ad_breaks #ad_breaks} => Array&lt;Types::AdBreak&gt;
@@ -4222,6 +4258,7 @@ module Aws::MediaTailor
     #   * {Types::UpdateProgramResponse#duration_millis #duration_millis} => Integer
     #   * {Types::UpdateProgramResponse#scheduled_start_time #scheduled_start_time} => Time
     #   * {Types::UpdateProgramResponse#audience_media #audience_media} => Array&lt;Types::AudienceMedia&gt;
+    #   * {Types::UpdateProgramResponse#scte_35_markers #scte_35_markers} => Types::Scte35Markers
     #   * {Types::UpdateProgramResponse#tags #tags} => Hash&lt;String,String&gt;
     #
     # @example Request syntax with placeholder values
@@ -4325,10 +4362,22 @@ module Aws::MediaTailor
     #               },
     #             ],
     #             duration_millis: 1,
+    #             scte_35_markers: {
+    #               program_start_end_markers: {
+    #                 segmentation_upid_type: 1, # required
+    #                 segmentation_upid: "ProgramStartEndMarkersSegmentationUpidString", # required
+    #               },
+    #             },
     #           },
     #         ],
     #       },
     #     ],
+    #     scte_35_markers: {
+    #       program_start_end_markers: {
+    #         segmentation_upid_type: 1, # required
+    #         segmentation_upid: "ProgramStartEndMarkersSegmentationUpidString", # required
+    #       },
+    #     },
     #   })
     #
     # @example Response structure
@@ -4396,6 +4445,10 @@ module Aws::MediaTailor
     #   resp.audience_media[0].alternate_media[0].ad_breaks[0].ad_break_metadata[0].key #=> String
     #   resp.audience_media[0].alternate_media[0].ad_breaks[0].ad_break_metadata[0].value #=> String
     #   resp.audience_media[0].alternate_media[0].duration_millis #=> Integer
+    #   resp.audience_media[0].alternate_media[0].scte_35_markers.program_start_end_markers.segmentation_upid_type #=> Integer
+    #   resp.audience_media[0].alternate_media[0].scte_35_markers.program_start_end_markers.segmentation_upid #=> String
+    #   resp.scte_35_markers.program_start_end_markers.segmentation_upid_type #=> Integer
+    #   resp.scte_35_markers.program_start_end_markers.segmentation_upid #=> String
     #   resp.tags #=> Hash
     #   resp.tags["__string"] #=> String
     #
@@ -4575,7 +4628,7 @@ module Aws::MediaTailor
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-mediatailor'
-      context[:gem_version] = '1.145.0'
+      context[:gem_version] = '1.146.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

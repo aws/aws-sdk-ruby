@@ -112,6 +112,29 @@ module Aws
       message: ::String?
     }
 
+      type reply_engine = {
+      lambda: {
+        function_arn: ::String
+      }?,
+      agent_core_runtime: {
+        agent_runtime_arn: ::String,
+        runtime_qualifier: ::String?
+      }?,
+      agent_core_harness: {
+        agent_harness_arn: ::String,
+        harness_qualifier: ::String?
+      }?
+    }
+
+      type reply_action = {
+      action_failure_policy: ("CONTINUE" | "DROP")?,
+      role_arn: ::String,
+      engine: Params::reply_engine,
+      from_email_address: ::String,
+      retry_time_minutes: ::Integer?,
+      configuration_set_name: ::String?
+    }
+
       type rule_action = {
       drop: {
       }?,
@@ -167,7 +190,8 @@ module Aws
         invocation_type: ("EVENT" | "REQUEST_RESPONSE"),
         role_arn: ::String,
         retry_time_minutes: ::Integer?
-      }?
+      }?,
+      reply: Params::reply_action?
     }
 
       type policy_statement = {
@@ -243,7 +267,7 @@ module Aws
       type archive_filter_condition = {
       string_expression: {
         evaluate: {
-          attribute: ("TO" | "FROM" | "CC" | "SUBJECT" | "ENVELOPE_TO" | "ENVELOPE_FROM")?
+          attribute: ("TO" | "FROM" | "CC" | "SUBJECT" | "MESSAGE_ID" | "IN_REPLY_TO" | "REFERENCES" | "REPLY_TO" | "ENVELOPE_TO" | "ENVELOPE_FROM")?
         },
         operator: ("CONTAINS"),
         values: Array[::String]

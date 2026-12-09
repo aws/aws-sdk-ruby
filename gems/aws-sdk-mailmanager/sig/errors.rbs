@@ -28,6 +28,7 @@ module Aws
       end
       class ValidationException < ServiceError
         def message: () -> ::String
+        def reason: () -> ::String
       end
     end
   end

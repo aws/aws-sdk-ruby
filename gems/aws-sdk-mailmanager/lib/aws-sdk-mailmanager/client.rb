@@ -1186,6 +1186,26 @@ module Aws::MailManager
     #               role_arn: "IamRoleArn", # required
     #               retry_time_minutes: 1,
     #             },
+    #             reply: {
+    #               action_failure_policy: "CONTINUE", # accepts CONTINUE, DROP
+    #               role_arn: "IamRoleArn", # required
+    #               engine: { # required
+    #                 lambda: {
+    #                   function_arn: "LambdaFunctionArn", # required
+    #                 },
+    #                 agent_core_runtime: {
+    #                   agent_runtime_arn: "AgentRuntimeArn", # required
+    #                   runtime_qualifier: "AgentRuntimeQualifier",
+    #                 },
+    #                 agent_core_harness: {
+    #                   agent_harness_arn: "AgentHarnessArn", # required
+    #                   harness_qualifier: "AgentHarnessQualifier",
+    #                 },
+    #               },
+    #               from_email_address: "ReplyFromEmailAddress", # required
+    #               retry_time_minutes: 1,
+    #               configuration_set_name: "ConfigurationSetName",
+    #             },
     #           },
     #         ],
     #       },
@@ -1808,14 +1828,14 @@ module Aws::MailManager
     #
     #   resp.archive_id #=> String
     #   resp.filters.include #=> Array
-    #   resp.filters.include[0].string_expression.evaluate.attribute #=> String, one of "TO", "FROM", "CC", "SUBJECT", "ENVELOPE_TO", "ENVELOPE_FROM"
+    #   resp.filters.include[0].string_expression.evaluate.attribute #=> String, one of "TO", "FROM", "CC", "SUBJECT", "MESSAGE_ID", "IN_REPLY_TO", "REFERENCES", "REPLY_TO", "ENVELOPE_TO", "ENVELOPE_FROM"
     #   resp.filters.include[0].string_expression.operator #=> String, one of "CONTAINS"
     #   resp.filters.include[0].string_expression.values #=> Array
     #   resp.filters.include[0].string_expression.values[0] #=> String
     #   resp.filters.include[0].boolean_expression.evaluate.attribute #=> String, one of "HAS_ATTACHMENTS"
     #   resp.filters.include[0].boolean_expression.operator #=> String, one of "IS_TRUE", "IS_FALSE"
     #   resp.filters.unless #=> Array
-    #   resp.filters.unless[0].string_expression.evaluate.attribute #=> String, one of "TO", "FROM", "CC", "SUBJECT", "ENVELOPE_TO", "ENVELOPE_FROM"
+    #   resp.filters.unless[0].string_expression.evaluate.attribute #=> String, one of "TO", "FROM", "CC", "SUBJECT", "MESSAGE_ID", "IN_REPLY_TO", "REFERENCES", "REPLY_TO", "ENVELOPE_TO", "ENVELOPE_FROM"
     #   resp.filters.unless[0].string_expression.operator #=> String, one of "CONTAINS"
     #   resp.filters.unless[0].string_expression.values #=> Array
     #   resp.filters.unless[0].string_expression.values[0] #=> String
@@ -1850,6 +1870,7 @@ module Aws::MailManager
     #   * {Types::GetArchiveMessageResponse#message_download_link #message_download_link} => String
     #   * {Types::GetArchiveMessageResponse#metadata #metadata} => Types::Metadata
     #   * {Types::GetArchiveMessageResponse#envelope #envelope} => Types::Envelope
+    #   * {Types::GetArchiveMessageResponse#thread #thread} => Types::ArchiveMessageThread
     #
     # @example Request syntax with placeholder values
     #
@@ -1877,6 +1898,12 @@ module Aws::MailManager
     #   resp.envelope.from #=> String
     #   resp.envelope.to #=> Array
     #   resp.envelope.to[0] #=> String
+    #   resp.thread.status #=> String, one of "COMPLETE", "TRUNCATED"
+    #   resp.thread.messages #=> Array
+    #   resp.thread.messages[0].archived_message_id #=> String
+    #   resp.thread.messages[0].parent_archived_message_id #=> String
+    #   resp.thread.messages[0].received_timestamp #=> Time
+    #   resp.thread.messages[0].link_state #=> String, one of "ROOT", "LINKED", "UNLINKED", "CONFLICT"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/GetArchiveMessage AWS API Documentation
     #
@@ -1943,14 +1970,14 @@ module Aws::MailManager
     #
     #   resp.archive_id #=> String
     #   resp.filters.include #=> Array
-    #   resp.filters.include[0].string_expression.evaluate.attribute #=> String, one of "TO", "FROM", "CC", "SUBJECT", "ENVELOPE_TO", "ENVELOPE_FROM"
+    #   resp.filters.include[0].string_expression.evaluate.attribute #=> String, one of "TO", "FROM", "CC", "SUBJECT", "MESSAGE_ID", "IN_REPLY_TO", "REFERENCES", "REPLY_TO", "ENVELOPE_TO", "ENVELOPE_FROM"
     #   resp.filters.include[0].string_expression.operator #=> String, one of "CONTAINS"
     #   resp.filters.include[0].string_expression.values #=> Array
     #   resp.filters.include[0].string_expression.values[0] #=> String
     #   resp.filters.include[0].boolean_expression.evaluate.attribute #=> String, one of "HAS_ATTACHMENTS"
     #   resp.filters.include[0].boolean_expression.operator #=> String, one of "IS_TRUE", "IS_FALSE"
     #   resp.filters.unless #=> Array
-    #   resp.filters.unless[0].string_expression.evaluate.attribute #=> String, one of "TO", "FROM", "CC", "SUBJECT", "ENVELOPE_TO", "ENVELOPE_FROM"
+    #   resp.filters.unless[0].string_expression.evaluate.attribute #=> String, one of "TO", "FROM", "CC", "SUBJECT", "MESSAGE_ID", "IN_REPLY_TO", "REFERENCES", "REPLY_TO", "ENVELOPE_TO", "ENVELOPE_FROM"
     #   resp.filters.unless[0].string_expression.operator #=> String, one of "CONTAINS"
     #   resp.filters.unless[0].string_expression.values #=> Array
     #   resp.filters.unless[0].string_expression.values[0] #=> String
@@ -2003,6 +2030,10 @@ module Aws::MailManager
     #   resp.rows[0].received_headers #=> Array
     #   resp.rows[0].received_headers[0] #=> String
     #   resp.rows[0].in_reply_to #=> String
+    #   resp.rows[0].reply_to #=> Array
+    #   resp.rows[0].reply_to[0] #=> String
+    #   resp.rows[0].references #=> Array
+    #   resp.rows[0].references[0] #=> String
     #   resp.rows[0].x_mailer #=> String
     #   resp.rows[0].x_original_mailer #=> String
     #   resp.rows[0].x_priority #=> String
@@ -2335,6 +2366,16 @@ module Aws::MailManager
     #   resp.rules[0].actions[0].invoke_lambda.invocation_type #=> String, one of "EVENT", "REQUEST_RESPONSE"
     #   resp.rules[0].actions[0].invoke_lambda.role_arn #=> String
     #   resp.rules[0].actions[0].invoke_lambda.retry_time_minutes #=> Integer
+    #   resp.rules[0].actions[0].reply.action_failure_policy #=> String, one of "CONTINUE", "DROP"
+    #   resp.rules[0].actions[0].reply.role_arn #=> String
+    #   resp.rules[0].actions[0].reply.engine.lambda.function_arn #=> String
+    #   resp.rules[0].actions[0].reply.engine.agent_core_runtime.agent_runtime_arn #=> String
+    #   resp.rules[0].actions[0].reply.engine.agent_core_runtime.runtime_qualifier #=> String
+    #   resp.rules[0].actions[0].reply.engine.agent_core_harness.agent_harness_arn #=> String
+    #   resp.rules[0].actions[0].reply.engine.agent_core_harness.harness_qualifier #=> String
+    #   resp.rules[0].actions[0].reply.from_email_address #=> String
+    #   resp.rules[0].actions[0].reply.retry_time_minutes #=> Integer
+    #   resp.rules[0].actions[0].reply.configuration_set_name #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/GetRuleSet AWS API Documentation
     #
@@ -2804,7 +2845,9 @@ module Aws::MailManager
     #         a_record: "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com", 
     #         ingress_point_id: "inp-12345", 
     #         ingress_point_name: "ingressPointName", 
+    #         rule_set_id: "rs-12345", 
     #         status: "ACTIVE", 
+    #         traffic_policy_id: "tp-12345", 
     #         type: "OPEN", 
     #       }, 
     #     ], 
@@ -2823,7 +2866,9 @@ module Aws::MailManager
     #         a_record: "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com", 
     #         ingress_point_id: "inp-12345", 
     #         ingress_point_name: "ingressPointName", 
+    #         rule_set_id: "rs-12345", 
     #         status: "ACTIVE", 
+    #         traffic_policy_id: "tp-12345", 
     #         type: "OPEN", 
     #       }, 
     #     ], 
@@ -2842,7 +2887,9 @@ module Aws::MailManager
     #         a_record: "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com", 
     #         ingress_point_id: "inp-12345", 
     #         ingress_point_name: "ingressPointName", 
+    #         rule_set_id: "rs-12345", 
     #         status: "ACTIVE", 
+    #         traffic_policy_id: "tp-12345", 
     #         type: "OPEN", 
     #       }, 
     #     ], 
@@ -2863,6 +2910,8 @@ module Aws::MailManager
     #   resp.ingress_points[0].status #=> String, one of "PROVISIONING", "DEPROVISIONING", "UPDATING", "ACTIVE", "CLOSED", "FAILED", "ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST"
     #   resp.ingress_points[0].type #=> String, one of "OPEN", "AUTH", "MTLS"
     #   resp.ingress_points[0].a_record #=> String
+    #   resp.ingress_points[0].rule_set_id #=> String
+    #   resp.ingress_points[0].traffic_policy_id #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/ListIngressPoints AWS API Documentation
@@ -2968,6 +3017,13 @@ module Aws::MailManager
 
     # List rule sets for this account.
     #
+    # @option params [Hash<String,String>] :filter
+    #   The filters to apply to the list. Each key is a filter name and each
+    #   value is a filter value. The only supported key is
+    #   `CONTAINS_ACTION_TYPE`. For example, the key `CONTAINS_ACTION_TYPE`
+    #   with the value `REPLY` returns only the rule sets that contain at
+    #   least one Reply action.
+    #
     # @option params [String] :next_token
     #   If you received a pagination token from a previous call to this API,
     #   you can provide it here to continue paginating through the next page
@@ -2987,6 +3043,9 @@ module Aws::MailManager
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_rule_sets({
+    #     filter: {
+    #       "CONTAINS_ACTION_TYPE" => "RuleSetFilterValue",
+    #     },
     #     next_token: "PaginationToken",
     #     page_size: 1,
     #   })
@@ -3216,7 +3275,7 @@ module Aws::MailManager
     #         {
     #           string_expression: {
     #             evaluate: { # required
-    #               attribute: "TO", # accepts TO, FROM, CC, SUBJECT, ENVELOPE_TO, ENVELOPE_FROM
+    #               attribute: "TO", # accepts TO, FROM, CC, SUBJECT, MESSAGE_ID, IN_REPLY_TO, REFERENCES, REPLY_TO, ENVELOPE_TO, ENVELOPE_FROM
     #             },
     #             operator: "CONTAINS", # required, accepts CONTAINS
     #             values: ["StringValue"], # required
@@ -3233,7 +3292,7 @@ module Aws::MailManager
     #         {
     #           string_expression: {
     #             evaluate: { # required
-    #               attribute: "TO", # accepts TO, FROM, CC, SUBJECT, ENVELOPE_TO, ENVELOPE_FROM
+    #               attribute: "TO", # accepts TO, FROM, CC, SUBJECT, MESSAGE_ID, IN_REPLY_TO, REFERENCES, REPLY_TO, ENVELOPE_TO, ENVELOPE_FROM
     #             },
     #             operator: "CONTAINS", # required, accepts CONTAINS
     #             values: ["StringValue"], # required
@@ -3301,7 +3360,7 @@ module Aws::MailManager
     #         {
     #           string_expression: {
     #             evaluate: { # required
-    #               attribute: "TO", # accepts TO, FROM, CC, SUBJECT, ENVELOPE_TO, ENVELOPE_FROM
+    #               attribute: "TO", # accepts TO, FROM, CC, SUBJECT, MESSAGE_ID, IN_REPLY_TO, REFERENCES, REPLY_TO, ENVELOPE_TO, ENVELOPE_FROM
     #             },
     #             operator: "CONTAINS", # required, accepts CONTAINS
     #             values: ["StringValue"], # required
@@ -3318,7 +3377,7 @@ module Aws::MailManager
     #         {
     #           string_expression: {
     #             evaluate: { # required
-    #               attribute: "TO", # accepts TO, FROM, CC, SUBJECT, ENVELOPE_TO, ENVELOPE_FROM
+    #               attribute: "TO", # accepts TO, FROM, CC, SUBJECT, MESSAGE_ID, IN_REPLY_TO, REFERENCES, REPLY_TO, ENVELOPE_TO, ENVELOPE_FROM
     #             },
     #             operator: "CONTAINS", # required, accepts CONTAINS
     #             values: ["StringValue"], # required
@@ -3869,6 +3928,26 @@ module Aws::MailManager
     #               role_arn: "IamRoleArn", # required
     #               retry_time_minutes: 1,
     #             },
+    #             reply: {
+    #               action_failure_policy: "CONTINUE", # accepts CONTINUE, DROP
+    #               role_arn: "IamRoleArn", # required
+    #               engine: { # required
+    #                 lambda: {
+    #                   function_arn: "LambdaFunctionArn", # required
+    #                 },
+    #                 agent_core_runtime: {
+    #                   agent_runtime_arn: "AgentRuntimeArn", # required
+    #                   runtime_qualifier: "AgentRuntimeQualifier",
+    #                 },
+    #                 agent_core_harness: {
+    #                   agent_harness_arn: "AgentHarnessArn", # required
+    #                   harness_qualifier: "AgentHarnessQualifier",
+    #                 },
+    #               },
+    #               from_email_address: "ReplyFromEmailAddress", # required
+    #               retry_time_minutes: 1,
+    #               configuration_set_name: "ConfigurationSetName",
+    #             },
     #           },
     #         ],
     #       },
@@ -4048,7 +4127,7 @@ module Aws::MailManager
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-mailmanager'
-      context[:gem_version] = '1.62.0'
+      context[:gem_version] = '1.63.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -65,7 +65,8 @@ module Aws::HealthLake
       include Aws::Structure
     end
 
-    # The backup configuration for the data store.
+    # The backup configuration for the data store. Backup is in preview and
+    # is available only to allowlisted accounts.
     #
     # @!attribute [rw] status
     #   The backup status of the data store.
@@ -109,7 +110,8 @@ module Aws::HealthLake
       include Aws::Structure
     end
 
-    # Configuration for continuous backup (point-in-time) restore.
+    # Configuration for continuous backup (point-in-time) restore. Restore
+    # is in preview and is available only to allowlisted accounts.
     #
     # @!attribute [rw] restore_point_time
     #   The point in time to restore the data store to, specified as a UTC
@@ -316,7 +318,8 @@ module Aws::HealthLake
     #   @return [Types::ProfileConfiguration]
     #
     # @!attribute [rw] backup_configuration
-    #   The backup configuration for the data store.
+    #   The backup configuration for the data store. Backup is in preview
+    #   and is available only to allowlisted accounts.
     #   @return [Types::BackupConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/healthlake-2017-07-01/CreateFHIRDatastoreRequest AWS API Documentation
@@ -478,7 +481,8 @@ module Aws::HealthLake
       include Aws::Structure
     end
 
-    # The backup status information for the data store.
+    # The backup status information for the data store. Backup is in preview
+    # and is available only to allowlisted accounts.
     #
     # @!attribute [rw] configuration
     #   The backup configuration for the data store.
@@ -607,7 +611,8 @@ module Aws::HealthLake
     #   @return [Types::ProfileConfiguration]
     #
     # @!attribute [rw] backup_status_info
-    #   The backup status information for the data store.
+    #   The backup status information for the data store. Backup is in
+    #   preview and is available only to allowlisted accounts.
     #   @return [Types::DatastoreBackupStatus]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/healthlake-2017-07-01/DatastoreProperties AWS API Documentation
@@ -1924,7 +1929,8 @@ module Aws::HealthLake
       include Aws::Structure
     end
 
-    # Specifies the type and parameters for the restore operation.
+    # Specifies the type and parameters for the restore operation. Restore
+    # is in preview and is available only to allowlisted accounts.
     #
     # @note RestoreConfiguration is a union - when making an API calls you must set exactly one of the members.
     #
@@ -2736,7 +2742,8 @@ module Aws::HealthLake
     #   @return [Types::IdentityProviderConfiguration]
     #
     # @!attribute [rw] backup_configuration
-    #   The backup configuration for the data store.
+    #   The backup configuration for the data store. Backup is in preview
+    #   and is available only to allowlisted accounts.
     #   @return [Types::BackupConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/healthlake-2017-07-01/UpdateFHIRDatastoreRequest AWS API Documentation

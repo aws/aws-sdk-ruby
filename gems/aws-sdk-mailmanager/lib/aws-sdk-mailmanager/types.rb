@@ -158,6 +158,48 @@ module Aws::MailManager
       include Aws::Structure
     end
 
+    # The Amazon Bedrock AgentCore harness that generates the reply.
+    #
+    # @!attribute [rw] agent_harness_arn
+    #   The Amazon Resource Name (ARN) of the AgentCore harness that
+    #   generates the reply.
+    #   @return [String]
+    #
+    # @!attribute [rw] harness_qualifier
+    #   The name of the AgentCore harness endpoint. AgentCore uses `DEFAULT`
+    #   when you omit this value.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/AgentCoreHarnessReplyEngine AWS API Documentation
+    #
+    class AgentCoreHarnessReplyEngine < Struct.new(
+      :agent_harness_arn,
+      :harness_qualifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The Amazon Bedrock AgentCore Runtime that generates the reply.
+    #
+    # @!attribute [rw] agent_runtime_arn
+    #   The Amazon Resource Name (ARN) of the AgentCore Runtime that
+    #   generates the reply.
+    #   @return [String]
+    #
+    # @!attribute [rw] runtime_qualifier
+    #   The name of the AgentCore Runtime endpoint. AgentCore uses `DEFAULT`
+    #   when you omit this value.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/AgentCoreRuntimeReplyEngine AWS API Documentation
+    #
+    class AgentCoreRuntimeReplyEngine < Struct.new(
+      :agent_runtime_arn,
+      :runtime_qualifier)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The result of an analysis can be used in conditions to trigger
     # actions. Analyses can inspect the email content and report a certain
     # aspect of the email.
@@ -327,6 +369,35 @@ module Aws::MailManager
       include Aws::Structure
     end
 
+    # Contains the archived messages that belong to one conversation in one
+    # archive, along with status information about completeness.
+    #
+    # @!attribute [rw] status
+    #   Specifies whether `Messages` holds every archived message of the
+    #   conversation. Valid values:
+    #
+    #   * `COMPLETE` – `Messages` holds every archived message of the
+    #     conversation.
+    #
+    #   * `TRUNCATED` – The conversation has more archived messages than
+    #     `Messages` holds.
+    #   @return [String]
+    #
+    # @!attribute [rw] messages
+    #   The entries of the thread, ordered by `ReceivedTimestamp` and then
+    #   by `ArchivedMessageId`. When `Status` is `TRUNCATED`, this list
+    #   holds at most 100 consecutive entries around the requested message.
+    #   @return [Array<Types::ArchiveThreadMessage>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/ArchiveMessageThread AWS API Documentation
+    #
+    class ArchiveMessageThread < Struct.new(
+      :status,
+      :messages)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The retention policy for an email archive that specifies how long
     # emails are kept before being automatically deleted.
     #
@@ -397,6 +468,50 @@ module Aws::MailManager
 
       class Attribute < ArchiveStringToEvaluate; end
       class Unknown < ArchiveStringToEvaluate; end
+    end
+
+    # Contains information about one archived message in a thread, including
+    # its identifier, timestamp, and link state.
+    #
+    # @!attribute [rw] archived_message_id
+    #   The archived message ID of the entry. You can use this ID with
+    #   `GetArchiveMessage` and `GetArchiveMessageContent`.
+    #   @return [String]
+    #
+    # @!attribute [rw] parent_archived_message_id
+    #   The archived message ID of the parent entry. This member is present
+    #   only when `LinkState` is `LINKED`. When the thread `Status` is
+    #   `TRUNCATED`, the parent can be outside `Messages`.
+    #   @return [String]
+    #
+    # @!attribute [rw] received_timestamp
+    #   The time that orders the entry in the thread.
+    #   @return [Time]
+    #
+    # @!attribute [rw] link_state
+    #   How the entry relates to its parent entry in the thread. This is a
+    #   logical parent-child relationship, not a hyperlink. Valid values:
+    #
+    #   * `ROOT` – The entry has no parent.
+    #
+    #   * `LINKED` – Exactly one entry of the thread is the parent.
+    #
+    #   * `UNLINKED` – The entry has a parent, but no entry of the thread is
+    #     that parent.
+    #
+    #   * `CONFLICT` – The entry has a parent, and more than one entry of
+    #     the thread matches it.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/ArchiveThreadMessage AWS API Documentation
+    #
+    class ArchiveThreadMessage < Struct.new(
+      :archived_message_id,
+      :parent_archived_message_id,
+      :received_timestamp,
+      :link_state)
+      SENSITIVE = []
+      include Aws::Structure
     end
 
     # The action to send a bounce response for the email. When executed,
@@ -1579,12 +1694,18 @@ module Aws::MailManager
     #   The SMTP envelope information of the email.
     #   @return [Types::Envelope]
     #
+    # @!attribute [rw] thread
+    #   The conversation of the message in this archive. This member is
+    #   absent when the message has no conversation.
+    #   @return [Types::ArchiveMessageThread]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/GetArchiveMessageResponse AWS API Documentation
     #
     class GetArchiveMessageResponse < Struct.new(
       :message_download_link,
       :metadata,
-      :envelope)
+      :envelope,
+      :thread)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2345,6 +2466,16 @@ module Aws::MailManager
     #   to Mail Manager.
     #   @return [String]
     #
+    # @!attribute [rw] rule_set_id
+    #   The identifier of the rule set resource associated with the ingress
+    #   endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] traffic_policy_id
+    #   The identifier of the traffic policy resource associated with the
+    #   ingress endpoint.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/IngressPoint AWS API Documentation
     #
     class IngressPoint < Struct.new(
@@ -2352,7 +2483,9 @@ module Aws::MailManager
       :ingress_point_id,
       :status,
       :type,
-      :a_record)
+      :a_record,
+      :rule_set_id,
+      :traffic_policy_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2589,6 +2722,20 @@ module Aws::MailManager
       :invocation_type,
       :role_arn,
       :retry_time_minutes)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The Amazon Web Services Lambda function that generates the reply.
+    #
+    # @!attribute [rw] function_arn
+    #   The Amazon Resource Name (ARN) of the Lambda function to invoke.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/LambdaReplyEngine AWS API Documentation
+    #
+    class LambdaReplyEngine < Struct.new(
+      :function_arn)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3017,6 +3164,14 @@ module Aws::MailManager
       include Aws::Structure
     end
 
+    # @!attribute [rw] filter
+    #   The filters to apply to the list. Each key is a filter name and each
+    #   value is a filter value. The only supported key is
+    #   `CONTAINS_ACTION_TYPE`. For example, the key `CONTAINS_ACTION_TYPE`
+    #   with the value `REPLY` returns only the rule sets that contain at
+    #   least one Reply action.
+    #   @return [Hash<String,String>]
+    #
     # @!attribute [rw] next_token
     #   If you received a pagination token from a previous call to this API,
     #   you can provide it here to continue paginating through the next page
@@ -3031,6 +3186,7 @@ module Aws::MailManager
     # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/ListRuleSetsRequest AWS API Documentation
     #
     class ListRuleSetsRequest < Struct.new(
+      :filter,
       :next_token,
       :page_size)
       SENSITIVE = []
@@ -3506,6 +3662,99 @@ module Aws::MailManager
       include Aws::Structure
     end
 
+    # The action to reply to the sender of the email. When executed, this
+    # action sends the email to the engine that you specify. The engine
+    # generates the reply, or tells the action not to send a reply. The
+    # action sends the reply with Amazon SES.
+    #
+    # The action does not send a reply if the sender of the email is not
+    # authenticated, or if the email is an automatic message, such as a bulk
+    # or auto-submitted email.
+    #
+    # A rule can have one Reply action. A rule set can have up to 10 Reply
+    # actions.
+    #
+    # @!attribute [rw] action_failure_policy
+    #   A policy that states what to do in the case of failure. The action
+    #   will fail if there are configuration errors. For example, the engine
+    #   no longer exists.
+    #   @return [String]
+    #
+    # @!attribute [rw] role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role to use to invoke the
+    #   engine and to send the reply.
+    #   @return [String]
+    #
+    # @!attribute [rw] engine
+    #   The engine that generates the reply.
+    #   @return [Types::ReplyEngine]
+    #
+    # @!attribute [rw] from_email_address
+    #   The email address that the reply is sent from. You can include a
+    #   display name. For example, `Example Support <support@example.com>`.
+    #   The value can have a maximum of 998 characters and cannot contain
+    #   carriage returns or line feeds.
+    #   @return [String]
+    #
+    # @!attribute [rw] retry_time_minutes
+    #   The maximum time in minutes that the email processing can be retried
+    #   if the reply fails. The maximum value is 2160 minutes (36 hours).
+    #   @return [Integer]
+    #
+    # @!attribute [rw] configuration_set_name
+    #   The name of the Amazon SES configuration set to use when sending the
+    #   reply.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/ReplyAction AWS API Documentation
+    #
+    class ReplyAction < Struct.new(
+      :action_failure_policy,
+      :role_arn,
+      :engine,
+      :from_email_address,
+      :retry_time_minutes,
+      :configuration_set_name)
+      SENSITIVE = [:from_email_address]
+      include Aws::Structure
+    end
+
+    # The engine that generates the reply. You must specify exactly one
+    # member.
+    #
+    # @note ReplyEngine is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note ReplyEngine is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ReplyEngine corresponding to the set member.
+    #
+    # @!attribute [rw] lambda
+    #   An Amazon Web Services Lambda function that generates the reply.
+    #   @return [Types::LambdaReplyEngine]
+    #
+    # @!attribute [rw] agent_core_runtime
+    #   An Amazon Bedrock AgentCore Runtime that generates the reply.
+    #   @return [Types::AgentCoreRuntimeReplyEngine]
+    #
+    # @!attribute [rw] agent_core_harness
+    #   An Amazon Bedrock AgentCore harness that generates the reply.
+    #   @return [Types::AgentCoreHarnessReplyEngine]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/ReplyEngine AWS API Documentation
+    #
+    class ReplyEngine < Struct.new(
+      :lambda,
+      :agent_core_runtime,
+      :agent_core_harness,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class Lambda < ReplyEngine; end
+      class AgentCoreRuntime < ReplyEngine; end
+      class AgentCoreHarness < ReplyEngine; end
+      class Unknown < ReplyEngine; end
+    end
+
     # Occurs when a requested resource is not found.
     #
     # @!attribute [rw] message
@@ -3565,6 +3814,16 @@ module Aws::MailManager
     #   The email message ID this is a reply to.
     #   @return [String]
     #
+    # @!attribute [rw] reply_to
+    #   The email addresses in the Reply-To header. The list has at most 100
+    #   entries.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] references
+    #   The message IDs in the References header. The list has at most 100
+    #   entries.
+    #   @return [Array<String>]
+    #
     # @!attribute [rw] x_mailer
     #   The user agent that sent the email.
     #   @return [String]
@@ -3618,6 +3877,8 @@ module Aws::MailManager
       :has_attachments,
       :received_headers,
       :in_reply_to,
+      :reply_to,
+      :references,
       :x_mailer,
       :x_original_mailer,
       :x_priority,
@@ -3633,10 +3894,12 @@ module Aws::MailManager
     # A rule contains conditions, "unless conditions" and actions. For
     # each envelope recipient of an email, if all conditions match and none
     # of the "unless conditions" match, then all of the actions are
-    # executed sequentially. If no conditions are provided, the rule always
-    # applies and the actions are implicitly executed. If only "unless
-    # conditions" are provided, the rule applies if the email does not
-    # match the evaluation of the "unless conditions".
+    # executed sequentially. Conditions on `TO` or `CC` check the message
+    # headers, which are the same for every recipient; use `RECIPIENT` to
+    # evaluate each recipient separately. If no conditions are provided, the
+    # rule always applies and the actions are implicitly executed. If only
+    # "unless conditions" are provided, the rule applies if the email does
+    # not match the evaluation of the "unless conditions".
     #
     # @!attribute [rw] name
     #   The user-friendly name of the rule.
@@ -3730,6 +3993,12 @@ module Aws::MailManager
     #   process the email.
     #   @return [Types::InvokeLambdaAction]
     #
+    # @!attribute [rw] reply
+    #   This action sends a reply to the sender of the email. An engine that
+    #   you specify generates the reply. The engine is an Amazon Web
+    #   Services Lambda function or an Amazon Bedrock AgentCore Runtime.
+    #   @return [Types::ReplyAction]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/RuleAction AWS API Documentation
     #
     class RuleAction < Struct.new(
@@ -3745,6 +4014,7 @@ module Aws::MailManager
       :publish_to_sns,
       :bounce,
       :invoke_lambda,
+      :reply,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -3762,6 +4032,7 @@ module Aws::MailManager
       class PublishToSns < RuleAction; end
       class Bounce < RuleAction; end
       class InvokeLambda < RuleAction; end
+      class Reply < RuleAction; end
       class Unknown < RuleAction; end
     end
 
@@ -3964,7 +4235,10 @@ module Aws::MailManager
     #
     # @!attribute [rw] attribute
     #   The email attribute that needs to be evaluated against the address
-    #   list.
+    #   list. `RECIPIENT` checks each envelope recipient separately. `TO`
+    #   and `CC` check the message headers, which are the same for every
+    #   recipient, so the condition is true for all recipients if any header
+    #   address is on the address list.
     #   @return [String]
     #
     # @!attribute [rw] address_lists
@@ -4921,10 +5195,28 @@ module Aws::MailManager
     # @!attribute [rw] message
     #   @return [String]
     #
+    # @!attribute [rw] reason
+    #   The reason that the validation failed. This field is present only
+    #   when the failure has a specific reason. Valid values:
+    #
+    #   * `SECRET_NOT_FOUND` – The secret with the specified Amazon Resource
+    #     Name (ARN) does not exist, or it is in a different Region.
+    #
+    #   * `CANNOT_ACCESS_SECRET` – The resource policy of the secret does
+    #     not allow access to the secret.
+    #
+    #   * `CANNOT_DECRYPT_SECRET` – The KMS key of the secret cannot decrypt
+    #     the secret.
+    #
+    #   * `SECRET_HAS_INCORRECT_FORMAT` – The content of the secret is in a
+    #     format that Amazon SES does not understand.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mailmanager-2023-10-17/ValidationException AWS API Documentation
     #
     class ValidationException < Struct.new(
-      :message)
+      :message,
+      :reason)
       SENSITIVE = []
       include Aws::Structure
     end

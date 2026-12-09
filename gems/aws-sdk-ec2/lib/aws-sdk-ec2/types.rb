@@ -29671,6 +29671,10 @@ module Aws::EC2
     #     recommend that you use the **Owner** request parameter instead of
     #     this filter.
     #
+    #   * `owner-organization-path` - The organization path of the owning
+    #     account, in the format of the `aws:PrincipalOrgPaths` condition
+    #     key (for example, `o-123/r-xxx/ou-def/ou-abc/`).
+    #
     #   * `platform` - The platform. The only supported value is `windows`.
     #
     #   * `product-code` - The product code.
@@ -30608,6 +30612,18 @@ module Aws::EC2
     #   * `application-status.status` - The application status of the
     #     instance (`ok` \| `impaired` \| `initializing` \|
     #     `insufficient-data` \| `not-applicable`).
+    #
+    #   * `performance-status.status` - The performance status of the
+    #     instance (`ok` \| `impaired` \| `initializing` \|
+    #     `insufficient-data` \| `not-applicable`).
+    #
+    #   * `performance-status.impaired-since` - The date and time when the
+    #     performance status became impaired (for example,
+    #     `2014-09-15T17:15:20.000Z`).
+    #
+    #   * `performance-status.remediation` - The recommended action to
+    #     remediate the impaired instance, if one is available (for example,
+    #     `reboot`).
     #   @return [Array<Types::Filter>]
     #
     # @!attribute [rw] include_all_instances
@@ -42455,6 +42471,68 @@ module Aws::EC2
       include Aws::Structure
     end
 
+    # @!attribute [rw] feature
+    #   The feature to disable, for example
+    #   `image-organization-path-stamping`.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsFeatureRequest AWS API Documentation
+    #
+    class DisableAwsOrganizationsFeatureRequest < Struct.new(
+      :feature,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] return
+    #   Returns `true` if the request succeeds; otherwise, it returns an
+    #   error.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsFeatureResult AWS API Documentation
+    #
+    class DisableAwsOrganizationsFeatureResult < Struct.new(
+      :return)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsManagementRequest AWS API Documentation
+    #
+    class DisableAwsOrganizationsManagementRequest < Struct.new(
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] return
+    #   Returns `true` if the request succeeds; otherwise, it returns an
+    #   error.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsManagementResult AWS API Documentation
+    #
+    class DisableAwsOrganizationsManagementResult < Struct.new(
+      :return)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] dry_run
     #   Checks whether you have the required permissions for the action,
     #   without actually making the request, and provides an error response.
@@ -44876,8 +44954,7 @@ module Aws::EC2
     #   @return [Integer]
     #
     # @!attribute [rw] multi_availability_zone_configuration
-    #   The Multi-Availability Zone configuration of the volume. Returned
-    #   only for Multi-Availability Zone volumes.
+    #   Reserved for future use.
     #   @return [Types::MultiAvailabilityZoneVolumeConfiguration]
     #
     # @!attribute [rw] trim_state
@@ -45665,6 +45742,80 @@ module Aws::EC2
     #
     class EnableAwsNetworkPerformanceMetricSubscriptionResult < Struct.new(
       :output)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] feature
+    #   The feature to enable, for example
+    #   `image-organization-path-stamping`.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsFeatureRequest AWS API Documentation
+    #
+    class EnableAwsOrganizationsFeatureRequest < Struct.new(
+      :feature,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] return
+    #   Returns `true` if the request succeeds; otherwise, it returns an
+    #   error.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsFeatureResult AWS API Documentation
+    #
+    class EnableAwsOrganizationsFeatureResult < Struct.new(
+      :return)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] features
+    #   The features to enable in the specified Amazon Web Services Region
+    #   when you turn on the integration. Features that you pass here need
+    #   no further enablement in that Region. To enable a feature later in
+    #   the same Region, use [EnableAwsOrganizationsFeature][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsFeature.html
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsManagementRequest AWS API Documentation
+    #
+    class EnableAwsOrganizationsManagementRequest < Struct.new(
+      :dry_run,
+      :features)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] return
+    #   Returns `true` if the request succeeds; otherwise, it returns an
+    #   error.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsManagementResult AWS API Documentation
+    #
+    class EnableAwsOrganizationsManagementResult < Struct.new(
+      :return)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -50290,6 +50441,45 @@ module Aws::EC2
     class GetAwsNetworkPerformanceDataResult < Struct.new(
       :data_responses,
       :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] feature
+    #   The feature to check, for example
+    #   `image-organization-path-stamping`.
+    #   @return [String]
+    #
+    # @!attribute [rw] dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/GetAwsOrganizationsFeatureStateRequest AWS API Documentation
+    #
+    class GetAwsOrganizationsFeatureStateRequest < Struct.new(
+      :feature,
+      :dry_run)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] feature
+    #   The feature whose state is returned.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The state of the feature in the specified Amazon Web Services
+    #   Region.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/GetAwsOrganizationsFeatureStateResult AWS API Documentation
+    #
+    class GetAwsOrganizationsFeatureStateResult < Struct.new(
+      :feature,
+      :state)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -55861,6 +56051,25 @@ module Aws::EC2
     #   instance types are compatible with this image.
     #   @return [Types::InstanceTypeSpecification]
     #
+    # @!attribute [rw] owner_organization_paths
+    #   The organization path of the account that owns the AMI, as it was
+    #   when the AMI was created, in the format of the
+    #   `aws:PrincipalOrgPaths` condition key. When present, the list
+    #   contains one path. Amazon EC2 records the path when the owning
+    #   account creates the AMI, if the account's organization has image
+    #   organization path stamping enabled in that Amazon Web Services
+    #   Region. The path doesn't change if the account later moves to
+    #   another organizational unit or organization, and Amazon EC2 doesn't
+    #   add it to AMIs that already exist.
+    #
+    #   For more information, see [Organization path on AMIs][1] in the
+    #   *Amazon EC2 User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html
+    #   @return [Array<Types::OwnerOrganizationPath>]
+    #
     # @!attribute [rw] image_id
     #   The ID of the AMI.
     #   @return [String]
@@ -55947,6 +56156,7 @@ module Aws::EC2
       :image_watermarks,
       :scan_results,
       :instance_type_specification,
+      :owner_organization_paths,
       :image_id,
       :image_location,
       :state,
@@ -56139,9 +56349,21 @@ module Aws::EC2
     #   * 12-digit account ID: Allow AMIs created by this account. One or
     #     more account IDs can be specified.
     #
+    #   * Organization path: Allow AMIs whose owning account is in the
+    #     specified organization or organizational unit (OU). Use the format
+    #     of the `aws:PrincipalOrgPaths` condition key, for example
+    #     `o-123/*` for an organization or `o-123/r-xxx/ou-def/` for an OU.
+    #     An AMI matches only if it has an organization path. For more
+    #     information, see [Allow AMIs by organization path][1] in the
+    #     *Amazon EC2 User Guide*.
+    #
     #   * `none`: Allow AMIs created by your own account only.
     #
     #   Maximum: 200 values
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis
     #   @return [Array<String>]
     #
     # @!attribute [rw] marketplace_product_codes
@@ -56256,10 +56478,22 @@ module Aws::EC2
     #   * 12-digit account ID: Allow AMIs created by the specified accounts.
     #     One or more account IDs can be specified.
     #
+    #   * Organization path: Allow AMIs whose owning account is in the
+    #     specified organization or organizational unit (OU). Use the format
+    #     of the `aws:PrincipalOrgPaths` condition key, for example
+    #     `o-123/*` for an organization or `o-123/r-xxx/ou-def/` for an OU.
+    #     An AMI matches only if it has an organization path. For more
+    #     information, see [Allow AMIs by organization path][1] in the
+    #     *Amazon EC2 User Guide*.
+    #
     #   * `none`: Allow AMIs created by your own account only. When `none`
     #     is specified, no other values can be specified.
     #
     #   Maximum: 200 values
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis
     #   @return [Array<String>]
     #
     # @!attribute [rw] marketplace_product_codes
@@ -77148,10 +77382,11 @@ module Aws::EC2
     #
     #   * `active`: The firewall inspects traffic for the VPC.
     #
-    #   * `disabling`: AWS is removing the firewall from the VPC.
+    #   * `disabling`: Amazon Web Services is removing the firewall from the
+    #     VPC.
     #
-    #   * `pending`: AWS is setting up the firewall for the VPC. The
-    #     firewall might not inspect traffic yet.
+    #   * `pending`: Amazon Web Services is setting up the firewall for the
+    #     VPC. The firewall might not inspect traffic yet.
     #   @return [String]
     #
     # @!attribute [rw] firewall_mode
@@ -78508,6 +78743,24 @@ module Aws::EC2
       :local_gateway_virtual_interface_ids,
       :service_link_virtual_interface_ids,
       :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The organization path of the account that owns an AMI, as it was when
+    # the AMI was created.
+    #
+    # @!attribute [rw] path
+    #   The organization path, in the format of the `aws:PrincipalOrgPaths`
+    #   condition key. The path starts with the organization ID and the root
+    #   ID, followed by the organizational units (OUs) from the root down to
+    #   the account's parent, for example `o-123/r-xxx/ou-def/ou-abc/`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/OwnerOrganizationPath AWS API Documentation
+    #
+    class OwnerOrganizationPath < Struct.new(
+      :path)
       SENSITIVE = []
       include Aws::Structure
     end

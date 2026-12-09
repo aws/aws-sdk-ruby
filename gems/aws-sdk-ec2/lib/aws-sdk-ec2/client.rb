@@ -35670,6 +35670,10 @@ module Aws::EC2
     #     recommend that you use the **Owner** request parameter instead of
     #     this filter.
     #
+    #   * `owner-organization-path` - The organization path of the owning
+    #     account, in the format of the `aws:PrincipalOrgPaths` condition key
+    #     (for example, `o-123/r-xxx/ou-def/ou-abc/`).
+    #
     #   * `platform` - The platform. The only supported value is `windows`.
     #
     #   * `product-code` - The product code.
@@ -35909,6 +35913,8 @@ module Aws::EC2
     #   resp.images[0].instance_type_specification.supported_instance_types[0].instance_type #=> String
     #   resp.images[0].instance_type_specification.unsupported_instance_types #=> Array
     #   resp.images[0].instance_type_specification.unsupported_instance_types[0].instance_type #=> String
+    #   resp.images[0].owner_organization_paths #=> Array
+    #   resp.images[0].owner_organization_paths[0].path #=> String
     #   resp.images[0].image_id #=> String
     #   resp.images[0].image_location #=> String
     #   resp.images[0].state #=> String, one of "pending", "available", "invalid", "deregistered", "transient", "failed", "error", "disabled"
@@ -37025,6 +37031,13 @@ module Aws::EC2
     #   health status for instances, indicating whether applications running
     #   on the instance are functioning properly.
     #
+    # * **Performance status checks** - Amazon EC2 monitors for hardware
+    #   issues that affect the performance of accelerated computing
+    #   instances without making the instance unreachable. Performance
+    #   status checks run only on supported accelerated instance types. For
+    #   more information, see [Status checks for your instances][1] in the
+    #   *Amazon EC2 User Guide*.
+    #
     # * **Scheduled events** - Amazon EC2 can schedule events (such as
     #   reboot, stop, or terminate) for your instances related to hardware
     #   issues, software updates, or system maintenance. For more
@@ -37156,6 +37169,18 @@ module Aws::EC2
     #   * `application-status.status` - The application status of the instance
     #     (`ok` \| `impaired` \| `initializing` \| `insufficient-data` \|
     #     `not-applicable`).
+    #
+    #   * `performance-status.status` - The performance status of the instance
+    #     (`ok` \| `impaired` \| `initializing` \| `insufficient-data` \|
+    #     `not-applicable`).
+    #
+    #   * `performance-status.impaired-since` - The date and time when the
+    #     performance status became impaired (for example,
+    #     `2014-09-15T17:15:20.000Z`).
+    #
+    #   * `performance-status.remediation` - The recommended action to
+    #     remediate the impaired instance, if one is available (for example,
+    #     `reboot`).
     #
     # @option params [Boolean] :include_all_instances
     #   When `true`, includes the health status for all instances. When
@@ -56462,6 +56487,131 @@ module Aws::EC2
       req.send_request(options)
     end
 
+    # Disables the specified feature of the Amazon EC2 integration with
+    # Amazon Web Services Organizations for your organization in the
+    # specified Amazon Web Services Region. Call this operation from the
+    # management account or the delegated administrator for Amazon EC2.
+    #
+    # Disabling image organization path stamping stops Amazon EC2 from
+    # recording the organization path on new AMIs. AMIs that already have an
+    # organization path keep it.
+    #
+    # For more information, see [Manage image organization path stamping][1]
+    # in the *Amazon EC2 User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features
+    #
+    # @option params [required, String] :feature
+    #   The feature to disable, for example
+    #   `image-organization-path-stamping`.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #
+    # @return [Types::DisableAwsOrganizationsFeatureResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DisableAwsOrganizationsFeatureResult#return #return} => Boolean
+    #
+    #
+    # @example Example: To disable a feature of the EC2 integration with AWS Organizations
+    #
+    #   # This example disables image organization path stamping for the organization in the current Region.
+    #
+    #   resp = client.disable_aws_organizations_feature({
+    #     feature: "image-organization-path-stamping", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     return: true, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disable_aws_organizations_feature({
+    #     feature: "image-organization-path-stamping", # required, accepts image-organization-path-stamping
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.return #=> Boolean
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsFeature AWS API Documentation
+    #
+    # @overload disable_aws_organizations_feature(params = {})
+    # @param [Hash] params ({})
+    def disable_aws_organizations_feature(params = {}, options = {})
+      req = build_request(:disable_aws_organizations_feature, params)
+      req.send_request(options)
+    end
+
+    # Disables the Amazon EC2 integration with Amazon Web Services
+    # Organizations for your organization in the specified Amazon Web
+    # Services Region. Call this operation from the management account. You
+    # must first disable every feature of the integration with
+    # [DisableAwsOrganizationsFeature][1]. While any feature is enabled,
+    # this operation returns `OperationNotPermitted`.
+    #
+    # After you turn off the integration, Amazon EC2 no longer reads your
+    # organization's structure in that Region. AMIs that already have an
+    # organization path keep it.
+    #
+    # For more information, see [Turn off the integration][2] in the *Amazon
+    # EC2 User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisableAwsOrganizationsFeature.html
+    # [2]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-disable
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #
+    # @return [Types::DisableAwsOrganizationsManagementResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DisableAwsOrganizationsManagementResult#return #return} => Boolean
+    #
+    #
+    # @example Example: To turn off the EC2 integration with AWS Organizations
+    #
+    #   # This example turns off the Amazon EC2 integration with AWS Organizations for the organization.
+    #
+    #   resp = client.disable_aws_organizations_management({
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     return: true, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.disable_aws_organizations_management({
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.return #=> Boolean
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/DisableAwsOrganizationsManagement AWS API Documentation
+    #
+    # @overload disable_aws_organizations_management(params = {})
+    # @param [Hash] params ({})
+    def disable_aws_organizations_management(params = {}, options = {})
+      req = build_request(:disable_aws_organizations_management, params)
+      req.send_request(options)
+    end
+
     # Disables EC2 Capacity Manager for your account. This stops data
     # ingestion and removes access to capacity analytics and optimization
     # recommendations. Previously collected data is retained but no new data
@@ -58769,6 +58919,150 @@ module Aws::EC2
       req.send_request(options)
     end
 
+    # Enables the specified feature of the Amazon EC2 integration with
+    # Amazon Web Services Organizations for your organization in the
+    # specified Amazon Web Services Region. Feature enablement is per
+    # Region, so enable the feature in each Region where you want it to
+    # apply. Call this operation from the management account or the
+    # delegated administrator for Amazon EC2. You must first turn on the
+    # integration with [EnableAwsOrganizationsManagement][1].
+    #
+    # After you enable image organization path stamping, you can see the
+    # organization path of the owning account on AMIs that accounts in your
+    # organization create in that Region.
+    #
+    # For more information, see [Manage image organization path stamping][2]
+    # in the *Amazon EC2 User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsManagement.html
+    # [2]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features
+    #
+    # @option params [required, String] :feature
+    #   The feature to enable, for example `image-organization-path-stamping`.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #
+    # @return [Types::EnableAwsOrganizationsFeatureResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::EnableAwsOrganizationsFeatureResult#return #return} => Boolean
+    #
+    #
+    # @example Example: To enable a feature of the EC2 integration with AWS Organizations
+    #
+    #   # This example enables image organization path stamping for the organization in the current Region.
+    #
+    #   resp = client.enable_aws_organizations_feature({
+    #     feature: "image-organization-path-stamping", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     return: true, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.enable_aws_organizations_feature({
+    #     feature: "image-organization-path-stamping", # required, accepts image-organization-path-stamping
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.return #=> Boolean
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsFeature AWS API Documentation
+    #
+    # @overload enable_aws_organizations_feature(params = {})
+    # @param [Hash] params ({})
+    def enable_aws_organizations_feature(params = {}, options = {})
+      req = build_request(:enable_aws_organizations_feature, params)
+      req.send_request(options)
+    end
+
+    # Enables the Amazon EC2 integration with Amazon Web Services
+    # Organizations for your organization in the specified Amazon Web
+    # Services Region. Call this operation from the management account,
+    # after you enable trusted access for the service principal
+    # `organizations.ec2.amazonaws.com` in Amazon Web Services
+    # Organizations.
+    #
+    # This operation creates the service-linked role
+    # `AWSServiceRoleForEC2Organizations` in the management account if it
+    # doesn't exist yet. No feature is enabled by default. To enable image
+    # organization path stamping in the same call, pass
+    # `image-organization-path-stamping` in the `Features` parameter.
+    #
+    # For more information, see [Set up the Amazon EC2 integration with
+    # Amazon Web Services Organizations][1] in the *Amazon EC2 User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #
+    # @option params [Array<String>] :features
+    #   The features to enable in the specified Amazon Web Services Region
+    #   when you turn on the integration. Features that you pass here need no
+    #   further enablement in that Region. To enable a feature later in the
+    #   same Region, use [EnableAwsOrganizationsFeature][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsFeature.html
+    #
+    # @return [Types::EnableAwsOrganizationsManagementResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::EnableAwsOrganizationsManagementResult#return #return} => Boolean
+    #
+    #
+    # @example Example: To turn on the EC2 integration with AWS Organizations and enable a feature
+    #
+    #   # This example turns on the Amazon EC2 integration with AWS Organizations and enables image organization path stamping in
+    #   # the current Region in the same call.
+    #
+    #   resp = client.enable_aws_organizations_management({
+    #     features: [
+    #       "image-organization-path-stamping", 
+    #     ], 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     return: true, 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.enable_aws_organizations_management({
+    #     dry_run: false,
+    #     features: ["image-organization-path-stamping"], # accepts image-organization-path-stamping
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.return #=> Boolean
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EnableAwsOrganizationsManagement AWS API Documentation
+    #
+    # @overload enable_aws_organizations_management(params = {})
+    # @param [Hash] params ({})
+    def enable_aws_organizations_management(params = {}, options = {})
+      req = build_request(:enable_aws_organizations_management, params)
+      req.send_request(options)
+    end
+
     # Enables EC2 Capacity Manager for your account. This starts data
     # ingestion for your EC2 capacity usage across On-Demand, Spot, and
     # Capacity Reservations. Initial data processing may take several hours
@@ -60658,6 +60952,68 @@ module Aws::EC2
     # @param [Hash] params ({})
     def get_aws_network_performance_data(params = {}, options = {})
       req = build_request(:get_aws_network_performance_data, params)
+      req.send_request(options)
+    end
+
+    # Gets the state of the specified feature of the Amazon EC2 integration
+    # with Amazon Web Services Organizations for your organization in the
+    # specified Amazon Web Services Region. Call this operation from the
+    # management account or the delegated administrator for Amazon EC2.
+    #
+    # For more information, see [Manage image organization path stamping][1]
+    # in the *Amazon EC2 User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features
+    #
+    # @option params [required, String] :feature
+    #   The feature to check, for example `image-organization-path-stamping`.
+    #
+    # @option params [Boolean] :dry_run
+    #   Checks whether you have the required permissions for the action,
+    #   without actually making the request, and provides an error response.
+    #   If you have the required permissions, the error response is
+    #   `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+    #
+    # @return [Types::GetAwsOrganizationsFeatureStateResult] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetAwsOrganizationsFeatureStateResult#feature #feature} => String
+    #   * {Types::GetAwsOrganizationsFeatureStateResult#state #state} => String
+    #
+    #
+    # @example Example: To check the state of a feature of the EC2 integration with AWS Organizations
+    #
+    #   # This example checks whether image organization path stamping is enabled for the organization in the current Region.
+    #
+    #   resp = client.get_aws_organizations_feature_state({
+    #     feature: "image-organization-path-stamping", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     feature: "image-organization-path-stamping", 
+    #     state: "enabled", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_aws_organizations_feature_state({
+    #     feature: "image-organization-path-stamping", # required, accepts image-organization-path-stamping
+    #     dry_run: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.feature #=> String, one of "image-organization-path-stamping"
+    #   resp.state #=> String, one of "enabled", "disabled"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/GetAwsOrganizationsFeatureState AWS API Documentation
+    #
+    # @overload get_aws_organizations_feature_state(params = {})
+    # @param [Hash] params ({})
+    def get_aws_organizations_feature_state(params = {}, options = {})
+      req = build_request(:get_aws_organizations_feature_state, params)
       req.send_request(options)
     end
 
@@ -77002,7 +77358,7 @@ module Aws::EC2
     # registered to you and that you created an RPKI ROA to authorize Amazon
     # ASNs 16509 and 14618 to advertise the address range. For the Amazon
     # Web Services GovCloud (US) Regions, authorize only ASN 8987. For the
-    # Amazon Web Services European Sovereign Cloud, authorize ASNs 16509 and
+    # Amazon Web Services European Sovereign Cloud, authorize only ASN
     # 214101. For more information, see [Bring your own IP addresses
     # (BYOIP)][1] in the *Amazon EC2 User Guide*.
     #
@@ -85616,7 +85972,7 @@ module Aws::EC2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ec2'
-      context[:gem_version] = '1.677.0'
+      context[:gem_version] = '1.678.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

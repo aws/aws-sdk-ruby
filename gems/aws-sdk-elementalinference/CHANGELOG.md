@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.30.0 (2026-12-09)
+------------------
+
+* Feature - Adds soccer and ice hockey as supported sports for play-by-play event clipping and fixture search. DeleteFeedPolicy can now return ConflictException.
+
 1.29.0 (2026-12-04)
 ------------------
 

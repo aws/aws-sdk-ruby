@@ -675,6 +675,9 @@ module Aws
                              pipeline_name: ::String,
                              ?description: ::String,
                              ?environment_variables: Hash[::String, ::String],
+                             ?artifacts_persistence_configuration: {
+                               failed_execution_retention_in_hours: ::Integer
+                             },
                              computations: Array[
                                {
                                  compute_node_name: ::String,
@@ -900,6 +903,18 @@ module Aws
                              pipeline_name: ::String
                            ) -> _DeletePipelineResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeletePipelineResponseSuccess
+
+      interface _DeletePipelineExecutionArtifactsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeletePipelineExecutionArtifactsResponse]
+        def artifacts_persistence_status: () -> ("AVAILABLE" | "DELETING" | "DELETED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IoTSiteWise/Client.html#delete_pipeline_execution_artifacts-instance_method
+      def delete_pipeline_execution_artifacts: (
+                                                 workspace_name: ::String,
+                                                 pipeline_name: ::String,
+                                                 pipeline_execution_id: ::String
+                                               ) -> _DeletePipelineExecutionArtifactsResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeletePipelineExecutionArtifactsResponseSuccess
 
       interface _DeletePortalResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeletePortalResponse]
@@ -1346,6 +1361,7 @@ module Aws
         def pipeline_arn: () -> ::String
         def version: () -> ::String
         def environment_variables: () -> ::Hash[::String, ::String]
+        def artifacts_persistence_configuration: () -> Types::ArtifactsPersistenceConfiguration
         def computations: () -> ::Array[Types::ComputeNode]
         def status: () -> Types::ResourceStatus
         def created_at: () -> ::Time
@@ -1371,6 +1387,9 @@ module Aws
         def request_environment_variables: () -> Types::ExecutionEnvironmentVariables
         def request_mount_overrides: () -> Types::MountOverrides
         def execution_priority: () -> ::Integer
+        def artifacts_persistence_configuration: () -> Types::ArtifactsPersistenceConfiguration
+        def artifacts_persistence_status: () -> ("AVAILABLE" | "DELETING" | "DELETED")
+        def artifacts_persistence_expires_at: () -> ::Time
         def compute_node_execution_details: () -> ::Array[Types::ComputeNodeExecutionDetails]
         def next_token: () -> ::String
       end
@@ -2335,6 +2354,21 @@ module Aws
                                      ) -> _PutStorageConfigurationResponseSuccess
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutStorageConfigurationResponseSuccess
 
+      interface _RedrivePipelineExecutionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::RedrivePipelineExecutionResponse]
+        def pipeline_execution_id: () -> ::String
+        def compute_node_names: () -> ::Array[::String]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/IoTSiteWise/Client.html#redrive_pipeline_execution-instance_method
+      def redrive_pipeline_execution: (
+                                        workspace_name: ::String,
+                                        pipeline_name: ::String,
+                                        pipeline_execution_id: ::String,
+                                        ?compute_node_names: Array[::String],
+                                        ?client_token: ::String
+                                      ) -> _RedrivePipelineExecutionResponseSuccess
+                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _RedrivePipelineExecutionResponseSuccess
+
       interface _StartPipelineExecutionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::StartPipelineExecutionResponse]
         def pipeline_execution_id: () -> ::String
@@ -2353,6 +2387,9 @@ module Aws
                                           ]]
                                       },
                                       ?execution_priority: ::Integer,
+                                      ?execution_artifacts_persistence_configuration_overrides: {
+                                        failed_execution_retention_in_hours: ::Integer
+                                      },
                                       ?client_token: ::String
                                     ) -> _StartPipelineExecutionResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartPipelineExecutionResponseSuccess
@@ -2609,6 +2646,9 @@ module Aws
                              pipeline_name: ::String,
                              ?description: ::String,
                              ?environment_variables: Hash[::String, ::String],
+                             ?artifacts_persistence_configuration: {
+                               failed_execution_retention_in_hours: ::Integer
+                             },
                              ?computations: Array[
                                {
                                  compute_node_name: ::String,

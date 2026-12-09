@@ -10190,6 +10190,27 @@ module Aws
                                                                ) -> _DisableAwsNetworkPerformanceMetricSubscriptionResponseSuccess
                                                              | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisableAwsNetworkPerformanceMetricSubscriptionResponseSuccess
 
+      interface _DisableAwsOrganizationsFeatureResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisableAwsOrganizationsFeatureResult]
+        def return: () -> bool
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Client.html#disable_aws_organizations_feature-instance_method
+      def disable_aws_organizations_feature: (
+                                               feature: ("image-organization-path-stamping"),
+                                               ?dry_run: bool
+                                             ) -> _DisableAwsOrganizationsFeatureResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisableAwsOrganizationsFeatureResponseSuccess
+
+      interface _DisableAwsOrganizationsManagementResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DisableAwsOrganizationsManagementResult]
+        def return: () -> bool
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Client.html#disable_aws_organizations_management-instance_method
+      def disable_aws_organizations_management: (
+                                                  ?dry_run: bool
+                                                ) -> _DisableAwsOrganizationsManagementResponseSuccess
+                                              | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DisableAwsOrganizationsManagementResponseSuccess
+
       interface _DisableCapacityManagerResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DisableCapacityManagerResult]
         def capacity_manager_status: () -> ("enabled" | "disabled")
@@ -10709,6 +10730,28 @@ module Aws
                                                               ) -> _EnableAwsNetworkPerformanceMetricSubscriptionResponseSuccess
                                                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _EnableAwsNetworkPerformanceMetricSubscriptionResponseSuccess
 
+      interface _EnableAwsOrganizationsFeatureResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::EnableAwsOrganizationsFeatureResult]
+        def return: () -> bool
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Client.html#enable_aws_organizations_feature-instance_method
+      def enable_aws_organizations_feature: (
+                                              feature: ("image-organization-path-stamping"),
+                                              ?dry_run: bool
+                                            ) -> _EnableAwsOrganizationsFeatureResponseSuccess
+                                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _EnableAwsOrganizationsFeatureResponseSuccess
+
+      interface _EnableAwsOrganizationsManagementResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::EnableAwsOrganizationsManagementResult]
+        def return: () -> bool
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Client.html#enable_aws_organizations_management-instance_method
+      def enable_aws_organizations_management: (
+                                                 ?dry_run: bool,
+                                                 ?features: Array[("image-organization-path-stamping")]
+                                               ) -> _EnableAwsOrganizationsManagementResponseSuccess
+                                             | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _EnableAwsOrganizationsManagementResponseSuccess
+
       interface _EnableCapacityManagerResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::EnableCapacityManagerResult]
         def capacity_manager_status: () -> ("enabled" | "disabled")
@@ -11148,6 +11191,18 @@ module Aws
                                               ?dry_run: bool
                                             ) -> _GetAwsNetworkPerformanceDataResponseSuccess
                                           | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAwsNetworkPerformanceDataResponseSuccess
+
+      interface _GetAwsOrganizationsFeatureStateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetAwsOrganizationsFeatureStateResult]
+        def feature: () -> ("image-organization-path-stamping")
+        def state: () -> ("enabled" | "disabled")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/EC2/Client.html#get_aws_organizations_feature_state-instance_method
+      def get_aws_organizations_feature_state: (
+                                                 feature: ("image-organization-path-stamping"),
+                                                 ?dry_run: bool
+                                               ) -> _GetAwsOrganizationsFeatureStateResponseSuccess
+                                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetAwsOrganizationsFeatureStateResponseSuccess
 
       interface _GetCapacityManagerAttributesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetCapacityManagerAttributesResult]

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.307.0 (2026-12-09)
+------------------
+
+* Feature - This release updates the UpdateInstanceAttribute, DescribeInstanceAttribute, and ListInstanceAttributes APIs. You can use them to programmatically enable or disable recording of live screen monitoring sessions on the specified Amazon Connect Customer instance.
+
 1.306.0 (2026-12-07)
 ------------------
 

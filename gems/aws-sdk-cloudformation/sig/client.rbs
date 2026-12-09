@@ -470,6 +470,16 @@ module Aws
                             ) -> _DeleteStackSetResponseSuccess
                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteStackSetResponseSuccess
 
+      interface _DeleteTypePolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteTypePolicyOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudFormation/Client.html#delete_type_policy-instance_method
+      def delete_type_policy: (
+                                type: ("RESOURCE" | "MODULE" | "HOOK"),
+                                type_name: ::String
+                              ) -> _DeleteTypePolicyResponseSuccess
+                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteTypePolicyResponseSuccess
+
       interface _DeregisterTypeResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeregisterTypeOutput]
       end
@@ -772,7 +782,7 @@ module Aws
         def logging_config: () -> Types::LoggingConfig
         def required_activated_types: () -> ::Array[Types::RequiredActivatedType]
         def execution_role_arn: () -> ::String
-        def visibility: () -> ("PUBLIC" | "PRIVATE")
+        def visibility: () -> ("PUBLIC" | "PRIVATE" | "ORG")
         def source_url: () -> ::String
         def documentation_url: () -> ::String
         def last_updated: () -> ::Time
@@ -965,6 +975,20 @@ module Aws
                                   }
                                 ) -> _GetTemplateSummaryResponseSuccess
                               | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetTemplateSummaryResponseSuccess
+
+      interface _GetTypePolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetTypePolicyOutput]
+        def policy_document: () -> ::String
+        def organization_id: () -> ::String
+        def owner_account_id: () -> ::String
+        def updated_at: () -> ::Time
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudFormation/Client.html#get_type_policy-instance_method
+      def get_type_policy: (
+                             type: ("RESOURCE" | "MODULE" | "HOOK"),
+                             type_name: ::String
+                           ) -> _GetTypePolicyResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetTypePolicyResponseSuccess
 
       interface _ImportStacksToStackSetResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ImportStacksToStackSetOutput]
@@ -1289,7 +1313,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudFormation/Client.html#list_types-instance_method
       def list_types: (
-                        ?visibility: ("PUBLIC" | "PRIVATE"),
+                        ?visibility: ("PUBLIC" | "PRIVATE" | "ORG"),
                         ?provisioning_type: ("NON_PROVISIONABLE" | "IMMUTABLE" | "FULLY_MUTABLE"),
                         ?deprecated_status: ("LIVE" | "DEPRECATED"),
                         ?type: ("RESOURCE" | "MODULE" | "HOOK"),
@@ -1315,6 +1339,17 @@ module Aws
                           ?public_version_number: ::String
                         ) -> _PublishTypeResponseSuccess
                       | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PublishTypeResponseSuccess
+
+      interface _PutTypePolicyResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::PutTypePolicyOutput]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/CloudFormation/Client.html#put_type_policy-instance_method
+      def put_type_policy: (
+                             type: ("RESOURCE" | "MODULE" | "HOOK"),
+                             type_name: ::String,
+                             policy_document: ::String
+                           ) -> _PutTypePolicyResponseSuccess
+                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _PutTypePolicyResponseSuccess
 
       interface _RecordHandlerProgressResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::RecordHandlerProgressOutput]

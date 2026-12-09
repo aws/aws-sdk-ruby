@@ -117,6 +117,8 @@ module Aws::Lambda
     CreateFunctionRequest = Shapes::StructureShape.new(name: 'CreateFunctionRequest')
     CreateFunctionUrlConfigRequest = Shapes::StructureShape.new(name: 'CreateFunctionUrlConfigRequest')
     CreateFunctionUrlConfigResponse = Shapes::StructureShape.new(name: 'CreateFunctionUrlConfigResponse')
+    CreateLayerRequest = Shapes::StructureShape.new(name: 'CreateLayerRequest')
+    CreateLayerResponse = Shapes::StructureShape.new(name: 'CreateLayerResponse')
     DatabaseName = Shapes::StringShape.new(name: 'DatabaseName')
     Date = Shapes::TimestampShape.new(name: 'Date')
     DeadLetterConfig = Shapes::StructureShape.new(name: 'DeadLetterConfig')
@@ -134,6 +136,8 @@ module Aws::Lambda
     DeleteFunctionRequest = Shapes::StructureShape.new(name: 'DeleteFunctionRequest')
     DeleteFunctionResponse = Shapes::StructureShape.new(name: 'DeleteFunctionResponse')
     DeleteFunctionUrlConfigRequest = Shapes::StructureShape.new(name: 'DeleteFunctionUrlConfigRequest')
+    DeleteLayerRequest = Shapes::StructureShape.new(name: 'DeleteLayerRequest')
+    DeleteLayerResponse = Shapes::StructureShape.new(name: 'DeleteLayerResponse')
     DeleteLayerVersionRequest = Shapes::StructureShape.new(name: 'DeleteLayerVersionRequest')
     DeleteProvisionedConcurrencyConfigRequest = Shapes::StructureShape.new(name: 'DeleteProvisionedConcurrencyConfigRequest')
     DeleteResourcePolicyRequest = Shapes::StructureShape.new(name: 'DeleteResourcePolicyRequest')
@@ -275,6 +279,8 @@ module Aws::Lambda
     GetFunctionScalingConfigResponse = Shapes::StructureShape.new(name: 'GetFunctionScalingConfigResponse')
     GetFunctionUrlConfigRequest = Shapes::StructureShape.new(name: 'GetFunctionUrlConfigRequest')
     GetFunctionUrlConfigResponse = Shapes::StructureShape.new(name: 'GetFunctionUrlConfigResponse')
+    GetLayerRequest = Shapes::StructureShape.new(name: 'GetLayerRequest')
+    GetLayerResponse = Shapes::StructureShape.new(name: 'GetLayerResponse')
     GetLayerVersionByArnRequest = Shapes::StructureShape.new(name: 'GetLayerVersionByArnRequest')
     GetLayerVersionPolicyRequest = Shapes::StructureShape.new(name: 'GetLayerVersionPolicyRequest')
     GetLayerVersionPolicyResponse = Shapes::StructureShape.new(name: 'GetLayerVersionPolicyResponse')
@@ -342,11 +348,16 @@ module Aws::Lambda
     LastUpdateStatusReasonCode = Shapes::StringShape.new(name: 'LastUpdateStatusReasonCode')
     Layer = Shapes::StructureShape.new(name: 'Layer')
     LayerArn = Shapes::StringShape.new(name: 'LayerArn')
+    LayerLastUpdateStatusReasonCode = Shapes::StringShape.new(name: 'LayerLastUpdateStatusReasonCode')
     LayerList = Shapes::ListShape.new(name: 'LayerList')
     LayerName = Shapes::StringShape.new(name: 'LayerName')
     LayerNameOrArn = Shapes::StringShape.new(name: 'LayerNameOrArn')
     LayerPermissionAllowedAction = Shapes::StringShape.new(name: 'LayerPermissionAllowedAction')
     LayerPermissionAllowedPrincipal = Shapes::StringShape.new(name: 'LayerPermissionAllowedPrincipal')
+    LayerState = Shapes::StringShape.new(name: 'LayerState')
+    LayerStateFilter = Shapes::StringShape.new(name: 'LayerStateFilter')
+    LayerStateFilters = Shapes::ListShape.new(name: 'LayerStateFilters')
+    LayerStateReasonCode = Shapes::StringShape.new(name: 'LayerStateReasonCode')
     LayerVersionArn = Shapes::StringShape.new(name: 'LayerVersionArn')
     LayerVersionContentInput = Shapes::StructureShape.new(name: 'LayerVersionContentInput')
     LayerVersionContentOutput = Shapes::StructureShape.new(name: 'LayerVersionContentOutput')
@@ -611,6 +622,8 @@ module Aws::Lambda
     UpdateFunctionEventInvokeConfigRequest = Shapes::StructureShape.new(name: 'UpdateFunctionEventInvokeConfigRequest')
     UpdateFunctionUrlConfigRequest = Shapes::StructureShape.new(name: 'UpdateFunctionUrlConfigRequest')
     UpdateFunctionUrlConfigResponse = Shapes::StructureShape.new(name: 'UpdateFunctionUrlConfigResponse')
+    UpdateLayerRequest = Shapes::StructureShape.new(name: 'UpdateLayerRequest')
+    UpdateLayerResponse = Shapes::StructureShape.new(name: 'UpdateLayerResponse')
     UpdateRuntimeOn = Shapes::StringShape.new(name: 'UpdateRuntimeOn')
     Version = Shapes::StringShape.new(name: 'Version')
     VersionWithLatestPublished = Shapes::StringShape.new(name: 'VersionWithLatestPublished')
@@ -994,6 +1007,23 @@ module Aws::Lambda
     CreateFunctionUrlConfigResponse.add_member(:invoke_mode, Shapes::ShapeRef.new(shape: InvokeMode, location_name: "InvokeMode"))
     CreateFunctionUrlConfigResponse.struct_class = Types::CreateFunctionUrlConfigResponse
 
+    CreateLayerRequest.add_member(:layer_name, Shapes::ShapeRef.new(shape: LayerNameOrArn, required: true, location_name: "LayerName"))
+    CreateLayerRequest.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
+    CreateLayerRequest.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "Tags"))
+    CreateLayerRequest.struct_class = Types::CreateLayerRequest
+
+    CreateLayerResponse.add_member(:layer_name, Shapes::ShapeRef.new(shape: LayerName, location_name: "LayerName"))
+    CreateLayerResponse.add_member(:layer_arn, Shapes::ShapeRef.new(shape: LayerArn, location_name: "LayerArn"))
+    CreateLayerResponse.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
+    CreateLayerResponse.add_member(:state, Shapes::ShapeRef.new(shape: LayerState, location_name: "State"))
+    CreateLayerResponse.add_member(:last_modified, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModified"))
+    CreateLayerResponse.add_member(:state_reason, Shapes::ShapeRef.new(shape: StateReason, location_name: "StateReason"))
+    CreateLayerResponse.add_member(:state_reason_code, Shapes::ShapeRef.new(shape: LayerStateReasonCode, location_name: "StateReasonCode"))
+    CreateLayerResponse.add_member(:last_update_status, Shapes::ShapeRef.new(shape: LastUpdateStatus, location_name: "LastUpdateStatus"))
+    CreateLayerResponse.add_member(:last_update_status_reason, Shapes::ShapeRef.new(shape: LastUpdateStatusReason, location_name: "LastUpdateStatusReason"))
+    CreateLayerResponse.add_member(:last_update_status_reason_code, Shapes::ShapeRef.new(shape: LayerLastUpdateStatusReasonCode, location_name: "LastUpdateStatusReasonCode"))
+    CreateLayerResponse.struct_class = Types::CreateLayerResponse
+
     DeadLetterConfig.add_member(:target_arn, Shapes::ShapeRef.new(shape: ResourceArn, location_name: "TargetArn"))
     DeadLetterConfig.struct_class = Types::DeadLetterConfig
 
@@ -1041,6 +1071,16 @@ module Aws::Lambda
     DeleteFunctionUrlConfigRequest.add_member(:function_name, Shapes::ShapeRef.new(shape: FunctionUrlFunctionName, required: true, location: "uri", location_name: "FunctionName"))
     DeleteFunctionUrlConfigRequest.add_member(:qualifier, Shapes::ShapeRef.new(shape: FunctionUrlQualifier, location: "querystring", location_name: "Qualifier"))
     DeleteFunctionUrlConfigRequest.struct_class = Types::DeleteFunctionUrlConfigRequest
+
+    DeleteLayerRequest.add_member(:layer_name, Shapes::ShapeRef.new(shape: LayerNameOrArn, required: true, location: "uri", location_name: "LayerName"))
+    DeleteLayerRequest.struct_class = Types::DeleteLayerRequest
+
+    DeleteLayerResponse.add_member(:layer_name, Shapes::ShapeRef.new(shape: LayerName, location_name: "LayerName"))
+    DeleteLayerResponse.add_member(:layer_arn, Shapes::ShapeRef.new(shape: LayerArn, location_name: "LayerArn"))
+    DeleteLayerResponse.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
+    DeleteLayerResponse.add_member(:state, Shapes::ShapeRef.new(shape: LayerState, location_name: "State"))
+    DeleteLayerResponse.add_member(:last_modified, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModified"))
+    DeleteLayerResponse.struct_class = Types::DeleteLayerResponse
 
     DeleteLayerVersionRequest.add_member(:layer_name, Shapes::ShapeRef.new(shape: LayerNameOrArn, required: true, location: "uri", location_name: "LayerName"))
     DeleteLayerVersionRequest.add_member(:version_number, Shapes::ShapeRef.new(shape: LayerVersionNumber, required: true, location: "uri", location_name: "VersionNumber"))
@@ -1536,6 +1576,21 @@ module Aws::Lambda
     GetFunctionUrlConfigResponse.add_member(:invoke_mode, Shapes::ShapeRef.new(shape: InvokeMode, location_name: "InvokeMode"))
     GetFunctionUrlConfigResponse.struct_class = Types::GetFunctionUrlConfigResponse
 
+    GetLayerRequest.add_member(:layer_name, Shapes::ShapeRef.new(shape: LayerNameOrArn, required: true, location: "uri", location_name: "LayerName"))
+    GetLayerRequest.struct_class = Types::GetLayerRequest
+
+    GetLayerResponse.add_member(:layer_name, Shapes::ShapeRef.new(shape: LayerName, location_name: "LayerName"))
+    GetLayerResponse.add_member(:layer_arn, Shapes::ShapeRef.new(shape: LayerArn, location_name: "LayerArn"))
+    GetLayerResponse.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
+    GetLayerResponse.add_member(:state, Shapes::ShapeRef.new(shape: LayerState, location_name: "State"))
+    GetLayerResponse.add_member(:last_modified, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModified"))
+    GetLayerResponse.add_member(:state_reason, Shapes::ShapeRef.new(shape: StateReason, location_name: "StateReason"))
+    GetLayerResponse.add_member(:state_reason_code, Shapes::ShapeRef.new(shape: LayerStateReasonCode, location_name: "StateReasonCode"))
+    GetLayerResponse.add_member(:last_update_status, Shapes::ShapeRef.new(shape: LastUpdateStatus, location_name: "LastUpdateStatus"))
+    GetLayerResponse.add_member(:last_update_status_reason, Shapes::ShapeRef.new(shape: LastUpdateStatusReason, location_name: "LastUpdateStatusReason"))
+    GetLayerResponse.add_member(:last_update_status_reason_code, Shapes::ShapeRef.new(shape: LayerLastUpdateStatusReasonCode, location_name: "LastUpdateStatusReasonCode"))
+    GetLayerResponse.struct_class = Types::GetLayerResponse
+
     GetLayerVersionByArnRequest.add_member(:arn, Shapes::ShapeRef.new(shape: LayerVersionArn, required: true, location: "querystring", location_name: "Arn"))
     GetLayerVersionByArnRequest.struct_class = Types::GetLayerVersionByArnRequest
 
@@ -1762,6 +1817,8 @@ module Aws::Lambda
 
     LayerList.member = Shapes::ShapeRef.new(shape: LayerVersionArn)
 
+    LayerStateFilters.member = Shapes::ShapeRef.new(shape: LayerStateFilter)
+
     LayerVersionContentInput.add_member(:s3_bucket, Shapes::ShapeRef.new(shape: S3Bucket, location_name: "S3Bucket"))
     LayerVersionContentInput.add_member(:s3_key, Shapes::ShapeRef.new(shape: S3Key, location_name: "S3Key"))
     LayerVersionContentInput.add_member(:s3_object_version, Shapes::ShapeRef.new(shape: S3ObjectVersion, location_name: "S3ObjectVersion"))
@@ -1792,6 +1849,8 @@ module Aws::Lambda
 
     LayersListItem.add_member(:layer_name, Shapes::ShapeRef.new(shape: LayerName, location_name: "LayerName"))
     LayersListItem.add_member(:layer_arn, Shapes::ShapeRef.new(shape: LayerArn, location_name: "LayerArn"))
+    LayersListItem.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
+    LayersListItem.add_member(:state, Shapes::ShapeRef.new(shape: LayerState, location_name: "State"))
     LayersListItem.add_member(:latest_matching_version, Shapes::ShapeRef.new(shape: LayerVersionsListItem, location_name: "LatestMatchingVersion"))
     LayersListItem.struct_class = Types::LayersListItem
 
@@ -1911,6 +1970,7 @@ module Aws::Lambda
     ListLayersRequest.add_member(:compatible_runtime, Shapes::ShapeRef.new(shape: Runtime, location: "querystring", location_name: "CompatibleRuntime"))
     ListLayersRequest.add_member(:marker, Shapes::ShapeRef.new(shape: String, location: "querystring", location_name: "Marker"))
     ListLayersRequest.add_member(:max_items, Shapes::ShapeRef.new(shape: MaxLayerListItems, location: "querystring", location_name: "MaxItems"))
+    ListLayersRequest.add_member(:states, Shapes::ShapeRef.new(shape: LayerStateFilters, location: "querystring", location_name: "States"))
     ListLayersRequest.struct_class = Types::ListLayersRequest
 
     ListLayersResponse.add_member(:next_marker, Shapes::ShapeRef.new(shape: String, location_name: "NextMarker"))
@@ -2499,6 +2559,22 @@ module Aws::Lambda
     UpdateFunctionUrlConfigResponse.add_member(:invoke_mode, Shapes::ShapeRef.new(shape: InvokeMode, location_name: "InvokeMode"))
     UpdateFunctionUrlConfigResponse.struct_class = Types::UpdateFunctionUrlConfigResponse
 
+    UpdateLayerRequest.add_member(:layer_name, Shapes::ShapeRef.new(shape: LayerNameOrArn, required: true, location: "uri", location_name: "LayerName"))
+    UpdateLayerRequest.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
+    UpdateLayerRequest.struct_class = Types::UpdateLayerRequest
+
+    UpdateLayerResponse.add_member(:layer_name, Shapes::ShapeRef.new(shape: LayerName, location_name: "LayerName"))
+    UpdateLayerResponse.add_member(:layer_arn, Shapes::ShapeRef.new(shape: LayerArn, location_name: "LayerArn"))
+    UpdateLayerResponse.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "Description"))
+    UpdateLayerResponse.add_member(:state, Shapes::ShapeRef.new(shape: LayerState, location_name: "State"))
+    UpdateLayerResponse.add_member(:last_modified, Shapes::ShapeRef.new(shape: Timestamp, location_name: "LastModified"))
+    UpdateLayerResponse.add_member(:state_reason, Shapes::ShapeRef.new(shape: StateReason, location_name: "StateReason"))
+    UpdateLayerResponse.add_member(:state_reason_code, Shapes::ShapeRef.new(shape: LayerStateReasonCode, location_name: "StateReasonCode"))
+    UpdateLayerResponse.add_member(:last_update_status, Shapes::ShapeRef.new(shape: LastUpdateStatus, location_name: "LastUpdateStatus"))
+    UpdateLayerResponse.add_member(:last_update_status_reason, Shapes::ShapeRef.new(shape: LastUpdateStatusReason, location_name: "LastUpdateStatusReason"))
+    UpdateLayerResponse.add_member(:last_update_status_reason_code, Shapes::ShapeRef.new(shape: LayerLastUpdateStatusReasonCode, location_name: "LastUpdateStatusReasonCode"))
+    UpdateLayerResponse.struct_class = Types::UpdateLayerResponse
+
     VpcConfig.add_member(:subnet_ids, Shapes::ShapeRef.new(shape: SubnetIds, location_name: "SubnetIds"))
     VpcConfig.add_member(:security_group_ids, Shapes::ShapeRef.new(shape: SecurityGroupIds, location_name: "SecurityGroupIds"))
     VpcConfig.add_member(:ipv_6_allowed_for_dual_stack, Shapes::ShapeRef.new(shape: NullableBoolean, location_name: "Ipv6AllowedForDualStack"))
@@ -2672,6 +2748,18 @@ module Aws::Lambda
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
       end)
 
+      api.add_operation(:create_layer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateLayer"
+        o.http_method = "POST"
+        o.http_request_uri = "/2018-10-31/layers"
+        o.input = Shapes::ShapeRef.new(shape: CreateLayerRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateLayerResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+      end)
+
       api.add_operation(:delete_alias, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteAlias"
         o.http_method = "DELETE"
@@ -2796,6 +2884,19 @@ module Aws::Lambda
         o.http_request_uri = "/2021-10-31/functions/{FunctionName}/url"
         o.input = Shapes::ShapeRef.new(shape: DeleteFunctionUrlConfigRequest)
         o.output = Shapes::ShapeRef.new(shape: Shapes::StructureShape.new(struct_class: Aws::EmptyStructure))
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+      end)
+
+      api.add_operation(:delete_layer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteLayer"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/2018-10-31/layers/{LayerName}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteLayerRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteLayerResponse)
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceException)
@@ -3050,6 +3151,18 @@ module Aws::Lambda
         o.http_request_uri = "/2021-10-31/functions/{FunctionName}/url"
         o.input = Shapes::ShapeRef.new(shape: GetFunctionUrlConfigRequest)
         o.output = Shapes::ShapeRef.new(shape: GetFunctionUrlConfigResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+      end)
+
+      api.add_operation(:get_layer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetLayer"
+        o.http_method = "GET"
+        o.http_request_uri = "/2018-10-31/layers/{LayerName}"
+        o.input = Shapes::ShapeRef.new(shape: GetLayerRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetLayerResponse)
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceException)
         o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
@@ -3935,6 +4048,19 @@ module Aws::Lambda
         o.http_request_uri = "/2021-10-31/functions/{FunctionName}/url"
         o.input = Shapes::ShapeRef.new(shape: UpdateFunctionUrlConfigRequest)
         o.output = Shapes::ShapeRef.new(shape: UpdateFunctionUrlConfigResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+      end)
+
+      api.add_operation(:update_layer, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateLayer"
+        o.http_method = "PUT"
+        o.http_request_uri = "/2018-10-31/layers/{LayerName}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateLayerRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateLayerResponse)
         o.errors << Shapes::ShapeRef.new(shape: InvalidParameterValueException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceConflictException)
         o.errors << Shapes::ShapeRef.new(shape: ServiceException)

@@ -361,6 +361,15 @@ module Aws::CloudFormation
     class DeleteStackSetOutput < Aws::EmptyStructure
     end
 
+    class DeleteTypePolicyInput
+      attr_accessor type: ("RESOURCE" | "MODULE" | "HOOK")
+      attr_accessor type_name: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteTypePolicyOutput < Aws::EmptyStructure
+    end
+
     class DeploymentConfig
       attr_accessor mode: ("STANDARD" | "EXPRESS")
       attr_accessor disable_rollback: bool
@@ -683,7 +692,7 @@ module Aws::CloudFormation
       attr_accessor logging_config: Types::LoggingConfig
       attr_accessor required_activated_types: ::Array[Types::RequiredActivatedType]
       attr_accessor execution_role_arn: ::String
-      attr_accessor visibility: ("PUBLIC" | "PRIVATE")
+      attr_accessor visibility: ("PUBLIC" | "PRIVATE" | "ORG")
       attr_accessor source_url: ::String
       attr_accessor documentation_url: ::String
       attr_accessor last_updated: ::Time
@@ -869,6 +878,20 @@ module Aws::CloudFormation
       attr_accessor declared_transforms: ::Array[::String]
       attr_accessor resource_identifier_summaries: ::Array[Types::ResourceIdentifierSummary]
       attr_accessor warnings: Types::Warnings
+      SENSITIVE: []
+    end
+
+    class GetTypePolicyInput
+      attr_accessor type: ("RESOURCE" | "MODULE" | "HOOK")
+      attr_accessor type_name: ::String
+      SENSITIVE: []
+    end
+
+    class GetTypePolicyOutput
+      attr_accessor policy_document: ::String
+      attr_accessor organization_id: ::String
+      attr_accessor owner_account_id: ::String
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -1218,7 +1241,7 @@ module Aws::CloudFormation
     end
 
     class ListTypesInput
-      attr_accessor visibility: ("PUBLIC" | "PRIVATE")
+      attr_accessor visibility: ("PUBLIC" | "PRIVATE" | "ORG")
       attr_accessor provisioning_type: ("NON_PROVISIONABLE" | "IMMUTABLE" | "FULLY_MUTABLE")
       attr_accessor deprecated_status: ("LIVE" | "DEPRECATED")
       attr_accessor type: ("RESOURCE" | "MODULE" | "HOOK")
@@ -1372,6 +1395,16 @@ module Aws::CloudFormation
     class PublishTypeOutput
       attr_accessor public_type_arn: ::String
       SENSITIVE: []
+    end
+
+    class PutTypePolicyInput
+      attr_accessor type: ("RESOURCE" | "MODULE" | "HOOK")
+      attr_accessor type_name: ::String
+      attr_accessor policy_document: ::String
+      SENSITIVE: []
+    end
+
+    class PutTypePolicyOutput < Aws::EmptyStructure
     end
 
     class RecordHandlerProgressInput
@@ -2164,6 +2197,9 @@ module Aws::CloudFormation
     class TypeNotFoundException < Aws::EmptyStructure
     end
 
+    class TypePolicyNotFoundException < Aws::EmptyStructure
+    end
+
     class TypeSummary
       attr_accessor type: ("RESOURCE" | "MODULE" | "HOOK")
       attr_accessor type_name: ::String
@@ -2311,6 +2347,9 @@ module Aws::CloudFormation
       attr_accessor capabilities_reason: ::String
       attr_accessor declared_transforms: ::Array[::String]
       SENSITIVE: []
+    end
+
+    class ValidationException < Aws::EmptyStructure
     end
 
     class WarningDetail

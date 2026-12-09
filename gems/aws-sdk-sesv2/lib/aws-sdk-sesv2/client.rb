@@ -681,8 +681,14 @@ module Aws::SESV2
     #   resp = client.create_configuration_set({
     #     configuration_set_name: "ConfigurationSetName", # required
     #     tracking_options: {
-    #       custom_redirect_domain: "CustomRedirectDomain", # required
+    #       custom_redirect_domain: "CustomRedirectDomain",
     #       https_policy: "REQUIRE", # accepts REQUIRE, REQUIRE_OPEN_ONLY, OPTIONAL
+    #       message_threading: {
+    #         status: "ENABLED", # accepts ENABLED, DISABLED
+    #         reply_to_local_part_prefix: "ReplyToLocalPartPrefix",
+    #         reply_to_display_name: "ReplyToDisplayName",
+    #         reply_rule_set_arn: "MailManagerRuleSetArn",
+    #       },
     #     },
     #     delivery_options: {
     #       tls_policy: "REQUIRE", # accepts REQUIRE, OPTIONAL
@@ -2269,6 +2275,10 @@ module Aws::SESV2
     #   resp.configuration_set_name #=> String
     #   resp.tracking_options.custom_redirect_domain #=> String
     #   resp.tracking_options.https_policy #=> String, one of "REQUIRE", "REQUIRE_OPEN_ONLY", "OPTIONAL"
+    #   resp.tracking_options.message_threading.status #=> String, one of "ENABLED", "DISABLED"
+    #   resp.tracking_options.message_threading.reply_to_local_part_prefix #=> String
+    #   resp.tracking_options.message_threading.reply_to_display_name #=> String
+    #   resp.tracking_options.message_threading.reply_rule_set_arn #=> String
     #   resp.delivery_options.tls_policy #=> String, one of "REQUIRE", "OPTIONAL"
     #   resp.delivery_options.sending_pool_name #=> String
     #   resp.delivery_options.max_delivery_seconds #=> Integer
@@ -6359,6 +6369,15 @@ module Aws::SESV2
     #   The security options that apply to the MIME message itself for
     #   messages sent with the configuration set.
     #
+    # @option params [Types::TrackingOptions] :tracking_options
+    #   The tracking options to update for the configuration set. Use the
+    #   `MessageThreading` member to change the message threading options. You
+    #   can specify only the message threading members that you want to
+    #   change. Amazon SES API v2 does not change the members that you omit.
+    #
+    #   To change the custom tracking domain, use
+    #   `PutConfigurationSetTrackingOptions`.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
@@ -6372,6 +6391,16 @@ module Aws::SESV2
     #         smime_scheme: {
     #           signature_format: "DETACHED", # accepts DETACHED
     #         },
+    #       },
+    #     },
+    #     tracking_options: {
+    #       custom_redirect_domain: "CustomRedirectDomain",
+    #       https_policy: "REQUIRE", # accepts REQUIRE, REQUIRE_OPEN_ONLY, OPTIONAL
+    #       message_threading: {
+    #         status: "ENABLED", # accepts ENABLED, DISABLED
+    #         reply_to_local_part_prefix: "ReplyToLocalPartPrefix",
+    #         reply_to_display_name: "ReplyToDisplayName",
+    #         reply_rule_set_arn: "MailManagerRuleSetArn",
     #       },
     #     },
     #   })
@@ -6809,7 +6838,7 @@ module Aws::SESV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sesv2'
-      context[:gem_version] = '1.125.0'
+      context[:gem_version] = '1.126.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -121,6 +121,7 @@ module Aws
         def decision_comment: () -> ::String
         def existing_subscription_id: () -> ::String
         def metadata_forms: () -> ::Array[Types::FormOutput]
+        def default_subscribed_location: () -> Types::SubscribedLocation
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#accept_subscription_request-instance_method
       def accept_subscription_request: (
@@ -302,6 +303,7 @@ module Aws
         def subscribed_listing: () -> Types::SubscribedListing
         def subscription_request_id: () -> ::String
         def retain_permissions: () -> bool
+        def default_subscribed_location: () -> Types::SubscribedLocation
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#cancel_subscription-instance_method
       def cancel_subscription: (
@@ -1310,6 +1312,8 @@ module Aws
         def granted_entity: () -> Types::GrantedEntity
         def status: () -> ("PENDING" | "IN_PROGRESS" | "GRANT_FAILED" | "REVOKE_FAILED" | "GRANT_AND_REVOKE_FAILED" | "COMPLETED" | "INACCESSIBLE")
         def assets: () -> ::Array[Types::SubscribedAsset]
+        def subscribed_principal: () -> Types::SubscribedPrincipal
+        def subscribed_location: () -> Types::SubscribedLocation
         def subscription_id: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#create_subscription_grant-instance_method
@@ -1329,7 +1333,12 @@ module Aws
                                            target_name: ::String
                                          }
                                        ],
-                                       ?client_token: ::String
+                                       ?client_token: ::String,
+                                       ?subscribed_principal: Params::subscribed_principal_input,
+                                       ?subscribed_location: {
+                                         account_id: ::String,
+                                         region: ::String
+                                       }
                                      ) -> _CreateSubscriptionGrantResponseSuccess
                                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSubscriptionGrantResponseSuccess
 
@@ -1349,25 +1358,13 @@ module Aws
         def decision_comment: () -> ::String
         def existing_subscription_id: () -> ::String
         def metadata_forms: () -> ::Array[Types::FormOutput]
+        def default_subscribed_location: () -> Types::SubscribedLocation
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#create_subscription_request-instance_method
       def create_subscription_request: (
                                          domain_identifier: ::String,
                                          subscribed_principals: Array[
-                                           {
-                                             project: {
-                                               identifier: ::String?
-                                             }?,
-                                             user: {
-                                               identifier: ::String?
-                                             }?,
-                                             group: {
-                                               identifier: ::String?
-                                             }?,
-                                             iam: {
-                                               identifier: ::String?
-                                             }?
-                                           }
+                                           Params::subscribed_principal_input
                                          ],
                                          subscribed_listings: Array[
                                            {
@@ -1397,7 +1394,11 @@ module Aws
                                              asset_id: ::String,
                                              filter_ids: Array[::String]
                                            }
-                                         ]
+                                         ],
+                                         ?default_subscribed_location: {
+                                           account_id: ::String,
+                                           region: ::String
+                                         }
                                        ) -> _CreateSubscriptionRequestResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateSubscriptionRequestResponseSuccess
 
@@ -1754,6 +1755,8 @@ module Aws
         def granted_entity: () -> Types::GrantedEntity
         def status: () -> ("PENDING" | "IN_PROGRESS" | "GRANT_FAILED" | "REVOKE_FAILED" | "GRANT_AND_REVOKE_FAILED" | "COMPLETED" | "INACCESSIBLE")
         def assets: () -> ::Array[Types::SubscribedAsset]
+        def subscribed_principal: () -> Types::SubscribedPrincipal
+        def subscribed_location: () -> Types::SubscribedLocation
         def subscription_id: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#delete_subscription_grant-instance_method
@@ -2598,6 +2601,7 @@ module Aws
         def subscribed_listing: () -> Types::SubscribedListing
         def subscription_request_id: () -> ::String
         def retain_permissions: () -> bool
+        def default_subscribed_location: () -> Types::SubscribedLocation
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#get_subscription-instance_method
       def get_subscription: (
@@ -2619,6 +2623,8 @@ module Aws
         def granted_entity: () -> Types::GrantedEntity
         def status: () -> ("PENDING" | "IN_PROGRESS" | "GRANT_FAILED" | "REVOKE_FAILED" | "GRANT_AND_REVOKE_FAILED" | "COMPLETED" | "INACCESSIBLE")
         def assets: () -> ::Array[Types::SubscribedAsset]
+        def subscribed_principal: () -> Types::SubscribedPrincipal
+        def subscribed_location: () -> Types::SubscribedLocation
         def subscription_id: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#get_subscription_grant-instance_method
@@ -2644,6 +2650,7 @@ module Aws
         def decision_comment: () -> ::String
         def existing_subscription_id: () -> ::String
         def metadata_forms: () -> ::Array[Types::FormOutput]
+        def default_subscribed_location: () -> Types::SubscribedLocation
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#get_subscription_request_details-instance_method
       def get_subscription_request_details: (
@@ -3215,6 +3222,7 @@ module Aws
                                       ?owning_iam_principal_arn: ::String,
                                       ?owning_user_id: ::String,
                                       ?owning_group_id: ::String,
+                                      ?requester_id: ::String,
                                       ?sort_by: ("CREATED_AT" | "UPDATED_AT"),
                                       ?sort_order: ("ASCENDING" | "DESCENDING"),
                                       ?max_results: ::Integer,
@@ -3237,6 +3245,7 @@ module Aws
                                         ?approver_project_id: ::String,
                                         ?owning_user_id: ::String,
                                         ?owning_group_id: ::String,
+                                        ?requester_id: ::String,
                                         ?sort_by: ("CREATED_AT" | "UPDATED_AT"),
                                         ?sort_order: ("ASCENDING" | "DESCENDING"),
                                         ?max_results: ::Integer,
@@ -3276,6 +3285,7 @@ module Aws
                                 ?owning_user_id: ::String,
                                 ?owning_group_id: ::String,
                                 ?approver_project_id: ::String,
+                                ?requester_id: ::String,
                                 ?sort_by: ("CREATED_AT" | "UPDATED_AT"),
                                 ?sort_order: ("ASCENDING" | "DESCENDING"),
                                 ?max_results: ::Integer,
@@ -3480,6 +3490,7 @@ module Aws
         def decision_comment: () -> ::String
         def existing_subscription_id: () -> ::String
         def metadata_forms: () -> ::Array[Types::FormOutput]
+        def default_subscribed_location: () -> Types::SubscribedLocation
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#reject_subscription_request-instance_method
       def reject_subscription_request: (
@@ -3530,6 +3541,7 @@ module Aws
         def subscribed_listing: () -> Types::SubscribedListing
         def subscription_request_id: () -> ::String
         def retain_permissions: () -> bool
+        def default_subscribed_location: () -> Types::SubscribedLocation
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#revoke_subscription-instance_method
       def revoke_subscription: (
@@ -4573,6 +4585,8 @@ module Aws
         def granted_entity: () -> Types::GrantedEntity
         def status: () -> ("PENDING" | "IN_PROGRESS" | "GRANT_FAILED" | "REVOKE_FAILED" | "GRANT_AND_REVOKE_FAILED" | "COMPLETED" | "INACCESSIBLE")
         def assets: () -> ::Array[Types::SubscribedAsset]
+        def subscribed_principal: () -> Types::SubscribedPrincipal
+        def subscribed_location: () -> Types::SubscribedLocation
         def subscription_id: () -> ::String
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#update_subscription_grant_status-instance_method
@@ -4604,6 +4618,7 @@ module Aws
         def decision_comment: () -> ::String
         def existing_subscription_id: () -> ::String
         def metadata_forms: () -> ::Array[Types::FormOutput]
+        def default_subscribed_location: () -> Types::SubscribedLocation
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DataZone/Client.html#update_subscription_request-instance_method
       def update_subscription_request: (

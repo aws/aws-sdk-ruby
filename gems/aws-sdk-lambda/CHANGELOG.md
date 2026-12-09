@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.219.0 (2026-12-09)
+------------------
+
+* Feature - Adds the CreateLayer, GetLayer, UpdateLayer, and DeleteLayer APIs to manage Lambda layers as resources. You can tag layers and use tags for attribute-based access control (ABAC) on layers and layer versions. ListLayers now supports filtering by layer state.
+
 1.218.0 (2026-12-08)
 ------------------
 

@@ -562,9 +562,13 @@ module Aws::SecurityIR
 
     # Cancels an existing membership.
     #
+    # <note markdown="1"> When you cancel a membership, it will be closed immediately. You will
+    # lose access to all membership features and services right away.
+    #
+    #  </note>
+    #
     # @option params [required, String] :membership_id
-    #   Required element used in combination with CancelMembershipRequest to
-    #   identify the membership ID to cancel.
+    #   The unique identifier of the membership to cancel.
     #
     # @return [Types::CancelMembershipResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -890,8 +894,9 @@ module Aws::SecurityIR
     #   membership.
     #
     # @option params [Array<Types::OptInFeature>] :opt_in_features
-    #   Optional element to enable the monitoring and investigation opt-in
-    #   features for the service.
+    #   A list of optional features to enable for the membership. These
+    #   features provide additional capabilities beyond the standard
+    #   membership functionality.
     #
     # @option params [Hash<String,String>] :tags
     #   Optional element for customer configured tags.
@@ -1232,16 +1237,25 @@ module Aws::SecurityIR
       req.send_request(options)
     end
 
-    # Returns finding-lifecycle metrics for a membership over a date range.
+    # Returns finding-lifecycle metrics for a membership over a specified
+    # date range. This read-only operation provides aggregate counts that
+    # describe how security findings progressed through the finding
+    # lifecycle, from ingestion through triage, investigation, and
+    # escalation, including false-positive, true-positive, and in-progress
+    # counts. The metrics are scoped to a single membership and to a
+    # day-aligned UTC date range.
     #
     # @option params [required, String] :membership_id
-    #   The membership ID to retrieve metrics for.
+    #   The unique identifier of the membership to retrieve finding-lifecycle
+    #   metrics for.
     #
     # @option params [required, Time,DateTime,Date,Integer,String] :start_date
-    #   The start of the day-aligned UTC window, inclusive.
+    #   The start of the date range to retrieve metrics for. This value is the
+    #   beginning of a day-aligned UTC window and is inclusive.
     #
     # @option params [required, Time,DateTime,Date,Integer,String] :end_date
-    #   The end of the day-aligned UTC window, inclusive.
+    #   The end of the date range to retrieve metrics for. This value is the
+    #   end of a day-aligned UTC window and is inclusive.
     #
     # @return [Types::GetFindingMetricsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1249,13 +1263,16 @@ module Aws::SecurityIR
     #   * {Types::GetFindingMetricsResponse#findings_ingested_guard_duty #findings_ingested_guard_duty} => Integer
     #   * {Types::GetFindingMetricsResponse#findings_triaged #findings_triaged} => Integer
     #   * {Types::GetFindingMetricsResponse#findings_triaged_false_positive #findings_triaged_false_positive} => Integer
+    #   * {Types::GetFindingMetricsResponse#total_findings_investigated #total_findings_investigated} => Integer
     #   * {Types::GetFindingMetricsResponse#findings_investigated #findings_investigated} => Integer
     #   * {Types::GetFindingMetricsResponse#findings_investigated_false_positive #findings_investigated_false_positive} => Integer
     #   * {Types::GetFindingMetricsResponse#findings_escalated #findings_escalated} => Integer
     #   * {Types::GetFindingMetricsResponse#findings_escalated_false_positive #findings_escalated_false_positive} => Integer
     #   * {Types::GetFindingMetricsResponse#findings_true_positive #findings_true_positive} => Integer
+    #   * {Types::GetFindingMetricsResponse#findings_triaged_in_progress #findings_triaged_in_progress} => Integer
     #   * {Types::GetFindingMetricsResponse#findings_investigated_in_progress #findings_investigated_in_progress} => Integer
     #   * {Types::GetFindingMetricsResponse#findings_escalated_in_progress #findings_escalated_in_progress} => Integer
+    #   * {Types::GetFindingMetricsResponse#posture_findings #posture_findings} => Integer
     #
     #
     # @example Example: Retrieve finding-lifecycle metrics for a membership
@@ -1278,7 +1295,10 @@ module Aws::SecurityIR
     #     findings_investigated_in_progress: 40, 
     #     findings_triaged: 165, 
     #     findings_triaged_false_positive: 30, 
+    #     findings_triaged_in_progress: 10, 
     #     findings_true_positive: 6, 
+    #     posture_findings: 25, 
+    #     total_findings_investigated: 100, 
     #   }
     #
     # @example Request syntax with placeholder values
@@ -1295,13 +1315,16 @@ module Aws::SecurityIR
     #   resp.findings_ingested_guard_duty #=> Integer
     #   resp.findings_triaged #=> Integer
     #   resp.findings_triaged_false_positive #=> Integer
+    #   resp.total_findings_investigated #=> Integer
     #   resp.findings_investigated #=> Integer
     #   resp.findings_investigated_false_positive #=> Integer
     #   resp.findings_escalated #=> Integer
     #   resp.findings_escalated_false_positive #=> Integer
     #   resp.findings_true_positive #=> Integer
+    #   resp.findings_triaged_in_progress #=> Integer
     #   resp.findings_investigated_in_progress #=> Integer
     #   resp.findings_escalated_in_progress #=> Integer
+    #   resp.posture_findings #=> Integer
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetFindingMetrics AWS API Documentation
     #
@@ -1626,17 +1649,22 @@ module Aws::SecurityIR
       req.send_request(options)
     end
 
-    # Investigation performed by an agent for a security incident...
+    # Lists all investigations associated with cases that the requester has
+    # access to. Investigations are performed by agents to analyze and
+    # respond to security incidents.
     #
     # @option params [String] :next_token
-    #   Investigation performed by an agent for a security incident request
+    #   An optional string that, if supplied, must be copied from the output
+    #   of a previous call to ListInvestigations. When provided in this
+    #   manner, the API fetches the next page of results.
     #
     # @option params [Integer] :max_results
-    #   Investigation performed by an agent for a security incident request,
-    #   returning max results
+    #   Optional element for ListInvestigations to limit the number of
+    #   responses.
     #
     # @option params [required, String] :case_id
-    #   Investigation performed by an agent for a security incident per caseID
+    #   Required element that specifies the unique identifier of the case for
+    #   which to list investigations.
     #
     # @return [Types::ListInvestigationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1812,19 +1840,26 @@ module Aws::SecurityIR
       req.send_request(options)
     end
 
-    # Send feedback based on response investigation action
+    # Submits feedback about an investigation action or result. This
+    # operation allows users to provide usefulness ratings and comments to
+    # help improve the quality of investigation recommendations and actions.
     #
     # @option params [required, String] :case_id
-    #   Send feedback based on request caseID
+    #   Required element that specifies the unique identifier of the case for
+    #   which to submit feedback.
     #
     # @option params [required, String] :result_id
-    #   Send feedback based on request result ID
+    #   The unique identifier of the investigation result or action for which
+    #   feedback is being provided.
     #
     # @option params [required, String] :usefulness
-    #   Required enum value indicating user assessment of result q.....
+    #   A rating indicating how useful the investigation result or action was.
+    #   This helps improve future recommendations and investigation quality.
     #
     # @option params [String] :comment
-    #   Send feedback based on request comments
+    #   Optional text feedback providing additional context or details about
+    #   the usefulness rating. This can include specific suggestions for
+    #   improvement or explanations of the rating.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -2036,7 +2071,9 @@ module Aws::SecurityIR
     #    </note>
     #
     # @option params [Array<Types::CaseMetadataEntry>] :case_metadata
-    #   Update the case request with case metadata
+    #   Metadata entries to update for the case. This allows you to modify
+    #   custom key-value pairs associated with the case for organizational and
+    #   tracking purposes.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -2233,6 +2270,10 @@ module Aws::SecurityIR
     #
     # * Submitted → Detection and Analysis
     #
+    # * Submitted → Post-incident Activities
+    #
+    # * Submitted → Containment, Eradication, and Recovery
+    #
     # * Detection and Analysis → Containment, Eradication, and Recovery
     #
     # * Detection and Analysis → Post-incident Activities
@@ -2320,18 +2361,8 @@ module Aws::SecurityIR
     #   account configurations for the membership.
     #
     # @option params [Boolean] :undo_membership_cancellation
-    #   The `undoMembershipCancellation` parameter is a boolean flag that
-    #   indicates whether to reverse a previously requested membership
-    #   cancellation. When set to true, this will revoke the cancellation
-    #   request and maintain the membership status.
-    #
-    #   This parameter is optional and can be used in scenarios where you need
-    #   to restore a membership that was marked for cancellation but hasn't
-    #   been fully terminated yet.
-    #
-    #   * If set to `true`, the cancellation request will be revoked
-    #
-    #   * If set to `false` the service will throw a ValidationException.
+    #   When set to true, reverses a previous membership cancellation and
+    #   restores the membership to active status.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -2403,7 +2434,9 @@ module Aws::SecurityIR
 
     # Updates the resolver type for a case.
     #
-    # This is a one-way action and cannot be reversed.
+    # This operation only supports changing a case from Self-managed to
+    # AWS-supported resolution. Once a case is changed to AWS-supported, it
+    # cannot be changed back to Self-managed.
     #
     # @option params [required, String] :case_id
     #   Required element for UpdateResolverType to identify the case to
@@ -2411,6 +2444,11 @@ module Aws::SecurityIR
     #
     # @option params [required, String] :resolver_type
     #   Required element for UpdateResolverType to identify the new resolver.
+    #
+    #   Valid values are `AWS` (for AWS-supported) or `Self` (for
+    #   Self-managed). Note that you can only transition from Self-managed to
+    #   AWS-supported. Attempting to change an AWS-supported case to
+    #   Self-managed will result in an error.
     #
     # @return [Types::UpdateResolverTypeResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2473,7 +2511,7 @@ module Aws::SecurityIR
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-securityir'
-      context[:gem_version] = '1.42.0'
+      context[:gem_version] = '1.43.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

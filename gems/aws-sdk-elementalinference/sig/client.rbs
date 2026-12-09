@@ -557,7 +557,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/ElementalInference/Client.html#search_fixtures-instance_method
       def search_fixtures: (
-                             sport: ("basketball" | "american-football"),
+                             sport: ("basketball" | "american-football" | "ice-hockey" | "soccer"),
                              start_date: ::String,
                              ?end_date: ::String,
                              ?filters: Array[

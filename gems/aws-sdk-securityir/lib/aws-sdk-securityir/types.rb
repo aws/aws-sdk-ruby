@@ -68,8 +68,7 @@ module Aws::SecurityIR
     end
 
     # @!attribute [rw] membership_id
-    #   Required element used in combination with CancelMembershipRequest to
-    #   identify the membership ID to cancel.
+    #   The unique identifier of the membership to cancel.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CancelMembershipRequest AWS API Documentation
@@ -81,8 +80,7 @@ module Aws::SecurityIR
     end
 
     # @!attribute [rw] membership_id
-    #   The response element providing responses for requests to
-    #   CancelMembershipRequest.
+    #   The unique identifier of the membership that was canceled.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/CancelMembershipResponse AWS API Documentation
@@ -201,6 +199,12 @@ module Aws::SecurityIR
       include Aws::Structure
     end
 
+    # Returned when there is a conflict with the current state of the
+    # resource.
+    #
+    # For UpdateResolverType, this error may occur when attempting to change
+    # an AWS-supported case to Self-managed, which is not supported.
+    #
     # @!attribute [rw] message
     #   The exception message.
     #   @return [String]
@@ -403,8 +407,9 @@ module Aws::SecurityIR
     #   @return [Array<Types::IncidentResponder>]
     #
     # @!attribute [rw] opt_in_features
-    #   Optional element to enable the monitoring and investigation opt-in
-    #   features for the service.
+    #   A list of optional features to enable for the membership. These
+    #   features provide additional capabilities beyond the standard
+    #   membership functionality.
     #   @return [Array<Types::OptInFeature>]
     #
     # @!attribute [rw] tags
@@ -679,15 +684,18 @@ module Aws::SecurityIR
     end
 
     # @!attribute [rw] membership_id
-    #   The membership ID to retrieve metrics for.
+    #   The unique identifier of the membership to retrieve
+    #   finding-lifecycle metrics for.
     #   @return [String]
     #
     # @!attribute [rw] start_date
-    #   The start of the day-aligned UTC window, inclusive.
+    #   The start of the date range to retrieve metrics for. This value is
+    #   the beginning of a day-aligned UTC window and is inclusive.
     #   @return [Time]
     #
     # @!attribute [rw] end_date
-    #   The end of the day-aligned UTC window, inclusive.
+    #   The end of the date range to retrieve metrics for. This value is the
+    #   end of a day-aligned UTC window and is inclusive.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetFindingMetricsRequest AWS API Documentation
@@ -722,6 +730,14 @@ module Aws::SecurityIR
     #   during the requested date range.
     #   @return [Integer]
     #
+    # @!attribute [rw] total_findings_investigated
+    #   The total number of findings attached to an investigation during the
+    #   requested date range, before deduplicating to origin findings. This
+    #   is the wide end of the investigation flow; `findingsInvestigated` is
+    #   the deduplicated (origin-finding) subset. Optional (additive): older
+    #   producers deployed before the Clio service change will omit it.
+    #   @return [Integer]
+    #
     # @!attribute [rw] findings_investigated
     #   The number of findings investigated during the requested date range.
     #   @return [Integer]
@@ -745,6 +761,15 @@ module Aws::SecurityIR
     #   requested date range.
     #   @return [Integer]
     #
+    # @!attribute [rw] findings_triaged_in_progress
+    #   The number of findings whose triage was in progress during the
+    #   requested date range. These are findings that have been triaged but
+    #   do not yet have a triage outcome: they have not been sent to
+    #   investigation, classified as posture, or closed as a triage false
+    #   positive. Optional (additive): older producers deployed before the
+    #   Clio service change will omit it.
+    #   @return [Integer]
+    #
     # @!attribute [rw] findings_investigated_in_progress
     #   The number of findings whose investigation was in progress during
     #   the requested date range.
@@ -755,6 +780,14 @@ module Aws::SecurityIR
     #   requested date range.
     #   @return [Integer]
     #
+    # @!attribute [rw] posture_findings
+    #   The number of findings triaged as posture or low-fidelity during the
+    #   requested date range. These are findings that were triaged out as
+    #   posture/low-fidelity (triage result "Other") rather than progressing
+    #   to an investigation. Optional (additive): older producers deployed
+    #   before the Clio service change will omit it.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/GetFindingMetricsResponse AWS API Documentation
     #
     class GetFindingMetricsResponse < Struct.new(
@@ -762,13 +795,16 @@ module Aws::SecurityIR
       :findings_ingested_guard_duty,
       :findings_triaged,
       :findings_triaged_false_positive,
+      :total_findings_investigated,
       :findings_investigated,
       :findings_investigated_false_positive,
       :findings_escalated,
       :findings_escalated_false_positive,
       :findings_true_positive,
+      :findings_triaged_in_progress,
       :findings_investigated_in_progress,
-      :findings_escalated_in_progress)
+      :findings_escalated_in_progress,
+      :posture_findings)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -980,49 +1016,43 @@ module Aws::SecurityIR
       include Aws::Structure
     end
 
-    # Represents an investigation action performed within a case. This
-    # structure captures the details of an automated or manual
-    # investigation, including its status, results, and user feedback.
+    # Represents a specific action or recommendation generated during a
+    # security investigation. Investigation actions provide guidance on
+    # steps to take in response to security incidents.
     #
     # @!attribute [rw] investigation_id
-    #   The unique identifier for this investigation action. This ID is used
-    #   to track and reference the specific investigation throughout its
-    #   lifecycle.
+    #   The unique identifier of the investigation to which this action
+    #   belongs.
     #   @return [String]
     #
     # @!attribute [rw] action_type
-    #   The type of investigation action being performed. This categorizes
-    #   the investigation method or approach used in the case.
+    #   The type or category of the investigation action, indicating the
+    #   nature of the recommended step (e.g., containment, remediation,
+    #   analysis).
     #   @return [String]
     #
     # @!attribute [rw] title
-    #   Human-readable summary of the investigation focus. This provides a
-    #   brief description of what the investigation is examining or
-    #   analyzing.
+    #   A brief, descriptive title summarizing the investigation action.
     #   @return [String]
     #
     # @!attribute [rw] content
-    #   Detailed investigation results in rich markdown format. This field
-    #   contains the comprehensive findings, analysis, and conclusions from
-    #   the investigation.
+    #   Detailed information about the investigation action, including
+    #   specific steps, context, and guidance for implementation.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The current execution status of the investigation. This indicates
-    #   whether the investigation is pending, in progress, completed, or
-    #   failed.
+    #   The current status of the investigation action (e.g., pending, in
+    #   progress, completed, dismissed).
     #   @return [String]
     #
     # @!attribute [rw] last_updated
-    #   ISO 8601 timestamp of the most recent status update. This indicates
-    #   when the investigation was last modified or when its status last
-    #   changed.
+    #   The timestamp when the investigation action was last modified or
+    #   updated.
     #   @return [Time]
     #
     # @!attribute [rw] feedback
-    #   User feedback for this investigation result. This contains the
-    #   user's assessment and comments about the quality and usefulness of
-    #   the investigation findings.
+    #   User feedback associated with this investigation action, including
+    #   usefulness ratings and comments.
     #   @return [Types::InvestigationFeedback]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/InvestigationAction AWS API Documentation
@@ -1039,26 +1069,21 @@ module Aws::SecurityIR
       include Aws::Structure
     end
 
-    # Represents user feedback for an investigation result. This structure
-    # captures the user's evaluation of the investigation's quality,
-    # usefulness, and any additional comments.
+    # Contains user feedback about an investigation action, including
+    # ratings and comments to help improve investigation quality.
     #
     # @!attribute [rw] usefulness
-    #   User assessment of the investigation result's quality and
-    #   helpfulness. This rating indicates how valuable the investigation
-    #   findings were in addressing the case.
+    #   A rating indicating how useful the investigation action was to the
+    #   user.
     #   @return [String]
     #
     # @!attribute [rw] comment
-    #   Optional user comments providing additional context about the
-    #   investigation feedback. This allows users to explain their rating or
-    #   provide suggestions for improvement.
+    #   Optional text feedback providing additional details about the
+    #   usefulness rating or suggestions for improvement.
     #   @return [String]
     #
     # @!attribute [rw] submitted_at
-    #   ISO 8601 timestamp when the feedback was submitted. This records
-    #   when the user provided their assessment of the investigation
-    #   results.
+    #   The timestamp when the feedback was submitted.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/InvestigationFeedback AWS API Documentation
@@ -1297,17 +1322,19 @@ module Aws::SecurityIR
     end
 
     # @!attribute [rw] next_token
-    #   Investigation performed by an agent for a security incident request
+    #   An optional string that, if supplied, must be copied from the output
+    #   of a previous call to ListInvestigations. When provided in this
+    #   manner, the API fetches the next page of results.
     #   @return [String]
     #
     # @!attribute [rw] max_results
-    #   Investigation performed by an agent for a security incident request,
-    #   returning max results
+    #   Optional element for ListInvestigations to limit the number of
+    #   responses.
     #   @return [Integer]
     #
     # @!attribute [rw] case_id
-    #   Investigation performed by an agent for a security incident per
-    #   caseID
+    #   Required element that specifies the unique identifier of the case
+    #   for which to list investigations.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListInvestigationsRequest AWS API Documentation
@@ -1321,13 +1348,15 @@ module Aws::SecurityIR
     end
 
     # @!attribute [rw] next_token
-    #   Investigation performed by an agent for a security incident for next
-    #   Token
+    #   An optional string that, if supplied on subsequent calls to
+    #   ListInvestigations, allows the API to fetch the next page of
+    #   results.
     #   @return [String]
     #
     # @!attribute [rw] investigation_actions
-    #   Investigation performed by an agent for a security incid…Unique
-    #   identifier for the specific investigation&gt;
+    #   A list of investigation actions associated with the returned
+    #   investigations. Each action represents a specific step or activity
+    #   performed during the investigation process.
     #   @return [Array<Types::InvestigationAction>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/ListInvestigationsResponse AWS API Documentation
@@ -1580,19 +1609,25 @@ module Aws::SecurityIR
     end
 
     # @!attribute [rw] case_id
-    #   Send feedback based on request caseID
+    #   Required element that specifies the unique identifier of the case
+    #   for which to submit feedback.
     #   @return [String]
     #
     # @!attribute [rw] result_id
-    #   Send feedback based on request result ID
+    #   The unique identifier of the investigation result or action for
+    #   which feedback is being provided.
     #   @return [String]
     #
     # @!attribute [rw] usefulness
-    #   Required enum value indicating user assessment of result q.....
+    #   A rating indicating how useful the investigation result or action
+    #   was. This helps improve future recommendations and investigation
+    #   quality.
     #   @return [String]
     #
     # @!attribute [rw] comment
-    #   Send feedback based on request comments
+    #   Optional text feedback providing additional context or details about
+    #   the usefulness rating. This can include specific suggestions for
+    #   improvement or explanations of the rating.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/SendFeedbackRequest AWS API Documentation
@@ -1606,6 +1641,8 @@ module Aws::SecurityIR
       include Aws::Structure
     end
 
+    # The response from the SendFeedback operation.
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/SendFeedbackResponse AWS API Documentation
     #
     class SendFeedbackResponse < Aws::EmptyStructure; end
@@ -1870,7 +1907,9 @@ module Aws::SecurityIR
     #   @return [Array<String>]
     #
     # @!attribute [rw] case_metadata
-    #   Update the case request with case metadata
+    #   Metadata entries to update for the case. This allows you to modify
+    #   custom key-value pairs associated with the case for organizational
+    #   and tracking purposes.
     #   @return [Array<Types::CaseMetadataEntry>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateCaseRequest AWS API Documentation
@@ -1963,18 +2002,8 @@ module Aws::SecurityIR
     #   @return [Types::MembershipAccountsConfigurationsUpdate]
     #
     # @!attribute [rw] undo_membership_cancellation
-    #   The `undoMembershipCancellation` parameter is a boolean flag that
-    #   indicates whether to reverse a previously requested membership
-    #   cancellation. When set to true, this will revoke the cancellation
-    #   request and maintain the membership status.
-    #
-    #   This parameter is optional and can be used in scenarios where you
-    #   need to restore a membership that was marked for cancellation but
-    #   hasn't been fully terminated yet.
-    #
-    #   * If set to `true`, the cancellation request will be revoked
-    #
-    #   * If set to `false` the service will throw a ValidationException.
+    #   When set to true, reverses a previous membership cancellation and
+    #   restores the membership to active status.
     #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateMembershipRequest AWS API Documentation
@@ -2002,6 +2031,11 @@ module Aws::SecurityIR
     # @!attribute [rw] resolver_type
     #   Required element for UpdateResolverType to identify the new
     #   resolver.
+    #
+    #   Valid values are `AWS` (for AWS-supported) or `Self` (for
+    #   Self-managed). Note that you can only transition from Self-managed
+    #   to AWS-supported. Attempting to change an AWS-supported case to
+    #   Self-managed will result in an error.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateResolverTypeRequest AWS API Documentation
@@ -2026,6 +2060,9 @@ module Aws::SecurityIR
     # @!attribute [rw] resolver_type
     #   Response element for UpdateResolver identifying the current resolver
     #   of the case.
+    #
+    #   This value will be `AWS` after a successful transition from
+    #   Self-managed to AWS-supported.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/security-ir-2018-05-10/UpdateResolverTypeResponse AWS API Documentation
@@ -2038,6 +2075,11 @@ module Aws::SecurityIR
       include Aws::Structure
     end
 
+    # Returned when the request contains invalid parameters.
+    #
+    # For UpdateResolverType, this error may occur when attempting an
+    # unsupported resolver type transition.
+    #
     # @!attribute [rw] message
     #   The exception message.
     #   @return [String]

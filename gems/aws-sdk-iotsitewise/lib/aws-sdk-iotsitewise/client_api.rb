@@ -40,6 +40,8 @@ module Aws::IoTSiteWise
     ApplicationName = Shapes::StringShape.new(name: 'ApplicationName')
     ApplicationStatus = Shapes::StringShape.new(name: 'ApplicationStatus')
     ApplicationSummary = Shapes::StructureShape.new(name: 'ApplicationSummary')
+    ArtifactsPersistenceConfiguration = Shapes::StructureShape.new(name: 'ArtifactsPersistenceConfiguration')
+    ArtifactsPersistenceStatus = Shapes::StringShape.new(name: 'ArtifactsPersistenceStatus')
     AssetBindingValueFilter = Shapes::StructureShape.new(name: 'AssetBindingValueFilter')
     AssetCompositeModel = Shapes::StructureShape.new(name: 'AssetCompositeModel')
     AssetCompositeModelPath = Shapes::ListShape.new(name: 'AssetCompositeModelPath')
@@ -228,6 +230,7 @@ module Aws::IoTSiteWise
     ComputeNodeEnvironmentVariablesMap = Shapes::MapShape.new(name: 'ComputeNodeEnvironmentVariablesMap')
     ComputeNodeErrorCode = Shapes::StringShape.new(name: 'ComputeNodeErrorCode')
     ComputeNodeExecutionDetails = Shapes::StructureShape.new(name: 'ComputeNodeExecutionDetails')
+    ComputeNodeExecutionDetailsAttemptNumberInteger = Shapes::IntegerShape.new(name: 'ComputeNodeExecutionDetailsAttemptNumberInteger')
     ComputeNodeExecutionDetailsList = Shapes::ListShape.new(name: 'ComputeNodeExecutionDetailsList')
     ComputeNodeExecutionState = Shapes::StringShape.new(name: 'ComputeNodeExecutionState')
     ComputeNodeExecutionStateDetails = Shapes::StructureShape.new(name: 'ComputeNodeExecutionStateDetails')
@@ -340,6 +343,8 @@ module Aws::IoTSiteWise
     DeleteDatasetResponse = Shapes::StructureShape.new(name: 'DeleteDatasetResponse')
     DeleteFilesAfterImport = Shapes::BooleanShape.new(name: 'DeleteFilesAfterImport')
     DeleteGatewayRequest = Shapes::StructureShape.new(name: 'DeleteGatewayRequest')
+    DeletePipelineExecutionArtifactsRequest = Shapes::StructureShape.new(name: 'DeletePipelineExecutionArtifactsRequest')
+    DeletePipelineExecutionArtifactsResponse = Shapes::StructureShape.new(name: 'DeletePipelineExecutionArtifactsResponse')
     DeletePipelineRequest = Shapes::StructureShape.new(name: 'DeletePipelineRequest')
     DeletePipelineResponse = Shapes::StructureShape.new(name: 'DeletePipelineResponse')
     DeletePortalRequest = Shapes::StructureShape.new(name: 'DeletePortalRequest')
@@ -488,6 +493,7 @@ module Aws::IoTSiteWise
     FailedDataSegmentDeletions = Shapes::ListShape.new(name: 'FailedDataSegmentDeletions')
     FailedDataSegmentDisassociation = Shapes::StructureShape.new(name: 'FailedDataSegmentDisassociation')
     FailedDataSegmentDisassociations = Shapes::ListShape.new(name: 'FailedDataSegmentDisassociations')
+    FailedExecutionRetentionInHours = Shapes::IntegerShape.new(name: 'FailedExecutionRetentionInHours')
     File = Shapes::StructureShape.new(name: 'File')
     FileFormat = Shapes::StructureShape.new(name: 'FileFormat')
     Files = Shapes::ListShape.new(name: 'Files')
@@ -761,6 +767,9 @@ module Aws::IoTSiteWise
     QuerySummaryList = Shapes::ListShape.new(name: 'QuerySummaryList')
     QueryTimeoutException = Shapes::StructureShape.new(name: 'QueryTimeoutException')
     RawValueType = Shapes::StringShape.new(name: 'RawValueType')
+    RedriveComputeNodeNameList = Shapes::ListShape.new(name: 'RedriveComputeNodeNameList')
+    RedrivePipelineExecutionRequest = Shapes::StructureShape.new(name: 'RedrivePipelineExecutionRequest')
+    RedrivePipelineExecutionResponse = Shapes::StructureShape.new(name: 'RedrivePipelineExecutionResponse')
     Reference = Shapes::StructureShape.new(name: 'Reference')
     Resolution = Shapes::StringShape.new(name: 'Resolution')
     ResolveTo = Shapes::StructureShape.new(name: 'ResolveTo')
@@ -964,6 +973,9 @@ module Aws::IoTSiteWise
     ApplicationSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "createdAt"))
     ApplicationSummary.add_member(:workspace_name, Shapes::ShapeRef.new(shape: WorkspaceName, required: true, location_name: "workspaceName"))
     ApplicationSummary.struct_class = Types::ApplicationSummary
+
+    ArtifactsPersistenceConfiguration.add_member(:failed_execution_retention_in_hours, Shapes::ShapeRef.new(shape: FailedExecutionRetentionInHours, required: true, location_name: "failedExecutionRetentionInHours"))
+    ArtifactsPersistenceConfiguration.struct_class = Types::ArtifactsPersistenceConfiguration
 
     AssetBindingValueFilter.add_member(:asset_id, Shapes::ShapeRef.new(shape: ID, required: true, location_name: "assetId"))
     AssetBindingValueFilter.struct_class = Types::AssetBindingValueFilter
@@ -1590,6 +1602,7 @@ module Aws::IoTSiteWise
     ComputeNodeExecutionDetails.add_member(:task_name, Shapes::ShapeRef.new(shape: ResourceName, required: true, location_name: "taskName"))
     ComputeNodeExecutionDetails.add_member(:task_arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "taskArn"))
     ComputeNodeExecutionDetails.add_member(:task_version, Shapes::ShapeRef.new(shape: Version, required: true, location_name: "taskVersion"))
+    ComputeNodeExecutionDetails.add_member(:attempt_number, Shapes::ShapeRef.new(shape: ComputeNodeExecutionDetailsAttemptNumberInteger, location_name: "attemptNumber"))
     ComputeNodeExecutionDetails.add_member(:depends_on, Shapes::ShapeRef.new(shape: ComputeNodeNameList, required: true, location_name: "dependsOn"))
     ComputeNodeExecutionDetails.add_member(:status, Shapes::ShapeRef.new(shape: ComputeNodeExecutionStatus, required: true, location_name: "status"))
     ComputeNodeExecutionDetails.add_member(:start_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "startTime"))
@@ -1815,6 +1828,7 @@ module Aws::IoTSiteWise
     CreatePipelineRequest.add_member(:pipeline_name, Shapes::ShapeRef.new(shape: ResourceName, required: true, location_name: "pipelineName"))
     CreatePipelineRequest.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "description"))
     CreatePipelineRequest.add_member(:environment_variables, Shapes::ShapeRef.new(shape: EnvironmentVariablesMap, location_name: "environmentVariables"))
+    CreatePipelineRequest.add_member(:artifacts_persistence_configuration, Shapes::ShapeRef.new(shape: ArtifactsPersistenceConfiguration, location_name: "artifactsPersistenceConfiguration"))
     CreatePipelineRequest.add_member(:computations, Shapes::ShapeRef.new(shape: ComputeNodeList, required: true, location_name: "computations"))
     CreatePipelineRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
     CreatePipelineRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
@@ -2070,6 +2084,14 @@ module Aws::IoTSiteWise
 
     DeleteGatewayRequest.add_member(:gateway_id, Shapes::ShapeRef.new(shape: ID, required: true, location: "uri", location_name: "gatewayId"))
     DeleteGatewayRequest.struct_class = Types::DeleteGatewayRequest
+
+    DeletePipelineExecutionArtifactsRequest.add_member(:workspace_name, Shapes::ShapeRef.new(shape: WorkspaceName, required: true, location: "uri", location_name: "workspaceName"))
+    DeletePipelineExecutionArtifactsRequest.add_member(:pipeline_name, Shapes::ShapeRef.new(shape: ResourceName, required: true, location: "uri", location_name: "pipelineName"))
+    DeletePipelineExecutionArtifactsRequest.add_member(:pipeline_execution_id, Shapes::ShapeRef.new(shape: ID, required: true, location: "uri", location_name: "pipelineExecutionId"))
+    DeletePipelineExecutionArtifactsRequest.struct_class = Types::DeletePipelineExecutionArtifactsRequest
+
+    DeletePipelineExecutionArtifactsResponse.add_member(:artifacts_persistence_status, Shapes::ShapeRef.new(shape: ArtifactsPersistenceStatus, required: true, location_name: "artifactsPersistenceStatus"))
+    DeletePipelineExecutionArtifactsResponse.struct_class = Types::DeletePipelineExecutionArtifactsResponse
 
     DeletePipelineRequest.add_member(:workspace_name, Shapes::ShapeRef.new(shape: WorkspaceName, required: true, location: "uri", location_name: "workspaceName"))
     DeletePipelineRequest.add_member(:pipeline_name, Shapes::ShapeRef.new(shape: ResourceName, required: true, location: "uri", location_name: "pipelineName"))
@@ -2429,6 +2451,9 @@ module Aws::IoTSiteWise
     DescribePipelineExecutionResponse.add_member(:request_environment_variables, Shapes::ShapeRef.new(shape: ExecutionEnvironmentVariables, required: true, location_name: "requestEnvironmentVariables"))
     DescribePipelineExecutionResponse.add_member(:request_mount_overrides, Shapes::ShapeRef.new(shape: MountOverrides, location_name: "requestMountOverrides"))
     DescribePipelineExecutionResponse.add_member(:execution_priority, Shapes::ShapeRef.new(shape: ExecutionPriority, location_name: "executionPriority"))
+    DescribePipelineExecutionResponse.add_member(:artifacts_persistence_configuration, Shapes::ShapeRef.new(shape: ArtifactsPersistenceConfiguration, location_name: "artifactsPersistenceConfiguration"))
+    DescribePipelineExecutionResponse.add_member(:artifacts_persistence_status, Shapes::ShapeRef.new(shape: ArtifactsPersistenceStatus, location_name: "artifactsPersistenceStatus"))
+    DescribePipelineExecutionResponse.add_member(:artifacts_persistence_expires_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "artifactsPersistenceExpiresAt"))
     DescribePipelineExecutionResponse.add_member(:compute_node_execution_details, Shapes::ShapeRef.new(shape: ComputeNodeExecutionDetailsList, required: true, location_name: "computeNodeExecutionDetails"))
     DescribePipelineExecutionResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: PaginationToken, location_name: "nextToken"))
     DescribePipelineExecutionResponse.struct_class = Types::DescribePipelineExecutionResponse
@@ -2444,6 +2469,7 @@ module Aws::IoTSiteWise
     DescribePipelineResponse.add_member(:pipeline_arn, Shapes::ShapeRef.new(shape: ARN, required: true, location_name: "pipelineArn"))
     DescribePipelineResponse.add_member(:version, Shapes::ShapeRef.new(shape: Version, required: true, location_name: "version"))
     DescribePipelineResponse.add_member(:environment_variables, Shapes::ShapeRef.new(shape: EnvironmentVariablesMap, location_name: "environmentVariables"))
+    DescribePipelineResponse.add_member(:artifacts_persistence_configuration, Shapes::ShapeRef.new(shape: ArtifactsPersistenceConfiguration, location_name: "artifactsPersistenceConfiguration"))
     DescribePipelineResponse.add_member(:computations, Shapes::ShapeRef.new(shape: ComputeNodeList, required: true, location_name: "computations"))
     DescribePipelineResponse.add_member(:status, Shapes::ShapeRef.new(shape: ResourceStatus, required: true, location_name: "status"))
     DescribePipelineResponse.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "createdAt"))
@@ -3605,6 +3631,19 @@ module Aws::IoTSiteWise
     QueryTimeoutException.add_member(:message, Shapes::ShapeRef.new(shape: ErrorMessage, location_name: "message"))
     QueryTimeoutException.struct_class = Types::QueryTimeoutException
 
+    RedriveComputeNodeNameList.member = Shapes::ShapeRef.new(shape: ResourceName)
+
+    RedrivePipelineExecutionRequest.add_member(:workspace_name, Shapes::ShapeRef.new(shape: WorkspaceName, required: true, location: "uri", location_name: "workspaceName"))
+    RedrivePipelineExecutionRequest.add_member(:pipeline_name, Shapes::ShapeRef.new(shape: ResourceName, required: true, location: "uri", location_name: "pipelineName"))
+    RedrivePipelineExecutionRequest.add_member(:pipeline_execution_id, Shapes::ShapeRef.new(shape: ID, required: true, location: "uri", location_name: "pipelineExecutionId"))
+    RedrivePipelineExecutionRequest.add_member(:compute_node_names, Shapes::ShapeRef.new(shape: RedriveComputeNodeNameList, location_name: "computeNodeNames"))
+    RedrivePipelineExecutionRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    RedrivePipelineExecutionRequest.struct_class = Types::RedrivePipelineExecutionRequest
+
+    RedrivePipelineExecutionResponse.add_member(:pipeline_execution_id, Shapes::ShapeRef.new(shape: ID, required: true, location_name: "pipelineExecutionId"))
+    RedrivePipelineExecutionResponse.add_member(:compute_node_names, Shapes::ShapeRef.new(shape: RedriveComputeNodeNameList, required: true, location_name: "computeNodeNames"))
+    RedrivePipelineExecutionResponse.struct_class = Types::RedrivePipelineExecutionResponse
+
     Reference.add_member(:dataset, Shapes::ShapeRef.new(shape: DataSetReference, location_name: "dataset"))
     Reference.struct_class = Types::Reference
 
@@ -3714,6 +3753,7 @@ module Aws::IoTSiteWise
     StartPipelineExecutionRequest.add_member(:execution_environment_variable_overrides, Shapes::ShapeRef.new(shape: ExecutionEnvironmentVariables, location_name: "executionEnvironmentVariableOverrides"))
     StartPipelineExecutionRequest.add_member(:execution_mount_overrides, Shapes::ShapeRef.new(shape: MountOverrides, location_name: "executionMountOverrides"))
     StartPipelineExecutionRequest.add_member(:execution_priority, Shapes::ShapeRef.new(shape: ExecutionPriority, location_name: "executionPriority"))
+    StartPipelineExecutionRequest.add_member(:execution_artifacts_persistence_configuration_overrides, Shapes::ShapeRef.new(shape: ArtifactsPersistenceConfiguration, location_name: "executionArtifactsPersistenceConfigurationOverrides"))
     StartPipelineExecutionRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
     StartPipelineExecutionRequest.struct_class = Types::StartPipelineExecutionRequest
 
@@ -3960,6 +4000,7 @@ module Aws::IoTSiteWise
     UpdatePipelineRequest.add_member(:pipeline_name, Shapes::ShapeRef.new(shape: ResourceName, required: true, location: "uri", location_name: "pipelineName"))
     UpdatePipelineRequest.add_member(:description, Shapes::ShapeRef.new(shape: Description, location_name: "description"))
     UpdatePipelineRequest.add_member(:environment_variables, Shapes::ShapeRef.new(shape: EnvironmentVariablesMap, location_name: "environmentVariables"))
+    UpdatePipelineRequest.add_member(:artifacts_persistence_configuration, Shapes::ShapeRef.new(shape: ArtifactsPersistenceConfiguration, location_name: "artifactsPersistenceConfiguration"))
     UpdatePipelineRequest.add_member(:computations, Shapes::ShapeRef.new(shape: ComputeNodeList, location_name: "computations"))
     UpdatePipelineRequest.struct_class = Types::UpdatePipelineRequest
 
@@ -4790,6 +4831,24 @@ module Aws::IoTSiteWise
         o.output = Shapes::ShapeRef.new(shape: DeletePipelineResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalFailureException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictingOperationException)
+      end)
+
+      api.add_operation(:delete_pipeline_execution_artifacts, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeletePipelineExecutionArtifacts"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/artifacts"
+        o.endpoint_pattern = {
+          "hostPrefix" => "data.",
+        }
+        o.input = Shapes::ShapeRef.new(shape: DeletePipelineExecutionArtifactsRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeletePipelineExecutionArtifactsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalFailureException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
@@ -6396,6 +6455,24 @@ module Aws::IoTSiteWise
         o.errors << Shapes::ShapeRef.new(shape: ConflictingOperationException)
       end)
 
+      api.add_operation(:redrive_pipeline_execution, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "RedrivePipelineExecution"
+        o.http_method = "POST"
+        o.http_request_uri = "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/redrive"
+        o.endpoint_pattern = {
+          "hostPrefix" => "data.",
+        }
+        o.input = Shapes::ShapeRef.new(shape: RedrivePipelineExecutionRequest)
+        o.output = Shapes::ShapeRef.new(shape: RedrivePipelineExecutionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalFailureException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictingOperationException)
+      end)
+
       api.add_operation(:start_pipeline_execution, Seahorse::Model::Operation.new.tap do |o|
         o.name = "StartPipelineExecution"
         o.http_method = "POST"
@@ -6716,6 +6793,7 @@ module Aws::IoTSiteWise
         o.output = Shapes::ShapeRef.new(shape: UpdateTaskResponse)
         o.errors << Shapes::ShapeRef.new(shape: InternalFailureException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: LimitExceededException)
         o.errors << Shapes::ShapeRef.new(shape: InvalidRequestException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)

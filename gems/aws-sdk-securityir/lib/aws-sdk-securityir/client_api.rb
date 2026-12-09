@@ -330,13 +330,16 @@ module Aws::SecurityIR
     GetFindingMetricsResponse.add_member(:findings_ingested_guard_duty, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "findingsIngestedGuardDuty"))
     GetFindingMetricsResponse.add_member(:findings_triaged, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "findingsTriaged"))
     GetFindingMetricsResponse.add_member(:findings_triaged_false_positive, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "findingsTriagedFalsePositive"))
+    GetFindingMetricsResponse.add_member(:total_findings_investigated, Shapes::ShapeRef.new(shape: Long, location_name: "totalFindingsInvestigated"))
     GetFindingMetricsResponse.add_member(:findings_investigated, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "findingsInvestigated"))
     GetFindingMetricsResponse.add_member(:findings_investigated_false_positive, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "findingsInvestigatedFalsePositive"))
     GetFindingMetricsResponse.add_member(:findings_escalated, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "findingsEscalated"))
     GetFindingMetricsResponse.add_member(:findings_escalated_false_positive, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "findingsEscalatedFalsePositive"))
     GetFindingMetricsResponse.add_member(:findings_true_positive, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "findingsTruePositive"))
+    GetFindingMetricsResponse.add_member(:findings_triaged_in_progress, Shapes::ShapeRef.new(shape: Long, location_name: "findingsTriagedInProgress"))
     GetFindingMetricsResponse.add_member(:findings_investigated_in_progress, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "findingsInvestigatedInProgress"))
     GetFindingMetricsResponse.add_member(:findings_escalated_in_progress, Shapes::ShapeRef.new(shape: Long, required: true, location_name: "findingsEscalatedInProgress"))
+    GetFindingMetricsResponse.add_member(:posture_findings, Shapes::ShapeRef.new(shape: Long, location_name: "postureFindings"))
     GetFindingMetricsResponse.struct_class = Types::GetFindingMetricsResponse
 
     GetMembershipAccountDetailError.add_member(:account_id, Shapes::ShapeRef.new(shape: AWSAccountId, required: true, location_name: "accountId"))

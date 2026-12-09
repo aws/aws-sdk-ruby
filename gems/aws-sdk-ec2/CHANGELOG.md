@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.678.0 (2026-12-09)
+------------------
+
+* Feature - Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs
+
 1.677.0 (2026-12-04)
 ------------------
 

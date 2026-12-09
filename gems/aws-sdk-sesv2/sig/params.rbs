@@ -8,6 +8,17 @@
 module Aws
   module SESV2
     module Params
+      type tracking_options = {
+      custom_redirect_domain: ::String?,
+      https_policy: ("REQUIRE" | "REQUIRE_OPEN_ONLY" | "OPTIONAL")?,
+      message_threading: {
+        status: ("ENABLED" | "DISABLED")?,
+        reply_to_local_part_prefix: ::String?,
+        reply_to_display_name: ::String?,
+        reply_rule_set_arn: ::String?
+      }?
+    }
+
       type suppression_validation_options = {
       condition_threshold: {
         condition_threshold_enabled: ("ENABLED" | "DISABLED"),

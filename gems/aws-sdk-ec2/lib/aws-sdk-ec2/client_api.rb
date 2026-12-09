@@ -283,6 +283,9 @@ module Aws::EC2
     AvailabilityZoneSubGeographyList = Shapes::ListShape.new(name: 'AvailabilityZoneSubGeographyList')
     AvailableCapacity = Shapes::StructureShape.new(name: 'AvailableCapacity')
     AvailableInstanceCapacityList = Shapes::ListShape.new(name: 'AvailableInstanceCapacityList')
+    AwsOrganizationsFeature = Shapes::StringShape.new(name: 'AwsOrganizationsFeature')
+    AwsOrganizationsFeatureList = Shapes::ListShape.new(name: 'AwsOrganizationsFeatureList')
+    AwsOrganizationsFeatureStateValue = Shapes::StringShape.new(name: 'AwsOrganizationsFeatureStateValue')
     BandwidthWeightingType = Shapes::StringShape.new(name: 'BandwidthWeightingType')
     BandwidthWeightingTypeList = Shapes::ListShape.new(name: 'BandwidthWeightingTypeList')
     BareMetal = Shapes::StringShape.new(name: 'BareMetal')
@@ -1681,6 +1684,10 @@ module Aws::EC2
     DisableApplicationStatusCheckSuppressionResult = Shapes::StructureShape.new(name: 'DisableApplicationStatusCheckSuppressionResult')
     DisableAwsNetworkPerformanceMetricSubscriptionRequest = Shapes::StructureShape.new(name: 'DisableAwsNetworkPerformanceMetricSubscriptionRequest')
     DisableAwsNetworkPerformanceMetricSubscriptionResult = Shapes::StructureShape.new(name: 'DisableAwsNetworkPerformanceMetricSubscriptionResult')
+    DisableAwsOrganizationsFeatureRequest = Shapes::StructureShape.new(name: 'DisableAwsOrganizationsFeatureRequest')
+    DisableAwsOrganizationsFeatureResult = Shapes::StructureShape.new(name: 'DisableAwsOrganizationsFeatureResult')
+    DisableAwsOrganizationsManagementRequest = Shapes::StructureShape.new(name: 'DisableAwsOrganizationsManagementRequest')
+    DisableAwsOrganizationsManagementResult = Shapes::StructureShape.new(name: 'DisableAwsOrganizationsManagementResult')
     DisableCapacityManagerRequest = Shapes::StructureShape.new(name: 'DisableCapacityManagerRequest')
     DisableCapacityManagerResult = Shapes::StructureShape.new(name: 'DisableCapacityManagerResult')
     DisableEbsEncryptionByDefaultRequest = Shapes::StructureShape.new(name: 'DisableEbsEncryptionByDefaultRequest')
@@ -1850,6 +1857,10 @@ module Aws::EC2
     EnableApplicationStatusCheckSuppressionResult = Shapes::StructureShape.new(name: 'EnableApplicationStatusCheckSuppressionResult')
     EnableAwsNetworkPerformanceMetricSubscriptionRequest = Shapes::StructureShape.new(name: 'EnableAwsNetworkPerformanceMetricSubscriptionRequest')
     EnableAwsNetworkPerformanceMetricSubscriptionResult = Shapes::StructureShape.new(name: 'EnableAwsNetworkPerformanceMetricSubscriptionResult')
+    EnableAwsOrganizationsFeatureRequest = Shapes::StructureShape.new(name: 'EnableAwsOrganizationsFeatureRequest')
+    EnableAwsOrganizationsFeatureResult = Shapes::StructureShape.new(name: 'EnableAwsOrganizationsFeatureResult')
+    EnableAwsOrganizationsManagementRequest = Shapes::StructureShape.new(name: 'EnableAwsOrganizationsManagementRequest')
+    EnableAwsOrganizationsManagementResult = Shapes::StructureShape.new(name: 'EnableAwsOrganizationsManagementResult')
     EnableCapacityManagerRequest = Shapes::StructureShape.new(name: 'EnableCapacityManagerRequest')
     EnableCapacityManagerResult = Shapes::StructureShape.new(name: 'EnableCapacityManagerResult')
     EnableEbsEncryptionByDefaultRequest = Shapes::StructureShape.new(name: 'EnableEbsEncryptionByDefaultRequest')
@@ -2083,6 +2094,8 @@ module Aws::EC2
     GetAssociatedIpv6PoolCidrsResult = Shapes::StructureShape.new(name: 'GetAssociatedIpv6PoolCidrsResult')
     GetAwsNetworkPerformanceDataRequest = Shapes::StructureShape.new(name: 'GetAwsNetworkPerformanceDataRequest')
     GetAwsNetworkPerformanceDataResult = Shapes::StructureShape.new(name: 'GetAwsNetworkPerformanceDataResult')
+    GetAwsOrganizationsFeatureStateRequest = Shapes::StructureShape.new(name: 'GetAwsOrganizationsFeatureStateRequest')
+    GetAwsOrganizationsFeatureStateResult = Shapes::StructureShape.new(name: 'GetAwsOrganizationsFeatureStateResult')
     GetCapacityManagerAttributesRequest = Shapes::StructureShape.new(name: 'GetCapacityManagerAttributesRequest')
     GetCapacityManagerAttributesResult = Shapes::StructureShape.new(name: 'GetCapacityManagerAttributesResult')
     GetCapacityManagerMetricDataRequest = Shapes::StructureShape.new(name: 'GetCapacityManagerMetricDataRequest')
@@ -3369,6 +3382,8 @@ module Aws::EC2
     OutpostLagMaxResults = Shapes::IntegerShape.new(name: 'OutpostLagMaxResults')
     OutpostLagSet = Shapes::ListShape.new(name: 'OutpostLagSet')
     OutputFormat = Shapes::StringShape.new(name: 'OutputFormat')
+    OwnerOrganizationPath = Shapes::StructureShape.new(name: 'OwnerOrganizationPath')
+    OwnerOrganizationPathList = Shapes::ListShape.new(name: 'OwnerOrganizationPathList')
     OwnerStringList = Shapes::ListShape.new(name: 'OwnerStringList')
     PacketHeaderStatement = Shapes::StructureShape.new(name: 'PacketHeaderStatement')
     PacketHeaderStatementRequest = Shapes::StructureShape.new(name: 'PacketHeaderStatementRequest')
@@ -5618,6 +5633,8 @@ module Aws::EC2
     AvailableCapacity.struct_class = Types::AvailableCapacity
 
     AvailableInstanceCapacityList.member = Shapes::ShapeRef.new(shape: InstanceCapacity, location_name: "item")
+
+    AwsOrganizationsFeatureList.member = Shapes::ShapeRef.new(shape: AwsOrganizationsFeature, location_name: "item")
 
     BandwidthWeightingTypeList.member = Shapes::ShapeRef.new(shape: BandwidthWeightingType, location_name: "item")
 
@@ -11633,6 +11650,19 @@ module Aws::EC2
     DisableAwsNetworkPerformanceMetricSubscriptionResult.add_member(:output, Shapes::ShapeRef.new(shape: Boolean, location_name: "output"))
     DisableAwsNetworkPerformanceMetricSubscriptionResult.struct_class = Types::DisableAwsNetworkPerformanceMetricSubscriptionResult
 
+    DisableAwsOrganizationsFeatureRequest.add_member(:feature, Shapes::ShapeRef.new(shape: AwsOrganizationsFeature, required: true, location_name: "Feature"))
+    DisableAwsOrganizationsFeatureRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DisableAwsOrganizationsFeatureRequest.struct_class = Types::DisableAwsOrganizationsFeatureRequest
+
+    DisableAwsOrganizationsFeatureResult.add_member(:return, Shapes::ShapeRef.new(shape: Boolean, location_name: "return"))
+    DisableAwsOrganizationsFeatureResult.struct_class = Types::DisableAwsOrganizationsFeatureResult
+
+    DisableAwsOrganizationsManagementRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    DisableAwsOrganizationsManagementRequest.struct_class = Types::DisableAwsOrganizationsManagementRequest
+
+    DisableAwsOrganizationsManagementResult.add_member(:return, Shapes::ShapeRef.new(shape: Boolean, location_name: "return"))
+    DisableAwsOrganizationsManagementResult.struct_class = Types::DisableAwsOrganizationsManagementResult
+
     DisableCapacityManagerRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
     DisableCapacityManagerRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     DisableCapacityManagerRequest.struct_class = Types::DisableCapacityManagerRequest
@@ -12233,6 +12263,20 @@ module Aws::EC2
 
     EnableAwsNetworkPerformanceMetricSubscriptionResult.add_member(:output, Shapes::ShapeRef.new(shape: Boolean, location_name: "output"))
     EnableAwsNetworkPerformanceMetricSubscriptionResult.struct_class = Types::EnableAwsNetworkPerformanceMetricSubscriptionResult
+
+    EnableAwsOrganizationsFeatureRequest.add_member(:feature, Shapes::ShapeRef.new(shape: AwsOrganizationsFeature, required: true, location_name: "Feature"))
+    EnableAwsOrganizationsFeatureRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    EnableAwsOrganizationsFeatureRequest.struct_class = Types::EnableAwsOrganizationsFeatureRequest
+
+    EnableAwsOrganizationsFeatureResult.add_member(:return, Shapes::ShapeRef.new(shape: Boolean, location_name: "return"))
+    EnableAwsOrganizationsFeatureResult.struct_class = Types::EnableAwsOrganizationsFeatureResult
+
+    EnableAwsOrganizationsManagementRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    EnableAwsOrganizationsManagementRequest.add_member(:features, Shapes::ShapeRef.new(shape: AwsOrganizationsFeatureList, location_name: "Feature"))
+    EnableAwsOrganizationsManagementRequest.struct_class = Types::EnableAwsOrganizationsManagementRequest
+
+    EnableAwsOrganizationsManagementResult.add_member(:return, Shapes::ShapeRef.new(shape: Boolean, location_name: "return"))
+    EnableAwsOrganizationsManagementResult.struct_class = Types::EnableAwsOrganizationsManagementResult
 
     EnableCapacityManagerRequest.add_member(:organizations_access, Shapes::ShapeRef.new(shape: Boolean, location_name: "OrganizationsAccess"))
     EnableCapacityManagerRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
@@ -13057,6 +13101,14 @@ module Aws::EC2
     GetAwsNetworkPerformanceDataResult.add_member(:data_responses, Shapes::ShapeRef.new(shape: DataResponses, location_name: "dataResponseSet"))
     GetAwsNetworkPerformanceDataResult.add_member(:next_token, Shapes::ShapeRef.new(shape: String, location_name: "nextToken"))
     GetAwsNetworkPerformanceDataResult.struct_class = Types::GetAwsNetworkPerformanceDataResult
+
+    GetAwsOrganizationsFeatureStateRequest.add_member(:feature, Shapes::ShapeRef.new(shape: AwsOrganizationsFeature, required: true, location_name: "Feature"))
+    GetAwsOrganizationsFeatureStateRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
+    GetAwsOrganizationsFeatureStateRequest.struct_class = Types::GetAwsOrganizationsFeatureStateRequest
+
+    GetAwsOrganizationsFeatureStateResult.add_member(:feature, Shapes::ShapeRef.new(shape: AwsOrganizationsFeature, location_name: "feature"))
+    GetAwsOrganizationsFeatureStateResult.add_member(:state, Shapes::ShapeRef.new(shape: AwsOrganizationsFeatureStateValue, location_name: "state"))
+    GetAwsOrganizationsFeatureStateResult.struct_class = Types::GetAwsOrganizationsFeatureStateResult
 
     GetCapacityManagerAttributesRequest.add_member(:dry_run, Shapes::ShapeRef.new(shape: Boolean, location_name: "DryRun"))
     GetCapacityManagerAttributesRequest.struct_class = Types::GetCapacityManagerAttributesRequest
@@ -14114,6 +14166,7 @@ module Aws::EC2
     Image.add_member(:image_watermarks, Shapes::ShapeRef.new(shape: ImageWatermarkList, location_name: "imageWatermarkSet"))
     Image.add_member(:scan_results, Shapes::ShapeRef.new(shape: ScanResults, location_name: "scanResults"))
     Image.add_member(:instance_type_specification, Shapes::ShapeRef.new(shape: InstanceTypeSpecification, location_name: "instanceTypeSpecification"))
+    Image.add_member(:owner_organization_paths, Shapes::ShapeRef.new(shape: OwnerOrganizationPathList, location_name: "ownerOrganizationPathSet"))
     Image.add_member(:image_id, Shapes::ShapeRef.new(shape: String, location_name: "imageId"))
     Image.add_member(:image_location, Shapes::ShapeRef.new(shape: String, location_name: "imageLocation"))
     Image.add_member(:state, Shapes::ShapeRef.new(shape: ImageState, location_name: "imageState"))
@@ -18136,6 +18189,11 @@ module Aws::EC2
     OutpostLagIdSet.member = Shapes::ShapeRef.new(shape: OutpostLagId, location_name: "item")
 
     OutpostLagSet.member = Shapes::ShapeRef.new(shape: OutpostLag, location_name: "item")
+
+    OwnerOrganizationPath.add_member(:path, Shapes::ShapeRef.new(shape: String, location_name: "path"))
+    OwnerOrganizationPath.struct_class = Types::OwnerOrganizationPath
+
+    OwnerOrganizationPathList.member = Shapes::ShapeRef.new(shape: OwnerOrganizationPath, location_name: "item")
 
     OwnerStringList.member = Shapes::ShapeRef.new(shape: String, location_name: "Owner")
 
@@ -27777,6 +27835,22 @@ module Aws::EC2
         o.output = Shapes::ShapeRef.new(shape: DisableAwsNetworkPerformanceMetricSubscriptionResult)
       end)
 
+      api.add_operation(:disable_aws_organizations_feature, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisableAwsOrganizationsFeature"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisableAwsOrganizationsFeatureRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisableAwsOrganizationsFeatureResult)
+      end)
+
+      api.add_operation(:disable_aws_organizations_management, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DisableAwsOrganizationsManagement"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DisableAwsOrganizationsManagementRequest)
+        o.output = Shapes::ShapeRef.new(shape: DisableAwsOrganizationsManagementResult)
+      end)
+
       api.add_operation(:disable_capacity_manager, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DisableCapacityManager"
         o.http_method = "POST"
@@ -28121,6 +28195,22 @@ module Aws::EC2
         o.output = Shapes::ShapeRef.new(shape: EnableAwsNetworkPerformanceMetricSubscriptionResult)
       end)
 
+      api.add_operation(:enable_aws_organizations_feature, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "EnableAwsOrganizationsFeature"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: EnableAwsOrganizationsFeatureRequest)
+        o.output = Shapes::ShapeRef.new(shape: EnableAwsOrganizationsFeatureResult)
+      end)
+
+      api.add_operation(:enable_aws_organizations_management, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "EnableAwsOrganizationsManagement"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: EnableAwsOrganizationsManagementRequest)
+        o.output = Shapes::ShapeRef.new(shape: EnableAwsOrganizationsManagementResult)
+      end)
+
       api.add_operation(:enable_capacity_manager, Seahorse::Model::Operation.new.tap do |o|
         o.name = "EnableCapacityManager"
         o.http_method = "POST"
@@ -28387,6 +28477,14 @@ module Aws::EC2
             "next_token" => "next_token"
           }
         )
+      end)
+
+      api.add_operation(:get_aws_organizations_feature_state, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetAwsOrganizationsFeatureState"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetAwsOrganizationsFeatureStateRequest)
+        o.output = Shapes::ShapeRef.new(shape: GetAwsOrganizationsFeatureStateResult)
       end)
 
       api.add_operation(:get_capacity_manager_attributes, Seahorse::Model::Operation.new.tap do |o|

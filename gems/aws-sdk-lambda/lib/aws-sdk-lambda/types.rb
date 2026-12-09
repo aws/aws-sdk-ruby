@@ -88,7 +88,8 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] version_number
@@ -2226,6 +2227,92 @@ module Aws::Lambda
       include Aws::Structure
     end
 
+    # @!attribute [rw] layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   A list of tags to apply to the layer.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayerRequest AWS API Documentation
+    #
+    class CreateLayerRequest < Struct.new(
+      :layer_name,
+      :description,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] layer_arn
+    #   The ARN of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The current state of the layer. Possible values are `Pending`,
+    #   `Active`, `Failed`, and `Deleting`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified
+    #   The date and time that the layer was last modified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the layer's current state. You get this value only
+    #   when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason_code
+    #   The reason code for the layer's current state. You get this value
+    #   only when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status
+    #   The status of the last update to the layer. CreateLayer doesn't
+    #   return this value.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason
+    #   The reason for the last update to the layer. You get this value only
+    #   when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason_code
+    #   The reason code for the last update to the layer. You get this value
+    #   only when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayerResponse AWS API Documentation
+    #
+    class CreateLayerResponse < Struct.new(
+      :layer_name,
+      :layer_arn,
+      :description,
+      :state,
+      :last_modified,
+      :state_reason,
+      :state_reason_code,
+      :last_update_status,
+      :last_update_status_reason,
+      :last_update_status_reason_code)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The [dead-letter queue][1] for failed asynchronous invocations.
     #
     #
@@ -2505,7 +2592,54 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayerRequest AWS API Documentation
+    #
+    class DeleteLayerRequest < Struct.new(
+      :layer_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] layer_arn
+    #   The ARN of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The current state of the layer. Possible values are `Pending`,
+    #   `Active`, `Failed`, and `Deleting`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified
+    #   The date and time that the layer was last modified.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayerResponse AWS API Documentation
+    #
+    class DeleteLayerResponse < Struct.new(
+      :layer_name,
+      :layer_arn,
+      :description,
+      :state,
+      :last_modified)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] version_number
@@ -5407,6 +5541,81 @@ module Aws::Lambda
       include Aws::Structure
     end
 
+    # @!attribute [rw] layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetLayerRequest AWS API Documentation
+    #
+    class GetLayerRequest < Struct.new(
+      :layer_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] layer_arn
+    #   The ARN of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The current state of the layer. Possible values are `Pending`,
+    #   `Active`, `Failed`, and `Deleting`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified
+    #   The date and time that the layer was last modified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the layer's current state. You get this value only
+    #   when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason_code
+    #   The reason code for the layer's current state. You get this value
+    #   only when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status
+    #   The status of the last update to the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason
+    #   The reason for the last update to the layer. You get this value only
+    #   when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason_code
+    #   The reason code for the last update to the layer. You get this value
+    #   only when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetLayerResponse AWS API Documentation
+    #
+    class GetLayerResponse < Struct.new(
+      :layer_name,
+      :layer_arn,
+      :description,
+      :state,
+      :last_modified,
+      :state_reason,
+      :state_reason_code,
+      :last_update_status,
+      :last_update_status_reason,
+      :last_update_status_reason_code)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] arn
     #   The ARN of the layer version.
     #   @return [String]
@@ -5420,7 +5629,8 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] version_number
@@ -5454,7 +5664,8 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] version_number
@@ -6765,8 +6976,20 @@ module Aws::Lambda
     #   The Amazon Resource Name (ARN) of the function layer.
     #   @return [String]
     #
+    # @!attribute [rw] description
+    #   The description of the layer. Not returned for layer versions that
+    #   have no parent layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The current state of the layer. Possible values are `Pending`,
+    #   `Active`, `Failed`, and `Deleting`. Not returned for layer versions
+    #   that have no parent layer.
+    #   @return [String]
+    #
     # @!attribute [rw] latest_matching_version
-    #   The newest version of the layer.
+    #   The newest version of the layer. Not returned when the layer has no
+    #   versions or is in the `Deleting` state.
     #   @return [Types::LayerVersionsListItem]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/LayersListItem AWS API Documentation
@@ -6774,6 +6997,8 @@ module Aws::Lambda
     class LayersListItem < Struct.new(
       :layer_name,
       :layer_arn,
+      :description,
+      :state,
       :latest_matching_version)
       SENSITIVE = []
       include Aws::Structure
@@ -7367,7 +7592,8 @@ module Aws::Lambda
     #   @return [String]
     #
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] marker
@@ -7439,13 +7665,21 @@ module Aws::Lambda
     #   The maximum number of layers to return.
     #   @return [Integer]
     #
+    # @!attribute [rw] states
+    #   Filters the list by layer state. Use `None` to list only layers that
+    #   have versions but no layer resource. If you don't specify a state,
+    #   the list includes every layer, including layers that have versions
+    #   but no layer resource.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListLayersRequest AWS API Documentation
     #
     class ListLayersRequest < Struct.new(
       :compatible_architecture,
       :compatible_runtime,
       :marker,
-      :max_items)
+      :max_items,
+      :states)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7522,7 +7756,8 @@ module Aws::Lambda
 
     # @!attribute [rw] resource
     #   The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    #   support adding tags to function aliases or versions.
+    #   support tags on versions or aliases, for example function versions
+    #   or function aliases.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListTagsRequest AWS API Documentation
@@ -7534,7 +7769,7 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] tags
-    #   The function's tags.
+    #   The resource's tags.
     #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/ListTagsResponse AWS API Documentation
@@ -8229,7 +8464,8 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] description
@@ -8934,7 +9170,8 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #   @return [String]
     #
     # @!attribute [rw] version_number
@@ -9947,7 +10184,9 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] resource
-    #   The resource's Amazon Resource Name (ARN).
+    #   The resource's Amazon Resource Name (ARN). Note: Lambda does not
+    #   support adding tags to versions or aliases, for example function
+    #   versions or function aliases.
     #   @return [String]
     #
     # @!attribute [rw] tags
@@ -10119,7 +10358,9 @@ module Aws::Lambda
     end
 
     # @!attribute [rw] resource
-    #   The resource's Amazon Resource Name (ARN).
+    #   The resource's Amazon Resource Name (ARN). Note: Lambda does not
+    #   support removing tags from versions or aliases, for example function
+    #   versions or function aliases.
     #   @return [String]
     #
     # @!attribute [rw] tag_keys
@@ -11073,6 +11314,88 @@ module Aws::Lambda
       :creation_time,
       :last_modified_time,
       :invoke_mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   A description of the layer. If you don't specify a description,
+    #   Lambda keeps the current one. To remove the description, specify an
+    #   empty string.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateLayerRequest AWS API Documentation
+    #
+    class UpdateLayerRequest < Struct.new(
+      :layer_name,
+      :description)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] layer_name
+    #   The name of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] layer_arn
+    #   The ARN of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   The description of the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] state
+    #   The current state of the layer. Possible values are `Pending`,
+    #   `Active`, `Failed`, and `Deleting`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_modified
+    #   The date and time that the layer was last modified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] state_reason
+    #   The reason for the layer's current state. You get this value only
+    #   when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] state_reason_code
+    #   The reason code for the layer's current state. You get this value
+    #   only when `State` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status
+    #   The status of the last update to the layer.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason
+    #   The reason for the last update to the layer. You get this value only
+    #   when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @!attribute [rw] last_update_status_reason_code
+    #   The reason code for the last update to the layer. You get this value
+    #   only when `LastUpdateStatus` is `Failed`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateLayerResponse AWS API Documentation
+    #
+    class UpdateLayerResponse < Struct.new(
+      :layer_name,
+      :layer_arn,
+      :description,
+      :state,
+      :last_modified,
+      :state_reason,
+      :state_reason_code,
+      :last_update_status,
+      :last_update_status_reason,
+      :last_update_status_reason_code)
       SENSITIVE = []
       include Aws::Structure
     end

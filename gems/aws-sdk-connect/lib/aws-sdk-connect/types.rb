@@ -40536,6 +40536,20 @@ module Aws::Connect
     #   their mute state while on hold.
     #
     #    </note>
+    #
+    #   <note markdown="1"> If you set the attribute type `LIVE_SCREEN_MONITORING` to `true`,
+    #   Amazon Connect records live screen monitoring sessions. The instance
+    #   must also have a storage configuration for the `SCREEN_RECORDINGS`
+    #   resource type.
+    #
+    #    For more information about storage configurations, see
+    #   [AssociateInstanceStorageConfig][1].
+    #
+    #    </note>
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html
     #   @return [String]
     #
     # @!attribute [rw] value

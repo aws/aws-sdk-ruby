@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.177.0 (2026-12-09)
+------------------
+
+* Feature - Adds the PutTypePolicy, GetTypePolicy, and DeleteTypePolicy APIs. An AWS Organizations management account can use them to share a private CloudFormation resource type with accounts and organizational units in its organization.
+
 1.176.0 (2026-12-04)
 ------------------
 

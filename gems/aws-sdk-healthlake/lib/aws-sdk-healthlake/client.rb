@@ -632,7 +632,8 @@ module Aws::HealthLake
     #   The profile configuration for the data store.
     #
     # @option params [Types::BackupConfiguration] :backup_configuration
-    #   The backup configuration for the data store.
+    #   The backup configuration for the data store. Backup is in preview and
+    #   is available only to allowlisted accounts.
     #
     # @return [Types::CreateFHIRDatastoreResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1545,7 +1546,8 @@ module Aws::HealthLake
     end
 
     # Restore a backup-enabled data store to a point in time. Creates a new
-    # data store from the backup.
+    # data store from the backup. This operation is in preview and is
+    # available only to allowlisted accounts.
     #
     # @option params [required, String] :source_datastore_id
     #   The identifier of the source data store to restore from.
@@ -2022,7 +2024,8 @@ module Aws::HealthLake
     #   The identity provider configuration for the data store.
     #
     # @option params [Types::BackupConfiguration] :backup_configuration
-    #   The backup configuration for the data store.
+    #   The backup configuration for the data store. Backup is in preview and
+    #   is available only to allowlisted accounts.
     #
     # @return [Types::UpdateFHIRDatastoreResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -2371,7 +2374,7 @@ module Aws::HealthLake
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-healthlake'
-      context[:gem_version] = '1.85.0'
+      context[:gem_version] = '1.86.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

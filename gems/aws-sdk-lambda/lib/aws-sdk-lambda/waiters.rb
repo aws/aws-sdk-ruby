@@ -74,6 +74,8 @@ module Aws::Lambda
   # | function_exists          | {Client#get_function}               | 1        | 20            |
   # | function_updated         | {Client#get_function_configuration} | 5        | 60            |
   # | function_updated_v2      | {Client#get_function}               | 1        | 300           |
+  # | layer_active             | {Client#get_layer}                  | 1        | 300           |
+  # | layer_updated            | {Client#get_layer}                  | 1        | 300           |
   # | published_version_active | {Client#get_function_configuration} | 5        | 312           |
   #
   module Waiters
@@ -315,6 +317,108 @@ module Aws::Lambda
 
       # @option (see Client#get_function)
       # @return (see Client#get_function)
+      def wait(params = {})
+        @waiter.wait(client: @client, params: params)
+      end
+
+      # @api private
+      attr_reader :waiter
+
+    end
+
+    # Waits for the layer's State to be Active. This waiter uses GetLayer API. This should be used after new layer creation.
+    class LayerActive
+
+      # @param [Hash] options
+      # @option options [required, Client] :client
+      # @option options [Integer] :max_attempts (300)
+      # @option options [Integer] :delay (1)
+      # @option options [Proc] :before_attempt
+      # @option options [Proc] :before_wait
+      def initialize(options)
+        @client = options.fetch(:client)
+        @waiter = Aws::Waiters::Waiter.new({
+          max_attempts: 300,
+          delay: 1,
+          poller: Aws::Waiters::Poller.new(
+            operation_name: :get_layer,
+            acceptors: [
+              {
+                "matcher" => "path",
+                "argument" => "state",
+                "state" => "success",
+                "expected" => "Active"
+              },
+              {
+                "matcher" => "path",
+                "argument" => "state",
+                "state" => "failure",
+                "expected" => "Failed"
+              },
+              {
+                "matcher" => "path",
+                "argument" => "state",
+                "state" => "retry",
+                "expected" => "Pending"
+              }
+            ]
+          )
+        }.merge(options))
+      end
+
+      # @option (see Client#get_layer)
+      # @return (see Client#get_layer)
+      def wait(params = {})
+        @waiter.wait(client: @client, params: params)
+      end
+
+      # @api private
+      attr_reader :waiter
+
+    end
+
+    # Waits for the layer's LastUpdateStatus to be Successful. This waiter uses GetLayer API. This should be used after layer updates.
+    class LayerUpdated
+
+      # @param [Hash] options
+      # @option options [required, Client] :client
+      # @option options [Integer] :max_attempts (300)
+      # @option options [Integer] :delay (1)
+      # @option options [Proc] :before_attempt
+      # @option options [Proc] :before_wait
+      def initialize(options)
+        @client = options.fetch(:client)
+        @waiter = Aws::Waiters::Waiter.new({
+          max_attempts: 300,
+          delay: 1,
+          poller: Aws::Waiters::Poller.new(
+            operation_name: :get_layer,
+            acceptors: [
+              {
+                "matcher" => "path",
+                "argument" => "last_update_status",
+                "state" => "success",
+                "expected" => "Successful"
+              },
+              {
+                "matcher" => "path",
+                "argument" => "last_update_status",
+                "state" => "failure",
+                "expected" => "Failed"
+              },
+              {
+                "matcher" => "path",
+                "argument" => "last_update_status",
+                "state" => "retry",
+                "expected" => "InProgress"
+              }
+            ]
+          )
+        }.merge(options))
+      end
+
+      # @option (see Client#get_layer)
+      # @return (see Client#get_layer)
       def wait(params = {})
         @waiter.wait(client: @client, params: params)
       end

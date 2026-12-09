@@ -2402,6 +2402,28 @@ module Aws::CloudFormation
     #
     class DeleteStackSetOutput < Aws::EmptyStructure; end
 
+    # @!attribute [rw] type
+    #   The kind of extension. The only supported value is `RESOURCE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type_name
+    #   The name of the private resource type whose type policy you want to
+    #   delete, for example `MyOrg::Storage::Bucket`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/DeleteTypePolicyInput AWS API Documentation
+    #
+    class DeleteTypePolicyInput < Struct.new(
+      :type,
+      :type_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/DeleteTypePolicyOutput AWS API Documentation
+    #
+    class DeleteTypePolicyOutput < Aws::EmptyStructure; end
+
     # The deployment configuration for a stack operation, including the
     # deployment mode.
     #
@@ -5048,6 +5070,56 @@ module Aws::CloudFormation
       include Aws::Structure
     end
 
+    # @!attribute [rw] type
+    #   The kind of extension. The only supported value is `RESOURCE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type_name
+    #   The name of the private resource type whose type policy you want to
+    #   return, for example `MyOrg::Storage::Bucket`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/GetTypePolicyInput AWS API Documentation
+    #
+    class GetTypePolicyInput < Struct.new(
+      :type,
+      :type_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] policy_document
+    #   The type policy document, in JSON format. CloudFormation returns the
+    #   policy in a normalized form, so key order and whitespace might
+    #   differ from the document that you specified in PutTypePolicy.
+    #   @return [String]
+    #
+    # @!attribute [rw] organization_id
+    #   The ID of the organization in Organizations that the type policy
+    #   applies to.
+    #   @return [String]
+    #
+    # @!attribute [rw] owner_account_id
+    #   The ID of the Amazon Web Services account that owns the resource
+    #   type and the type policy. This is the management account of the
+    #   organization.
+    #   @return [String]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the type policy was created or last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/GetTypePolicyOutput AWS API Documentation
+    #
+    class GetTypePolicyOutput < Struct.new(
+      :policy_document,
+      :organization_id,
+      :owner_account_id,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The specified target doesn't have any requested Hook invocations.
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/HookResultNotFoundException AWS API Documentation
@@ -7334,6 +7406,43 @@ module Aws::CloudFormation
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # @!attribute [rw] type
+    #   The kind of extension. The only supported value is `RESOURCE`.
+    #   @return [String]
+    #
+    # @!attribute [rw] type_name
+    #   The name of the private resource type to share, for example
+    #   `MyOrg::Storage::Bucket`. The resource type must be registered in
+    #   the management account in the current Region and must not be
+    #   deprecated.
+    #   @return [String]
+    #
+    # @!attribute [rw] policy_document
+    #   The type policy document, in JSON format, that specifies which
+    #   accounts in your organization can use the resource type. The
+    #   document can be up to 8,192 characters.
+    #
+    #   Each statement's `Resource` must be exactly the unversioned ARN of
+    #   the resource type, for example
+    #   `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`,
+    #   with no version ID and no trailing wildcard. For the full list of
+    #   policy requirements, see PutTypePolicy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/PutTypePolicyInput AWS API Documentation
+    #
+    class PutTypePolicyInput < Struct.new(
+      :type,
+      :type_name,
+      :policy_document)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/PutTypePolicyOutput AWS API Documentation
+    #
+    class PutTypePolicyOutput < Aws::EmptyStructure; end
 
     # @!attribute [rw] bearer_token
     #   Reserved for use by the [CloudFormation CLI][1].
@@ -12116,6 +12225,13 @@ module Aws::CloudFormation
     #
     class TypeNotFoundException < Aws::EmptyStructure; end
 
+    # The specified resource type doesn't have a type policy. To create
+    # one, use PutTypePolicy.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/TypePolicyNotFoundException AWS API Documentation
+    #
+    class TypePolicyNotFoundException < Aws::EmptyStructure; end
+
     # Contains summary information about the specified CloudFormation
     # extension.
     #
@@ -13439,6 +13555,13 @@ module Aws::CloudFormation
       SENSITIVE = []
       include Aws::Structure
     end
+
+    # The request isn't valid. For example, the type policy document
+    # doesn't meet the requirements for PutTypePolicy.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/ValidationException AWS API Documentation
+    #
+    class ValidationException < Aws::EmptyStructure; end
 
     # The warnings generated for a specific resource for this generated
     # template.

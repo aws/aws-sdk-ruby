@@ -80,6 +80,11 @@ module Aws::IoTSiteWise
       SENSITIVE: []
     end
 
+    class ArtifactsPersistenceConfiguration
+      attr_accessor failed_execution_retention_in_hours: ::Integer
+      SENSITIVE: []
+    end
+
     class AssetBindingValueFilter
       attr_accessor asset_id: ::String
       SENSITIVE: []
@@ -777,6 +782,7 @@ module Aws::IoTSiteWise
       attr_accessor task_name: ::String
       attr_accessor task_arn: ::String
       attr_accessor task_version: ::String
+      attr_accessor attempt_number: ::Integer
       attr_accessor depends_on: ::Array[::String]
       attr_accessor status: Types::ComputeNodeExecutionStatus
       attr_accessor start_time: ::Time
@@ -1058,6 +1064,7 @@ module Aws::IoTSiteWise
       attr_accessor pipeline_name: ::String
       attr_accessor description: ::String
       attr_accessor environment_variables: ::Hash[::String, ::String]
+      attr_accessor artifacts_persistence_configuration: Types::ArtifactsPersistenceConfiguration
       attr_accessor computations: ::Array[Types::ComputeNode]
       attr_accessor tags: ::Hash[::String, ::String]
       attr_accessor client_token: ::String
@@ -1387,6 +1394,18 @@ module Aws::IoTSiteWise
 
     class DeleteGatewayRequest
       attr_accessor gateway_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeletePipelineExecutionArtifactsRequest
+      attr_accessor workspace_name: ::String
+      attr_accessor pipeline_name: ::String
+      attr_accessor pipeline_execution_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeletePipelineExecutionArtifactsResponse
+      attr_accessor artifacts_persistence_status: ("AVAILABLE" | "DELETING" | "DELETED")
       SENSITIVE: []
     end
 
@@ -1855,6 +1874,9 @@ module Aws::IoTSiteWise
       attr_accessor request_environment_variables: Types::ExecutionEnvironmentVariables
       attr_accessor request_mount_overrides: Types::MountOverrides
       attr_accessor execution_priority: ::Integer
+      attr_accessor artifacts_persistence_configuration: Types::ArtifactsPersistenceConfiguration
+      attr_accessor artifacts_persistence_status: ("AVAILABLE" | "DELETING" | "DELETED")
+      attr_accessor artifacts_persistence_expires_at: ::Time
       attr_accessor compute_node_execution_details: ::Array[Types::ComputeNodeExecutionDetails]
       attr_accessor next_token: ::String
       SENSITIVE: [:request_environment_variables]
@@ -1874,6 +1896,7 @@ module Aws::IoTSiteWise
       attr_accessor pipeline_arn: ::String
       attr_accessor version: ::String
       attr_accessor environment_variables: ::Hash[::String, ::String]
+      attr_accessor artifacts_persistence_configuration: Types::ArtifactsPersistenceConfiguration
       attr_accessor computations: ::Array[Types::ComputeNode]
       attr_accessor status: Types::ResourceStatus
       attr_accessor created_at: ::Time
@@ -3362,6 +3385,21 @@ module Aws::IoTSiteWise
       SENSITIVE: []
     end
 
+    class RedrivePipelineExecutionRequest
+      attr_accessor workspace_name: ::String
+      attr_accessor pipeline_name: ::String
+      attr_accessor pipeline_execution_id: ::String
+      attr_accessor compute_node_names: ::Array[::String]
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class RedrivePipelineExecutionResponse
+      attr_accessor pipeline_execution_id: ::String
+      attr_accessor compute_node_names: ::Array[::String]
+      SENSITIVE: []
+    end
+
     class Reference
       attr_accessor dataset: Types::DataSetReference
       SENSITIVE: []
@@ -3484,6 +3522,7 @@ module Aws::IoTSiteWise
       attr_accessor execution_environment_variable_overrides: Types::ExecutionEnvironmentVariables
       attr_accessor execution_mount_overrides: Types::MountOverrides
       attr_accessor execution_priority: ::Integer
+      attr_accessor execution_artifacts_persistence_configuration_overrides: Types::ArtifactsPersistenceConfiguration
       attr_accessor client_token: ::String
       SENSITIVE: [:execution_environment_variable_overrides]
     end
@@ -3800,6 +3839,7 @@ module Aws::IoTSiteWise
       attr_accessor pipeline_name: ::String
       attr_accessor description: ::String
       attr_accessor environment_variables: ::Hash[::String, ::String]
+      attr_accessor artifacts_persistence_configuration: Types::ArtifactsPersistenceConfiguration
       attr_accessor computations: ::Array[Types::ComputeNode]
       SENSITIVE: [:environment_variables]
     end

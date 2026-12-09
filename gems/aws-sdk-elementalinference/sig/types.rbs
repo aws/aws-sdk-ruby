@@ -761,7 +761,7 @@ module Aws::ElementalInference
     end
 
     class SearchFixturesRequest
-      attr_accessor sport: ("basketball" | "american-football")
+      attr_accessor sport: ("basketball" | "american-football" | "ice-hockey" | "soccer")
       attr_accessor start_date: ::String
       attr_accessor end_date: ::String
       attr_accessor filters: ::Array[Types::SearchFilter]

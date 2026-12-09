@@ -676,14 +676,28 @@ module Aws::ElasticLoadBalancingV2
     #   \[HTTPS and TLS listeners\] The security policy that defines which
     #   protocols and ciphers are supported.
     #
-    #   For more information, see [Security policies][1] in the *Application
-    #   Load Balancers Guide* and [Security policies][2] in the *Network Load
+    #   We recommend `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`, which
+    #   supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key
+    #   exchange. For more information about post-quantum cryptography, see
+    #   [Migrating to quantum-resistant cryptography][1] on the Amazon Web
+    #   Services website.
+    #
+    #   * If you need a FIPS security policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
+    #
+    #   * \[Application Load Balancers\] If you need a CNSA 2.0 security
+    #     policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
+    #
+    #   For more information, see [Security policies][2] in the *Application
+    #   Load Balancers Guide* and [Security policies][3] in the *Network Load
     #   Balancers Guide*.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
-    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
+    #   [1]: http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/
+    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+    #   [3]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
     #
     # @option params [Array<Types::Certificate>] :certificates
     #   \[HTTPS and TLS listeners\] The default certificate for the listener.
@@ -3963,14 +3977,28 @@ module Aws::ElasticLoadBalancingV2
     #   \[HTTPS and TLS listeners\] The security policy that defines which
     #   protocols and ciphers are supported.
     #
-    #   For more information, see [Security policies][1] in the *Application
-    #   Load Balancers Guide* or [Security policies][2] in the *Network Load
+    #   We recommend `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`, which
+    #   supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key
+    #   exchange. For more information about post-quantum cryptography, see
+    #   [Migrating to quantum-resistant cryptography][1] on the Amazon Web
+    #   Services website.
+    #
+    #   * If you need a FIPS security policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
+    #
+    #   * \[Application Load Balancers\] If you need a CNSA 2.0 security
+    #     policy, we recommend
+    #     `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
+    #
+    #   For more information, see [Security policies][2] in the *Application
+    #   Load Balancers Guide* or [Security policies][3] in the *Network Load
     #   Balancers Guide*.
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
-    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
+    #   [1]: http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/
+    #   [2]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+    #   [3]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html
     #
     # @option params [Array<Types::Certificate>] :certificates
     #   \[HTTPS and TLS listeners\] The default certificate for the listener.
@@ -5730,7 +5758,7 @@ module Aws::ElasticLoadBalancingV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-elasticloadbalancingv2'
-      context[:gem_version] = '1.173.0'
+      context[:gem_version] = '1.174.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

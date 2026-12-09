@@ -413,6 +413,11 @@ module Aws::MediaTailor
     #   The duration of the alternateMedia in milliseconds.
     #   @return [Integer]
     #
+    # @!attribute [rw] scte_35_markers
+    #   The SCTE-35 marker configuration for this alternate media item.
+    #   Configured independently of the parent program's markers.
+    #   @return [Types::Scte35Markers]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mediatailor-2018-04-23/AlternateMedia AWS API Documentation
     #
     class AlternateMedia < Struct.new(
@@ -422,7 +427,8 @@ module Aws::MediaTailor
       :clip_range,
       :scheduled_start_time_millis,
       :ad_breaks,
-      :duration_millis)
+      :duration_millis,
+      :scte_35_markers)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1486,6 +1492,13 @@ module Aws::MediaTailor
     #   The list of AudienceMedia defined in program.
     #   @return [Array<Types::AudienceMedia>]
     #
+    # @!attribute [rw] scte_35_markers
+    #   The SCTE-35 marker configuration for the program. To emit program
+    #   start and end boundary markers in the output manifests, specify
+    #   `ProgramStartEndMarkers`. To disable markers, omit `Scte35Markers`
+    #   or include it without `ProgramStartEndMarkers`.
+    #   @return [Types::Scte35Markers]
+    #
     # @!attribute [rw] tags
     #   The tags to assign to the program. Tags are key-value pairs that you
     #   can associate with Amazon resources to help with organization,
@@ -1508,6 +1521,7 @@ module Aws::MediaTailor
       :source_location_name,
       :vod_source_name,
       :audience_media,
+      :scte_35_markers,
       :tags)
       SENSITIVE = []
       include Aws::Structure
@@ -1561,6 +1575,10 @@ module Aws::MediaTailor
     #   The list of AudienceMedia defined in program.
     #   @return [Array<Types::AudienceMedia>]
     #
+    # @!attribute [rw] scte_35_markers
+    #   The SCTE-35 marker configuration for the program, if configured.
+    #   @return [Types::Scte35Markers]
+    #
     # @!attribute [rw] tags
     #   The tags assigned to the program. Tags are key-value pairs that you
     #   can associate with Amazon resources to help with organization,
@@ -1587,6 +1605,7 @@ module Aws::MediaTailor
       :clip_range,
       :duration_millis,
       :audience_media,
+      :scte_35_markers,
       :tags)
       SENSITIVE = []
       include Aws::Structure
@@ -2348,6 +2367,10 @@ module Aws::MediaTailor
     #   The list of AudienceMedia defined in program.
     #   @return [Array<Types::AudienceMedia>]
     #
+    # @!attribute [rw] scte_35_markers
+    #   The SCTE-35 marker configuration for the program, if configured.
+    #   @return [Types::Scte35Markers]
+    #
     # @!attribute [rw] tags
     #   The tags assigned to the program. Tags are key-value pairs that you
     #   can associate with Amazon resources to help with organization,
@@ -2374,6 +2397,7 @@ module Aws::MediaTailor
       :clip_range,
       :duration_millis,
       :audience_media,
+      :scte_35_markers,
       :tags)
       SENSITIVE = []
       include Aws::Structure
@@ -4693,6 +4717,34 @@ module Aws::MediaTailor
       include Aws::Structure
     end
 
+    # Configuration for SCTE-35 segmentation descriptors with a
+    # `segmentation_type_id` of `0x10` (program start) and `0x11` (program
+    # end). Both `SegmentationUpidType` and `SegmentationUpid` are required.
+    #
+    # @!attribute [rw] segmentation_upid_type
+    #   An integer from 0 to 17 that identifies the format of the Unique
+    #   Program Identifier (UPID), as defined in Table 20 of the SCTE-35
+    #   specification. If you specify 0 (not used), `SegmentationUpid` must
+    #   be an empty string.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] segmentation_upid
+    #   The Unique Program Identifier (UPID) value in the SCTE-35
+    #   segmentation descriptor. The format depends on
+    #   `SegmentationUpidType`. The value can be up to 255 bytes and can
+    #   contain only printable ASCII characters. If `SegmentationUpidType`
+    #   is 0, specify an empty string.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mediatailor-2018-04-23/ProgramStartEndMarkers AWS API Documentation
+    #
+    class ProgramStartEndMarkers < Struct.new(
+      :segmentation_upid_type,
+      :segmentation_upid)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] channel_name
     #   The channel name associated with this Channel Policy.
     #   @return [String]
@@ -5623,6 +5675,11 @@ module Aws::MediaTailor
     #   The list of audiences defined in ScheduleEntry.
     #   @return [Array<String>]
     #
+    # @!attribute [rw] scte_35_markers
+    #   The SCTE-35 marker configuration for the program in this schedule
+    #   entry, if configured.
+    #   @return [Types::Scte35Markers]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mediatailor-2018-04-23/ScheduleEntry AWS API Documentation
     #
     class ScheduleEntry < Struct.new(
@@ -5636,7 +5693,27 @@ module Aws::MediaTailor
       :schedule_entry_type,
       :source_location_name,
       :vod_source_name,
-      :audiences)
+      :audiences,
+      :scte_35_markers)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Container for SCTE-35 marker configuration on a program or alternate
+    # media item. Markers are emitted only when `ProgramStartEndMarkers` is
+    # specified.
+    #
+    # @!attribute [rw] program_start_end_markers
+    #   The configuration for program start and end boundary markers. When
+    #   specified, Channel Assembly emits SCTE-35 segmentation descriptors
+    #   with a `segmentation_type_id` of `0x10` (program start) and `0x11`
+    #   (program end) at the content boundaries.
+    #   @return [Types::ProgramStartEndMarkers]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/mediatailor-2018-04-23/Scte35Markers AWS API Documentation
+    #
+    class Scte35Markers < Struct.new(
+      :program_start_end_markers)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6388,6 +6465,13 @@ module Aws::MediaTailor
     #   The list of AudienceMedia defined in program.
     #   @return [Array<Types::AudienceMedia>]
     #
+    # @!attribute [rw] scte_35_markers
+    #   The SCTE-35 marker configuration for the program. To emit program
+    #   start and end boundary markers in the output manifests, specify
+    #   `ProgramStartEndMarkers`. Omitting `Scte35Markers` removes any
+    #   existing marker configuration from the program.
+    #   @return [Types::Scte35Markers]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/mediatailor-2018-04-23/UpdateProgramRequest AWS API Documentation
     #
     class UpdateProgramRequest < Struct.new(
@@ -6395,7 +6479,8 @@ module Aws::MediaTailor
       :channel_name,
       :program_name,
       :schedule_configuration,
-      :audience_media)
+      :audience_media,
+      :scte_35_markers)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6448,6 +6533,10 @@ module Aws::MediaTailor
     #   The list of AudienceMedia defined in program.
     #   @return [Array<Types::AudienceMedia>]
     #
+    # @!attribute [rw] scte_35_markers
+    #   The SCTE-35 marker configuration for the program, if configured.
+    #   @return [Types::Scte35Markers]
+    #
     # @!attribute [rw] tags
     #   The tags assigned to the program. Tags are key-value pairs that you
     #   can associate with Amazon resources to help with organization,
@@ -6474,6 +6563,7 @@ module Aws::MediaTailor
       :duration_millis,
       :scheduled_start_time,
       :audience_media,
+      :scte_35_markers,
       :tags)
       SENSITIVE = []
       include Aws::Structure

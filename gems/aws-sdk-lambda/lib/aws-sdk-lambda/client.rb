@@ -506,7 +506,8 @@ module Aws::Lambda
     # [1]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
     #
     # @option params [required, String] :layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #
     # @option params [required, Integer] :version_number
     #   The version number.
@@ -2444,6 +2445,76 @@ module Aws::Lambda
       req.send_request(options)
     end
 
+    # Creates an [Lambda layer][1] resource. You can add a description and
+    # tags to the layer. You can use tags with attribute-based access
+    # control (ABAC) to control access to the layer and its versions. For
+    # more information, see [Define permissions based on attributes with
+    # ABAC authorization][2]. To add a version to the layer, use
+    # PublishLayerVersion.
+    #
+    # The layer's `State` is `Pending` until the layer is ready. Use
+    # GetLayer to check when the `State` is `Active`.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+    # [2]: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html
+    #
+    # @option params [required, String] :layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #
+    # @option params [String] :description
+    #   A description of the layer.
+    #
+    # @option params [Hash<String,String>] :tags
+    #   A list of tags to apply to the layer.
+    #
+    # @return [Types::CreateLayerResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateLayerResponse#layer_name #layer_name} => String
+    #   * {Types::CreateLayerResponse#layer_arn #layer_arn} => String
+    #   * {Types::CreateLayerResponse#description #description} => String
+    #   * {Types::CreateLayerResponse#state #state} => String
+    #   * {Types::CreateLayerResponse#last_modified #last_modified} => Time
+    #   * {Types::CreateLayerResponse#state_reason #state_reason} => String
+    #   * {Types::CreateLayerResponse#state_reason_code #state_reason_code} => String
+    #   * {Types::CreateLayerResponse#last_update_status #last_update_status} => String
+    #   * {Types::CreateLayerResponse#last_update_status_reason #last_update_status_reason} => String
+    #   * {Types::CreateLayerResponse#last_update_status_reason_code #last_update_status_reason_code} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_layer({
+    #     layer_name: "LayerNameOrArn", # required
+    #     description: "Description",
+    #     tags: {
+    #       "TagKey" => "TagValue",
+    #     },
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.layer_name #=> String
+    #   resp.layer_arn #=> String
+    #   resp.description #=> String
+    #   resp.state #=> String, one of "Active", "Deleting", "Failed", "Pending"
+    #   resp.last_modified #=> Time
+    #   resp.state_reason #=> String
+    #   resp.state_reason_code #=> String, one of "InternalError"
+    #   resp.last_update_status #=> String, one of "Successful", "Failed", "InProgress"
+    #   resp.last_update_status_reason #=> String
+    #   resp.last_update_status_reason_code #=> String, one of "InternalError"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/CreateLayer AWS API Documentation
+    #
+    # @overload create_layer(params = {})
+    # @param [Hash] params ({})
+    def create_layer(params = {}, options = {})
+      req = build_request(:create_layer, params)
+      req.send_request(options)
+    end
+
     # Deletes a Lambda Event Function [alias][1].
     #
     #
@@ -3003,6 +3074,54 @@ module Aws::Lambda
       req.send_request(options)
     end
 
+    # Deletes an [Lambda layer][1] resource and all of its versions. Lambda
+    # also deletes the permissions of each version and the tags of the
+    # layer.
+    #
+    # The layer enters the `Deleting` state and might not be deleted
+    # immediately. You can't recover a deleted layer. If the layer name has
+    # versions but no layer resource, `DeleteLayer` returns
+    # `ResourceNotFoundException`.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+    #
+    # @option params [required, String] :layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #
+    # @return [Types::DeleteLayerResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeleteLayerResponse#layer_name #layer_name} => String
+    #   * {Types::DeleteLayerResponse#layer_arn #layer_arn} => String
+    #   * {Types::DeleteLayerResponse#description #description} => String
+    #   * {Types::DeleteLayerResponse#state #state} => String
+    #   * {Types::DeleteLayerResponse#last_modified #last_modified} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_layer({
+    #     layer_name: "LayerNameOrArn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.layer_name #=> String
+    #   resp.layer_arn #=> String
+    #   resp.description #=> String
+    #   resp.state #=> String, one of "Active", "Deleting", "Failed", "Pending"
+    #   resp.last_modified #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/DeleteLayer AWS API Documentation
+    #
+    # @overload delete_layer(params = {})
+    # @param [Hash] params ({})
+    def delete_layer(params = {}, options = {})
+      req = build_request(:delete_layer, params)
+      req.send_request(options)
+    end
+
     # Deletes a version of an [Lambda layer][1]. Deleted versions can no
     # longer be viewed or added to functions. To avoid breaking functions, a
     # copy of the version remains in Lambda until no functions refer to it.
@@ -3012,7 +3131,8 @@ module Aws::Lambda
     # [1]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
     #
     # @option params [required, String] :layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #
     # @option params [required, Integer] :version_number
     #   The version number.
@@ -4604,6 +4724,69 @@ module Aws::Lambda
       req.send_request(options)
     end
 
+    # Gets information about an [Lambda layer][1] resource, including its
+    # state and description. To get information about a version of the
+    # layer, use GetLayerVersion.
+    #
+    # If the layer name has versions but no layer resource, GetLayer returns
+    # `ResourceNotFoundException`. To get information about those versions,
+    # use ListLayerVersions and GetLayerVersion.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+    #
+    # @option params [required, String] :layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #
+    # @return [Types::GetLayerResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetLayerResponse#layer_name #layer_name} => String
+    #   * {Types::GetLayerResponse#layer_arn #layer_arn} => String
+    #   * {Types::GetLayerResponse#description #description} => String
+    #   * {Types::GetLayerResponse#state #state} => String
+    #   * {Types::GetLayerResponse#last_modified #last_modified} => Time
+    #   * {Types::GetLayerResponse#state_reason #state_reason} => String
+    #   * {Types::GetLayerResponse#state_reason_code #state_reason_code} => String
+    #   * {Types::GetLayerResponse#last_update_status #last_update_status} => String
+    #   * {Types::GetLayerResponse#last_update_status_reason #last_update_status_reason} => String
+    #   * {Types::GetLayerResponse#last_update_status_reason_code #last_update_status_reason_code} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_layer({
+    #     layer_name: "LayerNameOrArn", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.layer_name #=> String
+    #   resp.layer_arn #=> String
+    #   resp.description #=> String
+    #   resp.state #=> String, one of "Active", "Deleting", "Failed", "Pending"
+    #   resp.last_modified #=> Time
+    #   resp.state_reason #=> String
+    #   resp.state_reason_code #=> String, one of "InternalError"
+    #   resp.last_update_status #=> String, one of "Successful", "Failed", "InProgress"
+    #   resp.last_update_status_reason #=> String
+    #   resp.last_update_status_reason_code #=> String, one of "InternalError"
+    #
+    #
+    # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
+    #
+    #   * layer_active
+    #   * layer_updated
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/GetLayer AWS API Documentation
+    #
+    # @overload get_layer(params = {})
+    # @param [Hash] params ({})
+    def get_layer(params = {}, options = {})
+      req = build_request(:get_layer, params)
+      req.send_request(options)
+    end
+
     # Returns information about a version of an [Lambda layer][1], with a
     # link to download the layer archive that's valid for 10 minutes.
     #
@@ -4612,7 +4795,8 @@ module Aws::Lambda
     # [1]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
     #
     # @option params [required, String] :layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #
     # @option params [required, Integer] :version_number
     #   The version number.
@@ -4787,7 +4971,8 @@ module Aws::Lambda
     # [1]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
     #
     # @option params [required, String] :layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #
     # @option params [required, Integer] :version_number
     #   The version number.
@@ -4918,9 +5103,9 @@ module Aws::Lambda
     #   * {Types::GetProvisionedConcurrencyConfigResponse#last_modified #last_modified} => Time
     #
     #
-    # @example Example: To view a provisioned concurrency configuration
+    # @example Example: To get a provisioned concurrency configuration
     #
-    #   # The following example displays details for the provisioned concurrency configuration for the BLUE alias of the specified
+    #   # The following example returns details for the provisioned concurrency configuration for the BLUE alias of the specified
     #   # function.
     #
     #   resp = client.get_provisioned_concurrency_config({
@@ -4937,9 +5122,9 @@ module Aws::Lambda
     #     status: "READY", 
     #   }
     #
-    # @example Example: To get a provisioned concurrency configuration
+    # @example Example: To view a provisioned concurrency configuration
     #
-    #   # The following example returns details for the provisioned concurrency configuration for the BLUE alias of the specified
+    #   # The following example displays details for the provisioned concurrency configuration for the BLUE alias of the specified
     #   # function.
     #
     #   resp = client.get_provisioned_concurrency_config({
@@ -6568,7 +6753,8 @@ module Aws::Lambda
     #   [2]: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported
     #
     # @option params [required, String] :layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #
     # @option params [String] :marker
     #   A pagination token returned by a previous call.
@@ -6688,6 +6874,12 @@ module Aws::Lambda
     # @option params [Integer] :max_items
     #   The maximum number of layers to return.
     #
+    # @option params [Array<String>] :states
+    #   Filters the list by layer state. Use `None` to list only layers that
+    #   have versions but no layer resource. If you don't specify a state,
+    #   the list includes every layer, including layers that have versions but
+    #   no layer resource.
+    #
     # @return [Types::ListLayersResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::ListLayersResponse#next_marker #next_marker} => String
@@ -6731,6 +6923,7 @@ module Aws::Lambda
     #     compatible_runtime: "nodejs", # accepts nodejs, nodejs4.3, nodejs6.10, nodejs8.10, nodejs10.x, nodejs12.x, nodejs14.x, nodejs16.x, nodejs18.x, nodejs20.x, nodejs22.x, nodejs24.x, java8, java8.al2, java11, java17, java21, java25, python2.7, python3.6, python3.7, python3.8, python3.9, python3.10, python3.11, python3.12, python3.13, python3.14, dotnetcore1.0, dotnetcore2.0, dotnetcore2.1, dotnetcore3.1, dotnet6, dotnet8, dotnet10, nodejs4.3-edge, go1.x, ruby2.5, ruby2.7, ruby3.2, ruby3.3, ruby3.4, ruby4.0, provided, provided.al2, provided.al2023, nodejs26.x, python3.15, java8.al2023, java11.al2023, java17.al2023, custom
     #     marker: "String",
     #     max_items: 1,
+    #     states: ["None"], # accepts None, Active, Deleting, Failed, Pending
     #   })
     #
     # @example Response structure
@@ -6739,6 +6932,8 @@ module Aws::Lambda
     #   resp.layers #=> Array
     #   resp.layers[0].layer_name #=> String
     #   resp.layers[0].layer_arn #=> String
+    #   resp.layers[0].description #=> String
+    #   resp.layers[0].state #=> String, one of "Active", "Deleting", "Failed", "Pending"
     #   resp.layers[0].latest_matching_version.layer_version_arn #=> String
     #   resp.layers[0].latest_matching_version.version #=> Integer
     #   resp.layers[0].latest_matching_version.description #=> String
@@ -6850,9 +7045,10 @@ module Aws::Lambda
       req.send_request(options)
     end
 
-    # Returns a function, event source mapping, or code signing
-    # configuration's [tags][1]. You can also view function tags with
-    # GetFunction.
+    # Returns the [tags][1] of a function, event source mapping, code
+    # signing configuration, capacity provider, network connector,
+    # customer-managed runtime, or layer. You can also view function tags
+    # with GetFunction.
     #
     #
     #
@@ -6860,7 +7056,8 @@ module Aws::Lambda
     #
     # @option params [required, String] :resource
     #   The resource's Amazon Resource Name (ARN). Note: Lambda does not
-    #   support adding tags to function aliases or versions.
+    #   support tags on versions or aliases, for example function versions or
+    #   function aliases.
     #
     # @return [Types::ListTagsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -7183,7 +7380,8 @@ module Aws::Lambda
     # [1]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
     #
     # @option params [required, String] :layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #
     # @option params [String] :description
     #   The description of the version.
@@ -8204,7 +8402,8 @@ module Aws::Lambda
     # [1]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
     #
     # @option params [required, String] :layer_name
-    #   The name or Amazon Resource Name (ARN) of the layer.
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
     #
     # @option params [required, Integer] :version_number
     #   The version number.
@@ -8497,15 +8696,18 @@ module Aws::Lambda
       req.send_request(options)
     end
 
-    # Adds [tags][1] to a function, event source mapping, or code signing
-    # configuration.
+    # Adds [tags][1] to a function, event source mapping, code signing
+    # configuration, capacity provider, network connector, customer-managed
+    # runtime, or layer.
     #
     #
     #
     # [1]: https://docs.aws.amazon.com/lambda/latest/dg/tagging.html
     #
     # @option params [required, String] :resource
-    #   The resource's Amazon Resource Name (ARN).
+    #   The resource's Amazon Resource Name (ARN). Note: Lambda does not
+    #   support adding tags to versions or aliases, for example function
+    #   versions or function aliases.
     #
     # @option params [required, Hash<String,String>] :tags
     #   A list of tags to apply to the resource.
@@ -8543,15 +8745,18 @@ module Aws::Lambda
       req.send_request(options)
     end
 
-    # Removes [tags][1] from a function, event source mapping, or code
-    # signing configuration.
+    # Removes [tags][1] from a function, event source mapping, code signing
+    # configuration, capacity provider, network connector, customer-managed
+    # runtime, or layer.
     #
     #
     #
     # [1]: https://docs.aws.amazon.com/lambda/latest/dg/tagging.html
     #
     # @option params [required, String] :resource
-    #   The resource's Amazon Resource Name (ARN).
+    #   The resource's Amazon Resource Name (ARN). Note: Lambda does not
+    #   support removing tags from versions or aliases, for example function
+    #   versions or function aliases.
     #
     # @option params [required, Array<String>] :tag_keys
     #   A list of tag keys to remove from the resource.
@@ -10324,6 +10529,69 @@ module Aws::Lambda
       req.send_request(options)
     end
 
+    # Updates the description of an [Lambda layer][1] resource. The layer
+    # must be in the `Active` state. To change the layer's tags, use
+    # TagResource.
+    #
+    # The layer's `LastUpdateStatus` is `InProgress` until the update
+    # finishes. Use GetLayer to check when the `LastUpdateStatus` is
+    # `Successful`.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html
+    #
+    # @option params [required, String] :layer_name
+    #   The name or Amazon Resource Name (ARN) of the layer. If you specify
+    #   only the layer name, it is limited to 140 characters in length.
+    #
+    # @option params [String] :description
+    #   A description of the layer. If you don't specify a description,
+    #   Lambda keeps the current one. To remove the description, specify an
+    #   empty string.
+    #
+    # @return [Types::UpdateLayerResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateLayerResponse#layer_name #layer_name} => String
+    #   * {Types::UpdateLayerResponse#layer_arn #layer_arn} => String
+    #   * {Types::UpdateLayerResponse#description #description} => String
+    #   * {Types::UpdateLayerResponse#state #state} => String
+    #   * {Types::UpdateLayerResponse#last_modified #last_modified} => Time
+    #   * {Types::UpdateLayerResponse#state_reason #state_reason} => String
+    #   * {Types::UpdateLayerResponse#state_reason_code #state_reason_code} => String
+    #   * {Types::UpdateLayerResponse#last_update_status #last_update_status} => String
+    #   * {Types::UpdateLayerResponse#last_update_status_reason #last_update_status_reason} => String
+    #   * {Types::UpdateLayerResponse#last_update_status_reason_code #last_update_status_reason_code} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_layer({
+    #     layer_name: "LayerNameOrArn", # required
+    #     description: "Description",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.layer_name #=> String
+    #   resp.layer_arn #=> String
+    #   resp.description #=> String
+    #   resp.state #=> String, one of "Active", "Deleting", "Failed", "Pending"
+    #   resp.last_modified #=> Time
+    #   resp.state_reason #=> String
+    #   resp.state_reason_code #=> String, one of "InternalError"
+    #   resp.last_update_status #=> String, one of "Successful", "Failed", "InProgress"
+    #   resp.last_update_status_reason #=> String
+    #   resp.last_update_status_reason_code #=> String, one of "InternalError"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/lambda-2015-03-31/UpdateLayer AWS API Documentation
+    #
+    # @overload update_layer(params = {})
+    # @param [Hash] params ({})
+    def update_layer(params = {}, options = {})
+      req = build_request(:update_layer, params)
+      req.send_request(options)
+    end
+
     # @!endgroup
 
     # @param params ({})
@@ -10342,7 +10610,7 @@ module Aws::Lambda
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-lambda'
-      context[:gem_version] = '1.218.0'
+      context[:gem_version] = '1.219.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 
@@ -10415,6 +10683,8 @@ module Aws::Lambda
     # | function_exists          | {Client#get_function}               | 1        | 20            |
     # | function_updated         | {Client#get_function_configuration} | 5        | 60            |
     # | function_updated_v2      | {Client#get_function}               | 1        | 300           |
+    # | layer_active             | {Client#get_layer}                  | 1        | 300           |
+    # | layer_updated            | {Client#get_layer}                  | 1        | 300           |
     # | published_version_active | {Client#get_function_configuration} | 5        | 312           |
     #
     # @raise [Errors::FailureStateError] Raised when the waiter terminates
@@ -10471,6 +10741,8 @@ module Aws::Lambda
         function_exists: Waiters::FunctionExists,
         function_updated: Waiters::FunctionUpdated,
         function_updated_v2: Waiters::FunctionUpdatedV2,
+        layer_active: Waiters::LayerActive,
+        layer_updated: Waiters::LayerUpdated,
         published_version_active: Waiters::PublishedVersionActive
       }
     end

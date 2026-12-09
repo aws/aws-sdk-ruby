@@ -2715,6 +2715,52 @@ module Aws::CloudFormation
       req.send_request(options)
     end
 
+    # Deletes the type policy for a private resource type. The type must be
+    # in your current account and Region. After you delete the policy, other
+    # accounts can't use the type. Only the management account can call
+    # this action. The account must belong to an organization in
+    # Organizations.
+    #
+    # Deleting a type policy doesn't deregister or change the type. The
+    # type stays registered in your account. The type might have no type
+    # policy. In that case, the call still succeeds and changes nothing.
+    #
+    # Before you delete a type policy, check your member accounts. They
+    # might have stacks that use this type. After you delete the policy,
+    # those accounts can't use the type. Stack operations that rely on it
+    # might fail.
+    #
+    # CloudFormation records `DeleteTypePolicy` calls as events in
+    # CloudTrail. These events appear in the management account. We
+    # recommend that you watch them.
+    #
+    # For more about sharing resource types, see PutTypePolicy.
+    #
+    # @option params [required, String] :type
+    #   The kind of extension. The only supported value is `RESOURCE`.
+    #
+    # @option params [required, String] :type_name
+    #   The name of the private resource type whose type policy you want to
+    #   delete, for example `MyOrg::Storage::Bucket`.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_type_policy({
+    #     type: "RESOURCE", # required, accepts RESOURCE, MODULE, HOOK
+    #     type_name: "TypeName", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/DeleteTypePolicy AWS API Documentation
+    #
+    # @overload delete_type_policy(params = {})
+    # @param [Hash] params ({})
+    def delete_type_policy(params = {}, options = {})
+      req = build_request(:delete_type_policy, params)
+      req.send_request(options)
+    end
+
     # Marks an extension or extension version as `DEPRECATED` in the
     # CloudFormation registry, removing it from active use. Deprecated
     # extensions or extension versions cannot be used in CloudFormation
@@ -4465,7 +4511,7 @@ module Aws::CloudFormation
     #   resp.required_activated_types[0].supported_major_versions #=> Array
     #   resp.required_activated_types[0].supported_major_versions[0] #=> Integer
     #   resp.execution_role_arn #=> String
-    #   resp.visibility #=> String, one of "PUBLIC", "PRIVATE"
+    #   resp.visibility #=> String, one of "PUBLIC", "PRIVATE", "ORG"
     #   resp.source_url #=> String
     #   resp.documentation_url #=> String
     #   resp.last_updated #=> Time
@@ -5328,6 +5374,54 @@ module Aws::CloudFormation
     # @param [Hash] params ({})
     def get_template_summary(params = {}, options = {})
       req = build_request(:get_template_summary, params)
+      req.send_request(options)
+    end
+
+    # Returns the type policy for a private resource type. The type must be
+    # in your current account and Region. A type policy says which accounts
+    # can use the type. Those accounts are in your organization. Only the
+    # management account can call this action. The account must belong to an
+    # organization in Organizations.
+    #
+    # The type might have no type policy yet. In that case, this action
+    # returns a `TypePolicyNotFoundException` error.
+    #
+    # For more about sharing resource types, see PutTypePolicy.
+    #
+    # @option params [required, String] :type
+    #   The kind of extension. The only supported value is `RESOURCE`.
+    #
+    # @option params [required, String] :type_name
+    #   The name of the private resource type whose type policy you want to
+    #   return, for example `MyOrg::Storage::Bucket`.
+    #
+    # @return [Types::GetTypePolicyOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetTypePolicyOutput#policy_document #policy_document} => String
+    #   * {Types::GetTypePolicyOutput#organization_id #organization_id} => String
+    #   * {Types::GetTypePolicyOutput#owner_account_id #owner_account_id} => String
+    #   * {Types::GetTypePolicyOutput#updated_at #updated_at} => Time
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_type_policy({
+    #     type: "RESOURCE", # required, accepts RESOURCE, MODULE, HOOK
+    #     type_name: "TypeName", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.policy_document #=> String
+    #   resp.organization_id #=> String
+    #   resp.owner_account_id #=> String
+    #   resp.updated_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/GetTypePolicy AWS API Documentation
+    #
+    # @overload get_type_policy(params = {})
+    # @param [Hash] params ({})
+    def get_type_policy(params = {}, options = {})
+      req = build_request(:get_type_policy, params)
       req.send_request(options)
     end
 
@@ -7178,7 +7272,7 @@ module Aws::CloudFormation
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_types({
-    #     visibility: "PUBLIC", # accepts PUBLIC, PRIVATE
+    #     visibility: "PUBLIC", # accepts PUBLIC, PRIVATE, ORG
     #     provisioning_type: "NON_PROVISIONABLE", # accepts NON_PROVISIONABLE, IMMUTABLE, FULLY_MUTABLE
     #     deprecated_status: "LIVE", # accepts LIVE, DEPRECATED
     #     type: "RESOURCE", # accepts RESOURCE, MODULE, HOOK
@@ -7292,6 +7386,133 @@ module Aws::CloudFormation
     # @param [Hash] params ({})
     def publish_type(params = {}, options = {})
       req = build_request(:publish_type, params)
+      req.send_request(options)
+    end
+
+    # Creates or replaces the type policy for a private resource type. The
+    # type must be in your current account and Region. A type policy shares
+    # the type with other accounts. Those accounts are in your organization
+    # in Organizations. Allowed accounts can use the type in their
+    # templates. They refer to it by its type name. They don't need to
+    # register or activate it.
+    #
+    # You must call this action as the organization's management account.
+    # That account must own the type. To register the type, use
+    # RegisterType. You can share only private resource types (`RESOURCE`).
+    # You can't share modules or Hooks. You can't share a type with
+    # accounts outside the organization. A type policy works only in the
+    # Region where you create it.
+    #
+    # Each type has no more than one type policy. If a policy already
+    # exists, `PutTypePolicy` replaces it.
+    #
+    # A type policy uses the IAM JSON policy format. It can have 1 to 25
+    # statements. The document can be up to 8,192 characters. A type policy
+    # must meet the following requirements:
+    #
+    # * `Version` must be `2012-10-17`.
+    #
+    # * `Effect` must be `Allow` or `Deny`. An explicit `Deny` beats any
+    #   `Allow`.
+    #
+    # * `Action` must be exactly `cloudformation:DescribeType`.
+    #
+    # * `Resource` must be the unversioned ARN of the type. Use the ARN in
+    #   the management account and current Region. For example:
+    #   `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`.
+    #   Don't add a version ID. Don't add a trailing wildcard such as
+    #   `/*`.
+    #
+    # * `Principal` must be `"*"` or an `AWS` principal. An `AWS` principal
+    #   lists 1 to 50 account IDs or account root ARNs. A `"*"` principal
+    #   must also include a `Condition`. The condition must use
+    #   `aws:PrincipalOrgID` or `aws:PrincipalOrgPaths`.
+    #
+    # * `Condition` supports only a few operators and keys. Use
+    #   `StringEquals` with `aws:PrincipalOrgID`. Or use
+    #   `ForAnyValue:StringEquals` or `ForAnyValue:StringLike` with
+    #   `aws:PrincipalOrgPaths`. Condition values must stay in your own
+    #   organization. `ForAnyValue:StringEquals` matches an account's full
+    #   path. To cover an organizational unit (OU), use
+    #   `ForAnyValue:StringLike`. This also covers its child OUs. Use a path
+    #   that ends in `/*`.
+    #
+    # * `NotAction`, `NotResource`, and `NotPrincipal` aren't supported.
+    #   `Sid` values must be alphanumeric.
+    #
+    # A shared type has these security notes:
+    #
+    # * **Credentials in member accounts** – The type's execution role
+    #   isn't shared. The management account set that role. It did so when
+    #   it registered the type. In a member account, the type's handlers
+    #   need Amazon Web Services credentials. They get them from the stack
+    #   operation's `RoleARN` parameter. The caller sets this service role.
+    #   Without a `RoleARN`, the handlers get no credentials. CloudFormation
+    #   doesn't pass the caller's credentials to them. The shared type
+    #   might call Amazon Web Services services. Then the member account
+    #   must set a `RoleARN`. That role must grant the permissions the type
+    #   needs.
+    #
+    # * **Handler logs** – The management account can set a logging
+    #   configuration (`LoggingConfig`). It sets this when it registers the
+    #   type. If it does, CloudFormation sends handler logs to the
+    #   management account's log group. These logs come from stack
+    #   operations in member accounts. They can include resource property
+    #   values. They can also include error messages.
+    #
+    # * **Name precedence** – Templates refer to types by name. A member
+    #   account might have its own private type with the same name. A public
+    #   or Amazon Web Services type might also share the name. In either
+    #   case, CloudFormation uses that type instead of the shared type. To
+    #   prevent this, deny `cloudformation:RegisterType` for those accounts.
+    #   Use IAM policies or service control policies (SCPs).
+    #
+    # * **Monitoring** – CloudFormation records `PutTypePolicy` and
+    #   `DeleteTypePolicy` calls as events in CloudTrail. These events
+    #   appear in the management account. Watch them. They track which
+    #   accounts can use your types.
+    #
+    # To view a type policy, use GetTypePolicy. To stop sharing a type, use
+    # DeleteTypePolicy.
+    #
+    # Type policies aren't supported in the Amazon Web Services GovCloud
+    # (US) Regions or the Amazon Web Services China Regions.
+    #
+    # @option params [required, String] :type
+    #   The kind of extension. The only supported value is `RESOURCE`.
+    #
+    # @option params [required, String] :type_name
+    #   The name of the private resource type to share, for example
+    #   `MyOrg::Storage::Bucket`. The resource type must be registered in the
+    #   management account in the current Region and must not be deprecated.
+    #
+    # @option params [required, String] :policy_document
+    #   The type policy document, in JSON format, that specifies which
+    #   accounts in your organization can use the resource type. The document
+    #   can be up to 8,192 characters.
+    #
+    #   Each statement's `Resource` must be exactly the unversioned ARN of
+    #   the resource type, for example
+    #   `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`,
+    #   with no version ID and no trailing wildcard. For the full list of
+    #   policy requirements, see PutTypePolicy.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_type_policy({
+    #     type: "RESOURCE", # required, accepts RESOURCE, MODULE, HOOK
+    #     type_name: "TypeName", # required
+    #     policy_document: "TypePolicyDocument", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/cloudformation-2010-05-15/PutTypePolicy AWS API Documentation
+    #
+    # @overload put_type_policy(params = {})
+    # @param [Hash] params ({})
+    def put_type_policy(params = {}, options = {})
+      req = build_request(:put_type_policy, params)
       req.send_request(options)
     end
 
@@ -9488,7 +9709,7 @@ module Aws::CloudFormation
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-cloudformation'
-      context[:gem_version] = '1.176.0'
+      context[:gem_version] = '1.177.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

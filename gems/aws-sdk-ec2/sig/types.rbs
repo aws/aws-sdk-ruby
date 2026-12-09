@@ -9151,6 +9151,27 @@ module Aws::EC2
       SENSITIVE: []
     end
 
+    class DisableAwsOrganizationsFeatureRequest
+      attr_accessor feature: ("image-organization-path-stamping")
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class DisableAwsOrganizationsFeatureResult
+      attr_accessor return: bool
+      SENSITIVE: []
+    end
+
+    class DisableAwsOrganizationsManagementRequest
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class DisableAwsOrganizationsManagementResult
+      attr_accessor return: bool
+      SENSITIVE: []
+    end
+
     class DisableCapacityManagerRequest
       attr_accessor dry_run: bool
       attr_accessor client_token: ::String
@@ -9949,6 +9970,28 @@ module Aws::EC2
 
     class EnableAwsNetworkPerformanceMetricSubscriptionResult
       attr_accessor output: bool
+      SENSITIVE: []
+    end
+
+    class EnableAwsOrganizationsFeatureRequest
+      attr_accessor feature: ("image-organization-path-stamping")
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class EnableAwsOrganizationsFeatureResult
+      attr_accessor return: bool
+      SENSITIVE: []
+    end
+
+    class EnableAwsOrganizationsManagementRequest
+      attr_accessor dry_run: bool
+      attr_accessor features: ::Array[("image-organization-path-stamping")]
+      SENSITIVE: []
+    end
+
+    class EnableAwsOrganizationsManagementResult
+      attr_accessor return: bool
       SENSITIVE: []
     end
 
@@ -10927,6 +10970,18 @@ module Aws::EC2
     class GetAwsNetworkPerformanceDataResult
       attr_accessor data_responses: ::Array[Types::DataResponse]
       attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class GetAwsOrganizationsFeatureStateRequest
+      attr_accessor feature: ("image-organization-path-stamping")
+      attr_accessor dry_run: bool
+      SENSITIVE: []
+    end
+
+    class GetAwsOrganizationsFeatureStateResult
+      attr_accessor feature: ("image-organization-path-stamping")
+      attr_accessor state: ("enabled" | "disabled")
       SENSITIVE: []
     end
 
@@ -12307,6 +12362,7 @@ module Aws::EC2
       attr_accessor image_watermarks: ::Array[Types::ImageWatermark]
       attr_accessor scan_results: Types::ScanResults
       attr_accessor instance_type_specification: Types::InstanceTypeSpecification
+      attr_accessor owner_organization_paths: ::Array[Types::OwnerOrganizationPath]
       attr_accessor image_id: ::String
       attr_accessor image_location: ::String
       attr_accessor state: ("pending" | "available" | "invalid" | "deregistered" | "transient" | "failed" | "error" | "disabled")
@@ -16860,6 +16916,11 @@ module Aws::EC2
       attr_accessor local_gateway_virtual_interface_ids: ::Array[::String]
       attr_accessor service_link_virtual_interface_ids: ::Array[::String]
       attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class OwnerOrganizationPath
+      attr_accessor path: ::String
       SENSITIVE: []
     end
 

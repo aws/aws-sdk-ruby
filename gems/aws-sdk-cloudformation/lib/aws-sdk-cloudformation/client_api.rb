@@ -20,6 +20,7 @@ module Aws::CloudFormation
     AccountGateResult = Shapes::StructureShape.new(name: 'AccountGateResult')
     AccountGateStatus = Shapes::StringShape.new(name: 'AccountGateStatus')
     AccountGateStatusReason = Shapes::StringShape.new(name: 'AccountGateStatusReason')
+    AccountId = Shapes::StringShape.new(name: 'AccountId')
     AccountLimit = Shapes::StructureShape.new(name: 'AccountLimit')
     AccountLimitList = Shapes::ListShape.new(name: 'AccountLimitList')
     AccountList = Shapes::ListShape.new(name: 'AccountList')
@@ -120,6 +121,8 @@ module Aws::CloudFormation
     DeleteStackInstancesOutput = Shapes::StructureShape.new(name: 'DeleteStackInstancesOutput')
     DeleteStackSetInput = Shapes::StructureShape.new(name: 'DeleteStackSetInput')
     DeleteStackSetOutput = Shapes::StructureShape.new(name: 'DeleteStackSetOutput')
+    DeleteTypePolicyInput = Shapes::StructureShape.new(name: 'DeleteTypePolicyInput')
+    DeleteTypePolicyOutput = Shapes::StructureShape.new(name: 'DeleteTypePolicyOutput')
     DeletionMode = Shapes::StringShape.new(name: 'DeletionMode')
     DeletionTime = Shapes::TimestampShape.new(name: 'DeletionTime')
     DeploymentConfig = Shapes::StructureShape.new(name: 'DeploymentConfig')
@@ -226,6 +229,8 @@ module Aws::CloudFormation
     GetTemplateOutput = Shapes::StructureShape.new(name: 'GetTemplateOutput')
     GetTemplateSummaryInput = Shapes::StructureShape.new(name: 'GetTemplateSummaryInput')
     GetTemplateSummaryOutput = Shapes::StructureShape.new(name: 'GetTemplateSummaryOutput')
+    GetTypePolicyInput = Shapes::StructureShape.new(name: 'GetTypePolicyInput')
+    GetTypePolicyOutput = Shapes::StructureShape.new(name: 'GetTypePolicyOutput')
     HandlerErrorCode = Shapes::StringShape.new(name: 'HandlerErrorCode')
     HookCategory = Shapes::StringShape.new(name: 'HookCategory')
     HookFailureMode = Shapes::StringShape.new(name: 'HookFailureMode')
@@ -356,6 +361,7 @@ module Aws::CloudFormation
     OperationStatusCheckFailedException = Shapes::StructureShape.new(name: 'OperationStatusCheckFailedException', error: {"code" => "ConditionalCheckFailed", "httpStatusCode" => 400, "senderFault" => true})
     OperationType = Shapes::StringShape.new(name: 'OperationType')
     OptionalSecureUrl = Shapes::StringShape.new(name: 'OptionalSecureUrl')
+    OrganizationId = Shapes::StringShape.new(name: 'OrganizationId')
     OrganizationStatus = Shapes::StringShape.new(name: 'OrganizationStatus')
     OrganizationalUnitId = Shapes::StringShape.new(name: 'OrganizationalUnitId')
     OrganizationalUnitIdList = Shapes::ListShape.new(name: 'OrganizationalUnitIdList')
@@ -396,6 +402,8 @@ module Aws::CloudFormation
     PublisherName = Shapes::StringShape.new(name: 'PublisherName')
     PublisherProfile = Shapes::StringShape.new(name: 'PublisherProfile')
     PublisherStatus = Shapes::StringShape.new(name: 'PublisherStatus')
+    PutTypePolicyInput = Shapes::StructureShape.new(name: 'PutTypePolicyInput')
+    PutTypePolicyOutput = Shapes::StructureShape.new(name: 'PutTypePolicyOutput')
     Reason = Shapes::StringShape.new(name: 'Reason')
     RecordHandlerProgressInput = Shapes::StructureShape.new(name: 'RecordHandlerProgressInput')
     RecordHandlerProgressOutput = Shapes::StructureShape.new(name: 'RecordHandlerProgressOutput')
@@ -671,6 +679,8 @@ module Aws::CloudFormation
     TypeName = Shapes::StringShape.new(name: 'TypeName')
     TypeNamePrefix = Shapes::StringShape.new(name: 'TypeNamePrefix')
     TypeNotFoundException = Shapes::StructureShape.new(name: 'TypeNotFoundException', error: {"code" => "TypeNotFoundException", "httpStatusCode" => 404, "senderFault" => true})
+    TypePolicyDocument = Shapes::StringShape.new(name: 'TypePolicyDocument')
+    TypePolicyNotFoundException = Shapes::StructureShape.new(name: 'TypePolicyNotFoundException', error: {"code" => "TypePolicyNotFoundException", "httpStatusCode" => 404, "senderFault" => true})
     TypeSchema = Shapes::StringShape.new(name: 'TypeSchema')
     TypeSummaries = Shapes::ListShape.new(name: 'TypeSummaries')
     TypeSummary = Shapes::StructureShape.new(name: 'TypeSummary')
@@ -696,6 +706,7 @@ module Aws::CloudFormation
     UsePreviousValue = Shapes::BooleanShape.new(name: 'UsePreviousValue')
     ValidateTemplateInput = Shapes::StructureShape.new(name: 'ValidateTemplateInput')
     ValidateTemplateOutput = Shapes::StructureShape.new(name: 'ValidateTemplateOutput')
+    ValidationException = Shapes::StructureShape.new(name: 'ValidationException', error: {"code" => "ValidationException", "httpStatusCode" => 400, "senderFault" => true})
     ValidationName = Shapes::StringShape.new(name: 'ValidationName')
     ValidationPath = Shapes::StringShape.new(name: 'ValidationPath')
     ValidationStatus = Shapes::StringShape.new(name: 'ValidationStatus')
@@ -997,6 +1008,12 @@ module Aws::CloudFormation
     DeleteStackSetInput.struct_class = Types::DeleteStackSetInput
 
     DeleteStackSetOutput.struct_class = Types::DeleteStackSetOutput
+
+    DeleteTypePolicyInput.add_member(:type, Shapes::ShapeRef.new(shape: RegistryType, required: true, location_name: "Type"))
+    DeleteTypePolicyInput.add_member(:type_name, Shapes::ShapeRef.new(shape: TypeName, required: true, location_name: "TypeName"))
+    DeleteTypePolicyInput.struct_class = Types::DeleteTypePolicyInput
+
+    DeleteTypePolicyOutput.struct_class = Types::DeleteTypePolicyOutput
 
     DeploymentConfig.add_member(:mode, Shapes::ShapeRef.new(shape: DeploymentConfigMode, location_name: "Mode"))
     DeploymentConfig.add_member(:disable_rollback, Shapes::ShapeRef.new(shape: DisableRollback, location_name: "DisableRollback"))
@@ -1377,6 +1394,16 @@ module Aws::CloudFormation
     GetTemplateSummaryOutput.add_member(:resource_identifier_summaries, Shapes::ShapeRef.new(shape: ResourceIdentifierSummaries, location_name: "ResourceIdentifierSummaries"))
     GetTemplateSummaryOutput.add_member(:warnings, Shapes::ShapeRef.new(shape: Warnings, location_name: "Warnings"))
     GetTemplateSummaryOutput.struct_class = Types::GetTemplateSummaryOutput
+
+    GetTypePolicyInput.add_member(:type, Shapes::ShapeRef.new(shape: RegistryType, required: true, location_name: "Type"))
+    GetTypePolicyInput.add_member(:type_name, Shapes::ShapeRef.new(shape: TypeName, required: true, location_name: "TypeName"))
+    GetTypePolicyInput.struct_class = Types::GetTypePolicyInput
+
+    GetTypePolicyOutput.add_member(:policy_document, Shapes::ShapeRef.new(shape: TypePolicyDocument, location_name: "PolicyDocument"))
+    GetTypePolicyOutput.add_member(:organization_id, Shapes::ShapeRef.new(shape: OrganizationId, location_name: "OrganizationId"))
+    GetTypePolicyOutput.add_member(:owner_account_id, Shapes::ShapeRef.new(shape: AccountId, location_name: "OwnerAccountId"))
+    GetTypePolicyOutput.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
+    GetTypePolicyOutput.struct_class = Types::GetTypePolicyOutput
 
     HookResultNotFoundException.struct_class = Types::HookResultNotFoundException
 
@@ -1777,6 +1804,13 @@ module Aws::CloudFormation
 
     PublishTypeOutput.add_member(:public_type_arn, Shapes::ShapeRef.new(shape: TypeArn, location_name: "PublicTypeArn"))
     PublishTypeOutput.struct_class = Types::PublishTypeOutput
+
+    PutTypePolicyInput.add_member(:type, Shapes::ShapeRef.new(shape: RegistryType, required: true, location_name: "Type"))
+    PutTypePolicyInput.add_member(:type_name, Shapes::ShapeRef.new(shape: TypeName, required: true, location_name: "TypeName"))
+    PutTypePolicyInput.add_member(:policy_document, Shapes::ShapeRef.new(shape: TypePolicyDocument, required: true, location_name: "PolicyDocument"))
+    PutTypePolicyInput.struct_class = Types::PutTypePolicyInput
+
+    PutTypePolicyOutput.struct_class = Types::PutTypePolicyOutput
 
     RecordHandlerProgressInput.add_member(:bearer_token, Shapes::ShapeRef.new(shape: ClientToken, required: true, location_name: "BearerToken"))
     RecordHandlerProgressInput.add_member(:operation_status, Shapes::ShapeRef.new(shape: OperationStatus, required: true, location_name: "OperationStatus"))
@@ -2509,6 +2543,8 @@ module Aws::CloudFormation
 
     TypeNotFoundException.struct_class = Types::TypeNotFoundException
 
+    TypePolicyNotFoundException.struct_class = Types::TypePolicyNotFoundException
+
     TypeSummaries.member = Shapes::ShapeRef.new(shape: TypeSummary)
 
     TypeSummary.add_member(:type, Shapes::ShapeRef.new(shape: RegistryType, location_name: "Type"))
@@ -2635,6 +2671,8 @@ module Aws::CloudFormation
     ValidateTemplateOutput.add_member(:capabilities_reason, Shapes::ShapeRef.new(shape: CapabilitiesReason, location_name: "CapabilitiesReason"))
     ValidateTemplateOutput.add_member(:declared_transforms, Shapes::ShapeRef.new(shape: TransformsList, location_name: "DeclaredTransforms"))
     ValidateTemplateOutput.struct_class = Types::ValidateTemplateOutput
+
+    ValidationException.struct_class = Types::ValidationException
 
     WarningDetail.add_member(:type, Shapes::ShapeRef.new(shape: WarningType, location_name: "Type"))
     WarningDetail.add_member(:properties, Shapes::ShapeRef.new(shape: WarningProperties, location_name: "Properties"))
@@ -2855,6 +2893,16 @@ module Aws::CloudFormation
         o.output = Shapes::ShapeRef.new(shape: DeleteStackSetOutput)
         o.errors << Shapes::ShapeRef.new(shape: StackSetNotEmptyException)
         o.errors << Shapes::ShapeRef.new(shape: OperationInProgressException)
+      end)
+
+      api.add_operation(:delete_type_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteTypePolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: DeleteTypePolicyInput)
+        o.output = Shapes::ShapeRef.new(shape: DeleteTypePolicyOutput)
+        o.errors << Shapes::ShapeRef.new(shape: CFNRegistryException)
+        o.errors << Shapes::ShapeRef.new(shape: TypeNotFoundException)
       end)
 
       api.add_operation(:deregister_type, Seahorse::Model::Operation.new.tap do |o|
@@ -3173,6 +3221,17 @@ module Aws::CloudFormation
         o.errors << Shapes::ShapeRef.new(shape: StackSetNotFoundException)
       end)
 
+      api.add_operation(:get_type_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetTypePolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: GetTypePolicyInput)
+        o.output = Shapes::ShapeRef.new(shape: GetTypePolicyOutput)
+        o.errors << Shapes::ShapeRef.new(shape: CFNRegistryException)
+        o.errors << Shapes::ShapeRef.new(shape: TypeNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: TypePolicyNotFoundException)
+      end)
+
       api.add_operation(:import_stacks_to_stack_set, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ImportStacksToStackSet"
         o.http_method = "POST"
@@ -3483,6 +3542,17 @@ module Aws::CloudFormation
         o.output = Shapes::ShapeRef.new(shape: PublishTypeOutput)
         o.errors << Shapes::ShapeRef.new(shape: CFNRegistryException)
         o.errors << Shapes::ShapeRef.new(shape: TypeNotFoundException)
+      end)
+
+      api.add_operation(:put_type_policy, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutTypePolicy"
+        o.http_method = "POST"
+        o.http_request_uri = "/"
+        o.input = Shapes::ShapeRef.new(shape: PutTypePolicyInput)
+        o.output = Shapes::ShapeRef.new(shape: PutTypePolicyOutput)
+        o.errors << Shapes::ShapeRef.new(shape: CFNRegistryException)
+        o.errors << Shapes::ShapeRef.new(shape: TypeNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
       end)
 
       api.add_operation(:record_handler_progress, Seahorse::Model::Operation.new.tap do |o|

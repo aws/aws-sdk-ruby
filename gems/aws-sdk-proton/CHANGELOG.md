@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+1.88.0 (2026-12-09)
+------------------
+
 * Feature - Proton has been removed from the SDK because it has been discontinued.
 
 1.87.0 (2026-12-04)

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.196.0 (2026-12-09)
+------------------
+
+* Feature - Adds support for worker node Certificate Authorities (CA) cluster insights.
+
 1.195.0 (2026-12-04)
 ------------------
 

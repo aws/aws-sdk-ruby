@@ -2941,9 +2941,15 @@ module Aws::ElementalInference
     end
 
     # @!attribute [rw] sport
-    #   The sport to search for fixtures. Valid values: basketball (search
-    #   for basketball fixtures), american-football (search for
-    #   american-football fixtures).
+    #   The sport to search for fixtures. Valid values:
+    #
+    #   * basketball
+    #
+    #   * american-football
+    #
+    #   * ice-hockey
+    #
+    #   * soccer
     #   @return [String]
     #
     # @!attribute [rw] start_date

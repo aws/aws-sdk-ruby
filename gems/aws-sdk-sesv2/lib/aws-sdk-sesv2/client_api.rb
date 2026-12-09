@@ -388,6 +388,7 @@ module Aws::SESV2
     MailFromDomainName = Shapes::StringShape.new(name: 'MailFromDomainName')
     MailFromDomainNotVerifiedException = Shapes::StructureShape.new(name: 'MailFromDomainNotVerifiedException')
     MailFromDomainStatus = Shapes::StringShape.new(name: 'MailFromDomainStatus')
+    MailManagerRuleSetArn = Shapes::StringShape.new(name: 'MailManagerRuleSetArn')
     MailType = Shapes::StringShape.new(name: 'MailType')
     MailboxValidation = Shapes::StructureShape.new(name: 'MailboxValidation')
     Max24HourSend = Shapes::FloatShape.new(name: 'Max24HourSend')
@@ -410,6 +411,7 @@ module Aws::SESV2
     MessageTagList = Shapes::ListShape.new(name: 'MessageTagList')
     MessageTagName = Shapes::StringShape.new(name: 'MessageTagName')
     MessageTagValue = Shapes::StringShape.new(name: 'MessageTagValue')
+    MessageThreading = Shapes::StructureShape.new(name: 'MessageThreading')
     Metric = Shapes::StringShape.new(name: 'Metric')
     MetricAggregation = Shapes::StringShape.new(name: 'MetricAggregation')
     MetricDataError = Shapes::StructureShape.new(name: 'MetricDataError')
@@ -510,6 +512,8 @@ module Aws::SESV2
     RenderedEmailTemplate = Shapes::StringShape.new(name: 'RenderedEmailTemplate')
     ReplacementEmailContent = Shapes::StructureShape.new(name: 'ReplacementEmailContent')
     ReplacementTemplate = Shapes::StructureShape.new(name: 'ReplacementTemplate')
+    ReplyToDisplayName = Shapes::StringShape.new(name: 'ReplyToDisplayName')
+    ReplyToLocalPartPrefix = Shapes::StringShape.new(name: 'ReplyToLocalPartPrefix')
     ReportId = Shapes::StringShape.new(name: 'ReportId')
     ReportName = Shapes::StringShape.new(name: 'ReportName')
     ReputationEntitiesList = Shapes::ListShape.new(name: 'ReputationEntitiesList')
@@ -1787,6 +1791,12 @@ module Aws::SESV2
 
     MessageTagList.member = Shapes::ShapeRef.new(shape: MessageTag)
 
+    MessageThreading.add_member(:status, Shapes::ShapeRef.new(shape: FeatureStatus, location_name: "Status"))
+    MessageThreading.add_member(:reply_to_local_part_prefix, Shapes::ShapeRef.new(shape: ReplyToLocalPartPrefix, location_name: "ReplyToLocalPartPrefix"))
+    MessageThreading.add_member(:reply_to_display_name, Shapes::ShapeRef.new(shape: ReplyToDisplayName, location_name: "ReplyToDisplayName"))
+    MessageThreading.add_member(:reply_rule_set_arn, Shapes::ShapeRef.new(shape: MailManagerRuleSetArn, location_name: "ReplyRuleSetArn"))
+    MessageThreading.struct_class = Types::MessageThreading
+
     MetricDataError.add_member(:id, Shapes::ShapeRef.new(shape: QueryIdentifier, location_name: "Id"))
     MetricDataError.add_member(:code, Shapes::ShapeRef.new(shape: QueryErrorCode, location_name: "Code"))
     MetricDataError.add_member(:message, Shapes::ShapeRef.new(shape: QueryErrorMessage, location_name: "Message"))
@@ -2275,8 +2285,9 @@ module Aws::SESV2
     TrackingConfigurationOverrides.add_member(:click_tracking_enabled, Shapes::ShapeRef.new(shape: FeatureStatus, location_name: "ClickTrackingEnabled"))
     TrackingConfigurationOverrides.struct_class = Types::TrackingConfigurationOverrides
 
-    TrackingOptions.add_member(:custom_redirect_domain, Shapes::ShapeRef.new(shape: CustomRedirectDomain, required: true, location_name: "CustomRedirectDomain"))
+    TrackingOptions.add_member(:custom_redirect_domain, Shapes::ShapeRef.new(shape: CustomRedirectDomain, location_name: "CustomRedirectDomain"))
     TrackingOptions.add_member(:https_policy, Shapes::ShapeRef.new(shape: HttpsPolicy, location_name: "HttpsPolicy"))
+    TrackingOptions.add_member(:message_threading, Shapes::ShapeRef.new(shape: MessageThreading, location_name: "MessageThreading"))
     TrackingOptions.struct_class = Types::TrackingOptions
 
     UntagResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location: "querystring", location_name: "ResourceArn"))
@@ -2294,6 +2305,7 @@ module Aws::SESV2
 
     UpdateConfigurationSetRequest.add_member(:configuration_set_name, Shapes::ShapeRef.new(shape: ConfigurationSetName, required: true, location_name: "ConfigurationSetName"))
     UpdateConfigurationSetRequest.add_member(:message_security_options, Shapes::ShapeRef.new(shape: MessageSecurityOptions, location_name: "MessageSecurityOptions"))
+    UpdateConfigurationSetRequest.add_member(:tracking_options, Shapes::ShapeRef.new(shape: TrackingOptions, location_name: "TrackingOptions"))
     UpdateConfigurationSetRequest.struct_class = Types::UpdateConfigurationSetRequest
 
     UpdateConfigurationSetResponse.struct_class = Types::UpdateConfigurationSetResponse

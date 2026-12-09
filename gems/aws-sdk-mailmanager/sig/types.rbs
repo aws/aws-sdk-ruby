@@ -50,6 +50,18 @@ module Aws::MailManager
       SENSITIVE: []
     end
 
+    class AgentCoreHarnessReplyEngine
+      attr_accessor agent_harness_arn: ::String
+      attr_accessor harness_qualifier: ::String
+      SENSITIVE: []
+    end
+
+    class AgentCoreRuntimeReplyEngine
+      attr_accessor agent_runtime_arn: ::String
+      attr_accessor runtime_qualifier: ::String
+      SENSITIVE: []
+    end
+
     class Analysis
       attr_accessor analyzer: ::String
       attr_accessor result_field: ::String
@@ -107,6 +119,12 @@ module Aws::MailManager
       SENSITIVE: []
     end
 
+    class ArchiveMessageThread
+      attr_accessor status: ("COMPLETE" | "TRUNCATED")
+      attr_accessor messages: ::Array[Types::ArchiveThreadMessage]
+      SENSITIVE: []
+    end
+
     class ArchiveRetention
       attr_accessor retention_period: ("THREE_MONTHS" | "SIX_MONTHS" | "NINE_MONTHS" | "ONE_YEAR" | "EIGHTEEN_MONTHS" | "TWO_YEARS" | "THIRTY_MONTHS" | "THREE_YEARS" | "FOUR_YEARS" | "FIVE_YEARS" | "SIX_YEARS" | "SEVEN_YEARS" | "EIGHT_YEARS" | "NINE_YEARS" | "TEN_YEARS" | "PERMANENT")
       attr_accessor unknown: untyped
@@ -126,7 +144,7 @@ module Aws::MailManager
     end
 
     class ArchiveStringToEvaluate
-      attr_accessor attribute: ("TO" | "FROM" | "CC" | "SUBJECT" | "ENVELOPE_TO" | "ENVELOPE_FROM")
+      attr_accessor attribute: ("TO" | "FROM" | "CC" | "SUBJECT" | "MESSAGE_ID" | "IN_REPLY_TO" | "REFERENCES" | "REPLY_TO" | "ENVELOPE_TO" | "ENVELOPE_FROM")
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -134,6 +152,14 @@ module Aws::MailManager
       end
       class Unknown < ArchiveStringToEvaluate
       end
+    end
+
+    class ArchiveThreadMessage
+      attr_accessor archived_message_id: ::String
+      attr_accessor parent_archived_message_id: ::String
+      attr_accessor received_timestamp: ::Time
+      attr_accessor link_state: ("ROOT" | "LINKED" | "UNLINKED" | "CONFLICT")
+      SENSITIVE: []
     end
 
     class BounceAction
@@ -495,6 +521,7 @@ module Aws::MailManager
       attr_accessor message_download_link: ::String
       attr_accessor metadata: Types::Metadata
       attr_accessor envelope: Types::Envelope
+      attr_accessor thread: Types::ArchiveMessageThread
       SENSITIVE: []
     end
 
@@ -719,6 +746,8 @@ module Aws::MailManager
       attr_accessor status: ("PROVISIONING" | "DEPROVISIONING" | "UPDATING" | "ACTIVE" | "CLOSED" | "FAILED" | "ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST")
       attr_accessor type: ("OPEN" | "AUTH" | "MTLS")
       attr_accessor a_record: ::String
+      attr_accessor rule_set_id: ::String
+      attr_accessor traffic_policy_id: ::String
       SENSITIVE: []
     end
 
@@ -798,6 +827,11 @@ module Aws::MailManager
       attr_accessor invocation_type: ("EVENT" | "REQUEST_RESPONSE")
       attr_accessor role_arn: ::String
       attr_accessor retry_time_minutes: ::Integer
+      SENSITIVE: []
+    end
+
+    class LambdaReplyEngine
+      attr_accessor function_arn: ::String
       SENSITIVE: []
     end
 
@@ -927,6 +961,7 @@ module Aws::MailManager
     end
 
     class ListRuleSetsRequest
+      attr_accessor filter: ::Hash[("CONTAINS_ACTION_TYPE"), ::String]
       attr_accessor next_token: ::String
       attr_accessor page_size: ::Integer
       SENSITIVE: []
@@ -1082,6 +1117,33 @@ module Aws::MailManager
       SENSITIVE: [:replace_with]
     end
 
+    class ReplyAction
+      attr_accessor action_failure_policy: ("CONTINUE" | "DROP")
+      attr_accessor role_arn: ::String
+      attr_accessor engine: Types::ReplyEngine
+      attr_accessor from_email_address: ::String
+      attr_accessor retry_time_minutes: ::Integer
+      attr_accessor configuration_set_name: ::String
+      SENSITIVE: [:from_email_address]
+    end
+
+    class ReplyEngine
+      attr_accessor lambda: Types::LambdaReplyEngine
+      attr_accessor agent_core_runtime: Types::AgentCoreRuntimeReplyEngine
+      attr_accessor agent_core_harness: Types::AgentCoreHarnessReplyEngine
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Lambda < ReplyEngine
+      end
+      class AgentCoreRuntime < ReplyEngine
+      end
+      class AgentCoreHarness < ReplyEngine
+      end
+      class Unknown < ReplyEngine
+      end
+    end
+
     class ResourceNotFoundException
       attr_accessor message: ::String
       SENSITIVE: []
@@ -1099,6 +1161,8 @@ module Aws::MailManager
       attr_accessor has_attachments: bool
       attr_accessor received_headers: ::Array[::String]
       attr_accessor in_reply_to: ::String
+      attr_accessor reply_to: ::Array[::String]
+      attr_accessor references: ::Array[::String]
       attr_accessor x_mailer: ::String
       attr_accessor x_original_mailer: ::String
       attr_accessor x_priority: ::String
@@ -1131,6 +1195,7 @@ module Aws::MailManager
       attr_accessor publish_to_sns: Types::SnsAction
       attr_accessor bounce: Types::BounceAction
       attr_accessor invoke_lambda: Types::InvokeLambdaAction
+      attr_accessor reply: Types::ReplyAction
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -1157,6 +1222,8 @@ module Aws::MailManager
       class Bounce < RuleAction
       end
       class InvokeLambda < RuleAction
+      end
+      class Reply < RuleAction
       end
       class Unknown < RuleAction
       end
@@ -1538,6 +1605,7 @@ module Aws::MailManager
 
     class ValidationException
       attr_accessor message: ::String
+      attr_accessor reason: ("SECRET_NOT_FOUND" | "CANNOT_ACCESS_SECRET" | "CANNOT_DECRYPT_SECRET" | "SECRET_HAS_INCORRECT_FORMAT")
       SENSITIVE: []
     end
   end

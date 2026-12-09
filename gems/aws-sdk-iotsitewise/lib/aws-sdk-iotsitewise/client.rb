@@ -2937,6 +2937,10 @@ module Aws::IoTSiteWise
     #   Individual compute nodes can override these values with their own
     #   environment variables.
     #
+    # @option params [Types::ArtifactsPersistenceConfiguration] :artifacts_persistence_configuration
+    #   Configures how long artifacts from failed executions of this pipeline
+    #   are retained. If omitted, failed execution artifacts are not retained.
+    #
     # @option params [required, Array<Types::ComputeNode>] :computations
     #   The list of compute nodes that form the pipeline DAG. Each compute
     #   node references a task and can declare dependencies on other nodes.
@@ -2975,6 +2979,9 @@ module Aws::IoTSiteWise
     #     description: "Description",
     #     environment_variables: {
     #       "EnvironmentVariableName" => "EnvironmentVariableValue",
+    #     },
+    #     artifacts_persistence_configuration: {
+    #       failed_execution_retention_in_hours: 1, # required
     #     },
     #     computations: [ # required
     #       {
@@ -3939,6 +3946,66 @@ module Aws::IoTSiteWise
     # @param [Hash] params ({})
     def delete_pipeline(params = {}, options = {})
       req = build_request(:delete_pipeline, params)
+      req.send_request(options)
+    end
+
+    # Deletes the retained artifacts of a FAILED pipeline execution before
+    # their retention period ends, including the shared storage that its
+    # compute nodes used. The pipeline execution remains FAILED, but it can
+    # no longer be re-driven once deletion begins. This operation is
+    # asynchronous: it returns DELETING while the retained artifacts are
+    # being deleted and DELETED once they are deleted. This operation is
+    # idempotent: calling it when retained artifacts are already DELETING or
+    # DELETED returns success with the current status. Calling it on an
+    # execution that is not FAILED returns a conflict error. Use
+    # DescribePipelineExecution to check the deletion status.
+    #
+    # @option params [required, String] :workspace_name
+    #   The name of the workspace.
+    #
+    # @option params [required, String] :pipeline_name
+    #   The name of the pipeline.
+    #
+    # @option params [required, String] :pipeline_execution_id
+    #   The unique identifier of the failed pipeline execution whose retained
+    #   artifacts to delete.
+    #
+    # @return [Types::DeletePipelineExecutionArtifactsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::DeletePipelineExecutionArtifactsResponse#artifacts_persistence_status #artifacts_persistence_status} => String
+    #
+    #
+    # @example Example: Delete the retained artifacts of a failed pipeline execution
+    #
+    #   # Starts deleting the retained artifacts of a FAILED pipeline execution. The status is DELETING until deletion finishes.
+    #
+    #   resp = client.delete_pipeline_execution_artifacts({
+    #     pipeline_execution_id: "a1b2c3d4-5678-90ab-cdef-111122223333", 
+    #     pipeline_name: "my-pipeline", 
+    #     workspace_name: "my-workspace", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     artifacts_persistence_status: "DELETING", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_pipeline_execution_artifacts({
+    #     workspace_name: "WorkspaceName", # required
+    #     pipeline_name: "ResourceName", # required
+    #     pipeline_execution_id: "ID", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.artifacts_persistence_status #=> String, one of "AVAILABLE", "DELETING", "DELETED"
+    #
+    # @overload delete_pipeline_execution_artifacts(params = {})
+    # @param [Hash] params ({})
+    def delete_pipeline_execution_artifacts(params = {}, options = {})
+      req = build_request(:delete_pipeline_execution_artifacts, params)
       req.send_request(options)
     end
 
@@ -5640,6 +5707,7 @@ module Aws::IoTSiteWise
     #   * {Types::DescribePipelineResponse#pipeline_arn #pipeline_arn} => String
     #   * {Types::DescribePipelineResponse#version #version} => String
     #   * {Types::DescribePipelineResponse#environment_variables #environment_variables} => Hash&lt;String,String&gt;
+    #   * {Types::DescribePipelineResponse#artifacts_persistence_configuration #artifacts_persistence_configuration} => Types::ArtifactsPersistenceConfiguration
     #   * {Types::DescribePipelineResponse#computations #computations} => Array&lt;Types::ComputeNode&gt;
     #   * {Types::DescribePipelineResponse#status #status} => Types::ResourceStatus
     #   * {Types::DescribePipelineResponse#created_at #created_at} => Time
@@ -5662,6 +5730,7 @@ module Aws::IoTSiteWise
     #   resp.version #=> String
     #   resp.environment_variables #=> Hash
     #   resp.environment_variables["EnvironmentVariableName"] #=> String
+    #   resp.artifacts_persistence_configuration.failed_execution_retention_in_hours #=> Integer
     #   resp.computations #=> Array
     #   resp.computations[0].compute_node_name #=> String
     #   resp.computations[0].task_name #=> String
@@ -5685,8 +5754,8 @@ module Aws::IoTSiteWise
     # Retrieves detailed information about a specific pipeline execution,
     # including the overall execution status and the status of each
     # individual compute node. Use this operation to monitor execution
-    # progress and inspect per-node results, environment variables, and
-    # error details.
+    # progress and inspect per-node results, environment variables, error
+    # details, and the lifecycle of retained execution artifacts.
     #
     # @option params [required, String] :workspace_name
     #   The name of the workspace.
@@ -5716,6 +5785,9 @@ module Aws::IoTSiteWise
     #   * {Types::DescribePipelineExecutionResponse#request_environment_variables #request_environment_variables} => Types::ExecutionEnvironmentVariables
     #   * {Types::DescribePipelineExecutionResponse#request_mount_overrides #request_mount_overrides} => Types::MountOverrides
     #   * {Types::DescribePipelineExecutionResponse#execution_priority #execution_priority} => Integer
+    #   * {Types::DescribePipelineExecutionResponse#artifacts_persistence_configuration #artifacts_persistence_configuration} => Types::ArtifactsPersistenceConfiguration
+    #   * {Types::DescribePipelineExecutionResponse#artifacts_persistence_status #artifacts_persistence_status} => String
+    #   * {Types::DescribePipelineExecutionResponse#artifacts_persistence_expires_at #artifacts_persistence_expires_at} => Time
     #   * {Types::DescribePipelineExecutionResponse#compute_node_execution_details #compute_node_execution_details} => Array&lt;Types::ComputeNodeExecutionDetails&gt;
     #   * {Types::DescribePipelineExecutionResponse#next_token #next_token} => String
     #
@@ -5758,11 +5830,15 @@ module Aws::IoTSiteWise
     #   resp.request_mount_overrides.compute_nodes["ResourceName"][0].source.s3_access_point.prefix #=> String
     #   resp.request_mount_overrides.compute_nodes["ResourceName"][0].storage_type #=> String, one of "SHARED_STORAGE"
     #   resp.execution_priority #=> Integer
+    #   resp.artifacts_persistence_configuration.failed_execution_retention_in_hours #=> Integer
+    #   resp.artifacts_persistence_status #=> String, one of "AVAILABLE", "DELETING", "DELETED"
+    #   resp.artifacts_persistence_expires_at #=> Time
     #   resp.compute_node_execution_details #=> Array
     #   resp.compute_node_execution_details[0].compute_node_name #=> String
     #   resp.compute_node_execution_details[0].task_name #=> String
     #   resp.compute_node_execution_details[0].task_arn #=> String
     #   resp.compute_node_execution_details[0].task_version #=> String
+    #   resp.compute_node_execution_details[0].attempt_number #=> Integer
     #   resp.compute_node_execution_details[0].depends_on #=> Array
     #   resp.compute_node_execution_details[0].depends_on[0] #=> String
     #   resp.compute_node_execution_details[0].status.state #=> String, one of "NOT_STARTED", "QUEUED", "RUNNING", "SUCCEEDED", "FAILED"
@@ -9758,6 +9834,97 @@ module Aws::IoTSiteWise
       req.send_request(options)
     end
 
+    # Re-runs the failed compute nodes of a pipeline execution in place, on
+    # the same pipeline execution. Compute nodes that succeeded are not
+    # re-run, and compute nodes that were blocked by a failure run after
+    # their parents succeed. The execution keeps its inputs.
+    #
+    # When computeNodeNames is omitted, every compute node that is FAILED at
+    # the time of the call is re-run. When computeNodeNames is provided,
+    # only the named compute nodes are re-run. In both cases the pipeline
+    # execution can be FAILED or RUNNING.
+    #
+    # A FAILED pipeline execution can be re-driven only while its retained
+    # artifacts have not expired or been deleted. Calling it on an execution
+    # in any state other than FAILED or RUNNING returns a conflict error.
+    # Calling it on a FAILED execution whose retained artifacts have
+    # expired, are being deleted or have been deleted returns a conflict
+    # error. Calling it when no compute node is FAILED, or when a named
+    # compute node is not FAILED (for example, because it is already being
+    # re-run), returns a conflict error. This operation is asynchronous; use
+    # DescribePipelineExecution to see the execution status.
+    #
+    # @option params [required, String] :workspace_name
+    #   The name of the workspace.
+    #
+    # @option params [required, String] :pipeline_name
+    #   The name of the pipeline.
+    #
+    # @option params [required, String] :pipeline_execution_id
+    #   The unique identifier of the pipeline execution to re-drive.
+    #
+    # @option params [Array<String>] :compute_node_names
+    #   The names of the failed compute nodes to re-run. When omitted, every
+    #   compute node that is FAILED at the time of the call is re-run.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request. If you retry a request that completed
+    #   successfully using the same client token, the server returns the
+    #   cached result from the original successful request without performing
+    #   the operation again.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::RedrivePipelineExecutionResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::RedrivePipelineExecutionResponse#pipeline_execution_id #pipeline_execution_id} => String
+    #   * {Types::RedrivePipelineExecutionResponse#compute_node_names #compute_node_names} => Array&lt;String&gt;
+    #
+    #
+    # @example Example: Re-drive the failed compute nodes of a pipeline execution
+    #
+    #   # Re-runs every compute node that is FAILED in the pipeline execution. Omit computeNodeNames to re-run all failed compute
+    #   # nodes.
+    #
+    #   resp = client.redrive_pipeline_execution({
+    #     pipeline_execution_id: "a1b2c3d4-5678-90ab-cdef-111122223333", 
+    #     pipeline_name: "my-pipeline", 
+    #     workspace_name: "my-workspace", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     compute_node_names: [
+    #       "transform-node", 
+    #     ], 
+    #     pipeline_execution_id: "a1b2c3d4-5678-90ab-cdef-111122223333", 
+    #   }
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.redrive_pipeline_execution({
+    #     workspace_name: "WorkspaceName", # required
+    #     pipeline_name: "ResourceName", # required
+    #     pipeline_execution_id: "ID", # required
+    #     compute_node_names: ["ResourceName"],
+    #     client_token: "ClientToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.pipeline_execution_id #=> String
+    #   resp.compute_node_names #=> Array
+    #   resp.compute_node_names[0] #=> String
+    #
+    # @overload redrive_pipeline_execution(params = {})
+    # @param [Hash] params ({})
+    def redrive_pipeline_execution(params = {}, options = {})
+      req = build_request(:redrive_pipeline_execution, params)
+      req.send_request(options)
+    end
+
     # Starts execution of a pipeline in the specified workspace. Each
     # compute node runs according to the DAG dependency order defined in the
     # pipeline. Nodes without dependencies start immediately, while
@@ -9789,6 +9956,11 @@ module Aws::IoTSiteWise
     # @option params [Integer] :execution_priority
     #   Scheduling priority for the execution. Lower values indicate higher
     #   priority. Defaults to 2 when not specified.
+    #
+    # @option params [Types::ArtifactsPersistenceConfiguration] :execution_artifacts_persistence_configuration_overrides
+    #   Overrides the pipeline's artifacts persistence configuration for this
+    #   execution. When omitted, the execution uses the configuration defined
+    #   on the pipeline.
     #
     # @option params [String] :client_token
     #   A unique, case-sensitive identifier that you provide to ensure the
@@ -9837,6 +10009,9 @@ module Aws::IoTSiteWise
     #       },
     #     },
     #     execution_priority: 1,
+    #     execution_artifacts_persistence_configuration_overrides: {
+    #       failed_execution_retention_in_hours: 1, # required
+    #     },
     #     client_token: "ClientToken",
     #   })
     #
@@ -11166,6 +11341,10 @@ module Aws::IoTSiteWise
     # @option params [Hash<String,String>] :environment_variables
     #   Updated environment variables shared across all compute nodes.
     #
+    # @option params [Types::ArtifactsPersistenceConfiguration] :artifacts_persistence_configuration
+    #   Updated configuration for retaining artifacts from failed executions.
+    #   If omitted, the existing configuration is preserved.
+    #
     # @option params [Array<Types::ComputeNode>] :computations
     #   Updated list of compute nodes forming the pipeline DAG.
     #
@@ -11182,6 +11361,9 @@ module Aws::IoTSiteWise
     #     description: "Description",
     #     environment_variables: {
     #       "EnvironmentVariableName" => "EnvironmentVariableValue",
+    #     },
+    #     artifacts_persistence_configuration: {
+    #       failed_execution_retention_in_hours: 1, # required
     #     },
     #     computations: [
     #       {
@@ -11523,7 +11705,7 @@ module Aws::IoTSiteWise
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-iotsitewise'
-      context[:gem_version] = '1.123.0'
+      context[:gem_version] = '1.124.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

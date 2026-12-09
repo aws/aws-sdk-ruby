@@ -70,6 +70,10 @@ module Aws
       end
       class TypeNotFoundException < ServiceError
       end
+      class TypePolicyNotFoundException < ServiceError
+      end
+      class ValidationException < ServiceError
+      end
     end
   end
 end

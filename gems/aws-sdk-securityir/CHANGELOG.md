@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.43.0 (2026-12-09)
+------------------
+
+* Feature - Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics.
+
 1.42.0 (2026-12-04)
 ------------------
 

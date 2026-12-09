@@ -314,6 +314,21 @@ module Aws
       }?
     }
 
+      type subscribed_principal_input = {
+      project: {
+        identifier: ::String?
+      }?,
+      user: {
+        identifier: ::String?
+      }?,
+      group: {
+        identifier: ::String?
+      }?,
+      iam: {
+        identifier: ::String?
+      }?
+    }
+
       type filter_clause = {
       filter: {
         attribute: ::String,

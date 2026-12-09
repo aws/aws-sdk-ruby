@@ -189,13 +189,16 @@ module Aws::SecurityIR
       attr_accessor findings_ingested_guard_duty: ::Integer
       attr_accessor findings_triaged: ::Integer
       attr_accessor findings_triaged_false_positive: ::Integer
+      attr_accessor total_findings_investigated: ::Integer
       attr_accessor findings_investigated: ::Integer
       attr_accessor findings_investigated_false_positive: ::Integer
       attr_accessor findings_escalated: ::Integer
       attr_accessor findings_escalated_false_positive: ::Integer
       attr_accessor findings_true_positive: ::Integer
+      attr_accessor findings_triaged_in_progress: ::Integer
       attr_accessor findings_investigated_in_progress: ::Integer
       attr_accessor findings_escalated_in_progress: ::Integer
+      attr_accessor posture_findings: ::Integer
       SENSITIVE: []
     end
 

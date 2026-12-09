@@ -1,6 +1,9 @@
 Unreleased Changes
 ------------------
 
+1.83.0 (2026-12-09)
+------------------
+
 * Feature - Lookout for Equipment has been removed from the SDK because it has been discontinued.
 
 1.82.0 (2026-12-04)

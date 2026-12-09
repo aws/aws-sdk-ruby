@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.174.0 (2026-12-09)
+------------------
+
+* Feature - Update documentation for ELB SslPolicies
+
 1.173.0 (2026-12-04)
 ------------------
 
