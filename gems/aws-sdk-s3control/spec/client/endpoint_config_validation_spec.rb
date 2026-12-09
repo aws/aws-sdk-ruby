@@ -65,6 +65,22 @@ module Aws
           expect(@captured[:endpoint].host).to end_with('minio.local')
         end
 
+        it 'accepts a region that is not a host label with a custom provider and a valid custom endpoint' do
+          endpoint = Aws::Endpoints::Endpoint.new(url: 'https://minio.local')
+          provider = double('provider', resolve_endpoint: endpoint)
+          c = client(region: 'us_east_1', endpoint: 'https://minio.local', endpoint_provider: provider)
+          list(c)
+          expect(@captured[:endpoint].host).to eq('minio.local')
+        end
+
+        it 'raises for an invalid region with a custom provider and an unparseable custom endpoint' do
+          provider = double('provider')
+          expect(provider).not_to receive(:resolve_endpoint)
+          c = client(region: 'attacker.example#', endpoint: query_endpoint, endpoint_provider: provider)
+          expect { list(c) }.to raise_error(Aws::Errors::InvalidRegionError)
+          expect(@captured).to be_empty
+        end
+
         it 'uses the AWS endpoint without a custom endpoint' do
           c = client
           list(c)

@@ -23,23 +23,27 @@ module Aws
           # CR/LF is never valid in a region and could only cause harm downstream.
           raise Aws::Errors::InvalidRegionError if region.match?(/[\r\n]/)
 
-          default_provider = config.endpoint_provider.is_a?(Aws::S3Control::EndpointProvider)
-
-          if config.regional_endpoint || !default_provider
-            # The region is placed in the host: no custom endpoint, or a custom
-            # provider whose use of the region we can't see.
+          # No custom endpoint: the region is placed in the host.
+          if config.regional_endpoint
             unless Aws::Endpoints::Matchers.valid_host_label?(region)
               raise Aws::Errors::InvalidRegionError
             end
             return
           end
 
-          # Custom endpoint with the default provider: a parseable endpoint keeps
-          # the region out of the host, so only the endpoint needs checking.
+          # A parseable custom endpoint keeps the region out of the host.
           return unless Aws::Endpoints::Matchers.parse_url(config.endpoint.to_s).nil?
 
-          raise ArgumentError,
-                "Custom endpoint `#{config.endpoint}` was not a valid URI"
+          if config.endpoint_provider.is_a?(Aws::S3Control::EndpointProvider)
+            raise ArgumentError,
+                  "Custom endpoint `#{config.endpoint}` was not a valid URI"
+          end
+
+          # A custom provider may accept an endpoint the rules can't parse, but if
+          # it delegates to the default rules, the region can end up in the host.
+          return if Aws::Endpoints::Matchers.valid_host_label?(region)
+
+          raise Aws::Errors::InvalidRegionError
         end
       end
     end

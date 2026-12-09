@@ -101,6 +101,39 @@ module Aws
             expect { c.list_buckets }
               .to raise_error(Aws::Errors::InvalidRegionError)
           end
+
+          it 'raises with a custom provider that delegates to the default rules' do
+            inner = Aws::S3::EndpointProvider.new
+            provider = double('provider')
+            allow(provider).to receive(:resolve_endpoint) { |params| inner.resolve_endpoint(params) }
+            c = client(
+              region: bad_region,
+              endpoint: query_endpoint,
+              endpoint_provider: provider,
+              disable_s3_express_session_auth: true
+            )
+            refuse_requests(c, :put_object)
+            expect do
+              c.put_object(bucket: express_bucket, key: 'k', body: 'x')
+            end.to raise_error(Aws::Errors::InvalidRegionError)
+          end
+        end
+
+        context 'with a custom endpoint provider and a parseable custom endpoint' do
+          # The provider decides where requests go; a region that is not a host
+          # label must keep working, as it does without this plugin.
+          it 'accepts a region that is not a host label' do
+            endpoint = Aws::Endpoints::Endpoint.new(url: 'https://minio.local:9000')
+            provider = double('provider', resolve_endpoint: endpoint)
+            c = client(
+              region: 'us_east_1',
+              endpoint: 'https://minio.local:9000',
+              endpoint_provider: provider
+            )
+            captured = capture_endpoint(c, :list_buckets)
+            c.list_buckets
+            expect(captured[:endpoint].host).to eq('minio.local')
+          end
         end
 
         context 'with a region that contains a newline' do
