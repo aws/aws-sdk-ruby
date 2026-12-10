@@ -25,6 +25,7 @@ module Aws
           @advisory_window = seed[:advisory_window]
           @credentials = seed[:credentials]
           @expiration = seed[:expiration]
+          @obtained_without_expiration = !seed[:credentials].nil? && seed[:expiration].nil?
           @invalidated_access_key_ids = Set.new
           @invalidated_mutex = Mutex.new
         end
@@ -571,6 +572,55 @@ module Aws
 
         expect(resolver.credentials.access_key_id).to eq('NO-EXP-AKID')
         expect(resolver.instance_variable_get(:@expiration)).to be_nil
+      end
+
+      describe 'invalidation' do
+        let(:rotating_class) do
+          Class.new(resolver_class) do
+            attr_accessor :next_key, :failing
+
+            def refresh
+              @source_calls = (@source_calls || 0) + 1
+              raise 'source unavailable' if failing
+
+              @credentials = Credentials.new(next_key, 'secret', 'token')
+              @expiration = nil
+            end
+          end
+        end
+
+        let(:resolver) do
+          build_resolver(rotating_class, 'cachedCredentials' => 'none').tap do |r|
+            r.next_key = 'KEY-1'
+            r.credentials
+          end
+        end
+
+        it 'replaces the rejected credentials with a response that has a new key and no expiration' do
+          resolver.invalidate(fake_identity('KEY-1'))
+          resolver.next_key = 'KEY-2'
+
+          expect(resolver.credentials.access_key_id).to eq('KEY-2')
+          expect(resolver.rate_limited?).to be(false)
+          expect(resolver.instance_variable_get(:@expiration)).to be_nil
+        end
+
+        it 'fails a response that has the rejected key and no expiration, and backs off' do
+          resolver.invalidate(fake_identity('KEY-1'))
+
+          expect(resolver.credentials.access_key_id).to eq('KEY-1')
+          expect(resolver.rate_limited?).to be(true)
+          expect { resolver.credentials }.not_to(change { resolver.source_calls })
+        end
+
+        it 'applies the standard backoff when a refresh fails after a rejection was recorded during it' do
+          resolver.send(:record_rejected_access_key_id, 'KEY-1')
+          resolver.failing = true
+
+          expect(resolver.credentials.access_key_id).to eq('KEY-1')
+          expect(resolver.instance_variable_get(:@expiration)).to eq(Time.now)
+          expect(resolver.rate_limited?).to be(true)
+        end
       end
     end
 

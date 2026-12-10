@@ -68,6 +68,7 @@ module Aws
       @cached_error = nil
       @cached_error_expires_at = nil
       @advisory_window = nil
+      @obtained_without_expiration = false
       @invalidated_access_key_ids = Set.new
       @invalidated_mutex = Mutex.new
       fetch_initial_credentials
@@ -220,14 +221,16 @@ module Aws
     # credentials) every response is cached, even one whose Expiration is
     # already in the past. On a refresh, a response is a failure when it:
     # * is already expired,
-    # * has no expiration while the cached credentials have one, or
+    # * has no expiration while the cached credentials were obtained with one,
+    #   which is decided from what the source returned, not from the expiration
+    #   that invalidation sets, or
     # * has an access key id that a target service rejected.
     def response_error(prior)
       return nil if prior[0].nil?
 
-      error = if @expiration.nil?
-                MissingExpirationError.new if prior[1]
-              elsif @expiration <= Time.now
+      error = if @expiration.nil? && !@obtained_without_expiration
+                MissingExpirationError.new
+              elsif @expiration && @expiration <= Time.now
                 StaleCredentialsError.new
               elsif rejected_access_key_id?(@credentials.access_key_id)
                 RejectedCredentialsError.new
@@ -244,6 +247,13 @@ module Aws
       if non_recoverable_error?(error)
         cache_non_recoverable_error(error)
         raise error
+      end
+
+      # Invalidation applies to credentials obtained without an expiration too.
+      # A rejection recorded while this refresh held the lock could not set
+      # their expiration, so set it now and use the standard failure handling.
+      if @credentials && @expiration.nil? && rejected_access_key_id?(@credentials.access_key_id)
+        @expiration = Time.now
       end
 
       return handle_failure_without_expiration(error) if @credentials && @expiration.nil?
@@ -271,6 +281,7 @@ module Aws
     end
 
     def on_refresh_success
+      @obtained_without_expiration = @expiration.nil?
       @next_refresh_allowed_at = nil
       @cached_error = nil
       @cached_error_expires_at = nil
