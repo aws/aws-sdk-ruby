@@ -34,6 +34,10 @@ module Aws
       end
       let(:resp) { double('client-resp', credentials: cognito_creds) }
 
+      before do
+        allow(client).to receive(:get_credentials_for_identity).and_return(resp)
+      end
+
       describe '#initialize' do
 
         it 'constructs a client with passed arguments when not given' do
@@ -121,6 +125,18 @@ module Aws
 
           expect(creds.expiration)
             .to eq(cognito_creds.expiration)
+        end
+
+        it 'raises a failed refresh of credentials without an expiration to the caller' do
+          no_expiration = double('credentials', access_key_id: 'akid', secret_key: 'secret',
+                                                session_token: 'session', expiration: nil)
+          allow(client).to receive(:get_credentials_for_identity)
+            .and_return(double('client-resp', credentials: no_expiration))
+          creds = CognitoIdentityCredentials.new(client: client, identity_id: identity_id)
+          allow(client).to receive(:get_credentials_for_identity).and_raise(RuntimeError, 'unreachable')
+
+          expect { creds.credentials }.to raise_error(RuntimeError, 'unreachable')
+          expect(creds.rate_limited?).to be(false)
         end
 
         it 'calls before_refresh with self' do

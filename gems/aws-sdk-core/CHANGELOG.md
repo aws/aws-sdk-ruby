@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Feature - Supported AWS credential providers now continue using cached credentials after refresh failures and retry refresh with backoff. Requests rejected with an invalid credentials error such as `ExpiredToken` or `ExpiredTokenException` now invalidate the cached credentials that signed them and are retried, with the refresh subject to the backoff; errors that the called operation models are no longer refreshed or retried. This improves resilience to temporary credential source outages. Credential refresh also uses standard refresh windows. During an outage, requests may reach the service and return authentication errors instead of failing client-side during credential refresh. `InstanceProfileCredentials` and `ECSCredentials` constructed directly now raise instead of returning unset credentials when the first fetch fails. See https://docs.aws.amazon.com/sdkref/latest/guide/feature-credential-refresh.html for details and the full list of providers.
+
 3.275.0 (2026-12-07)
 ------------------
 

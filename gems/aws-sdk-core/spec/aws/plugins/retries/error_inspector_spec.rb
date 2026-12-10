@@ -11,10 +11,87 @@ module Aws
         Retries::ErrorInspector.new(error, http_status_code)
       end
 
-      describe '#expired_credentials?' do
-        expired_credentials_errors = [
-          RetryErrorsSvc::Errors::UnrecognizedClientException,
+      describe '#invalidating_auth_error?' do
+        invalidating_errors = [
+          RetryErrorsSvc::Errors::ExpiredToken,
+          RetryErrorsSvc::Errors::ExpiredTokenException
+        ]
+
+        invalidating_errors.each do |e|
+          it "returns true for #{e.name}" do
+            expect(inspector(e).invalidating_auth_error?).to be(true)
+          end
+        end
+
+        it 'returns false for authorization errors like AccessDenied' do
+          expect(
+            inspector(RetryErrorsSvc::Errors::AccessDenied).invalidating_auth_error?
+          ).to be(false)
+        end
+
+        it 'returns false for other credential errors not named by the SEP' do
+          expect(
+            inspector(RetryErrorsSvc::Errors::InvalidToken).invalidating_auth_error?
+          ).to be(false)
+        end
+
+        it 'returns false for other errors' do
+          expect(
+            inspector(RetryErrorsSvc::Errors::SomeRandomError).invalidating_auth_error?
+          ).to be(false)
+        end
+      end
+
+      describe '#modeled_error?' do
+        def context_with_errors(*refs)
+          operation = Seahorse::Model::Operation.new
+          operation.errors = refs
+          double('context', operation: operation)
+        end
+
+        def error_ref(name, code = nil)
+          shape = Seahorse::Model::Shapes::StructureShape.new(name: name)
+          shape['error'] = { 'code' => code } if code
+          Seahorse::Model::Shapes::ShapeRef.new(shape: shape)
+        end
+
+        it 'returns true when the operation models the error code' do
+          context = context_with_errors(error_ref('ExpiredTokenError', 'ExpiredTokenException'))
+          expect(
+            inspector(RetryErrorsSvc::Errors::ExpiredTokenException)
+              .modeled_error?(context)
+          ).to be(true)
+        end
+
+        it 'uses the shape name when the model specifies no code' do
+          context = context_with_errors(error_ref('ExpiredToken'))
+          expect(
+            inspector(RetryErrorsSvc::Errors::ExpiredToken)
+              .modeled_error?(context)
+          ).to be(true)
+        end
+
+        it 'returns false when the operation does not model the error' do
+          context = context_with_errors(error_ref('ExpiredTokenException', 'ExpiredTokenException'))
+          expect(
+            inspector(RetryErrorsSvc::Errors::ExpiredToken)
+              .modeled_error?(context)
+          ).to be(false)
+        end
+
+        it 'returns true for a legacy auth error code the operation models' do
+          context = context_with_errors(error_ref('InvalidClientTokenId', 'InvalidClientTokenId'))
+          expect(
+            inspector(RetryErrorsSvc::Errors::InvalidClientTokenId)
+              .modeled_error?(context)
+          ).to be(true)
+        end
+      end
+
+      describe '#refreshing_auth_error?' do
+        refreshing_errors = [
           RetryErrorsSvc::Errors::InvalidClientTokenId,
+          RetryErrorsSvc::Errors::UnrecognizedClientException,
           RetryErrorsSvc::Errors::InvalidAccessKeyId,
           RetryErrorsSvc::Errors::AuthFailure,
           RetryErrorsSvc::Errors::InvalidIdentityToken,
@@ -22,25 +99,21 @@ module Aws
           RetryErrorsSvc::Errors::ExpiredTokenException
         ]
 
-        expired_credentials_errors.each do |e|
+        refreshing_errors.each do |e|
           it "returns true for #{e.name}" do
-            expect(inspector(e).expired_credentials?).to be(true)
+            expect(inspector(e).refreshing_auth_error?).to be(true)
           end
         end
 
-        it 'returns true for error types that match /expired/' do
+        it 'returns true for error types that match /expired/i' do
           expect(
-            inspector(
-              RetryErrorsSvc::Errors::SomethingExpiredError
-            ).expired_credentials?
+            inspector(RetryErrorsSvc::Errors::SomeExpiredError).refreshing_auth_error?
           ).to be(true)
         end
 
         it 'returns false for other errors' do
           expect(
-            inspector(
-              RetryErrorsSvc::Errors::SomeRandomError
-            ).expired_credentials?
+            inspector(RetryErrorsSvc::Errors::SomeRandomError).refreshing_auth_error?
           ).to be(false)
         end
       end

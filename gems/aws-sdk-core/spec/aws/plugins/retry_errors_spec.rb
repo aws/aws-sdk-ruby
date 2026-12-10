@@ -505,6 +505,154 @@ module Aws
           handle_with_retry(test_case_def)
         end
 
+        context 'credential invalidation on authentication failure' do
+          let(:provider) { double('credential_provider', invalidate: nil) }
+          let(:signing_credentials) { Credentials.new('akid', 'secret') }
+
+          before(:each) do
+            config.credentials = provider
+            resp.context[:signing_credentials] = signing_credentials
+            allow(Kernel).to receive(:rand).and_return(1)
+          end
+
+          it 'invalidates the signing credentials and retries' do
+            expect(provider).to receive(:invalidate).with(signing_credentials)
+
+            test_case_def = [
+              {
+                response: {
+                  status_code: 400,
+                  error: RetryErrorsSvc::Errors::ExpiredToken.new(nil, nil)
+                },
+                expect: { retries: 1 }
+              },
+              {
+                response: { status_code: 200, error: nil },
+                expect: { retries: 1 }
+              }
+            ]
+            handle_with_retry(test_case_def)
+          end
+
+          it 'does not invalidate or retry for an authorization error such as AccessDenied' do
+            expect(provider).not_to receive(:invalidate)
+
+            resp.context.http_response.status_code = 400
+            resp.error = RetryErrorsSvc::Errors::AccessDenied.new(nil, nil)
+            handle { |_context| resp }
+
+            expect(resp.context.retries).to eq(0)
+          end
+
+          it 'does not invalidate or retry an error the operation models' do
+            error_shape = Seahorse::Model::Shapes::StructureShape.new(name: 'ExpiredTokenException')
+            operation.errors << Seahorse::Model::Shapes::ShapeRef.new(shape: error_shape)
+            expect(provider).not_to receive(:invalidate)
+
+            resp.context.http_response.status_code = 400
+            resp.error = RetryErrorsSvc::Errors::ExpiredTokenException.new(nil, nil)
+            handle { |_context| resp }
+
+            expect(resp.context.retries).to eq(0)
+          end
+
+          it 'does not invalidate or retry a legacy or expired-looking error the operation models' do
+            error_shape = Seahorse::Model::Shapes::StructureShape.new(name: 'ExpiredIteratorException')
+            operation.errors << Seahorse::Model::Shapes::ShapeRef.new(shape: error_shape)
+            expect(provider).not_to receive(:invalidate)
+
+            resp.context.http_response.status_code = 400
+            resp.error = RetryErrorsSvc::Errors.error_class('ExpiredIteratorException').new(nil, nil)
+            handle { |_context| resp }
+
+            expect(resp.context.retries).to eq(0)
+          end
+
+          it 'does not invalidate or retry when the provider does not support it' do
+            config.credentials = Credentials.new('akid', 'secret')
+
+            resp.context.http_response.status_code = 400
+            resp.error = RetryErrorsSvc::Errors::ExpiredToken.new(nil, nil)
+            expect { handle { |_context| resp } }.not_to raise_error
+
+            expect(resp.context.retries).to eq(0)
+          end
+
+          it 'does not invalidate or retry when there are no signing credentials on the context' do
+            resp.context[:signing_credentials] = nil
+
+            resp.context.http_response.status_code = 400
+            resp.error = RetryErrorsSvc::Errors::ExpiredToken.new(nil, nil)
+            expect(provider).not_to receive(:invalidate)
+            expect { handle { |_context| resp } }.not_to raise_error
+
+            expect(resp.context.retries).to eq(0)
+          end
+        end
+
+        context 'refresh-and-retry for providers that only implement refresh!' do
+          let(:provider) { double('refreshing_credential_provider', refresh!: nil) }
+
+          before(:each) do
+            config.credentials = provider
+            allow(Kernel).to receive(:rand).and_return(1)
+          end
+
+          it 'refreshes and retries for an error code that indicates rejected credentials' do
+            expect(provider).to receive(:refresh!)
+
+            test_case_def = [
+              {
+                response: {
+                  status_code: 400,
+                  error: RetryErrorsSvc::Errors::InvalidClientTokenId.new(nil, nil)
+                },
+                expect: { retries: 1 }
+              },
+              {
+                response: { status_code: 200, error: nil },
+                expect: { retries: 1 }
+              }
+            ]
+            handle_with_retry(test_case_def)
+          end
+
+          it 'does not refresh or retry an error the operation models' do
+            error_shape = Seahorse::Model::Shapes::StructureShape.new(name: 'ExpiredTokenException')
+            operation.errors << Seahorse::Model::Shapes::ShapeRef.new(shape: error_shape)
+            expect(provider).not_to receive(:refresh!)
+
+            resp.context.http_response.status_code = 400
+            resp.error = RetryErrorsSvc::Errors::ExpiredTokenException.new(nil, nil)
+            handle { |_context| resp }
+
+            expect(resp.context.retries).to eq(0)
+          end
+
+          it 'invalidates instead of refreshing when the provider implements invalidate' do
+            allow(provider).to receive(:invalidate)
+            signing_credentials = Credentials.new('akid', 'secret')
+            resp.context[:signing_credentials] = signing_credentials
+            expect(provider).to receive(:invalidate).with(signing_credentials)
+            expect(provider).not_to receive(:refresh!)
+
+            test_case_def = [
+              {
+                response: {
+                  status_code: 400,
+                  error: RetryErrorsSvc::Errors::InvalidClientTokenId.new(nil, nil)
+                },
+                expect: { retries: 1 }
+              },
+              {
+                response: { status_code: 200, error: nil },
+                expect: { retries: 1 }
+              }
+            ]
+            handle_with_retry(test_case_def)
+          end
+        end
+
         context 'DynamoDB base backoff and increased retries' do
           let(:api) do
             api = Seahorse::Model::Api.new

@@ -30,6 +30,13 @@ module Aws
         }.to raise_error(Errors::MissingCredentialsError)
       end
 
+      it 'records the signing credentials so the retry layer can invalidate them' do
+        client = client_class.new(options.merge(stub_responses: true))
+        resp = client.example_operation
+        expect(resp.context[:signing_credentials].access_key_id)
+          .to eq(client.config.credentials.credentials.access_key_id)
+      end
+
       describe 'sigv4 signing name' do
         it 'accepts a sigv4 signing name configuration option' do
           client = client_class.new(options.merge(sigv4_name: 'name'))

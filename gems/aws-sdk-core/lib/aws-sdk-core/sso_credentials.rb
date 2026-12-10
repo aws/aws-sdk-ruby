@@ -27,7 +27,7 @@ module Aws
   class SSOCredentials
 
     include CredentialProvider
-    include RefreshingCredentials
+    include ResilientRefreshingCredentials
 
     # @api private
     LEGACY_REQUIRED_OPTS =         [:sso_start_url, :sso_account_id, :sso_region, :sso_role_name].freeze
@@ -115,14 +115,37 @@ module Aws
         @metrics = ['CREDENTIALS_SSO_LEGACY']
       end
 
-      @async_refresh = true
       super
     end
 
     # @return [SSO::Client]
     attr_reader :client
 
+    # @api private
+    # The legacy cached token has expired. See {SSOTokenProvider::ExpiredTokenError}.
+    class ExpiredLegacyTokenError < Errors::InvalidSSOCredentials; end
+
+    # @api private
+    # GetRoleCredentials returned no expiration.
+    class MissingExpirationError < RuntimeError; end
+
     private
+
+    # An expired, missing, or malformed cached SSO token (InvalidSSOCredentials
+    # for legacy profiles, InvalidSSOToken for sso_session profiles) and an
+    # UnauthorizedException from the SSO service all require the customer to
+    # re-run `aws sso login`, so they are raised immediately rather than
+    # retried with backoff. An expired token that could not be refreshed is
+    # the exception: see below.
+    def non_recoverable_error?(error)
+      if error.is_a?(SSOTokenProvider::ExpiredTokenError) || error.is_a?(ExpiredLegacyTokenError)
+        return !(@credentials && @expiration && @expiration > Time.now)
+      end
+
+      error.is_a?(Errors::InvalidSSOCredentials) ||
+        error.is_a?(Errors::InvalidSSOToken) ||
+        error.is_a?(SSO::Errors::UnauthorizedException)
+    end
 
     def read_cached_token
       cached_token = Json.load(File.read(sso_cache_file))
@@ -131,9 +154,8 @@ module Aws
         raise ArgumentError, 'Missing required field(s)'
       end
       expires_at = DateTime.parse(cached_token['expiresAt'])
-      if expires_at < DateTime.now
-        raise ArgumentError, 'Cached SSO Token is expired.'
-      end
+      raise ExpiredLegacyTokenError, SSO_LOGIN_GUIDANCE if expires_at < DateTime.now
+
       cached_token
     rescue Errno::ENOENT, Aws::Json::ParseError, ArgumentError
       raise Errors::InvalidSSOCredentials, SSO_LOGIN_GUIDANCE
@@ -154,6 +176,12 @@ module Aws
               access_token: @token_provider.token.token
             ).role_credentials
           end
+
+      # The SSO model marks the expiration optional, and a missing value reads as 0.
+      # Credentials without an expiration cannot follow the refresh lifecycle.
+      if c.expiration.nil? || c.expiration.zero?
+        raise MissingExpirationError, 'GetRoleCredentials returned credentials without an expiration'
+      end
 
       @credentials = Credentials.new(
         c.access_key_id,

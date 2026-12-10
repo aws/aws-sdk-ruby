@@ -132,6 +132,62 @@ module Aws
         end
       end
 
+      context 'invalidated credentials' do
+        let(:signin_resp) do
+          {
+            token_output: {
+              access_token: {
+                access_key_id: 'new_akid',
+                secret_access_key: 'new_secret',
+                session_token: 'new_token'
+              },
+              token_type: 'aws_sigv4',
+              expires_in: 900,
+              refresh_token: 'new_refresh_token',
+              id_token: 'identity_token'
+            }
+          }
+        end
+
+        before do
+          allow_any_instance_of(LoginCredentials).to receive(:warn).with(/WARNING: OpenSSL 3.6.x/)
+        end
+
+        it 'refreshes through Sign-In even though the cached token is valid' do
+          mock_token_file(login_session, cached_token)
+          client.stub_responses(:create_o_auth_2_token, signin_resp)
+          creds = LoginCredentials.new(login_session: login_session, client: client)
+          creds.invalidate(creds.credentials)
+
+          expect(creds.credentials.access_key_id).to eq('new_akid')
+          expect(client.api_requests.size).to eq(1)
+        end
+
+        it 'keeps the cached credentials and applies backoff when the refresh fails' do
+          mock_token_file(login_session, cached_token)
+          client.stub_responses(:create_o_auth_2_token, 'InternalError')
+          creds = LoginCredentials.new(login_session: login_session, client: client)
+          creds.invalidate(creds.credentials)
+
+          allow_any_instance_of(LoginCredentials).to receive(:warn) # the OpenSSL 3.6 notice
+          expect_any_instance_of(LoginCredentials).to receive(:warn).with(/Credential refresh failed/)
+          expect(creds.credentials.access_key_id).to eq('akid')
+          expect(creds.rate_limited?).to be(true)
+        end
+
+        it 'uses a cached token that already holds different credentials without calling Sign-In' do
+          mock_token_file(login_session, cached_token)
+          creds = LoginCredentials.new(login_session: login_session, client: client)
+          creds.invalidate(creds.credentials)
+
+          cached_token['accessToken']['accessKeyId'] = 'new_akid'
+          mock_token_file(login_session, cached_token)
+
+          expect(client).to_not receive(:create_o_auth_2_token)
+          expect(creds.credentials.access_key_id).to eq('new_akid')
+        end
+      end
+
       context 'expired token with refresh token' do
         let(:time) { Time.parse('2026-01-01 00:00:00 UTC') }
         let(:old_expiration) { (time + 60).to_datetime.rfc3339 }
@@ -204,11 +260,13 @@ module Aws
           expect_token_write_back(expected_token)
         end
 
-        it 'warns when refresh call fails' do
+        it 'keeps the still-valid on-disk token when the refresh call fails on initial fetch' do
           mock_token_file(login_session, cached_token)
           client.stub_responses(:create_o_auth_2_token, 'InternalError')
-          expect_any_instance_of(LoginCredentials).to receive(:warn).with(/Failed to refresh Login token/)
-          LoginCredentials.new(login_session: login_session, client: client)
+          expect_any_instance_of(LoginCredentials).to receive(:warn).with(/Credential refresh failed/)
+          creds = LoginCredentials.new(login_session: login_session, client: client)
+          expect(creds.credentials.access_key_id).to eq('akid')
+          expect(creds.rate_limited?).to be(true)
         end
 
         context 'with a signInRegion' do
@@ -271,14 +329,67 @@ module Aws
           end
         end
 
-        it 'raises when refresh call fails and token is hard expired' do
+        it 'raises MissingCredentialsError when refresh call fails and token is hard expired' do
           mock_token_file(login_session, cached_token)
           client.stub_responses(:create_o_auth_2_token, 'InternalError')
-          expect_any_instance_of(LoginCredentials).to receive(:warn).with(/Failed to refresh Login token/)
+          expect_any_instance_of(LoginCredentials).to receive(:warn).with(/Initial credential fetch failed/)
           allow(Time).to receive(:now).and_return(Time.parse(old_expiration) + 1)
           expect do
             LoginCredentials.new(login_session: login_session, client: client)
-          end.to raise_error(/Login token is invalid and failed to refresh/)
+          end.to raise_error(Aws::Errors::MissingCredentialsError)
+        end
+
+        it 'applies static stability and backoff on a transient failure after credentials are cached' do
+          mock_token_file(login_session, cached_token)
+          client.stub_responses(:create_o_auth_2_token, signin_resp)
+          creds = LoginCredentials.new(login_session: login_session, client: client)
+          creds.credentials # establish cached credentials
+
+          client.stub_responses(:create_o_auth_2_token, 'InternalError')
+          allow(Time).to receive(:now).and_return(time + 650) # inside the 300s advisory window
+          expect_any_instance_of(LoginCredentials).to receive(:warn).with(/Credential refresh failed/)
+          expect(creds.credentials.access_key_id).to eq('new_akid') # still the cached value
+          expect(creds.rate_limited?).to be(true)
+        end
+
+        it 'raises immediately for a non-recoverable Sign-In rejection' do
+          mock_token_file(login_session, cached_token)
+          client.stub_responses(
+            :create_o_auth_2_token,
+            Signin::Errors::AccessDeniedException.new(nil, 'denied', { error: 'TOKEN_EXPIRED' })
+          )
+          expect do
+            LoginCredentials.new(login_session: login_session, client: client)
+          end.to raise_error(Errors::InvalidLoginToken, /session has expired/)
+        end
+
+        it 'raises immediately for a Sign-In ValidationException' do
+          mock_token_file(login_session, cached_token)
+          client.stub_responses(:create_o_auth_2_token, signin_resp)
+          creds = LoginCredentials.new(login_session: login_session, client: client)
+          creds.credentials # establish cached credentials
+
+          client.stub_responses(
+            :create_o_auth_2_token,
+            Signin::Errors::ValidationException.new(nil, 'invalid refresh token')
+          )
+          allow(Time).to receive(:now).and_return(time + 650) # inside the 300s advisory window
+          expect { creds.credentials }.to raise_error(Errors::InvalidLoginToken, /invalid refresh token/)
+          expect(creds.rate_limited?).to be(false)
+        end
+
+        it 'applies static stability for an unrelated ArgumentError rather than treating it as non-recoverable' do
+          mock_token_file(login_session, cached_token)
+          client.stub_responses(:create_o_auth_2_token, signin_resp)
+          creds = LoginCredentials.new(login_session: login_session, client: client)
+          creds.credentials # establish cached credentials
+
+          allow(creds).to receive(:make_request).and_raise(ArgumentError, 'unrelated argument error')
+          allow(Time).to receive(:now).and_return(time + 650) # inside the 300s advisory window
+          expect_any_instance_of(LoginCredentials).to receive(:warn).with(/Credential refresh failed/)
+
+          expect(creds.credentials.access_key_id).to eq('new_akid') # still the cached value
+          expect(creds.rate_limited?).to be(true)
         end
       end
 
@@ -289,6 +400,43 @@ module Aws
             expect do
               LoginCredentials.new(login_session: login_session, client: client)
             end.to raise_error(/Failed to load a Login token/)
+          end
+        end
+
+        context 'unparseable cache file' do
+          it 'raises InvalidLoginToken instead of a raw JSON parser error' do
+            token_file.open
+            token_file.write('not valid json')
+            token_file.rewind
+            allow_any_instance_of(LoginCredentials).to receive(:login_cache_file).and_return(token_file.path)
+            token_file.close
+            expect do
+              LoginCredentials.new(login_session: login_session, client: client)
+            end.to raise_error(Errors::InvalidLoginToken, /Failed to load a Login token/)
+          end
+        end
+
+        context 'malformed cached token' do
+          it 'raises InvalidLoginToken for a cache file that is not a JSON object' do
+            mock_token_file(login_session, [])
+            expect do
+              LoginCredentials.new(login_session: login_session, client: client)
+            end.to raise_error(Errors::InvalidLoginToken, /malformed/)
+          end
+
+          it 'raises InvalidLoginToken for an access token that is not an object' do
+            mock_token_file(login_session, cached_token.merge('accessToken' => 'oops'))
+            expect do
+              LoginCredentials.new(login_session: login_session, client: client)
+            end.to raise_error(Errors::InvalidLoginToken, /malformed/)
+          end
+
+          it 'raises InvalidLoginToken for an expiration that is not a date' do
+            malformed = cached_token.merge('accessToken' => cached_token['accessToken'].merge('expiresAt' => 'not-a-date'))
+            mock_token_file(login_session, malformed)
+            expect do
+              LoginCredentials.new(login_session: login_session, client: client)
+            end.to raise_error(Errors::InvalidLoginToken, /malformed/)
           end
         end
 

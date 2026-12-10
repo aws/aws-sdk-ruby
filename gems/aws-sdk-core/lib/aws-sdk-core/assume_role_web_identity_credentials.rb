@@ -24,7 +24,7 @@ module Aws
   class AssumeRoleWebIdentityCredentials
 
     include CredentialProvider
-    include RefreshingCredentials
+    include ResilientRefreshingCredentials
 
     # @param [Hash] options
     # @option options [required, String] :role_arn the IAM role
@@ -47,7 +47,6 @@ module Aws
       client_opts = {}
       @assume_role_web_identity_params = {}
       @token_file = options.delete(:web_identity_token_file)
-      @async_refresh = true
       options.each_pair do |key, value|
         if self.class.assume_role_web_identity_options.include?(key)
           @assume_role_web_identity_params[key] = value
@@ -68,13 +67,40 @@ module Aws
     # @return [STS::Client]
     attr_reader :client
 
+    # STS error codes that indicate a misconfiguration (bad policy, rejected
+    # or invalid token, disabled region, etc). Retrying will not resolve them,
+    # so they are raised immediately rather than backed off.
+    # @api private
+    NON_RECOVERABLE_ERROR_CODES = %w[
+      AccessDenied
+      IDPRejectedClaim
+      InvalidIdentityToken
+      MalformedPolicyDocument
+      PackedPolicyTooLarge
+      RegionDisabled
+      RegionDisabledException
+    ].freeze
+
+    MAX_PROVIDER_RETRIES = 3
+    PROVIDER_RETRY_BASE_DELAY = 0.1 # seconds
+    # OIDC token expired: both the token load and the STS call are repeated.
+    PROVIDER_RETRY_ERROR_CODES = %w[ExpiredToken ExpiredTokenException].freeze
+    private_constant :MAX_PROVIDER_RETRIES, :PROVIDER_RETRY_BASE_DELAY, :PROVIDER_RETRY_ERROR_CODES
+
     private
 
-    def refresh
-      # read from token file everytime it refreshes
-      @assume_role_web_identity_params[:web_identity_token] = _token_from_file(@token_file)
+    def non_recoverable_error?(error)
+      error.is_a?(Aws::Errors::ServiceError) &&
+        NON_RECOVERABLE_ERROR_CODES.include?(error.code)
+    end
 
-      resp = @client.assume_role_with_web_identity(@assume_role_web_identity_params)
+    def refresh
+      resp = with_provider_retries do
+        # read from token file everytime it refreshes
+        @assume_role_web_identity_params[:web_identity_token] = _token_from_file(@token_file)
+
+        @client.assume_role_with_web_identity(@assume_role_web_identity_params)
+      end
       creds = resp.credentials
       @credentials = Credentials.new(
         creds.access_key_id,
@@ -83,6 +109,30 @@ module Aws
         account_id: parse_account_id(resp)
       )
       @expiration = creds.expiration
+    end
+
+    # Retries the whole process when the token cannot be loaded or STS reports
+    # an expired OIDC token, so the refresh counts as failed, and the refresh
+    # backoff starts, only once these retries are spent.
+    def with_provider_retries
+      attempts = 0
+      begin
+        attempts += 1
+        yield
+      rescue StandardError => e
+        raise if attempts > MAX_PROVIDER_RETRIES || !retryable_provider_error?(e)
+
+        sleep(rand * PROVIDER_RETRY_BASE_DELAY * (2**attempts))
+        retry
+      end
+    end
+
+    def retryable_provider_error?(error)
+      case error
+      when Aws::Errors::MissingWebIdentityTokenFile, SystemCallError, IOError then true
+      when Aws::Errors::ServiceError then PROVIDER_RETRY_ERROR_CODES.include?(error.code)
+      else false
+      end
     end
 
     def _token_from_file(path)

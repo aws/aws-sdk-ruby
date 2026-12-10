@@ -6,15 +6,26 @@ module Aws
       # @api private
       # This class will be obsolete when APIs contain modeled exceptions
       class ErrorInspector
-        EXPIRED_CREDS = Set.new(
-          [
-            'InvalidClientTokenId',        # query services
-            'UnrecognizedClientException', # json services
-            'InvalidAccessKeyId',          # s3
-            'AuthFailure',                 # ec2
-            'InvalidIdentityToken',        # sts
-            'ExpiredToken',                # route53
-            'ExpiredTokenException'        # kinesis
+        # Target-service authentication failures that indicate the cached
+        # credentials are no longer valid.
+        INVALIDATING_AUTH_ERRORS = Set.new(
+          %w[
+            ExpiredToken
+            ExpiredTokenException
+          ]
+        )
+
+        # Error codes that indicate cached credentials were rejected or have
+        # expired.
+        REFRESHING_AUTH_ERRORS = Set.new(
+          %w[
+            InvalidClientTokenId
+            UnrecognizedClientException
+            InvalidAccessKeyId
+            AuthFailure
+            InvalidIdentityToken
+            ExpiredToken
+            ExpiredTokenException
           ]
         )
 
@@ -73,8 +84,20 @@ module Aws
           @http_status_code = http_status_code
         end
 
-        def expired_credentials?
-          !!(EXPIRED_CREDS.include?(@name) || @name.match(/expired/i))
+        def invalidating_auth_error?
+          INVALIDATING_AUTH_ERRORS.include?(@name)
+        end
+
+        def refreshing_auth_error?
+          REFRESHING_AUTH_ERRORS.include?(@name) || !!(@name =~ /expired/i)
+        end
+
+        # credentials are not invalidated/refreshed for these modeled errors
+        def modeled_error?(context)
+          operation = context.operation
+          return false if operation.nil?
+
+          operation.errors.any? { |ref| error_code(ref.shape) == @name }
         end
 
         def throttling_error?
@@ -129,11 +152,23 @@ module Aws
             networking? ||
             checksum? ||
             endpoint_discovery?(context) ||
-            (expired_credentials? && refreshable_credentials?(context)) ||
+            auth_error_retryable?(context) ||
             clock_skew?(context)
         end
 
         private
+
+        def auth_error_retryable?(context)
+          return false unless refreshing_auth_error?
+          return false if modeled_error?(context)
+          return invalidatable_credentials?(context) if context.config.credentials.respond_to?(:invalidate)
+
+          refreshing_auth_error? && refreshable_credentials?(context)
+        end
+
+        def invalidatable_credentials?(context)
+          context.config.credentials.respond_to?(:invalidate) && !context[:signing_credentials].nil?
+        end
 
         def clock_skew_correction_disabled?(config)
           config.respond_to?(:disable_clock_skew_correction) &&
@@ -141,7 +176,13 @@ module Aws
         end
 
         def refreshable_credentials?(context)
-          context.config.credentials.respond_to?(:refresh!)
+          provider = context.config.credentials
+          !provider.respond_to?(:invalidate) && provider.respond_to?(:refresh!)
+        end
+
+        def error_code(shape)
+          error = shape['error']
+          (error && error['code']) || shape.name
         end
 
         def extract_name(error)
