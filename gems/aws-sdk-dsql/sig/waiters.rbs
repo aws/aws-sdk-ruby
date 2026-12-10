@@ -14,7 +14,8 @@ module Aws
                       | (?Hash[Symbol, untyped]) -> void
 
         def wait: (
-                    identifier: ::String
+                    identifier: ::String,
+                    ?include_deleted: bool
                   ) -> Client::_GetClusterResponseSuccess
                 | (Hash[Symbol, untyped]) -> Client::_GetClusterResponseSuccess
       end
@@ -24,7 +25,8 @@ module Aws
                       | (?Hash[Symbol, untyped]) -> void
 
         def wait: (
-                    identifier: ::String
+                    identifier: ::String,
+                    ?include_deleted: bool
                   ) -> Client::_GetClusterResponseSuccess
                 | (Hash[Symbol, untyped]) -> Client::_GetClusterResponseSuccess
       end

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.37.0 (2026-12-10)
+------------------
+
+* Feature - Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets.
+
 1.36.0 (2026-12-04)
 ------------------
 

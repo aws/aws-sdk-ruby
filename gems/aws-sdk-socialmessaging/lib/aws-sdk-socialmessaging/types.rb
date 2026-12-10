@@ -389,6 +389,25 @@ module Aws::SocialMessaging
     #
     class DeleteWhatsAppMessageTemplateOutput < Aws::EmptyStructure; end
 
+    # @!attribute [rw] origination_phone_number_id
+    #   The unique identifier of the phone number whose username to delete.
+    #   The phone number identifiers are formatted as
+    #   `phone-number-id-01234567890123456789012345678901`. Use
+    #   `GetLinkedWhatsAppBusinessAccount` to find a phone number's ID.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/DeleteWhatsAppUsernameInput AWS API Documentation
+    #
+    class DeleteWhatsAppUsernameInput < Struct.new(
+      :origination_phone_number_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/DeleteWhatsAppUsernameOutput AWS API Documentation
+    #
+    class DeleteWhatsAppUsernameOutput < Aws::EmptyStructure; end
+
     # Thrown when performing an action because a dependency would be broken.
     #
     # @!attribute [rw] message
@@ -1405,6 +1424,34 @@ module Aws::SocialMessaging
       include Aws::Structure
     end
 
+    # @!attribute [rw] origination_phone_number_id
+    #   The unique identifier of the phone number to list username
+    #   suggestions for. The phone number identifiers are formatted as
+    #   `phone-number-id-01234567890123456789012345678901`. Use
+    #   `GetLinkedWhatsAppBusinessAccount` to find a phone number's ID.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/ListWhatsAppUsernameSuggestionsInput AWS API Documentation
+    #
+    class ListWhatsAppUsernameSuggestionsInput < Struct.new(
+      :origination_phone_number_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] meta_username_suggestions
+    #   The usernames that Meta reserved for the business portfolio. The
+    #   list is empty when there are none.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/ListWhatsAppUsernameSuggestionsOutput AWS API Documentation
+    #
+    class ListWhatsAppUsernameSuggestionsOutput < Struct.new(
+      :meta_username_suggestions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains the Meta application metadata associated with a WhatsApp
     # Flow.
     #
@@ -2342,6 +2389,59 @@ module Aws::SocialMessaging
     #
     class UpdateWhatsAppMessageTemplateOutput < Aws::EmptyStructure; end
 
+    # @!attribute [rw] origination_phone_number_id
+    #   The unique identifier of the phone number to set the username for.
+    #   The phone number identifiers are formatted as
+    #   `phone-number-id-01234567890123456789012345678901`. Use
+    #   `GetLinkedWhatsAppBusinessAccount` to find a phone number's ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] username
+    #   The username to adopt. A username is 3 to 35 characters long and can
+    #   contain only lowercase letters (a-z), digits (0-9), periods (.), and
+    #   underscores (\_). It must contain at least one letter, can't start
+    #   or end with a period or contain two consecutive periods, can't
+    #   start with `www`, and can't end with a domain suffix such as
+    #   `.com`.
+    #
+    #   Usernames are compared without regard to case. Meta can reject a
+    #   username that meets these rules. If a Facebook Page or Instagram
+    #   account already uses the username, you must link your phone number
+    #   to that account first.
+    #   @return [String]
+    #
+    # @!attribute [rw] transfer_action
+    #   What to do when another phone number in the same business portfolio
+    #   already uses the username. Valid values are `none` and
+    #   `force_transfer`. With `none`, the default, the request fails. With
+    #   `force_transfer`, the username moves from the other phone number to
+    #   this one.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/UpdateWhatsAppUsernameInput AWS API Documentation
+    #
+    class UpdateWhatsAppUsernameInput < Struct.new(
+      :origination_phone_number_id,
+      :username,
+      :transfer_action)
+      SENSITIVE = [:username]
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] status
+    #   The status of the username. Valid values are `approved`, when
+    #   WhatsApp users can see the username, and `reserved`, when the
+    #   username is held for the phone number but not yet visible.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/UpdateWhatsAppUsernameOutput AWS API Documentation
+    #
+    class UpdateWhatsAppUsernameOutput < Struct.new(
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The request contains an invalid parameter value.
     #
     # @!attribute [rw] message
@@ -2698,6 +2798,16 @@ module Aws::SocialMessaging
     #   stored and processed.
     #   @return [String]
     #
+    # @!attribute [rw] username
+    #   The business username of the phone number. Omitted when the phone
+    #   number has no username.
+    #   @return [String]
+    #
+    # @!attribute [rw] username_status
+    #   The status of the phone number's username: `approved` or
+    #   `reserved`. Omitted when the phone number has no username.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/WhatsAppPhoneNumberDetail AWS API Documentation
     #
     class WhatsAppPhoneNumberDetail < Struct.new(
@@ -2708,7 +2818,9 @@ module Aws::SocialMessaging
       :display_phone_number_name,
       :display_phone_number,
       :quality_rating,
-      :data_localization_region)
+      :data_localization_region,
+      :username,
+      :username_status)
       SENSITIVE = []
       include Aws::Structure
     end

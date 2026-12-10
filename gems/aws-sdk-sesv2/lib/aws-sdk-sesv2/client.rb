@@ -1399,7 +1399,7 @@ module Aws::SESV2
     #             "*", 
     #           ], 
     #         }, 
-    #         end_date: Time.parse("2023-07-02T00:00:00"), 
+    #         end_date: Time.parse("2023-07-02T00:00:00Z"), 
     #         metrics: [
     #           {
     #             aggregation: "VOLUME", 
@@ -1415,7 +1415,7 @@ module Aws::SESV2
     #           }, 
     #         ], 
     #         namespace: "VDM", 
-    #         start_date: Time.parse("2023-07-01T00:00:00"), 
+    #         start_date: Time.parse("2023-07-01T00:00:00Z"), 
     #       }, 
     #     }, 
     #     export_destination: {
@@ -1435,7 +1435,7 @@ module Aws::SESV2
     #   resp = client.create_export_job({
     #     export_data_source: {
     #       message_insights_data_source: {
-    #         end_date: Time.parse("2023-07-02T00:00:00"), 
+    #         end_date: Time.parse("2023-07-02T00:00:00Z"), 
     #         exclude: {
     #           from_email_address: [
     #             "hello@example.com", 
@@ -1446,7 +1446,7 @@ module Aws::SESV2
     #             "Hello", 
     #           ], 
     #         }, 
-    #         start_date: Time.parse("2023-07-01T00:00:00"), 
+    #         start_date: Time.parse("2023-07-01T00:00:00Z"), 
     #       }, 
     #     }, 
     #     export_destination: {
@@ -4184,7 +4184,7 @@ module Aws::SESV2
     #   {
     #     export_jobs: [
     #       {
-    #         created_timestamp: Time.parse("167697473543"), 
+    #         created_timestamp: Time.parse("1676974735430"), 
     #         export_source_type: "METRICS_DATA", 
     #         job_id: "72de83a0-6b49-47ca-9783-8b812576887a", 
     #         job_status: "PROCESSING", 
@@ -6838,7 +6838,7 @@ module Aws::SESV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sesv2'
-      context[:gem_version] = '1.126.0'
+      context[:gem_version] = '1.127.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

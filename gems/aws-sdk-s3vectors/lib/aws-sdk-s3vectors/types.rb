@@ -404,6 +404,38 @@ module Aws::S3Vectors
       include Aws::Structure
     end
 
+    # @!attribute [rw] vector_bucket_name
+    #   The name of the vector bucket. Specify either `vectorBucketName` or
+    #   `vectorBucketArn`.
+    #   @return [String]
+    #
+    # @!attribute [rw] vector_bucket_arn
+    #   The Amazon Resource Name (ARN) of the vector bucket. Specify either
+    #   `vectorBucketName` or `vectorBucketArn`.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/GetVectorBucketLoggingInput AWS API Documentation
+    #
+    class GetVectorBucketLoggingInput < Struct.new(
+      :vector_bucket_name,
+      :vector_bucket_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] vector_bucket_logging_status
+    #   The logging status of the vector bucket. If logging is disabled,
+    #   `loggingEnabled` is absent.
+    #   @return [Types::VectorBucketLoggingStatus]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/GetVectorBucketLoggingOutput AWS API Documentation
+    #
+    class GetVectorBucketLoggingOutput < Struct.new(
+      :vector_bucket_logging_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] vector_bucket
     #   The attributes of the vector bucket.
     #   @return [Types::VectorBucket]
@@ -844,7 +876,7 @@ module Aws::S3Vectors
     #   If you don't specify `maxResults`, the `ListVectors` operation uses
     #   a default value of 500.
     #
-    #   If the processed dataset size exceeds 1 MB before reaching the
+    #   If the processed dataset size exceeds 60 MB before reaching the
     #   `maxResults` value, the operation stops and returns the vectors that
     #   are retrieved up to that point, along with a `nextToken` that you
     #   can use in a subsequent request to retrieve the next set of results.
@@ -931,6 +963,47 @@ module Aws::S3Vectors
       include Aws::Structure
     end
 
+    # Describes where logs are stored and the prefix that Amazon S3 assigns
+    # to all log object keys for a vector bucket.
+    #
+    # @!attribute [rw] target_bucket
+    #   The name of the general purpose bucket that logs are delivered to.
+    #   The bucket must be in the same Amazon Web Services Region and owned
+    #   by the same Amazon Web Services account as the vector bucket. The
+    #   bucket can't use SSE-KMS or DSSE-KMS default encryption and can't
+    #   have S3 Object Lock enabled.
+    #
+    #   The bucket also can't have Requester Pays enabled. S3 Vectors
+    #   doesn't check for Requester Pays when you enable or update logging.
+    #   If the target bucket has Requester Pays enabled, log records can't
+    #   be delivered and are lost.
+    #
+    #   You can deliver logs from multiple vector buckets to the same target
+    #   bucket. In this case, choose a different `targetPrefix` for each
+    #   vector bucket so that you can tell their log objects apart.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_prefix
+    #   The prefix for the keys of the log objects that are delivered to the
+    #   target bucket. Specify an empty string if you don't want to add a
+    #   prefix. The prefix can be up to 800 bytes in UTF-8 encoding.
+    #   @return [String]
+    #
+    # @!attribute [rw] target_object_key_format
+    #   The key format of the log objects. Log object keys are always
+    #   partitioned by date.
+    #   @return [Types::TargetObjectKeyFormat]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/LoggingEnabled AWS API Documentation
+    #
+    class LoggingEnabled < Struct.new(
+      :target_bucket,
+      :target_prefix,
+      :target_object_key_format)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The metadata configuration for a vector index.
     #
     # @!attribute [rw] non_filterable_metadata_keys
@@ -1005,6 +1078,27 @@ module Aws::S3Vectors
       include Aws::Structure
     end
 
+    # Amazon S3 keys for log objects are partitioned in the following
+    # format:
+    # `[DestinationPrefix][SourceAccountId]/[SourceRegion]/[SourceBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]`
+    #
+    # `DestinationPrefix` is the value of `targetPrefix`, and `SourceBucket`
+    # is the name of the source vector bucket.
+    #
+    # @!attribute [rw] partition_date_source
+    #   The date to use for the log object key partitions. Valid values are
+    #   `EventTime`, the time that the requests in the log were made, and
+    #   `DeliveryTime`, the time that the log was delivered.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/PartitionedPrefix AWS API Documentation
+    #
+    class PartitionedPrefix < Struct.new(
+      :partition_date_source)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The attributes of a vector to add to a vector index.
     #
     # @!attribute [rw] key
@@ -1067,6 +1161,35 @@ module Aws::S3Vectors
     # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/PutVectorBucketDefaultIndexModeOutput AWS API Documentation
     #
     class PutVectorBucketDefaultIndexModeOutput < Aws::EmptyStructure; end
+
+    # @!attribute [rw] vector_bucket_name
+    #   The name of the vector bucket. Specify either `vectorBucketName` or
+    #   `vectorBucketArn`.
+    #   @return [String]
+    #
+    # @!attribute [rw] vector_bucket_arn
+    #   The Amazon Resource Name (ARN) of the vector bucket. Specify either
+    #   `vectorBucketName` or `vectorBucketArn`.
+    #   @return [String]
+    #
+    # @!attribute [rw] vector_bucket_logging_status
+    #   The logging status to apply to the vector bucket. To disable
+    #   logging, specify an empty `vectorBucketLoggingStatus`.
+    #   @return [Types::VectorBucketLoggingStatus]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/PutVectorBucketLoggingInput AWS API Documentation
+    #
+    class PutVectorBucketLoggingInput < Struct.new(
+      :vector_bucket_name,
+      :vector_bucket_arn,
+      :vector_bucket_logging_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/PutVectorBucketLoggingOutput AWS API Documentation
+    #
+    class PutVectorBucketLoggingOutput < Aws::EmptyStructure; end
 
     # @!attribute [rw] vector_bucket_name
     #   The name of the vector bucket.
@@ -1406,6 +1529,21 @@ module Aws::S3Vectors
     #
     class TagResourceOutput < Aws::EmptyStructure; end
 
+    # The key format of the log objects. Only `partitionedPrefix` is
+    # supported.
+    #
+    # @!attribute [rw] partitioned_prefix
+    #   Partitions log object keys by date.
+    #   @return [Types::PartitionedPrefix]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/TargetObjectKeyFormat AWS API Documentation
+    #
+    class TargetObjectKeyFormat < Struct.new(
+      :partitioned_prefix)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A full-text search configuration for a single metadata key.
     #
     # @!attribute [rw] metadata_key
@@ -1653,6 +1791,23 @@ module Aws::S3Vectors
       :creation_time,
       :encryption_configuration,
       :default_index_mode)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The server access logging status of a vector bucket. To enable
+    # logging, specify `loggingEnabled`. To disable logging, specify an
+    # empty `vectorBucketLoggingStatus`.
+    #
+    # @!attribute [rw] logging_enabled
+    #   Where logs for the vector bucket are delivered and how the log
+    #   objects are named. Must be populated to enable logging.
+    #   @return [Types::LoggingEnabled]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/VectorBucketLoggingStatus AWS API Documentation
+    #
+    class VectorBucketLoggingStatus < Struct.new(
+      :logging_enabled)
       SENSITIVE = []
       include Aws::Structure
     end

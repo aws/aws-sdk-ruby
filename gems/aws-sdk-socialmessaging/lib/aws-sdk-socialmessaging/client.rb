@@ -555,6 +555,8 @@ module Aws::SocialMessaging
     #   resp.signup_callback_result.linked_accounts_with_incomplete_setup["WhatsAppBusinessAccountId"].unregistered_whats_app_phone_numbers[0].display_phone_number #=> String
     #   resp.signup_callback_result.linked_accounts_with_incomplete_setup["WhatsAppBusinessAccountId"].unregistered_whats_app_phone_numbers[0].quality_rating #=> String
     #   resp.signup_callback_result.linked_accounts_with_incomplete_setup["WhatsAppBusinessAccountId"].unregistered_whats_app_phone_numbers[0].data_localization_region #=> String
+    #   resp.signup_callback_result.linked_accounts_with_incomplete_setup["WhatsAppBusinessAccountId"].unregistered_whats_app_phone_numbers[0].username #=> String
+    #   resp.signup_callback_result.linked_accounts_with_incomplete_setup["WhatsAppBusinessAccountId"].unregistered_whats_app_phone_numbers[0].username_status #=> String
     #   resp.signup_callback_result.linked_accounts_with_incomplete_setup["WhatsAppBusinessAccountId"].waba_id #=> String
     #   resp.status_code #=> Integer
     #   resp.linked_whats_app_business_account_id #=> String
@@ -913,6 +915,36 @@ module Aws::SocialMessaging
       req.send_request(options)
     end
 
+    # Deletes the business username of a WhatsApp business phone number.
+    # Other businesses can then claim the username.
+    #
+    # If your Amazon Web Services account hasn't accepted the WhatsApp
+    # username agreement, this operation returns `AccessDeniedException`.
+    # Accept the agreement, and then retry the request.
+    #
+    # @option params [required, String] :origination_phone_number_id
+    #   The unique identifier of the phone number whose username to delete.
+    #   The phone number identifiers are formatted as
+    #   `phone-number-id-01234567890123456789012345678901`. Use
+    #   `GetLinkedWhatsAppBusinessAccount` to find a phone number's ID.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_whats_app_username({
+    #     origination_phone_number_id: "WhatsAppPhoneNumberId", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/DeleteWhatsAppUsername AWS API Documentation
+    #
+    # @overload delete_whats_app_username(params = {})
+    # @param [Hash] params ({})
+    def delete_whats_app_username(params = {}, options = {})
+      req = build_request(:delete_whats_app_username, params)
+      req.send_request(options)
+    end
+
     # Deprecates a published WhatsApp Flow, marking it as no longer
     # recommended for use. The Flow must be in PUBLISHED status. This is an
     # irreversible operation.
@@ -1063,6 +1095,8 @@ module Aws::SocialMessaging
     #   resp.phone_number.display_phone_number #=> String
     #   resp.phone_number.quality_rating #=> String
     #   resp.phone_number.data_localization_region #=> String
+    #   resp.phone_number.username #=> String
+    #   resp.phone_number.username_status #=> String
     #   resp.linked_whats_app_business_account_id #=> String
     #   resp.call_settings.call_enabled #=> Boolean
     #   resp.call_settings.call_hours.enabled #=> Boolean
@@ -1696,6 +1730,46 @@ module Aws::SocialMessaging
       req.send_request(options)
     end
 
+    # Lists the usernames that Meta has reserved for the business portfolio
+    # of a WhatsApp business phone number. A reserved username is more
+    # likely to be approved. To adopt one, call `UpdateWhatsAppUsername`. If
+    # a Facebook Page or Instagram account already uses a suggested
+    # username, you must link your phone number to that account first.
+    #
+    # If your Amazon Web Services account hasn't accepted the WhatsApp
+    # username agreement, this operation returns `AccessDeniedException`.
+    # Accept the agreement, and then retry the request.
+    #
+    # @option params [required, String] :origination_phone_number_id
+    #   The unique identifier of the phone number to list username suggestions
+    #   for. The phone number identifiers are formatted as
+    #   `phone-number-id-01234567890123456789012345678901`. Use
+    #   `GetLinkedWhatsAppBusinessAccount` to find a phone number's ID.
+    #
+    # @return [Types::ListWhatsAppUsernameSuggestionsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListWhatsAppUsernameSuggestionsOutput#meta_username_suggestions #meta_username_suggestions} => Array&lt;String&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_whats_app_username_suggestions({
+    #     origination_phone_number_id: "WhatsAppPhoneNumberId", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.meta_username_suggestions #=> Array
+    #   resp.meta_username_suggestions[0] #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/ListWhatsAppUsernameSuggestions AWS API Documentation
+    #
+    # @overload list_whats_app_username_suggestions(params = {})
+    # @param [Hash] params ({})
+    def list_whats_app_username_suggestions(params = {}, options = {})
+      req = build_request(:list_whats_app_username_suggestions, params)
+      req.send_request(options)
+    end
+
     # Upload a media file to the WhatsApp service. Only the specified
     # `originationPhoneNumberId` has the permissions to send the media file
     # when using [SendWhatsAppMessage][1]. You must use either
@@ -2294,6 +2368,64 @@ module Aws::SocialMessaging
       req.send_request(options)
     end
 
+    # Adopts or changes the business username of a WhatsApp business phone
+    # number. A phone number can have only one username, and usernames are
+    # unique across WhatsApp.
+    #
+    # If your Amazon Web Services account hasn't accepted the WhatsApp
+    # username agreement, this operation returns `AccessDeniedException`.
+    # Accept the agreement, and then retry the request.
+    #
+    # @option params [required, String] :origination_phone_number_id
+    #   The unique identifier of the phone number to set the username for. The
+    #   phone number identifiers are formatted as
+    #   `phone-number-id-01234567890123456789012345678901`. Use
+    #   `GetLinkedWhatsAppBusinessAccount` to find a phone number's ID.
+    #
+    # @option params [required, String] :username
+    #   The username to adopt. A username is 3 to 35 characters long and can
+    #   contain only lowercase letters (a-z), digits (0-9), periods (.), and
+    #   underscores (\_). It must contain at least one letter, can't start or
+    #   end with a period or contain two consecutive periods, can't start
+    #   with `www`, and can't end with a domain suffix such as `.com`.
+    #
+    #   Usernames are compared without regard to case. Meta can reject a
+    #   username that meets these rules. If a Facebook Page or Instagram
+    #   account already uses the username, you must link your phone number to
+    #   that account first.
+    #
+    # @option params [String] :transfer_action
+    #   What to do when another phone number in the same business portfolio
+    #   already uses the username. Valid values are `none` and
+    #   `force_transfer`. With `none`, the default, the request fails. With
+    #   `force_transfer`, the username moves from the other phone number to
+    #   this one.
+    #
+    # @return [Types::UpdateWhatsAppUsernameOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateWhatsAppUsernameOutput#status #status} => String
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_whats_app_username({
+    #     origination_phone_number_id: "WhatsAppPhoneNumberId", # required
+    #     username: "MetaWhatsAppUsername", # required
+    #     transfer_action: "MetaWhatsAppUsernameTransferAction",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.status #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/socialmessaging-2024-01-01/UpdateWhatsAppUsername AWS API Documentation
+    #
+    # @overload update_whats_app_username(params = {})
+    # @param [Hash] params ({})
+    def update_whats_app_username(params = {}, options = {})
+      req = build_request(:update_whats_app_username, params)
+      req.send_request(options)
+    end
+
     # @!endgroup
 
     # @param params ({})
@@ -2312,7 +2444,7 @@ module Aws::SocialMessaging
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-socialmessaging'
-      context[:gem_version] = '1.46.0'
+      context[:gem_version] = '1.47.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -23,6 +23,69 @@ module Aws::DSQL
       include Aws::Structure
     end
 
+    # Specifies where a new cluster's data comes from. To create a cluster
+    # from a source cluster's data at a point in time, specify
+    # `pointInTime`. If you don't specify a source, the cluster is created
+    # empty.
+    #
+    # @note ClusterSource is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @!attribute [rw] point_in_time
+    #   Creates the cluster from a source cluster's data at a point in
+    #   time.
+    #   @return [Types::PointInTimeSource]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/ClusterSource AWS API Documentation
+    #
+    class ClusterSource < Struct.new(
+      :point_in_time,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class PointInTime < ClusterSource; end
+      class Unknown < ClusterSource; end
+    end
+
+    # Contains information about the source that you created a cluster from,
+    # including the source cluster's ARN.
+    #
+    # @note ClusterSourceDetails is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ClusterSourceDetails corresponding to the set member.
+    #
+    # @!attribute [rw] point_in_time
+    #   The source cluster that the cluster was created from.
+    #   @return [Types::PointInTimeSourceDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/ClusterSourceDetails AWS API Documentation
+    #
+    class ClusterSourceDetails < Struct.new(
+      :point_in_time,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class PointInTime < ClusterSourceDetails; end
+      class Unknown < ClusterSourceDetails; end
+    end
+
+    # Contains the reason that a cluster is in its current status.
+    # *GetCluster* returns it when the status is `FAILED`, for example when
+    # a cluster that you create from a source can't be restored.
+    #
+    # @!attribute [rw] error
+    #   The reason code.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/ClusterStatusReason AWS API Documentation
+    #
+    class ClusterStatusReason < Struct.new(
+      :error)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # A summary of the properties of a cluster.
     #
     # @!attribute [rw] identifier
@@ -105,10 +168,37 @@ module Aws::DSQL
     #   defines access permissions for the cluster.
     #   @return [String]
     #
+    # @!attribute [rw] recovery_period_in_days
+    #   The number of days that you can recover the cluster to an earlier
+    #   point in time. To opt the cluster out of point-in-time recovery,
+    #   specify 0.
+    #
+    #   If you don't specify `recoveryPeriodInDays` and you create a new
+    #   cluster, it defaults to 0. If you create a cluster from a source and
+    #   don't specify it, the new cluster copies the source cluster's
+    #   recovery period.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] source
+    #   The data to create the cluster from. To create a cluster from a
+    #   source cluster's data at a point in time, specify `pointInTime`. If
+    #   you omit this parameter, the cluster is created empty.
+    #
+    #   Creating a cluster from a source doesn't change the source cluster.
+    #   The new cluster is `CREATING` until its data is restored. While it
+    #   is, *GetCluster* returns its progress in `creationProgressPercent`.
+    #
+    #   To create a multi-Region cluster from a multi-Region source, call
+    #   *CreateCluster* in each Region with that Region's source cluster
+    #   and the same point in time, then peer the new clusters. If the
+    #   Regions don't agree on the source, the clusters fail when they
+    #   peer, and *GetCluster* returns the reason in `statusReason`.
+    #   @return [Types::ClusterSource]
+    #
     # @!attribute [rw] metric_groups
     #   The metric groups to enable for advanced monitoring on the cluster.
-    #   Advanced monitoring collects detailed, query-level database metrics
-    #   to help you analyze and resolve performance issues. If you omit this
+    #   Advanced monitoring collects detailed database metrics and logs to
+    #   help you analyze and resolve performance issues. If you omit this
     #   parameter, no metric groups are enabled.
     #   @return [Array<Types::MetricGroupRequest>]
     #
@@ -128,6 +218,8 @@ module Aws::DSQL
       :client_token,
       :multi_region_properties,
       :policy,
+      :recovery_period_in_days,
+      :source,
       :metric_groups,
       :bypass_policy_lockout_safety_check)
       SENSITIVE = []
@@ -149,7 +241,7 @@ module Aws::DSQL
     #   @return [String]
     #
     # @!attribute [rw] creation_time
-    #   The time of when created the cluster.
+    #   The time when Aurora DSQL created the cluster.
     #   @return [Time]
     #
     # @!attribute [rw] multi_region_properties
@@ -171,6 +263,15 @@ module Aws::DSQL
     #   The connection endpoint for the created cluster.
     #   @return [String]
     #
+    # @!attribute [rw] recovery_details
+    #   The point-in-time recovery settings of the created cluster.
+    #   @return [Types::RecoveryDetails]
+    #
+    # @!attribute [rw] source
+    #   The source cluster that you created the cluster from. Absent if you
+    #   created an empty cluster.
+    #   @return [Types::ClusterSourceDetails]
+    #
     # @!attribute [rw] metric_groups
     #   The metric groups that you enabled for advanced monitoring on the
     #   created cluster.
@@ -187,6 +288,8 @@ module Aws::DSQL
       :encryption_details,
       :deletion_protection_enabled,
       :endpoint,
+      :recovery_details,
+      :source,
       :metric_groups)
       SENSITIVE = []
       include Aws::Structure
@@ -261,7 +364,7 @@ module Aws::DSQL
     #   @return [String]
     #
     # @!attribute [rw] creation_time
-    #   The time when created the stream.
+    #   The time when Aurora DSQL created the stream.
     #   @return [Time]
     #
     # @!attribute [rw] ordering
@@ -478,10 +581,18 @@ module Aws::DSQL
     #   The ID of the cluster to retrieve.
     #   @return [String]
     #
+    # @!attribute [rw] include_deleted
+    #   Specifies whether to return a deleted cluster that you can still
+    #   recover. If `true`, a deleted cluster is returned with the status
+    #   `DELETED` until its recovery window closes. If you omit this
+    #   parameter or specify `false`, a deleted cluster isn't found.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/GetClusterInput AWS API Documentation
     #
     class GetClusterInput < Struct.new(
-      :identifier)
+      :identifier,
+      :include_deleted)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -508,6 +619,11 @@ module Aws::DSQL
     #   Whether deletion protection is enabled in this cluster.
     #   @return [Boolean]
     #
+    # @!attribute [rw] deletion_time
+    #   The time when you deleted the cluster. Present only when the status
+    #   is `DELETED`.
+    #   @return [Time]
+    #
     # @!attribute [rw] multi_region_properties
     #   Returns the current multi-Region cluster configuration, including
     #   witness region and linked cluster information.
@@ -525,6 +641,27 @@ module Aws::DSQL
     #   The connection endpoint for the cluster.
     #   @return [String]
     #
+    # @!attribute [rw] recovery_details
+    #   The point-in-time recovery settings and recovery window of the
+    #   cluster.
+    #   @return [Types::RecoveryDetails]
+    #
+    # @!attribute [rw] source
+    #   The source cluster that you created the cluster from. Absent if you
+    #   created an empty cluster.
+    #   @return [Types::ClusterSourceDetails]
+    #
+    # @!attribute [rw] creation_progress_percent
+    #   The percentage of the cluster's data restored so far when you
+    #   create the cluster from a source. Present only while a cluster that
+    #   you create from a source is `CREATING`.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] status_reason
+    #   The reason that the cluster is in its current status. Present only
+    #   when the status is `FAILED`.
+    #   @return [Types::ClusterStatusReason]
+    #
     # @!attribute [rw] metric_groups
     #   The metric groups that you enabled for advanced monitoring on the
     #   cluster. If you haven't enabled any metric groups, the list is
@@ -539,10 +676,15 @@ module Aws::DSQL
       :status,
       :creation_time,
       :deletion_protection_enabled,
+      :deletion_time,
       :multi_region_properties,
       :tags,
       :encryption_details,
       :endpoint,
+      :recovery_details,
+      :source,
+      :creation_progress_percent,
+      :status_reason,
       :metric_groups)
       SENSITIVE = []
       include Aws::Structure
@@ -738,11 +880,19 @@ module Aws::DSQL
     #   which returns results in the next page.
     #   @return [String]
     #
+    # @!attribute [rw] include_deleted
+    #   Specifies whether to include deleted clusters that you can still
+    #   recover. If `true`, the list includes deleted clusters whose
+    #   recovery window hasn't closed. If you omit this parameter or
+    #   specify `false`, deleted clusters aren't listed.
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/ListClustersInput AWS API Documentation
     #
     class ListClustersInput < Struct.new(
       :max_results,
-      :next_token)
+      :next_token,
+      :include_deleted)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -869,15 +1019,15 @@ module Aws::DSQL
     # containing the witness region and linked cluster settings.
     #
     # @!attribute [rw] witness_region
-    #   The Region that serves as the witness region for a multi-Region
-    #   cluster. The witness Region helps maintain cluster consistency and
-    #   quorum.
+    #   The Amazon Web Services Region that serves as the witness region for
+    #   a multi-Region cluster. The witness Region helps maintain cluster
+    #   consistency and quorum.
     #   @return [String]
     #
     # @!attribute [rw] clusters
     #   The set of peered clusters that form the multi-Region cluster
     #   configuration. Each peered cluster represents a database instance in
-    #   a different Region.
+    #   a different Amazon Web Services Region.
     #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/MultiRegionProperties AWS API Documentation
@@ -887,6 +1037,82 @@ module Aws::DSQL
       :clusters)
       SENSITIVE = []
       include Aws::Structure
+    end
+
+    # Specifies the source cluster and the point in its history to create a
+    # new cluster from. The point in time must be within the source
+    # cluster's recovery window. Creating a cluster from a source doesn't
+    # change the source cluster.
+    #
+    # @!attribute [rw] source_cluster_identifier
+    #   The source cluster's ID or ARN. You can specify the source cluster
+    #   as either of the following:
+    #
+    #   * The source cluster ID.
+    #
+    #   * The source cluster ARN.
+    #
+    #   The source cluster must be in the same partition, Amazon Web
+    #   Services Region, and account as the new cluster. You can specify a
+    #   deleted cluster whose recovery window hasn't closed.
+    #   @return [String]
+    #
+    # @!attribute [rw] target
+    #   The point in the source cluster's history to create the cluster
+    #   from.
+    #   @return [Types::PointInTimeTarget]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/PointInTimeSource AWS API Documentation
+    #
+    class PointInTimeSource < Struct.new(
+      :source_cluster_identifier,
+      :target)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains information about the source cluster that you created a
+    # cluster from.
+    #
+    # @!attribute [rw] source_cluster_arn
+    #   The ARN of the source cluster.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/PointInTimeSourceDetails AWS API Documentation
+    #
+    class PointInTimeSourceDetails < Struct.new(
+      :source_cluster_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies a point in a source cluster's history, either as a
+    # timestamp to millisecond precision or as a `Timespec` to nanosecond
+    # precision. Specify exactly one.
+    #
+    # @note PointInTimeTarget is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @!attribute [rw] timestamp
+    #   The point in time, to millisecond precision.
+    #   @return [Time]
+    #
+    # @!attribute [rw] timespec
+    #   The point in time, to nanosecond precision.
+    #   @return [Types::Timespec]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/PointInTimeTarget AWS API Documentation
+    #
+    class PointInTimeTarget < Struct.new(
+      :timestamp,
+      :timespec,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class Timestamp < PointInTimeTarget; end
+      class Timespec < PointInTimeTarget; end
+      class Unknown < PointInTimeTarget; end
     end
 
     # @!attribute [rw] identifier
@@ -938,6 +1164,39 @@ module Aws::DSQL
     #
     class PutClusterPolicyOutput < Struct.new(
       :policy_version)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains a cluster's point-in-time recovery settings and recovery
+    # window. You can recover a cluster to any point from
+    # `earliestRecoverableTime` to the current time. After you delete a
+    # cluster, you can recover it until `recoverableUntil`.
+    #
+    # @!attribute [rw] earliest_recoverable_time
+    #   The earliest point in time that you can recover the cluster to.
+    #   Absent when `recoveryPeriodInDays` is 0.
+    #   @return [Time]
+    #
+    # @!attribute [rw] recovery_period_in_days
+    #   The number of days that you can recover the cluster to an earlier
+    #   point in time. A value of 0 means that the cluster is opted out of
+    #   point-in-time recovery.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] recoverable_until
+    #   The time when the recovery window of a deleted cluster closes: its
+    #   deletion time plus its recovery period. After this time, you can no
+    #   longer recover the cluster. Present only when the status is
+    #   `DELETED`.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/RecoveryDetails AWS API Documentation
+    #
+    class RecoveryDetails < Struct.new(
+      :earliest_recoverable_time,
+      :recovery_period_in_days,
+      :recoverable_until)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1121,6 +1380,29 @@ module Aws::DSQL
       include Aws::Structure
     end
 
+    # Specifies a point in time to nanosecond precision, as a number of
+    # whole seconds since the Unix epoch (1970-01-01T00:00:00Z) plus a
+    # number of nanoseconds within that second. Use it when you need finer
+    # precision than a timestamp.
+    #
+    # @!attribute [rw] seconds
+    #   The number of whole seconds since the Unix epoch
+    #   (1970-01-01T00:00:00Z). The maximum value is 9999-12-31T23:59:59Z.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] nanoseconds
+    #   The number of nanoseconds after `seconds`. The default is 0.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/Timespec AWS API Documentation
+    #
+    class Timespec < Struct.new(
+      :seconds,
+      :nanoseconds)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] resource_arn
     #   The ARN of the resource from which to remove tags.
     #   @return [String]
@@ -1175,6 +1457,13 @@ module Aws::DSQL
     #   during an update operation.
     #   @return [Types::MultiRegionProperties]
     #
+    # @!attribute [rw] recovery_period_in_days
+    #   The number of days that you can recover the cluster to an earlier
+    #   point in time. To opt the cluster out of point-in-time recovery,
+    #   specify 0. If you omit this parameter, the recovery period doesn't
+    #   change.
+    #   @return [Integer]
+    #
     # @!attribute [rw] metric_groups
     #   The complete set of metric groups to enable for advanced monitoring
     #   on the cluster. This list replaces the current set, so any metric
@@ -1193,6 +1482,7 @@ module Aws::DSQL
       :kms_encryption_key,
       :client_token,
       :multi_region_properties,
+      :recovery_period_in_days,
       :metric_groups)
       SENSITIVE = []
       include Aws::Structure

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.679.0 (2026-12-10)
+------------------
+
+* Feature - Adding new reserved volume parameters
+
 1.678.0 (2026-12-09)
 ------------------
 

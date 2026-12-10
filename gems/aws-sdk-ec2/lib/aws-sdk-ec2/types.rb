@@ -19630,6 +19630,10 @@ module Aws::EC2
     #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
     #   @return [String]
     #
+    # @!attribute [rw] volume_placement
+    #   Reserved for future use.
+    #   @return [Types::VolumePlacement]
+    #
     # @!attribute [rw] volume_initialization_rate
     #   Specifies the Amazon EBS Provisioned Rate for Volume Initialization
     #   (volume initialization rate), in MiB/s, at which to download the
@@ -19726,6 +19730,7 @@ module Aws::EC2
       :multi_attach_enabled,
       :throughput,
       :client_token,
+      :volume_placement,
       :volume_initialization_rate,
       :operator,
       :multi_availability_zone_configuration,
@@ -44713,6 +44718,10 @@ module Aws::EC2
     #   cards. The default EBS card index is 0.
     #   @return [Integer]
     #
+    # @!attribute [rw] volume_placement
+    #   Reserved for future use.
+    #   @return [Types::VolumePlacement]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/EbsBlockDevice AWS API Documentation
     #
     class EbsBlockDevice < Struct.new(
@@ -44729,7 +44738,8 @@ module Aws::EC2
       :encrypted,
       :volume_initialization_rate,
       :availability_zone_id,
-      :ebs_card_index)
+      :ebs_card_index,
+      :volume_placement)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -98802,6 +98812,10 @@ module Aws::EC2
     #   `null`.
     #   @return [Integer]
     #
+    # @!attribute [rw] volume_placement
+    #   Reserved for future use.
+    #   @return [Types::VolumePlacementResponse]
+    #
     # @!attribute [rw] volume_arn
     #   The Amazon Resource Name (ARN) of the volume.
     #   @return [String]
@@ -98895,6 +98909,7 @@ module Aws::EC2
       :sse_type,
       :operator,
       :volume_initialization_rate,
+      :volume_placement,
       :volume_arn,
       :owner_id,
       :multi_availability_zone_configuration,
@@ -99194,6 +99209,44 @@ module Aws::EC2
       :target_multi_availability_zone_configuration,
       :target_trim_on_attach,
       :original_trim_on_attach)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Reserved for future use.
+    #
+    # @!attribute [rw] group_id
+    #   Reserved for future use.
+    #   @return [String]
+    #
+    # @!attribute [rw] partition_number
+    #   Reserved for future use.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VolumePlacement AWS API Documentation
+    #
+    class VolumePlacement < Struct.new(
+      :group_id,
+      :partition_number)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Reserved for future use.
+    #
+    # @!attribute [rw] group_id
+    #   Reserved for future use.
+    #   @return [String]
+    #
+    # @!attribute [rw] partition_number
+    #   Reserved for future use.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/ec2-2016-11-15/VolumePlacementResponse AWS API Documentation
+    #
+    class VolumePlacementResponse < Struct.new(
+      :group_id,
+      :partition_number)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -89,6 +89,8 @@ module Aws
         def encryption_details: () -> Types::EncryptionDetails
         def deletion_protection_enabled: () -> bool
         def endpoint: () -> ::String
+        def recovery_details: () -> Types::RecoveryDetails
+        def source: () -> Types::ClusterSourceDetails
         def metric_groups: () -> ::Array[Types::MetricGroupResponse]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DSQL/Client.html#create_cluster-instance_method
@@ -102,6 +104,19 @@ module Aws
                               clusters: Array[::String]?
                             },
                             ?policy: ::String,
+                            ?recovery_period_in_days: ::Integer,
+                            ?source: {
+                              point_in_time: {
+                                source_cluster_identifier: ::String,
+                                target: {
+                                  timestamp: ::Time?,
+                                  timespec: {
+                                    seconds: ::Integer,
+                                    nanoseconds: ::Integer?
+                                  }?
+                                }
+                              }?
+                            },
                             ?metric_groups: Array[
                               {
                                 metric_group: ("STATEMENT_STATISTICS")
@@ -186,15 +201,21 @@ module Aws
         def status: () -> ("CREATING" | "ACTIVE" | "IDLE" | "INACTIVE" | "UPDATING" | "DELETING" | "DELETED" | "FAILED" | "PENDING_SETUP" | "PENDING_DELETE")
         def creation_time: () -> ::Time
         def deletion_protection_enabled: () -> bool
+        def deletion_time: () -> ::Time
         def multi_region_properties: () -> Types::MultiRegionProperties
         def tags: () -> ::Hash[::String, ::String]
         def encryption_details: () -> Types::EncryptionDetails
         def endpoint: () -> ::String
+        def recovery_details: () -> Types::RecoveryDetails
+        def source: () -> Types::ClusterSourceDetails
+        def creation_progress_percent: () -> ::Integer
+        def status_reason: () -> Types::ClusterStatusReason
         def metric_groups: () -> ::Array[Types::MetricGroupResponse]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DSQL/Client.html#get_cluster-instance_method
       def get_cluster: (
-                         identifier: ::String
+                         identifier: ::String,
+                         ?include_deleted: bool
                        ) -> _GetClusterResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetClusterResponseSuccess
 
@@ -248,7 +269,8 @@ module Aws
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DSQL/Client.html#list_clusters-instance_method
       def list_clusters: (
                            ?max_results: ::Integer,
-                           ?next_token: ::String
+                           ?next_token: ::String,
+                           ?include_deleted: bool
                          ) -> _ListClustersResponseSuccess
                        | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListClustersResponseSuccess
 
@@ -320,6 +342,7 @@ module Aws
                               witness_region: ::String?,
                               clusters: Array[::String]?
                             },
+                            ?recovery_period_in_days: ::Integer,
                             ?metric_groups: Array[
                               {
                                 metric_group: ("STATEMENT_STATISTICS")
@@ -330,11 +353,13 @@ module Aws
 
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/DSQL/Client.html#wait_until-instance_method
       def wait_until: (:cluster_active waiter_name, 
-                    identifier: ::String
+                    identifier: ::String,
+                    ?include_deleted: bool
                   ) -> Client::_GetClusterResponseSuccess
                     | (:cluster_active waiter_name, Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_GetClusterResponseSuccess
                     | (:cluster_not_exists waiter_name, 
-                    identifier: ::String
+                    identifier: ::String,
+                    ?include_deleted: bool
                   ) -> Client::_GetClusterResponseSuccess
                     | (:cluster_not_exists waiter_name, Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> Client::_GetClusterResponseSuccess
                     | (:stream_active waiter_name, 

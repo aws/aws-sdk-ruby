@@ -23,7 +23,7 @@ module Aws::MarketplaceDiscovery
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
       attr_accessor fulfillment_option_version: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor operating_systems: ::Array[Types::AmazonMachineImageOperatingSystem]
       attr_accessor recommendation: Types::AmazonMachineImageRecommendation
@@ -61,7 +61,7 @@ module Aws::MarketplaceDiscovery
 
     class ApiFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor usage_instructions: ::String
       attr_accessor aws_supported_services: ::Array[Types::AwsSupportedService]
@@ -72,6 +72,15 @@ module Aws::MarketplaceDiscovery
       attr_accessor supported_service_type: ::String
       attr_accessor display_name: ::String
       attr_accessor description: ::String
+      SENSITIVE: []
+    end
+
+    class AwsVpcSseConnectFulfillmentOption
+      attr_accessor fulfillment_option_id: ::String
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
+      attr_accessor fulfillment_option_display_name: ::String
+      attr_accessor usage_instructions: ::String
+      attr_accessor fulfillment_url: ::String
       SENSITIVE: []
     end
 
@@ -116,7 +125,7 @@ module Aws::MarketplaceDiscovery
     class CloudFormationFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor release_notes: ::String
@@ -153,7 +162,7 @@ module Aws::MarketplaceDiscovery
     class ContainerFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor operating_systems: ::Array[Types::ContainerOperatingSystem]
@@ -177,9 +186,18 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class DataAsAServiceFulfillmentOption
+      attr_accessor fulfillment_option_id: ::String
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
+      attr_accessor fulfillment_option_display_name: ::String
+      attr_accessor usage_instructions: ::String
+      attr_accessor fulfillment_url: ::String
+      SENSITIVE: []
+    end
+
     class DataExchangeFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor data_artifacts: ::Array[Types::DataArtifact]
       SENSITIVE: []
@@ -202,7 +220,7 @@ module Aws::MarketplaceDiscovery
     class Ec2ImageBuilderComponentFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor operating_systems: ::Array[Types::ContainerOperatingSystem]
@@ -212,10 +230,19 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class EcrPublicFulfillmentOption
+      attr_accessor fulfillment_option_id: ::String
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
+      attr_accessor fulfillment_option_display_name: ::String
+      attr_accessor usage_instructions: ::String
+      attr_accessor fulfillment_url: ::String
+      SENSITIVE: []
+    end
+
     class EksAddOnFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor operating_systems: ::Array[Types::EksAddOnOperatingSystem]
@@ -273,6 +300,10 @@ module Aws::MarketplaceDiscovery
       attr_accessor saas_fulfillment_option: Types::SaasFulfillmentOption
       attr_accessor sage_maker_algorithm_fulfillment_option: Types::SageMakerAlgorithmFulfillmentOption
       attr_accessor sage_maker_model_fulfillment_option: Types::SageMakerModelFulfillmentOption
+      attr_accessor rtb_module_fulfillment_option: Types::RtbModuleFulfillmentOption
+      attr_accessor ecr_public_fulfillment_option: Types::EcrPublicFulfillmentOption
+      attr_accessor data_as_a_service_fulfillment_option: Types::DataAsAServiceFulfillmentOption
+      attr_accessor aws_vpc_sse_connect_fulfillment_option: Types::AwsVpcSseConnectFulfillmentOption
       attr_accessor unknown: untyped
       SENSITIVE: []
 
@@ -300,12 +331,20 @@ module Aws::MarketplaceDiscovery
       end
       class SageMakerModelFulfillmentOption < FulfillmentOption
       end
+      class RtbModuleFulfillmentOption < FulfillmentOption
+      end
+      class EcrPublicFulfillmentOption < FulfillmentOption
+      end
+      class DataAsAServiceFulfillmentOption < FulfillmentOption
+      end
+      class AwsVpcSseConnectFulfillmentOption < FulfillmentOption
+      end
       class Unknown < FulfillmentOption
       end
     end
 
     class FulfillmentOptionSummary
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor display_name: ::String
       SENSITIVE: []
     end
@@ -359,8 +398,10 @@ module Aws::MarketplaceDiscovery
       attr_accessor associated_entities: ::Array[Types::OfferAssociatedEntity]
       attr_accessor agreement_proposal_id: ::String
       attr_accessor replacement_agreement_id: ::String
+      attr_accessor amendment_agreement_id: ::String
       attr_accessor pricing_model: Types::PricingModel
       attr_accessor badges: ::Array[Types::PurchaseOptionBadge]
+      attr_accessor seller_compliance_documents: ::Hash[::String, ::Array[Types::SellerComplianceDocument]]
       SENSITIVE: []
     end
 
@@ -439,7 +480,7 @@ module Aws::MarketplaceDiscovery
     class HelmFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
       attr_accessor fulfillment_option_name: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor operating_systems: ::Array[Types::HelmOperatingSystem]
@@ -731,7 +772,7 @@ module Aws::MarketplaceDiscovery
 
     class ProfessionalServicesFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       SENSITIVE: []
     end
@@ -780,7 +821,7 @@ module Aws::MarketplaceDiscovery
 
     class PurchaseOptionBadge
       attr_accessor display_name: ::String
-      attr_accessor badge_type: ("PRIVATE_PRICING" | "FUTURE_DATED" | "REPLACEMENT_OFFER" | "AUTO_RENEW")
+      attr_accessor badge_type: ("PRIVATE_PRICING" | "FUTURE_DATED" | "REPLACEMENT_OFFER" | "AUTO_RENEW" | "AMENDMENT")
       SENSITIVE: []
     end
 
@@ -868,6 +909,15 @@ module Aws::MarketplaceDiscovery
       SENSITIVE: []
     end
 
+    class RtbModuleFulfillmentOption
+      attr_accessor fulfillment_option_id: ::String
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
+      attr_accessor fulfillment_option_display_name: ::String
+      attr_accessor usage_instructions: ::String
+      attr_accessor fulfillment_url: ::String
+      SENSITIVE: []
+    end
+
     class SaasCloudFormationDeploymentTemplate
       attr_accessor template_name: ::String
       attr_accessor description: ::String
@@ -890,7 +940,7 @@ module Aws::MarketplaceDiscovery
 
     class SaasFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_url: ::String
       attr_accessor usage_instructions: ::String
@@ -903,7 +953,7 @@ module Aws::MarketplaceDiscovery
 
     class SageMakerAlgorithmFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor release_notes: ::String
@@ -921,7 +971,7 @@ module Aws::MarketplaceDiscovery
 
     class SageMakerModelFulfillmentOption
       attr_accessor fulfillment_option_id: ::String
-      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL")
+      attr_accessor fulfillment_option_type: ("AMAZON_MACHINE_IMAGE" | "API" | "CLOUDFORMATION_TEMPLATE" | "CONTAINER" | "HELM" | "EKS_ADD_ON" | "EC2_IMAGE_BUILDER_COMPONENT" | "DATA_EXCHANGE" | "PROFESSIONAL_SERVICES" | "SAAS" | "SAGEMAKER_ALGORITHM" | "SAGEMAKER_MODEL" | "RTB_MODULE" | "ECR_PUBLIC" | "DATA_AS_A_SERVICE" | "AWS_VPC_SSE_CONNECT")
       attr_accessor fulfillment_option_display_name: ::String
       attr_accessor fulfillment_option_version: ::String
       attr_accessor release_notes: ::String
@@ -987,6 +1037,14 @@ module Aws::MarketplaceDiscovery
     class Selector
       attr_accessor type: ("Duration")
       attr_accessor value: ::String
+      SENSITIVE: []
+    end
+
+    class SellerComplianceDocument
+      attr_accessor content_type: ("EMAIL" | "PHONE_NUMBER" | "LINK" | "OTHER")
+      attr_accessor value: ::String
+      attr_accessor display_name: ::String
+      attr_accessor document_type: ("IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION" | "IN_TAX_RESIDENCY_CERTIFICATE" | "IN_FORM_41")
       SENSITIVE: []
     end
 
@@ -1190,6 +1248,7 @@ module Aws::MarketplaceDiscovery
       attr_accessor type: ("ByolPricingTerm" | "ConfigurableUpfrontPricingTerm" | "FixedUpfrontPricingTerm" | "UsageBasedPricingTerm" | "FreeTrialPricingTerm" | "LegalTerm" | "PaymentScheduleTerm" | "RecurringPaymentTerm" | "RenewalTerm" | "SupportTerm" | "ValidityTerm" | "VariablePaymentTerm" | "NetPaymentTerm")
       attr_accessor currency_code: ::String
       attr_accessor max_total_charge_amount: ::String
+      attr_accessor payment_request_approval_strategies: ::Array[("AUTO_APPROVE_ON_CREATION" | "AUTO_APPROVE_ON_EXPIRATION" | "WAIT_FOR_APPROVAL")]
       SENSITIVE: []
     end
   end

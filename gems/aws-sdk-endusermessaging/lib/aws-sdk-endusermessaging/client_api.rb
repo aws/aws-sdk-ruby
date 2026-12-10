@@ -14,9 +14,21 @@ module Aws::EndUserMessaging
 
     include Seahorse::Model
 
+    AcceptanceIdOrArn = Shapes::StringShape.new(name: 'AcceptanceIdOrArn')
+    AcceptanceStatus = Shapes::StringShape.new(name: 'AcceptanceStatus')
     AccessDeniedException = Shapes::StructureShape.new(name: 'AccessDeniedException')
+    Agreement = Shapes::StructureShape.new(name: 'Agreement')
+    AgreementAcceptance = Shapes::StructureShape.new(name: 'AgreementAcceptance')
+    AgreementAcceptanceList = Shapes::ListShape.new(name: 'AgreementAcceptanceList')
+    AgreementList = Shapes::ListShape.new(name: 'AgreementList')
+    AgreementName = Shapes::StringShape.new(name: 'AgreementName')
+    AgreementStatus = Shapes::StringShape.new(name: 'AgreementStatus')
+    AgreementUrl = Shapes::StringShape.new(name: 'AgreementUrl')
+    AgreementVersion = Shapes::StringShape.new(name: 'AgreementVersion')
     AmazonResourceName = Shapes::StringShape.new(name: 'AmazonResourceName')
     AttachmentBody = Shapes::BlobShape.new(name: 'AttachmentBody')
+    AwsAccountId = Shapes::StringShape.new(name: 'AwsAccountId')
+    AwsRegion = Shapes::StringShape.new(name: 'AwsRegion')
     Blob = Shapes::BlobShape.new(name: 'Blob')
     Boolean = Shapes::BooleanShape.new(name: 'Boolean')
     BrandProfileAttributeCategory = Shapes::StringShape.new(name: 'BrandProfileAttributeCategory')
@@ -44,6 +56,8 @@ module Aws::EndUserMessaging
     ContextKey = Shapes::StringShape.new(name: 'ContextKey')
     ContextMap = Shapes::MapShape.new(name: 'ContextMap')
     ContextValue = Shapes::StringShape.new(name: 'ContextValue')
+    CreateAgreementAcceptanceInput = Shapes::StructureShape.new(name: 'CreateAgreementAcceptanceInput')
+    CreateAgreementAcceptanceOutput = Shapes::StructureShape.new(name: 'CreateAgreementAcceptanceOutput')
     CreateBrandProfileAttributesInput = Shapes::StructureShape.new(name: 'CreateBrandProfileAttributesInput')
     CreateBrandProfileAttributesOutput = Shapes::StructureShape.new(name: 'CreateBrandProfileAttributesOutput')
     CreateBrandProfileFromRegistrationInput = Shapes::StructureShape.new(name: 'CreateBrandProfileFromRegistrationInput')
@@ -54,6 +68,8 @@ module Aws::EndUserMessaging
     CreateNotifyCodeConfigurationOutput = Shapes::StructureShape.new(name: 'CreateNotifyCodeConfigurationOutput')
     CreateRegistrationsFromBrandProfileInput = Shapes::StructureShape.new(name: 'CreateRegistrationsFromBrandProfileInput')
     CreateRegistrationsFromBrandProfileOutput = Shapes::StructureShape.new(name: 'CreateRegistrationsFromBrandProfileOutput')
+    DeleteAgreementAcceptanceInput = Shapes::StructureShape.new(name: 'DeleteAgreementAcceptanceInput')
+    DeleteAgreementAcceptanceOutput = Shapes::StructureShape.new(name: 'DeleteAgreementAcceptanceOutput')
     DeleteBrandProfileAttributeInput = Shapes::StructureShape.new(name: 'DeleteBrandProfileAttributeInput')
     DeleteBrandProfileAttributeOutput = Shapes::StructureShape.new(name: 'DeleteBrandProfileAttributeOutput')
     DeleteBrandProfileInput = Shapes::StructureShape.new(name: 'DeleteBrandProfileInput')
@@ -64,6 +80,15 @@ module Aws::EndUserMessaging
     DestinationCountryParameterValue = Shapes::StringShape.new(name: 'DestinationCountryParameterValue')
     DestinationCountryParameters = Shapes::MapShape.new(name: 'DestinationCountryParameters')
     DestinationIdentity = Shapes::StringShape.new(name: 'DestinationIdentity')
+    Filter = Shapes::StructureShape.new(name: 'Filter')
+    FilterList = Shapes::ListShape.new(name: 'FilterList')
+    FilterName = Shapes::StringShape.new(name: 'FilterName')
+    FilterValue = Shapes::StringShape.new(name: 'FilterValue')
+    FilterValueList = Shapes::ListShape.new(name: 'FilterValueList')
+    GetAgreementAcceptanceInput = Shapes::StructureShape.new(name: 'GetAgreementAcceptanceInput')
+    GetAgreementAcceptanceOutput = Shapes::StructureShape.new(name: 'GetAgreementAcceptanceOutput')
+    GetAgreementInput = Shapes::StructureShape.new(name: 'GetAgreementInput')
+    GetAgreementOutput = Shapes::StructureShape.new(name: 'GetAgreementOutput')
     GetBrandProfileAttributeInput = Shapes::StructureShape.new(name: 'GetBrandProfileAttributeInput')
     GetBrandProfileAttributeOutput = Shapes::StructureShape.new(name: 'GetBrandProfileAttributeOutput')
     GetBrandProfileInput = Shapes::StructureShape.new(name: 'GetBrandProfileInput')
@@ -90,6 +115,10 @@ module Aws::EndUserMessaging
     JobSummary = Shapes::StructureShape.new(name: 'JobSummary')
     JobSummaryList = Shapes::ListShape.new(name: 'JobSummaryList')
     LanguageCode = Shapes::StringShape.new(name: 'LanguageCode')
+    ListAgreementAcceptancesInput = Shapes::StructureShape.new(name: 'ListAgreementAcceptancesInput')
+    ListAgreementAcceptancesOutput = Shapes::StructureShape.new(name: 'ListAgreementAcceptancesOutput')
+    ListAgreementsInput = Shapes::StructureShape.new(name: 'ListAgreementsInput')
+    ListAgreementsOutput = Shapes::StructureShape.new(name: 'ListAgreementsOutput')
     ListBrandProfileAttributesInput = Shapes::StructureShape.new(name: 'ListBrandProfileAttributesInput')
     ListBrandProfileAttributesOutput = Shapes::StructureShape.new(name: 'ListBrandProfileAttributesOutput')
     ListBrandProfilesInput = Shapes::StructureShape.new(name: 'ListBrandProfilesInput')
@@ -145,6 +174,8 @@ module Aws::EndUserMessaging
     UntagResourceInput = Shapes::StructureShape.new(name: 'UntagResourceInput')
     UntagResourceInputTagKeysList = Shapes::ListShape.new(name: 'UntagResourceInputTagKeysList')
     UntagResourceOutput = Shapes::StructureShape.new(name: 'UntagResourceOutput')
+    UpdateAgreementAcceptanceInput = Shapes::StructureShape.new(name: 'UpdateAgreementAcceptanceInput')
+    UpdateAgreementAcceptanceOutput = Shapes::StructureShape.new(name: 'UpdateAgreementAcceptanceOutput')
     UpdateBrandProfileAttributeInput = Shapes::StructureShape.new(name: 'UpdateBrandProfileAttributeInput')
     UpdateBrandProfileAttributeOutput = Shapes::StructureShape.new(name: 'UpdateBrandProfileAttributeOutput')
     UpdateBrandProfileFromRegistrationInput = Shapes::StructureShape.new(name: 'UpdateBrandProfileFromRegistrationInput')
@@ -184,6 +215,32 @@ module Aws::EndUserMessaging
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     AccessDeniedException.struct_class = Types::AccessDeniedException
+
+    Agreement.add_member(:agreement_name, Shapes::ShapeRef.new(shape: AgreementName, required: true, location_name: "agreementName"))
+    Agreement.add_member(:agreement_version, Shapes::ShapeRef.new(shape: AgreementVersion, required: true, location_name: "agreementVersion"))
+    Agreement.add_member(:agreement_url, Shapes::ShapeRef.new(shape: AgreementUrl, location_name: "agreementUrl"))
+    Agreement.add_member(:agreement_status, Shapes::ShapeRef.new(shape: AgreementStatus, required: true, location_name: "agreementStatus"))
+    Agreement.add_member(:archived_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "archivedAt"))
+    Agreement.add_member(:effective_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "effectiveAt"))
+    Agreement.add_member(:expires_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "expiresAt"))
+    Agreement.struct_class = Types::Agreement
+
+    AgreementAcceptance.add_member(:acceptance_id, Shapes::ShapeRef.new(shape: AcceptanceIdOrArn, required: true, location_name: "acceptanceId"))
+    AgreementAcceptance.add_member(:acceptance_arn, Shapes::ShapeRef.new(shape: AmazonResourceName, required: true, location_name: "acceptanceArn"))
+    AgreementAcceptance.add_member(:account_id, Shapes::ShapeRef.new(shape: AwsAccountId, required: true, location_name: "accountId"))
+    AgreementAcceptance.add_member(:home_region, Shapes::ShapeRef.new(shape: AwsRegion, location_name: "homeRegion"))
+    AgreementAcceptance.add_member(:acceptance_status, Shapes::ShapeRef.new(shape: AcceptanceStatus, required: true, location_name: "acceptanceStatus"))
+    AgreementAcceptance.add_member(:agreement_name, Shapes::ShapeRef.new(shape: AgreementName, required: true, location_name: "agreementName"))
+    AgreementAcceptance.add_member(:accepted_agreement_version, Shapes::ShapeRef.new(shape: AgreementVersion, required: true, location_name: "acceptedAgreementVersion"))
+    AgreementAcceptance.add_member(:agreement, Shapes::ShapeRef.new(shape: Agreement, location_name: "agreement"))
+    AgreementAcceptance.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "createdAt"))
+    AgreementAcceptance.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "updatedAt"))
+    AgreementAcceptance.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tags"))
+    AgreementAcceptance.struct_class = Types::AgreementAcceptance
+
+    AgreementAcceptanceList.member = Shapes::ShapeRef.new(shape: AgreementAcceptance)
+
+    AgreementList.member = Shapes::ShapeRef.new(shape: Agreement)
 
     BrandProfileAttributeInput.add_member(:attribute_name, Shapes::ShapeRef.new(shape: BrandProfileAttributeName, required: true, location_name: "attributeName"))
     BrandProfileAttributeInput.add_member(:attribute_type, Shapes::ShapeRef.new(shape: BrandProfileAttributeType, required: true, location_name: "attributeType"))
@@ -243,6 +300,13 @@ module Aws::EndUserMessaging
     ContextMap.key = Shapes::ShapeRef.new(shape: ContextKey)
     ContextMap.value = Shapes::ShapeRef.new(shape: ContextValue)
 
+    CreateAgreementAcceptanceInput.add_member(:agreement_name, Shapes::ShapeRef.new(shape: AgreementName, required: true, location_name: "agreementName"))
+    CreateAgreementAcceptanceInput.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "tags"))
+    CreateAgreementAcceptanceInput.struct_class = Types::CreateAgreementAcceptanceInput
+
+    CreateAgreementAcceptanceOutput.add_member(:agreement_acceptance, Shapes::ShapeRef.new(shape: AgreementAcceptance, required: true, location_name: "agreementAcceptance"))
+    CreateAgreementAcceptanceOutput.struct_class = Types::CreateAgreementAcceptanceOutput
+
     CreateBrandProfileAttributesInput.add_member(:brand_profile_id, Shapes::ShapeRef.new(shape: BrandProfileIdOrArn, required: true, location: "uri", location_name: "brandProfileId"))
     CreateBrandProfileAttributesInput.add_member(:attributes, Shapes::ShapeRef.new(shape: BrandProfileAttributeInputList, required: true, location_name: "attributes"))
     CreateBrandProfileAttributesInput.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
@@ -297,6 +361,11 @@ module Aws::EndUserMessaging
     CreateRegistrationsFromBrandProfileOutput.add_member(:results, Shapes::ShapeRef.new(shape: JobResults, required: true, location_name: "results"))
     CreateRegistrationsFromBrandProfileOutput.struct_class = Types::CreateRegistrationsFromBrandProfileOutput
 
+    DeleteAgreementAcceptanceInput.add_member(:acceptance_id, Shapes::ShapeRef.new(shape: AcceptanceIdOrArn, required: true, location: "uri", location_name: "acceptanceId"))
+    DeleteAgreementAcceptanceInput.struct_class = Types::DeleteAgreementAcceptanceInput
+
+    DeleteAgreementAcceptanceOutput.struct_class = Types::DeleteAgreementAcceptanceOutput
+
     DeleteBrandProfileAttributeInput.add_member(:brand_profile_id, Shapes::ShapeRef.new(shape: BrandProfileIdOrArn, required: true, location: "uri", location_name: "brandProfileId"))
     DeleteBrandProfileAttributeInput.add_member(:attribute_name, Shapes::ShapeRef.new(shape: BrandProfileAttributeName, required: true, location: "uri", location_name: "attributeName"))
     DeleteBrandProfileAttributeInput.struct_class = Types::DeleteBrandProfileAttributeInput
@@ -319,6 +388,28 @@ module Aws::EndUserMessaging
 
     DestinationCountryParameters.key = Shapes::ShapeRef.new(shape: DestinationCountryParameterKey)
     DestinationCountryParameters.value = Shapes::ShapeRef.new(shape: DestinationCountryParameterValue)
+
+    Filter.add_member(:name, Shapes::ShapeRef.new(shape: FilterName, required: true, location_name: "name"))
+    Filter.add_member(:values, Shapes::ShapeRef.new(shape: FilterValueList, required: true, location_name: "values"))
+    Filter.struct_class = Types::Filter
+
+    FilterList.member = Shapes::ShapeRef.new(shape: Filter)
+
+    FilterValueList.member = Shapes::ShapeRef.new(shape: FilterValue)
+
+    GetAgreementAcceptanceInput.add_member(:acceptance_id, Shapes::ShapeRef.new(shape: AcceptanceIdOrArn, required: true, location: "uri", location_name: "acceptanceId"))
+    GetAgreementAcceptanceInput.add_member(:include_agreement, Shapes::ShapeRef.new(shape: Boolean, location: "querystring", location_name: "includeAgreement"))
+    GetAgreementAcceptanceInput.struct_class = Types::GetAgreementAcceptanceInput
+
+    GetAgreementAcceptanceOutput.add_member(:agreement_acceptance, Shapes::ShapeRef.new(shape: AgreementAcceptance, required: true, location_name: "agreementAcceptance"))
+    GetAgreementAcceptanceOutput.struct_class = Types::GetAgreementAcceptanceOutput
+
+    GetAgreementInput.add_member(:agreement_name, Shapes::ShapeRef.new(shape: AgreementName, required: true, location: "uri", location_name: "agreementName"))
+    GetAgreementInput.add_member(:agreement_version, Shapes::ShapeRef.new(shape: AgreementVersion, location: "querystring", location_name: "agreementVersion"))
+    GetAgreementInput.struct_class = Types::GetAgreementInput
+
+    GetAgreementOutput.add_member(:agreement, Shapes::ShapeRef.new(shape: Agreement, required: true, location_name: "agreement"))
+    GetAgreementOutput.struct_class = Types::GetAgreementOutput
 
     GetBrandProfileAttributeInput.add_member(:brand_profile_id, Shapes::ShapeRef.new(shape: BrandProfileIdOrArn, required: true, location: "uri", location_name: "brandProfileId"))
     GetBrandProfileAttributeInput.add_member(:attribute_name, Shapes::ShapeRef.new(shape: BrandProfileAttributeName, required: true, location: "uri", location_name: "attributeName"))
@@ -396,6 +487,24 @@ module Aws::EndUserMessaging
     JobSummary.struct_class = Types::JobSummary
 
     JobSummaryList.member = Shapes::ShapeRef.new(shape: JobSummary)
+
+    ListAgreementAcceptancesInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "maxResults"))
+    ListAgreementAcceptancesInput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListAgreementAcceptancesInput.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "filters"))
+    ListAgreementAcceptancesInput.struct_class = Types::ListAgreementAcceptancesInput
+
+    ListAgreementAcceptancesOutput.add_member(:agreement_acceptances, Shapes::ShapeRef.new(shape: AgreementAcceptanceList, required: true, location_name: "agreementAcceptances"))
+    ListAgreementAcceptancesOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListAgreementAcceptancesOutput.struct_class = Types::ListAgreementAcceptancesOutput
+
+    ListAgreementsInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location_name: "maxResults"))
+    ListAgreementsInput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListAgreementsInput.add_member(:filters, Shapes::ShapeRef.new(shape: FilterList, location_name: "filters"))
+    ListAgreementsInput.struct_class = Types::ListAgreementsInput
+
+    ListAgreementsOutput.add_member(:agreements, Shapes::ShapeRef.new(shape: AgreementList, required: true, location_name: "agreements"))
+    ListAgreementsOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListAgreementsOutput.struct_class = Types::ListAgreementsOutput
 
     ListBrandProfileAttributesInput.add_member(:brand_profile_id, Shapes::ShapeRef.new(shape: BrandProfileIdOrArn, required: true, location: "uri", location_name: "brandProfileId"))
     ListBrandProfileAttributesInput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
@@ -527,6 +636,14 @@ module Aws::EndUserMessaging
     UntagResourceInputTagKeysList.member = Shapes::ShapeRef.new(shape: TagKey)
 
     UntagResourceOutput.struct_class = Types::UntagResourceOutput
+
+    UpdateAgreementAcceptanceInput.add_member(:acceptance_id, Shapes::ShapeRef.new(shape: AcceptanceIdOrArn, required: true, location: "uri", location_name: "acceptanceId"))
+    UpdateAgreementAcceptanceInput.add_member(:acceptance_status, Shapes::ShapeRef.new(shape: AcceptanceStatus, location_name: "acceptanceStatus"))
+    UpdateAgreementAcceptanceInput.add_member(:accepted_agreement_version, Shapes::ShapeRef.new(shape: AgreementVersion, location_name: "acceptedAgreementVersion"))
+    UpdateAgreementAcceptanceInput.struct_class = Types::UpdateAgreementAcceptanceInput
+
+    UpdateAgreementAcceptanceOutput.add_member(:agreement_acceptance, Shapes::ShapeRef.new(shape: AgreementAcceptance, required: true, location_name: "agreementAcceptance"))
+    UpdateAgreementAcceptanceOutput.struct_class = Types::UpdateAgreementAcceptanceOutput
 
     UpdateBrandProfileAttributeInput.add_member(:brand_profile_id, Shapes::ShapeRef.new(shape: BrandProfileIdOrArn, required: true, location: "uri", location_name: "brandProfileId"))
     UpdateBrandProfileAttributeInput.add_member(:attribute_name, Shapes::ShapeRef.new(shape: BrandProfileAttributeName, required: true, location: "uri", location_name: "attributeName"))
@@ -671,6 +788,20 @@ module Aws::EndUserMessaging
         "uid" => "endusermessaging-2026-09-21",
       }
 
+      api.add_operation(:create_agreement_acceptance, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateAgreementAcceptance"
+        o.http_method = "POST"
+        o.http_request_uri = "/v1/agreement-acceptances"
+        o.input = Shapes::ShapeRef.new(shape: CreateAgreementAcceptanceInput)
+        o.output = Shapes::ShapeRef.new(shape: CreateAgreementAcceptanceOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+      end)
+
       api.add_operation(:create_brand_profile, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateBrandProfile"
         o.http_method = "POST"
@@ -743,6 +874,19 @@ module Aws::EndUserMessaging
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
+      api.add_operation(:delete_agreement_acceptance, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteAgreementAcceptance"
+        o.http_method = "DELETE"
+        o.http_request_uri = "/v1/agreement-acceptances/{acceptanceId+}"
+        o.input = Shapes::ShapeRef.new(shape: DeleteAgreementAcceptanceInput)
+        o.output = Shapes::ShapeRef.new(shape: DeleteAgreementAcceptanceOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
       api.add_operation(:delete_brand_profile, Seahorse::Model::Operation.new.tap do |o|
         o.name = "DeleteBrandProfile"
         o.http_method = "DELETE"
@@ -783,6 +927,31 @@ module Aws::EndUserMessaging
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+      end)
+
+      api.add_operation(:get_agreement, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetAgreement"
+        o.http_method = "GET"
+        o.http_request_uri = "/v1/agreements/{agreementName}"
+        o.input = Shapes::ShapeRef.new(shape: GetAgreementInput)
+        o.output = Shapes::ShapeRef.new(shape: GetAgreementOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:get_agreement_acceptance, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetAgreementAcceptance"
+        o.http_method = "GET"
+        o.http_request_uri = "/v1/agreement-acceptances/{acceptanceId+}"
+        o.input = Shapes::ShapeRef.new(shape: GetAgreementAcceptanceInput)
+        o.output = Shapes::ShapeRef.new(shape: GetAgreementAcceptanceOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
       end)
 
       api.add_operation(:get_brand_profile, Seahorse::Model::Operation.new.tap do |o|
@@ -835,6 +1004,42 @@ module Aws::EndUserMessaging
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:list_agreement_acceptances, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListAgreementAcceptances"
+        o.http_method = "POST"
+        o.http_request_uri = "/v1/agreement-acceptances/list"
+        o.input = Shapes::ShapeRef.new(shape: ListAgreementAcceptancesInput)
+        o.output = Shapes::ShapeRef.new(shape: ListAgreementAcceptancesOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
+      api.add_operation(:list_agreements, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListAgreements"
+        o.http_method = "POST"
+        o.http_request_uri = "/v1/agreements/list"
+        o.input = Shapes::ShapeRef.new(shape: ListAgreementsInput)
+        o.output = Shapes::ShapeRef.new(shape: ListAgreementsOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
       end)
 
       api.add_operation(:list_brand_profile_attributes, Seahorse::Model::Operation.new.tap do |o|
@@ -982,6 +1187,20 @@ module Aws::EndUserMessaging
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+      end)
+
+      api.add_operation(:update_agreement_acceptance, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateAgreementAcceptance"
+        o.http_method = "PUT"
+        o.http_request_uri = "/v1/agreement-acceptances/{acceptanceId+}"
+        o.input = Shapes::ShapeRef.new(shape: UpdateAgreementAcceptanceInput)
+        o.output = Shapes::ShapeRef.new(shape: UpdateAgreementAcceptanceOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 
       api.add_operation(:update_brand_profile, Seahorse::Model::Operation.new.tap do |o|

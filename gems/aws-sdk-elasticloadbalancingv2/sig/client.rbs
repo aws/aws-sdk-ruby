@@ -250,7 +250,8 @@ module Aws
                                    }
                                  ],
                                  ?ip_address_type: ("ipv4" | "ipv6"),
-                                 ?target_control_port: ::Integer
+                                 ?target_control_port: ::Integer,
+                                 ?quic_cid_encryption_enabled: bool
                                ) -> _CreateTargetGroupResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateTargetGroupResponseSuccess
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.14.0 (2026-12-10)
+------------------
+
+* Feature - AWS End User Messaging now supports agreements. Use ListAgreements and GetAgreement to view terms, and CreateAgreementAcceptance, GetAgreementAcceptance, ListAgreementAcceptances, UpdateAgreementAcceptance, and DeleteAgreementAcceptance to manage your acceptance.
+
 1.13.0 (2026-12-04)
 ------------------
 

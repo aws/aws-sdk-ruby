@@ -45,6 +45,8 @@ module Aws::S3Vectors
     GetIndexOutput = Shapes::StructureShape.new(name: 'GetIndexOutput')
     GetOutputVector = Shapes::StructureShape.new(name: 'GetOutputVector')
     GetVectorBucketInput = Shapes::StructureShape.new(name: 'GetVectorBucketInput')
+    GetVectorBucketLoggingInput = Shapes::StructureShape.new(name: 'GetVectorBucketLoggingInput')
+    GetVectorBucketLoggingOutput = Shapes::StructureShape.new(name: 'GetVectorBucketLoggingOutput')
     GetVectorBucketOutput = Shapes::StructureShape.new(name: 'GetVectorBucketOutput')
     GetVectorBucketPolicyInput = Shapes::StructureShape.new(name: 'GetVectorBucketPolicyInput')
     GetVectorBucketPolicyOutput = Shapes::StructureShape.new(name: 'GetVectorBucketPolicyOutput')
@@ -86,6 +88,9 @@ module Aws::S3Vectors
     ListVectorsOutputList = Shapes::ListShape.new(name: 'ListVectorsOutputList')
     ListVectorsSegmentCount = Shapes::IntegerShape.new(name: 'ListVectorsSegmentCount')
     ListVectorsSegmentIndex = Shapes::IntegerShape.new(name: 'ListVectorsSegmentIndex')
+    LoggingEnabled = Shapes::StructureShape.new(name: 'LoggingEnabled')
+    LoggingTargetBucket = Shapes::StringShape.new(name: 'LoggingTargetBucket')
+    LoggingTargetPrefix = Shapes::StringShape.new(name: 'LoggingTargetPrefix')
     MetadataConfiguration = Shapes::StructureShape.new(name: 'MetadataConfiguration')
     MetadataConfigurationAdd = Shapes::StructureShape.new(name: 'MetadataConfigurationAdd')
     MetadataConfigurationAddTextSearchConfigurationsList = Shapes::ListShape.new(name: 'MetadataConfigurationAddTextSearchConfigurationsList')
@@ -94,9 +99,13 @@ module Aws::S3Vectors
     MetadataKey = Shapes::StringShape.new(name: 'MetadataKey')
     NonFilterableMetadataKeys = Shapes::ListShape.new(name: 'NonFilterableMetadataKeys')
     NotFoundException = Shapes::StructureShape.new(name: 'NotFoundException')
+    PartitionDateSource = Shapes::StringShape.new(name: 'PartitionDateSource')
+    PartitionedPrefix = Shapes::StructureShape.new(name: 'PartitionedPrefix')
     PutInputVector = Shapes::StructureShape.new(name: 'PutInputVector')
     PutVectorBucketDefaultIndexModeInput = Shapes::StructureShape.new(name: 'PutVectorBucketDefaultIndexModeInput')
     PutVectorBucketDefaultIndexModeOutput = Shapes::StructureShape.new(name: 'PutVectorBucketDefaultIndexModeOutput')
+    PutVectorBucketLoggingInput = Shapes::StructureShape.new(name: 'PutVectorBucketLoggingInput')
+    PutVectorBucketLoggingOutput = Shapes::StructureShape.new(name: 'PutVectorBucketLoggingOutput')
     PutVectorBucketPolicyInput = Shapes::StructureShape.new(name: 'PutVectorBucketPolicyInput')
     PutVectorBucketPolicyOutput = Shapes::StructureShape.new(name: 'PutVectorBucketPolicyOutput')
     PutVectorsInput = Shapes::StructureShape.new(name: 'PutVectorsInput')
@@ -123,6 +132,7 @@ module Aws::S3Vectors
     TagResourceOutput = Shapes::StructureShape.new(name: 'TagResourceOutput')
     TagValue = Shapes::StringShape.new(name: 'TagValue')
     TagsMap = Shapes::MapShape.new(name: 'TagsMap')
+    TargetObjectKeyFormat = Shapes::StructureShape.new(name: 'TargetObjectKeyFormat')
     TextSearchConfiguration = Shapes::StructureShape.new(name: 'TextSearchConfiguration')
     TextSearchConfigurationKey = Shapes::StructureShape.new(name: 'TextSearchConfigurationKey')
     TextSearchConfigurationKeys = Shapes::ListShape.new(name: 'TextSearchConfigurationKeys')
@@ -140,6 +150,7 @@ module Aws::S3Vectors
     ValidationExceptionFieldList = Shapes::ListShape.new(name: 'ValidationExceptionFieldList')
     VectorBucket = Shapes::StructureShape.new(name: 'VectorBucket')
     VectorBucketArn = Shapes::StringShape.new(name: 'VectorBucketArn')
+    VectorBucketLoggingStatus = Shapes::StructureShape.new(name: 'VectorBucketLoggingStatus')
     VectorBucketName = Shapes::StringShape.new(name: 'VectorBucketName')
     VectorBucketPolicy = Shapes::StringShape.new(name: 'VectorBucketPolicy')
     VectorBucketSummary = Shapes::StructureShape.new(name: 'VectorBucketSummary')
@@ -232,6 +243,13 @@ module Aws::S3Vectors
     GetVectorBucketInput.add_member(:vector_bucket_name, Shapes::ShapeRef.new(shape: VectorBucketName, location_name: "vectorBucketName"))
     GetVectorBucketInput.add_member(:vector_bucket_arn, Shapes::ShapeRef.new(shape: VectorBucketArn, location_name: "vectorBucketArn"))
     GetVectorBucketInput.struct_class = Types::GetVectorBucketInput
+
+    GetVectorBucketLoggingInput.add_member(:vector_bucket_name, Shapes::ShapeRef.new(shape: VectorBucketName, location_name: "vectorBucketName"))
+    GetVectorBucketLoggingInput.add_member(:vector_bucket_arn, Shapes::ShapeRef.new(shape: VectorBucketArn, location_name: "vectorBucketArn"))
+    GetVectorBucketLoggingInput.struct_class = Types::GetVectorBucketLoggingInput
+
+    GetVectorBucketLoggingOutput.add_member(:vector_bucket_logging_status, Shapes::ShapeRef.new(shape: VectorBucketLoggingStatus, required: true, location_name: "vectorBucketLoggingStatus"))
+    GetVectorBucketLoggingOutput.struct_class = Types::GetVectorBucketLoggingOutput
 
     GetVectorBucketOutput.add_member(:vector_bucket, Shapes::ShapeRef.new(shape: VectorBucket, required: true, location_name: "vectorBucket"))
     GetVectorBucketOutput.struct_class = Types::GetVectorBucketOutput
@@ -343,6 +361,11 @@ module Aws::S3Vectors
 
     ListVectorsOutputList.member = Shapes::ShapeRef.new(shape: ListOutputVector)
 
+    LoggingEnabled.add_member(:target_bucket, Shapes::ShapeRef.new(shape: LoggingTargetBucket, required: true, location_name: "targetBucket"))
+    LoggingEnabled.add_member(:target_prefix, Shapes::ShapeRef.new(shape: LoggingTargetPrefix, required: true, location_name: "targetPrefix"))
+    LoggingEnabled.add_member(:target_object_key_format, Shapes::ShapeRef.new(shape: TargetObjectKeyFormat, required: true, location_name: "targetObjectKeyFormat"))
+    LoggingEnabled.struct_class = Types::LoggingEnabled
+
     MetadataConfiguration.add_member(:non_filterable_metadata_keys, Shapes::ShapeRef.new(shape: NonFilterableMetadataKeys, location_name: "nonFilterableMetadataKeys"))
     MetadataConfiguration.add_member(:text_search_configurations, Shapes::ShapeRef.new(shape: MetadataConfigurationTextSearchConfigurationsList, location_name: "textSearchConfigurations"))
     MetadataConfiguration.struct_class = Types::MetadataConfiguration
@@ -362,6 +385,9 @@ module Aws::S3Vectors
     NotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, required: true, location_name: "message"))
     NotFoundException.struct_class = Types::NotFoundException
 
+    PartitionedPrefix.add_member(:partition_date_source, Shapes::ShapeRef.new(shape: PartitionDateSource, required: true, location_name: "partitionDateSource"))
+    PartitionedPrefix.struct_class = Types::PartitionedPrefix
+
     PutInputVector.add_member(:key, Shapes::ShapeRef.new(shape: VectorKey, required: true, location_name: "key"))
     PutInputVector.add_member(:data, Shapes::ShapeRef.new(shape: VectorData, required: true, location_name: "data"))
     PutInputVector.add_member(:metadata, Shapes::ShapeRef.new(shape: VectorMetadata, location_name: "metadata"))
@@ -373,6 +399,13 @@ module Aws::S3Vectors
     PutVectorBucketDefaultIndexModeInput.struct_class = Types::PutVectorBucketDefaultIndexModeInput
 
     PutVectorBucketDefaultIndexModeOutput.struct_class = Types::PutVectorBucketDefaultIndexModeOutput
+
+    PutVectorBucketLoggingInput.add_member(:vector_bucket_name, Shapes::ShapeRef.new(shape: VectorBucketName, location_name: "vectorBucketName"))
+    PutVectorBucketLoggingInput.add_member(:vector_bucket_arn, Shapes::ShapeRef.new(shape: VectorBucketArn, location_name: "vectorBucketArn"))
+    PutVectorBucketLoggingInput.add_member(:vector_bucket_logging_status, Shapes::ShapeRef.new(shape: VectorBucketLoggingStatus, required: true, location_name: "vectorBucketLoggingStatus"))
+    PutVectorBucketLoggingInput.struct_class = Types::PutVectorBucketLoggingInput
+
+    PutVectorBucketLoggingOutput.struct_class = Types::PutVectorBucketLoggingOutput
 
     PutVectorBucketPolicyInput.add_member(:vector_bucket_name, Shapes::ShapeRef.new(shape: VectorBucketName, location_name: "vectorBucketName"))
     PutVectorBucketPolicyInput.add_member(:vector_bucket_arn, Shapes::ShapeRef.new(shape: VectorBucketArn, location_name: "vectorBucketArn"))
@@ -449,6 +482,9 @@ module Aws::S3Vectors
     TagsMap.key = Shapes::ShapeRef.new(shape: TagKey)
     TagsMap.value = Shapes::ShapeRef.new(shape: TagValue)
 
+    TargetObjectKeyFormat.add_member(:partitioned_prefix, Shapes::ShapeRef.new(shape: PartitionedPrefix, required: true, location_name: "partitionedPrefix"))
+    TargetObjectKeyFormat.struct_class = Types::TargetObjectKeyFormat
+
     TextSearchConfiguration.add_member(:metadata_key, Shapes::ShapeRef.new(shape: MetadataKey, required: true, location_name: "metadataKey"))
     TextSearchConfiguration.add_member(:language, Shapes::ShapeRef.new(shape: LanguageCode, location_name: "language"))
     TextSearchConfiguration.add_member(:status, Shapes::ShapeRef.new(shape: AnalyzerStatus, location_name: "status"))
@@ -502,6 +538,9 @@ module Aws::S3Vectors
     VectorBucket.add_member(:encryption_configuration, Shapes::ShapeRef.new(shape: EncryptionConfiguration, location_name: "encryptionConfiguration"))
     VectorBucket.add_member(:default_index_mode, Shapes::ShapeRef.new(shape: IndexMode, location_name: "defaultIndexMode"))
     VectorBucket.struct_class = Types::VectorBucket
+
+    VectorBucketLoggingStatus.add_member(:logging_enabled, Shapes::ShapeRef.new(shape: LoggingEnabled, location_name: "loggingEnabled"))
+    VectorBucketLoggingStatus.struct_class = Types::VectorBucketLoggingStatus
 
     VectorBucketSummary.add_member(:vector_bucket_name, Shapes::ShapeRef.new(shape: VectorBucketName, required: true, location_name: "vectorBucketName"))
     VectorBucketSummary.add_member(:vector_bucket_arn, Shapes::ShapeRef.new(shape: VectorBucketArn, required: true, location_name: "vectorBucketArn"))
@@ -661,6 +700,21 @@ module Aws::S3Vectors
         o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
       end)
 
+      api.add_operation(:get_vector_bucket_logging, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "GetVectorBucketLogging"
+        o.http_method = "POST"
+        o.http_request_uri = "/GetVectorBucketLogging"
+        o.input = Shapes::ShapeRef.new(shape: GetVectorBucketLoggingInput)
+        o.output = Shapes::ShapeRef.new(shape: GetVectorBucketLoggingOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceUnavailableException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: RequestTimeoutException)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+      end)
+
       api.add_operation(:get_vector_bucket_policy, Seahorse::Model::Operation.new.tap do |o|
         o.name = "GetVectorBucketPolicy"
         o.http_method = "POST"
@@ -784,6 +838,22 @@ module Aws::S3Vectors
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: RequestTimeoutException)
+        o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
+      end)
+
+      api.add_operation(:put_vector_bucket_logging, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "PutVectorBucketLogging"
+        o.http_method = "POST"
+        o.http_request_uri = "/PutVectorBucketLogging"
+        o.input = Shapes::ShapeRef.new(shape: PutVectorBucketLoggingInput)
+        o.output = Shapes::ShapeRef.new(shape: PutVectorBucketLoggingOutput)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceUnavailableException)
+        o.errors << Shapes::ShapeRef.new(shape: TooManyRequestsException)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o.errors << Shapes::ShapeRef.new(shape: RequestTimeoutException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
         o.errors << Shapes::ShapeRef.new(shape: NotFoundException)
       end)
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.102.0 (2026-12-10)
+------------------
+
+* Feature - Amazon Inspector adds support for AWS Lambda package and code scanning for Node.js 26.x, and code scanning for Node.js 24.x.
+
 1.101.0 (2026-12-04)
 ------------------
 

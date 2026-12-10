@@ -328,6 +328,20 @@ module Aws::OpenSearchService
       SENSITIVE: []
     end
 
+    class CancelIngestionJobRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_job_id: ::String
+      SENSITIVE: []
+    end
+
+    class CancelIngestionJobResponse
+      attr_accessor ingestion_job_id: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_job_name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "COMPLETED" | "CANCELLING" | "CANCELLED" | "FAILED" | "CREATE_FAILED" | "CANCEL_FAILED")
+      SENSITIVE: []
+    end
+
     class CancelServiceSoftwareUpdateRequest
       attr_accessor domain_name: ::String
       SENSITIVE: []
@@ -618,6 +632,37 @@ module Aws::OpenSearchService
       SENSITIVE: []
     end
 
+    class CreateIngestionJobRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_job_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor failure_index_name: ::String
+      attr_accessor source: Types::IngestionJobSource
+      attr_accessor tag_list: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateIngestionJobResponse
+      attr_accessor ingestion_job_detail: Types::IngestionJobDetail
+      SENSITIVE: []
+    end
+
+    class CreateIngestionStreamRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_stream_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor failure_index_name: ::String
+      attr_accessor source: Types::IngestionStreamSource
+      attr_accessor role_arn: ::String
+      attr_accessor tag_list: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateIngestionStreamResponse
+      attr_accessor ingestion_stream_detail: Types::IngestionStreamDetail
+      SENSITIVE: []
+    end
+
     class CreateOutboundConnectionRequest
       attr_accessor local_domain_info: Types::DomainInformationContainer
       attr_accessor remote_domain_info: Types::DomainInformationContainer
@@ -768,6 +813,20 @@ module Aws::OpenSearchService
 
     class DeleteIndexResponse
       attr_accessor status: ("CREATED" | "UPDATED" | "DELETED")
+      SENSITIVE: []
+    end
+
+    class DeleteIngestionStreamRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_stream_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteIngestionStreamResponse
+      attr_accessor ingestion_stream_id: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_stream_name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "DELETING" | "DELETED" | "CREATE_FAILED" | "DELETE_FAILED")
       SENSITIVE: []
     end
 
@@ -1491,6 +1550,28 @@ module Aws::OpenSearchService
       SENSITIVE: []
     end
 
+    class GetIngestionJobRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_job_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetIngestionJobResponse
+      attr_accessor ingestion_job_detail: Types::IngestionJobDetail
+      SENSITIVE: []
+    end
+
+    class GetIngestionStreamRequest
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_stream_id: ::String
+      SENSITIVE: []
+    end
+
+    class GetIngestionStreamResponse
+      attr_accessor ingestion_stream_detail: Types::IngestionStreamDetail
+      SENSITIVE: []
+    end
+
     class GetMigrationRequest
       attr_accessor migration_id: ::String
       SENSITIVE: []
@@ -1621,6 +1702,115 @@ module Aws::OpenSearchService
     class InboundConnectionStatus
       attr_accessor status_code: ("PENDING_ACCEPTANCE" | "APPROVED" | "PROVISIONING" | "ACTIVE" | "REJECTING" | "REJECTED" | "DELETING" | "DELETED")
       attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class IngestionIssue
+      attr_accessor code: ("SOURCE_ACCESS_DENIED" | "SOURCE_RESOURCE_NOT_FOUND" | "DESTINATION_ACCESS_DENIED" | "DESTINATION_RESOURCE_NOT_FOUND" | "INTERNAL_SERVER_ERROR")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class IngestionJobDetail
+      attr_accessor ingestion_job_id: ::String
+      attr_accessor arn: ::String
+      attr_accessor domain_arn: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_job_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor failure_index_name: ::String
+      attr_accessor source: Types::IngestionJobSource
+      attr_accessor status: ("CREATING" | "ACTIVE" | "COMPLETED" | "CANCELLING" | "CANCELLED" | "FAILED" | "CREATE_FAILED" | "CANCEL_FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor state: ("STARTING" | "SCANNING" | "INGESTION_IN_PROGRESS" | "INGESTION_COMPLETE" | "STOPPED" | "FAILED")
+      attr_accessor statistics: Types::IngestionStatistics
+      attr_accessor failure_reasons: ::Array[Types::IngestionIssue]
+      attr_accessor active_alerts: ::Array[Types::IngestionIssue]
+      SENSITIVE: []
+    end
+
+    class IngestionJobS3Source
+      attr_accessor bucket: ::String
+      attr_accessor bucket_owner_account_id: ::String
+      attr_accessor key_prefix: ::String
+      SENSITIVE: []
+    end
+
+    class IngestionJobSource
+      attr_accessor s3: Types::IngestionJobS3Source
+      SENSITIVE: []
+    end
+
+    class IngestionJobSummary
+      attr_accessor ingestion_job_id: ::String
+      attr_accessor arn: ::String
+      attr_accessor ingestion_job_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "COMPLETED" | "CANCELLING" | "CANCELLED" | "FAILED" | "CREATE_FAILED" | "CANCEL_FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class IngestionS3Statistics
+      attr_accessor objects_discovered: ::Integer
+      attr_accessor objects_ingested: ::Integer
+      attr_accessor objects_failed: ::Integer
+      SENSITIVE: []
+    end
+
+    class IngestionStatistics
+      attr_accessor s3: Types::IngestionS3Statistics
+      SENSITIVE: []
+    end
+
+    class IngestionStreamBucketConfig
+      attr_accessor bucket: ::String
+      attr_accessor bucket_owner_account_id: ::String
+      attr_accessor initial_scan: ("ENABLED" | "DISABLED")
+      SENSITIVE: []
+    end
+
+    class IngestionStreamDetail
+      attr_accessor ingestion_stream_id: ::String
+      attr_accessor arn: ::String
+      attr_accessor domain_arn: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor ingestion_stream_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor failure_index_name: ::String
+      attr_accessor source: Types::IngestionStreamSource
+      attr_accessor role_arn: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "DELETING" | "DELETED" | "CREATE_FAILED" | "DELETE_FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor state: ("STARTING" | "SCANNING" | "INGESTION_IN_PROGRESS" | "INGESTION_COMPLETE" | "STOPPED" | "FAILED")
+      attr_accessor statistics: Types::IngestionStatistics
+      attr_accessor failure_reasons: ::Array[Types::IngestionIssue]
+      attr_accessor active_alerts: ::Array[Types::IngestionIssue]
+      SENSITIVE: []
+    end
+
+    class IngestionStreamS3Source
+      attr_accessor sqs_arn: ::String
+      attr_accessor buckets: ::Array[Types::IngestionStreamBucketConfig]
+      SENSITIVE: []
+    end
+
+    class IngestionStreamSource
+      attr_accessor s3: Types::IngestionStreamS3Source
+      SENSITIVE: []
+    end
+
+    class IngestionStreamSummary
+      attr_accessor ingestion_stream_id: ::String
+      attr_accessor arn: ::String
+      attr_accessor ingestion_stream_name: ::String
+      attr_accessor index_name: ::String
+      attr_accessor status: ("CREATING" | "ACTIVE" | "DELETING" | "DELETED" | "CREATE_FAILED" | "DELETE_FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -1821,6 +2011,32 @@ module Aws::OpenSearchService
 
     class ListDomainsForPackageResponse
       attr_accessor domain_package_details_list: ::Array[Types::DomainPackageDetails]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIngestionJobsRequest
+      attr_accessor domain_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIngestionJobsResponse
+      attr_accessor ingestion_job_summaries: ::Array[Types::IngestionJobSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIngestionStreamsRequest
+      attr_accessor domain_name: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListIngestionStreamsResponse
+      attr_accessor ingestion_stream_summaries: ::Array[Types::IngestionStreamSummary]
       attr_accessor next_token: ::String
       SENSITIVE: []
     end

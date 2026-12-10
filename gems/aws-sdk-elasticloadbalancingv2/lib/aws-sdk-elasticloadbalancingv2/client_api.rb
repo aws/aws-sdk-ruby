@@ -285,6 +285,11 @@ module Aws::ElasticLoadBalancingV2
     QueryStringConditionConfig = Shapes::StructureShape.new(name: 'QueryStringConditionConfig')
     QueryStringKeyValuePair = Shapes::StructureShape.new(name: 'QueryStringKeyValuePair')
     QueryStringKeyValuePairList = Shapes::ListShape.new(name: 'QueryStringKeyValuePairList')
+    QuicCidEncryption = Shapes::StructureShape.new(name: 'QuicCidEncryption')
+    QuicCidEncryptionEnabled = Shapes::BooleanShape.new(name: 'QuicCidEncryptionEnabled')
+    QuicCidEncryptionSecretArn = Shapes::StringShape.new(name: 'QuicCidEncryptionSecretArn')
+    QuicCidEncryptionSecretReasonEnum = Shapes::StringShape.new(name: 'QuicCidEncryptionSecretReasonEnum')
+    QuicCidEncryptionSecretStatusEnum = Shapes::StringShape.new(name: 'QuicCidEncryptionSecretStatusEnum')
     QuicServerId = Shapes::StringShape.new(name: 'QuicServerId')
     RedirectActionConfig = Shapes::StructureShape.new(name: 'RedirectActionConfig')
     RedirectActionHost = Shapes::StringShape.new(name: 'RedirectActionHost')
@@ -620,6 +625,7 @@ module Aws::ElasticLoadBalancingV2
     CreateTargetGroupInput.add_member(:tags, Shapes::ShapeRef.new(shape: TagList, location_name: "Tags"))
     CreateTargetGroupInput.add_member(:ip_address_type, Shapes::ShapeRef.new(shape: TargetGroupIpAddressTypeEnum, location_name: "IpAddressType"))
     CreateTargetGroupInput.add_member(:target_control_port, Shapes::ShapeRef.new(shape: TargetControlPort, location_name: "TargetControlPort"))
+    CreateTargetGroupInput.add_member(:quic_cid_encryption_enabled, Shapes::ShapeRef.new(shape: QuicCidEncryptionEnabled, location_name: "QuicCidEncryptionEnabled"))
     CreateTargetGroupInput.struct_class = Types::CreateTargetGroupInput
 
     CreateTargetGroupOutput.add_member(:target_groups, Shapes::ShapeRef.new(shape: TargetGroups, location_name: "TargetGroups"))
@@ -1110,6 +1116,11 @@ module Aws::ElasticLoadBalancingV2
 
     QueryStringKeyValuePairList.member = Shapes::ShapeRef.new(shape: QueryStringKeyValuePair)
 
+    QuicCidEncryption.add_member(:secret_arn, Shapes::ShapeRef.new(shape: QuicCidEncryptionSecretArn, location_name: "SecretArn"))
+    QuicCidEncryption.add_member(:secret_status, Shapes::ShapeRef.new(shape: QuicCidEncryptionSecretStatusEnum, location_name: "SecretStatus"))
+    QuicCidEncryption.add_member(:reason, Shapes::ShapeRef.new(shape: QuicCidEncryptionSecretReasonEnum, location_name: "Reason"))
+    QuicCidEncryption.struct_class = Types::QuicCidEncryption
+
     RedirectActionConfig.add_member(:protocol, Shapes::ShapeRef.new(shape: RedirectActionProtocol, location_name: "Protocol"))
     RedirectActionConfig.add_member(:port, Shapes::ShapeRef.new(shape: RedirectActionPort, location_name: "Port"))
     RedirectActionConfig.add_member(:host, Shapes::ShapeRef.new(shape: RedirectActionHost, location_name: "Host"))
@@ -1320,6 +1331,7 @@ module Aws::ElasticLoadBalancingV2
     TargetGroup.add_member(:protocol_version, Shapes::ShapeRef.new(shape: ProtocolVersion, location_name: "ProtocolVersion"))
     TargetGroup.add_member(:ip_address_type, Shapes::ShapeRef.new(shape: TargetGroupIpAddressTypeEnum, location_name: "IpAddressType"))
     TargetGroup.add_member(:target_control_port, Shapes::ShapeRef.new(shape: TargetControlPort, location_name: "TargetControlPort"))
+    TargetGroup.add_member(:quic_cid_encryption, Shapes::ShapeRef.new(shape: QuicCidEncryption, location_name: "QuicCidEncryption"))
     TargetGroup.struct_class = Types::TargetGroup
 
     TargetGroupArns.member = Shapes::ShapeRef.new(shape: TargetGroupArn)

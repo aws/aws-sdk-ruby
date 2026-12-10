@@ -23,7 +23,7 @@ Aws::Plugins::GlobalConfiguration.add_identifier(:endusermessaging)
 # structure.
 #
 #     end_user_messaging = Aws::EndUserMessaging::Client.new
-#     resp = end_user_messaging.create_brand_profile(params)
+#     resp = end_user_messaging.create_agreement_acceptance(params)
 #
 # See {Client} for more information.
 #
@@ -55,7 +55,7 @@ module Aws::EndUserMessaging
   autoload :EndpointProvider, 'aws-sdk-endusermessaging/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-endusermessaging/endpoints'
 
-  GEM_VERSION = '1.13.0'
+  GEM_VERSION = '1.14.0'
 
 end
 

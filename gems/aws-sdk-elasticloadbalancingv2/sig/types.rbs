@@ -224,6 +224,7 @@ module Aws::ElasticLoadBalancingV2
       attr_accessor tags: ::Array[Types::Tag]
       attr_accessor ip_address_type: ("ipv4" | "ipv6")
       attr_accessor target_control_port: ::Integer
+      attr_accessor quic_cid_encryption_enabled: bool
       SENSITIVE: []
     end
 
@@ -892,6 +893,13 @@ module Aws::ElasticLoadBalancingV2
       SENSITIVE: []
     end
 
+    class QuicCidEncryption
+      attr_accessor secret_arn: ::String
+      attr_accessor secret_status: ("active" | "impaired")
+      attr_accessor reason: ("Secret.AccessDenied" | "Secret.Deleted")
+      SENSITIVE: []
+    end
+
     class RedirectActionConfig
       attr_accessor protocol: ::String
       attr_accessor port: ::String
@@ -1122,6 +1130,7 @@ module Aws::ElasticLoadBalancingV2
       attr_accessor protocol_version: ::String
       attr_accessor ip_address_type: ("ipv4" | "ipv6")
       attr_accessor target_control_port: ::Integer
+      attr_accessor quic_cid_encryption: Types::QuicCidEncryption
       SENSITIVE: []
     end
 

@@ -1116,7 +1116,7 @@ module Aws::MarketplaceDiscovery
     #   resp.categories[0].category_id #=> String
     #   resp.categories[0].display_name #=> String
     #   resp.fulfillment_option_summaries #=> Array
-    #   resp.fulfillment_option_summaries[0].fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_option_summaries[0].fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_option_summaries[0].display_name #=> String
     #   resp.highlights #=> Array
     #   resp.highlights[0] #=> String
@@ -1199,8 +1199,10 @@ module Aws::MarketplaceDiscovery
     #   * {Types::GetOfferOutput#associated_entities #associated_entities} => Array&lt;Types::OfferAssociatedEntity&gt;
     #   * {Types::GetOfferOutput#agreement_proposal_id #agreement_proposal_id} => String
     #   * {Types::GetOfferOutput#replacement_agreement_id #replacement_agreement_id} => String
+    #   * {Types::GetOfferOutput#amendment_agreement_id #amendment_agreement_id} => String
     #   * {Types::GetOfferOutput#pricing_model #pricing_model} => Types::PricingModel
     #   * {Types::GetOfferOutput#badges #badges} => Array&lt;Types::PurchaseOptionBadge&gt;
+    #   * {Types::GetOfferOutput#seller_compliance_documents #seller_compliance_documents} => Hash&lt;String,Array&lt;Types::SellerComplianceDocument&gt;&gt;
     #
     #
     # @example Example: Invoke GetOffer for Contract Pricing offer
@@ -1253,6 +1255,77 @@ module Aws::MarketplaceDiscovery
     #       pricing_model_type: "CONTRACT", 
     #     }, 
     #     replacement_agreement_id: "agmt-sampleId", 
+    #     seller_compliance_documents: {
+    #       "IN" => [
+    #         {
+    #           value: "https://awsmp-compliance.s3.amazonaws.com/seller-sampleContractId/in-trc.pdf", 
+    #           content_type: "LINK", 
+    #           display_name: "Tax Residency Certificate", 
+    #           document_type: "IN_TAX_RESIDENCY_CERTIFICATE", 
+    #         }, 
+    #         {
+    #           value: "https://awsmp-compliance.s3.amazonaws.com/seller-sampleContractId/in-npe.pdf", 
+    #           content_type: "LINK", 
+    #           document_type: "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION", 
+    #         }, 
+    #       ], 
+    #     }, 
+    #     seller_of_record: {
+    #       display_name: "sample contract seller", 
+    #       seller_profile_id: "seller-sampleContractId", 
+    #     }, 
+    #   }
+    #
+    # @example Example: Invoke GetOffer for an amendment offer
+    #
+    #   resp = client.get_offer({
+    #     locale: "en-US", 
+    #     offer_id: "offer-sampleContractId", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     agreement_proposal_id: "at-sampleToken", 
+    #     amendment_agreement_id: "agmt-sampleId", 
+    #     associated_entities: [
+    #       {
+    #         offer_set: {
+    #           offer_set_id: "offerset-sampleId", 
+    #           seller_of_record: {
+    #             display_name: "sample contract seller", 
+    #             seller_profile_id: "seller-sampleContractId", 
+    #           }, 
+    #         }, 
+    #         product: {
+    #           manufacturer: {
+    #             display_name: "sample contract seller", 
+    #             seller_profile_id: "seller-sampleContractId", 
+    #           }, 
+    #           product_id: "prod-sampleContractId", 
+    #           product_name: "sample contract product", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #     available_from_time: Time.parse("2023-01-01T00:00:00.000Z"), 
+    #     badges: [
+    #       {
+    #         badge_type: "PRIVATE_PRICING", 
+    #         display_name: "Private Pricing", 
+    #       }, 
+    #       {
+    #         badge_type: "AMENDMENT", 
+    #         display_name: "Amendment", 
+    #       }, 
+    #     ], 
+    #     catalog: "AWSMarketplace", 
+    #     expiration_time: Time.parse("2023-10-08T21:40:43.644Z"), 
+    #     locale: "en-US", 
+    #     offer_id: "offer-sampleContractId", 
+    #     offer_name: "sample contract offer", 
+    #     pricing_model: {
+    #       display_name: "Contract", 
+    #       pricing_model_type: "CONTRACT", 
+    #     }, 
     #     seller_of_record: {
     #       display_name: "sample contract seller", 
     #       seller_profile_id: "seller-sampleContractId", 
@@ -1410,11 +1483,18 @@ module Aws::MarketplaceDiscovery
     #   resp.associated_entities[0].offer_set.seller_of_record.display_name #=> String
     #   resp.agreement_proposal_id #=> String
     #   resp.replacement_agreement_id #=> String
+    #   resp.amendment_agreement_id #=> String
     #   resp.pricing_model.pricing_model_type #=> String, one of "USAGE", "CONTRACT", "BYOL", "FREE"
     #   resp.pricing_model.display_name #=> String
     #   resp.badges #=> Array
     #   resp.badges[0].display_name #=> String
-    #   resp.badges[0].badge_type #=> String, one of "PRIVATE_PRICING", "FUTURE_DATED", "REPLACEMENT_OFFER", "AUTO_RENEW"
+    #   resp.badges[0].badge_type #=> String, one of "PRIVATE_PRICING", "FUTURE_DATED", "REPLACEMENT_OFFER", "AUTO_RENEW", "AMENDMENT"
+    #   resp.seller_compliance_documents #=> Hash
+    #   resp.seller_compliance_documents["CountryCode"] #=> Array
+    #   resp.seller_compliance_documents["CountryCode"][0].content_type #=> String, one of "EMAIL", "PHONE_NUMBER", "LINK", "OTHER"
+    #   resp.seller_compliance_documents["CountryCode"][0].value #=> String
+    #   resp.seller_compliance_documents["CountryCode"][0].display_name #=> String
+    #   resp.seller_compliance_documents["CountryCode"][0].document_type #=> String, one of "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION", "IN_TAX_RESIDENCY_CERTIFICATE", "IN_FORM_41"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetOffer AWS API Documentation
     #
@@ -1631,7 +1711,7 @@ module Aws::MarketplaceDiscovery
     #   resp.seller_of_record.display_name #=> String
     #   resp.badges #=> Array
     #   resp.badges[0].display_name #=> String
-    #   resp.badges[0].badge_type #=> String, one of "PRIVATE_PRICING", "FUTURE_DATED", "REPLACEMENT_OFFER", "AUTO_RENEW"
+    #   resp.badges[0].badge_type #=> String, one of "PRIVATE_PRICING", "FUTURE_DATED", "REPLACEMENT_OFFER", "AUTO_RENEW", "AMENDMENT"
     #   resp.associated_entities #=> Array
     #   resp.associated_entities[0].product.product_id #=> String
     #   resp.associated_entities[0].product.product_name #=> String
@@ -2114,6 +2194,35 @@ module Aws::MarketplaceDiscovery
     #           currency_code: "USD", 
     #           id: "term-variable-001", 
     #           max_total_charge_amount: "10000.00", 
+    #           payment_request_approval_strategies: [
+    #             "AUTO_APPROVE_ON_EXPIRATION", 
+    #             "WAIT_FOR_APPROVAL", 
+    #           ], 
+    #         }, 
+    #       }, 
+    #     ], 
+    #   }
+    #
+    # @example Example: GetOfferTerms for variable payment with payment requests approved on creation
+    #
+    #   resp = client.get_offer_terms({
+    #     locale: "en-US", 
+    #     offer_id: "offer-sampleVariableAutoApproveId", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     locale: "en-US", 
+    #     offer_terms: [
+    #       {
+    #         variable_payment_term: {
+    #           type: "VariablePaymentTerm", 
+    #           currency_code: "USD", 
+    #           id: "term-variable-002", 
+    #           max_total_charge_amount: "10000.00", 
+    #           payment_request_approval_strategies: [
+    #             "AUTO_APPROVE_ON_CREATION", 
+    #           ], 
     #         }, 
     #       }, 
     #     ], 
@@ -2411,6 +2520,8 @@ module Aws::MarketplaceDiscovery
     #   resp.offer_terms[0].variable_payment_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
     #   resp.offer_terms[0].variable_payment_term.currency_code #=> String
     #   resp.offer_terms[0].variable_payment_term.max_total_charge_amount #=> String
+    #   resp.offer_terms[0].variable_payment_term.payment_request_approval_strategies #=> Array
+    #   resp.offer_terms[0].variable_payment_term.payment_request_approval_strategies[0] #=> String, one of "AUTO_APPROVE_ON_CREATION", "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL"
     #   resp.offer_terms[0].net_payment_term.id #=> String
     #   resp.offer_terms[0].net_payment_term.type #=> String, one of "ByolPricingTerm", "ConfigurableUpfrontPricingTerm", "FixedUpfrontPricingTerm", "UsageBasedPricingTerm", "FreeTrialPricingTerm", "LegalTerm", "PaymentScheduleTerm", "RecurringPaymentTerm", "RenewalTerm", "SupportTerm", "ValidityTerm", "VariablePaymentTerm", "NetPaymentTerm"
     #   resp.offer_terms[0].net_payment_term.payment_due_period #=> String
@@ -2830,7 +2941,7 @@ module Aws::MarketplaceDiscovery
     #   resp.long_description #=> String
     #   resp.logo_thumbnail_url #=> String
     #   resp.fulfillment_option_summaries #=> Array
-    #   resp.fulfillment_option_summaries[0].fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_option_summaries[0].fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_option_summaries[0].display_name #=> String
     #   resp.categories #=> Array
     #   resp.categories[0].category_id #=> String
@@ -3322,6 +3433,29 @@ module Aws::MarketplaceDiscovery
     #     locale: "en-US", 
     #   }
     #
+    # @example Example: List ECR Public Fulfillment Options
+    #
+    #   resp = client.list_fulfillment_options({
+    #     locale: "en-US", 
+    #     product_id: "prod-sampleEcrPublicId", 
+    #   })
+    #
+    #   resp.to_h outputs the following:
+    #   {
+    #     fulfillment_options: [
+    #       {
+    #         ecr_public_fulfillment_option: {
+    #           fulfillment_option_display_name: "ECR Public", 
+    #           fulfillment_option_id: "fo-sampleEcrPublicId", 
+    #           fulfillment_option_type: "ECR_PUBLIC", 
+    #           fulfillment_url: "https://gallery.ecr.aws/", 
+    #           usage_instructions: "Pull the image from the Amazon ECR Public Gallery.", 
+    #         }, 
+    #       }, 
+    #     ], 
+    #     locale: "en-US", 
+    #   }
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_fulfillment_options({
@@ -3338,7 +3472,7 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].amazon_machine_image_fulfillment_option.fulfillment_option_id #=> String
     #   resp.fulfillment_options[0].amazon_machine_image_fulfillment_option.fulfillment_option_name #=> String
     #   resp.fulfillment_options[0].amazon_machine_image_fulfillment_option.fulfillment_option_version #=> String
-    #   resp.fulfillment_options[0].amazon_machine_image_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].amazon_machine_image_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].amazon_machine_image_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].amazon_machine_image_fulfillment_option.operating_systems #=> Array
     #   resp.fulfillment_options[0].amazon_machine_image_fulfillment_option.operating_systems[0].operating_system_family_name #=> String
@@ -3362,7 +3496,7 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].amazon_machine_image_fulfillment_option.ebs_volume.iops #=> Integer
     #   resp.fulfillment_options[0].amazon_machine_image_fulfillment_option.short_description #=> String
     #   resp.fulfillment_options[0].api_fulfillment_option.fulfillment_option_id #=> String
-    #   resp.fulfillment_options[0].api_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].api_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].api_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].api_fulfillment_option.usage_instructions #=> String
     #   resp.fulfillment_options[0].api_fulfillment_option.aws_supported_services #=> Array
@@ -3371,7 +3505,7 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].api_fulfillment_option.aws_supported_services[0].description #=> String
     #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.fulfillment_option_id #=> String
     #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.fulfillment_option_name #=> String
-    #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.fulfillment_option_version #=> String
     #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.release_notes #=> String
@@ -3383,7 +3517,7 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].cloud_formation_fulfillment_option.long_description #=> String
     #   resp.fulfillment_options[0].container_fulfillment_option.fulfillment_option_id #=> String
     #   resp.fulfillment_options[0].container_fulfillment_option.fulfillment_option_name #=> String
-    #   resp.fulfillment_options[0].container_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].container_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].container_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].container_fulfillment_option.fulfillment_option_version #=> String
     #   resp.fulfillment_options[0].container_fulfillment_option.operating_systems #=> Array
@@ -3397,7 +3531,7 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].container_fulfillment_option.usage_instructions #=> String
     #   resp.fulfillment_options[0].helm_fulfillment_option.fulfillment_option_id #=> String
     #   resp.fulfillment_options[0].helm_fulfillment_option.fulfillment_option_name #=> String
-    #   resp.fulfillment_options[0].helm_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].helm_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].helm_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].helm_fulfillment_option.fulfillment_option_version #=> String
     #   resp.fulfillment_options[0].helm_fulfillment_option.operating_systems #=> Array
@@ -3411,7 +3545,7 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].helm_fulfillment_option.usage_instructions #=> String
     #   resp.fulfillment_options[0].eks_add_on_fulfillment_option.fulfillment_option_id #=> String
     #   resp.fulfillment_options[0].eks_add_on_fulfillment_option.fulfillment_option_name #=> String
-    #   resp.fulfillment_options[0].eks_add_on_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].eks_add_on_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].eks_add_on_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].eks_add_on_fulfillment_option.fulfillment_option_version #=> String
     #   resp.fulfillment_options[0].eks_add_on_fulfillment_option.operating_systems #=> Array
@@ -3425,7 +3559,7 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].eks_add_on_fulfillment_option.aws_supported_services[0].description #=> String
     #   resp.fulfillment_options[0].ec2_image_builder_component_fulfillment_option.fulfillment_option_id #=> String
     #   resp.fulfillment_options[0].ec2_image_builder_component_fulfillment_option.fulfillment_option_name #=> String
-    #   resp.fulfillment_options[0].ec2_image_builder_component_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].ec2_image_builder_component_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].ec2_image_builder_component_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].ec2_image_builder_component_fulfillment_option.fulfillment_option_version #=> String
     #   resp.fulfillment_options[0].ec2_image_builder_component_fulfillment_option.operating_systems #=> Array
@@ -3438,7 +3572,7 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].ec2_image_builder_component_fulfillment_option.release_notes #=> String
     #   resp.fulfillment_options[0].ec2_image_builder_component_fulfillment_option.usage_instructions #=> String
     #   resp.fulfillment_options[0].data_exchange_fulfillment_option.fulfillment_option_id #=> String
-    #   resp.fulfillment_options[0].data_exchange_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].data_exchange_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].data_exchange_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].data_exchange_fulfillment_option.data_artifacts #=> Array
     #   resp.fulfillment_options[0].data_exchange_fulfillment_option.data_artifacts[0].description #=> String
@@ -3446,10 +3580,10 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].data_exchange_fulfillment_option.data_artifacts[0].resource_type #=> String
     #   resp.fulfillment_options[0].data_exchange_fulfillment_option.data_artifacts[0].data_classification #=> String
     #   resp.fulfillment_options[0].professional_services_fulfillment_option.fulfillment_option_id #=> String
-    #   resp.fulfillment_options[0].professional_services_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].professional_services_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].professional_services_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].saas_fulfillment_option.fulfillment_option_id #=> String
-    #   resp.fulfillment_options[0].saas_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].saas_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].saas_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].saas_fulfillment_option.fulfillment_url #=> String
     #   resp.fulfillment_options[0].saas_fulfillment_option.usage_instructions #=> String
@@ -3463,7 +3597,7 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].saas_fulfillment_option.deployment_templates[0].cloud_formation_deployment_template.template_url #=> String
     #   resp.fulfillment_options[0].saas_fulfillment_option.deployment_templates[0].cloud_formation_deployment_template.iam_policy #=> String
     #   resp.fulfillment_options[0].sage_maker_algorithm_fulfillment_option.fulfillment_option_id #=> String
-    #   resp.fulfillment_options[0].sage_maker_algorithm_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].sage_maker_algorithm_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].sage_maker_algorithm_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].sage_maker_algorithm_fulfillment_option.fulfillment_option_version #=> String
     #   resp.fulfillment_options[0].sage_maker_algorithm_fulfillment_option.release_notes #=> String
@@ -3472,7 +3606,7 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].sage_maker_algorithm_fulfillment_option.recommendation.recommended_realtime_inference_instance_type #=> String
     #   resp.fulfillment_options[0].sage_maker_algorithm_fulfillment_option.recommendation.recommended_training_instance_type #=> String
     #   resp.fulfillment_options[0].sage_maker_model_fulfillment_option.fulfillment_option_id #=> String
-    #   resp.fulfillment_options[0].sage_maker_model_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.fulfillment_options[0].sage_maker_model_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.fulfillment_options[0].sage_maker_model_fulfillment_option.fulfillment_option_display_name #=> String
     #   resp.fulfillment_options[0].sage_maker_model_fulfillment_option.fulfillment_option_version #=> String
     #   resp.fulfillment_options[0].sage_maker_model_fulfillment_option.release_notes #=> String
@@ -3483,6 +3617,26 @@ module Aws::MarketplaceDiscovery
     #   resp.fulfillment_options[0].sage_maker_model_fulfillment_option.supported_content_types[0] #=> String
     #   resp.fulfillment_options[0].sage_maker_model_fulfillment_option.supported_response_mime_types #=> Array
     #   resp.fulfillment_options[0].sage_maker_model_fulfillment_option.supported_response_mime_types[0] #=> String
+    #   resp.fulfillment_options[0].rtb_module_fulfillment_option.fulfillment_option_id #=> String
+    #   resp.fulfillment_options[0].rtb_module_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
+    #   resp.fulfillment_options[0].rtb_module_fulfillment_option.fulfillment_option_display_name #=> String
+    #   resp.fulfillment_options[0].rtb_module_fulfillment_option.usage_instructions #=> String
+    #   resp.fulfillment_options[0].rtb_module_fulfillment_option.fulfillment_url #=> String
+    #   resp.fulfillment_options[0].ecr_public_fulfillment_option.fulfillment_option_id #=> String
+    #   resp.fulfillment_options[0].ecr_public_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
+    #   resp.fulfillment_options[0].ecr_public_fulfillment_option.fulfillment_option_display_name #=> String
+    #   resp.fulfillment_options[0].ecr_public_fulfillment_option.usage_instructions #=> String
+    #   resp.fulfillment_options[0].ecr_public_fulfillment_option.fulfillment_url #=> String
+    #   resp.fulfillment_options[0].data_as_a_service_fulfillment_option.fulfillment_option_id #=> String
+    #   resp.fulfillment_options[0].data_as_a_service_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
+    #   resp.fulfillment_options[0].data_as_a_service_fulfillment_option.fulfillment_option_display_name #=> String
+    #   resp.fulfillment_options[0].data_as_a_service_fulfillment_option.usage_instructions #=> String
+    #   resp.fulfillment_options[0].data_as_a_service_fulfillment_option.fulfillment_url #=> String
+    #   resp.fulfillment_options[0].aws_vpc_sse_connect_fulfillment_option.fulfillment_option_id #=> String
+    #   resp.fulfillment_options[0].aws_vpc_sse_connect_fulfillment_option.fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
+    #   resp.fulfillment_options[0].aws_vpc_sse_connect_fulfillment_option.fulfillment_option_display_name #=> String
+    #   resp.fulfillment_options[0].aws_vpc_sse_connect_fulfillment_option.usage_instructions #=> String
+    #   resp.fulfillment_options[0].aws_vpc_sse_connect_fulfillment_option.fulfillment_url #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/ListFulfillmentOptions AWS API Documentation
@@ -3497,6 +3651,13 @@ module Aws::MarketplaceDiscovery
     # Retrieves the requested attributes for a listing, including case
     # studies and trust center information. The operation returns results in
     # pages. Use `nextToken` to retrieve the next page.
+    #
+    # **Do not depend on the order of attribute types in the response.** The
+    # order does not follow the order of the values in `attributeTypes`. The
+    # service does not guarantee any order between attribute types, and the
+    # order can change without notice. You should identify each entry by the
+    # attribute type it contains instead of relying on its position in the
+    # list.
     #
     # @option params [String] :locale
     #   The preferred locale for response content, as a Best Current Practice
@@ -3543,6 +3704,9 @@ module Aws::MarketplaceDiscovery
     #   TRUST\_CENTER\_UPDATE
     #
     #   : Trust center updates associated with the listing.
+    #
+    #   The order of these values does not control the order of attribute
+    #   types in the response.
     #
     # @option params [Integer] :max_results
     #   The maximum number of attributes to return in each call. If you omit
@@ -4252,7 +4416,7 @@ module Aws::MarketplaceDiscovery
     #   resp.purchase_options[0].seller_of_record.display_name #=> String
     #   resp.purchase_options[0].badges #=> Array
     #   resp.purchase_options[0].badges[0].display_name #=> String
-    #   resp.purchase_options[0].badges[0].badge_type #=> String, one of "PRIVATE_PRICING", "FUTURE_DATED", "REPLACEMENT_OFFER", "AUTO_RENEW"
+    #   resp.purchase_options[0].badges[0].badge_type #=> String, one of "PRIVATE_PRICING", "FUTURE_DATED", "REPLACEMENT_OFFER", "AUTO_RENEW", "AMENDMENT"
     #   resp.purchase_options[0].associated_entities #=> Array
     #   resp.purchase_options[0].associated_entities[0].product.product_id #=> String
     #   resp.purchase_options[0].associated_entities[0].product.product_name #=> String
@@ -4298,7 +4462,66 @@ module Aws::MarketplaceDiscovery
     #
     # @option params [Array<String>] :facet_types
     #   The facet types to retrieve. If you omit this field or leave it empty,
-    #   the service returns all available facets.
+    #   the service returns all available facets. The values for each facet
+    #   type are as follows:
+    #
+    #   AVERAGE\_CUSTOMER\_RATING
+    #
+    #   : Average customer ratings. To filter by rating, use
+    #     `MIN_AVERAGE_CUSTOMER_RATING` and `MAX_AVERAGE_CUSTOMER_RATING`.
+    #
+    #   CATEGORY
+    #
+    #   : Category identifiers.
+    #
+    #   CERTIFICATES
+    #
+    #   : Certification identifiers, such as `ISO_27001` or `SOC2_TYPE_2`.
+    #
+    #   DEPLOYED\_ON\_AWS
+    #
+    #   : The single value `DEPLOYED_ON_AWS`, for listings whose products are
+    #     deployed on AWS infrastructure.
+    #
+    #   FULFILLMENT\_OPTION\_TYPE
+    #
+    #   : Fulfillment option types, such as `SAAS`, `AMAZON_MACHINE_IMAGE`, or
+    #     `CONTAINER`.
+    #
+    #   NUMBER\_OF\_PRODUCTS
+    #
+    #   : `SINGLE_PRODUCT` for single-product listings and `MULTI_PRODUCT` for
+    #     multi-product solutions.
+    #
+    #   PRICING\_MODEL
+    #
+    #   : Pricing models, such as `BYOL` or `USAGE`.
+    #
+    #   PRICING\_UNIT
+    #
+    #   : Pricing units, such as `USERS`, `HOSTS`, or `REQUESTS`.
+    #
+    #   PUBLISHER
+    #
+    #   : Publisher identifiers.
+    #
+    #   SELLER\_ENGAGEMENT
+    #
+    #   : `SellerEngagementType` values, such as `BUY_NOW` or
+    #     `REQUEST_FOR_DEMO`.
+    #
+    #   SPECIALIZATION
+    #
+    #   : Specialization identifiers.
+    #
+    #   SPECIALIZATION\_CATEGORY
+    #
+    #   : Specialization category identifiers.
+    #
+    #   TRUST\_CENTER
+    #
+    #   : The single value `HAS_TRUST_CENTER`, for listings that have a trust
+    #     center.
     #
     # @option params [String] :next_token
     #   If the service returns `nextToken`, more results are available. The
@@ -4938,7 +5161,7 @@ module Aws::MarketplaceDiscovery
     #   resp.listing_summaries[0].publisher.seller_profile_id #=> String
     #   resp.listing_summaries[0].publisher.display_name #=> String
     #   resp.listing_summaries[0].fulfillment_option_summaries #=> Array
-    #   resp.listing_summaries[0].fulfillment_option_summaries[0].fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL"
+    #   resp.listing_summaries[0].fulfillment_option_summaries[0].fulfillment_option_type #=> String, one of "AMAZON_MACHINE_IMAGE", "API", "CLOUDFORMATION_TEMPLATE", "CONTAINER", "HELM", "EKS_ADD_ON", "EC2_IMAGE_BUILDER_COMPONENT", "DATA_EXCHANGE", "PROFESSIONAL_SERVICES", "SAAS", "SAGEMAKER_ALGORITHM", "SAGEMAKER_MODEL", "RTB_MODULE", "ECR_PUBLIC", "DATA_AS_A_SERVICE", "AWS_VPC_SSE_CONNECT"
     #   resp.listing_summaries[0].fulfillment_option_summaries[0].display_name #=> String
     #   resp.listing_summaries[0].catalog #=> String
     #   resp.listing_summaries[0].short_description #=> String
@@ -5013,7 +5236,7 @@ module Aws::MarketplaceDiscovery
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-marketplacediscovery'
-      context[:gem_version] = '1.24.0'
+      context[:gem_version] = '1.25.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -123,6 +123,12 @@ module Aws::EC2
       data[:volume_initialization_rate]
     end
 
+    # Reserved for future use.
+    # @return [Types::VolumePlacementResponse]
+    def volume_placement
+      data[:volume_placement]
+    end
+
     # The Amazon Resource Name (ARN) of the volume.
     # @return [String]
     def volume_arn

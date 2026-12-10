@@ -6228,6 +6228,8 @@ module Aws::EC2
     #   resp.volumes[0].operator.principal #=> String
     #   resp.volumes[0].operator.hidden_by_default #=> Boolean
     #   resp.volumes[0].volume_initialization_rate #=> Integer
+    #   resp.volumes[0].volume_placement.group_id #=> String
+    #   resp.volumes[0].volume_placement.partition_number #=> Integer
     #   resp.volumes[0].volume_arn #=> String
     #   resp.volumes[0].owner_id #=> String
     #   resp.volumes[0].multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
@@ -9745,6 +9747,10 @@ module Aws::EC2
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
     #           ebs_card_index: 1,
+    #           volume_placement: {
+    #             group_id: "PlacementGroupId",
+    #             partition_number: 1,
+    #           },
     #         },
     #         no_device: "String",
     #         device_name: "String",
@@ -21147,6 +21153,9 @@ module Aws::EC2
     #
     #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
     #
+    # @option params [Types::VolumePlacement] :volume_placement
+    #   Reserved for future use.
+    #
     # @option params [Integer] :volume_initialization_rate
     #   Specifies the Amazon EBS Provisioned Rate for Volume Initialization
     #   (volume initialization rate), in MiB/s, at which to download the
@@ -21233,6 +21242,7 @@ module Aws::EC2
     #   * {Types::Volume#sse_type #sse_type} => String
     #   * {Types::Volume#operator #operator} => Types::OperatorResponse
     #   * {Types::Volume#volume_initialization_rate #volume_initialization_rate} => Integer
+    #   * {Types::Volume#volume_placement #volume_placement} => Types::VolumePlacementResponse
     #   * {Types::Volume#volume_arn #volume_arn} => String
     #   * {Types::Volume#owner_id #owner_id} => String
     #   * {Types::Volume#multi_availability_zone_configuration #multi_availability_zone_configuration} => Types::MultiAvailabilityZoneVolumeConfiguration
@@ -21396,6 +21406,10 @@ module Aws::EC2
     #     multi_attach_enabled: false,
     #     throughput: 1,
     #     client_token: "String",
+    #     volume_placement: {
+    #       group_id: "PlacementGroupId",
+    #       partition_number: 1,
+    #     },
     #     volume_initialization_rate: 1,
     #     operator: {
     #       principal: "String",
@@ -21431,6 +21445,8 @@ module Aws::EC2
     #   resp.operator.principal #=> String
     #   resp.operator.hidden_by_default #=> Boolean
     #   resp.volume_initialization_rate #=> Integer
+    #   resp.volume_placement.group_id #=> String
+    #   resp.volume_placement.partition_number #=> Integer
     #   resp.volume_arn #=> String
     #   resp.owner_id #=> String
     #   resp.multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
@@ -35140,6 +35156,8 @@ module Aws::EC2
     #   resp.block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.block_device_mappings[0].ebs.availability_zone_id #=> String
     #   resp.block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.block_device_mappings[0].ebs.volume_placement.group_id #=> String
+    #   resp.block_device_mappings[0].ebs.volume_placement.partition_number #=> Integer
     #   resp.block_device_mappings[0].no_device #=> String
     #   resp.block_device_mappings[0].device_name #=> String
     #   resp.block_device_mappings[0].virtual_name #=> String
@@ -35867,6 +35885,8 @@ module Aws::EC2
     #   resp.images[0].block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.images[0].block_device_mappings[0].ebs.availability_zone_id #=> String
     #   resp.images[0].block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.images[0].block_device_mappings[0].ebs.volume_placement.group_id #=> String
+    #   resp.images[0].block_device_mappings[0].ebs.volume_placement.partition_number #=> Integer
     #   resp.images[0].block_device_mappings[0].no_device #=> String
     #   resp.images[0].block_device_mappings[0].device_name #=> String
     #   resp.images[0].block_device_mappings[0].virtual_name #=> String
@@ -48423,6 +48443,8 @@ module Aws::EC2
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.availability_zone_id #=> String
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.volume_placement.group_id #=> String
+    #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].ebs.volume_placement.partition_number #=> Integer
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].no_device #=> String
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].device_name #=> String
     #   resp.spot_fleet_request_configs[0].spot_fleet_request_config.launch_specifications[0].block_device_mappings[0].virtual_name #=> String
@@ -48902,6 +48924,8 @@ module Aws::EC2
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.availability_zone_id #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_placement.group_id #=> String
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_placement.partition_number #=> Integer
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].no_device #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].device_name #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].virtual_name #=> String
@@ -53650,6 +53674,8 @@ module Aws::EC2
     #   resp.volumes[0].operator.principal #=> String
     #   resp.volumes[0].operator.hidden_by_default #=> Boolean
     #   resp.volumes[0].volume_initialization_rate #=> Integer
+    #   resp.volumes[0].volume_placement.group_id #=> String
+    #   resp.volumes[0].volume_placement.partition_number #=> Integer
     #   resp.volumes[0].volume_arn #=> String
     #   resp.volumes[0].owner_id #=> String
     #   resp.volumes[0].multi_availability_zone_configuration.configuration_type #=> String, one of "multi-az-1"
@@ -78530,6 +78556,10 @@ module Aws::EC2
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
     #           ebs_card_index: 1,
+    #           volume_placement: {
+    #             group_id: "PlacementGroupId",
+    #             partition_number: 1,
+    #           },
     #         },
     #         no_device: "String",
     #         device_name: "String",
@@ -80295,6 +80325,10 @@ module Aws::EC2
     #                 volume_initialization_rate: 1,
     #                 availability_zone_id: "String",
     #                 ebs_card_index: 1,
+    #                 volume_placement: {
+    #                   group_id: "PlacementGroupId",
+    #                   partition_number: 1,
+    #                 },
     #               },
     #               no_device: "String",
     #               device_name: "String",
@@ -80809,6 +80843,10 @@ module Aws::EC2
     #             volume_initialization_rate: 1,
     #             availability_zone_id: "String",
     #             ebs_card_index: 1,
+    #             volume_placement: {
+    #               group_id: "PlacementGroupId",
+    #               partition_number: 1,
+    #             },
     #           },
     #           no_device: "String",
     #           device_name: "String",
@@ -80947,6 +80985,8 @@ module Aws::EC2
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_initialization_rate #=> Integer
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.availability_zone_id #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.ebs_card_index #=> Integer
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_placement.group_id #=> String
+    #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].ebs.volume_placement.partition_number #=> Integer
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].no_device #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].device_name #=> String
     #   resp.spot_instance_requests[0].launch_specification.block_device_mappings[0].virtual_name #=> String
@@ -82580,6 +82620,10 @@ module Aws::EC2
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
     #           ebs_card_index: 1,
+    #           volume_placement: {
+    #             group_id: "PlacementGroupId",
+    #             partition_number: 1,
+    #           },
     #         },
     #         no_device: "String",
     #         device_name: "String",
@@ -85972,7 +86016,7 @@ module Aws::EC2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-ec2'
-      context[:gem_version] = '1.678.0'
+      context[:gem_version] = '1.679.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

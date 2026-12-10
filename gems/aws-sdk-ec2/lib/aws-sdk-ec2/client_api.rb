@@ -4512,6 +4512,8 @@ module Aws::EC2
     VolumeModification = Shapes::StructureShape.new(name: 'VolumeModification')
     VolumeModificationList = Shapes::ListShape.new(name: 'VolumeModificationList')
     VolumeModificationState = Shapes::StringShape.new(name: 'VolumeModificationState')
+    VolumePlacement = Shapes::StructureShape.new(name: 'VolumePlacement')
+    VolumePlacementResponse = Shapes::StructureShape.new(name: 'VolumePlacementResponse')
     VolumeRecycleBinInfo = Shapes::StructureShape.new(name: 'VolumeRecycleBinInfo')
     VolumeRecycleBinInfoList = Shapes::ListShape.new(name: 'VolumeRecycleBinInfoList')
     VolumeState = Shapes::StringShape.new(name: 'VolumeState')
@@ -8088,6 +8090,7 @@ module Aws::EC2
     CreateVolumeRequest.add_member(:multi_attach_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "MultiAttachEnabled"))
     CreateVolumeRequest.add_member(:throughput, Shapes::ShapeRef.new(shape: Integer, location_name: "Throughput"))
     CreateVolumeRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: String, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateVolumeRequest.add_member(:volume_placement, Shapes::ShapeRef.new(shape: VolumePlacement, location_name: "VolumePlacement"))
     CreateVolumeRequest.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "VolumeInitializationRate"))
     CreateVolumeRequest.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorRequest, location_name: "Operator"))
     CreateVolumeRequest.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfigurationRequest, location_name: "MultiAvailabilityZoneConfiguration"))
@@ -12062,6 +12065,7 @@ module Aws::EC2
     EbsBlockDevice.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "VolumeInitializationRate"))
     EbsBlockDevice.add_member(:availability_zone_id, Shapes::ShapeRef.new(shape: String, location_name: "AvailabilityZoneId"))
     EbsBlockDevice.add_member(:ebs_card_index, Shapes::ShapeRef.new(shape: Integer, location_name: "EbsCardIndex"))
+    EbsBlockDevice.add_member(:volume_placement, Shapes::ShapeRef.new(shape: VolumePlacement, location_name: "VolumePlacement"))
     EbsBlockDevice.struct_class = Types::EbsBlockDevice
 
     EbsBlockDeviceResponse.add_member(:encrypted, Shapes::ShapeRef.new(shape: Boolean, location_name: "encrypted"))
@@ -22166,6 +22170,7 @@ module Aws::EC2
     Volume.add_member(:sse_type, Shapes::ShapeRef.new(shape: SSEType, location_name: "sseType"))
     Volume.add_member(:operator, Shapes::ShapeRef.new(shape: OperatorResponse, location_name: "operator"))
     Volume.add_member(:volume_initialization_rate, Shapes::ShapeRef.new(shape: Integer, location_name: "volumeInitializationRate"))
+    Volume.add_member(:volume_placement, Shapes::ShapeRef.new(shape: VolumePlacementResponse, location_name: "volumePlacement"))
     Volume.add_member(:volume_arn, Shapes::ShapeRef.new(shape: String, location_name: "volumeArn"))
     Volume.add_member(:owner_id, Shapes::ShapeRef.new(shape: String, location_name: "ownerId"))
     Volume.add_member(:multi_availability_zone_configuration, Shapes::ShapeRef.new(shape: MultiAvailabilityZoneVolumeConfiguration, location_name: "multiAvailabilityZoneConfiguration"))
@@ -22239,6 +22244,14 @@ module Aws::EC2
     VolumeModification.struct_class = Types::VolumeModification
 
     VolumeModificationList.member = Shapes::ShapeRef.new(shape: VolumeModification, location_name: "item")
+
+    VolumePlacement.add_member(:group_id, Shapes::ShapeRef.new(shape: PlacementGroupId, location_name: "GroupId"))
+    VolumePlacement.add_member(:partition_number, Shapes::ShapeRef.new(shape: Integer, location_name: "PartitionNumber"))
+    VolumePlacement.struct_class = Types::VolumePlacement
+
+    VolumePlacementResponse.add_member(:group_id, Shapes::ShapeRef.new(shape: PlacementGroupId, location_name: "groupId"))
+    VolumePlacementResponse.add_member(:partition_number, Shapes::ShapeRef.new(shape: Integer, location_name: "partitionNumber"))
+    VolumePlacementResponse.struct_class = Types::VolumePlacementResponse
 
     VolumeRecycleBinInfo.add_member(:volume_id, Shapes::ShapeRef.new(shape: VolumeId, location_name: "volumeId"))
     VolumeRecycleBinInfo.add_member(:volume_type, Shapes::ShapeRef.new(shape: VolumeType, location_name: "volumeType"))

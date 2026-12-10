@@ -495,12 +495,12 @@ module Aws::Interconnect
     # The proposal contains the Environment and bandwidth that were chosen
     # on the partner's portal and cannot be modified.
     #
-    # Upon accepting the proposal a connection will be made between the AWS
-    # network as accessed via the selected Attach Point and the network
-    # previously selected network on the partner's portal.
+    # Upon accepting the proposal a connection will be made between the
+    # Amazon Web Services network as accessed via the selected AttachPoint
+    # and the network previously selected network on the partner's portal.
     #
     # @option params [required, Types::AttachPoint] :attach_point
-    #   The Attach Point to which the connection should be associated.
+    #   The AttachPoint to which the connection should be associated.
     #
     # @option params [required, String] :activation_key
     #   An Activation Key that was generated on a supported partner's portal.
@@ -611,8 +611,8 @@ module Aws::Interconnect
     # the other end of the connection should attach. You can see a list of
     # the available Environments by calling ListEnvironments
     #
-    # The Attach Point specifies where within the AWS Network your
-    # connection will logically connect.
+    # The AttachPoint specifies where within the Amazon Web Services Network
+    # your connection will logically connect.
     #
     # After a successful call to this method, the resulting Connection will
     # return an Activation Key which will need to be brought to the specific
@@ -627,7 +627,7 @@ module Aws::Interconnect
     #   The desired bandwidth of the requested Connection
     #
     # @option params [required, Types::AttachPoint] :attach_point
-    #   The Attach Point to which the connection should be associated."
+    #   The AttachPoint to which the connection should be associated.
     #
     # @option params [required, String] :environment_id
     #   The identifier of the Environment across which this Connection should
@@ -827,7 +827,8 @@ module Aws::Interconnect
     end
 
     # Describes the details of a connection proposal generated at a
-    # partner's portal.
+    # partner's portal. This proposal is delivered in the form of an
+    # Activation Key.
     #
     # @option params [required, String] :activation_key
     #   An Activation Key that was generated on a supported partner's portal.
@@ -1031,8 +1032,74 @@ module Aws::Interconnect
       req.send_request(options)
     end
 
-    # Lists all Attach Points the caller has access to that are valid for
-    # the specified Environment.
+    # Retrieves the status and results of a partner availability search
+    # started with StartPartnerAvailabilitySearch.
+    #
+    # Partners add results as they respond. While the search is still
+    # running, the response contains the results received so far.
+    #
+    # The search and its results remain available for 24 hours after the
+    # search starts.
+    #
+    # @option params [required, String] :search_identifier
+    #   The identifier of the search, as returned by
+    #   StartPartnerAvailabilitySearch.
+    #
+    # @return [Types::GetPartnerAvailabilitySearchResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetPartnerAvailabilitySearchResponse#metadata #metadata} => Types::PartnerAvailabilitySearchMetadata
+    #   * {Types::GetPartnerAvailabilitySearchResponse#results #results} => Array&lt;Types::PartnerAvailabilitySearchResult&gt;
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_partner_availability_search({
+    #     search_identifier: "SearchIdentifier", # required
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.metadata.id #=> String
+    #   resp.metadata.status #=> String, one of "PENDING", "PARTIAL", "COMPLETE", "FAILED"
+    #   resp.metadata.created_at #=> Time
+    #   resp.metadata.updated_at #=> Time
+    #   resp.metadata.address.street #=> String
+    #   resp.metadata.address.address_number #=> String
+    #   resp.metadata.address.locality #=> String
+    #   resp.metadata.address.region #=> String
+    #   resp.metadata.address.postal_code #=> String
+    #   resp.metadata.address.country #=> String
+    #   resp.results #=> Array
+    #   resp.results[0].partner_id #=> String
+    #   resp.results[0].partner_name #=> String
+    #   resp.results[0].canonical_address.street #=> String
+    #   resp.results[0].canonical_address.address_number #=> String
+    #   resp.results[0].canonical_address.locality #=> String
+    #   resp.results[0].canonical_address.region #=> String
+    #   resp.results[0].canonical_address.postal_code #=> String
+    #   resp.results[0].canonical_address.country #=> String
+    #   resp.results[0].available_bandwidths #=> Array
+    #   resp.results[0].available_bandwidths[0] #=> String
+    #   resp.results[0].status #=> String
+    #   resp.results[0].estimated_installation_time.min #=> Integer
+    #   resp.results[0].estimated_installation_time.max #=> Integer
+    #   resp.results[0].estimated_installation_time.unit #=> String, one of "CALENDAR_DAYS", "BUSINESS_DAYS", "WEEKS"
+    #   resp.results[0].port_types #=> Array
+    #   resp.results[0].port_types[0] #=> String
+    #   resp.results[0].sla #=> Float
+    #   resp.results[0].partner_portal #=> String
+    #   resp.results[0].more_information_uri #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/GetPartnerAvailabilitySearch AWS API Documentation
+    #
+    # @overload get_partner_availability_search(params = {})
+    # @param [Hash] params ({})
+    def get_partner_availability_search(params = {}, options = {})
+      req = build_request(:get_partner_availability_search, params)
+      req.send_request(options)
+    end
+
+    # Lists all AttachPoint options the caller has access to that are valid
+    # for the specified Environment.
     #
     # @option params [required, String] :environment_id
     #   The identifier of the Environment for which to list valid Attach
@@ -1288,8 +1355,11 @@ module Aws::Interconnect
       req.send_request(options)
     end
 
-    # Lists all of the environments that can produce connections that will
-    # land in the called AWS region.
+    # Provides the list of all Environment objects known to the service.
+    #
+    # When creating a Connection, the selected Environment is used to
+    # determine the partner and location the resulting connectivity provides
+    # access to.
     #
     # @option params [Integer] :max_results
     #   The max number of list results in a single paginated response.
@@ -1399,11 +1469,62 @@ module Aws::Interconnect
       req.send_request(options)
     end
 
-    # List all current tags on the specified resource. Currently this
-    # supports Connection resources.
+    # Lists the partner availability searches that you started in the last
+    # 24 hours. Each item is a summary that doesn't include the searched
+    # address. For more information about the address and the partner
+    # results, see GetPartnerAvailabilitySearch.
+    #
+    # We recommend using pagination to ensure that the operation returns
+    # quickly and successfully.
+    #
+    # @option params [Integer] :max_results
+    #   The max number of list results in a single paginated response. The
+    #   default is 100.
+    #
+    # @option params [String] :next_token
+    #   A pagination token from a previous paginated response indicating you
+    #   wish to get the next page of results.
+    #
+    # @return [Types::ListPartnerAvailabilitySearchesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListPartnerAvailabilitySearchesResponse#items #items} => Array&lt;Types::PartnerAvailabilitySearchSummary&gt;
+    #   * {Types::ListPartnerAvailabilitySearchesResponse#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_partner_availability_searches({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.items #=> Array
+    #   resp.items[0].id #=> String
+    #   resp.items[0].status #=> String, one of "PENDING", "PARTIAL", "COMPLETE", "FAILED"
+    #   resp.items[0].created_at #=> Time
+    #   resp.items[0].updated_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/ListPartnerAvailabilitySearches AWS API Documentation
+    #
+    # @overload list_partner_availability_searches(params = {})
+    # @param [Hash] params ({})
+    def list_partner_availability_searches(params = {}, options = {})
+      req = build_request(:list_partner_availability_searches, params)
+      req.send_request(options)
+    end
+
+    # List all current tags on the specified resource.
+    #
+    # Currently this only supports Connection resources.
     #
     # @option params [required, String] :arn
     #   The resource ARN for which to list tags.
+    #
+    #   Currently this must be an ARN for a Connection resource.
     #
     # @return [Types::ListTagsForResourceResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1444,10 +1565,82 @@ module Aws::Interconnect
       req.send_request(options)
     end
 
+    # Starts a search for Last Mile partners that can provide connectivity
+    # at the specified address.
+    #
+    # The search runs in the background. Use GetPartnerAvailabilitySearch
+    # with the returned identifier to get the results.
+    #
+    # By calling `StartPartnerAvailabilitySearch`, you authorize Amazon Web
+    # Services to share the address, Amazon Web Services Region, and
+    # bandwidth in your request with the partners that Amazon Web Services
+    # queries for availability. You certify that you have the authority to
+    # share this information. Providing the partner with your information
+    # might involve transferring it to another country or region.
+    #
+    # @option params [required, Types::Address] :address
+    #   The Address to search for partner connectivity.
+    #
+    # @option params [String] :bandwidth
+    #   Limit results to partners that offer this bandwidth, for example
+    #   `1Gbps`.
+    #
+    # @option params [String] :client_token
+    #   A unique, case-sensitive identifier to ensure that the operation
+    #   completes no more than one time. If this token matches a previous
+    #   request, the service returns the result of the original request and
+    #   does not start a new search.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
+    #
+    # @return [Types::StartPartnerAvailabilitySearchResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::StartPartnerAvailabilitySearchResponse#id #id} => String
+    #   * {Types::StartPartnerAvailabilitySearchResponse#canonical_address #canonical_address} => Types::Address
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.start_partner_availability_search({
+    #     address: { # required
+    #       street: "AddressStreetString", # required
+    #       address_number: "AddressAddressNumberString",
+    #       locality: "AddressLocalityString", # required
+    #       region: "AddressRegionString", # required
+    #       postal_code: "AddressPostalCodeString", # required
+    #       country: "AddressCountryString", # required
+    #     },
+    #     bandwidth: "ConnectionBandwidth",
+    #     client_token: "StartPartnerAvailabilitySearchRequestClientTokenString",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.id #=> String
+    #   resp.canonical_address.street #=> String
+    #   resp.canonical_address.address_number #=> String
+    #   resp.canonical_address.locality #=> String
+    #   resp.canonical_address.region #=> String
+    #   resp.canonical_address.postal_code #=> String
+    #   resp.canonical_address.country #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/interconnect-2022-07-26/StartPartnerAvailabilitySearch AWS API Documentation
+    #
+    # @overload start_partner_availability_search(params = {})
+    # @param [Hash] params ({})
+    def start_partner_availability_search(params = {}, options = {})
+      req = build_request(:start_partner_availability_search, params)
+      req.send_request(options)
+    end
+
     # Add new tags to the specified resource.
+    #
+    # Currently this only supports Connection resources.
     #
     # @option params [required, String] :arn
     #   The ARN of the resource that should receive the new tags.
+    #
+    #   Currently this must be an ARN for a Connection resource.
     #
     # @option params [required, Hash<String,String>] :tags
     #   A map of tags to apply to the specified resource.
@@ -1489,9 +1682,13 @@ module Aws::Interconnect
 
     # Removes tags from the specified resource.
     #
+    # Currently this only supports Connection resources.
+    #
     # @option params [required, String] :arn
     #   The ARN of the resource from which the specified tags should be
     #   removed.
+    #
+    #   Currently this must be an ARN for a Connection resource.
     #
     # @option params [required, Array<String>] :tag_keys
     #   The list of tag keys that should be removed from the resource.
@@ -1673,7 +1870,7 @@ module Aws::Interconnect
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-interconnect'
-      context[:gem_version] = '1.19.0'
+      context[:gem_version] = '1.20.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

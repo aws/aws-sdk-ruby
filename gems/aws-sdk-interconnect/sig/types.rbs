@@ -27,6 +27,16 @@ module Aws::Interconnect
       SENSITIVE: []
     end
 
+    class Address
+      attr_accessor street: ::String
+      attr_accessor address_number: ::String
+      attr_accessor locality: ::String
+      attr_accessor region: ::String
+      attr_accessor postal_code: ::String
+      attr_accessor country: ::String
+      SENSITIVE: []
+    end
+
     class AttachPoint
       attr_accessor direct_connect_gateway: ::String
       attr_accessor arn: ::String
@@ -51,6 +61,11 @@ module Aws::Interconnect
     class Bandwidths
       attr_accessor available: ::Array[::String]
       attr_accessor supported: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class ConflictException
+      attr_accessor message: ::String
       SENSITIVE: []
     end
 
@@ -141,6 +156,13 @@ module Aws::Interconnect
       SENSITIVE: []
     end
 
+    class EstimatedInstallationTime
+      attr_accessor min: ::Integer
+      attr_accessor max: ::Integer
+      attr_accessor unit: ("CALENDAR_DAYS" | "BUSINESS_DAYS" | "WEEKS")
+      SENSITIVE: []
+    end
+
     class GetConnectionRequest
       attr_accessor identifier: ::String
       SENSITIVE: []
@@ -158,6 +180,17 @@ module Aws::Interconnect
 
     class GetEnvironmentResponse
       attr_accessor environment: Types::Environment
+      SENSITIVE: []
+    end
+
+    class GetPartnerAvailabilitySearchRequest
+      attr_accessor search_identifier: ::String
+      SENSITIVE: []
+    end
+
+    class GetPartnerAvailabilitySearchResponse
+      attr_accessor metadata: Types::PartnerAvailabilitySearchMetadata
+      attr_accessor results: ::Array[Types::PartnerAvailabilitySearchResult]
       SENSITIVE: []
     end
 
@@ -219,6 +252,18 @@ module Aws::Interconnect
       SENSITIVE: []
     end
 
+    class ListPartnerAvailabilitySearchesRequest
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPartnerAvailabilitySearchesResponse
+      attr_accessor items: ::Array[Types::PartnerAvailabilitySearchSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListTagsForResourceRequest
       attr_accessor arn: ::String
       SENSITIVE: []
@@ -226,6 +271,37 @@ module Aws::Interconnect
 
     class ListTagsForResourceResponse
       attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class PartnerAvailabilitySearchMetadata
+      attr_accessor id: ::String
+      attr_accessor status: ("PENDING" | "PARTIAL" | "COMPLETE" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor address: Types::Address
+      SENSITIVE: [:address]
+    end
+
+    class PartnerAvailabilitySearchResult
+      attr_accessor partner_id: ::String
+      attr_accessor partner_name: ::String
+      attr_accessor canonical_address: Types::Address
+      attr_accessor available_bandwidths: ::Array[::String]
+      attr_accessor status: ::String
+      attr_accessor estimated_installation_time: Types::EstimatedInstallationTime
+      attr_accessor port_types: ::Array[::String]
+      attr_accessor sla: ::Float
+      attr_accessor partner_portal: ::String
+      attr_accessor more_information_uri: ::String
+      SENSITIVE: [:canonical_address]
+    end
+
+    class PartnerAvailabilitySearchSummary
+      attr_accessor id: ::String
+      attr_accessor status: ("PENDING" | "PARTIAL" | "COMPLETE" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
       SENSITIVE: []
     end
 
@@ -262,6 +338,19 @@ module Aws::Interconnect
     class ServiceQuotaExceededException
       attr_accessor message: ::String
       SENSITIVE: []
+    end
+
+    class StartPartnerAvailabilitySearchRequest
+      attr_accessor address: Types::Address
+      attr_accessor bandwidth: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: [:address]
+    end
+
+    class StartPartnerAvailabilitySearchResponse
+      attr_accessor id: ::String
+      attr_accessor canonical_address: Types::Address
+      SENSITIVE: [:canonical_address]
     end
 
     class TagResourceRequest

@@ -4234,6 +4234,7 @@ module Aws::EC2
       attr_accessor multi_attach_enabled: bool
       attr_accessor throughput: ::Integer
       attr_accessor client_token: ::String
+      attr_accessor volume_placement: Types::VolumePlacement
       attr_accessor volume_initialization_rate: ::Integer
       attr_accessor operator: Types::OperatorRequest
       attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfigurationRequest
@@ -9736,6 +9737,7 @@ module Aws::EC2
       attr_accessor volume_initialization_rate: ::Integer
       attr_accessor availability_zone_id: ::String
       attr_accessor ebs_card_index: ::Integer
+      attr_accessor volume_placement: Types::VolumePlacement
       SENSITIVE: []
     end
 
@@ -21264,6 +21266,7 @@ module Aws::EC2
       attr_accessor sse_type: ("sse-ebs" | "sse-kms" | "none")
       attr_accessor operator: Types::OperatorResponse
       attr_accessor volume_initialization_rate: ::Integer
+      attr_accessor volume_placement: Types::VolumePlacementResponse
       attr_accessor volume_arn: ::String
       attr_accessor owner_id: ::String
       attr_accessor multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfiguration
@@ -21334,6 +21337,18 @@ module Aws::EC2
       attr_accessor target_multi_availability_zone_configuration: Types::MultiAvailabilityZoneVolumeConfiguration
       attr_accessor target_trim_on_attach: ("enabled" | "disabled")
       attr_accessor original_trim_on_attach: ("enabled" | "disabled")
+      SENSITIVE: []
+    end
+
+    class VolumePlacement
+      attr_accessor group_id: ::String
+      attr_accessor partition_number: ::Integer
+      SENSITIVE: []
+    end
+
+    class VolumePlacementResponse
+      attr_accessor group_id: ::String
+      attr_accessor partition_number: ::Integer
       SENSITIVE: []
     end
 

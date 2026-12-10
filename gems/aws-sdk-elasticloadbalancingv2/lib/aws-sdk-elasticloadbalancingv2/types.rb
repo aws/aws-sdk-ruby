@@ -1045,6 +1045,27 @@ module Aws::ElasticLoadBalancingV2
     #   feature.
     #   @return [Integer]
     #
+    # @!attribute [rw] quic_cid_encryption_enabled
+    #   Specifies whether to enable QUIC connection ID encryption for the
+    #   target group. You can enable it only if the protocol is `QUIC` or
+    #   `TCP_QUIC` and the IP address type is `ipv4`. The default is
+    #   `false`.
+    #
+    #   If you enable it, Elastic Load Balancing creates a secret in your
+    #   Amazon Web Services account that it manages for you in Amazon Web
+    #   Services Secrets Manager (Secrets Manager), and rotates the
+    #   encryption keys automatically. Your targets read their keys from the
+    #   secret and use them to encrypt the server ID and the nonce in the
+    #   connection IDs that they generate. You can't enable or disable QUIC
+    #   connection ID encryption after you create the target group. For more
+    #   information, see [Encrypt QUIC connection IDs for your Network Load
+    #   Balancer target groups][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html
+    #   @return [Boolean]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/CreateTargetGroupInput AWS API Documentation
     #
     class CreateTargetGroupInput < Struct.new(
@@ -1065,7 +1086,8 @@ module Aws::ElasticLoadBalancingV2
       :target_type,
       :tags,
       :ip_address_type,
-      :target_control_port)
+      :target_control_port,
+      :quic_cid_encryption_enabled)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3556,6 +3578,53 @@ module Aws::ElasticLoadBalancingV2
       include Aws::Structure
     end
 
+    # Describes the QUIC connection ID encryption settings for a target
+    # group, including the secret that holds the encryption keys and the
+    # status of that secret.
+    #
+    # @!attribute [rw] secret_arn
+    #   The Amazon Resource Name (ARN) of the secret that Elastic Load
+    #   Balancing manages for you in Secrets Manager. Your targets read
+    #   their encryption keys from this secret.
+    #   @return [String]
+    #
+    # @!attribute [rw] secret_status
+    #   The status of the secret. The possible values are:
+    #
+    #   * `active` – The secret is available for normal use and rotation.
+    #
+    #   * `impaired` – The load balancer can't rotate the secret. For the
+    #     cause, see `Reason`.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   The reason that the secret status is `impaired`. The possible values
+    #   are:
+    #
+    #   * `Secret.AccessDenied` – Your keys are still readable and your
+    #     connections are unaffected, but the load balancer can't rotate
+    #     the secret. Restore access to the secret for Elastic Load
+    #     Balancing.
+    #
+    #   * `Secret.Deleted` – The secret no longer exists, so your targets
+    #     can't read keys. If the secret is still in its recovery window,
+    #     restore it and then set a rotation schedule in Secrets Manager.
+    #     Otherwise, create a new target group.
+    #
+    #   After you correct the condition, the status stays `impaired` until
+    #   the next rotation.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/QuicCidEncryption AWS API Documentation
+    #
+    class QuicCidEncryption < Struct.new(
+      :secret_arn,
+      :secret_status,
+      :reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Information about a redirect action.
     #
     # A URI consists of the following components:
@@ -4563,6 +4632,12 @@ module Aws::ElasticLoadBalancingV2
     #   feature.
     #   @return [Integer]
     #
+    # @!attribute [rw] quic_cid_encryption
+    #   The QUIC connection ID encryption settings for the target group.
+    #   This appears only if QUIC connection ID encryption is enabled for
+    #   the target group.
+    #   @return [Types::QuicCidEncryption]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/TargetGroup AWS API Documentation
     #
     class TargetGroup < Struct.new(
@@ -4584,7 +4659,8 @@ module Aws::ElasticLoadBalancingV2
       :target_type,
       :protocol_version,
       :ip_address_type,
-      :target_control_port)
+      :target_control_port,
+      :quic_cid_encryption)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -1028,7 +1028,7 @@ module Aws::Athena
       :notebook_url,
       :auth_token,
       :auth_token_expiration_time)
-      SENSITIVE = []
+      SENSITIVE = [:auth_token]
       include Aws::Structure
     end
 
@@ -2292,7 +2292,7 @@ module Aws::Athena
       :endpoint_url,
       :auth_token,
       :auth_token_expiration_time)
-      SENSITIVE = []
+      SENSITIVE = [:auth_token]
       include Aws::Structure
     end
 

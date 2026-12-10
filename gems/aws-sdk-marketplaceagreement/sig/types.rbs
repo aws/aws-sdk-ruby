@@ -455,6 +455,7 @@ module Aws::MarketplaceAgreement
       attr_accessor plan_reference: ::String
       attr_accessor name: ::String
       attr_accessor levels: ::Array[Types::BuyerAgreementApprovalPlanLevel]
+      attr_accessor policy_source: Types::BuyerAgreementApprovalPolicySource
       SENSITIVE: []
     end
 
@@ -473,6 +474,18 @@ module Aws::MarketplaceAgreement
     class BuyerAgreementApprovalPlanLevel
       attr_accessor name: ::String
       attr_accessor groups: ::Array[Types::BuyerAgreementApprovalPlanGroup]
+      SENSITIVE: []
+    end
+
+    class BuyerAgreementApprovalPolicyRule
+      attr_accessor name: ::String
+      SENSITIVE: []
+    end
+
+    class BuyerAgreementApprovalPolicySource
+      attr_accessor approval_policy_id: ::String
+      attr_accessor approval_policy_revision: ::Integer
+      attr_accessor matched_rules: ::Array[Types::BuyerAgreementApprovalPolicyRule]
       SENSITIVE: []
     end
 
@@ -814,12 +827,14 @@ module Aws::MarketplaceAgreement
       attr_accessor status_message: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
+      attr_accessor invoice_description: ::String
       attr_accessor charge_id: ::String
       attr_accessor charge_amount: ::String
       attr_accessor currency_code: ::String
+      attr_accessor invoice_id: ::String
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
-      SENSITIVE: [:description]
+      SENSITIVE: [:description, :invoice_description]
     end
 
     class GetAgreementRequestApprovalPlansInput
@@ -1074,6 +1089,7 @@ module Aws::MarketplaceAgreement
       attr_accessor charge_id: ::String
       attr_accessor charge_amount: ::String
       attr_accessor currency_code: ::String
+      attr_accessor invoice_id: ::String
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       SENSITIVE: []
@@ -1345,7 +1361,8 @@ module Aws::MarketplaceAgreement
       attr_accessor name: ::String
       attr_accessor charge_amount: ::String
       attr_accessor description: ::String
-      SENSITIVE: [:description]
+      attr_accessor invoice_description: ::String
+      SENSITIVE: [:description, :invoice_description]
     end
 
     class SendAgreementPaymentRequestOutput
@@ -1354,10 +1371,11 @@ module Aws::MarketplaceAgreement
       attr_accessor status: ("VALIDATING" | "VALIDATION_FAILED" | "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "CANCELLED")
       attr_accessor name: ::String
       attr_accessor description: ::String
+      attr_accessor invoice_description: ::String
       attr_accessor charge_amount: ::String
       attr_accessor currency_code: ::String
       attr_accessor created_at: ::Time
-      SENSITIVE: [:description]
+      SENSITIVE: [:description, :invoice_description]
     end
 
     class ServiceQuotaExceededException
@@ -1474,11 +1492,12 @@ module Aws::MarketplaceAgreement
       attr_accessor currency_code: ::String
       attr_accessor max_total_charge_amount: ::String
       attr_accessor configuration: Types::VariablePaymentTermConfiguration
+      attr_accessor payment_request_approval_strategies: ::Array[("AUTO_APPROVE_ON_EXPIRATION" | "WAIT_FOR_APPROVAL" | "AUTO_APPROVE_ON_CREATION")]
       SENSITIVE: []
     end
 
     class VariablePaymentTermConfiguration
-      attr_accessor payment_request_approval_strategy: ("AUTO_APPROVE_ON_EXPIRATION" | "WAIT_FOR_APPROVAL")
+      attr_accessor payment_request_approval_strategy: ("AUTO_APPROVE_ON_EXPIRATION" | "WAIT_FOR_APPROVAL" | "AUTO_APPROVE_ON_CREATION")
       attr_accessor expiration_duration: ::String
       SENSITIVE: []
     end

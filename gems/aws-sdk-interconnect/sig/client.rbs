@@ -162,6 +162,17 @@ module Aws
                            ) -> _GetEnvironmentResponseSuccess
                          | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetEnvironmentResponseSuccess
 
+      interface _GetPartnerAvailabilitySearchResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetPartnerAvailabilitySearchResponse]
+        def metadata: () -> Types::PartnerAvailabilitySearchMetadata
+        def results: () -> ::Array[Types::PartnerAvailabilitySearchResult]
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Interconnect/Client.html#get_partner_availability_search-instance_method
+      def get_partner_availability_search: (
+                                             search_identifier: ::String
+                                           ) -> _GetPartnerAvailabilitySearchResponseSuccess
+                                         | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetPartnerAvailabilitySearchResponseSuccess
+
       interface _ListAttachPointsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListAttachPointsResponse]
         def attach_points: () -> ::Array[Types::AttachPointDescriptor]
@@ -214,6 +225,18 @@ module Aws
                              ) -> _ListEnvironmentsResponseSuccess
                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListEnvironmentsResponseSuccess
 
+      interface _ListPartnerAvailabilitySearchesResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListPartnerAvailabilitySearchesResponse]
+        def items: () -> ::Array[Types::PartnerAvailabilitySearchSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Interconnect/Client.html#list_partner_availability_searches-instance_method
+      def list_partner_availability_searches: (
+                                                ?max_results: ::Integer,
+                                                ?next_token: ::String
+                                              ) -> _ListPartnerAvailabilitySearchesResponseSuccess
+                                            | (?Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListPartnerAvailabilitySearchesResponseSuccess
+
       interface _ListTagsForResourceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListTagsForResourceResponse]
         def tags: () -> ::Hash[::String, ::String]
@@ -223,6 +246,26 @@ module Aws
                                     arn: ::String
                                   ) -> _ListTagsForResourceResponseSuccess
                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTagsForResourceResponseSuccess
+
+      interface _StartPartnerAvailabilitySearchResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::StartPartnerAvailabilitySearchResponse]
+        def id: () -> ::String
+        def canonical_address: () -> Types::Address
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Interconnect/Client.html#start_partner_availability_search-instance_method
+      def start_partner_availability_search: (
+                                               address: {
+                                                 street: ::String,
+                                                 address_number: ::String?,
+                                                 locality: ::String,
+                                                 region: ::String,
+                                                 postal_code: ::String,
+                                                 country: ::String
+                                               },
+                                               ?bandwidth: ::String,
+                                               ?client_token: ::String
+                                             ) -> _StartPartnerAvailabilitySearchResponseSuccess
+                                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _StartPartnerAvailabilitySearchResponseSuccess
 
       interface _TagResourceResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::TagResourceResponse]

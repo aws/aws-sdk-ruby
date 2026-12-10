@@ -21,9 +21,15 @@ module Aws::DSQL
     ClusterArn = Shapes::StringShape.new(name: 'ClusterArn')
     ClusterArnList = Shapes::ListShape.new(name: 'ClusterArnList')
     ClusterCreationTime = Shapes::TimestampShape.new(name: 'ClusterCreationTime')
+    ClusterDeletionTime = Shapes::TimestampShape.new(name: 'ClusterDeletionTime')
     ClusterId = Shapes::StringShape.new(name: 'ClusterId')
+    ClusterIdentifier = Shapes::StringShape.new(name: 'ClusterIdentifier')
     ClusterList = Shapes::ListShape.new(name: 'ClusterList')
+    ClusterSource = Shapes::UnionShape.new(name: 'ClusterSource')
+    ClusterSourceDetails = Shapes::UnionShape.new(name: 'ClusterSourceDetails')
     ClusterStatus = Shapes::StringShape.new(name: 'ClusterStatus')
+    ClusterStatusReason = Shapes::StructureShape.new(name: 'ClusterStatusReason')
+    ClusterStatusReasonCode = Shapes::StringShape.new(name: 'ClusterStatusReasonCode')
     ClusterSummary = Shapes::StructureShape.new(name: 'ClusterSummary')
     ClusterVpcEndpoint = Shapes::StringShape.new(name: 'ClusterVpcEndpoint')
     ConflictException = Shapes::StructureShape.new(name: 'ConflictException')
@@ -31,6 +37,7 @@ module Aws::DSQL
     CreateClusterOutput = Shapes::StructureShape.new(name: 'CreateClusterOutput')
     CreateStreamInput = Shapes::StructureShape.new(name: 'CreateStreamInput')
     CreateStreamOutput = Shapes::StructureShape.new(name: 'CreateStreamOutput')
+    CreationProgressPercent = Shapes::IntegerShape.new(name: 'CreationProgressPercent')
     DeleteClusterInput = Shapes::StructureShape.new(name: 'DeleteClusterInput')
     DeleteClusterOutput = Shapes::StructureShape.new(name: 'DeleteClusterOutput')
     DeleteClusterPolicyInput = Shapes::StructureShape.new(name: 'DeleteClusterPolicyInput')
@@ -50,6 +57,7 @@ module Aws::DSQL
     GetStreamOutput = Shapes::StructureShape.new(name: 'GetStreamOutput')
     GetVpcEndpointServiceNameInput = Shapes::StructureShape.new(name: 'GetVpcEndpointServiceNameInput')
     GetVpcEndpointServiceNameOutput = Shapes::StructureShape.new(name: 'GetVpcEndpointServiceNameOutput')
+    IncludeDeleted = Shapes::BooleanShape.new(name: 'IncludeDeleted')
     Integer = Shapes::IntegerShape.new(name: 'Integer')
     InternalServerException = Shapes::StructureShape.new(name: 'InternalServerException')
     KinesisStreamArn = Shapes::StringShape.new(name: 'KinesisStreamArn')
@@ -70,10 +78,15 @@ module Aws::DSQL
     MetricGroupResponseList = Shapes::ListShape.new(name: 'MetricGroupResponseList')
     MultiRegionProperties = Shapes::StructureShape.new(name: 'MultiRegionProperties')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
+    PointInTimeSource = Shapes::StructureShape.new(name: 'PointInTimeSource')
+    PointInTimeSourceDetails = Shapes::StructureShape.new(name: 'PointInTimeSourceDetails')
+    PointInTimeTarget = Shapes::UnionShape.new(name: 'PointInTimeTarget')
     PolicyDocument = Shapes::StringShape.new(name: 'PolicyDocument')
     PolicyVersion = Shapes::StringShape.new(name: 'PolicyVersion')
     PutClusterPolicyInput = Shapes::StructureShape.new(name: 'PutClusterPolicyInput')
     PutClusterPolicyOutput = Shapes::StructureShape.new(name: 'PutClusterPolicyOutput')
+    RecoveryDetails = Shapes::StructureShape.new(name: 'RecoveryDetails')
+    RecoveryPeriodInDays = Shapes::IntegerShape.new(name: 'RecoveryPeriodInDays')
     Region = Shapes::StringShape.new(name: 'Region')
     ResourceNotFoundException = Shapes::StructureShape.new(name: 'ResourceNotFoundException')
     RoleArn = Shapes::StringShape.new(name: 'RoleArn')
@@ -97,6 +110,9 @@ module Aws::DSQL
     TagValue = Shapes::StringShape.new(name: 'TagValue')
     TargetDefinition = Shapes::UnionShape.new(name: 'TargetDefinition')
     ThrottlingException = Shapes::StructureShape.new(name: 'ThrottlingException')
+    Timespec = Shapes::StructureShape.new(name: 'Timespec')
+    TimespecNanosecondsInteger = Shapes::IntegerShape.new(name: 'TimespecNanosecondsInteger')
+    TimespecSecondsLong = Shapes::IntegerShape.new(name: 'TimespecSecondsLong')
     Timestamp = Shapes::TimestampShape.new(name: 'Timestamp')
     UntagResourceInput = Shapes::StructureShape.new(name: 'UntagResourceInput')
     UpdateClusterInput = Shapes::StructureShape.new(name: 'UpdateClusterInput')
@@ -113,6 +129,21 @@ module Aws::DSQL
 
     ClusterList.member = Shapes::ShapeRef.new(shape: ClusterSummary)
 
+    ClusterSource.add_member(:point_in_time, Shapes::ShapeRef.new(shape: PointInTimeSource, location_name: "pointInTime"))
+    ClusterSource.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    ClusterSource.add_member_subclass(:point_in_time, Types::ClusterSource::PointInTime)
+    ClusterSource.add_member_subclass(:unknown, Types::ClusterSource::Unknown)
+    ClusterSource.struct_class = Types::ClusterSource
+
+    ClusterSourceDetails.add_member(:point_in_time, Shapes::ShapeRef.new(shape: PointInTimeSourceDetails, location_name: "pointInTime"))
+    ClusterSourceDetails.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    ClusterSourceDetails.add_member_subclass(:point_in_time, Types::ClusterSourceDetails::PointInTime)
+    ClusterSourceDetails.add_member_subclass(:unknown, Types::ClusterSourceDetails::Unknown)
+    ClusterSourceDetails.struct_class = Types::ClusterSourceDetails
+
+    ClusterStatusReason.add_member(:error, Shapes::ShapeRef.new(shape: ClusterStatusReasonCode, required: true, location_name: "error"))
+    ClusterStatusReason.struct_class = Types::ClusterStatusReason
+
     ClusterSummary.add_member(:identifier, Shapes::ShapeRef.new(shape: ClusterId, required: true, location_name: "identifier"))
     ClusterSummary.add_member(:arn, Shapes::ShapeRef.new(shape: ClusterArn, required: true, location_name: "arn"))
     ClusterSummary.struct_class = Types::ClusterSummary
@@ -128,6 +159,8 @@ module Aws::DSQL
     CreateClusterInput.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
     CreateClusterInput.add_member(:multi_region_properties, Shapes::ShapeRef.new(shape: MultiRegionProperties, location_name: "multiRegionProperties"))
     CreateClusterInput.add_member(:policy, Shapes::ShapeRef.new(shape: PolicyDocument, location_name: "policy"))
+    CreateClusterInput.add_member(:recovery_period_in_days, Shapes::ShapeRef.new(shape: RecoveryPeriodInDays, location_name: "recoveryPeriodInDays"))
+    CreateClusterInput.add_member(:source, Shapes::ShapeRef.new(shape: ClusterSource, location_name: "source"))
     CreateClusterInput.add_member(:metric_groups, Shapes::ShapeRef.new(shape: MetricGroupRequestList, location_name: "metricGroups"))
     CreateClusterInput.add_member(:bypass_policy_lockout_safety_check, Shapes::ShapeRef.new(shape: BypassPolicyLockoutSafetyCheck, location_name: "bypassPolicyLockoutSafetyCheck"))
     CreateClusterInput.struct_class = Types::CreateClusterInput
@@ -140,6 +173,8 @@ module Aws::DSQL
     CreateClusterOutput.add_member(:encryption_details, Shapes::ShapeRef.new(shape: EncryptionDetails, location_name: "encryptionDetails"))
     CreateClusterOutput.add_member(:deletion_protection_enabled, Shapes::ShapeRef.new(shape: DeletionProtectionEnabled, required: true, location_name: "deletionProtectionEnabled"))
     CreateClusterOutput.add_member(:endpoint, Shapes::ShapeRef.new(shape: Endpoint, location_name: "endpoint"))
+    CreateClusterOutput.add_member(:recovery_details, Shapes::ShapeRef.new(shape: RecoveryDetails, location_name: "recoveryDetails"))
+    CreateClusterOutput.add_member(:source, Shapes::ShapeRef.new(shape: ClusterSourceDetails, location_name: "source"))
     CreateClusterOutput.add_member(:metric_groups, Shapes::ShapeRef.new(shape: MetricGroupResponseList, location_name: "metricGroups"))
     CreateClusterOutput.struct_class = Types::CreateClusterOutput
 
@@ -196,6 +231,7 @@ module Aws::DSQL
     EncryptionDetails.struct_class = Types::EncryptionDetails
 
     GetClusterInput.add_member(:identifier, Shapes::ShapeRef.new(shape: ClusterId, required: true, location: "uri", location_name: "identifier"))
+    GetClusterInput.add_member(:include_deleted, Shapes::ShapeRef.new(shape: IncludeDeleted, location: "querystring", location_name: "include-deleted"))
     GetClusterInput.struct_class = Types::GetClusterInput
 
     GetClusterOutput.add_member(:identifier, Shapes::ShapeRef.new(shape: ClusterId, required: true, location_name: "identifier"))
@@ -203,10 +239,15 @@ module Aws::DSQL
     GetClusterOutput.add_member(:status, Shapes::ShapeRef.new(shape: ClusterStatus, required: true, location_name: "status"))
     GetClusterOutput.add_member(:creation_time, Shapes::ShapeRef.new(shape: ClusterCreationTime, required: true, location_name: "creationTime"))
     GetClusterOutput.add_member(:deletion_protection_enabled, Shapes::ShapeRef.new(shape: DeletionProtectionEnabled, required: true, location_name: "deletionProtectionEnabled"))
+    GetClusterOutput.add_member(:deletion_time, Shapes::ShapeRef.new(shape: ClusterDeletionTime, location_name: "deletionTime"))
     GetClusterOutput.add_member(:multi_region_properties, Shapes::ShapeRef.new(shape: MultiRegionProperties, location_name: "multiRegionProperties"))
     GetClusterOutput.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
     GetClusterOutput.add_member(:encryption_details, Shapes::ShapeRef.new(shape: EncryptionDetails, location_name: "encryptionDetails"))
     GetClusterOutput.add_member(:endpoint, Shapes::ShapeRef.new(shape: Endpoint, location_name: "endpoint"))
+    GetClusterOutput.add_member(:recovery_details, Shapes::ShapeRef.new(shape: RecoveryDetails, location_name: "recoveryDetails"))
+    GetClusterOutput.add_member(:source, Shapes::ShapeRef.new(shape: ClusterSourceDetails, location_name: "source"))
+    GetClusterOutput.add_member(:creation_progress_percent, Shapes::ShapeRef.new(shape: CreationProgressPercent, location_name: "creationProgressPercent"))
+    GetClusterOutput.add_member(:status_reason, Shapes::ShapeRef.new(shape: ClusterStatusReason, location_name: "statusReason"))
     GetClusterOutput.add_member(:metric_groups, Shapes::ShapeRef.new(shape: MetricGroupResponseList, location_name: "metricGroups"))
     GetClusterOutput.struct_class = Types::GetClusterOutput
 
@@ -250,6 +291,7 @@ module Aws::DSQL
 
     ListClustersInput.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "max-results"))
     ListClustersInput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "next-token"))
+    ListClustersInput.add_member(:include_deleted, Shapes::ShapeRef.new(shape: IncludeDeleted, location: "querystring", location_name: "include-deleted"))
     ListClustersInput.struct_class = Types::ListClustersInput
 
     ListClustersOutput.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
@@ -285,6 +327,21 @@ module Aws::DSQL
     MultiRegionProperties.add_member(:clusters, Shapes::ShapeRef.new(shape: ClusterArnList, location_name: "clusters"))
     MultiRegionProperties.struct_class = Types::MultiRegionProperties
 
+    PointInTimeSource.add_member(:source_cluster_identifier, Shapes::ShapeRef.new(shape: ClusterIdentifier, required: true, location_name: "sourceClusterIdentifier"))
+    PointInTimeSource.add_member(:target, Shapes::ShapeRef.new(shape: PointInTimeTarget, required: true, location_name: "target"))
+    PointInTimeSource.struct_class = Types::PointInTimeSource
+
+    PointInTimeSourceDetails.add_member(:source_cluster_arn, Shapes::ShapeRef.new(shape: ClusterArn, required: true, location_name: "sourceClusterArn"))
+    PointInTimeSourceDetails.struct_class = Types::PointInTimeSourceDetails
+
+    PointInTimeTarget.add_member(:timestamp, Shapes::ShapeRef.new(shape: Timestamp, location_name: "timestamp"))
+    PointInTimeTarget.add_member(:timespec, Shapes::ShapeRef.new(shape: Timespec, location_name: "timespec"))
+    PointInTimeTarget.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
+    PointInTimeTarget.add_member_subclass(:timestamp, Types::PointInTimeTarget::Timestamp)
+    PointInTimeTarget.add_member_subclass(:timespec, Types::PointInTimeTarget::Timespec)
+    PointInTimeTarget.add_member_subclass(:unknown, Types::PointInTimeTarget::Unknown)
+    PointInTimeTarget.struct_class = Types::PointInTimeTarget
+
     PutClusterPolicyInput.add_member(:identifier, Shapes::ShapeRef.new(shape: ClusterId, required: true, location: "uri", location_name: "identifier"))
     PutClusterPolicyInput.add_member(:policy, Shapes::ShapeRef.new(shape: PolicyDocument, required: true, location_name: "policy"))
     PutClusterPolicyInput.add_member(:bypass_policy_lockout_safety_check, Shapes::ShapeRef.new(shape: BypassPolicyLockoutSafetyCheck, location_name: "bypassPolicyLockoutSafetyCheck"))
@@ -294,6 +351,11 @@ module Aws::DSQL
 
     PutClusterPolicyOutput.add_member(:policy_version, Shapes::ShapeRef.new(shape: PolicyVersion, required: true, location_name: "policyVersion"))
     PutClusterPolicyOutput.struct_class = Types::PutClusterPolicyOutput
+
+    RecoveryDetails.add_member(:earliest_recoverable_time, Shapes::ShapeRef.new(shape: Timestamp, location_name: "earliestRecoverableTime"))
+    RecoveryDetails.add_member(:recovery_period_in_days, Shapes::ShapeRef.new(shape: RecoveryPeriodInDays, required: true, location_name: "recoveryPeriodInDays"))
+    RecoveryDetails.add_member(:recoverable_until, Shapes::ShapeRef.new(shape: Timestamp, location_name: "recoverableUntil"))
+    RecoveryDetails.struct_class = Types::RecoveryDetails
 
     ResourceNotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "message"))
     ResourceNotFoundException.add_member(:resource_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "resourceId"))
@@ -341,6 +403,10 @@ module Aws::DSQL
     ThrottlingException.add_member(:retry_after_seconds, Shapes::ShapeRef.new(shape: Integer, location: "header", location_name: "Retry-After"))
     ThrottlingException.struct_class = Types::ThrottlingException
 
+    Timespec.add_member(:seconds, Shapes::ShapeRef.new(shape: TimespecSecondsLong, required: true, location_name: "seconds"))
+    Timespec.add_member(:nanoseconds, Shapes::ShapeRef.new(shape: TimespecNanosecondsInteger, location_name: "nanoseconds"))
+    Timespec.struct_class = Types::Timespec
+
     UntagResourceInput.add_member(:resource_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location: "uri", location_name: "resourceArn"))
     UntagResourceInput.add_member(:tag_keys, Shapes::ShapeRef.new(shape: TagKeyList, required: true, location: "querystring", location_name: "tagKeys"))
     UntagResourceInput.struct_class = Types::UntagResourceInput
@@ -350,6 +416,7 @@ module Aws::DSQL
     UpdateClusterInput.add_member(:kms_encryption_key, Shapes::ShapeRef.new(shape: KmsEncryptionKey, location_name: "kmsEncryptionKey"))
     UpdateClusterInput.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
     UpdateClusterInput.add_member(:multi_region_properties, Shapes::ShapeRef.new(shape: MultiRegionProperties, location_name: "multiRegionProperties"))
+    UpdateClusterInput.add_member(:recovery_period_in_days, Shapes::ShapeRef.new(shape: RecoveryPeriodInDays, location_name: "recoveryPeriodInDays"))
     UpdateClusterInput.add_member(:metric_groups, Shapes::ShapeRef.new(shape: MetricGroupRequestList, location_name: "metricGroups"))
     UpdateClusterInput.struct_class = Types::UpdateClusterInput
 
@@ -400,6 +467,7 @@ module Aws::DSQL
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
         o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
       end)
 

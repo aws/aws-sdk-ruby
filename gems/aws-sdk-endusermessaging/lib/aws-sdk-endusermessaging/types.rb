@@ -23,6 +23,122 @@ module Aws::EndUserMessaging
       include Aws::Structure
     end
 
+    # Describes an agreement, such as the terms for a feature.
+    #
+    # @!attribute [rw] agreement_name
+    #   The name of the agreement.
+    #   @return [String]
+    #
+    # @!attribute [rw] agreement_version
+    #   The version of the agreement.
+    #   @return [String]
+    #
+    # @!attribute [rw] agreement_url
+    #   A presigned URL for the agreement document. The URL expires after 1
+    #   hour. The response includes it only when you request the document,
+    #   for example with GetAgreement.
+    #   @return [String]
+    #
+    # @!attribute [rw] agreement_status
+    #   The status of the agreement: ACTIVE, INACTIVE, or ARCHIVED.
+    #   @return [String]
+    #
+    # @!attribute [rw] archived_at
+    #   The date and time that the agreement was archived.
+    #   @return [Time]
+    #
+    # @!attribute [rw] effective_at
+    #   The date and time that the agreement takes effect.
+    #   @return [Time]
+    #
+    # @!attribute [rw] expires_at
+    #   The date and time that the agreement expires.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/Agreement AWS API Documentation
+    #
+    class Agreement < Struct.new(
+      :agreement_name,
+      :agreement_version,
+      :agreement_url,
+      :agreement_status,
+      :archived_at,
+      :effective_at,
+      :expires_at)
+      SENSITIVE = [:agreement_url]
+      include Aws::Structure
+    end
+
+    # Describes an agreement that your account accepted, and the version
+    # that you accepted.
+    #
+    # @!attribute [rw] acceptance_id
+    #   The unique identifier of the agreement acceptance.
+    #   @return [String]
+    #
+    # @!attribute [rw] acceptance_arn
+    #   The Amazon Resource Name (ARN) of the agreement acceptance.
+    #   @return [String]
+    #
+    # @!attribute [rw] account_id
+    #   The ID of the AWS account that accepted the agreement.
+    #   @return [String]
+    #
+    # @!attribute [rw] home_region
+    #   The AWS Region where you created the agreement acceptance. Call
+    #   GetAgreementAcceptance, UpdateAgreementAcceptance, and
+    #   DeleteAgreementAcceptance for it in this Region.
+    #   @return [String]
+    #
+    # @!attribute [rw] acceptance_status
+    #   The status of the agreement acceptance: ACCEPTED, WITHDRAWN, or
+    #   REVOKED. Only AWS sets the REVOKED status.
+    #   @return [String]
+    #
+    # @!attribute [rw] agreement_name
+    #   The name of the agreement that was accepted.
+    #   @return [String]
+    #
+    # @!attribute [rw] accepted_agreement_version
+    #   The version of the agreement that was accepted.
+    #   @return [String]
+    #
+    # @!attribute [rw] agreement
+    #   The agreement that was accepted. The response includes it only when
+    #   you request it.
+    #   @return [Types::Agreement]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time that the agreement acceptance was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time that the agreement acceptance was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   An array of key and value pair tags that you associate with the
+    #   agreement acceptance.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/AgreementAcceptance AWS API Documentation
+    #
+    class AgreementAcceptance < Struct.new(
+      :acceptance_id,
+      :acceptance_arn,
+      :account_id,
+      :home_region,
+      :acceptance_status,
+      :agreement_name,
+      :accepted_agreement_version,
+      :agreement,
+      :created_at,
+      :updated_at,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Specifies an attribute to create for a brand profile.
     #
     # @!attribute [rw] attribute_name
@@ -281,6 +397,37 @@ module Aws::EndUserMessaging
       :message,
       :resource_id,
       :resource_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agreement_name
+    #   The name of the agreement to accept.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   An array of key and value pair tags that you associate with the
+    #   agreement acceptance.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateAgreementAcceptanceInput AWS API Documentation
+    #
+    class CreateAgreementAcceptanceInput < Struct.new(
+      :agreement_name,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agreement_acceptance
+    #   The agreement acceptance that you created. The acceptance includes
+    #   the agreement, so you can see the terms that you accepted.
+    #   @return [Types::AgreementAcceptance]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateAgreementAcceptanceOutput AWS API Documentation
+    #
+    class CreateAgreementAcceptanceOutput < Struct.new(
+      :agreement_acceptance)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -578,6 +725,27 @@ module Aws::EndUserMessaging
       include Aws::Structure
     end
 
+    # @!attribute [rw] acceptance_id
+    #   The unique identifier of the agreement acceptance. You can specify
+    #   one of the following:
+    #
+    #   * The bare ID
+    #
+    #   * The full Amazon Resource Name (ARN)
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteAgreementAcceptanceInput AWS API Documentation
+    #
+    class DeleteAgreementAcceptanceInput < Struct.new(
+      :acceptance_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteAgreementAcceptanceOutput AWS API Documentation
+    #
+    class DeleteAgreementAcceptanceOutput < Aws::EmptyStructure; end
+
     # @!attribute [rw] brand_profile_id
     #   The unique identifier of the brand profile. You can specify either
     #   the bare ID or the full Amazon Resource Name (ARN).
@@ -661,6 +829,90 @@ module Aws::EndUserMessaging
     # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteNotifyCodeConfigurationOutput AWS API Documentation
     #
     class DeleteNotifyCodeConfigurationOutput < Aws::EmptyStructure; end
+
+    # A filter to apply to a list operation.
+    #
+    # @!attribute [rw] name
+    #   The name of the filter. Each list operation documents the names that
+    #   it supports.
+    #   @return [String]
+    #
+    # @!attribute [rw] values
+    #   The values to filter on.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/Filter AWS API Documentation
+    #
+    class Filter < Struct.new(
+      :name,
+      :values)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] acceptance_id
+    #   The unique identifier of the agreement acceptance. You can specify
+    #   one of the following:
+    #
+    #   * The bare ID
+    #
+    #   * The full Amazon Resource Name (ARN)
+    #   @return [String]
+    #
+    # @!attribute [rw] include_agreement
+    #   Specifies whether to include the agreement, with a presigned URL for
+    #   its document, in the response. The default is false.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreementAcceptanceInput AWS API Documentation
+    #
+    class GetAgreementAcceptanceInput < Struct.new(
+      :acceptance_id,
+      :include_agreement)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agreement_acceptance
+    #   The agreement acceptance.
+    #   @return [Types::AgreementAcceptance]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreementAcceptanceOutput AWS API Documentation
+    #
+    class GetAgreementAcceptanceOutput < Struct.new(
+      :agreement_acceptance)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agreement_name
+    #   The name of the agreement.
+    #   @return [String]
+    #
+    # @!attribute [rw] agreement_version
+    #   The version of the agreement. The default is the latest version.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreementInput AWS API Documentation
+    #
+    class GetAgreementInput < Struct.new(
+      :agreement_name,
+      :agreement_version)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agreement
+    #   The agreement.
+    #   @return [Types::Agreement]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreementOutput AWS API Documentation
+    #
+    class GetAgreementOutput < Struct.new(
+      :agreement)
+      SENSITIVE = []
+      include Aws::Structure
+    end
 
     # @!attribute [rw] brand_profile_id
     #   The unique identifier of the brand profile. You can specify either
@@ -852,9 +1104,8 @@ module Aws::EndUserMessaging
       include Aws::Structure
     end
 
-    # Information about an async job tracked by the service. GetJob returns
-    # the full `Job`, which may grow detail-only fields that are not part of
-    # the `JobSummary` list view.
+    # Describes an asynchronous job that the service tracks. GetJob returns
+    # all of the details of a job.
     #
     # @!attribute [rw] job_id
     #   The unique identifier of the asynchronous job. Use the GetJob
@@ -1016,6 +1267,94 @@ module Aws::EndUserMessaging
       :error_code,
       :error_message,
       :resources)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return for each page. The default
+    #   and the maximum are 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token to retrieve the next page of results. Specify the
+    #   nextToken value that a previous response returned.
+    #   @return [String]
+    #
+    # @!attribute [rw] filters
+    #   The filters to apply to the list. The supported filter names are
+    #   agreementName and acceptanceStatus.
+    #   @return [Array<Types::Filter>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreementAcceptancesInput AWS API Documentation
+    #
+    class ListAgreementAcceptancesInput < Struct.new(
+      :max_results,
+      :next_token,
+      :filters)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agreement_acceptances
+    #   The agreement acceptances in your account.
+    #   @return [Array<Types::AgreementAcceptance>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to retrieve the next page of results. This value is
+    #   returned when more results are available, and is null when there are
+    #   no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreementAcceptancesOutput AWS API Documentation
+    #
+    class ListAgreementAcceptancesOutput < Struct.new(
+      :agreement_acceptances,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return for each page. The default
+    #   and the maximum are 100.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   The token to retrieve the next page of results. Specify the
+    #   nextToken value that a previous response returned.
+    #   @return [String]
+    #
+    # @!attribute [rw] filters
+    #   The filters to apply to the list. The supported filter names are
+    #   agreementName and agreementStatus.
+    #   @return [Array<Types::Filter>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreementsInput AWS API Documentation
+    #
+    class ListAgreementsInput < Struct.new(
+      :max_results,
+      :next_token,
+      :filters)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agreements
+    #   The agreements.
+    #   @return [Array<Types::Agreement>]
+    #
+    # @!attribute [rw] next_token
+    #   The token to retrieve the next page of results. This value is
+    #   returned when more results are available, and is null when there are
+    #   no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreementsOutput AWS API Documentation
+    #
+    class ListAgreementsOutput < Struct.new(
+      :agreements,
+      :next_token)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1595,6 +1934,50 @@ module Aws::EndUserMessaging
     #
     class UntagResourceOutput < Aws::EmptyStructure; end
 
+    # @!attribute [rw] acceptance_id
+    #   The unique identifier of the agreement acceptance. You can specify
+    #   one of the following:
+    #
+    #   * The bare ID
+    #
+    #   * The full Amazon Resource Name (ARN)
+    #   @return [String]
+    #
+    # @!attribute [rw] acceptance_status
+    #   The new status of the agreement acceptance: WITHDRAWN or ACCEPTED.
+    #   You can't specify REVOKED, because only AWS revokes agreement
+    #   acceptances. To change the status from WITHDRAWN to ACCEPTED, you
+    #   must also specify acceptedAgreementVersion.
+    #   @return [String]
+    #
+    # @!attribute [rw] accepted_agreement_version
+    #   The version of the agreement to accept. It must be the latest
+    #   version of the agreement. Don't specify it together with an
+    #   acceptanceStatus of WITHDRAWN.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateAgreementAcceptanceInput AWS API Documentation
+    #
+    class UpdateAgreementAcceptanceInput < Struct.new(
+      :acceptance_id,
+      :acceptance_status,
+      :accepted_agreement_version)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] agreement_acceptance
+    #   The agreement acceptance after the update.
+    #   @return [Types::AgreementAcceptance]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateAgreementAcceptanceOutput AWS API Documentation
+    #
+    class UpdateAgreementAcceptanceOutput < Struct.new(
+      :agreement_acceptance)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] brand_profile_id
     #   The unique identifier of the brand profile. You can specify either
     #   the bare ID or the full Amazon Resource Name (ARN).
@@ -2149,18 +2532,17 @@ module Aws::EndUserMessaging
       include Aws::Structure
     end
 
-    # A standard error for input validation failures. This should be thrown
-    # by services when a member of the input structure falls outside of the
-    # modeled or documented constraints.
+    # The input fails to satisfy the constraints specified by the service.
+    # Check your request parameters and retry the request.
     #
     # @!attribute [rw] message
     #   A summary of the validation failure.
     #   @return [String]
     #
     # @!attribute [rw] field_list
-    #   A list of specific failures encountered while validating the input.
-    #   A member can appear in this list more than once if it failed to
-    #   satisfy multiple constraints.
+    #   A list of the specific failures that were found while validating the
+    #   input. A member can appear in the list more than once if it failed
+    #   to satisfy multiple constraints.
     #   @return [Array<Types::ValidationExceptionField>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ValidationException AWS API Documentation
@@ -2172,7 +2554,8 @@ module Aws::EndUserMessaging
       include Aws::Structure
     end
 
-    # Describes one specific validation failure for an input member.
+    # Describes a field in the request that failed to satisfy the modeled
+    # constraints of the service.
     #
     # @!attribute [rw] path
     #   A JSONPointer expression to the structure member whose value failed

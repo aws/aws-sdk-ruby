@@ -13,6 +13,32 @@ module Aws::EndUserMessaging
       SENSITIVE: []
     end
 
+    class Agreement
+      attr_accessor agreement_name: ::String
+      attr_accessor agreement_version: ::String
+      attr_accessor agreement_url: ::String
+      attr_accessor agreement_status: ("ACTIVE" | "INACTIVE" | "ARCHIVED")
+      attr_accessor archived_at: ::Time
+      attr_accessor effective_at: ::Time
+      attr_accessor expires_at: ::Time
+      SENSITIVE: [:agreement_url]
+    end
+
+    class AgreementAcceptance
+      attr_accessor acceptance_id: ::String
+      attr_accessor acceptance_arn: ::String
+      attr_accessor account_id: ::String
+      attr_accessor home_region: ::String
+      attr_accessor acceptance_status: ("ACCEPTED" | "WITHDRAWN" | "REVOKED")
+      attr_accessor agreement_name: ::String
+      attr_accessor accepted_agreement_version: ::String
+      attr_accessor agreement: Types::Agreement
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
     class BrandProfileAttributeInput
       attr_accessor attribute_name: ::String
       attr_accessor attribute_type: ("TEXT" | "IMAGE" | "DOCUMENT")
@@ -71,6 +97,17 @@ module Aws::EndUserMessaging
       attr_accessor message: ::String
       attr_accessor resource_id: ::String
       attr_accessor resource_type: ::String
+      SENSITIVE: []
+    end
+
+    class CreateAgreementAcceptanceInput
+      attr_accessor agreement_name: ::String
+      attr_accessor tags: ::Array[Types::Tag]
+      SENSITIVE: []
+    end
+
+    class CreateAgreementAcceptanceOutput
+      attr_accessor agreement_acceptance: Types::AgreementAcceptance
       SENSITIVE: []
     end
 
@@ -148,6 +185,14 @@ module Aws::EndUserMessaging
       SENSITIVE: []
     end
 
+    class DeleteAgreementAcceptanceInput
+      attr_accessor acceptance_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteAgreementAcceptanceOutput < Aws::EmptyStructure
+    end
+
     class DeleteBrandProfileAttributeInput
       attr_accessor brand_profile_id: ::String
       attr_accessor attribute_name: ::String
@@ -177,6 +222,34 @@ module Aws::EndUserMessaging
     end
 
     class DeleteNotifyCodeConfigurationOutput < Aws::EmptyStructure
+    end
+
+    class Filter
+      attr_accessor name: ::String
+      attr_accessor values: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class GetAgreementAcceptanceInput
+      attr_accessor acceptance_id: ::String
+      attr_accessor include_agreement: bool
+      SENSITIVE: []
+    end
+
+    class GetAgreementAcceptanceOutput
+      attr_accessor agreement_acceptance: Types::AgreementAcceptance
+      SENSITIVE: []
+    end
+
+    class GetAgreementInput
+      attr_accessor agreement_name: ::String
+      attr_accessor agreement_version: ::String
+      SENSITIVE: []
+    end
+
+    class GetAgreementOutput
+      attr_accessor agreement: Types::Agreement
+      SENSITIVE: []
     end
 
     class GetBrandProfileAttributeInput
@@ -271,6 +344,32 @@ module Aws::EndUserMessaging
       attr_accessor error_code: ::String
       attr_accessor error_message: ::String
       attr_accessor resources: ::Array[Types::JobResource]
+      SENSITIVE: []
+    end
+
+    class ListAgreementAcceptancesInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor filters: ::Array[Types::Filter]
+      SENSITIVE: []
+    end
+
+    class ListAgreementAcceptancesOutput
+      attr_accessor agreement_acceptances: ::Array[Types::AgreementAcceptance]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListAgreementsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor filters: ::Array[Types::Filter]
+      SENSITIVE: []
+    end
+
+    class ListAgreementsOutput
+      attr_accessor agreements: ::Array[Types::Agreement]
+      attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
@@ -439,6 +538,18 @@ module Aws::EndUserMessaging
     end
 
     class UntagResourceOutput < Aws::EmptyStructure
+    end
+
+    class UpdateAgreementAcceptanceInput
+      attr_accessor acceptance_id: ::String
+      attr_accessor acceptance_status: ("ACCEPTED" | "WITHDRAWN" | "REVOKED")
+      attr_accessor accepted_agreement_version: ::String
+      SENSITIVE: []
+    end
+
+    class UpdateAgreementAcceptanceOutput
+      attr_accessor agreement_acceptance: Types::AgreementAcceptance
+      SENSITIVE: []
     end
 
     class UpdateBrandProfileAttributeInput

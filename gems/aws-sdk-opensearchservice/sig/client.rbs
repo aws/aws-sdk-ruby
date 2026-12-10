@@ -240,6 +240,20 @@ module Aws
                                        ) -> _CancelDomainConfigChangeResponseSuccess
                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelDomainConfigChangeResponseSuccess
 
+      interface _CancelIngestionJobResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CancelIngestionJobResponse]
+        def ingestion_job_id: () -> ::String
+        def domain_name: () -> ::String
+        def ingestion_job_name: () -> ::String
+        def status: () -> ("CREATING" | "ACTIVE" | "COMPLETED" | "CANCELLING" | "CANCELLED" | "FAILED" | "CREATE_FAILED" | "CANCEL_FAILED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/OpenSearchService/Client.html#cancel_ingestion_job-instance_method
+      def cancel_ingestion_job: (
+                                  domain_name: ::String,
+                                  ingestion_job_id: ::String
+                                ) -> _CancelIngestionJobResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CancelIngestionJobResponseSuccess
+
       interface _CancelServiceSoftwareUpdateResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CancelServiceSoftwareUpdateResponse]
         def service_software_options: () -> Types::ServiceSoftwareOptions
@@ -414,6 +428,64 @@ module Aws
                         ) -> _CreateIndexResponseSuccess
                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateIndexResponseSuccess
 
+      interface _CreateIngestionJobResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateIngestionJobResponse]
+        def ingestion_job_detail: () -> Types::IngestionJobDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/OpenSearchService/Client.html#create_ingestion_job-instance_method
+      def create_ingestion_job: (
+                                  domain_name: ::String,
+                                  ingestion_job_name: ::String,
+                                  index_name: ::String,
+                                  ?failure_index_name: ::String,
+                                  source: {
+                                    s3: {
+                                      bucket: ::String,
+                                      bucket_owner_account_id: ::String?,
+                                      key_prefix: ::String?
+                                    }
+                                  },
+                                  ?tag_list: Array[
+                                    {
+                                      key: ::String,
+                                      value: ::String
+                                    }
+                                  ]
+                                ) -> _CreateIngestionJobResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateIngestionJobResponseSuccess
+
+      interface _CreateIngestionStreamResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateIngestionStreamResponse]
+        def ingestion_stream_detail: () -> Types::IngestionStreamDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/OpenSearchService/Client.html#create_ingestion_stream-instance_method
+      def create_ingestion_stream: (
+                                     domain_name: ::String,
+                                     ingestion_stream_name: ::String,
+                                     index_name: ::String,
+                                     ?failure_index_name: ::String,
+                                     source: {
+                                       s3: {
+                                         sqs_arn: ::String,
+                                         buckets: Array[
+                                           {
+                                             bucket: ::String,
+                                             bucket_owner_account_id: ::String?,
+                                             initial_scan: ("ENABLED" | "DISABLED")?
+                                           }
+                                         ]?
+                                       }
+                                     },
+                                     role_arn: ::String,
+                                     ?tag_list: Array[
+                                       {
+                                         key: ::String,
+                                         value: ::String
+                                       }
+                                     ]
+                                   ) -> _CreateIngestionStreamResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateIngestionStreamResponseSuccess
+
       interface _CreateOutboundConnectionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateOutboundConnectionResponse]
         def local_domain_info: () -> Types::DomainInformationContainer
@@ -553,6 +625,20 @@ module Aws
                           index_name: ::String
                         ) -> _DeleteIndexResponseSuccess
                       | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteIndexResponseSuccess
+
+      interface _DeleteIngestionStreamResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteIngestionStreamResponse]
+        def ingestion_stream_id: () -> ::String
+        def domain_name: () -> ::String
+        def ingestion_stream_name: () -> ::String
+        def status: () -> ("CREATING" | "ACTIVE" | "DELETING" | "DELETED" | "CREATE_FAILED" | "DELETE_FAILED")
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/OpenSearchService/Client.html#delete_ingestion_stream-instance_method
+      def delete_ingestion_stream: (
+                                     domain_name: ::String,
+                                     ingestion_stream_id: ::String
+                                   ) -> _DeleteIngestionStreamResponseSuccess
+                                 | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteIngestionStreamResponseSuccess
 
       interface _DeleteOutboundConnectionResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteOutboundConnectionResponse]
@@ -998,6 +1084,28 @@ module Aws
                      ) -> _GetIndexResponseSuccess
                    | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIndexResponseSuccess
 
+      interface _GetIngestionJobResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetIngestionJobResponse]
+        def ingestion_job_detail: () -> Types::IngestionJobDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/OpenSearchService/Client.html#get_ingestion_job-instance_method
+      def get_ingestion_job: (
+                               domain_name: ::String,
+                               ingestion_job_id: ::String
+                             ) -> _GetIngestionJobResponseSuccess
+                           | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIngestionJobResponseSuccess
+
+      interface _GetIngestionStreamResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::GetIngestionStreamResponse]
+        def ingestion_stream_detail: () -> Types::IngestionStreamDetail
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/OpenSearchService/Client.html#get_ingestion_stream-instance_method
+      def get_ingestion_stream: (
+                                  domain_name: ::String,
+                                  ingestion_stream_id: ::String
+                                ) -> _GetIngestionStreamResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetIngestionStreamResponseSuccess
+
       interface _GetMigrationResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::GetMigrationResponse]
         def migration_id: () -> ::String
@@ -1154,6 +1262,32 @@ module Aws
                                       ?next_token: ::String
                                     ) -> _ListDomainsForPackageResponseSuccess
                                   | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListDomainsForPackageResponseSuccess
+
+      interface _ListIngestionJobsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListIngestionJobsResponse]
+        def ingestion_job_summaries: () -> ::Array[Types::IngestionJobSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/OpenSearchService/Client.html#list_ingestion_jobs-instance_method
+      def list_ingestion_jobs: (
+                                 domain_name: ::String,
+                                 ?max_results: ::Integer,
+                                 ?next_token: ::String
+                               ) -> _ListIngestionJobsResponseSuccess
+                             | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIngestionJobsResponseSuccess
+
+      interface _ListIngestionStreamsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListIngestionStreamsResponse]
+        def ingestion_stream_summaries: () -> ::Array[Types::IngestionStreamSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/OpenSearchService/Client.html#list_ingestion_streams-instance_method
+      def list_ingestion_streams: (
+                                    domain_name: ::String,
+                                    ?max_results: ::Integer,
+                                    ?next_token: ::String
+                                  ) -> _ListIngestionStreamsResponseSuccess
+                                | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListIngestionStreamsResponseSuccess
 
       interface _ListInsightsResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListInsightsResponse]

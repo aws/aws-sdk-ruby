@@ -2021,6 +2021,7 @@ module Aws::Omics
     class RunLogLocation
       attr_accessor engine_log_stream: ::String
       attr_accessor run_log_stream: ::String
+      attr_accessor manifest_log_stream: ::String
       SENSITIVE: []
     end
 

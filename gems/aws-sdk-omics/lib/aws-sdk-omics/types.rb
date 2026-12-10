@@ -7551,7 +7551,7 @@ module Aws::Omics
       include Aws::Structure
     end
 
-    # The URI for the run log.
+    # The log stream Amazon Resource Names (ARNs) for the run.
     #
     # @!attribute [rw] engine_log_stream
     #   The log stream ARN for the engine log.
@@ -7561,11 +7561,22 @@ module Aws::Omics
     #   The log stream ARN for the run log.
     #   @return [String]
     #
+    # @!attribute [rw] manifest_log_stream
+    #   The log stream ARN for the run manifest. This value is usually
+    #   available within seconds after `GetRun` returns `COMPLETED`,
+    #   `FAILED`, or `CANCELLED`, and almost always within 2 minutes. If you
+    #   need the value, call `GetRun` again with backoff and a time limit,
+    #   such as 5 minutes. A run might end without a value, for example,
+    #   when its log level is `OFF`. Runs that ended before this field was
+    #   available have no value.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/omics-2022-11-28/RunLogLocation AWS API Documentation
     #
     class RunLogLocation < Struct.new(
       :engine_log_stream,
-      :run_log_stream)
+      :run_log_stream,
+      :manifest_log_stream)
       SENSITIVE = []
       include Aws::Structure
     end

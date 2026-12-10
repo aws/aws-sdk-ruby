@@ -156,47 +156,47 @@ module Aws::PcaConnectorAd
     ValidityPeriodType = Shapes::StringShape.new(name: 'ValidityPeriodType')
     VpcInformation = Shapes::StructureShape.new(name: 'VpcInformation')
 
-    AccessControlEntry.add_member(:access_rights, Shapes::ShapeRef.new(shape: AccessRights, location_name: "AccessRights"))
-    AccessControlEntry.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     AccessControlEntry.add_member(:group_display_name, Shapes::ShapeRef.new(shape: DisplayName, location_name: "GroupDisplayName"))
     AccessControlEntry.add_member(:group_security_identifier, Shapes::ShapeRef.new(shape: GroupSecurityIdentifier, location_name: "GroupSecurityIdentifier"))
+    AccessControlEntry.add_member(:access_rights, Shapes::ShapeRef.new(shape: AccessRights, location_name: "AccessRights"))
     AccessControlEntry.add_member(:template_arn, Shapes::ShapeRef.new(shape: TemplateArn, location_name: "TemplateArn"))
+    AccessControlEntry.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     AccessControlEntry.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
     AccessControlEntry.struct_class = Types::AccessControlEntry
 
     AccessControlEntryList.member = Shapes::ShapeRef.new(shape: AccessControlEntrySummary)
 
-    AccessControlEntrySummary.add_member(:access_rights, Shapes::ShapeRef.new(shape: AccessRights, location_name: "AccessRights"))
-    AccessControlEntrySummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     AccessControlEntrySummary.add_member(:group_display_name, Shapes::ShapeRef.new(shape: DisplayName, location_name: "GroupDisplayName"))
     AccessControlEntrySummary.add_member(:group_security_identifier, Shapes::ShapeRef.new(shape: GroupSecurityIdentifier, location_name: "GroupSecurityIdentifier"))
+    AccessControlEntrySummary.add_member(:access_rights, Shapes::ShapeRef.new(shape: AccessRights, location_name: "AccessRights"))
     AccessControlEntrySummary.add_member(:template_arn, Shapes::ShapeRef.new(shape: TemplateArn, location_name: "TemplateArn"))
+    AccessControlEntrySummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     AccessControlEntrySummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
     AccessControlEntrySummary.struct_class = Types::AccessControlEntrySummary
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
     AccessDeniedException.struct_class = Types::AccessDeniedException
 
-    AccessRights.add_member(:auto_enroll, Shapes::ShapeRef.new(shape: AccessRight, location_name: "AutoEnroll"))
     AccessRights.add_member(:enroll, Shapes::ShapeRef.new(shape: AccessRight, location_name: "Enroll"))
+    AccessRights.add_member(:auto_enroll, Shapes::ShapeRef.new(shape: AccessRight, location_name: "AutoEnroll"))
     AccessRights.struct_class = Types::AccessRights
 
     ApplicationPolicies.add_member(:critical, Shapes::ShapeRef.new(shape: Boolean, location_name: "Critical"))
     ApplicationPolicies.add_member(:policies, Shapes::ShapeRef.new(shape: ApplicationPolicyList, required: true, location_name: "Policies"))
     ApplicationPolicies.struct_class = Types::ApplicationPolicies
 
-    ApplicationPolicy.add_member(:policy_object_identifier, Shapes::ShapeRef.new(shape: CustomObjectIdentifier, location_name: "PolicyObjectIdentifier"))
     ApplicationPolicy.add_member(:policy_type, Shapes::ShapeRef.new(shape: ApplicationPolicyType, location_name: "PolicyType"))
+    ApplicationPolicy.add_member(:policy_object_identifier, Shapes::ShapeRef.new(shape: CustomObjectIdentifier, location_name: "PolicyObjectIdentifier"))
     ApplicationPolicy.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
-    ApplicationPolicy.add_member_subclass(:policy_object_identifier, Types::ApplicationPolicy::PolicyObjectIdentifier)
     ApplicationPolicy.add_member_subclass(:policy_type, Types::ApplicationPolicy::PolicyType)
+    ApplicationPolicy.add_member_subclass(:policy_object_identifier, Types::ApplicationPolicy::PolicyObjectIdentifier)
     ApplicationPolicy.add_member_subclass(:unknown, Types::ApplicationPolicy::Unknown)
     ApplicationPolicy.struct_class = Types::ApplicationPolicy
 
     ApplicationPolicyList.member = Shapes::ShapeRef.new(shape: ApplicationPolicy)
 
-    CertificateValidity.add_member(:renewal_period, Shapes::ShapeRef.new(shape: ValidityPeriod, required: true, location_name: "RenewalPeriod"))
     CertificateValidity.add_member(:validity_period, Shapes::ShapeRef.new(shape: ValidityPeriod, required: true, location_name: "ValidityPeriod"))
+    CertificateValidity.add_member(:renewal_period, Shapes::ShapeRef.new(shape: ValidityPeriod, required: true, location_name: "RenewalPeriod"))
     CertificateValidity.struct_class = Types::CertificateValidity
 
     ConflictException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
@@ -207,12 +207,12 @@ module Aws::PcaConnectorAd
     Connector.add_member(:arn, Shapes::ShapeRef.new(shape: ConnectorArn, location_name: "Arn"))
     Connector.add_member(:certificate_authority_arn, Shapes::ShapeRef.new(shape: CertificateAuthorityArn, location_name: "CertificateAuthorityArn"))
     Connector.add_member(:certificate_enrollment_policy_server_endpoint, Shapes::ShapeRef.new(shape: String, location_name: "CertificateEnrollmentPolicyServerEndpoint"))
-    Connector.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     Connector.add_member(:directory_id, Shapes::ShapeRef.new(shape: DirectoryId, location_name: "DirectoryId"))
+    Connector.add_member(:vpc_information, Shapes::ShapeRef.new(shape: VpcInformation, location_name: "VpcInformation"))
     Connector.add_member(:status, Shapes::ShapeRef.new(shape: ConnectorStatus, location_name: "Status"))
     Connector.add_member(:status_reason, Shapes::ShapeRef.new(shape: ConnectorStatusReason, location_name: "StatusReason"))
+    Connector.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     Connector.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
-    Connector.add_member(:vpc_information, Shapes::ShapeRef.new(shape: VpcInformation, location_name: "VpcInformation"))
     Connector.struct_class = Types::Connector
 
     ConnectorList.member = Shapes::ShapeRef.new(shape: ConnectorSummary)
@@ -220,48 +220,48 @@ module Aws::PcaConnectorAd
     ConnectorSummary.add_member(:arn, Shapes::ShapeRef.new(shape: ConnectorArn, location_name: "Arn"))
     ConnectorSummary.add_member(:certificate_authority_arn, Shapes::ShapeRef.new(shape: CertificateAuthorityArn, location_name: "CertificateAuthorityArn"))
     ConnectorSummary.add_member(:certificate_enrollment_policy_server_endpoint, Shapes::ShapeRef.new(shape: String, location_name: "CertificateEnrollmentPolicyServerEndpoint"))
-    ConnectorSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     ConnectorSummary.add_member(:directory_id, Shapes::ShapeRef.new(shape: DirectoryId, location_name: "DirectoryId"))
+    ConnectorSummary.add_member(:vpc_information, Shapes::ShapeRef.new(shape: VpcInformation, location_name: "VpcInformation"))
     ConnectorSummary.add_member(:status, Shapes::ShapeRef.new(shape: ConnectorStatus, location_name: "Status"))
     ConnectorSummary.add_member(:status_reason, Shapes::ShapeRef.new(shape: ConnectorStatusReason, location_name: "StatusReason"))
+    ConnectorSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     ConnectorSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
-    ConnectorSummary.add_member(:vpc_information, Shapes::ShapeRef.new(shape: VpcInformation, location_name: "VpcInformation"))
     ConnectorSummary.struct_class = Types::ConnectorSummary
 
-    CreateConnectorRequest.add_member(:certificate_authority_arn, Shapes::ShapeRef.new(shape: CertificateAuthorityArn, required: true, location_name: "CertificateAuthorityArn"))
-    CreateConnectorRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateConnectorRequest.add_member(:directory_id, Shapes::ShapeRef.new(shape: DirectoryId, required: true, location_name: "DirectoryId"))
-    CreateConnectorRequest.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "Tags"))
+    CreateConnectorRequest.add_member(:certificate_authority_arn, Shapes::ShapeRef.new(shape: CertificateAuthorityArn, required: true, location_name: "CertificateAuthorityArn"))
     CreateConnectorRequest.add_member(:vpc_information, Shapes::ShapeRef.new(shape: VpcInformation, required: true, location_name: "VpcInformation"))
+    CreateConnectorRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
+    CreateConnectorRequest.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "Tags"))
     CreateConnectorRequest.struct_class = Types::CreateConnectorRequest
 
     CreateConnectorResponse.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, location_name: "ConnectorArn"))
     CreateConnectorResponse.struct_class = Types::CreateConnectorResponse
 
-    CreateDirectoryRegistrationRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateDirectoryRegistrationRequest.add_member(:directory_id, Shapes::ShapeRef.new(shape: DirectoryId, required: true, location_name: "DirectoryId"))
+    CreateDirectoryRegistrationRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateDirectoryRegistrationRequest.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "Tags"))
     CreateDirectoryRegistrationRequest.struct_class = Types::CreateDirectoryRegistrationRequest
 
     CreateDirectoryRegistrationResponse.add_member(:directory_registration_arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, location_name: "DirectoryRegistrationArn"))
     CreateDirectoryRegistrationResponse.struct_class = Types::CreateDirectoryRegistrationResponse
 
-    CreateServicePrincipalNameRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
-    CreateServicePrincipalNameRequest.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, required: true, location: "uri", location_name: "ConnectorArn"))
     CreateServicePrincipalNameRequest.add_member(:directory_registration_arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, required: true, location: "uri", location_name: "DirectoryRegistrationArn"))
+    CreateServicePrincipalNameRequest.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, required: true, location: "uri", location_name: "ConnectorArn"))
+    CreateServicePrincipalNameRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateServicePrincipalNameRequest.struct_class = Types::CreateServicePrincipalNameRequest
 
+    CreateTemplateGroupAccessControlEntryRequest.add_member(:template_arn, Shapes::ShapeRef.new(shape: TemplateArn, required: true, location: "uri", location_name: "TemplateArn"))
+    CreateTemplateGroupAccessControlEntryRequest.add_member(:group_security_identifier, Shapes::ShapeRef.new(shape: GroupSecurityIdentifier, required: true, location_name: "GroupSecurityIdentifier"))
+    CreateTemplateGroupAccessControlEntryRequest.add_member(:group_display_name, Shapes::ShapeRef.new(shape: DisplayName, required: true, location_name: "GroupDisplayName"))
     CreateTemplateGroupAccessControlEntryRequest.add_member(:access_rights, Shapes::ShapeRef.new(shape: AccessRights, required: true, location_name: "AccessRights"))
     CreateTemplateGroupAccessControlEntryRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
-    CreateTemplateGroupAccessControlEntryRequest.add_member(:group_display_name, Shapes::ShapeRef.new(shape: DisplayName, required: true, location_name: "GroupDisplayName"))
-    CreateTemplateGroupAccessControlEntryRequest.add_member(:group_security_identifier, Shapes::ShapeRef.new(shape: GroupSecurityIdentifier, required: true, location_name: "GroupSecurityIdentifier"))
-    CreateTemplateGroupAccessControlEntryRequest.add_member(:template_arn, Shapes::ShapeRef.new(shape: TemplateArn, required: true, location: "uri", location_name: "TemplateArn"))
     CreateTemplateGroupAccessControlEntryRequest.struct_class = Types::CreateTemplateGroupAccessControlEntryRequest
 
-    CreateTemplateRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateTemplateRequest.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, required: true, location_name: "ConnectorArn"))
-    CreateTemplateRequest.add_member(:definition, Shapes::ShapeRef.new(shape: TemplateDefinition, required: true, location_name: "Definition"))
     CreateTemplateRequest.add_member(:name, Shapes::ShapeRef.new(shape: TemplateName, required: true, location_name: "Name"))
+    CreateTemplateRequest.add_member(:definition, Shapes::ShapeRef.new(shape: TemplateDefinition, required: true, location_name: "Definition"))
+    CreateTemplateRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "ClientToken", metadata: {"idempotencyToken" => true}))
     CreateTemplateRequest.add_member(:tags, Shapes::ShapeRef.new(shape: Tags, location_name: "Tags"))
     CreateTemplateRequest.struct_class = Types::CreateTemplateRequest
 
@@ -276,66 +276,66 @@ module Aws::PcaConnectorAd
     DeleteDirectoryRegistrationRequest.add_member(:directory_registration_arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, required: true, location: "uri", location_name: "DirectoryRegistrationArn"))
     DeleteDirectoryRegistrationRequest.struct_class = Types::DeleteDirectoryRegistrationRequest
 
-    DeleteServicePrincipalNameRequest.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, required: true, location: "uri", location_name: "ConnectorArn"))
     DeleteServicePrincipalNameRequest.add_member(:directory_registration_arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, required: true, location: "uri", location_name: "DirectoryRegistrationArn"))
+    DeleteServicePrincipalNameRequest.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, required: true, location: "uri", location_name: "ConnectorArn"))
     DeleteServicePrincipalNameRequest.struct_class = Types::DeleteServicePrincipalNameRequest
 
-    DeleteTemplateGroupAccessControlEntryRequest.add_member(:group_security_identifier, Shapes::ShapeRef.new(shape: GroupSecurityIdentifier, required: true, location: "uri", location_name: "GroupSecurityIdentifier"))
     DeleteTemplateGroupAccessControlEntryRequest.add_member(:template_arn, Shapes::ShapeRef.new(shape: TemplateArn, required: true, location: "uri", location_name: "TemplateArn"))
+    DeleteTemplateGroupAccessControlEntryRequest.add_member(:group_security_identifier, Shapes::ShapeRef.new(shape: GroupSecurityIdentifier, required: true, location: "uri", location_name: "GroupSecurityIdentifier"))
     DeleteTemplateGroupAccessControlEntryRequest.struct_class = Types::DeleteTemplateGroupAccessControlEntryRequest
 
     DeleteTemplateRequest.add_member(:template_arn, Shapes::ShapeRef.new(shape: TemplateArn, required: true, location: "uri", location_name: "TemplateArn"))
     DeleteTemplateRequest.struct_class = Types::DeleteTemplateRequest
 
     DirectoryRegistration.add_member(:arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, location_name: "Arn"))
-    DirectoryRegistration.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     DirectoryRegistration.add_member(:directory_id, Shapes::ShapeRef.new(shape: DirectoryId, location_name: "DirectoryId"))
     DirectoryRegistration.add_member(:status, Shapes::ShapeRef.new(shape: DirectoryRegistrationStatus, location_name: "Status"))
     DirectoryRegistration.add_member(:status_reason, Shapes::ShapeRef.new(shape: DirectoryRegistrationStatusReason, location_name: "StatusReason"))
+    DirectoryRegistration.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     DirectoryRegistration.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
     DirectoryRegistration.struct_class = Types::DirectoryRegistration
 
     DirectoryRegistrationList.member = Shapes::ShapeRef.new(shape: DirectoryRegistrationSummary)
 
     DirectoryRegistrationSummary.add_member(:arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, location_name: "Arn"))
-    DirectoryRegistrationSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     DirectoryRegistrationSummary.add_member(:directory_id, Shapes::ShapeRef.new(shape: DirectoryId, location_name: "DirectoryId"))
     DirectoryRegistrationSummary.add_member(:status, Shapes::ShapeRef.new(shape: DirectoryRegistrationStatus, location_name: "Status"))
     DirectoryRegistrationSummary.add_member(:status_reason, Shapes::ShapeRef.new(shape: DirectoryRegistrationStatusReason, location_name: "StatusReason"))
+    DirectoryRegistrationSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     DirectoryRegistrationSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
     DirectoryRegistrationSummary.struct_class = Types::DirectoryRegistrationSummary
 
-    EnrollmentFlagsV2.add_member(:enable_key_reuse_on_nt_token_keyset_storage_full, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableKeyReuseOnNtTokenKeysetStorageFull"))
     EnrollmentFlagsV2.add_member(:include_symmetric_algorithms, Shapes::ShapeRef.new(shape: Boolean, location_name: "IncludeSymmetricAlgorithms"))
-    EnrollmentFlagsV2.add_member(:no_security_extension, Shapes::ShapeRef.new(shape: Boolean, location_name: "NoSecurityExtension"))
-    EnrollmentFlagsV2.add_member(:remove_invalid_certificate_from_personal_store, Shapes::ShapeRef.new(shape: Boolean, location_name: "RemoveInvalidCertificateFromPersonalStore"))
     EnrollmentFlagsV2.add_member(:user_interaction_required, Shapes::ShapeRef.new(shape: Boolean, location_name: "UserInteractionRequired"))
+    EnrollmentFlagsV2.add_member(:remove_invalid_certificate_from_personal_store, Shapes::ShapeRef.new(shape: Boolean, location_name: "RemoveInvalidCertificateFromPersonalStore"))
+    EnrollmentFlagsV2.add_member(:no_security_extension, Shapes::ShapeRef.new(shape: Boolean, location_name: "NoSecurityExtension"))
+    EnrollmentFlagsV2.add_member(:enable_key_reuse_on_nt_token_keyset_storage_full, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableKeyReuseOnNtTokenKeysetStorageFull"))
     EnrollmentFlagsV2.struct_class = Types::EnrollmentFlagsV2
 
-    EnrollmentFlagsV3.add_member(:enable_key_reuse_on_nt_token_keyset_storage_full, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableKeyReuseOnNtTokenKeysetStorageFull"))
     EnrollmentFlagsV3.add_member(:include_symmetric_algorithms, Shapes::ShapeRef.new(shape: Boolean, location_name: "IncludeSymmetricAlgorithms"))
-    EnrollmentFlagsV3.add_member(:no_security_extension, Shapes::ShapeRef.new(shape: Boolean, location_name: "NoSecurityExtension"))
-    EnrollmentFlagsV3.add_member(:remove_invalid_certificate_from_personal_store, Shapes::ShapeRef.new(shape: Boolean, location_name: "RemoveInvalidCertificateFromPersonalStore"))
     EnrollmentFlagsV3.add_member(:user_interaction_required, Shapes::ShapeRef.new(shape: Boolean, location_name: "UserInteractionRequired"))
+    EnrollmentFlagsV3.add_member(:remove_invalid_certificate_from_personal_store, Shapes::ShapeRef.new(shape: Boolean, location_name: "RemoveInvalidCertificateFromPersonalStore"))
+    EnrollmentFlagsV3.add_member(:no_security_extension, Shapes::ShapeRef.new(shape: Boolean, location_name: "NoSecurityExtension"))
+    EnrollmentFlagsV3.add_member(:enable_key_reuse_on_nt_token_keyset_storage_full, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableKeyReuseOnNtTokenKeysetStorageFull"))
     EnrollmentFlagsV3.struct_class = Types::EnrollmentFlagsV3
 
-    EnrollmentFlagsV4.add_member(:enable_key_reuse_on_nt_token_keyset_storage_full, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableKeyReuseOnNtTokenKeysetStorageFull"))
     EnrollmentFlagsV4.add_member(:include_symmetric_algorithms, Shapes::ShapeRef.new(shape: Boolean, location_name: "IncludeSymmetricAlgorithms"))
-    EnrollmentFlagsV4.add_member(:no_security_extension, Shapes::ShapeRef.new(shape: Boolean, location_name: "NoSecurityExtension"))
-    EnrollmentFlagsV4.add_member(:remove_invalid_certificate_from_personal_store, Shapes::ShapeRef.new(shape: Boolean, location_name: "RemoveInvalidCertificateFromPersonalStore"))
     EnrollmentFlagsV4.add_member(:user_interaction_required, Shapes::ShapeRef.new(shape: Boolean, location_name: "UserInteractionRequired"))
+    EnrollmentFlagsV4.add_member(:remove_invalid_certificate_from_personal_store, Shapes::ShapeRef.new(shape: Boolean, location_name: "RemoveInvalidCertificateFromPersonalStore"))
+    EnrollmentFlagsV4.add_member(:no_security_extension, Shapes::ShapeRef.new(shape: Boolean, location_name: "NoSecurityExtension"))
+    EnrollmentFlagsV4.add_member(:enable_key_reuse_on_nt_token_keyset_storage_full, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableKeyReuseOnNtTokenKeysetStorageFull"))
     EnrollmentFlagsV4.struct_class = Types::EnrollmentFlagsV4
 
-    ExtensionsV2.add_member(:application_policies, Shapes::ShapeRef.new(shape: ApplicationPolicies, location_name: "ApplicationPolicies"))
     ExtensionsV2.add_member(:key_usage, Shapes::ShapeRef.new(shape: KeyUsage, required: true, location_name: "KeyUsage"))
+    ExtensionsV2.add_member(:application_policies, Shapes::ShapeRef.new(shape: ApplicationPolicies, location_name: "ApplicationPolicies"))
     ExtensionsV2.struct_class = Types::ExtensionsV2
 
-    ExtensionsV3.add_member(:application_policies, Shapes::ShapeRef.new(shape: ApplicationPolicies, location_name: "ApplicationPolicies"))
     ExtensionsV3.add_member(:key_usage, Shapes::ShapeRef.new(shape: KeyUsage, required: true, location_name: "KeyUsage"))
+    ExtensionsV3.add_member(:application_policies, Shapes::ShapeRef.new(shape: ApplicationPolicies, location_name: "ApplicationPolicies"))
     ExtensionsV3.struct_class = Types::ExtensionsV3
 
-    ExtensionsV4.add_member(:application_policies, Shapes::ShapeRef.new(shape: ApplicationPolicies, location_name: "ApplicationPolicies"))
     ExtensionsV4.add_member(:key_usage, Shapes::ShapeRef.new(shape: KeyUsage, required: true, location_name: "KeyUsage"))
+    ExtensionsV4.add_member(:application_policies, Shapes::ShapeRef.new(shape: ApplicationPolicies, location_name: "ApplicationPolicies"))
     ExtensionsV4.struct_class = Types::ExtensionsV4
 
     GeneralFlagsV2.add_member(:auto_enrollment, Shapes::ShapeRef.new(shape: Boolean, location_name: "AutoEnrollment"))
@@ -362,15 +362,15 @@ module Aws::PcaConnectorAd
     GetDirectoryRegistrationResponse.add_member(:directory_registration, Shapes::ShapeRef.new(shape: DirectoryRegistration, location_name: "DirectoryRegistration"))
     GetDirectoryRegistrationResponse.struct_class = Types::GetDirectoryRegistrationResponse
 
-    GetServicePrincipalNameRequest.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, required: true, location: "uri", location_name: "ConnectorArn"))
     GetServicePrincipalNameRequest.add_member(:directory_registration_arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, required: true, location: "uri", location_name: "DirectoryRegistrationArn"))
+    GetServicePrincipalNameRequest.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, required: true, location: "uri", location_name: "ConnectorArn"))
     GetServicePrincipalNameRequest.struct_class = Types::GetServicePrincipalNameRequest
 
     GetServicePrincipalNameResponse.add_member(:service_principal_name, Shapes::ShapeRef.new(shape: ServicePrincipalName, location_name: "ServicePrincipalName"))
     GetServicePrincipalNameResponse.struct_class = Types::GetServicePrincipalNameResponse
 
-    GetTemplateGroupAccessControlEntryRequest.add_member(:group_security_identifier, Shapes::ShapeRef.new(shape: GroupSecurityIdentifier, required: true, location: "uri", location_name: "GroupSecurityIdentifier"))
     GetTemplateGroupAccessControlEntryRequest.add_member(:template_arn, Shapes::ShapeRef.new(shape: TemplateArn, required: true, location: "uri", location_name: "TemplateArn"))
+    GetTemplateGroupAccessControlEntryRequest.add_member(:group_security_identifier, Shapes::ShapeRef.new(shape: GroupSecurityIdentifier, required: true, location: "uri", location_name: "GroupSecurityIdentifier"))
     GetTemplateGroupAccessControlEntryRequest.struct_class = Types::GetTemplateGroupAccessControlEntryRequest
 
     GetTemplateGroupAccessControlEntryResponse.add_member(:access_control_entry, Shapes::ShapeRef.new(shape: AccessControlEntry, location_name: "AccessControlEntry"))
@@ -389,18 +389,18 @@ module Aws::PcaConnectorAd
     KeyUsage.add_member(:usage_flags, Shapes::ShapeRef.new(shape: KeyUsageFlags, required: true, location_name: "UsageFlags"))
     KeyUsage.struct_class = Types::KeyUsage
 
-    KeyUsageFlags.add_member(:data_encipherment, Shapes::ShapeRef.new(shape: Boolean, location_name: "DataEncipherment"))
     KeyUsageFlags.add_member(:digital_signature, Shapes::ShapeRef.new(shape: Boolean, location_name: "DigitalSignature"))
-    KeyUsageFlags.add_member(:key_agreement, Shapes::ShapeRef.new(shape: Boolean, location_name: "KeyAgreement"))
-    KeyUsageFlags.add_member(:key_encipherment, Shapes::ShapeRef.new(shape: Boolean, location_name: "KeyEncipherment"))
     KeyUsageFlags.add_member(:non_repudiation, Shapes::ShapeRef.new(shape: Boolean, location_name: "NonRepudiation"))
+    KeyUsageFlags.add_member(:key_encipherment, Shapes::ShapeRef.new(shape: Boolean, location_name: "KeyEncipherment"))
+    KeyUsageFlags.add_member(:data_encipherment, Shapes::ShapeRef.new(shape: Boolean, location_name: "DataEncipherment"))
+    KeyUsageFlags.add_member(:key_agreement, Shapes::ShapeRef.new(shape: Boolean, location_name: "KeyAgreement"))
     KeyUsageFlags.struct_class = Types::KeyUsageFlags
 
-    KeyUsageProperty.add_member(:property_flags, Shapes::ShapeRef.new(shape: KeyUsagePropertyFlags, location_name: "PropertyFlags"))
     KeyUsageProperty.add_member(:property_type, Shapes::ShapeRef.new(shape: KeyUsagePropertyType, location_name: "PropertyType"))
+    KeyUsageProperty.add_member(:property_flags, Shapes::ShapeRef.new(shape: KeyUsagePropertyFlags, location_name: "PropertyFlags"))
     KeyUsageProperty.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
-    KeyUsageProperty.add_member_subclass(:property_flags, Types::KeyUsageProperty::PropertyFlags)
     KeyUsageProperty.add_member_subclass(:property_type, Types::KeyUsageProperty::PropertyType)
+    KeyUsageProperty.add_member_subclass(:property_flags, Types::KeyUsageProperty::PropertyFlags)
     KeyUsageProperty.add_member_subclass(:unknown, Types::KeyUsageProperty::Unknown)
     KeyUsageProperty.struct_class = Types::KeyUsageProperty
 
@@ -425,13 +425,13 @@ module Aws::PcaConnectorAd
     ListDirectoryRegistrationsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListDirectoryRegistrationsResponse.struct_class = Types::ListDirectoryRegistrationsResponse
 
-    ListServicePrincipalNamesRequest.add_member(:directory_registration_arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, required: true, location: "uri", location_name: "DirectoryRegistrationArn"))
     ListServicePrincipalNamesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "MaxResults"))
     ListServicePrincipalNamesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "NextToken"))
+    ListServicePrincipalNamesRequest.add_member(:directory_registration_arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, required: true, location: "uri", location_name: "DirectoryRegistrationArn"))
     ListServicePrincipalNamesRequest.struct_class = Types::ListServicePrincipalNamesRequest
 
-    ListServicePrincipalNamesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListServicePrincipalNamesResponse.add_member(:service_principal_names, Shapes::ShapeRef.new(shape: ServicePrincipalNameList, location_name: "ServicePrincipalNames"))
+    ListServicePrincipalNamesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListServicePrincipalNamesResponse.struct_class = Types::ListServicePrincipalNamesResponse
 
     ListTagsForResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: String, required: true, location: "uri", location_name: "ResourceArn"))
@@ -449,51 +449,51 @@ module Aws::PcaConnectorAd
     ListTemplateGroupAccessControlEntriesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListTemplateGroupAccessControlEntriesResponse.struct_class = Types::ListTemplateGroupAccessControlEntriesResponse
 
-    ListTemplatesRequest.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, required: true, location: "querystring", location_name: "ConnectorArn"))
     ListTemplatesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "MaxResults"))
     ListTemplatesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "NextToken"))
+    ListTemplatesRequest.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, required: true, location: "querystring", location_name: "ConnectorArn"))
     ListTemplatesRequest.struct_class = Types::ListTemplatesRequest
 
-    ListTemplatesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListTemplatesResponse.add_member(:templates, Shapes::ShapeRef.new(shape: TemplateList, location_name: "Templates"))
+    ListTemplatesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "NextToken"))
     ListTemplatesResponse.struct_class = Types::ListTemplatesResponse
 
-    PrivateKeyAttributesV2.add_member(:crypto_providers, Shapes::ShapeRef.new(shape: CryptoProvidersList, location_name: "CryptoProviders"))
-    PrivateKeyAttributesV2.add_member(:key_spec, Shapes::ShapeRef.new(shape: KeySpec, required: true, location_name: "KeySpec"))
     PrivateKeyAttributesV2.add_member(:minimal_key_length, Shapes::ShapeRef.new(shape: PrivateKeyAttributesV2MinimalKeyLengthInteger, required: true, location_name: "MinimalKeyLength"))
+    PrivateKeyAttributesV2.add_member(:key_spec, Shapes::ShapeRef.new(shape: KeySpec, required: true, location_name: "KeySpec"))
+    PrivateKeyAttributesV2.add_member(:crypto_providers, Shapes::ShapeRef.new(shape: CryptoProvidersList, location_name: "CryptoProviders"))
     PrivateKeyAttributesV2.struct_class = Types::PrivateKeyAttributesV2
 
-    PrivateKeyAttributesV3.add_member(:algorithm, Shapes::ShapeRef.new(shape: PrivateKeyAlgorithm, required: true, location_name: "Algorithm"))
-    PrivateKeyAttributesV3.add_member(:crypto_providers, Shapes::ShapeRef.new(shape: CryptoProvidersList, location_name: "CryptoProviders"))
-    PrivateKeyAttributesV3.add_member(:key_spec, Shapes::ShapeRef.new(shape: KeySpec, required: true, location_name: "KeySpec"))
-    PrivateKeyAttributesV3.add_member(:key_usage_property, Shapes::ShapeRef.new(shape: KeyUsageProperty, required: true, location_name: "KeyUsageProperty"))
     PrivateKeyAttributesV3.add_member(:minimal_key_length, Shapes::ShapeRef.new(shape: PrivateKeyAttributesV3MinimalKeyLengthInteger, required: true, location_name: "MinimalKeyLength"))
+    PrivateKeyAttributesV3.add_member(:key_spec, Shapes::ShapeRef.new(shape: KeySpec, required: true, location_name: "KeySpec"))
+    PrivateKeyAttributesV3.add_member(:crypto_providers, Shapes::ShapeRef.new(shape: CryptoProvidersList, location_name: "CryptoProviders"))
+    PrivateKeyAttributesV3.add_member(:key_usage_property, Shapes::ShapeRef.new(shape: KeyUsageProperty, required: true, location_name: "KeyUsageProperty"))
+    PrivateKeyAttributesV3.add_member(:algorithm, Shapes::ShapeRef.new(shape: PrivateKeyAlgorithm, required: true, location_name: "Algorithm"))
     PrivateKeyAttributesV3.struct_class = Types::PrivateKeyAttributesV3
 
-    PrivateKeyAttributesV4.add_member(:algorithm, Shapes::ShapeRef.new(shape: PrivateKeyAlgorithm, location_name: "Algorithm"))
-    PrivateKeyAttributesV4.add_member(:crypto_providers, Shapes::ShapeRef.new(shape: CryptoProvidersList, location_name: "CryptoProviders"))
-    PrivateKeyAttributesV4.add_member(:key_spec, Shapes::ShapeRef.new(shape: KeySpec, required: true, location_name: "KeySpec"))
-    PrivateKeyAttributesV4.add_member(:key_usage_property, Shapes::ShapeRef.new(shape: KeyUsageProperty, location_name: "KeyUsageProperty"))
     PrivateKeyAttributesV4.add_member(:minimal_key_length, Shapes::ShapeRef.new(shape: PrivateKeyAttributesV4MinimalKeyLengthInteger, required: true, location_name: "MinimalKeyLength"))
+    PrivateKeyAttributesV4.add_member(:key_spec, Shapes::ShapeRef.new(shape: KeySpec, required: true, location_name: "KeySpec"))
+    PrivateKeyAttributesV4.add_member(:crypto_providers, Shapes::ShapeRef.new(shape: CryptoProvidersList, location_name: "CryptoProviders"))
+    PrivateKeyAttributesV4.add_member(:key_usage_property, Shapes::ShapeRef.new(shape: KeyUsageProperty, location_name: "KeyUsageProperty"))
+    PrivateKeyAttributesV4.add_member(:algorithm, Shapes::ShapeRef.new(shape: PrivateKeyAlgorithm, location_name: "Algorithm"))
     PrivateKeyAttributesV4.struct_class = Types::PrivateKeyAttributesV4
 
-    PrivateKeyFlagsV2.add_member(:client_version, Shapes::ShapeRef.new(shape: ClientCompatibilityV2, required: true, location_name: "ClientVersion"))
     PrivateKeyFlagsV2.add_member(:exportable_key, Shapes::ShapeRef.new(shape: Boolean, location_name: "ExportableKey"))
     PrivateKeyFlagsV2.add_member(:strong_key_protection_required, Shapes::ShapeRef.new(shape: Boolean, location_name: "StrongKeyProtectionRequired"))
+    PrivateKeyFlagsV2.add_member(:client_version, Shapes::ShapeRef.new(shape: ClientCompatibilityV2, required: true, location_name: "ClientVersion"))
     PrivateKeyFlagsV2.struct_class = Types::PrivateKeyFlagsV2
 
-    PrivateKeyFlagsV3.add_member(:client_version, Shapes::ShapeRef.new(shape: ClientCompatibilityV3, required: true, location_name: "ClientVersion"))
     PrivateKeyFlagsV3.add_member(:exportable_key, Shapes::ShapeRef.new(shape: Boolean, location_name: "ExportableKey"))
-    PrivateKeyFlagsV3.add_member(:require_alternate_signature_algorithm, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireAlternateSignatureAlgorithm"))
     PrivateKeyFlagsV3.add_member(:strong_key_protection_required, Shapes::ShapeRef.new(shape: Boolean, location_name: "StrongKeyProtectionRequired"))
+    PrivateKeyFlagsV3.add_member(:require_alternate_signature_algorithm, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireAlternateSignatureAlgorithm"))
+    PrivateKeyFlagsV3.add_member(:client_version, Shapes::ShapeRef.new(shape: ClientCompatibilityV3, required: true, location_name: "ClientVersion"))
     PrivateKeyFlagsV3.struct_class = Types::PrivateKeyFlagsV3
 
-    PrivateKeyFlagsV4.add_member(:client_version, Shapes::ShapeRef.new(shape: ClientCompatibilityV4, required: true, location_name: "ClientVersion"))
     PrivateKeyFlagsV4.add_member(:exportable_key, Shapes::ShapeRef.new(shape: Boolean, location_name: "ExportableKey"))
+    PrivateKeyFlagsV4.add_member(:strong_key_protection_required, Shapes::ShapeRef.new(shape: Boolean, location_name: "StrongKeyProtectionRequired"))
     PrivateKeyFlagsV4.add_member(:require_alternate_signature_algorithm, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireAlternateSignatureAlgorithm"))
     PrivateKeyFlagsV4.add_member(:require_same_key_renewal, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireSameKeyRenewal"))
-    PrivateKeyFlagsV4.add_member(:strong_key_protection_required, Shapes::ShapeRef.new(shape: Boolean, location_name: "StrongKeyProtectionRequired"))
     PrivateKeyFlagsV4.add_member(:use_legacy_provider, Shapes::ShapeRef.new(shape: Boolean, location_name: "UseLegacyProvider"))
+    PrivateKeyFlagsV4.add_member(:client_version, Shapes::ShapeRef.new(shape: ClientCompatibilityV4, required: true, location_name: "ClientVersion"))
     PrivateKeyFlagsV4.struct_class = Types::PrivateKeyFlagsV4
 
     ResourceNotFoundException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
@@ -503,65 +503,65 @@ module Aws::PcaConnectorAd
 
     SecurityGroupIdList.member = Shapes::ShapeRef.new(shape: SecurityGroupId)
 
-    ServicePrincipalName.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, location_name: "ConnectorArn"))
-    ServicePrincipalName.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     ServicePrincipalName.add_member(:directory_registration_arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, location_name: "DirectoryRegistrationArn"))
+    ServicePrincipalName.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, location_name: "ConnectorArn"))
     ServicePrincipalName.add_member(:status, Shapes::ShapeRef.new(shape: ServicePrincipalNameStatus, location_name: "Status"))
     ServicePrincipalName.add_member(:status_reason, Shapes::ShapeRef.new(shape: ServicePrincipalNameStatusReason, location_name: "StatusReason"))
+    ServicePrincipalName.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     ServicePrincipalName.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
     ServicePrincipalName.struct_class = Types::ServicePrincipalName
 
     ServicePrincipalNameList.member = Shapes::ShapeRef.new(shape: ServicePrincipalNameSummary)
 
-    ServicePrincipalNameSummary.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, location_name: "ConnectorArn"))
-    ServicePrincipalNameSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     ServicePrincipalNameSummary.add_member(:directory_registration_arn, Shapes::ShapeRef.new(shape: DirectoryRegistrationArn, location_name: "DirectoryRegistrationArn"))
+    ServicePrincipalNameSummary.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, location_name: "ConnectorArn"))
     ServicePrincipalNameSummary.add_member(:status, Shapes::ShapeRef.new(shape: ServicePrincipalNameStatus, location_name: "Status"))
     ServicePrincipalNameSummary.add_member(:status_reason, Shapes::ShapeRef.new(shape: ServicePrincipalNameStatusReason, location_name: "StatusReason"))
+    ServicePrincipalNameSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     ServicePrincipalNameSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
     ServicePrincipalNameSummary.struct_class = Types::ServicePrincipalNameSummary
 
     ServiceQuotaExceededException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
-    ServiceQuotaExceededException.add_member(:quota_code, Shapes::ShapeRef.new(shape: String, required: true, location_name: "QuotaCode"))
     ServiceQuotaExceededException.add_member(:resource_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "ResourceId"))
     ServiceQuotaExceededException.add_member(:resource_type, Shapes::ShapeRef.new(shape: String, required: true, location_name: "ResourceType"))
     ServiceQuotaExceededException.add_member(:service_code, Shapes::ShapeRef.new(shape: String, required: true, location_name: "ServiceCode"))
+    ServiceQuotaExceededException.add_member(:quota_code, Shapes::ShapeRef.new(shape: String, required: true, location_name: "QuotaCode"))
     ServiceQuotaExceededException.struct_class = Types::ServiceQuotaExceededException
 
-    SubjectNameFlagsV2.add_member(:require_common_name, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireCommonName"))
-    SubjectNameFlagsV2.add_member(:require_directory_path, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireDirectoryPath"))
+    SubjectNameFlagsV2.add_member(:san_require_domain_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDomainDns"))
+    SubjectNameFlagsV2.add_member(:san_require_spn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireSpn"))
+    SubjectNameFlagsV2.add_member(:san_require_directory_guid, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDirectoryGuid"))
+    SubjectNameFlagsV2.add_member(:san_require_upn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireUpn"))
+    SubjectNameFlagsV2.add_member(:san_require_email, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireEmail"))
+    SubjectNameFlagsV2.add_member(:san_require_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDns"))
     SubjectNameFlagsV2.add_member(:require_dns_as_cn, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireDnsAsCn"))
     SubjectNameFlagsV2.add_member(:require_email, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireEmail"))
-    SubjectNameFlagsV2.add_member(:san_require_directory_guid, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDirectoryGuid"))
-    SubjectNameFlagsV2.add_member(:san_require_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDns"))
-    SubjectNameFlagsV2.add_member(:san_require_domain_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDomainDns"))
-    SubjectNameFlagsV2.add_member(:san_require_email, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireEmail"))
-    SubjectNameFlagsV2.add_member(:san_require_spn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireSpn"))
-    SubjectNameFlagsV2.add_member(:san_require_upn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireUpn"))
+    SubjectNameFlagsV2.add_member(:require_common_name, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireCommonName"))
+    SubjectNameFlagsV2.add_member(:require_directory_path, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireDirectoryPath"))
     SubjectNameFlagsV2.struct_class = Types::SubjectNameFlagsV2
 
-    SubjectNameFlagsV3.add_member(:require_common_name, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireCommonName"))
-    SubjectNameFlagsV3.add_member(:require_directory_path, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireDirectoryPath"))
+    SubjectNameFlagsV3.add_member(:san_require_domain_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDomainDns"))
+    SubjectNameFlagsV3.add_member(:san_require_spn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireSpn"))
+    SubjectNameFlagsV3.add_member(:san_require_directory_guid, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDirectoryGuid"))
+    SubjectNameFlagsV3.add_member(:san_require_upn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireUpn"))
+    SubjectNameFlagsV3.add_member(:san_require_email, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireEmail"))
+    SubjectNameFlagsV3.add_member(:san_require_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDns"))
     SubjectNameFlagsV3.add_member(:require_dns_as_cn, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireDnsAsCn"))
     SubjectNameFlagsV3.add_member(:require_email, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireEmail"))
-    SubjectNameFlagsV3.add_member(:san_require_directory_guid, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDirectoryGuid"))
-    SubjectNameFlagsV3.add_member(:san_require_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDns"))
-    SubjectNameFlagsV3.add_member(:san_require_domain_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDomainDns"))
-    SubjectNameFlagsV3.add_member(:san_require_email, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireEmail"))
-    SubjectNameFlagsV3.add_member(:san_require_spn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireSpn"))
-    SubjectNameFlagsV3.add_member(:san_require_upn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireUpn"))
+    SubjectNameFlagsV3.add_member(:require_common_name, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireCommonName"))
+    SubjectNameFlagsV3.add_member(:require_directory_path, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireDirectoryPath"))
     SubjectNameFlagsV3.struct_class = Types::SubjectNameFlagsV3
 
-    SubjectNameFlagsV4.add_member(:require_common_name, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireCommonName"))
-    SubjectNameFlagsV4.add_member(:require_directory_path, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireDirectoryPath"))
+    SubjectNameFlagsV4.add_member(:san_require_domain_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDomainDns"))
+    SubjectNameFlagsV4.add_member(:san_require_spn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireSpn"))
+    SubjectNameFlagsV4.add_member(:san_require_directory_guid, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDirectoryGuid"))
+    SubjectNameFlagsV4.add_member(:san_require_upn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireUpn"))
+    SubjectNameFlagsV4.add_member(:san_require_email, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireEmail"))
+    SubjectNameFlagsV4.add_member(:san_require_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDns"))
     SubjectNameFlagsV4.add_member(:require_dns_as_cn, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireDnsAsCn"))
     SubjectNameFlagsV4.add_member(:require_email, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireEmail"))
-    SubjectNameFlagsV4.add_member(:san_require_directory_guid, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDirectoryGuid"))
-    SubjectNameFlagsV4.add_member(:san_require_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDns"))
-    SubjectNameFlagsV4.add_member(:san_require_domain_dns, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireDomainDns"))
-    SubjectNameFlagsV4.add_member(:san_require_email, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireEmail"))
-    SubjectNameFlagsV4.add_member(:san_require_spn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireSpn"))
-    SubjectNameFlagsV4.add_member(:san_require_upn, Shapes::ShapeRef.new(shape: Boolean, location_name: "SanRequireUpn"))
+    SubjectNameFlagsV4.add_member(:require_common_name, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireCommonName"))
+    SubjectNameFlagsV4.add_member(:require_directory_path, Shapes::ShapeRef.new(shape: Boolean, location_name: "RequireDirectoryPath"))
     SubjectNameFlagsV4.struct_class = Types::SubjectNameFlagsV4
 
     TagKeyList.member = Shapes::ShapeRef.new(shape: String)
@@ -575,13 +575,13 @@ module Aws::PcaConnectorAd
 
     Template.add_member(:arn, Shapes::ShapeRef.new(shape: TemplateArn, location_name: "Arn"))
     Template.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, location_name: "ConnectorArn"))
-    Template.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     Template.add_member(:definition, Shapes::ShapeRef.new(shape: TemplateDefinition, location_name: "Definition"))
     Template.add_member(:name, Shapes::ShapeRef.new(shape: TemplateName, location_name: "Name"))
     Template.add_member(:object_identifier, Shapes::ShapeRef.new(shape: CustomObjectIdentifier, location_name: "ObjectIdentifier"))
     Template.add_member(:policy_schema, Shapes::ShapeRef.new(shape: Integer, location_name: "PolicySchema"))
-    Template.add_member(:revision, Shapes::ShapeRef.new(shape: TemplateRevision, location_name: "Revision"))
     Template.add_member(:status, Shapes::ShapeRef.new(shape: TemplateStatus, location_name: "Status"))
+    Template.add_member(:revision, Shapes::ShapeRef.new(shape: TemplateRevision, location_name: "Revision"))
+    Template.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     Template.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
     Template.struct_class = Types::Template
 
@@ -605,74 +605,74 @@ module Aws::PcaConnectorAd
 
     TemplateSummary.add_member(:arn, Shapes::ShapeRef.new(shape: TemplateArn, location_name: "Arn"))
     TemplateSummary.add_member(:connector_arn, Shapes::ShapeRef.new(shape: ConnectorArn, location_name: "ConnectorArn"))
-    TemplateSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     TemplateSummary.add_member(:definition, Shapes::ShapeRef.new(shape: TemplateDefinition, location_name: "Definition"))
     TemplateSummary.add_member(:name, Shapes::ShapeRef.new(shape: TemplateName, location_name: "Name"))
     TemplateSummary.add_member(:object_identifier, Shapes::ShapeRef.new(shape: CustomObjectIdentifier, location_name: "ObjectIdentifier"))
     TemplateSummary.add_member(:policy_schema, Shapes::ShapeRef.new(shape: Integer, location_name: "PolicySchema"))
-    TemplateSummary.add_member(:revision, Shapes::ShapeRef.new(shape: TemplateRevision, location_name: "Revision"))
     TemplateSummary.add_member(:status, Shapes::ShapeRef.new(shape: TemplateStatus, location_name: "Status"))
+    TemplateSummary.add_member(:revision, Shapes::ShapeRef.new(shape: TemplateRevision, location_name: "Revision"))
+    TemplateSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "CreatedAt"))
     TemplateSummary.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "UpdatedAt"))
     TemplateSummary.struct_class = Types::TemplateSummary
 
     TemplateV2.add_member(:certificate_validity, Shapes::ShapeRef.new(shape: CertificateValidity, required: true, location_name: "CertificateValidity"))
-    TemplateV2.add_member(:enrollment_flags, Shapes::ShapeRef.new(shape: EnrollmentFlagsV2, required: true, location_name: "EnrollmentFlags"))
-    TemplateV2.add_member(:extensions, Shapes::ShapeRef.new(shape: ExtensionsV2, required: true, location_name: "Extensions"))
-    TemplateV2.add_member(:general_flags, Shapes::ShapeRef.new(shape: GeneralFlagsV2, required: true, location_name: "GeneralFlags"))
+    TemplateV2.add_member(:superseded_templates, Shapes::ShapeRef.new(shape: TemplateNameList, location_name: "SupersededTemplates"))
     TemplateV2.add_member(:private_key_attributes, Shapes::ShapeRef.new(shape: PrivateKeyAttributesV2, required: true, location_name: "PrivateKeyAttributes"))
     TemplateV2.add_member(:private_key_flags, Shapes::ShapeRef.new(shape: PrivateKeyFlagsV2, required: true, location_name: "PrivateKeyFlags"))
+    TemplateV2.add_member(:enrollment_flags, Shapes::ShapeRef.new(shape: EnrollmentFlagsV2, required: true, location_name: "EnrollmentFlags"))
     TemplateV2.add_member(:subject_name_flags, Shapes::ShapeRef.new(shape: SubjectNameFlagsV2, required: true, location_name: "SubjectNameFlags"))
-    TemplateV2.add_member(:superseded_templates, Shapes::ShapeRef.new(shape: TemplateNameList, location_name: "SupersededTemplates"))
+    TemplateV2.add_member(:general_flags, Shapes::ShapeRef.new(shape: GeneralFlagsV2, required: true, location_name: "GeneralFlags"))
+    TemplateV2.add_member(:extensions, Shapes::ShapeRef.new(shape: ExtensionsV2, required: true, location_name: "Extensions"))
     TemplateV2.struct_class = Types::TemplateV2
 
     TemplateV3.add_member(:certificate_validity, Shapes::ShapeRef.new(shape: CertificateValidity, required: true, location_name: "CertificateValidity"))
-    TemplateV3.add_member(:enrollment_flags, Shapes::ShapeRef.new(shape: EnrollmentFlagsV3, required: true, location_name: "EnrollmentFlags"))
-    TemplateV3.add_member(:extensions, Shapes::ShapeRef.new(shape: ExtensionsV3, required: true, location_name: "Extensions"))
-    TemplateV3.add_member(:general_flags, Shapes::ShapeRef.new(shape: GeneralFlagsV3, required: true, location_name: "GeneralFlags"))
-    TemplateV3.add_member(:hash_algorithm, Shapes::ShapeRef.new(shape: HashAlgorithm, required: true, location_name: "HashAlgorithm"))
+    TemplateV3.add_member(:superseded_templates, Shapes::ShapeRef.new(shape: TemplateNameList, location_name: "SupersededTemplates"))
     TemplateV3.add_member(:private_key_attributes, Shapes::ShapeRef.new(shape: PrivateKeyAttributesV3, required: true, location_name: "PrivateKeyAttributes"))
     TemplateV3.add_member(:private_key_flags, Shapes::ShapeRef.new(shape: PrivateKeyFlagsV3, required: true, location_name: "PrivateKeyFlags"))
+    TemplateV3.add_member(:enrollment_flags, Shapes::ShapeRef.new(shape: EnrollmentFlagsV3, required: true, location_name: "EnrollmentFlags"))
     TemplateV3.add_member(:subject_name_flags, Shapes::ShapeRef.new(shape: SubjectNameFlagsV3, required: true, location_name: "SubjectNameFlags"))
-    TemplateV3.add_member(:superseded_templates, Shapes::ShapeRef.new(shape: TemplateNameList, location_name: "SupersededTemplates"))
+    TemplateV3.add_member(:general_flags, Shapes::ShapeRef.new(shape: GeneralFlagsV3, required: true, location_name: "GeneralFlags"))
+    TemplateV3.add_member(:hash_algorithm, Shapes::ShapeRef.new(shape: HashAlgorithm, required: true, location_name: "HashAlgorithm"))
+    TemplateV3.add_member(:extensions, Shapes::ShapeRef.new(shape: ExtensionsV3, required: true, location_name: "Extensions"))
     TemplateV3.struct_class = Types::TemplateV3
 
     TemplateV4.add_member(:certificate_validity, Shapes::ShapeRef.new(shape: CertificateValidity, required: true, location_name: "CertificateValidity"))
-    TemplateV4.add_member(:enrollment_flags, Shapes::ShapeRef.new(shape: EnrollmentFlagsV4, required: true, location_name: "EnrollmentFlags"))
-    TemplateV4.add_member(:extensions, Shapes::ShapeRef.new(shape: ExtensionsV4, required: true, location_name: "Extensions"))
-    TemplateV4.add_member(:general_flags, Shapes::ShapeRef.new(shape: GeneralFlagsV4, required: true, location_name: "GeneralFlags"))
-    TemplateV4.add_member(:hash_algorithm, Shapes::ShapeRef.new(shape: HashAlgorithm, location_name: "HashAlgorithm"))
+    TemplateV4.add_member(:superseded_templates, Shapes::ShapeRef.new(shape: TemplateNameList, location_name: "SupersededTemplates"))
     TemplateV4.add_member(:private_key_attributes, Shapes::ShapeRef.new(shape: PrivateKeyAttributesV4, required: true, location_name: "PrivateKeyAttributes"))
     TemplateV4.add_member(:private_key_flags, Shapes::ShapeRef.new(shape: PrivateKeyFlagsV4, required: true, location_name: "PrivateKeyFlags"))
+    TemplateV4.add_member(:enrollment_flags, Shapes::ShapeRef.new(shape: EnrollmentFlagsV4, required: true, location_name: "EnrollmentFlags"))
     TemplateV4.add_member(:subject_name_flags, Shapes::ShapeRef.new(shape: SubjectNameFlagsV4, required: true, location_name: "SubjectNameFlags"))
-    TemplateV4.add_member(:superseded_templates, Shapes::ShapeRef.new(shape: TemplateNameList, location_name: "SupersededTemplates"))
+    TemplateV4.add_member(:general_flags, Shapes::ShapeRef.new(shape: GeneralFlagsV4, required: true, location_name: "GeneralFlags"))
+    TemplateV4.add_member(:hash_algorithm, Shapes::ShapeRef.new(shape: HashAlgorithm, location_name: "HashAlgorithm"))
+    TemplateV4.add_member(:extensions, Shapes::ShapeRef.new(shape: ExtensionsV4, required: true, location_name: "Extensions"))
     TemplateV4.struct_class = Types::TemplateV4
 
     ThrottlingException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
-    ThrottlingException.add_member(:quota_code, Shapes::ShapeRef.new(shape: String, location_name: "QuotaCode"))
     ThrottlingException.add_member(:service_code, Shapes::ShapeRef.new(shape: String, location_name: "ServiceCode"))
+    ThrottlingException.add_member(:quota_code, Shapes::ShapeRef.new(shape: String, location_name: "QuotaCode"))
     ThrottlingException.struct_class = Types::ThrottlingException
 
     UntagResourceRequest.add_member(:resource_arn, Shapes::ShapeRef.new(shape: String, required: true, location: "uri", location_name: "ResourceArn"))
     UntagResourceRequest.add_member(:tag_keys, Shapes::ShapeRef.new(shape: TagKeyList, required: true, location: "querystring", location_name: "tagKeys"))
     UntagResourceRequest.struct_class = Types::UntagResourceRequest
 
-    UpdateTemplateGroupAccessControlEntryRequest.add_member(:access_rights, Shapes::ShapeRef.new(shape: AccessRights, location_name: "AccessRights"))
-    UpdateTemplateGroupAccessControlEntryRequest.add_member(:group_display_name, Shapes::ShapeRef.new(shape: DisplayName, location_name: "GroupDisplayName"))
-    UpdateTemplateGroupAccessControlEntryRequest.add_member(:group_security_identifier, Shapes::ShapeRef.new(shape: GroupSecurityIdentifier, required: true, location: "uri", location_name: "GroupSecurityIdentifier"))
     UpdateTemplateGroupAccessControlEntryRequest.add_member(:template_arn, Shapes::ShapeRef.new(shape: TemplateArn, required: true, location: "uri", location_name: "TemplateArn"))
+    UpdateTemplateGroupAccessControlEntryRequest.add_member(:group_security_identifier, Shapes::ShapeRef.new(shape: GroupSecurityIdentifier, required: true, location: "uri", location_name: "GroupSecurityIdentifier"))
+    UpdateTemplateGroupAccessControlEntryRequest.add_member(:group_display_name, Shapes::ShapeRef.new(shape: DisplayName, location_name: "GroupDisplayName"))
+    UpdateTemplateGroupAccessControlEntryRequest.add_member(:access_rights, Shapes::ShapeRef.new(shape: AccessRights, location_name: "AccessRights"))
     UpdateTemplateGroupAccessControlEntryRequest.struct_class = Types::UpdateTemplateGroupAccessControlEntryRequest
 
+    UpdateTemplateRequest.add_member(:template_arn, Shapes::ShapeRef.new(shape: TemplateArn, required: true, location: "uri", location_name: "TemplateArn"))
     UpdateTemplateRequest.add_member(:definition, Shapes::ShapeRef.new(shape: TemplateDefinition, location_name: "Definition"))
     UpdateTemplateRequest.add_member(:reenroll_all_certificate_holders, Shapes::ShapeRef.new(shape: Boolean, location_name: "ReenrollAllCertificateHolders"))
-    UpdateTemplateRequest.add_member(:template_arn, Shapes::ShapeRef.new(shape: TemplateArn, required: true, location: "uri", location_name: "TemplateArn"))
     UpdateTemplateRequest.struct_class = Types::UpdateTemplateRequest
 
     ValidationException.add_member(:message, Shapes::ShapeRef.new(shape: String, required: true, location_name: "Message"))
     ValidationException.add_member(:reason, Shapes::ShapeRef.new(shape: ValidationExceptionReason, location_name: "Reason"))
     ValidationException.struct_class = Types::ValidationException
 
-    ValidityPeriod.add_member(:period, Shapes::ShapeRef.new(shape: ValidityPeriodPeriodLong, required: true, location_name: "Period"))
     ValidityPeriod.add_member(:period_type, Shapes::ShapeRef.new(shape: ValidityPeriodType, required: true, location_name: "PeriodType"))
+    ValidityPeriod.add_member(:period, Shapes::ShapeRef.new(shape: ValidityPeriodPeriodLong, required: true, location_name: "Period"))
     ValidityPeriod.struct_class = Types::ValidityPeriod
 
     VpcInformation.add_member(:ip_address_type, Shapes::ShapeRef.new(shape: IpAddressType, location_name: "IpAddressType"))
@@ -689,7 +689,6 @@ module Aws::PcaConnectorAd
         "apiVersion" => "2018-05-10",
         "auth" => ["aws.auth#sigv4"],
         "endpointPrefix" => "pca-connector-ad",
-        "jsonVersion" => "1.1",
         "protocol" => "rest-json",
         "protocols" => ["rest-json"],
         "serviceFullName" => "PcaConnectorAd",

@@ -3670,6 +3670,7 @@ module Aws::Omics
     #   resp.failure_reason #=> String
     #   resp.log_location.engine_log_stream #=> String
     #   resp.log_location.run_log_stream #=> String
+    #   resp.log_location.manifest_log_stream #=> String
     #   resp.uuid #=> String
     #   resp.run_output_uri #=> String
     #   resp.storage_type #=> String, one of "STATIC", "DYNAMIC"
@@ -7482,7 +7483,7 @@ module Aws::Omics
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-omics'
-      context[:gem_version] = '1.96.0'
+      context[:gem_version] = '1.97.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -324,6 +324,7 @@ module Aws::Athena
     S3Uri = Shapes::StringShape.new(name: 'S3Uri')
     SessionAlreadyExistsException = Shapes::StructureShape.new(name: 'SessionAlreadyExistsException')
     SessionConfiguration = Shapes::StructureShape.new(name: 'SessionConfiguration')
+    SessionEndpointAuthToken = Shapes::StringShape.new(name: 'SessionEndpointAuthToken')
     SessionId = Shapes::StringShape.new(name: 'SessionId')
     SessionIdleTimeoutInMinutes = Shapes::IntegerShape.new(name: 'SessionIdleTimeoutInMinutes')
     SessionManagerToken = Shapes::StringShape.new(name: 'SessionManagerToken')
@@ -850,7 +851,7 @@ module Aws::Athena
     GetSessionEndpointRequest.struct_class = Types::GetSessionEndpointRequest
 
     GetSessionEndpointResponse.add_member(:endpoint_url, Shapes::ShapeRef.new(shape: String, required: true, location_name: "EndpointUrl"))
-    GetSessionEndpointResponse.add_member(:auth_token, Shapes::ShapeRef.new(shape: String, required: true, location_name: "AuthToken"))
+    GetSessionEndpointResponse.add_member(:auth_token, Shapes::ShapeRef.new(shape: SessionEndpointAuthToken, required: true, location_name: "AuthToken"))
     GetSessionEndpointResponse.add_member(:auth_token_expiration_time, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "AuthTokenExpirationTime"))
     GetSessionEndpointResponse.struct_class = Types::GetSessionEndpointResponse
 

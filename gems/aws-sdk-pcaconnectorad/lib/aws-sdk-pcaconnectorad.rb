@@ -49,12 +49,13 @@ module Aws::PcaConnectorAd
   end
   autoload :Client, 'aws-sdk-pcaconnectorad/client'
   autoload :Errors, 'aws-sdk-pcaconnectorad/errors'
+  autoload :Waiters, 'aws-sdk-pcaconnectorad/waiters'
   autoload :Resource, 'aws-sdk-pcaconnectorad/resource'
   autoload :EndpointParameters, 'aws-sdk-pcaconnectorad/endpoint_parameters'
   autoload :EndpointProvider, 'aws-sdk-pcaconnectorad/endpoint_provider'
   autoload :Endpoints, 'aws-sdk-pcaconnectorad/endpoints'
 
-  GEM_VERSION = '1.56.0'
+  GEM_VERSION = '1.57.0'
 
 end
 

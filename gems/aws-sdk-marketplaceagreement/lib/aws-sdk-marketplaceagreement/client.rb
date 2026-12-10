@@ -1074,7 +1074,7 @@ module Aws::MarketplaceAgreement
     #             enable_auto_renew: false, # required
     #           },
     #           variable_payment_term_configuration: {
-    #             payment_request_approval_strategy: "AUTO_APPROVE_ON_EXPIRATION", # required, accepts AUTO_APPROVE_ON_EXPIRATION, WAIT_FOR_APPROVAL
+    #             payment_request_approval_strategy: "AUTO_APPROVE_ON_EXPIRATION", # required, accepts AUTO_APPROVE_ON_EXPIRATION, WAIT_FOR_APPROVAL, AUTO_APPROVE_ON_CREATION
     #             expiration_duration: "ISO8601Duration",
     #           },
     #         },
@@ -1555,9 +1555,11 @@ module Aws::MarketplaceAgreement
     #   * {Types::GetAgreementPaymentRequestOutput#status_message #status_message} => String
     #   * {Types::GetAgreementPaymentRequestOutput#name #name} => String
     #   * {Types::GetAgreementPaymentRequestOutput#description #description} => String
+    #   * {Types::GetAgreementPaymentRequestOutput#invoice_description #invoice_description} => String
     #   * {Types::GetAgreementPaymentRequestOutput#charge_id #charge_id} => String
     #   * {Types::GetAgreementPaymentRequestOutput#charge_amount #charge_amount} => String
     #   * {Types::GetAgreementPaymentRequestOutput#currency_code #currency_code} => String
+    #   * {Types::GetAgreementPaymentRequestOutput#invoice_id #invoice_id} => String
     #   * {Types::GetAgreementPaymentRequestOutput#created_at #created_at} => Time
     #   * {Types::GetAgreementPaymentRequestOutput#updated_at #updated_at} => Time
     #
@@ -1576,9 +1578,11 @@ module Aws::MarketplaceAgreement
     #   resp.status_message #=> String
     #   resp.name #=> String
     #   resp.description #=> String
+    #   resp.invoice_description #=> String
     #   resp.charge_id #=> String
     #   resp.charge_amount #=> String
     #   resp.currency_code #=> String
+    #   resp.invoice_id #=> String
     #   resp.created_at #=> Time
     #   resp.updated_at #=> Time
     #
@@ -1728,8 +1732,9 @@ module Aws::MarketplaceAgreement
       req.send_request(options)
     end
 
-    # Retrieves the approval plans that apply to an agreement request. Only
-    # the acceptor of the agreement request can call this operation. Each
+    # Retrieves the approval plans that apply to an agreement request. The
+    # acceptor, or the management account or a delegated administrator of
+    # the acceptor's AWS organization, can call this operation. Each
     # approval plan lists its approval levels and the approvers at each
     # level. Pass the `planReference` of an approval plan to
     # `StartAgreementApprovals` to start an agreement approval for it.
@@ -1812,6 +1817,10 @@ module Aws::MarketplaceAgreement
     #   resp.items[0].buyer_agreement_approval_plan.levels[0].groups[0].approvers[0].email_approver.name #=> String
     #   resp.items[0].buyer_agreement_approval_plan.levels[0].groups[0].approvers[0].procurement_tool_approver.name #=> String
     #   resp.items[0].buyer_agreement_approval_plan.levels[0].groups[0].approvers[0].aws_organization_admin_approver.organization_id #=> String
+    #   resp.items[0].buyer_agreement_approval_plan.policy_source.approval_policy_id #=> String
+    #   resp.items[0].buyer_agreement_approval_plan.policy_source.approval_policy_revision #=> Integer
+    #   resp.items[0].buyer_agreement_approval_plan.policy_source.matched_rules #=> Array
+    #   resp.items[0].buyer_agreement_approval_plan.policy_source.matched_rules[0].name #=> String
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/GetAgreementRequestApprovalPlans AWS API Documentation
@@ -2021,8 +2030,10 @@ module Aws::MarketplaceAgreement
     #   resp.terms[0].variable_payment_term.id #=> String
     #   resp.terms[0].variable_payment_term.currency_code #=> String
     #   resp.terms[0].variable_payment_term.max_total_charge_amount #=> String
-    #   resp.terms[0].variable_payment_term.configuration.payment_request_approval_strategy #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL"
+    #   resp.terms[0].variable_payment_term.configuration.payment_request_approval_strategy #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL", "AUTO_APPROVE_ON_CREATION"
     #   resp.terms[0].variable_payment_term.configuration.expiration_duration #=> String
+    #   resp.terms[0].variable_payment_term.payment_request_approval_strategies #=> Array
+    #   resp.terms[0].variable_payment_term.payment_request_approval_strategies[0] #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL", "AUTO_APPROVE_ON_CREATION"
     #   resp.terms[0].net_payment_term.type #=> String
     #   resp.terms[0].net_payment_term.id #=> String
     #   resp.terms[0].net_payment_term.payment_due_period #=> String
@@ -2175,8 +2186,10 @@ module Aws::MarketplaceAgreement
     #   resp.accepted_terms[0].variable_payment_term.id #=> String
     #   resp.accepted_terms[0].variable_payment_term.currency_code #=> String
     #   resp.accepted_terms[0].variable_payment_term.max_total_charge_amount #=> String
-    #   resp.accepted_terms[0].variable_payment_term.configuration.payment_request_approval_strategy #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL"
+    #   resp.accepted_terms[0].variable_payment_term.configuration.payment_request_approval_strategy #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL", "AUTO_APPROVE_ON_CREATION"
     #   resp.accepted_terms[0].variable_payment_term.configuration.expiration_duration #=> String
+    #   resp.accepted_terms[0].variable_payment_term.payment_request_approval_strategies #=> Array
+    #   resp.accepted_terms[0].variable_payment_term.payment_request_approval_strategies[0] #=> String, one of "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL", "AUTO_APPROVE_ON_CREATION"
     #   resp.accepted_terms[0].net_payment_term.type #=> String
     #   resp.accepted_terms[0].net_payment_term.id #=> String
     #   resp.accepted_terms[0].net_payment_term.payment_due_period #=> String
@@ -2728,6 +2741,7 @@ module Aws::MarketplaceAgreement
     #   resp.items[0].charge_id #=> String
     #   resp.items[0].charge_amount #=> String
     #   resp.items[0].currency_code #=> String
+    #   resp.items[0].invoice_id #=> String
     #   resp.items[0].created_at #=> Time
     #   resp.items[0].updated_at #=> Time
     #
@@ -3432,6 +3446,10 @@ module Aws::MarketplaceAgreement
     #   An optional detailed description of the payment request (1-2000
     #   characters).
     #
+    # @option params [String] :invoice_description
+    #   An optional description to include on the invoice generated for the
+    #   payment request.
+    #
     # @return [Types::SendAgreementPaymentRequestOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::SendAgreementPaymentRequestOutput#payment_request_id #payment_request_id} => String
@@ -3439,6 +3457,7 @@ module Aws::MarketplaceAgreement
     #   * {Types::SendAgreementPaymentRequestOutput#status #status} => String
     #   * {Types::SendAgreementPaymentRequestOutput#name #name} => String
     #   * {Types::SendAgreementPaymentRequestOutput#description #description} => String
+    #   * {Types::SendAgreementPaymentRequestOutput#invoice_description #invoice_description} => String
     #   * {Types::SendAgreementPaymentRequestOutput#charge_amount #charge_amount} => String
     #   * {Types::SendAgreementPaymentRequestOutput#currency_code #currency_code} => String
     #   * {Types::SendAgreementPaymentRequestOutput#created_at #created_at} => Time
@@ -3452,6 +3471,7 @@ module Aws::MarketplaceAgreement
     #     name: "PaymentRequestName", # required
     #     charge_amount: "PositiveAmountUpto8Decimals", # required
     #     description: "PaymentRequestDescription",
+    #     invoice_description: "InvoiceDescription",
     #   })
     #
     # @example Response structure
@@ -3461,6 +3481,7 @@ module Aws::MarketplaceAgreement
     #   resp.status #=> String, one of "VALIDATING", "VALIDATION_FAILED", "PENDING_APPROVAL", "APPROVED", "REJECTED", "CANCELLED"
     #   resp.name #=> String
     #   resp.description #=> String
+    #   resp.invoice_description #=> String
     #   resp.charge_amount #=> String
     #   resp.currency_code #=> String
     #   resp.created_at #=> Time
@@ -3625,7 +3646,7 @@ module Aws::MarketplaceAgreement
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-marketplaceagreement'
-      context[:gem_version] = '1.62.0'
+      context[:gem_version] = '1.63.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

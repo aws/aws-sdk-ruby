@@ -123,8 +123,10 @@ module Aws
         def associated_entities: () -> ::Array[Types::OfferAssociatedEntity]
         def agreement_proposal_id: () -> ::String
         def replacement_agreement_id: () -> ::String
+        def amendment_agreement_id: () -> ::String
         def pricing_model: () -> Types::PricingModel
         def badges: () -> ::Array[Types::PurchaseOptionBadge]
+        def seller_compliance_documents: () -> ::Hash[::String, ::Array[Types::SellerComplianceDocument]]
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/MarketplaceDiscovery/Client.html#get_offer-instance_method
       def get_offer: (

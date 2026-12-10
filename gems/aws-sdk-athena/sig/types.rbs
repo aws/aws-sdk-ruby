@@ -258,7 +258,7 @@ module Aws::Athena
       attr_accessor notebook_url: ::String
       attr_accessor auth_token: ::String
       attr_accessor auth_token_expiration_time: ::Integer
-      SENSITIVE: []
+      SENSITIVE: [:auth_token]
     end
 
     class CreateSystemTableConfigurationInput
@@ -613,7 +613,7 @@ module Aws::Athena
       attr_accessor endpoint_url: ::String
       attr_accessor auth_token: ::String
       attr_accessor auth_token_expiration_time: ::Time
-      SENSITIVE: []
+      SENSITIVE: [:auth_token]
     end
 
     class GetSessionRequest

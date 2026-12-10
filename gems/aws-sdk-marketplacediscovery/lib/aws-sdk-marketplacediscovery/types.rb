@@ -10,8 +10,14 @@
 module Aws::MarketplaceDiscovery
   module Types
 
-    # You don't have sufficient access to perform this action. Verify that
-    # you have the required permissions.
+    # You don't have sufficient access to perform this operation. For the
+    # permissions that each operation requires, see [Access control for the
+    # AWS Marketplace Discovery API][1] in the *AWS Marketplace Developer
+    # Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html
     #
     # @!attribute [rw] message
     #   @return [String]
@@ -265,6 +271,41 @@ module Aws::MarketplaceDiscovery
       :supported_service_type,
       :display_name,
       :description)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an AWS VPC SSE Connect fulfillment option.
+    #
+    # @!attribute [rw] fulfillment_option_id
+    #   The unique identifier of the fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_option_type
+    #   The category of the fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_option_display_name
+    #   A human-readable name for the fulfillment option type.
+    #   @return [String]
+    #
+    # @!attribute [rw] usage_instructions
+    #   Instructions on how to access and use this fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_url
+    #   The URL where you complete fulfillment of the product after you
+    #   subscribe.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/AwsVpcSseConnectFulfillmentOption AWS API Documentation
+    #
+    class AwsVpcSseConnectFulfillmentOption < Struct.new(
+      :fulfillment_option_id,
+      :fulfillment_option_type,
+      :fulfillment_option_display_name,
+      :usage_instructions,
+      :fulfillment_url)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -677,6 +718,42 @@ module Aws::MarketplaceDiscovery
       include Aws::Structure
     end
 
+    # Describes a Data as a Service fulfillment option, where the seller
+    # delivers data to you as a service.
+    #
+    # @!attribute [rw] fulfillment_option_id
+    #   The unique identifier of the fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_option_type
+    #   The category of the fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_option_display_name
+    #   A human-readable name for the fulfillment option type.
+    #   @return [String]
+    #
+    # @!attribute [rw] usage_instructions
+    #   Instructions on how to access and use this fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_url
+    #   The URL where you complete fulfillment of the product after you
+    #   subscribe.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/DataAsAServiceFulfillmentOption AWS API Documentation
+    #
+    class DataAsAServiceFulfillmentOption < Struct.new(
+      :fulfillment_option_id,
+      :fulfillment_option_type,
+      :fulfillment_option_display_name,
+      :usage_instructions,
+      :fulfillment_url)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Describes an AWS Data Exchange fulfillment option for data set
     # delivery.
     #
@@ -821,6 +898,43 @@ module Aws::MarketplaceDiscovery
       :aws_supported_services,
       :release_notes,
       :usage_instructions)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Describes an Amazon Elastic Container Registry (Amazon ECR) Public
+    # fulfillment option, where you pull the seller's container images from
+    # Amazon ECR Public.
+    #
+    # @!attribute [rw] fulfillment_option_id
+    #   The unique identifier of the fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_option_type
+    #   The category of the fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_option_display_name
+    #   A human-readable name for the fulfillment option type.
+    #   @return [String]
+    #
+    # @!attribute [rw] usage_instructions
+    #   Instructions on how to access and use this fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_url
+    #   The URL where you complete fulfillment of the product after you
+    #   subscribe.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/EcrPublicFulfillmentOption AWS API Documentation
+    #
+    class EcrPublicFulfillmentOption < Struct.new(
+      :fulfillment_option_id,
+      :fulfillment_option_type,
+      :fulfillment_option_display_name,
+      :usage_instructions,
+      :fulfillment_url)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1062,6 +1176,25 @@ module Aws::MarketplaceDiscovery
     #   An Amazon SageMaker model fulfillment option.
     #   @return [Types::SageMakerModelFulfillmentOption]
     #
+    # @!attribute [rw] rtb_module_fulfillment_option
+    #   An AWS RTB Fabric Module fulfillment option for a module that you
+    #   attach to your AWS RTB Fabric links.
+    #   @return [Types::RtbModuleFulfillmentOption]
+    #
+    # @!attribute [rw] ecr_public_fulfillment_option
+    #   An Amazon ECR Public fulfillment option for container images that
+    #   you pull from Amazon ECR Public.
+    #   @return [Types::EcrPublicFulfillmentOption]
+    #
+    # @!attribute [rw] data_as_a_service_fulfillment_option
+    #   A Data as a Service fulfillment option for data that the seller
+    #   delivers to you as a service.
+    #   @return [Types::DataAsAServiceFulfillmentOption]
+    #
+    # @!attribute [rw] aws_vpc_sse_connect_fulfillment_option
+    #   An AWS VPC SSE Connect fulfillment option.
+    #   @return [Types::AwsVpcSseConnectFulfillmentOption]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/FulfillmentOption AWS API Documentation
     #
     class FulfillmentOption < Struct.new(
@@ -1077,6 +1210,10 @@ module Aws::MarketplaceDiscovery
       :saas_fulfillment_option,
       :sage_maker_algorithm_fulfillment_option,
       :sage_maker_model_fulfillment_option,
+      :rtb_module_fulfillment_option,
+      :ecr_public_fulfillment_option,
+      :data_as_a_service_fulfillment_option,
+      :aws_vpc_sse_connect_fulfillment_option,
       :unknown)
       SENSITIVE = []
       include Aws::Structure
@@ -1094,6 +1231,10 @@ module Aws::MarketplaceDiscovery
       class SaasFulfillmentOption < FulfillmentOption; end
       class SageMakerAlgorithmFulfillmentOption < FulfillmentOption; end
       class SageMakerModelFulfillmentOption < FulfillmentOption; end
+      class RtbModuleFulfillmentOption < FulfillmentOption; end
+      class EcrPublicFulfillmentOption < FulfillmentOption; end
+      class DataAsAServiceFulfillmentOption < FulfillmentOption; end
+      class AwsVpcSseConnectFulfillmentOption < FulfillmentOption; end
       class Unknown < FulfillmentOption; end
     end
 
@@ -1341,6 +1482,11 @@ module Aws::MarketplaceDiscovery
     #   replace.
     #   @return [String]
     #
+    # @!attribute [rw] amendment_agreement_id
+    #   The identifier of the existing agreement that this offer would
+    #   amend.
+    #   @return [String]
+    #
     # @!attribute [rw] pricing_model
     #   The pricing model that determines how you are charged, such as
     #   usage-based, contract, Bring Your Own License (BYOL), or free.
@@ -1350,6 +1496,10 @@ module Aws::MarketplaceDiscovery
     #   Badges indicating special attributes of the offer, such as private
     #   pricing, future-dated, or replacement offer.
     #   @return [Array<Types::PurchaseOptionBadge>]
+    #
+    # @!attribute [rw] seller_compliance_documents
+    #   Compliance documents provided by the seller.
+    #   @return [Hash<String,Array<Types::SellerComplianceDocument>>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/GetOfferOutput AWS API Documentation
     #
@@ -1364,8 +1514,10 @@ module Aws::MarketplaceDiscovery
       :associated_entities,
       :agreement_proposal_id,
       :replacement_agreement_id,
+      :amendment_agreement_id,
       :pricing_model,
-      :badges)
+      :badges,
+      :seller_compliance_documents)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1843,8 +1995,7 @@ module Aws::MarketplaceDiscovery
     #   tags.
     #
     #   The service resolves a locale string to the nearest supported
-    #   locale. If no supported locale matches, the service applies the
-    #   fallback behavior described in the following lists.
+    #   locale. A locale string can contain the following tags:
     #
     #   * **Preferred locale** (first tag) – The locale you want the service
     #     to return content in.
@@ -1984,6 +2135,9 @@ module Aws::MarketplaceDiscovery
     #   TRUST\_CENTER\_UPDATE
     #
     #   : Trust center updates associated with the listing.
+    #
+    #   The order of these values does not control the order of attribute
+    #   types in the response.
     #   @return [Array<String>]
     #
     # @!attribute [rw] max_results
@@ -2021,6 +2175,8 @@ module Aws::MarketplaceDiscovery
     #
     # @!attribute [rw] listing_attributes
     #   The requested attributes. Each entry contains one attribute type.
+    #
+    #   The order of attribute types in this list is not guaranteed.
     #   @return [Array<Types::ListingAttributeResults>]
     #
     # @!attribute [rw] next_token
@@ -3395,6 +3551,42 @@ module Aws::MarketplaceDiscovery
       include Aws::Structure
     end
 
+    # Describes an AWS RTB Fabric Module fulfillment option, where you
+    # attach the seller's module to your AWS RTB Fabric links.
+    #
+    # @!attribute [rw] fulfillment_option_id
+    #   The unique identifier of the fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_option_type
+    #   The category of the fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_option_display_name
+    #   A human-readable name for the fulfillment option type.
+    #   @return [String]
+    #
+    # @!attribute [rw] usage_instructions
+    #   Instructions on how to access and use this fulfillment option.
+    #   @return [String]
+    #
+    # @!attribute [rw] fulfillment_url
+    #   The URL where you complete fulfillment of the product after you
+    #   subscribe.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/RtbModuleFulfillmentOption AWS API Documentation
+    #
+    class RtbModuleFulfillmentOption < Struct.new(
+      :fulfillment_option_id,
+      :fulfillment_option_type,
+      :fulfillment_option_display_name,
+      :usage_instructions,
+      :fulfillment_url)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains a single AWS CloudFormation deployment template for a
     # Software as a Service (SaaS) product.
     #
@@ -3713,7 +3905,66 @@ module Aws::MarketplaceDiscovery
     #
     # @!attribute [rw] facet_types
     #   The facet types to retrieve. If you omit this field or leave it
-    #   empty, the service returns all available facets.
+    #   empty, the service returns all available facets. The values for each
+    #   facet type are as follows:
+    #
+    #   AVERAGE\_CUSTOMER\_RATING
+    #
+    #   : Average customer ratings. To filter by rating, use
+    #     `MIN_AVERAGE_CUSTOMER_RATING` and `MAX_AVERAGE_CUSTOMER_RATING`.
+    #
+    #   CATEGORY
+    #
+    #   : Category identifiers.
+    #
+    #   CERTIFICATES
+    #
+    #   : Certification identifiers, such as `ISO_27001` or `SOC2_TYPE_2`.
+    #
+    #   DEPLOYED\_ON\_AWS
+    #
+    #   : The single value `DEPLOYED_ON_AWS`, for listings whose products
+    #     are deployed on AWS infrastructure.
+    #
+    #   FULFILLMENT\_OPTION\_TYPE
+    #
+    #   : Fulfillment option types, such as `SAAS`, `AMAZON_MACHINE_IMAGE`,
+    #     or `CONTAINER`.
+    #
+    #   NUMBER\_OF\_PRODUCTS
+    #
+    #   : `SINGLE_PRODUCT` for single-product listings and `MULTI_PRODUCT`
+    #     for multi-product solutions.
+    #
+    #   PRICING\_MODEL
+    #
+    #   : Pricing models, such as `BYOL` or `USAGE`.
+    #
+    #   PRICING\_UNIT
+    #
+    #   : Pricing units, such as `USERS`, `HOSTS`, or `REQUESTS`.
+    #
+    #   PUBLISHER
+    #
+    #   : Publisher identifiers.
+    #
+    #   SELLER\_ENGAGEMENT
+    #
+    #   : `SellerEngagementType` values, such as `BUY_NOW` or
+    #     `REQUEST_FOR_DEMO`.
+    #
+    #   SPECIALIZATION
+    #
+    #   : Specialization identifiers.
+    #
+    #   SPECIALIZATION\_CATEGORY
+    #
+    #   : Specialization category identifiers.
+    #
+    #   TRUST\_CENTER
+    #
+    #   : The single value `HAS_TRUST_CENTER`, for listings that have a
+    #     trust center.
     #   @return [Array<String>]
     #
     # @!attribute [rw] next_token
@@ -3777,7 +4028,9 @@ module Aws::MarketplaceDiscovery
     # @!attribute [rw] filter_values
     #   The values to filter by. Term filters accept multiple values, and a
     #   result matches if it has any of them. Range filters accept a single
-    #   value. The supported values for each `filterType` are as follows:
+    #   value. For filter types that have a facet type of the same name, use
+    #   `SearchFacets` to retrieve the available values. The supported
+    #   values for each `filterType` are as follows:
     #
     #   CATEGORY
     #
@@ -3855,10 +4108,6 @@ module Aws::MarketplaceDiscovery
     #
     #   : The single value `HAS_TRUST_CENTER`. Matches listings that have a
     #     trust center.
-    #
-    #   Use `SearchFacets` to retrieve the values available for `CATEGORY`,
-    #   `PUBLISHER`, `CERTIFICATES`, `SPECIALIZATION`, and
-    #   `SPECIALIZATION_CATEGORY`.
     #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/SearchFilter AWS API Documentation
@@ -3988,6 +4237,35 @@ module Aws::MarketplaceDiscovery
     class Selector < Struct.new(
       :type,
       :value)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A tax or regulatory compliance document that the seller provides.
+    #
+    # @!attribute [rw] content_type
+    #   The format of the document value.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The document value.
+    #   @return [String]
+    #
+    # @!attribute [rw] display_name
+    #   The document name.
+    #   @return [String]
+    #
+    # @!attribute [rw] document_type
+    #   The type of compliance document.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/SellerComplianceDocument AWS API Documentation
+    #
+    class SellerComplianceDocument < Struct.new(
+      :content_type,
+      :value,
+      :display_name,
+      :document_type)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4686,13 +4964,20 @@ module Aws::MarketplaceDiscovery
     #   The maximum total amount that can be charged under this term.
     #   @return [String]
     #
+    # @!attribute [rw] payment_request_approval_strategies
+    #   The payment request approval strategies that you can choose from
+    #   when you accept the term. See
+    #   `VariablePaymentRequestApprovalStrategy` for the values.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-discovery-2026-02-05/VariablePaymentTerm AWS API Documentation
     #
     class VariablePaymentTerm < Struct.new(
       :id,
       :type,
       :currency_code,
-      :max_total_charge_amount)
+      :max_total_charge_amount,
+      :payment_request_approval_strategies)
       SENSITIVE = []
       include Aws::Structure
     end

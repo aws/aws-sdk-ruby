@@ -1578,12 +1578,18 @@ module Aws::MarketplaceAgreement
     #   approved.
     #   @return [Array<Types::BuyerAgreementApprovalPlanLevel>]
     #
+    # @!attribute [rw] policy_source
+    #   The approval policy that requires this approval plan, and the
+    #   approval rules in it that matched the agreement request.
+    #   @return [Types::BuyerAgreementApprovalPolicySource]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/BuyerAgreementApprovalPlan AWS API Documentation
     #
     class BuyerAgreementApprovalPlan < Struct.new(
       :plan_reference,
       :name,
-      :levels)
+      :levels,
+      :policy_source)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1645,6 +1651,50 @@ module Aws::MarketplaceAgreement
     class BuyerAgreementApprovalPlanLevel < Struct.new(
       :name,
       :groups)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An approval rule in an approval policy.
+    #
+    # @!attribute [rw] name
+    #   The name of the approval rule, as defined in the approval policy.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/BuyerAgreementApprovalPolicyRule AWS API Documentation
+    #
+    class BuyerAgreementApprovalPolicyRule < Struct.new(
+      :name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The approval policy, and the approval rules in it that matched the
+    # agreement request, that require an approval plan. One approval plan
+    # can come from several matched rules. Rules that use the same approval
+    # chain share one approval plan.
+    #
+    # @!attribute [rw] approval_policy_id
+    #   The identifier of the approval policy, a `ProcurementPolicy` entity
+    #   in the AWS Marketplace Catalog API.
+    #   @return [String]
+    #
+    # @!attribute [rw] approval_policy_revision
+    #   The revision of the approval policy that was evaluated for the
+    #   agreement request.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] matched_rules
+    #   The approval rules in the approval policy that matched the agreement
+    #   request and require this approval plan.
+    #   @return [Array<Types::BuyerAgreementApprovalPolicyRule>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/BuyerAgreementApprovalPolicySource AWS API Documentation
+    #
+    class BuyerAgreementApprovalPolicySource < Struct.new(
+      :approval_policy_id,
+      :approval_policy_revision,
+      :matched_rules)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -3089,6 +3139,10 @@ module Aws::MarketplaceAgreement
     #   The detailed description of the payment request, if provided.
     #   @return [String]
     #
+    # @!attribute [rw] invoice_description
+    #   The description included on the invoice for the payment request.
+    #   @return [String]
+    #
     # @!attribute [rw] charge_id
     #   The unique identifier of the charge created after the payment
     #   request is approved. This field is only present for approved payment
@@ -3101,6 +3155,11 @@ module Aws::MarketplaceAgreement
     #
     # @!attribute [rw] currency_code
     #   The currency code for the charge amount.
+    #   @return [String]
+    #
+    # @!attribute [rw] invoice_id
+    #   The unique identifier of the invoice generated for the payment
+    #   request.
     #   @return [String]
     #
     # @!attribute [rw] created_at
@@ -3120,12 +3179,14 @@ module Aws::MarketplaceAgreement
       :status_message,
       :name,
       :description,
+      :invoice_description,
       :charge_id,
       :charge_amount,
       :currency_code,
+      :invoice_id,
       :created_at,
       :updated_at)
-      SENSITIVE = [:description]
+      SENSITIVE = [:description, :invoice_description]
       include Aws::Structure
     end
 
@@ -4116,6 +4177,11 @@ module Aws::MarketplaceAgreement
     #   The currency code for the charge amount.
     #   @return [String]
     #
+    # @!attribute [rw] invoice_id
+    #   The unique identifier of the invoice generated for the payment
+    #   request.
+    #   @return [String]
+    #
     # @!attribute [rw] created_at
     #   The date and time when the payment request was created.
     #   @return [Time]
@@ -4134,6 +4200,7 @@ module Aws::MarketplaceAgreement
       :charge_id,
       :charge_amount,
       :currency_code,
+      :invoice_id,
       :created_at,
       :updated_at)
       SENSITIVE = []
@@ -5268,6 +5335,11 @@ module Aws::MarketplaceAgreement
     #   characters).
     #   @return [String]
     #
+    # @!attribute [rw] invoice_description
+    #   An optional description to include on the invoice generated for the
+    #   payment request.
+    #   @return [String]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/SendAgreementPaymentRequestInput AWS API Documentation
     #
     class SendAgreementPaymentRequestInput < Struct.new(
@@ -5276,8 +5348,9 @@ module Aws::MarketplaceAgreement
       :term_id,
       :name,
       :charge_amount,
-      :description)
-      SENSITIVE = [:description]
+      :description,
+      :invoice_description)
+      SENSITIVE = [:description, :invoice_description]
       include Aws::Structure
     end
 
@@ -5302,6 +5375,10 @@ module Aws::MarketplaceAgreement
     #   The detailed description of the payment request, if provided.
     #   @return [String]
     #
+    # @!attribute [rw] invoice_description
+    #   The description included on the invoice for the payment request.
+    #   @return [String]
+    #
     # @!attribute [rw] charge_amount
     #   The amount being charged to the buyer.
     #   @return [String]
@@ -5322,10 +5399,11 @@ module Aws::MarketplaceAgreement
       :status,
       :name,
       :description,
+      :invoice_description,
       :charge_amount,
       :currency_code,
       :created_at)
-      SENSITIVE = [:description]
+      SENSITIVE = [:description, :invoice_description]
       include Aws::Structure
     end
 
@@ -5716,6 +5794,13 @@ module Aws::MarketplaceAgreement
     #   term.
     #   @return [Types::VariablePaymentTermConfiguration]
     #
+    # @!attribute [rw] payment_request_approval_strategies
+    #   The payment request approval strategies that the proposer allows
+    #   acceptors to select when accepting the term. Supported values are
+    #   `AUTO_APPROVE_ON_EXPIRATION`, `WAIT_FOR_APPROVAL`, and
+    #   `AUTO_APPROVE_ON_CREATION`.
+    #   @return [Array<String>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/marketplace-agreement-2020-03-01/VariablePaymentTerm AWS API Documentation
     #
     class VariablePaymentTerm < Struct.new(
@@ -5723,7 +5808,8 @@ module Aws::MarketplaceAgreement
       :id,
       :currency_code,
       :max_total_charge_amount,
-      :configuration)
+      :configuration,
+      :payment_request_approval_strategies)
       SENSITIVE = []
       include Aws::Structure
     end

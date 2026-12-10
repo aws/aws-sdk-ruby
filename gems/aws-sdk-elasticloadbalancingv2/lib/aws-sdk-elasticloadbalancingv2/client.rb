@@ -1836,6 +1836,25 @@ module Aws::ElasticLoadBalancingV2
     #   The port on which the target control agent and application load
     #   balancer exchange management traffic for the target optimizer feature.
     #
+    # @option params [Boolean] :quic_cid_encryption_enabled
+    #   Specifies whether to enable QUIC connection ID encryption for the
+    #   target group. You can enable it only if the protocol is `QUIC` or
+    #   `TCP_QUIC` and the IP address type is `ipv4`. The default is `false`.
+    #
+    #   If you enable it, Elastic Load Balancing creates a secret in your
+    #   Amazon Web Services account that it manages for you in Amazon Web
+    #   Services Secrets Manager (Secrets Manager), and rotates the encryption
+    #   keys automatically. Your targets read their keys from the secret and
+    #   use them to encrypt the server ID and the nonce in the connection IDs
+    #   that they generate. You can't enable or disable QUIC connection ID
+    #   encryption after you create the target group. For more information,
+    #   see [Encrypt QUIC connection IDs for your Network Load Balancer target
+    #   groups][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html
+    #
     # @return [Types::CreateTargetGroupOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateTargetGroupOutput#target_groups #target_groups} => Array&lt;Types::TargetGroup&gt;
@@ -1905,6 +1924,7 @@ module Aws::ElasticLoadBalancingV2
     #     ],
     #     ip_address_type: "ipv4", # accepts ipv4, ipv6
     #     target_control_port: 1,
+    #     quic_cid_encryption_enabled: false,
     #   })
     #
     # @example Response structure
@@ -1931,6 +1951,9 @@ module Aws::ElasticLoadBalancingV2
     #   resp.target_groups[0].protocol_version #=> String
     #   resp.target_groups[0].ip_address_type #=> String, one of "ipv4", "ipv6"
     #   resp.target_groups[0].target_control_port #=> Integer
+    #   resp.target_groups[0].quic_cid_encryption.secret_arn #=> String
+    #   resp.target_groups[0].quic_cid_encryption.secret_status #=> String, one of "active", "impaired"
+    #   resp.target_groups[0].quic_cid_encryption.reason #=> String, one of "Secret.AccessDenied", "Secret.Deleted"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/CreateTargetGroup AWS API Documentation
     #
@@ -3470,6 +3493,9 @@ module Aws::ElasticLoadBalancingV2
     #   resp.target_groups[0].protocol_version #=> String
     #   resp.target_groups[0].ip_address_type #=> String, one of "ipv4", "ipv6"
     #   resp.target_groups[0].target_control_port #=> Integer
+    #   resp.target_groups[0].quic_cid_encryption.secret_arn #=> String
+    #   resp.target_groups[0].quic_cid_encryption.secret_status #=> String, one of "active", "impaired"
+    #   resp.target_groups[0].quic_cid_encryption.reason #=> String, one of "Secret.AccessDenied", "Secret.Deleted"
     #   resp.next_marker #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/DescribeTargetGroups AWS API Documentation
@@ -4988,6 +5014,9 @@ module Aws::ElasticLoadBalancingV2
     #   resp.target_groups[0].protocol_version #=> String
     #   resp.target_groups[0].ip_address_type #=> String, one of "ipv4", "ipv6"
     #   resp.target_groups[0].target_control_port #=> Integer
+    #   resp.target_groups[0].quic_cid_encryption.secret_arn #=> String
+    #   resp.target_groups[0].quic_cid_encryption.secret_status #=> String, one of "active", "impaired"
+    #   resp.target_groups[0].quic_cid_encryption.reason #=> String, one of "Secret.AccessDenied", "Secret.Deleted"
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/elasticloadbalancingv2-2015-12-01/ModifyTargetGroup AWS API Documentation
     #
@@ -5758,7 +5787,7 @@ module Aws::ElasticLoadBalancingV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-elasticloadbalancingv2'
-      context[:gem_version] = '1.174.0'
+      context[:gem_version] = '1.175.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

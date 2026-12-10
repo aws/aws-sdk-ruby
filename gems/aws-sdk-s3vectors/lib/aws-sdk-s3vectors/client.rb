@@ -899,6 +899,55 @@ module Aws::S3Vectors
       req.send_request(options)
     end
 
+    # Gets the server access logging configuration for a vector bucket. To
+    # specify the bucket, use either the vector bucket name or the vector
+    # bucket Amazon Resource Name (ARN). For more information, see [Server
+    # access logging for vector buckets][1] in the *Amazon Simple Storage
+    # Service User Guide*.
+    #
+    # Permissions
+    #
+    # : You must have the `s3vectors:GetVectorBucketLogging` permission to
+    #   use this operation.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html
+    #
+    # @option params [String] :vector_bucket_name
+    #   The name of the vector bucket. Specify either `vectorBucketName` or
+    #   `vectorBucketArn`.
+    #
+    # @option params [String] :vector_bucket_arn
+    #   The Amazon Resource Name (ARN) of the vector bucket. Specify either
+    #   `vectorBucketName` or `vectorBucketArn`.
+    #
+    # @return [Types::GetVectorBucketLoggingOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetVectorBucketLoggingOutput#vector_bucket_logging_status #vector_bucket_logging_status} => Types::VectorBucketLoggingStatus
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_vector_bucket_logging({
+    #     vector_bucket_name: "VectorBucketName",
+    #     vector_bucket_arn: "VectorBucketArn",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.vector_bucket_logging_status.logging_enabled.target_bucket #=> String
+    #   resp.vector_bucket_logging_status.logging_enabled.target_prefix #=> String
+    #   resp.vector_bucket_logging_status.logging_enabled.target_object_key_format.partitioned_prefix.partition_date_source #=> String, one of "EventTime", "DeliveryTime"
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/GetVectorBucketLogging AWS API Documentation
+    #
+    # @overload get_vector_bucket_logging(params = {})
+    # @param [Hash] params ({})
+    def get_vector_bucket_logging(params = {}, options = {})
+      req = build_request(:get_vector_bucket_logging, params)
+      req.send_request(options)
+    end
+
     # Gets details about a vector bucket policy. To specify the bucket, you
     # must use either the vector bucket name or the vector bucket Amazon
     # Resource Name (ARN).
@@ -1196,7 +1245,7 @@ module Aws::S3Vectors
     #   If you don't specify `maxResults`, the `ListVectors` operation uses a
     #   default value of 500.
     #
-    #   If the processed dataset size exceeds 1 MB before reaching the
+    #   If the processed dataset size exceeds 60 MB before reaching the
     #   `maxResults` value, the operation stops and returns the vectors that
     #   are retrieved up to that point, along with a `nextToken` that you can
     #   use in a subsequent request to retrieve the next set of results.
@@ -1317,6 +1366,89 @@ module Aws::S3Vectors
     # @param [Hash] params ({})
     def put_vector_bucket_default_index_mode(params = {}, options = {})
       req = build_request(:put_vector_bucket_default_index_mode, params)
+      req.send_request(options)
+    end
+
+    # Sets, updates, or removes the server access logging configuration for
+    # a vector bucket. When logging is enabled, Amazon S3 delivers a record
+    # of the requests made to the vector bucket and its vector indexes to
+    # the target general purpose bucket that you specify. To disable
+    # logging, call this operation with an empty
+    # `vectorBucketLoggingStatus`. For more information, see [Server access
+    # logging for vector buckets][1] in the *Amazon Simple Storage Service
+    # User Guide*.
+    #
+    # To specify the vector bucket, use either the vector bucket name or the
+    # vector bucket Amazon Resource Name (ARN).
+    #
+    # When you enable or update logging, `PutVectorBucketLogging` checks
+    # that the target bucket is in the same Amazon Web Services Region and
+    # owned by the same Amazon Web Services account as the vector bucket,
+    # doesn't use SSE-KMS or DSSE-KMS default encryption, and doesn't have
+    # S3 Object Lock enabled. If a check fails, the request returns a
+    # `ValidationException` that identifies the failed requirement.
+    #
+    # Permissions
+    #
+    # : You must have the `s3vectors:PutVectorBucketLogging` permission to
+    #   use this operation.
+    #
+    #   To enable or update logging, you also need the `s3:ListBucket`,
+    #   `s3:GetBucketLocation`, `s3:GetEncryptionConfiguration`, and
+    #   `s3:GetBucketObjectLockConfiguration` permissions on the target
+    #   bucket. S3 Vectors uses your permissions to check the target bucket
+    #   requirements.
+    #
+    #   To deliver logs, the target bucket must have a bucket policy that
+    #   grants `s3:PutObject` to the logging service principal
+    #   (`logging.s3.amazonaws.com`). If you enable logging with the Amazon
+    #   Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors
+    #   API, you must add this bucket policy. For more information, see
+    #   [Server access logging for vector buckets][1] in the *Amazon Simple
+    #   Storage Service User Guide*.
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html
+    #
+    # @option params [String] :vector_bucket_name
+    #   The name of the vector bucket. Specify either `vectorBucketName` or
+    #   `vectorBucketArn`.
+    #
+    # @option params [String] :vector_bucket_arn
+    #   The Amazon Resource Name (ARN) of the vector bucket. Specify either
+    #   `vectorBucketName` or `vectorBucketArn`.
+    #
+    # @option params [required, Types::VectorBucketLoggingStatus] :vector_bucket_logging_status
+    #   The logging status to apply to the vector bucket. To disable logging,
+    #   specify an empty `vectorBucketLoggingStatus`.
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.put_vector_bucket_logging({
+    #     vector_bucket_name: "VectorBucketName",
+    #     vector_bucket_arn: "VectorBucketArn",
+    #     vector_bucket_logging_status: { # required
+    #       logging_enabled: {
+    #         target_bucket: "LoggingTargetBucket", # required
+    #         target_prefix: "LoggingTargetPrefix", # required
+    #         target_object_key_format: { # required
+    #           partitioned_prefix: { # required
+    #             partition_date_source: "EventTime", # required, accepts EventTime, DeliveryTime
+    #           },
+    #         },
+    #       },
+    #     },
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/s3vectors-2025-07-15/PutVectorBucketLogging AWS API Documentation
+    #
+    # @overload put_vector_bucket_logging(params = {})
+    # @param [Hash] params ({})
+    def put_vector_bucket_logging(params = {}, options = {})
+      req = build_request(:put_vector_bucket_logging, params)
       req.send_request(options)
     end
 
@@ -1835,7 +1967,7 @@ module Aws::S3Vectors
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-s3vectors'
-      context[:gem_version] = '1.36.0'
+      context[:gem_version] = '1.37.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

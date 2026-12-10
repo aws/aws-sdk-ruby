@@ -482,6 +482,65 @@ module Aws::EndUserMessaging
 
     # @!group API Operations
 
+    # Accepts an agreement for your account. An account has at most one
+    # agreement acceptance for each agreement, in any status. If you
+    # withdrew an acceptance, use UpdateAgreementAcceptance to accept again.
+    # If AWS revoked your acceptance, you can't create a new one.
+    #
+    # @option params [required, String] :agreement_name
+    #   The name of the agreement to accept.
+    #
+    # @option params [Array<Types::Tag>] :tags
+    #   An array of key and value pair tags that you associate with the
+    #   agreement acceptance.
+    #
+    # @return [Types::CreateAgreementAcceptanceOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::CreateAgreementAcceptanceOutput#agreement_acceptance #agreement_acceptance} => Types::AgreementAcceptance
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.create_agreement_acceptance({
+    #     agreement_name: "AgreementName", # required
+    #     tags: [
+    #       {
+    #         key: "TagKey", # required
+    #         value: "TagValue", # required
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agreement_acceptance.acceptance_id #=> String
+    #   resp.agreement_acceptance.acceptance_arn #=> String
+    #   resp.agreement_acceptance.account_id #=> String
+    #   resp.agreement_acceptance.home_region #=> String
+    #   resp.agreement_acceptance.acceptance_status #=> String, one of "ACCEPTED", "WITHDRAWN", "REVOKED"
+    #   resp.agreement_acceptance.agreement_name #=> String
+    #   resp.agreement_acceptance.accepted_agreement_version #=> String
+    #   resp.agreement_acceptance.agreement.agreement_name #=> String
+    #   resp.agreement_acceptance.agreement.agreement_version #=> String
+    #   resp.agreement_acceptance.agreement.agreement_url #=> String
+    #   resp.agreement_acceptance.agreement.agreement_status #=> String, one of "ACTIVE", "INACTIVE", "ARCHIVED"
+    #   resp.agreement_acceptance.agreement.archived_at #=> Time
+    #   resp.agreement_acceptance.agreement.effective_at #=> Time
+    #   resp.agreement_acceptance.agreement.expires_at #=> Time
+    #   resp.agreement_acceptance.created_at #=> Time
+    #   resp.agreement_acceptance.updated_at #=> Time
+    #   resp.agreement_acceptance.tags #=> Array
+    #   resp.agreement_acceptance.tags[0].key #=> String
+    #   resp.agreement_acceptance.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/CreateAgreementAcceptance AWS API Documentation
+    #
+    # @overload create_agreement_acceptance(params = {})
+    # @param [Hash] params ({})
+    def create_agreement_acceptance(params = {}, options = {})
+      req = build_request(:create_agreement_acceptance, params)
+      req.send_request(options)
+    end
+
     # Creates a brand profile. A brand profile is a lightweight container
     # that holds your brand identity information as flexible attributes.
     # After you create a brand profile, use the CreateBrandProfileAttributes
@@ -968,6 +1027,37 @@ module Aws::EndUserMessaging
       req.send_request(options)
     end
 
+    # Deletes an agreement acceptance. A later CreateAgreementAcceptance
+    # returns a new ID. You can't delete an agreement acceptance while its
+    # status is REVOKED. To withdraw your acceptance but keep the record
+    # visible, use UpdateAgreementAcceptance with an acceptanceStatus of
+    # WITHDRAWN.
+    #
+    # @option params [required, String] :acceptance_id
+    #   The unique identifier of the agreement acceptance. You can specify one
+    #   of the following:
+    #
+    #   * The bare ID
+    #
+    #   * The full Amazon Resource Name (ARN)
+    #
+    # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.delete_agreement_acceptance({
+    #     acceptance_id: "AcceptanceIdOrArn", # required
+    #   })
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/DeleteAgreementAcceptance AWS API Documentation
+    #
+    # @overload delete_agreement_acceptance(params = {})
+    # @param [Hash] params ({})
+    def delete_agreement_acceptance(params = {}, options = {})
+      req = build_request(:delete_agreement_acceptance, params)
+      req.send_request(options)
+    end
+
     # Deletes a brand profile. This operation also deletes the attributes of
     # the profile and any associated media. The request fails if deletion
     # protection is enabled for the profile.
@@ -1098,6 +1188,103 @@ module Aws::EndUserMessaging
     # @param [Hash] params ({})
     def delete_notify_code_configuration(params = {}, options = {})
       req = build_request(:delete_notify_code_configuration, params)
+      req.send_request(options)
+    end
+
+    # Retrieves an agreement, including a presigned URL for its document. If
+    # the agreement name or version doesn't exist, the operation returns a
+    # ValidationException. The operation also returns agreements that
+    # aren't active, so that you can preview upcoming features.
+    #
+    # @option params [required, String] :agreement_name
+    #   The name of the agreement.
+    #
+    # @option params [String] :agreement_version
+    #   The version of the agreement. The default is the latest version.
+    #
+    # @return [Types::GetAgreementOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetAgreementOutput#agreement #agreement} => Types::Agreement
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_agreement({
+    #     agreement_name: "AgreementName", # required
+    #     agreement_version: "AgreementVersion",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agreement.agreement_name #=> String
+    #   resp.agreement.agreement_version #=> String
+    #   resp.agreement.agreement_url #=> String
+    #   resp.agreement.agreement_status #=> String, one of "ACTIVE", "INACTIVE", "ARCHIVED"
+    #   resp.agreement.archived_at #=> Time
+    #   resp.agreement.effective_at #=> Time
+    #   resp.agreement.expires_at #=> Time
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreement AWS API Documentation
+    #
+    # @overload get_agreement(params = {})
+    # @param [Hash] params ({})
+    def get_agreement(params = {}, options = {})
+      req = build_request(:get_agreement, params)
+      req.send_request(options)
+    end
+
+    # Retrieves an agreement acceptance.
+    #
+    # @option params [required, String] :acceptance_id
+    #   The unique identifier of the agreement acceptance. You can specify one
+    #   of the following:
+    #
+    #   * The bare ID
+    #
+    #   * The full Amazon Resource Name (ARN)
+    #
+    # @option params [Boolean] :include_agreement
+    #   Specifies whether to include the agreement, with a presigned URL for
+    #   its document, in the response. The default is false.
+    #
+    # @return [Types::GetAgreementAcceptanceOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::GetAgreementAcceptanceOutput#agreement_acceptance #agreement_acceptance} => Types::AgreementAcceptance
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.get_agreement_acceptance({
+    #     acceptance_id: "AcceptanceIdOrArn", # required
+    #     include_agreement: false,
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agreement_acceptance.acceptance_id #=> String
+    #   resp.agreement_acceptance.acceptance_arn #=> String
+    #   resp.agreement_acceptance.account_id #=> String
+    #   resp.agreement_acceptance.home_region #=> String
+    #   resp.agreement_acceptance.acceptance_status #=> String, one of "ACCEPTED", "WITHDRAWN", "REVOKED"
+    #   resp.agreement_acceptance.agreement_name #=> String
+    #   resp.agreement_acceptance.accepted_agreement_version #=> String
+    #   resp.agreement_acceptance.agreement.agreement_name #=> String
+    #   resp.agreement_acceptance.agreement.agreement_version #=> String
+    #   resp.agreement_acceptance.agreement.agreement_url #=> String
+    #   resp.agreement_acceptance.agreement.agreement_status #=> String, one of "ACTIVE", "INACTIVE", "ARCHIVED"
+    #   resp.agreement_acceptance.agreement.archived_at #=> Time
+    #   resp.agreement_acceptance.agreement.effective_at #=> Time
+    #   resp.agreement_acceptance.agreement.expires_at #=> Time
+    #   resp.agreement_acceptance.created_at #=> Time
+    #   resp.agreement_acceptance.updated_at #=> Time
+    #   resp.agreement_acceptance.tags #=> Array
+    #   resp.agreement_acceptance.tags[0].key #=> String
+    #   resp.agreement_acceptance.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/GetAgreementAcceptance AWS API Documentation
+    #
+    # @overload get_agreement_acceptance(params = {})
+    # @param [Hash] params ({})
+    def get_agreement_acceptance(params = {}, options = {})
+      req = build_request(:get_agreement_acceptance, params)
       req.send_request(options)
     end
 
@@ -1392,6 +1579,135 @@ module Aws::EndUserMessaging
     # @param [Hash] params ({})
     def get_notify_code_configuration(params = {}, options = {})
       req = build_request(:get_notify_code_configuration, params)
+      req.send_request(options)
+    end
+
+    # Retrieves a paginated list of the agreement acceptances in your
+    # account. The response doesn't include the agreements. Use the
+    # nextToken parameter to retrieve additional results. You can filter by
+    # the agreementName and acceptanceStatus names.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return for each page. The default and
+    #   the maximum are 100.
+    #
+    # @option params [String] :next_token
+    #   The token to retrieve the next page of results. Specify the nextToken
+    #   value that a previous response returned.
+    #
+    # @option params [Array<Types::Filter>] :filters
+    #   The filters to apply to the list. The supported filter names are
+    #   agreementName and acceptanceStatus.
+    #
+    # @return [Types::ListAgreementAcceptancesOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAgreementAcceptancesOutput#agreement_acceptances #agreement_acceptances} => Array&lt;Types::AgreementAcceptance&gt;
+    #   * {Types::ListAgreementAcceptancesOutput#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_agreement_acceptances({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #     filters: [
+    #       {
+    #         name: "FilterName", # required
+    #         values: ["FilterValue"], # required
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agreement_acceptances #=> Array
+    #   resp.agreement_acceptances[0].acceptance_id #=> String
+    #   resp.agreement_acceptances[0].acceptance_arn #=> String
+    #   resp.agreement_acceptances[0].account_id #=> String
+    #   resp.agreement_acceptances[0].home_region #=> String
+    #   resp.agreement_acceptances[0].acceptance_status #=> String, one of "ACCEPTED", "WITHDRAWN", "REVOKED"
+    #   resp.agreement_acceptances[0].agreement_name #=> String
+    #   resp.agreement_acceptances[0].accepted_agreement_version #=> String
+    #   resp.agreement_acceptances[0].agreement.agreement_name #=> String
+    #   resp.agreement_acceptances[0].agreement.agreement_version #=> String
+    #   resp.agreement_acceptances[0].agreement.agreement_url #=> String
+    #   resp.agreement_acceptances[0].agreement.agreement_status #=> String, one of "ACTIVE", "INACTIVE", "ARCHIVED"
+    #   resp.agreement_acceptances[0].agreement.archived_at #=> Time
+    #   resp.agreement_acceptances[0].agreement.effective_at #=> Time
+    #   resp.agreement_acceptances[0].agreement.expires_at #=> Time
+    #   resp.agreement_acceptances[0].created_at #=> Time
+    #   resp.agreement_acceptances[0].updated_at #=> Time
+    #   resp.agreement_acceptances[0].tags #=> Array
+    #   resp.agreement_acceptances[0].tags[0].key #=> String
+    #   resp.agreement_acceptances[0].tags[0].value #=> String
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreementAcceptances AWS API Documentation
+    #
+    # @overload list_agreement_acceptances(params = {})
+    # @param [Hash] params ({})
+    def list_agreement_acceptances(params = {}, options = {})
+      req = build_request(:list_agreement_acceptances, params)
+      req.send_request(options)
+    end
+
+    # Retrieves a paginated list of agreements. The response doesn't
+    # include the agreementUrl of each agreement. To retrieve the document,
+    # use GetAgreement. Use the nextToken parameter to retrieve additional
+    # results. You can filter by the agreementName and agreementStatus
+    # names.
+    #
+    # @option params [Integer] :max_results
+    #   The maximum number of results to return for each page. The default and
+    #   the maximum are 100.
+    #
+    # @option params [String] :next_token
+    #   The token to retrieve the next page of results. Specify the nextToken
+    #   value that a previous response returned.
+    #
+    # @option params [Array<Types::Filter>] :filters
+    #   The filters to apply to the list. The supported filter names are
+    #   agreementName and agreementStatus.
+    #
+    # @return [Types::ListAgreementsOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::ListAgreementsOutput#agreements #agreements} => Array&lt;Types::Agreement&gt;
+    #   * {Types::ListAgreementsOutput#next_token #next_token} => String
+    #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.list_agreements({
+    #     max_results: 1,
+    #     next_token: "NextToken",
+    #     filters: [
+    #       {
+    #         name: "FilterName", # required
+    #         values: ["FilterValue"], # required
+    #       },
+    #     ],
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agreements #=> Array
+    #   resp.agreements[0].agreement_name #=> String
+    #   resp.agreements[0].agreement_version #=> String
+    #   resp.agreements[0].agreement_url #=> String
+    #   resp.agreements[0].agreement_status #=> String, one of "ACTIVE", "INACTIVE", "ARCHIVED"
+    #   resp.agreements[0].archived_at #=> Time
+    #   resp.agreements[0].effective_at #=> Time
+    #   resp.agreements[0].expires_at #=> Time
+    #   resp.next_token #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/ListAgreements AWS API Documentation
+    #
+    # @overload list_agreements(params = {})
+    # @param [Hash] params ({})
+    def list_agreements(params = {}, options = {})
+      req = build_request(:list_agreements, params)
       req.send_request(options)
     end
 
@@ -2044,6 +2360,72 @@ module Aws::EndUserMessaging
       req.send_request(options)
     end
 
+    # Withdraws an agreement acceptance, accepts again after a withdrawal,
+    # or accepts the latest version of the agreement. You can't update an
+    # agreement acceptance while its status is REVOKED.
+    #
+    # @option params [required, String] :acceptance_id
+    #   The unique identifier of the agreement acceptance. You can specify one
+    #   of the following:
+    #
+    #   * The bare ID
+    #
+    #   * The full Amazon Resource Name (ARN)
+    #
+    # @option params [String] :acceptance_status
+    #   The new status of the agreement acceptance: WITHDRAWN or ACCEPTED. You
+    #   can't specify REVOKED, because only AWS revokes agreement
+    #   acceptances. To change the status from WITHDRAWN to ACCEPTED, you must
+    #   also specify acceptedAgreementVersion.
+    #
+    # @option params [String] :accepted_agreement_version
+    #   The version of the agreement to accept. It must be the latest version
+    #   of the agreement. Don't specify it together with an acceptanceStatus
+    #   of WITHDRAWN.
+    #
+    # @return [Types::UpdateAgreementAcceptanceOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
+    #
+    #   * {Types::UpdateAgreementAcceptanceOutput#agreement_acceptance #agreement_acceptance} => Types::AgreementAcceptance
+    #
+    # @example Request syntax with placeholder values
+    #
+    #   resp = client.update_agreement_acceptance({
+    #     acceptance_id: "AcceptanceIdOrArn", # required
+    #     acceptance_status: "ACCEPTED", # accepts ACCEPTED, WITHDRAWN, REVOKED
+    #     accepted_agreement_version: "AgreementVersion",
+    #   })
+    #
+    # @example Response structure
+    #
+    #   resp.agreement_acceptance.acceptance_id #=> String
+    #   resp.agreement_acceptance.acceptance_arn #=> String
+    #   resp.agreement_acceptance.account_id #=> String
+    #   resp.agreement_acceptance.home_region #=> String
+    #   resp.agreement_acceptance.acceptance_status #=> String, one of "ACCEPTED", "WITHDRAWN", "REVOKED"
+    #   resp.agreement_acceptance.agreement_name #=> String
+    #   resp.agreement_acceptance.accepted_agreement_version #=> String
+    #   resp.agreement_acceptance.agreement.agreement_name #=> String
+    #   resp.agreement_acceptance.agreement.agreement_version #=> String
+    #   resp.agreement_acceptance.agreement.agreement_url #=> String
+    #   resp.agreement_acceptance.agreement.agreement_status #=> String, one of "ACTIVE", "INACTIVE", "ARCHIVED"
+    #   resp.agreement_acceptance.agreement.archived_at #=> Time
+    #   resp.agreement_acceptance.agreement.effective_at #=> Time
+    #   resp.agreement_acceptance.agreement.expires_at #=> Time
+    #   resp.agreement_acceptance.created_at #=> Time
+    #   resp.agreement_acceptance.updated_at #=> Time
+    #   resp.agreement_acceptance.tags #=> Array
+    #   resp.agreement_acceptance.tags[0].key #=> String
+    #   resp.agreement_acceptance.tags[0].value #=> String
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/endusermessaging-2026-09-21/UpdateAgreementAcceptance AWS API Documentation
+    #
+    # @overload update_agreement_acceptance(params = {})
+    # @param [Hash] params ({})
+    def update_agreement_acceptance(params = {}, options = {})
+      req = build_request(:update_agreement_acceptance, params)
+      req.send_request(options)
+    end
+
     # Updates the name or the deletion protection setting of a brand
     # profile. To change the information that is stored in the profile, use
     # the brand profile attribute operations.
@@ -2574,7 +2956,7 @@ module Aws::EndUserMessaging
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-endusermessaging'
-      context[:gem_version] = '1.13.0'
+      context[:gem_version] = '1.14.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

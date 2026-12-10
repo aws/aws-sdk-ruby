@@ -4282,6 +4282,7 @@ module Aws
         def sse_type: () -> ("sse-ebs" | "sse-kms" | "none")
         def operator: () -> Types::OperatorResponse
         def volume_initialization_rate: () -> ::Integer
+        def volume_placement: () -> Types::VolumePlacementResponse
         def volume_arn: () -> ::String
         def owner_id: () -> ::String
         def multi_availability_zone_configuration: () -> Types::MultiAvailabilityZoneVolumeConfiguration
@@ -4321,6 +4322,10 @@ module Aws
                            ?multi_attach_enabled: bool,
                            ?throughput: ::Integer,
                            ?client_token: ::String,
+                           ?volume_placement: {
+                             group_id: ::String?,
+                             partition_number: ::Integer?
+                           },
                            ?volume_initialization_rate: ::Integer,
                            ?operator: {
                              principal: ::String?

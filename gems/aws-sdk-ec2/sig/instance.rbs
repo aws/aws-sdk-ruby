@@ -294,7 +294,11 @@ module Aws
                                 encrypted: bool?,
                                 volume_initialization_rate: ::Integer?,
                                 availability_zone_id: ::String?,
-                                ebs_card_index: ::Integer?
+                                ebs_card_index: ::Integer?,
+                                volume_placement: {
+                                  group_id: ::String?,
+                                  partition_number: ::Integer?
+                                }?
                               }?,
                               no_device: ::String?,
                               device_name: ::String?,

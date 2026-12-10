@@ -525,6 +525,28 @@ module Aws::DSQL
     #
     #   * Each peer cluster: exact ARN of each specified peer cluster
     #
+    # dsql:UpdateClusterRecoveryConfiguration
+    #
+    # : With this permission, you can set the cluster's recovery period.
+    #   You need this permission in the following cases:
+    #
+    #   * You create an empty cluster and specify `recoveryPeriodInDays`.
+    #
+    #   * You create a cluster from a source and the new cluster's recovery
+    #     period isn't 0 (the default). The new cluster's recovery period
+    #     is the value that you specify. If you don't specify
+    #     `recoveryPeriodInDays`, the new cluster copies the source
+    #     cluster's recovery period.
+    #
+    #   Resources: `arn:aws:dsql:region:account-id:cluster/*`
+    #
+    # dsql:CreateClusterFromSource
+    #
+    # : With this permission, you can create a cluster from a source
+    #   cluster's data. You need this permission when you specify `source`.
+    #
+    #   Resources: exact ARN of the source cluster
+    #
     # dsql:PutWitnessRegion
     #
     # : When specifying `multiRegionProperties.witnessRegion`, permission to
@@ -576,9 +598,34 @@ module Aws::DSQL
     #   An optional resource-based policy document in JSON format that defines
     #   access permissions for the cluster.
     #
+    # @option params [Integer] :recovery_period_in_days
+    #   The number of days that you can recover the cluster to an earlier
+    #   point in time. To opt the cluster out of point-in-time recovery,
+    #   specify 0.
+    #
+    #   If you don't specify `recoveryPeriodInDays` and you create a new
+    #   cluster, it defaults to 0. If you create a cluster from a source and
+    #   don't specify it, the new cluster copies the source cluster's
+    #   recovery period.
+    #
+    # @option params [Types::ClusterSource] :source
+    #   The data to create the cluster from. To create a cluster from a source
+    #   cluster's data at a point in time, specify `pointInTime`. If you omit
+    #   this parameter, the cluster is created empty.
+    #
+    #   Creating a cluster from a source doesn't change the source cluster.
+    #   The new cluster is `CREATING` until its data is restored. While it is,
+    #   *GetCluster* returns its progress in `creationProgressPercent`.
+    #
+    #   To create a multi-Region cluster from a multi-Region source, call
+    #   *CreateCluster* in each Region with that Region's source cluster and
+    #   the same point in time, then peer the new clusters. If the Regions
+    #   don't agree on the source, the clusters fail when they peer, and
+    #   *GetCluster* returns the reason in `statusReason`.
+    #
     # @option params [Array<Types::MetricGroupRequest>] :metric_groups
     #   The metric groups to enable for advanced monitoring on the cluster.
-    #   Advanced monitoring collects detailed, query-level database metrics to
+    #   Advanced monitoring collects detailed database metrics and logs to
     #   help you analyze and resolve performance issues. If you omit this
     #   parameter, no metric groups are enabled.
     #
@@ -597,6 +644,8 @@ module Aws::DSQL
     #   * {Types::CreateClusterOutput#encryption_details #encryption_details} => Types::EncryptionDetails
     #   * {Types::CreateClusterOutput#deletion_protection_enabled #deletion_protection_enabled} => Boolean
     #   * {Types::CreateClusterOutput#endpoint #endpoint} => String
+    #   * {Types::CreateClusterOutput#recovery_details #recovery_details} => Types::RecoveryDetails
+    #   * {Types::CreateClusterOutput#source #source} => Types::ClusterSourceDetails
     #   * {Types::CreateClusterOutput#metric_groups #metric_groups} => Array&lt;Types::MetricGroupResponse&gt;
     #
     #
@@ -623,6 +672,19 @@ module Aws::DSQL
     #       clusters: ["ClusterArn"],
     #     },
     #     policy: "PolicyDocument",
+    #     recovery_period_in_days: 1,
+    #     source: {
+    #       point_in_time: {
+    #         source_cluster_identifier: "ClusterIdentifier", # required
+    #         target: { # required
+    #           timestamp: Time.now,
+    #           timespec: {
+    #             seconds: 1, # required
+    #             nanoseconds: 1,
+    #           },
+    #         },
+    #       },
+    #     },
     #     metric_groups: [
     #       {
     #         metric_group: "STATEMENT_STATISTICS", # required, accepts STATEMENT_STATISTICS
@@ -645,6 +707,10 @@ module Aws::DSQL
     #   resp.encryption_details.encryption_status #=> String, one of "ENABLED", "UPDATING", "KMS_KEY_INACCESSIBLE", "ENABLING"
     #   resp.deletion_protection_enabled #=> Boolean
     #   resp.endpoint #=> String
+    #   resp.recovery_details.earliest_recoverable_time #=> Time
+    #   resp.recovery_details.recovery_period_in_days #=> Integer
+    #   resp.recovery_details.recoverable_until #=> Time
+    #   resp.source.point_in_time.source_cluster_arn #=> String
     #   resp.metric_groups #=> Array
     #   resp.metric_groups[0].metric_group #=> String, one of "STATEMENT_STATISTICS"
     #
@@ -657,9 +723,9 @@ module Aws::DSQL
       req.send_request(options)
     end
 
-    # Creates a new change data capture (CDC) stream for a cluster. The
-    # stream captures database changes and delivers them to the specified
-    # target destination.
+    # Creates a new change data capture (CDC) stream for an Aurora DSQL
+    # cluster. The stream captures database changes and delivers them to the
+    # specified target destination.
     #
     # **Required permissions**
     #
@@ -672,7 +738,7 @@ module Aws::DSQL
     # iam:PassRole
     #
     # : Permission to pass the IAM role specified in the target definition
-    #   to the service.
+    #   to the Aurora DSQL service.
     #
     #   Resources: ARN of the IAM role specified in
     #   `targetDefinition.kinesis.roleArn`
@@ -921,6 +987,12 @@ module Aws::DSQL
     # @option params [required, String] :identifier
     #   The ID of the cluster to retrieve.
     #
+    # @option params [Boolean] :include_deleted
+    #   Specifies whether to return a deleted cluster that you can still
+    #   recover. If `true`, a deleted cluster is returned with the status
+    #   `DELETED` until its recovery window closes. If you omit this parameter
+    #   or specify `false`, a deleted cluster isn't found.
+    #
     # @return [Types::GetClusterOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::GetClusterOutput#identifier #identifier} => String
@@ -928,10 +1000,15 @@ module Aws::DSQL
     #   * {Types::GetClusterOutput#status #status} => String
     #   * {Types::GetClusterOutput#creation_time #creation_time} => Time
     #   * {Types::GetClusterOutput#deletion_protection_enabled #deletion_protection_enabled} => Boolean
+    #   * {Types::GetClusterOutput#deletion_time #deletion_time} => Time
     #   * {Types::GetClusterOutput#multi_region_properties #multi_region_properties} => Types::MultiRegionProperties
     #   * {Types::GetClusterOutput#tags #tags} => Hash&lt;String,String&gt;
     #   * {Types::GetClusterOutput#encryption_details #encryption_details} => Types::EncryptionDetails
     #   * {Types::GetClusterOutput#endpoint #endpoint} => String
+    #   * {Types::GetClusterOutput#recovery_details #recovery_details} => Types::RecoveryDetails
+    #   * {Types::GetClusterOutput#source #source} => Types::ClusterSourceDetails
+    #   * {Types::GetClusterOutput#creation_progress_percent #creation_progress_percent} => Integer
+    #   * {Types::GetClusterOutput#status_reason #status_reason} => Types::ClusterStatusReason
     #   * {Types::GetClusterOutput#metric_groups #metric_groups} => Array&lt;Types::MetricGroupResponse&gt;
     #
     #
@@ -945,6 +1022,7 @@ module Aws::DSQL
     #
     #   resp = client.get_cluster({
     #     identifier: "ClusterId", # required
+    #     include_deleted: false,
     #   })
     #
     # @example Response structure
@@ -954,6 +1032,7 @@ module Aws::DSQL
     #   resp.status #=> String, one of "CREATING", "ACTIVE", "IDLE", "INACTIVE", "UPDATING", "DELETING", "DELETED", "FAILED", "PENDING_SETUP", "PENDING_DELETE"
     #   resp.creation_time #=> Time
     #   resp.deletion_protection_enabled #=> Boolean
+    #   resp.deletion_time #=> Time
     #   resp.multi_region_properties.witness_region #=> String
     #   resp.multi_region_properties.clusters #=> Array
     #   resp.multi_region_properties.clusters[0] #=> String
@@ -963,6 +1042,12 @@ module Aws::DSQL
     #   resp.encryption_details.kms_key_arn #=> String
     #   resp.encryption_details.encryption_status #=> String, one of "ENABLED", "UPDATING", "KMS_KEY_INACCESSIBLE", "ENABLING"
     #   resp.endpoint #=> String
+    #   resp.recovery_details.earliest_recoverable_time #=> Time
+    #   resp.recovery_details.recovery_period_in_days #=> Integer
+    #   resp.recovery_details.recoverable_until #=> Time
+    #   resp.source.point_in_time.source_cluster_arn #=> String
+    #   resp.creation_progress_percent #=> Integer
+    #   resp.status_reason.error #=> String, one of "SOURCE_CMK_INACCESSIBLE", "CLUSTER_CMK_INACCESSIBLE", "REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE", "REMOTE_CLUSTER_CMK_INACCESSIBLE", "SOURCE_TIME_OUT_OF_RANGE", "REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE", "REMOTE_SOURCE_CLUSTER_ID_MISMATCH", "REMOTE_SOURCE_TIME_MISMATCH", "REMOTE_SOURCE_PRESENCE_MISMATCH", "INTERNAL_ERROR"
     #   resp.metric_groups #=> Array
     #   resp.metric_groups[0].metric_group #=> String, one of "STATEMENT_STATISTICS"
     #
@@ -1120,6 +1205,12 @@ module Aws::DSQL
     #   include the returned nextToken in following ListClusters operations,
     #   which returns results in the next page.
     #
+    # @option params [Boolean] :include_deleted
+    #   Specifies whether to include deleted clusters that you can still
+    #   recover. If `true`, the list includes deleted clusters whose recovery
+    #   window hasn't closed. If you omit this parameter or specify `false`,
+    #   deleted clusters aren't listed.
+    #
     # @return [Types::ListClustersOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::ListClustersOutput#next_token #next_token} => String
@@ -1139,6 +1230,7 @@ module Aws::DSQL
     #   resp = client.list_clusters({
     #     max_results: 1,
     #     next_token: "NextToken",
+    #     include_deleted: false,
     #   })
     #
     # @example Response structure
@@ -1374,10 +1466,16 @@ module Aws::DSQL
 
     # The *UpdateCluster* API allows you to modify both single-Region and
     # multi-Region cluster configurations. With the *multiRegionProperties*
-    # parameter, you can add or modify witness Region support and manage
-    # peer relationships with clusters in other Regions.
+    # parameter, you can set the witness Region and peer clusters of a
+    # multi-Region cluster.
     #
-    # <note markdown="1"> Note that updating multi-Region clusters requires additional IAM
+    # <note markdown="1"> *UpdateCluster* accepts *multiRegionProperties* when a multi-Region
+    # cluster is in the `PENDING_SETUP` state. After peering completes,
+    # *UpdateCluster* rejects any request that includes
+    # *multiRegionProperties*. To use a different witness Region or peer
+    # clusters, create a new multi-Region cluster.
+    #
+    #  Note that updating multi-Region clusters requires additional IAM
     # permissions beyond those needed for standard cluster updates, as
     # detailed in the Permissions section.
     #
@@ -1388,6 +1486,14 @@ module Aws::DSQL
     # dsql:UpdateCluster
     #
     # : Permission to update a DSQL cluster.
+    #
+    #   Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id `
+    # ^
+    #
+    # dsql:UpdateClusterRecoveryConfiguration
+    #
+    # : With this permission, you can set the cluster's recovery period.
+    #   You need this permission when you specify `recoveryPeriodInDays`.
     #
     #   Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id `
     # ^
@@ -1483,6 +1589,12 @@ module Aws::DSQL
     #   The new multi-Region cluster configuration settings to be applied
     #   during an update operation.
     #
+    # @option params [Integer] :recovery_period_in_days
+    #   The number of days that you can recover the cluster to an earlier
+    #   point in time. To opt the cluster out of point-in-time recovery,
+    #   specify 0. If you omit this parameter, the recovery period doesn't
+    #   change.
+    #
     # @option params [Array<Types::MetricGroupRequest>] :metric_groups
     #   The complete set of metric groups to enable for advanced monitoring on
     #   the cluster. This list replaces the current set, so any metric group
@@ -1518,6 +1630,7 @@ module Aws::DSQL
     #       witness_region: "Region",
     #       clusters: ["ClusterArn"],
     #     },
+    #     recovery_period_in_days: 1,
     #     metric_groups: [
     #       {
     #         metric_group: "STATEMENT_STATISTICS", # required, accepts STATEMENT_STATISTICS
@@ -1559,7 +1672,7 @@ module Aws::DSQL
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-dsql'
-      context[:gem_version] = '1.48.0'
+      context[:gem_version] = '1.49.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

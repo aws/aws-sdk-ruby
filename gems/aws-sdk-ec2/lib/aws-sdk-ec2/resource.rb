@@ -107,6 +107,10 @@ module Aws::EC2
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
     #           ebs_card_index: 1,
+    #           volume_placement: {
+    #             group_id: "PlacementGroupId",
+    #             partition_number: 1,
+    #           },
     #         },
     #         no_device: "String",
     #         device_name: "String",
@@ -1567,6 +1571,10 @@ module Aws::EC2
     #     multi_attach_enabled: false,
     #     throughput: 1,
     #     client_token: "String",
+    #     volume_placement: {
+    #       group_id: "PlacementGroupId",
+    #       partition_number: 1,
+    #     },
     #     volume_initialization_rate: 1,
     #     operator: {
     #       principal: "String",
@@ -1746,6 +1754,8 @@ module Aws::EC2
     #
     #
     #   [1]: https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html
+    # @option options [Types::VolumePlacement] :volume_placement
+    #   Reserved for future use.
     # @option options [Integer] :volume_initialization_rate
     #   Specifies the Amazon EBS Provisioned Rate for Volume Initialization
     #   (volume initialization rate), in MiB/s, at which to download the
@@ -2146,6 +2156,10 @@ module Aws::EC2
     #           volume_initialization_rate: 1,
     #           availability_zone_id: "String",
     #           ebs_card_index: 1,
+    #           volume_placement: {
+    #             group_id: "PlacementGroupId",
+    #             partition_number: 1,
+    #           },
     #         },
     #         no_device: "String",
     #         device_name: "String",

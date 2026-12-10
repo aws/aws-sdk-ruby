@@ -364,6 +364,7 @@ module Aws::Omics
     ListWorkflowsRequestMaxResultsInteger = Shapes::IntegerShape.new(name: 'ListWorkflowsRequestMaxResultsInteger')
     ListWorkflowsResponse = Shapes::StructureShape.new(name: 'ListWorkflowsResponse')
     Long = Shapes::IntegerShape.new(name: 'Long')
+    ManifestLogStream = Shapes::StringShape.new(name: 'ManifestLogStream')
     Md5 = Shapes::StringShape.new(name: 'Md5')
     MultipartReadSetUploadList = Shapes::ListShape.new(name: 'MultipartReadSetUploadList')
     MultipartReadSetUploadListItem = Shapes::StructureShape.new(name: 'MultipartReadSetUploadListItem')
@@ -2327,6 +2328,7 @@ module Aws::Omics
 
     RunLogLocation.add_member(:engine_log_stream, Shapes::ShapeRef.new(shape: EngineLogStream, location_name: "engineLogStream"))
     RunLogLocation.add_member(:run_log_stream, Shapes::ShapeRef.new(shape: RunLogStream, location_name: "runLogStream"))
+    RunLogLocation.add_member(:manifest_log_stream, Shapes::ShapeRef.new(shape: ManifestLogStream, location_name: "manifestLogStream"))
     RunLogLocation.struct_class = Types::RunLogLocation
 
     RunResourceDigests.key = Shapes::ShapeRef.new(shape: RunResourceDigestKey)

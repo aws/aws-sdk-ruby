@@ -34,6 +34,7 @@ module Aws::MarketplaceDiscovery
     ApiFulfillmentOption = Shapes::StructureShape.new(name: 'ApiFulfillmentOption')
     AwsSupportedService = Shapes::StructureShape.new(name: 'AwsSupportedService')
     AwsSupportedServiceList = Shapes::ListShape.new(name: 'AwsSupportedServiceList')
+    AwsVpcSseConnectFulfillmentOption = Shapes::StructureShape.new(name: 'AwsVpcSseConnectFulfillmentOption')
     BillingPeriodType = Shapes::StringShape.new(name: 'BillingPeriodType')
     BoundedString = Shapes::StringShape.new(name: 'BoundedString')
     ByolPricingTerm = Shapes::StructureShape.new(name: 'ByolPricingTerm')
@@ -63,9 +64,11 @@ module Aws::MarketplaceDiscovery
     ContainerFulfillmentOption = Shapes::StructureShape.new(name: 'ContainerFulfillmentOption')
     ContainerOperatingSystem = Shapes::StructureShape.new(name: 'ContainerOperatingSystem')
     ContainerOperatingSystemList = Shapes::ListShape.new(name: 'ContainerOperatingSystemList')
+    CountryCode = Shapes::StringShape.new(name: 'CountryCode')
     CurrencyCode = Shapes::StringShape.new(name: 'CurrencyCode')
     DataArtifact = Shapes::StructureShape.new(name: 'DataArtifact')
     DataArtifactList = Shapes::ListShape.new(name: 'DataArtifactList')
+    DataAsAServiceFulfillmentOption = Shapes::StructureShape.new(name: 'DataAsAServiceFulfillmentOption')
     DataExchangeFulfillmentOption = Shapes::StructureShape.new(name: 'DataExchangeFulfillmentOption')
     DeployedOnAwsStatus = Shapes::StringShape.new(name: 'DeployedOnAwsStatus')
     DimensionLabel = Shapes::StructureShape.new(name: 'DimensionLabel')
@@ -74,6 +77,7 @@ module Aws::MarketplaceDiscovery
     DocumentItem = Shapes::StructureShape.new(name: 'DocumentItem')
     DocumentList = Shapes::ListShape.new(name: 'DocumentList')
     Ec2ImageBuilderComponentFulfillmentOption = Shapes::StructureShape.new(name: 'Ec2ImageBuilderComponentFulfillmentOption')
+    EcrPublicFulfillmentOption = Shapes::StructureShape.new(name: 'EcrPublicFulfillmentOption')
     EksAddOnFulfillmentOption = Shapes::StructureShape.new(name: 'EksAddOnFulfillmentOption')
     EksAddOnOperatingSystem = Shapes::StructureShape.new(name: 'EksAddOnOperatingSystem')
     EksAddOnOperatingSystemList = Shapes::ListShape.new(name: 'EksAddOnOperatingSystemList')
@@ -206,6 +210,7 @@ module Aws::MarketplaceDiscovery
     ReviewSourceSummary = Shapes::StructureShape.new(name: 'ReviewSourceSummary')
     ReviewSourceSummaryList = Shapes::ListShape.new(name: 'ReviewSourceSummaryList')
     ReviewSummary = Shapes::StructureShape.new(name: 'ReviewSummary')
+    RtbModuleFulfillmentOption = Shapes::StructureShape.new(name: 'RtbModuleFulfillmentOption')
     SaasCloudFormationDeploymentTemplate = Shapes::StructureShape.new(name: 'SaasCloudFormationDeploymentTemplate')
     SaasCloudFormationDeploymentTemplateDescriptionString = Shapes::StringShape.new(name: 'SaasCloudFormationDeploymentTemplateDescriptionString')
     SaasCloudFormationDeploymentTemplateIamPolicyString = Shapes::StringShape.new(name: 'SaasCloudFormationDeploymentTemplateIamPolicyString')
@@ -238,6 +243,12 @@ module Aws::MarketplaceDiscovery
     SearchText = Shapes::StringShape.new(name: 'SearchText')
     Selector = Shapes::StructureShape.new(name: 'Selector')
     SelectorType = Shapes::StringShape.new(name: 'SelectorType')
+    SellerComplianceDocument = Shapes::StructureShape.new(name: 'SellerComplianceDocument')
+    SellerComplianceDocumentDisplayNameString = Shapes::StringShape.new(name: 'SellerComplianceDocumentDisplayNameString')
+    SellerComplianceDocumentList = Shapes::ListShape.new(name: 'SellerComplianceDocumentList')
+    SellerComplianceDocumentMap = Shapes::MapShape.new(name: 'SellerComplianceDocumentMap')
+    SellerComplianceDocumentType = Shapes::StringShape.new(name: 'SellerComplianceDocumentType')
+    SellerComplianceDocumentValueString = Shapes::StringShape.new(name: 'SellerComplianceDocumentValueString')
     SellerEngagement = Shapes::StructureShape.new(name: 'SellerEngagement')
     SellerEngagementContentType = Shapes::StringShape.new(name: 'SellerEngagementContentType')
     SellerEngagementList = Shapes::ListShape.new(name: 'SellerEngagementList')
@@ -298,6 +309,8 @@ module Aws::MarketplaceDiscovery
     ValidationException = Shapes::StructureShape.new(name: 'ValidationException')
     ValidationExceptionReason = Shapes::StringShape.new(name: 'ValidationExceptionReason')
     ValidityTerm = Shapes::StructureShape.new(name: 'ValidityTerm')
+    VariablePaymentRequestApprovalStrategy = Shapes::StringShape.new(name: 'VariablePaymentRequestApprovalStrategy')
+    VariablePaymentRequestApprovalStrategyList = Shapes::ListShape.new(name: 'VariablePaymentRequestApprovalStrategyList')
     VariablePaymentTerm = Shapes::StructureShape.new(name: 'VariablePaymentTerm')
 
     AccessDeniedException.add_member(:message, Shapes::ShapeRef.new(shape: ExceptionMessage, location_name: "message"))
@@ -360,6 +373,13 @@ module Aws::MarketplaceDiscovery
     AwsSupportedService.struct_class = Types::AwsSupportedService
 
     AwsSupportedServiceList.member = Shapes::ShapeRef.new(shape: AwsSupportedService)
+
+    AwsVpcSseConnectFulfillmentOption.add_member(:fulfillment_option_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionId"))
+    AwsVpcSseConnectFulfillmentOption.add_member(:fulfillment_option_type, Shapes::ShapeRef.new(shape: FulfillmentOptionType, required: true, location_name: "fulfillmentOptionType"))
+    AwsVpcSseConnectFulfillmentOption.add_member(:fulfillment_option_display_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionDisplayName"))
+    AwsVpcSseConnectFulfillmentOption.add_member(:usage_instructions, Shapes::ShapeRef.new(shape: String, location_name: "usageInstructions"))
+    AwsVpcSseConnectFulfillmentOption.add_member(:fulfillment_url, Shapes::ShapeRef.new(shape: String, location_name: "fulfillmentUrl"))
+    AwsVpcSseConnectFulfillmentOption.struct_class = Types::AwsVpcSseConnectFulfillmentOption
 
     ByolPricingTerm.add_member(:id, Shapes::ShapeRef.new(shape: TermId, required: true, location_name: "id"))
     ByolPricingTerm.add_member(:type, Shapes::ShapeRef.new(shape: TermType, required: true, location_name: "type"))
@@ -451,6 +471,13 @@ module Aws::MarketplaceDiscovery
 
     DataArtifactList.member = Shapes::ShapeRef.new(shape: DataArtifact)
 
+    DataAsAServiceFulfillmentOption.add_member(:fulfillment_option_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionId"))
+    DataAsAServiceFulfillmentOption.add_member(:fulfillment_option_type, Shapes::ShapeRef.new(shape: FulfillmentOptionType, required: true, location_name: "fulfillmentOptionType"))
+    DataAsAServiceFulfillmentOption.add_member(:fulfillment_option_display_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionDisplayName"))
+    DataAsAServiceFulfillmentOption.add_member(:usage_instructions, Shapes::ShapeRef.new(shape: String, location_name: "usageInstructions"))
+    DataAsAServiceFulfillmentOption.add_member(:fulfillment_url, Shapes::ShapeRef.new(shape: String, location_name: "fulfillmentUrl"))
+    DataAsAServiceFulfillmentOption.struct_class = Types::DataAsAServiceFulfillmentOption
+
     DataExchangeFulfillmentOption.add_member(:fulfillment_option_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionId"))
     DataExchangeFulfillmentOption.add_member(:fulfillment_option_type, Shapes::ShapeRef.new(shape: FulfillmentOptionType, required: true, location_name: "fulfillmentOptionType"))
     DataExchangeFulfillmentOption.add_member(:fulfillment_option_display_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionDisplayName"))
@@ -481,6 +508,13 @@ module Aws::MarketplaceDiscovery
     Ec2ImageBuilderComponentFulfillmentOption.add_member(:release_notes, Shapes::ShapeRef.new(shape: String, location_name: "releaseNotes"))
     Ec2ImageBuilderComponentFulfillmentOption.add_member(:usage_instructions, Shapes::ShapeRef.new(shape: String, location_name: "usageInstructions"))
     Ec2ImageBuilderComponentFulfillmentOption.struct_class = Types::Ec2ImageBuilderComponentFulfillmentOption
+
+    EcrPublicFulfillmentOption.add_member(:fulfillment_option_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionId"))
+    EcrPublicFulfillmentOption.add_member(:fulfillment_option_type, Shapes::ShapeRef.new(shape: FulfillmentOptionType, required: true, location_name: "fulfillmentOptionType"))
+    EcrPublicFulfillmentOption.add_member(:fulfillment_option_display_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionDisplayName"))
+    EcrPublicFulfillmentOption.add_member(:usage_instructions, Shapes::ShapeRef.new(shape: String, location_name: "usageInstructions"))
+    EcrPublicFulfillmentOption.add_member(:fulfillment_url, Shapes::ShapeRef.new(shape: String, location_name: "fulfillmentUrl"))
+    EcrPublicFulfillmentOption.struct_class = Types::EcrPublicFulfillmentOption
 
     EksAddOnFulfillmentOption.add_member(:fulfillment_option_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionId"))
     EksAddOnFulfillmentOption.add_member(:fulfillment_option_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionName"))
@@ -534,6 +568,10 @@ module Aws::MarketplaceDiscovery
     FulfillmentOption.add_member(:saas_fulfillment_option, Shapes::ShapeRef.new(shape: SaasFulfillmentOption, location_name: "saasFulfillmentOption"))
     FulfillmentOption.add_member(:sage_maker_algorithm_fulfillment_option, Shapes::ShapeRef.new(shape: SageMakerAlgorithmFulfillmentOption, location_name: "sageMakerAlgorithmFulfillmentOption"))
     FulfillmentOption.add_member(:sage_maker_model_fulfillment_option, Shapes::ShapeRef.new(shape: SageMakerModelFulfillmentOption, location_name: "sageMakerModelFulfillmentOption"))
+    FulfillmentOption.add_member(:rtb_module_fulfillment_option, Shapes::ShapeRef.new(shape: RtbModuleFulfillmentOption, location_name: "rtbModuleFulfillmentOption"))
+    FulfillmentOption.add_member(:ecr_public_fulfillment_option, Shapes::ShapeRef.new(shape: EcrPublicFulfillmentOption, location_name: "ecrPublicFulfillmentOption"))
+    FulfillmentOption.add_member(:data_as_a_service_fulfillment_option, Shapes::ShapeRef.new(shape: DataAsAServiceFulfillmentOption, location_name: "dataAsAServiceFulfillmentOption"))
+    FulfillmentOption.add_member(:aws_vpc_sse_connect_fulfillment_option, Shapes::ShapeRef.new(shape: AwsVpcSseConnectFulfillmentOption, location_name: "awsVpcSseConnectFulfillmentOption"))
     FulfillmentOption.add_member(:unknown, Shapes::ShapeRef.new(shape: nil, location_name: 'unknown'))
     FulfillmentOption.add_member_subclass(:amazon_machine_image_fulfillment_option, Types::FulfillmentOption::AmazonMachineImageFulfillmentOption)
     FulfillmentOption.add_member_subclass(:api_fulfillment_option, Types::FulfillmentOption::ApiFulfillmentOption)
@@ -547,6 +585,10 @@ module Aws::MarketplaceDiscovery
     FulfillmentOption.add_member_subclass(:saas_fulfillment_option, Types::FulfillmentOption::SaasFulfillmentOption)
     FulfillmentOption.add_member_subclass(:sage_maker_algorithm_fulfillment_option, Types::FulfillmentOption::SageMakerAlgorithmFulfillmentOption)
     FulfillmentOption.add_member_subclass(:sage_maker_model_fulfillment_option, Types::FulfillmentOption::SageMakerModelFulfillmentOption)
+    FulfillmentOption.add_member_subclass(:rtb_module_fulfillment_option, Types::FulfillmentOption::RtbModuleFulfillmentOption)
+    FulfillmentOption.add_member_subclass(:ecr_public_fulfillment_option, Types::FulfillmentOption::EcrPublicFulfillmentOption)
+    FulfillmentOption.add_member_subclass(:data_as_a_service_fulfillment_option, Types::FulfillmentOption::DataAsAServiceFulfillmentOption)
+    FulfillmentOption.add_member_subclass(:aws_vpc_sse_connect_fulfillment_option, Types::FulfillmentOption::AwsVpcSseConnectFulfillmentOption)
     FulfillmentOption.add_member_subclass(:unknown, Types::FulfillmentOption::Unknown)
     FulfillmentOption.struct_class = Types::FulfillmentOption
 
@@ -600,8 +642,10 @@ module Aws::MarketplaceDiscovery
     GetOfferOutput.add_member(:associated_entities, Shapes::ShapeRef.new(shape: OfferAssociatedEntityList, required: true, location_name: "associatedEntities"))
     GetOfferOutput.add_member(:agreement_proposal_id, Shapes::ShapeRef.new(shape: AgreementResourceId, required: true, location_name: "agreementProposalId"))
     GetOfferOutput.add_member(:replacement_agreement_id, Shapes::ShapeRef.new(shape: AgreementResourceId, location_name: "replacementAgreementId"))
+    GetOfferOutput.add_member(:amendment_agreement_id, Shapes::ShapeRef.new(shape: AgreementResourceId, location_name: "amendmentAgreementId"))
     GetOfferOutput.add_member(:pricing_model, Shapes::ShapeRef.new(shape: PricingModel, required: true, location_name: "pricingModel"))
     GetOfferOutput.add_member(:badges, Shapes::ShapeRef.new(shape: PurchaseOptionBadgeList, required: true, location_name: "badges"))
+    GetOfferOutput.add_member(:seller_compliance_documents, Shapes::ShapeRef.new(shape: SellerComplianceDocumentMap, location_name: "sellerComplianceDocuments"))
     GetOfferOutput.struct_class = Types::GetOfferOutput
 
     GetOfferSetInput.add_member(:locale, Shapes::ShapeRef.new(shape: Locale, location_name: "locale"))
@@ -1021,6 +1065,13 @@ module Aws::MarketplaceDiscovery
     ReviewSummary.add_member(:review_source_summaries, Shapes::ShapeRef.new(shape: ReviewSourceSummaryList, required: true, location_name: "reviewSourceSummaries"))
     ReviewSummary.struct_class = Types::ReviewSummary
 
+    RtbModuleFulfillmentOption.add_member(:fulfillment_option_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionId"))
+    RtbModuleFulfillmentOption.add_member(:fulfillment_option_type, Shapes::ShapeRef.new(shape: FulfillmentOptionType, required: true, location_name: "fulfillmentOptionType"))
+    RtbModuleFulfillmentOption.add_member(:fulfillment_option_display_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "fulfillmentOptionDisplayName"))
+    RtbModuleFulfillmentOption.add_member(:usage_instructions, Shapes::ShapeRef.new(shape: String, location_name: "usageInstructions"))
+    RtbModuleFulfillmentOption.add_member(:fulfillment_url, Shapes::ShapeRef.new(shape: String, location_name: "fulfillmentUrl"))
+    RtbModuleFulfillmentOption.struct_class = Types::RtbModuleFulfillmentOption
+
     SaasCloudFormationDeploymentTemplate.add_member(:template_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "templateName"))
     SaasCloudFormationDeploymentTemplate.add_member(:description, Shapes::ShapeRef.new(shape: SaasCloudFormationDeploymentTemplateDescriptionString, location_name: "description"))
     SaasCloudFormationDeploymentTemplate.add_member(:default_stack_name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "defaultStackName"))
@@ -1123,6 +1174,17 @@ module Aws::MarketplaceDiscovery
     Selector.add_member(:type, Shapes::ShapeRef.new(shape: SelectorType, required: true, location_name: "type"))
     Selector.add_member(:value, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "value"))
     Selector.struct_class = Types::Selector
+
+    SellerComplianceDocument.add_member(:content_type, Shapes::ShapeRef.new(shape: ResourceContentType, required: true, location_name: "contentType"))
+    SellerComplianceDocument.add_member(:value, Shapes::ShapeRef.new(shape: SellerComplianceDocumentValueString, required: true, location_name: "value"))
+    SellerComplianceDocument.add_member(:display_name, Shapes::ShapeRef.new(shape: SellerComplianceDocumentDisplayNameString, location_name: "displayName"))
+    SellerComplianceDocument.add_member(:document_type, Shapes::ShapeRef.new(shape: SellerComplianceDocumentType, required: true, location_name: "documentType"))
+    SellerComplianceDocument.struct_class = Types::SellerComplianceDocument
+
+    SellerComplianceDocumentList.member = Shapes::ShapeRef.new(shape: SellerComplianceDocument)
+
+    SellerComplianceDocumentMap.key = Shapes::ShapeRef.new(shape: CountryCode)
+    SellerComplianceDocumentMap.value = Shapes::ShapeRef.new(shape: SellerComplianceDocumentList)
 
     SellerEngagement.add_member(:engagement_type, Shapes::ShapeRef.new(shape: SellerEngagementType, required: true, location_name: "engagementType"))
     SellerEngagement.add_member(:content_type, Shapes::ShapeRef.new(shape: SellerEngagementContentType, required: true, location_name: "contentType"))
@@ -1279,10 +1341,13 @@ module Aws::MarketplaceDiscovery
     ValidityTerm.add_member(:agreement_start_date, Shapes::ShapeRef.new(shape: Timestamp, location_name: "agreementStartDate"))
     ValidityTerm.struct_class = Types::ValidityTerm
 
+    VariablePaymentRequestApprovalStrategyList.member = Shapes::ShapeRef.new(shape: VariablePaymentRequestApprovalStrategy)
+
     VariablePaymentTerm.add_member(:id, Shapes::ShapeRef.new(shape: TermId, required: true, location_name: "id"))
     VariablePaymentTerm.add_member(:type, Shapes::ShapeRef.new(shape: TermType, required: true, location_name: "type"))
     VariablePaymentTerm.add_member(:currency_code, Shapes::ShapeRef.new(shape: CurrencyCode, required: true, location_name: "currencyCode"))
     VariablePaymentTerm.add_member(:max_total_charge_amount, Shapes::ShapeRef.new(shape: BoundedString, required: true, location_name: "maxTotalChargeAmount"))
+    VariablePaymentTerm.add_member(:payment_request_approval_strategies, Shapes::ShapeRef.new(shape: VariablePaymentRequestApprovalStrategyList, required: true, location_name: "paymentRequestApprovalStrategies"))
     VariablePaymentTerm.struct_class = Types::VariablePaymentTerm
 
 

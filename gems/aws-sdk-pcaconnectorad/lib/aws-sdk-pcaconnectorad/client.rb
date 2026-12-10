@@ -486,9 +486,16 @@ module Aws::PcaConnectorAd
     # Active Directory. You must specify the private CA, directory ID, and
     # security groups.
     #
+    # @option params [required, String] :directory_id
+    #   The identifier of the Active Directory.
+    #
     # @option params [required, String] :certificate_authority_arn
     #   The Amazon Resource Name (ARN) of the certificate authority being
     #   used.
+    #
+    # @option params [required, Types::VpcInformation] :vpc_information
+    #   Information about your VPC and security groups used with the
+    #   connector.
     #
     # @option params [String] :client_token
     #   Idempotency token.
@@ -496,15 +503,8 @@ module Aws::PcaConnectorAd
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
     #
-    # @option params [required, String] :directory_id
-    #   The identifier of the Active Directory.
-    #
     # @option params [Hash<String,String>] :tags
     #   Metadata assigned to a connector consisting of a key-value pair.
-    #
-    # @option params [required, Types::VpcInformation] :vpc_information
-    #   Information about your VPC and security groups used with the
-    #   connector.
     #
     # @return [Types::CreateConnectorResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -513,15 +513,15 @@ module Aws::PcaConnectorAd
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_connector({
-    #     certificate_authority_arn: "CertificateAuthorityArn", # required
-    #     client_token: "ClientToken",
     #     directory_id: "DirectoryId", # required
-    #     tags: {
-    #       "String" => "String",
-    #     },
+    #     certificate_authority_arn: "CertificateAuthorityArn", # required
     #     vpc_information: { # required
     #       ip_address_type: "IPV4", # accepts IPV4, DUALSTACK
     #       security_group_ids: ["SecurityGroupId"], # required
+    #     },
+    #     client_token: "ClientToken",
+    #     tags: {
+    #       "String" => "String",
     #     },
     #   })
     #
@@ -541,14 +541,14 @@ module Aws::PcaConnectorAd
     # Creates a directory registration that authorizes communication between
     # Amazon Web Services Private CA and an Active Directory
     #
+    # @option params [required, String] :directory_id
+    #   The identifier of the Active Directory.
+    #
     # @option params [String] :client_token
     #   Idempotency token.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
-    #
-    # @option params [required, String] :directory_id
-    #   The identifier of the Active Directory.
     #
     # @option params [Hash<String,String>] :tags
     #   Metadata assigned to a directory registration consisting of a
@@ -561,8 +561,8 @@ module Aws::PcaConnectorAd
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_directory_registration({
-    #     client_token: "ClientToken",
     #     directory_id: "DirectoryId", # required
+    #     client_token: "ClientToken",
     #     tags: {
     #       "String" => "String",
     #     },
@@ -585,11 +585,13 @@ module Aws::PcaConnectorAd
     # Active Directory. Kerberos authentication uses SPNs to associate a
     # service instance with a service sign-in account.
     #
-    # @option params [String] :client_token
-    #   Idempotency token.
+    # @option params [required, String] :directory_registration_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateDirectoryRegistration][1].
     #
-    #   **A suitable default value is auto-generated.** You should normally
-    #   not need to pass this option.**
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
     #
     # @option params [required, String] :connector_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
@@ -599,22 +601,20 @@ module Aws::PcaConnectorAd
     #
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
     #
-    # @option params [required, String] :directory_registration_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateDirectoryRegistration][1].
+    # @option params [String] :client_token
+    #   Idempotency token.
     #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_service_principal_name({
-    #     client_token: "ClientToken",
-    #     connector_arn: "ConnectorArn", # required
     #     directory_registration_arn: "DirectoryRegistrationArn", # required
+    #     connector_arn: "ConnectorArn", # required
+    #     client_token: "ClientToken",
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/CreateServicePrincipalName AWS API Documentation
@@ -630,12 +630,6 @@ module Aws::PcaConnectorAd
     # connectors issues certificates using these templates based on the
     # requester’s Active Directory group membership.
     #
-    # @option params [String] :client_token
-    #   Idempotency token.
-    #
-    #   **A suitable default value is auto-generated.** You should normally
-    #   not need to pass this option.**
-    #
     # @option params [required, String] :connector_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateConnector][1].
@@ -644,14 +638,20 @@ module Aws::PcaConnectorAd
     #
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
     #
+    # @option params [required, String] :name
+    #   Name of the template. The template name must be unique.
+    #
     # @option params [required, Types::TemplateDefinition] :definition
     #   Template configuration to define the information included in
     #   certificates. Define certificate validity and renewal periods,
     #   certificate request handling and enrollment options, key usage
     #   extensions, application policies, and cryptography settings.
     #
-    # @option params [required, String] :name
-    #   Name of the template. The template name must be unique.
+    # @option params [String] :client_token
+    #   Idempotency token.
+    #
+    #   **A suitable default value is auto-generated.** You should normally
+    #   not need to pass this option.**
     #
     # @option params [Hash<String,String>] :tags
     #   Metadata assigned to a template consisting of a key-value pair.
@@ -663,236 +663,236 @@ module Aws::PcaConnectorAd
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_template({
-    #     client_token: "ClientToken",
     #     connector_arn: "ConnectorArn", # required
+    #     name: "TemplateName", # required
     #     definition: { # required
     #       template_v2: {
     #         certificate_validity: { # required
-    #           renewal_period: { # required
-    #             period: 1, # required
-    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
-    #           },
     #           validity_period: { # required
-    #             period: 1, # required
     #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
     #           },
+    #           renewal_period: { # required
+    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
+    #           },
+    #         },
+    #         superseded_templates: ["TemplateName"],
+    #         private_key_attributes: { # required
+    #           minimal_key_length: 1, # required
+    #           key_spec: "KEY_EXCHANGE", # required, accepts KEY_EXCHANGE, SIGNATURE
+    #           crypto_providers: ["CryptoProvidersListMemberString"],
+    #         },
+    #         private_key_flags: { # required
+    #           exportable_key: false,
+    #           strong_key_protection_required: false,
+    #           client_version: "WINDOWS_SERVER_2003", # required, accepts WINDOWS_SERVER_2003, WINDOWS_SERVER_2008, WINDOWS_SERVER_2008_R2, WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
     #         },
     #         enrollment_flags: { # required
-    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
     #           include_symmetric_algorithms: false,
-    #           no_security_extension: false,
-    #           remove_invalid_certificate_from_personal_store: false,
     #           user_interaction_required: false,
+    #           remove_invalid_certificate_from_personal_store: false,
+    #           no_security_extension: false,
+    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
     #         },
-    #         extensions: { # required
-    #           application_policies: {
-    #             critical: false,
-    #             policies: [ # required
-    #               {
-    #                 policy_object_identifier: "CustomObjectIdentifier",
-    #                 policy_type: "ALL_APPLICATION_POLICIES", # accepts ALL_APPLICATION_POLICIES, ANY_PURPOSE, ATTESTATION_IDENTITY_KEY_CERTIFICATE, CERTIFICATE_REQUEST_AGENT, CLIENT_AUTHENTICATION, CODE_SIGNING, CTL_USAGE, DIGITAL_RIGHTS, DIRECTORY_SERVICE_EMAIL_REPLICATION, DISALLOWED_LIST, DNS_SERVER_TRUST, DOCUMENT_ENCRYPTION, DOCUMENT_SIGNING, DYNAMIC_CODE_GENERATOR, EARLY_LAUNCH_ANTIMALWARE_DRIVER, EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, ENCLAVE, ENCRYPTING_FILE_SYSTEM, ENDORSEMENT_KEY_CERTIFICATE, FILE_RECOVERY, HAL_EXTENSION, IP_SECURITY_END_SYSTEM, IP_SECURITY_IKE_INTERMEDIATE, IP_SECURITY_TUNNEL_TERMINATION, IP_SECURITY_USER, ISOLATED_USER_MODE, KDC_AUTHENTICATION, KERNEL_MODE_CODE_SIGNING, KEY_PACK_LICENSES, KEY_RECOVERY, KEY_RECOVERY_AGENT, LICENSE_SERVER_VERIFICATION, LIFETIME_SIGNING, MICROSOFT_PUBLISHER, MICROSOFT_TIME_STAMPING, MICROSOFT_TRUST_LIST_SIGNING, OCSP_SIGNING, OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, PLATFORM_CERTIFICATE, PREVIEW_BUILD_SIGNING, PRIVATE_KEY_ARCHIVAL, PROTECTED_PROCESS_LIGHT_VERIFICATION, PROTECTED_PROCESS_VERIFICATION, QUALIFIED_SUBORDINATION, REVOKED_LIST_SIGNER, ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION, ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION, ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL, ROOT_LIST_SIGNER, SECURE_EMAIL, SERVER_AUTHENTICATION, SMART_CARD_LOGIN, SPC_ENCRYPTED_DIGEST_RETRY_COUNT, SPC_RELAXED_PE_MARKER_CHECK, TIME_STAMPING, WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_VERIFICATION, WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION, WINDOWS_KITS_COMPONENT, WINDOWS_RT_VERIFICATION, WINDOWS_SOFTWARE_EXTENSION_VERIFICATION, WINDOWS_STORE, WINDOWS_SYSTEM_COMPONENT_VERIFICATION, WINDOWS_TCB_COMPONENT, WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT, WINDOWS_UPDATE
-    #               },
-    #             ],
-    #           },
-    #           key_usage: { # required
-    #             critical: false,
-    #             usage_flags: { # required
-    #               data_encipherment: false,
-    #               digital_signature: false,
-    #               key_agreement: false,
-    #               key_encipherment: false,
-    #               non_repudiation: false,
-    #             },
-    #           },
+    #         subject_name_flags: { # required
+    #           san_require_domain_dns: false,
+    #           san_require_spn: false,
+    #           san_require_directory_guid: false,
+    #           san_require_upn: false,
+    #           san_require_email: false,
+    #           san_require_dns: false,
+    #           require_dns_as_cn: false,
+    #           require_email: false,
+    #           require_common_name: false,
+    #           require_directory_path: false,
     #         },
     #         general_flags: { # required
     #           auto_enrollment: false,
     #           machine_type: false,
     #         },
-    #         private_key_attributes: { # required
-    #           crypto_providers: ["CryptoProvidersListMemberString"],
-    #           key_spec: "KEY_EXCHANGE", # required, accepts KEY_EXCHANGE, SIGNATURE
-    #           minimal_key_length: 1, # required
-    #         },
-    #         private_key_flags: { # required
-    #           client_version: "WINDOWS_SERVER_2003", # required, accepts WINDOWS_SERVER_2003, WINDOWS_SERVER_2008, WINDOWS_SERVER_2008_R2, WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
-    #           exportable_key: false,
-    #           strong_key_protection_required: false,
-    #         },
-    #         subject_name_flags: { # required
-    #           require_common_name: false,
-    #           require_directory_path: false,
-    #           require_dns_as_cn: false,
-    #           require_email: false,
-    #           san_require_directory_guid: false,
-    #           san_require_dns: false,
-    #           san_require_domain_dns: false,
-    #           san_require_email: false,
-    #           san_require_spn: false,
-    #           san_require_upn: false,
-    #         },
-    #         superseded_templates: ["TemplateName"],
-    #       },
-    #       template_v3: {
-    #         certificate_validity: { # required
-    #           renewal_period: { # required
-    #             period: 1, # required
-    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
-    #           },
-    #           validity_period: { # required
-    #             period: 1, # required
-    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
-    #           },
-    #         },
-    #         enrollment_flags: { # required
-    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
-    #           include_symmetric_algorithms: false,
-    #           no_security_extension: false,
-    #           remove_invalid_certificate_from_personal_store: false,
-    #           user_interaction_required: false,
-    #         },
     #         extensions: { # required
+    #           key_usage: { # required
+    #             critical: false,
+    #             usage_flags: { # required
+    #               digital_signature: false,
+    #               non_repudiation: false,
+    #               key_encipherment: false,
+    #               data_encipherment: false,
+    #               key_agreement: false,
+    #             },
+    #           },
     #           application_policies: {
     #             critical: false,
     #             policies: [ # required
     #               {
-    #                 policy_object_identifier: "CustomObjectIdentifier",
     #                 policy_type: "ALL_APPLICATION_POLICIES", # accepts ALL_APPLICATION_POLICIES, ANY_PURPOSE, ATTESTATION_IDENTITY_KEY_CERTIFICATE, CERTIFICATE_REQUEST_AGENT, CLIENT_AUTHENTICATION, CODE_SIGNING, CTL_USAGE, DIGITAL_RIGHTS, DIRECTORY_SERVICE_EMAIL_REPLICATION, DISALLOWED_LIST, DNS_SERVER_TRUST, DOCUMENT_ENCRYPTION, DOCUMENT_SIGNING, DYNAMIC_CODE_GENERATOR, EARLY_LAUNCH_ANTIMALWARE_DRIVER, EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, ENCLAVE, ENCRYPTING_FILE_SYSTEM, ENDORSEMENT_KEY_CERTIFICATE, FILE_RECOVERY, HAL_EXTENSION, IP_SECURITY_END_SYSTEM, IP_SECURITY_IKE_INTERMEDIATE, IP_SECURITY_TUNNEL_TERMINATION, IP_SECURITY_USER, ISOLATED_USER_MODE, KDC_AUTHENTICATION, KERNEL_MODE_CODE_SIGNING, KEY_PACK_LICENSES, KEY_RECOVERY, KEY_RECOVERY_AGENT, LICENSE_SERVER_VERIFICATION, LIFETIME_SIGNING, MICROSOFT_PUBLISHER, MICROSOFT_TIME_STAMPING, MICROSOFT_TRUST_LIST_SIGNING, OCSP_SIGNING, OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, PLATFORM_CERTIFICATE, PREVIEW_BUILD_SIGNING, PRIVATE_KEY_ARCHIVAL, PROTECTED_PROCESS_LIGHT_VERIFICATION, PROTECTED_PROCESS_VERIFICATION, QUALIFIED_SUBORDINATION, REVOKED_LIST_SIGNER, ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION, ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION, ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL, ROOT_LIST_SIGNER, SECURE_EMAIL, SERVER_AUTHENTICATION, SMART_CARD_LOGIN, SPC_ENCRYPTED_DIGEST_RETRY_COUNT, SPC_RELAXED_PE_MARKER_CHECK, TIME_STAMPING, WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_VERIFICATION, WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION, WINDOWS_KITS_COMPONENT, WINDOWS_RT_VERIFICATION, WINDOWS_SOFTWARE_EXTENSION_VERIFICATION, WINDOWS_STORE, WINDOWS_SYSTEM_COMPONENT_VERIFICATION, WINDOWS_TCB_COMPONENT, WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT, WINDOWS_UPDATE
+    #                 policy_object_identifier: "CustomObjectIdentifier",
     #               },
     #             ],
     #           },
-    #           key_usage: { # required
-    #             critical: false,
-    #             usage_flags: { # required
-    #               data_encipherment: false,
-    #               digital_signature: false,
+    #         },
+    #       },
+    #       template_v3: {
+    #         certificate_validity: { # required
+    #           validity_period: { # required
+    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
+    #           },
+    #           renewal_period: { # required
+    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
+    #           },
+    #         },
+    #         superseded_templates: ["TemplateName"],
+    #         private_key_attributes: { # required
+    #           minimal_key_length: 1, # required
+    #           key_spec: "KEY_EXCHANGE", # required, accepts KEY_EXCHANGE, SIGNATURE
+    #           crypto_providers: ["CryptoProvidersListMemberString"],
+    #           key_usage_property: { # required
+    #             property_type: "ALL", # accepts ALL
+    #             property_flags: {
+    #               decrypt: false,
     #               key_agreement: false,
-    #               key_encipherment: false,
-    #               non_repudiation: false,
+    #               sign: false,
     #             },
     #           },
+    #           algorithm: "RSA", # required, accepts RSA, ECDH_P256, ECDH_P384, ECDH_P521
+    #         },
+    #         private_key_flags: { # required
+    #           exportable_key: false,
+    #           strong_key_protection_required: false,
+    #           require_alternate_signature_algorithm: false,
+    #           client_version: "WINDOWS_SERVER_2008", # required, accepts WINDOWS_SERVER_2008, WINDOWS_SERVER_2008_R2, WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
+    #         },
+    #         enrollment_flags: { # required
+    #           include_symmetric_algorithms: false,
+    #           user_interaction_required: false,
+    #           remove_invalid_certificate_from_personal_store: false,
+    #           no_security_extension: false,
+    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
+    #         },
+    #         subject_name_flags: { # required
+    #           san_require_domain_dns: false,
+    #           san_require_spn: false,
+    #           san_require_directory_guid: false,
+    #           san_require_upn: false,
+    #           san_require_email: false,
+    #           san_require_dns: false,
+    #           require_dns_as_cn: false,
+    #           require_email: false,
+    #           require_common_name: false,
+    #           require_directory_path: false,
     #         },
     #         general_flags: { # required
     #           auto_enrollment: false,
     #           machine_type: false,
     #         },
     #         hash_algorithm: "SHA256", # required, accepts SHA256, SHA384, SHA512
+    #         extensions: { # required
+    #           key_usage: { # required
+    #             critical: false,
+    #             usage_flags: { # required
+    #               digital_signature: false,
+    #               non_repudiation: false,
+    #               key_encipherment: false,
+    #               data_encipherment: false,
+    #               key_agreement: false,
+    #             },
+    #           },
+    #           application_policies: {
+    #             critical: false,
+    #             policies: [ # required
+    #               {
+    #                 policy_type: "ALL_APPLICATION_POLICIES", # accepts ALL_APPLICATION_POLICIES, ANY_PURPOSE, ATTESTATION_IDENTITY_KEY_CERTIFICATE, CERTIFICATE_REQUEST_AGENT, CLIENT_AUTHENTICATION, CODE_SIGNING, CTL_USAGE, DIGITAL_RIGHTS, DIRECTORY_SERVICE_EMAIL_REPLICATION, DISALLOWED_LIST, DNS_SERVER_TRUST, DOCUMENT_ENCRYPTION, DOCUMENT_SIGNING, DYNAMIC_CODE_GENERATOR, EARLY_LAUNCH_ANTIMALWARE_DRIVER, EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, ENCLAVE, ENCRYPTING_FILE_SYSTEM, ENDORSEMENT_KEY_CERTIFICATE, FILE_RECOVERY, HAL_EXTENSION, IP_SECURITY_END_SYSTEM, IP_SECURITY_IKE_INTERMEDIATE, IP_SECURITY_TUNNEL_TERMINATION, IP_SECURITY_USER, ISOLATED_USER_MODE, KDC_AUTHENTICATION, KERNEL_MODE_CODE_SIGNING, KEY_PACK_LICENSES, KEY_RECOVERY, KEY_RECOVERY_AGENT, LICENSE_SERVER_VERIFICATION, LIFETIME_SIGNING, MICROSOFT_PUBLISHER, MICROSOFT_TIME_STAMPING, MICROSOFT_TRUST_LIST_SIGNING, OCSP_SIGNING, OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, PLATFORM_CERTIFICATE, PREVIEW_BUILD_SIGNING, PRIVATE_KEY_ARCHIVAL, PROTECTED_PROCESS_LIGHT_VERIFICATION, PROTECTED_PROCESS_VERIFICATION, QUALIFIED_SUBORDINATION, REVOKED_LIST_SIGNER, ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION, ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION, ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL, ROOT_LIST_SIGNER, SECURE_EMAIL, SERVER_AUTHENTICATION, SMART_CARD_LOGIN, SPC_ENCRYPTED_DIGEST_RETRY_COUNT, SPC_RELAXED_PE_MARKER_CHECK, TIME_STAMPING, WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_VERIFICATION, WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION, WINDOWS_KITS_COMPONENT, WINDOWS_RT_VERIFICATION, WINDOWS_SOFTWARE_EXTENSION_VERIFICATION, WINDOWS_STORE, WINDOWS_SYSTEM_COMPONENT_VERIFICATION, WINDOWS_TCB_COMPONENT, WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT, WINDOWS_UPDATE
+    #                 policy_object_identifier: "CustomObjectIdentifier",
+    #               },
+    #             ],
+    #           },
+    #         },
+    #       },
+    #       template_v4: {
+    #         certificate_validity: { # required
+    #           validity_period: { # required
+    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
+    #           },
+    #           renewal_period: { # required
+    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
+    #           },
+    #         },
+    #         superseded_templates: ["TemplateName"],
     #         private_key_attributes: { # required
-    #           algorithm: "RSA", # required, accepts RSA, ECDH_P256, ECDH_P384, ECDH_P521
-    #           crypto_providers: ["CryptoProvidersListMemberString"],
+    #           minimal_key_length: 1, # required
     #           key_spec: "KEY_EXCHANGE", # required, accepts KEY_EXCHANGE, SIGNATURE
-    #           key_usage_property: { # required
+    #           crypto_providers: ["CryptoProvidersListMemberString"],
+    #           key_usage_property: {
+    #             property_type: "ALL", # accepts ALL
     #             property_flags: {
     #               decrypt: false,
     #               key_agreement: false,
     #               sign: false,
     #             },
-    #             property_type: "ALL", # accepts ALL
     #           },
-    #           minimal_key_length: 1, # required
+    #           algorithm: "RSA", # accepts RSA, ECDH_P256, ECDH_P384, ECDH_P521
     #         },
     #         private_key_flags: { # required
-    #           client_version: "WINDOWS_SERVER_2008", # required, accepts WINDOWS_SERVER_2008, WINDOWS_SERVER_2008_R2, WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
     #           exportable_key: false,
-    #           require_alternate_signature_algorithm: false,
     #           strong_key_protection_required: false,
-    #         },
-    #         subject_name_flags: { # required
-    #           require_common_name: false,
-    #           require_directory_path: false,
-    #           require_dns_as_cn: false,
-    #           require_email: false,
-    #           san_require_directory_guid: false,
-    #           san_require_dns: false,
-    #           san_require_domain_dns: false,
-    #           san_require_email: false,
-    #           san_require_spn: false,
-    #           san_require_upn: false,
-    #         },
-    #         superseded_templates: ["TemplateName"],
-    #       },
-    #       template_v4: {
-    #         certificate_validity: { # required
-    #           renewal_period: { # required
-    #             period: 1, # required
-    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
-    #           },
-    #           validity_period: { # required
-    #             period: 1, # required
-    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
-    #           },
+    #           require_alternate_signature_algorithm: false,
+    #           require_same_key_renewal: false,
+    #           use_legacy_provider: false,
+    #           client_version: "WINDOWS_SERVER_2012", # required, accepts WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
     #         },
     #         enrollment_flags: { # required
-    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
     #           include_symmetric_algorithms: false,
-    #           no_security_extension: false,
-    #           remove_invalid_certificate_from_personal_store: false,
     #           user_interaction_required: false,
+    #           remove_invalid_certificate_from_personal_store: false,
+    #           no_security_extension: false,
+    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
     #         },
-    #         extensions: { # required
-    #           application_policies: {
-    #             critical: false,
-    #             policies: [ # required
-    #               {
-    #                 policy_object_identifier: "CustomObjectIdentifier",
-    #                 policy_type: "ALL_APPLICATION_POLICIES", # accepts ALL_APPLICATION_POLICIES, ANY_PURPOSE, ATTESTATION_IDENTITY_KEY_CERTIFICATE, CERTIFICATE_REQUEST_AGENT, CLIENT_AUTHENTICATION, CODE_SIGNING, CTL_USAGE, DIGITAL_RIGHTS, DIRECTORY_SERVICE_EMAIL_REPLICATION, DISALLOWED_LIST, DNS_SERVER_TRUST, DOCUMENT_ENCRYPTION, DOCUMENT_SIGNING, DYNAMIC_CODE_GENERATOR, EARLY_LAUNCH_ANTIMALWARE_DRIVER, EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, ENCLAVE, ENCRYPTING_FILE_SYSTEM, ENDORSEMENT_KEY_CERTIFICATE, FILE_RECOVERY, HAL_EXTENSION, IP_SECURITY_END_SYSTEM, IP_SECURITY_IKE_INTERMEDIATE, IP_SECURITY_TUNNEL_TERMINATION, IP_SECURITY_USER, ISOLATED_USER_MODE, KDC_AUTHENTICATION, KERNEL_MODE_CODE_SIGNING, KEY_PACK_LICENSES, KEY_RECOVERY, KEY_RECOVERY_AGENT, LICENSE_SERVER_VERIFICATION, LIFETIME_SIGNING, MICROSOFT_PUBLISHER, MICROSOFT_TIME_STAMPING, MICROSOFT_TRUST_LIST_SIGNING, OCSP_SIGNING, OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, PLATFORM_CERTIFICATE, PREVIEW_BUILD_SIGNING, PRIVATE_KEY_ARCHIVAL, PROTECTED_PROCESS_LIGHT_VERIFICATION, PROTECTED_PROCESS_VERIFICATION, QUALIFIED_SUBORDINATION, REVOKED_LIST_SIGNER, ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION, ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION, ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL, ROOT_LIST_SIGNER, SECURE_EMAIL, SERVER_AUTHENTICATION, SMART_CARD_LOGIN, SPC_ENCRYPTED_DIGEST_RETRY_COUNT, SPC_RELAXED_PE_MARKER_CHECK, TIME_STAMPING, WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_VERIFICATION, WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION, WINDOWS_KITS_COMPONENT, WINDOWS_RT_VERIFICATION, WINDOWS_SOFTWARE_EXTENSION_VERIFICATION, WINDOWS_STORE, WINDOWS_SYSTEM_COMPONENT_VERIFICATION, WINDOWS_TCB_COMPONENT, WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT, WINDOWS_UPDATE
-    #               },
-    #             ],
-    #           },
-    #           key_usage: { # required
-    #             critical: false,
-    #             usage_flags: { # required
-    #               data_encipherment: false,
-    #               digital_signature: false,
-    #               key_agreement: false,
-    #               key_encipherment: false,
-    #               non_repudiation: false,
-    #             },
-    #           },
+    #         subject_name_flags: { # required
+    #           san_require_domain_dns: false,
+    #           san_require_spn: false,
+    #           san_require_directory_guid: false,
+    #           san_require_upn: false,
+    #           san_require_email: false,
+    #           san_require_dns: false,
+    #           require_dns_as_cn: false,
+    #           require_email: false,
+    #           require_common_name: false,
+    #           require_directory_path: false,
     #         },
     #         general_flags: { # required
     #           auto_enrollment: false,
     #           machine_type: false,
     #         },
     #         hash_algorithm: "SHA256", # accepts SHA256, SHA384, SHA512
-    #         private_key_attributes: { # required
-    #           algorithm: "RSA", # accepts RSA, ECDH_P256, ECDH_P384, ECDH_P521
-    #           crypto_providers: ["CryptoProvidersListMemberString"],
-    #           key_spec: "KEY_EXCHANGE", # required, accepts KEY_EXCHANGE, SIGNATURE
-    #           key_usage_property: {
-    #             property_flags: {
-    #               decrypt: false,
+    #         extensions: { # required
+    #           key_usage: { # required
+    #             critical: false,
+    #             usage_flags: { # required
+    #               digital_signature: false,
+    #               non_repudiation: false,
+    #               key_encipherment: false,
+    #               data_encipherment: false,
     #               key_agreement: false,
-    #               sign: false,
     #             },
-    #             property_type: "ALL", # accepts ALL
     #           },
-    #           minimal_key_length: 1, # required
+    #           application_policies: {
+    #             critical: false,
+    #             policies: [ # required
+    #               {
+    #                 policy_type: "ALL_APPLICATION_POLICIES", # accepts ALL_APPLICATION_POLICIES, ANY_PURPOSE, ATTESTATION_IDENTITY_KEY_CERTIFICATE, CERTIFICATE_REQUEST_AGENT, CLIENT_AUTHENTICATION, CODE_SIGNING, CTL_USAGE, DIGITAL_RIGHTS, DIRECTORY_SERVICE_EMAIL_REPLICATION, DISALLOWED_LIST, DNS_SERVER_TRUST, DOCUMENT_ENCRYPTION, DOCUMENT_SIGNING, DYNAMIC_CODE_GENERATOR, EARLY_LAUNCH_ANTIMALWARE_DRIVER, EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, ENCLAVE, ENCRYPTING_FILE_SYSTEM, ENDORSEMENT_KEY_CERTIFICATE, FILE_RECOVERY, HAL_EXTENSION, IP_SECURITY_END_SYSTEM, IP_SECURITY_IKE_INTERMEDIATE, IP_SECURITY_TUNNEL_TERMINATION, IP_SECURITY_USER, ISOLATED_USER_MODE, KDC_AUTHENTICATION, KERNEL_MODE_CODE_SIGNING, KEY_PACK_LICENSES, KEY_RECOVERY, KEY_RECOVERY_AGENT, LICENSE_SERVER_VERIFICATION, LIFETIME_SIGNING, MICROSOFT_PUBLISHER, MICROSOFT_TIME_STAMPING, MICROSOFT_TRUST_LIST_SIGNING, OCSP_SIGNING, OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, PLATFORM_CERTIFICATE, PREVIEW_BUILD_SIGNING, PRIVATE_KEY_ARCHIVAL, PROTECTED_PROCESS_LIGHT_VERIFICATION, PROTECTED_PROCESS_VERIFICATION, QUALIFIED_SUBORDINATION, REVOKED_LIST_SIGNER, ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION, ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION, ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL, ROOT_LIST_SIGNER, SECURE_EMAIL, SERVER_AUTHENTICATION, SMART_CARD_LOGIN, SPC_ENCRYPTED_DIGEST_RETRY_COUNT, SPC_RELAXED_PE_MARKER_CHECK, TIME_STAMPING, WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_VERIFICATION, WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION, WINDOWS_KITS_COMPONENT, WINDOWS_RT_VERIFICATION, WINDOWS_SOFTWARE_EXTENSION_VERIFICATION, WINDOWS_STORE, WINDOWS_SYSTEM_COMPONENT_VERIFICATION, WINDOWS_TCB_COMPONENT, WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT, WINDOWS_UPDATE
+    #                 policy_object_identifier: "CustomObjectIdentifier",
+    #               },
+    #             ],
+    #           },
     #         },
-    #         private_key_flags: { # required
-    #           client_version: "WINDOWS_SERVER_2012", # required, accepts WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
-    #           exportable_key: false,
-    #           require_alternate_signature_algorithm: false,
-    #           require_same_key_renewal: false,
-    #           strong_key_protection_required: false,
-    #           use_legacy_provider: false,
-    #         },
-    #         subject_name_flags: { # required
-    #           require_common_name: false,
-    #           require_directory_path: false,
-    #           require_dns_as_cn: false,
-    #           require_email: false,
-    #           san_require_directory_guid: false,
-    #           san_require_dns: false,
-    #           san_require_domain_dns: false,
-    #           san_require_email: false,
-    #           san_require_spn: false,
-    #           san_require_upn: false,
-    #         },
-    #         superseded_templates: ["TemplateName"],
     #       },
     #     },
-    #     name: "TemplateName", # required
+    #     client_token: "ClientToken",
     #     tags: {
     #       "String" => "String",
     #     },
@@ -915,6 +915,22 @@ module Aws::PcaConnectorAd
     # groups from enrolling and/or autoenrolling with the template based on
     # the group security identifiers (SIDs).
     #
+    # @option params [required, String] :template_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateTemplate][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
+    #
+    # @option params [required, String] :group_security_identifier
+    #   Security identifier (SID) of the group object from Active Directory.
+    #   The SID starts with "S-".
+    #
+    # @option params [required, String] :group_display_name
+    #   Name of the Active Directory group. This name does not need to match
+    #   the group name in Active Directory.
+    #
     # @option params [required, Types::AccessRights] :access_rights
     #   Allow or deny permissions for an Active Directory group to enroll or
     #   autoenroll certificates for a template.
@@ -925,35 +941,19 @@ module Aws::PcaConnectorAd
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.**
     #
-    # @option params [required, String] :group_display_name
-    #   Name of the Active Directory group. This name does not need to match
-    #   the group name in Active Directory.
-    #
-    # @option params [required, String] :group_security_identifier
-    #   Security identifier (SID) of the group object from Active Directory.
-    #   The SID starts with "S-".
-    #
-    # @option params [required, String] :template_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateTemplate][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
-    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.create_template_group_access_control_entry({
+    #     template_arn: "TemplateArn", # required
+    #     group_security_identifier: "GroupSecurityIdentifier", # required
+    #     group_display_name: "DisplayName", # required
     #     access_rights: { # required
-    #       auto_enroll: "ALLOW", # accepts ALLOW, DENY
     #       enroll: "ALLOW", # accepts ALLOW, DENY
+    #       auto_enroll: "ALLOW", # accepts ALLOW, DENY
     #     },
     #     client_token: "ClientToken",
-    #     group_display_name: "DisplayName", # required
-    #     group_security_identifier: "GroupSecurityIdentifier", # required
-    #     template_arn: "TemplateArn", # required
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/CreateTemplateGroupAccessControlEntry AWS API Documentation
@@ -1036,14 +1036,6 @@ module Aws::PcaConnectorAd
     # Deletes the service principal name (SPN) used by a connector to
     # authenticate with your Active Directory.
     #
-    # @option params [required, String] :connector_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateConnector][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
-    #
     # @option params [required, String] :directory_registration_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateDirectoryRegistration][1].
@@ -1052,13 +1044,21 @@ module Aws::PcaConnectorAd
     #
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
     #
+    # @option params [required, String] :connector_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateConnector][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.delete_service_principal_name({
-    #     connector_arn: "ConnectorArn", # required
     #     directory_registration_arn: "DirectoryRegistrationArn", # required
+    #     connector_arn: "ConnectorArn", # required
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/DeleteServicePrincipalName AWS API Documentation
@@ -1100,10 +1100,6 @@ module Aws::PcaConnectorAd
 
     # Deletes a group access control entry.
     #
-    # @option params [required, String] :group_security_identifier
-    #   Security identifier (SID) of the group object from Active Directory.
-    #   The SID starts with "S-".
-    #
     # @option params [required, String] :template_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateTemplate][1].
@@ -1112,13 +1108,17 @@ module Aws::PcaConnectorAd
     #
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
     #
+    # @option params [required, String] :group_security_identifier
+    #   Security identifier (SID) of the group object from Active Directory.
+    #   The SID starts with "S-".
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.delete_template_group_access_control_entry({
-    #     group_security_identifier: "GroupSecurityIdentifier", # required
     #     template_arn: "TemplateArn", # required
+    #     group_security_identifier: "GroupSecurityIdentifier", # required
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/DeleteTemplateGroupAccessControlEntry AWS API Documentation
@@ -1156,14 +1156,14 @@ module Aws::PcaConnectorAd
     #   resp.connector.arn #=> String
     #   resp.connector.certificate_authority_arn #=> String
     #   resp.connector.certificate_enrollment_policy_server_endpoint #=> String
-    #   resp.connector.created_at #=> Time
     #   resp.connector.directory_id #=> String
-    #   resp.connector.status #=> String, one of "CREATING", "ACTIVE", "DELETING", "FAILED"
-    #   resp.connector.status_reason #=> String, one of "CA_CERTIFICATE_REGISTRATION_FAILED", "DIRECTORY_ACCESS_DENIED", "INTERNAL_FAILURE", "INSUFFICIENT_FREE_ADDRESSES", "INVALID_SUBNET_IP_PROTOCOL", "PRIVATECA_ACCESS_DENIED", "PRIVATECA_RESOURCE_NOT_FOUND", "SECURITY_GROUP_NOT_IN_VPC", "VPC_ACCESS_DENIED", "VPC_ENDPOINT_LIMIT_EXCEEDED", "VPC_RESOURCE_NOT_FOUND"
-    #   resp.connector.updated_at #=> Time
     #   resp.connector.vpc_information.ip_address_type #=> String, one of "IPV4", "DUALSTACK"
     #   resp.connector.vpc_information.security_group_ids #=> Array
     #   resp.connector.vpc_information.security_group_ids[0] #=> String
+    #   resp.connector.status #=> String, one of "CREATING", "ACTIVE", "DELETING", "FAILED"
+    #   resp.connector.status_reason #=> String, one of "CA_CERTIFICATE_REGISTRATION_FAILED", "DIRECTORY_ACCESS_DENIED", "INTERNAL_FAILURE", "INSUFFICIENT_FREE_ADDRESSES", "INVALID_SUBNET_IP_PROTOCOL", "PRIVATECA_ACCESS_DENIED", "PRIVATECA_RESOURCE_NOT_FOUND", "SECURITY_GROUP_NOT_IN_VPC", "VPC_ACCESS_DENIED", "VPC_ENDPOINT_LIMIT_EXCEEDED", "VPC_RESOURCE_NOT_FOUND"
+    #   resp.connector.created_at #=> Time
+    #   resp.connector.updated_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/GetConnector AWS API Documentation
     #
@@ -1198,10 +1198,10 @@ module Aws::PcaConnectorAd
     # @example Response structure
     #
     #   resp.directory_registration.arn #=> String
-    #   resp.directory_registration.created_at #=> Time
     #   resp.directory_registration.directory_id #=> String
     #   resp.directory_registration.status #=> String, one of "CREATING", "ACTIVE", "DELETING", "FAILED"
     #   resp.directory_registration.status_reason #=> String, one of "DIRECTORY_ACCESS_DENIED", "DIRECTORY_RESOURCE_NOT_FOUND", "DIRECTORY_NOT_ACTIVE", "DIRECTORY_NOT_REACHABLE", "DIRECTORY_TYPE_NOT_SUPPORTED", "INTERNAL_FAILURE"
+    #   resp.directory_registration.created_at #=> Time
     #   resp.directory_registration.updated_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/GetDirectoryRegistration AWS API Documentation
@@ -1216,14 +1216,6 @@ module Aws::PcaConnectorAd
     # Lists the service principal name that the connector uses to
     # authenticate with Active Directory.
     #
-    # @option params [required, String] :connector_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateConnector][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
-    #
     # @option params [required, String] :directory_registration_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateDirectoryRegistration][1].
@@ -1232,6 +1224,14 @@ module Aws::PcaConnectorAd
     #
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
     #
+    # @option params [required, String] :connector_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateConnector][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
+    #
     # @return [Types::GetServicePrincipalNameResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::GetServicePrincipalNameResponse#service_principal_name #service_principal_name} => Types::ServicePrincipalName
@@ -1239,17 +1239,17 @@ module Aws::PcaConnectorAd
     # @example Request syntax with placeholder values
     #
     #   resp = client.get_service_principal_name({
-    #     connector_arn: "ConnectorArn", # required
     #     directory_registration_arn: "DirectoryRegistrationArn", # required
+    #     connector_arn: "ConnectorArn", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.service_principal_name.connector_arn #=> String
-    #   resp.service_principal_name.created_at #=> Time
     #   resp.service_principal_name.directory_registration_arn #=> String
+    #   resp.service_principal_name.connector_arn #=> String
     #   resp.service_principal_name.status #=> String, one of "CREATING", "ACTIVE", "DELETING", "FAILED"
-    #   resp.service_principal_name.status_reason #=> String, one of "DIRECTORY_ACCESS_DENIED", "DIRECTORY_NOT_REACHABLE", "DIRECTORY_RESOURCE_NOT_FOUND", "SPN_EXISTS_ON_DIFFERENT_AD_OBJECT", "SPN_LIMIT_EXCEEDED", "INTERNAL_FAILURE"
+    #   resp.service_principal_name.status_reason #=> String, one of "DIRECTORY_ACCESS_DENIED", "DIRECTORY_NOT_REACHABLE", "DIRECTORY_RESOURCE_NOT_FOUND", "SPN_EXISTS_ON_DIFFERENT_AD_OBJECT", "SPN_LIMIT_EXCEEDED", "INTERNAL_FAILURE", "DIRECTORY_NOT_ACTIVE"
+    #   resp.service_principal_name.created_at #=> Time
     #   resp.service_principal_name.updated_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/GetServicePrincipalName AWS API Documentation
@@ -1286,149 +1286,149 @@ module Aws::PcaConnectorAd
     #
     #   resp.template.arn #=> String
     #   resp.template.connector_arn #=> String
-    #   resp.template.created_at #=> Time
-    #   resp.template.definition.template_v2.certificate_validity.renewal_period.period #=> Integer
-    #   resp.template.definition.template_v2.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.template.definition.template_v2.certificate_validity.validity_period.period #=> Integer
     #   resp.template.definition.template_v2.certificate_validity.validity_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.template.definition.template_v2.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
-    #   resp.template.definition.template_v2.enrollment_flags.include_symmetric_algorithms #=> Boolean
-    #   resp.template.definition.template_v2.enrollment_flags.no_security_extension #=> Boolean
-    #   resp.template.definition.template_v2.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
-    #   resp.template.definition.template_v2.enrollment_flags.user_interaction_required #=> Boolean
-    #   resp.template.definition.template_v2.extensions.application_policies.critical #=> Boolean
-    #   resp.template.definition.template_v2.extensions.application_policies.policies #=> Array
-    #   resp.template.definition.template_v2.extensions.application_policies.policies[0].policy_object_identifier #=> String
-    #   resp.template.definition.template_v2.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
-    #   resp.template.definition.template_v2.extensions.key_usage.critical #=> Boolean
-    #   resp.template.definition.template_v2.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
-    #   resp.template.definition.template_v2.extensions.key_usage.usage_flags.digital_signature #=> Boolean
-    #   resp.template.definition.template_v2.extensions.key_usage.usage_flags.key_agreement #=> Boolean
-    #   resp.template.definition.template_v2.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
-    #   resp.template.definition.template_v2.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
-    #   resp.template.definition.template_v2.general_flags.auto_enrollment #=> Boolean
-    #   resp.template.definition.template_v2.general_flags.machine_type #=> Boolean
-    #   resp.template.definition.template_v2.private_key_attributes.crypto_providers #=> Array
-    #   resp.template.definition.template_v2.private_key_attributes.crypto_providers[0] #=> String
-    #   resp.template.definition.template_v2.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
-    #   resp.template.definition.template_v2.private_key_attributes.minimal_key_length #=> Integer
-    #   resp.template.definition.template_v2.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2003", "WINDOWS_SERVER_2008", "WINDOWS_SERVER_2008_R2", "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
-    #   resp.template.definition.template_v2.private_key_flags.exportable_key #=> Boolean
-    #   resp.template.definition.template_v2.private_key_flags.strong_key_protection_required #=> Boolean
-    #   resp.template.definition.template_v2.subject_name_flags.require_common_name #=> Boolean
-    #   resp.template.definition.template_v2.subject_name_flags.require_directory_path #=> Boolean
-    #   resp.template.definition.template_v2.subject_name_flags.require_dns_as_cn #=> Boolean
-    #   resp.template.definition.template_v2.subject_name_flags.require_email #=> Boolean
-    #   resp.template.definition.template_v2.subject_name_flags.san_require_directory_guid #=> Boolean
-    #   resp.template.definition.template_v2.subject_name_flags.san_require_dns #=> Boolean
-    #   resp.template.definition.template_v2.subject_name_flags.san_require_domain_dns #=> Boolean
-    #   resp.template.definition.template_v2.subject_name_flags.san_require_email #=> Boolean
-    #   resp.template.definition.template_v2.subject_name_flags.san_require_spn #=> Boolean
-    #   resp.template.definition.template_v2.subject_name_flags.san_require_upn #=> Boolean
+    #   resp.template.definition.template_v2.certificate_validity.validity_period.period #=> Integer
+    #   resp.template.definition.template_v2.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
+    #   resp.template.definition.template_v2.certificate_validity.renewal_period.period #=> Integer
     #   resp.template.definition.template_v2.superseded_templates #=> Array
     #   resp.template.definition.template_v2.superseded_templates[0] #=> String
-    #   resp.template.definition.template_v3.certificate_validity.renewal_period.period #=> Integer
-    #   resp.template.definition.template_v3.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.template.definition.template_v3.certificate_validity.validity_period.period #=> Integer
+    #   resp.template.definition.template_v2.private_key_attributes.minimal_key_length #=> Integer
+    #   resp.template.definition.template_v2.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
+    #   resp.template.definition.template_v2.private_key_attributes.crypto_providers #=> Array
+    #   resp.template.definition.template_v2.private_key_attributes.crypto_providers[0] #=> String
+    #   resp.template.definition.template_v2.private_key_flags.exportable_key #=> Boolean
+    #   resp.template.definition.template_v2.private_key_flags.strong_key_protection_required #=> Boolean
+    #   resp.template.definition.template_v2.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2003", "WINDOWS_SERVER_2008", "WINDOWS_SERVER_2008_R2", "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
+    #   resp.template.definition.template_v2.enrollment_flags.include_symmetric_algorithms #=> Boolean
+    #   resp.template.definition.template_v2.enrollment_flags.user_interaction_required #=> Boolean
+    #   resp.template.definition.template_v2.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
+    #   resp.template.definition.template_v2.enrollment_flags.no_security_extension #=> Boolean
+    #   resp.template.definition.template_v2.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
+    #   resp.template.definition.template_v2.subject_name_flags.san_require_domain_dns #=> Boolean
+    #   resp.template.definition.template_v2.subject_name_flags.san_require_spn #=> Boolean
+    #   resp.template.definition.template_v2.subject_name_flags.san_require_directory_guid #=> Boolean
+    #   resp.template.definition.template_v2.subject_name_flags.san_require_upn #=> Boolean
+    #   resp.template.definition.template_v2.subject_name_flags.san_require_email #=> Boolean
+    #   resp.template.definition.template_v2.subject_name_flags.san_require_dns #=> Boolean
+    #   resp.template.definition.template_v2.subject_name_flags.require_dns_as_cn #=> Boolean
+    #   resp.template.definition.template_v2.subject_name_flags.require_email #=> Boolean
+    #   resp.template.definition.template_v2.subject_name_flags.require_common_name #=> Boolean
+    #   resp.template.definition.template_v2.subject_name_flags.require_directory_path #=> Boolean
+    #   resp.template.definition.template_v2.general_flags.auto_enrollment #=> Boolean
+    #   resp.template.definition.template_v2.general_flags.machine_type #=> Boolean
+    #   resp.template.definition.template_v2.extensions.key_usage.critical #=> Boolean
+    #   resp.template.definition.template_v2.extensions.key_usage.usage_flags.digital_signature #=> Boolean
+    #   resp.template.definition.template_v2.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
+    #   resp.template.definition.template_v2.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
+    #   resp.template.definition.template_v2.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
+    #   resp.template.definition.template_v2.extensions.key_usage.usage_flags.key_agreement #=> Boolean
+    #   resp.template.definition.template_v2.extensions.application_policies.critical #=> Boolean
+    #   resp.template.definition.template_v2.extensions.application_policies.policies #=> Array
+    #   resp.template.definition.template_v2.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
+    #   resp.template.definition.template_v2.extensions.application_policies.policies[0].policy_object_identifier #=> String
     #   resp.template.definition.template_v3.certificate_validity.validity_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.template.definition.template_v3.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
-    #   resp.template.definition.template_v3.enrollment_flags.include_symmetric_algorithms #=> Boolean
-    #   resp.template.definition.template_v3.enrollment_flags.no_security_extension #=> Boolean
-    #   resp.template.definition.template_v3.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
-    #   resp.template.definition.template_v3.enrollment_flags.user_interaction_required #=> Boolean
-    #   resp.template.definition.template_v3.extensions.application_policies.critical #=> Boolean
-    #   resp.template.definition.template_v3.extensions.application_policies.policies #=> Array
-    #   resp.template.definition.template_v3.extensions.application_policies.policies[0].policy_object_identifier #=> String
-    #   resp.template.definition.template_v3.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
-    #   resp.template.definition.template_v3.extensions.key_usage.critical #=> Boolean
-    #   resp.template.definition.template_v3.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
-    #   resp.template.definition.template_v3.extensions.key_usage.usage_flags.digital_signature #=> Boolean
-    #   resp.template.definition.template_v3.extensions.key_usage.usage_flags.key_agreement #=> Boolean
-    #   resp.template.definition.template_v3.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
-    #   resp.template.definition.template_v3.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
-    #   resp.template.definition.template_v3.general_flags.auto_enrollment #=> Boolean
-    #   resp.template.definition.template_v3.general_flags.machine_type #=> Boolean
-    #   resp.template.definition.template_v3.hash_algorithm #=> String, one of "SHA256", "SHA384", "SHA512"
-    #   resp.template.definition.template_v3.private_key_attributes.algorithm #=> String, one of "RSA", "ECDH_P256", "ECDH_P384", "ECDH_P521"
+    #   resp.template.definition.template_v3.certificate_validity.validity_period.period #=> Integer
+    #   resp.template.definition.template_v3.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
+    #   resp.template.definition.template_v3.certificate_validity.renewal_period.period #=> Integer
+    #   resp.template.definition.template_v3.superseded_templates #=> Array
+    #   resp.template.definition.template_v3.superseded_templates[0] #=> String
+    #   resp.template.definition.template_v3.private_key_attributes.minimal_key_length #=> Integer
+    #   resp.template.definition.template_v3.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
     #   resp.template.definition.template_v3.private_key_attributes.crypto_providers #=> Array
     #   resp.template.definition.template_v3.private_key_attributes.crypto_providers[0] #=> String
-    #   resp.template.definition.template_v3.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
+    #   resp.template.definition.template_v3.private_key_attributes.key_usage_property.property_type #=> String, one of "ALL"
     #   resp.template.definition.template_v3.private_key_attributes.key_usage_property.property_flags.decrypt #=> Boolean
     #   resp.template.definition.template_v3.private_key_attributes.key_usage_property.property_flags.key_agreement #=> Boolean
     #   resp.template.definition.template_v3.private_key_attributes.key_usage_property.property_flags.sign #=> Boolean
-    #   resp.template.definition.template_v3.private_key_attributes.key_usage_property.property_type #=> String, one of "ALL"
-    #   resp.template.definition.template_v3.private_key_attributes.minimal_key_length #=> Integer
-    #   resp.template.definition.template_v3.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2008", "WINDOWS_SERVER_2008_R2", "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
+    #   resp.template.definition.template_v3.private_key_attributes.algorithm #=> String, one of "RSA", "ECDH_P256", "ECDH_P384", "ECDH_P521"
     #   resp.template.definition.template_v3.private_key_flags.exportable_key #=> Boolean
-    #   resp.template.definition.template_v3.private_key_flags.require_alternate_signature_algorithm #=> Boolean
     #   resp.template.definition.template_v3.private_key_flags.strong_key_protection_required #=> Boolean
-    #   resp.template.definition.template_v3.subject_name_flags.require_common_name #=> Boolean
-    #   resp.template.definition.template_v3.subject_name_flags.require_directory_path #=> Boolean
+    #   resp.template.definition.template_v3.private_key_flags.require_alternate_signature_algorithm #=> Boolean
+    #   resp.template.definition.template_v3.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2008", "WINDOWS_SERVER_2008_R2", "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
+    #   resp.template.definition.template_v3.enrollment_flags.include_symmetric_algorithms #=> Boolean
+    #   resp.template.definition.template_v3.enrollment_flags.user_interaction_required #=> Boolean
+    #   resp.template.definition.template_v3.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
+    #   resp.template.definition.template_v3.enrollment_flags.no_security_extension #=> Boolean
+    #   resp.template.definition.template_v3.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
+    #   resp.template.definition.template_v3.subject_name_flags.san_require_domain_dns #=> Boolean
+    #   resp.template.definition.template_v3.subject_name_flags.san_require_spn #=> Boolean
+    #   resp.template.definition.template_v3.subject_name_flags.san_require_directory_guid #=> Boolean
+    #   resp.template.definition.template_v3.subject_name_flags.san_require_upn #=> Boolean
+    #   resp.template.definition.template_v3.subject_name_flags.san_require_email #=> Boolean
+    #   resp.template.definition.template_v3.subject_name_flags.san_require_dns #=> Boolean
     #   resp.template.definition.template_v3.subject_name_flags.require_dns_as_cn #=> Boolean
     #   resp.template.definition.template_v3.subject_name_flags.require_email #=> Boolean
-    #   resp.template.definition.template_v3.subject_name_flags.san_require_directory_guid #=> Boolean
-    #   resp.template.definition.template_v3.subject_name_flags.san_require_dns #=> Boolean
-    #   resp.template.definition.template_v3.subject_name_flags.san_require_domain_dns #=> Boolean
-    #   resp.template.definition.template_v3.subject_name_flags.san_require_email #=> Boolean
-    #   resp.template.definition.template_v3.subject_name_flags.san_require_spn #=> Boolean
-    #   resp.template.definition.template_v3.subject_name_flags.san_require_upn #=> Boolean
-    #   resp.template.definition.template_v3.superseded_templates #=> Array
-    #   resp.template.definition.template_v3.superseded_templates[0] #=> String
-    #   resp.template.definition.template_v4.certificate_validity.renewal_period.period #=> Integer
-    #   resp.template.definition.template_v4.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.template.definition.template_v4.certificate_validity.validity_period.period #=> Integer
+    #   resp.template.definition.template_v3.subject_name_flags.require_common_name #=> Boolean
+    #   resp.template.definition.template_v3.subject_name_flags.require_directory_path #=> Boolean
+    #   resp.template.definition.template_v3.general_flags.auto_enrollment #=> Boolean
+    #   resp.template.definition.template_v3.general_flags.machine_type #=> Boolean
+    #   resp.template.definition.template_v3.hash_algorithm #=> String, one of "SHA256", "SHA384", "SHA512"
+    #   resp.template.definition.template_v3.extensions.key_usage.critical #=> Boolean
+    #   resp.template.definition.template_v3.extensions.key_usage.usage_flags.digital_signature #=> Boolean
+    #   resp.template.definition.template_v3.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
+    #   resp.template.definition.template_v3.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
+    #   resp.template.definition.template_v3.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
+    #   resp.template.definition.template_v3.extensions.key_usage.usage_flags.key_agreement #=> Boolean
+    #   resp.template.definition.template_v3.extensions.application_policies.critical #=> Boolean
+    #   resp.template.definition.template_v3.extensions.application_policies.policies #=> Array
+    #   resp.template.definition.template_v3.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
+    #   resp.template.definition.template_v3.extensions.application_policies.policies[0].policy_object_identifier #=> String
     #   resp.template.definition.template_v4.certificate_validity.validity_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.template.definition.template_v4.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
-    #   resp.template.definition.template_v4.enrollment_flags.include_symmetric_algorithms #=> Boolean
-    #   resp.template.definition.template_v4.enrollment_flags.no_security_extension #=> Boolean
-    #   resp.template.definition.template_v4.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
-    #   resp.template.definition.template_v4.enrollment_flags.user_interaction_required #=> Boolean
-    #   resp.template.definition.template_v4.extensions.application_policies.critical #=> Boolean
-    #   resp.template.definition.template_v4.extensions.application_policies.policies #=> Array
-    #   resp.template.definition.template_v4.extensions.application_policies.policies[0].policy_object_identifier #=> String
-    #   resp.template.definition.template_v4.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
-    #   resp.template.definition.template_v4.extensions.key_usage.critical #=> Boolean
-    #   resp.template.definition.template_v4.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
-    #   resp.template.definition.template_v4.extensions.key_usage.usage_flags.digital_signature #=> Boolean
-    #   resp.template.definition.template_v4.extensions.key_usage.usage_flags.key_agreement #=> Boolean
-    #   resp.template.definition.template_v4.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
-    #   resp.template.definition.template_v4.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
-    #   resp.template.definition.template_v4.general_flags.auto_enrollment #=> Boolean
-    #   resp.template.definition.template_v4.general_flags.machine_type #=> Boolean
-    #   resp.template.definition.template_v4.hash_algorithm #=> String, one of "SHA256", "SHA384", "SHA512"
-    #   resp.template.definition.template_v4.private_key_attributes.algorithm #=> String, one of "RSA", "ECDH_P256", "ECDH_P384", "ECDH_P521"
+    #   resp.template.definition.template_v4.certificate_validity.validity_period.period #=> Integer
+    #   resp.template.definition.template_v4.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
+    #   resp.template.definition.template_v4.certificate_validity.renewal_period.period #=> Integer
+    #   resp.template.definition.template_v4.superseded_templates #=> Array
+    #   resp.template.definition.template_v4.superseded_templates[0] #=> String
+    #   resp.template.definition.template_v4.private_key_attributes.minimal_key_length #=> Integer
+    #   resp.template.definition.template_v4.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
     #   resp.template.definition.template_v4.private_key_attributes.crypto_providers #=> Array
     #   resp.template.definition.template_v4.private_key_attributes.crypto_providers[0] #=> String
-    #   resp.template.definition.template_v4.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
+    #   resp.template.definition.template_v4.private_key_attributes.key_usage_property.property_type #=> String, one of "ALL"
     #   resp.template.definition.template_v4.private_key_attributes.key_usage_property.property_flags.decrypt #=> Boolean
     #   resp.template.definition.template_v4.private_key_attributes.key_usage_property.property_flags.key_agreement #=> Boolean
     #   resp.template.definition.template_v4.private_key_attributes.key_usage_property.property_flags.sign #=> Boolean
-    #   resp.template.definition.template_v4.private_key_attributes.key_usage_property.property_type #=> String, one of "ALL"
-    #   resp.template.definition.template_v4.private_key_attributes.minimal_key_length #=> Integer
-    #   resp.template.definition.template_v4.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
+    #   resp.template.definition.template_v4.private_key_attributes.algorithm #=> String, one of "RSA", "ECDH_P256", "ECDH_P384", "ECDH_P521"
     #   resp.template.definition.template_v4.private_key_flags.exportable_key #=> Boolean
+    #   resp.template.definition.template_v4.private_key_flags.strong_key_protection_required #=> Boolean
     #   resp.template.definition.template_v4.private_key_flags.require_alternate_signature_algorithm #=> Boolean
     #   resp.template.definition.template_v4.private_key_flags.require_same_key_renewal #=> Boolean
-    #   resp.template.definition.template_v4.private_key_flags.strong_key_protection_required #=> Boolean
     #   resp.template.definition.template_v4.private_key_flags.use_legacy_provider #=> Boolean
-    #   resp.template.definition.template_v4.subject_name_flags.require_common_name #=> Boolean
-    #   resp.template.definition.template_v4.subject_name_flags.require_directory_path #=> Boolean
+    #   resp.template.definition.template_v4.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
+    #   resp.template.definition.template_v4.enrollment_flags.include_symmetric_algorithms #=> Boolean
+    #   resp.template.definition.template_v4.enrollment_flags.user_interaction_required #=> Boolean
+    #   resp.template.definition.template_v4.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
+    #   resp.template.definition.template_v4.enrollment_flags.no_security_extension #=> Boolean
+    #   resp.template.definition.template_v4.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
+    #   resp.template.definition.template_v4.subject_name_flags.san_require_domain_dns #=> Boolean
+    #   resp.template.definition.template_v4.subject_name_flags.san_require_spn #=> Boolean
+    #   resp.template.definition.template_v4.subject_name_flags.san_require_directory_guid #=> Boolean
+    #   resp.template.definition.template_v4.subject_name_flags.san_require_upn #=> Boolean
+    #   resp.template.definition.template_v4.subject_name_flags.san_require_email #=> Boolean
+    #   resp.template.definition.template_v4.subject_name_flags.san_require_dns #=> Boolean
     #   resp.template.definition.template_v4.subject_name_flags.require_dns_as_cn #=> Boolean
     #   resp.template.definition.template_v4.subject_name_flags.require_email #=> Boolean
-    #   resp.template.definition.template_v4.subject_name_flags.san_require_directory_guid #=> Boolean
-    #   resp.template.definition.template_v4.subject_name_flags.san_require_dns #=> Boolean
-    #   resp.template.definition.template_v4.subject_name_flags.san_require_domain_dns #=> Boolean
-    #   resp.template.definition.template_v4.subject_name_flags.san_require_email #=> Boolean
-    #   resp.template.definition.template_v4.subject_name_flags.san_require_spn #=> Boolean
-    #   resp.template.definition.template_v4.subject_name_flags.san_require_upn #=> Boolean
-    #   resp.template.definition.template_v4.superseded_templates #=> Array
-    #   resp.template.definition.template_v4.superseded_templates[0] #=> String
+    #   resp.template.definition.template_v4.subject_name_flags.require_common_name #=> Boolean
+    #   resp.template.definition.template_v4.subject_name_flags.require_directory_path #=> Boolean
+    #   resp.template.definition.template_v4.general_flags.auto_enrollment #=> Boolean
+    #   resp.template.definition.template_v4.general_flags.machine_type #=> Boolean
+    #   resp.template.definition.template_v4.hash_algorithm #=> String, one of "SHA256", "SHA384", "SHA512"
+    #   resp.template.definition.template_v4.extensions.key_usage.critical #=> Boolean
+    #   resp.template.definition.template_v4.extensions.key_usage.usage_flags.digital_signature #=> Boolean
+    #   resp.template.definition.template_v4.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
+    #   resp.template.definition.template_v4.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
+    #   resp.template.definition.template_v4.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
+    #   resp.template.definition.template_v4.extensions.key_usage.usage_flags.key_agreement #=> Boolean
+    #   resp.template.definition.template_v4.extensions.application_policies.critical #=> Boolean
+    #   resp.template.definition.template_v4.extensions.application_policies.policies #=> Array
+    #   resp.template.definition.template_v4.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
+    #   resp.template.definition.template_v4.extensions.application_policies.policies[0].policy_object_identifier #=> String
     #   resp.template.name #=> String
     #   resp.template.object_identifier #=> String
     #   resp.template.policy_schema #=> Integer
+    #   resp.template.status #=> String, one of "ACTIVE", "DELETING"
     #   resp.template.revision.major_revision #=> Integer
     #   resp.template.revision.minor_revision #=> Integer
-    #   resp.template.status #=> String, one of "ACTIVE", "DELETING"
+    #   resp.template.created_at #=> Time
     #   resp.template.updated_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/GetTemplate AWS API Documentation
@@ -1442,10 +1442,6 @@ module Aws::PcaConnectorAd
 
     # Retrieves the group access control entries for a template.
     #
-    # @option params [required, String] :group_security_identifier
-    #   Security identifier (SID) of the group object from Active Directory.
-    #   The SID starts with "S-".
-    #
     # @option params [required, String] :template_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateTemplate][1].
@@ -1454,6 +1450,10 @@ module Aws::PcaConnectorAd
     #
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
     #
+    # @option params [required, String] :group_security_identifier
+    #   Security identifier (SID) of the group object from Active Directory.
+    #   The SID starts with "S-".
+    #
     # @return [Types::GetTemplateGroupAccessControlEntryResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::GetTemplateGroupAccessControlEntryResponse#access_control_entry #access_control_entry} => Types::AccessControlEntry
@@ -1461,18 +1461,18 @@ module Aws::PcaConnectorAd
     # @example Request syntax with placeholder values
     #
     #   resp = client.get_template_group_access_control_entry({
-    #     group_security_identifier: "GroupSecurityIdentifier", # required
     #     template_arn: "TemplateArn", # required
+    #     group_security_identifier: "GroupSecurityIdentifier", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.access_control_entry.access_rights.auto_enroll #=> String, one of "ALLOW", "DENY"
-    #   resp.access_control_entry.access_rights.enroll #=> String, one of "ALLOW", "DENY"
-    #   resp.access_control_entry.created_at #=> Time
     #   resp.access_control_entry.group_display_name #=> String
     #   resp.access_control_entry.group_security_identifier #=> String
+    #   resp.access_control_entry.access_rights.enroll #=> String, one of "ALLOW", "DENY"
+    #   resp.access_control_entry.access_rights.auto_enroll #=> String, one of "ALLOW", "DENY"
     #   resp.access_control_entry.template_arn #=> String
+    #   resp.access_control_entry.created_at #=> Time
     #   resp.access_control_entry.updated_at #=> Time
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/GetTemplateGroupAccessControlEntry AWS API Documentation
@@ -1525,14 +1525,14 @@ module Aws::PcaConnectorAd
     #   resp.connectors[0].arn #=> String
     #   resp.connectors[0].certificate_authority_arn #=> String
     #   resp.connectors[0].certificate_enrollment_policy_server_endpoint #=> String
-    #   resp.connectors[0].created_at #=> Time
     #   resp.connectors[0].directory_id #=> String
-    #   resp.connectors[0].status #=> String, one of "CREATING", "ACTIVE", "DELETING", "FAILED"
-    #   resp.connectors[0].status_reason #=> String, one of "CA_CERTIFICATE_REGISTRATION_FAILED", "DIRECTORY_ACCESS_DENIED", "INTERNAL_FAILURE", "INSUFFICIENT_FREE_ADDRESSES", "INVALID_SUBNET_IP_PROTOCOL", "PRIVATECA_ACCESS_DENIED", "PRIVATECA_RESOURCE_NOT_FOUND", "SECURITY_GROUP_NOT_IN_VPC", "VPC_ACCESS_DENIED", "VPC_ENDPOINT_LIMIT_EXCEEDED", "VPC_RESOURCE_NOT_FOUND"
-    #   resp.connectors[0].updated_at #=> Time
     #   resp.connectors[0].vpc_information.ip_address_type #=> String, one of "IPV4", "DUALSTACK"
     #   resp.connectors[0].vpc_information.security_group_ids #=> Array
     #   resp.connectors[0].vpc_information.security_group_ids[0] #=> String
+    #   resp.connectors[0].status #=> String, one of "CREATING", "ACTIVE", "DELETING", "FAILED"
+    #   resp.connectors[0].status_reason #=> String, one of "CA_CERTIFICATE_REGISTRATION_FAILED", "DIRECTORY_ACCESS_DENIED", "INTERNAL_FAILURE", "INSUFFICIENT_FREE_ADDRESSES", "INVALID_SUBNET_IP_PROTOCOL", "PRIVATECA_ACCESS_DENIED", "PRIVATECA_RESOURCE_NOT_FOUND", "SECURITY_GROUP_NOT_IN_VPC", "VPC_ACCESS_DENIED", "VPC_ENDPOINT_LIMIT_EXCEEDED", "VPC_RESOURCE_NOT_FOUND"
+    #   resp.connectors[0].created_at #=> Time
+    #   resp.connectors[0].updated_at #=> Time
     #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ListConnectors AWS API Documentation
@@ -1583,10 +1583,10 @@ module Aws::PcaConnectorAd
     #
     #   resp.directory_registrations #=> Array
     #   resp.directory_registrations[0].arn #=> String
-    #   resp.directory_registrations[0].created_at #=> Time
     #   resp.directory_registrations[0].directory_id #=> String
     #   resp.directory_registrations[0].status #=> String, one of "CREATING", "ACTIVE", "DELETING", "FAILED"
     #   resp.directory_registrations[0].status_reason #=> String, one of "DIRECTORY_ACCESS_DENIED", "DIRECTORY_RESOURCE_NOT_FOUND", "DIRECTORY_NOT_ACTIVE", "DIRECTORY_NOT_REACHABLE", "DIRECTORY_TYPE_NOT_SUPPORTED", "INTERNAL_FAILURE"
+    #   resp.directory_registrations[0].created_at #=> Time
     #   resp.directory_registrations[0].updated_at #=> Time
     #   resp.next_token #=> String
     #
@@ -1602,14 +1602,6 @@ module Aws::PcaConnectorAd
     # Lists the service principal names that the connector uses to
     # authenticate with Active Directory.
     #
-    # @option params [required, String] :directory_registration_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateDirectoryRegistration][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
-    #
     # @option params [Integer] :max_results
     #   Use this parameter when paginating results to specify the maximum
     #   number of items to return in the response on each page. If additional
@@ -1623,31 +1615,39 @@ module Aws::PcaConnectorAd
     #   value of the `NextToken` parameter from the response you just
     #   received.
     #
+    # @option params [required, String] :directory_registration_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateDirectoryRegistration][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateDirectoryRegistration.html
+    #
     # @return [Types::ListServicePrincipalNamesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListServicePrincipalNamesResponse#next_token #next_token} => String
     #   * {Types::ListServicePrincipalNamesResponse#service_principal_names #service_principal_names} => Array&lt;Types::ServicePrincipalNameSummary&gt;
+    #   * {Types::ListServicePrincipalNamesResponse#next_token #next_token} => String
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_service_principal_names({
-    #     directory_registration_arn: "DirectoryRegistrationArn", # required
     #     max_results: 1,
     #     next_token: "NextToken",
+    #     directory_registration_arn: "DirectoryRegistrationArn", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.next_token #=> String
     #   resp.service_principal_names #=> Array
-    #   resp.service_principal_names[0].connector_arn #=> String
-    #   resp.service_principal_names[0].created_at #=> Time
     #   resp.service_principal_names[0].directory_registration_arn #=> String
+    #   resp.service_principal_names[0].connector_arn #=> String
     #   resp.service_principal_names[0].status #=> String, one of "CREATING", "ACTIVE", "DELETING", "FAILED"
-    #   resp.service_principal_names[0].status_reason #=> String, one of "DIRECTORY_ACCESS_DENIED", "DIRECTORY_NOT_REACHABLE", "DIRECTORY_RESOURCE_NOT_FOUND", "SPN_EXISTS_ON_DIFFERENT_AD_OBJECT", "SPN_LIMIT_EXCEEDED", "INTERNAL_FAILURE"
+    #   resp.service_principal_names[0].status_reason #=> String, one of "DIRECTORY_ACCESS_DENIED", "DIRECTORY_NOT_REACHABLE", "DIRECTORY_RESOURCE_NOT_FOUND", "SPN_EXISTS_ON_DIFFERENT_AD_OBJECT", "SPN_LIMIT_EXCEEDED", "INTERNAL_FAILURE", "DIRECTORY_NOT_ACTIVE"
+    #   resp.service_principal_names[0].created_at #=> Time
     #   resp.service_principal_names[0].updated_at #=> Time
+    #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ListServicePrincipalNames AWS API Documentation
     #
@@ -1729,12 +1729,12 @@ module Aws::PcaConnectorAd
     # @example Response structure
     #
     #   resp.access_control_entries #=> Array
-    #   resp.access_control_entries[0].access_rights.auto_enroll #=> String, one of "ALLOW", "DENY"
-    #   resp.access_control_entries[0].access_rights.enroll #=> String, one of "ALLOW", "DENY"
-    #   resp.access_control_entries[0].created_at #=> Time
     #   resp.access_control_entries[0].group_display_name #=> String
     #   resp.access_control_entries[0].group_security_identifier #=> String
+    #   resp.access_control_entries[0].access_rights.enroll #=> String, one of "ALLOW", "DENY"
+    #   resp.access_control_entries[0].access_rights.auto_enroll #=> String, one of "ALLOW", "DENY"
     #   resp.access_control_entries[0].template_arn #=> String
+    #   resp.access_control_entries[0].created_at #=> Time
     #   resp.access_control_entries[0].updated_at #=> Time
     #   resp.next_token #=> String
     #
@@ -1749,14 +1749,6 @@ module Aws::PcaConnectorAd
 
     # Lists the templates, if any, that are associated with a connector.
     #
-    # @option params [required, String] :connector_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateConnector][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
-    #
     # @option params [Integer] :max_results
     #   Use this parameter when paginating results to specify the maximum
     #   number of items to return in the response on each page. If additional
@@ -1770,171 +1762,179 @@ module Aws::PcaConnectorAd
     #   value of the `NextToken` parameter from the response you just
     #   received.
     #
+    # @option params [required, String] :connector_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateConnector][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateConnector.html
+    #
     # @return [Types::ListTemplatesResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
-    #   * {Types::ListTemplatesResponse#next_token #next_token} => String
     #   * {Types::ListTemplatesResponse#templates #templates} => Array&lt;Types::TemplateSummary&gt;
+    #   * {Types::ListTemplatesResponse#next_token #next_token} => String
     #
     # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_templates({
-    #     connector_arn: "ConnectorArn", # required
     #     max_results: 1,
     #     next_token: "NextToken",
+    #     connector_arn: "ConnectorArn", # required
     #   })
     #
     # @example Response structure
     #
-    #   resp.next_token #=> String
     #   resp.templates #=> Array
     #   resp.templates[0].arn #=> String
     #   resp.templates[0].connector_arn #=> String
-    #   resp.templates[0].created_at #=> Time
-    #   resp.templates[0].definition.template_v2.certificate_validity.renewal_period.period #=> Integer
-    #   resp.templates[0].definition.template_v2.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.templates[0].definition.template_v2.certificate_validity.validity_period.period #=> Integer
     #   resp.templates[0].definition.template_v2.certificate_validity.validity_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.templates[0].definition.template_v2.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
-    #   resp.templates[0].definition.template_v2.enrollment_flags.include_symmetric_algorithms #=> Boolean
-    #   resp.templates[0].definition.template_v2.enrollment_flags.no_security_extension #=> Boolean
-    #   resp.templates[0].definition.template_v2.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
-    #   resp.templates[0].definition.template_v2.enrollment_flags.user_interaction_required #=> Boolean
-    #   resp.templates[0].definition.template_v2.extensions.application_policies.critical #=> Boolean
-    #   resp.templates[0].definition.template_v2.extensions.application_policies.policies #=> Array
-    #   resp.templates[0].definition.template_v2.extensions.application_policies.policies[0].policy_object_identifier #=> String
-    #   resp.templates[0].definition.template_v2.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
-    #   resp.templates[0].definition.template_v2.extensions.key_usage.critical #=> Boolean
-    #   resp.templates[0].definition.template_v2.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
-    #   resp.templates[0].definition.template_v2.extensions.key_usage.usage_flags.digital_signature #=> Boolean
-    #   resp.templates[0].definition.template_v2.extensions.key_usage.usage_flags.key_agreement #=> Boolean
-    #   resp.templates[0].definition.template_v2.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
-    #   resp.templates[0].definition.template_v2.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
-    #   resp.templates[0].definition.template_v2.general_flags.auto_enrollment #=> Boolean
-    #   resp.templates[0].definition.template_v2.general_flags.machine_type #=> Boolean
-    #   resp.templates[0].definition.template_v2.private_key_attributes.crypto_providers #=> Array
-    #   resp.templates[0].definition.template_v2.private_key_attributes.crypto_providers[0] #=> String
-    #   resp.templates[0].definition.template_v2.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
-    #   resp.templates[0].definition.template_v2.private_key_attributes.minimal_key_length #=> Integer
-    #   resp.templates[0].definition.template_v2.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2003", "WINDOWS_SERVER_2008", "WINDOWS_SERVER_2008_R2", "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
-    #   resp.templates[0].definition.template_v2.private_key_flags.exportable_key #=> Boolean
-    #   resp.templates[0].definition.template_v2.private_key_flags.strong_key_protection_required #=> Boolean
-    #   resp.templates[0].definition.template_v2.subject_name_flags.require_common_name #=> Boolean
-    #   resp.templates[0].definition.template_v2.subject_name_flags.require_directory_path #=> Boolean
-    #   resp.templates[0].definition.template_v2.subject_name_flags.require_dns_as_cn #=> Boolean
-    #   resp.templates[0].definition.template_v2.subject_name_flags.require_email #=> Boolean
-    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_directory_guid #=> Boolean
-    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_dns #=> Boolean
-    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_domain_dns #=> Boolean
-    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_email #=> Boolean
-    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_spn #=> Boolean
-    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_upn #=> Boolean
+    #   resp.templates[0].definition.template_v2.certificate_validity.validity_period.period #=> Integer
+    #   resp.templates[0].definition.template_v2.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
+    #   resp.templates[0].definition.template_v2.certificate_validity.renewal_period.period #=> Integer
     #   resp.templates[0].definition.template_v2.superseded_templates #=> Array
     #   resp.templates[0].definition.template_v2.superseded_templates[0] #=> String
-    #   resp.templates[0].definition.template_v3.certificate_validity.renewal_period.period #=> Integer
-    #   resp.templates[0].definition.template_v3.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.templates[0].definition.template_v3.certificate_validity.validity_period.period #=> Integer
+    #   resp.templates[0].definition.template_v2.private_key_attributes.minimal_key_length #=> Integer
+    #   resp.templates[0].definition.template_v2.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
+    #   resp.templates[0].definition.template_v2.private_key_attributes.crypto_providers #=> Array
+    #   resp.templates[0].definition.template_v2.private_key_attributes.crypto_providers[0] #=> String
+    #   resp.templates[0].definition.template_v2.private_key_flags.exportable_key #=> Boolean
+    #   resp.templates[0].definition.template_v2.private_key_flags.strong_key_protection_required #=> Boolean
+    #   resp.templates[0].definition.template_v2.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2003", "WINDOWS_SERVER_2008", "WINDOWS_SERVER_2008_R2", "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
+    #   resp.templates[0].definition.template_v2.enrollment_flags.include_symmetric_algorithms #=> Boolean
+    #   resp.templates[0].definition.template_v2.enrollment_flags.user_interaction_required #=> Boolean
+    #   resp.templates[0].definition.template_v2.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
+    #   resp.templates[0].definition.template_v2.enrollment_flags.no_security_extension #=> Boolean
+    #   resp.templates[0].definition.template_v2.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
+    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_domain_dns #=> Boolean
+    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_spn #=> Boolean
+    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_directory_guid #=> Boolean
+    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_upn #=> Boolean
+    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_email #=> Boolean
+    #   resp.templates[0].definition.template_v2.subject_name_flags.san_require_dns #=> Boolean
+    #   resp.templates[0].definition.template_v2.subject_name_flags.require_dns_as_cn #=> Boolean
+    #   resp.templates[0].definition.template_v2.subject_name_flags.require_email #=> Boolean
+    #   resp.templates[0].definition.template_v2.subject_name_flags.require_common_name #=> Boolean
+    #   resp.templates[0].definition.template_v2.subject_name_flags.require_directory_path #=> Boolean
+    #   resp.templates[0].definition.template_v2.general_flags.auto_enrollment #=> Boolean
+    #   resp.templates[0].definition.template_v2.general_flags.machine_type #=> Boolean
+    #   resp.templates[0].definition.template_v2.extensions.key_usage.critical #=> Boolean
+    #   resp.templates[0].definition.template_v2.extensions.key_usage.usage_flags.digital_signature #=> Boolean
+    #   resp.templates[0].definition.template_v2.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
+    #   resp.templates[0].definition.template_v2.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
+    #   resp.templates[0].definition.template_v2.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
+    #   resp.templates[0].definition.template_v2.extensions.key_usage.usage_flags.key_agreement #=> Boolean
+    #   resp.templates[0].definition.template_v2.extensions.application_policies.critical #=> Boolean
+    #   resp.templates[0].definition.template_v2.extensions.application_policies.policies #=> Array
+    #   resp.templates[0].definition.template_v2.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
+    #   resp.templates[0].definition.template_v2.extensions.application_policies.policies[0].policy_object_identifier #=> String
     #   resp.templates[0].definition.template_v3.certificate_validity.validity_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.templates[0].definition.template_v3.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
-    #   resp.templates[0].definition.template_v3.enrollment_flags.include_symmetric_algorithms #=> Boolean
-    #   resp.templates[0].definition.template_v3.enrollment_flags.no_security_extension #=> Boolean
-    #   resp.templates[0].definition.template_v3.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
-    #   resp.templates[0].definition.template_v3.enrollment_flags.user_interaction_required #=> Boolean
-    #   resp.templates[0].definition.template_v3.extensions.application_policies.critical #=> Boolean
-    #   resp.templates[0].definition.template_v3.extensions.application_policies.policies #=> Array
-    #   resp.templates[0].definition.template_v3.extensions.application_policies.policies[0].policy_object_identifier #=> String
-    #   resp.templates[0].definition.template_v3.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
-    #   resp.templates[0].definition.template_v3.extensions.key_usage.critical #=> Boolean
-    #   resp.templates[0].definition.template_v3.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
-    #   resp.templates[0].definition.template_v3.extensions.key_usage.usage_flags.digital_signature #=> Boolean
-    #   resp.templates[0].definition.template_v3.extensions.key_usage.usage_flags.key_agreement #=> Boolean
-    #   resp.templates[0].definition.template_v3.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
-    #   resp.templates[0].definition.template_v3.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
-    #   resp.templates[0].definition.template_v3.general_flags.auto_enrollment #=> Boolean
-    #   resp.templates[0].definition.template_v3.general_flags.machine_type #=> Boolean
-    #   resp.templates[0].definition.template_v3.hash_algorithm #=> String, one of "SHA256", "SHA384", "SHA512"
-    #   resp.templates[0].definition.template_v3.private_key_attributes.algorithm #=> String, one of "RSA", "ECDH_P256", "ECDH_P384", "ECDH_P521"
+    #   resp.templates[0].definition.template_v3.certificate_validity.validity_period.period #=> Integer
+    #   resp.templates[0].definition.template_v3.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
+    #   resp.templates[0].definition.template_v3.certificate_validity.renewal_period.period #=> Integer
+    #   resp.templates[0].definition.template_v3.superseded_templates #=> Array
+    #   resp.templates[0].definition.template_v3.superseded_templates[0] #=> String
+    #   resp.templates[0].definition.template_v3.private_key_attributes.minimal_key_length #=> Integer
+    #   resp.templates[0].definition.template_v3.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
     #   resp.templates[0].definition.template_v3.private_key_attributes.crypto_providers #=> Array
     #   resp.templates[0].definition.template_v3.private_key_attributes.crypto_providers[0] #=> String
-    #   resp.templates[0].definition.template_v3.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
+    #   resp.templates[0].definition.template_v3.private_key_attributes.key_usage_property.property_type #=> String, one of "ALL"
     #   resp.templates[0].definition.template_v3.private_key_attributes.key_usage_property.property_flags.decrypt #=> Boolean
     #   resp.templates[0].definition.template_v3.private_key_attributes.key_usage_property.property_flags.key_agreement #=> Boolean
     #   resp.templates[0].definition.template_v3.private_key_attributes.key_usage_property.property_flags.sign #=> Boolean
-    #   resp.templates[0].definition.template_v3.private_key_attributes.key_usage_property.property_type #=> String, one of "ALL"
-    #   resp.templates[0].definition.template_v3.private_key_attributes.minimal_key_length #=> Integer
-    #   resp.templates[0].definition.template_v3.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2008", "WINDOWS_SERVER_2008_R2", "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
+    #   resp.templates[0].definition.template_v3.private_key_attributes.algorithm #=> String, one of "RSA", "ECDH_P256", "ECDH_P384", "ECDH_P521"
     #   resp.templates[0].definition.template_v3.private_key_flags.exportable_key #=> Boolean
-    #   resp.templates[0].definition.template_v3.private_key_flags.require_alternate_signature_algorithm #=> Boolean
     #   resp.templates[0].definition.template_v3.private_key_flags.strong_key_protection_required #=> Boolean
-    #   resp.templates[0].definition.template_v3.subject_name_flags.require_common_name #=> Boolean
-    #   resp.templates[0].definition.template_v3.subject_name_flags.require_directory_path #=> Boolean
+    #   resp.templates[0].definition.template_v3.private_key_flags.require_alternate_signature_algorithm #=> Boolean
+    #   resp.templates[0].definition.template_v3.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2008", "WINDOWS_SERVER_2008_R2", "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
+    #   resp.templates[0].definition.template_v3.enrollment_flags.include_symmetric_algorithms #=> Boolean
+    #   resp.templates[0].definition.template_v3.enrollment_flags.user_interaction_required #=> Boolean
+    #   resp.templates[0].definition.template_v3.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
+    #   resp.templates[0].definition.template_v3.enrollment_flags.no_security_extension #=> Boolean
+    #   resp.templates[0].definition.template_v3.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
+    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_domain_dns #=> Boolean
+    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_spn #=> Boolean
+    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_directory_guid #=> Boolean
+    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_upn #=> Boolean
+    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_email #=> Boolean
+    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_dns #=> Boolean
     #   resp.templates[0].definition.template_v3.subject_name_flags.require_dns_as_cn #=> Boolean
     #   resp.templates[0].definition.template_v3.subject_name_flags.require_email #=> Boolean
-    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_directory_guid #=> Boolean
-    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_dns #=> Boolean
-    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_domain_dns #=> Boolean
-    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_email #=> Boolean
-    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_spn #=> Boolean
-    #   resp.templates[0].definition.template_v3.subject_name_flags.san_require_upn #=> Boolean
-    #   resp.templates[0].definition.template_v3.superseded_templates #=> Array
-    #   resp.templates[0].definition.template_v3.superseded_templates[0] #=> String
-    #   resp.templates[0].definition.template_v4.certificate_validity.renewal_period.period #=> Integer
-    #   resp.templates[0].definition.template_v4.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.templates[0].definition.template_v4.certificate_validity.validity_period.period #=> Integer
+    #   resp.templates[0].definition.template_v3.subject_name_flags.require_common_name #=> Boolean
+    #   resp.templates[0].definition.template_v3.subject_name_flags.require_directory_path #=> Boolean
+    #   resp.templates[0].definition.template_v3.general_flags.auto_enrollment #=> Boolean
+    #   resp.templates[0].definition.template_v3.general_flags.machine_type #=> Boolean
+    #   resp.templates[0].definition.template_v3.hash_algorithm #=> String, one of "SHA256", "SHA384", "SHA512"
+    #   resp.templates[0].definition.template_v3.extensions.key_usage.critical #=> Boolean
+    #   resp.templates[0].definition.template_v3.extensions.key_usage.usage_flags.digital_signature #=> Boolean
+    #   resp.templates[0].definition.template_v3.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
+    #   resp.templates[0].definition.template_v3.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
+    #   resp.templates[0].definition.template_v3.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
+    #   resp.templates[0].definition.template_v3.extensions.key_usage.usage_flags.key_agreement #=> Boolean
+    #   resp.templates[0].definition.template_v3.extensions.application_policies.critical #=> Boolean
+    #   resp.templates[0].definition.template_v3.extensions.application_policies.policies #=> Array
+    #   resp.templates[0].definition.template_v3.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
+    #   resp.templates[0].definition.template_v3.extensions.application_policies.policies[0].policy_object_identifier #=> String
     #   resp.templates[0].definition.template_v4.certificate_validity.validity_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
-    #   resp.templates[0].definition.template_v4.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
-    #   resp.templates[0].definition.template_v4.enrollment_flags.include_symmetric_algorithms #=> Boolean
-    #   resp.templates[0].definition.template_v4.enrollment_flags.no_security_extension #=> Boolean
-    #   resp.templates[0].definition.template_v4.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
-    #   resp.templates[0].definition.template_v4.enrollment_flags.user_interaction_required #=> Boolean
-    #   resp.templates[0].definition.template_v4.extensions.application_policies.critical #=> Boolean
-    #   resp.templates[0].definition.template_v4.extensions.application_policies.policies #=> Array
-    #   resp.templates[0].definition.template_v4.extensions.application_policies.policies[0].policy_object_identifier #=> String
-    #   resp.templates[0].definition.template_v4.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
-    #   resp.templates[0].definition.template_v4.extensions.key_usage.critical #=> Boolean
-    #   resp.templates[0].definition.template_v4.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
-    #   resp.templates[0].definition.template_v4.extensions.key_usage.usage_flags.digital_signature #=> Boolean
-    #   resp.templates[0].definition.template_v4.extensions.key_usage.usage_flags.key_agreement #=> Boolean
-    #   resp.templates[0].definition.template_v4.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
-    #   resp.templates[0].definition.template_v4.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
-    #   resp.templates[0].definition.template_v4.general_flags.auto_enrollment #=> Boolean
-    #   resp.templates[0].definition.template_v4.general_flags.machine_type #=> Boolean
-    #   resp.templates[0].definition.template_v4.hash_algorithm #=> String, one of "SHA256", "SHA384", "SHA512"
-    #   resp.templates[0].definition.template_v4.private_key_attributes.algorithm #=> String, one of "RSA", "ECDH_P256", "ECDH_P384", "ECDH_P521"
+    #   resp.templates[0].definition.template_v4.certificate_validity.validity_period.period #=> Integer
+    #   resp.templates[0].definition.template_v4.certificate_validity.renewal_period.period_type #=> String, one of "HOURS", "DAYS", "WEEKS", "MONTHS", "YEARS"
+    #   resp.templates[0].definition.template_v4.certificate_validity.renewal_period.period #=> Integer
+    #   resp.templates[0].definition.template_v4.superseded_templates #=> Array
+    #   resp.templates[0].definition.template_v4.superseded_templates[0] #=> String
+    #   resp.templates[0].definition.template_v4.private_key_attributes.minimal_key_length #=> Integer
+    #   resp.templates[0].definition.template_v4.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
     #   resp.templates[0].definition.template_v4.private_key_attributes.crypto_providers #=> Array
     #   resp.templates[0].definition.template_v4.private_key_attributes.crypto_providers[0] #=> String
-    #   resp.templates[0].definition.template_v4.private_key_attributes.key_spec #=> String, one of "KEY_EXCHANGE", "SIGNATURE"
+    #   resp.templates[0].definition.template_v4.private_key_attributes.key_usage_property.property_type #=> String, one of "ALL"
     #   resp.templates[0].definition.template_v4.private_key_attributes.key_usage_property.property_flags.decrypt #=> Boolean
     #   resp.templates[0].definition.template_v4.private_key_attributes.key_usage_property.property_flags.key_agreement #=> Boolean
     #   resp.templates[0].definition.template_v4.private_key_attributes.key_usage_property.property_flags.sign #=> Boolean
-    #   resp.templates[0].definition.template_v4.private_key_attributes.key_usage_property.property_type #=> String, one of "ALL"
-    #   resp.templates[0].definition.template_v4.private_key_attributes.minimal_key_length #=> Integer
-    #   resp.templates[0].definition.template_v4.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
+    #   resp.templates[0].definition.template_v4.private_key_attributes.algorithm #=> String, one of "RSA", "ECDH_P256", "ECDH_P384", "ECDH_P521"
     #   resp.templates[0].definition.template_v4.private_key_flags.exportable_key #=> Boolean
+    #   resp.templates[0].definition.template_v4.private_key_flags.strong_key_protection_required #=> Boolean
     #   resp.templates[0].definition.template_v4.private_key_flags.require_alternate_signature_algorithm #=> Boolean
     #   resp.templates[0].definition.template_v4.private_key_flags.require_same_key_renewal #=> Boolean
-    #   resp.templates[0].definition.template_v4.private_key_flags.strong_key_protection_required #=> Boolean
     #   resp.templates[0].definition.template_v4.private_key_flags.use_legacy_provider #=> Boolean
-    #   resp.templates[0].definition.template_v4.subject_name_flags.require_common_name #=> Boolean
-    #   resp.templates[0].definition.template_v4.subject_name_flags.require_directory_path #=> Boolean
+    #   resp.templates[0].definition.template_v4.private_key_flags.client_version #=> String, one of "WINDOWS_SERVER_2012", "WINDOWS_SERVER_2012_R2", "WINDOWS_SERVER_2016"
+    #   resp.templates[0].definition.template_v4.enrollment_flags.include_symmetric_algorithms #=> Boolean
+    #   resp.templates[0].definition.template_v4.enrollment_flags.user_interaction_required #=> Boolean
+    #   resp.templates[0].definition.template_v4.enrollment_flags.remove_invalid_certificate_from_personal_store #=> Boolean
+    #   resp.templates[0].definition.template_v4.enrollment_flags.no_security_extension #=> Boolean
+    #   resp.templates[0].definition.template_v4.enrollment_flags.enable_key_reuse_on_nt_token_keyset_storage_full #=> Boolean
+    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_domain_dns #=> Boolean
+    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_spn #=> Boolean
+    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_directory_guid #=> Boolean
+    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_upn #=> Boolean
+    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_email #=> Boolean
+    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_dns #=> Boolean
     #   resp.templates[0].definition.template_v4.subject_name_flags.require_dns_as_cn #=> Boolean
     #   resp.templates[0].definition.template_v4.subject_name_flags.require_email #=> Boolean
-    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_directory_guid #=> Boolean
-    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_dns #=> Boolean
-    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_domain_dns #=> Boolean
-    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_email #=> Boolean
-    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_spn #=> Boolean
-    #   resp.templates[0].definition.template_v4.subject_name_flags.san_require_upn #=> Boolean
-    #   resp.templates[0].definition.template_v4.superseded_templates #=> Array
-    #   resp.templates[0].definition.template_v4.superseded_templates[0] #=> String
+    #   resp.templates[0].definition.template_v4.subject_name_flags.require_common_name #=> Boolean
+    #   resp.templates[0].definition.template_v4.subject_name_flags.require_directory_path #=> Boolean
+    #   resp.templates[0].definition.template_v4.general_flags.auto_enrollment #=> Boolean
+    #   resp.templates[0].definition.template_v4.general_flags.machine_type #=> Boolean
+    #   resp.templates[0].definition.template_v4.hash_algorithm #=> String, one of "SHA256", "SHA384", "SHA512"
+    #   resp.templates[0].definition.template_v4.extensions.key_usage.critical #=> Boolean
+    #   resp.templates[0].definition.template_v4.extensions.key_usage.usage_flags.digital_signature #=> Boolean
+    #   resp.templates[0].definition.template_v4.extensions.key_usage.usage_flags.non_repudiation #=> Boolean
+    #   resp.templates[0].definition.template_v4.extensions.key_usage.usage_flags.key_encipherment #=> Boolean
+    #   resp.templates[0].definition.template_v4.extensions.key_usage.usage_flags.data_encipherment #=> Boolean
+    #   resp.templates[0].definition.template_v4.extensions.key_usage.usage_flags.key_agreement #=> Boolean
+    #   resp.templates[0].definition.template_v4.extensions.application_policies.critical #=> Boolean
+    #   resp.templates[0].definition.template_v4.extensions.application_policies.policies #=> Array
+    #   resp.templates[0].definition.template_v4.extensions.application_policies.policies[0].policy_type #=> String, one of "ALL_APPLICATION_POLICIES", "ANY_PURPOSE", "ATTESTATION_IDENTITY_KEY_CERTIFICATE", "CERTIFICATE_REQUEST_AGENT", "CLIENT_AUTHENTICATION", "CODE_SIGNING", "CTL_USAGE", "DIGITAL_RIGHTS", "DIRECTORY_SERVICE_EMAIL_REPLICATION", "DISALLOWED_LIST", "DNS_SERVER_TRUST", "DOCUMENT_ENCRYPTION", "DOCUMENT_SIGNING", "DYNAMIC_CODE_GENERATOR", "EARLY_LAUNCH_ANTIMALWARE_DRIVER", "EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "ENCLAVE", "ENCRYPTING_FILE_SYSTEM", "ENDORSEMENT_KEY_CERTIFICATE", "FILE_RECOVERY", "HAL_EXTENSION", "IP_SECURITY_END_SYSTEM", "IP_SECURITY_IKE_INTERMEDIATE", "IP_SECURITY_TUNNEL_TERMINATION", "IP_SECURITY_USER", "ISOLATED_USER_MODE", "KDC_AUTHENTICATION", "KERNEL_MODE_CODE_SIGNING", "KEY_PACK_LICENSES", "KEY_RECOVERY", "KEY_RECOVERY_AGENT", "LICENSE_SERVER_VERIFICATION", "LIFETIME_SIGNING", "MICROSOFT_PUBLISHER", "MICROSOFT_TIME_STAMPING", "MICROSOFT_TRUST_LIST_SIGNING", "OCSP_SIGNING", "OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "PLATFORM_CERTIFICATE", "PREVIEW_BUILD_SIGNING", "PRIVATE_KEY_ARCHIVAL", "PROTECTED_PROCESS_LIGHT_VERIFICATION", "PROTECTED_PROCESS_VERIFICATION", "QUALIFIED_SUBORDINATION", "REVOKED_LIST_SIGNER", "ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION", "ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION", "ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL", "ROOT_LIST_SIGNER", "SECURE_EMAIL", "SERVER_AUTHENTICATION", "SMART_CARD_LOGIN", "SPC_ENCRYPTED_DIGEST_RETRY_COUNT", "SPC_RELAXED_PE_MARKER_CHECK", "TIME_STAMPING", "WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION", "WINDOWS_HARDWARE_DRIVER_VERIFICATION", "WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION", "WINDOWS_KITS_COMPONENT", "WINDOWS_RT_VERIFICATION", "WINDOWS_SOFTWARE_EXTENSION_VERIFICATION", "WINDOWS_STORE", "WINDOWS_SYSTEM_COMPONENT_VERIFICATION", "WINDOWS_TCB_COMPONENT", "WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT", "WINDOWS_UPDATE"
+    #   resp.templates[0].definition.template_v4.extensions.application_policies.policies[0].policy_object_identifier #=> String
     #   resp.templates[0].name #=> String
     #   resp.templates[0].object_identifier #=> String
     #   resp.templates[0].policy_schema #=> Integer
+    #   resp.templates[0].status #=> String, one of "ACTIVE", "DELETING"
     #   resp.templates[0].revision.major_revision #=> Integer
     #   resp.templates[0].revision.minor_revision #=> Integer
-    #   resp.templates[0].status #=> String, one of "ACTIVE", "DELETING"
+    #   resp.templates[0].created_at #=> Time
     #   resp.templates[0].updated_at #=> Time
+    #   resp.next_token #=> String
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/ListTemplates AWS API Documentation
     #
@@ -2006,6 +2006,14 @@ module Aws::PcaConnectorAd
     # Update template configuration to define the information included in
     # certificates.
     #
+    # @option params [required, String] :template_arn
+    #   The Amazon Resource Name (ARN) that was returned when you called
+    #   [CreateTemplate][1].
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
+    #
     # @option params [Types::TemplateDefinition] :definition
     #   Template configuration to define the information included in
     #   certificates. Define certificate validity and renewal periods,
@@ -2018,248 +2026,240 @@ module Aws::PcaConnectorAd
     #   to enroll with a template will receive a new certificate issued using
     #   that template.
     #
-    # @option params [required, String] :template_arn
-    #   The Amazon Resource Name (ARN) that was returned when you called
-    #   [CreateTemplate][1].
-    #
-    #
-    #
-    #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
-    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.update_template({
+    #     template_arn: "TemplateArn", # required
     #     definition: {
     #       template_v2: {
     #         certificate_validity: { # required
-    #           renewal_period: { # required
-    #             period: 1, # required
-    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
-    #           },
     #           validity_period: { # required
-    #             period: 1, # required
     #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
     #           },
+    #           renewal_period: { # required
+    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
+    #           },
+    #         },
+    #         superseded_templates: ["TemplateName"],
+    #         private_key_attributes: { # required
+    #           minimal_key_length: 1, # required
+    #           key_spec: "KEY_EXCHANGE", # required, accepts KEY_EXCHANGE, SIGNATURE
+    #           crypto_providers: ["CryptoProvidersListMemberString"],
+    #         },
+    #         private_key_flags: { # required
+    #           exportable_key: false,
+    #           strong_key_protection_required: false,
+    #           client_version: "WINDOWS_SERVER_2003", # required, accepts WINDOWS_SERVER_2003, WINDOWS_SERVER_2008, WINDOWS_SERVER_2008_R2, WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
     #         },
     #         enrollment_flags: { # required
-    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
     #           include_symmetric_algorithms: false,
-    #           no_security_extension: false,
-    #           remove_invalid_certificate_from_personal_store: false,
     #           user_interaction_required: false,
+    #           remove_invalid_certificate_from_personal_store: false,
+    #           no_security_extension: false,
+    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
     #         },
-    #         extensions: { # required
-    #           application_policies: {
-    #             critical: false,
-    #             policies: [ # required
-    #               {
-    #                 policy_object_identifier: "CustomObjectIdentifier",
-    #                 policy_type: "ALL_APPLICATION_POLICIES", # accepts ALL_APPLICATION_POLICIES, ANY_PURPOSE, ATTESTATION_IDENTITY_KEY_CERTIFICATE, CERTIFICATE_REQUEST_AGENT, CLIENT_AUTHENTICATION, CODE_SIGNING, CTL_USAGE, DIGITAL_RIGHTS, DIRECTORY_SERVICE_EMAIL_REPLICATION, DISALLOWED_LIST, DNS_SERVER_TRUST, DOCUMENT_ENCRYPTION, DOCUMENT_SIGNING, DYNAMIC_CODE_GENERATOR, EARLY_LAUNCH_ANTIMALWARE_DRIVER, EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, ENCLAVE, ENCRYPTING_FILE_SYSTEM, ENDORSEMENT_KEY_CERTIFICATE, FILE_RECOVERY, HAL_EXTENSION, IP_SECURITY_END_SYSTEM, IP_SECURITY_IKE_INTERMEDIATE, IP_SECURITY_TUNNEL_TERMINATION, IP_SECURITY_USER, ISOLATED_USER_MODE, KDC_AUTHENTICATION, KERNEL_MODE_CODE_SIGNING, KEY_PACK_LICENSES, KEY_RECOVERY, KEY_RECOVERY_AGENT, LICENSE_SERVER_VERIFICATION, LIFETIME_SIGNING, MICROSOFT_PUBLISHER, MICROSOFT_TIME_STAMPING, MICROSOFT_TRUST_LIST_SIGNING, OCSP_SIGNING, OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, PLATFORM_CERTIFICATE, PREVIEW_BUILD_SIGNING, PRIVATE_KEY_ARCHIVAL, PROTECTED_PROCESS_LIGHT_VERIFICATION, PROTECTED_PROCESS_VERIFICATION, QUALIFIED_SUBORDINATION, REVOKED_LIST_SIGNER, ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION, ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION, ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL, ROOT_LIST_SIGNER, SECURE_EMAIL, SERVER_AUTHENTICATION, SMART_CARD_LOGIN, SPC_ENCRYPTED_DIGEST_RETRY_COUNT, SPC_RELAXED_PE_MARKER_CHECK, TIME_STAMPING, WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_VERIFICATION, WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION, WINDOWS_KITS_COMPONENT, WINDOWS_RT_VERIFICATION, WINDOWS_SOFTWARE_EXTENSION_VERIFICATION, WINDOWS_STORE, WINDOWS_SYSTEM_COMPONENT_VERIFICATION, WINDOWS_TCB_COMPONENT, WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT, WINDOWS_UPDATE
-    #               },
-    #             ],
-    #           },
-    #           key_usage: { # required
-    #             critical: false,
-    #             usage_flags: { # required
-    #               data_encipherment: false,
-    #               digital_signature: false,
-    #               key_agreement: false,
-    #               key_encipherment: false,
-    #               non_repudiation: false,
-    #             },
-    #           },
+    #         subject_name_flags: { # required
+    #           san_require_domain_dns: false,
+    #           san_require_spn: false,
+    #           san_require_directory_guid: false,
+    #           san_require_upn: false,
+    #           san_require_email: false,
+    #           san_require_dns: false,
+    #           require_dns_as_cn: false,
+    #           require_email: false,
+    #           require_common_name: false,
+    #           require_directory_path: false,
     #         },
     #         general_flags: { # required
     #           auto_enrollment: false,
     #           machine_type: false,
     #         },
-    #         private_key_attributes: { # required
-    #           crypto_providers: ["CryptoProvidersListMemberString"],
-    #           key_spec: "KEY_EXCHANGE", # required, accepts KEY_EXCHANGE, SIGNATURE
-    #           minimal_key_length: 1, # required
-    #         },
-    #         private_key_flags: { # required
-    #           client_version: "WINDOWS_SERVER_2003", # required, accepts WINDOWS_SERVER_2003, WINDOWS_SERVER_2008, WINDOWS_SERVER_2008_R2, WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
-    #           exportable_key: false,
-    #           strong_key_protection_required: false,
-    #         },
-    #         subject_name_flags: { # required
-    #           require_common_name: false,
-    #           require_directory_path: false,
-    #           require_dns_as_cn: false,
-    #           require_email: false,
-    #           san_require_directory_guid: false,
-    #           san_require_dns: false,
-    #           san_require_domain_dns: false,
-    #           san_require_email: false,
-    #           san_require_spn: false,
-    #           san_require_upn: false,
-    #         },
-    #         superseded_templates: ["TemplateName"],
-    #       },
-    #       template_v3: {
-    #         certificate_validity: { # required
-    #           renewal_period: { # required
-    #             period: 1, # required
-    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
-    #           },
-    #           validity_period: { # required
-    #             period: 1, # required
-    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
-    #           },
-    #         },
-    #         enrollment_flags: { # required
-    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
-    #           include_symmetric_algorithms: false,
-    #           no_security_extension: false,
-    #           remove_invalid_certificate_from_personal_store: false,
-    #           user_interaction_required: false,
-    #         },
     #         extensions: { # required
+    #           key_usage: { # required
+    #             critical: false,
+    #             usage_flags: { # required
+    #               digital_signature: false,
+    #               non_repudiation: false,
+    #               key_encipherment: false,
+    #               data_encipherment: false,
+    #               key_agreement: false,
+    #             },
+    #           },
     #           application_policies: {
     #             critical: false,
     #             policies: [ # required
     #               {
-    #                 policy_object_identifier: "CustomObjectIdentifier",
     #                 policy_type: "ALL_APPLICATION_POLICIES", # accepts ALL_APPLICATION_POLICIES, ANY_PURPOSE, ATTESTATION_IDENTITY_KEY_CERTIFICATE, CERTIFICATE_REQUEST_AGENT, CLIENT_AUTHENTICATION, CODE_SIGNING, CTL_USAGE, DIGITAL_RIGHTS, DIRECTORY_SERVICE_EMAIL_REPLICATION, DISALLOWED_LIST, DNS_SERVER_TRUST, DOCUMENT_ENCRYPTION, DOCUMENT_SIGNING, DYNAMIC_CODE_GENERATOR, EARLY_LAUNCH_ANTIMALWARE_DRIVER, EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, ENCLAVE, ENCRYPTING_FILE_SYSTEM, ENDORSEMENT_KEY_CERTIFICATE, FILE_RECOVERY, HAL_EXTENSION, IP_SECURITY_END_SYSTEM, IP_SECURITY_IKE_INTERMEDIATE, IP_SECURITY_TUNNEL_TERMINATION, IP_SECURITY_USER, ISOLATED_USER_MODE, KDC_AUTHENTICATION, KERNEL_MODE_CODE_SIGNING, KEY_PACK_LICENSES, KEY_RECOVERY, KEY_RECOVERY_AGENT, LICENSE_SERVER_VERIFICATION, LIFETIME_SIGNING, MICROSOFT_PUBLISHER, MICROSOFT_TIME_STAMPING, MICROSOFT_TRUST_LIST_SIGNING, OCSP_SIGNING, OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, PLATFORM_CERTIFICATE, PREVIEW_BUILD_SIGNING, PRIVATE_KEY_ARCHIVAL, PROTECTED_PROCESS_LIGHT_VERIFICATION, PROTECTED_PROCESS_VERIFICATION, QUALIFIED_SUBORDINATION, REVOKED_LIST_SIGNER, ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION, ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION, ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL, ROOT_LIST_SIGNER, SECURE_EMAIL, SERVER_AUTHENTICATION, SMART_CARD_LOGIN, SPC_ENCRYPTED_DIGEST_RETRY_COUNT, SPC_RELAXED_PE_MARKER_CHECK, TIME_STAMPING, WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_VERIFICATION, WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION, WINDOWS_KITS_COMPONENT, WINDOWS_RT_VERIFICATION, WINDOWS_SOFTWARE_EXTENSION_VERIFICATION, WINDOWS_STORE, WINDOWS_SYSTEM_COMPONENT_VERIFICATION, WINDOWS_TCB_COMPONENT, WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT, WINDOWS_UPDATE
+    #                 policy_object_identifier: "CustomObjectIdentifier",
     #               },
     #             ],
     #           },
-    #           key_usage: { # required
-    #             critical: false,
-    #             usage_flags: { # required
-    #               data_encipherment: false,
-    #               digital_signature: false,
+    #         },
+    #       },
+    #       template_v3: {
+    #         certificate_validity: { # required
+    #           validity_period: { # required
+    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
+    #           },
+    #           renewal_period: { # required
+    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
+    #           },
+    #         },
+    #         superseded_templates: ["TemplateName"],
+    #         private_key_attributes: { # required
+    #           minimal_key_length: 1, # required
+    #           key_spec: "KEY_EXCHANGE", # required, accepts KEY_EXCHANGE, SIGNATURE
+    #           crypto_providers: ["CryptoProvidersListMemberString"],
+    #           key_usage_property: { # required
+    #             property_type: "ALL", # accepts ALL
+    #             property_flags: {
+    #               decrypt: false,
     #               key_agreement: false,
-    #               key_encipherment: false,
-    #               non_repudiation: false,
+    #               sign: false,
     #             },
     #           },
+    #           algorithm: "RSA", # required, accepts RSA, ECDH_P256, ECDH_P384, ECDH_P521
+    #         },
+    #         private_key_flags: { # required
+    #           exportable_key: false,
+    #           strong_key_protection_required: false,
+    #           require_alternate_signature_algorithm: false,
+    #           client_version: "WINDOWS_SERVER_2008", # required, accepts WINDOWS_SERVER_2008, WINDOWS_SERVER_2008_R2, WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
+    #         },
+    #         enrollment_flags: { # required
+    #           include_symmetric_algorithms: false,
+    #           user_interaction_required: false,
+    #           remove_invalid_certificate_from_personal_store: false,
+    #           no_security_extension: false,
+    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
+    #         },
+    #         subject_name_flags: { # required
+    #           san_require_domain_dns: false,
+    #           san_require_spn: false,
+    #           san_require_directory_guid: false,
+    #           san_require_upn: false,
+    #           san_require_email: false,
+    #           san_require_dns: false,
+    #           require_dns_as_cn: false,
+    #           require_email: false,
+    #           require_common_name: false,
+    #           require_directory_path: false,
     #         },
     #         general_flags: { # required
     #           auto_enrollment: false,
     #           machine_type: false,
     #         },
     #         hash_algorithm: "SHA256", # required, accepts SHA256, SHA384, SHA512
+    #         extensions: { # required
+    #           key_usage: { # required
+    #             critical: false,
+    #             usage_flags: { # required
+    #               digital_signature: false,
+    #               non_repudiation: false,
+    #               key_encipherment: false,
+    #               data_encipherment: false,
+    #               key_agreement: false,
+    #             },
+    #           },
+    #           application_policies: {
+    #             critical: false,
+    #             policies: [ # required
+    #               {
+    #                 policy_type: "ALL_APPLICATION_POLICIES", # accepts ALL_APPLICATION_POLICIES, ANY_PURPOSE, ATTESTATION_IDENTITY_KEY_CERTIFICATE, CERTIFICATE_REQUEST_AGENT, CLIENT_AUTHENTICATION, CODE_SIGNING, CTL_USAGE, DIGITAL_RIGHTS, DIRECTORY_SERVICE_EMAIL_REPLICATION, DISALLOWED_LIST, DNS_SERVER_TRUST, DOCUMENT_ENCRYPTION, DOCUMENT_SIGNING, DYNAMIC_CODE_GENERATOR, EARLY_LAUNCH_ANTIMALWARE_DRIVER, EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, ENCLAVE, ENCRYPTING_FILE_SYSTEM, ENDORSEMENT_KEY_CERTIFICATE, FILE_RECOVERY, HAL_EXTENSION, IP_SECURITY_END_SYSTEM, IP_SECURITY_IKE_INTERMEDIATE, IP_SECURITY_TUNNEL_TERMINATION, IP_SECURITY_USER, ISOLATED_USER_MODE, KDC_AUTHENTICATION, KERNEL_MODE_CODE_SIGNING, KEY_PACK_LICENSES, KEY_RECOVERY, KEY_RECOVERY_AGENT, LICENSE_SERVER_VERIFICATION, LIFETIME_SIGNING, MICROSOFT_PUBLISHER, MICROSOFT_TIME_STAMPING, MICROSOFT_TRUST_LIST_SIGNING, OCSP_SIGNING, OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, PLATFORM_CERTIFICATE, PREVIEW_BUILD_SIGNING, PRIVATE_KEY_ARCHIVAL, PROTECTED_PROCESS_LIGHT_VERIFICATION, PROTECTED_PROCESS_VERIFICATION, QUALIFIED_SUBORDINATION, REVOKED_LIST_SIGNER, ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION, ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION, ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL, ROOT_LIST_SIGNER, SECURE_EMAIL, SERVER_AUTHENTICATION, SMART_CARD_LOGIN, SPC_ENCRYPTED_DIGEST_RETRY_COUNT, SPC_RELAXED_PE_MARKER_CHECK, TIME_STAMPING, WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_VERIFICATION, WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION, WINDOWS_KITS_COMPONENT, WINDOWS_RT_VERIFICATION, WINDOWS_SOFTWARE_EXTENSION_VERIFICATION, WINDOWS_STORE, WINDOWS_SYSTEM_COMPONENT_VERIFICATION, WINDOWS_TCB_COMPONENT, WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT, WINDOWS_UPDATE
+    #                 policy_object_identifier: "CustomObjectIdentifier",
+    #               },
+    #             ],
+    #           },
+    #         },
+    #       },
+    #       template_v4: {
+    #         certificate_validity: { # required
+    #           validity_period: { # required
+    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
+    #           },
+    #           renewal_period: { # required
+    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
+    #             period: 1, # required
+    #           },
+    #         },
+    #         superseded_templates: ["TemplateName"],
     #         private_key_attributes: { # required
-    #           algorithm: "RSA", # required, accepts RSA, ECDH_P256, ECDH_P384, ECDH_P521
-    #           crypto_providers: ["CryptoProvidersListMemberString"],
+    #           minimal_key_length: 1, # required
     #           key_spec: "KEY_EXCHANGE", # required, accepts KEY_EXCHANGE, SIGNATURE
-    #           key_usage_property: { # required
+    #           crypto_providers: ["CryptoProvidersListMemberString"],
+    #           key_usage_property: {
+    #             property_type: "ALL", # accepts ALL
     #             property_flags: {
     #               decrypt: false,
     #               key_agreement: false,
     #               sign: false,
     #             },
-    #             property_type: "ALL", # accepts ALL
     #           },
-    #           minimal_key_length: 1, # required
+    #           algorithm: "RSA", # accepts RSA, ECDH_P256, ECDH_P384, ECDH_P521
     #         },
     #         private_key_flags: { # required
-    #           client_version: "WINDOWS_SERVER_2008", # required, accepts WINDOWS_SERVER_2008, WINDOWS_SERVER_2008_R2, WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
     #           exportable_key: false,
-    #           require_alternate_signature_algorithm: false,
     #           strong_key_protection_required: false,
-    #         },
-    #         subject_name_flags: { # required
-    #           require_common_name: false,
-    #           require_directory_path: false,
-    #           require_dns_as_cn: false,
-    #           require_email: false,
-    #           san_require_directory_guid: false,
-    #           san_require_dns: false,
-    #           san_require_domain_dns: false,
-    #           san_require_email: false,
-    #           san_require_spn: false,
-    #           san_require_upn: false,
-    #         },
-    #         superseded_templates: ["TemplateName"],
-    #       },
-    #       template_v4: {
-    #         certificate_validity: { # required
-    #           renewal_period: { # required
-    #             period: 1, # required
-    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
-    #           },
-    #           validity_period: { # required
-    #             period: 1, # required
-    #             period_type: "HOURS", # required, accepts HOURS, DAYS, WEEKS, MONTHS, YEARS
-    #           },
+    #           require_alternate_signature_algorithm: false,
+    #           require_same_key_renewal: false,
+    #           use_legacy_provider: false,
+    #           client_version: "WINDOWS_SERVER_2012", # required, accepts WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
     #         },
     #         enrollment_flags: { # required
-    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
     #           include_symmetric_algorithms: false,
-    #           no_security_extension: false,
-    #           remove_invalid_certificate_from_personal_store: false,
     #           user_interaction_required: false,
+    #           remove_invalid_certificate_from_personal_store: false,
+    #           no_security_extension: false,
+    #           enable_key_reuse_on_nt_token_keyset_storage_full: false,
     #         },
-    #         extensions: { # required
-    #           application_policies: {
-    #             critical: false,
-    #             policies: [ # required
-    #               {
-    #                 policy_object_identifier: "CustomObjectIdentifier",
-    #                 policy_type: "ALL_APPLICATION_POLICIES", # accepts ALL_APPLICATION_POLICIES, ANY_PURPOSE, ATTESTATION_IDENTITY_KEY_CERTIFICATE, CERTIFICATE_REQUEST_AGENT, CLIENT_AUTHENTICATION, CODE_SIGNING, CTL_USAGE, DIGITAL_RIGHTS, DIRECTORY_SERVICE_EMAIL_REPLICATION, DISALLOWED_LIST, DNS_SERVER_TRUST, DOCUMENT_ENCRYPTION, DOCUMENT_SIGNING, DYNAMIC_CODE_GENERATOR, EARLY_LAUNCH_ANTIMALWARE_DRIVER, EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, ENCLAVE, ENCRYPTING_FILE_SYSTEM, ENDORSEMENT_KEY_CERTIFICATE, FILE_RECOVERY, HAL_EXTENSION, IP_SECURITY_END_SYSTEM, IP_SECURITY_IKE_INTERMEDIATE, IP_SECURITY_TUNNEL_TERMINATION, IP_SECURITY_USER, ISOLATED_USER_MODE, KDC_AUTHENTICATION, KERNEL_MODE_CODE_SIGNING, KEY_PACK_LICENSES, KEY_RECOVERY, KEY_RECOVERY_AGENT, LICENSE_SERVER_VERIFICATION, LIFETIME_SIGNING, MICROSOFT_PUBLISHER, MICROSOFT_TIME_STAMPING, MICROSOFT_TRUST_LIST_SIGNING, OCSP_SIGNING, OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, PLATFORM_CERTIFICATE, PREVIEW_BUILD_SIGNING, PRIVATE_KEY_ARCHIVAL, PROTECTED_PROCESS_LIGHT_VERIFICATION, PROTECTED_PROCESS_VERIFICATION, QUALIFIED_SUBORDINATION, REVOKED_LIST_SIGNER, ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION, ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION, ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL, ROOT_LIST_SIGNER, SECURE_EMAIL, SERVER_AUTHENTICATION, SMART_CARD_LOGIN, SPC_ENCRYPTED_DIGEST_RETRY_COUNT, SPC_RELAXED_PE_MARKER_CHECK, TIME_STAMPING, WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_VERIFICATION, WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION, WINDOWS_KITS_COMPONENT, WINDOWS_RT_VERIFICATION, WINDOWS_SOFTWARE_EXTENSION_VERIFICATION, WINDOWS_STORE, WINDOWS_SYSTEM_COMPONENT_VERIFICATION, WINDOWS_TCB_COMPONENT, WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT, WINDOWS_UPDATE
-    #               },
-    #             ],
-    #           },
-    #           key_usage: { # required
-    #             critical: false,
-    #             usage_flags: { # required
-    #               data_encipherment: false,
-    #               digital_signature: false,
-    #               key_agreement: false,
-    #               key_encipherment: false,
-    #               non_repudiation: false,
-    #             },
-    #           },
+    #         subject_name_flags: { # required
+    #           san_require_domain_dns: false,
+    #           san_require_spn: false,
+    #           san_require_directory_guid: false,
+    #           san_require_upn: false,
+    #           san_require_email: false,
+    #           san_require_dns: false,
+    #           require_dns_as_cn: false,
+    #           require_email: false,
+    #           require_common_name: false,
+    #           require_directory_path: false,
     #         },
     #         general_flags: { # required
     #           auto_enrollment: false,
     #           machine_type: false,
     #         },
     #         hash_algorithm: "SHA256", # accepts SHA256, SHA384, SHA512
-    #         private_key_attributes: { # required
-    #           algorithm: "RSA", # accepts RSA, ECDH_P256, ECDH_P384, ECDH_P521
-    #           crypto_providers: ["CryptoProvidersListMemberString"],
-    #           key_spec: "KEY_EXCHANGE", # required, accepts KEY_EXCHANGE, SIGNATURE
-    #           key_usage_property: {
-    #             property_flags: {
-    #               decrypt: false,
+    #         extensions: { # required
+    #           key_usage: { # required
+    #             critical: false,
+    #             usage_flags: { # required
+    #               digital_signature: false,
+    #               non_repudiation: false,
+    #               key_encipherment: false,
+    #               data_encipherment: false,
     #               key_agreement: false,
-    #               sign: false,
     #             },
-    #             property_type: "ALL", # accepts ALL
     #           },
-    #           minimal_key_length: 1, # required
+    #           application_policies: {
+    #             critical: false,
+    #             policies: [ # required
+    #               {
+    #                 policy_type: "ALL_APPLICATION_POLICIES", # accepts ALL_APPLICATION_POLICIES, ANY_PURPOSE, ATTESTATION_IDENTITY_KEY_CERTIFICATE, CERTIFICATE_REQUEST_AGENT, CLIENT_AUTHENTICATION, CODE_SIGNING, CTL_USAGE, DIGITAL_RIGHTS, DIRECTORY_SERVICE_EMAIL_REPLICATION, DISALLOWED_LIST, DNS_SERVER_TRUST, DOCUMENT_ENCRYPTION, DOCUMENT_SIGNING, DYNAMIC_CODE_GENERATOR, EARLY_LAUNCH_ANTIMALWARE_DRIVER, EMBEDDED_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, ENCLAVE, ENCRYPTING_FILE_SYSTEM, ENDORSEMENT_KEY_CERTIFICATE, FILE_RECOVERY, HAL_EXTENSION, IP_SECURITY_END_SYSTEM, IP_SECURITY_IKE_INTERMEDIATE, IP_SECURITY_TUNNEL_TERMINATION, IP_SECURITY_USER, ISOLATED_USER_MODE, KDC_AUTHENTICATION, KERNEL_MODE_CODE_SIGNING, KEY_PACK_LICENSES, KEY_RECOVERY, KEY_RECOVERY_AGENT, LICENSE_SERVER_VERIFICATION, LIFETIME_SIGNING, MICROSOFT_PUBLISHER, MICROSOFT_TIME_STAMPING, MICROSOFT_TRUST_LIST_SIGNING, OCSP_SIGNING, OEM_WINDOWS_SYSTEM_COMPONENT_VERIFICATION, PLATFORM_CERTIFICATE, PREVIEW_BUILD_SIGNING, PRIVATE_KEY_ARCHIVAL, PROTECTED_PROCESS_LIGHT_VERIFICATION, PROTECTED_PROCESS_VERIFICATION, QUALIFIED_SUBORDINATION, REVOKED_LIST_SIGNER, ROOT_PROGRAM_AUTO_UPDATE_CA_REVOCATION, ROOT_PROGRAM_AUTO_UPDATE_END_REVOCATION, ROOT_PROGRAM_NO_OSCP_FAILOVER_TO_CRL, ROOT_LIST_SIGNER, SECURE_EMAIL, SERVER_AUTHENTICATION, SMART_CARD_LOGIN, SPC_ENCRYPTED_DIGEST_RETRY_COUNT, SPC_RELAXED_PE_MARKER_CHECK, TIME_STAMPING, WINDOWS_HARDWARE_DRIVER_ATTESTED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_EXTENDED_VERIFICATION, WINDOWS_HARDWARE_DRIVER_VERIFICATION, WINDOWS_HELLO_RECOVERY_KEY_ENCRYPTION, WINDOWS_KITS_COMPONENT, WINDOWS_RT_VERIFICATION, WINDOWS_SOFTWARE_EXTENSION_VERIFICATION, WINDOWS_STORE, WINDOWS_SYSTEM_COMPONENT_VERIFICATION, WINDOWS_TCB_COMPONENT, WINDOWS_THIRD_PARTY_APPLICATION_COMPONENT, WINDOWS_UPDATE
+    #                 policy_object_identifier: "CustomObjectIdentifier",
+    #               },
+    #             ],
+    #           },
     #         },
-    #         private_key_flags: { # required
-    #           client_version: "WINDOWS_SERVER_2012", # required, accepts WINDOWS_SERVER_2012, WINDOWS_SERVER_2012_R2, WINDOWS_SERVER_2016
-    #           exportable_key: false,
-    #           require_alternate_signature_algorithm: false,
-    #           require_same_key_renewal: false,
-    #           strong_key_protection_required: false,
-    #           use_legacy_provider: false,
-    #         },
-    #         subject_name_flags: { # required
-    #           require_common_name: false,
-    #           require_directory_path: false,
-    #           require_dns_as_cn: false,
-    #           require_email: false,
-    #           san_require_directory_guid: false,
-    #           san_require_dns: false,
-    #           san_require_domain_dns: false,
-    #           san_require_email: false,
-    #           san_require_spn: false,
-    #           san_require_upn: false,
-    #         },
-    #         superseded_templates: ["TemplateName"],
     #       },
     #     },
     #     reenroll_all_certificate_holders: false,
-    #     template_arn: "TemplateArn", # required
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/UpdateTemplate AWS API Documentation
@@ -2278,18 +2278,6 @@ module Aws::PcaConnectorAd
     #
     # [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplateGroupAccessControlEntry.html
     #
-    # @option params [Types::AccessRights] :access_rights
-    #   Allow or deny permissions for an Active Directory group to enroll or
-    #   autoenroll certificates for a template.
-    #
-    # @option params [String] :group_display_name
-    #   Name of the Active Directory group. This name does not need to match
-    #   the group name in Active Directory.
-    #
-    # @option params [required, String] :group_security_identifier
-    #   Security identifier (SID) of the group object from Active Directory.
-    #   The SID starts with "S-".
-    #
     # @option params [required, String] :template_arn
     #   The Amazon Resource Name (ARN) that was returned when you called
     #   [CreateTemplate][1].
@@ -2298,18 +2286,30 @@ module Aws::PcaConnectorAd
     #
     #   [1]: https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/API_CreateTemplate.html
     #
+    # @option params [required, String] :group_security_identifier
+    #   Security identifier (SID) of the group object from Active Directory.
+    #   The SID starts with "S-".
+    #
+    # @option params [String] :group_display_name
+    #   Name of the Active Directory group. This name does not need to match
+    #   the group name in Active Directory.
+    #
+    # @option params [Types::AccessRights] :access_rights
+    #   Allow or deny permissions for an Active Directory group to enroll or
+    #   autoenroll certificates for a template.
+    #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
     # @example Request syntax with placeholder values
     #
     #   resp = client.update_template_group_access_control_entry({
-    #     access_rights: {
-    #       auto_enroll: "ALLOW", # accepts ALLOW, DENY
-    #       enroll: "ALLOW", # accepts ALLOW, DENY
-    #     },
-    #     group_display_name: "DisplayName",
-    #     group_security_identifier: "GroupSecurityIdentifier", # required
     #     template_arn: "TemplateArn", # required
+    #     group_security_identifier: "GroupSecurityIdentifier", # required
+    #     group_display_name: "DisplayName",
+    #     access_rights: {
+    #       enroll: "ALLOW", # accepts ALLOW, DENY
+    #       auto_enroll: "ALLOW", # accepts ALLOW, DENY
+    #     },
     #   })
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/pca-connector-ad-2018-05-10/UpdateTemplateGroupAccessControlEntry AWS API Documentation
@@ -2339,7 +2339,7 @@ module Aws::PcaConnectorAd
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-pcaconnectorad'
-      context[:gem_version] = '1.56.0'
+      context[:gem_version] = '1.57.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

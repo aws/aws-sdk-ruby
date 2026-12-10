@@ -1343,6 +1343,50 @@ module Aws::OpenSearchService
       include Aws::Structure
     end
 
+    # @!attribute [rw] domain_name
+    #   The name of the domain that the ingestion job belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_job_id
+    #   The unique identifier of the ingestion job to cancel.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CancelIngestionJobRequest AWS API Documentation
+    #
+    class CancelIngestionJobRequest < Struct.new(
+      :domain_name,
+      :ingestion_job_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] ingestion_job_id
+    #   The unique identifier of the cancelled ingestion job.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_name
+    #   The name of the domain that the ingestion job belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_job_name
+    #   The name of the cancelled ingestion job.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The current status of the ingestion job.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CancelIngestionJobResponse AWS API Documentation
+    #
+    class CancelIngestionJobResponse < Struct.new(
+      :ingestion_job_id,
+      :domain_name,
+      :ingestion_job_name,
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Container for the request parameters to cancel a service software
     # update.
     #
@@ -2537,6 +2581,118 @@ module Aws::OpenSearchService
       include Aws::Structure
     end
 
+    # @!attribute [rw] domain_name
+    #   The name of the domain to ingest data into.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_job_name
+    #   The name of the ingestion job. The name must be unique within the
+    #   domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] index_name
+    #   The name of the index to ingest documents into.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_index_name
+    #   The name of the index where documents that fail to be ingested are
+    #   recorded.
+    #   @return [String]
+    #
+    # @!attribute [rw] source
+    #   The Amazon S3 source to ingest data from.
+    #   @return [Types::IngestionJobSource]
+    #
+    # @!attribute [rw] tag_list
+    #   A list of tags to add to the ingestion job upon creation. You can
+    #   specify up to 50 tags.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CreateIngestionJobRequest AWS API Documentation
+    #
+    class CreateIngestionJobRequest < Struct.new(
+      :domain_name,
+      :ingestion_job_name,
+      :index_name,
+      :failure_index_name,
+      :source,
+      :tag_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] ingestion_job_detail
+    #   Details about the created ingestion job.
+    #   @return [Types::IngestionJobDetail]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CreateIngestionJobResponse AWS API Documentation
+    #
+    class CreateIngestionJobResponse < Struct.new(
+      :ingestion_job_detail)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The name of the domain to ingest data into.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_stream_name
+    #   The name of the ingestion stream. The name must be unique within the
+    #   domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] index_name
+    #   The name of the index to ingest documents into.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_index_name
+    #   The name of the index where documents that fail to be ingested are
+    #   recorded.
+    #   @return [String]
+    #
+    # @!attribute [rw] source
+    #   The Amazon S3 source to ingest data from, including the Amazon SQS
+    #   queue that receives Amazon S3 event notifications.
+    #   @return [Types::IngestionStreamSource]
+    #
+    # @!attribute [rw] role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that OpenSearch
+    #   Service assumes to read data from the source. You must use a role
+    #   that is in the same account as the domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_list
+    #   A list of tags to add to the ingestion stream upon creation. You can
+    #   specify up to 50 tags.
+    #   @return [Array<Types::Tag>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CreateIngestionStreamRequest AWS API Documentation
+    #
+    class CreateIngestionStreamRequest < Struct.new(
+      :domain_name,
+      :ingestion_stream_name,
+      :index_name,
+      :failure_index_name,
+      :source,
+      :role_arn,
+      :tag_list)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] ingestion_stream_detail
+    #   Details about the created ingestion stream.
+    #   @return [Types::IngestionStreamDetail]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/CreateIngestionStreamResponse AWS API Documentation
+    #
+    class CreateIngestionStreamResponse < Struct.new(
+      :ingestion_stream_detail)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Container for the parameters to the `CreateOutboundConnection`
     # operation.
     #
@@ -3035,6 +3191,50 @@ module Aws::OpenSearchService
     # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/DeleteIndexResponse AWS API Documentation
     #
     class DeleteIndexResponse < Struct.new(
+      :status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The name of the domain that the ingestion stream belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_stream_id
+    #   The unique identifier of the ingestion stream to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/DeleteIngestionStreamRequest AWS API Documentation
+    #
+    class DeleteIngestionStreamRequest < Struct.new(
+      :domain_name,
+      :ingestion_stream_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] ingestion_stream_id
+    #   The unique identifier of the deleted ingestion stream.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_name
+    #   The name of the domain that the ingestion stream belonged to.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_stream_name
+    #   The name of the deleted ingestion stream.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The current status of the ingestion stream.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/DeleteIngestionStreamResponse AWS API Documentation
+    #
+    class DeleteIngestionStreamResponse < Struct.new(
+      :ingestion_stream_id,
+      :domain_name,
+      :ingestion_stream_name,
       :status)
       SENSITIVE = []
       include Aws::Structure
@@ -5828,6 +6028,64 @@ module Aws::OpenSearchService
       include Aws::Structure
     end
 
+    # @!attribute [rw] domain_name
+    #   The name of the domain that the ingestion job belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_job_id
+    #   The unique identifier of the ingestion job to retrieve.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/GetIngestionJobRequest AWS API Documentation
+    #
+    class GetIngestionJobRequest < Struct.new(
+      :domain_name,
+      :ingestion_job_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] ingestion_job_detail
+    #   Details about the requested ingestion job.
+    #   @return [Types::IngestionJobDetail]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/GetIngestionJobResponse AWS API Documentation
+    #
+    class GetIngestionJobResponse < Struct.new(
+      :ingestion_job_detail)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The name of the domain that the ingestion stream belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_stream_id
+    #   The unique identifier of the ingestion stream to retrieve.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/GetIngestionStreamRequest AWS API Documentation
+    #
+    class GetIngestionStreamRequest < Struct.new(
+      :domain_name,
+      :ingestion_stream_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] ingestion_stream_detail
+    #   Details about the requested ingestion stream.
+    #   @return [Types::IngestionStreamDetail]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/GetIngestionStreamResponse AWS API Documentation
+    #
+    class GetIngestionStreamResponse < Struct.new(
+      :ingestion_stream_detail)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # @!attribute [rw] migration_id
     #   The unique identifier of the migration job to retrieve.
     #   @return [String]
@@ -6383,6 +6641,510 @@ module Aws::OpenSearchService
     class InboundConnectionStatus < Struct.new(
       :status_code,
       :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # An issue that affects an ingestion job or ingestion stream. An issue
+    # is either a reason that the ingestion reached a terminal failure state
+    # or an active alert about an operational problem.
+    #
+    # @!attribute [rw] code
+    #   The code that identifies the issue.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   A description of the issue.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionIssue AWS API Documentation
+    #
+    class IngestionIssue < Struct.new(
+      :code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Details about an ingestion job.
+    #
+    # @!attribute [rw] ingestion_job_id
+    #   The unique identifier of the ingestion job.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the ingestion job.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_arn
+    #   The Amazon Resource Name (ARN) of the domain that the ingestion job
+    #   belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_name
+    #   The name of the domain that the ingestion job belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_job_name
+    #   The name of the ingestion job.
+    #   @return [String]
+    #
+    # @!attribute [rw] index_name
+    #   The name of the index that documents are ingested into.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_index_name
+    #   The name of the index where documents that fail to be ingested are
+    #   recorded.
+    #   @return [String]
+    #
+    # @!attribute [rw] source
+    #   The Amazon S3 source that the ingestion job ingests data from.
+    #   @return [Types::IngestionJobSource]
+    #
+    # @!attribute [rw] status
+    #   The current lifecycle status of the ingestion job can be one of the
+    #   following values:
+    #
+    #   * `CREATING` - The ingestion job is being created.
+    #
+    #   * `ACTIVE` - The ingestion job is running.
+    #
+    #   * `COMPLETED` - The ingestion job finished processing the source.
+    #
+    #   * `CANCELLING` - The ingestion job is being cancelled.
+    #
+    #   * `CANCELLED` - The ingestion job was cancelled.
+    #
+    #   * `FAILED` - The ingestion job stopped because of an error. For
+    #     details, see `FailureReasons`.
+    #
+    #   * `CREATE_FAILED` - The ingestion job could not be created.
+    #
+    #   * `CANCEL_FAILED` - The ingestion job could not be cancelled.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the ingestion job was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the ingestion job was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] state
+    #   The current processing state of the ingestion job can be one of the
+    #   following values:
+    #
+    #   * `STARTING` - The ingestion job is preparing to process the source.
+    #
+    #   * `SCANNING` - The ingestion job is listing objects in the Amazon S3
+    #     source.
+    #
+    #   * `INGESTION_IN_PROGRESS` - The ingestion job is indexing documents.
+    #
+    #   * `INGESTION_COMPLETE` - The ingestion job finished indexing all
+    #     discovered objects.
+    #
+    #   * `STOPPED` - Processing stopped, for example because the job was
+    #     cancelled.
+    #
+    #   * `FAILED` - Processing stopped because of an error.
+    #   @return [String]
+    #
+    # @!attribute [rw] statistics
+    #   Processing statistics for the ingestion job, such as the number of
+    #   Amazon S3 objects discovered, ingested, and failed.
+    #   @return [Types::IngestionStatistics]
+    #
+    # @!attribute [rw] failure_reasons
+    #   The reasons that the ingestion job reached a terminal failure state,
+    #   if applicable.
+    #   @return [Array<Types::IngestionIssue>]
+    #
+    # @!attribute [rw] active_alerts
+    #   Active alerts about operational issues that currently affect the
+    #   ingestion job. Alerts are cleared when the issue is resolved.
+    #   @return [Array<Types::IngestionIssue>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionJobDetail AWS API Documentation
+    #
+    class IngestionJobDetail < Struct.new(
+      :ingestion_job_id,
+      :arn,
+      :domain_arn,
+      :domain_name,
+      :ingestion_job_name,
+      :index_name,
+      :failure_index_name,
+      :source,
+      :status,
+      :created_at,
+      :updated_at,
+      :state,
+      :statistics,
+      :failure_reasons,
+      :active_alerts)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The Amazon S3 source configuration for an ingestion job.
+    #
+    # @!attribute [rw] bucket
+    #   The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to
+    #   ingest data from.
+    #   @return [String]
+    #
+    # @!attribute [rw] bucket_owner_account_id
+    #   The Amazon Web Services account ID that owns the Amazon S3 bucket.
+    #   @return [String]
+    #
+    # @!attribute [rw] key_prefix
+    #   A key prefix that limits ingestion to objects in the Amazon S3
+    #   bucket whose keys begin with the prefix.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionJobS3Source AWS API Documentation
+    #
+    class IngestionJobS3Source < Struct.new(
+      :bucket,
+      :bucket_owner_account_id,
+      :key_prefix)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The source that an ingestion job ingests data from.
+    #
+    # @!attribute [rw] s3
+    #   The Amazon S3 source configuration for the ingestion job.
+    #   @return [Types::IngestionJobS3Source]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionJobSource AWS API Documentation
+    #
+    class IngestionJobSource < Struct.new(
+      :s3)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about an ingestion job.
+    #
+    # @!attribute [rw] ingestion_job_id
+    #   The unique identifier of the ingestion job.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the ingestion job.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_job_name
+    #   The name of the ingestion job.
+    #   @return [String]
+    #
+    # @!attribute [rw] index_name
+    #   The name of the index that documents are ingested into.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The current lifecycle status of the ingestion job.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the ingestion job was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the ingestion job was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionJobSummary AWS API Documentation
+    #
+    class IngestionJobSummary < Struct.new(
+      :ingestion_job_id,
+      :arn,
+      :ingestion_job_name,
+      :index_name,
+      :status,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Processing statistics for the Amazon S3 objects in an ingestion
+    # source.
+    #
+    # @!attribute [rw] objects_discovered
+    #   The number of Amazon S3 objects discovered for ingestion.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] objects_ingested
+    #   The number of Amazon S3 objects successfully ingested.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] objects_failed
+    #   The number of Amazon S3 objects that failed to be ingested.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionS3Statistics AWS API Documentation
+    #
+    class IngestionS3Statistics < Struct.new(
+      :objects_discovered,
+      :objects_ingested,
+      :objects_failed)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Processing statistics for an ingestion job or ingestion stream.
+    #
+    # @!attribute [rw] s3
+    #   Processing statistics for the Amazon S3 source.
+    #   @return [Types::IngestionS3Statistics]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionStatistics AWS API Documentation
+    #
+    class IngestionStatistics < Struct.new(
+      :s3)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration for an Amazon S3 bucket that an ingestion stream
+    # ingests data from.
+    #
+    # @!attribute [rw] bucket
+    #   The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to
+    #   ingest data from.
+    #   @return [String]
+    #
+    # @!attribute [rw] bucket_owner_account_id
+    #   The Amazon Web Services account ID that owns the Amazon S3 bucket.
+    #   If omitted, the bucket is assumed to be owned by the same account as
+    #   the one in `SqsArn`. For cross-account buckets, you must set this
+    #   value to the account ID of the bucket owner.
+    #   @return [String]
+    #
+    # @!attribute [rw] initial_scan
+    #   Specifies whether to perform a one-time scan of the objects that
+    #   already exist in the bucket before the stream begins processing
+    #   Amazon S3 event notifications. If `DISABLED`, only new objects are
+    #   ingested.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionStreamBucketConfig AWS API Documentation
+    #
+    class IngestionStreamBucketConfig < Struct.new(
+      :bucket,
+      :bucket_owner_account_id,
+      :initial_scan)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Details about an ingestion stream.
+    #
+    # @!attribute [rw] ingestion_stream_id
+    #   The unique identifier of the ingestion stream.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the ingestion stream.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_arn
+    #   The Amazon Resource Name (ARN) of the domain that the ingestion
+    #   stream belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_name
+    #   The name of the domain that the ingestion stream belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_stream_name
+    #   The name of the ingestion stream.
+    #   @return [String]
+    #
+    # @!attribute [rw] index_name
+    #   The name of the index that documents are ingested into.
+    #   @return [String]
+    #
+    # @!attribute [rw] failure_index_name
+    #   The name of the index where documents that fail to be ingested are
+    #   recorded.
+    #   @return [String]
+    #
+    # @!attribute [rw] source
+    #   The Amazon S3 source that the ingestion stream ingests data from.
+    #   @return [Types::IngestionStreamSource]
+    #
+    # @!attribute [rw] role_arn
+    #   The Amazon Resource Name (ARN) of the IAM role that OpenSearch
+    #   Service assumes to read data from the source.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The current lifecycle status of the ingestion stream can be one of
+    #   the following values:
+    #
+    #   * `CREATING` - The ingestion stream is being created.
+    #
+    #   * `ACTIVE` - The ingestion stream is running.
+    #
+    #   * `DELETING` - The ingestion stream is being deleted.
+    #
+    #   * `DELETED` - The ingestion stream was deleted.
+    #
+    #   * `CREATE_FAILED` - The ingestion stream could not be created.
+    #
+    #   * `DELETE_FAILED` - The ingestion stream could not be deleted.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the ingestion stream was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the ingestion stream was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] state
+    #   The current processing state of the ingestion stream can be one of
+    #   the following values:
+    #
+    #   * `STARTING` - The ingestion stream is preparing to process the
+    #     source.
+    #
+    #   * `SCANNING` - The ingestion stream is scanning existing objects in
+    #     a bucket that has `InitialScan` enabled.
+    #
+    #   * `INGESTION_IN_PROGRESS` - The ingestion stream is indexing
+    #     documents.
+    #
+    #   * `INGESTION_COMPLETE` - The ingestion stream finished indexing all
+    #     objects received so far.
+    #
+    #   * `STOPPED` - Processing stopped, for example because the stream was
+    #     deleted.
+    #
+    #   * `FAILED` - Processing stopped because of an error.
+    #   @return [String]
+    #
+    # @!attribute [rw] statistics
+    #   Processing statistics for the ingestion stream, such as the number
+    #   of Amazon S3 objects discovered, ingested, and failed.
+    #   @return [Types::IngestionStatistics]
+    #
+    # @!attribute [rw] failure_reasons
+    #   The reasons that the ingestion stream reached a terminal failure
+    #   state, if applicable.
+    #   @return [Array<Types::IngestionIssue>]
+    #
+    # @!attribute [rw] active_alerts
+    #   Active alerts about operational issues that currently affect the
+    #   ingestion stream. Alerts are cleared when the issue is resolved.
+    #   @return [Array<Types::IngestionIssue>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionStreamDetail AWS API Documentation
+    #
+    class IngestionStreamDetail < Struct.new(
+      :ingestion_stream_id,
+      :arn,
+      :domain_arn,
+      :domain_name,
+      :ingestion_stream_name,
+      :index_name,
+      :failure_index_name,
+      :source,
+      :role_arn,
+      :status,
+      :created_at,
+      :updated_at,
+      :state,
+      :statistics,
+      :failure_reasons,
+      :active_alerts)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The Amazon S3 source configuration for an ingestion stream.
+    #
+    # @!attribute [rw] sqs_arn
+    #   The Amazon Resource Name (ARN) of the Amazon SQS queue that receives
+    #   Amazon S3 event notifications for the source buckets.
+    #   @return [String]
+    #
+    # @!attribute [rw] buckets
+    #   The configuration for each Amazon S3 bucket that the ingestion
+    #   stream ingests data from. You can specify up to 5 buckets.
+    #   @return [Array<Types::IngestionStreamBucketConfig>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionStreamS3Source AWS API Documentation
+    #
+    class IngestionStreamS3Source < Struct.new(
+      :sqs_arn,
+      :buckets)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The source that an ingestion stream ingests data from.
+    #
+    # @!attribute [rw] s3
+    #   The Amazon S3 source configuration for the ingestion stream.
+    #   @return [Types::IngestionStreamS3Source]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionStreamSource AWS API Documentation
+    #
+    class IngestionStreamSource < Struct.new(
+      :s3)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about an ingestion stream.
+    #
+    # @!attribute [rw] ingestion_stream_id
+    #   The unique identifier of the ingestion stream.
+    #   @return [String]
+    #
+    # @!attribute [rw] arn
+    #   The Amazon Resource Name (ARN) of the ingestion stream.
+    #   @return [String]
+    #
+    # @!attribute [rw] ingestion_stream_name
+    #   The name of the ingestion stream.
+    #   @return [String]
+    #
+    # @!attribute [rw] index_name
+    #   The name of the index that documents are ingested into.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The current lifecycle status of the ingestion stream.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time when the ingestion stream was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time when the ingestion stream was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/IngestionStreamSummary AWS API Documentation
+    #
+    class IngestionStreamSummary < Struct.new(
+      :ingestion_stream_id,
+      :arn,
+      :ingestion_stream_name,
+      :index_name,
+      :status,
+      :created_at,
+      :updated_at)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -7108,6 +7870,100 @@ module Aws::OpenSearchService
     #
     class ListDomainsForPackageResponse < Struct.new(
       :domain_package_details_list,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The name of the domain to list ingestion jobs for.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return. Valid values are 1 to 100.
+    #   If you don't specify a value, the default is 100. You can use
+    #   `nextToken` to get the next page of results.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If your initial `ListIngestionJobs` operation returns a `nextToken`,
+    #   you can include the returned `nextToken` in subsequent
+    #   `ListIngestionJobs` operations, which returns results in the next
+    #   page.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/ListIngestionJobsRequest AWS API Documentation
+    #
+    class ListIngestionJobsRequest < Struct.new(
+      :domain_name,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] ingestion_job_summaries
+    #   Summary information about each ingestion job.
+    #   @return [Array<Types::IngestionJobSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   When `nextToken` is returned, there are more results available. The
+    #   value of `nextToken` is a unique pagination token for each page.
+    #   Make the call again using the returned token to retrieve the next
+    #   page.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/ListIngestionJobsResponse AWS API Documentation
+    #
+    class ListIngestionJobsResponse < Struct.new(
+      :ingestion_job_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] domain_name
+    #   The name of the domain to list ingestion streams for.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return. Valid values are 1 to 100.
+    #   If you don't specify a value, the default is 100. You can use
+    #   `nextToken` to get the next page of results.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   If your initial `ListIngestionStreams` operation returns a
+    #   `nextToken`, you can include the returned `nextToken` in subsequent
+    #   `ListIngestionStreams` operations, which returns results in the next
+    #   page.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/ListIngestionStreamsRequest AWS API Documentation
+    #
+    class ListIngestionStreamsRequest < Struct.new(
+      :domain_name,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # @!attribute [rw] ingestion_stream_summaries
+    #   Summary information about each ingestion stream.
+    #   @return [Array<Types::IngestionStreamSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   When `nextToken` is returned, there are more results available. The
+    #   value of `nextToken` is a unique pagination token for each page.
+    #   Make the call again using the returned token to retrieve the next
+    #   page.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/opensearch-2021-01-01/ListIngestionStreamsResponse AWS API Documentation
+    #
+    class ListIngestionStreamsResponse < Struct.new(
+      :ingestion_stream_summaries,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
