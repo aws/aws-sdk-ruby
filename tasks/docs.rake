@@ -44,5 +44,7 @@ desc 'Builds the API documentation for the AWS SDK for Ruby.'
 task 'docs' => %w[docs:clobber docs:set-env] do
   require 'yard'
 
-  YARD::CLI::Yardoc.new.run
+  # --no-stats skips a ~2 minute statistics table printed at the end.
+  # Set DOCS_WORKERS=<n> to write pages with n processes.
+  YARD::CLI::Yardoc.new.run('--no-stats')
 end

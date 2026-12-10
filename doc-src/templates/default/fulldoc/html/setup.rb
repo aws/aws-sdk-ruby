@@ -1,3 +1,42 @@
+require File.expand_path('../../../../../parallel_docs', __FILE__)
+
+# With DOCS_WORKERS > 1, upstream init still runs (via super) and writes the
+# shared pages, but its per-object serialize calls are collected instead of
+# rendered. The collected pages are then written by forked workers.
+def init
+  return super unless AwsDocs::Parallel.enabled?
+
+  @aws_deferred = []
+  super
+  objects = @aws_deferred
+  @aws_deferred = nil
+  return if objects.empty?
+
+  AwsDocs::Parallel.each_in_workers(objects) { |object| aws_serialize_logging_errors(object) }
+  serializer = options.serializer
+  return unless serializer.respond_to?(:basepath)
+
+  AwsDocs::Parallel.verify!(serializer.basepath, objects.map { |o| serializer.serialized_path(o) })
+end
+
+# Upstream calls serialize(object) once per code object. Strings such as
+# '_index.html' are shared pages and are still written right away.
+def serialize(object)
+  return @aws_deferred << object if @aws_deferred && object.is_a?(CodeObjects::Base)
+
+  super
+end
+
+# Same error handling as upstream's loop: log the failure and keep going.
+def aws_serialize_logging_errors(object)
+  serialize(object)
+  true
+rescue StandardError => e
+  log.error "Exception occurred while generating '#{options.serializer.serialized_path(object)}'"
+  log.backtrace(e)
+  false
+end
+
 def class_list(root = Registry.root, tree = TreeContext.new)
   out = String.new('')
   children = run_verifier(root.children)
