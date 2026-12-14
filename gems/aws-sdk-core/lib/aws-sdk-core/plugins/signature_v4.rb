@@ -136,9 +136,21 @@ module Aws
           # apply signature headers
           req.headers.update(signature.headers)
 
+          # Record the signing credentials so the retry layer can invalidate
+          # them on an auth failure and only if they still match
+          context[:signing_credentials] = signing_credentials(signature)
+
           # add request metadata with signature components for debugging
           context[:canonical_request] = signature.canonical_request
           context[:string_to_sign] = signature.string_to_sign
+        end
+
+        def signing_credentials(signature)
+          authorization = signature.headers['authorization']
+          return unless authorization
+
+          match = authorization.match(%r{Credential=([^/]+)/})
+          Credentials.new(match[1], nil, nil) if match
         end
 
         # Clock skew correction is on unless disabled by the option or the correct_clock_skew fallback.
