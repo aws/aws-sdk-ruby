@@ -24,16 +24,8 @@ module BuildTools
         end
 
         def pre_process(model)
-          endpoint_tests = model.dig('shapes', 'com.amazonaws.s3#AmazonS3', 'traits', 'smithy.rules#endpointTests')
-          return model unless endpoint_tests
-
-          test_cases = endpoint_tests['testCases']
-          # TODO: remove the following once S3 express has been implemented
-          test_cases.reject! do |test_case|
-            auth_schemes = test_case.dig('expect', 'endpoint', 'properties', 'authSchemes')
-            auth_schemes&.first&.dig('name') == 'sigv4-s3express'
-          end
-
+          remove_bucket_from_uris(model)
+          remove_s3_express_endpoint_tests(model)
           model
         end
 
@@ -97,6 +89,34 @@ module BuildTools
             Aws::S3::Plugins::IADRegionalEndpoint => { require_path: 'aws-sdk-s3/plugins/iad_regional_endpoint' },
             Aws::S3::Plugins::CustomPaginators => { require_path: 'aws-sdk-s3/plugins/custom_paginators' }
           }
+        end
+
+        private
+
+        # Endpoint rules place the bucket in the host (virtual-hosted style,
+        # access points, Multi-Region Access Points) or in the endpoint path
+        # (path style). Remove it from each operation's URI so that it is not
+        # serialized a second time.
+        def remove_bucket_from_uris(model)
+          model.fetch('shapes', {}).each_value do |shape|
+            next unless shape['type'] == 'operation'
+
+            http = shape.dig('traits', 'smithy.api#http')
+            next unless http && http['uri']
+
+            http['uri'] = http['uri'].gsub('/{Bucket}', '/').gsub('//', '/')
+          end
+        end
+
+        # TODO: remove the following once S3 express has been implemented
+        def remove_s3_express_endpoint_tests(model)
+          endpoint_tests = model.dig('shapes', 'com.amazonaws.s3#AmazonS3', 'traits', 'smithy.rules#endpointTests')
+          return unless endpoint_tests
+
+          endpoint_tests['testCases'].reject! do |test_case|
+            auth_schemes = test_case.dig('expect', 'endpoint', 'properties', 'authSchemes')
+            auth_schemes&.first&.dig('name') == 'sigv4-s3express'
+          end
         end
       end
     end

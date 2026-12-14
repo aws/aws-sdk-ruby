@@ -30,6 +30,12 @@ module Aws
           expect(url).to start_with('https://sts.amazonaws.com/?')
         end
 
+        it 'signs with the signing region from the endpoint rules' do
+          options[:sts_regional_endpoints] = 'legacy'
+          url = presigner.get_caller_identity(headers: headers)
+          expect(url).to match(/X-Amz-Credential=akid%2F\d{8}%2Fus-east-1%2Fsts%2Faws4_request/)
+        end
+
         it 'can presign with the fips endpoint' do
           options[:use_fips_endpoint] = true
           url = presigner.get_caller_identity(headers: headers)
