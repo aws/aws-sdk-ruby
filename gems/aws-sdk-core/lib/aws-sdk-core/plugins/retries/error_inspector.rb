@@ -6,17 +6,7 @@ module Aws
       # @api private
       # This class will be obsolete when APIs contain modeled exceptions
       class ErrorInspector
-        # Target-service authentication failures that indicate the cached
-        # credentials are no longer valid.
-        INVALIDATING_AUTH_ERRORS = Set.new(
-          %w[
-            ExpiredToken
-            ExpiredTokenException
-          ]
-        )
-
-        # Error codes that indicate cached credentials were rejected or have
-        # expired.
+        # Error codes that indicate cached credentials were rejected or have expired
         REFRESHING_AUTH_ERRORS = Set.new(
           %w[
             InvalidClientTokenId
@@ -82,10 +72,6 @@ module Aws
           @error = error
           @name = extract_name(@error)
           @http_status_code = http_status_code
-        end
-
-        def invalidating_auth_error?
-          INVALIDATING_AUTH_ERRORS.include?(@name)
         end
 
         def refreshing_auth_error?
