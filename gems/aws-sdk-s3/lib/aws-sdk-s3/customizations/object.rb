@@ -148,12 +148,26 @@ module Aws
       # Copies and deletes the current object. The object will only be deleted
       # if the copy operation succeeds.
       #
+      # The target must be a different object. A target with the same bucket
+      # name and key as this object raises `ArgumentError` before any request
+      # is made, because the copy would succeed onto the same object and the
+      # delete would then remove the only copy. Buckets and keys are compared
+      # by name, so a target that names this object's bucket through an access
+      # point ARN or alias is not detected.
+      #
       # @param (see Object#copy_to)
       # @option (see Object#copy_to)
       # @return [void]
+      # @raise [ArgumentError] when the target is this object.
       # @see Object#copy_to
       # @see Object#delete
       def move_to(target, options = {})
+        target_bucket, target_key = ObjectCopier.copy_target(target)
+        if target_bucket == bucket_name && target_key == key
+          raise ArgumentError, "cannot move #{bucket_name}/#{key} onto itself; " \
+                               'the target must be a different bucket or key'
+        end
+
         copy_to(target, options)
         delete
       end

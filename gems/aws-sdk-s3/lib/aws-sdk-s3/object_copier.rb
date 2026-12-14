@@ -10,6 +10,17 @@ module Aws
         @options = options.merge(client: @object.client)
       end
 
+      # @api private
+      def self.copy_target(target)
+        case target
+        when String then target.match(%r{([^/]+?)/(.+)})[1, 2]
+        when Hash then target.values_at(:bucket, :key)
+        when S3::Object then [target.bucket_name, target.key]
+        else
+          raise ArgumentError, 'expected target to be an Aws::S3::Object, Hash, or String'
+        end
+      end
+
       def copy_from(source, options = {})
         copy_object(source, @object, merge_options(source, options))
       end
@@ -21,7 +32,7 @@ module Aws
       private
 
       def copy_object(source, target, options) # rubocop:disable Metrics/MethodLength
-        target_bucket, target_key = copy_target(target)
+        target_bucket, target_key = self.class.copy_target(target)
         options[:bucket] = target_bucket
         options[:key] = target_key
         options[:copy_source] = copy_source(source)
@@ -48,16 +59,6 @@ module Aws
           "#{source.bucket_name}/#{escape(source.object_key)}?versionId=#{source.id}"
         else
           raise ArgumentError, 'expected source to be an Aws::S3::Object, Hash, or String'
-        end
-      end
-
-      def copy_target(target)
-        case target
-        when String then target.match(%r{([^/]+?)/(.+)})[1, 2]
-        when Hash then target.values_at(:bucket, :key)
-        when S3::Object then [target.bucket_name, target.key]
-        else
-          raise ArgumentError, 'expected target to be an Aws::S3::Object, Hash, or String'
         end
       end
 
