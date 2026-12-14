@@ -528,15 +528,7 @@ module Aws::DSQL
     # dsql:UpdateClusterRecoveryConfiguration
     #
     # : With this permission, you can set the cluster's recovery period.
-    #   You need this permission in the following cases:
-    #
-    #   * You create an empty cluster and specify `recoveryPeriodInDays`.
-    #
-    #   * You create a cluster from a source and the new cluster's recovery
-    #     period isn't 0 (the default). The new cluster's recovery period
-    #     is the value that you specify. If you don't specify
-    #     `recoveryPeriodInDays`, the new cluster copies the source
-    #     cluster's recovery period.
+    #   You need this permission when you specify `recoveryPeriodInDays`.
     #
     #   Resources: `arn:aws:dsql:region:account-id:cluster/*`
     #
@@ -990,8 +982,8 @@ module Aws::DSQL
     # @option params [Boolean] :include_deleted
     #   Specifies whether to return a deleted cluster that you can still
     #   recover. If `true`, a deleted cluster is returned with the status
-    #   `DELETED` until its recovery window closes. If you omit this parameter
-    #   or specify `false`, a deleted cluster isn't found.
+    #   `DELETED` until its `recoverableUntil` time. If you omit this
+    #   parameter or specify `false`, a deleted cluster isn't found.
     #
     # @return [Types::GetClusterOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1207,9 +1199,9 @@ module Aws::DSQL
     #
     # @option params [Boolean] :include_deleted
     #   Specifies whether to include deleted clusters that you can still
-    #   recover. If `true`, the list includes deleted clusters whose recovery
-    #   window hasn't closed. If you omit this parameter or specify `false`,
-    #   deleted clusters aren't listed.
+    #   recover. If `true`, the list includes deleted clusters whose
+    #   `recoverableUntil` time hasn't passed. If you omit this parameter or
+    #   specify `false`, deleted clusters aren't listed.
     #
     # @return [Types::ListClustersOutput] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -1672,7 +1664,7 @@ module Aws::DSQL
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-dsql'
-      context[:gem_version] = '1.49.0'
+      context[:gem_version] = '1.50.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -2768,6 +2768,12 @@ module Aws::Route53
         o.output = Shapes::ShapeRef.new(shape: ListHostedZonesByVPCResponse)
         o.errors << Shapes::ShapeRef.new(shape: InvalidInput)
         o.errors << Shapes::ShapeRef.new(shape: InvalidPaginationToken)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_items",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
       end)
 
       api.add_operation(:list_query_logging_configs, Seahorse::Model::Operation.new.tap do |o|

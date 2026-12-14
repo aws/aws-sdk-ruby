@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.173.0 (2026-12-14)
+------------------
+
+* Feature - Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature.
+
 1.172.0 (2026-12-04)
 ------------------
 

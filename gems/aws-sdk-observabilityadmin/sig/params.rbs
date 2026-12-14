@@ -69,6 +69,18 @@ module Aws
       destination: Params::centralization_rule_destination
     }
 
+      type vpc_flow_log_parameters = {
+      log_format: ::String?,
+      traffic_type: ::String?,
+      max_aggregation_interval: ::Integer?,
+      tag_field_specifications: Array[
+        {
+          resource_type: ("network-interface" | "instance" | "auto-scaling-group"),
+          tag_keys: Array[::String]
+        }
+      ]?
+    }
+
       type cloudtrail_parameters = {
       advanced_event_selectors: Array[
         Params::advanced_event_selector
@@ -94,11 +106,7 @@ module Aws
       destination_type: ("cloud-watch-logs")?,
       destination_pattern: ::String?,
       retention_in_days: ::Integer?,
-      vpc_flow_log_parameters: {
-        log_format: ::String?,
-        traffic_type: ::String?,
-        max_aggregation_interval: ::Integer?
-      }?,
+      vpc_flow_log_parameters: Params::vpc_flow_log_parameters?,
       cloudtrail_parameters: Params::cloudtrail_parameters?,
       elb_load_balancer_logging_parameters: {
         output_format: ("plain" | "json")?,

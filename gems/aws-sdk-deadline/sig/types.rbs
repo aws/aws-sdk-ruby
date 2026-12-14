@@ -1743,6 +1743,7 @@ module Aws::Deadline
       attr_accessor host_name: ::String
       attr_accessor ec2_instance_arn: ::String
       attr_accessor ec2_instance_type: ::String
+      attr_accessor region: ::String
       SENSITIVE: []
     end
 
@@ -1779,6 +1780,7 @@ module Aws::Deadline
     class JobAttachmentSettings
       attr_accessor s3_bucket_name: ::String
       attr_accessor root_prefix: ::String
+      attr_accessor multi_region_settings: Types::MultiRegionJobAttachmentSettings
       SENSITIVE: []
     end
 
@@ -2494,6 +2496,22 @@ module Aws::Deadline
       SENSITIVE: []
     end
 
+    class MultiRegionConfiguration
+      attr_accessor region_selection: Types::RegionSelectionConfiguration
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class RegionSelection < MultiRegionConfiguration
+      end
+      class Unknown < MultiRegionConfiguration
+      end
+    end
+
+    class MultiRegionJobAttachmentSettings
+      attr_accessor regions: ::Array[Types::RegionalJobAttachmentSetting]
+      SENSITIVE: []
+    end
+
     class ParameterFilterExpression
       attr_accessor name: ::String
       attr_accessor operator: ("EQUAL" | "NOT_EQUAL" | "GREATER_THAN_EQUAL_TO" | "GREATER_THAN" | "LESS_THAN_EQUAL_TO" | "LESS_THAN" | "ANY_EQUALS" | "ALL_NOT_EQUALS")
@@ -2602,6 +2620,23 @@ module Aws::Deadline
       attr_accessor created_by: ::String
       attr_accessor updated_at: ::Time
       attr_accessor updated_by: ::String
+      SENSITIVE: []
+    end
+
+    class RegionConfiguration
+      attr_accessor region: ::String
+      SENSITIVE: []
+    end
+
+    class RegionSelectionConfiguration
+      attr_accessor regions: ::Array[Types::RegionConfiguration]
+      SENSITIVE: []
+    end
+
+    class RegionalJobAttachmentSetting
+      attr_accessor region: ::String
+      attr_accessor s3_bucket_name: ::String
+      attr_accessor root_prefix: ::String
       SENSITIVE: []
     end
 
@@ -2810,6 +2845,7 @@ module Aws::Deadline
       attr_accessor storage_profile_id: ::String
       attr_accessor persistent_volume_configuration: Types::PersistentVolumeConfiguration
       attr_accessor auto_scaling_configuration: Types::ServiceManagedEc2AutoScalingConfiguration
+      attr_accessor multi_region_configuration: Types::MultiRegionConfiguration
       SENSITIVE: []
     end
 
@@ -2930,7 +2966,7 @@ module Aws::Deadline
       attr_accessor end_time: ::Time
       attr_accessor timezone: ::String
       attr_accessor period: ("HOURLY" | "DAILY" | "WEEKLY" | "MONTHLY")
-      attr_accessor group_by: ::Array[("QUEUE_ID" | "FLEET_ID" | "JOB_ID" | "USER_ID" | "USAGE_TYPE" | "INSTANCE_TYPE" | "LICENSE_PRODUCT")]
+      attr_accessor group_by: ::Array[("QUEUE_ID" | "FLEET_ID" | "JOB_ID" | "USER_ID" | "USAGE_TYPE" | "INSTANCE_TYPE" | "LICENSE_PRODUCT" | "REGION")]
       attr_accessor statistics: ::Array[("SUM" | "MIN" | "MAX" | "AVG")]
       SENSITIVE: []
     end
@@ -2954,6 +2990,7 @@ module Aws::Deadline
       attr_accessor runtime_in_seconds: Types::Stats
       attr_accessor aggregation_start_time: ::Time
       attr_accessor aggregation_end_time: ::Time
+      attr_accessor region: ::String
       SENSITIVE: []
     end
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.23.0 (2026-12-14)
+------------------
+
+* Feature - Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.
+
 1.22.0 (2026-12-08)
 ------------------
 

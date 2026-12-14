@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.50.0 (2026-12-14)
+------------------
+
+* Feature - Update the documentation of the point-in-time recover feature.
+
 1.49.0 (2026-12-10)
 ------------------
 

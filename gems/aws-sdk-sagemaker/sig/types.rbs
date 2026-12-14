@@ -3209,6 +3209,7 @@ module Aws::SageMaker
       attr_accessor serverless_job_config: Types::ServerlessJobConfig
       attr_accessor mlflow_config: Types::MlflowConfig
       attr_accessor model_package_config: Types::ModelPackageConfig
+      attr_accessor detailed_observability_config: Types::DetailedObservabilityConfig
       SENSITIVE: []
     end
 
@@ -3491,6 +3492,11 @@ module Aws::SageMaker
 
     class DatasetSource
       attr_accessor dataset_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DcgmMetrics
+      attr_accessor metric_level: ("DISABLED" | "BASIC" | "ADVANCED")
       SENSITIVE: []
     end
 
@@ -5746,6 +5752,7 @@ module Aws::SageMaker
       attr_accessor mlflow_details: Types::MlflowDetails
       attr_accessor progress_info: Types::TrainingProgressInfo
       attr_accessor output_model_package_arn: ::String
+      attr_accessor detailed_observability_config: Types::DetailedObservabilityConfig
       SENSITIVE: []
     end
 
@@ -5945,6 +5952,14 @@ module Aws::SageMaker
       attr_accessor attach_time: ::Time
       attr_accessor status: ("attaching" | "attached" | "detaching" | "detached" | "busy")
       attr_accessor device_name: ::String
+      SENSITIVE: []
+    end
+
+    class DetailedObservabilityConfig
+      attr_accessor dcgm_metrics: Types::DcgmMetrics
+      attr_accessor host_metrics: Types::HostMetrics
+      attr_accessor nccl_metrics: Types::NcclMetrics
+      attr_accessor network_metrics: Types::NetworkMetrics
       SENSITIVE: []
     end
 
@@ -6958,6 +6973,11 @@ module Aws::SageMaker
 
     class HolidayConfigAttributes
       attr_accessor country_code: ::String
+      SENSITIVE: []
+    end
+
+    class HostMetrics
+      attr_accessor metric_level: ("DISABLED" | "BASIC" | "ADVANCED")
       SENSITIVE: []
     end
 
@@ -10672,6 +10692,11 @@ module Aws::SageMaker
       SENSITIVE: []
     end
 
+    class NcclMetrics
+      attr_accessor metric_level: ("DISABLED" | "ENABLED")
+      SENSITIVE: []
+    end
+
     class NeoVpcConfig
       attr_accessor security_group_ids: ::Array[::String]
       attr_accessor subnets: ::Array[::String]
@@ -10688,6 +10713,11 @@ module Aws::SageMaker
       attr_accessor enable_inter_container_traffic_encryption: bool
       attr_accessor enable_network_isolation: bool
       attr_accessor vpc_config: Types::VpcConfig
+      SENSITIVE: []
+    end
+
+    class NetworkMetrics
+      attr_accessor metric_level: ("DISABLED" | "ENABLED")
       SENSITIVE: []
     end
 

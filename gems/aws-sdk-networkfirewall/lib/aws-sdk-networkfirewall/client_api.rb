@@ -70,7 +70,12 @@ module Aws::NetworkFirewall
     ContainerAssociationSummary = Shapes::StructureShape.new(name: 'ContainerAssociationSummary')
     ContainerAssociations = Shapes::ListShape.new(name: 'ContainerAssociations')
     ContainerAttribute = Shapes::StructureShape.new(name: 'ContainerAttribute')
+    ContainerAttributeFilterGroup = Shapes::StructureShape.new(name: 'ContainerAttributeFilterGroup')
+    ContainerAttributeFilterGroups = Shapes::ListShape.new(name: 'ContainerAttributeFilterGroups')
     ContainerAttributeKey = Shapes::StringShape.new(name: 'ContainerAttributeKey')
+    ContainerAttributeNegated = Shapes::BooleanShape.new(name: 'ContainerAttributeNegated')
+    ContainerAttributePredicate = Shapes::StructureShape.new(name: 'ContainerAttributePredicate')
+    ContainerAttributePredicates = Shapes::ListShape.new(name: 'ContainerAttributePredicates')
     ContainerAttributeValue = Shapes::StringShape.new(name: 'ContainerAttributeValue')
     ContainerAttributes = Shapes::ListShape.new(name: 'ContainerAttributes')
     ContainerMonitoringConfiguration = Shapes::StructureShape.new(name: 'ContainerMonitoringConfiguration')
@@ -644,10 +649,23 @@ module Aws::NetworkFirewall
     ContainerAttribute.add_member(:value, Shapes::ShapeRef.new(shape: ContainerAttributeValue, required: true, location_name: "Value"))
     ContainerAttribute.struct_class = Types::ContainerAttribute
 
+    ContainerAttributeFilterGroup.add_member(:attribute_filters, Shapes::ShapeRef.new(shape: ContainerAttributePredicates, location_name: "AttributeFilters"))
+    ContainerAttributeFilterGroup.struct_class = Types::ContainerAttributeFilterGroup
+
+    ContainerAttributeFilterGroups.member = Shapes::ShapeRef.new(shape: ContainerAttributeFilterGroup)
+
+    ContainerAttributePredicate.add_member(:key, Shapes::ShapeRef.new(shape: ContainerAttributeKey, required: true, location_name: "Key"))
+    ContainerAttributePredicate.add_member(:value, Shapes::ShapeRef.new(shape: ContainerAttributeValue, required: true, location_name: "Value"))
+    ContainerAttributePredicate.add_member(:negated, Shapes::ShapeRef.new(shape: ContainerAttributeNegated, location_name: "Negated"))
+    ContainerAttributePredicate.struct_class = Types::ContainerAttributePredicate
+
+    ContainerAttributePredicates.member = Shapes::ShapeRef.new(shape: ContainerAttributePredicate)
+
     ContainerAttributes.member = Shapes::ShapeRef.new(shape: ContainerAttribute)
 
     ContainerMonitoringConfiguration.add_member(:cluster_arn, Shapes::ShapeRef.new(shape: ResourceArn, required: true, location_name: "ClusterArn"))
     ContainerMonitoringConfiguration.add_member(:attribute_filters, Shapes::ShapeRef.new(shape: ContainerAttributes, location_name: "AttributeFilters"))
+    ContainerMonitoringConfiguration.add_member(:attribute_filter_groups, Shapes::ShapeRef.new(shape: ContainerAttributeFilterGroups, location_name: "AttributeFilterGroups"))
     ContainerMonitoringConfiguration.struct_class = Types::ContainerMonitoringConfiguration
 
     ContainerMonitoringConfigurations.member = Shapes::ShapeRef.new(shape: ContainerMonitoringConfiguration)

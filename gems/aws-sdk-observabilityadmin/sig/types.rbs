@@ -1370,6 +1370,13 @@ module Aws::ObservabilityAdmin
       attr_accessor log_format: ::String
       attr_accessor traffic_type: ::String
       attr_accessor max_aggregation_interval: ::Integer
+      attr_accessor tag_field_specifications: ::Array[Types::VPCFlowLogTagFieldSpecification]
+      SENSITIVE: []
+    end
+
+    class VPCFlowLogTagFieldSpecification
+      attr_accessor resource_type: ("network-interface" | "instance" | "auto-scaling-group")
+      attr_accessor tag_keys: ::Array[::String]
       SENSITIVE: []
     end
 

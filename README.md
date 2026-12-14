@@ -463,7 +463,6 @@ RubyGems.org page under "LINKS" section.
 | AWS Payments                                          | Aws::Payments                            | aws-sdk-payments                            | 2026-09-23  |
 | AWS Performance Insights                              | Aws::PI                                  | aws-sdk-pi                                  | 2018-02-27  |
 | AWS Price List Service                                | Aws::Pricing                             | aws-sdk-pricing                             | 2017-10-15  |
-| AWS Proton                                            | Aws::Proton                              | aws-sdk-proton                              | 2020-07-20  |
 | AWS RDS DataService                                   | Aws::RDSDataService                      | aws-sdk-rdsdataservice                      | 2018-08-01  |
 | AWS Resilience Hub                                    | Aws::ResilienceHub                       | aws-sdk-resiliencehub                       | 2020-04-30  |
 | AWS Resilience Hub V2                                 | Aws::Resiliencehubv2                     | aws-sdk-resiliencehubv2                     | 2026-02-17  |
@@ -633,7 +632,6 @@ RubyGems.org page under "LINKS" section.
 | Amazon Location Service Maps V2                       | Aws::GeoMaps                             | aws-sdk-geomaps                             | 2020-11-19  |
 | Amazon Location Service Places V2                     | Aws::GeoPlaces                           | aws-sdk-geoplaces                           | 2020-11-19  |
 | Amazon Location Service Routes V2                     | Aws::GeoRoutes                           | aws-sdk-georoutes                           | 2020-11-19  |
-| Amazon Lookout for Equipment                          | Aws::LookoutEquipment                    | aws-sdk-lookoutequipment                    | 2020-12-15  |
 | Amazon Machine Learning                               | Aws::MachineLearning                     | aws-sdk-machinelearning                     | 2014-12-12  |
 | Amazon Macie 2                                        | Aws::Macie2                              | aws-sdk-macie2                              | 2020-01-01  |
 | Amazon Managed Blockchain                             | Aws::ManagedBlockchain                   | aws-sdk-managedblockchain                   | 2018-09-24  |

@@ -167,6 +167,7 @@ module Aws
       def create_report: (
                            service_arn: ::String,
                            report_type: ("FAILURE_MODE" | "TESTING"),
+                           ?test_run_id: ::String,
                            ?client_token: ::String
                          ) -> _CreateReportResponseSuccess
                        | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateReportResponseSuccess
@@ -271,9 +272,55 @@ module Aws
                            }
                          ],
                          ?role_name: ::String,
-                         ?parameters: Hash[::String, Array[::String]]
+                         ?parameters: Hash[::String, Array[::String]],
+                         ?test_template_version: ::String
                        ) -> _CreateTestResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateTestResponseSuccess
+
+      interface _CreateTestTemplateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateTestTemplateResponse]
+        def test_template: () -> Types::TestTemplate
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#create_test_template-instance_method
+      def create_test_template: (
+                                  name: ::String,
+                                  description: ::String,
+                                  test_boundary: ("MULTI_REGION" | "AVAILABILITY_ZONE" | "REGION"),
+                                  evaluation_criteria: ("RTO" | "SUSTAINED_HEALTH"),
+                                  actions: Array[
+                                    {
+                                      action_name: ::String,
+                                      action_id: ::String,
+                                      parameters: Hash[::String, ::String]?,
+                                      start_after: Array[::String]?
+                                    }
+                                  ],
+                                  ?tags: Hash[::String, ::String],
+                                  ?sharing_enabled: bool,
+                                  ?client_token: ::String
+                                ) -> _CreateTestTemplateResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateTestTemplateResponseSuccess
+
+      interface _CreateTestTemplateVersionResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::CreateTestTemplateVersionResponse]
+        def test_template: () -> Types::TestTemplate
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#create_test_template_version-instance_method
+      def create_test_template_version: (
+                                          test_template_arn: ::String,
+                                          ?evaluation_criteria: ("RTO" | "SUSTAINED_HEALTH"),
+                                          ?actions: Array[
+                                            {
+                                              action_name: ::String,
+                                              action_id: ::String,
+                                              parameters: Hash[::String, ::String]?,
+                                              start_after: Array[::String]?
+                                            }
+                                          ],
+                                          ?version_description: ::String,
+                                          ?client_token: ::String
+                                        ) -> _CreateTestTemplateVersionResponseSuccess
+                                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateTestTemplateVersionResponseSuccess
 
       interface _CreateUserJourneyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::CreateUserJourneyResponse]
@@ -390,6 +437,16 @@ module Aws
                                  ]
                                ) -> _DeleteTestSourcesResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteTestSourcesResponseSuccess
+
+      interface _DeleteTestTemplateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::DeleteTestTemplateResponse]
+        def test_template_arn: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#delete_test_template-instance_method
+      def delete_test_template: (
+                                  test_template_arn: ::String
+                                ) -> _DeleteTestTemplateResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _DeleteTestTemplateResponseSuccess
 
       interface _DeleteUserJourneyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::DeleteUserJourneyResponse]
@@ -511,7 +568,8 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#get_test_template-instance_method
       def get_test_template: (
-                               test_template_arn: ::String
+                               test_template_arn: ::String,
+                               ?test_template_version: ::String
                              ) -> _GetTestTemplateResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _GetTestTemplateResponseSuccess
 
@@ -923,6 +981,19 @@ module Aws
                              ) -> _ListTestSourcesResponseSuccess
                            | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTestSourcesResponseSuccess
 
+      interface _ListTestTemplateVersionsResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::ListTestTemplateVersionsResponse]
+        def test_template_versions: () -> ::Array[Types::TestTemplateVersionSummary]
+        def next_token: () -> ::String
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#list_test_template_versions-instance_method
+      def list_test_template_versions: (
+                                         test_template_arn: ::String,
+                                         ?max_results: ::Integer,
+                                         ?next_token: ::String
+                                       ) -> _ListTestTemplateVersionsResponseSuccess
+                                     | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _ListTestTemplateVersionsResponseSuccess
+
       interface _ListTestTemplatesResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::ListTestTemplatesResponse]
         def test_templates: () -> ::Array[Types::TestTemplateSummary]
@@ -930,6 +1001,7 @@ module Aws
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#list_test_templates-instance_method
       def list_test_templates: (
+                                 ?source: ("AWS" | "SELF" | "CROSS_ACCOUNT"),
                                  ?max_results: ::Integer,
                                  ?next_token: ::String
                                ) -> _ListTestTemplatesResponseSuccess
@@ -1212,9 +1284,22 @@ module Aws
                            }
                          ],
                          ?role_name: ::String,
-                         ?parameters: Hash[::String, Array[::String]]
+                         ?parameters: Hash[::String, Array[::String]],
+                         ?test_template_version: ::String
                        ) -> _UpdateTestResponseSuccess
                      | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateTestResponseSuccess
+
+      interface _UpdateTestTemplateResponseSuccess
+        include ::Seahorse::Client::_ResponseSuccess[Types::UpdateTestTemplateResponse]
+        def test_template: () -> Types::TestTemplate
+      end
+      # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/Resiliencehubv2/Client.html#update_test_template-instance_method
+      def update_test_template: (
+                                  test_template_arn: ::String,
+                                  ?description: ::String,
+                                  ?sharing_enabled: bool
+                                ) -> _UpdateTestTemplateResponseSuccess
+                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _UpdateTestTemplateResponseSuccess
 
       interface _UpdateUserJourneyResponseSuccess
         include ::Seahorse::Client::_ResponseSuccess[Types::UpdateUserJourneyResponse]

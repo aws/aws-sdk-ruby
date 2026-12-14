@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.55.0 (2026-12-14)
+------------------
+
+* Feature - Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request.
+
 1.54.0 (2026-12-04)
 ------------------
 

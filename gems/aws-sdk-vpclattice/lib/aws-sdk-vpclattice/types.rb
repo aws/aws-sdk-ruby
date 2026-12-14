@@ -1257,6 +1257,15 @@ module Aws::VPCLattice
     #   that limit.
     #   @return [Integer]
     #
+    # @!attribute [rw] max_request_duration_seconds
+    #   The maximum amount of time, in seconds, that a request to the
+    #   service can take, including a streamed response, before VPC Lattice
+    #   ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If
+    #   you don't specify a value, the default is 900 seconds (15 minutes).
+    #   This setting applies to HTTP and HTTPS listeners and has no effect
+    #   on TLS passthrough listeners.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/vpc-lattice-2022-11-30/CreateServiceRequest AWS API Documentation
     #
     class CreateServiceRequest < Struct.new(
@@ -1266,7 +1275,8 @@ module Aws::VPCLattice
       :custom_domain_name,
       :certificate_arn,
       :auth_type,
-      :idle_timeout_seconds)
+      :idle_timeout_seconds,
+      :max_request_duration_seconds)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1305,6 +1315,11 @@ module Aws::VPCLattice
     #   before VPC Lattice closes it.
     #   @return [Integer]
     #
+    # @!attribute [rw] max_request_duration_seconds
+    #   The maximum amount of time, in seconds, that a request to the
+    #   service can take before VPC Lattice ends it.
+    #   @return [Integer]
+    #
     # @!attribute [rw] dns_entry
     #   The public DNS name of the service.
     #   @return [Types::DnsEntry]
@@ -1320,6 +1335,7 @@ module Aws::VPCLattice
       :status,
       :auth_type,
       :idle_timeout_seconds,
+      :max_request_duration_seconds,
       :dns_entry)
       SENSITIVE = []
       include Aws::Structure
@@ -3045,6 +3061,11 @@ module Aws::VPCLattice
     #   before VPC Lattice closes it.
     #   @return [Integer]
     #
+    # @!attribute [rw] max_request_duration_seconds
+    #   The maximum amount of time, in seconds, that a request to the
+    #   service can take before VPC Lattice ends it.
+    #   @return [Integer]
+    #
     # @!attribute [rw] failure_code
     #   The failure code.
     #   @return [String]
@@ -3067,6 +3088,7 @@ module Aws::VPCLattice
       :status,
       :auth_type,
       :idle_timeout_seconds,
+      :max_request_duration_seconds,
       :failure_code,
       :failure_message)
       SENSITIVE = []
@@ -6149,13 +6171,23 @@ module Aws::VPCLattice
     #   that limit.
     #   @return [Integer]
     #
+    # @!attribute [rw] max_request_duration_seconds
+    #   The maximum amount of time, in seconds, that a request to the
+    #   service can take, including a streamed response, before VPC Lattice
+    #   ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If
+    #   you don't specify a value, the default is 900 seconds (15 minutes).
+    #   This setting applies to HTTP and HTTPS listeners and has no effect
+    #   on TLS passthrough listeners.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/vpc-lattice-2022-11-30/UpdateServiceRequest AWS API Documentation
     #
     class UpdateServiceRequest < Struct.new(
       :service_identifier,
       :certificate_arn,
       :auth_type,
-      :idle_timeout_seconds)
+      :idle_timeout_seconds,
+      :max_request_duration_seconds)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -6189,6 +6221,11 @@ module Aws::VPCLattice
     #   before VPC Lattice closes it.
     #   @return [Integer]
     #
+    # @!attribute [rw] max_request_duration_seconds
+    #   The maximum amount of time, in seconds, that a request to the
+    #   service can take before VPC Lattice ends it.
+    #   @return [Integer]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/vpc-lattice-2022-11-30/UpdateServiceResponse AWS API Documentation
     #
     class UpdateServiceResponse < Struct.new(
@@ -6198,7 +6235,8 @@ module Aws::VPCLattice
       :custom_domain_name,
       :certificate_arn,
       :auth_type,
-      :idle_timeout_seconds)
+      :idle_timeout_seconds,
+      :max_request_duration_seconds)
       SENSITIVE = []
       include Aws::Structure
     end

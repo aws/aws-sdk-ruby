@@ -1714,9 +1714,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -2175,9 +2176,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -2447,9 +2449,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -3584,9 +3587,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -4153,9 +4157,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -5225,9 +5230,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -5670,7 +5676,7 @@ module Aws::CostExplorer
     end
 
     # Retrieves a list of your historical cost allocation tag backfill
-    # requests.
+    # requests, starting with the most recent request.
     #
     # @option params [String] :next_token
     #   The token to retrieve the next set of results. Amazon Web Services
@@ -5713,24 +5719,33 @@ module Aws::CostExplorer
       req.send_request(options)
     end
 
-    # Get a list of cost allocation tags. All inputs in the API are optional
-    # and serve as filters. By default, all cost allocation tags are
-    # returned.
+    # Lists cost allocation tags. All inputs in the API are optional and
+    # serve as filters. By default, the operation returns all cost
+    # allocation tags.
     #
     # @option params [String] :status
     #   The status of cost allocation tag keys that are returned for this
     #   request.
     #
     # @option params [Array<String>] :tag_keys
-    #   The list of cost allocation tag keys that are returned for this
-    #   request.
+    #   The request returns only the cost allocation tag keys in this list.
+    #   Each key must match exactly, including case and any prefix. List each
+    #   key only once. Otherwise, the request fails with a
+    #   `ValidationException`.
     #
     # @option params [String] :type
-    #   The type of `CostAllocationTag` object that are returned for this
-    #   request. The `AWSGenerated` type tags are tags that Amazon Web
-    #   Services defines and applies to support Amazon Web Services resources
-    #   for cost allocation purposes. The `UserDefined` type tags are tags
-    #   that you define, create, and apply to resources.
+    #   The request returns only `CostAllocationTag` objects of this type. The
+    #   tag type depends on the key:
+    #
+    #   AWSGenerated
+    #
+    #   : The key starts with `aws:`. Amazon Web Services defines and applies
+    #     these tags to supported Amazon Web Services resources for cost
+    #     allocation purposes.
+    #
+    #   UserDefined
+    #
+    #   : The key doesn't start with `aws:`.
     #
     # @option params [String] :next_token
     #   The token to retrieve the next set of results. Amazon Web Services
@@ -5796,7 +5811,8 @@ module Aws::CostExplorer
     #   results than the maximum page size.
     #
     # @option params [Integer] :max_results
-    #   The number of entries a paginated response contains.
+    #   The number of entries a paginated response contains. The default is
+    #   100. To get the next page of results, use `NextToken`.
     #
     # @option params [Array<String>] :supported_resource_types
     #   Filter cost category definitions that are supported by given resource
@@ -5873,7 +5889,8 @@ module Aws::CostExplorer
     #   results than the maximum page size.
     #
     # @option params [Integer] :max_results
-    #   The number of entries a paginated response contains.
+    #   The number of entries a paginated response contains. The default is
+    #   100. To get the next page of results, use `NextToken`.
     #
     # @return [Types::ListCostCategoryResourceAssociationsResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -6084,16 +6101,18 @@ module Aws::CostExplorer
       req.send_request(options)
     end
 
-    # Request a cost allocation tag backfill. This will backfill the
-    # activation status (either `active` or `inactive`) for all tag keys
-    # from `para:BackfillFrom` up to the time this request is made.
-    #
-    # You can request a backfill once every 24 hours.
+    # Backfills the activation status (either `active` or `inactive`) of all
+    # tag keys from `BackfillFrom` up to the time that you make this
+    # request, so that cost data for those months uses each tag key's
+    # current status. You can request a backfill once every 24 hours, and
+    # only when no other backfill is in progress. Otherwise, the request
+    # fails with a `BackfillLimitExceededException`.
     #
     # @option params [required, String] :backfill_from
-    #   The date you want the backfill to start from. The date can only be a
-    #   first day of the month (a billing start date). Dates can't precede
-    #   the previous twelve months, or in the future.
+    #   The date you want the backfill to start from. The date must be the
+    #   first day of a month at 00:00:00 UTC, for example
+    #   `2024-02-01T00:00:00Z`. You can choose the current month or any of the
+    #   previous 12 months. You can't choose a future month.
     #
     # @return [Types::StartCostAllocationTagBackfillResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -6442,8 +6461,16 @@ module Aws::CostExplorer
     # Updates status for cost allocation tags in bulk, with maximum batch
     # size of 20. If the tag status that's updated is the same as the
     # existing tag status, the request doesn't fail. Instead, it doesn't
-    # have any effect on the tag status (for example, activating the active
-    # tag).
+    # change the tag status (for example, activating the active tag). If
+    # some tag keys in the request don't exist, the operation updates the
+    # other tag keys and returns an entry in `Errors` for each missing key.
+    #
+    # If none of the tag keys exist, the request fails with a
+    # `ValidationException`. Check that the tag keys exist, then try again.
+    # If the update would take your account over its quota of active cost
+    # allocation tag keys, the request fails with a `ValidationException`.
+    # In that case, the request doesn't change the status of any tag key.
+    # You can't include the same tag key more than once in a request.
     #
     # @option params [required, Array<Types::CostAllocationTagStatusEntry>] :cost_allocation_tags_status
     #   The list of `CostAllocationTagStatusEntry` objects that are used to
@@ -6480,9 +6507,10 @@ module Aws::CostExplorer
       req.send_request(options)
     end
 
-    # Updates an existing cost category. Changes made to the cost category
-    # rules will be used to categorize the current month’s expenses and
-    # future expenses. This won’t change categorization for the previous
+    # Updates an existing cost category. Changes apply from
+    # `EffectiveStart`, or from the first day of the current month if you
+    # don't specify it. To apply changes to earlier months, set
+    # `EffectiveStart` to the first day of a month in the previous 12
     # months.
     #
     # @option params [required, String] :cost_category_arn
@@ -6616,7 +6644,7 @@ module Aws::CostExplorer
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-costexplorer'
-      context[:gem_version] = '1.172.0'
+      context[:gem_version] = '1.173.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

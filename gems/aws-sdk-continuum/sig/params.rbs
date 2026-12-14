@@ -37,6 +37,97 @@ module Aws
       }?
     }
 
+      type pentest_aws_resources = {
+      vpcs: Array[
+        {
+          vpc_arn: ::String,
+          security_group_arns: Array[::String],
+          subnet_arns: Array[::String]
+        }
+      ]?,
+      log_groups: Array[::String]?,
+      s3_buckets: Array[::String]?,
+      secret_arns: Array[::String]?,
+      lambda_function_arns: Array[::String]?,
+      iam_roles: Array[::String]?
+    }
+
+      type pentest_configuration_input = {
+      aws_resources: Params::pentest_aws_resources?,
+      target_domain_ids: Array[::String]?
+    }
+
+      type pentest_assets = {
+      endpoints: Array[
+        {
+          uri: ::String?
+        }
+      ]?,
+      actors: Array[
+        Params::pentest_actor
+      ]?,
+      documents: Array[
+        {
+          s3_location: ::String?
+        }
+      ]?,
+      source_code: Array[
+        {
+          s3_location: ::String?
+        }
+      ]?,
+      integrated_repositories: Array[
+        {
+          integration_id: ::String,
+          provider_resource_id: ::String,
+          branch: ::String?
+        }
+      ]?,
+      trusted_ca_certificates: Array[
+        {
+          source: {
+            inline_pem: ::String?,
+            s3_location: ::String?
+          }
+        }
+      ]?,
+      client_certificates: Array[
+        {
+          name: ::String,
+          secret_arn: ::String,
+          origins: Array[::String]
+        }
+      ]?
+    }
+
+      type pentest_actor = {
+      identifier: ::String?,
+      uris: Array[::String]?,
+      authentication: {
+        provider_type: ("SECRETS_MANAGER" | "AWS_LAMBDA" | "AWS_IAM_ROLE")?,
+        value: ::String?
+      }?,
+      description: ::String?,
+      enable_email_mfa: bool?,
+      mfa_forwarding_address: ::String?
+    }
+
+      type pentest_network_traffic_config = {
+      rules: Array[
+        {
+          effect: ("ALLOW" | "DENY")?,
+          pattern: ::String?,
+          network_traffic_rule_type: ("URL")?
+        }
+      ]?,
+      custom_headers: Array[
+        {
+          name: ::String?,
+          value: ::String?
+        }
+      ]?
+    }
+
       type supply_chain_policy = {
       name: ::String,
       description: ::String?,

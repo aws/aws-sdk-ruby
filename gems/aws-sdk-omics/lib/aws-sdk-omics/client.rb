@@ -3836,6 +3836,8 @@ module Aws::Omics
     #   * {Types::GetRunTaskResponse#failure_reason #failure_reason} => String
     #   * {Types::GetRunTaskResponse#image_details #image_details} => Types::ImageDetails
     #   * {Types::GetRunTaskResponse#uuid #uuid} => String
+    #   * {Types::GetRunTaskResponse#networking_mode #networking_mode} => String
+    #   * {Types::GetRunTaskResponse#configuration #configuration} => Types::ConfigurationDetails
     #
     # @example Request syntax with placeholder values
     #
@@ -3865,6 +3867,10 @@ module Aws::Omics
     #   resp.image_details.image_digest #=> String
     #   resp.image_details.source_image #=> String
     #   resp.uuid #=> String
+    #   resp.networking_mode #=> String, one of "RESTRICTED", "VPC"
+    #   resp.configuration.name #=> String
+    #   resp.configuration.arn #=> String
+    #   resp.configuration.uuid #=> String
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -7483,7 +7489,7 @@ module Aws::Omics
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-omics'
-      context[:gem_version] = '1.97.0'
+      context[:gem_version] = '1.98.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.424.0 (2026-12-14)
+------------------
+
+* Feature - Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch
+
 1.423.0 (2026-12-08)
 ------------------
 

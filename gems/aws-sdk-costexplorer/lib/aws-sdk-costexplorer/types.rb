@@ -421,8 +421,10 @@ module Aws::CostExplorer
       include Aws::Structure
     end
 
-    # A request to backfill is already in progress. Once the previous
-    # request is complete, you can create another request.
+    # The error that's returned when a backfill request is already in
+    # progress or was made less than 24 hours ago. Wait until the current
+    # request finishes and 24 hours have passed since your last request,
+    # then try again.
     #
     # @!attribute [rw] message
     #   @return [String]
@@ -517,11 +519,17 @@ module Aws::CostExplorer
     #   @return [String]
     #
     # @!attribute [rw] type
-    #   The type of cost allocation tag. You can use `AWSGenerated` or
-    #   `UserDefined` type tags. `AWSGenerated` type tags are tags that
-    #   Amazon Web Services defines and applies to support Amazon Web
-    #   Services resources for cost allocation purposes. `UserDefined` type
-    #   tags are tags that you define, create, and apply to resources.
+    #   The tag type depends on the key:
+    #
+    #   AWSGenerated
+    #
+    #   : The key starts with `aws:`. Amazon Web Services defines and
+    #     applies these tags to supported Amazon Web Services resources for
+    #     cost allocation purposes.
+    #
+    #   UserDefined
+    #
+    #   : The key doesn't start with `aws:`.
     #   @return [String]
     #
     # @!attribute [rw] status
@@ -529,7 +537,8 @@ module Aws::CostExplorer
     #   @return [String]
     #
     # @!attribute [rw] last_updated_date
-    #   The last date that the tag was either activated or deactivated.
+    #   The tag status last changed on this date. This field is empty if the
+    #   tag status has never changed.
     #   @return [String]
     #
     # @!attribute [rw] last_used_date
@@ -588,7 +597,9 @@ module Aws::CostExplorer
     # active or inactive.
     #
     # @!attribute [rw] tag_key
-    #   The key for the cost allocation tag.
+    #   The key identifies the cost allocation tag. Use the key exactly as
+    #   `ListCostAllocationTags` returns it. Tag keys are case sensitive,
+    #   and some tag types have a prefix in the key.
     #   @return [String]
     #
     # @!attribute [rw] status
@@ -633,10 +644,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues`
-    #         ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -799,7 +810,10 @@ module Aws::CostExplorer
     #   @return [String]
     #
     # @!attribute [rw] dimension_key
-    #   The key to extract cost category values.
+    #   The key to extract cost category values. When `DimensionName` is
+    #   `TAG`, you must specify `DimensionKey` as the tag key. The tag key
+    #   can be up to 128 characters. Don't specify `DimensionKey` when
+    #   `DimensionName` is `LINKED_ACCOUNT_NAME`.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/CostCategoryInheritedValueDimension AWS API Documentation
@@ -835,7 +849,7 @@ module Aws::CostExplorer
     # identify the Cost Category.
     #
     # You can use this information to retrieve the full cost category
-    # information using `DescribeCostCategory`.
+    # information using `DescribeCostCategoryDefinition`.
     #
     # @!attribute [rw] cost_category_arn
     #   The unique identifier for your cost category.
@@ -932,25 +946,53 @@ module Aws::CostExplorer
     # cost category value.
     #
     # @!attribute [rw] value
-    #   The default value for the cost category.
+    #   The cost category value that Amazon Web Services assigns to a cost
+    #   when the cost matches the `Rule` expression. You must specify
+    #   `Value` for `REGULAR` rules. Don't specify it for `INHERITED_VALUE`
+    #   rules. These rules take their value from `InheritedValue`.
     #   @return [String]
     #
     # @!attribute [rw] rule
     #   An [Expression][1] object used to categorize costs. This supports
-    #   dimensions, tags, and nested expressions. Currently the only
-    #   dimensions supported are `LINKED_ACCOUNT`, `SERVICE_CODE`,
-    #   `RECORD_TYPE`, `LINKED_ACCOUNT_NAME`, `REGION`, and `USAGE_TYPE`.
+    #   dimensions, tags, cost categories, product attributes, and nested
+    #   expressions. You must specify `Rule` for `REGULAR` rules. Don't
+    #   specify it for `INHERITED_VALUE` rules.
+    #
+    #   The supported dimensions are `LINKED_ACCOUNT`,
+    #   `LINKED_ACCOUNT_NAME`, `SERVICE`, `SERVICE_CODE`, `RECORD_TYPE`,
+    #   `REGION`, `USAGE_TYPE`, and `BILLING_ENTITY`.
+    #
+    #   `SERVICE` is the service name that Amazon Web Services Cost Explorer
+    #   shows, such as `EC2 - Other`. `SERVICE_CODE` is the product code as
+    #   shown in the Amazon Web Services Cost and Usage Report, such as
+    #   `AmazonEC2`. They are separate dimensions.
+    #
+    #   Tags, cost categories, product attributes, and the
+    #   `LINKED_ACCOUNT_NAME`, `SERVICE`, and `USAGE_TYPE` dimensions
+    #   support the `CONTAINS`, `STARTS_WITH`, and `ENDS_WITH` match
+    #   options. Only tags support the `ABSENT` match option.
+    #
+    #   For the product attribute keys and how product attribute conditions
+    #   match, see [Product attributes][2] in the *Billing and Cost
+    #   Management User Guide*.
+    #
+    #   For more information about supported dimensions and operations, see
+    #   [Supported dimensions][3] and [Supported operations][4] in the
+    #   *Billing and Cost Management User Guide*.
     #
     #   `RECORD_TYPE` is a dimension used for Cost Explorer APIs, and is
     #   also supported for cost category expressions. This dimension uses
     #   different terms, depending on whether you're using the console or
     #   API/JSON editor. For a detailed comparison, see [Term
-    #   Comparisons][2] in the *Billing and Cost Management User Guide*.
+    #   Comparisons][5] in the *Billing and Cost Management User Guide*.
     #
     #
     #
     #   [1]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
-    #   [2]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-terms
+    #   [2]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-product-attributes
+    #   [3]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-dimensions
+    #   [4]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-ops
+    #   [5]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-terms
     #   @return [Types::Expression]
     #
     # @!attribute [rw] inherited_value
@@ -1000,18 +1042,24 @@ module Aws::CostExplorer
     #   The method that's used to define how to split your source costs
     #   across your targets.
     #
-    #   `Proportional` - Allocates charges across your targets based on the
+    #   `Proportional` – Allocates charges across your targets based on the
     #   proportional weighted cost of each target.
     #
-    #   `Fixed` - Allocates charges across your targets based on your
+    #   `Fixed` – Allocates charges across your targets based on your
     #   defined allocation percentage.
     #
-    #   &gt;`Even` - Allocates costs evenly across all targets.
+    #   `Even` – Allocates costs evenly across all targets.
     #   @return [String]
     #
     # @!attribute [rw] parameters
     #   The parameters for a split charge method. This is only required for
     #   the `FIXED` method.
+    #
+    #   For the `FIXED` method, specify one `ALLOCATION_PERCENTAGES`
+    #   parameter with one value for each target, in the same order as
+    #   `Targets`. Each value must be a positive number, and the values must
+    #   add up to 100. Use `ALLOCATION_PERCENTAGES` only with the `FIXED`
+    #   method.
     #   @return [Array<Types::CostCategorySplitChargeRuleParameter>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/CostCategorySplitChargeRule AWS API Documentation
@@ -1032,7 +1080,9 @@ module Aws::CostExplorer
     #   @return [String]
     #
     # @!attribute [rw] values
-    #   The parameter values.
+    #   The parameter values. For `ALLOCATION_PERCENTAGES`, specify one
+    #   percentage for each target, in the same order as `Targets`. The
+    #   percentages must add up to 100.
     #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/CostCategorySplitChargeRuleParameter AWS API Documentation
@@ -1126,10 +1176,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues`
-    #         ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -1777,9 +1827,8 @@ module Aws::CostExplorer
     #   @return [String]
     #
     # @!attribute [rw] effective_end
-    #   The effective end date of the cost category as a result of deleting
-    #   it. No costs after this date is categorized by the deleted cost
-    #   category.
+    #   The effective end date of the cost category after you delete it. The
+    #   deleted cost category doesn't categorize costs after this date.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/DeleteCostCategoryDefinitionResponse AWS API Documentation
@@ -2253,9 +2302,10 @@ module Aws::CostExplorer
     #       acts on the product attributes of supported services, such as
     #       Amazon Bedrock. Only `GetCostAndUsage`,
     #       `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #       `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #       support `ProductAttributes`. For the supported services, keys
-    #       and `SERVICE` filter rules, see [ `ProductAttributeValues` ][2].
+    #       `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #       `CostCategoryRule` support `ProductAttributes`. For the
+    #       supported services, keys and `SERVICE` filter rules, see [
+    #       `ProductAttributeValues` ][2].
     #   * For each filter type, you can set the dimension name and values
     #     for the filters that you plan to use.
     #
@@ -2355,12 +2405,14 @@ module Aws::CostExplorer
     #   product attributes. The following operations support this filter:
     #   `GetCostAndUsage`, `GetCostAndUsageWithResources`,
     #   `GetDimensionValues` (in the `COST_AND_USAGE` context), `GetTags`,
-    #   and `GetCostCategories`. For the supported services and keys, see [
-    #   `ProductAttributeValues` ][1].
+    #   and `GetCostCategories`. Cost category rules also support product
+    #   attributes. For more information, see [CostCategoryRule][1]. For the
+    #   supported services and keys, see [ `ProductAttributeValues` ][2].
     #
     #
     #
-    #   [1]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
+    #   [1]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html
+    #   [2]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
     #   @return [Types::ProductAttributeValues]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/Expression AWS API Documentation
@@ -2779,10 +2831,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues`
-    #         ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -3297,10 +3349,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues`
-    #         ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -3551,10 +3603,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues`
-    #         ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -4541,10 +4593,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues`
-    #         ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -4903,10 +4955,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues`
-    #         ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -5599,10 +5651,10 @@ module Aws::CostExplorer
     #         acts on the product attributes of supported services, such as
     #         Amazon Bedrock. Only `GetCostAndUsage`,
     #         `GetCostAndUsageWithResources`, `GetDimensionValues` (in the
-    #         `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`
-    #         support `ProductAttributes`. For the supported services, keys
-    #         and `SERVICE` filter rules, see [ `ProductAttributeValues`
-    #         ][2].
+    #         `COST_AND_USAGE` context), `GetTags`, `GetCostCategories`, and
+    #         `CostCategoryRule` support `ProductAttributes`. For the
+    #         supported services, keys and `SERVICE` filter rules, see [
+    #         `ProductAttributeValues` ][2].
     #     * For each filter type, you can set the dimension name and values
     #       for the filters that you plan to use.
     #
@@ -6161,16 +6213,25 @@ module Aws::CostExplorer
     #   @return [String]
     #
     # @!attribute [rw] tag_keys
-    #   The list of cost allocation tag keys that are returned for this
-    #   request.
+    #   The request returns only the cost allocation tag keys in this list.
+    #   Each key must match exactly, including case and any prefix. List
+    #   each key only once. Otherwise, the request fails with a
+    #   `ValidationException`.
     #   @return [Array<String>]
     #
     # @!attribute [rw] type
-    #   The type of `CostAllocationTag` object that are returned for this
-    #   request. The `AWSGenerated` type tags are tags that Amazon Web
-    #   Services defines and applies to support Amazon Web Services
-    #   resources for cost allocation purposes. The `UserDefined` type tags
-    #   are tags that you define, create, and apply to resources.
+    #   The request returns only `CostAllocationTag` objects of this type.
+    #   The tag type depends on the key:
+    #
+    #   AWSGenerated
+    #
+    #   : The key starts with `aws:`. Amazon Web Services defines and
+    #     applies these tags to supported Amazon Web Services resources for
+    #     cost allocation purposes.
+    #
+    #   UserDefined
+    #
+    #   : The key doesn't start with `aws:`.
     #   @return [String]
     #
     # @!attribute [rw] next_token
@@ -6227,7 +6288,8 @@ module Aws::CostExplorer
     #   @return [String]
     #
     # @!attribute [rw] max_results
-    #   The number of entries a paginated response contains.
+    #   The number of entries a paginated response contains. The default is
+    #   100. To get the next page of results, use `NextToken`.
     #   @return [Integer]
     #
     # @!attribute [rw] supported_resource_types
@@ -6282,7 +6344,8 @@ module Aws::CostExplorer
     #   @return [String]
     #
     # @!attribute [rw] max_results
-    #   The number of entries a paginated response contains.
+    #   The number of entries a paginated response contains. The default is
+    #   100. To get the next page of results, use `NextToken`.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/ListCostCategoryResourceAssociationsRequest AWS API Documentation
@@ -6516,7 +6579,8 @@ module Aws::CostExplorer
     # The following operations support product attributes:
     # `GetCostAndUsage`, `GetCostAndUsageWithResources`,
     # `GetDimensionValues` (in the `COST_AND_USAGE` context), `GetTags`, and
-    # `GetCostCategories`.
+    # `GetCostCategories`. Cost category rules also support product
+    # attributes. For more information, see [CostCategoryRule][1].
     #
     # Product attribute data is available for time periods that start on or
     # after September 1, 2026. Requests for earlier time periods that use
@@ -6546,6 +6610,10 @@ module Aws::CostExplorer
     # For example, the following `Expression` filters for the costs of one
     # model: `{ "ProductAttributes": { "Key": "model", "Values": [ "Claude
     # Sonnet 5" ], "MatchOptions": [ "EQUALS" ] } }`
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html
     #
     # @!attribute [rw] key
     #   The name of the product attribute, such as `model`. The keys that
@@ -8544,9 +8612,10 @@ module Aws::CostExplorer
     end
 
     # @!attribute [rw] backfill_from
-    #   The date you want the backfill to start from. The date can only be a
-    #   first day of the month (a billing start date). Dates can't precede
-    #   the previous twelve months, or in the future.
+    #   The date you want the backfill to start from. The date must be the
+    #   first day of a month at 00:00:00 UTC, for example
+    #   `2024-02-01T00:00:00Z`. You can choose the current month or any of
+    #   the previous 12 months. You can't choose a future month.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/ce-2017-10-25/StartCostAllocationTagBackfillRequest AWS API Documentation

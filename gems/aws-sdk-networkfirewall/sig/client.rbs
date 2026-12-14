@@ -174,15 +174,7 @@ module Aws
                                           ?description: ::String,
                                           type: ("ECS" | "EKS"),
                                           container_monitoring_configurations: Array[
-                                            {
-                                              cluster_arn: ::String,
-                                              attribute_filters: Array[
-                                                {
-                                                  key: ::String,
-                                                  value: ::String
-                                                }
-                                              ]?
-                                            }
+                                            Params::container_monitoring_configuration
                                           ],
                                           ?tags: Array[
                                             {
@@ -1098,15 +1090,7 @@ module Aws
                                           ?description: ::String,
                                           type: ("ECS" | "EKS"),
                                           container_monitoring_configurations: Array[
-                                            {
-                                              cluster_arn: ::String,
-                                              attribute_filters: Array[
-                                                {
-                                                  key: ::String,
-                                                  value: ::String
-                                                }
-                                              ]?
-                                            }
+                                            Params::container_monitoring_configuration
                                           ],
                                           ?tags: Array[
                                             {

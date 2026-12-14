@@ -4959,12 +4959,62 @@ module Aws::ObservabilityAdmin
     #   records.
     #   @return [Integer]
     #
+    # @!attribute [rw] tag_field_specifications
+    #   The tag keys whose values are used to populate the Amazon EC2 tag
+    #   fields in the flow log records. This parameter is required when
+    #   `LogFormat` includes any of the following fields:
+    #   `${interface-tag}`, `${interface-tag-2}`, `${instance-tag}`,
+    #   `${instance-tag-2}`, `${asg-tag}`, or `${asg-tag-2}`.
+    #
+    #   Specify one entry for each resource type whose tag fields are used
+    #   in `LogFormat`. Don't specify entries for resource types whose tag
+    #   fields aren't used.
+    #   @return [Array<Types::VPCFlowLogTagFieldSpecification>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/observabilityadmin-2018-05-10/VPCFlowLogParameters AWS API Documentation
     #
     class VPCFlowLogParameters < Struct.new(
       :log_format,
       :traffic_type,
-      :max_aggregation_interval)
+      :max_aggregation_interval,
+      :tag_field_specifications)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies the tag keys to include in the flow log records for one
+    # resource type. The `ResourceType` field identifies the resource type,
+    # and the `TagKeys` field lists the tag keys whose values are included.
+    #
+    # @!attribute [rw] resource_type
+    #   Specify the resource type whose tags are included in the flow log
+    #   records. Each resource type can appear only once. Valid values are
+    #   the following:
+    #
+    #   * `network-interface` - Used for `${interface-tag}` and
+    #     `${interface-tag-2}`.
+    #
+    #   * `instance` - Used for `${instance-tag}` and `${instance-tag-2}`.
+    #
+    #   * `auto-scaling-group` - Used for `${asg-tag}` and `${asg-tag-2}`.
+    #   @return [String]
+    #
+    # @!attribute [rw] tag_keys
+    #   Specify one or two tag keys whose values are included in the flow
+    #   log records. The first key populates the first tag field of the
+    #   resource type, for example `${instance-tag}`. The second key
+    #   populates the second tag field, for example `${instance-tag-2}`.
+    #
+    #   The number of keys must equal the number of tag fields for the
+    #   resource type in `LogFormat`. You can use the second tag field only
+    #   together with the first. Each key must be unique within the entry.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/observabilityadmin-2018-05-10/VPCFlowLogTagFieldSpecification AWS API Documentation
+    #
+    class VPCFlowLogTagFieldSpecification < Struct.new(
+      :resource_type,
+      :tag_keys)
       SENSITIVE = []
       include Aws::Structure
     end

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.156.0 (2026-12-14)
+------------------
+
+* Feature - Add paginator for ListHostedZonesByVPC API
+
 1.155.0 (2026-12-04)
 ------------------
 

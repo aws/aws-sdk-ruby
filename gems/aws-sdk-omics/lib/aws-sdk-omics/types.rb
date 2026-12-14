@@ -4285,6 +4285,15 @@ module Aws::Omics
     #   The universally unique identifier (UUID) for the workflow task.
     #   @return [String]
     #
+    # @!attribute [rw] networking_mode
+    #   Configuration for task networking behavior.
+    #   @return [String]
+    #
+    # @!attribute [rw] configuration
+    #   Configuration details for the task. Present only for tasks of runs
+    #   that use VPC networking.
+    #   @return [Types::ConfigurationDetails]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/omics-2022-11-28/GetRunTaskResponse AWS API Documentation
     #
     class GetRunTaskResponse < Struct.new(
@@ -4304,7 +4313,9 @@ module Aws::Omics
       :instance_type,
       :failure_reason,
       :image_details,
-      :uuid)
+      :uuid,
+      :networking_mode,
+      :configuration)
       SENSITIVE = []
       include Aws::Structure
     end

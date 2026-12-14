@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.71.0 (2026-12-14)
+------------------
+
+* Feature - Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services
+
 1.70.0 (2026-12-04)
 ------------------
 

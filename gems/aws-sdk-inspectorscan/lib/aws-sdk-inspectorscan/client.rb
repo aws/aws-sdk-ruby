@@ -482,24 +482,32 @@ module Aws::InspectorScan
 
     # @!group API Operations
 
-    # Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities
-    # discovered in that SBOM. You can generate compatible SBOMs for your
-    # resources using the [Amazon Inspector SBOM generator][1].
+    # Scans a provided CycloneDX 1.5 SBOM and reports on any discovered
+    # vulnerabilities. You can generate compatible SBOMs for resources using
+    # the [Amazon Inspector SBOM generator][1].
     #
-    # <note markdown="1"> The output of this action reports NVD and CVSS scores when NVD and
+    # The output of this action reports NVD and CVSS scores when NVD and
     # CVSS scores are available. Because the output reports both scores, you
     # might notice a discrepency between them. However, you can triage the
-    # severity of either score depending on the vendor of your choosing.
+    # severity of either score depending on your chosen vendor.
+    #
+    # <note markdown="1"> This action supports a maximum of 5,000 components per request and
+    # supports a maximum response size of 10MB (compressed or uncompressed).
     #
     #  </note>
+    #
+    # For information about the operating systems this API supports, see
+    # [Supported operating systems: Amazon Inspector Scans][2] in the
+    # *Amazon Inspector User Guide*.
     #
     #
     #
     # [1]: https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html
+    # [2]: https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os
     #
     # @option params [required, Hash,Array,String,Numeric,Boolean] :sbom
     #   The JSON file for the SBOM you want to scan. The SBOM must be in
-    #   CycloneDX 1.5 format. This format limits you to passing 2000
+    #   CycloneDX 1.5 format. This format limits you to passing 5000
     #   components before throwing a `ValidException` error.
     #
     #   Document type used to carry open content
@@ -509,6 +517,20 @@ module Aws::InspectorScan
     #
     # @option params [String] :output_format
     #   The output format for the vulnerability report.
+    #
+    # @option params [Boolean] :truncated
+    #   Specifies whether to return only the ID and affected components for
+    #   each vulnerability. The default is `false`.
+    #
+    # @option params [Boolean] :scan_duplicates
+    #   Specifies whether to scan components that the SBOM identifies as
+    #   duplicates. If `true`, the scan includes them. If `false` or not set,
+    #   the scan skips them.
+    #
+    # @option params [Boolean] :use_vendor_advisories
+    #   Specifies whether to return vendor advisory IDs as vulnerabilities
+    #   when available. Currently supported for Amazon Linux 2023 only. The
+    #   default is `false`.
     #
     # @return [Types::ScanSbomResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -520,6 +542,9 @@ module Aws::InspectorScan
     #     sbom: { # required
     #     },
     #     output_format: "CYCLONE_DX_1_5", # accepts CYCLONE_DX_1_5, INSPECTOR, INSPECTOR_ALT
+    #     truncated: false,
+    #     scan_duplicates: false,
+    #     use_vendor_advisories: false,
     #   })
     #
     # @example Response structure
@@ -553,7 +578,7 @@ module Aws::InspectorScan
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-inspectorscan'
-      context[:gem_version] = '1.54.0'
+      context[:gem_version] = '1.55.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

@@ -69,6 +69,10 @@ module Aws::Resiliencehubv2
     CreateSystemResponse = Shapes::StructureShape.new(name: 'CreateSystemResponse')
     CreateTestRequest = Shapes::StructureShape.new(name: 'CreateTestRequest')
     CreateTestResponse = Shapes::StructureShape.new(name: 'CreateTestResponse')
+    CreateTestTemplateRequest = Shapes::StructureShape.new(name: 'CreateTestTemplateRequest')
+    CreateTestTemplateResponse = Shapes::StructureShape.new(name: 'CreateTestTemplateResponse')
+    CreateTestTemplateVersionRequest = Shapes::StructureShape.new(name: 'CreateTestTemplateVersionRequest')
+    CreateTestTemplateVersionResponse = Shapes::StructureShape.new(name: 'CreateTestTemplateVersionResponse')
     CreateUserJourneyRequest = Shapes::StructureShape.new(name: 'CreateUserJourneyRequest')
     CreateUserJourneyResponse = Shapes::StructureShape.new(name: 'CreateUserJourneyResponse')
     CrossAccountRole = Shapes::StructureShape.new(name: 'CrossAccountRole')
@@ -94,6 +98,8 @@ module Aws::Resiliencehubv2
     DeleteTestResponse = Shapes::StructureShape.new(name: 'DeleteTestResponse')
     DeleteTestSourcesRequest = Shapes::StructureShape.new(name: 'DeleteTestSourcesRequest')
     DeleteTestSourcesResponse = Shapes::StructureShape.new(name: 'DeleteTestSourcesResponse')
+    DeleteTestTemplateRequest = Shapes::StructureShape.new(name: 'DeleteTestTemplateRequest')
+    DeleteTestTemplateResponse = Shapes::StructureShape.new(name: 'DeleteTestTemplateResponse')
     DeleteUserJourneyRequest = Shapes::StructureShape.new(name: 'DeleteUserJourneyRequest')
     DeleteUserJourneyResponse = Shapes::StructureShape.new(name: 'DeleteUserJourneyResponse')
     DependencyCriticality = Shapes::StringShape.new(name: 'DependencyCriticality')
@@ -248,6 +254,8 @@ module Aws::Resiliencehubv2
     ListTestRunsResponse = Shapes::StructureShape.new(name: 'ListTestRunsResponse')
     ListTestSourcesRequest = Shapes::StructureShape.new(name: 'ListTestSourcesRequest')
     ListTestSourcesResponse = Shapes::StructureShape.new(name: 'ListTestSourcesResponse')
+    ListTestTemplateVersionsRequest = Shapes::StructureShape.new(name: 'ListTestTemplateVersionsRequest')
+    ListTestTemplateVersionsResponse = Shapes::StructureShape.new(name: 'ListTestTemplateVersionsResponse')
     ListTestTemplatesRequest = Shapes::StructureShape.new(name: 'ListTestTemplatesRequest')
     ListTestTemplatesResponse = Shapes::StructureShape.new(name: 'ListTestTemplatesResponse')
     ListTestsRequest = Shapes::StructureShape.new(name: 'ListTestsRequest')
@@ -445,6 +453,8 @@ module Aws::Resiliencehubv2
     Test = Shapes::StructureShape.new(name: 'Test')
     TestAction = Shapes::StructureShape.new(name: 'TestAction')
     TestActionList = Shapes::ListShape.new(name: 'TestActionList')
+    TestBoundary = Shapes::StringShape.new(name: 'TestBoundary')
+    TestEvaluationCriteria = Shapes::StringShape.new(name: 'TestEvaluationCriteria')
     TestId = Shapes::StringShape.new(name: 'TestId')
     TestParameters = Shapes::MapShape.new(name: 'TestParameters')
     TestRun = Shapes::StructureShape.new(name: 'TestRun')
@@ -495,10 +505,24 @@ module Aws::Resiliencehubv2
     TestSummary = Shapes::StructureShape.new(name: 'TestSummary')
     TestSummaryList = Shapes::ListShape.new(name: 'TestSummaryList')
     TestTemplate = Shapes::StructureShape.new(name: 'TestTemplate')
+    TestTemplateActionId = Shapes::StringShape.new(name: 'TestTemplateActionId')
+    TestTemplateActionInput = Shapes::StructureShape.new(name: 'TestTemplateActionInput')
+    TestTemplateActionInputsList = Shapes::ListShape.new(name: 'TestTemplateActionInputsList')
+    TestTemplateActionName = Shapes::StringShape.new(name: 'TestTemplateActionName')
+    TestTemplateActionParamKey = Shapes::StringShape.new(name: 'TestTemplateActionParamKey')
+    TestTemplateActionParamValue = Shapes::StringShape.new(name: 'TestTemplateActionParamValue')
+    TestTemplateActionParameters = Shapes::MapShape.new(name: 'TestTemplateActionParameters')
+    TestTemplateActionStartAfterList = Shapes::ListShape.new(name: 'TestTemplateActionStartAfterList')
+    TestTemplateEvaluationCriteria = Shapes::StringShape.new(name: 'TestTemplateEvaluationCriteria')
     TestTemplateParameter = Shapes::StructureShape.new(name: 'TestTemplateParameter')
     TestTemplateParameterList = Shapes::ListShape.new(name: 'TestTemplateParameterList')
+    TestTemplateSource = Shapes::StringShape.new(name: 'TestTemplateSource')
     TestTemplateSummary = Shapes::StructureShape.new(name: 'TestTemplateSummary')
     TestTemplateSummaryList = Shapes::ListShape.new(name: 'TestTemplateSummaryList')
+    TestTemplateTestBoundary = Shapes::StringShape.new(name: 'TestTemplateTestBoundary')
+    TestTemplateVersionId = Shapes::StringShape.new(name: 'TestTemplateVersionId')
+    TestTemplateVersionSummary = Shapes::StructureShape.new(name: 'TestTemplateVersionSummary')
+    TestTemplateVersionSummaryList = Shapes::ListShape.new(name: 'TestTemplateVersionSummaryList')
     TestingRecommendation = Shapes::StructureShape.new(name: 'TestingRecommendation')
     TestingRecommendationsList = Shapes::ListShape.new(name: 'TestingRecommendationsList')
     ThrottlingException = Shapes::StructureShape.new(name: 'ThrottlingException')
@@ -523,6 +547,8 @@ module Aws::Resiliencehubv2
     UpdateSystemResponse = Shapes::StructureShape.new(name: 'UpdateSystemResponse')
     UpdateTestRequest = Shapes::StructureShape.new(name: 'UpdateTestRequest')
     UpdateTestResponse = Shapes::StructureShape.new(name: 'UpdateTestResponse')
+    UpdateTestTemplateRequest = Shapes::StructureShape.new(name: 'UpdateTestTemplateRequest')
+    UpdateTestTemplateResponse = Shapes::StructureShape.new(name: 'UpdateTestTemplateResponse')
     UpdateUserJourneyRequest = Shapes::StructureShape.new(name: 'UpdateUserJourneyRequest')
     UpdateUserJourneyResponse = Shapes::StructureShape.new(name: 'UpdateUserJourneyResponse')
     UserJourney = Shapes::StructureShape.new(name: 'UserJourney')
@@ -645,6 +671,7 @@ module Aws::Resiliencehubv2
 
     CreateReportRequest.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "serviceArn"))
     CreateReportRequest.add_member(:report_type, Shapes::ShapeRef.new(shape: ReportType, required: true, location_name: "reportType"))
+    CreateReportRequest.add_member(:test_run_id, Shapes::ShapeRef.new(shape: TestRunId, location_name: "testRunId"))
     CreateReportRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
     CreateReportRequest.struct_class = Types::CreateReportRequest
 
@@ -705,10 +732,34 @@ module Aws::Resiliencehubv2
     CreateTestRequest.add_member(:stop_conditions, Shapes::ShapeRef.new(shape: StopConditionList, location_name: "stopConditions"))
     CreateTestRequest.add_member(:role_name, Shapes::ShapeRef.new(shape: IamRoleName, location_name: "roleName"))
     CreateTestRequest.add_member(:parameters, Shapes::ShapeRef.new(shape: TestParameters, location_name: "parameters"))
+    CreateTestRequest.add_member(:test_template_version, Shapes::ShapeRef.new(shape: TestTemplateVersionId, location_name: "testTemplateVersion"))
     CreateTestRequest.struct_class = Types::CreateTestRequest
 
     CreateTestResponse.add_member(:test, Shapes::ShapeRef.new(shape: Test, required: true, location_name: "test"))
     CreateTestResponse.struct_class = Types::CreateTestResponse
+
+    CreateTestTemplateRequest.add_member(:name, Shapes::ShapeRef.new(shape: EntityName, required: true, location_name: "name"))
+    CreateTestTemplateRequest.add_member(:description, Shapes::ShapeRef.new(shape: EntityDescription, required: true, location_name: "description"))
+    CreateTestTemplateRequest.add_member(:test_boundary, Shapes::ShapeRef.new(shape: TestTemplateTestBoundary, required: true, location_name: "testBoundary"))
+    CreateTestTemplateRequest.add_member(:evaluation_criteria, Shapes::ShapeRef.new(shape: TestTemplateEvaluationCriteria, required: true, location_name: "evaluationCriteria"))
+    CreateTestTemplateRequest.add_member(:actions, Shapes::ShapeRef.new(shape: TestTemplateActionInputsList, required: true, location_name: "actions"))
+    CreateTestTemplateRequest.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
+    CreateTestTemplateRequest.add_member(:sharing_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "sharingEnabled"))
+    CreateTestTemplateRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    CreateTestTemplateRequest.struct_class = Types::CreateTestTemplateRequest
+
+    CreateTestTemplateResponse.add_member(:test_template, Shapes::ShapeRef.new(shape: TestTemplate, required: true, location_name: "testTemplate"))
+    CreateTestTemplateResponse.struct_class = Types::CreateTestTemplateResponse
+
+    CreateTestTemplateVersionRequest.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
+    CreateTestTemplateVersionRequest.add_member(:evaluation_criteria, Shapes::ShapeRef.new(shape: TestTemplateEvaluationCriteria, location_name: "evaluationCriteria"))
+    CreateTestTemplateVersionRequest.add_member(:actions, Shapes::ShapeRef.new(shape: TestTemplateActionInputsList, location_name: "actions"))
+    CreateTestTemplateVersionRequest.add_member(:version_description, Shapes::ShapeRef.new(shape: EntityDescription, location_name: "versionDescription"))
+    CreateTestTemplateVersionRequest.add_member(:client_token, Shapes::ShapeRef.new(shape: ClientToken, location_name: "clientToken", metadata: {"idempotencyToken" => true}))
+    CreateTestTemplateVersionRequest.struct_class = Types::CreateTestTemplateVersionRequest
+
+    CreateTestTemplateVersionResponse.add_member(:test_template, Shapes::ShapeRef.new(shape: TestTemplate, required: true, location_name: "testTemplate"))
+    CreateTestTemplateVersionResponse.struct_class = Types::CreateTestTemplateVersionResponse
 
     CreateUserJourneyRequest.add_member(:system_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "systemArn"))
     CreateUserJourneyRequest.add_member(:name, Shapes::ShapeRef.new(shape: EntityLabel, required: true, location_name: "name"))
@@ -792,6 +843,12 @@ module Aws::Resiliencehubv2
     DeleteTestSourcesRequest.struct_class = Types::DeleteTestSourcesRequest
 
     DeleteTestSourcesResponse.struct_class = Types::DeleteTestSourcesResponse
+
+    DeleteTestTemplateRequest.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
+    DeleteTestTemplateRequest.struct_class = Types::DeleteTestTemplateRequest
+
+    DeleteTestTemplateResponse.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
+    DeleteTestTemplateResponse.struct_class = Types::DeleteTestTemplateResponse
 
     DeleteUserJourneyRequest.add_member(:system_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "systemArn"))
     DeleteUserJourneyRequest.add_member(:user_journey_id, Shapes::ShapeRef.new(shape: UserJourneyId, required: true, location_name: "userJourneyId"))
@@ -1037,6 +1094,7 @@ module Aws::Resiliencehubv2
     GetTestRunResponse.struct_class = Types::GetTestRunResponse
 
     GetTestTemplateRequest.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location: "querystring", location_name: "testTemplateArn"))
+    GetTestTemplateRequest.add_member(:test_template_version, Shapes::ShapeRef.new(shape: TestTemplateVersionId, location: "querystring", location_name: "testTemplateVersion"))
     GetTestTemplateRequest.struct_class = Types::GetTestTemplateRequest
 
     GetTestTemplateResponse.add_member(:test_template, Shapes::ShapeRef.new(shape: TestTemplate, required: true, location_name: "testTemplate"))
@@ -1358,6 +1416,16 @@ module Aws::Resiliencehubv2
     ListTestSourcesResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
     ListTestSourcesResponse.struct_class = Types::ListTestSourcesResponse
 
+    ListTestTemplateVersionsRequest.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location: "querystring", location_name: "testTemplateArn"))
+    ListTestTemplateVersionsRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
+    ListTestTemplateVersionsRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
+    ListTestTemplateVersionsRequest.struct_class = Types::ListTestTemplateVersionsRequest
+
+    ListTestTemplateVersionsResponse.add_member(:test_template_versions, Shapes::ShapeRef.new(shape: TestTemplateVersionSummaryList, required: true, location_name: "testTemplateVersions"))
+    ListTestTemplateVersionsResponse.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location_name: "nextToken"))
+    ListTestTemplateVersionsResponse.struct_class = Types::ListTestTemplateVersionsResponse
+
+    ListTestTemplatesRequest.add_member(:source, Shapes::ShapeRef.new(shape: TestTemplateSource, location: "querystring", location_name: "source"))
     ListTestTemplatesRequest.add_member(:max_results, Shapes::ShapeRef.new(shape: MaxResults, location: "querystring", location_name: "maxResults"))
     ListTestTemplatesRequest.add_member(:next_token, Shapes::ShapeRef.new(shape: NextToken, location: "querystring", location_name: "nextToken"))
     ListTestTemplatesRequest.struct_class = Types::ListTestTemplatesRequest
@@ -2091,6 +2159,7 @@ module Aws::Resiliencehubv2
 
     Test.add_member(:test_id, Shapes::ShapeRef.new(shape: TestId, required: true, location_name: "testId"))
     Test.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
+    Test.add_member(:test_template_version, Shapes::ShapeRef.new(shape: TestTemplateVersionId, location_name: "testTemplateVersion"))
     Test.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "serviceArn"))
     Test.add_member(:name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "name"))
     Test.add_member(:actions, Shapes::ShapeRef.new(shape: TestActionList, location_name: "actions"))
@@ -2098,6 +2167,9 @@ module Aws::Resiliencehubv2
     Test.add_member(:stop_conditions, Shapes::ShapeRef.new(shape: StopConditionList, location_name: "stopConditions"))
     Test.add_member(:role_name, Shapes::ShapeRef.new(shape: IamRoleName, location_name: "roleName"))
     Test.add_member(:parameters, Shapes::ShapeRef.new(shape: TestParameters, location_name: "parameters"))
+    Test.add_member(:evaluation_criteria, Shapes::ShapeRef.new(shape: TestEvaluationCriteria, location_name: "evaluationCriteria"))
+    Test.add_member(:test_boundary, Shapes::ShapeRef.new(shape: TestBoundary, location_name: "testBoundary"))
+    Test.add_member(:max_duration_in_minutes, Shapes::ShapeRef.new(shape: Integer, location_name: "maxDurationInMinutes"))
     Test.add_member(:total_test_runs, Shapes::ShapeRef.new(shape: Integer, required: true, location_name: "totalTestRuns"))
     Test.add_member(:successful_test_runs, Shapes::ShapeRef.new(shape: Integer, required: true, location_name: "successfulTestRuns"))
     Test.add_member(:creation_time, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "creationTime"))
@@ -2106,6 +2178,9 @@ module Aws::Resiliencehubv2
     TestAction.add_member(:action_id, Shapes::ShapeRef.new(shape: String, required: true, location_name: "actionId"))
     TestAction.add_member(:description, Shapes::ShapeRef.new(shape: String, location_name: "description"))
     TestAction.add_member(:resource_type, Shapes::ShapeRef.new(shape: String, required: true, location_name: "resourceType"))
+    TestAction.add_member(:action_name, Shapes::ShapeRef.new(shape: TestTemplateActionName, location_name: "actionName"))
+    TestAction.add_member(:parameters, Shapes::ShapeRef.new(shape: TestTemplateActionParameters, location_name: "parameters"))
+    TestAction.add_member(:start_after, Shapes::ShapeRef.new(shape: TestTemplateActionStartAfterList, location_name: "startAfter"))
     TestAction.struct_class = Types::TestAction
 
     TestActionList.member = Shapes::ShapeRef.new(shape: TestAction)
@@ -2122,12 +2197,14 @@ module Aws::Resiliencehubv2
     TestRun.add_member(:experiments, Shapes::ShapeRef.new(shape: ExperimentDetailsList, location_name: "experiments"))
     TestRun.add_member(:event_count, Shapes::ShapeRef.new(shape: Integer, location_name: "eventCount"))
     TestRun.add_member(:parameters, Shapes::ShapeRef.new(shape: TestParameters, location_name: "parameters"))
+    TestRun.add_member(:max_duration_in_minutes, Shapes::ShapeRef.new(shape: Integer, location_name: "maxDurationInMinutes"))
     TestRun.add_member(:error_message, Shapes::ShapeRef.new(shape: String, location_name: "errorMessage"))
     TestRun.add_member(:reason_code, Shapes::ShapeRef.new(shape: TestRunReasonCode, location_name: "reasonCode"))
     TestRun.add_member(:stop_conditions, Shapes::ShapeRef.new(shape: StopConditionList, location_name: "stopConditions"))
     TestRun.add_member(:logging_configuration, Shapes::ShapeRef.new(shape: LoggingConfiguration, location_name: "loggingConfiguration"))
     TestRun.add_member(:role_name, Shapes::ShapeRef.new(shape: IamRoleName, location_name: "roleName"))
     TestRun.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
+    TestRun.add_member(:test_template_version, Shapes::ShapeRef.new(shape: TestTemplateVersionId, location_name: "testTemplateVersion"))
     TestRun.add_member(:report_configuration, Shapes::ShapeRef.new(shape: TestRunReportConfiguration, location_name: "reportConfiguration"))
     TestRun.add_member(:policy, Shapes::ShapeRef.new(shape: TestRunPolicySnapshot, location_name: "policy"))
     TestRun.add_member(:effective_policy_values, Shapes::ShapeRef.new(shape: TestRunEffectivePolicyValues, location_name: "effectivePolicyValues"))
@@ -2242,6 +2319,7 @@ module Aws::Resiliencehubv2
     TestRunSummary.add_member(:started_at, Shapes::ShapeRef.new(shape: Timestamp, required: true, location_name: "startedAt"))
     TestRunSummary.add_member(:ended_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "endedAt"))
     TestRunSummary.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
+    TestRunSummary.add_member(:test_template_version, Shapes::ShapeRef.new(shape: TestTemplateVersionId, location_name: "testTemplateVersion"))
     TestRunSummary.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, location_name: "serviceArn"))
     TestRunSummary.add_member(:error_message, Shapes::ShapeRef.new(shape: String, location_name: "errorMessage"))
     TestRunSummary.add_member(:reason_code, Shapes::ShapeRef.new(shape: TestRunReasonCode, location_name: "reasonCode"))
@@ -2272,6 +2350,7 @@ module Aws::Resiliencehubv2
 
     TestSummary.add_member(:test_id, Shapes::ShapeRef.new(shape: TestId, required: true, location_name: "testId"))
     TestSummary.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
+    TestSummary.add_member(:test_template_version, Shapes::ShapeRef.new(shape: TestTemplateVersionId, location_name: "testTemplateVersion"))
     TestSummary.add_member(:service_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "serviceArn"))
     TestSummary.add_member(:total_test_runs, Shapes::ShapeRef.new(shape: Integer, required: true, location_name: "totalTestRuns"))
     TestSummary.add_member(:successful_test_runs, Shapes::ShapeRef.new(shape: Integer, required: true, location_name: "successfulTestRuns"))
@@ -2282,10 +2361,34 @@ module Aws::Resiliencehubv2
 
     TestTemplate.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
     TestTemplate.add_member(:name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "name"))
+    TestTemplate.add_member(:test_boundary, Shapes::ShapeRef.new(shape: TestTemplateTestBoundary, location_name: "testBoundary"))
+    TestTemplate.add_member(:evaluation_criteria, Shapes::ShapeRef.new(shape: TestTemplateEvaluationCriteria, location_name: "evaluationCriteria"))
     TestTemplate.add_member(:description, Shapes::ShapeRef.new(shape: String, location_name: "description"))
+    TestTemplate.add_member(:version_description, Shapes::ShapeRef.new(shape: String, location_name: "versionDescription"))
     TestTemplate.add_member(:parameters, Shapes::ShapeRef.new(shape: TestTemplateParameterList, location_name: "parameters"))
     TestTemplate.add_member(:actions, Shapes::ShapeRef.new(shape: TestActionList, location_name: "actions"))
+    TestTemplate.add_member(:max_duration_in_minutes, Shapes::ShapeRef.new(shape: Integer, location_name: "maxDurationInMinutes"))
+    TestTemplate.add_member(:version, Shapes::ShapeRef.new(shape: TestTemplateVersionId, location_name: "version"))
+    TestTemplate.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "createdAt"))
+    TestTemplate.add_member(:updated_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "updatedAt"))
+    TestTemplate.add_member(:version_created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "versionCreatedAt"))
+    TestTemplate.add_member(:tags, Shapes::ShapeRef.new(shape: TagMap, location_name: "tags"))
+    TestTemplate.add_member(:sharing_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "sharingEnabled"))
+    TestTemplate.add_member(:organization_id, Shapes::ShapeRef.new(shape: OrganizationId, location_name: "organizationId"))
     TestTemplate.struct_class = Types::TestTemplate
+
+    TestTemplateActionInput.add_member(:action_name, Shapes::ShapeRef.new(shape: TestTemplateActionName, required: true, location_name: "actionName"))
+    TestTemplateActionInput.add_member(:action_id, Shapes::ShapeRef.new(shape: TestTemplateActionId, required: true, location_name: "actionId"))
+    TestTemplateActionInput.add_member(:parameters, Shapes::ShapeRef.new(shape: TestTemplateActionParameters, location_name: "parameters"))
+    TestTemplateActionInput.add_member(:start_after, Shapes::ShapeRef.new(shape: TestTemplateActionStartAfterList, location_name: "startAfter"))
+    TestTemplateActionInput.struct_class = Types::TestTemplateActionInput
+
+    TestTemplateActionInputsList.member = Shapes::ShapeRef.new(shape: TestTemplateActionInput)
+
+    TestTemplateActionParameters.key = Shapes::ShapeRef.new(shape: TestTemplateActionParamKey)
+    TestTemplateActionParameters.value = Shapes::ShapeRef.new(shape: TestTemplateActionParamValue)
+
+    TestTemplateActionStartAfterList.member = Shapes::ShapeRef.new(shape: TestTemplateActionName)
 
     TestTemplateParameter.add_member(:name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "name"))
     TestTemplateParameter.add_member(:description, Shapes::ShapeRef.new(shape: String, location_name: "description"))
@@ -2300,9 +2403,25 @@ module Aws::Resiliencehubv2
     TestTemplateSummary.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
     TestTemplateSummary.add_member(:name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "name"))
     TestTemplateSummary.add_member(:description, Shapes::ShapeRef.new(shape: String, required: true, location_name: "description"))
+    TestTemplateSummary.add_member(:test_boundary, Shapes::ShapeRef.new(shape: TestTemplateTestBoundary, location_name: "testBoundary"))
+    TestTemplateSummary.add_member(:latest_version, Shapes::ShapeRef.new(shape: TestTemplateVersionId, location_name: "latestVersion"))
+    TestTemplateSummary.add_member(:source, Shapes::ShapeRef.new(shape: TestTemplateSource, location_name: "source"))
+    TestTemplateSummary.add_member(:created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "createdAt"))
+    TestTemplateSummary.add_member(:sharing_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "sharingEnabled"))
+    TestTemplateSummary.add_member(:organization_id, Shapes::ShapeRef.new(shape: OrganizationId, location_name: "organizationId"))
     TestTemplateSummary.struct_class = Types::TestTemplateSummary
 
     TestTemplateSummaryList.member = Shapes::ShapeRef.new(shape: TestTemplateSummary)
+
+    TestTemplateVersionSummary.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
+    TestTemplateVersionSummary.add_member(:name, Shapes::ShapeRef.new(shape: String, required: true, location_name: "name"))
+    TestTemplateVersionSummary.add_member(:description, Shapes::ShapeRef.new(shape: String, location_name: "description"))
+    TestTemplateVersionSummary.add_member(:version_description, Shapes::ShapeRef.new(shape: String, location_name: "versionDescription"))
+    TestTemplateVersionSummary.add_member(:version_created_at, Shapes::ShapeRef.new(shape: Timestamp, location_name: "versionCreatedAt"))
+    TestTemplateVersionSummary.add_member(:version, Shapes::ShapeRef.new(shape: TestTemplateVersionId, location_name: "version"))
+    TestTemplateVersionSummary.struct_class = Types::TestTemplateVersionSummary
+
+    TestTemplateVersionSummaryList.member = Shapes::ShapeRef.new(shape: TestTemplateVersionSummary)
 
     TestingRecommendation.add_member(:suggested_changes, Shapes::ShapeRef.new(shape: SuggestedChangesList, location_name: "suggestedChanges"))
     TestingRecommendation.struct_class = Types::TestingRecommendation
@@ -2401,10 +2520,19 @@ module Aws::Resiliencehubv2
     UpdateTestRequest.add_member(:stop_conditions, Shapes::ShapeRef.new(shape: StopConditionList, location_name: "stopConditions"))
     UpdateTestRequest.add_member(:role_name, Shapes::ShapeRef.new(shape: IamRoleName, location_name: "roleName"))
     UpdateTestRequest.add_member(:parameters, Shapes::ShapeRef.new(shape: TestParameters, location_name: "parameters"))
+    UpdateTestRequest.add_member(:test_template_version, Shapes::ShapeRef.new(shape: TestTemplateVersionId, location_name: "testTemplateVersion"))
     UpdateTestRequest.struct_class = Types::UpdateTestRequest
 
     UpdateTestResponse.add_member(:test, Shapes::ShapeRef.new(shape: Test, required: true, location_name: "test"))
     UpdateTestResponse.struct_class = Types::UpdateTestResponse
+
+    UpdateTestTemplateRequest.add_member(:test_template_arn, Shapes::ShapeRef.new(shape: ServiceOwnedArn, required: true, location_name: "testTemplateArn"))
+    UpdateTestTemplateRequest.add_member(:description, Shapes::ShapeRef.new(shape: EntityDescription, location_name: "description"))
+    UpdateTestTemplateRequest.add_member(:sharing_enabled, Shapes::ShapeRef.new(shape: Boolean, location_name: "sharingEnabled"))
+    UpdateTestTemplateRequest.struct_class = Types::UpdateTestTemplateRequest
+
+    UpdateTestTemplateResponse.add_member(:test_template, Shapes::ShapeRef.new(shape: TestTemplate, required: true, location_name: "testTemplate"))
+    UpdateTestTemplateResponse.struct_class = Types::UpdateTestTemplateResponse
 
     UpdateUserJourneyRequest.add_member(:system_arn, Shapes::ShapeRef.new(shape: Arn, required: true, location_name: "systemArn"))
     UpdateUserJourneyRequest.add_member(:user_journey_id, Shapes::ShapeRef.new(shape: UserJourneyId, required: true, location_name: "userJourneyId"))
@@ -2594,6 +2722,34 @@ module Aws::Resiliencehubv2
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
+      api.add_operation(:create_test_template, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateTestTemplate"
+        o.http_method = "POST"
+        o.http_request_uri = "/v2/create-test-template"
+        o.input = Shapes::ShapeRef.new(shape: CreateTestTemplateRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateTestTemplateResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ServiceQuotaExceededException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:create_test_template_version, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "CreateTestTemplateVersion"
+        o.http_method = "POST"
+        o.http_request_uri = "/v2/create-test-template-version"
+        o.input = Shapes::ShapeRef.new(shape: CreateTestTemplateVersionRequest)
+        o.output = Shapes::ShapeRef.new(shape: CreateTestTemplateVersionResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
       api.add_operation(:create_user_journey, Seahorse::Model::Operation.new.tap do |o|
         o.name = "CreateUserJourney"
         o.http_method = "POST"
@@ -2720,6 +2876,20 @@ module Aws::Resiliencehubv2
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:delete_test_template, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "DeleteTestTemplate"
+        o.http_method = "POST"
+        o.http_request_uri = "/v2/delete-test-template"
+        o.input = Shapes::ShapeRef.new(shape: DeleteTestTemplateRequest)
+        o.output = Shapes::ShapeRef.new(shape: DeleteTestTemplateResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 
@@ -3322,6 +3492,25 @@ module Aws::Resiliencehubv2
         )
       end)
 
+      api.add_operation(:list_test_template_versions, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "ListTestTemplateVersions"
+        o.http_method = "GET"
+        o.http_request_uri = "/v2/list-test-template-versions"
+        o.input = Shapes::ShapeRef.new(shape: ListTestTemplateVersionsRequest)
+        o.output = Shapes::ShapeRef.new(shape: ListTestTemplateVersionsResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+        o[:pager] = Aws::Pager.new(
+          limit_key: "max_results",
+          tokens: {
+            "next_token" => "next_token"
+          }
+        )
+      end)
+
       api.add_operation(:list_test_templates, Seahorse::Model::Operation.new.tap do |o|
         o.name = "ListTestTemplates"
         o.http_method = "GET"
@@ -3583,6 +3772,20 @@ module Aws::Resiliencehubv2
         o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
         o.errors << Shapes::ShapeRef.new(shape: ValidationException)
         o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
+      end)
+
+      api.add_operation(:update_test_template, Seahorse::Model::Operation.new.tap do |o|
+        o.name = "UpdateTestTemplate"
+        o.http_method = "POST"
+        o.http_request_uri = "/v2/update-test-template"
+        o.input = Shapes::ShapeRef.new(shape: UpdateTestTemplateRequest)
+        o.output = Shapes::ShapeRef.new(shape: UpdateTestTemplateResponse)
+        o.errors << Shapes::ShapeRef.new(shape: InternalServerException)
+        o.errors << Shapes::ShapeRef.new(shape: ResourceNotFoundException)
+        o.errors << Shapes::ShapeRef.new(shape: ValidationException)
+        o.errors << Shapes::ShapeRef.new(shape: ConflictException)
+        o.errors << Shapes::ShapeRef.new(shape: ThrottlingException)
         o.errors << Shapes::ShapeRef.new(shape: AccessDeniedException)
       end)
 

@@ -1602,6 +1602,8 @@ module Aws::Omics
     GetRunTaskResponse.add_member(:failure_reason, Shapes::ShapeRef.new(shape: TaskFailureReason, location_name: "failureReason"))
     GetRunTaskResponse.add_member(:image_details, Shapes::ShapeRef.new(shape: ImageDetails, location_name: "imageDetails"))
     GetRunTaskResponse.add_member(:uuid, Shapes::ShapeRef.new(shape: TaskUuid, location_name: "uuid"))
+    GetRunTaskResponse.add_member(:networking_mode, Shapes::ShapeRef.new(shape: NetworkingMode, location_name: "networkingMode"))
+    GetRunTaskResponse.add_member(:configuration, Shapes::ShapeRef.new(shape: ConfigurationDetails, location_name: "configuration"))
     GetRunTaskResponse.struct_class = Types::GetRunTaskResponse
 
     GetS3AccessPolicyRequest.add_member(:s3_access_point_arn, Shapes::ShapeRef.new(shape: S3AccessPointArn, required: true, location: "uri", location_name: "s3AccessPointArn"))

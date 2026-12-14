@@ -11724,7 +11724,8 @@ module Aws::S3
     # : For completed multipart uploads, `GetPart` does not support
     #   retrieving a part from an object that is stored in the S3 Glacier
     #   Flexible Retrieval storage class, the S3 Glacier Deep Archive
-    #   storage class, or the S3 Intelligent-Tiering storage class. Such
+    #   storage class, or objects in the Archive Access tier or Deep Archive
+    #   Access tier of the S3 Intelligent-Tiering storage class. Such
     #   requests will return an `InvalidObjectState` error. Restoring is not
     #   supported for `GetPart`. For more information about storage classes,
     #   see [Using Amazon S3 storage classes][4] in the *Amazon S3 User
@@ -24685,7 +24686,7 @@ module Aws::S3
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-s3'
-      context[:gem_version] = '1.247.0'
+      context[:gem_version] = '1.248.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

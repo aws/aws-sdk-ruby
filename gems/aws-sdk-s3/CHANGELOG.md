@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.248.0 (2026-12-14)
+------------------
+
+* Feature - Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.
+
 1.247.0 (2026-12-04)
 ------------------
 

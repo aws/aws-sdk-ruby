@@ -1773,7 +1773,8 @@ module Aws::KinesisAnalyticsV2
     #
     # @option params [required, Time,DateTime,Date,Integer,String] :snapshot_creation_timestamp
     #   The creation timestamp of the application snapshot to delete. You can
-    #   retrieve this value using or .
+    #   retrieve this value using DescribeApplicationSnapshot or
+    #   ListApplicationSnapshots.
     #
     # @return [Struct] Returns an empty {Seahorse::Client::Response response}.
     #
@@ -2107,7 +2108,7 @@ module Aws::KinesisAnalyticsV2
     #
     # @option params [required, String] :snapshot_name
     #   The identifier of an application snapshot. You can retrieve this value
-    #   using .
+    #   using ListApplicationSnapshots.
     #
     # @return [Types::DescribeApplicationSnapshotResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
@@ -3869,7 +3870,7 @@ module Aws::KinesisAnalyticsV2
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-kinesisanalyticsv2'
-      context[:gem_version] = '1.110.0'
+      context[:gem_version] = '1.111.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

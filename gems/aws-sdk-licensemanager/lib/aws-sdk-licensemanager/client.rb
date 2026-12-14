@@ -718,8 +718,8 @@ module Aws::LicenseManager
     # Creates a grant for the specified license. A grant shares the use of
     # license entitlements with a specific Amazon Web Services account, an
     # organization, or an organizational unit (OU). For more information,
-    # see [Granted licenses in License Manager][1] in the *License Manager
-    # User Guide*.
+    # see [Granted licenses in License Manager ][1] in the <i> License
+    # Manager User Guide</i>.
     #
     # Set the type of grant with the `GrantType` field:
     #
@@ -847,8 +847,8 @@ module Aws::LicenseManager
     end
 
     # Creates a new version of the specified grant. For more information,
-    # see [Granted licenses in License Manager][1] in the *License Manager
-    # User Guide*.
+    # see [Granted licenses in License Manager ][1] in the <i> License
+    # Manager User Guide</i>.
     #
     #
     #
@@ -1391,7 +1391,7 @@ module Aws::LicenseManager
     # @option params [required, Types::LicenseConversionContext] :source_license_context
     #   Information that identifies the license type you are converting from.
     #   For the structure of the source license, see [Convert a license type
-    #   using the CLI ][1] in the *License Manager User Guide*.
+    #   using the CLI ][1] in the <i> License Manager User Guide</i>.
     #
     #
     #
@@ -1400,7 +1400,7 @@ module Aws::LicenseManager
     # @option params [required, Types::LicenseConversionContext] :destination_license_context
     #   Information that identifies the license type you are converting to.
     #   For the structure of the destination license, see [Convert a license
-    #   type using the CLI ][1] in the *License Manager User Guide*.
+    #   type using the CLI ][1] in the <i> License Manager User Guide</i>.
     #
     #
     #
@@ -4444,7 +4444,7 @@ module Aws::LicenseManager
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-licensemanager'
-      context[:gem_version] = '1.110.0'
+      context[:gem_version] = '1.111.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

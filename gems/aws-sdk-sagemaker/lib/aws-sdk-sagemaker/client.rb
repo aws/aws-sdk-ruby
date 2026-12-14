@@ -11824,6 +11824,12 @@ module Aws::SageMaker
     # @option params [Types::ModelPackageConfig] :model_package_config
     #   The configuration for the model package.
     #
+    # @option params [Types::DetailedObservabilityConfig] :detailed_observability_config
+    #   The configuration for detailed metrics that SageMaker collects from
+    #   the instances of the training job and publishes to Amazon CloudWatch
+    #   as OpenTelemetry metrics. SageMaker collects only the metric groups
+    #   that you specify.
+    #
     # @return [Types::CreateTrainingJobResponse] Returns a {Seahorse::Client::Response response} object which responds to the following methods:
     #
     #   * {Types::CreateTrainingJobResponse#training_job_arn #training_job_arn} => String
@@ -12044,6 +12050,20 @@ module Aws::SageMaker
     #     model_package_config: {
     #       model_package_group_arn: "ModelPackageGroupArn", # required
     #       source_model_package_arn: "ModelPackageArn",
+    #     },
+    #     detailed_observability_config: {
+    #       dcgm_metrics: {
+    #         metric_level: "DISABLED", # required, accepts DISABLED, BASIC, ADVANCED
+    #       },
+    #       host_metrics: {
+    #         metric_level: "DISABLED", # required, accepts DISABLED, BASIC, ADVANCED
+    #       },
+    #       nccl_metrics: {
+    #         metric_level: "DISABLED", # required, accepts DISABLED, ENABLED
+    #       },
+    #       network_metrics: {
+    #         metric_level: "DISABLED", # required, accepts DISABLED, ENABLED
+    #       },
     #     },
     #   })
     #
@@ -22086,6 +22106,7 @@ module Aws::SageMaker
     #   * {Types::DescribeTrainingJobResponse#mlflow_details #mlflow_details} => Types::MlflowDetails
     #   * {Types::DescribeTrainingJobResponse#progress_info #progress_info} => Types::TrainingProgressInfo
     #   * {Types::DescribeTrainingJobResponse#output_model_package_arn #output_model_package_arn} => String
+    #   * {Types::DescribeTrainingJobResponse#detailed_observability_config #detailed_observability_config} => Types::DetailedObservabilityConfig
     #
     # @example Request syntax with placeholder values
     #
@@ -22271,6 +22292,10 @@ module Aws::SageMaker
     #   resp.progress_info.current_epoch #=> Integer
     #   resp.progress_info.max_epoch #=> Integer
     #   resp.output_model_package_arn #=> String
+    #   resp.detailed_observability_config.dcgm_metrics.metric_level #=> String, one of "DISABLED", "BASIC", "ADVANCED"
+    #   resp.detailed_observability_config.host_metrics.metric_level #=> String, one of "DISABLED", "BASIC", "ADVANCED"
+    #   resp.detailed_observability_config.nccl_metrics.metric_level #=> String, one of "DISABLED", "ENABLED"
+    #   resp.detailed_observability_config.network_metrics.metric_level #=> String, one of "DISABLED", "ENABLED"
     #
     #
     # The following waiters are defined for this operation (see {Client#wait_until} for detailed usage):
@@ -28146,7 +28171,7 @@ module Aws::SageMaker
       req.send_request(options)
     end
 
-    # Lists the leaderboards in the caller's account and Region.
+    # Lists the leaderboards in your account in the current Region.
     #
     # @option params [Integer] :max_results
     #   The maximum number of leaderboards to return in the response. The
@@ -38440,7 +38465,7 @@ module Aws::SageMaker
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-sagemaker'
-      context[:gem_version] = '1.423.0'
+      context[:gem_version] = '1.424.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

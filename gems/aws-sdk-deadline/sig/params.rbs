@@ -127,12 +127,35 @@ module Aws
         standby_worker_count: ::Integer?,
         worker_idle_duration_seconds: ::Integer?,
         scale_out_workers_per_minute: ::Integer?
+      }?,
+      multi_region_configuration: {
+        region_selection: {
+          regions: Array[
+            {
+              region: ::String
+            }
+          ]
+        }?
       }?
     }
 
       type fleet_configuration = {
       customer_managed: Params::customer_managed_fleet_configuration?,
       service_managed_ec2: Params::service_managed_ec2_fleet_configuration?
+    }
+
+      type job_attachment_settings = {
+      s3_bucket_name: ::String,
+      root_prefix: ::String,
+      multi_region_settings: {
+        regions: Array[
+          {
+            region: ::String,
+            s3_bucket_name: ::String,
+            root_prefix: ::String
+          }
+        ]
+      }?
     }
 
       type job_run_as_user = {

@@ -3032,6 +3032,20 @@ module Aws
                                  ?model_package_config: {
                                    model_package_group_arn: ::String,
                                    source_model_package_arn: ::String?
+                                 },
+                                 ?detailed_observability_config: {
+                                   dcgm_metrics: {
+                                     metric_level: ("DISABLED" | "BASIC" | "ADVANCED")
+                                   }?,
+                                   host_metrics: {
+                                     metric_level: ("DISABLED" | "BASIC" | "ADVANCED")
+                                   }?,
+                                   nccl_metrics: {
+                                     metric_level: ("DISABLED" | "ENABLED")
+                                   }?,
+                                   network_metrics: {
+                                     metric_level: ("DISABLED" | "ENABLED")
+                                   }?
                                  }
                                ) -> _CreateTrainingJobResponseSuccess
                              | (Hash[Symbol, untyped] params, ?Hash[Symbol, untyped] options) -> _CreateTrainingJobResponseSuccess
@@ -5495,6 +5509,7 @@ module Aws
         def mlflow_details: () -> Types::MlflowDetails
         def progress_info: () -> Types::TrainingProgressInfo
         def output_model_package_arn: () -> ::String
+        def detailed_observability_config: () -> Types::DetailedObservabilityConfig
       end
       # https://docs.aws.amazon.com/sdk-for-ruby/v3/api/Aws/SageMaker/Client.html#describe_training_job-instance_method
       def describe_training_job: (

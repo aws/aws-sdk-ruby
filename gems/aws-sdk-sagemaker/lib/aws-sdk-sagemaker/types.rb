@@ -16065,6 +16065,13 @@ module Aws::SageMaker
     #   The configuration for the model package.
     #   @return [Types::ModelPackageConfig]
     #
+    # @!attribute [rw] detailed_observability_config
+    #   The configuration for detailed metrics that SageMaker collects from
+    #   the instances of the training job and publishes to Amazon CloudWatch
+    #   as OpenTelemetry metrics. SageMaker collects only the metric groups
+    #   that you specify.
+    #   @return [Types::DetailedObservabilityConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/CreateTrainingJobRequest AWS API Documentation
     #
     class CreateTrainingJobRequest < Struct.new(
@@ -16095,7 +16102,8 @@ module Aws::SageMaker
       :session_chaining_config,
       :serverless_job_config,
       :mlflow_config,
-      :model_package_config)
+      :model_package_config,
+      :detailed_observability_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -17354,6 +17362,28 @@ module Aws::SageMaker
     #
     class DatasetSource < Struct.new(
       :dataset_arn)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration for NVIDIA GPU metrics, which SageMaker collects
+    # with NVIDIA Data Center GPU Manager (DCGM).
+    #
+    # @!attribute [rw] metric_level
+    #   The level of NVIDIA GPU metrics to collect. Valid values:
+    #
+    #   * `DISABLED`: Don't collect NVIDIA GPU metrics.
+    #
+    #   * `BASIC`: Collect the basic set of NVIDIA GPU metrics.
+    #
+    #   * `ADVANCED`: Collect the basic set and additional NVIDIA GPU
+    #     metrics.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DcgmMetrics AWS API Documentation
+    #
+    class DcgmMetrics < Struct.new(
+      :metric_level)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -26545,6 +26575,10 @@ module Aws::SageMaker
     #   containing model weights or checkpoints.
     #   @return [String]
     #
+    # @!attribute [rw] detailed_observability_config
+    #   The detailed metrics configuration of the training job.
+    #   @return [Types::DetailedObservabilityConfig]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DescribeTrainingJobResponse AWS API Documentation
     #
     class DescribeTrainingJobResponse < Struct.new(
@@ -26597,7 +26631,8 @@ module Aws::SageMaker
       :model_package_config,
       :mlflow_details,
       :progress_info,
-      :output_model_package_arn)
+      :output_model_package_arn,
+      :detailed_observability_config)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -27461,6 +27496,75 @@ module Aws::SageMaker
       :attach_time,
       :status,
       :device_name)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration for detailed metrics that SageMaker collects from
+    # the instances of a training job and publishes to Amazon CloudWatch in
+    # your account. Use these metrics to find slow or failing GPUs,
+    # communication bottlenecks, and network problems in distributed
+    # training. Each metric group is optional, and SageMaker collects only
+    # the metric groups that you specify. Higher metric levels publish more
+    # metrics.
+    #
+    # These are OpenTelemetry metrics, not classic CloudWatch metrics. They
+    # have no namespace or dimensions, and you query them with PromQL.
+    #
+    # To publish the metrics, the training job's execution role must have
+    # the `cloudwatch:PutMetricData` permission, the same permission that
+    # the training job's standard metrics use. If CloudWatch rejects the
+    # metrics, for example because the role lacks this permission, SageMaker
+    # drops the metrics, and the training job continues.
+    #
+    # For the Regions where detailed metrics are available, see [Supported
+    # AWS Regions][1]. Detailed metrics aren't supported for serverless
+    # training jobs, Amazon Nova training jobs, or training jobs that use a
+    # built-in algorithm or an AWS Marketplace algorithm. They also aren't
+    # supported for training jobs that another job or platform creates, such
+    # as hyperparameter tuning jobs.
+    #
+    # If a training job uses more than one instance type, at least one of
+    # them must meet a metric group's instance type requirement. Only the
+    # instances that meet it collect that metric group.
+    #
+    # For more information, see [Amazon SageMaker AI detailed observability
+    # for training jobs][2].
+    #
+    #
+    #
+    # [1]: https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html#training-detailed-observability-regions
+    # [2]: https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html
+    #
+    # @!attribute [rw] dcgm_metrics
+    #   The configuration for NVIDIA GPU metrics, which SageMaker collects
+    #   with NVIDIA Data Center GPU Manager (DCGM). The training job must
+    #   use an instance type with NVIDIA GPUs.
+    #   @return [Types::DcgmMetrics]
+    #
+    # @!attribute [rw] host_metrics
+    #   The configuration for host metrics, such as CPU, memory, and disk
+    #   I/O. Available on any instance type.
+    #   @return [Types::HostMetrics]
+    #
+    # @!attribute [rw] nccl_metrics
+    #   The configuration for NVIDIA Collective Communications Library
+    #   (NCCL) metrics. The training job must use an instance type with
+    #   NVIDIA GPUs.
+    #   @return [Types::NcclMetrics]
+    #
+    # @!attribute [rw] network_metrics
+    #   The configuration for Elastic Fabric Adapter (EFA) network metrics.
+    #   The training job must use an instance type that supports EFA.
+    #   @return [Types::NetworkMetrics]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/DetailedObservabilityConfig AWS API Documentation
+    #
+    class DetailedObservabilityConfig < Struct.new(
+      :dcgm_metrics,
+      :host_metrics,
+      :nccl_metrics,
+      :network_metrics)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -31720,6 +31824,26 @@ module Aws::SageMaker
     #
     class HolidayConfigAttributes < Struct.new(
       :country_code)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration for host metrics, such as CPU, memory, and disk I/O.
+    #
+    # @!attribute [rw] metric_level
+    #   The level of host metrics to collect. Valid values:
+    #
+    #   * `DISABLED`: Don't collect host metrics.
+    #
+    #   * `BASIC`: Collect CPU, memory, and disk I/O metrics.
+    #
+    #   * `ADVANCED`: Collect the basic set and additional host metrics.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/HostMetrics AWS API Documentation
+    #
+    class HostMetrics < Struct.new(
+      :metric_level)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -37624,8 +37748,9 @@ module Aws::SageMaker
     #   @return [String]
     #
     # @!attribute [rw] dataset_arn
-    #   The dataset the candidate was evaluated on: the ARN of a SageMaker
-    #   hub content DataSet, or the S3 URI of the dataset. Optional.
+    #   The dataset that the candidate was evaluated on. Optional. Specify
+    #   the ARN of a SageMaker hub content `DataSet`, or the Amazon S3 URI
+    #   of the dataset.
     #   @return [String]
     #
     # @!attribute [rw] eval_criteria_arn
@@ -37645,7 +37770,7 @@ module Aws::SageMaker
     #
     # @!attribute [rw] dimensions
     #   Additional key-value pairs that define the candidate, such as the
-    #   retrieval-augmented generation (RAG) Knowledge Base, RAG prompt
+    #   retrieval-augmented generation (RAG) knowledge base, RAG prompt
     #   template, and RAG number of results. Dimensions are part of the
     #   candidate's identity: two candidates that differ only in their
     #   dimensions are distinct candidates. Each key can appear at most
@@ -37763,10 +37888,10 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
-    # A leaderboard in a ListLeaderboards response.
+    # A leaderboard in a `ListLeaderboards` response.
     #
     # @!attribute [rw] arn
-    #   The ARN of the leaderboard.
+    #   The Amazon Resource Name (ARN) of the leaderboard.
     #   @return [String]
     #
     # @!attribute [rw] name
@@ -37774,11 +37899,11 @@ module Aws::SageMaker
     #   @return [String]
     #
     # @!attribute [rw] creation_time
-    #   When the leaderboard was created.
+    #   The time when the leaderboard was created.
     #   @return [Time]
     #
     # @!attribute [rw] last_modified_time
-    #   When the leaderboard was last modified.
+    #   The time when the leaderboard was last modified.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/LeaderboardSummary AWS API Documentation
@@ -48974,6 +49099,45 @@ module Aws::SageMaker
       include Aws::Structure
     end
 
+    # The configuration for NVIDIA Collective Communications Library (NCCL)
+    # metrics, such as the duration and bus bandwidth of NCCL operations.
+    #
+    # For NCCL metrics, the training container must have NCCL 2.28 or later
+    # and glibc 2.34 or later. The training code must not set
+    # `NCCL_PROFILER_PLUGIN`. SageMaker can't check these requirements
+    # before the training job starts. If the container doesn't meet them,
+    # the training job runs without NCCL metrics.
+    #
+    # SageMaker rejects the configuration if the job's `Environment` sets
+    # any of the following variables, because only one NCCL profiler plugin
+    # can be active per process:
+    #
+    # * `NCCL_PROFILER_PLUGIN`
+    #
+    # * `NCCL_INSPECTOR_ENABLE`
+    #
+    # * `NCCL_INSPECTOR_PROM_DUMP`
+    #
+    # * `NCCL_INSPECTOR_DUMP_THREAD_INTERVAL_MICROSECONDS`
+    #
+    # * `NCCL_INSPECTOR_DUMP_DIR`
+    #
+    # @!attribute [rw] metric_level
+    #   Whether to collect NCCL metrics. Valid values:
+    #
+    #   * `DISABLED`: Don't collect NCCL metrics.
+    #
+    #   * `ENABLED`: Collect NCCL metrics.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/NcclMetrics AWS API Documentation
+    #
+    class NcclMetrics < Struct.new(
+      :metric_level)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The [VpcConfig][1] configuration object that specifies the VPC that
     # you want the compilation jobs to connect to. For more information on
     # controlling access to your Amazon S3 buckets used for compilation job,
@@ -49081,6 +49245,24 @@ module Aws::SageMaker
       :enable_inter_container_traffic_encryption,
       :enable_network_isolation,
       :vpc_config)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The configuration for Elastic Fabric Adapter (EFA) network metrics.
+    #
+    # @!attribute [rw] metric_level
+    #   Whether to collect EFA network metrics. Valid values:
+    #
+    #   * `DISABLED`: Don't collect EFA network metrics.
+    #
+    #   * `ENABLED`: Collect EFA network metrics.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/NetworkMetrics AWS API Documentation
+    #
+    class NetworkMetrics < Struct.new(
+      :metric_level)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -53169,7 +53351,8 @@ module Aws::SageMaker
     #   @return [String]
     #
     # @!attribute [rw] status_message
-    #   Why creating the project failed. Set only when creation fails.
+    #   The reason that the project failed to be created. SageMaker returns
+    #   this only when project creation fails.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/sagemaker-2017-07-24/ProjectConfigDetails AWS API Documentation

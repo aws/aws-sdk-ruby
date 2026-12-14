@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.197.0 (2026-12-14)
+------------------
+
+* Feature - Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs.
+
 1.196.0 (2026-12-09)
 ------------------
 

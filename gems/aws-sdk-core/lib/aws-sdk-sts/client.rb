@@ -3406,7 +3406,7 @@ module Aws::STS
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-core'
-      context[:gem_version] = '3.275.0'
+      context[:gem_version] = '3.276.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

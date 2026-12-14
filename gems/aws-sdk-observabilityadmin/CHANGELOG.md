@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.58.0 (2026-12-14)
+------------------
+
+* Feature - Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level
+
 1.57.0 (2026-12-04)
 ------------------
 

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.12.0 (2026-12-14)
+------------------
+
+* Feature - Adds support for Continuum for penetration testing in the Continuum SDK
+
 1.11.0 (2026-12-04)
 ------------------
 

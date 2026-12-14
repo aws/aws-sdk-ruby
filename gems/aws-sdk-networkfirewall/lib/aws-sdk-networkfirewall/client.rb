@@ -885,6 +885,17 @@ module Aws::NetworkFirewall
     #             value: "ContainerAttributeValue", # required
     #           },
     #         ],
+    #         attribute_filter_groups: [
+    #           {
+    #             attribute_filters: [
+    #               {
+    #                 key: "ContainerAttributeKey", # required
+    #                 value: "ContainerAttributeValue", # required
+    #                 negated: false,
+    #               },
+    #             ],
+    #           },
+    #         ],
     #       },
     #     ],
     #     tags: [
@@ -906,6 +917,11 @@ module Aws::NetworkFirewall
     #   resp.container_monitoring_configurations[0].attribute_filters #=> Array
     #   resp.container_monitoring_configurations[0].attribute_filters[0].key #=> String
     #   resp.container_monitoring_configurations[0].attribute_filters[0].value #=> String
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups #=> Array
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters #=> Array
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters[0].key #=> String
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters[0].value #=> String
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters[0].negated #=> Boolean
     #   resp.status #=> String, one of "ACTIVE", "CREATING", "DELETING", "UPDATING"
     #   resp.tags #=> Array
     #   resp.tags[0].key #=> String
@@ -3018,6 +3034,11 @@ module Aws::NetworkFirewall
     #   resp.container_monitoring_configurations[0].attribute_filters #=> Array
     #   resp.container_monitoring_configurations[0].attribute_filters[0].key #=> String
     #   resp.container_monitoring_configurations[0].attribute_filters[0].value #=> String
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups #=> Array
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters #=> Array
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters[0].key #=> String
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters[0].value #=> String
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters[0].negated #=> Boolean
     #   resp.status #=> String, one of "ACTIVE", "CREATING", "DELETING", "UPDATING"
     #   resp.resolved_cidr_count #=> Integer
     #   resp.last_updated_time #=> Time
@@ -5854,6 +5875,17 @@ module Aws::NetworkFirewall
     #             value: "ContainerAttributeValue", # required
     #           },
     #         ],
+    #         attribute_filter_groups: [
+    #           {
+    #             attribute_filters: [
+    #               {
+    #                 key: "ContainerAttributeKey", # required
+    #                 value: "ContainerAttributeValue", # required
+    #                 negated: false,
+    #               },
+    #             ],
+    #           },
+    #         ],
     #       },
     #     ],
     #     tags: [
@@ -5876,6 +5908,11 @@ module Aws::NetworkFirewall
     #   resp.container_monitoring_configurations[0].attribute_filters #=> Array
     #   resp.container_monitoring_configurations[0].attribute_filters[0].key #=> String
     #   resp.container_monitoring_configurations[0].attribute_filters[0].value #=> String
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups #=> Array
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters #=> Array
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters[0].key #=> String
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters[0].value #=> String
+    #   resp.container_monitoring_configurations[0].attribute_filter_groups[0].attribute_filters[0].negated #=> Boolean
     #   resp.status #=> String, one of "ACTIVE", "CREATING", "DELETING", "UPDATING"
     #   resp.tags #=> Array
     #   resp.tags[0].key #=> String
@@ -7590,7 +7627,7 @@ module Aws::NetworkFirewall
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-networkfirewall'
-      context[:gem_version] = '1.114.0'
+      context[:gem_version] = '1.115.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

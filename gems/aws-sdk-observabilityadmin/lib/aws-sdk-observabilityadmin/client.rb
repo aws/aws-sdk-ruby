@@ -844,6 +844,12 @@ module Aws::ObservabilityAdmin
     #           log_format: "String",
     #           traffic_type: "String",
     #           max_aggregation_interval: 1,
+    #           tag_field_specifications: [
+    #             {
+    #               resource_type: "network-interface", # required, accepts network-interface, instance, auto-scaling-group
+    #               tag_keys: ["VPCFlowLogTagKey"], # required
+    #             },
+    #           ],
     #         },
     #         cloudtrail_parameters: {
     #           advanced_event_selectors: [ # required
@@ -968,6 +974,12 @@ module Aws::ObservabilityAdmin
     #           log_format: "String",
     #           traffic_type: "String",
     #           max_aggregation_interval: 1,
+    #           tag_field_specifications: [
+    #             {
+    #               resource_type: "network-interface", # required, accepts network-interface, instance, auto-scaling-group
+    #               tag_keys: ["VPCFlowLogTagKey"], # required
+    #             },
+    #           ],
     #         },
     #         cloudtrail_parameters: {
     #           advanced_event_selectors: [ # required
@@ -1709,6 +1721,10 @@ module Aws::ObservabilityAdmin
     #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.log_format #=> String
     #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.traffic_type #=> String
     #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.max_aggregation_interval #=> Integer
+    #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.tag_field_specifications #=> Array
+    #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.tag_field_specifications[0].resource_type #=> String, one of "network-interface", "instance", "auto-scaling-group"
+    #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.tag_field_specifications[0].tag_keys #=> Array
+    #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.tag_field_specifications[0].tag_keys[0] #=> String
     #   resp.telemetry_rule.destination_configuration.cloudtrail_parameters.advanced_event_selectors #=> Array
     #   resp.telemetry_rule.destination_configuration.cloudtrail_parameters.advanced_event_selectors[0].name #=> String
     #   resp.telemetry_rule.destination_configuration.cloudtrail_parameters.advanced_event_selectors[0].field_selectors #=> Array
@@ -1808,6 +1824,10 @@ module Aws::ObservabilityAdmin
     #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.log_format #=> String
     #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.traffic_type #=> String
     #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.max_aggregation_interval #=> Integer
+    #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.tag_field_specifications #=> Array
+    #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.tag_field_specifications[0].resource_type #=> String, one of "network-interface", "instance", "auto-scaling-group"
+    #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.tag_field_specifications[0].tag_keys #=> Array
+    #   resp.telemetry_rule.destination_configuration.vpc_flow_log_parameters.tag_field_specifications[0].tag_keys[0] #=> String
     #   resp.telemetry_rule.destination_configuration.cloudtrail_parameters.advanced_event_selectors #=> Array
     #   resp.telemetry_rule.destination_configuration.cloudtrail_parameters.advanced_event_selectors[0].name #=> String
     #   resp.telemetry_rule.destination_configuration.cloudtrail_parameters.advanced_event_selectors[0].field_selectors #=> Array
@@ -3457,6 +3477,12 @@ module Aws::ObservabilityAdmin
     #           log_format: "String",
     #           traffic_type: "String",
     #           max_aggregation_interval: 1,
+    #           tag_field_specifications: [
+    #             {
+    #               resource_type: "network-interface", # required, accepts network-interface, instance, auto-scaling-group
+    #               tag_keys: ["VPCFlowLogTagKey"], # required
+    #             },
+    #           ],
     #         },
     #         cloudtrail_parameters: {
     #           advanced_event_selectors: [ # required
@@ -3575,6 +3601,12 @@ module Aws::ObservabilityAdmin
     #           log_format: "String",
     #           traffic_type: "String",
     #           max_aggregation_interval: 1,
+    #           tag_field_specifications: [
+    #             {
+    #               resource_type: "network-interface", # required, accepts network-interface, instance, auto-scaling-group
+    #               tag_keys: ["VPCFlowLogTagKey"], # required
+    #             },
+    #           ],
     #         },
     #         cloudtrail_parameters: {
     #           advanced_event_selectors: [ # required
@@ -3713,7 +3745,7 @@ module Aws::ObservabilityAdmin
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-observabilityadmin'
-      context[:gem_version] = '1.57.0'
+      context[:gem_version] = '1.58.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

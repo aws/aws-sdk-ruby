@@ -953,9 +953,109 @@ module Aws::NetworkFirewall
       include Aws::Structure
     end
 
+    # A group of key-value filters used in container association monitoring
+    # configurations to narrow which containers are tracked. A container
+    # matches the group only if it matches every filter in the group.
+    #
+    # @!attribute [rw] attribute_filters
+    #   The filters in this group. A container matches the group only if it
+    #   matches every filter in the list. You can specify 1 to 10 filters.
+    #   @return [Array<Types::ContainerAttributePredicate>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/network-firewall-2020-11-12/ContainerAttributeFilterGroup AWS API Documentation
+    #
+    class ContainerAttributeFilterGroup < Struct.new(
+      :attribute_filters)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A key-value filter pair used in container association filter groups to
+    # narrow which containers are tracked. The key must match exactly. The
+    # value can be an exact value or a wildcard pattern. To exclude
+    # containers that match the value, set `Negated` to `true`.
+    #
+    # @!attribute [rw] key
+    #   The attribute key to filter on. For Amazon EKS, specify `namespace`
+    #   to filter by namespace, or specify a Kubernetes label key. For
+    #   Amazon ECS, specify a container instance attribute name. Keys don't
+    #   support wildcards.
+    #
+    #   Valid characters are letters, numbers, spaces, hyphens (`-`),
+    #   underscores (`_`), periods (`.`), forward slashes (`/`), and colons
+    #   (`:`).
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   The attribute value to match. You can specify an exact value, such
+    #   as `payments-api`, or a wildcard pattern, such as `payments-*`.
+    #
+    #   Valid characters are letters, numbers, spaces, hyphens (`-`),
+    #   underscores (`_`), periods (`.`), forward slashes (`/`), colons
+    #   (`:`), asterisks (`*`), and backslashes (``).
+    #
+    #   Network Firewall evaluates the value using the following rules:
+    #
+    #   * An asterisk (`*`) matches zero or more characters. For example,
+    #     `payments-*` matches `payments-`, `payments-api`, and
+    #     `payments-api-v2`, and `*-prod` matches `web-prod`.
+    #
+    #   * The pattern must match the entire value. For example, `payments-*`
+    #     doesn't match `my-payments-api`. To match a value that contains
+    #     `payments` anywhere, use `*payments*`.
+    #
+    #   * Matching is case sensitive. For example, `Payments-*` doesn't
+    #     match `payments-api`.
+    #
+    #   * To match a literal asterisk, escape it with a backslash (`*`). To
+    #     match a literal backslash, use `\`. A backslash followed by any
+    #     other character matches a literal backslash followed by that
+    #     character.
+    #
+    #   * A wildcard pattern matches only containers that have the
+    #     attribute. For example, a filter with key `app` and value `*`
+    #     matches every container that has an `app` label, but doesn't
+    #     match a container without an `app` label.
+    #
+    #   * A value that doesn't contain `*` or `` matches only that exact
+    #     value.
+    #
+    #   A value can contain at most 10 unescaped asterisks. Escaped
+    #   asterisks (`*`) don't count toward this limit. A value can't end
+    #   with a single unescaped backslash.
+    #   @return [String]
+    #
+    # @!attribute [rw] negated
+    #   Specifies whether to exclude containers that match the filter. If
+    #   `false`, a container matches when it has the attribute key and its
+    #   value matches `Value`. If `true`, a container matches when it has
+    #   the attribute key and its value doesn't match `Value`. The default
+    #   is `false`.
+    #
+    #   A container that doesn't have the attribute key doesn't match the
+    #   filter, whether or not the filter is negated. For example, a
+    #   container without an `app` label matches neither `app` equal to
+    #   `payments` nor `app` not equal to `payments`.
+    #
+    #   You can't use a negated filter to match containers that don't have
+    #   an attribute. For example, a negated filter with key `app` and value
+    #   `*` doesn't match any containers.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/network-firewall-2020-11-12/ContainerAttributePredicate AWS API Documentation
+    #
+    class ContainerAttributePredicate < Struct.new(
+      :key,
+      :value,
+      :negated)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Contains the monitoring configuration for a single cluster in a
-    # container association. Specifies the cluster ARN and optional
-    # attribute filters to narrow which containers are tracked.
+    # container association. Specifies the cluster ARN and either optional
+    # attribute filters or optional attribute filter groups to narrow which
+    # containers are tracked.
     #
     # @!attribute [rw] cluster_arn
     #   The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The
@@ -964,20 +1064,37 @@ module Aws::NetworkFirewall
     #   @return [String]
     #
     # @!attribute [rw] attribute_filters
-    #   Key-value pairs that filter which containers are tracked. For Amazon
-    #   EKS, you can filter by namespace and Kubernetes labels. For Amazon
-    #   ECS, you can filter by container instance attributes (EC2 launch
-    #   type only).
+    #   Specifies key-value pairs that filter which containers Network
+    #   Firewall tracks. Network Firewall tracks a container only if it
+    #   matches every filter in the list. You can specify either
+    #   `AttributeFilters` or `AttributeFilterGroups`, but not both. For
+    #   Amazon EKS, you can filter by namespace and Kubernetes labels. For
+    #   Amazon ECS, you can filter by container instance attributes (EC2
+    #   launch type only).
     #
     #   Attribute values can contain wildcard patterns, for example
     #   `payments-*`. Attribute keys must match exactly.
     #   @return [Array<Types::ContainerAttribute>]
     #
+    # @!attribute [rw] attribute_filter_groups
+    #   Specifies groups of key-value filters that select which containers
+    #   Network Firewall tracks. Network Firewall tracks a container if it
+    #   matches every filter in at least one group. You can specify up to 10
+    #   groups. You can specify either `AttributeFilters` or
+    #   `AttributeFilterGroups`, but not both. For Amazon EKS, you can
+    #   filter by namespace and Kubernetes labels. For Amazon ECS, you can
+    #   filter by container instance attributes (EC2 launch type only).
+    #
+    #   Attribute values can contain wildcard patterns, for example
+    #   `payments-*`. Attribute keys must match exactly.
+    #   @return [Array<Types::ContainerAttributeFilterGroup>]
+    #
     # @see http://docs.aws.amazon.com/goto/WebAPI/network-firewall-2020-11-12/ContainerMonitoringConfiguration AWS API Documentation
     #
     class ContainerMonitoringConfiguration < Struct.new(
       :cluster_arn,
-      :attribute_filters)
+      :attribute_filters,
+      :attribute_filter_groups)
       SENSITIVE = []
       include Aws::Structure
     end

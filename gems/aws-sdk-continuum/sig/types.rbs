@@ -51,6 +51,101 @@ module Aws::Continuum
       SENSITIVE: []
     end
 
+    class BatchDeletePentestsInput
+      attr_accessor pentest_ids: ::Array[::String]
+      attr_accessor environment_id: ::String
+      SENSITIVE: []
+    end
+
+    class BatchDeletePentestsOutput
+      attr_accessor deleted: ::Array[Types::Pentest]
+      attr_accessor failed: ::Array[Types::DeletePentestFailure]
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestFindingsInput
+      attr_accessor environment_id: ::String
+      attr_accessor finding_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestFindingsOutput
+      attr_accessor findings: ::Array[Types::PentestFinding]
+      attr_accessor not_found: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestJobTasksInput
+      attr_accessor environment_id: ::String
+      attr_accessor task_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestJobTasksOutput
+      attr_accessor tasks: ::Array[Types::PentestTask]
+      attr_accessor not_found: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestJobsInput
+      attr_accessor pentest_job_ids: ::Array[::String]
+      attr_accessor environment_id: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestJobsOutput
+      attr_accessor pentest_jobs: ::Array[Types::PentestJob]
+      attr_accessor not_found: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestThreatModelRunsInput
+      attr_accessor pentest_threat_model_run_ids: ::Array[::String]
+      attr_accessor environment_id: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestThreatModelRunsOutput
+      attr_accessor pentest_threat_model_runs: ::Array[Types::PentestThreatModelRun]
+      attr_accessor not_found: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestThreatsInput
+      attr_accessor threat_ids: ::Array[::String]
+      attr_accessor environment_id: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestThreatsOutput
+      attr_accessor threats: ::Array[Types::PentestThreat]
+      attr_accessor not_found: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestsInput
+      attr_accessor pentest_ids: ::Array[::String]
+      attr_accessor environment_id: ::String
+      SENSITIVE: []
+    end
+
+    class BatchGetPentestsOutput
+      attr_accessor pentests: ::Array[Types::Pentest]
+      attr_accessor not_found: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetTargetDomainsInput
+      attr_accessor target_domain_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class BatchGetTargetDomainsOutput
+      attr_accessor target_domains: ::Array[Types::TargetDomain]
+      attr_accessor not_found: ::Array[::String]
+      SENSITIVE: []
+    end
+
     class CodeConfigurationDetails
       attr_accessor collector_details: Types::CollectorDetails
       attr_accessor source_configuration: Types::EnvironmentSourceConfiguration
@@ -164,6 +259,7 @@ module Aws::Continuum
       attr_accessor type: ("AWS_COLLECTOR")
       attr_accessor kubernetes_cluster_role: Types::KubernetesClusterRoleConfiguration
       attr_accessor client_token: ::String
+      attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
 
@@ -173,17 +269,20 @@ module Aws::Continuum
       attr_accessor type: ("AWS_COLLECTOR")
       attr_accessor status: ("ACTIVE" | "PENDING_DELETION")
       attr_accessor created_at: ::Time
+      attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
 
     class CreateEnvironmentConfiguration
       attr_accessor code_configuration: Types::CreateCodeConfiguration
+      attr_accessor pentest_configuration: Types::PentestConfigurationInput
       SENSITIVE: []
     end
 
     class CreateEnvironmentInput
       attr_accessor name: ::String
       attr_accessor configuration: Types::CreateEnvironmentConfiguration
+      attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
 
@@ -192,6 +291,7 @@ module Aws::Continuum
       attr_accessor environment_arn: ::String
       attr_accessor status: ("ACTIVE")
       attr_accessor created_at: ::Time
+      attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
 
@@ -226,6 +326,38 @@ module Aws::Continuum
       attr_accessor enforcement_action: ("ALLOW" | "DENY")
       attr_accessor enforcement_mode: ("NONE" | "AUDIT" | "ENFORCE")
       attr_accessor reason: ("NO_DENY_MATCH" | "MALICIOUS_PACKAGE" | "POLICY_RULE_MATCHED")
+      SENSITIVE: []
+    end
+
+    class CreatePentestInput
+      attr_accessor title: ::String
+      attr_accessor assets: Types::PentestAssets
+      attr_accessor exclude_risk_types: ::Array[("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")]
+      attr_accessor service_role: ::String
+      attr_accessor log_config: Types::PentestCloudWatchLog
+      attr_accessor environment_id: ::String
+      attr_accessor network_traffic_config: Types::PentestNetworkTrafficConfig
+      attr_accessor code_remediation_strategy: ("AUTOMATIC" | "DISABLED")
+      attr_accessor threat_modeling_strategy: ("DISABLED" | "ONCE" | "EVERY_RUN")
+      attr_accessor clean_up_strategy: ("BEST_EFFORT_DELETE" | "RETAIN_ALL")
+      attr_accessor disable_managed_skills: ::Array[("FINDING_PERSONALIZATION" | "LOGIN_OPTIMIZATION")]
+      attr_accessor vpc_config: Types::PentestVpcConfig
+      attr_accessor max_task_hours: ::Float
+      SENSITIVE: []
+    end
+
+    class CreatePentestOutput
+      attr_accessor pentest_id: ::String
+      attr_accessor title: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor assets: Types::PentestAssets
+      attr_accessor exclude_risk_types: ::Array[("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")]
+      attr_accessor log_config: Types::PentestCloudWatchLog
+      attr_accessor service_role: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor clean_up_strategy: ("BEST_EFFORT_DELETE" | "RETAIN_ALL")
+      attr_accessor max_task_hours: ::Float
       SENSITIVE: []
     end
 
@@ -264,6 +396,24 @@ module Aws::Continuum
       SENSITIVE: []
     end
 
+    class CreateTargetDomainInput
+      attr_accessor target_domain_name: ::String
+      attr_accessor verification_method: ("DNS_TXT" | "HTTP_ROUTE" | "PRIVATE_VPC")
+      attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class CreateTargetDomainOutput
+      attr_accessor target_domain_id: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor verification_status: ("PENDING" | "VERIFIED" | "FAILED" | "UNREACHABLE")
+      attr_accessor verification_status_reason: ::String
+      attr_accessor verification_details: Types::TargetDomainVerificationDetails
+      attr_accessor created_at: ::Time
+      attr_accessor verified_at: ::Time
+      SENSITIVE: []
+    end
+
     class DecisionEvidence
       attr_accessor mandatory_baseline: Types::MandatoryBaselineEvidence
       attr_accessor policy_rule_match: Types::PolicyRuleMatchEvidence
@@ -296,6 +446,12 @@ module Aws::Continuum
       SENSITIVE: []
     end
 
+    class DeletePentestFailure
+      attr_accessor pentest_id: ::String
+      attr_accessor reason: ::String
+      SENSITIVE: []
+    end
+
     class DeleteSupplyChainPolicyExceptionRequest
       attr_accessor id: ::String
       SENSITIVE: []
@@ -303,6 +459,16 @@ module Aws::Continuum
 
     class DeleteSupplyChainPolicyRequest
       attr_accessor id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteTargetDomainInput
+      attr_accessor target_domain_id: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteTargetDomainOutput
+      attr_accessor target_domain_id: ::String
       SENSITIVE: []
     end
 
@@ -353,6 +519,7 @@ module Aws::Continuum
 
     class EnvironmentConfigurationDetails
       attr_accessor code_configuration: Types::CodeConfigurationDetails
+      attr_accessor pentest_configuration: Types::PentestConfigurationDetails
       SENSITIVE: []
     end
 
@@ -642,6 +809,7 @@ module Aws::Continuum
       attr_accessor kubernetes_cluster_role_arn: ::String
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
+      attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
 
@@ -660,6 +828,7 @@ module Aws::Continuum
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
       attr_accessor configuration: Types::EnvironmentConfigurationDetails
+      attr_accessor tags: ::Hash[::String, ::String]
       SENSITIVE: []
     end
 
@@ -1066,6 +1235,142 @@ module Aws::Continuum
       SENSITIVE: []
     end
 
+    class ListPentestActorMessagesInput
+      attr_accessor environment_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor actor_identifier: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestActorMessagesOutput
+      attr_accessor messages: ::Array[Types::PentestActorMessage]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestDiscoveredEndpointsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor pentest_job_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor prefix: ::String
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestDiscoveredEndpointsOutput
+      attr_accessor discovered_endpoints: ::Array[Types::PentestDiscoveredEndpoint]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestFindingsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor pentest_job_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor risk_level: ("LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "INFORMATIONAL" | "UNKNOWN")
+      attr_accessor status: ("ACTIVE" | "RESOLVED" | "ACCEPTED" | "FALSE_POSITIVE")
+      attr_accessor confidence: ("LOW" | "MEDIUM" | "HIGH" | "UNCONFIRMED" | "FALSE_POSITIVE")
+      attr_accessor name: ::String
+      attr_accessor risk_type: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestFindingsOutput
+      attr_accessor findings_summaries: ::Array[Types::PentestFindingSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestIntegratedResourcesInput
+      attr_accessor environment_id: ::String
+      attr_accessor integration_id: ::String
+      attr_accessor resource_type: ("CODE_REPOSITORY")
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListPentestIntegratedResourcesOutput
+      attr_accessor integrated_resource_summaries: ::Array[Types::PentestIntegratedResourceSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestJobTasksInput
+      attr_accessor environment_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor pentest_job_id: ::String
+      attr_accessor step_name: ("PREFLIGHT" | "STATIC_ANALYSIS" | "PENTEST" | "FINALIZING")
+      attr_accessor category_name: ::String
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestJobTasksOutput
+      attr_accessor task_summaries: ::Array[Types::PentestTaskSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestJobsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor pentest_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor job_type: ("FULL" | "REVALIDATION")
+      SENSITIVE: []
+    end
+
+    class ListPentestJobsOutput
+      attr_accessor pentest_job_summaries: ::Array[Types::PentestJobSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestThreatModelRunsInput
+      attr_accessor pentest_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestThreatModelRunsOutput
+      attr_accessor pentest_threat_model_run_summaries: ::Array[Types::PentestThreatModelRunSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestThreatsInput
+      attr_accessor pentest_threat_model_run_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListPentestThreatsOutput
+      attr_accessor threats: ::Array[Types::PentestThreatSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestsInput
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      attr_accessor environment_id: ::String
+      SENSITIVE: []
+    end
+
+    class ListPentestsOutput
+      attr_accessor pentest_summaries: ::Array[Types::PentestSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListSupplyChainPoliciesRequest
       attr_accessor policy_type: ("CUSTOMER_MANAGED" | "SERVICE_MANAGED")
       attr_accessor max_results: ::Integer
@@ -1098,6 +1403,18 @@ module Aws::Continuum
 
     class ListTagsForResourceOutput
       attr_accessor tags: ::Hash[::String, ::String]
+      SENSITIVE: []
+    end
+
+    class ListTargetDomainsInput
+      attr_accessor next_token: ::String
+      attr_accessor max_results: ::Integer
+      SENSITIVE: []
+    end
+
+    class ListTargetDomainsOutput
+      attr_accessor target_domain_summaries: ::Array[Types::TargetDomainSummary]
+      attr_accessor next_token: ::String
       SENSITIVE: []
     end
 
@@ -1151,6 +1468,551 @@ module Aws::Continuum
       attr_accessor target: Types::DestinationTarget
       attr_accessor updated_at: ::Time
       attr_accessor change_request: Types::DeliveredChangeRequest
+      SENSITIVE: []
+    end
+
+    class Pentest
+      attr_accessor pentest_id: ::String
+      attr_accessor title: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor assets: Types::PentestAssets
+      attr_accessor exclude_risk_types: ::Array[("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")]
+      attr_accessor service_role: ::String
+      attr_accessor log_config: Types::PentestCloudWatchLog
+      attr_accessor vpc_config: Types::PentestVpcConfig
+      attr_accessor environment_id: ::String
+      attr_accessor network_traffic_config: Types::PentestNetworkTrafficConfig
+      attr_accessor code_remediation_strategy: ("AUTOMATIC" | "DISABLED")
+      attr_accessor threat_modeling_strategy: ("DISABLED" | "ONCE" | "EVERY_RUN")
+      attr_accessor clean_up_strategy: ("BEST_EFFORT_DELETE" | "RETAIN_ALL")
+      attr_accessor disable_managed_skills: ::Array[("FINDING_PERSONALIZATION" | "LOGIN_OPTIMIZATION")]
+      attr_accessor max_task_hours: ::Float
+      SENSITIVE: []
+    end
+
+    class PentestActor
+      attr_accessor identifier: ::String
+      attr_accessor uris: ::Array[::String]
+      attr_accessor authentication: Types::PentestAuthentication
+      attr_accessor description: ::String
+      attr_accessor enable_email_mfa: bool
+      attr_accessor mfa_forwarding_address: ::String
+      SENSITIVE: [:mfa_forwarding_address]
+    end
+
+    class PentestActorMessage
+      attr_accessor sender: ::String
+      attr_accessor subject: ::String
+      attr_accessor body: ::String
+      attr_accessor received_at: ::Time
+      SENSITIVE: [:sender, :subject, :body]
+    end
+
+    class PentestAssets
+      attr_accessor endpoints: ::Array[Types::PentestEndpoint]
+      attr_accessor actors: ::Array[Types::PentestActor]
+      attr_accessor documents: ::Array[Types::PentestDocumentInfo]
+      attr_accessor source_code: ::Array[Types::PentestSourceCodeRepository]
+      attr_accessor integrated_repositories: ::Array[Types::PentestIntegratedRepository]
+      attr_accessor trusted_ca_certificates: ::Array[Types::PentestTrustedCaCertificate]
+      attr_accessor client_certificates: ::Array[Types::PentestClientCertificate]
+      SENSITIVE: [:trusted_ca_certificates]
+    end
+
+    class PentestAuthentication
+      attr_accessor provider_type: ("SECRETS_MANAGER" | "AWS_LAMBDA" | "AWS_IAM_ROLE")
+      attr_accessor value: ::String
+      SENSITIVE: [:value]
+    end
+
+    class PentestAwsResources
+      attr_accessor vpcs: ::Array[Types::PentestVpc]
+      attr_accessor log_groups: ::Array[::String]
+      attr_accessor s3_buckets: ::Array[::String]
+      attr_accessor secret_arns: ::Array[::String]
+      attr_accessor lambda_function_arns: ::Array[::String]
+      attr_accessor iam_roles: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class PentestCaCertificateSource
+      attr_accessor inline_pem: ::String
+      attr_accessor s3_location: ::String
+      attr_accessor unknown: untyped
+      SENSITIVE: [:inline_pem]
+
+      class InlinePem < PentestCaCertificateSource
+      end
+      class S3Location < PentestCaCertificateSource
+      end
+      class Unknown < PentestCaCertificateSource
+      end
+    end
+
+    class PentestCategory
+      attr_accessor name: ::String
+      attr_accessor is_primary: bool
+      SENSITIVE: []
+    end
+
+    class PentestClientCertificate
+      attr_accessor name: ::String
+      attr_accessor secret_arn: ::String
+      attr_accessor origins: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class PentestCloudWatchLog
+      attr_accessor log_group: ::String
+      attr_accessor log_stream: ::String
+      SENSITIVE: []
+    end
+
+    class PentestCodeRemediationTask
+      attr_accessor status: ("IN_PROGRESS" | "COMPLETED" | "FAILED")
+      attr_accessor status_reason: ::String
+      attr_accessor task_details: ::Array[Types::PentestCodeRemediationTaskDetails]
+      SENSITIVE: []
+    end
+
+    class PentestCodeRemediationTaskDetails
+      attr_accessor repo_name: ::String
+      attr_accessor code_diff_link: ::String
+      attr_accessor pull_request_link: ::String
+      attr_accessor status: ("IN_PROGRESS" | "COMPLETED" | "FAILED" | "NO_CHANGE_REQUIRED" | "UNKNOWN")
+      attr_accessor status_code: ::String
+      attr_accessor status_reason: ::String
+      SENSITIVE: [:code_diff_link]
+    end
+
+    class PentestConfigurationDetails
+      attr_accessor aws_resources: Types::PentestAwsResources
+      attr_accessor target_domain_ids: ::Array[::String]
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class PentestConfigurationInput
+      attr_accessor aws_resources: Types::PentestAwsResources
+      attr_accessor target_domain_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class PentestCustomHeader
+      attr_accessor name: ::String
+      attr_accessor value: ::String
+      SENSITIVE: [:value]
+    end
+
+    class PentestDiscoveredEndpoint
+      attr_accessor uri: ::String
+      attr_accessor pentest_job_id: ::String
+      attr_accessor task_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor evidence: ::String
+      attr_accessor operation: ::String
+      attr_accessor description: ::String
+      SENSITIVE: [:evidence]
+    end
+
+    class PentestDocumentInfo
+      attr_accessor s3_location: ::String
+      SENSITIVE: []
+    end
+
+    class PentestEndpoint
+      attr_accessor uri: ::String
+      SENSITIVE: []
+    end
+
+    class PentestErrorInformation
+      attr_accessor code: ("CLIENT_ERROR" | "INTERNAL_ERROR" | "STOPPED_BY_USER")
+      attr_accessor message: ::String
+      SENSITIVE: []
+    end
+
+    class PentestExecutionContext
+      attr_accessor context_type: ("ERROR" | "CLIENT_ERROR" | "WARNING" | "INFO")
+      attr_accessor context: ::String
+      attr_accessor timestamp: ::Time
+      SENSITIVE: [:context]
+    end
+
+    class PentestFinding
+      attr_accessor environment_id: ::String
+      attr_accessor finding_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor pentest_job_id: ::String
+      attr_accessor task_id: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor status: ("ACTIVE" | "RESOLVED" | "ACCEPTED" | "FALSE_POSITIVE")
+      attr_accessor risk_type: ::String
+      attr_accessor risk_level: ("LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "INFORMATIONAL" | "UNKNOWN")
+      attr_accessor risk_score: ::String
+      attr_accessor reasoning: ::String
+      attr_accessor confidence: ("LOW" | "MEDIUM" | "HIGH" | "UNCONFIRMED" | "FALSE_POSITIVE")
+      attr_accessor attack_script: ::String
+      attr_accessor code_remediation_task: Types::PentestCodeRemediationTask
+      attr_accessor last_updated_by: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor remediation_code: ::String
+      attr_accessor customer_note: ::String
+      attr_accessor verification_script: Types::PentestVerificationScript
+      attr_accessor validation_status: ("CONFIRMED" | "NOT_REPRODUCED" | "VALIDATION_FAILED" | "VALIDATING" | "NOT_VALIDATED")
+      attr_accessor alignment_rationale: ::String
+      attr_accessor original_finding_id: ::String
+      attr_accessor revalidation_job_ids: ::Array[::String]
+      SENSITIVE: [:description, :reasoning, :attack_script, :remediation_code, :customer_note, :alignment_rationale]
+    end
+
+    class PentestFindingSummary
+      attr_accessor finding_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor pentest_job_id: ::String
+      attr_accessor name: ::String
+      attr_accessor status: ("ACTIVE" | "RESOLVED" | "ACCEPTED" | "FALSE_POSITIVE")
+      attr_accessor risk_type: ::String
+      attr_accessor risk_level: ("LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "INFORMATIONAL" | "UNKNOWN")
+      attr_accessor confidence: ("LOW" | "MEDIUM" | "HIGH" | "UNCONFIRMED" | "FALSE_POSITIVE")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor validation_status: ("CONFIRMED" | "NOT_REPRODUCED" | "VALIDATION_FAILED" | "VALIDATING" | "NOT_VALIDATED")
+      SENSITIVE: []
+    end
+
+    class PentestGitHubRepositoryMetadata
+      attr_accessor name: ::String
+      attr_accessor provider_resource_id: ::String
+      attr_accessor owner: ::String
+      attr_accessor reference: ::String
+      attr_accessor instance_url: ::String
+      attr_accessor access_type: ("PRIVATE" | "PUBLIC")
+      SENSITIVE: []
+    end
+
+    class PentestGitHubRepositoryResource
+      attr_accessor name: ::String
+      attr_accessor provider_resource_id: ::String
+      attr_accessor owner: ::String
+      SENSITIVE: []
+    end
+
+    class PentestGitHubResourceCapabilities
+      attr_accessor remediate_code: bool
+      SENSITIVE: []
+    end
+
+    class PentestGitLabRepositoryMetadata
+      attr_accessor name: ::String
+      attr_accessor provider_resource_id: ::String
+      attr_accessor namespace: ::String
+      attr_accessor reference: ::String
+      attr_accessor instance_url: ::String
+      attr_accessor access_type: ("PRIVATE" | "PUBLIC")
+      SENSITIVE: []
+    end
+
+    class PentestGitLabRepositoryResource
+      attr_accessor name: ::String
+      attr_accessor provider_resource_id: ::String
+      attr_accessor namespace: ::String
+      SENSITIVE: []
+    end
+
+    class PentestGitLabResourceCapabilities
+      attr_accessor remediate_code: bool
+      SENSITIVE: []
+    end
+
+    class PentestIntegratedRepository
+      attr_accessor integration_id: ::String
+      attr_accessor provider_resource_id: ::String
+      attr_accessor branch: ::String
+      SENSITIVE: []
+    end
+
+    class PentestIntegratedResource
+      attr_accessor github_repository: Types::PentestGitHubRepositoryResource
+      attr_accessor gitlab_repository: Types::PentestGitLabRepositoryResource
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GithubRepository < PentestIntegratedResource
+      end
+      class GitlabRepository < PentestIntegratedResource
+      end
+      class Unknown < PentestIntegratedResource
+      end
+    end
+
+    class PentestIntegratedResourceInputItem
+      attr_accessor resource: Types::PentestIntegratedResource
+      attr_accessor capabilities: Types::PentestProviderResourceCapabilities
+      SENSITIVE: []
+    end
+
+    class PentestIntegratedResourceMetadata
+      attr_accessor github_repository: Types::PentestGitHubRepositoryMetadata
+      attr_accessor gitlab_repository: Types::PentestGitLabRepositoryMetadata
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class GithubRepository < PentestIntegratedResourceMetadata
+      end
+      class GitlabRepository < PentestIntegratedResourceMetadata
+      end
+      class Unknown < PentestIntegratedResourceMetadata
+      end
+    end
+
+    class PentestIntegratedResourceSummary
+      attr_accessor integration_id: ::String
+      attr_accessor resource: Types::PentestIntegratedResourceMetadata
+      attr_accessor capabilities: Types::PentestProviderResourceCapabilities
+      SENSITIVE: []
+    end
+
+    class PentestJob
+      attr_accessor endpoints: ::Array[Types::PentestEndpoint]
+      attr_accessor actors: ::Array[Types::PentestActor]
+      attr_accessor documents: ::Array[Types::PentestDocumentInfo]
+      attr_accessor source_code: ::Array[Types::PentestSourceCodeRepository]
+      attr_accessor execution_context: ::Array[Types::PentestExecutionContext]
+      attr_accessor trusted_ca_certificates: ::Array[Types::PentestTrustedCaCertificate]
+      attr_accessor client_certificates: ::Array[Types::PentestClientCertificate]
+      attr_accessor steps: ::Array[Types::PentestStep]
+      attr_accessor pentest_job_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor status: ("IN_PROGRESS" | "STOPPING" | "STOPPED" | "FAILED" | "COMPLETED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor title: ::String
+      attr_accessor exclude_risk_types: ::Array[("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")]
+      attr_accessor service_role: ::String
+      attr_accessor log_config: Types::PentestCloudWatchLog
+      attr_accessor vpc_config: Types::PentestVpcConfig
+      attr_accessor network_traffic_config: Types::PentestNetworkTrafficConfig
+      attr_accessor overview: ::String
+      attr_accessor error_information: Types::PentestErrorInformation
+      attr_accessor integrated_repositories: ::Array[Types::PentestIntegratedRepository]
+      attr_accessor code_remediation_strategy: ("AUTOMATIC" | "DISABLED")
+      attr_accessor clean_up_strategy: ("BEST_EFFORT_DELETE" | "RETAIN_ALL")
+      attr_accessor max_task_hours: ::Float
+      attr_accessor disable_managed_skills: ::Array[("FINDING_PERSONALIZATION" | "LOGIN_OPTIMIZATION")]
+      attr_accessor job_type: ("FULL" | "REVALIDATION")
+      attr_accessor selected_finding_ids: ::Array[::String]
+      attr_accessor pentest_threat_model_run_id: ::String
+      SENSITIVE: [:trusted_ca_certificates, :overview]
+    end
+
+    class PentestJobSummary
+      attr_accessor pentest_job_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor title: ::String
+      attr_accessor status: ("IN_PROGRESS" | "STOPPING" | "STOPPED" | "FAILED" | "COMPLETED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor job_type: ("FULL" | "REVALIDATION")
+      SENSITIVE: []
+    end
+
+    class PentestLogLocation
+      attr_accessor log_type: ("CLOUDWATCH")
+      attr_accessor cloud_watch_log: Types::PentestCloudWatchLog
+      SENSITIVE: []
+    end
+
+    class PentestNetworkTrafficConfig
+      attr_accessor rules: ::Array[Types::PentestNetworkTrafficRule]
+      attr_accessor custom_headers: ::Array[Types::PentestCustomHeader]
+      SENSITIVE: []
+    end
+
+    class PentestNetworkTrafficRule
+      attr_accessor effect: ("ALLOW" | "DENY")
+      attr_accessor pattern: ::String
+      attr_accessor network_traffic_rule_type: ("URL")
+      SENSITIVE: []
+    end
+
+    class PentestProviderResourceCapabilities
+      attr_accessor github: Types::PentestGitHubResourceCapabilities
+      attr_accessor gitlab: Types::PentestGitLabResourceCapabilities
+      attr_accessor unknown: untyped
+      SENSITIVE: []
+
+      class Github < PentestProviderResourceCapabilities
+      end
+      class Gitlab < PentestProviderResourceCapabilities
+      end
+      class Unknown < PentestProviderResourceCapabilities
+      end
+    end
+
+    class PentestSourceCodeRepository
+      attr_accessor s3_location: ::String
+      SENSITIVE: []
+    end
+
+    class PentestStep
+      attr_accessor name: ("PREFLIGHT" | "STATIC_ANALYSIS" | "PENTEST" | "FINALIZING")
+      attr_accessor status: ("NOT_STARTED" | "IN_PROGRESS" | "COMPLETED" | "FAILED" | "STOPPED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class PentestSummary
+      attr_accessor pentest_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor title: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class PentestTask
+      attr_accessor categories: ::Array[Types::PentestCategory]
+      attr_accessor task_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor pentest_job_id: ::String
+      attr_accessor title: ::String
+      attr_accessor description: ::String
+      attr_accessor risk_type: ("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor execution_status: ("IN_PROGRESS" | "ABORTED" | "COMPLETED" | "INTERNAL_ERROR" | "FAILED")
+      attr_accessor logs_location: Types::PentestLogLocation
+      attr_accessor task_hours: ::Float
+      SENSITIVE: [:description]
+    end
+
+    class PentestTaskSummary
+      attr_accessor task_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor pentest_job_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor title: ::String
+      attr_accessor risk_type: ("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")
+      attr_accessor execution_status: ("IN_PROGRESS" | "ABORTED" | "COMPLETED" | "INTERNAL_ERROR" | "FAILED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor task_hours: ::Float
+      SENSITIVE: []
+    end
+
+    class PentestThreat
+      attr_accessor threat_id: ::String
+      attr_accessor pentest_threat_model_run_id: ::String
+      attr_accessor title: ::String
+      attr_accessor statement: ::String
+      attr_accessor severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFO")
+      attr_accessor status: ("OPEN" | "RESOLVED" | "DISMISSED")
+      attr_accessor threat_source: ::String
+      attr_accessor prerequisites: ::String
+      attr_accessor threat_action: ::String
+      attr_accessor threat_impact: ::String
+      attr_accessor impacted_assets: ::Array[::String]
+      attr_accessor anchor: Types::PentestThreatAnchorShape
+      attr_accessor evidence: ::Array[Types::PentestThreatEvidenceShape]
+      attr_accessor stride: ::Array[("SPOOFING" | "TAMPERING" | "REPUDIATION" | "INFORMATION_DISCLOSURE" | "DENIAL_OF_SERVICE" | "ELEVATION_OF_PRIVILEGE")]
+      attr_accessor recommendation: ::String
+      attr_accessor created_by: ("CUSTOMER" | "AGENT")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:statement, :threat_source, :prerequisites, :threat_action, :threat_impact, :impacted_assets, :recommendation]
+    end
+
+    class PentestThreatAnchorShape
+      attr_accessor kind: ::String
+      attr_accessor id: ::String
+      SENSITIVE: []
+    end
+
+    class PentestThreatEvidenceShape
+      attr_accessor package_id: ::String
+      attr_accessor path: ::String
+      SENSITIVE: [:path]
+    end
+
+    class PentestThreatModelRun
+      attr_accessor pentest_threat_model_run_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor title: ::String
+      attr_accessor status: ("IN_PROGRESS" | "STOPPING" | "STOPPED" | "FAILED" | "COMPLETED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor execution_start_time: ::Time
+      attr_accessor execution_end_time: ::Time
+      attr_accessor source_code: ::Array[Types::PentestSourceCodeRepository]
+      attr_accessor integrated_repositories: ::Array[Types::PentestIntegratedRepository]
+      attr_accessor documents: ::Array[Types::PentestDocumentInfo]
+      attr_accessor error_information: Types::PentestErrorInformation
+      attr_accessor system_overview: ::String
+      SENSITIVE: [:system_overview]
+    end
+
+    class PentestThreatModelRunSummary
+      attr_accessor pentest_threat_model_run_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor title: ::String
+      attr_accessor status: ("IN_PROGRESS" | "STOPPING" | "STOPPED" | "FAILED" | "COMPLETED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class PentestThreatSummary
+      attr_accessor threat_id: ::String
+      attr_accessor pentest_threat_model_run_id: ::String
+      attr_accessor title: ::String
+      attr_accessor statement: ::String
+      attr_accessor severity: ("CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "INFO")
+      attr_accessor status: ("OPEN" | "RESOLVED" | "DISMISSED")
+      attr_accessor stride: ::Array[("SPOOFING" | "TAMPERING" | "REPUDIATION" | "INFORMATION_DISCLOSURE" | "DENIAL_OF_SERVICE" | "ELEVATION_OF_PRIVILEGE")]
+      attr_accessor created_by: ("CUSTOMER" | "AGENT")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: [:statement]
+    end
+
+    class PentestTrustedCaCertificate
+      attr_accessor source: Types::PentestCaCertificateSource
+      SENSITIVE: []
+    end
+
+    class PentestVerificationScript
+      attr_accessor script_type: ::String
+      attr_accessor script_url: ::String
+      attr_accessor instructions: ::String
+      attr_accessor env_vars: ::Array[Types::PentestVerificationScriptEnvVar]
+      SENSITIVE: [:script_url, :instructions]
+    end
+
+    class PentestVerificationScriptEnvVar
+      attr_accessor name: ::String
+      attr_accessor value: ::String
+      SENSITIVE: [:value]
+    end
+
+    class PentestVpc
+      attr_accessor vpc_arn: ::String
+      attr_accessor security_group_arns: ::Array[::String]
+      attr_accessor subnet_arns: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class PentestVpcConfig
+      attr_accessor vpc_arn: ::String
+      attr_accessor security_group_arns: ::Array[::String]
+      attr_accessor subnet_arns: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -1435,6 +2297,70 @@ module Aws::Continuum
       SENSITIVE: [:state]
     end
 
+    class StartPentestCodeRemediationInput
+      attr_accessor environment_id: ::String
+      attr_accessor pentest_job_id: ::String
+      attr_accessor finding_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class StartPentestCodeRemediationOutput < Aws::EmptyStructure
+    end
+
+    class StartPentestJobInput
+      attr_accessor environment_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor job_type: ("FULL" | "REVALIDATION")
+      attr_accessor selected_finding_ids: ::Array[::String]
+      SENSITIVE: []
+    end
+
+    class StartPentestJobOutput
+      attr_accessor title: ::String
+      attr_accessor status: ("IN_PROGRESS" | "STOPPING" | "STOPPED" | "FAILED" | "COMPLETED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor pentest_id: ::String
+      attr_accessor pentest_job_id: ::String
+      attr_accessor environment_id: ::String
+      SENSITIVE: []
+    end
+
+    class StartPentestThreatModelRunInput
+      attr_accessor environment_id: ::String
+      attr_accessor pentest_id: ::String
+      SENSITIVE: []
+    end
+
+    class StartPentestThreatModelRunOutput
+      attr_accessor pentest_threat_model_run_id: ::String
+      attr_accessor pentest_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor title: ::String
+      attr_accessor status: ("IN_PROGRESS" | "STOPPING" | "STOPPED" | "FAILED" | "COMPLETED")
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class StopPentestJobInput
+      attr_accessor environment_id: ::String
+      attr_accessor pentest_job_id: ::String
+      SENSITIVE: []
+    end
+
+    class StopPentestJobOutput < Aws::EmptyStructure
+    end
+
+    class StopPentestThreatModelRunInput
+      attr_accessor environment_id: ::String
+      attr_accessor pentest_threat_model_run_id: ::String
+      SENSITIVE: []
+    end
+
+    class StopPentestThreatModelRunOutput < Aws::EmptyStructure
+    end
+
     class SupplyChainPolicy
       attr_accessor name: ::String
       attr_accessor description: ::String
@@ -1459,6 +2385,44 @@ module Aws::Continuum
     end
 
     class TagResourceOutput < Aws::EmptyStructure
+    end
+
+    class TargetDomain
+      attr_accessor target_domain_id: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor verified_at: ::Time
+      attr_accessor verification_status: ("PENDING" | "VERIFIED" | "FAILED" | "UNREACHABLE")
+      attr_accessor verification_status_reason: ::String
+      attr_accessor verification_details: Types::TargetDomainVerificationDetails
+      SENSITIVE: []
+    end
+
+    class TargetDomainDnsVerification
+      attr_accessor token: ::String
+      attr_accessor dns_record_name: ::String
+      attr_accessor dns_record_type: ("TXT")
+      SENSITIVE: []
+    end
+
+    class TargetDomainHttpVerification
+      attr_accessor token: ::String
+      attr_accessor route_path: ::String
+      SENSITIVE: []
+    end
+
+    class TargetDomainSummary
+      attr_accessor target_domain_id: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor verification_status: ("PENDING" | "VERIFIED" | "FAILED" | "UNREACHABLE")
+      SENSITIVE: []
+    end
+
+    class TargetDomainVerificationDetails
+      attr_accessor method: ("DNS_TXT" | "HTTP_ROUTE" | "PRIVATE_VPC")
+      attr_accessor dns_txt: Types::TargetDomainDnsVerification
+      attr_accessor http_route: Types::TargetDomainHttpVerification
+      SENSITIVE: []
     end
 
     class ThrottlingException
@@ -1502,6 +2466,7 @@ module Aws::Continuum
 
     class UpdateEnvironmentConfiguration
       attr_accessor code_configuration: Types::UpdateCodeConfiguration
+      attr_accessor pentest_configuration: Types::PentestConfigurationInput
       SENSITIVE: []
     end
 
@@ -1538,6 +2503,67 @@ module Aws::Continuum
       attr_accessor provider_details: Types::ProviderDetails
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class UpdatePentestFindingInput
+      attr_accessor finding_id: ::String
+      attr_accessor environment_id: ::String
+      attr_accessor risk_level: ("LOW" | "MEDIUM" | "HIGH" | "CRITICAL" | "INFORMATIONAL" | "UNKNOWN")
+      attr_accessor status: ("ACTIVE" | "RESOLVED" | "ACCEPTED" | "FALSE_POSITIVE")
+      attr_accessor customer_note: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor risk_type: ::String
+      attr_accessor risk_score: ::String
+      attr_accessor attack_script: ::String
+      attr_accessor reasoning: ::String
+      SENSITIVE: [:customer_note, :description, :attack_script, :reasoning]
+    end
+
+    class UpdatePentestFindingOutput < Aws::EmptyStructure
+    end
+
+    class UpdatePentestInput
+      attr_accessor pentest_id: ::String
+      attr_accessor title: ::String
+      attr_accessor assets: Types::PentestAssets
+      attr_accessor exclude_risk_types: ::Array[("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")]
+      attr_accessor service_role: ::String
+      attr_accessor log_config: Types::PentestCloudWatchLog
+      attr_accessor environment_id: ::String
+      attr_accessor network_traffic_config: Types::PentestNetworkTrafficConfig
+      attr_accessor code_remediation_strategy: ("AUTOMATIC" | "DISABLED")
+      attr_accessor threat_modeling_strategy: ("DISABLED" | "ONCE" | "EVERY_RUN")
+      attr_accessor clean_up_strategy: ("BEST_EFFORT_DELETE" | "RETAIN_ALL")
+      attr_accessor disable_managed_skills: ::Array[("FINDING_PERSONALIZATION" | "LOGIN_OPTIMIZATION")]
+      attr_accessor vpc_config: Types::PentestVpcConfig
+      attr_accessor max_task_hours: ::Float
+      SENSITIVE: []
+    end
+
+    class UpdatePentestIntegratedResourcesInput
+      attr_accessor environment_id: ::String
+      attr_accessor integration_id: ::String
+      attr_accessor items: ::Array[Types::PentestIntegratedResourceInputItem]
+      SENSITIVE: []
+    end
+
+    class UpdatePentestIntegratedResourcesOutput < Aws::EmptyStructure
+    end
+
+    class UpdatePentestOutput
+      attr_accessor pentest_id: ::String
+      attr_accessor title: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor assets: Types::PentestAssets
+      attr_accessor exclude_risk_types: ::Array[("CROSS_SITE_SCRIPTING" | "DEFAULT_CREDENTIALS" | "INSECURE_DIRECT_OBJECT_REFERENCE" | "PRIVILEGE_ESCALATION" | "SERVER_SIDE_TEMPLATE_INJECTION" | "COMMAND_INJECTION" | "CODE_INJECTION" | "SQL_INJECTION" | "ARBITRARY_FILE_UPLOAD" | "INSECURE_DESERIALIZATION" | "LOCAL_FILE_INCLUSION" | "INFORMATION_DISCLOSURE" | "PATH_TRAVERSAL" | "SERVER_SIDE_REQUEST_FORGERY" | "JSON_WEB_TOKEN_VULNERABILITIES" | "XML_EXTERNAL_ENTITY" | "FILE_DELETION" | "OTHER" | "GRAPHQL_VULNERABILITIES" | "BUSINESS_LOGIC_VULNERABILITIES" | "CRYPTOGRAPHIC_VULNERABILITIES" | "DENIAL_OF_SERVICE" | "FILE_ACCESS" | "FILE_CREATION" | "DATABASE_MODIFICATION" | "DATABASE_ACCESS" | "OUTBOUND_SERVICE_REQUEST" | "UNKNOWN")]
+      attr_accessor log_config: Types::PentestCloudWatchLog
+      attr_accessor environment_id: ::String
+      attr_accessor service_role: ::String
+      attr_accessor clean_up_strategy: ("BEST_EFFORT_DELETE" | "RETAIN_ALL")
+      attr_accessor max_task_hours: ::Float
       SENSITIVE: []
     end
 
@@ -1586,6 +2612,23 @@ module Aws::Continuum
       attr_accessor policy: Types::SupplyChainPolicy
       attr_accessor created_at: ::Time
       attr_accessor updated_at: ::Time
+      SENSITIVE: []
+    end
+
+    class UpdateTargetDomainInput
+      attr_accessor target_domain_id: ::String
+      attr_accessor verification_method: ("DNS_TXT" | "HTTP_ROUTE" | "PRIVATE_VPC")
+      SENSITIVE: []
+    end
+
+    class UpdateTargetDomainOutput
+      attr_accessor target_domain_id: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor verification_status: ("PENDING" | "VERIFIED" | "FAILED" | "UNREACHABLE")
+      attr_accessor verification_status_reason: ::String
+      attr_accessor verification_details: Types::TargetDomainVerificationDetails
+      attr_accessor created_at: ::Time
+      attr_accessor verified_at: ::Time
       SENSITIVE: []
     end
 
@@ -1680,6 +2723,22 @@ module Aws::Continuum
       attr_accessor start_line: ::Integer
       attr_accessor end_line: ::Integer
       attr_accessor excerpt: ::String
+      SENSITIVE: []
+    end
+
+    class VerifyTargetDomainInput
+      attr_accessor target_domain_id: ::String
+      SENSITIVE: []
+    end
+
+    class VerifyTargetDomainOutput
+      attr_accessor target_domain_id: ::String
+      attr_accessor domain_name: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor verified_at: ::Time
+      attr_accessor status: ("PENDING" | "VERIFIED" | "FAILED" | "UNREACHABLE")
+      attr_accessor verification_status_reason: ::String
       SENSITIVE: []
     end
   end

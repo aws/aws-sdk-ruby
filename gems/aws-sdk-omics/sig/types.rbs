@@ -1120,6 +1120,8 @@ module Aws::Omics
       attr_accessor failure_reason: ::String
       attr_accessor image_details: Types::ImageDetails
       attr_accessor uuid: ::String
+      attr_accessor networking_mode: ("RESTRICTED" | "VPC")
+      attr_accessor configuration: Types::ConfigurationDetails
       SENSITIVE: []
     end
 

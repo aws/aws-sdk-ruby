@@ -5409,6 +5409,8 @@ module Aws::Route53
     #   * {Types::ListHostedZonesByVPCResponse#max_items #max_items} => Integer
     #   * {Types::ListHostedZonesByVPCResponse#next_token #next_token} => String
     #
+    # The returned {Seahorse::Client::Response response} is a pageable response and is Enumerable. For details on usage see {Aws::PageableResponse PageableResponse}.
+    #
     # @example Request syntax with placeholder values
     #
     #   resp = client.list_hosted_zones_by_vpc({
@@ -7456,7 +7458,7 @@ module Aws::Route53
         tracer: tracer
       )
       context[:gem_name] = 'aws-sdk-route53'
-      context[:gem_version] = '1.155.0'
+      context[:gem_version] = '1.156.0'
       Seahorse::Client::Request.new(handlers, context)
     end
 

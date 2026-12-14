@@ -186,7 +186,7 @@ module Aws::LicenseManagerLinuxSubscriptions
     #
     # @!attribute [rw] product_code
     #   The product code for the instance. For more information, see [Usage
-    #   operation values][1] in the *License Manager User Guide* .
+    #   operation values][1] in the <i> License Manager User Guide</i> .
     #
     #
     #
@@ -223,8 +223,8 @@ module Aws::LicenseManagerLinuxSubscriptions
     #
     # @!attribute [rw] usage_operation
     #   The usage operation of the instance. For more information, see For
-    #   more information, see [Usage operation values][1] in the *License
-    #   Manager User Guide*.
+    #   more information, see [Usage operation values][1] in the <i> License
+    #   Manager User Guide</i>.
     #
     #
     #

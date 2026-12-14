@@ -1,6 +1,13 @@
 Unreleased Changes
 ------------------
 
+3.290.0 (2026-12-14)
+------------------
+
+* Feature - Removed a dependency on the deprecated `aws-sdk-proton` gem.
+
+* Feature - Removed a dependency on the deprecated `aws-sdk-lookoutequipment` gem.
+
 3.289.0 (2026-12-08)
 ------------------
 

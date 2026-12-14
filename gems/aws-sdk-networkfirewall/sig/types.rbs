@@ -165,9 +165,22 @@ module Aws::NetworkFirewall
       SENSITIVE: []
     end
 
+    class ContainerAttributeFilterGroup
+      attr_accessor attribute_filters: ::Array[Types::ContainerAttributePredicate]
+      SENSITIVE: []
+    end
+
+    class ContainerAttributePredicate
+      attr_accessor key: ::String
+      attr_accessor value: ::String
+      attr_accessor negated: bool
+      SENSITIVE: []
+    end
+
     class ContainerMonitoringConfiguration
       attr_accessor cluster_arn: ::String
       attr_accessor attribute_filters: ::Array[Types::ContainerAttribute]
+      attr_accessor attribute_filter_groups: ::Array[Types::ContainerAttributeFilterGroup]
       SENSITIVE: []
     end
 

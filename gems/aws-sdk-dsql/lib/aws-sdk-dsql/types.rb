@@ -75,7 +75,12 @@ module Aws::DSQL
     # a cluster that you create from a source can't be restored.
     #
     # @!attribute [rw] error
-    #   The reason code.
+    #   The reason code. For what each code means, see [Troubleshooting
+    #   point-in-time restore failures][1] in the *Aurora DSQL User Guide*.
+    #
+    #
+    #
+    #   [1]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/ClusterStatusReason AWS API Documentation
@@ -584,7 +589,7 @@ module Aws::DSQL
     # @!attribute [rw] include_deleted
     #   Specifies whether to return a deleted cluster that you can still
     #   recover. If `true`, a deleted cluster is returned with the status
-    #   `DELETED` until its recovery window closes. If you omit this
+    #   `DELETED` until its `recoverableUntil` time. If you omit this
     #   parameter or specify `false`, a deleted cluster isn't found.
     #   @return [Boolean]
     #
@@ -620,8 +625,9 @@ module Aws::DSQL
     #   @return [Boolean]
     #
     # @!attribute [rw] deletion_time
-    #   The time when you deleted the cluster. Present only when the status
-    #   is `DELETED`.
+    #   The last point in time that Aurora DSQL keeps data for the cluster.
+    #   It's close to the time when you deleted the cluster. Present only
+    #   when the status is `DELETING` or `DELETED`.
     #   @return [Time]
     #
     # @!attribute [rw] multi_region_properties
@@ -883,8 +889,8 @@ module Aws::DSQL
     # @!attribute [rw] include_deleted
     #   Specifies whether to include deleted clusters that you can still
     #   recover. If `true`, the list includes deleted clusters whose
-    #   recovery window hasn't closed. If you omit this parameter or
-    #   specify `false`, deleted clusters aren't listed.
+    #   `recoverableUntil` time hasn't passed. If you omit this parameter
+    #   or specify `false`, deleted clusters aren't listed.
     #   @return [Boolean]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/ListClustersInput AWS API Documentation
@@ -1054,7 +1060,7 @@ module Aws::DSQL
     #
     #   The source cluster must be in the same partition, Amazon Web
     #   Services Region, and account as the new cluster. You can specify a
-    #   deleted cluster whose recovery window hasn't closed.
+    #   deleted cluster until its `recoverableUntil` time.
     #   @return [String]
     #
     # @!attribute [rw] target
@@ -1170,12 +1176,14 @@ module Aws::DSQL
 
     # Contains a cluster's point-in-time recovery settings and recovery
     # window. You can recover a cluster to any point from
-    # `earliestRecoverableTime` to the current time. After you delete a
-    # cluster, you can recover it until `recoverableUntil`.
+    # `earliestRecoverableTime` to the current time. For a `DELETING` or
+    # `DELETED` cluster, that range ends at `deletionTime`. After you delete
+    # a cluster, you can recover it until `recoverableUntil`.
     #
     # @!attribute [rw] earliest_recoverable_time
     #   The earliest point in time that you can recover the cluster to.
-    #   Absent when `recoveryPeriodInDays` is 0.
+    #   Absent when `recoveryPeriodInDays` is 0, and absent until the
+    #   cluster first becomes `ACTIVE`.
     #   @return [Time]
     #
     # @!attribute [rw] recovery_period_in_days
@@ -1185,10 +1193,10 @@ module Aws::DSQL
     #   @return [Integer]
     #
     # @!attribute [rw] recoverable_until
-    #   The time when the recovery window of a deleted cluster closes: its
-    #   deletion time plus its recovery period. After this time, you can no
-    #   longer recover the cluster. Present only when the status is
-    #   `DELETED`.
+    #   The time until which you can restore a deleted cluster: its deletion
+    #   time plus its recovery period. After this time, Aurora DSQL
+    #   permanently deletes the cluster. Present only when the status is
+    #   `DELETING` or `DELETED` and the cluster can still be recovered.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/dsql-2018-05-10/RecoveryDetails AWS API Documentation

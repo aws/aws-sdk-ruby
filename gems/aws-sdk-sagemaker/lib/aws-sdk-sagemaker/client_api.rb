@@ -884,6 +884,8 @@ module Aws::SageMaker
     DatabaseConfigurationRollbackStatus = Shapes::StringShape.new(name: 'DatabaseConfigurationRollbackStatus')
     DatasetDefinition = Shapes::StructureShape.new(name: 'DatasetDefinition')
     DatasetSource = Shapes::StructureShape.new(name: 'DatasetSource')
+    DcgmMetricLevel = Shapes::StringShape.new(name: 'DcgmMetricLevel')
+    DcgmMetrics = Shapes::StructureShape.new(name: 'DcgmMetrics')
     DebugHookConfig = Shapes::StructureShape.new(name: 'DebugHookConfig')
     DebugRuleConfiguration = Shapes::StructureShape.new(name: 'DebugRuleConfiguration')
     DebugRuleConfigurations = Shapes::ListShape.new(name: 'DebugRuleConfigurations')
@@ -1190,6 +1192,7 @@ module Aws::SageMaker
     DetachClusterNodeVolumeResponse = Shapes::StructureShape.new(name: 'DetachClusterNodeVolumeResponse')
     DetailedAlgorithmStatus = Shapes::StringShape.new(name: 'DetailedAlgorithmStatus')
     DetailedModelPackageStatus = Shapes::StringShape.new(name: 'DetailedModelPackageStatus')
+    DetailedObservabilityConfig = Shapes::StructureShape.new(name: 'DetailedObservabilityConfig')
     Device = Shapes::StructureShape.new(name: 'Device')
     DeviceArn = Shapes::StringShape.new(name: 'DeviceArn')
     DeviceDeploymentStatus = Shapes::StringShape.new(name: 'DeviceDeploymentStatus')
@@ -1541,6 +1544,8 @@ module Aws::SageMaker
     HomeEfsFileSystemCreation = Shapes::StringShape.new(name: 'HomeEfsFileSystemCreation')
     HookParameters = Shapes::MapShape.new(name: 'HookParameters')
     Horovod = Shapes::BooleanShape.new(name: 'Horovod')
+    HostMetricLevel = Shapes::StringShape.new(name: 'HostMetricLevel')
+    HostMetrics = Shapes::StructureShape.new(name: 'HostMetrics')
     HubAccessConfig = Shapes::StructureShape.new(name: 'HubAccessConfig')
     HubArn = Shapes::StringShape.new(name: 'HubArn')
     HubContent = Shapes::StructureShape.new(name: 'HubContent')
@@ -2422,6 +2427,8 @@ module Aws::SageMaker
     MoveClusterNodesResponse = Shapes::StructureShape.new(name: 'MoveClusterNodesResponse')
     MultiModelConfig = Shapes::StructureShape.new(name: 'MultiModelConfig')
     NameContains = Shapes::StringShape.new(name: 'NameContains')
+    NcclMetricLevel = Shapes::StringShape.new(name: 'NcclMetricLevel')
+    NcclMetrics = Shapes::StructureShape.new(name: 'NcclMetrics')
     NeoVpcConfig = Shapes::StructureShape.new(name: 'NeoVpcConfig')
     NeoVpcSecurityGroupId = Shapes::StringShape.new(name: 'NeoVpcSecurityGroupId')
     NeoVpcSecurityGroupIds = Shapes::ListShape.new(name: 'NeoVpcSecurityGroupIds')
@@ -2431,6 +2438,8 @@ module Aws::SageMaker
     NestedFiltersList = Shapes::ListShape.new(name: 'NestedFiltersList')
     NetworkConfig = Shapes::StructureShape.new(name: 'NetworkConfig')
     NetworkInterfaceId = Shapes::StringShape.new(name: 'NetworkInterfaceId')
+    NetworkMetricLevel = Shapes::StringShape.new(name: 'NetworkMetricLevel')
+    NetworkMetrics = Shapes::StructureShape.new(name: 'NetworkMetrics')
     NextToken = Shapes::StringShape.new(name: 'NextToken')
     NodeAdditionResult = Shapes::StructureShape.new(name: 'NodeAdditionResult')
     NodeAdditionResultList = Shapes::ListShape.new(name: 'NodeAdditionResultList')
@@ -6079,6 +6088,7 @@ module Aws::SageMaker
     CreateTrainingJobRequest.add_member(:serverless_job_config, Shapes::ShapeRef.new(shape: ServerlessJobConfig, location_name: "ServerlessJobConfig"))
     CreateTrainingJobRequest.add_member(:mlflow_config, Shapes::ShapeRef.new(shape: MlflowConfig, location_name: "MlflowConfig"))
     CreateTrainingJobRequest.add_member(:model_package_config, Shapes::ShapeRef.new(shape: ModelPackageConfig, location_name: "ModelPackageConfig"))
+    CreateTrainingJobRequest.add_member(:detailed_observability_config, Shapes::ShapeRef.new(shape: DetailedObservabilityConfig, location_name: "DetailedObservabilityConfig"))
     CreateTrainingJobRequest.struct_class = Types::CreateTrainingJobRequest
 
     CreateTrainingJobResponse.add_member(:training_job_arn, Shapes::ShapeRef.new(shape: TrainingJobArn, required: true, location_name: "TrainingJobArn"))
@@ -6304,6 +6314,9 @@ module Aws::SageMaker
 
     DatasetSource.add_member(:dataset_arn, Shapes::ShapeRef.new(shape: HubDataSetArn, required: true, location_name: "DatasetArn"))
     DatasetSource.struct_class = Types::DatasetSource
+
+    DcgmMetrics.add_member(:metric_level, Shapes::ShapeRef.new(shape: DcgmMetricLevel, required: true, location_name: "MetricLevel"))
+    DcgmMetrics.struct_class = Types::DcgmMetrics
 
     DebugHookConfig.add_member(:local_path, Shapes::ShapeRef.new(shape: DirectoryPath, location_name: "LocalPath"))
     DebugHookConfig.add_member(:s3_output_path, Shapes::ShapeRef.new(shape: S3Uri, required: true, location_name: "S3OutputPath"))
@@ -8060,6 +8073,7 @@ module Aws::SageMaker
     DescribeTrainingJobResponse.add_member(:mlflow_details, Shapes::ShapeRef.new(shape: MlflowDetails, location_name: "MlflowDetails"))
     DescribeTrainingJobResponse.add_member(:progress_info, Shapes::ShapeRef.new(shape: TrainingProgressInfo, location_name: "ProgressInfo"))
     DescribeTrainingJobResponse.add_member(:output_model_package_arn, Shapes::ShapeRef.new(shape: ModelPackageArn, location_name: "OutputModelPackageArn"))
+    DescribeTrainingJobResponse.add_member(:detailed_observability_config, Shapes::ShapeRef.new(shape: DetailedObservabilityConfig, location_name: "DetailedObservabilityConfig"))
     DescribeTrainingJobResponse.struct_class = Types::DescribeTrainingJobResponse
 
     DescribeTrainingPlanExtensionHistoryRequest.add_member(:training_plan_arn, Shapes::ShapeRef.new(shape: TrainingPlanArn, required: true, location_name: "TrainingPlanArn"))
@@ -8220,6 +8234,12 @@ module Aws::SageMaker
     DetachClusterNodeVolumeResponse.add_member(:status, Shapes::ShapeRef.new(shape: VolumeAttachmentStatus, required: true, location_name: "Status"))
     DetachClusterNodeVolumeResponse.add_member(:device_name, Shapes::ShapeRef.new(shape: VolumeDeviceName, required: true, location_name: "DeviceName"))
     DetachClusterNodeVolumeResponse.struct_class = Types::DetachClusterNodeVolumeResponse
+
+    DetailedObservabilityConfig.add_member(:dcgm_metrics, Shapes::ShapeRef.new(shape: DcgmMetrics, location_name: "DcgmMetrics"))
+    DetailedObservabilityConfig.add_member(:host_metrics, Shapes::ShapeRef.new(shape: HostMetrics, location_name: "HostMetrics"))
+    DetailedObservabilityConfig.add_member(:nccl_metrics, Shapes::ShapeRef.new(shape: NcclMetrics, location_name: "NcclMetrics"))
+    DetailedObservabilityConfig.add_member(:network_metrics, Shapes::ShapeRef.new(shape: NetworkMetrics, location_name: "NetworkMetrics"))
+    DetailedObservabilityConfig.struct_class = Types::DetailedObservabilityConfig
 
     Device.add_member(:device_name, Shapes::ShapeRef.new(shape: DeviceName, required: true, location_name: "DeviceName"))
     Device.add_member(:description, Shapes::ShapeRef.new(shape: DeviceDescription, location_name: "Description"))
@@ -9084,6 +9104,9 @@ module Aws::SageMaker
 
     HookParameters.key = Shapes::ShapeRef.new(shape: ConfigKey)
     HookParameters.value = Shapes::ShapeRef.new(shape: ConfigValue)
+
+    HostMetrics.add_member(:metric_level, Shapes::ShapeRef.new(shape: HostMetricLevel, required: true, location_name: "MetricLevel"))
+    HostMetrics.struct_class = Types::HostMetrics
 
     HubAccessConfig.add_member(:hub_content_arn, Shapes::ShapeRef.new(shape: HubContentArn, required: true, location_name: "HubContentArn"))
     HubAccessConfig.struct_class = Types::HubAccessConfig
@@ -12113,6 +12136,9 @@ module Aws::SageMaker
     MultiModelConfig.add_member(:model_cache_setting, Shapes::ShapeRef.new(shape: ModelCacheSetting, location_name: "ModelCacheSetting"))
     MultiModelConfig.struct_class = Types::MultiModelConfig
 
+    NcclMetrics.add_member(:metric_level, Shapes::ShapeRef.new(shape: NcclMetricLevel, required: true, location_name: "MetricLevel"))
+    NcclMetrics.struct_class = Types::NcclMetrics
+
     NeoVpcConfig.add_member(:security_group_ids, Shapes::ShapeRef.new(shape: NeoVpcSecurityGroupIds, required: true, location_name: "SecurityGroupIds"))
     NeoVpcConfig.add_member(:subnets, Shapes::ShapeRef.new(shape: NeoVpcSubnets, required: true, location_name: "Subnets"))
     NeoVpcConfig.struct_class = Types::NeoVpcConfig
@@ -12131,6 +12157,9 @@ module Aws::SageMaker
     NetworkConfig.add_member(:enable_network_isolation, Shapes::ShapeRef.new(shape: Boolean, location_name: "EnableNetworkIsolation", metadata: {"box" => true}))
     NetworkConfig.add_member(:vpc_config, Shapes::ShapeRef.new(shape: VpcConfig, location_name: "VpcConfig"))
     NetworkConfig.struct_class = Types::NetworkConfig
+
+    NetworkMetrics.add_member(:metric_level, Shapes::ShapeRef.new(shape: NetworkMetricLevel, required: true, location_name: "MetricLevel"))
+    NetworkMetrics.struct_class = Types::NetworkMetrics
 
     NodeAdditionResult.add_member(:node_logical_id, Shapes::ShapeRef.new(shape: ClusterNodeLogicalId, required: true, location_name: "NodeLogicalId"))
     NodeAdditionResult.add_member(:instance_group_name, Shapes::ShapeRef.new(shape: ClusterInstanceGroupName, required: true, location_name: "InstanceGroupName"))

@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.115.0 (2026-12-14)
+------------------
+
+* Feature - Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules.
+
 1.114.0 (2026-12-04)
 ------------------
 

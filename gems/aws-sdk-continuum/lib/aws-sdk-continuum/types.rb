@@ -40,7 +40,7 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] package_manager
-    #   The ecosystem supplying the package.
+    #   The package Manager.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/AffectedPackage AWS API Documentation
@@ -58,35 +58,23 @@ module Aws::Continuum
     # this Environment.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the Environment making the association.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] client_token
-    #   Caller-provided token that makes retried association requests
-    #   idempotent. The first successful request binds the token to the
-    #   complete Collector ARN, supplied role, and result for at least 24
-    #   hours. During that retry window, reusing it with a different request
-    #   fails with ConflictException. A matching replay still requires the
-    #   supplied role to have current Collector access. Once authorized, a
-    #   matching replay returns the stored result without changing
-    #   association state. Revocation can deny a replay; it does not remove
-    #   the stored association or its original result.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
     #   @return [String]
     #
     # @!attribute [rw] collector_arn
-    #   The ARN of the Collector to associate with this Environment.
+    #   The Amazon Resource Name (ARN) of the collector.
     #   @return [String]
     #
     # @!attribute [rw] collector_data_access_role_arn
-    #   IAM role in the Environment account that Continuum assumes before
-    #   authorizing access to associated Collector inventory. Every
-    #   association, including a same-account association, requires this
-    #   role. The supplied ARN replaces the Environment's previously stored
-    #   role. The customer is responsible for granting the role access to
-    #   every Collector that should contribute data.
+    #   The Amazon Resource Name (ARN) of the collector Data Access Role.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/AssociateCollectorInput AWS API Documentation
@@ -103,15 +91,15 @@ module Aws::Continuum
     # Contains the Environment and the Collector associated by this request.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the Environment making the association.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] environment_arn
-    #   The ARN of the Environment making the association.
+    #   The Amazon Resource Name (ARN) of the environment.
     #   @return [String]
     #
     # @!attribute [rw] associated_collector
-    #   The Collector identifier and ARN validated by this operation.
+    #   The associated Collector.
     #   @return [Types::AssociatedCollector]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/AssociateCollectorOutput AWS API Documentation
@@ -124,15 +112,14 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # One Collector associated with an Environment.
+    # The associated Collector.
     #
     # @!attribute [rw] collector_id
-    #   The unique identifier of the associated Collector.
+    #   The identifier of the collector.
     #   @return [String]
     #
     # @!attribute [rw] collector_arn
-    #   The ARN of the associated Collector. The account and Region encoded
-    #   in this ARN identify cross-account and cross-Region associations.
+    #   The Amazon Resource Name (ARN) of the collector.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/AssociatedCollector AWS API Documentation
@@ -144,30 +131,26 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # A summary of one Environment associated with a Collector. This shape
-    # intentionally remains distinct from EnvironmentSummary so the two list
-    # operations can evolve independently.
+    # The associated Environment.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the associated Environment.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] environment_arn
-    #   The ARN of the associated Environment. The account encoded in this
-    #   ARN identifies cross-account associations; association mutations
-    #   require its Region to match the Collector's Region.
+    #   The Amazon Resource Name (ARN) of the environment.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The customer-visible name of the associated Environment.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The current operational status of the associated Environment.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the associated Environment was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/AssociatedEnvironment AWS API Documentation
@@ -182,27 +165,323 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Code-specific environment properties. GetEnvironment returns the
-    # source and operating policy; UpdateEnvironment returns Collector
-    # details and the latest scan.
+    # Input for deleting multiple pentests.
+    #
+    # @!attribute [rw] pentest_ids
+    #   List of pentest IDs to delete.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchDeletePentestsInput AWS API Documentation
+    #
+    class BatchDeletePentestsInput < Struct.new(
+      :pentest_ids,
+      :environment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the BatchDeletePentests operation.
+    #
+    # @!attribute [rw] deleted
+    #   List of successfully deleted pentests.
+    #   @return [Array<Types::Pentest>]
+    #
+    # @!attribute [rw] failed
+    #   List of pentests that could not be deleted and the reasons for
+    #   failure.
+    #   @return [Array<Types::DeletePentestFailure>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchDeletePentestsOutput AWS API Documentation
+    #
+    class BatchDeletePentestsOutput < Struct.new(
+      :deleted,
+      :failed)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for BatchGetPentestFindings operation.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] finding_ids
+    #   List of finding IDs to retrieve.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestFindingsInput AWS API Documentation
+    #
+    class BatchGetPentestFindingsInput < Struct.new(
+      :environment_id,
+      :finding_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the BatchGetPentestFindings operation.
+    #
+    # @!attribute [rw] findings
+    #   List of successfully retrieved findings.
+    #   @return [Array<Types::PentestFinding>]
+    #
+    # @!attribute [rw] not_found
+    #   List of finding IDs that could not be found.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestFindingsOutput AWS API Documentation
+    #
+    class BatchGetPentestFindingsOutput < Struct.new(
+      :findings,
+      :not_found)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for retrieving multiple tasks by their IDs for a pentest job.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_ids
+    #   List of task IDs to retrieve.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestJobTasksInput AWS API Documentation
+    #
+    class BatchGetPentestJobTasksInput < Struct.new(
+      :environment_id,
+      :task_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the BatchGetPentestJobTasks operation.
+    #
+    # @!attribute [rw] tasks
+    #   List of successfully retrieved tasks.
+    #   @return [Array<Types::PentestTask>]
+    #
+    # @!attribute [rw] not_found
+    #   List of task IDs that could not be found.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestJobTasksOutput AWS API Documentation
+    #
+    class BatchGetPentestJobTasksOutput < Struct.new(
+      :tasks,
+      :not_found)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for BatchGetPentestJobs operation.
+    #
+    # @!attribute [rw] pentest_job_ids
+    #   List of pentest job IDs to retrieve.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestJobsInput AWS API Documentation
+    #
+    class BatchGetPentestJobsInput < Struct.new(
+      :pentest_job_ids,
+      :environment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the BatchGetPentestJobs operation.
+    #
+    # @!attribute [rw] pentest_jobs
+    #   List of successfully retrieved pentests jobs.
+    #   @return [Array<Types::PentestJob>]
+    #
+    # @!attribute [rw] not_found
+    #   List of pentest job IDs that could not be found.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestJobsOutput AWS API Documentation
+    #
+    class BatchGetPentestJobsOutput < Struct.new(
+      :pentest_jobs,
+      :not_found)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for batch getting pentest threat model runs.
+    #
+    # @!attribute [rw] pentest_threat_model_run_ids
+    #   The list of pentest threat model run identifiers to retrieve.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestThreatModelRunsInput AWS API Documentation
+    #
+    class BatchGetPentestThreatModelRunsInput < Struct.new(
+      :pentest_threat_model_run_ids,
+      :environment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for batch getting pentest threat model runs.
+    #
+    # @!attribute [rw] pentest_threat_model_runs
+    #   The list of pentest threat model runs that were found.
+    #   @return [Array<Types::PentestThreatModelRun>]
+    #
+    # @!attribute [rw] not_found
+    #   The list of pentest threat model run identifiers that were not
+    #   found.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestThreatModelRunsOutput AWS API Documentation
+    #
+    class BatchGetPentestThreatModelRunsOutput < Struct.new(
+      :pentest_threat_model_runs,
+      :not_found)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for batch getting threats.
+    #
+    # @!attribute [rw] threat_ids
+    #   List of threat IDs to retrieve.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestThreatsInput AWS API Documentation
+    #
+    class BatchGetPentestThreatsInput < Struct.new(
+      :threat_ids,
+      :environment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for batch getting threats.
+    #
+    # @!attribute [rw] threats
+    #   The list of threats that were found.
+    #   @return [Array<Types::PentestThreat>]
+    #
+    # @!attribute [rw] not_found
+    #   The list of threat identifiers that were not found.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestThreatsOutput AWS API Documentation
+    #
+    class BatchGetPentestThreatsOutput < Struct.new(
+      :threats,
+      :not_found)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for retrieving multiple pentests by their IDs.
+    #
+    # @!attribute [rw] pentest_ids
+    #   List of pentest IDs to retrieve.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestsInput AWS API Documentation
+    #
+    class BatchGetPentestsInput < Struct.new(
+      :pentest_ids,
+      :environment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the BatchGetPentests operation.
+    #
+    # @!attribute [rw] pentests
+    #   List of successfully retrieved pentests.
+    #   @return [Array<Types::Pentest>]
+    #
+    # @!attribute [rw] not_found
+    #   List of pentest IDs that could not be found.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetPentestsOutput AWS API Documentation
+    #
+    class BatchGetPentestsOutput < Struct.new(
+      :pentests,
+      :not_found)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for batch retrieving target domains.
+    #
+    # @!attribute [rw] target_domain_ids
+    #   List of target domain IDs to retrieve.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetTargetDomainsInput AWS API Documentation
+    #
+    class BatchGetTargetDomainsInput < Struct.new(
+      :target_domain_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the BatchGetTargetDomains operation.
+    #
+    # @!attribute [rw] target_domains
+    #   List of retrieved target domains.
+    #   @return [Array<Types::TargetDomain>]
+    #
+    # @!attribute [rw] not_found
+    #   List of target domain IDs that could not be found.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/BatchGetTargetDomainsOutput AWS API Documentation
+    #
+    class BatchGetTargetDomainsOutput < Struct.new(
+      :target_domains,
+      :not_found)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The code Configuration Details.
     #
     # @!attribute [rw] collector_details
-    #   Collector data access configuration. Omitted when no Collector data
-    #   access role is configured.
+    #   Collector data access configuration returned for an environment.
     #   @return [Types::CollectorDetails]
     #
     # @!attribute [rw] source_configuration
-    #   Sources in the shape accepted by CreateEnvironment and
-    #   UpdateEnvironment.
+    #   GA source configuration for code and customer-authored context.
     #   @return [Types::EnvironmentSourceConfiguration]
     #
     # @!attribute [rw] environment_configuration
-    #   Operating policy in the shape accepted by CreateEnvironment and
-    #   UpdateEnvironment.
+    #   Environment-level operating policy.
     #   @return [Types::EnvironmentConfiguration]
     #
     # @!attribute [rw] latest_scan
-    #   The newest scan requested for this environment, if one exists.
+    #   The latest Scan.
     #   @return [Types::CodeScanSummary]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CodeConfigurationDetails AWS API Documentation
@@ -216,38 +495,34 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Complete customer-visible data for one environment scan.
-    #
-    # Kept distinct from CodeScanSummary so GetCodeScan can grow
-    # independently of ListCodeScans without changing its response contract.
+    # The code Scan Data.
     #
     # @!attribute [rw] scan_run_id
-    #   The unique scan identifier.
+    #   The identifier of the scan Run.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   Current customer-visible status.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] origin
-    #   Why the scan was created. Always present.
+    #   The origin.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   Time at which Continuum accepted the scan request.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] completed_at
-    #   Time at which a terminal result was recorded.
+    #   The completed At.
     #   @return [Time]
     #
     # @!attribute [rw] failure_message
-    #   Failure detail present for unsuccessful scans.
+    #   The failure Message.
     #   @return [String]
     #
     # @!attribute [rw] failure_stage
-    #   Phase this scan failed in. Present only when `status` is FAILED, and
-    #   absent for a scan that failed before this field existed.
+    #   The failure Stage.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CodeScanData AWS API Documentation
@@ -264,35 +539,34 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Customer-visible summary of one environment scan.
+    # The code Scan Summary.
     #
     # @!attribute [rw] scan_run_id
-    #   The unique scan identifier.
+    #   The identifier of the scan Run.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   Current customer-visible status.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] origin
-    #   Why the scan was created. Always present.
+    #   The origin.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   Time at which Continuum accepted the scan request.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] completed_at
-    #   Time at which a terminal result was recorded.
+    #   The completed At.
     #   @return [Time]
     #
     # @!attribute [rw] failure_message
-    #   Failure detail present for unsuccessful scans.
+    #   The failure Message.
     #   @return [String]
     #
     # @!attribute [rw] failure_stage
-    #   Phase this scan failed in. Present only when `status` is FAILED, and
-    #   absent for a scan that failed before this field existed.
+    #   The failure Stage.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CodeScanSummary AWS API Documentation
@@ -312,10 +586,7 @@ module Aws::Continuum
     # Collector data access configuration returned for an environment.
     #
     # @!attribute [rw] collector_data_access_role_arn
-    #   IAM role that Continuum assumes to authorize its access to
-    #   associated Collector inventory. Required for nonempty Collector
-    #   inventory resolution, in the same account or across accounts. This
-    #   is independent from any S3 source role.
+    #   The Amazon Resource Name (ARN) of the collector Data Access Role.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CollectorDetails AWS API Documentation
@@ -326,26 +597,26 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # A summary of a Collector returned in list responses.
+    # The collector Summary.
     #
     # @!attribute [rw] collector_id
-    #   The unique identifier of the Collector.
+    #   The identifier of the collector.
     #   @return [String]
     #
     # @!attribute [rw] collector_arn
-    #   The ARN of the Collector.
+    #   The Amazon Resource Name (ARN) of the collector.
     #   @return [String]
     #
     # @!attribute [rw] type
-    #   The source collected by this Collector.
+    #   The type.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The current lifecycle status.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the Collector was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CollectorSummary AWS API Documentation
@@ -447,10 +718,10 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Source and operating-policy settings for a new code environment.
+    # The create Code Configuration.
     #
     # @!attribute [rw] source_configuration
-    #   Source configuration for the environment.
+    #   GA source configuration for code and customer-authored context.
     #   @return [Types::EnvironmentSourceConfiguration]
     #
     # @!attribute [rw] environment_configuration
@@ -469,27 +740,16 @@ module Aws::Continuum
     # Specifies the environment and the finding document to ingest.
     #
     # @!attribute [rw] environment_id
-    #   The environment to ingest the finding into.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] ocsf_document
-    #   The OCSF finding document to ingest, verbatim. Must declare a
-    #   class\_uid Continuum supports (2002 Vulnerability Finding, or 2007
-    #   Application Security Posture Finding) and validate against the
-    #   vendored OCSF JSON Schema for that class, including the Continuum
-    #   overlay requirements that finding\_info.uid be present and that
-    #   vulnerabilities\[0\].affected\_code\[0\].file identify the code
-    #   location. With several repositories in the environment, the file
-    #   path must begin with the repository name. Maximum size 256 KB.
-    #   Stored verbatim and normalized into the typed Finding members
-    #   returned by GetCodeFinding. GetCodeFinding does not return the
-    #   document itself.
+    #   The ocsf Document.
     #   @return [Hash,Array,String,Numeric,Boolean]
     #
     # @!attribute [rw] client_token
-    #   Caller-provided idempotency token. A retry with the same token and
-    #   an identical finding document replays the original result; the same
-    #   token with different content is rejected.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -509,26 +769,27 @@ module Aws::Continuum
     # ingested finding.
     #
     # @!attribute [rw] finding_id
-    #   The unique identifier assigned to the finding.
+    #   The identifier of the finding.
     #   @return [String]
     #
     # @!attribute [rw] finding_arn
-    #   The ARN of the ingested finding.
+    #   The Amazon Resource Name (ARN) of the finding.
     #   @return [String]
     #
     # @!attribute [rw] title
-    #   The title extracted from the submitted document. Always populated at
-    #   ingestion.
+    #   The title.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The finding's current lifecycle status -- SUBMITTED for a newly
-    #   ingested finding, or the finding's present status when an
-    #   idempotent retry replays an already-processed finding.
+    #   The lifecycle status of a finding as it moves through Continuum's
+    #   processing pipeline. CONFIRMED and DISCARDED are terminal states — a
+    #   CONFIRMED finding is promoted into a separate Issue (not yet
+    #   implemented), which owns the subsequent remediation lifecycle; the
+    #   finding's own status does not change after that.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the finding was ingested.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCodeFindingOutput AWS API Documentation
@@ -544,23 +805,12 @@ module Aws::Continuum
     end
 
     # @!attribute [rw] environment_id
-    #   Environment to scan.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] client_token
-    #   An optional token identifying one scan request for this environment.
-    #   SDKs generate a token when omitted. If a request reaches the service
-    #   without a token, the service generates one for that request, so each
-    #   request without a token starts a new scan. To retry a request after
-    #   a lost response, supply the same token on the same environment; once
-    #   a request with that token has succeeded, a retry returns the
-    #   original scan. Concurrent requests with the same token, or a retry
-    #   after a request that failed partway through, can leave an additional
-    #   scan, which may end FAILED as superseded. A token is bound to its
-    #   scan for as long as the service retains the scan's build record,
-    #   with no shorter expiry. Deleting the environment makes the binding
-    #   inaccessible: a later request with the token returns
-    #   ResourceNotFoundException.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
@@ -576,8 +826,7 @@ module Aws::Continuum
     end
 
     # @!attribute [rw] scan
-    #   The scan run this request created, or the scan run a previous
-    #   request with the same clientToken already accepted.
+    #   The scan.
     #   @return [Types::CodeScanSummary]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCodeScanOutput AWS API Documentation
@@ -591,29 +840,32 @@ module Aws::Continuum
     # Creates a Collector for the authenticated caller.
     #
     # @!attribute [rw] type
-    #   Source to collect. Defaults to AWS\_COLLECTOR when omitted.
+    #   The type.
     #   @return [String]
     #
     # @!attribute [rw] kubernetes_cluster_role
-    #   IAM role configuration used to collect Kubernetes cluster metadata.
-    #   The authenticated caller must be allowed to pass its exact roleArn
-    #   to Continuum.
+    #   The kubernetes Cluster Role.
     #   @return [Types::KubernetesClusterRoleConfiguration]
     #
     # @!attribute [rw] client_token
-    #   Caller-provided token that makes retried create requests return the
-    #   original Collector rather than creating a duplicate.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
     #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   Tags to add to the Collector when it is created.
+    #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCollectorInput AWS API Documentation
     #
     class CreateCollectorInput < Struct.new(
       :type,
       :kubernetes_cluster_role,
-      :client_token)
+      :client_token,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -621,24 +873,28 @@ module Aws::Continuum
     # Contains the identifier and ARN of the newly created Collector.
     #
     # @!attribute [rw] collector_id
-    #   The unique identifier assigned to the Collector.
+    #   The identifier of the collector.
     #   @return [String]
     #
     # @!attribute [rw] collector_arn
-    #   The ARN of the created Collector.
+    #   The Amazon Resource Name (ARN) of the collector.
     #   @return [String]
     #
     # @!attribute [rw] type
-    #   The source collected by this Collector.
+    #   The type.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The current lifecycle status.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the Collector was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the Collector.
+    #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateCollectorOutput AWS API Documentation
     #
@@ -647,22 +903,27 @@ module Aws::Continuum
       :collector_arn,
       :type,
       :status,
-      :created_at)
+      :created_at,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # Type-specific configuration for a new environment. Omission creates a
-    # code environment with the default operating policy and no sources.
+    # The create Environment Configuration.
     #
     # @!attribute [rw] code_configuration
-    #   Configuration for a code-scanning environment.
+    #   The code Configuration.
     #   @return [Types::CreateCodeConfiguration]
+    #
+    # @!attribute [rw] pentest_configuration
+    #   Configuration for pentesting. An empty object is rejected.
+    #   @return [Types::PentestConfigurationInput]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateEnvironmentConfiguration AWS API Documentation
     #
     class CreateEnvironmentConfiguration < Struct.new(
-      :code_configuration)
+      :code_configuration,
+      :pentest_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -673,19 +934,23 @@ module Aws::Continuum
     # configuration.pentestConfiguration.
     #
     # @!attribute [rw] name
-    #   The customer-visible name of the environment.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] configuration
-    #   Type-specific configuration. Omission creates a code environment
-    #   with the default operating policy and no sources.
+    #   The configuration.
     #   @return [Types::CreateEnvironmentConfiguration]
+    #
+    # @!attribute [rw] tags
+    #   Tags to add to the environment when it is created.
+    #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateEnvironmentInput AWS API Documentation
     #
     class CreateEnvironmentInput < Struct.new(
       :name,
-      :configuration)
+      :configuration,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -693,21 +958,24 @@ module Aws::Continuum
     # Contains the identifier and ARN of the newly created environment.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier assigned to the environment.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] environment_arn
-    #   The ARN of the created environment.
+    #   The Amazon Resource Name (ARN) of the environment.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The initial status of the environment. Always ACTIVE on successful
-    #   creation.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the environment was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the environment.
+    #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateEnvironmentOutput AWS API Documentation
     #
@@ -715,7 +983,8 @@ module Aws::Continuum
       :environment_id,
       :environment_arn,
       :status,
-      :created_at)
+      :created_at,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -723,17 +992,15 @@ module Aws::Continuum
     # Specifies the provider configuration and name for the new integration.
     #
     # @!attribute [rw] client_token
-    #   Optional idempotency token identifying one create attempt within the
-    #   caller's account, Region, and operation. The service treats
-    #   requests with the same token and identical input as replays of the
-    #   first attempt.
+    #   A unique, case-sensitive identifier that you provide to ensure the
+    #   idempotency of the request.
     #
     #   **A suitable default value is auto-generated.** You should normally
     #   not need to pass this option.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   Caller-provided name for the new integration. Unique per account.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] provider_configuration
@@ -741,13 +1008,15 @@ module Aws::Continuum
     #   @return [Types::ProviderConfiguration]
     #
     # @!attribute [rw] kms_key_id
-    #   Optional customer managed KMS key ID. If present, Continuum
-    #   provisions a Miyu CMK domain on this key and binds the
-    #   integration's secrets to it.
+    #   Identifies a customer managed KMS key. On create, accepts a key ID,
+    #   key ARN, alias name, or alias ARN. On read, the service returns the
+    #   resolved key ARN.
     #   @return [String]
     #
     # @!attribute [rw] tags
-    #   Tags to add to the integration when it's created.
+    #   The tags on a resource, as a map of tag keys to tag values. A
+    #   resource carries at most 50 tags of your own, plus up to 3
+    #   `aws:cloudformation:` tags when a CloudFormation stack creates it.
     #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateIntegrationInput AWS API Documentation
@@ -767,26 +1036,28 @@ module Aws::Continuum
     # since been deleted.
     #
     # @!attribute [rw] integration_id
-    #   Unique identifier of the created integration.
+    #   Unique identifier of a Continuum integration.
     #   @return [String]
     #
     # @!attribute [rw] integration_arn
-    #   ARN of the created integration.
+    #   ARN of a Continuum integration, of the form
+    #   `arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}`.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   Time at which the integration was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] kms_key_id
-    #   Identifier of the customer managed KMS key, in key ARN form,
-    #   resolved from the request's kmsKeyId. As in KMS responses, the key
-    #   ID is returned as the key ARN. Present only when the request
-    #   supplied kmsKeyId.
+    #   Identifies a customer managed KMS key. On create, accepts a key ID,
+    #   key ARN, alias name, or alias ARN. On read, the service returns the
+    #   resolved key ARN.
     #   @return [String]
     #
     # @!attribute [rw] tags
-    #   The tags on the integration.
+    #   The tags on a resource, as a map of tag keys to tag values. A
+    #   resource carries at most 50 tags of your own, plus up to 3
+    #   `aws:cloudformation:` tags when a CloudFormation stack creates it.
     #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateIntegrationOutput AWS API Documentation
@@ -872,6 +1143,146 @@ module Aws::Continuum
       :enforcement_action,
       :enforcement_mode,
       :reason)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for creating a new penetration test.
+    #
+    # @!attribute [rw] title
+    #   Title of the penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] assets
+    #   Assets to be tested during the penetration test.
+    #   @return [Types::PentestAssets]
+    #
+    # @!attribute [rw] exclude_risk_types
+    #   A list of risk types excluded from the pentest execution.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] service_role
+    #   Service role ARN for accessing customer resources.
+    #   @return [String]
+    #
+    # @!attribute [rw] log_config
+    #   CloudWatch log group and stream prefix where pentest execution logs
+    #   are stored.
+    #   @return [Types::PentestCloudWatchLog]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_traffic_config
+    #   Configuration for network traffic filtering.
+    #   @return [Types::PentestNetworkTrafficConfig]
+    #
+    # @!attribute [rw] code_remediation_strategy
+    #   Strategy for code remediation on findings.
+    #   @return [String]
+    #
+    # @!attribute [rw] threat_modeling_strategy
+    #   Strategy for threat modeling when the pentest runs.
+    #   @return [String]
+    #
+    # @!attribute [rw] clean_up_strategy
+    #   Strategy for cleaning up resources after pentest job completion.
+    #   @return [String]
+    #
+    # @!attribute [rw] disable_managed_skills
+    #   List of managed skills to disable for this pentest.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] vpc_config
+    #   VPC configuration that the security testing environment accesses.
+    #   @return [Types::PentestVpcConfig]
+    #
+    # @!attribute [rw] max_task_hours
+    #   Max billable agent-hours for jobs created from this pentest.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreatePentestInput AWS API Documentation
+    #
+    class CreatePentestInput < Struct.new(
+      :title,
+      :assets,
+      :exclude_risk_types,
+      :service_role,
+      :log_config,
+      :environment_id,
+      :network_traffic_config,
+      :code_remediation_strategy,
+      :threat_modeling_strategy,
+      :clean_up_strategy,
+      :disable_managed_skills,
+      :vpc_config,
+      :max_task_hours)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the CreatePentest operation.
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the created pentest.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   Title of the created pentest.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the pentest was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the pentest was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] assets
+    #   Assets to be tested in the created pentest.
+    #   @return [Types::PentestAssets]
+    #
+    # @!attribute [rw] exclude_risk_types
+    #   A list of risk types excluded from the pentest execution.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] log_config
+    #   CloudWatch log group and stream prefix where pentest execution logs
+    #   are stored.
+    #   @return [Types::PentestCloudWatchLog]
+    #
+    # @!attribute [rw] service_role
+    #   Service role ARN for accessing customer resources.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] clean_up_strategy
+    #   Strategy for cleaning up resources after pentest job completion.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_task_hours
+    #   Max billable agent-hours for jobs created from this pentest.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreatePentestOutput AWS API Documentation
+    #
+    class CreatePentestOutput < Struct.new(
+      :pentest_id,
+      :title,
+      :created_at,
+      :updated_at,
+      :assets,
+      :exclude_risk_types,
+      :log_config,
+      :service_role,
+      :environment_id,
+      :clean_up_strategy,
+      :max_task_hours)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1025,6 +1436,74 @@ module Aws::Continuum
       include Aws::Structure
     end
 
+    # Input for creating a new target domain.
+    #
+    # @!attribute [rw] target_domain_name
+    #   Domain name of the target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_method
+    #   Verification method for the target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] tags
+    #   Tags to add to the target domain when it's created.
+    #   @return [Hash<String,String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateTargetDomainInput AWS API Documentation
+    #
+    class CreateTargetDomainInput < Struct.new(
+      :target_domain_name,
+      :verification_method,
+      :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the CreateTargetDomain operation.
+    #
+    # @!attribute [rw] target_domain_id
+    #   Unique identifier of the created target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_name
+    #   Name of the created target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_status
+    #   Current verification status of the registered target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_status_reason
+    #   Reason for the current target domain verification status.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_details
+    #   Verification details to verify registered target domain.
+    #   @return [Types::TargetDomainVerificationDetails]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the target domain was registered.
+    #   @return [Time]
+    #
+    # @!attribute [rw] verified_at
+    #   Timestamp when the target domain was last successfully verified.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/CreateTargetDomainOutput AWS API Documentation
+    #
+    class CreateTargetDomainOutput < Struct.new(
+      :target_domain_id,
+      :domain_name,
+      :verification_status,
+      :verification_status_reason,
+      :verification_details,
+      :created_at,
+      :verified_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # One item of evidence recorded for a decision. Exactly one member is
     # set.
     #
@@ -1062,7 +1541,7 @@ module Aws::Continuum
     # Specifies the Collector to delete.
     #
     # @!attribute [rw] collector_id
-    #   The unique identifier of the Collector to delete.
+    #   The identifier of the collector.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteCollectorInput AWS API Documentation
@@ -1076,7 +1555,7 @@ module Aws::Continuum
     # Specifies the environment to delete.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the environment to delete.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteEnvironmentInput AWS API Documentation
@@ -1090,13 +1569,32 @@ module Aws::Continuum
     # Specifies the integration to delete.
     #
     # @!attribute [rw] integration_id
-    #   The unique identifier of the integration to delete.
+    #   The identifier of the integration.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteIntegrationInput AWS API Documentation
     #
     class DeleteIntegrationInput < Struct.new(
       :integration_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Information about a failed pentest deletion attempt.
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the pentest that failed to delete.
+    #   @return [String]
+    #
+    # @!attribute [rw] reason
+    #   Reason for the deletion failure.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeletePentestFailure AWS API Documentation
+    #
+    class DeletePentestFailure < Struct.new(
+      :pentest_id,
+      :reason)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1125,6 +1623,34 @@ module Aws::Continuum
     #
     class DeleteSupplyChainPolicyRequest < Struct.new(
       :id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for deleting a target domain.
+    #
+    # @!attribute [rw] target_domain_id
+    #   Unique identifier of the target domain to delete.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteTargetDomainInput AWS API Documentation
+    #
+    class DeleteTargetDomainInput < Struct.new(
+      :target_domain_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the DeleteTargetDomain operation.
+    #
+    # @!attribute [rw] target_domain_id
+    #   Unique identifier of the deleted target domain.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DeleteTargetDomainOutput AWS API Documentation
+    #
+    class DeleteTargetDomainOutput < Struct.new(
+      :target_domain_id)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -1178,18 +1704,16 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Identity only. Future providers may add union members without
-    # duplicating state.
+    # The destination Target.
     #
     # @note DestinationTarget is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of DestinationTarget corresponding to the set member.
     #
     # @!attribute [rw] s3
-    #   The S3 object the patch is delivered to.
+    #   The s3.
     #   @return [Types::S3Target]
     #
     # @!attribute [rw] github
-    #   The GitHub repository the patch is delivered to, including the pull
-    #   request once it is opened.
+    #   The github.
     #   @return [Types::GitHubTarget]
     #
     # @!attribute [rw] gitlab
@@ -1217,12 +1741,11 @@ module Aws::Continuum
     # Specifies the Collector to disassociate from this Environment.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the Environment whose associations are
-    #   updated.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] collector_arn
-    #   The ARN of the Collector to disassociate from this Environment.
+    #   The Amazon Resource Name (ARN) of the collector.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/DisassociateCollectorInput AWS API Documentation
@@ -1241,14 +1764,11 @@ module Aws::Continuum
     #   @return [Types::EnvironmentNetworkConfiguration]
     #
     # @!attribute [rw] scan_frequency
-    #   Recurring scan interval: P1D (1 day), P2D (2 days), or P7D (7 days).
-    #   PT0H disables recurring scans. Defaults to P1D when creating an
-    #   environment.
+    #   The scan Frequency.
     #   @return [String]
     #
     # @!attribute [rw] patch_creation_policy
-    #   Whether Continuum creates a patch for a proposed remediation.
-    #   Defaults to DISABLED.
+    #   The patch Creation Policy.
     #   @return [String]
     #
     # @!attribute [rw] focus_mode
@@ -1273,42 +1793,46 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Type-specific configuration and state returned by GetEnvironment and
-    # UpdateEnvironment.
+    # The environment Configuration Details.
     #
     # @!attribute [rw] code_configuration
-    #   Configuration and scan state for a code-scanning environment.
+    #   The code Configuration.
     #   @return [Types::CodeConfigurationDetails]
+    #
+    # @!attribute [rw] pentest_configuration
+    #   The environment's pentest configuration. Omitted when the
+    #   environment has no pentest configuration.
+    #   @return [Types::PentestConfigurationDetails]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/EnvironmentConfigurationDetails AWS API Documentation
     #
     class EnvironmentConfigurationDetails < Struct.new(
-      :code_configuration)
+      :code_configuration,
+      :pentest_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
 
-    # Summary of an environment returned in list responses.
+    # The environment List Entry.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the environment.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] environment_arn
-    #   The ARN of the environment.
+    #   The Amazon Resource Name (ARN) of the environment.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The customer-visible name of the environment.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The current operational status of the environment.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the environment was created. Preserve the
-    #   existing EnvironmentSummary.createdAt date-time wire format.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/EnvironmentListEntry AWS API Documentation
@@ -1326,7 +1850,7 @@ module Aws::Continuum
     # Network policy for agent execution.
     #
     # @!attribute [rw] allowed_domains
-    #   Domains that an environment's agent execution may contact.
+    #   The allowed Domains.
     #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/EnvironmentNetworkConfiguration AWS API Documentation
@@ -1344,12 +1868,11 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] repository
-    #   Repository selected from that integration: owner/repository for
-    #   GitHub, or the project's full (possibly nested) path for GitLab.
+    #   The repository.
     #   @return [String]
     #
     # @!attribute [rw] default_branch
-    #   Branch used when a scan does not choose a more specific revision.
+    #   The default Branch.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/EnvironmentRepositorySource AWS API Documentation
@@ -1372,12 +1895,11 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] code_prefix
-    #   Prefix containing source code. Defaults to code/ when omitted.
+    #   The code Prefix.
     #   @return [String]
     #
     # @!attribute [rw] context_prefix
-    #   Prefix containing customer-authored context. Defaults to context/
-    #   when omitted.
+    #   The context Prefix.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/EnvironmentS3IntegrationSource AWS API Documentation
@@ -1393,11 +1915,11 @@ module Aws::Continuum
     # GA source configuration for code and customer-authored context.
     #
     # @!attribute [rw] s3_sources
-    #   S3 sources backed by previously-created S3 integrations.
+    #   The s3 Sources.
     #   @return [Array<Types::EnvironmentS3IntegrationSource>]
     #
     # @!attribute [rw] repository_sources
-    #   Explicit repository selections from previously-created integrations.
+    #   The repository Sources.
     #   @return [Array<Types::EnvironmentRepositorySource>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/EnvironmentSourceConfiguration AWS API Documentation
@@ -1412,26 +1934,15 @@ module Aws::Continuum
     # One compliance check behind a posture finding.
     #
     # @!attribute [rw] uid
-    #   A vulnerability-taxonomy label: the producer's category,
-    #   sub-category, or OWASP category. Deliberately unconstrained beyond
-    #   length -- producers do not share a taxonomy, so this is NOT a stable
-    #   filter key across finding types. Use `cweIds` when a stable
-    #   classification is needed.
+    #   The identifier of the uid.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   A vulnerability-taxonomy label: the producer's category,
-    #   sub-category, or OWASP category. Deliberately unconstrained beyond
-    #   length -- producers do not share a taxonomy, so this is NOT a stable
-    #   filter key across finding types. Use `cweIds` when a stable
-    #   classification is needed.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] description
-    #   Free-form prose about a finding (summary, detailed analysis,
-    #   rationale, remediation guidance). Capped well below the finding
-    #   document's own 256 KB limit, since several of these can appear on
-    #   one finding.
+    #   The description.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/FindingComplianceCheck AWS API Documentation
@@ -1447,15 +1958,15 @@ module Aws::Continuum
     # A code citation supporting a validation verdict.
     #
     # @!attribute [rw] file
-    #   The file the evidence was found in.
+    #   The file.
     #   @return [String]
     #
     # @!attribute [rw] line
-    #   The 1-indexed line, when known.
+    #   The line.
     #   @return [Integer]
     #
     # @!attribute [rw] snippet
-    #   The cited excerpt.
+    #   The snippet.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/FindingEvidence AWS API Documentation
@@ -1471,15 +1982,15 @@ module Aws::Continuum
     # A code location a finding points at.
     #
     # @!attribute [rw] file_path
-    #   Repository-relative path.
+    #   The file Path.
     #   @return [String]
     #
     # @!attribute [rw] start_line
-    #   1-indexed first line of the affected range.
+    #   The start Line.
     #   @return [Integer]
     #
     # @!attribute [rw] end_line
-    #   1-indexed last line, when the producer reported a range.
+    #   The end Line.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/FindingLocation AWS API Documentation
@@ -1496,65 +2007,51 @@ module Aws::Continuum
     # Posture Finding class. Absent for a vulnerability finding.
     #
     # @!attribute [rw] application
-    #   The application the posture was assessed against.
+    #   The application.
     #   @return [String]
     #
     # @!attribute [rw] application_uid
-    #   A vulnerability-taxonomy label: the producer's category,
-    #   sub-category, or OWASP category. Deliberately unconstrained beyond
-    #   length -- producers do not share a taxonomy, so this is NOT a stable
-    #   filter key across finding types. Use `cweIds` when a stable
-    #   classification is needed.
+    #   The identifier of the application Uid.
     #   @return [String]
     #
     # @!attribute [rw] application_version
-    #   A vulnerability-taxonomy label: the producer's category,
-    #   sub-category, or OWASP category. Deliberately unconstrained beyond
-    #   length -- producers do not share a taxonomy, so this is NOT a stable
-    #   filter key across finding types. Use `cweIds` when a stable
-    #   classification is needed.
+    #   The application Version.
     #   @return [String]
     #
     # @!attribute [rw] control
-    #   The control assessed, and the producer's description of it.
+    #   The control.
     #   @return [String]
     #
     # @!attribute [rw] description
-    #   Free-form prose about a finding (summary, detailed analysis,
-    #   rationale, remediation guidance). Capped well below the finding
-    #   document's own 256 KB limit, since several of these can appear on
-    #   one finding.
+    #   The description.
     #   @return [String]
     #
     # @!attribute [rw] standards
-    #   Standards and requirements the control maps to.
+    #   The standards.
     #   @return [Array<String>]
     #
     # @!attribute [rw] requirements
-    #   A free-form list of strings carried verbatim from a producer.
+    #   The requirements.
     #   @return [Array<String>]
     #
     # @!attribute [rw] checks
-    #   The individual checks performed.
+    #   The checks.
     #   @return [Array<Types::FindingComplianceCheck>]
     #
     # @!attribute [rw] status
-    #   The producer's compliance status, and the enum value behind it.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] status_id
-    #   The producer's numeric enum value for `status`.
+    #   The identifier of the status.
     #   @return [Integer]
     #
     # @!attribute [rw] remediation
-    #   Free-form prose about a finding (summary, detailed analysis,
-    #   rationale, remediation guidance). Capped well below the finding
-    #   document's own 256 KB limit, since several of these can appear on
-    #   one finding.
+    #   The remediation.
     #   @return [String]
     #
     # @!attribute [rw] remediation_references
-    #   A free-form list of strings carried verbatim from a producer.
+    #   The remediation References.
     #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/FindingPosture AWS API Documentation
@@ -1579,32 +2076,19 @@ module Aws::Continuum
     # A cloud or application resource a finding concerns.
     #
     # @!attribute [rw] uid
-    #   A resource identifier -- a cloud ARN, a context-graph node id, or
-    #   whatever identifier scheme the producer uses.
+    #   The identifier of the uid.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   A vulnerability-taxonomy label: the producer's category,
-    #   sub-category, or OWASP category. Deliberately unconstrained beyond
-    #   length -- producers do not share a taxonomy, so this is NOT a stable
-    #   filter key across finding types. Use `cweIds` when a stable
-    #   classification is needed.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] type
-    #   A vulnerability-taxonomy label: the producer's category,
-    #   sub-category, or OWASP category. Deliberately unconstrained beyond
-    #   length -- producers do not share a taxonomy, so this is NOT a stable
-    #   filter key across finding types. Use `cweIds` when a stable
-    #   classification is needed.
+    #   The type.
     #   @return [String]
     #
     # @!attribute [rw] region
-    #   A vulnerability-taxonomy label: the producer's category,
-    #   sub-category, or OWASP category. Deliberately unconstrained beyond
-    #   length -- producers do not share a taxonomy, so this is NOT a stable
-    #   filter key across finding types. Use `cweIds` when a stable
-    #   classification is needed.
+    #   The region.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/FindingResource AWS API Documentation
@@ -1620,110 +2104,96 @@ module Aws::Continuum
 
     # A summary of a finding returned in list responses. Shares
     # FindingLifecycleFields with the read operations so the list and get
-    # projections cannot drift. Carries a lean content subset -- fetch the
+    # projections cannot drift. Carries a lean content subset — fetch the
     # finding for its full contents.
     #
     # @!attribute [rw] finding_id
-    #   The unique identifier of the finding.
+    #   The identifier of the finding.
     #   @return [String]
     #
     # @!attribute [rw] finding_arn
-    #   The ARN of the finding.
+    #   The Amazon Resource Name (ARN) of the finding.
     #   @return [String]
     #
     # @!attribute [rw] environment_id
-    #   The environment that owns the finding.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] source
-    #   The system that produced the finding.
+    #   The source.
     #   @return [String]
     #
     # @!attribute [rw] source_finding_id
-    #   The producer's own identifier for the finding.
+    #   The identifier of the source Finding.
     #   @return [String]
     #
     # @!attribute [rw] reported_at
-    #   When the producer reported the finding -- its own clock, which is
-    #   not Continuum's ingestion time. `createdAt` is when Continuum
-    #   accepted it; these are genuinely different instants and a reader
-    #   usually wants this one.
-    #
-    #   For CreateCodeFinding, this is the submitted OCSF document's own
-    #   top-level `time`. For findings Continuum's scanner produces, it is
-    #   the finding's own creation time.
-    #
-    #   Continuum does not validate it for plausibility: a producer's value
-    #   is echoed as given, so a `timestamp` here asserts the unit and
-    #   format, not that the instant is genuine.
+    #   The reported At.
     #   @return [Time]
     #
     # @!attribute [rw] status
-    #   The current lifecycle status of the finding.
+    #   The lifecycle status of a finding as it moves through Continuum's
+    #   processing pipeline. CONFIRMED and DISCARDED are terminal states — a
+    #   CONFIRMED finding is promoted into a separate Issue (not yet
+    #   implemented), which owns the subsequent remediation lifecycle; the
+    #   finding's own status does not change after that.
     #   @return [String]
     #
     # @!attribute [rw] status_updated_at
-    #   The timestamp when the status last transitioned.
+    #   The status Updated At.
     #   @return [Time]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the finding was ingested.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] scan_run_id
-    #   The scan that produced the finding, when it came from one. For a
-    #   finding Continuum's scanner produced, this is the Continuum scan
-    #   run (see GetCodeScan). For a finding submitted with
-    #   CreateCodeFinding, it is the OCSF document's
-    #   `metadata.correlation_uid`, when that value is a valid ScanRunId.
-    #   Absent when the finding did not come from a scan.
+    #   The identifier of the scan Run.
     #   @return [String]
     #
     # @!attribute [rw] status_message
-    #   Human-readable context about the current status.
+    #   The status Message.
     #   @return [String]
     #
     # @!attribute [rw] discard_reason
-    #   Why the finding was not escalated. Present only when status is
-    #   DISCARDED.
+    #   Why a finding was not escalated into an issue. Present only when
+    #   status is DISCARDED.
     #   @return [String]
     #
     # @!attribute [rw] discard_reasoning
-    #   Customer-facing explanation accompanying `discardReason`.
+    #   The discard Reasoning.
     #   @return [String]
     #
     # @!attribute [rw] duplicate_of_issue_id
-    #   The existing issue this finding duplicates. Present only for the
-    #   DUPLICATE\_OF\_* discard reasons.
+    #   The identifier of the duplicate Of Issue.
     #   @return [String]
     #
     # @!attribute [rw] created_issue_id
-    #   The issue Continuum created from this finding.
+    #   The identifier of the created Issue.
     #   @return [String]
     #
     # @!attribute [rw] completed_at
-    #   When processing finished, whether by creating an issue or
-    #   discarding. Absent while the finding is still in flight.
+    #   The completed At.
     #   @return [Time]
     #
     # @!attribute [rw] type
-    #   What kind of finding this is.
+    #   What kind of finding this is, and who produced it.
     #   @return [String]
     #
     # @!attribute [rw] title
-    #   The producer's title for the finding.
+    #   The title.
     #   @return [String]
     #
     # @!attribute [rw] severity
-    #   The finding's severity.
+    #   The severity.
     #   @return [String]
     #
     # @!attribute [rw] category
-    #   The producer's vulnerability category.
+    #   The category.
     #   @return [String]
     #
     # @!attribute [rw] file_path
-    #   The file the finding is about, when it has a code location.
+    #   The file Path.
     #   @return [String]
     #
     # @!attribute [rw] not_pursued_reason
@@ -1762,43 +2232,41 @@ module Aws::Continuum
     end
 
     # A validator's assessment of a finding. Present only when validation
-    # actually ran -- absent for finding types that are ingested untested,
+    # actually ran — absent for finding types that are ingested untested,
     # rather than reporting a verdict Continuum did not reach.
     #
     # @!attribute [rw] verdict
-    #   The validator's conclusion.
+    #   A validator's conclusion about whether a finding is real.
     #   @return [String]
     #
     # @!attribute [rw] blocking_reason
-    #   Why the validator reached that verdict.
+    #   Why a validator rejected a finding. NONE accompanies a true
+    #   positive.
     #   @return [String]
     #
     # @!attribute [rw] confidence
-    #   The validator's confidence, from 0.0 to 1.0 inclusive. Advisory: it
-    #   does not drive Continuum's own routing decisions. The range is
-    #   enforced server-side, not by a @range trait -- the smithy-rs server
-    #   SDK does not support range constraints on double shapes
-    #   (smithy-rs#2007).
+    #   The confidence.
     #   @return [Float]
     #
     # @!attribute [rw] rationale
-    #   The validator's reasoning.
+    #   The rationale.
     #   @return [String]
     #
     # @!attribute [rw] severity_adjustment
-    #   The validator's severity conclusion.
+    #   A validator's severity conclusion. UNCHANGED means the producer's
+    #   reported severity stands.
     #   @return [String]
     #
     # @!attribute [rw] mitigating_controls
-    #   Controls the validator found that reduce exploitability.
+    #   The mitigating Controls.
     #   @return [Array<String>]
     #
     # @!attribute [rw] preconditions
-    #   Conditions exploitation depends on, which bound the severity.
+    #   The preconditions.
     #   @return [Array<String>]
     #
     # @!attribute [rw] evidence
-    #   Code citations supporting the verdict.
+    #   The evidence.
     #   @return [Array<Types::FindingEvidence>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/FindingValidation AWS API Documentation
@@ -1821,72 +2289,63 @@ module Aws::Continuum
     # remediation.
     #
     # @!attribute [rw] title
-    #   The title of a finding, from the producer's own title -- OCSF
-    #   finding\_info.title, or the scanner's finding title. Length matches
-    #   the OCSF title constraint.
+    #   The title.
     #   @return [String]
     #
     # @!attribute [rw] description
-    #   Free-form prose about a finding (summary, detailed analysis,
-    #   rationale, remediation guidance). Capped well below the finding
-    #   document's own 256 KB limit, since several of these can appear on
-    #   one finding.
+    #   The description.
     #   @return [String]
     #
     # @!attribute [rw] cwe_id
-    #   Primary CWE for this vulnerability, e.g. "CWE-89".
+    #   The identifier of the cwe.
     #   @return [String]
     #
     # @!attribute [rw] cwe_caption
-    #   The producer's human-readable caption for `cweId`.
+    #   The cwe Caption.
     #   @return [String]
     #
     # @!attribute [rw] additional_cwe_ids
-    #   Further CWEs the producer attributed to this same vulnerability.
+    #   The additional Cwe Ids.
     #   @return [Array<String>]
     #
     # @!attribute [rw] cve_id
-    #   A CVE identifier, e.g. "CVE-2020-8203".
+    #   The identifier of the cve.
     #   @return [String]
     #
     # @!attribute [rw] cvss_base_score
-    #   The CVSS base score for `cveId`, when the producer supplies one,
-    #   from 0.0 to 10.0.
+    #   The cvss Base Score.
     #   @return [Float]
     #
     # @!attribute [rw] fix_coverage
-    #   The producer's description of how completely a fix is available.
+    #   The fix Coverage.
     #   @return [String]
     #
     # @!attribute [rw] fix_coverage_id
-    #   The producer's enum value behind `fixCoverage`.
+    #   The identifier of the fix Coverage.
     #   @return [Integer]
     #
     # @!attribute [rw] locations
-    #   Every location this vulnerability was reported at.
+    #   The locations.
     #   @return [Array<Types::FindingLocation>]
     #
     # @!attribute [rw] remediation
-    #   Free-form prose about a finding (summary, detailed analysis,
-    #   rationale, remediation guidance). Capped well below the finding
-    #   document's own 256 KB limit, since several of these can appear on
-    #   one finding.
+    #   The remediation.
     #   @return [String]
     #
     # @!attribute [rw] remediation_references
-    #   A free-form list of strings carried verbatim from a producer.
+    #   The remediation References.
     #   @return [Array<String>]
     #
     # @!attribute [rw] code
-    #   The vulnerable fragment, when the producer supplied one.
+    #   The code.
     #   @return [String]
     #
     # @!attribute [rw] details
-    #   The producer's extended analysis for this vulnerability.
+    #   The details.
     #   @return [String]
     #
     # @!attribute [rw] affected_packages
-    #   Software packages implicated by a finding.
+    #   The affected Packages.
     #   @return [Array<Types::AffectedPackage>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/FindingVulnerability AWS API Documentation
@@ -1914,19 +2373,19 @@ module Aws::Continuum
     # Validation's verdict for one attack flow.
     #
     # @!attribute [rw] flow_id
-    #   Identifier of the attack flow assessed.
+    #   The identifier of the flow.
     #   @return [String]
     #
     # @!attribute [rw] verdict
-    #   Outcome for this flow.
+    #   The verdict.
     #   @return [String]
     #
     # @!attribute [rw] confidence
-    #   Confidence in this flow's verdict. Absent when out of range.
+    #   The confidence.
     #   @return [Float]
     #
     # @!attribute [rw] evidence
-    #   Citations supporting the verdict.
+    #   The evidence.
     #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/FlowVerdict AWS API Documentation
@@ -1943,11 +2402,11 @@ module Aws::Continuum
     # Specifies the finding to retrieve.
     #
     # @!attribute [rw] environment_id
-    #   The environment that owns the finding.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] finding_id
-    #   The unique identifier of the finding to retrieve.
+    #   The identifier of the finding.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeFindingInput AWS API Documentation
@@ -1963,88 +2422,75 @@ module Aws::Continuum
     # type-specific members are populated depends on `type`.
     #
     # @!attribute [rw] type
-    #   What kind of finding this is. Determines which of the type-specific
-    #   members below are populated.
+    #   What kind of finding this is, and who produced it.
     #   @return [String]
     #
     # @!attribute [rw] title
-    #   The producer's title for the finding.
+    #   The title.
     #   @return [String]
     #
     # @!attribute [rw] severity
-    #   The finding's severity.
+    #   The severity.
     #   @return [String]
     #
     # @!attribute [rw] summary
-    #   A one-paragraph description.
+    #   The summary.
     #   @return [String]
     #
     # @!attribute [rw] detailed_description
-    #   The full analysis.
+    #   The detailed Description.
     #   @return [String]
     #
     # @!attribute [rw] category
-    #   The producer's vulnerability category. Not a stable filter key
-    #   across finding types -- see FindingCategory.
+    #   The category.
     #   @return [String]
     #
     # @!attribute [rw] sub_category
-    #   A more specific classification within `category`.
+    #   The sub Category.
     #   @return [String]
     #
     # @!attribute [rw] cwe_ids
-    #   CWE identifiers classifying the finding.
+    #   The cwe Ids.
     #   @return [Array<String>]
     #
     # @!attribute [rw] owasp_category
-    #   The OWASP Top 10 category, when the producer supplies one.
+    #   The owasp Category.
     #   @return [String]
     #
     # @!attribute [rw] mitigation
-    #   How to fix the finding.
+    #   The mitigation.
     #   @return [String]
     #
     # @!attribute [rw] file_path
-    #   The file the finding is about.
+    #   The file Path.
     #   @return [String]
     #
     # @!attribute [rw] line_number
-    #   The 1-indexed line the finding is about. Bounds are enforced
-    #   server-side rather than by a constraint trait: a numeric constraint
-    #   generates a distinct newtype per enclosing structure, so the same
-    #   concept would not share a type across the create input and the read
-    #   output.
+    #   The line Number.
     #   @return [Integer]
     #
     # @!attribute [rw] cve_id
-    #   The CVE this finding reports, for software-composition findings.
-    #   Both code types can carry one: a customer document supplies it under
-    #   vulnerabilities\[\].cve, and Continuum's scanner reports CVEs for
-    #   dependency-manifest findings.
+    #   The identifier of the cve.
     #   @return [String]
     #
     # @!attribute [rw] cvss_base_score
-    #   The CVSS base score accompanying `cveId`, when the producer supplies
-    #   one, from 0.0 to 10.0. Not computed by Continuum. The range is
-    #   enforced server-side, not by a @range trait -- the smithy-rs server
-    #   SDK does not support range constraints on double shapes
-    #   (smithy-rs#2007).
+    #   The cvss Base Score.
     #   @return [Float]
     #
     # @!attribute [rw] affected_packages
-    #   Packages implicated by the finding.
+    #   The affected Packages.
     #   @return [Array<Types::AffectedPackage>]
     #
     # @!attribute [rw] vulnerable_code
-    #   The vulnerable code fragment.
+    #   The vulnerable Code.
     #   @return [String]
     #
     # @!attribute [rw] relevant_inputs
-    #   User-controlled inputs that reach the vulnerability.
+    #   The relevant Inputs.
     #   @return [Array<String>]
     #
     # @!attribute [rw] steps_to_reproduce
-    #   Steps to reproduce or exploit the finding.
+    #   The steps To Reproduce.
     #   @return [Array<String>]
     #
     # @!attribute [rw] validation
@@ -2052,81 +2498,59 @@ module Aws::Continuum
     #   @return [Types::FindingValidation]
     #
     # @!attribute [rw] end_line
-    #   The last line of the affected range, from the document's
-    #   affected\_code\[\].end\_line.
+    #   The end Line.
     #   @return [Integer]
     #
     # @!attribute [rw] mitre_techniques
-    #   MITRE ATT&amp;CK technique identifiers, from the document's
-    #   finding\_info.attacks\[\].technique.uid.
+    #   The mitre Techniques.
     #   @return [Array<String>]
     #
     # @!attribute [rw] remediation_references
-    #   Remediation references, from the document's
-    #   vulnerabilities\[\].remediation.references.
+    #   The remediation References.
     #   @return [Array<String>]
     #
     # @!attribute [rw] ocsf_class
-    #   The OCSF class the document declared. Determines whether `posture`
-    #   is populated.
+    #   The ocsf Class.
     #   @return [String]
     #
     # @!attribute [rw] ocsf_schema_version
-    #   The OCSF schema version the producer wrote against
-    #   (metadata.version).
+    #   The ocsf Schema Version.
     #   @return [String]
     #
     # @!attribute [rw] product_name
-    #   The producing product and vendor (metadata.product).
+    #   The product Name.
     #   @return [String]
     #
     # @!attribute [rw] product_vendor_name
-    #   A vulnerability-taxonomy label: the producer's category,
-    #   sub-category, or OWASP category. Deliberately unconstrained beyond
-    #   length -- producers do not share a taxonomy, so this is NOT a stable
-    #   filter key across finding types. Use `cweIds` when a stable
-    #   classification is needed.
+    #   The product Vendor Name.
     #   @return [String]
     #
     # @!attribute [rw] product_version
-    #   A vulnerability-taxonomy label: the producer's category,
-    #   sub-category, or OWASP category. Deliberately unconstrained beyond
-    #   length -- producers do not share a taxonomy, so this is NOT a stable
-    #   filter key across finding types. Use `cweIds` when a stable
-    #   classification is needed.
+    #   The product Version.
     #   @return [String]
     #
     # @!attribute [rw] source_status
-    #   The producer's own status for the finding, and the enum value
-    #   behind it. Distinct from `status`, which is Continuum's lifecycle
-    #   state -- a producer may call a finding "New" while Continuum has it
-    #   SUBMITTED.
+    #   The source Status.
     #   @return [String]
     #
     # @!attribute [rw] source_status_id
-    #   The producer's numeric enum value for `sourceStatus`.
+    #   The identifier of the source Status.
     #   @return [Integer]
     #
     # @!attribute [rw] first_seen_at
-    #   When the producer first observed the finding
-    #   (finding\_info.first\_seen\_time). The producer's own clock, not
-    #   Continuum's.
+    #   The first Seen At.
     #   @return [Time]
     #
     # @!attribute [rw] finding_types
-    #   The producer's own classification of the finding
-    #   (finding\_info.types).
+    #   The finding Types.
     #   @return [Array<String>]
     #
     # @!attribute [rw] vulnerabilities
-    #   Every vulnerability the document reported. A document may report
-    #   several; the flat `cveId`/`cvssBaseScore`/`filePath`/`lineNumber`
-    #   members above carry the first one's identity so a caller that only
-    #   needs "what and where" does not have to walk this list.
+    #   The vulnerabilities.
     #   @return [Array<Types::FindingVulnerability>]
     #
     # @!attribute [rw] resources
-    #   Resources the document named (resources\[\]).
+    #   The resources.
     #   @return [Array<Types::FindingResource>]
     #
     # @!attribute [rw] posture
@@ -2135,86 +2559,72 @@ module Aws::Continuum
     #   @return [Types::FindingPosture]
     #
     # @!attribute [rw] finding_id
-    #   The unique identifier of the finding.
+    #   The identifier of the finding.
     #   @return [String]
     #
     # @!attribute [rw] finding_arn
-    #   The ARN of the finding.
+    #   The Amazon Resource Name (ARN) of the finding.
     #   @return [String]
     #
     # @!attribute [rw] environment_id
-    #   The environment that owns the finding.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] source
-    #   The system that produced the finding.
+    #   The source.
     #   @return [String]
     #
     # @!attribute [rw] source_finding_id
-    #   The producer's own identifier for the finding.
+    #   The identifier of the source Finding.
     #   @return [String]
     #
     # @!attribute [rw] reported_at
-    #   When the producer reported the finding -- its own clock, which is
-    #   not Continuum's ingestion time. `createdAt` is when Continuum
-    #   accepted it; these are genuinely different instants and a reader
-    #   usually wants this one.
-    #
-    #   For CreateCodeFinding, this is the submitted OCSF document's own
-    #   top-level `time`. For findings Continuum's scanner produces, it is
-    #   the finding's own creation time.
-    #
-    #   Continuum does not validate it for plausibility: a producer's value
-    #   is echoed as given, so a `timestamp` here asserts the unit and
-    #   format, not that the instant is genuine.
+    #   The reported At.
     #   @return [Time]
     #
     # @!attribute [rw] status
-    #   The current lifecycle status of the finding.
+    #   The lifecycle status of a finding as it moves through Continuum's
+    #   processing pipeline. CONFIRMED and DISCARDED are terminal states — a
+    #   CONFIRMED finding is promoted into a separate Issue (not yet
+    #   implemented), which owns the subsequent remediation lifecycle; the
+    #   finding's own status does not change after that.
     #   @return [String]
     #
     # @!attribute [rw] status_updated_at
-    #   The timestamp when the status last transitioned.
+    #   The status Updated At.
     #   @return [Time]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the finding was ingested.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] scan_run_id
-    #   The scan that produced the finding, when it came from one. For a
-    #   finding Continuum's scanner produced, this is the Continuum scan
-    #   run (see GetCodeScan). For a finding submitted with
-    #   CreateCodeFinding, it is the OCSF document's
-    #   `metadata.correlation_uid`, when that value is a valid ScanRunId.
-    #   Absent when the finding did not come from a scan.
+    #   The identifier of the scan Run.
     #   @return [String]
     #
     # @!attribute [rw] status_message
-    #   Human-readable context about the current status.
+    #   The status Message.
     #   @return [String]
     #
     # @!attribute [rw] discard_reason
-    #   Why the finding was not escalated. Present only when status is
-    #   DISCARDED.
+    #   Why a finding was not escalated into an issue. Present only when
+    #   status is DISCARDED.
     #   @return [String]
     #
     # @!attribute [rw] discard_reasoning
-    #   Customer-facing explanation accompanying `discardReason`.
+    #   The discard Reasoning.
     #   @return [String]
     #
     # @!attribute [rw] duplicate_of_issue_id
-    #   The existing issue this finding duplicates. Present only for the
-    #   DUPLICATE\_OF\_* discard reasons.
+    #   The identifier of the duplicate Of Issue.
     #   @return [String]
     #
     # @!attribute [rw] created_issue_id
-    #   The issue Continuum created from this finding.
+    #   The identifier of the created Issue.
     #   @return [String]
     #
     # @!attribute [rw] completed_at
-    #   When processing finished, whether by creating an issue or
-    #   discarding. Absent while the finding is still in flight.
+    #   The completed At.
     #   @return [Time]
     #
     # @!attribute [rw] not_pursued_reason
@@ -2284,15 +2694,15 @@ module Aws::Continuum
     # Specifies the artifact to retrieve.
     #
     # @!attribute [rw] environment_id
-    #   The environment that owns the issue.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] issue_id
-    #   The issue the artifact is attached to.
+    #   The identifier of the issue.
     #   @return [String]
     #
     # @!attribute [rw] artifact_id
-    #   The unique identifier of the artifact to retrieve.
+    #   The identifier of the artifact.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeIssueArtifactInput AWS API Documentation
@@ -2308,39 +2718,35 @@ module Aws::Continuum
     # Contains the requested artifact and its content.
     #
     # @!attribute [rw] artifact_id
-    #   The unique identifier of the artifact.
+    #   The identifier of the artifact.
     #   @return [String]
     #
     # @!attribute [rw] artifact_type
-    #   Semantic category of the artifact.
+    #   The artifact Type.
     #   @return [String]
     #
     # @!attribute [rw] media_type
-    #   MIME type the producer declared for its content.
+    #   The media Type.
     #   @return [String]
     #
     # @!attribute [rw] body
-    #   The artifact body, projected against the shape defined for its
-    #   artifactType. A type with a defined shape is returned as that
-    #   structure, and anything else through `IssueArtifactBody.raw`.
+    #   The projected body of an artifact. The active member is selected by
+    #   the artifact's artifactType, and for a type that carries more than
+    #   one payload kind by the stored content's own discriminator; `raw`
+    #   carries content for types with no defined shape yet and for content
+    #   that did not match its shape.
     #   @return [Types::IssueArtifactBody]
     #
     # @!attribute [rw] metadata
-    #   Producer-defined structured metadata, when the producer supplied
-    #   any.
-    #
-    #   Returned only for an artifactType whose content has no defined
-    #   shape, so that the artifact stays inspectable. For an artifactType
-    #   with a defined shape, `body` carries the content and this member is
-    #   omitted.
+    #   The metadata.
     #   @return [Hash,Array,String,Numeric,Boolean]
     #
     # @!attribute [rw] producer
-    #   The agent that produced the artifact.
+    #   The producer.
     #   @return [Types::IssueArtifactProducerSummary]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the artifact was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeIssueArtifactOutput AWS API Documentation
@@ -2360,11 +2766,11 @@ module Aws::Continuum
     # Specifies the issue to retrieve.
     #
     # @!attribute [rw] environment_id
-    #   The environment that owns the issue.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] issue_id
-    #   The unique identifier of the issue to retrieve.
+    #   The identifier of the issue.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeIssueInput AWS API Documentation
@@ -2379,97 +2785,75 @@ module Aws::Continuum
     # Contains the current state and details of the requested issue.
     #
     # @!attribute [rw] issue_id
-    #   The unique identifier of the issue.
+    #   The identifier of the issue.
     #   @return [String]
     #
     # @!attribute [rw] issue_arn
-    #   The ARN of the issue.
+    #   The Amazon Resource Name (ARN) of the issue.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The name of the issue.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] synopsis
-    #   A free-form synopsis of the issue.
+    #   The synopsis.
     #   @return [String]
     #
     # @!attribute [rw] severity
-    #   Current severity: the FindingSeverity seed at create, overwritten by
-    #   the authoritative severity that prioritization assigns after
-    #   validation.
+    #   The severity.
     #   @return [String]
     #
     # @!attribute [rw] confidence
-    #   The likelihood that this issue is a true positive, expressed as a
-    #   percentage (0-100).
+    #   The confidence.
     #   @return [Integer]
     #
     # @!attribute [rw] severity_reasoning
-    #   The justification for the current severity. Always leads with a
-    #   customer-facing basis clause synthesized from how the severity was
-    #   determined (e.g. "Severity from finding.", "Severity from Continuum
-    #   system."); when prioritization has run, its own reasoning follows.
-    #   Issues created before the basis clause was introduced return their
-    #   original reasoning without it.
+    #   The severity Reasoning.
     #   @return [String]
     #
     # @!attribute [rw] summary
-    #   The remediation completion summary, when the green stage has run.
+    #   The summary.
     #   @return [String]
     #
     # @!attribute [rw] finding_ids
-    #   The findings that motivated this issue. Bare identifiers only -- a
-    #   caller authorized for GetCodeIssue is not necessarily authorized to
-    #   read finding detail; call GetCodeFinding for that. Every referenced
-    #   finding is included regardless of origin (both CustomerUploaded and
-    #   ContinuumScanner).
+    #   The finding Ids.
     #   @return [Array<String>]
     #
     # @!attribute [rw] status
-    #   The current lifecycle status of the issue.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] phase
-    #   The part of the workflow the issue is in. Present when status is
-    #   IN\_PROGRESS, and when status is FAILED and the failing phase is
-    #   known.
+    #   The phase.
     #   @return [String]
     #
     # @!attribute [rw] status_reason
-    #   Why the issue failed. Present only when status is FAILED.
+    #   The status Reason.
     #   @return [String]
     #
     # @!attribute [rw] status_message
-    #   Customer-facing explanation of statusReason. Present only when
-    #   status is FAILED.
+    #   The status Message.
     #   @return [String]
     #
     # @!attribute [rw] status_updated_at
-    #   The timestamp when the status or phase last changed.
+    #   The status Updated At.
     #   @return [Time]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the issue was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] updated_at
-    #   The timestamp when any field of the issue last changed. Advances on
-    #   every mutation (including score-only updates that do not transition
-    #   status), so it is greater than or equal to statusUpdatedAt.
+    #   The timestamp when the resource was last updated.
     #   @return [Time]
     #
     # @!attribute [rw] evidence_availability
-    #   Whether the issue has any attached evidence (formerly 'artifacts':
-    #   tool output, remediation proposals, patches). NONE = no evidence;
-    #   AVAILABLE = at least one evidence item exists. Computed at read
-    #   time.
+    #   The evidence Availability.
     #   @return [String]
     #
     # @!attribute [rw] patch_delivery
-    #   Customer delivery of the issue's patches, summarized from its PATCH
-    #   artifacts at read time. Absent when no patch has a destination
-    #   delivery.
+    #   The patch Delivery.
     #   @return [Types::IssuePatchDelivery]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeIssueOutput AWS API Documentation
@@ -2498,11 +2882,11 @@ module Aws::Continuum
     end
 
     # @!attribute [rw] environment_id
-    #   Environment that owns the scan.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] scan_run_id
-    #   Scan to retrieve.
+    #   The identifier of the scan Run.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeScanInput AWS API Documentation
@@ -2515,7 +2899,7 @@ module Aws::Continuum
     end
 
     # @!attribute [rw] scan
-    #   Complete customer-visible scan data.
+    #   The scan.
     #   @return [Types::CodeScanData]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCodeScanOutput AWS API Documentation
@@ -2529,17 +2913,15 @@ module Aws::Continuum
     # Identifies the Collector whose inventory is requested.
     #
     # @!attribute [rw] account_id
-    #   The AWS account that owns the Collector.
+    #   The identifier of the account.
     #   @return [String]
     #
     # @!attribute [rw] collector_id
-    #   The unique identifier of the Collector.
+    #   The identifier of the collector.
     #   @return [String]
     #
     # @!attribute [rw] environment_arn
-    #   The full ARN of the Environment requesting the Collector's data.
-    #   The Environment must be in the caller's account. Continuum supplies
-    #   this value as the continuum:EnvironmentArn condition key.
+    #   The Amazon Resource Name (ARN) of the environment.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCollectorDataAccessAuthorizationInput AWS API Documentation
@@ -2562,7 +2944,7 @@ module Aws::Continuum
     # Specifies the Collector to retrieve.
     #
     # @!attribute [rw] collector_id
-    #   The unique identifier of the Collector to retrieve.
+    #   The identifier of the collector.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCollectorInput AWS API Documentation
@@ -2576,37 +2958,40 @@ module Aws::Continuum
     # Contains the current state of the Collector.
     #
     # @!attribute [rw] collector_id
-    #   The unique identifier of the Collector.
+    #   The identifier of the collector.
     #   @return [String]
     #
     # @!attribute [rw] collector_arn
-    #   The ARN of the Collector.
+    #   The Amazon Resource Name (ARN) of the collector.
     #   @return [String]
     #
     # @!attribute [rw] type
-    #   The source collected by this Collector.
+    #   The type.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The current lifecycle status.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] config_recorder_arn
-    #   The ARN of the provisioned AWS Config Recorder.
+    #   The Amazon Resource Name (ARN) of the config Recorder.
     #   @return [String]
     #
     # @!attribute [rw] kubernetes_cluster_role_arn
-    #   IAM role used to collect Kubernetes cluster metadata.
+    #   The Amazon Resource Name (ARN) of the kubernetes Cluster Role.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the Collector was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] updated_at
-    #   The time of the last successful UpdateCollector call, returned at
-    #   whole-second precision in the same date-time format as createdAt.
+    #   The timestamp when the resource was last updated.
     #   @return [Time]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the Collector.
+    #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetCollectorOutput AWS API Documentation
     #
@@ -2618,7 +3003,8 @@ module Aws::Continuum
       :config_recorder_arn,
       :kubernetes_cluster_role_arn,
       :created_at,
-      :updated_at)
+      :updated_at,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2626,7 +3012,7 @@ module Aws::Continuum
     # Specifies the environment to retrieve.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the environment to retrieve.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetEnvironmentInput AWS API Documentation
@@ -2641,42 +3027,44 @@ module Aws::Continuum
     # environment.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the environment.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] environment_arn
-    #   The ARN of the environment.
+    #   The Amazon Resource Name (ARN) of the environment.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The customer-visible name of the environment.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The current operational status of the environment.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] status_message
-    #   Human-readable details about the current status. Present when the
-    #   status requires additional context (e.g., failure reason).
+    #   The status Message.
     #   @return [String]
     #
     # @!attribute [rw] status_updated_at
-    #   The timestamp when the status last transitioned.
+    #   The status Updated At.
     #   @return [Time]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the environment was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] updated_at
-    #   The timestamp when the environment's properties were last updated.
+    #   The timestamp when the resource was last updated.
     #   @return [Time]
     #
     # @!attribute [rw] configuration
-    #   Type-specific configuration and state, including code sources,
-    #   operating policy, Collector details, and the latest scan.
+    #   The configuration.
     #   @return [Types::EnvironmentConfigurationDetails]
+    #
+    # @!attribute [rw] tags
+    #   The tags on the environment.
+    #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetEnvironmentOutput AWS API Documentation
     #
@@ -2689,7 +3077,8 @@ module Aws::Continuum
       :status_updated_at,
       :created_at,
       :updated_at,
-      :configuration)
+      :configuration,
+      :tags)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -2697,7 +3086,7 @@ module Aws::Continuum
     # Specifies the integration to retrieve.
     #
     # @!attribute [rw] integration_id
-    #   The unique identifier of the integration to retrieve.
+    #   The identifier of the integration.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetIntegrationInput AWS API Documentation
@@ -2711,15 +3100,15 @@ module Aws::Continuum
     # Contains metadata for the requested integration.
     #
     # @!attribute [rw] integration_id
-    #   The unique identifier of the integration.
+    #   The identifier of the integration.
     #   @return [String]
     #
     # @!attribute [rw] integration_arn
-    #   The ARN of the integration.
+    #   The Amazon Resource Name (ARN) of the integration.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The name of the integration.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] integration_type
@@ -2727,24 +3116,28 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] provider_details
-    #   Provider-specific details for the integration.
+    #   Provider-specific details for an integration. Only one member will
+    #   be present.
     #   @return [Types::ProviderDetails]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the integration was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] updated_at
-    #   The timestamp when the integration was last updated.
+    #   The timestamp when the resource was last updated.
     #   @return [Time]
     #
     # @!attribute [rw] kms_key_id
-    #   Customer managed KMS key ID, if the integration was created with
-    #   one.
+    #   Identifies a customer managed KMS key. On create, accepts a key ID,
+    #   key ARN, alias name, or alias ARN. On read, the service returns the
+    #   resolved key ARN.
     #   @return [String]
     #
     # @!attribute [rw] tags
-    #   The tags on the integration.
+    #   The tags on a resource, as a map of tag keys to tag values. A
+    #   resource carries at most 50 tags of your own, plus up to 3
+    #   `aws:cloudformation:` tags when a CloudFormation stack creates it.
     #   @return [Hash<String,String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetIntegrationOutput AWS API Documentation
@@ -2837,7 +3230,7 @@ module Aws::Continuum
     # Specifies the resource.
     #
     # @!attribute [rw] arn
-    #   The ARN of a resource in the caller's account.
+    #   The Amazon Resource Name (ARN) of the resource.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetResourcePolicyInput AWS API Documentation
@@ -2851,17 +3244,15 @@ module Aws::Continuum
     # Contains the resource policy.
     #
     # @!attribute [rw] arn
-    #   The ARN of a Continuum resource that supports a resource policy.
-    #   Collectors are the only supported resource type; other well-formed
-    #   Continuum ARNs are rejected with ValidationException.
+    #   The Amazon Resource Name (ARN) of the resource.
     #   @return [String]
     #
     # @!attribute [rw] policy
-    #   A resource policy in displayable JSON form.
+    #   The policy.
     #   @return [String]
     #
     # @!attribute [rw] revision_id
-    #   Opaque optimistic-concurrency token for a resource policy.
+    #   The identifier of the revision.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GetResourcePolicyOutput AWS API Documentation
@@ -3157,24 +3548,22 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # The GitHub repository a patch is delivered to, and the pull request
-    # that carries it once opened.
+    # The git Hub Target.
     #
     # @!attribute [rw] owner
-    #   The GitHub user or organization that owns the repository.
+    #   The owner.
     #   @return [String]
     #
     # @!attribute [rw] repository
-    #   The repository name.
+    #   The repository.
     #   @return [String]
     #
     # @!attribute [rw] pull_request_number
-    #   Repository-scoped pull request number assigned by GitHub.
+    #   The pull Request Number.
     #   @return [Integer]
     #
     # @!attribute [rw] head_sha
-    #   The head commit SHA of the pull request. Absent until the pull
-    #   request is opened.
+    #   The head Sha.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/GitHubTarget AWS API Documentation
@@ -3290,18 +3679,18 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Summary of a Continuum integration returned in list responses.
+    # A summary of an integration returned in list responses.
     #
     # @!attribute [rw] integration_id
-    #   The unique identifier of the integration.
+    #   The identifier of the integration.
     #   @return [String]
     #
     # @!attribute [rw] integration_arn
-    #   The ARN of the integration.
+    #   The Amazon Resource Name (ARN) of the integration.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The name of the integration.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] integration_type
@@ -3309,15 +3698,16 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] provider_details
-    #   Provider-specific details for the integration.
+    #   Provider-specific details for an integration. Only one member will
+    #   be present.
     #   @return [Types::ProviderDetails]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the integration was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] updated_at
-    #   The timestamp when the integration was last updated.
+    #   The timestamp when the resource was last updated.
     #   @return [Time]
     #
     # @!attribute [rw] kms_key_id
@@ -3363,43 +3753,30 @@ module Aws::Continuum
     # @note IssueArtifactBody is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of IssueArtifactBody corresponding to the set member.
     #
     # @!attribute [rw] validation_evidence
-    #   Projected VALIDATION\_EVIDENCE content.
+    #   Projected content for a VALIDATION\_EVIDENCE artifact: the
+    #   validation agent's durable proof of exploitability.
     #   @return [Types::ValidationEvidenceBody]
     #
     # @!attribute [rw] prevalidation_signals
-    #   Projected EVIDENCE content whose stored envelope declares
-    #   `artifact_kind: prevalidation_signals` — the severity signals
-    #   prioritization uses.
-    #
-    #   One artifactType can select different members here: EVIDENCE also
-    #   carries the prioritization markdown narrative, which is not JSON and
-    #   so returns through `raw`. The member is therefore chosen by
-    #   artifactType AND, for a type that carries more than one payload
-    #   kind, the content's own discriminator.
+    #   Projected content for an EVIDENCE artifact carrying
+    #   prioritization's prevalidation signals.
     #   @return [Types::PrevalidationSignalsBody]
     #
     # @!attribute [rw] remediation_proposal
-    #   Projected REMEDIATION\_PROPOSAL content: a patch the remediation
-    #   agent produced, with the descriptors needed to apply and verify it.
-    #
-    #   REMEDIATION\_PROPOSAL content that does not match this shape is
-    #   returned through `raw`.
+    #   Projected content for a REMEDIATION\_PROPOSAL artifact: the patch
+    #   the remediation agent produced, with the descriptors needed to apply
+    #   and verify it.
     #   @return [Types::RemediationProposalBody]
     #
     # @!attribute [rw] patch
-    #   Projected PATCH content: the remediation patch for one repository,
-    #   with the descriptors needed to verify and apply it and the state of
-    #   its delivery to the customer's own bucket or repository.
-    #
-    #   Every PATCH projects here. The descriptors come from members Control
-    #   Plane computes or owns when it stores the patch, not from producer
-    #   metadata, so this member is the whole PATCH contract and `metadata`
-    #   is omitted for it.
+    #   Projected content for a PATCH artifact: the remediation patch for
+    #   one repository, with the descriptors needed to verify and apply it
+    #   and the state of its delivery to the customer's own bucket or
+    #   repository.
     #   @return [Types::PatchBody]
     #
     # @!attribute [rw] raw
-    #   The producer's content verbatim, for an artifactType with no
-    #   defined shape or content that failed to parse against its shape.
+    #   The raw.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IssueArtifactBody AWS API Documentation
@@ -3426,28 +3803,27 @@ module Aws::Continuum
     # A summary of an artifact returned in list responses.
     #
     # @!attribute [rw] artifact_id
-    #   The unique identifier of the artifact.
+    #   The identifier of the artifact.
     #   @return [String]
     #
     # @!attribute [rw] artifact_type
-    #   Semantic category of the artifact.
+    #   The artifact Type.
     #   @return [String]
     #
     # @!attribute [rw] media_type
-    #   MIME type of the artifact content.
+    #   The media Type.
     #   @return [String]
     #
     # @!attribute [rw] producer
-    #   The agent that produced the artifact.
+    #   The producer.
     #   @return [Types::IssueArtifactProducerSummary]
     #
     # @!attribute [rw] content_size_bytes
-    #   Size of the artifact content in bytes. The content itself is
-    #   returned by GetCodeIssueArtifact.
+    #   The content Size Bytes.
     #   @return [Integer]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the artifact was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IssueArtifactItem AWS API Documentation
@@ -3463,10 +3839,10 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # The agent that produced an artifact.
+    # The issue Artifact Producer Summary.
     #
     # @!attribute [rw] agent
-    #   Stable producer name, such as ContinuumValidation.
+    #   The agent.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IssueArtifactProducerSummary AWS API Documentation
@@ -3500,35 +3876,26 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Customer delivery of the patches Continuum produced for an issue,
-    # summarized across the issue's PATCH artifacts when the issue is read.
-    # Each artifact keeps its own `delivery.destination` with the full
-    # detail; this summary lets a caller see a failed delivery without
-    # listing artifacts.
+    # The issue Patch Delivery.
     #
     # @!attribute [rw] status
-    #   The overall result, in priority order: FAILED when any patch's
-    #   destination delivery failed or exhausted its retries; otherwise
-    #   PENDING while any is still in progress; otherwise SUCCEEDED when at
-    #   least one was delivered; otherwise SKIPPED.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] patch_count
-    #   Number of the issue's patches that have a destination delivery.
+    #   The patch Count.
     #   @return [Integer]
     #
     # @!attribute [rw] succeeded_count
-    #   Number of those patches delivered to their destination.
+    #   The succeeded Count.
     #   @return [Integer]
     #
     # @!attribute [rw] failed_count
-    #   Number of those patches whose delivery failed or exhausted its
-    #   retries.
+    #   The failed Count.
     #   @return [Integer]
     #
     # @!attribute [rw] failure_reasons
-    #   Distinct reasons of the failed deliveries, in ascending order.
-    #   Present only when failedCount is greater than zero.
+    #   The failure Reasons.
     #   @return [Array<String>]
     #
     # @!attribute [rw] skipped_reasons
@@ -3552,57 +3919,51 @@ module Aws::Continuum
     # A summary of an issue returned in list responses.
     #
     # @!attribute [rw] issue_id
-    #   The unique identifier of the issue.
+    #   The identifier of the issue.
     #   @return [String]
     #
     # @!attribute [rw] issue_arn
-    #   The ARN of the issue.
+    #   The Amazon Resource Name (ARN) of the issue.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The name of the issue.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] severity
-    #   Scanner-derived severity assigned to the issue.
+    #   The severity.
     #   @return [String]
     #
     # @!attribute [rw] confidence
-    #   The likelihood that this issue is a true positive, expressed as a
-    #   percentage (0-100).
+    #   The confidence.
     #   @return [Integer]
     #
     # @!attribute [rw] status
-    #   The current lifecycle status of the issue.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] phase
-    #   The part of the workflow the issue is in. Present when status is
-    #   IN\_PROGRESS, and when status is FAILED and the failing phase is
-    #   known.
+    #   The phase.
     #   @return [String]
     #
     # @!attribute [rw] status_reason
-    #   Why the issue failed. Present only when status is FAILED.
+    #   The status Reason.
     #   @return [String]
     #
     # @!attribute [rw] status_message
-    #   Customer-facing explanation of statusReason. Present only when
-    #   status is FAILED.
+    #   The status Message.
     #   @return [String]
     #
     # @!attribute [rw] status_updated_at
-    #   The timestamp when the status or phase last changed.
+    #   The status Updated At.
     #   @return [Time]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the issue was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] updated_at
-    #   The timestamp when any field of the issue last changed. Advances on
-    #   every mutation (including score-only updates that do not transition
-    #   status), so it is greater than or equal to statusUpdatedAt.
+    #   The timestamp when the resource was last updated.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/IssueSummary AWS API Documentation
@@ -3624,17 +3985,14 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Complete configuration for the IAM role Continuum assumes to collect
-    # Kubernetes cluster metadata.
+    # The kubernetes Cluster Role Configuration.
     #
     # @!attribute [rw] role_arn
-    #   IAM role the authenticated caller passes to Continuum.
+    #   The Amazon Resource Name (ARN) of the role.
     #   @return [String]
     #
     # @!attribute [rw] external_id
-    #   Optional external ID Continuum supplies when assuming roleArn. This
-    #   must match the role trust policy when configured and does not
-    #   replace the caller's iam:PassRole permission.
+    #   The identifier of the external.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/KubernetesClusterRoleConfiguration AWS API Documentation
@@ -3646,17 +4004,16 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # One complete mutation of the Collector's Kubernetes IAM role
-    # configuration.
+    # The kubernetes Cluster Role Update.
     #
     # @note KubernetesClusterRoleUpdate is a union - when making an API calls you must set exactly one of the members.
     #
     # @!attribute [rw] set
-    #   Replace the complete role configuration.
+    #   The set.
     #   @return [Types::KubernetesClusterRoleConfiguration]
     #
     # @!attribute [rw] remove
-    #   Remove the configured role and external ID.
+    #   The remove.
     #   @return [Types::RemoveKubernetesClusterRole]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/KubernetesClusterRoleUpdate AWS API Documentation
@@ -3677,7 +4034,7 @@ module Aws::Continuum
     # Specifies the Environment whose Collector associations to list.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the Environment whose associations to list.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] max_results
@@ -3702,11 +4059,7 @@ module Aws::Continuum
     # Environment.
     #
     # @!attribute [rw] associated_collectors
-    #   The Collectors associated with this Environment, ordered by
-    #   collectorId ascending. Empty when the Environment has no
-    #   associations, and also when every association on the page predates
-    #   Continuum persisting the ARN — the page is still advanced by
-    #   `nextToken` in that case.
+    #   The associated Collectors.
     #   @return [Array<Types::AssociatedCollector>]
     #
     # @!attribute [rw] next_token
@@ -3725,7 +4078,7 @@ module Aws::Continuum
     # Specifies the Collector whose Environment associations to list.
     #
     # @!attribute [rw] collector_id
-    #   The unique identifier of the Collector whose associations to list.
+    #   The identifier of the collector.
     #   @return [String]
     #
     # @!attribute [rw] max_results
@@ -3750,11 +4103,7 @@ module Aws::Continuum
     # requested Collector.
     #
     # @!attribute [rw] associated_environments
-    #   Summaries of the Environments associated with this Collector,
-    #   ordered by environmentArn lexicographically ascending. Each summary
-    #   has the same fields as a ListEnvironments item but uses an
-    #   independent model shape. Empty when the Collector has no
-    #   associations.
+    #   The associated Environments.
     #   @return [Array<Types::AssociatedEnvironment>]
     #
     # @!attribute [rw] next_token
@@ -3774,7 +4123,7 @@ module Aws::Continuum
     # findings.
     #
     # @!attribute [rw] environment_id
-    #   The environment whose findings to list.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] max_results
@@ -3800,7 +4149,7 @@ module Aws::Continuum
     # token.
     #
     # @!attribute [rw] items
-    #   The findings in the environment, ordered by findingId descending.
+    #   The items.
     #   @return [Array<Types::FindingSummary>]
     #
     # @!attribute [rw] next_token
@@ -3821,16 +4170,15 @@ module Aws::Continuum
     # listing artifacts.
     #
     # @!attribute [rw] environment_id
-    #   The environment that owns the issue.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] issue_id
-    #   The issue whose artifacts to list.
+    #   The identifier of the issue.
     #   @return [String]
     #
     # @!attribute [rw] artifact_type
-    #   Optional filter for a semantic artifact category. Omit to list all
-    #   artifacts attached to the issue.
+    #   The artifact Type.
     #   @return [String]
     #
     # @!attribute [rw] max_results
@@ -3858,8 +4206,7 @@ module Aws::Continuum
     # token.
     #
     # @!attribute [rw] items
-    #   The artifacts attached to the issue, ordered by artifactId
-    #   descending.
+    #   The items.
     #   @return [Array<Types::IssueArtifactItem>]
     #
     # @!attribute [rw] next_token
@@ -3880,7 +4227,7 @@ module Aws::Continuum
     # issues.
     #
     # @!attribute [rw] environment_id
-    #   The environment whose issues to list.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] max_results
@@ -3905,7 +4252,7 @@ module Aws::Continuum
     # Contains the list of issue summaries and an optional pagination token.
     #
     # @!attribute [rw] items
-    #   The issues in the environment, ordered by issueId descending.
+    #   The items.
     #   @return [Array<Types::IssueSummary>]
     #
     # @!attribute [rw] next_token
@@ -3923,7 +4270,7 @@ module Aws::Continuum
     end
 
     # @!attribute [rw] environment_id
-    #   Environment whose scans to list.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] max_results
@@ -3945,7 +4292,7 @@ module Aws::Continuum
     end
 
     # @!attribute [rw] scans
-    #   Customer-visible scans ordered by scanRunId descending.
+    #   The scans.
     #   @return [Array<Types::CodeScanSummary>]
     #
     # @!attribute [rw] next_token
@@ -3973,8 +4320,7 @@ module Aws::Continuum
     # Contains summaries of the caller account's Collectors.
     #
     # @!attribute [rw] items
-    #   The Collectors owned by the authenticated caller's account. At most
-    #   one result is currently returned, so no result ordering applies.
+    #   The items.
     #   @return [Array<Types::CollectorSummary>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListCollectorsOutput AWS API Documentation
@@ -4066,8 +4412,7 @@ module Aws::Continuum
     # Contains environment metadata and an optional pagination token.
     #
     # @!attribute [rw] items
-    #   Common metadata for the environments in the account, ordered by
-    #   environmentId descending.
+    #   The items.
     #   @return [Array<Types::EnvironmentListEntry>]
     #
     # @!attribute [rw] next_token
@@ -4087,12 +4432,13 @@ module Aws::Continuum
     # Specifies pagination parameters for listing integrations.
     #
     # @!attribute [rw] max_results
-    #   Maximum number of integrations to return per page.
+    #   The maximum number of results to return in a single call. Must be
+    #   between 1 and 100.
     #   @return [Integer]
     #
     # @!attribute [rw] next_token
-    #   Pagination token returned by a previous call. Omit for the first
-    #   request.
+    #   A pagination token returned by a previous call, used to retrieve the
+    #   next page of results.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListIntegrationsInput AWS API Documentation
@@ -4108,13 +4454,12 @@ module Aws::Continuum
     # token.
     #
     # @!attribute [rw] items
-    #   The integrations in the account, ordered by integrationId
-    #   descending.
+    #   The items.
     #   @return [Array<Types::IntegrationSummary>]
     #
     # @!attribute [rw] next_token
-    #   Pagination token for the next page. Absent when there are no more
-    #   results.
+    #   A pagination token returned by a previous call, used to retrieve the
+    #   next page of results.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListIntegrationsOutput AWS API Documentation
@@ -4171,6 +4516,501 @@ module Aws::Continuum
     #
     class ListPackageDecisionsResponse < Struct.new(
       :decisions,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for the ListPentestActorMessages operation.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   ID of the pentest the actor belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] actor_identifier
+    #   Identifier of the actor whose messages to list (case-insensitive).
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   Maximum number of messages to return in a single request.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestActorMessagesInput AWS API Documentation
+    #
+    class ListPentestActorMessagesInput < Struct.new(
+      :environment_id,
+      :pentest_id,
+      :actor_identifier,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the ListPentestActorMessages operation.
+    #
+    # @!attribute [rw] messages
+    #   Messages received for the actor, most recent first.
+    #   @return [Array<Types::PentestActorMessage>]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination to retrieve the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestActorMessagesOutput AWS API Documentation
+    #
+    class ListPentestActorMessagesOutput < Struct.new(
+      :messages,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for ListPentestDiscoveredEndpoints operation.
+    #
+    # @!attribute [rw] max_results
+    #   Maximum number of discovered endpoints to return in a single request
+    #   (default: 50).
+    #   @return [Integer]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Identifier of the pentest job ID for which to retrieve discovered
+    #   endpoints.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] prefix
+    #   Optional URI prefix filter to narrow down results.
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestDiscoveredEndpointsInput AWS API Documentation
+    #
+    class ListPentestDiscoveredEndpointsInput < Struct.new(
+      :max_results,
+      :pentest_job_id,
+      :environment_id,
+      :prefix,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the ListPentestDiscoveredEndpoints operation.
+    #
+    # @!attribute [rw] discovered_endpoints
+    #   List of discovered endpoints for the pentest job.
+    #   @return [Array<Types::PentestDiscoveredEndpoint>]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination to retrieve the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestDiscoveredEndpointsOutput AWS API Documentation
+    #
+    class ListPentestDiscoveredEndpointsOutput < Struct.new(
+      :discovered_endpoints,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for ListPentestFindings operation with filtering support.
+    #
+    # @!attribute [rw] max_results
+    #   Maximum number of findings to return in a single request (default:
+    #   50).
+    #   @return [Integer]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Identifier of the pentest job to list findings for.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_level
+    #   Filter findings by risk level.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Filter findings by status.
+    #   @return [String]
+    #
+    # @!attribute [rw] confidence
+    #   Filter findings by confidence level.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   Filter findings by name (case-insensitive substring search).
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_type
+    #   Filter findings by risk type.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestFindingsInput AWS API Documentation
+    #
+    class ListPentestFindingsInput < Struct.new(
+      :max_results,
+      :pentest_job_id,
+      :environment_id,
+      :next_token,
+      :risk_level,
+      :status,
+      :confidence,
+      :name,
+      :risk_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the ListPentestFindings operation.
+    #
+    # @!attribute [rw] findings_summaries
+    #   List of finding summaries matching the filter criteria.
+    #   @return [Array<Types::PentestFindingSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination to retrieve the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestFindingsOutput AWS API Documentation
+    #
+    class ListPentestFindingsOutput < Struct.new(
+      :findings_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies the Environment whose integrated resources to list, and
+    # optional filters by integration and resource type.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] integration_id
+    #   Filter integrated resources by a specific integration.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource_type
+    #   Filter integrated resources by resource type.
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   A token to use for paginating results that are returned in the
+    #   response. Set the value of this parameter to null for the first
+    #   request. For subsequent calls, use the nextToken value returned from
+    #   the previous request.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in a single call.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestIntegratedResourcesInput AWS API Documentation
+    #
+    class ListPentestIntegratedResourcesInput < Struct.new(
+      :environment_id,
+      :integration_id,
+      :resource_type,
+      :next_token,
+      :max_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains a page of integrated resource summaries.
+    #
+    # @!attribute [rw] integrated_resource_summaries
+    #   The list of integrated resource summaries.
+    #   @return [Array<Types::PentestIntegratedResourceSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   A token to use to retrieve the next page of results. This value is
+    #   null when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestIntegratedResourcesOutput AWS API Documentation
+    #
+    class ListPentestIntegratedResourcesOutput < Struct.new(
+      :integrated_resource_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for listing tasks associated with a specific pentest job.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   Maximum number of tasks to return in a single request.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Identifier of the pentest job whose tasks to list.
+    #   @return [String]
+    #
+    # @!attribute [rw] step_name
+    #   Filter tasks by step name.
+    #   @return [String]
+    #
+    # @!attribute [rw] category_name
+    #   Filter tasks by category name.
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination to retrieve the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestJobTasksInput AWS API Documentation
+    #
+    class ListPentestJobTasksInput < Struct.new(
+      :environment_id,
+      :max_results,
+      :pentest_job_id,
+      :step_name,
+      :category_name,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the ListPentestJobTasks operation.
+    #
+    # @!attribute [rw] task_summaries
+    #   List of task summaries associated with the specified pentest job.
+    #   @return [Array<Types::PentestTaskSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination to retrieve the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestJobTasksOutput AWS API Documentation
+    #
+    class ListPentestJobTasksOutput < Struct.new(
+      :task_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for ListPentestJobs operation.
+    #
+    # @!attribute [rw] max_results
+    #   Maximum number of pentest jobs to return in a single request.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the pentest for which to retrieve associated jobs.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_type
+    #   Optional filter that returns only pentest jobs of the given type.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestJobsInput AWS API Documentation
+    #
+    class ListPentestJobsInput < Struct.new(
+      :max_results,
+      :pentest_id,
+      :environment_id,
+      :next_token,
+      :job_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the ListPentestJobs operation.
+    #
+    # @!attribute [rw] pentest_job_summaries
+    #   List of pentest job summaries associated with the pentest.
+    #   @return [Array<Types::PentestJobSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination to retrieve the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestJobsOutput AWS API Documentation
+    #
+    class ListPentestJobsOutput < Struct.new(
+      :pentest_job_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for listing pentest threat model runs.
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the parent pentest whose threat model runs to list.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   The maximum number of results to return in a single call.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   A token to use for paginating results that are returned in the
+    #   response. Set the value of this parameter to null for the first
+    #   request. For subsequent calls, use the nextToken value returned from
+    #   the previous request.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestThreatModelRunsInput AWS API Documentation
+    #
+    class ListPentestThreatModelRunsInput < Struct.new(
+      :pentest_id,
+      :environment_id,
+      :max_results,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for listing pentest threat model runs.
+    #
+    # @!attribute [rw] pentest_threat_model_run_summaries
+    #   The list of pentest threat model run summaries.
+    #   @return [Array<Types::PentestThreatModelRunSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   A token to use to retrieve the next page of results. This value is
+    #   null when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestThreatModelRunsOutput AWS API Documentation
+    #
+    class ListPentestThreatModelRunsOutput < Struct.new(
+      :pentest_threat_model_run_summaries,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for listing threats.
+    #
+    # @!attribute [rw] pentest_threat_model_run_id
+    #   Identifier of the pentest threat model run.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] next_token
+    #   Pagination token.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   Maximum number of threats to return.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestThreatsInput AWS API Documentation
+    #
+    class ListPentestThreatsInput < Struct.new(
+      :pentest_threat_model_run_id,
+      :environment_id,
+      :next_token,
+      :max_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for listing threats.
+    #
+    # @!attribute [rw] threats
+    #   The list of threat summaries.
+    #   @return [Array<Types::PentestThreatSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   A token to use to retrieve the next page of results. This value is
+    #   null when there are no more results to return.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestThreatsOutput AWS API Documentation
+    #
+    class ListPentestThreatsOutput < Struct.new(
+      :threats,
+      :next_token)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for listing pentests with optional filtering.
+    #
+    # @!attribute [rw] max_results
+    #   Maximum number of pentests to return in a single request.
+    #   @return [Integer]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestsInput AWS API Documentation
+    #
+    class ListPentestsInput < Struct.new(
+      :max_results,
+      :next_token,
+      :environment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the ListPentests operation.
+    #
+    # @!attribute [rw] pentest_summaries
+    #   The list of pentest summaries.
+    #   @return [Array<Types::PentestSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination to retrieve the next set of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListPentestsOutput AWS API Documentation
+    #
+    class ListPentestsOutput < Struct.new(
+      :pentest_summaries,
       :next_token)
       SENSITIVE = []
       include Aws::Structure
@@ -4282,6 +5122,44 @@ module Aws::Continuum
     #
     class ListTagsForResourceOutput < Struct.new(
       :tags)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for listing target domains.
+    #
+    # @!attribute [rw] next_token
+    #   Token for pagination.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_results
+    #   Maximum number of target domains to return.
+    #   @return [Integer]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListTargetDomainsInput AWS API Documentation
+    #
+    class ListTargetDomainsInput < Struct.new(
+      :next_token,
+      :max_results)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the ListTargetDomains operation.
+    #
+    # @!attribute [rw] target_domain_summaries
+    #   List of target domain summaries.
+    #   @return [Array<Types::TargetDomainSummary>]
+    #
+    # @!attribute [rw] next_token
+    #   Token for next page of results.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ListTargetDomainsOutput AWS API Documentation
+    #
+    class ListTargetDomainsOutput < Struct.new(
+      :target_domain_summaries,
+      :next_token)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -4441,38 +5319,29 @@ module Aws::Continuum
     # state of its delivery to the customer's own bucket or repository.
     #
     # @!attribute [rw] patch
-    #   The patch exactly as stored, unmodified. Control Plane accepted it
-    #   only as a text unified diff, so `git apply` applies it.
+    #   The patch.
     #   @return [String]
     #
     # @!attribute [rw] format
-    #   The patch's wire format, read from the patch itself, which
-    #   determines how to apply it. Absent when the patch starts with
-    #   neither a git mailbox header nor a `diff --git` header.
+    #   The format.
     #   @return [String]
     #
     # @!attribute [rw] repository_name
-    #   The repository the patch applies to, as named in the source snapshot
-    #   it was generated against.
+    #   The repository Name.
     #   @return [String]
     #
     # @!attribute [rw] patch_sha_256
-    #   SHA-256 of the patch's UTF-8 bytes in lowercase hex, computed by
-    #   Control Plane when it stored the patch.
-    #
-    #   Lets a caller confirm the patch it applies is byte-for-byte the one
-    #   that was reviewed. Computed over the patch bytes, so it is
-    #   verifiable against `patch` without trusting this value.
+    #   The patch Sha256.
     #   @return [String]
     #
     # @!attribute [rw] size_bytes
-    #   Size of the patch in UTF-8 bytes, the unit the digest is computed
-    #   over.
+    #   The size Bytes.
     #   @return [Integer]
     #
     # @!attribute [rw] delivery
-    #   Delivery of the patch to the customer's bucket or repository.
-    #   Absent when the artifact has no delivery destination.
+    #   Delivery of a patch to a destination the customer owns: an object in
+    #   the environment's source bucket or a pull request in the source
+    #   repository.
     #   @return [Types::PatchDelivery]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PatchBody AWS API Documentation
@@ -4493,17 +5362,15 @@ module Aws::Continuum
     # repository.
     #
     # @!attribute [rw] status
-    #   How far delivery to the destination has progressed.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] target
-    #   Where the patch was or will be delivered. Absent while the
-    #   destination is still being resolved, or when delivery was skipped
-    #   before a destination was known.
+    #   The target.
     #   @return [Types::DestinationTarget]
     #
     # @!attribute [rw] updated_at
-    #   When the delivery status last changed.
+    #   The timestamp when the resource was last updated.
     #   @return [Time]
     #
     # @!attribute [rw] change_request
@@ -4524,30 +5391,2083 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Validation's result for one finding within a multi-finding bundle.
+    # Represents a penetration test configuration and execution details.
     #
-    # @!attribute [rw] finding_id
-    #   The finding assessed.
+    # @!attribute [rw] pentest_id
+    #   Unique identifier for the pentest.
     #   @return [String]
     #
-    # @!attribute [rw] exploitable
-    #   Exploitability verdict for this finding.
+    # @!attribute [rw] title
+    #   Title or name of the penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the pentest was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the pentest was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] assets
+    #   Collection of assets to be tested or used during the penetration
+    #   test.
+    #   @return [Types::PentestAssets]
+    #
+    # @!attribute [rw] exclude_risk_types
+    #   A list of risk types excluded from the pentest execution.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] service_role
+    #   Service role ARN for accessing customer resources.
+    #   @return [String]
+    #
+    # @!attribute [rw] log_config
+    #   CloudWatch log group and stream prefix where pentest execution logs
+    #   are stored.
+    #   @return [Types::PentestCloudWatchLog]
+    #
+    # @!attribute [rw] vpc_config
+    #   VPC configuration that the security testing environment accesses.
+    #   @return [Types::PentestVpcConfig]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_traffic_config
+    #   Configuration for network traffic filtering.
+    #   @return [Types::PentestNetworkTrafficConfig]
+    #
+    # @!attribute [rw] code_remediation_strategy
+    #   Strategy for code remediation on findings.
+    #   @return [String]
+    #
+    # @!attribute [rw] threat_modeling_strategy
+    #   Strategy for threat modeling when the pentest runs.
+    #   @return [String]
+    #
+    # @!attribute [rw] clean_up_strategy
+    #   Strategy for cleaning up resources after pentest job completion.
+    #   @return [String]
+    #
+    # @!attribute [rw] disable_managed_skills
+    #   List of managed skills to disable for this pentest.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] max_task_hours
+    #   Max billable hours for jobs created from this pentest.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/Pentest AWS API Documentation
+    #
+    class Pentest < Struct.new(
+      :pentest_id,
+      :title,
+      :created_at,
+      :updated_at,
+      :assets,
+      :exclude_risk_types,
+      :service_role,
+      :log_config,
+      :vpc_config,
+      :environment_id,
+      :network_traffic_config,
+      :code_remediation_strategy,
+      :threat_modeling_strategy,
+      :clean_up_strategy,
+      :disable_managed_skills,
+      :max_task_hours)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Represents an entity that interacts with the system during security
+    # testing.
+    #
+    # @!attribute [rw] identifier
+    #   Unique identifier for the actor (case-insensitive).
+    #   @return [String]
+    #
+    # @!attribute [rw] uris
+    #   List of URIs accessible with the actor's credentials.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] authentication
+    #   Authentication information used by the actor to access resources.
+    #   @return [Types::PentestAuthentication]
+    #
+    # @!attribute [rw] description
+    #   Additional description or details about the actor.
+    #   @return [String]
+    #
+    # @!attribute [rw] enable_email_mfa
+    #   Whether email-based MFA is enabled for this actor.
+    #   @return [Boolean]
+    #
+    # @!attribute [rw] mfa_forwarding_address
+    #   Server-generated email address that receives this actor's MFA
+    #   codes, by forwarding or by direct sign-up on the target application.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestActor AWS API Documentation
+    #
+    class PentestActor < Struct.new(
+      :identifier,
+      :uris,
+      :authentication,
+      :description,
+      :enable_email_mfa,
+      :mfa_forwarding_address)
+      SENSITIVE = [:mfa_forwarding_address]
+      include Aws::Structure
+    end
+
+    # An MFA message received for an actor on a delivery channel.
+    #
+    # @!attribute [rw] sender
+    #   Address the message was sent from: an email address, or an E.164
+    #   phone number for SMS.
+    #   @return [String]
+    #
+    # @!attribute [rw] subject
+    #   Subject line of the message; present for email, absent for channels
+    #   without a subject.
+    #   @return [String]
+    #
+    # @!attribute [rw] body
+    #   Plain-text body of the message, containing the MFA code or
+    #   verification link.
+    #   @return [String]
+    #
+    # @!attribute [rw] received_at
+    #   Time the message was received.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestActorMessage AWS API Documentation
+    #
+    class PentestActorMessage < Struct.new(
+      :sender,
+      :subject,
+      :body,
+      :received_at)
+      SENSITIVE = [:sender, :subject, :body]
+      include Aws::Structure
+    end
+
+    # Collection of assets to be tested or used during a penetration test.
+    #
+    # @!attribute [rw] endpoints
+    #   List of web application endpoints to test.
+    #   @return [Array<Types::PentestEndpoint>]
+    #
+    # @!attribute [rw] actors
+    #   List of actors that interact with the system.
+    #   @return [Array<Types::PentestActor>]
+    #
+    # @!attribute [rw] documents
+    #   List of documents providing context for testing.
+    #   @return [Array<Types::PentestDocumentInfo>]
+    #
+    # @!attribute [rw] source_code
+    #   List of source code repositories for static analysis.
+    #   @return [Array<Types::PentestSourceCodeRepository>]
+    #
+    # @!attribute [rw] integrated_repositories
+    #   List of integrated code repositories.
+    #   @return [Array<Types::PentestIntegratedRepository>]
+    #
+    # @!attribute [rw] trusted_ca_certificates
+    #   Trust anchors for validating target endpoint TLS certificates, for
+    #   endpoints served by a private/internal CA, an intermediate CA, or a
+    #   self-signed certificate.
+    #   @return [Array<Types::PentestTrustedCaCertificate>]
+    #
+    # @!attribute [rw] client_certificates
+    #   Client certificates for mTLS authentication to target hosts.
+    #   @return [Array<Types::PentestClientCertificate>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestAssets AWS API Documentation
+    #
+    class PentestAssets < Struct.new(
+      :endpoints,
+      :actors,
+      :documents,
+      :source_code,
+      :integrated_repositories,
+      :trusted_ca_certificates,
+      :client_certificates)
+      SENSITIVE = [:trusted_ca_certificates]
+      include Aws::Structure
+    end
+
+    # Authentication information used to access protected resources.
+    #
+    # @!attribute [rw] provider_type
+    #   Provider type for the authentication credentials.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   Authentication credential value or reference.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestAuthentication AWS API Documentation
+    #
+    class PentestAuthentication < Struct.new(
+      :provider_type,
+      :value)
+      SENSITIVE = [:value]
+      include Aws::Structure
+    end
+
+    # AWS resource configuration.
+    #
+    # @!attribute [rw] vpcs
+    #   VPC configurations.
+    #   @return [Array<Types::PentestVpc>]
+    #
+    # @!attribute [rw] log_groups
+    #   CloudWatch log group ARNs.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] s3_buckets
+    #   S3 bucket ARNs.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] secret_arns
+    #   SecretsManager secret ARNs used to store tester credentials for
+    #   pentests.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] lambda_function_arns
+    #   Lambda function ARNs used to retrieve tester credentials for
+    #   pentests.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] iam_roles
+    #   IAM role ARNs. The caller must have `iam:PassRole` permission for
+    #   every role supplied.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestAwsResources AWS API Documentation
+    #
+    class PentestAwsResources < Struct.new(
+      :vpcs,
+      :log_groups,
+      :s3_buckets,
+      :secret_arns,
+      :lambda_function_arns,
+      :iam_roles)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Source of a trusted CA certificate. Exactly one member must be set.
+    #
+    # @note PentestCaCertificateSource is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note PentestCaCertificateSource is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of PentestCaCertificateSource corresponding to the set member.
+    #
+    # @!attribute [rw] inline_pem
+    #   PEM-encoded X.509 certificate supplied inline.
+    #   @return [String]
+    #
+    # @!attribute [rw] s3_location
+    #   S3 location URI string of a customer-staged certificate.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestCaCertificateSource AWS API Documentation
+    #
+    class PentestCaCertificateSource < Struct.new(
+      :inline_pem,
+      :s3_location,
+      :unknown)
+      SENSITIVE = [:inline_pem]
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class InlinePem < PentestCaCertificateSource; end
+      class S3Location < PentestCaCertificateSource; end
+      class Unknown < PentestCaCertificateSource; end
+    end
+
+    # Represents a category classification for tasks.
+    #
+    # @!attribute [rw] name
+    #   Name of the category.
+    #   @return [String]
+    #
+    # @!attribute [rw] is_primary
+    #   Whether this is the primary category for the task.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestCategory AWS API Documentation
+    #
+    class PentestCategory < Struct.new(
+      :name,
+      :is_primary)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Client certificate for mTLS authentication to target hosts.
+    #
+    # @!attribute [rw] name
+    #   Customer-chosen name for this client certificate, used in error
+    #   messages.
+    #   @return [String]
+    #
+    # @!attribute [rw] secret_arn
+    #   Secrets Manager ARN containing the certificate and private key.
+    #   @return [String]
+    #
+    # @!attribute [rw] origins
+    #   Origins (scheme + host + optional port) this certificate applies to.
+    #   Paths are rejected. Matched to assets.endpoints by hostname. One
+    #   cert per hostname.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestClientCertificate AWS API Documentation
+    #
+    class PentestClientCertificate < Struct.new(
+      :name,
+      :secret_arn,
+      :origins)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Reference to logs stored in CloudWatch.
+    #
+    # @!attribute [rw] log_group
+    #   Name of the CloudWatch log group.
+    #   @return [String]
+    #
+    # @!attribute [rw] log_stream
+    #   Name of the CloudWatch log stream.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestCloudWatchLog AWS API Documentation
+    #
+    class PentestCloudWatchLog < Struct.new(
+      :log_group,
+      :log_stream)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Code remediation task for a finding.
+    #
+    # @!attribute [rw] status
+    #   Code remediation task status.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_reason
+    #   Reason of the code remediation task status.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_details
+    #   Code remediation task details.
+    #   @return [Array<Types::PentestCodeRemediationTaskDetails>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestCodeRemediationTask AWS API Documentation
+    #
+    class PentestCodeRemediationTask < Struct.new(
+      :status,
+      :status_reason,
+      :task_details)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Code remediation details for a single repository.
+    #
+    # @!attribute [rw] repo_name
+    #   The name of an associated repository where the remediation was
+    #   applied.
+    #   @return [String]
+    #
+    # @!attribute [rw] code_diff_link
+    #   The link to the code diff for the remediation.
+    #   @return [String]
+    #
+    # @!attribute [rw] pull_request_link
+    #   The link to the pull request created for the remediation.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Status of the code remediation job for this repository.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_code
+    #   Code that classifies the code remediation job status.
+    #   @return [String]
+    #
+    # @!attribute [rw] status_reason
+    #   Reason for the code remediation job status.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestCodeRemediationTaskDetails AWS API Documentation
+    #
+    class PentestCodeRemediationTaskDetails < Struct.new(
+      :repo_name,
+      :code_diff_link,
+      :pull_request_link,
+      :status,
+      :status_code,
+      :status_reason)
+      SENSITIVE = [:code_diff_link]
+      include Aws::Structure
+    end
+
+    # Pentest settings stored for an environment. Returned only when the
+    # environment has a pentest configuration.
+    #
+    # @!attribute [rw] aws_resources
+    #   AWS resource configurations.
+    #   @return [Types::PentestAwsResources]
+    #
+    # @!attribute [rw] target_domain_ids
+    #   List of target domain IDs that can be used in pentests.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] updated_at
+    #   The timestamp when the pentest configuration was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestConfigurationDetails AWS API Documentation
+    #
+    class PentestConfigurationDetails < Struct.new(
+      :aws_resources,
+      :target_domain_ids,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Pentest settings for an environment. Every member is optional. On
+    # `UpdateEnvironment`, an empty object removes the environment's
+    # pentest configuration, and each member that is set replaces the stored
+    # member while unset members keep their stored values. On
+    # `CreateEnvironment`, an empty object is rejected.
+    #
+    # @!attribute [rw] aws_resources
+    #   AWS resource configurations.
+    #   @return [Types::PentestAwsResources]
+    #
+    # @!attribute [rw] target_domain_ids
+    #   List of target domain IDs that can be used in pentests. Each ID
+    #   names a target domain in the caller's account, with the ARN
+    #   `arn:{partition}:continuum:{region}:{account}:pentest-target-domain/{targetDomainId}`.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestConfigurationInput AWS API Documentation
+    #
+    class PentestConfigurationInput < Struct.new(
+      :aws_resources,
+      :target_domain_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Custom headers to be set for network requests.
+    #
+    # @!attribute [rw] name
+    #   Name of header to set value for.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   Value to set for header.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestCustomHeader AWS API Documentation
+    #
+    class PentestCustomHeader < Struct.new(
+      :name,
+      :value)
+      SENSITIVE = [:value]
+      include Aws::Structure
+    end
+
+    # Represents a discovered endpoint during pentest execution.
+    #
+    # @!attribute [rw] uri
+    #   The URI of the discovered endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Identifier of the pentest job that discovered this endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   Identifier of the task that discovered this endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] evidence
+    #   Optional evidence or additional information about the endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] operation
+    #   Operation or action associated with the endpoint.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   Additional description of the endpoint.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestDiscoveredEndpoint AWS API Documentation
+    #
+    class PentestDiscoveredEndpoint < Struct.new(
+      :uri,
+      :pentest_job_id,
+      :task_id,
+      :environment_id,
+      :evidence,
+      :operation,
+      :description)
+      SENSITIVE = [:evidence]
+      include Aws::Structure
+    end
+
+    # Information about a document relevant to security testing.
+    #
+    # @!attribute [rw] s3_location
+    #   S3 storage location of the document.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestDocumentInfo AWS API Documentation
+    #
+    class PentestDocumentInfo < Struct.new(
+      :s3_location)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Represents a web application endpoint to be tested.
+    #
+    # @!attribute [rw] uri
+    #   URI of the endpoint to test.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestEndpoint AWS API Documentation
+    #
+    class PentestEndpoint < Struct.new(
+      :uri)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Error information regarding the pentest job.
+    #
+    # @!attribute [rw] code
+    #   Pentest job failure error code.
+    #   @return [String]
+    #
+    # @!attribute [rw] message
+    #   Pentest job failure error message.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestErrorInformation AWS API Documentation
+    #
+    class PentestErrorInformation < Struct.new(
+      :code,
+      :message)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Additional context about a pentest or task execution.
+    #
+    # @!attribute [rw] context_type
+    #   The category of context.
+    #   @return [String]
+    #
+    # @!attribute [rw] context
+    #   Context associated with a pentest or task execution.
+    #   @return [String]
+    #
+    # @!attribute [rw] timestamp
+    #   Timestamp associated with a pentest or task execution.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestExecutionContext AWS API Documentation
+    #
+    class PentestExecutionContext < Struct.new(
+      :context_type,
+      :context,
+      :timestamp)
+      SENSITIVE = [:context]
+      include Aws::Structure
+    end
+
+    # Represents a security vulnerability or issue discovered during
+    # testing.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] finding_id
+    #   Unique identifier for the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the parent penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Identifier of the pentest job ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] task_id
+    #   Identifier of the associated task.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   Name or title of the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   Detailed description of the security vulnerability.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Current status of the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_type
+    #   Type of security risk identified.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_level
+    #   Severity level of the identified risk.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_score
+    #   Risk score associated with the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] reasoning
+    #   Justification for the assigned risk score.
     #   @return [String]
     #
     # @!attribute [rw] confidence
-    #   Confidence in this finding's verdict. Absent when out of range.
+    #   Confidence level of the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] attack_script
+    #   Proof-of-concept code demonstrating the vulnerability.
+    #   @return [String]
+    #
+    # @!attribute [rw] code_remediation_task
+    #   Code Remediation Task.
+    #   @return [Types::PentestCodeRemediationTask]
+    #
+    # @!attribute [rw] last_updated_by
+    #   Identifier of the task or agent that last updated this finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the finding was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the finding was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] remediation_code
+    #   Suggested code changes to fix the vulnerability.
+    #   @return [String]
+    #
+    # @!attribute [rw] customer_note
+    #   Optional customer note for the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_script
+    #   Verification script metadata for reproducing the finding.
+    #   @return [Types::PentestVerificationScript]
+    #
+    # @!attribute [rw] validation_status
+    #   Sandbox validation status of the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] alignment_rationale
+    #   Summary of automatic adjustments applied to this finding based on
+    #   learned preferences. Not yet set for pentest findings: the pentest
+    #   runtime does not send it when it stores the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] original_finding_id
+    #   Identifier of the original finding that this revalidation finding is
+    #   linked to.
+    #   @return [String]
+    #
+    # @!attribute [rw] revalidation_job_ids
+    #   Identifier of the revalidation jobs that retested this finding.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestFinding AWS API Documentation
+    #
+    class PentestFinding < Struct.new(
+      :environment_id,
+      :finding_id,
+      :pentest_id,
+      :pentest_job_id,
+      :task_id,
+      :name,
+      :description,
+      :status,
+      :risk_type,
+      :risk_level,
+      :risk_score,
+      :reasoning,
+      :confidence,
+      :attack_script,
+      :code_remediation_task,
+      :last_updated_by,
+      :created_at,
+      :updated_at,
+      :remediation_code,
+      :customer_note,
+      :verification_script,
+      :validation_status,
+      :alignment_rationale,
+      :original_finding_id,
+      :revalidation_job_ids)
+      SENSITIVE = [:description, :reasoning, :attack_script, :remediation_code, :customer_note, :alignment_rationale]
+      include Aws::Structure
+    end
+
+    # Summary information for a security finding.
+    #
+    # @!attribute [rw] finding_id
+    #   Unique identifier for the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment the finding is in.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the parent penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Identifier of the pentest job ID.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   Name or title of the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Current status of the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_type
+    #   Type of security risk identified.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_level
+    #   Severity level of the identified risk.
+    #   @return [String]
+    #
+    # @!attribute [rw] confidence
+    #   Confidence level of the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the finding was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the finding was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] validation_status
+    #   Sandbox validation status of the finding.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestFindingSummary AWS API Documentation
+    #
+    class PentestFindingSummary < Struct.new(
+      :finding_id,
+      :environment_id,
+      :pentest_id,
+      :pentest_job_id,
+      :name,
+      :status,
+      :risk_type,
+      :risk_level,
+      :confidence,
+      :created_at,
+      :updated_at,
+      :validation_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Metadata about an integrated GitHub repository.
+    #
+    # @!attribute [rw] name
+    #   Name of the resource, such as the repository name.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_resource_id
+    #   Unique resource identifier from the vendor
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   Owner of the repository.
+    #   @return [String]
+    #
+    # @!attribute [rw] reference
+    #   Reference branch e.g. main.
+    #   @return [String]
+    #
+    # @!attribute [rw] instance_url
+    #   Base URL of the self-hosted GitHub Enterprise Server instance
+    #   hosting this repository. Absent for GitHub.com.
+    #   @return [String]
+    #
+    # @!attribute [rw] access_type
+    #   Access / Visibility Type of the integrated resource.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestGitHubRepositoryMetadata AWS API Documentation
+    #
+    class PentestGitHubRepositoryMetadata < Struct.new(
+      :name,
+      :provider_resource_id,
+      :owner,
+      :reference,
+      :instance_url,
+      :access_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A GitHub repository to integrate as a resource.
+    #
+    # @!attribute [rw] name
+    #   Name of the resource, such as the repository name.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_resource_id
+    #   Unique resource identifier from the vendor
+    #   @return [String]
+    #
+    # @!attribute [rw] owner
+    #   Owner of the repository.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestGitHubRepositoryResource AWS API Documentation
+    #
+    class PentestGitHubRepositoryResource < Struct.new(
+      :name,
+      :provider_resource_id,
+      :owner)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Capabilities for GitHub repositories.
+    #
+    # @!attribute [rw] remediate_code
+    #   Create pull requests with automated fixes.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestGitHubResourceCapabilities AWS API Documentation
+    #
+    class PentestGitHubResourceCapabilities < Struct.new(
+      :remediate_code)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Metadata about an integrated GitLab project.
+    #
+    # @!attribute [rw] name
+    #   Name of the resource, such as the project name.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_resource_id
+    #   Unique resource identifier from the vendor
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace
+    #   Namespace (group or user path) that owns the project.
+    #   @return [String]
+    #
+    # @!attribute [rw] reference
+    #   Reference branch e.g. main.
+    #   @return [String]
+    #
+    # @!attribute [rw] instance_url
+    #   Base URL of the self-managed GitLab instance hosting this project.
+    #   Absent for GitLab.com.
+    #   @return [String]
+    #
+    # @!attribute [rw] access_type
+    #   Access / Visibility Type of the integrated resource.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestGitLabRepositoryMetadata AWS API Documentation
+    #
+    class PentestGitLabRepositoryMetadata < Struct.new(
+      :name,
+      :provider_resource_id,
+      :namespace,
+      :reference,
+      :instance_url,
+      :access_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A GitLab project to integrate as a resource.
+    #
+    # @!attribute [rw] name
+    #   Name of the resource, such as the project name.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_resource_id
+    #   Unique resource identifier from the vendor
+    #   @return [String]
+    #
+    # @!attribute [rw] namespace
+    #   Namespace (group or user path) that owns the project.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestGitLabRepositoryResource AWS API Documentation
+    #
+    class PentestGitLabRepositoryResource < Struct.new(
+      :name,
+      :provider_resource_id,
+      :namespace)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Capabilities for GitLab repositories.
+    #
+    # @!attribute [rw] remediate_code
+    #   Create merge requests with automated fixes.
+    #   @return [Boolean]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestGitLabResourceCapabilities AWS API Documentation
+    #
+    class PentestGitLabResourceCapabilities < Struct.new(
+      :remediate_code)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Information about an integrated repository.
+    #
+    # @!attribute [rw] integration_id
+    #   Integration identifier.
+    #   @return [String]
+    #
+    # @!attribute [rw] provider_resource_id
+    #   External provider resource identifier, e.g., Github repository
+    #   identifier.
+    #   @return [String]
+    #
+    # @!attribute [rw] branch
+    #   An optional override for the repository branch.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestIntegratedRepository AWS API Documentation
+    #
+    class PentestIntegratedRepository < Struct.new(
+      :integration_id,
+      :provider_resource_id,
+      :branch)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A resource from a third-party provider. Set exactly one member, for
+    # the provider of the resource.
+    #
+    # @note PentestIntegratedResource is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @!attribute [rw] github_repository
+    #   The GitHub repository resource information.
+    #   @return [Types::PentestGitHubRepositoryResource]
+    #
+    # @!attribute [rw] gitlab_repository
+    #   The GitLab repository resource information.
+    #   @return [Types::PentestGitLabRepositoryResource]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestIntegratedResource AWS API Documentation
+    #
+    class PentestIntegratedResource < Struct.new(
+      :github_repository,
+      :gitlab_repository,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class GithubRepository < PentestIntegratedResource; end
+      class GitlabRepository < PentestIntegratedResource; end
+      class Unknown < PentestIntegratedResource; end
+    end
+
+    # A resource to integrate, with the capabilities to enable for it.
+    #
+    # @!attribute [rw] resource
+    #   Configuration of the resource.
+    #   @return [Types::PentestIntegratedResource]
+    #
+    # @!attribute [rw] capabilities
+    #   Provider-specific capabilities for the resource.
+    #   @return [Types::PentestProviderResourceCapabilities]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestIntegratedResourceInputItem AWS API Documentation
+    #
+    class PentestIntegratedResourceInputItem < Struct.new(
+      :resource,
+      :capabilities)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Provider-specific metadata about an integrated resource. Exactly one
+    # member is set.
+    #
+    # @note PentestIntegratedResourceMetadata is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of PentestIntegratedResourceMetadata corresponding to the set member.
+    #
+    # @!attribute [rw] github_repository
+    #   The GitHub repository metadata.
+    #   @return [Types::PentestGitHubRepositoryMetadata]
+    #
+    # @!attribute [rw] gitlab_repository
+    #   The GitLab repository metadata.
+    #   @return [Types::PentestGitLabRepositoryMetadata]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestIntegratedResourceMetadata AWS API Documentation
+    #
+    class PentestIntegratedResourceMetadata < Struct.new(
+      :github_repository,
+      :gitlab_repository,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class GithubRepository < PentestIntegratedResourceMetadata; end
+      class GitlabRepository < PentestIntegratedResourceMetadata; end
+      class Unknown < PentestIntegratedResourceMetadata; end
+    end
+
+    # Summary information about an integrated resource.
+    #
+    # @!attribute [rw] integration_id
+    #   The unique identifier of the integration that provides access to the
+    #   resource.
+    #   @return [String]
+    #
+    # @!attribute [rw] resource
+    #   The metadata for the integrated resource.
+    #   @return [Types::PentestIntegratedResourceMetadata]
+    #
+    # @!attribute [rw] capabilities
+    #   The capabilities enabled for the integrated resource.
+    #   @return [Types::PentestProviderResourceCapabilities]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestIntegratedResourceSummary AWS API Documentation
+    #
+    class PentestIntegratedResourceSummary < Struct.new(
+      :integration_id,
+      :resource,
+      :capabilities)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Represents a pentest job.
+    #
+    # @!attribute [rw] endpoints
+    #   List of web application endpoints to test.
+    #   @return [Array<Types::PentestEndpoint>]
+    #
+    # @!attribute [rw] actors
+    #   List of actors that interact with the system.
+    #   @return [Array<Types::PentestActor>]
+    #
+    # @!attribute [rw] documents
+    #   List of documents providing context for testing.
+    #   @return [Array<Types::PentestDocumentInfo>]
+    #
+    # @!attribute [rw] source_code
+    #   List of source code repositories for static analysis.
+    #   @return [Array<Types::PentestSourceCodeRepository>]
+    #
+    # @!attribute [rw] execution_context
+    #   A list of execution context messages associated with the pentest
+    #   job.
+    #   @return [Array<Types::PentestExecutionContext>]
+    #
+    # @!attribute [rw] trusted_ca_certificates
+    #   Trust anchors for validating target endpoint TLS certificates, for
+    #   endpoints served by a private/internal CA, an intermediate CA, or a
+    #   self-signed certificate.
+    #   @return [Array<Types::PentestTrustedCaCertificate>]
+    #
+    # @!attribute [rw] client_certificates
+    #   Client certificates for mTLS authentication to target hosts.
+    #   @return [Array<Types::PentestClientCertificate>]
+    #
+    # @!attribute [rw] steps
+    #   List of execution steps for the pentest job.
+    #   @return [Array<Types::PentestStep>]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Unique identifier of the pentest job.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the parent penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Current status of the pentest job.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the pentest job was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the pentest job was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] title
+    #   Title or name of the penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] exclude_risk_types
+    #   A list of risk types excluded from the pentest job.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] service_role
+    #   Service role ARN for accessing customer resources.
+    #   @return [String]
+    #
+    # @!attribute [rw] log_config
+    #   CloudWatch log group and stream prefix where pentest job logs are
+    #   stored.
+    #   @return [Types::PentestCloudWatchLog]
+    #
+    # @!attribute [rw] vpc_config
+    #   VPC configuration that the security testing environment accesses.
+    #   @return [Types::PentestVpcConfig]
+    #
+    # @!attribute [rw] network_traffic_config
+    #   Configuration for network traffic filtering.
+    #   @return [Types::PentestNetworkTrafficConfig]
+    #
+    # @!attribute [rw] overview
+    #   Overview or description of the pentest job.
+    #   @return [String]
+    #
+    # @!attribute [rw] error_information
+    #   Error information regarding the pentest job.
+    #   @return [Types::PentestErrorInformation]
+    #
+    # @!attribute [rw] integrated_repositories
+    #   List of integrated code repositories.
+    #   @return [Array<Types::PentestIntegratedRepository>]
+    #
+    # @!attribute [rw] code_remediation_strategy
+    #   Strategy for code remediation on findings.
+    #   @return [String]
+    #
+    # @!attribute [rw] clean_up_strategy
+    #   Strategy for cleaning up resources after pentest job completion.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_task_hours
+    #   Max billable hours for the pentest job.
+    #   @return [Float]
+    #
+    # @!attribute [rw] disable_managed_skills
+    #   List of managed skills to disable for this pentest job.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] job_type
+    #   Type of pentest job execution (FULL or REVALIDATION). Defaults to
+    #   FULL.
+    #   @return [String]
+    #
+    # @!attribute [rw] selected_finding_ids
+    #   List of finding IDs to revalidate. Required when jobType is
+    #   REVALIDATION.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] pentest_threat_model_run_id
+    #   Identifier of the threat model run this pentest job triggered.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestJob AWS API Documentation
+    #
+    class PentestJob < Struct.new(
+      :endpoints,
+      :actors,
+      :documents,
+      :source_code,
+      :execution_context,
+      :trusted_ca_certificates,
+      :client_certificates,
+      :steps,
+      :pentest_job_id,
+      :pentest_id,
+      :status,
+      :created_at,
+      :updated_at,
+      :title,
+      :exclude_risk_types,
+      :service_role,
+      :log_config,
+      :vpc_config,
+      :network_traffic_config,
+      :overview,
+      :error_information,
+      :integrated_repositories,
+      :code_remediation_strategy,
+      :clean_up_strategy,
+      :max_task_hours,
+      :disable_managed_skills,
+      :job_type,
+      :selected_finding_ids,
+      :pentest_threat_model_run_id)
+      SENSITIVE = [:trusted_ca_certificates, :overview]
+      include Aws::Structure
+    end
+
+    # Summary information for a pentest job.
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Unique identifier of the pentest job.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the parent penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   Title or name of the penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Current status of the pentest job.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the pentest job was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the pentest job was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] job_type
+    #   Type of pentest job execution.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestJobSummary AWS API Documentation
+    #
+    class PentestJobSummary < Struct.new(
+      :pentest_job_id,
+      :pentest_id,
+      :title,
+      :status,
+      :created_at,
+      :updated_at,
+      :job_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Location information for execution logs.
+    #
+    # @!attribute [rw] log_type
+    #   Type of log storage.
+    #   @return [String]
+    #
+    # @!attribute [rw] cloud_watch_log
+    #   CloudWatch log information if logs are stored in CloudWatch.
+    #   @return [Types::PentestCloudWatchLog]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestLogLocation AWS API Documentation
+    #
+    class PentestLogLocation < Struct.new(
+      :log_type,
+      :cloud_watch_log)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Configuration for network traffic filtering.
+    #
+    # @!attribute [rw] rules
+    #   The list of network traffic rules that control which URLs are
+    #   allowed or denied during testing.
+    #   @return [Array<Types::PentestNetworkTrafficRule>]
+    #
+    # @!attribute [rw] custom_headers
+    #   The list of custom HTTP headers to include in network traffic during
+    #   testing.
+    #   @return [Array<Types::PentestCustomHeader>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestNetworkTrafficConfig AWS API Documentation
+    #
+    class PentestNetworkTrafficConfig < Struct.new(
+      :rules,
+      :custom_headers)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Network traffic filtering rules.
+    #
+    # @!attribute [rw] effect
+    #   Action to take when the rule matches.
+    #   @return [String]
+    #
+    # @!attribute [rw] pattern
+    #   Pattern to match against.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_traffic_rule_type
+    #   Type of network traffic rule.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestNetworkTrafficRule AWS API Documentation
+    #
+    class PentestNetworkTrafficRule < Struct.new(
+      :effect,
+      :pattern,
+      :network_traffic_rule_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Provider-specific capabilities for integrated resources.
+    #
+    # @note PentestProviderResourceCapabilities is a union - when making an API calls you must set exactly one of the members.
+    #
+    # @note PentestProviderResourceCapabilities is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of PentestProviderResourceCapabilities corresponding to the set member.
+    #
+    # @!attribute [rw] github
+    #   The capabilities of a GitHub repository.
+    #   @return [Types::PentestGitHubResourceCapabilities]
+    #
+    # @!attribute [rw] gitlab
+    #   The capabilities of a GitLab project.
+    #   @return [Types::PentestGitLabResourceCapabilities]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestProviderResourceCapabilities AWS API Documentation
+    #
+    class PentestProviderResourceCapabilities < Struct.new(
+      :github,
+      :gitlab,
+      :unknown)
+      SENSITIVE = []
+      include Aws::Structure
+      include Aws::Structure::Union
+
+      class Github < PentestProviderResourceCapabilities; end
+      class Gitlab < PentestProviderResourceCapabilities; end
+      class Unknown < PentestProviderResourceCapabilities; end
+    end
+
+    # Information about a source code repository for static analysis.
+    #
+    # @!attribute [rw] s3_location
+    #   S3 storage location of the repository.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestSourceCodeRepository AWS API Documentation
+    #
+    class PentestSourceCodeRepository < Struct.new(
+      :s3_location)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Represents a single step in pentest job execution.
+    #
+    # @!attribute [rw] name
+    #   Name of the execution step.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Current status of the step.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the step was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the step was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestStep AWS API Documentation
+    #
+    class PentestStep < Struct.new(
+      :name,
+      :status,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information for a penetration test.
+    #
+    # @!attribute [rw] pentest_id
+    #   Unique identifier for the pentest.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment the pentest is in.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   Title or name of the penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the pentest was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the pentest was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestSummary AWS API Documentation
+    #
+    class PentestSummary < Struct.new(
+      :pentest_id,
+      :environment_id,
+      :title,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Represents a specific security testing task within a penetration test.
+    #
+    # @!attribute [rw] categories
+    #   List of categories associated with this task.
+    #   @return [Array<Types::PentestCategory>]
+    #
+    # @!attribute [rw] task_id
+    #   Unique identifier for the task.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the parent penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Identifier of the pentest job that ran this task.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   Title or name of the task.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   Detailed description of the task's purpose and scope.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_type
+    #   Type of security risk this task is designed to test.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the task was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the task was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] execution_status
+    #   Current status of the task execution.
+    #   @return [String]
+    #
+    # @!attribute [rw] logs_location
+    #   Location of execution logs for auditing and review.
+    #   @return [Types::PentestLogLocation]
+    #
+    # @!attribute [rw] task_hours
+    #   Active work hours for the task.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestTask AWS API Documentation
+    #
+    class PentestTask < Struct.new(
+      :categories,
+      :task_id,
+      :environment_id,
+      :pentest_id,
+      :pentest_job_id,
+      :title,
+      :description,
+      :risk_type,
+      :created_at,
+      :updated_at,
+      :execution_status,
+      :logs_location,
+      :task_hours)
+      SENSITIVE = [:description]
+      include Aws::Structure
+    end
+
+    # Summary information for a security testing task.
+    #
+    # @!attribute [rw] task_id
+    #   Unique identifier for the task.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the parent penetration test.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Identifier of the pentest job that ran this task.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   Title or name of the task.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_type
+    #   Type of security risk this task is designed to test.
+    #   @return [String]
+    #
+    # @!attribute [rw] execution_status
+    #   Current status of the task execution.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the task was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the task was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] task_hours
+    #   Active work hours for the task.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestTaskSummary AWS API Documentation
+    #
+    class PentestTaskSummary < Struct.new(
+      :task_id,
+      :pentest_id,
+      :pentest_job_id,
+      :environment_id,
+      :title,
+      :risk_type,
+      :execution_status,
+      :created_at,
+      :updated_at,
+      :task_hours)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A threat identified by a pentest threat model run.
+    #
+    # @!attribute [rw] threat_id
+    #   The unique identifier of the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_threat_model_run_id
+    #   The unique identifier of the pentest threat model run that produced
+    #   the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   A short title summarizing the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] statement
+    #   The natural-language threat statement.
+    #   @return [String]
+    #
+    # @!attribute [rw] severity
+    #   The severity of the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] threat_source
+    #   The actor or origin of the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] prerequisites
+    #   The conditions required for the threat to be exploitable.
+    #   @return [String]
+    #
+    # @!attribute [rw] threat_action
+    #   What the threat source can do.
+    #   @return [String]
+    #
+    # @!attribute [rw] threat_impact
+    #   The direct consequence of the threat action.
+    #   @return [String]
+    #
+    # @!attribute [rw] impacted_assets
+    #   The specific assets affected by the threat.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] anchor
+    #   The data flow diagram element this threat is anchored to.
+    #   @return [Types::PentestThreatAnchorShape]
+    #
+    # @!attribute [rw] evidence
+    #   The source code files supporting the threat.
+    #   @return [Array<Types::PentestThreatEvidenceShape>]
+    #
+    # @!attribute [rw] stride
+    #   The STRIDE categories applicable to this threat.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] recommendation
+    #   The recommended mitigation guidance for this threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_by
+    #   Whether a customer or the service created the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time the threat was created, in UTC format.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time the threat was last updated, in UTC format.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestThreat AWS API Documentation
+    #
+    class PentestThreat < Struct.new(
+      :threat_id,
+      :pentest_threat_model_run_id,
+      :title,
+      :statement,
+      :severity,
+      :status,
+      :threat_source,
+      :prerequisites,
+      :threat_action,
+      :threat_impact,
+      :impacted_assets,
+      :anchor,
+      :evidence,
+      :stride,
+      :recommendation,
+      :created_by,
+      :created_at,
+      :updated_at)
+      SENSITIVE = [:statement, :threat_source, :prerequisites, :threat_action, :threat_impact, :impacted_assets, :recommendation]
+      include Aws::Structure
+    end
+
+    # The data flow diagram element that a threat is anchored to.
+    #
+    # @!attribute [rw] kind
+    #   The kind of data flow diagram element.
+    #   @return [String]
+    #
+    # @!attribute [rw] id
+    #   The identifier of the data flow diagram element.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestThreatAnchorShape AWS API Documentation
+    #
+    class PentestThreatAnchorShape < Struct.new(
+      :kind,
+      :id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # A source code file that supports a threat.
+    #
+    # @!attribute [rw] package_id
+    #   The package identifier containing the evidence file.
+    #   @return [String]
+    #
+    # @!attribute [rw] path
+    #   A short statement citing the files that support the threat.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestThreatEvidenceShape AWS API Documentation
+    #
+    class PentestThreatEvidenceShape < Struct.new(
+      :package_id,
+      :path)
+      SENSITIVE = [:path]
+      include Aws::Structure
+    end
+
+    # A pentest threat model run, which identifies the threats to the
+    # application under test.
+    #
+    # @!attribute [rw] pentest_threat_model_run_id
+    #   The unique identifier of the pentest threat model run.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   The unique identifier of the pentest that the threat model run
+    #   belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment the threat model run is in.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   The title of the pentest threat model run.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the pentest threat model run.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time the pentest threat model run was created, in UTC
+    #   format.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time the pentest threat model run was last updated, in
+    #   UTC format.
+    #   @return [Time]
+    #
+    # @!attribute [rw] execution_start_time
+    #   The date and time the pentest threat model run execution started, in
+    #   UTC format.
+    #   @return [Time]
+    #
+    # @!attribute [rw] execution_end_time
+    #   The date and time the pentest threat model run execution ended, in
+    #   UTC format.
+    #   @return [Time]
+    #
+    # @!attribute [rw] source_code
+    #   List of source code repositories for threat modeling.
+    #   @return [Array<Types::PentestSourceCodeRepository>]
+    #
+    # @!attribute [rw] integrated_repositories
+    #   List of integrated code repositories for threat modeling.
+    #   @return [Array<Types::PentestIntegratedRepository>]
+    #
+    # @!attribute [rw] documents
+    #   List of documents used for threat modeling.
+    #   @return [Array<Types::PentestDocumentInfo>]
+    #
+    # @!attribute [rw] error_information
+    #   Details of why the pentest threat model run ended without
+    #   completing.
+    #   @return [Types::PentestErrorInformation]
+    #
+    # @!attribute [rw] system_overview
+    #   System overview generated during threat modeling.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestThreatModelRun AWS API Documentation
+    #
+    class PentestThreatModelRun < Struct.new(
+      :pentest_threat_model_run_id,
+      :pentest_id,
+      :environment_id,
+      :title,
+      :status,
+      :created_at,
+      :updated_at,
+      :execution_start_time,
+      :execution_end_time,
+      :source_code,
+      :integrated_repositories,
+      :documents,
+      :error_information,
+      :system_overview)
+      SENSITIVE = [:system_overview]
+      include Aws::Structure
+    end
+
+    # Summary information about a pentest threat model run.
+    #
+    # @!attribute [rw] pentest_threat_model_run_id
+    #   The unique identifier of the pentest threat model run.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   The unique identifier of the pentest that the threat model run
+    #   belongs to.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment the threat model run is in.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   The title of the pentest threat model run.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the pentest threat model run.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time the pentest threat model run was created, in UTC
+    #   format.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time the pentest threat model run was last updated, in
+    #   UTC format.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestThreatModelRunSummary AWS API Documentation
+    #
+    class PentestThreatModelRunSummary < Struct.new(
+      :pentest_threat_model_run_id,
+      :pentest_id,
+      :environment_id,
+      :title,
+      :status,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information about a threat.
+    #
+    # @!attribute [rw] threat_id
+    #   The unique identifier of the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_threat_model_run_id
+    #   The unique identifier of the pentest threat model run that produced
+    #   the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   A short title summarizing the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] statement
+    #   The natural-language threat statement.
+    #   @return [String]
+    #
+    # @!attribute [rw] severity
+    #   The severity of the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   The status of the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] stride
+    #   The STRIDE categories applicable to this threat.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] created_by
+    #   Whether a customer or the service created the threat.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   The date and time the threat was created, in UTC format.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   The date and time the threat was last updated, in UTC format.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestThreatSummary AWS API Documentation
+    #
+    class PentestThreatSummary < Struct.new(
+      :threat_id,
+      :pentest_threat_model_run_id,
+      :title,
+      :statement,
+      :severity,
+      :status,
+      :stride,
+      :created_by,
+      :created_at,
+      :updated_at)
+      SENSITIVE = [:statement]
+      include Aws::Structure
+    end
+
+    # Trust anchor used when validating a target endpoint's TLS
+    # certificate.
+    #
+    # @!attribute [rw] source
+    #   Where to read the certificate from.
+    #   @return [Types::PentestCaCertificateSource]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestTrustedCaCertificate AWS API Documentation
+    #
+    class PentestTrustedCaCertificate < Struct.new(
+      :source)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Verification script metadata for reproducing a finding.
+    #
+    # @!attribute [rw] script_type
+    #   Type of script: python or bash.
+    #   @return [String]
+    #
+    # @!attribute [rw] script_url
+    #   Script URL.
+    #   @return [String]
+    #
+    # @!attribute [rw] instructions
+    #   Instructions for running the script.
+    #   @return [String]
+    #
+    # @!attribute [rw] env_vars
+    #   Environment variables required to run the script (redacted values).
+    #   @return [Array<Types::PentestVerificationScriptEnvVar>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestVerificationScript AWS API Documentation
+    #
+    class PentestVerificationScript < Struct.new(
+      :script_type,
+      :script_url,
+      :instructions,
+      :env_vars)
+      SENSITIVE = [:script_url, :instructions]
+      include Aws::Structure
+    end
+
+    # Environment variable for a verification script.
+    #
+    # @!attribute [rw] name
+    #   Environment variable name.
+    #   @return [String]
+    #
+    # @!attribute [rw] value
+    #   Environment variable value.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestVerificationScriptEnvVar AWS API Documentation
+    #
+    class PentestVerificationScriptEnvVar < Struct.new(
+      :name,
+      :value)
+      SENSITIVE = [:value]
+      include Aws::Structure
+    end
+
+    # Customer VPC configuration that the security testing environment
+    # accesses.
+    #
+    # @!attribute [rw] vpc_arn
+    #   ARN of the customer VPC.
+    #   @return [String]
+    #
+    # @!attribute [rw] security_group_arns
+    #   List of security group ARNs in the customer VPC.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] subnet_arns
+    #   List of subnet ARNs in the customer VPC.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestVpc AWS API Documentation
+    #
+    class PentestVpc < Struct.new(
+      :vpc_arn,
+      :security_group_arns,
+      :subnet_arns)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Customer VPC configuration that the security testing environment
+    # accesses.
+    #
+    # @!attribute [rw] vpc_arn
+    #   ARN of the customer VPC.
+    #   @return [String]
+    #
+    # @!attribute [rw] security_group_arns
+    #   List of security group ARNs in the customer VPC.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] subnet_arns
+    #   List of subnet ARNs in the customer VPC.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PentestVpcConfig AWS API Documentation
+    #
+    class PentestVpcConfig < Struct.new(
+      :vpc_arn,
+      :security_group_arns,
+      :subnet_arns)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Validation's result for one finding within a multi-finding bundle.
+    #
+    # @!attribute [rw] finding_id
+    #   The identifier of the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] exploitable
+    #   The exploitable.
+    #   @return [String]
+    #
+    # @!attribute [rw] confidence
+    #   The confidence.
     #   @return [Float]
     #
     # @!attribute [rw] flow_verdicts
-    #   Per-flow verdicts recorded for this finding.
+    #   The flow Verdicts.
     #   @return [Array<Types::FlowVerdict>]
     #
     # @!attribute [rw] reasoning_chain
-    #   Reasoning chain recorded for this finding.
+    #   The reasoning Chain.
     #   @return [Array<Types::ReasoningStep>]
     #
     # @!attribute [rw] exploit_artifact
-    #   Exploit artifact produced for this finding, when there was one.
+    #   A concrete exploit payload and the effect validation observed from
+    #   it.
     #   @return [Types::ValidationExploitArtifact]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PerFindingResult AWS API Documentation
@@ -4738,61 +7658,55 @@ module Aws::Continuum
     # One producer's conclusion about one subject on one scoring dimension.
     #
     # @!attribute [rw] subject_ref
-    #   What this signal is about, such as a finding or issue reference.
+    #   The subject Ref.
     #   @return [String]
     #
     # @!attribute [rw] dimension
-    #   The axis this signal speaks to. Absent when the producer reported a
-    #   dimension with no mapping yet.
+    #   The dimension.
     #   @return [String]
     #
     # @!attribute [rw] signal_strength
-    #   The signal's own rating. This is an input to scoring and is NOT the
-    #   finding's severity.
+    #   The signal Strength.
     #   @return [String]
     #
     # @!attribute [rw] conclusion
-    #   The producer's conclusion.
+    #   The conclusion.
     #   @return [String]
     #
     # @!attribute [rw] producer_id
-    #   Stable name of the producer that emitted this signal.
+    #   The identifier of the producer.
     #   @return [String]
     #
     # @!attribute [rw] producer_version
-    #   Version of that producer.
+    #   The producer Version.
     #   @return [String]
     #
     # @!attribute [rw] confidence
-    #   The producer's confidence in this conclusion, on its native 0-1
-    #   scale. Absent when the stored value falls outside 0-1.
+    #   The confidence.
     #   @return [Float]
     #
     # @!attribute [rw] confidence_reasoning
-    #   Why the producer is or is not sure, kept structured rather than
-    #   prose.
+    #   A producer's structured rationale for a signal's confidence.
     #   @return [Types::SignalConfidenceReasoning]
     #
     # @!attribute [rw] computed
-    #   The deterministic values the producer computed from its assessment.
+    #   Deterministic values the producer computed from its assessment, as
+    #   distinct from the assessment itself.
     #   @return [Types::SignalComputation]
     #
     # @!attribute [rw] preconditions
-    #   The four exploit preconditions a likelihood signal assessed, each
-    #   with the basis the producer had for it.
+    #   The four preconditions a likelihood signal assessed.
     #   @return [Types::SignalPreconditions]
     #
     # @!attribute [rw] impact_dimensions
-    #   The three impact dimensions an impact signal assessed, each with the
-    #   basis the producer had for it. These are what the computed impact
-    #   band is derived from.
+    #   The three impact dimensions an impact signal assessed. The computed
+    #   impact band is derived from attackerGains and blastRadius, then
+    #   shifted by targetValue.
     #   @return [Types::SignalImpactDimensions]
     #
     # @!attribute [rw] exploitability
-    #   What validation established about exploitability, on an
-    #   exploitability signal. This summarizes the verdict the signal was
-    #   derived from; the proof itself is the VALIDATION\_EVIDENCE artifact
-    #   it cites.
+    #   What validation established about exploitability, as summarized onto
+    #   the scoring signal derived from it.
     #   @return [Types::SignalExploitability]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PrevalidationSignal AWS API Documentation
@@ -4818,11 +7732,11 @@ module Aws::Continuum
     # prevalidation signals.
     #
     # @!attribute [rw] produced_by
-    #   The agent that produced this signal set.
+    #   The produced By.
     #   @return [String]
     #
     # @!attribute [rw] signals
-    #   The signals backing the Issue's proposed severity.
+    #   The signals.
     #   @return [Array<Types::PrevalidationSignal>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PrevalidationSignalsBody AWS API Documentation
@@ -4840,11 +7754,12 @@ module Aws::Continuum
     # @note ProviderConfiguration is a union - when making an API calls you must set exactly one of the members.
     #
     # @!attribute [rw] github
-    #   Configuration for a GitHub.com integration.
+    #   Configuration for a GitHub.com integration using the OAuth
+    #   authorization code flow.
     #   @return [Types::GitHubConfiguration]
     #
     # @!attribute [rw] gitlab
-    #   Configuration for a GitLab integration.
+    #   Configuration for a GitLab integration using a pasted access token.
     #   @return [Types::GitLabConfiguration]
     #
     # @!attribute [rw] s3
@@ -4868,7 +7783,7 @@ module Aws::Continuum
       class Unknown < ProviderConfiguration; end
     end
 
-    # Provider-specific details for an integration. Exactly one member is
+    # Provider-specific details for an integration. Only one member will be
     # present.
     #
     # @note ProviderDetails is a union - when returned from an API call exactly one value will be set and the returned type will be a subclass of ProviderDetails corresponding to the set member.
@@ -4882,7 +7797,8 @@ module Aws::Continuum
     #   @return [Types::GitLabDetails]
     #
     # @!attribute [rw] s3
-    #   Public details for a customer-managed S3 integration.
+    #   Public details for a customer-managed S3 integration. The sensitive
+    #   external ID is intentionally omitted.
     #   @return [Types::S3Details]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ProviderDetails AWS API Documentation
@@ -4905,20 +7821,21 @@ module Aws::Continuum
     # Specifies the resource and its new policy.
     #
     # @!attribute [rw] arn
-    #   The ARN of a resource in the caller's account.
+    #   The Amazon Resource Name (ARN) of the resource.
     #   @return [String]
     #
     # @!attribute [rw] policy
-    #   Omit or supply an empty Statement array to clear resource-policy
-    #   grants and store the canonical empty-statement policy. Cross-account
-    #   access is denied; same-account access remains subject to identity
-    #   policies. Use an explicit Deny statement to deny same-account
-    #   principals too.
+    #   The resource policy document to attach.
+    #
+    #   The following example policy allows the specified AWS account (the
+    #   environment account) to call
+    #   `continuum:GetCollectorDataAccessAuthorization` on the collector
+    #   identified by the resource ARN. This authorizes cross-account
+    #   collector data access.
     #   @return [String]
     #
     # @!attribute [rw] expected_revision_id
-    #   Optional optimistic-concurrency token for the currently observed
-    #   policy.
+    #   The identifier of the expected Revision.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PutResourcePolicyInput AWS API Documentation
@@ -4934,17 +7851,15 @@ module Aws::Continuum
     # Contains the stored resource policy.
     #
     # @!attribute [rw] arn
-    #   The ARN of a Continuum resource that supports a resource policy.
-    #   Collectors are the only supported resource type; other well-formed
-    #   Continuum ARNs are rejected with ValidationException.
+    #   The Amazon Resource Name (ARN) of the resource.
     #   @return [String]
     #
     # @!attribute [rw] policy
-    #   A resource policy in displayable JSON form.
+    #   The policy.
     #   @return [String]
     #
     # @!attribute [rw] revision_id
-    #   Opaque optimistic-concurrency token for a resource policy.
+    #   The identifier of the revision.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/PutResourcePolicyOutput AWS API Documentation
@@ -4960,20 +7875,19 @@ module Aws::Continuum
     # One step in the validation agent's reasoning chain.
     #
     # @!attribute [rw] step
-    #   Position of this step in the chain.
+    #   The step.
     #   @return [Integer]
     #
     # @!attribute [rw] claim
-    #   The claim or conclusion reached at this step.
+    #   The claim.
     #   @return [String]
     #
     # @!attribute [rw] source
-    #   Citation supporting the claim.
+    #   The source.
     #   @return [String]
     #
     # @!attribute [rw] confidence
-    #   Confidence in this individual claim, on the producer's native 0-1
-    #   scale.
+    #   The confidence.
     #   @return [Float]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ReasoningStep AWS API Documentation
@@ -4992,25 +7906,19 @@ module Aws::Continuum
     # verify it.
     #
     # @!attribute [rw] patch
-    #   The patch exactly as the remediation agent produced it, unmodified.
+    #   The patch.
     #   @return [String]
     #
     # @!attribute [rw] format
-    #   The patch's wire format, which determines how to apply it. Absent
-    #   when the producer recorded a format with no mapping yet.
+    #   The format.
     #   @return [String]
     #
     # @!attribute [rw] filename
-    #   Filename the producer suggests for the patch, when it named one.
+    #   The filename.
     #   @return [String]
     #
     # @!attribute [rw] patch_sha_256
-    #   SHA-256 of the patch bytes in lowercase hex, as recorded by the
-    #   producer.
-    #
-    #   Lets a caller confirm the patch it applies is byte-for-byte the one
-    #   that was reviewed. Computed over the patch bytes, so it is
-    #   verifiable against `patch` without trusting this value.
+    #   The patch Sha256.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/RemediationProposalBody AWS API Documentation
@@ -5024,7 +7932,7 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Empty marker selecting removal in KubernetesClusterRoleUpdate.
+    # The remove Kubernetes Cluster Role.
     #
     # @api private
     #
@@ -5078,16 +7986,15 @@ module Aws::Continuum
     # Configuration for a customer-managed S3 integration.
     #
     # @!attribute [rw] bucket
-    #   Customer-managed source bucket name.
+    #   The bucket.
     #   @return [String]
     #
     # @!attribute [rw] role_arn
-    #   IAM role Continuum assumes to read from the source bucket.
+    #   The Amazon Resource Name (ARN) of the role.
     #   @return [String]
     #
     # @!attribute [rw] external_id
-    #   Caller-provided external ID required by the role's trust policy.
-    #   Sensitive; never returned on read operations.
+    #   The identifier of the external.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/S3Configuration AWS API Documentation
@@ -5101,15 +8008,14 @@ module Aws::Continuum
     end
 
     # Public details for a customer-managed S3 integration. The sensitive
-    # external ID is omitted.
+    # external ID is intentionally omitted.
     #
     # @!attribute [rw] bucket
-    #   Customer-managed S3 bucket name.
+    #   The bucket.
     #   @return [String]
     #
     # @!attribute [rw] role_arn
-    #   IAM role Continuum assumes to read from a customer-managed S3
-    #   bucket.
+    #   The Amazon Resource Name (ARN) of the role.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/S3Details AWS API Documentation
@@ -5121,19 +8027,18 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # The S3 object a patch is delivered to.
+    # The s3 Target.
     #
     # @!attribute [rw] bucket
-    #   Customer-managed S3 bucket name.
+    #   The bucket.
     #   @return [String]
     #
     # @!attribute [rw] key
-    #   The object key of the delivered patch.
+    #   The key.
     #   @return [String]
     #
     # @!attribute [rw] version
-    #   The S3 version ID of the delivered object, when the bucket is
-    #   versioned.
+    #   The version.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/S3Target AWS API Documentation
@@ -5174,20 +8079,19 @@ module Aws::Continuum
     # The assessed access-level precondition with the basis behind it.
     #
     # @!attribute [rw] value
-    #   The level of access exploitation requires. Absent when the producer
-    #   reported a level with no mapping yet.
+    #   The value.
     #   @return [String]
     #
     # @!attribute [rw] basis
-    #   Where the producer's determination came from.
+    #   The basis.
     #   @return [String]
     #
     # @!attribute [rw] reason
-    #   The producer's explanation.
+    #   The reason.
     #   @return [String]
     #
     # @!attribute [rw] missing_info
-    #   What the producer could not determine, when anything was missing.
+    #   The missing Info.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SignalAccessPrecondition AWS API Documentation
@@ -5204,20 +8108,19 @@ module Aws::Continuum
     # The assessed attacker-gains dimension with the basis behind it.
     #
     # @!attribute [rw] value
-    #   The capability exploitation grants. Absent when the producer
-    #   reported a value with no mapping yet.
+    #   The value.
     #   @return [String]
     #
     # @!attribute [rw] basis
-    #   Where the producer's determination came from.
+    #   The basis.
     #   @return [String]
     #
     # @!attribute [rw] reason
-    #   The producer's explanation.
+    #   The reason.
     #   @return [String]
     #
     # @!attribute [rw] missing_info
-    #   What the producer could not determine, when anything was missing.
+    #   The missing Info.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SignalAttackerGainsDimension AWS API Documentation
@@ -5234,20 +8137,19 @@ module Aws::Continuum
     # The assessed blast-radius dimension with the basis behind it.
     #
     # @!attribute [rw] value
-    #   How far the consequences reach. Absent when the producer reported a
-    #   value with no mapping yet.
+    #   The value.
     #   @return [String]
     #
     # @!attribute [rw] basis
-    #   Where the producer's determination came from.
+    #   The basis.
     #   @return [String]
     #
     # @!attribute [rw] reason
-    #   The producer's explanation.
+    #   The reason.
     #   @return [String]
     #
     # @!attribute [rw] missing_info
-    #   What the producer could not determine, when anything was missing.
+    #   The missing Info.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SignalBlastRadiusDimension AWS API Documentation
@@ -5265,15 +8167,15 @@ module Aws::Continuum
     # distinct from the assessment itself.
     #
     # @!attribute [rw] likelihood_band
-    #   Computed likelihood band, on a likelihood signal.
+    #   The likelihood Band.
     #   @return [String]
     #
     # @!attribute [rw] impact_band
-    #   Computed impact band, on an impact signal.
+    #   The impact Band.
     #   @return [String]
     #
     # @!attribute [rw] barriers
-    #   How many of the four exploit preconditions act as barriers (0-4).
+    #   The barriers.
     #   @return [Integer]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SignalComputation AWS API Documentation
@@ -5289,11 +8191,11 @@ module Aws::Continuum
     # A producer's structured rationale for a signal's confidence.
     #
     # @!attribute [rw] summary
-    #   One-line rationale.
+    #   The summary.
     #   @return [String]
     #
     # @!attribute [rw] factors
-    #   The individual factors behind it.
+    #   The factors.
     #   @return [Array<String>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SignalConfidenceReasoning AWS API Documentation
@@ -5309,41 +8211,27 @@ module Aws::Continuum
     # the scoring signal derived from it.
     #
     # @!attribute [rw] verdict
-    #   Validation's verdict. `UNCERTAIN` covers a run that was
-    #   inconclusive — out of budget, an ambiguous failure, or no decisive
-    #   layer reached — and is never a refutation.
+    #   The verdict.
     #   @return [String]
     #
     # @!attribute [rw] reached_crown_jewels
-    #   Whether validation reached the high-value sink the attack path
-    #   posited.
-    #
-    #   A Boolean rather than an enum: the sink was either reached or it was
-    #   not, and how far the walk got when it was not is already carried,
-    #   with more precision, by `highestLayerReached`. An unknown is the
-    #   absent member.
+    #   The reached Crown Jewels.
     #   @return [Boolean]
     #
     # @!attribute [rw] highest_layer_reached
-    #   The highest impact layer validation reached, 1-5, as a measure of
-    #   how far the attack path was walked.
+    #   The highest Layer Reached.
     #   @return [Integer]
     #
     # @!attribute [rw] confidence_tier
-    #   How strong the evidence behind the verdict is.
+    #   The confidence Tier.
     #   @return [String]
     #
     # @!attribute [rw] scriptable
-    #   Whether the proven exploit is automatable rather than one-off.
-    #
-    #   A Boolean for the same reason as `SignalPrecondition.value`:
-    #   validation records a bool, and an unknown is the absent member.
+    #   The scriptable.
     #   @return [Boolean]
     #
     # @!attribute [rw] source_validation_artifact_id
-    #   The VALIDATION\_EVIDENCE artifact on this same issue holding the
-    #   proof this verdict summarizes. Fetch it with GetCodeIssueArtifact
-    #   for the full reasoning chain and exploit artifact.
+    #   The identifier of the source Validation Artifact.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SignalExploitability AWS API Documentation
@@ -5364,16 +8252,15 @@ module Aws::Continuum
     # shifted by targetValue.
     #
     # @!attribute [rw] attacker_gains
-    #   What the attacker gains from exploitation.
+    #   The assessed attacker-gains dimension with the basis behind it.
     #   @return [Types::SignalAttackerGainsDimension]
     #
     # @!attribute [rw] blast_radius
-    #   How far the consequences reach.
+    #   The assessed blast-radius dimension with the basis behind it.
     #   @return [Types::SignalBlastRadiusDimension]
     #
     # @!attribute [rw] target_value
-    #   How valuable the target is, which can shift the band off its base
-    #   value.
+    #   The assessed target-value dimension with the basis behind it.
     #   @return [Types::SignalTargetValueDimension]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SignalImpactDimensions AWS API Documentation
@@ -5389,28 +8276,19 @@ module Aws::Continuum
     # One assessed precondition with the basis behind it.
     #
     # @!attribute [rw] value
-    #   The producer's determination.
-    #
-    #   A Boolean rather than an enum, against the Common Terms preference
-    #   for enums on extensibility grounds. The question each precondition
-    #   answers is closed — is the code reachable, is configuration
-    #   required, must a user other than the attacker interact — and the
-    #   only third state, "not determined", is already expressed by omitting
-    #   this member, which the projection does whenever the stored value is
-    #   not a bool. An enum would give two ways to say the same thing, while
-    #   `basis` and `missingInfo` already qualify how firm the answer is.
+    #   The value.
     #   @return [Boolean]
     #
     # @!attribute [rw] basis
-    #   Where the producer's determination came from.
+    #   The basis.
     #   @return [String]
     #
     # @!attribute [rw] reason
-    #   The producer's explanation.
+    #   The reason.
     #   @return [String]
     #
     # @!attribute [rw] missing_info
-    #   What the producer could not determine, when anything was missing.
+    #   The missing Info.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SignalPrecondition AWS API Documentation
@@ -5427,21 +8305,19 @@ module Aws::Continuum
     # The four preconditions a likelihood signal assessed.
     #
     # @!attribute [rw] reachable_from_attacker
-    #   Whether the vulnerable code path is reachable by an attacker.
+    #   One assessed precondition with the basis behind it.
     #   @return [Types::SignalPrecondition]
     #
     # @!attribute [rw] configuration_needed
-    #   Whether exploitation depends on a non-default configuration.
+    #   One assessed precondition with the basis behind it.
     #   @return [Types::SignalPrecondition]
     #
     # @!attribute [rw] access_level
-    #   What level of access exploitation requires.
+    #   The assessed access-level precondition with the basis behind it.
     #   @return [Types::SignalAccessPrecondition]
     #
     # @!attribute [rw] user_interaction_required
-    #   Whether exploitation requires a user other than the attacker to take
-    #   part, for example by opening a link or a file (CVSS User
-    #   Interaction).
+    #   One assessed precondition with the basis behind it.
     #   @return [Types::SignalPrecondition]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SignalPreconditions AWS API Documentation
@@ -5458,20 +8334,19 @@ module Aws::Continuum
     # The assessed target-value dimension with the basis behind it.
     #
     # @!attribute [rw] value
-    #   How valuable the target is. Absent when the producer reported a
-    #   value with no mapping yet.
+    #   The value.
     #   @return [String]
     #
     # @!attribute [rw] basis
-    #   Where the producer's determination came from.
+    #   The basis.
     #   @return [String]
     #
     # @!attribute [rw] reason
-    #   The producer's explanation.
+    #   The reason.
     #   @return [String]
     #
     # @!attribute [rw] missing_info
-    #   What the producer could not determine, when anything was missing.
+    #   The missing Info.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/SignalTargetValueDimension AWS API Documentation
@@ -5493,9 +8368,7 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   Optional name the resulting integration will be created with. When
-    #   set, the service pre-reserves the name against the forwarded
-    #   customer account.
+    #   The name of the resource.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartIntegrationAuthorizationInput AWS API Documentation
@@ -5510,9 +8383,8 @@ module Aws::Continuum
     # Contains the values to send to the provider's authorization endpoint.
     #
     # @!attribute [rw] state
-    #   Opaque value to send as the OAuth `state` parameter. Pass the value
-    #   the provider returns in its callback to CreateIntegration as
-    #   `providerConfiguration.github.authorization.state`.
+    #   An opaque OAuth `state` value that binds the authorization callback
+    #   to the request that started it.
     #   @return [String]
     #
     # @!attribute [rw] code_challenge
@@ -5520,8 +8392,7 @@ module Aws::Continuum
     #   @return [String]
     #
     # @!attribute [rw] code_challenge_method
-    #   PKCE challenge method to send as the OAuth `code_challenge_method`
-    #   parameter.
+    #   The code Challenge Method.
     #   @return [String]
     #
     # @!attribute [rw] expires_at
@@ -5540,6 +8411,223 @@ module Aws::Continuum
       SENSITIVE = [:state]
       include Aws::Structure
     end
+
+    # Input for the StartPentestCodeRemediation operation.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Identifier of the pentest job to start code remediation for.
+    #   @return [String]
+    #
+    # @!attribute [rw] finding_ids
+    #   Identifiers of the findings to start code remediation for.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestCodeRemediationInput AWS API Documentation
+    #
+    class StartPentestCodeRemediationInput < Struct.new(
+      :environment_id,
+      :pentest_job_id,
+      :finding_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the StartPentestCodeRemediation operation.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestCodeRemediationOutput AWS API Documentation
+    #
+    class StartPentestCodeRemediationOutput < Aws::EmptyStructure; end
+
+    # Input for starting the execution of a pentest.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the pentest to execute.
+    #   @return [String]
+    #
+    # @!attribute [rw] job_type
+    #   Type of job execution. Defaults to FULL if not specified.
+    #   @return [String]
+    #
+    # @!attribute [rw] selected_finding_ids
+    #   List of finding IDs to revalidate. Required when jobType is
+    #   REVALIDATION.
+    #   @return [Array<String>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestJobInput AWS API Documentation
+    #
+    class StartPentestJobInput < Struct.new(
+      :environment_id,
+      :pentest_id,
+      :job_type,
+      :selected_finding_ids)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the StartPentestJob operation.
+    #
+    # @!attribute [rw] title
+    #   Title of the pentest job.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Current status of the pentest job.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the pentest job was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the pentest job was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] pentest_id
+    #   Unique identifier of the pentest.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Unique identifier of the pentest job.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestJobOutput AWS API Documentation
+    #
+    class StartPentestJobOutput < Struct.new(
+      :title,
+      :status,
+      :created_at,
+      :updated_at,
+      :pentest_id,
+      :pentest_job_id,
+      :environment_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for starting a pentest threat model run.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the pentest to generate a threat model run for.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestThreatModelRunInput AWS API Documentation
+    #
+    class StartPentestThreatModelRunInput < Struct.new(
+      :environment_id,
+      :pentest_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the StartPentestThreatModelRun operation.
+    #
+    # @!attribute [rw] pentest_threat_model_run_id
+    #   Unique identifier of the pentest threat model run.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the pentest.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   Title of the pentest threat model run.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Current status of the pentest threat model run.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the pentest threat model run was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the pentest threat model run was last updated.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StartPentestThreatModelRunOutput AWS API Documentation
+    #
+    class StartPentestThreatModelRunOutput < Struct.new(
+      :pentest_threat_model_run_id,
+      :pentest_id,
+      :environment_id,
+      :title,
+      :status,
+      :created_at,
+      :updated_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for stopping the execution of a pentest.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_job_id
+    #   Identifier of the pentest job to stop.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StopPentestJobInput AWS API Documentation
+    #
+    class StopPentestJobInput < Struct.new(
+      :environment_id,
+      :pentest_job_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the StopPentestJob operation.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StopPentestJobOutput AWS API Documentation
+    #
+    class StopPentestJobOutput < Aws::EmptyStructure; end
+
+    # Input for stopping a pentest threat model run.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] pentest_threat_model_run_id
+    #   Unique identifier of the pentest threat model run to stop.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StopPentestThreatModelRunInput AWS API Documentation
+    #
+    class StopPentestThreatModelRunInput < Struct.new(
+      :environment_id,
+      :pentest_threat_model_run_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the StopPentestThreatModelRun operation.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/StopPentestThreatModelRunOutput AWS API Documentation
+    #
+    class StopPentestThreatModelRunOutput < Aws::EmptyStructure; end
 
     # A deny-only policy owned by one account in one Region. A policy holds
     # up to five rules, and each rule is evaluated on its own. A package is
@@ -5634,6 +8722,141 @@ module Aws::Continuum
     #
     class TagResourceOutput < Aws::EmptyStructure; end
 
+    # Represents an target domain.
+    #
+    # @!attribute [rw] target_domain_id
+    #   Unique identifier of the target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_name
+    #   Name of the registered target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the target domain was registered.
+    #   @return [Time]
+    #
+    # @!attribute [rw] verified_at
+    #   Timestamp when the target domain was last successfully verified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] verification_status
+    #   Current verification status of the registered target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_status_reason
+    #   Reason for the current target domain verification status.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_details
+    #   Verification details to verify registered target domain.
+    #   @return [Types::TargetDomainVerificationDetails]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/TargetDomain AWS API Documentation
+    #
+    class TargetDomain < Struct.new(
+      :target_domain_id,
+      :domain_name,
+      :created_at,
+      :verified_at,
+      :verification_status,
+      :verification_status_reason,
+      :verification_details)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Represents dns txt verification details.
+    #
+    # @!attribute [rw] token
+    #   Token used to verify domain ownership.
+    #   @return [String]
+    #
+    # @!attribute [rw] dns_record_name
+    #   Record name to be added in DNS for target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] dns_record_type
+    #   Type of record to be added in DNS for target domain.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/TargetDomainDnsVerification AWS API Documentation
+    #
+    class TargetDomainDnsVerification < Struct.new(
+      :token,
+      :dns_record_name,
+      :dns_record_type)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Represents http route verification details.
+    #
+    # @!attribute [rw] token
+    #   Token used to verify domain ownership.
+    #   @return [String]
+    #
+    # @!attribute [rw] route_path
+    #   Route path where verification token should be placed.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/TargetDomainHttpVerification AWS API Documentation
+    #
+    class TargetDomainHttpVerification < Struct.new(
+      :token,
+      :route_path)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Summary information for a target domain.
+    #
+    # @!attribute [rw] target_domain_id
+    #   Unique identifier of the target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_name
+    #   Name of the registered target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_status
+    #   Current verification status of the registered target domain.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/TargetDomainSummary AWS API Documentation
+    #
+    class TargetDomainSummary < Struct.new(
+      :target_domain_id,
+      :domain_name,
+      :verification_status)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Verification details to verify registered target domain.
+    #
+    # @!attribute [rw] method
+    #   Type of domain ownership verification method.
+    #   @return [String]
+    #
+    # @!attribute [rw] dns_txt
+    #   Represents dns txt verification details.
+    #   @return [Types::TargetDomainDnsVerification]
+    #
+    # @!attribute [rw] http_route
+    #   Represents http route verification details.
+    #   @return [Types::TargetDomainHttpVerification]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/TargetDomainVerificationDetails AWS API Documentation
+    #
+    class TargetDomainVerificationDetails < Struct.new(
+      :method,
+      :dns_txt,
+      :http_route)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # The request was denied due to request throttling.
     #
     # @!attribute [rw] message
@@ -5669,22 +8892,14 @@ module Aws::Continuum
     #
     class UntagResourceOutput < Aws::EmptyStructure; end
 
-    # Mutable source and operating-policy settings for a code environment.
+    # The update Code Configuration.
     #
     # @!attribute [rw] source_configuration
-    #   Source changes. s3Sources replaces the environment's S3 source, and
-    #   repositorySources replaces its repository selections.
+    #   GA source configuration for code and customer-authored context.
     #   @return [Types::EnvironmentSourceConfiguration]
     #
     # @!attribute [rw] environment_configuration
-    #   Operating-policy changes. network replaces the environment's
-    #   network policy; a network without allowedDomains allows no domains.
-    #   Builds accepted before the change keep the domains they were
-    #   accepted with. patchCreationPolicy replaces the patch creation
-    #   policy. scanFrequency updates scan cadence. focusMode replaces the
-    #   focus mode and applies only to findings created after the change;
-    #   findings created before it are unaffected. Omitted members preserve
-    #   their stored values.
+    #   Environment-level operating policy.
     #   @return [Types::EnvironmentConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateCodeConfiguration AWS API Documentation
@@ -5701,19 +8916,15 @@ module Aws::Continuum
     # roleArn and externalId are replaced or removed together.
     #
     # @!attribute [rw] collector_id
-    #   The unique identifier of the Collector to update.
+    #   The identifier of the collector.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The new customer-visible name.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] kubernetes_cluster_role
-    #   Atomic update to the IAM role configuration used to collect
-    #   Kubernetes cluster metadata. The set variant requires a complete
-    #   configuration; the authenticated caller must be allowed to pass its
-    #   exact roleArn to Continuum. The remove variant clears both the role
-    #   and external ID.
+    #   The kubernetes Cluster Role.
     #   @return [Types::KubernetesClusterRoleUpdate]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateCollectorInput AWS API Documentation
@@ -5729,36 +8940,35 @@ module Aws::Continuum
     # Contains the current state of the updated Collector.
     #
     # @!attribute [rw] collector_id
-    #   The unique identifier of the updated Collector.
+    #   The identifier of the collector.
     #   @return [String]
     #
     # @!attribute [rw] collector_arn
-    #   The ARN of the updated Collector.
+    #   The Amazon Resource Name (ARN) of the collector.
     #   @return [String]
     #
     # @!attribute [rw] type
-    #   The source collected by this Collector.
+    #   The type.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The current lifecycle status.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] config_recorder_arn
-    #   The ARN of the provisioned AWS Config Recorder.
+    #   The Amazon Resource Name (ARN) of the config Recorder.
     #   @return [String]
     #
     # @!attribute [rw] kubernetes_cluster_role_arn
-    #   IAM role used to collect Kubernetes cluster metadata.
+    #   The Amazon Resource Name (ARN) of the kubernetes Cluster Role.
     #   @return [String]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the Collector was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] updated_at
-    #   The time of the last successful UpdateCollector call, returned at
-    #   whole-second precision in the same date-time format as createdAt.
+    #   The timestamp when the resource was last updated.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateCollectorOutput AWS API Documentation
@@ -5776,17 +8986,24 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Type-specific changes to an environment. Omitted members preserve
-    # stored values.
+    # The update Environment Configuration.
     #
     # @!attribute [rw] code_configuration
-    #   Changes to a code-scanning environment.
+    #   The code Configuration.
     #   @return [Types::UpdateCodeConfiguration]
+    #
+    # @!attribute [rw] pentest_configuration
+    #   Changes to the pentest configuration. Omission or null preserves it.
+    #   An empty object, or an object whose members are all null, removes
+    #   it. Each member that is set replaces the stored member; unset
+    #   members keep their stored values.
+    #   @return [Types::PentestConfigurationInput]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateEnvironmentConfiguration AWS API Documentation
     #
     class UpdateEnvironmentConfiguration < Struct.new(
-      :code_configuration)
+      :code_configuration,
+      :pentest_configuration)
       SENSITIVE = []
       include Aws::Structure
     end
@@ -5802,16 +9019,15 @@ module Aws::Continuum
     # findings created after it; findings created before it are unaffected.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the environment to update.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The new customer-visible name.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] configuration
-    #   Type-specific configuration changes. Omission preserves the
-    #   configuration.
+    #   The configuration.
     #   @return [Types::UpdateEnvironmentConfiguration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateEnvironmentInput AWS API Documentation
@@ -5828,39 +9044,35 @@ module Aws::Continuum
     # GetEnvironment to read its source and environment configuration.
     #
     # @!attribute [rw] environment_id
-    #   The unique identifier of the updated environment.
+    #   The identifier of the environment.
     #   @return [String]
     #
     # @!attribute [rw] environment_arn
-    #   The ARN of the updated environment.
+    #   The Amazon Resource Name (ARN) of the environment.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   The current customer-visible name of the environment.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] status
-    #   The current operational status of the environment.
+    #   The current status of the resource.
     #   @return [String]
     #
     # @!attribute [rw] status_message
-    #   Human-readable details about the current status.
+    #   The status Message.
     #   @return [String]
     #
     # @!attribute [rw] status_updated_at
-    #   The timestamp when the status last transitioned. Uses the existing
-    #   GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    #   The status Updated At.
     #   @return [Time]
     #
     # @!attribute [rw] created_at
-    #   The timestamp when the environment was created. Uses the existing
-    #   GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] configuration
-    #   Type-specific state, including Collector details, the latest scan,
-    #   and the pentest configuration. Read source and operating-policy
-    #   settings through GetEnvironment.
+    #   The configuration.
     #   @return [Types::EnvironmentConfigurationDetails]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateEnvironmentOutput AWS API Documentation
@@ -5881,7 +9093,7 @@ module Aws::Continuum
     # Specifies the S3 integration and the credentials to validate and save.
     #
     # @!attribute [rw] integration_id
-    #   The unique identifier of the S3 integration to update.
+    #   The identifier of the integration.
     #   @return [String]
     #
     # @!attribute [rw] provider_configuration
@@ -5908,28 +9120,28 @@ module Aws::Continuum
     #
     # @!attribute [rw] integration_arn
     #   ARN of a Continuum integration, of the form
-    #   arn:\{partition}:continuum:\{region}:\{account}:integrations/\{integrationId}.
+    #   `arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}`.
     #   @return [String]
     #
     # @!attribute [rw] name
-    #   Caller-provided name of a Continuum integration.
+    #   The name of the resource.
     #   @return [String]
     #
     # @!attribute [rw] integration_type
-    #   Provider type for a Continuum integration.
+    #   The immutable provider type for the integration.
     #   @return [String]
     #
     # @!attribute [rw] provider_details
-    #   Provider-specific details for an integration. Exactly one member is
-    #   present.
+    #   Provider-specific details for an integration. Only one member will
+    #   be present.
     #   @return [Types::ProviderDetails]
     #
     # @!attribute [rw] created_at
-    #   When the integration was created.
+    #   The timestamp when the resource was created.
     #   @return [Time]
     #
     # @!attribute [rw] updated_at
-    #   When the integration was last updated.
+    #   The timestamp when the resource was last updated.
     #   @return [Time]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateIntegrationOutput AWS API Documentation
@@ -5946,13 +9158,260 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Provider-specific changes for updating a Continuum integration. Only
-    # S3 is supported.
+    # Input for updating an existing security finding.
+    #
+    # @!attribute [rw] finding_id
+    #   Identifier of the finding to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_level
+    #   Updated severity level of the identified risk.
+    #   @return [String]
+    #
+    # @!attribute [rw] status
+    #   Updated status of the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] customer_note
+    #   Optional customer note for the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] name
+    #   Updated name or title of the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] description
+    #   Updated description of the security vulnerability.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_type
+    #   Updated type of security risk identified.
+    #   @return [String]
+    #
+    # @!attribute [rw] risk_score
+    #   Updated risk score associated with the finding.
+    #   @return [String]
+    #
+    # @!attribute [rw] attack_script
+    #   Updated proof-of-concept code demonstrating the vulnerability.
+    #   @return [String]
+    #
+    # @!attribute [rw] reasoning
+    #   Updated justification or evidence for the assigned risk score.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestFindingInput AWS API Documentation
+    #
+    class UpdatePentestFindingInput < Struct.new(
+      :finding_id,
+      :environment_id,
+      :risk_level,
+      :status,
+      :customer_note,
+      :name,
+      :description,
+      :risk_type,
+      :risk_score,
+      :attack_script,
+      :reasoning)
+      SENSITIVE = [:customer_note, :description, :attack_script, :reasoning]
+      include Aws::Structure
+    end
+
+    # Output for the UpdatePentestFinding operation.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestFindingOutput AWS API Documentation
+    #
+    class UpdatePentestFindingOutput < Aws::EmptyStructure; end
+
+    # Input for updating an existing penetration test.
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the pentest to update.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   New title for the pentest.
+    #   @return [String]
+    #
+    # @!attribute [rw] assets
+    #   Updated assets to be tested.
+    #   @return [Types::PentestAssets]
+    #
+    # @!attribute [rw] exclude_risk_types
+    #   A list of risk types excluded from the pentest execution.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] service_role
+    #   Updated service role ARN for accessing customer resources.
+    #   @return [String]
+    #
+    # @!attribute [rw] log_config
+    #   CloudWatch log group and stream prefix where pentest execution logs
+    #   are stored.
+    #   @return [Types::PentestCloudWatchLog]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] network_traffic_config
+    #   Configuration for network traffic filtering.
+    #   @return [Types::PentestNetworkTrafficConfig]
+    #
+    # @!attribute [rw] code_remediation_strategy
+    #   Strategy for code remediation on findings.
+    #   @return [String]
+    #
+    # @!attribute [rw] threat_modeling_strategy
+    #   Strategy for threat modeling when the pentest runs.
+    #   @return [String]
+    #
+    # @!attribute [rw] clean_up_strategy
+    #   Strategy for cleaning up resources after pentest job completion.
+    #   @return [String]
+    #
+    # @!attribute [rw] disable_managed_skills
+    #   List of managed skills to disable for this pentest.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] vpc_config
+    #   VPC configuration that the security testing environment accesses.
+    #   @return [Types::PentestVpcConfig]
+    #
+    # @!attribute [rw] max_task_hours
+    #   Max billable agent-hours for jobs created from this pentest.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestInput AWS API Documentation
+    #
+    class UpdatePentestInput < Struct.new(
+      :pentest_id,
+      :title,
+      :assets,
+      :exclude_risk_types,
+      :service_role,
+      :log_config,
+      :environment_id,
+      :network_traffic_config,
+      :code_remediation_strategy,
+      :threat_modeling_strategy,
+      :clean_up_strategy,
+      :disable_managed_skills,
+      :vpc_config,
+      :max_task_hours)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Specifies the Environment, the integration, and the resources to
+    # integrate.
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] integration_id
+    #   ID of the integration.
+    #   @return [String]
+    #
+    # @!attribute [rw] items
+    #   List of integrated resources.
+    #   @return [Array<Types::PentestIntegratedResourceInputItem>]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestIntegratedResourcesInput AWS API Documentation
+    #
+    class UpdatePentestIntegratedResourcesInput < Struct.new(
+      :environment_id,
+      :integration_id,
+      :items)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Contains no data. A successful response means that the integrated
+    # resources were updated.
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestIntegratedResourcesOutput AWS API Documentation
+    #
+    class UpdatePentestIntegratedResourcesOutput < Aws::EmptyStructure; end
+
+    # Output for the UpdatePentest operation.
+    #
+    # @!attribute [rw] pentest_id
+    #   Identifier of the updated pentest.
+    #   @return [String]
+    #
+    # @!attribute [rw] title
+    #   Title of the updated pentest.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the pentest was created.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the pentest was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] assets
+    #   Assets to be tested in the updated pentest.
+    #   @return [Types::PentestAssets]
+    #
+    # @!attribute [rw] exclude_risk_types
+    #   A list of risk types excluded from the pentest execution.
+    #   @return [Array<String>]
+    #
+    # @!attribute [rw] log_config
+    #   CloudWatch log group and stream prefix where pentest execution logs
+    #   are stored.
+    #   @return [Types::PentestCloudWatchLog]
+    #
+    # @!attribute [rw] environment_id
+    #   ID of the Continuum Environment.
+    #   @return [String]
+    #
+    # @!attribute [rw] service_role
+    #   Service role ARN for accessing customer resources.
+    #   @return [String]
+    #
+    # @!attribute [rw] clean_up_strategy
+    #   Strategy for cleaning up resources after pentest job completion.
+    #   @return [String]
+    #
+    # @!attribute [rw] max_task_hours
+    #   Max billable agent-hours for jobs created from this pentest.
+    #   @return [Float]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdatePentestOutput AWS API Documentation
+    #
+    class UpdatePentestOutput < Struct.new(
+      :pentest_id,
+      :title,
+      :created_at,
+      :updated_at,
+      :assets,
+      :exclude_risk_types,
+      :log_config,
+      :environment_id,
+      :service_role,
+      :clean_up_strategy,
+      :max_task_hours)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # The update Provider Configuration.
     #
     # @note UpdateProviderConfiguration is a union - when making an API calls you must set exactly one of the members.
     #
     # @!attribute [rw] s3
-    #   Replacement credentials for a customer-managed S3 integration.
+    #   Replacement credentials for a customer-managed S3 integration. The
+    #   bucket cannot be changed.
     #   @return [Types::UpdateS3Configuration]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateProviderConfiguration AWS API Documentation
@@ -5972,13 +9431,11 @@ module Aws::Continuum
     # bucket cannot be changed.
     #
     # @!attribute [rw] role_arn
-    #   Role to use. Supply the current role when rotating only the external
-    #   ID.
+    #   The Amazon Resource Name (ARN) of the role.
     #   @return [String]
     #
     # @!attribute [rw] external_id
-    #   If omitted, the existing external ID is preserved. Sensitive; never
-    #   included on read.
+    #   The identifier of the external.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateS3Configuration AWS API Documentation
@@ -6103,53 +9560,108 @@ module Aws::Continuum
       include Aws::Structure
     end
 
+    # Input for updating a target domain.
+    #
+    # @!attribute [rw] target_domain_id
+    #   Unique identifier of the created target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_method
+    #   Verification method for the target domain.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateTargetDomainInput AWS API Documentation
+    #
+    class UpdateTargetDomainInput < Struct.new(
+      :target_domain_id,
+      :verification_method)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for the UpdateTargetDomain operation.
+    #
+    # @!attribute [rw] target_domain_id
+    #   Unique identifier of the target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_name
+    #   Name of the target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_status
+    #   Current verification status of the registered target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_status_reason
+    #   Reason for the current target domain verification status.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_details
+    #   Verification details to verify registered target domain.
+    #   @return [Types::TargetDomainVerificationDetails]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the target domain was registered.
+    #   @return [Time]
+    #
+    # @!attribute [rw] verified_at
+    #   Timestamp when the target domain was last successfully verified.
+    #   @return [Time]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/UpdateTargetDomainOutput AWS API Documentation
+    #
+    class UpdateTargetDomainOutput < Struct.new(
+      :target_domain_id,
+      :domain_name,
+      :verification_status,
+      :verification_status_reason,
+      :verification_details,
+      :created_at,
+      :verified_at)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
     # Projected content for a VALIDATION\_EVIDENCE artifact: the validation
     # agent's durable proof of exploitability.
     #
     # @!attribute [rw] exploitable
-    #   Exploitability verdict. Explicit UNCERTAIN replaces the producer's
-    #   tri-state `exploitable: true | false | null`, so an absent verdict
-    #   is never confused with a negative one.
+    #   The exploitable.
     #   @return [String]
     #
     # @!attribute [rw] terminal_status
-    #   How the validation run ended. Absent when the producer reported a
-    #   status with no mapping yet: the rest of the body still projects, so
-    #   one unmapped enum never costs a customer the whole artifact.
+    #   The terminal Status.
     #   @return [String]
     #
     # @!attribute [rw] flow_verdicts
-    #   One verdict per attack flow assessed in the bundle.
+    #   The flow Verdicts.
     #   @return [Array<Types::FlowVerdict>]
     #
     # @!attribute [rw] attack_flows_confirmed
-    #   Identifiers of attack flows upgraded to Confirmed provenance.
+    #   The attack Flows Confirmed.
     #   @return [Array<String>]
     #
     # @!attribute [rw] exploit_artifact
-    #   Concrete payload and its observed effect, when validation produced
-    #   one by sending an HTTP request.
-    #
-    #   Only an HTTP proof projects here. A validation agent that proves
-    #   exploitability by RUNNING code against the repository projects
-    #   `executedProof`, and one that proves it by reading the source
-    #   projects `sourceAnalysis`. All three are mutually exclusive: at most
-    #   one is present.
+    #   A concrete exploit payload and the effect validation observed from
+    #   it.
     #   @return [Types::ValidationExploitArtifact]
     #
     # @!attribute [rw] executed_proof
-    #   Proof the agent produced by executing code against the repository
-    #   under test, with the output that execution produced.
+    #   Proof of exploitability the validation agent produced by executing
+    #   code against the repository under test, with the output that
+    #   execution produced.
     #   @return [Types::ValidationExecutedProof]
     #
     # @!attribute [rw] source_analysis
-    #   Proof the agent produced by reading the repository's source, with
-    #   nothing built or run.
+    #   Proof of exploitability the validation agent produced by reading the
+    #   repository's source, with nothing built or run. Further members,
+    #   such as diagram and references, can be added later as optional
+    #   details.
     #   @return [Types::ValidationSourceAnalysis]
     #
     # @!attribute [rw] per_finding_results
-    #   Per-finding breakdown for a multi-finding bundle. Absent for a
-    #   single-finding bundle.
+    #   The per Finding Results.
     #   @return [Array<Types::PerFindingResult>]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationEvidenceBody AWS API Documentation
@@ -6211,21 +9723,15 @@ module Aws::Continuum
     # produced.
     #
     # @!attribute [rw] code
-    #   The code that was run. Not a request payload: it imports the
-    #   repository's own modules and drives the vulnerable code path
-    #   directly.
+    #   The code.
     #   @return [Types::ValidationProofCode]
     #
     # @!attribute [rw] output
-    #   What the execution printed, including the agent's own PASS/FAIL
-    #   assertions. Absent when the run printed nothing retained.
+    #   The output.
     #   @return [Types::ValidationProofOutput]
     #
     # @!attribute [rw] observed_effect
-    #   Effect the execution actually produced. `observedEffect` rather than
-    #   `effect`: this one was witnessed, and the name has to stay
-    #   distinguishable from `ValidationSourceAnalysis.inferredEffect`,
-    #   which was not.
+    #   The observed Effect.
     #   @return [String]
     #
     # @!attribute [rw] setting
@@ -6253,31 +9759,31 @@ module Aws::Continuum
     # A concrete exploit payload and the effect validation observed from it.
     #
     # @!attribute [rw] payload
-    #   The exact payload sent.
+    #   The payload.
     #   @return [String]
     #
     # @!attribute [rw] target_url
-    #   Target the payload was sent to.
+    #   The target Url.
     #   @return [String]
     #
     # @!attribute [rw] http_method
-    #   HTTP method the payload was sent with.
+    #   The http Method.
     #   @return [String]
     #
     # @!attribute [rw] headers
-    #   Headers sent with the payload.
+    #   The headers.
     #   @return [Hash<String,String>]
     #
     # @!attribute [rw] response_status
-    #   HTTP status observed in the response.
+    #   The response Status.
     #   @return [Integer]
     #
     # @!attribute [rw] response_snippet
-    #   Leading portion of the response body, bounded by the producer.
+    #   The response Snippet.
     #   @return [String]
     #
     # @!attribute [rw] effect
-    #   Effect observed from sending the payload.
+    #   The effect.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationExploitArtifact AWS API Documentation
@@ -6294,16 +9800,10 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # The whole declared harness and its invocation. Declaration
-    # completeness is not guaranteed.
+    # The validation Proof Code.
     #
     # @!attribute [rw] proof_code
-    #   Runtime pre-gate text of declared program files, helpers, payloads,
-    #   fixtures and configuration, in declaration order with the main file
-    #   first when retained. Zero-byte helpers are skipped; whitespace-only
-    #   nonempty files are retained. Legacy content has one unnamed payload
-    #   entry. Command present and no entry having a path means
-    #   command-only: one actual command entry.
+    #   The proof Code.
     #   @return [Array<Types::ValidationProofMaterial>]
     #
     # @!attribute [rw] command
@@ -6326,18 +9826,16 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # One proof program file. Further members, such as path and purpose, can
-    # be added later as optional details.
+    # The validation Proof Material.
     #
     # @!attribute [rw] content
-    #   Pre-gate file text, including whitespace-only files, or the actual
-    #   command for command-only.
+    #   The content.
     #   @return [String]
     #
     # @!attribute [rw] path
     #   Where the file lived, relative to the validation workspace root,
-    #   e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or
-    #   when not recorded.
+    #   e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries
+    #   or when not recorded.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationProofMaterial AWS API Documentation
@@ -6349,12 +9847,10 @@ module Aws::Continuum
       include Aws::Structure
     end
 
-    # Retained run output. Further members, such as completion and
-    # outputCompleteness, can be added later as optional details.
+    # The validation Proof Output.
     #
     # @!attribute [rw] console_output
-    #   What the run printed: standard output and standard error merged, as
-    #   retained. The text may be empty.
+    #   The console Output.
     #   @return [String]
     #
     # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/ValidationProofOutput AWS API Documentation
@@ -6430,16 +9926,11 @@ module Aws::Continuum
     # as diagram and references, can be added later as optional details.
     #
     # @!attribute [rw] summary
-    #   The non-blank analysis as Markdown: the annotated entry-to-sink
-    #   walk, its citations, and why the checked guards are absent or
-    #   bypassed.
+    #   The summary.
     #   @return [String]
     #
     # @!attribute [rw] inferred_effect
-    #   Effect the agent concluded WOULD occur. Deliberately not `effect`:
-    #   nothing was executed, so this is reasoned from the source and must
-    #   not be read as an observation. See
-    #   `ValidationExecutedProof.observedEffect`.
+    #   The inferred Effect.
     #   @return [String]
     #
     # @!attribute [rw] diagram
@@ -6491,6 +9982,64 @@ module Aws::Continuum
       :start_line,
       :end_line,
       :excerpt)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Input for verifying ownership for a registered target domain.
+    #
+    # @!attribute [rw] target_domain_id
+    #   Unique identifier of the target domain.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/VerifyTargetDomainInput AWS API Documentation
+    #
+    class VerifyTargetDomainInput < Struct.new(
+      :target_domain_id)
+      SENSITIVE = []
+      include Aws::Structure
+    end
+
+    # Output for verifying ownership for a registered target domain.
+    #
+    # @!attribute [rw] target_domain_id
+    #   Unique identifier of the target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] domain_name
+    #   Name of the registered target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] created_at
+    #   Timestamp when the target domain was registered.
+    #   @return [Time]
+    #
+    # @!attribute [rw] updated_at
+    #   Timestamp when the target domain was last updated.
+    #   @return [Time]
+    #
+    # @!attribute [rw] verified_at
+    #   Timestamp when the target domain was last successfully verified.
+    #   @return [Time]
+    #
+    # @!attribute [rw] status
+    #   Current verification status of the registered target domain.
+    #   @return [String]
+    #
+    # @!attribute [rw] verification_status_reason
+    #   Reason for the current target domain verification status.
+    #   @return [String]
+    #
+    # @see http://docs.aws.amazon.com/goto/WebAPI/continuum-2022-07-26/VerifyTargetDomainOutput AWS API Documentation
+    #
+    class VerifyTargetDomainOutput < Struct.new(
+      :target_domain_id,
+      :domain_name,
+      :created_at,
+      :updated_at,
+      :verified_at,
+      :status,
+      :verification_status_reason)
       SENSITIVE = []
       include Aws::Structure
     end

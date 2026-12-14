@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.98.0 (2026-12-14)
+------------------
+
+* Feature - Amazon HealthOmics adds support for task level VPC Configurations
+
 1.97.0 (2026-12-10)
 ------------------
 

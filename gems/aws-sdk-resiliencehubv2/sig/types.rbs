@@ -142,6 +142,7 @@ module Aws::Resiliencehubv2
     class CreateReportRequest
       attr_accessor service_arn: ::String
       attr_accessor report_type: ("FAILURE_MODE" | "TESTING")
+      attr_accessor test_run_id: ::String
       attr_accessor client_token: ::String
       SENSITIVE: []
     end
@@ -222,11 +223,43 @@ module Aws::Resiliencehubv2
       attr_accessor stop_conditions: ::Array[Types::StopCondition]
       attr_accessor role_name: ::String
       attr_accessor parameters: ::Hash[::String, ::Array[::String]]
+      attr_accessor test_template_version: ::String
       SENSITIVE: []
     end
 
     class CreateTestResponse
       attr_accessor test: Types::Test
+      SENSITIVE: []
+    end
+
+    class CreateTestTemplateRequest
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor test_boundary: ("MULTI_REGION" | "AVAILABILITY_ZONE" | "REGION")
+      attr_accessor evaluation_criteria: ("RTO" | "SUSTAINED_HEALTH")
+      attr_accessor actions: ::Array[Types::TestTemplateActionInput]
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor sharing_enabled: bool
+      attr_accessor client_token: ::String
+      SENSITIVE: [:tags]
+    end
+
+    class CreateTestTemplateResponse
+      attr_accessor test_template: Types::TestTemplate
+      SENSITIVE: []
+    end
+
+    class CreateTestTemplateVersionRequest
+      attr_accessor test_template_arn: ::String
+      attr_accessor evaluation_criteria: ("RTO" | "SUSTAINED_HEALTH")
+      attr_accessor actions: ::Array[Types::TestTemplateActionInput]
+      attr_accessor version_description: ::String
+      attr_accessor client_token: ::String
+      SENSITIVE: []
+    end
+
+    class CreateTestTemplateVersionResponse
+      attr_accessor test_template: Types::TestTemplate
       SENSITIVE: []
     end
 
@@ -352,6 +385,16 @@ module Aws::Resiliencehubv2
     end
 
     class DeleteTestSourcesResponse < Aws::EmptyStructure
+    end
+
+    class DeleteTestTemplateRequest
+      attr_accessor test_template_arn: ::String
+      SENSITIVE: []
+    end
+
+    class DeleteTestTemplateResponse
+      attr_accessor test_template_arn: ::String
+      SENSITIVE: []
     end
 
     class DeleteUserJourneyRequest
@@ -661,6 +704,7 @@ module Aws::Resiliencehubv2
 
     class GetTestTemplateRequest
       attr_accessor test_template_arn: ::String
+      attr_accessor test_template_version: ::String
       SENSITIVE: []
     end
 
@@ -1097,7 +1141,21 @@ module Aws::Resiliencehubv2
       SENSITIVE: []
     end
 
+    class ListTestTemplateVersionsRequest
+      attr_accessor test_template_arn: ::String
+      attr_accessor max_results: ::Integer
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
+    class ListTestTemplateVersionsResponse
+      attr_accessor test_template_versions: ::Array[Types::TestTemplateVersionSummary]
+      attr_accessor next_token: ::String
+      SENSITIVE: []
+    end
+
     class ListTestTemplatesRequest
+      attr_accessor source: ("AWS" | "SELF" | "CROSS_ACCOUNT")
       attr_accessor max_results: ::Integer
       attr_accessor next_token: ::String
       SENSITIVE: []
@@ -2031,6 +2089,7 @@ module Aws::Resiliencehubv2
     class Test
       attr_accessor test_id: ::String
       attr_accessor test_template_arn: ::String
+      attr_accessor test_template_version: ::String
       attr_accessor service_arn: ::String
       attr_accessor name: ::String
       attr_accessor actions: ::Array[Types::TestAction]
@@ -2038,6 +2097,9 @@ module Aws::Resiliencehubv2
       attr_accessor stop_conditions: ::Array[Types::StopCondition]
       attr_accessor role_name: ::String
       attr_accessor parameters: ::Hash[::String, ::Array[::String]]
+      attr_accessor evaluation_criteria: ("RTO" | "SUSTAINED_HEALTH")
+      attr_accessor test_boundary: ("MULTI_REGION" | "AVAILABILITY_ZONE" | "REGION")
+      attr_accessor max_duration_in_minutes: ::Integer
       attr_accessor total_test_runs: ::Integer
       attr_accessor successful_test_runs: ::Integer
       attr_accessor creation_time: ::Time
@@ -2048,6 +2110,9 @@ module Aws::Resiliencehubv2
       attr_accessor action_id: ::String
       attr_accessor description: ::String
       attr_accessor resource_type: ::String
+      attr_accessor action_name: ::String
+      attr_accessor parameters: ::Hash[::String, ::String]
+      attr_accessor start_after: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -2061,12 +2126,14 @@ module Aws::Resiliencehubv2
       attr_accessor experiments: ::Array[Types::ExperimentDetails]
       attr_accessor event_count: ::Integer
       attr_accessor parameters: ::Hash[::String, ::Array[::String]]
+      attr_accessor max_duration_in_minutes: ::Integer
       attr_accessor error_message: ::String
       attr_accessor reason_code: ("SUCCESS_CRITERIA_NOT_MET" | "PERMISSION_DENIED" | "INVALID_CONFIGURATION" | "STOP_CONDITION_NOT_OK" | "TARGET_NOT_FOUND" | "QUOTA_EXCEEDED" | "POLICY_NOT_CONFIGURED" | "POLICY_RTO_MISMATCH" | "TIMEOUT" | "INTERNAL_ERROR")
       attr_accessor stop_conditions: ::Array[Types::StopCondition]
       attr_accessor logging_configuration: Types::LoggingConfiguration
       attr_accessor role_name: ::String
       attr_accessor test_template_arn: ::String
+      attr_accessor test_template_version: ::String
       attr_accessor report_configuration: Types::TestRunReportConfiguration
       attr_accessor policy: Types::TestRunPolicySnapshot
       attr_accessor effective_policy_values: Types::TestRunEffectivePolicyValues
@@ -2206,6 +2273,7 @@ module Aws::Resiliencehubv2
       attr_accessor started_at: ::Time
       attr_accessor ended_at: ::Time
       attr_accessor test_template_arn: ::String
+      attr_accessor test_template_version: ::String
       attr_accessor service_arn: ::String
       attr_accessor error_message: ::String
       attr_accessor reason_code: ("SUCCESS_CRITERIA_NOT_MET" | "PERMISSION_DENIED" | "INVALID_CONFIGURATION" | "STOP_CONDITION_NOT_OK" | "TARGET_NOT_FOUND" | "QUOTA_EXCEEDED" | "POLICY_NOT_CONFIGURED" | "POLICY_RTO_MISMATCH" | "TIMEOUT" | "INTERNAL_ERROR")
@@ -2244,6 +2312,7 @@ module Aws::Resiliencehubv2
     class TestSummary
       attr_accessor test_id: ::String
       attr_accessor test_template_arn: ::String
+      attr_accessor test_template_version: ::String
       attr_accessor service_arn: ::String
       attr_accessor total_test_runs: ::Integer
       attr_accessor successful_test_runs: ::Integer
@@ -2254,9 +2323,28 @@ module Aws::Resiliencehubv2
     class TestTemplate
       attr_accessor test_template_arn: ::String
       attr_accessor name: ::String
+      attr_accessor test_boundary: ("MULTI_REGION" | "AVAILABILITY_ZONE" | "REGION")
+      attr_accessor evaluation_criteria: ("RTO" | "SUSTAINED_HEALTH")
       attr_accessor description: ::String
+      attr_accessor version_description: ::String
       attr_accessor parameters: ::Array[Types::TestTemplateParameter]
       attr_accessor actions: ::Array[Types::TestAction]
+      attr_accessor max_duration_in_minutes: ::Integer
+      attr_accessor version: ::String
+      attr_accessor created_at: ::Time
+      attr_accessor updated_at: ::Time
+      attr_accessor version_created_at: ::Time
+      attr_accessor tags: ::Hash[::String, ::String]
+      attr_accessor sharing_enabled: bool
+      attr_accessor organization_id: ::String
+      SENSITIVE: [:tags]
+    end
+
+    class TestTemplateActionInput
+      attr_accessor action_name: ::String
+      attr_accessor action_id: ::String
+      attr_accessor parameters: ::Hash[::String, ::String]
+      attr_accessor start_after: ::Array[::String]
       SENSITIVE: []
     end
 
@@ -2274,6 +2362,22 @@ module Aws::Resiliencehubv2
       attr_accessor test_template_arn: ::String
       attr_accessor name: ::String
       attr_accessor description: ::String
+      attr_accessor test_boundary: ("MULTI_REGION" | "AVAILABILITY_ZONE" | "REGION")
+      attr_accessor latest_version: ::String
+      attr_accessor source: ("AWS" | "SELF" | "CROSS_ACCOUNT")
+      attr_accessor created_at: ::Time
+      attr_accessor sharing_enabled: bool
+      attr_accessor organization_id: ::String
+      SENSITIVE: []
+    end
+
+    class TestTemplateVersionSummary
+      attr_accessor test_template_arn: ::String
+      attr_accessor name: ::String
+      attr_accessor description: ::String
+      attr_accessor version_description: ::String
+      attr_accessor version_created_at: ::Time
+      attr_accessor version: ::String
       SENSITIVE: []
     end
 
@@ -2408,11 +2512,24 @@ module Aws::Resiliencehubv2
       attr_accessor stop_conditions: ::Array[Types::StopCondition]
       attr_accessor role_name: ::String
       attr_accessor parameters: ::Hash[::String, ::Array[::String]]
+      attr_accessor test_template_version: ::String
       SENSITIVE: []
     end
 
     class UpdateTestResponse
       attr_accessor test: Types::Test
+      SENSITIVE: []
+    end
+
+    class UpdateTestTemplateRequest
+      attr_accessor test_template_arn: ::String
+      attr_accessor description: ::String
+      attr_accessor sharing_enabled: bool
+      SENSITIVE: []
+    end
+
+    class UpdateTestTemplateResponse
+      attr_accessor test_template: Types::TestTemplate
       SENSITIVE: []
     end
 

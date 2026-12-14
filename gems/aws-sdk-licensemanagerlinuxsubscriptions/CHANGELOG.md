@@ -1,6 +1,11 @@
 Unreleased Changes
 ------------------
 
+1.63.0 (2026-12-14)
+------------------
+
+* Feature - Documentation update release for AWS service
+
 1.62.0 (2026-12-04)
 ------------------
 
