@@ -1,6 +1,8 @@
 Unreleased Changes
 ------------------
 
+* Issue - Fix `Aws::Glacier::TreeHash#digest` looping forever when no chunks were added. It now returns the SHA-256 tree hash of empty data.
+
 1.112.0 (2026-12-14)
 ------------------
 
